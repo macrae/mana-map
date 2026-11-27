@@ -1831,6 +1831,18 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                         discard_n(1)
                         draw_n(1)
 
+        def _hand_redraw(card):
+            """WHIRLPOOL WARRIOR (2026-11-26): "When this creature enters, shuffle the cards from your
+            hand into your library, then draw that many cards." Our hand alone, shuffled (so no
+            discard trigger), and redrawn: as many cards as it held, every one a draw."""
+            if not card["draw"]["etb_hand_redraw"]:
+                return
+            held = len(hand)
+            if not held:
+                return
+            discard_n(0, everything=True, shuffled=True)
+            draw_n(held)
+
         def _note_cast(card, from_yard=False):
             """EVERY cast goes through here: the card leaves hand, the spell
             count moves, and the cast-triggered payoffs fire.
@@ -2067,6 +2079,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             battlefield_rooms.append(None)
             if model_draw:
                 draw_n(card["draw"]["etb_draw"])
+                _hand_redraw(card)
                 if card["draw"]["etb_draw_per_type"]:
                     draw_n(sum(1 for tl_ in battlefield_types[:-1]
                                if card["draw"]["etb_draw_per_type"] in tl_))
@@ -2579,6 +2592,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             pending_draw_engine = None
             if model_draw:
                 draw_n(card["draw"]["etb_draw"])
+                _hand_redraw(card)
                 if card["draw"]["etb_draw_per_type"]:
                     # "for each OTHER Dinosaur": counted on the board it joins. TOKENS COUNT
                     # (2026-11-24): the larger of the cast permanents and every creature, as

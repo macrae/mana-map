@@ -261,7 +261,7 @@ def channels_for(profile):
             # Smuggler's Share (2026-11-25), with the reading.
             "end_step_opp_two_draws",
             # League Guildmage's wheel copy (2026-11-26), with the reading.
-            "spell_copy_x_pips", "sac_regrow_spell",
+            "spell_copy_x_pips", "sac_regrow_spell", "etb_hand_redraw",
             # THE FOURTH DRIFT OF THIS MIRROR, and the file predicted it two
             # channels up. `activated_draw` and `draw_multiplier` shipped on
             # 2026-09-14 and were taught to `never_cast` — which asks whether a

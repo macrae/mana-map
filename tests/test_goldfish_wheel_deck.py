@@ -662,3 +662,33 @@ def test_a_tutor_first_rule_changes_what_the_tutor_takes(monkeypatch):
         return goldfish.run("sharknado", doc=d, iterations=1500, seed=7, quiet=True,
                             _band=False)["metrics"]["combat"]["mean_damage_by_turn"]["10"]
     assert abs(damage_by_10(("Jaws, Relentless Predator",)) - damage_by_10(())) > 3
+
+
+def test_whirlpool_warrior_redraws_your_hand_when_it_enters():
+    """Whirlpool Warrior: "When this creature enters, shuffle the cards from your hand into your
+    library, then draw that many cards." Every card redrawn is a draw, so six Warriors on jaws-v1
+    draw more extra cards by turn eight than six with only the sacrifice (2026-11-26: +5.4). Put
+    the bug back -- never fire the entry -- and the arms match."""
+    import copy
+    from manamap.pilot import card_pool, common
+    ww = card_pool.corpus_oracle()["Whirlpool Warrior"]
+    sac_only = ww.split(" {R}, Sacrifice")[1]
+    sac_only = "{R}, Sacrifice" + sac_only
+    assert sac_only != ww and "enters" not in sac_only
+    base = common.load_deck_cards("sharknado", branch="jaws-v1")
+    swap = {"Willie Lumpkin, Postman", "Brainstorm", "Shelter", "Loran's Escape",
+            "Slip Out the Back", "Get Lost"}
+
+    def extra_by_8(text):
+        d = copy.deepcopy(base)
+        hit = 0
+        for c in d["cards"]:
+            if c["name"] in swap:
+                hit += 1
+                c.update({"name": f"Warrior {hit}", "oracle_text": text, "cmc": 3.0,
+                          "type_line": "Creature — Merfolk Warrior", "mana_cost": "{2}{U}",
+                          "power": "2", "toughness": "2"})
+        assert hit == 6
+        return goldfish.run("sharknado", doc=d, iterations=1500, seed=7, quiet=True,
+                            _band=False)["metrics"]["mean_extra_cards_drawn_by_turn"]["8"]
+    assert extra_by_8(ww) > extra_by_8(sac_only) + 2

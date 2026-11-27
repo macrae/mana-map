@@ -417,6 +417,11 @@ _WHEEL_RE = re.compile(
 #: A SACRIFICE THAT REGROWS A SPELL (2026-11-26, Professor Zei; also Scribe of the Mindful,
 #: Pillardrop Warden, Spellkeeper Weird): "{1}, {T}, Sacrifice ~: Return target instant or sorcery
 #: card from your graveyard to your hand." Group 1 is the generic cost.
+#: AN ENTRY THAT REDRAWS YOUR OWN HAND (2026-11-26, Whirlpool Warrior, Rider and Drake): "When this
+#: creature enters, shuffle the cards from your hand into your library, then draw that many cards."
+_ETB_HAND_REDRAW_RE = re.compile(
+    r"when [^.]{0,40}? enters, shuffle the cards from your hand into your library, then draw that "
+    r"many cards", re.I)
 _SAC_REGROW_SPELL_RE = re.compile(
     r"\{(\d+)\},\s*\{t\},\s*sacrifice [^:.]+:\s*return target instant or sorcery card from your "
     r"graveyard to your hand", re.I)
@@ -2925,9 +2930,12 @@ def draw_profile(card):
            "spell_copy_x_pips": None,
            # Professor Zei: {N}, {T}, sacrifice it: an instant or sorcery back to hand. N, or None.
            "sac_regrow_spell": None,
+           # Whirlpool Warrior: on entry, the hand shuffled away and redrawn (no discard).
+           "etb_hand_redraw": False,
            "unmodelled": None}
     if _END_STEP_OPP_TWO_DRAWS_RE.search(text):
         out["end_step_opp_two_draws"] = 1
+    out["etb_hand_redraw"] = bool(_ETB_HAND_REDRAW_RE.search(text))
     _srg = _SAC_REGROW_SPELL_RE.search(text)
     if _srg:
         out["sac_regrow_spell"] = int(_srg.group(1))
