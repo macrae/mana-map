@@ -137,6 +137,7 @@ The branch is a plan, not a result: nothing in it has been played.
 ## Studies
 
 <!-- ctx:gen studies -->
+- **009 approve** (pilot, deck-doctor) — the infinite card draw to find approach of the second sun is legit kind of dope! but I just don't want to move this to a hard bracket 4... I · on `b3-v1` · 2026-11-27 · goldfish saw 1/1 named cards · “stage kitten for loran, next card coming”
 - **008 approve** (pilot, deck-doctor) — i have no idea which deck would benefit most from this, Shabraz or Heliod... but Clever Impoersonator enters as a copy of ANY PERMANENT on t · on `b3-v1` · 2026-11-27 · goldfish saw 1/1 named cards · “stage it for mirrormade in heliod, next card coming.”
 - **007 no-change** (pilot, deck-doctor) — torrential gearhulk in heliod!?!? · on `b3-v1` · 2026-11-27 · goldfish saw 1/1 named cards · “hold both, next card coming.”
 - **006 approve** (pilot, strategist, card-scout, goldfish) — heliod is an approach deck... my card draw is for finding approach and quickly casting it a 2nd time... the next line is making opponents dr · on `b3-v1` · 2026-11-23 · “approve, make the swap; next please [Remand for Isochron Scepter] / no change, keep the lantern; but I like the artifact”
@@ -144,7 +145,7 @@ The branch is a plan, not a result: nothing in it has been played.
 - **004 approve** (pilot, goldfish) — The land pass on b3-v1: Island to Prismatic Vista, Island to Plains, or a 36th land for Stroke of Genius? · on `b3-v1` · 2026-11-23 · goldfish saw 4/4 named cards · “run b3-v1's land pass / sure [three Islands for Port Town, City of Brass and Exotic Orchard]”
 - **003 no-change** (pilot, strategist, rules-question, data-analyst) — Card three on b3-v1: Words of Wisdom, Archive, Narset or another draw piece — or no change? · on `b3-v1` · 2026-11-21 · goldfish saw 2/6 named cards · “yup... and a last pass to tighten up the mana please”
 - **002 approve** (pilot, deck-doctor, strategist, rules-question) — Card two on b3-v1: the non-GC whole-board answer to non-targeted loss — Clever Concealment for Drift of Phantasms? · on `b3-v1` · 2026-11-21 · goldfish saw 1/2 named cards · “approved! it's a nice card in the pillow fort strategy but I think we should stage it and go to card three”
-- **001 approve** (pilot, deck-doctor, data-analyst, log) — Card one on b3-v1: the one card in and one card out that most improves the branch on its thesis, or no change · on `b3-v1` · 2026-11-21 · goldfish saw 0/2 named cards · “ohhhh... I got you! yes, you are correct, I see now... yes, Dawn's Truce in for Flawless Maneuver :)”
+- … 1 earlier: `manamap pilot study heliod list`
 <!-- /ctx:gen studies -->
 
 ## Change history

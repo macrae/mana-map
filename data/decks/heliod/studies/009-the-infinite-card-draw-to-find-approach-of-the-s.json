@@ -1,0 +1,252 @@
+{
+  "id": "009",
+  "slug": "heliod",
+  "branch": "b3-v1",
+  "question": "the infinite card draw to find approach of the second sun is legit kind of dope! but I just don't want to move this to a hard bracket 4... I'm down to bring in displacer kitten if it improves the approach of the second sun axis and keeps the deck optimized bracket 3",
+  "opened": "2026-11-27",
+  "decided_at": "2026-11-27",
+  "cards": [
+    "Displacer Kitten"
+  ],
+  "swap": {
+    "out": null,
+    "in": "Displacer Kitten"
+  },
+  "contributions": [
+    {
+      "agent": "deck-doctor",
+      "slice": "facts, b3-v1 list and why, context, in-memory bracket check, three try screens",
+      "text": "# deck-doctor, study 009: Displacer Kitten on heliod@b3-v1 (sha 4909178e…)\nBRACKET: stays 3. Read in memory with `bracket.assess` and nothing written. Floor 3 before and after. Drivers: the 3 Game Changers, and the combo content is Bard+Splendor+Tithe, the same as before. Two-card infinites: 0 before, 0 after, whichever of the three cuts is applied. Kitten adds 2 lines, so 12 lines become 14. Both are THREE-card: T3feri+Kitten+Sol Ring (Spellbook mana_value_needed 1) and Venser+Kitten+Pact (needed 0). Kitten is not a Game Changer.\nT3FERI LINE, EARLIEST TURN: TURN 3, and only off a turn-1 Sol Ring. T1 Sol Ring. T2 Kitten, with 4 mana available. T3 Teferi for 3, then -3 on Sol Ring and recast it for 1: 4 of the 5 mana. Each loop nets +1 colourless and 1 card. Without an early Sol Ring it is turn 5-6. The finish is Approach cast twice, which needs only 2 {W} in total. Psychosis Crawler also kills off the infinite draw if it is on board.\nNo tutor finds a piece. Mystical Tutor, Personal Tutor and Solve the Equation fetch instants and sorceries; Teferi is a planeswalker, Kitten a creature, Sol Ring an artifact. Natural assembly is hypergeometric: about 1.1% of games see all three by T8 (about 23 cards seen) and about 1.9% by T10. This is my arithmetic, not a bench figure.\nHARD-B4 FLAG (judgment, not a rule break): the line is legal under your rule. But it can come down on turn 3, and Teferi's static stops opponents from casting spells at instant speed while it runs, so only abilities can answer it. At a B3 table that is a cEDH-shaped kill. Say so to the pod.\nThe Venser line has no finisher in this list (infinite ETB and storm with no payoff), so it adds to the bracket and not to the win.\nAPPROACH AXIS, from paired goldfish reads (10,000 games, seed 20260826). Base: Approach kill by T10 47.89%, any kill by T10 63.29%.\n  Loran of the Third Path -> Kitten: approach -0.11 pts [-0.30, +0.08], no call; any kill -0.38 [-0.56, -0.20]\n  Leyline of Anticipation -> Kitten: approach -0.62 pts [-0.83, -0.41], worse; any kill -0.33 [-0.52, -0.14]\n  An Offer You Can't Refuse -> Kitten: approach -0.55 pts [-0.76, -0.34], worse; any kill -0.35 [-0.55, -0.15]\nTHE COMBO LINE MOVED NOTHING. It won 0 of 30,000 swapped games; every combo win was one of the two Tithe lines (about 90 per arm). Teferi, Time Raveler is INVISIBLE to the model, so the line never assembles. These rows price the cut only, and their null on Kitten's line is not evidence either way.\nHowling Mine was screened first and set aside: it is on stack 002's board (checker: pass), so cutting it would orphan that stack.\nCEILING, if the goldfish could read the line: well under +1.9 pts on Approach by T10, because most of the ~1.9% of games that assemble it already win with Approach (47.9%). That is not a clear upgrade.\nCALL: NO CHANGE on the Approach axis. Kitten does not move that axis. Its real case is protection: blinking Heliod out of targeted removal resets Heliod to the front face. That case is the strategist's or the table's to judge, not the goldfish's.\nIf you want Kitten anyway, the cut with the least measured cost is Loran of the Third Path. You lose one artifact/enchantment answer and its tap-draw. Rated contested.\nOPEN: a stack scenario for T3feri+Kitten+Sol Ring under Heliod (resolve-stack), and teaching the goldfish to read Teferi, Time Raveler (model-coverage: invisible).",
+      "cites": {
+        "facts": [],
+        "strategy": [],
+        "rules": []
+      },
+      "added_at": "2026-11-27T12:01:29-08:00",
+      "from": "data/decks/heliod/.agent-out/deck-doctor-009.md"
+    }
+  ],
+  "call": {
+    "decision": "approve",
+    "decided_by": [
+      "pilot",
+      "deck-doctor"
+    ],
+    "pilot_words": "stage kitten for loran, next card coming",
+    "reading": "",
+    "at": "2026-11-27"
+  },
+  "slug_name": "the-infinite-card-draw-to-find-approach-of-the-s",
+  "facts": [
+    {
+      "id": "S-8b4c0c0a-01",
+      "kind": "record",
+      "text": "3 game(s): 1W 2L; how they ended: combo 1, removal 1, won 1; not yet debriefed: 003",
+      "tier": "data",
+      "source": "log.jsonl + log_causes.json",
+      "as_of": "2026-11-03",
+      "n": 3,
+      "figure": {
+        "win": 1,
+        "loss": 2
+      }
+    },
+    {
+      "id": "S-8b4c0c0a-02",
+      "kind": "deckcheck",
+      "text": "DeckCheck bracket 4 score 46/96 as of 2026-10-18",
+      "tier": "data",
+      "source": "deckcheck.json",
+      "as_of": "2026-10-18",
+      "figure": 46
+    },
+    {
+      "id": "S-8b4c0c0a-03",
+      "kind": "recon",
+      "text": "recon as of 2026-11-21: Heliod, the Radiant Dawn lists (6,607 on EDHREC; 590 self-tagged bracket 3) are wheel decks first: Windfall 78.8%, Day's Undoing 62.5%, Echo of Eons 33.6% and Jace's Archivist 35.8% at bracket 3, backed by cheap symmetric draw (Cut a Deal 59.7%, Howling Mine 5",
+      "tier": "coach",
+      "source": "deck_recon.json",
+      "as_of": "2026-11-21"
+    },
+    {
+      "id": "S-8b4c0c0a-04",
+      "kind": "oracle",
+      "text": "Creature — Cat Beast · {3}{U} — Avoidance — Whenever you cast a noncreature spell, exile up to one target nonland permanent you control, then return that card to the battlefield under its owner's control.",
+      "tier": "data",
+      "source": "cards.csv",
+      "card": "Displacer Kitten"
+    },
+    {
+      "id": "S-8b4c0c0a-05",
+      "kind": "recon",
+      "text": "recon (2026-11-21): Two-card infinites: none in the branch, by two independent checks, and three popular consensus cards would create one. The bench's Spellbook snapshot (114,443 variants, 2026-10-10) finds zero two-card infinites in the branch and two three-c",
+      "tier": "coach",
+      "source": "deck_recon.json",
+      "card": "Displacer Kitten",
+      "as_of": "2026-11-21",
+      "confidence": "widely agreed"
+    },
+    {
+      "id": "S-8b4c0c0a-06",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: Ghostly Prison (0.91), Propaganda (0.89), Leyline of Anticipation (0.89)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "Displacer Kitten",
+      "neighbours": [
+        {
+          "name": "Ghostly Prison",
+          "score": 0.9072
+        },
+        {
+          "name": "Propaganda",
+          "score": 0.8932
+        },
+        {
+          "name": "Leyline of Anticipation",
+          "score": 0.8881
+        }
+      ]
+    },
+    {
+      "id": "S-8b4c0c0a-07",
+      "kind": "coverage",
+      "text": "goldfish: seen",
+      "tier": "data",
+      "source": "model_coverage.card_state",
+      "card": "Displacer Kitten",
+      "state": "seen",
+      "channels": [
+        "bodies"
+      ]
+    },
+    {
+      "id": "S-8b4c0c0a-08",
+      "kind": "decision",
+      "text": "decision 008 propose (2026-11-23): the pilot, 2026-11-23: 'do steps 1 — 3 please' — Heliod down to bracket three as an Approach deck with game-winning discounts: Approach found and cast twice (Ve",
+      "tier": "coach",
+      "source": "decisions.jsonl",
+      "as_of": "2026-11-23"
+    },
+    {
+      "id": "S-8b4c0c0a-09",
+      "kind": "goldfish_profile",
+      "text": "goldfish, 1 of 1 named card(s) read; an OLDER list of this branch: 8 rows better, 5 worse, 2 no call over 10000 paired games. No blockers, no removal, no opponents: the rows are one input, never the call.",
+      "tier": "data",
+      "source": "branches/b3-v1/net_change.json",
+      "instrument": "goldfish",
+      "current": false,
+      "coverage_share": 1.0,
+      "n": 10000
+    },
+    {
+      "id": "S-8b4c0c0a-10",
+      "kind": "goldfish_row",
+      "text": "damage @T10: 9.20 -> 6.94, a change of -2.26 (-25%) [-2.5913, -1.9283] — worse",
+      "tier": "data",
+      "source": "branches/b3-v1/net_change.json#damage @T10",
+      "instrument": "goldfish",
+      "figure": -2.2598,
+      "ci95": [
+        -2.5913,
+        -1.9283
+      ],
+      "measure": "damage @T10",
+      "verdict": "worse"
+    },
+    {
+      "id": "S-8b4c0c0a-11",
+      "kind": "goldfish_row",
+      "text": "killed by T10: 51 games in 100 -> 64 in 100, a swing of 13 games per 100 [0.1187, 0.1447] — better",
+      "tier": "data",
+      "source": "branches/b3-v1/net_change.json#killed by T10",
+      "instrument": "goldfish",
+      "figure": 0.1317,
+      "ci95": [
+        0.1187,
+        0.1447
+      ],
+      "measure": "killed by T10",
+      "verdict": "better"
+    },
+    {
+      "id": "S-8b4c0c0a-12",
+      "kind": "goldfish_row",
+      "text": "board power @T6: 2.02 -> 1.26, a change of -0.76 (-38%) [-0.8247, -0.6959] — worse",
+      "tier": "data",
+      "source": "branches/b3-v1/net_change.json#board power @T6",
+      "instrument": "goldfish",
+      "figure": -0.7603,
+      "ci95": [
+        -0.8247,
+        -0.6959
+      ],
+      "measure": "board power @T6",
+      "verdict": "worse"
+    },
+    {
+      "id": "S-8b4c0c0a-13",
+      "kind": "goldfish_row",
+      "text": "extra cards by T8: 6.73 -> 8.00, a change of +1.27 (+19%) [0.9717, 1.5695] — better",
+      "tier": "data",
+      "source": "branches/b3-v1/net_change.json#extra cards by T8",
+      "instrument": "goldfish",
+      "figure": 1.2706,
+      "ci95": [
+        0.9717,
+        1.5695
+      ],
+      "measure": "extra cards by T8",
+      "verdict": "better"
+    },
+    {
+      "id": "S-8b4c0c0a-14",
+      "kind": "goldfish_row",
+      "text": "missed drop by T5: 53 games in 100 -> 44 in 100, a swing of 8 games per 100 [-0.0964, -0.073] — better",
+      "tier": "data",
+      "source": "branches/b3-v1/net_change.json#missed drop by T5",
+      "instrument": "goldfish",
+      "figure": -0.0847,
+      "ci95": [
+        -0.0964,
+        -0.073
+      ],
+      "measure": "missed drop by T5",
+      "verdict": "better"
+    },
+    {
+      "id": "S-8b4c0c0a-15",
+      "kind": "goldfish_row",
+      "text": "mulliganed: 26 games in 100 -> 23 in 100, a swing of 3 games per 100 [-0.0345, -0.0163] — better",
+      "tier": "data",
+      "source": "branches/b3-v1/net_change.json#mulliganed",
+      "instrument": "goldfish",
+      "figure": -0.0254,
+      "ci95": [
+        -0.0345,
+        -0.0163
+      ],
+      "measure": "mulliganed",
+      "verdict": "better"
+    }
+  ],
+  "goldfish_coverage": {
+    "named": 1,
+    "seen": [
+      "Displacer Kitten"
+    ],
+    "partial": [],
+    "dark": [],
+    "invisible": [],
+    "unknown": [],
+    "share": 1.0
+  },
+  "absent": [],
+  "decklist_sha256": "4909178e8c9ed60a646f049e555eafdd53793007906d59f91869e46d585972c6",
+  "base_decklist_sha256": "f7e21dc6a8bba6f179946d50e25c03ae6c360fecb19ec13d141103e85228ccad",
+  "_meta": {
+    "v": 1,
+    "built_at": "2026-11-27T12:21:34-08:00",
+    "facts": 15
+  }
+}
