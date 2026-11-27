@@ -20,7 +20,11 @@
     "stale": [
       "frame"
     ],
-    "older_model": [],
+    "older_model": [
+      "goldfish",
+      "mana",
+      "benchmark"
+    ],
     "invalid": [],
     "verified": true,
     "missing": [],
@@ -519,21 +523,21 @@
       ],
       "has_cards": true,
       "study": {
-        "id": "043",
-        "question": "a big piece of this deck is builyt around treasures, blood tokens, and a big piece of that is Jaws... ways to find and cast Jaws sooner!?!?!?? I need them!",
+        "id": "044",
+        "question": "whirlpool warrior 2/2 merfolk... asymmetric card draw that can buff shabraz if I have a lot of cards in hand, then I can sac the creature and do it again for everyone!!!! and it's a 3 CMC drop!",
         "branch": "jaws-v1",
-        "file": "043-a-big-piece-of-this-deck-is-builyt-around-treasu.json",
+        "file": "044-whirlpool-warrior-2-2-merfolk-asymmetric-card-dr.json",
         "decision": "no-change",
         "decided_by": [
           "pilot",
           "deck-doctor"
         ],
-        "pilot_words": "hold search for glory, keep jaws-first, push it...",
-        "decided_at": "2026-11-26",
-        "opened": "2026-11-26",
+        "pilot_words": "hold it with the others",
+        "decided_at": "2026-11-27",
+        "opened": "2026-11-27",
         "swap": {
           "out": null,
-          "in": "Search for Glory"
+          "in": "Whirlpool Warrior"
         },
         "goldfish_saw": [
           1,
@@ -8765,6 +8769,28 @@
   ],
   "studies": [
     {
+      "id": "044",
+      "question": "whirlpool warrior 2/2 merfolk... asymmetric card draw that can buff shabraz if I have a lot of cards in hand, then I can sac the creature and do it again for everyone!!!! and it's a 3 CMC drop!",
+      "branch": "jaws-v1",
+      "file": "044-whirlpool-warrior-2-2-merfolk-asymmetric-card-dr.json",
+      "decision": "no-change",
+      "decided_by": [
+        "pilot",
+        "deck-doctor"
+      ],
+      "pilot_words": "hold it with the others",
+      "decided_at": "2026-11-27",
+      "opened": "2026-11-27",
+      "swap": {
+        "out": null,
+        "in": "Whirlpool Warrior"
+      },
+      "goldfish_saw": [
+        1,
+        1
+      ]
+    },
+    {
       "id": "043",
       "question": "a big piece of this deck is builyt around treasures, blood tokens, and a big piece of that is Jaws... ways to find and cast Jaws sooner!?!?!?? I need them!",
       "branch": "jaws-v1",
@@ -11026,6 +11052,7 @@
   },
   "next": [
     "stale: frame — regenerate against the current list (`/publish-deck` sequences it)",
+    "measured under an older simulator: goldfish, mana, benchmark — the figures were right when taken; `manamap pilot regen --slug sharknado` re-reads them when you want, never on its own",
     "DeckCheck copy is V12, sleeved is V14 — `manamap pilot deck-export sharknado --format moxfield`, paste it on DeckCheck, then `manamap pilot deck-link sharknado deckcheck <url>`",
     "DTI (2026-10-28) describes an older list — scan on DeckCheck, then `manamap pilot deckcheck sharknado --write`",
     "study 030 is open: Flare of Duplication (copy target instant or sorcery; free by sacrific — `manamap pilot study sharknado call 030 …`, then `install`",
