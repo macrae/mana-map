@@ -282,6 +282,7 @@ One line each for the older games: 001 (2026-10-06, no result): Sol Ring fast st
 ## Studies
 
 <!-- ctx:gen studies -->
+- **045 no-change** (pilot, deck-doctor) — Cephalid Broker for Shabraz/Brallin; tap to draw two, discard two. untapping this thing would make this broken · on `jaws-v1` · 2026-11-27 · goldfish saw 1/1 named cards · “hold it, next card coming.”
 - **044 no-change** (pilot, deck-doctor) — whirlpool warrior 2/2 merfolk... asymmetric card draw that can buff shabraz if I have a lot of cards in hand, then I can sac the creature an · on `jaws-v1` · 2026-11-27 · goldfish saw 1/1 named cards · “hold it with the others”
 - **043 no-change** (pilot, deck-doctor) — a big piece of this deck is builyt around treasures, blood tokens, and a big piece of that is Jaws... ways to find and cast Jaws sooner!?!?! · on `jaws-v1` · 2026-11-26 · goldfish saw 1/1 named cards · “hold search for glory, keep jaws-first, push it...”
 - **042 no-change** (pilot, deck-doctor) — and this 2 drop human is dope!!! · on `jaws-v1` · 2026-11-26 · goldfish saw 1/1 named cards · “hold these cards for later consideration.”
@@ -289,8 +290,7 @@ One line each for the older games: 001 (2026-10-06, no result): Sol Ring fast st
 - **040 no-change** (pilot, deck-doctor) — this one looks good... 2/2 human with card draw on it.. but copying an instant or sorcery for the cost of it plus one red is :chefs kiss:!!! · on `jaws-v1` · 2026-11-26 · goldfish saw 1/1 named cards · “hold these cards for later consideration.”
 - **039 approve** (pilot, deck-doctor) — magus is a goated wheel on legs... probably should make room for that one in here, yeah!? · on `jaws-v1` · 2026-11-26 · goldfish saw 1/1 named cards · “yes, swap Valeria for Magus and push it”
 - **038 no-change** (pilot, deck-doctor) — Scarlet Witch, Chaotic Avenger ({2}{U}{R} legendary 3/3 flier: on combat damage to a player, exile the top two and cast a Hero or noncreatur · on `jaws-v1` · 2026-11-26 · goldfish saw 1/1 named cards · “no change on both, push it; update the reports, etc...”
-- **037 no-change** (pilot, deck-doctor) — Thor, God of Thunder ({3}{R}{R} legendary 5/5 flier: on entry, play an instant or sorcery from the graveyard until next turn's end -- a whee · on `jaws-v1` · 2026-11-26 · goldfish saw 1/1 named cards · “no change on both, push it; update the reports, etc...”
-- … 36 earlier: `manamap pilot study sharknado list`
+- … 37 earlier: `manamap pilot study sharknado list`
 <!-- /ctx:gen studies -->
 
 ## Change history

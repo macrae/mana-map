@@ -1,0 +1,236 @@
+{
+  "id": "045",
+  "slug": "sharknado",
+  "branch": "jaws-v1",
+  "question": "Cephalid Broker for Shabraz/Brallin; tap to draw two, discard two. untapping this thing would make this broken",
+  "opened": "2026-11-27",
+  "decided_at": "2026-11-27",
+  "cards": [
+    "Cephalid Broker"
+  ],
+  "swap": {
+    "out": null,
+    "in": "Cephalid Broker"
+  },
+  "contributions": [
+    {
+      "agent": "deck-doctor",
+      "slice": "facts, branch list, context, three try screens",
+      "text": "# Study 045: Cephalid Broker on jaws-v1. Recommendation: NO CHANGE (hold Broker)\nText: {3}{U} 2/2 Octopus (not a Human, so no Shabraz flying grant). Summoning sick: the first loot comes the turn after he lands. Each tap is 2 draws (+2 Shabraz counters, +2 life) and 2 discards (+2 Brallin counters, 2 pings; Monument, Inti, Theorist and Library of Leng all fire on the discards).\nUntapping: jaws-v1 runs NO untapper, so the \"broken\" upside needs a card the list does not have. Infinite check: Broker plus an untapper (Pemmin's Aura, Freed from the Real) costs {U} per untap and makes no mana, so it is not a two-card infinite. Library of Leng does not loop it either. Clean for bracket 3.\nUnpriced: he can target an opponent instead (they draw 2 and discard 2), and he gives a 2/2 body on defence. The goldfish sees neither.\nScreens (10k paired games, Holm-corrected). Ignore the skeleton's fact rows: they compare branch vs sleeved.\n1. Out Conspiracy Theorist: 0 better, 8 worse. Extra cards by T8 21.2->20.3 [-1.0,-0.8], damage @T10 -8.8 [-11.6,-5.9], killed by T6 -0.5 pts, stall +1.1 pts. Worse. Theorist is a pilot pick (study 013).\n2. Out Lizard Blades: a trade. Extra cards by T8 +0.6 [+0.5,+0.7], wheels cast by T10 +0.06, hoard @T6 +0.016. Against that: killed by T6 18.9%->16.4% [-2.9,-2.2] and damage @T10 -15.2 [-18.1,-12.2]. This loses the double-strike finisher of the commander-damage plan.\n3. Out Blade Historian: a trade. Extra cards by T8 +0.3 [+0.2,+0.3]; killed by T6 -1.6 pts [-1.8,-1.3], damage @T10 -19.5 [-21.5,-17.6]. The goldfish cannot see Historian on defence. Its pump of every attacker is read.\nWhat the goldfish cannot see: blockers, removal, the opponent-target mode, the value of a body on defence, or how slow a 4-mana tapper is against the A table's clock.\nRead: Broker's card gain is small (+0.3 to +0.6 cards by T8). It costs 4 mana and a turn of summoning sickness. Every cut that pays for it loses kill speed. That is not a clear upgrade, so leave the slot alone.\nRevisit if an untapper or a second draw/discard payoff joins the list. That is a separate question and is not proposed here.",
+      "cites": {
+        "facts": [],
+        "strategy": [],
+        "rules": []
+      },
+      "added_at": "2026-11-27T11:15:24-08:00",
+      "from": "data/decks/sharknado/.agent-out/deck-doctor-045.md"
+    }
+  ],
+  "call": {
+    "decision": "no-change",
+    "decided_by": [
+      "pilot",
+      "deck-doctor"
+    ],
+    "pilot_words": "hold it, next card coming.",
+    "reading": "",
+    "at": "2026-11-27"
+  },
+  "slug_name": "cephalid-broker-for-shabraz-brallin-tap-to-draw",
+  "facts": [
+    {
+      "id": "S-eef08766-01",
+      "kind": "record",
+      "text": "9 game(s): 0W 6L; how they ended: raced 4, combo 3, stalled 1, won 1",
+      "tier": "data",
+      "source": "log.jsonl + log_causes.json",
+      "as_of": "2026-11-12",
+      "n": 9,
+      "figure": {
+        "win": 0,
+        "loss": 6
+      }
+    },
+    {
+      "id": "S-eef08766-02",
+      "kind": "deckcheck",
+      "text": "DeckCheck bracket 3 score 39/96 as of 2026-10-28 (an older list)",
+      "tier": "data",
+      "source": "deckcheck.json",
+      "as_of": "2026-10-28",
+      "figure": 39
+    },
+    {
+      "id": "S-eef08766-03",
+      "kind": "recon",
+      "text": "recon as of 2026-11-20: Nobody builds Shabraz-first at scale on the PAIR. EDHREC's 3,974 Brallin//Shabraz decks are a wheel/discard deck in every filter the brief asked for: the Upgraded (bracket 3, 339 decks) page's top non-mana cards are Windfall 74%, Faithless Looting 70%, Frantic",
+      "tier": "coach",
+      "source": "deck_recon.json",
+      "as_of": "2026-11-20"
+    },
+    {
+      "id": "S-eef08766-04",
+      "kind": "oracle",
+      "text": "Creature — Octopus · {3}{U} — {T}: Target player draws two cards, then discards two cards.",
+      "tier": "data",
+      "source": "cards.csv",
+      "card": "Cephalid Broker"
+    },
+    {
+      "id": "S-eef08766-05",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: Brainstorm (0.95), Echo of Eons (0.95), Harmonized Trio // Brainstorm (0.94)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "Cephalid Broker",
+      "neighbours": [
+        {
+          "name": "Brainstorm",
+          "score": 0.9459
+        },
+        {
+          "name": "Echo of Eons",
+          "score": 0.9452
+        },
+        {
+          "name": "Harmonized Trio // Brainstorm",
+          "score": 0.9395
+        }
+      ]
+    },
+    {
+      "id": "S-eef08766-06",
+      "kind": "coverage",
+      "text": "goldfish: seen",
+      "tier": "data",
+      "source": "model_coverage.card_state",
+      "card": "Cephalid Broker",
+      "state": "seen",
+      "channels": [
+        "bodies",
+        "discard",
+        "draw"
+      ]
+    },
+    {
+      "id": "S-eef08766-07",
+      "kind": "goldfish_profile",
+      "text": "goldfish, 1 of 1 named card(s) read: 6 rows better, 9 worse, 3 no call over 10000 paired games. No blockers, no removal, no opponents: the rows are one input, never the call.",
+      "tier": "data",
+      "source": "branches/jaws-v1/net_change.json",
+      "instrument": "goldfish",
+      "current": true,
+      "coverage_share": 1.0,
+      "n": 10000
+    },
+    {
+      "id": "S-eef08766-08",
+      "kind": "goldfish_row",
+      "text": "damage @T10: 309.97 -> 209.49, a change of -100.47 (-32%) [-108.3652, -92.5826] — worse",
+      "tier": "data",
+      "source": "branches/jaws-v1/net_change.json#damage @T10",
+      "instrument": "goldfish",
+      "figure": -100.4739,
+      "ci95": [
+        -108.3652,
+        -92.5826
+      ],
+      "measure": "damage @T10",
+      "verdict": "worse"
+    },
+    {
+      "id": "S-eef08766-09",
+      "kind": "goldfish_row",
+      "text": "killed by T10: no call — the gap of 0.001 is smaller than the 0.003 this run can resolve [-0.0029, 0.0007] — noise",
+      "tier": "data",
+      "source": "branches/jaws-v1/net_change.json#killed by T10",
+      "instrument": "goldfish",
+      "figure": -0.0011,
+      "ci95": [
+        -0.0029,
+        0.0007
+      ],
+      "measure": "killed by T10",
+      "verdict": "noise"
+    },
+    {
+      "id": "S-eef08766-10",
+      "kind": "goldfish_row",
+      "text": "board power @T6: 17.17 -> 15.50, a change of -1.67 (-10%) [-1.9283, -1.4199] — worse",
+      "tier": "data",
+      "source": "branches/jaws-v1/net_change.json#board power @T6",
+      "instrument": "goldfish",
+      "figure": -1.6741,
+      "ci95": [
+        -1.9283,
+        -1.4199
+      ],
+      "measure": "board power @T6",
+      "verdict": "worse"
+    },
+    {
+      "id": "S-eef08766-11",
+      "kind": "goldfish_row",
+      "text": "extra cards by T8: 26.95 -> 20.98, a change of -5.97 (-22%) [-6.3341, -5.6009] — worse",
+      "tier": "data",
+      "source": "branches/jaws-v1/net_change.json#extra cards by T8",
+      "instrument": "goldfish",
+      "figure": -5.9675,
+      "ci95": [
+        -6.3341,
+        -5.6009
+      ],
+      "measure": "extra cards by T8",
+      "verdict": "worse"
+    },
+    {
+      "id": "S-eef08766-12",
+      "kind": "goldfish_row",
+      "text": "missed drop by T5: 31 games in 100 -> 34 in 100, a swing of 3 games per 100 [0.0197, 0.0359] — worse",
+      "tier": "data",
+      "source": "branches/jaws-v1/net_change.json#missed drop by T5",
+      "instrument": "goldfish",
+      "figure": 0.0278,
+      "ci95": [
+        0.0197,
+        0.0359
+      ],
+      "measure": "missed drop by T5",
+      "verdict": "worse"
+    },
+    {
+      "id": "S-eef08766-13",
+      "kind": "goldfish_row",
+      "text": "mulliganed: 18 games in 100 -> 20 in 100, a swing of 1 games per 100 [0.0069, 0.0177] — worse",
+      "tier": "data",
+      "source": "branches/jaws-v1/net_change.json#mulliganed",
+      "instrument": "goldfish",
+      "figure": 0.0123,
+      "ci95": [
+        0.0069,
+        0.0177
+      ],
+      "measure": "mulliganed",
+      "verdict": "worse"
+    }
+  ],
+  "goldfish_coverage": {
+    "named": 1,
+    "seen": [
+      "Cephalid Broker"
+    ],
+    "partial": [],
+    "dark": [],
+    "invisible": [],
+    "unknown": [],
+    "share": 1.0
+  },
+  "absent": [],
+  "decklist_sha256": "8d26826040f101a2991d37a6f44ce3f09df939861a8d881903b55673eaa07716",
+  "base_decklist_sha256": "55ebf09cf33fe6ea4303b8f4d0fec52a3237bb8b3e7cf90901f1ad3df5539969",
+  "_meta": {
+    "v": 1,
+    "built_at": "2026-11-27T11:20:55-08:00",
+    "facts": 13
+  }
+}

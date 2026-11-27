@@ -5026,7 +5026,8 @@ _EQUIP_HASTE_RE = re.compile(r"equipped creature (?:gets [^.]*? and )?has [^.]*?
 #: "Reconfigure {2}" attaches an Equipment creature the same way (Lizard Blades, 2026-11-06).
 _EQUIP_COST_RE = re.compile(r"\b(?:Equip|Reconfigure) ((?:\{[^}]+\})+)")
 _COPY_ENTRY_RE = re.compile(
-    r"you may have this (?:artifact|enchantment|creature) enter as a copy of any artifact or enchantment", re.I)
+    r"you may have this (?:artifact|enchantment|creature) enter as a copy of any "
+    r"(artifact or enchantment|nonland permanent)", re.I)
 _LOYALTY_LOOT_RE = re.compile(r"\+\d+: Draw a card, then discard a card", re.I)
 _ACTIVATION_DISCOUNT_RE = re.compile(
     r"abilities you activate that aren't mana abilities cost \{(\d+)\} less to activate", re.I)
@@ -5045,7 +5046,7 @@ def engine_profile(card):
     is_spell = "Instant" in tl or "Sorcery" in tl
     out = {"cast_loot": None, "cast_team_pump": 0, "cast_token_x": None,
            "cast_double_strike_cost": None, "cast_double_strike_pips": [],
-           "draw_pump": False, "equip_haste": None, "copy_entry": False,
+           "draw_pump": False, "equip_haste": None, "copy_entry": False, "copy_entry_any": False,
            "loyalty_loot": False, "activation_discount": 0, "free_with_commander": False,
            "cycling": None, "flashback": None, "end_step_wheel": False}
     _cy = _CYCLING_RE.search(text)
@@ -5079,7 +5080,10 @@ def engine_profile(card):
     if "Equipment" in tl and _EQUIP_HASTE_RE.search(text):
         _ec = _EQUIP_COST_RE.search(text)
         out["equip_haste"] = _activation_mana(_ec.group(1)) if _ec else None
-    out["copy_entry"] = bool(_COPY_ENTRY_RE.search(text))
+    _ce = _COPY_ENTRY_RE.search(text)
+    out["copy_entry"] = bool(_ce)
+    # CLEVER IMPERSONATOR (2026-11-27): "any nonland permanent", not only an artifact or enchantment.
+    out["copy_entry_any"] = bool(_ce) and _ce.group(1).lower() == "nonland permanent"
     out["loyalty_loot"] = "Planeswalker" in tl and bool(_LOYALTY_LOOT_RE.search(text))
     _d = _ACTIVATION_DISCOUNT_RE.search(text)
     out["activation_discount"] = int(_d.group(1)) if _d else 0

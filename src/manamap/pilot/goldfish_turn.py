@@ -2596,6 +2596,14 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             nonlocal token_multiplier, treasure_bonus, first_right_card_turn, death_trigger_mult
             nonlocal life_loss_mult
             nonlocal treasure_multiplier, treasures
+            # A CREATURE THAT ENTERS AS A COPY (Clever Impersonator, 2026-11-27) copies the best
+            # permanent it can see, as Mirrormade does from the engine loop. It still registers as
+            # its own printed 0/0 below: the copy's body and its entry triggers are not read, a
+            # floor named in the channel table.
+            if card["engine"]["copy_entry"]:
+                _ct = _copy_target(card["engine"]["copy_entry_any"])
+                if _ct is not None:
+                    _enter_as_copy(_ct)
             # AN INSTANT OR SORCERY THAT MAKES TOKENS reaches this loop because
             # its tokens count as bodies — and until 2026-10-11 its own spell
             # text went unresolved here: Big Score made no Treasure and drew no
@@ -3479,10 +3487,13 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                     + (40 if c["combat"]["team_damage_multiplier"] > 1 else 0)
                     + c["produces"] * 10 + c["cmc"])
 
-        def _copy_target():
-            """The best artifact or enchantment on the battlefield, or None."""
+        def _copy_target(any_permanent=False):
+            """The best artifact or enchantment on the battlefield, or None. With `any_permanent`
+            (Clever Impersonator, 2026-11-27) any nonland permanent the model keeps a record of --
+            ours only: this goldfish has no opponents' permanents, a floor."""
             cand = [c for c in permanents_in_play
-                    if ("Artifact" in (c.get("type_line") or "")
+                    if (any_permanent and not c["is_land"]
+                        or "Artifact" in (c.get("type_line") or "")
                         or "Enchantment" in (c.get("type_line") or ""))
                     and not c["engine"]["copy_entry"] and _copy_worth(c) >= 0]
             return max(cand, key=_copy_worth, default=None)
@@ -4202,7 +4213,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                 if _eng["activation_discount"]:
                     return True
                 # A COPY NEEDS SOMETHING WORTH COPYING. Mirrormade is taken once one is out.
-                if _eng["copy_entry"] and _copy_target() is not None:
+                if _eng["copy_entry"] and _copy_target(_eng["copy_entry_any"]) is not None:
                     return True
                 # A PERMANENT WHOSE VALUE IS BEING COUNTED BY SOMETHING ELSE.
                 # Sanctum of Tranquil Light does almost nothing on its own — its job
@@ -4240,7 +4251,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                     _register_wheel(card)
                     _register_statics(card)
                     if card["engine"]["copy_entry"]:
-                        _enter_as_copy(_copy_target())
+                        _enter_as_copy(_copy_target(card["engine"]["copy_entry_any"]))
                     battlefield_pips.append(card["pips"])
                     battlefield_types.append(card.get("type_line") or "")
                     # THREE PARALLEL LISTS AND THIS LOOP FED TWO OF THEM. Every

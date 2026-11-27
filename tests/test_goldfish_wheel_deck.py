@@ -745,3 +745,31 @@ def test_cephalid_broker_loots_two_for_the_player_it_targets():
                             _band=False)["metrics"]["mean_extra_cards_drawn_by_turn"]["8"]
     # +1.2 on 2026-11-27: the loot fires only when the hand wants it (`_loot_ok`, `_tap_for_loot`).
     assert extra_by_8(cb) > extra_by_8("") + 0.5
+
+
+def test_clever_impersonator_enters_as_a_copy_of_a_permanent():
+    """Clever Impersonator: "You may have this creature enter as a copy of any nonland permanent
+    on the battlefield." The copy reader knew Mirrormade's "any artifact or enchantment" only, and
+    a creature never reached the copy at all (2026-11-27). On jaws-v1, six Impersonators copying
+    Smothering Tithe hold far more Treasure at turn ten than six blank 4-drops. Put the bug back --
+    no copy on a creature's entry -- and the arms match."""
+    import copy
+    from manamap.pilot import card_pool, common
+    ci = card_pool.corpus_oracle()["Clever Impersonator"]
+    base = common.load_deck_cards("sharknado", branch="jaws-v1")
+    swap = {"Willie Lumpkin, Postman", "Brainstorm", "Shelter", "Loran's Escape",
+            "Slip Out the Back", "Get Lost"}
+
+    def hoard_by_10(text):
+        d = copy.deepcopy(base)
+        hit = 0
+        for c in d["cards"]:
+            if c["name"] in swap:
+                hit += 1
+                c.update({"name": f"Impersonator {hit}", "oracle_text": text, "cmc": 4.0,
+                          "type_line": "Creature — Shapeshifter", "mana_cost": "{2}{U}{U}",
+                          "power": "0", "toughness": "0"})
+        assert hit == 6
+        return goldfish.run("sharknado", doc=d, iterations=1500, seed=7, quiet=True,
+                            _band=False)["metrics"]["treasure"]["mean_treasures_in_hoard_by_turn"]["10"]
+    assert hoard_by_10(ci) > hoard_by_10("") + 3
