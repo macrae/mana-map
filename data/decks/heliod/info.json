@@ -40,8 +40,8 @@
       "name": "b3-v1",
       "opened": "2026-11-12",
       "why": "HELIOD TO BRACKET 3 (the pilot, 2026-11-12): v1.4.0 read B4 only for eight Game Changers; keep Rhystic Study, Smothering Tithe, Mystical Tutor. A group-hug deck with a light pillow fort and kills that overlap, so drawing into one draws into the next. As of 2026-11-13 the branch is twenty-eight out, twenty-eight in against the sleeved v1.4.0. THE CORE METRIC is Heliod's generic discount: cards opponents draw this turn. Every-player X draws (Prosperity, Fascination, Folio of Fancies, Vision Skeins) beat targeted ones; Mathemagics is exponential; Forced Fruition makes every opponent spell a seven-card draw. KILLS: Approach of the Second Sun (Mystical Tutor, Personal Tutor, Solve the Equation, Long-Term Plans, Dig Through Time on the top seven, Top, Scroll Rack; Mystic Sanctuary rebuys a countered copy; Teferi, Silence, Pact of Negation protect the win; stack 007); the Crawlers (Scrawling: each opponent draw costs a life; Psychosis: each of your draws costs every opponent a life) with Teferi's Ageless Insight and Bard, King of Dale doubling your draws; two three-card infinites on Smothering Tithe (Bard + Gleaming Splendor; Faerie Mastermind + Mirrormade); Walking Ballista as the mana sink. FORT: Ghostly Prison, Propaganda, Sphere of Safety, The Second Doctor. ANSWERS: Supreme Verdict, Austere Command, Winds of Abandon, Soul-Guide Lantern. MANA: thirty-five lands, blue-weighted (Sea of Clouds, Floodfarm Verge, Islands for Plains and Reliquary Tower). Pilot's rules: no mill or Laboratory Maniac win line; Dig Through Time and Walking Ballista stay; no two-card infinites (Isochron Scepter + Dramatic Reversal stays out).",
-      "state": "PROPOSED",
-      "state_why": "accepted as v2.0.0 — `deck-branch heliod merge b3-v1 --write` on the pilot's word",
+      "state": "PROPOSED · STALE",
+      "state_why": "the list has changed since it was proposed — re-run `net-change` and propose again, or `unstage` back to what was accepted",
       "base_moved": null,
       "proposal": {
         "at": "2026-11-23",
@@ -126,6 +126,10 @@
         },
         {
           "name": "Clever Concealment",
+          "is_new": true
+        },
+        {
+          "name": "Clever Impersonator",
           "is_new": true
         },
         {
@@ -267,10 +271,6 @@
         {
           "name": "Mikokoro, Center of the Sea",
           "is_new": false
-        },
-        {
-          "name": "Mirrormade",
-          "is_new": true
         },
         {
           "name": "Mystic Sanctuary",
@@ -435,21 +435,21 @@
       ],
       "has_cards": true,
       "study": {
-        "id": "007",
-        "question": "torrential gearhulk in heliod!?!?",
+        "id": "008",
+        "question": "i have no idea which deck would benefit most from this, Shabraz or Heliod... but Clever Impoersonator enters as a copy of ANY PERMANENT on the battlefield!!!!! my own smothering tithes, rhystic studies, etc... but whatever anybody else is running. only downside is it's 6 CMC",
         "branch": "b3-v1",
-        "file": "007-torrential-gearhulk-in-heliod.json",
-        "decision": "no-change",
+        "file": "008-i-have-no-idea-which-deck-would-benefit-most-fro.json",
+        "decision": "approve",
         "decided_by": [
           "pilot",
           "deck-doctor"
         ],
-        "pilot_words": "hold both, next card coming.",
+        "pilot_words": "stage it for mirrormade in heliod, next card coming.",
         "decided_at": "2026-11-27",
         "opened": "2026-11-27",
         "swap": {
           "out": null,
-          "in": "Torrential Gearhulk"
+          "in": "Clever Impersonator"
         },
         "goldfish_saw": [
           1,
@@ -469,7 +469,8 @@
         "fell": 5,
         "no_call": 2
       },
-      "measured": true,
+      "measured": false,
+      "measured_why": "net_change.json describes an older list of this branch",
       "blind_spots": [
         "Austere Command",
         "Cathar Commando",
@@ -2810,6 +2811,28 @@
   ],
   "studies": [
     {
+      "id": "008",
+      "question": "i have no idea which deck would benefit most from this, Shabraz or Heliod... but Clever Impoersonator enters as a copy of ANY PERMANENT on the battlefield!!!!! my own smothering tithes, rhystic studies, etc... but whatever anybody else is running. only downside is it's 6 CMC",
+      "branch": "b3-v1",
+      "file": "008-i-have-no-idea-which-deck-would-benefit-most-fro.json",
+      "decision": "approve",
+      "decided_by": [
+        "pilot",
+        "deck-doctor"
+      ],
+      "pilot_words": "stage it for mirrormade in heliod, next card coming.",
+      "decided_at": "2026-11-27",
+      "opened": "2026-11-27",
+      "swap": {
+        "out": null,
+        "in": "Clever Impersonator"
+      },
+      "goldfish_saw": [
+        1,
+        1
+      ]
+    },
+    {
       "id": "007",
       "question": "torrential gearhulk in heliod!?!?",
       "branch": "b3-v1",
@@ -4017,7 +4040,7 @@
   "next": [
     "measured under an older simulator: goldfish, mana, benchmark — the figures were right when taken; `manamap pilot regen --slug heliod` re-reads them when you want, never on its own",
     "1 logged game(s) not yet debriefed (003) — `/debrief heliod`",
-    "`b3-v1` is PROPOSED as v2.0.0 — when the list is in the sleeves, `manamap pilot deck-branch heliod merge b3-v1 --write`",
+    "`b3-v1` was proposed as v2.0.0 and the list has changed since — recompute its study's facts (`study heliod facts <NNN> --write --force`), read them, and propose again with `--study`, or `deck-branch heliod withdraw b3-v1`",
     "diagnosis.json describes an older list — `/diagnose-deck heliod`",
     "open questions routed: diagnose ×2, goldfish ×4, research-strategy ×3, resolve-stack ×9"
   ],

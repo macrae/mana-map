@@ -137,6 +137,7 @@ The branch is a plan, not a result: nothing in it has been played.
 ## Studies
 
 <!-- ctx:gen studies -->
+- **008 approve** (pilot, deck-doctor) — i have no idea which deck would benefit most from this, Shabraz or Heliod... but Clever Impoersonator enters as a copy of ANY PERMANENT on t · on `b3-v1` · 2026-11-27 · goldfish saw 1/1 named cards · “stage it for mirrormade in heliod, next card coming.”
 - **007 no-change** (pilot, deck-doctor) — torrential gearhulk in heliod!?!? · on `b3-v1` · 2026-11-27 · goldfish saw 1/1 named cards · “hold both, next card coming.”
 - **006 approve** (pilot, strategist, card-scout, goldfish) — heliod is an approach deck... my card draw is for finding approach and quickly casting it a 2nd time... the next line is making opponents dr · on `b3-v1` · 2026-11-23 · “approve, make the swap; next please [Remand for Isochron Scepter] / no change, keep the lantern; but I like the artifact”
 - **005 approve** (pilot, strategist, card-scout) — what if we went all in on drain on my draws... when they draw, I get discounts that help me draw, tutor, and cast appraoch of the second sun · on `b3-v1` · 2026-11-23 · “approve! [Windfall for Sapphire Medallion] / ok.. no monument, it's not a fit; also, this is not a wheels deck, per se /”
