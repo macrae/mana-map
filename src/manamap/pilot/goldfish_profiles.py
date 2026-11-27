@@ -4661,6 +4661,14 @@ _STORM_TOKENS_RE = re.compile(
     r"create (\w+) (\d+)/(\d+) [^.]{0,40}?creature tokens?", re.I)
 
 
+#: A FREE CAST FROM THE GRAVEYARD ON ENTRY (2026-11-27, Torrential Gearhulk; Scholar of the Lost
+#: Trove): "When this creature enters, you may cast target instant [, sorcery, or artifact] card
+#: from your graveyard without paying its mana cost." Group 1 is the list of types.
+_ETB_FREE_YARD_CAST_RE = re.compile(
+    r"when [^.]{0,40}? enters, you may cast target ((?:instant|sorcery|artifact)(?:,? (?:or )?"
+    r"(?:instant|sorcery|artifact))*) card from your graveyard without paying its mana cost", re.I)
+
+
 def spell_count_profile(card):
     """The spell-count channels: storm, per-cast damage, magecraft.
 
@@ -4676,7 +4684,10 @@ def spell_count_profile(card):
            "magecraft": False, "magecraft_draw": 0,
            # Thor, God of Thunder (2026-11-25): per-cast damage EQUAL TO THE SPELL'S MANA VALUE,
            # and on entry an instant or sorcery from the graveyard to play until next turn's end.
-           "per_cast_damage_mv": False, "etb_yard_spell": False}
+           "per_cast_damage_mv": False, "etb_yard_spell": False,
+           # Torrential Gearhulk (2026-11-27): the spell types it may cast free from the graveyard
+           # on entry, or None.
+           "etb_free_yard_cast": None}
     if _STORM_RE.search(raw) and ("Instant" in type_line or "Sorcery" in type_line):
         out["storm"] = True
         d = _STORM_DAMAGE_RE.search(text)
@@ -4695,6 +4706,10 @@ def spell_count_profile(card):
         out["per_cast_damage_mv"] = True
     if _ETB_YARD_SPELL_RE.search(text):
         out["etb_yard_spell"] = True
+    _fyc = _ETB_FREE_YARD_CAST_RE.search(text)
+    if _fyc:
+        out["etb_free_yard_cast"] = tuple(sorted(
+            {w.capitalize() for w in re.findall(r"instant|sorcery|artifact", _fyc.group(1), re.I)}))
     m = _PER_CAST_DAMAGE_RE.search(text)
     if m:
         out["per_cast_damage_gate"] = m.group(1).lower()

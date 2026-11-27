@@ -692,3 +692,27 @@ def test_whirlpool_warrior_redraws_your_hand_when_it_enters():
         return goldfish.run("sharknado", doc=d, iterations=1500, seed=7, quiet=True,
                             _band=False)["metrics"]["mean_extra_cards_drawn_by_turn"]["8"]
     assert extra_by_8(ww) > extra_by_8(sac_only) + 2
+
+
+def test_torrential_gearhulk_recasts_a_tutor_for_approach():
+    """Torrential Gearhulk: "When this creature enters, you may cast target instant card from your
+    graveyard without paying its mana cost." On heliod's b3-v1 it recasts a spent Mystical Tutor
+    for Approach of the Second Sun, so six Gearhulks win by Approach more often than six flash 5/6s
+    (2026-11-27: 0.489 against 0.449). Put the bug back -- never fire the entry -- and they match."""
+    import copy
+    from manamap.pilot import card_pool, common
+    gh = card_pool.corpus_oracle()["Torrential Gearhulk"]
+    base = common.load_deck_cards("heliod", branch="b3-v1")
+    names = [c["name"] for c in base["cards"]
+             if "Creature" in (c.get("type_line") or "") and not c.get("is_commander")][:6]
+    assert len(names) == 6
+
+    def approach_rate(text):
+        d = copy.deepcopy(base)
+        for i, c in enumerate(c for c in d["cards"] if c["name"] in names):
+            c.update({"name": f"Gearhulk {i}", "oracle_text": text, "cmc": 6.0,
+                      "type_line": "Artifact Creature — Construct", "mana_cost": "{4}{U}{U}",
+                      "power": "5", "toughness": "6"})
+        return goldfish.run("heliod", doc=d, iterations=1500, seed=7, quiet=True,
+                            _band=False)["metrics"]["kill_by_approach_rate"]
+    assert approach_rate(gh) > approach_rate("Flash") + 0.02

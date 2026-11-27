@@ -278,7 +278,10 @@ def channels_for(profile):
             # they could not both be true.
             "activated_draw")) or (profile.get("draw") or {}).get("draw_multiplier", 1) > 1 \
             or _nonzero(profile.get("engine"), ("activation_discount", "copy_entry")) \
-            or profile.get("draw_trigger_doubler"):     # Krang (2026-11-25), with the reading
+            or profile.get("draw_trigger_doubler") \
+            or _nonzero(profile.get("spell_count"), ("etb_yard_spell", "etb_free_yard_cast")):
+        # Krang (2026-11-25); Thor's and Torrential Gearhulk's spell back from the graveyard
+        # (2026-11-27), each with the reading.
         found.add("draw")
     # THE DISCARD CHANNEL: a wheel, a loot's rider, or a payoff on a discard
     # or a draw. Named keys, never the dict's truthiness.

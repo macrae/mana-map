@@ -1831,6 +1831,46 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                         discard_n(1)
                         draw_n(1)
 
+        def _free_yard_cast(types):
+            """TORRENTIAL GEARHULK (2026-11-27): on entry, cast an instant (Scholar of the Lost
+            Trove: or a sorcery) from the graveyard free; it is exiled after. POLICY, AUTHORED: a
+            tutor that reaches the deck's Approach while it is not in hand first, then the draw
+            spell that draws the most. A counterspell, removal or an X spell (X is zero when cast
+            free) is not cast: this model has no stack and no targets, so the read is a floor."""
+            nonlocal free_casts
+            pool_ = [c for c in yard_spell_cards
+                     if any(t in (c.get("type_line") or "") for t in types if t != "Artifact")]
+            if not pool_:
+                return
+            pick = None
+            if model_approach and kill_turn is None and not any(c.get("approach") for c in hand):
+                pick = next((c for c in pool_ if c["tutor"]
+                             and any(d.get("approach") and tutor_reaches(c["tutor_filter"],
+                                                                         d.get("type_line"))
+                                     for d in deck)), None)
+            if pick is None and model_draw:
+                _dr = [c for c in pool_ if not c["tutor"] and c["draw"]["spell_draw"]
+                       and not c["draw"]["wheel_draws"]]
+                pick = max(_dr, key=lambda c: c["draw"]["spell_draw"], default=None)
+            if pick is None:
+                return
+            yard_spell_cards[:] = [y for y in yard_spell_cards if y is not pick]
+            flashback_yard[:] = [f for f in flashback_yard if f is not pick]
+            free_casts += 1
+            hand.append(pick)
+            _note_cast(pick, from_yard=True)
+            if pick["tutor"]:
+                tutor_ready_turns.append((turn + pick["tutor_delay"], pick["tutor_filter"]))
+                _got = _tutor_fetch(pick["tutor_filter"])
+                if _got is not None:
+                    deck.remove(_got)
+                    if pick["tutor_delay"]:
+                        deck.insert(0, _got)
+                    else:
+                        hand.append(_got)
+            else:
+                _resolve_draw(pick)
+
         def _hand_redraw(card):
             """WHIRLPOOL WARRIOR (2026-11-26): "When this creature enters, shuffle the cards from your
             hand into your library, then draw that many cards." Our hand alone, shuffled (so no
@@ -2847,6 +2887,8 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                 _bc = dict(_best)
                 hand.append(_bc)
                 impulse_cards.append((_bc, turn + 1))
+            if sc_["etb_free_yard_cast"]:
+                _free_yard_cast(sc_["etb_free_yard_cast"])
             if sc_["magecraft_treasure"] or sc_.get("magecraft_draw"):
                 magecraft_engines.append(sc_)
             cb_ = card["combat"]
