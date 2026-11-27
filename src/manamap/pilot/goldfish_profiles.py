@@ -795,7 +795,7 @@ _DRAW_DOUBLER_RE = re.compile(
 #: ("Two target players each draw") were unparsed, so the deck's draw-into-Tithe line was
 #: invisible. "A card FOR EACH" is refused here: a count this reader does not have.
 _ACTIVATED_DRAW_RE = re.compile(
-    r"(?P<who>each player |two target players each )?draws? (a|one|two|three|four|X) cards?"
+    r"(?P<who>each player |two target players each |target player )?draws? (a|one|two|three|four|X) cards?"
     r"(?! for each)", re.I)
 #: A CONDITION ON THE ACTIVATION. "Attacking" is one a goldfish can check (Glint-Horn);
 #: anything else is refused and named, or the land door would read Arch of Orazca as a
@@ -863,6 +863,10 @@ def activated_draw(text):
         if _only and not _ATTACKING_RE.search(_only.group(1)) \
                 and not _ACTIVATE_ONLY_ONCE_RE.search(_only.group(0)):
             return cost, drew, "a condition"
+        # A DRAW THAT IS PAID BACK FROM THE HAND (Arcane Artisan, "then exiles a card from their
+        # hand"): card-neutral, and not a discard, so it is refused and named, never a free card.
+        if re.match(r"[^.]*, then exiles? a card from (?:their|your) hand", rest[drew.end():], re.I):
+            return cost, drew, "an exile from hand"
         elsewhere = _ACTIVATED_ELSEWHERE_RE.search(cost)
         return cost, drew, (elsewhere.group(1).lower() if elsewhere else None)
     return None
@@ -3008,7 +3012,10 @@ def draw_profile(card):
         _word = _dm.group(2).lower()
         out["activated_draw"] = _DRAW_WORDS.get(_word, _NUMBER_WORDS.get(_word, 1)) or 1
         _who = (_dm.group("who") or "").strip().lower()
+        # "TARGET PLAYER" IS US (2026-11-27, Cephalid Broker): a goldfish points its own loot at
+        # itself, so it is our draw, not a seat's.
         out["activated_draw_players"] = ("each" if _who.startswith("each")
+                                         else None if _who.startswith("target player")
                                          else "two" if _who else None)
         out["activated_draw_taps"] = "{T}" in _cost.upper()
         out["activated_draw_needs_attack"] = bool(

@@ -137,6 +137,7 @@ The branch is a plan, not a result: nothing in it has been played.
 ## Studies
 
 <!-- ctx:gen studies -->
+- **007 no-change** (pilot, deck-doctor) — torrential gearhulk in heliod!?!? · on `b3-v1` · 2026-11-27 · goldfish saw 1/1 named cards · “hold both, next card coming.”
 - **006 approve** (pilot, strategist, card-scout, goldfish) — heliod is an approach deck... my card draw is for finding approach and quickly casting it a 2nd time... the next line is making opponents dr · on `b3-v1` · 2026-11-23 · “approve, make the swap; next please [Remand for Isochron Scepter] / no change, keep the lantern; but I like the artifact”
 - **005 approve** (pilot, strategist, card-scout) — what if we went all in on drain on my draws... when they draw, I get discounts that help me draw, tutor, and cast appraoch of the second sun · on `b3-v1` · 2026-11-23 · “approve! [Windfall for Sapphire Medallion] / ok.. no monument, it's not a fit; also, this is not a wheels deck, per se /”
 - **004 approve** (pilot, goldfish) — The land pass on b3-v1: Island to Prismatic Vista, Island to Plains, or a 36th land for Stroke of Genius? · on `b3-v1` · 2026-11-23 · goldfish saw 4/4 named cards · “run b3-v1's land pass / sure [three Islands for Port Town, City of Brass and Exotic Orchard]”

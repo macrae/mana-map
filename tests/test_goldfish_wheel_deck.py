@@ -716,3 +716,32 @@ def test_torrential_gearhulk_recasts_a_tutor_for_approach():
         return goldfish.run("heliod", doc=d, iterations=1500, seed=7, quiet=True,
                             _band=False)["metrics"]["kill_by_approach_rate"]
     assert approach_rate(gh) > approach_rate("Flash") + 0.02
+
+
+def test_cephalid_broker_loots_two_for_the_player_it_targets():
+    """Cephalid Broker: "{T}: Target player draws two cards, then discards two cards." The loot
+    reader knew "draw", "each player draws" and "two target players each draw", not "target
+    player draws", so the Broker read as a vanilla 2/2 (2026-11-27). Six Brokers on jaws-v1 draw
+    more extra cards by turn eight than six vanilla 2/2s; put the bug back -- drop "target player"
+    from the reader -- and they match."""
+    import copy
+    from manamap.pilot import card_pool, common
+    cb = card_pool.corpus_oracle()["Cephalid Broker"]
+    base = common.load_deck_cards("sharknado", branch="jaws-v1")
+    swap = {"Willie Lumpkin, Postman", "Brainstorm", "Shelter", "Loran's Escape",
+            "Slip Out the Back", "Get Lost"}
+
+    def extra_by_8(text):
+        d = copy.deepcopy(base)
+        hit = 0
+        for c in d["cards"]:
+            if c["name"] in swap:
+                hit += 1
+                c.update({"name": f"Broker {hit}", "oracle_text": text, "cmc": 4.0,
+                          "type_line": "Creature — Octopus", "mana_cost": "{3}{U}",
+                          "power": "2", "toughness": "2"})
+        assert hit == 6
+        return goldfish.run("sharknado", doc=d, iterations=1500, seed=7, quiet=True,
+                            _band=False)["metrics"]["mean_extra_cards_drawn_by_turn"]["8"]
+    # +1.2 on 2026-11-27: the loot fires only when the hand wants it (`_loot_ok`, `_tap_for_loot`).
+    assert extra_by_8(cb) > extra_by_8("") + 0.5
