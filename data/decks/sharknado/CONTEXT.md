@@ -282,6 +282,7 @@ One line each for the older games: 001 (2026-10-06, no result): Sol Ring fast st
 ## Studies
 
 <!-- ctx:gen studies -->
+- **048 approve** (pilot, deck-doctor) — ocelet pride for sharknado.. double the blood and treasure tokens :) · on `jaws-v1` · 2026-11-27 · goldfish saw 1/1 named cards · “stage it for Azorius Signet, next card coming”
 - **047 approve** (pilot, deck-doctor) — I have a generous plunderer, is he in any open branch? sharknado possibly? ... it feels good in sharknado · on `jaws-v1` · 2026-11-27 · goldfish saw 1/1 named cards · “stage it for Talisman, next card coming...”
 - **046 no-change** (pilot, deck-doctor) — i have no idea which deck would benefit most from this, Shabraz or Heliod... but Clever Impoersonator enters as a copy of ANY PERMANENT on t · on `jaws-v1` · 2026-11-27 · goldfish saw 1/1 named cards · “stage it for mirrormade in heliod, next card coming.”
 - **045 no-change** (pilot, deck-doctor) — Cephalid Broker for Shabraz/Brallin; tap to draw two, discard two. untapping this thing would make this broken · on `jaws-v1` · 2026-11-27 · goldfish saw 1/1 named cards · “hold it, next card coming.”
@@ -289,8 +290,7 @@ One line each for the older games: 001 (2026-10-06, no result): Sol Ring fast st
 - **043 no-change** (pilot, deck-doctor) — a big piece of this deck is builyt around treasures, blood tokens, and a big piece of that is Jaws... ways to find and cast Jaws sooner!?!?! · on `jaws-v1` · 2026-11-26 · goldfish saw 1/1 named cards · “hold search for glory, keep jaws-first, push it...”
 - **042 no-change** (pilot, deck-doctor) — and this 2 drop human is dope!!! · on `jaws-v1` · 2026-11-26 · goldfish saw 1/1 named cards · “hold these cards for later consideration.”
 - **041 no-change** (pilot, deck-doctor) — jfc.. this mfer too · on `jaws-v1` · 2026-11-26 · goldfish saw 1/1 named cards · “hold these cards for later consideration.”
-- **040 no-change** (pilot, deck-doctor) — this one looks good... 2/2 human with card draw on it.. but copying an instant or sorcery for the cost of it plus one red is :chefs kiss:!!! · on `jaws-v1` · 2026-11-26 · goldfish saw 1/1 named cards · “hold these cards for later consideration.”
-- … 39 earlier: `manamap pilot study sharknado list`
+- … 40 earlier: `manamap pilot study sharknado list`
 <!-- /ctx:gen studies -->
 
 ## Change history
