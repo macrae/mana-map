@@ -1023,3 +1023,17 @@ def test_chimil_reads_as_seen_not_invisible():
                       "mana_cost": p[n]["mana_cost"], "cmc": 6, "quantity": 1})
     assert "discover" in mc.channels_for(pr)
     assert not mc.never_cast(pr, {"model_combat": True, "model_draw": True})
+
+
+def test_an_inline_bullet_starts_a_ritual_mode():
+    """Jeska's Will (2026-11-27): the corpus writes its modes inline ("... instead. • Add {R} for
+    each card in target opponent's hand. • Exile the top three cards ..."), and the ritual reader
+    wanted each bullet at the start of a line, so the card read as nothing. Now: red per card in
+    the opponent's hand, and three cards exiled to play this turn."""
+    from manamap.pilot import card_pool
+    from manamap.pilot.goldfish_profiles import ritual_profile
+    o = card_pool.corpus_oracle()
+    r = ritual_profile({"name": "Jeska's Will", "oracle_text": o["Jeska's Will"],
+                        "type_line": "Sorcery"})
+    assert r is not None and r["kind"] == "opp_hand" and r["colors"] == frozenset({"R"})
+    assert r["impulse"] == 3

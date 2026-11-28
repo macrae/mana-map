@@ -4894,8 +4894,10 @@ def lord_applies(lord, type_line):
 #: Ritual's Goblins), cards in your hand (Inner Fire), and — on two AUTHORED rates
 #: in config.py — an opponent's hand (Jeska's Will, Rousing Refrain) and their
 #: tapped lands (Mana Geyser). The rest stay unmodelled and named.
-_RITUAL_FIXED_RE = re.compile(r"^(?:• )?add ((?:\{[wubrgc]\})+)\.", re.I | re.M)
-_RITUAL_EACH_RE = re.compile(r"^(?:• )?add \{([wubrgc])\} for each ([^.]+)\.", re.I | re.M)
+#: A MODE MAY SIT INLINE (2026-11-27, Jeska's Will): the corpus writes "... instead. • Add {R} for
+#: each card in target opponent's hand. • Exile ...", so a bullet starts a mode wherever it is.
+_RITUAL_FIXED_RE = re.compile(r"(?:^|• )add ((?:\{[wubrgc]\})+)\.", re.I | re.M)
+_RITUAL_EACH_RE = re.compile(r"(?:^|• )add \{([wubrgc])\} for each ([^.]+)\.", re.I | re.M)
 #: Refused, not read: a ritual with an ADDITIONAL COST (Infernal Plunge, Culling the
 #: Weak sacrifice a creature) or mana it may only spend on some spells (Geosurge).
 _RITUAL_REFUSE_RE = re.compile(r"as an additional cost|spend this mana only", re.I)
