@@ -19,7 +19,11 @@
     "complete": 18,
     "of": 19,
     "stale": [],
-    "older_model": [],
+    "older_model": [
+      "goldfish",
+      "mana",
+      "benchmark"
+    ],
     "invalid": [],
     "verified": true,
     "missing": [
@@ -45,8 +49,8 @@
       "proposal": null,
       "base_version": 6,
       "size": 100,
-      "add": 0,
-      "out": 0,
+      "add": 2,
+      "out": 2,
       "cards": [
         {
           "name": "Ancient Gold Dragon",
@@ -103,6 +107,10 @@
         {
           "name": "Breeding Pool",
           "is_new": false
+        },
+        {
+          "name": "Call the Spirit Dragons",
+          "is_new": true
         },
         {
           "name": "Canopy Vista",
@@ -206,10 +214,6 @@
         },
         {
           "name": "Ganax, Astral Hunter",
-          "is_new": false
-        },
-        {
-          "name": "Garruk's Uprising",
           "is_new": false
         },
         {
@@ -405,10 +409,6 @@
           "is_new": false
         },
         {
-          "name": "Thunderbreak Regent",
-          "is_new": false
-        },
-        {
           "name": "Transcendent Dragon",
           "is_new": false
         },
@@ -435,29 +435,33 @@
         {
           "name": "Wooded Foothills",
           "is_new": false
+        },
+        {
+          "name": "Ziatora, the Incinerator",
+          "is_new": true
         }
       ],
       "has_cards": true,
       "study": {
-        "id": "003",
-        "question": "I have Morophon the Boundless too, which is a changeling that taps for one of each color",
+        "id": "005",
+        "question": "open a study for Mox Jasper and Scaled nurturer on the Spirit Dragons branch (spirit-v1). it's objective is still reigning hell fire, but we are interested in bringing in Call of the Spirit Dragon for the indestructible piece, and might as well optimize our distribution of dragons to use the best dragons from each color",
         "branch": "spirit-v1",
-        "file": "003-i-have-morophon-the-boundless-too-which-is-a-cha.json",
-        "decision": "no-change",
+        "file": "005-open-a-study-for-mox-jasper-and-scaled-nurturer.json",
+        "decision": "approve",
         "decided_by": [
           "pilot",
           "deck-doctor"
         ],
-        "pilot_words": "hold morophon, move on to Call the Spirit Dragons",
-        "decided_at": "2026-11-27",
-        "opened": "2026-11-27",
+        "pilot_words": "hold Nurturer and Jasper; no change; stage Ziatora for Thunderbreak",
+        "decided_at": "2026-11-28",
+        "opened": "2026-11-28",
         "swap": {
           "out": null,
-          "in": "Morophon, the Boundless"
+          "in": "Scaled Nurturer"
         },
         "goldfish_saw": [
-          1,
-          1
+          3,
+          3
         ]
       },
       "objective": {
@@ -4810,21 +4814,46 @@
   ],
   "studies": [
     {
+      "id": "005",
+      "question": "open a study for Mox Jasper and Scaled nurturer on the Spirit Dragons branch (spirit-v1). it's objective is still reigning hell fire, but we are interested in bringing in Call of the Spirit Dragon for the indestructible piece, and might as well optimize our distribution of dragons to use the best dragons from each color",
+      "branch": "spirit-v1",
+      "file": "005-open-a-study-for-mox-jasper-and-scaled-nurturer.json",
+      "decision": "approve",
+      "decided_by": [
+        "pilot",
+        "deck-doctor"
+      ],
+      "pilot_words": "hold Nurturer and Jasper; no change; stage Ziatora for Thunderbreak",
+      "decided_at": "2026-11-28",
+      "opened": "2026-11-28",
+      "swap": {
+        "out": null,
+        "in": "Scaled Nurturer"
+      },
+      "goldfish_saw": [
+        3,
+        3
+      ]
+    },
+    {
       "id": "004",
       "question": "move on to Call the Spirit Dragons ... we should measure how often we have a dragon of each color ... maintaining our sharp, flying, targeted damage, flaming fireball strategy!!!",
       "branch": "spirit-v1",
       "file": "004-move-on-to-call-the-spirit-dragons-we-should-mea.json",
-      "decision": "open",
-      "decided_by": [],
-      "pilot_words": "",
-      "decided_at": null,
+      "decision": "approve",
+      "decided_by": [
+        "pilot",
+        "deck-doctor"
+      ],
+      "pilot_words": "Call the Spirit Dragons for Garruk's sounds right...",
+      "decided_at": "2026-11-28",
       "opened": "2026-11-27",
       "swap": {
         "out": null,
         "in": "Call the Spirit Dragons"
       },
       "goldfish_saw": [
-        0,
+        1,
         1
       ]
     },
@@ -6217,8 +6246,9 @@
     ]
   },
   "next": [
+    "measured under an older simulator: goldfish, mana, benchmark — the figures were right when taken; `manamap pilot regen --slug ur-dragon` re-reads them when you want, never on its own",
+    "branch `spirit-v1` is open (latest study 005) — keep staging, or `manamap pilot deck-branch ur-dragon propose spirit-v1 --study <NNN>` on the pilot's word, or `withdraw`",
     "branch `utvara-v1` has no study — `manamap pilot study ur-dragon new \"<question>\" --branch utvara-v1`, then add the agents' answers, call, install",
-    "study 004 is open: move on to Call the Spirit Dragons ... we should measure how often we  — `manamap pilot study ur-dragon call 004 …`, then `install`",
     "diagnosis.json describes an older list — `/diagnose-deck ur-dragon`",
     "engine.json's reading was written for another list — `/engine-reading ur-dragon` rewrites it over the computed graph",
     "open questions routed: diagnose ×6, goldfish ×11, research-strategy ×6, resolve-stack ×11"

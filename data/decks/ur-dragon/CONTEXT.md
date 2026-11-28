@@ -139,7 +139,8 @@ The pilot's own words are the source here. The record above has the tally; games
 ## Studies
 
 <!-- ctx:gen studies -->
-- **004 open** (—) — move on to Call the Spirit Dragons ... we should measure how often we have a dragon of each color ... maintaining our sharp, flying, targete · on `spirit-v1` · open · goldfish saw 0/1 named cards
+- **005 approve** (pilot, deck-doctor) — open a study for Mox Jasper and Scaled nurturer on the Spirit Dragons branch (spirit-v1). it's objective is still reigning hell fire, but we · on `spirit-v1` · 2026-11-28 · goldfish saw 3/3 named cards · “hold Nurturer and Jasper; no change; stage Ziatora for Thunderbreak”
+- **004 approve** (pilot, deck-doctor) — move on to Call the Spirit Dragons ... we should measure how often we have a dragon of each color ... maintaining our sharp, flying, targete · on `spirit-v1` · 2026-11-28 · goldfish saw 1/1 named cards · “Call the Spirit Dragons for Garruk's sounds right...”
 - **003 no-change** (pilot, deck-doctor) — I have Morophon the Boundless too, which is a changeling that taps for one of each color · on `spirit-v1` · 2026-11-27 · goldfish saw 1/1 named cards · “hold morophon, move on to Call the Spirit Dragons”
 - **002 approve** (pilot, deck-doctor) — continue Dragonclaw strike + Utvara Hellkite and these two as a package deal... consider what combos Dragonclaw strike enables... Utvara Hel · 2026-11-27 · goldfish saw 1/1 named cards · “I would rather have Utvara Hellkite than Steel Hellkite, I thnink... Utvar almost feels like a secret commander”
 - **001 no-change** (pilot, deck-doctor) — Dragonclaw strike for Ur Dragon; sorcery that doubles power and toughness of target creature, then fights up to one target creature. on Ur D · 2026-11-27 · goldfish saw 1/1 named cards · “I would rather have Utvara Hellkite than Steel Hellkite, I thnink... Utvar almost feels like a secret commander”

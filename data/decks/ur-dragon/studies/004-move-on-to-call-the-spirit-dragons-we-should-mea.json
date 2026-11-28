@@ -4,7 +4,7 @@
   "branch": "spirit-v1",
   "question": "move on to Call the Spirit Dragons ... we should measure how often we have a dragon of each color ... maintaining our sharp, flying, targeted damage, flaming fireball strategy!!!",
   "opened": "2026-11-27",
-  "decided_at": null,
+  "decided_at": "2026-11-28",
   "cards": [
     "Call the Spirit Dragons"
   ],
@@ -27,10 +27,14 @@
     }
   ],
   "call": {
-    "decision": "open",
-    "decided_by": [],
-    "pilot_words": "",
-    "reading": ""
+    "decision": "approve",
+    "decided_by": [
+      "pilot",
+      "deck-doctor"
+    ],
+    "pilot_words": "Call the Spirit Dragons for Garruk's sounds right...",
+    "reading": "Call the Spirit Dragons in for Garruk's Uprising on the pilot's word, for indestructible Dragons against a wipe; its alternate win is a bonus.",
+    "at": "2026-11-28"
   },
   "slug_name": "move-on-to-call-the-spirit-dragons-we-should-mea",
   "facts": [
@@ -89,24 +93,26 @@
     {
       "id": "S-04072a6f-05",
       "kind": "coverage",
-      "text": "goldfish: invisible — no channel reads it",
+      "text": "goldfish: seen",
       "tier": "data",
       "source": "model_coverage.card_state",
       "card": "Call the Spirit Dragons",
-      "state": "invisible",
-      "channels": []
+      "state": "seen",
+      "channels": [
+        "spirit_dragons"
+      ]
     }
   ],
   "goldfish_coverage": {
     "named": 1,
-    "seen": [],
-    "partial": [],
-    "dark": [],
-    "invisible": [
+    "seen": [
       "Call the Spirit Dragons"
     ],
+    "partial": [],
+    "dark": [],
+    "invisible": [],
     "unknown": [],
-    "share": 0.0
+    "share": 1.0
   },
   "absent": [
     {
@@ -123,7 +129,7 @@
   "base_decklist_sha256": "99419d5b9145729b8c8fc3fd58c8e7bc5de71e6ba5af37ba4436c0ab84525170",
   "_meta": {
     "v": 1,
-    "built_at": "2026-11-27T20:35:45-08:00",
+    "built_at": "2026-11-28T10:48:44-08:00",
     "facts": 5
   }
 }

@@ -108,7 +108,8 @@
             "Transcendent Dragon",
             "Twinflame Tyrant",
             "Whirlwing Stormbrood // Dynamic Soar",
-            "Utvara Hellkite"
+            "Utvara Hellkite",
+            "Ziatora, the Incinerator"
           ]
         }
       ],
@@ -199,7 +200,8 @@
             "Transcendent Dragon",
             "Twinflame Tyrant",
             "Whirlwing Stormbrood // Dynamic Soar",
-            "Utvara Hellkite"
+            "Utvara Hellkite",
+            "Ziatora, the Incinerator"
           ]
         }
       ],
@@ -223,5 +225,6 @@
   "_v130_note": "REVISED 2026-09-20 for v1.3.0. Two groups named cards the merge cut (Sarkhan, Fireblood in the Dragon-restricted mana group and in THE ENTRY KILL; Utvara Hellkite in THE ENTRY KILL) — a target member not in the deck can never be drawn, so it silently DEFLATES the assembly rate. And the protection group predated the six spell swaps whose whole purpose was protection and responses, so it missed Asceticism, Mithril Coat and Stubborn Denial and read as a floor. Found by the tutor-guide agent, not by a gate: no validator checks a target member against the 99, it only warns at goldfish time. SECOND PASS, same day: the engine model found that even after the protection group was repaired, THREE of the six V6 additions were still named in no target at all — Steel Hellkite, Transcendent Dragon and Whirlwing Stormbrood. All three are castable Dragon bodies, so they belong in the 'a castable dragon' legs of 'Payoff + a castable dragon by mid-game' and of THE COMBAT KILL. A card in the 99 that no group names is invisible to every rate the goldfish prints.",
   "_utvara_v1_note": "2026-11-27 (study 002, the pilot: 'I would rather have Utvara Hellkite than Steel Hellkite... Utvar almost feels like a secret commander'): branch utvara-v1 stages Utvara Hellkite for Steel Hellkite. Utvara, a castable Dragon body, joins the same 'a castable dragon' legs Steel Hellkite sits in (any-of, so a name the sleeved list lacks deflates nothing); Steel Hellkite stays named for the sleeved list.",
   "model_dragon_colours": true,
-  "_dragon_colours_note": "2026-11-27 (the pilot: 'we should measure how often we have a dragon of each color'): model_dragon_colours reports, each upkeep, how many of the five colours DIFFERENT Dragons we control cover (Call the Spirit Dragons' matching), as mean_dragon_colours_by_turn and five_colour_dragons_by_turn. A report, not a channel: it changes no game."
+  "_dragon_colours_note": "2026-11-27 (the pilot: 'we should measure how often we have a dragon of each color'): model_dragon_colours reports, each upkeep, how many of the five colours DIFFERENT Dragons we control cover (Call the Spirit Dragons' matching), as mean_dragon_colours_by_turn and five_colour_dragons_by_turn. A report, not a channel: it changes no game.",
+  "_spirit_v1_note": "2026-11-28 (studies 004/005, spirit-v1): Ziatora, the Incinerator in for Thunderbreak Regent and Call the Spirit Dragons for Garruk's Uprising. Ziatora joins the two castable-Dragon groups beside Thunderbreak (the sleeved list still runs it); Call joins no group (its win is read by clock.spirit_dragons)."
 }
