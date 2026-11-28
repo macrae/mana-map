@@ -5077,6 +5077,15 @@ _SPIRIT_DRAGONS_WIN_RE = re.compile(
 #: BELLADONNA TOOK (2026-11-27), the one card: "Whenever a token you control enters, you gain 1 life
 #: if this is the first time this ability has resolved this turn. If it's the second time, draw a
 #: card. If it's the third time, put a +1/+1 counter on each creature you control."
+#: A TOKEN ANTHEM (2026-11-27, Intangible Virtue; Phantom General, The Brewing Chef...): "Creature
+#: tokens you control get +1/+1".
+_TOKEN_ANTHEM_RE = re.compile(r"(?:^|\. )creature tokens you control get \+(\d+)/\+(\d+)", re.I)
+#: DIVINE VISITATION (2026-11-27), the one card: "If one or more creature tokens would be created under
+#: your control, that many 4/4 white Angel creature tokens with flying and vigilance are created
+#: instead."
+_TOKEN_REPLACE_RE = re.compile(
+    r"if one or more creature tokens would be created under your control, that many (\d+)/(\d+) "
+    r"(\w+) (\w+) creature tokens( with flying)?", re.I)
 _TOKEN_ENTRY_LADDER_RE = re.compile(
     r"whenever a token you control enters, you gain 1 life if this is the first time this ability "
     r"has resolved this turn\. if it.s the second time, draw a card\. if it.s the third time, put a "
@@ -5125,6 +5134,8 @@ def engine_profile(card):
            "draw_counter_token": None,
            # Belladonna Took: the three-step payout on the turn's token entries.
            "token_entry_ladder": False,
+           # Intangible Virtue's +N to creature tokens; Divine Visitation's replacement token.
+           "token_anthem": 0, "token_replace": None,
            "loyalty_loot": False, "activation_discount": 0, "free_with_commander": False,
            "cycling": None, "flashback": None, "end_step_wheel": False}
     _cy = _CYCLING_RE.search(text)
@@ -5160,6 +5171,14 @@ def engine_profile(card):
         out["equip_haste"] = _activation_mana(_ec.group(1)) if _ec else None
     out["spirit_dragons_win"] = bool(_SPIRIT_DRAGONS_WIN_RE.search(text))
     out["token_entry_ladder"] = bool(_TOKEN_ENTRY_LADDER_RE.search(text))
+    _tan = _TOKEN_ANTHEM_RE.search(text)
+    if _tan:
+        out["token_anthem"] = int(_tan.group(1))
+    _trp = _TOKEN_REPLACE_RE.search(text)
+    if _trp:
+        out["token_replace"] = {"power": int(_trp.group(1)), "toughness": int(_trp.group(2)),
+                                "color": _trp.group(3).lower(), "type": _trp.group(4).capitalize(),
+                                "flying": bool(_trp.group(5))}
     _dct = _DRAW_COUNTER_TOKEN_RE.search(text)
     if _dct:
         _per = _NUMBER_WORDS.get(_dct.group(2).lower()) or (int(_dct.group(2)) if _dct.group(2).isdigit() else 0)

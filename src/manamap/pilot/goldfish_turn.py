@@ -223,6 +223,9 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
     extra_land_drops = [0]
     # BELLADONNA TOOK (2026-11-27): how many ladders are out, and how often one resolved this turn.
     token_ladders = [0]
+    # INTANGIBLE VIRTUE / DIVINE VISITATION (2026-11-27): +N to creature tokens; the replacement.
+    token_anthem = [0]
+    token_replace = [None]
     token_ladder_resolved = [0]
     # OMINOUS SEAS (2026-11-27): each engine's counter count, one dict per permanent out.
     draw_counter_engines = []
@@ -498,6 +501,13 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
         extra_land_drops[0] += card["engine"]["extra_land_drops"]
         if card["engine"]["token_entry_ladder"]:
             token_ladders[0] += 1
+        if card["engine"]["token_anthem"]:
+            _ta = card["engine"]["token_anthem"]
+            token_anthem[0] += _ta
+            # ...and the tokens already on the battlefield get it too.
+            battlefield[:] = [((e[0] + _ta,) + tuple(e[1:])) if e[4] else e for e in battlefield]
+        if card["engine"]["token_replace"]:
+            token_replace[0] = card["engine"]["token_replace"]
         if card["engine"]["draw_counter_token"]:
             draw_counter_engines.append(dict(card["engine"]["draw_counter_token"], n=0))
         if commander_recursion:
@@ -1579,6 +1589,18 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             from one that never ran.
             """
             nonlocal etb_chain_hits, tokens_made, blood, etb_gained
+            # DIVINE VISITATION replaces the token itself (a 4/4 flying Angel, not what the card
+            # said), then INTANGIBLE VIRTUE's +N rides on every creature token (2026-11-27).
+            if is_token and token_replace[0]:
+                _tr = token_replace[0]
+                power, toughness = _tr["power"], _tr["toughness"]
+                type_line = "Creature — " + _tr["type"]
+                flying = flying or _tr["flying"]
+                colors = ({"white": "W", "blue": "U", "black": "B", "red": "R",
+                           "green": "G"}.get(_tr["color"], ""),)
+            if is_token and token_anthem[0]:
+                power += token_anthem[0]
+                toughness += token_anthem[0]
             if is_token:
                 tokens_made += 1
                 # BELLADONNA TOOK (2026-11-27): the turn's first creature token is a life, the
@@ -4318,6 +4340,10 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                     return True
                 # OMINOUS SEAS (2026-11-27): a counter per draw is the card: cast it.
                 if c["engine"]["draw_counter_token"]:
+                    return True
+                # A TOKEN ANTHEM OR A TOKEN REPLACEMENT (Intangible Virtue, Divine Visitation) is
+                # worth casting once the deck makes tokens, which every deck running one does.
+                if c["engine"]["token_anthem"] or c["engine"]["token_replace"]:
                     return True
                 if model_drain and (any(c["drain"][k] for k in (
                         "payoff_equal", "payoff_fixed", "gain_recurring",

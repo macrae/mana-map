@@ -1133,3 +1133,58 @@ def test_belladonna_pays_life_then_a_card_then_counters_on_token_entries():
         return goldfish.run("edgar-vampires", doc=d, iterations=2000, seed=7, quiet=True,
                             _band=False)["metrics"]["mean_extra_cards_drawn_by_turn"]["8"]
     assert extra_by_8(bt) > extra_by_8("") + 0.3
+
+
+def _token_enchantment_board(text, cost, cmc):
+    import copy
+    from manamap.pilot import common
+    base = common.load_deck_cards("sharknado", branch="jaws-v1")
+    swap = {"Willie Lumpkin, Postman", "Brainstorm", "Shelter", "Loran's Escape",
+            "Slip Out the Back", "Get Lost"}
+    d = copy.deepcopy(base)
+    hit = 0
+    for c in d["cards"]:
+        if c["name"] in swap:
+            hit += 1
+            c.update({"name": f"Token Enchantment {hit}", "oracle_text": text,
+                      "type_line": "Enchantment", "mana_cost": cost, "cmc": cmc, "colors": ["W"],
+                      "power": None, "toughness": None, "layout": "normal"})
+    assert hit == 6
+    return goldfish.run("sharknado", doc=d, iterations=1500, seed=7, quiet=True,
+                        _band=False)["metrics"]["combat"]["mean_board_power_by_turn"]["8"]
+
+
+def test_a_token_anthem_grows_the_tokens():
+    """Intangible Virtue (2026-11-27): "Creature tokens you control get +1/+1". It read as nothing.
+    The same card at +5/+5 (cast exactly alike) puts more power on jaws-v1's board by turn eight than
+    at +1/+1; put the bug back -- the anthem never lands on a token -- and the two match."""
+    plus1 = "Creature tokens you control get +1/+1 and have vigilance."
+    plus5 = "Creature tokens you control get +5/+5 and have vigilance."
+    assert _token_enchantment_board(plus5, "{1}{W}", 2.0) > _token_enchantment_board(plus1, "{1}{W}", 2.0) + 3
+
+
+def test_divine_visitation_replaces_the_tokens_with_angels():
+    """Divine Visitation (2026-11-27): creature tokens are created as 4/4 flying Angels instead. It read
+    as nothing. The card as printed puts more power on jaws-v1's board by turn eight than the same
+    card making 1/1 Angels (cast exactly alike); put the bug back -- no replacement -- and they match."""
+    from manamap.pilot import card_pool
+    dv = card_pool.corpus_oracle()["Divine Visitation"]
+    small = dv.replace("4/4", "1/1")
+    assert small != dv
+    # +1.8 on 2026-11-27: jaws-v1 makes few creature tokens, so the gap is small but real.
+    assert _token_enchantment_board(dv, "{3}{W}{W}", 5.0) > _token_enchantment_board(small, "{3}{W}{W}", 5.0) + 1
+
+
+def test_legions_landing_makes_its_front_face_token():
+    """Legion's Landing (2026-11-27): a transform card whose back face is a land counted ZERO bodies,
+    so its entry Vampire never entered; the four Ojer gods and Aclazotz counted zero too. The front
+    face now decides: one body, from the front's text only (Adanto's activation is the back)."""
+    from manamap.pilot import card_pool, goldfish_library as gl
+    o, p = card_pool.corpus_oracle(), card_pool.load_pool()
+    for n, want in (("Legion's Landing // Adanto, the First Fort", 1),
+                    ("Ojer Taq, Deepest Foundation // Temple of Civilization", 1)):
+        c = gl.classify({"name": n, "oracle_text": o[n], "type_line": p[n]["type_line"],
+                         "mana_cost": p[n]["mana_cost"], "cmc": p[n]["cmc"], "quantity": 1,
+                         "layout": "transform", "power": p[n].get("power"),
+                         "toughness": p[n].get("toughness")})
+        assert c["bodies"] == want, (n, c["bodies"])
