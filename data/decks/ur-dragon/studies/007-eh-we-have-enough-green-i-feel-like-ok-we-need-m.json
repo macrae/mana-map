@@ -1,0 +1,243 @@
+{
+  "id": "007",
+  "slug": "ur-dragon",
+  "branch": "spirit-v1",
+  "question": "eh, we have enough green I feel like... ok we need more white and black dragons, and we can cut steel hellkite, it feels of base now :) more research, dig deeper, we also need tutors to find the right dragons if we have 3 colors on the board and call of the spirit dragon, we need to tutor for and find the other 2 colors: dragons that tutor for dragons are great, especially ones that pump up our lower end colors",
+  "opened": "2026-11-28",
+  "decided_at": null,
+  "cards": [
+    "Steel Hellkite"
+  ],
+  "swap": {
+    "out": "Steel Hellkite",
+    "in": null
+  },
+  "contributions": [
+    {
+      "agent": "card-scout",
+      "model": "sonnet",
+      "slice": "tutors: spirit-v1 list, card-search, similar-cards",
+      "text": "Study 007, spirit-v1. Branch already runs Enlightened Tutor (GC), Teferi's Protection (GC), Sneak Attack, Dragonlord's Servant and Galazeth Prismari. No tutor in the list fetches a Dragon by type. Model: — on every card below (the goldfish cannot price any of them).\n\n1. Tiamat {2}{W}{U}{B}{R}{G} — IS a Dragon. On cast it fetches up to five Dragons with different names to HAND, so it finds every missing colour at once. It costs 7 (6 after the eminence), and WUBRG-only means it needs all five colours to cast.\n2. Draconic Muralists {3}{G} — IS a Dragon (green). On death it fetches any Dragon to HAND, so you pick the white or black one. It is cheap and green, which the base casts easily, but it only fires when it dies (Cave-in effects, Sneak Attack sacrifice or combat).\n3. Imperial Hellkite {5}{R}{R} — IS a Dragon (red). When turned face up it fetches a Dragon to HAND. Cast face down for {3}, then unmorph for {6}{R}{R}. That is slow, and you pay for it only after it is out.\n4. Sivitri, Dragon Master {2}{U}{B} — not a Dragon. Its -3 fetches a Dragon to HAND (the Dragon of any missing colour), and it needs B, so it gets the weakest colour. Cheap, and the +1 protects it.\n5. Zirilan of the Claw {3}{R}{R} — not a Dragon. {1}{R}{R},T puts a Dragon permanent onto the BATTLEFIELD, repeatable. The Dragon is exiled at end step. It still counts as a Dragon you control for Call the Spirit Dragons if you cast it that turn. It is red-only.\n6. Dragonstorm {8}{R} — not a Dragon. It puts a Dragon permanent onto the BATTLEFIELD, and storm adds copies. At 9 mana it is too slow alone, but it finds a missing colour. I'd rank it below the rest.\n7. Captain Sisay {2}{G}{W} — not a Dragon. T: fetches a legendary card to HAND, and the Dragon commander plus legendary Dragons (Lathliss, Atarka, Ganax, etc.) are targets. The text names no Dragon type, only \"legendary\", so it is broad. It needs G and W.\n8. Worldly Tutor {G} GC — not a Dragon. It fetches a creature to the TOP of the library, not to hand. It is a Game Changer, so it makes three with the branch's two (the bracket-3 ceiling). Cheap and green. Time of Need ({1}{G}, legendary creature to hand, no GC) fits the same slot.\n\nOthers read and dropped:\n- Magda, Brazen Outlaw (needs five Treasures and Dwarves).\n- Dragon's Approach (needs four copies).\n- Dragonstorm Forecaster, Renowned Weaponsmith and Kyscu Drake name specific cards.\n- Timeless Dragon fetches only a Plains.\n- Eladamri's Call and Fauna Shaman fetch any creature, so they are weaker than the Dragon-specific ones.\n\nScion of the Ur-Dragon ({W}{U}{B}{R}{G}): Flying {2}: Search for a Dragon permanent card and put it into your GRAVEYARD. If you do, Scion becomes a copy of that card until end of turn. It never fetches to hand or battlefield. It only turns Scion into a Dragon copy of the milled Dragon, so it is a reanimation or mill setup, not a tutor for Call the Spirit Dragons.\n\nran:\n.venv/bin/manamap pilot card-search --deck ur-dragon --oracle \"search your library for (a|an) .*Dragon\"\n.venv/bin/manamap pilot card-search --deck ur-dragon --oracle \"search your library for (a|an|up to .*) (legendary |creature )?(creature )?card\" --cmc-max 5\n.venv/bin/manamap pilot card-search --deck ur-dragon --oracle \"search your library for (a|an|up to \\w+) (legendary |creature |Dragon )+(permanent )?card\" --role tutor:narrow --cmc-max 6 --type \"Creature|Enchantment|Artifact|Instant|Sorcery\"\n.venv/bin/manamap pilot card-search --deck ur-dragon --oracle \"Dragon card\" --oracle \"Dragon permanent\" --cmc-max 7\n.venv/bin/manamap pilot similar-cards \"Draconic Muralists\" \"Sivitri, Dragon Master\" --deck ur-dragon --limit 15",
+      "cites": {
+        "facts": [],
+        "strategy": [],
+        "rules": []
+      },
+      "added_at": "2026-11-28T11:18:56-08:00",
+      "from": "data/decks/ur-dragon/.agent-out/card-scout-007-tutors.md"
+    }
+  ],
+  "call": {
+    "decision": "open",
+    "decided_by": [],
+    "pilot_words": "",
+    "reading": ""
+  },
+  "slug_name": "eh-we-have-enough-green-i-feel-like-ok-we-need-m",
+  "facts": [
+    {
+      "id": "S-e2bff8ec-01",
+      "kind": "record",
+      "text": "7 game(s): 3W 4L; how they ended: won 3, mana-drought 2, politics 2",
+      "tier": "data",
+      "source": "log.jsonl + log_causes.json",
+      "as_of": "2026-09-29",
+      "n": 7,
+      "figure": {
+        "win": 3,
+        "loss": 4
+      }
+    },
+    {
+      "id": "S-e2bff8ec-02",
+      "kind": "deckcheck",
+      "text": "DeckCheck bracket 3 score 35/96 as of 2026-10-18",
+      "tier": "data",
+      "source": "deckcheck.json",
+      "as_of": "2026-10-18",
+      "figure": 35
+    },
+    {
+      "id": "S-e2bff8ec-03",
+      "kind": "oracle",
+      "text": "Artifact Creature — Dragon · {6} — Flying | {2}: This creature gets +1/+0 until end of turn. | {X}: Destroy each nonland permanent with mana value X whose controller was dealt combat damage by this creature this turn. Activate only once each turn.",
+      "tier": "data",
+      "source": "cards.json",
+      "card": "Steel Hellkite"
+    },
+    {
+      "id": "S-e2bff8ec-04",
+      "kind": "engine_stage",
+      "text": "engine stage output: Output",
+      "tier": "data",
+      "source": "engine.json",
+      "card": "Steel Hellkite",
+      "stage": "output",
+      "as_of": "99419d5b9145"
+    },
+    {
+      "id": "S-e2bff8ec-05",
+      "kind": "engine_events",
+      "text": "consumes nothing; produces DIES, PUMP, REMOVAL (read by forge)",
+      "tier": "data",
+      "source": "engine.json",
+      "card": "Steel Hellkite",
+      "consumes": [],
+      "produces": [
+        "DIES",
+        "PUMP",
+        "REMOVAL"
+      ],
+      "reader": "forge",
+      "as_of": "99419d5b9145"
+    },
+    {
+      "id": "S-e2bff8ec-06",
+      "kind": "engine_feeds",
+      "text": "feeds on ATTACK: Atarka, World Render, The Ur-Dragon",
+      "tier": "data",
+      "source": "engine.json",
+      "card": "Steel Hellkite",
+      "event": "ATTACK",
+      "cards": [
+        "Atarka, World Render",
+        "The Ur-Dragon"
+      ]
+    },
+    {
+      "id": "S-e2bff8ec-07",
+      "kind": "engine_feeds",
+      "text": "feeds on CAST: Firespitter Whelp",
+      "tier": "data",
+      "source": "engine.json",
+      "card": "Steel Hellkite",
+      "event": "CAST",
+      "cards": [
+        "Firespitter Whelp"
+      ]
+    },
+    {
+      "id": "S-e2bff8ec-08",
+      "kind": "engine_feeds",
+      "text": "feeds on COMBAT_DAMAGE: Old Gnawbone",
+      "tier": "data",
+      "source": "engine.json",
+      "card": "Steel Hellkite",
+      "event": "COMBAT_DAMAGE",
+      "cards": [
+        "Old Gnawbone"
+      ]
+    },
+    {
+      "id": "S-e2bff8ec-09",
+      "kind": "engine_feeds",
+      "text": "feeds on ETB: Breaching Dragonstorm, Dragon Tempest, Dragon's Hoard, Ganax, Astral Hunter, Garruk's Uprising, Roiling Dragonstorm, Scourge of Valkas, Temur Ascendancy … (9)",
+      "tier": "data",
+      "source": "engine.json",
+      "card": "Steel Hellkite",
+      "event": "ETB",
+      "cards": [
+        "Breaching Dragonstorm",
+        "Dragon Tempest",
+        "Dragon's Hoard",
+        "Ganax, Astral Hunter",
+        "Garruk's Uprising",
+        "Roiling Dragonstorm",
+        "Scourge of Valkas",
+        "Temur Ascendancy",
+        "Terror of the Peaks"
+      ]
+    },
+    {
+      "id": "S-e2bff8ec-10",
+      "kind": "context",
+      "text": "CONTEXT cards: - Thunderbreak Regent, Steel Hellkite, Transcendent Dragon, Whirlwing Stormbrood // Dynamic Soar.",
+      "tier": "coach",
+      "source": "CONTEXT.md#cards",
+      "card": "Steel Hellkite"
+    },
+    {
+      "id": "S-e2bff8ec-11",
+      "kind": "context",
+      "text": "CONTEXT cards: Steel Hellkite is also a sweeper on a stick.",
+      "tier": "coach",
+      "source": "CONTEXT.md#cards",
+      "card": "Steel Hellkite"
+    },
+    {
+      "id": "S-e2bff8ec-12",
+      "kind": "price",
+      "text": "$0.18 NM ((TDC) 327) as of 2026-11-28",
+      "tier": "data",
+      "source": "prices.json",
+      "card": "Steel Hellkite",
+      "as_of": "2026-11-28",
+      "figure": 0.18
+    },
+    {
+      "id": "S-e2bff8ec-13",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: Crux of Fate (0.89), Generous Gift (0.83), Emeritus of Truce // Swords to Plowshares (0.82)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "Steel Hellkite",
+      "neighbours": [
+        {
+          "name": "Crux of Fate",
+          "score": 0.8894
+        },
+        {
+          "name": "Generous Gift",
+          "score": 0.8284
+        },
+        {
+          "name": "Emeritus of Truce // Swords to Plowshares",
+          "score": 0.8223
+        }
+      ]
+    },
+    {
+      "id": "S-e2bff8ec-14",
+      "kind": "coverage",
+      "text": "goldfish: seen",
+      "tier": "data",
+      "source": "model_coverage.card_state",
+      "card": "Steel Hellkite",
+      "state": "seen",
+      "channels": [
+        "bodies",
+        "combat",
+        "target"
+      ]
+    }
+  ],
+  "goldfish_coverage": {
+    "named": 1,
+    "seen": [
+      "Steel Hellkite"
+    ],
+    "partial": [],
+    "dark": [],
+    "invisible": [],
+    "unknown": [],
+    "share": 1.0
+  },
+  "absent": [
+    {
+      "card": "Steel Hellkite",
+      "source": "deck_recon.json",
+      "why": "no dated recon"
+    },
+    {
+      "source": "net_change.json",
+      "why": "the instrument has not read this branch"
+    }
+  ],
+  "decklist_sha256": "d7e7f980efb787025ac9d17f2850f2117bff35453237f2033af4f4d93fef1174",
+  "base_decklist_sha256": "99419d5b9145729b8c8fc3fd58c8e7bc5de71e6ba5af37ba4436c0ab84525170",
+  "_meta": {
+    "v": 1,
+    "built_at": "2026-11-28T11:17:31-08:00",
+    "facts": 14
+  }
+}

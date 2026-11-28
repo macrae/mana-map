@@ -1114,12 +1114,13 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                 return True
         return False
 
-    def _spirit_dragons_match():
+    def _spirit_dragons_match(extra=()):
         """How many of the five colours can each go to a DIFFERENT Dragon we control (a
         bipartite matching). Board Dragons by their own types or a changeling's subtypes;
         the commander and partner by their type lines, coloured by their pips. A token with
-        no recorded colour fills nothing: a floor."""
-        slots = []
+        no recorded colour fills nothing: a floor. `extra` adds colour sets (a tutor asking
+        what a Dragon in hand, or one more from the library, would fill)."""
+        slots = list(extra)
         for _i, _e in enumerate(battlefield):
             _card = (_e[12] or {}).get("card") if len(_e) > 12 and _e[12] else None
             _dr = (_card is not None and "Dragon" in _card["subtypes"]) \
@@ -3690,6 +3691,27 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             _pieces = [c for c in hits if c["name"] in _cw]
             if _pieces:
                 return min(_pieces, key=lambda c: c["cmc"])
+            # THE MISSING COLOUR FOR CALL THE SPIRIT DRAGONS (2026-11-28, the pilot: "if we have
+            # 3 colors on the board and call of the spirit dragon, we need to tutor for and find
+            # the other 2 colors"). With Call in hand or out, a tutor takes the cheapest Dragon
+            # that raises the five-colour matching over the board AND the Dragons in hand; with
+            # Dragons already covering four, and no Call in hand or out, it takes Call.
+            if spirit_deck and kill_turn is None:
+                _wubrg = frozenset("WUBRG")
+                _slot = lambda c: frozenset().union(*(c["pips"] or [frozenset()])) & _wubrg
+                _held = [_slot(c) for c in hand if "Dragon" in c["subtypes"]]
+                _have = _spirit_dragons_match(_held)
+                _call_out = any(c["engine"]["spirit_dragons_win"] for c in hand) or any(
+                    c["engine"]["spirit_dragons_win"] for c in permanents_in_play)
+                if _call_out and _have < 5:
+                    _fill = [c for c in hits if "Dragon" in c["subtypes"]
+                             and _spirit_dragons_match(_held + [_slot(c)]) > _have]
+                    if _fill:
+                        return min(_fill, key=lambda c: c["cmc"])
+                elif not _call_out and _have >= 4:
+                    _call = [c for c in hits if c["engine"]["spirit_dragons_win"]]
+                    if _call:
+                        return _call[0]
             payable = [c for c in hits if c["cmc"] <= _next]
             if payable:
                 return max(payable, key=lambda c: c["cmc"])

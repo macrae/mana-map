@@ -1241,3 +1241,33 @@ def test_mox_jasper_makes_mana_only_once_a_dragon_is_out():
     free = _ur_dragon_rocks("{T}: Add one mana of any color.")
     assert jasper["2"] < free["2"] - 0.3
     assert jasper["6"] > jasper["2"] + 3
+
+
+def _spirit_v1_with(text, n=12):
+    import copy
+    from manamap.pilot import common
+    base = common.load_deck_cards("ur-dragon", branch="spirit-v1")
+    d = copy.deepcopy(base)
+    k = 0
+    for c in d["cards"]:
+        tl = c.get("type_line") or ""
+        if k < n and "Land" not in tl and "Dragon" not in tl and c["name"] not in (
+                "The Ur-Dragon", "Call the Spirit Dragons", "Enlightened Tutor"):
+            k += 1
+            c.update({"name": f"Slot {k}", "oracle_text": text, "type_line": "Sorcery",
+                      "mana_cost": "{1}{B}", "cmc": 2, "colors": ["B"], "power": None,
+                      "toughness": None, "layout": "normal"})
+    assert k == n
+    return goldfish.run("ur-dragon", branch="spirit-v1", doc=d, iterations=3000, seed=7, quiet=True,
+                        _band=False)["metrics"]["clock"]["spirit_dragons_ready_by_turn"]
+
+
+def test_a_tutor_finds_the_missing_colour_for_call_the_spirit_dragons():
+    """The pilot (2026-11-28): "if we have 3 colors on the board and call of the spirit dragon, we
+    need to tutor for and find the other 2 colors". A tutor took the biggest Dragon next turn's mana
+    could pay, whatever its colour. Twelve Dragon tutors on spirit-v1 now ready Call's win by turn
+    ten 2.9 times as often as twelve blanks (4.3% vs 1.5%, 2026-11-28); with the colour rule taken
+    out they reach only 2.0 times (3.0%)."""
+    tutors = _spirit_v1_with("Search your library for a Dragon card, reveal it, put it into your hand, then shuffle.")
+    blanks = _spirit_v1_with("Scry 1.")
+    assert tutors["10"] > 2.5 * blanks["10"]
