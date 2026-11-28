@@ -1,0 +1,77 @@
+{
+  "id": "014",
+  "slug": "ur-dragon",
+  "branch": "spirit-v1",
+  "question": "also-can we tighten the mana distribution... looking a bit catty wompus still",
+  "opened": "2026-11-28",
+  "decided_at": null,
+  "cards": [],
+  "swap": null,
+  "contributions": [
+    {
+      "agent": "deck-doctor",
+      "slice": "mana-fit and mana-analysis on spirit-v1, the branch's lands, achieved_probability",
+      "text": "# deck-doctor 014: tighten the mana on spirit-v1 (red first, then W/U)\nSources (2026-11-28): mana-fit and mana-analysis --branch spirit-v1 (the branch mana_analysis.json was deleted afterwards). Odds come from manabase.achieved_probability on mana-analysis's pip requirements. \"Total\" counts rocks and dorks.\nToday: 35 lands, 1 always tapped, 7 basics (4 Mountain, Forest, Island, Plains). Totals W20 U20 B21 R30 G22 against targets 22/22/18/36/22. Red counts 25 from lands, and red on curve is 0.718 from lands only, 0.822 in total.\nNon-red lands, listed one by one: Overgrown Tomb, Breeding Pool, Canopy Vista, Forest, Island, Plains, plus Cavern, Unclaimed Territory, Maelstrom and Reflecting Pool, which make Dragon-only or conditional mana. **Overgrown Tomb is the only land that makes black but not red**, so it pays for the first swap.\n**1. Overgrown Tomb -> Windswept Heath.** W20->21, U20->21, B21->20, R30->31, G22. Lands stay at 35 and basics at 7. The swap adds no tapped land.\n   The Heath can fetch Forest, Plains, Breeding Pool, Canopy Vista, Cinder Glade, Stomping Ground or Sacred Foundry, so it is a G/W/U/R source. Black stays 2 over target; Blood Crypt and Smoldering Marsh are still there for the other fetches.\n   Cost: 1 life, and Nature's Lore and Skyshroud Claim lose one Forest target (5 are left).\n**2. Plains -> Inspiring Vantage.** R31->32, W unchanged at 21, lands 35, basics 7->6. It enters untapped on turns 1-3, when it matters, and tapped later.\n   Six basics still feed Smoldering Marsh, Cinder Glade and Canopy Vista. W still has Sacred Foundry and Canopy Vista as fetchable Plains.\n   Clifftop Retreat is an equal alternative: 11 Mountain-typed lands make it untapped from turn 2 on.\n**3. (rock, not land) Talisman of Dominance -> Talisman of Creativity.** R32->33, U unchanged at 21, B20->19 (still +1 over 18). Lands stay 35.\n   No third land swap is clean. Every other red add either takes basics down to 5, which strains the battle lands, or adds an always-tapped land. The best of those is Canopy Vista -> Jetmir's Garden: +1 R, always-tapped lands 1->2.\nAfter all three swaps: W21 U21 B19 R33 G22.\n   On curve in total: R 0.822->0.869, U and W 0.881->0.895, B 0.938->0.917.\n   On curve from lands only, after swaps 1 and 2: R 0.718->0.764, U 0.787->0.810, W 0.810->0.831.\nRed is still 3 short. mana-analysis's own note says 36 is \"a yardstick, not a possibility, in a 35-land deck\".\nKept: Path of Ancestry (five colours). Exotic Orchard. Cavern, Unclaimed Territory and Maelstrom, which pay most of the deck's Dragons in any colour. Gemstone Mine and City of Brass/Mana Confluence, all of which make every colour. Every Mountain, because red is short.\nRanking: swap 1 is clearly better (+3 counted sources for one surplus B, nothing tapped). Swap 2 is clean but smaller. Swap 3 is optional. Stopping after swap 1 is a valid answer.\nPrices: Windswept Heath, Inspiring Vantage, Clifftop Retreat, Talisman of Creativity and Jetmir's Garden are not in spirit-v1/prices.json, so all are UNPRICED.\nThe goldfish cannot rank lands that make the same colours, so `try` was not used. Evidence: mana-fit plus the hypergeometric odds above.",
+      "cites": {
+        "facts": [],
+        "strategy": [],
+        "rules": []
+      },
+      "added_at": "2026-11-28T14:08:16-08:00",
+      "from": "data/decks/ur-dragon/.agent-out/deck-doctor-014.md"
+    }
+  ],
+  "call": {
+    "decision": "open",
+    "decided_by": [],
+    "pilot_words": "",
+    "reading": ""
+  },
+  "slug_name": "also-can-we-tighten-the-mana-distribution-lookin",
+  "facts": [
+    {
+      "id": "S-16dacb2e-01",
+      "kind": "record",
+      "text": "7 game(s): 3W 4L; how they ended: won 3, mana-drought 2, politics 2",
+      "tier": "data",
+      "source": "log.jsonl + log_causes.json",
+      "as_of": "2026-09-29",
+      "n": 7,
+      "figure": {
+        "win": 3,
+        "loss": 4
+      }
+    },
+    {
+      "id": "S-16dacb2e-02",
+      "kind": "deckcheck",
+      "text": "DeckCheck bracket 3 score 35/96 as of 2026-10-18",
+      "tier": "data",
+      "source": "deckcheck.json",
+      "as_of": "2026-10-18",
+      "figure": 35
+    }
+  ],
+  "goldfish_coverage": {
+    "named": 0,
+    "seen": [],
+    "partial": [],
+    "dark": [],
+    "invisible": [],
+    "unknown": [],
+    "share": null
+  },
+  "absent": [
+    {
+      "source": "net_change.json",
+      "why": "the instrument has not read this branch"
+    }
+  ],
+  "decklist_sha256": "ade7cd927d716e8bce13357bfff78a7940481ed8dea113df5afbc58b09bce8b6",
+  "base_decklist_sha256": "99419d5b9145729b8c8fc3fd58c8e7bc5de71e6ba5af37ba4436c0ab84525170",
+  "_meta": {
+    "v": 1,
+    "built_at": "2026-11-28T14:05:11-08:00",
+    "facts": 2
+  }
+}

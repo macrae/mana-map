@@ -1,0 +1,132 @@
+{
+  "id": "010",
+  "slug": "ur-dragon",
+  "branch": "spirit-v1",
+  "question": "I really like Oros, the Avenger as a WBR 6 drop (5-drop w/ Ur, 4-drop with at least one dragon reducer on board)... and whenever you deal combat damage, pay 3 and deal 3 damage to each non-white creature. that's the removal, wrath we just lost with dropping Crux!!!!",
+  "opened": "2026-11-28",
+  "decided_at": null,
+  "cards": [
+    "Oros, the Avenger"
+  ],
+  "swap": {
+    "out": null,
+    "in": "Oros, the Avenger"
+  },
+  "contributions": [
+    {
+      "agent": "deck-doctor",
+      "slice": "studies 010-012 facts, spirit-v1 list, context, screens (one report for the three cards)",
+      "text": "# ur-dragon spirit-v1: studies 010-012 (deck-doctor, MODE prescribe)\nRanking: Tiamat IN > Oros IN > Twinmaw NO CHANGE. Seven paired `try` screens on spirit-v1; the goldfish sees all three adds. None of the three is in prices.json: all unpriced. Audit (branch): sweepers 0 (target 1-3), card-advantage 4 (target >=10), colour-sources -9 at the worst colour.\nCaveat on every screen: the two Dragon-colour rows rise for ANY non-red Dragon that replaces a red one. They do not tell these three cards apart.\n\n## 010 Oros, the Avenger: IN, cut Scourge of the Throne (runner-up: Atsushi, the Blazing Sky)\n- A gentle correction: Oros is not the wrath Crux was. Crux destroyed a whole class. Oros has to deal combat damage to a player, then you pay {2}{W}, and only then does it deal 3 to each NONWHITE creature. That is 6 mana (5 with eminence), then a hit that connects, then 3 more.\n- Also, the 99 still has a sweeper. Desolation of Smaug deals 3 to each non-Dragon creature and spares every Dragon. The audit does not count it (sweepers reads 0), so the tag is missing, but the card is there.\n- Against a token table with little white (CONTEXT, Pilot notes), the sweep is repeatable and close to one-sided. It is also a \"may\": you skip it when it would cost you more than them.\n- Our nonwhite creatures with toughness 3 or less, which die if you pay: Birds of Paradise, Bloom Tender, Delighted Halfling, Ignoble Hierarch, Dragonlord's Servant, Dragonspeaker Shaman, Firespitter Whelp, Smaug the Magnificent, Transcendent Dragon, Whirlwing Stormbrood. Ten of 32. The Ur-Dragon, Shadrix, Faeburrow Elder and Ancient Gold Dragon are white and are safe. So the sweep is a late-game call, after the dorks and reducers have done their job.\n- Body-only screen for Scourge of the Throne: 6 better, 0 worse. Damage @T10 70.8 -> 71.8 [+0.9, +1.0]; killed by T6 +0.5 pts [+0.4, +0.7]; Call ready by T10 +0.7 pts [+0.6, +0.9].\n- For Atsushi: 7 better, 0 worse (damage +1.0 [+0.3, +1.7]). For Thrakkus: a TRADE. Damage -7.5 [-8.3, -6.7] and killed by T6 -1.4 pts, because Thrakkus doubles the board. Do not cut Thrakkus.\n- Colour: it adds W and B pips, plus W in the activation. W is already 20/22, so this costs white. Grounds: the screen plus the table's tokens. The sweep is argued, not measured.\n\n## 011 Twinmaw Stormbrood // Charring Bite: NO CHANGE (if wanted: cut Atsushi; runner-up Scourge of the Throne)\n- Charring Bite: {1}{R}, 5 damage to one creature WITHOUT flying. Then the card shuffles into your library, so you get the bite OR the 6-mana flier (gain 5 life) from one draw, never both.\n- Interaction is not binding (10 copies, target >=8). The bite answers a class the deck already answers, it cannot hit a flier, and one target does little against tokens.\n- Body screens: for Scourge, no call on damage, kill or board power. Only the colour rows moved (+0.7 Call [+0.5, +0.8]). For Atsushi, damage +0.0 [-0.7, +0.7], board power @T6 Worse.\n- It also wants another W pip on a white base that is 2 short. Close to a tie, so no change.\n\n## 012 Tiamat: IN, cut Scourge of the Throne (runner-up: Atsushi, the Blazing Sky)\n- For Scourge: 7 better, 1 worse. Damage @T10 70.8 -> 91.8 [+15.7, +26.2]; Call ready by T10 5.4% -> 6.6% [+1.0, +1.5]; extra cards by T8 +0.03 [+0.02, +0.04]. hoard @T10 is worse (-0.06 [-0.07, -0.04]).\n- For Atsushi: damage +16.3 [+13.3, +19.3]; Call +1.1 pts [+0.9, +1.3].\n- Kill rates do not move (by T6 no call, by T10 no call at 95.9%). So the damage lands in games the deck was already winning: more reach, not a faster kill.\n- What decides it: it closes card-advantage, the audit's clearest under (4 vs >=10). Five Dragons to hand is the refill the deck lacks after a sweeper. Tiamat is all five colours, so it is also a Dragon of every colour for Call.\n- Costs: {W}{U}{B}{R}{G} on a base 9 sources short at the worst colour. It triggers only when CAST, so Sneak Attack and Call get no tutor from it. The tutor policy was taught today and has no Forge record.\n\n## If both Oros and Tiamat go in\nTiamat takes Scourge of the Throne and Oros takes Atsushi; both screened better on their own. They were never screened together, so stage both and run `net-change` before proposing.\nGaps: no dated recon (deck_recon.json absent); no net_change on spirit-v1; the sweep's table value and Charring Bite are argued, not measured.",
+      "cites": {
+        "facts": [],
+        "strategy": [],
+        "rules": []
+      },
+      "added_at": "2026-11-28T14:11:26-08:00",
+      "from": "data/decks/ur-dragon/.agent-out/deck-doctor-010-012.md"
+    }
+  ],
+  "call": {
+    "decision": "open",
+    "decided_by": [],
+    "pilot_words": "",
+    "reading": ""
+  },
+  "slug_name": "i-really-like-oros-the-avenger-as-a-wbr-6-drop-5",
+  "facts": [
+    {
+      "id": "S-d4cfe039-01",
+      "kind": "record",
+      "text": "7 game(s): 3W 4L; how they ended: won 3, mana-drought 2, politics 2",
+      "tier": "data",
+      "source": "log.jsonl + log_causes.json",
+      "as_of": "2026-09-29",
+      "n": 7,
+      "figure": {
+        "win": 3,
+        "loss": 4
+      }
+    },
+    {
+      "id": "S-d4cfe039-02",
+      "kind": "deckcheck",
+      "text": "DeckCheck bracket 3 score 35/96 as of 2026-10-18",
+      "tier": "data",
+      "source": "deckcheck.json",
+      "as_of": "2026-10-18",
+      "figure": 35
+    },
+    {
+      "id": "S-d4cfe039-03",
+      "kind": "oracle",
+      "text": "Legendary Creature — Dragon · {3}{R}{W}{B} — Flying Whenever Oros deals combat damage to a player, you may pay {2}{W}. If you do, Oros deals 3 damage to each nonwhite creature.",
+      "tier": "data",
+      "source": "cards.csv",
+      "card": "Oros, the Avenger"
+    },
+    {
+      "id": "S-d4cfe039-04",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: Ancient Gold Dragon (0.91), Terror of the Peaks (0.91), Smaug the Magnificent (0.85)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "Oros, the Avenger",
+      "neighbours": [
+        {
+          "name": "Ancient Gold Dragon",
+          "score": 0.9105
+        },
+        {
+          "name": "Terror of the Peaks",
+          "score": 0.9093
+        },
+        {
+          "name": "Smaug the Magnificent",
+          "score": 0.8513
+        }
+      ]
+    },
+    {
+      "id": "S-d4cfe039-05",
+      "kind": "coverage",
+      "text": "goldfish: seen",
+      "tier": "data",
+      "source": "model_coverage.card_state",
+      "card": "Oros, the Avenger",
+      "state": "seen",
+      "channels": [
+        "bodies",
+        "combat"
+      ]
+    }
+  ],
+  "goldfish_coverage": {
+    "named": 1,
+    "seen": [
+      "Oros, the Avenger"
+    ],
+    "partial": [],
+    "dark": [],
+    "invisible": [],
+    "unknown": [],
+    "share": 1.0
+  },
+  "absent": [
+    {
+      "card": "Oros, the Avenger",
+      "source": "deck_recon.json",
+      "why": "no dated recon"
+    },
+    {
+      "source": "net_change.json",
+      "why": "the instrument has not read this branch"
+    }
+  ],
+  "decklist_sha256": "ade7cd927d716e8bce13357bfff78a7940481ed8dea113df5afbc58b09bce8b6",
+  "base_decklist_sha256": "99419d5b9145729b8c8fc3fd58c8e7bc5de71e6ba5af37ba4436c0ab84525170",
+  "_meta": {
+    "v": 1,
+    "built_at": "2026-11-28T14:04:55-08:00",
+    "facts": 5
+  }
+}

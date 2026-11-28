@@ -1,0 +1,139 @@
+{
+  "id": "013",
+  "slug": "ur-dragon",
+  "branch": "spirit-v1",
+  "question": "scion of the ur-dragon for tutoring dragons to graveyard.. a cool line would be regenerating/recursing dragons, making scion act as a tutor possibly",
+  "opened": "2026-11-28",
+  "decided_at": null,
+  "cards": [
+    "Scion of the Ur-Dragon"
+  ],
+  "swap": {
+    "out": null,
+    "in": "Scion of the Ur-Dragon"
+  },
+  "contributions": [
+    {
+      "agent": "strategist",
+      "model": "sonnet",
+      "slice": "spirit-v1 list, context, card-search for reanimation, strategy companion, CR 707.2/707.9/603.6a",
+      "text": "**Recommendation: NO CHANGE.** Don't build the package. At most, add Scion alone as a flier you can pay {2} to turn into a Dragon, but that's a filler slot, not a tutor line.\n\n**(a) What the list runs.** ◆ There is no recursion or reanimation in spirit-v1. I read the 99 and found no card that returns a creature from the graveyard. The nearest things are Sneak Attack and Breaching Dragonstorm, which cheat Dragons in from hand or exile. Corpus search for \"Dragon card from your graveyard\" returned 0 cards in these colours, and I saw no Dragon-specific reanimation in the sample I read, which showed the first 50 of 100 matches.\n\n**(b) What the line needs.** ◆ From `card-search`, the real effects are generic creature reanimation:\n- Dread Return ({2}{B}{B}, sorcery) returns a creature to the battlefield, with a flashback for three sacrifices.\n- Karmic Guide ({3}{W}{W}, 5/5 flier, protection from black) returns a creature on entry.\n- Liliana, Death's Majesty ({3}{B}{B}) has a −3 that returns a creature, and her +1 mills two.\n- Sheoldred, Whispering One ({5}{B}{B}) returns a creature every upkeep.\n\n★ The line would cost Scion plus 2–3 reanimators, so 3–4 slots. The black costs ({B}{B}) are the same colour trouble the pilot already loses to (games 001, 002 and 005).\n\n**(c) For and against at bracket 3.**\n- ★ For: it adds a second, quieter plan that survives a wipe, and the deck currently has no recovery (\"does not recover from board wipes\").\n- ★ Against: the pilot's pattern is that the table sees a big board and kills him first (games 003, 004 and 005). A 5-mana WUBRG flier plus {2} per activation, then a sorcery-speed reanimation, is slower than the deck's turn-five Ur-Dragon plan.\n- ★ Against: the pilot's standing line after game 007, the only game on this list's lineage, is \"leave this deck alone\". One win on one list is thin evidence, but nothing here contradicts it.\n- ★ Against: the repo's own rule is to pitch only clear upgrades. This is a 4-slot restructure with no goldfish support. The goldfish can't judge it anyway, because it can't read Scion's copy ability or reanimation (no blockers, no removal, no opponents).\n- ★ Against: tutoring costs \"board impact and a turn of tempo\" (strategy:deckbuilding.redundancy-vs-tutors).\n- ★ Against: a WUBRG creature is among the first cards stranded when colours fail, which game 005 shows.\n\n**(d) What the copy gets you.** ◆ The rules text I read is 707.2, 707.9 and 603.6a. A copy gets the copiable values: name, types, rules text and power/toughness. Scion never enters, so it gets no entry triggers. Miirym, Terror of the Peaks, Panharmonicon and Scourge of Valkas all want entries, so none of them fire.\n\nWhat you do get:\n- **Attack triggers and static abilities.** Glorybringer's exert, Thrakkus's attack trigger, Atarka's double strike and Lathliss's static abilities all work.\n- **The Dragon's power for one swing.** The copy has the Dragon's power and keywords.\n- **Haste is still required.** Scion would not have been under your control continuously since the turn began, so it needs Greaves, Sneak Attack or Temur Ascendancy to attack.\n\nThe copy is a one-turn trick, not a reason to build around it.\n\nopen:\n- Does a Dragon-specific reanimator exist outside what `card-search` returned? The search was capped at 50 of 100, and a `/research-strategy` pass on \"Dragon recursion at B3\" could close that.\n- Is Scion worth a slot alone as Dragon-by-copy for an attack? A `try` can't read it, so this needs the pilot's own judgment.\n\nran:\n- `.venv/bin/manamap pilot context ur-dragon --slice summary plays pilot`\n- `cat data/decks/ur-dragon/branches/spirit-v1/decklist.txt`\n- `.venv/bin/manamap pilot card-search --deck ur-dragon --oracle \"return target (Dragon|creature) card from your graveyard to the battlefield\"`\n- `.venv/bin/manamap pilot card-search --deck ur-dragon --oracle \"Dragon card from your graveyard\" --limit 15`\n- `.venv/bin/manamap pilot query-strategy \"reanimation recursion tutor to graveyard\" --json`\n- `.venv/bin/manamap pilot lookup-rule 707.2`\n- `.venv/bin/manamap pilot lookup-rule 707.9`\n- `.venv/bin/manamap pilot lookup-rule 603.6a`",
+      "cites": {
+        "facts": [],
+        "strategy": [
+          "strategy:deckbuilding.redundancy-vs-tutors"
+        ],
+        "rules": [
+          "100",
+          "603.6a",
+          "707.2",
+          "707.9"
+        ]
+      },
+      "added_at": "2026-11-28T14:06:41-08:00",
+      "from": "data/decks/ur-dragon/.agent-out/strategist-013.md"
+    }
+  ],
+  "call": {
+    "decision": "open",
+    "decided_by": [],
+    "pilot_words": "",
+    "reading": ""
+  },
+  "slug_name": "scion-of-the-ur-dragon-for-tutoring-dragons-to-g",
+  "facts": [
+    {
+      "id": "S-4916c30e-01",
+      "kind": "record",
+      "text": "7 game(s): 3W 4L; how they ended: won 3, mana-drought 2, politics 2",
+      "tier": "data",
+      "source": "log.jsonl + log_causes.json",
+      "as_of": "2026-09-29",
+      "n": 7,
+      "figure": {
+        "win": 3,
+        "loss": 4
+      }
+    },
+    {
+      "id": "S-4916c30e-02",
+      "kind": "deckcheck",
+      "text": "DeckCheck bracket 3 score 35/96 as of 2026-10-18",
+      "tier": "data",
+      "source": "deckcheck.json",
+      "as_of": "2026-10-18",
+      "figure": 35
+    },
+    {
+      "id": "S-4916c30e-03",
+      "kind": "oracle",
+      "text": "Legendary Creature — Dragon Avatar · {W}{U}{B}{R}{G} — Flying {2}: Search your library for a Dragon permanent card and put it into your graveyard. If you do, Scion of the Ur-Dragon becomes a copy of that card until end of turn. Then shuffle.",
+      "tier": "data",
+      "source": "cards.csv",
+      "card": "Scion of the Ur-Dragon"
+    },
+    {
+      "id": "S-4916c30e-04",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: Sarkhan's Triumph (0.97), Enlightened Tutor (0.97), Nature's Lore (0.92)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "Scion of the Ur-Dragon",
+      "neighbours": [
+        {
+          "name": "Sarkhan's Triumph",
+          "score": 0.9716
+        },
+        {
+          "name": "Enlightened Tutor",
+          "score": 0.9701
+        },
+        {
+          "name": "Nature's Lore",
+          "score": 0.9218
+        }
+      ]
+    },
+    {
+      "id": "S-4916c30e-05",
+      "kind": "coverage",
+      "text": "goldfish: dark (channels off: recursion)",
+      "tier": "data",
+      "source": "model_coverage.card_state",
+      "card": "Scion of the Ur-Dragon",
+      "state": "dark",
+      "channels": [
+        "bodies"
+      ]
+    }
+  ],
+  "goldfish_coverage": {
+    "named": 1,
+    "seen": [],
+    "partial": [],
+    "dark": [
+      "Scion of the Ur-Dragon"
+    ],
+    "invisible": [],
+    "unknown": [],
+    "share": 0.0
+  },
+  "absent": [
+    {
+      "card": "Scion of the Ur-Dragon",
+      "source": "deck_recon.json",
+      "why": "no dated recon"
+    },
+    {
+      "source": "net_change.json",
+      "why": "the instrument has not read this branch"
+    }
+  ],
+  "decklist_sha256": "ade7cd927d716e8bce13357bfff78a7940481ed8dea113df5afbc58b09bce8b6",
+  "base_decklist_sha256": "99419d5b9145729b8c8fc3fd58c8e7bc5de71e6ba5af37ba4436c0ab84525170",
+  "_meta": {
+    "v": 1,
+    "built_at": "2026-11-28T14:05:07-08:00",
+    "facts": 5
+  }
+}
