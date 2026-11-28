@@ -1990,8 +1990,11 @@ def reaim(slug, branch, raw, why=None):
     # The shape `validate_branch` holds the key to: {at, was, why_changed}. Until
     # 2026-10-25 this wrote the old line flat with `replaced_at`, which the gate
     # refused, so every re-aimed branch failed its own gate (finisher-v1, answers-v1).
-    doc.setdefault("objective_history", []).append(
-        {"at": datetime.date.today().isoformat(), "was": was or {}, "why_changed": why})
+    # A FIRST OBJECTIVE HAS NO HISTORY (2026-11-28): ur-dragon@spirit-v1 was aimed for
+    # the first time and wrote `"was": {}`, which its own gate refuses ("no 'was'").
+    if was:
+        doc.setdefault("objective_history", []).append(
+            {"at": datetime.date.today().isoformat(), "was": was, "why_changed": why})
     doc["objective"] = objective
     _write_meta(slug, branch, doc)
     return {"objective": objective, "was": was}

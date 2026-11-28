@@ -1148,6 +1148,14 @@ def _next(info, today=None):
                 and str(b.get("state") or "").upper().startswith("OPEN")):
             nxt.append(f"branch `{b['name']}` has no study — `manamap pilot study {slug} new "
                        f"\"<question>\" --branch {b['name']}`, then add the agents' answers, call, install")
+        # A STUDIED, UNPROPOSED, LIVE BRANCH IS STILL WORK (2026-11-28). gishath@chimil-v1
+        # was staged on an approved study and printed nothing at all: no line covered a
+        # branch past its study and short of a proposal, so the work in flight vanished.
+        elif (b.get("study") and not (b.get("proposal") or {}).get("as_version")
+                and str(b.get("state") or "").upper().startswith("OPEN")):
+            nxt.append(f"branch `{b['name']}` is open (latest study {b['study'].get('id')}) — "
+                       f"keep staging, or `manamap pilot deck-branch {slug} propose {b['name']} "
+                       f"--study <NNN>` on the pilot's word, or `withdraw`")
     for s in (info.get("studies") or []):
         if s.get("decision") == "open":
             nxt.append(f"study {s['id']} is open: {str(s.get('question') or '')[:70]} — "

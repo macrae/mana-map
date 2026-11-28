@@ -105,6 +105,9 @@ Goldfish, 10,000 seeded games, measured on v1.3.0 (V6), 2026-09-20. Each group b
 - THE COMBAT KILL (UNVERIFIED — no passing stack): a Dragon-damage MULTIPLIER AND a Dragon to attack with: **17%**
 - Sneak Attack drawn (cheats a Dragon in off any turn; stacks 005, 009): **13%**
 - share of opening sevens the model would keep: **77%**
+- Engine online by turn 5: **37%** (95% CI 36%–38%) — brittle
+- A win route assembled by turn 6: **36%** (95% CI 35%–37%)
+- A win route assembled by turn 8: **44%** (95% CI 43%–45%)
 - Colour on curve (lands + rocks): W 88%, U 88%, B 73%, R 82%, G 91%
 - Forge (an optional probe, not a gate): last run 2026-09-10, 12/40 won (35% (95% CI 22%–52%)) on V4 — on an older list
 <!-- /ctx:gen numbers -->

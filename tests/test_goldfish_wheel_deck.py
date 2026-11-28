@@ -1199,3 +1199,16 @@ def test_divine_visitations_replacement_is_not_reported_unread():
     card = {"name": n, "oracle_text": o[n], "type_line": p[n]["type_line"],
             "mana_cost": p[n]["mana_cost"], "cmc": 5, "quantity": 1}
     assert mc.unread_replacement(card, gl.classify(card)) is None
+
+
+def test_an_open_branchs_add_does_not_strand_the_declaration():
+    """2026-11-28: ur-dragon's declaration names Utvara Hellkite (utvara-v1's add) in two groups, and
+    the sleeved list's whole engine reading was withheld for it. Another open branch's ADD is held;
+    a card of the 99 a list does not run is still a mismatch (the treasure-branch case)."""
+    from manamap.pilot import diagnostic as dg
+    t = [{"label": "payoff", "required": True,
+          "need": [{"any_of": ["Glorybringer", "Utvara Hellkite"]}]}]
+    assert dg.declaration_fits(t, {"Glorybringer"}, in_flight={"Utvara Hellkite"}) == {}
+    assert dg.declaration_fits(t, {"Utvara Hellkite"}, in_flight=set()) == {"payoff": ["Glorybringer"]}
+    assert "Utvara Hellkite" in dg._open_branch_adds("ur-dragon", None)
+    assert "Glorybringer" not in dg._open_branch_adds("ur-dragon", None)

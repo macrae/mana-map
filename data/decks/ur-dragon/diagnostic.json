@@ -173,17 +173,192 @@
   "basis": "a turn on which no card in hand was castable with the mana that turn produced \u2014 not a turn on which nothing was cast"
  },
  "engine": {
-  "available": false,
-  "why": "the declaration does not describe this list \u2014 2 load-bearing target(s) name cards it does not run (e.g. 'Payoff + a castable dragon by mid-game' wants Utvara Hellkite). A branch inherits the deck's declaration, which is right for a swap and wrong for a rebuild: write the branch its own `goldfish_targets.json`.",
-  "declaration_mismatch": {
-   "Payoff + a castable dragon by mid-game": [
-    "Utvara Hellkite"
-   ],
-   "THE COMBAT KILL (UNVERIFIED \u2014 no passing stack): a Dragon-damage MULTIPLIER AND a Dragon to attack with": [
-    "Utvara Hellkite"
-   ]
+  "available": true,
+  "required": [
+   "Ramp or fixing drawn",
+   "Dragon payoff drawn (per-dragon trigger engine)",
+   "Payoff + a castable dragon by mid-game"
+  ],
+  "routes": [
+   "THE ENTRY KILL (UNVERIFIED \u2014 no passing stack): a per-dragon DAMAGE payoff AND a way to put several Dragons on the battlefield at once",
+   "THE COMBAT KILL (UNVERIFIED \u2014 no passing stack): a Dragon-damage MULTIPLIER AND a Dragon to attack with"
+  ],
+  "online_by_turn": {
+   "1": {
+    "rate": 0.098,
+    "ci95": [
+     0.0923,
+     0.104
+    ],
+    "n": 10000
+   },
+   "2": {
+    "rate": 0.1577,
+    "ci95": [
+     0.1507,
+     0.165
+    ],
+    "n": 10000
+   },
+   "3": {
+    "rate": 0.2278,
+    "ci95": [
+     0.2197,
+     0.2361
+    ],
+    "n": 10000
+   },
+   "4": {
+    "rate": 0.3032,
+    "ci95": [
+     0.2943,
+     0.3123
+    ],
+    "n": 10000
+   },
+   "5": {
+    "rate": 0.3719,
+    "ci95": [
+     0.3625,
+     0.3814
+    ],
+    "n": 10000
+   },
+   "6": {
+    "rate": 0.4332,
+    "ci95": [
+     0.4235,
+     0.4429
+    ],
+    "n": 10000
+   },
+   "7": {
+    "rate": 0.4874,
+    "ci95": [
+     0.4776,
+     0.4972
+    ],
+    "n": 10000
+   },
+   "8": {
+    "rate": 0.5367,
+    "ci95": [
+     0.5269,
+     0.5465
+    ],
+    "n": 10000
+   },
+   "9": {
+    "rate": 0.5867,
+    "ci95": [
+     0.577,
+     0.5963
+    ],
+    "n": 10000
+   },
+   "10": {
+    "rate": 0.6291,
+    "ci95": [
+     0.6196,
+     0.6385
+    ],
+    "n": 10000
+   }
   },
-  "declared_targets": 11
+  "any_route_by_turn": {
+   "1": {
+    "rate": 0.1099,
+    "ci95": [
+     0.1039,
+     0.1162
+    ],
+    "n": 10000
+   },
+   "2": {
+    "rate": 0.145,
+    "ci95": [
+     0.1382,
+     0.152
+    ],
+    "n": 10000
+   },
+   "3": {
+    "rate": 0.2118,
+    "ci95": [
+     0.2039,
+     0.2199
+    ],
+    "n": 10000
+   },
+   "4": {
+    "rate": 0.2653,
+    "ci95": [
+     0.2567,
+     0.274
+    ],
+    "n": 10000
+   },
+   "5": {
+    "rate": 0.3173,
+    "ci95": [
+     0.3082,
+     0.3265
+    ],
+    "n": 10000
+   },
+   "6": {
+    "rate": 0.3608,
+    "ci95": [
+     0.3514,
+     0.3703
+    ],
+    "n": 10000
+   },
+   "7": {
+    "rate": 0.4029,
+    "ci95": [
+     0.3933,
+     0.4125
+    ],
+    "n": 10000
+   },
+   "8": {
+    "rate": 0.4405,
+    "ci95": [
+     0.4308,
+     0.4503
+    ],
+    "n": 10000
+   },
+   "9": {
+    "rate": 0.4773,
+    "ci95": [
+     0.4675,
+     0.4871
+    ],
+    "n": 10000
+   },
+   "10": {
+    "rate": 0.5098,
+    "ci95": [
+     0.5,
+     0.5196
+    ],
+    "n": 10000
+   }
+  },
+  "bottleneck": {
+   "label": "Payoff + a castable dragon by mid-game",
+   "by_turn_three": {
+    "rate": 0.3846,
+    "ci95": [
+     0.3751,
+     0.3942
+    ],
+    "n": 10000
+   }
+  },
+  "basis": "counted over per-iteration assembly, so the correlations between components that share cards are preserved"
  },
  "mana": {
   "missed_land_drop_by_five": {

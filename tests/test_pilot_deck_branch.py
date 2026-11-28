@@ -712,6 +712,17 @@ def test_jarvis_can_put_a_branch_into_plain_words_and_the_row_carries_it(modern_
 # ── Re-aiming an open branch (2026-10-21) ────────────────────────────────────
 
 
+def test_a_first_objective_writes_no_history(modern_deck):
+    """ur-dragon@spirit-v1 (2026-11-28): aiming a branch that had no objective wrote
+    `objective_history: [{"was": {}}]`, which `validate-branch` refuses."""
+    from manamap.pilot import validate_branch
+    deck_branch.new("md", "b", SIXTY_MAIN + SIXTY_SIDE)
+    deck_branch.reaim("md", "b", "stall <= 0.1", why="the first line")
+    doc = deck_branch.meta("md", "b")
+    assert doc["objective"]["axis"] == "stall"
+    assert "objective_history" not in doc
+
+
 def test_an_open_branch_can_be_re_aimed_and_a_proposed_or_merged_one_cannot(modern_deck):
     """The day sharknado's finisher-v1 was staged, the row it aimed at fell BY
     CONSTRUCTION (finisher wheel by T8 counts wheels landing on a commander, so

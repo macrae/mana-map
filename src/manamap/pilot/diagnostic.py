@@ -248,7 +248,7 @@ def stall(rows):
     }
 
 
-def declaration_fits(targets, names):
+def declaration_fits(targets, names, in_flight=()):
     """Does this declaration describe THE LIST BEING MEASURED?
 
     A branch inherits the deck's authored `goldfish_targets.json`, which is right
@@ -261,7 +261,13 @@ def declaration_fits(targets, names):
     engine reading is withheld, which is the same contract as an absent
     declaration: absent, never zero, and always with the reason.
     """
-    held = set(names)
+    # A CARD ANOTHER OPEN BRANCH ADDS IS NOT STRANDED (2026-11-28). The declaration
+    # names a branch's add so the branch reads it (ur-dragon's utvara-v1 put Utvara
+    # Hellkite in two groups), and the sleeved list then withheld its whole engine
+    # reading over a card it was never meant to run. `in_flight` is the open branches'
+    # adds ONLY -- cards in no main list -- so a branch that cut the deck's package
+    # (the treasure case above) is still caught: its missing cards are the 99's.
+    held = set(names) | set(in_flight)
     missing = {}
     for t in targets:
         if not (t.get("required") or t.get("route")):
@@ -271,6 +277,15 @@ def declaration_fits(targets, names):
         if gone:
             missing[t["label"]] = gone
     return missing
+
+
+def _open_branch_adds(slug, branch):
+    """Cards an OPEN branch other than this one runs and the deck's 99 does not."""
+    from manamap.pilot.common import deck_dir, load_json
+    from manamap.pilot.validate_goldfish_targets import _open_branch_names
+    main = {c["name"] for c in (load_json(deck_dir(slug) / "cards.json") or {}).get("cards") or []
+            if c.get("name")}
+    return _open_branch_names(slug, branch) - main
 
 
 def engine(rows, targets, missing=None):
@@ -947,7 +962,7 @@ def run_on(doc, slug, branch=None, iterations=None, seed=None, quiet=False,
                        max_turn=HARNESS["max_turn"])
     rows = got.get("_results") or []
     names = {c["name"] for c in doc.get("cards", [])}
-    missing = declaration_fits(targets, names)
+    missing = declaration_fits(targets, names, in_flight=_open_branch_adds(slug, branch))
     return {
         "slug": slug,
         "branch": branch,
