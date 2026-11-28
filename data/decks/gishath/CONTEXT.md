@@ -139,7 +139,7 @@ Three games are logged, all before v1.2.0. The Record block has the count. The p
 ## Studies
 
 <!-- ctx:gen studies -->
-- No studies yet — a question to Jarvis opens one (`manamap pilot study gishath new "<question>" [--branch B]`).
+- **001 approve** (pilot, deck-doctor) — Chimil, the Inner Sun is a 6 drop legendsry artifact that dicsovers 5 ever end step and spells I control can't be countered... dragons or di · 2026-11-27 · goldfish saw 1/1 named cards · “stage Chimil for Worldly Tutor and open Teferi's Protection study”
 <!-- /ctx:gen studies -->
 
 ## Change history

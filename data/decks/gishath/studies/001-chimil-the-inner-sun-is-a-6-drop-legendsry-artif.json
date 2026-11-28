@@ -4,7 +4,7 @@
   "branch": null,
   "question": "Chimil, the Inner Sun is a 6 drop legendsry artifact that dicsovers 5 ever end step and spells I control can't be countered... dragons or dinos is the best fit for something like this... the art makes me think dinos, and it's inline with the design of the deck to drop dinos on the board without casting them",
   "opened": "2026-11-27",
-  "decided_at": null,
+  "decided_at": "2026-11-27",
   "cards": [
     "Chimil, the Inner Sun"
   ],
@@ -27,10 +27,14 @@
     }
   ],
   "call": {
-    "decision": "open",
-    "decided_by": [],
-    "pilot_words": "",
-    "reading": ""
+    "decision": "approve",
+    "decided_by": [
+      "pilot",
+      "deck-doctor"
+    ],
+    "pilot_words": "stage Chimil for Worldly Tutor and open Teferi's Protection study",
+    "reading": "",
+    "at": "2026-11-27"
   },
   "slug_name": "chimil-the-inner-sun-is-a-6-drop-legendsry-artif",
   "facts": [
@@ -89,24 +93,26 @@
     {
       "id": "S-eaacccd1-05",
       "kind": "coverage",
-      "text": "goldfish: invisible — no channel reads it",
+      "text": "goldfish: seen",
       "tier": "data",
       "source": "model_coverage.card_state",
       "card": "Chimil, the Inner Sun",
-      "state": "invisible",
-      "channels": []
+      "state": "seen",
+      "channels": [
+        "discover"
+      ]
     }
   ],
   "goldfish_coverage": {
     "named": 1,
-    "seen": [],
-    "partial": [],
-    "dark": [],
-    "invisible": [
+    "seen": [
       "Chimil, the Inner Sun"
     ],
+    "partial": [],
+    "dark": [],
+    "invisible": [],
     "unknown": [],
-    "share": 0.0
+    "share": 1.0
   },
   "absent": [
     {
@@ -119,7 +125,7 @@
   "base_decklist_sha256": null,
   "_meta": {
     "v": 1,
-    "built_at": "2026-11-27T22:43:34-08:00",
+    "built_at": "2026-11-27T23:15:30-08:00",
     "facts": 5
   }
 }
