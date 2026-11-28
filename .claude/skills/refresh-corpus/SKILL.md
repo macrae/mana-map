@@ -175,3 +175,15 @@ deck digests hash each deck's own `cards.json`, which a refresh never touches.
   bump missing or not deployed.
 - A new set's commander refuses to build → preview-season `not_legal`; this is
   Scryfall being correct, not a bug. Re-run after release day.
+
+## Owed after a refresh — cards approved while they were missing from the corpus
+
+A card approved in a study before the corpus had it cannot be staged (`deck-branch stage`
+refuses a name the corpus does not hold, and so does the watch list). After the refresh,
+stage each one and delete its line here:
+
+- **heliod b3-v1 — Live Long and Prosper** (Star Trek, {5}{W}{U} sorcery) for **Scrawling
+  Crawler**, approved 2026-11-27 in heliod study 011 ("stage it for Scrawling Crawler").
+  `deck-branch heliod stage b3-v1 --out "Scrawling Crawler" --in "Live Long and Prosper" --why
+  "stage it for Scrawling Crawler"`, then `fetch-deck heliod --branch b3-v1`, `bracket-check`,
+  `prices --write`, `deck-combos --write`; check its Game Changer flag (Heliod runs three).
