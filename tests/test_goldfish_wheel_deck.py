@@ -882,3 +882,28 @@ def test_a_coloured_reducer_takes_pips_off_the_spells_it_names():
     red = ("Dragon spells you cast cost {R}{G} less to cast. This effect reduces only the amount "
            "of colored mana you pay.")
     assert board_by_6(red) > board_by_6("") + 0.5
+
+
+def test_dragon_colour_coverage_rises_with_a_black_dragon():
+    """`model_dragon_colours` (2026-11-27, ur-dragon): each upkeep, how many of the five colours
+    DIFFERENT Dragons we control cover. ur-dragon runs no black Dragon, so a one-mana black
+    changeling (Changeling Outcast) covers all five more often by turn ten. Put the bug back --
+    the cover never counts a fifth colour -- and the share is zero."""
+    import copy
+    from manamap.pilot import card_pool, common
+    o, P = card_pool.corpus_oracle(), card_pool.load_pool()
+    base = common.load_deck_cards("ur-dragon")
+
+    def five_by_10(with_outcast):
+        d = copy.deepcopy(base)
+        if with_outcast:
+            c = next(c for c in d["cards"] if c["name"] == "Boros Charm")
+            n = "Changeling Outcast"
+            c.update({"name": n, "oracle_text": o[n], "type_line": P[n]["type_line"],
+                      "mana_cost": P[n]["mana_cost"], "cmc": P[n]["cmc"], "colors": ["B"],
+                      "color_identity": ["B"], "power": "1", "toughness": "1"})
+        return goldfish.run("ur-dragon", doc=d, iterations=2000, seed=7, quiet=True,
+                            _band=False)["metrics"]["clock"]["five_colour_dragons_by_turn"]["10"]
+    without, with_ = five_by_10(False), five_by_10(True)
+    assert without > 0
+    assert with_ > without + 0.02

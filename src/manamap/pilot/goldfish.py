@@ -1146,6 +1146,15 @@ def aggregate(results, targets, max_turn, model_treasures=False,
                 1 for r in results if r["combo_assembled_turn"] is not None
                 and r["combo_assembled_turn"] <= t) / n) for t in turns}}
                if results and "combo_assembled_turn" in results[0] else {}),
+            # DRAGONS OF EVERY COLOUR (`model_dragon_colours`, 2026-11-27): how many of the five
+            # colours different Dragons covered at an upkeep (the mean of each game's best so far),
+            # and the share of games where all five were covered.
+            **({"mean_dragon_colours_by_turn": {str(t): _round(sum(
+                r["dragon_colours_by_turn"][t - 1] for r in results) / n) for t in turns},
+                "five_colour_dragons_by_turn": {str(t): _round(sum(
+                    1 for r in results if r["dragon_colours_by_turn"][t - 1] >= 5) / n)
+                    for t in turns}}
+               if results and "dragon_colours_by_turn" in results[0] else {}),
             # Call the Spirit Dragons' win on the table (five Dragons, one per colour) by each
             # turn, whatever else won the game first (2026-11-27). Only for a list that runs one.
             **({"spirit_dragons_ready_by_turn": {str(t): _round(sum(
@@ -1947,6 +1956,7 @@ def run(slug, iterations=None, seed=None, max_turn=None,
                               commander_damage=commander_damage,
                               commander_recursion=commander_recursion,
                               combo_lines=combo_lines,
+                              track_dragon_colours=bool(targets_doc.get("model_dragon_colours")),
                               model_approach=bool(targets_doc.get("model_approach")),
                               commander_flash_discount=commander_flash_discount))
             t.advance()

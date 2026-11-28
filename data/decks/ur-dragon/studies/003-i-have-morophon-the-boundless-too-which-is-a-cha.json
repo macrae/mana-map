@@ -1,0 +1,136 @@
+{
+  "id": "003",
+  "slug": "ur-dragon",
+  "branch": "spirit-v1",
+  "question": "I have Morophon the Boundless too, which is a changeling that taps for one of each color",
+  "opened": "2026-11-27",
+  "decided_at": "2026-11-27",
+  "cards": [
+    "Morophon, the Boundless"
+  ],
+  "swap": {
+    "out": null,
+    "in": "Morophon, the Boundless"
+  },
+  "contributions": [
+    {
+      "agent": "deck-doctor",
+      "slice": "facts, sleeved list (spirit-v1 is identical), context, three try screens",
+      "text": "# deck-doctor — study 003: Morophon, the Boundless into spirit-v1 (prescribe)\nScreened against the sleeved v1.3.0. spirit-v1's decklist.txt is byte-identical and the branch has no cards.json yet, so `try --branch` refused. Goldfish: 10,000 paired games per list; all four cards are read.\nVerdict: **NO CHANGE.** None of the three cuts is a clear upgrade. The best one moves damage@T10 by +0.8 on a base of 50.2.\n1. **-Herald's Horn**: a TRADE. killed by T6 20.4->21.1% [+0.5,+0.9]; damage@T10 +0.8 [+0.6,+0.9]; hand can act by T3 87.7->87.3% [-0.6,-0.3] WORSE; hoard@T10 -0.02 WORSE. It swaps a 3-mana Dragon discount for a 7-drop. That is early mana out, late mana in. Do not.\n2. **-Transcendent Dragon**: better on 2 of 11 rows. damage@T10 +0.5 [+0.4,+0.6]; board power@T6 +0.1 [+0.1,+0.2]. The goldfish cannot see the flash counter, so it measures that loss as nothing. Contested.\n3. **-Hellkite Courser**: 0 better, 0 worse, 11 no call. Forge on record: AI cast 0. Its one stack (008) fails the checker, so cutting it orphans no verified line. This is the cleanest cut if he wants Morophon anyway (easy).\nMana rows, all three: missed drop by T5 stays 50.1% (+0.0). Mulliganed stays 23.0%. Stall-2 sits at +0.0 to +0.1 (no call). Colour sources vs target: unchanged (W-2 U-2 B-9 R-6 short both ways). No commander-cast-turn row is printed.\nWhy it barely helps the loss patterns:\n- Colour (games 001, 002, 005): Morophon is colourless and costs {7}. It cannot fix a hand with no green until it is already on the table, and missed drops do not move.\n- Telegraphing (games 003, 004, 005): a 7-drop lord that pumps the team is one more big flag to the table.\nCall the Spirit Dragons: Morophon counts as none of the five colours, and Call's own {W}{U}{B}{R}{G} is unchanged. It only makes the five coloured Dragons cheaper to cast.\nNot read: the +1/+1 to Dragons (so the figures above are a floor). The goldfish also may not apply the Ur-Dragon eminence, Dragonspeaker, Incubator or Horn to a changeling. If it does not, Morophon really costs ~3-5 in this deck and the probe undersells it. Open question, settled_by goldfish (is the changeling read as a Dragon by the reducers?).\nBracket: not a Game Changer. No two-card infinite opened. No land cut (35 held). Protection untouched. Keep list: no protected.json on disk.\nPilot's standing line (CONTEXT, game 007): \"leave this deck alone\". That agrees with no change.",
+      "cites": {
+        "facts": [],
+        "strategy": [],
+        "rules": []
+      },
+      "added_at": "2026-11-27T20:23:59-08:00",
+      "from": "data/decks/ur-dragon/.agent-out/deck-doctor-003.md"
+    }
+  ],
+  "call": {
+    "decision": "no-change",
+    "decided_by": [
+      "pilot",
+      "deck-doctor"
+    ],
+    "pilot_words": "hold morophon, move on to Call the Spirit Dragons",
+    "reading": "",
+    "at": "2026-11-27"
+  },
+  "slug_name": "i-have-morophon-the-boundless-too-which-is-a-cha",
+  "facts": [
+    {
+      "id": "S-ace4b4ce-01",
+      "kind": "record",
+      "text": "7 game(s): 3W 4L; how they ended: won 3, mana-drought 2, politics 2",
+      "tier": "data",
+      "source": "log.jsonl + log_causes.json",
+      "as_of": "2026-09-29",
+      "n": 7,
+      "figure": {
+        "win": 3,
+        "loss": 4
+      }
+    },
+    {
+      "id": "S-ace4b4ce-02",
+      "kind": "deckcheck",
+      "text": "DeckCheck bracket 3 score 35/96 as of 2026-10-18",
+      "tier": "data",
+      "source": "deckcheck.json",
+      "as_of": "2026-10-18",
+      "figure": 35
+    },
+    {
+      "id": "S-ace4b4ce-03",
+      "kind": "oracle",
+      "text": "Legendary Creature — Shapeshifter · {7} — Changeling (This card is every creature type.) As Morophon enters, choose a creature type. Spells of the chosen type you cast cost {W}{U}{B}{R}{G} less to cast. This effect reduces only the amount of colored mana you pay. Other creatures you control of the chosen type get +1/+1.",
+      "tier": "data",
+      "source": "cards.csv",
+      "card": "Morophon, the Boundless"
+    },
+    {
+      "id": "S-ace4b4ce-04",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: Deflecting Swat (0.86), Urza's Incubator (0.83), Herald's Horn (0.80)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "Morophon, the Boundless",
+      "neighbours": [
+        {
+          "name": "Deflecting Swat",
+          "score": 0.8611
+        },
+        {
+          "name": "Urza's Incubator",
+          "score": 0.8268
+        },
+        {
+          "name": "Herald's Horn",
+          "score": 0.8024
+        }
+      ]
+    },
+    {
+      "id": "S-ace4b4ce-05",
+      "kind": "coverage",
+      "text": "goldfish: seen",
+      "tier": "data",
+      "source": "model_coverage.card_state",
+      "card": "Morophon, the Boundless",
+      "state": "seen",
+      "channels": [
+        "bodies",
+        "mana"
+      ]
+    }
+  ],
+  "goldfish_coverage": {
+    "named": 1,
+    "seen": [
+      "Morophon, the Boundless"
+    ],
+    "partial": [],
+    "dark": [],
+    "invisible": [],
+    "unknown": [],
+    "share": 1.0
+  },
+  "absent": [
+    {
+      "card": "Morophon, the Boundless",
+      "source": "deck_recon.json",
+      "why": "no dated recon"
+    },
+    {
+      "source": "net_change.json",
+      "why": "the instrument has not read this branch"
+    }
+  ],
+  "decklist_sha256": "99419d5b9145729b8c8fc3fd58c8e7bc5de71e6ba5af37ba4436c0ab84525170",
+  "base_decklist_sha256": "99419d5b9145729b8c8fc3fd58c8e7bc5de71e6ba5af37ba4436c0ab84525170",
+  "_meta": {
+    "v": 1,
+    "built_at": "2026-11-27T20:30:42-08:00",
+    "facts": 5
+  }
+}

@@ -115,6 +115,9 @@ NOT_A_CHANNEL = {
     # SPELLBOOK'S INFINITE LINES (2026-11-09): a game-ending EVENT read off the board, not a
     # casting channel; the pieces are cast by the channels that already read them.
     "model_combos": "a deck-level event (an assembled infinite), not a casting channel",
+    # DRAGONS OF EVERY COLOUR (2026-11-27, ur-dragon): a board REPORT -- how many of the five
+    # colours different Dragons cover each upkeep -- not a casting channel.
+    "model_dragon_colours": "a board report (Dragons covering the five colours), not a casting channel",
     # ONE CARD IN THE CORPUS EACH. Declared per deck rather than parsed,
     # because a commander ability only one card has is not a pattern — see
     # zur-enchantress, where modelling both of Zur's abilities took kill-by-t8
