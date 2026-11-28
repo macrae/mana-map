@@ -214,6 +214,9 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
     reductions = list(command_zone_reduction)
     # COLOURED REDUCERS ON THE BATTLEFIELD (Morophon, 2026-11-27): (applies_to, colours).
     pip_reductions = []
+    # OCELOT PRIDE (2026-11-27): its end-step engines, and the city's blessing (ascend) once won.
+    ocelot_engines = []
+    city_blessing = False
     # WHAT A DOUBLER REACHES, kept apart since 2026-11-04 (`permanent_damage_scale`). A
     # double strike grant is not a multiplier at all: it is one more strike, it does not stack
     # with itself or a creature's own, and it is read where strikes are counted.
@@ -1147,6 +1150,8 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
         treasure_cascade_used = False
         treasures += tapped_treasures      # Mary Read's, tapped since last turn
         tapped_treasures = 0
+        # WHAT THE TURN STARTED WITH, so the end step knows which tokens are new (Ocelot Pride).
+        _tr_start, _tr_spent_start, _blood_start = treasures, treasures_spent, blood
         # TRISKAIDEKAPHILE, at the beginning of our upkeep -- before the draw (2026-11-23).
         if kill_turn is None and len(hand) == 13 and any(
                 len(e) > 12 and e[12] and ((e[12].get("card") or {}).get("window") or {}).get("trisk")
@@ -2172,6 +2177,8 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                 reductions.append(card["reduces"])
             if card["reduces_pips"]:
                 pip_reductions.append(card["reduces_pips"])
+            if card["engine"]["end_step_life_token"] or card["engine"]["end_step_token_copy"]:
+                ocelot_engines.append(card["engine"])
             tl = card.get("type_line") or ""
             battlefield_pips.append(card["pips"])
             battlefield_types.append(tl)
@@ -2780,6 +2787,8 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                 reductions.append(card["reduces"])
             if card["reduces_pips"]:
                 pip_reductions.append(card["reduces_pips"])
+            if card["engine"]["end_step_life_token"] or card["engine"]["end_step_token_copy"]:
+                ocelot_engines.append(card["engine"])
             combat = card["combat"]
             # THE DOOR OPENS FOR EITHER MODEL, and it used to open only for
             # combat. `creature_entered` is where the arrival-draw channel
@@ -6233,6 +6242,40 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             poisoned *= _combat_mult()
             opponent_poison += poisoned
             poison_by_turn.append(poisoned)
+            # OCELOT PRIDE, at the beginning of our end step (2026-11-27): a Cat if we gained life
+            # this turn, then -- with the city's blessing, ten or more permanents once -- a copy of
+            # every token that entered this turn and is still ours: creature tokens on the board,
+            # and the Treasure and Blood made this turn that are still unspent. A FLOOR: a Treasure
+            # spent this turn may have been an old one, and the copies are not doubled again.
+            if ocelot_engines:
+                _perms = (lands_in_play + len(battlefield) + treasures + tapped_treasures + blood
+                          + sum(1 for c in permanents_in_play
+                                if "Creature" not in (c.get("type_line") or "")))
+                if any((e["end_step_token_copy"] or {}).get("ascend") for e in ocelot_engines) \
+                        and _perms >= 10:
+                    city_blessing = True
+                _gained = event_gain_events > 0 or lifelink_power > 0
+                for _oe in ocelot_engines:
+                    _lt = _oe["end_step_life_token"]
+                    if _lt and _gained:
+                        creature_entered(_lt["power"], turn, False, 1, toughness=_lt["toughness"],
+                                         is_token=True, type_line="Creature — " + _lt["type"],
+                                         colors=("W",))
+                        bodies_cum += 1
+                    _cp = _oe["end_step_token_copy"]
+                    if _cp and (city_blessing or not _cp["ascend"]):
+                        _new = [i for i, e in enumerate(battlefield) if e[4] and e[1] == turn]
+                        for i in _new:
+                            _e = battlefield[i]
+                            creature_entered(_e[0], turn, _e[2], _e[3], toughness=_e[6],
+                                             is_token=True, type_line=creature_types[i],
+                                             flying=creature_flying[i], colors=tuple(_e[11]))
+                        bodies_cum += len(_new)
+                        _tr_now = treasures + tapped_treasures
+                        _tr_made = _tr_now - _tr_start + (treasures_spent - _tr_spent_start)
+                        if model_treasures:
+                            treasures += max(0, min(_tr_made, _tr_now))
+                        blood += max(0, min(blood - _blood_start, blood))
             # THE ONE-TURN TOKEN COPIES LEAVE, at the end step, after they have
             # attacked and after their arrival payoffs have been counted. Placed
             # HERE on purpose: above `board_power_by_turn` below, so a board

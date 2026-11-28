@@ -166,6 +166,14 @@ def classify(card, pool=None):
                           eerie=bool(_EERIE_RE.search(room["unlock_text"]))),
             "combat": combat_profile(_unlocked),
         }
+    # OCELOT PRIDE'S CAT IS AN END-STEP TOKEN, NOT AN ENTRY (2026-11-27): the body counter read its
+    # "create a 1/1 white Cat" and its token copies as bodies made on the cast (three in all). The
+    # turn loop makes them at the end step instead (`end_step_life_token`, `end_step_token_copy`).
+    _engine = engine_profile(card)
+    _end_step_tokens = bool(_engine["end_step_life_token"] or _engine["end_step_token_copy"])
+    _combat = combat_profile(card)
+    if _end_step_tokens:
+        _combat = dict(_combat, token_bodies=0, token_power=0)
     return {
         "name": card["name"],
         "is_land": is_land,
@@ -202,12 +210,15 @@ def classify(card, pool=None):
         "produces_gross": 0 if "Land" in type_line else (
             net_produced_mana(card.get("oracle_text"), type_line)[1]),
         "land_mana_bonus": 0 if "Land" in type_line else _land_mana_bonus(text),
-        "bodies": 0 if "Land" in type_line else body_count(card),
+        "bodies": 0 if "Land" in type_line else (
+            (1 if "Creature" in type_line else 0) if _end_step_tokens else body_count(card)),
         # Creature-only body count and the combat profile ride along always;
         # they are READ only under `model_combat`, so a non-opted deck is
         # byte-identical and this stays a pure widening of the sim card.
-        "creature_bodies": 0 if "Land" in type_line else creature_body_count(card),
-        "combat": combat_profile(card),
+        "creature_bodies": 0 if "Land" in type_line else (
+            (1 if "Creature" in type_line else 0) if _end_step_tokens
+            else creature_body_count(card)),
+        "combat": _combat,
         # A ritual's mana and what it depends on; cast by `goldfish_turn`'s ritual
         # step only when it makes a card in hand castable this turn.
         "ritual": ritual_profile(card),
@@ -227,7 +238,7 @@ def classify(card, pool=None):
         # Krang (2026-11-25): our draw-caused triggers fire an additional time.
         "draw_trigger_doubler": draw_trigger_doubler(card),
         # What it does on a cast, an equip, an upkeep or an activation (2026-11-04).
-        "engine": engine_profile(card),
+        "engine": _engine,
         # Discard- and draw-triggered payoffs, read on every card and acted on
         # under `model_discard` only.
         "event": event_payoffs(card),

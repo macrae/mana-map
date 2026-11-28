@@ -970,3 +970,24 @@ def test_mobilize_tokens_attack_and_die_into_the_drains():
         return goldfish.run("edgar-vampires", doc=d, iterations=1500, seed=7, quiet=True,
                             _band=False)["metrics"]["clock"]["mean_noncombat_life_by_turn"]["10"]
     assert drain_by_10(bcb) > drain_by_10("") + 3
+
+
+def test_ocelot_pride_copies_the_turns_tokens_with_the_citys_blessing():
+    """Ocelot Pride (2026-11-27): an end-step Cat on a life-gain turn, then -- with the city's
+    blessing -- a copy of every token that entered this turn. Its Cat read as a body made on cast
+    and the copies not at all. One Ocelot on jaws-v1 (Shabraz gains life on every draw) holds more
+    Treasure at turn ten than a vanilla lifelink 1/1; put the bug back -- no copies -- and the
+    hoard falls back."""
+    import copy
+    from manamap.pilot import card_pool, common
+    op = card_pool.corpus_oracle()["Ocelot Pride"]
+    base = common.load_deck_cards("sharknado", branch="jaws-v1")
+
+    def hoard_by_10(text):
+        d = copy.deepcopy(base)
+        c = next(c for c in d["cards"] if c["name"] == "Willie Lumpkin, Postman")
+        c.update({"name": "Ocelot", "oracle_text": text, "type_line": "Creature — Cat",
+                  "mana_cost": "{W}", "cmc": 1.0, "colors": ["W"], "power": "1", "toughness": "1"})
+        return goldfish.run("sharknado", doc=d, iterations=1500, seed=7, quiet=True,
+                            _band=False)["metrics"]["treasure"]["mean_treasures_in_hoard_by_turn"]["10"]
+    assert hoard_by_10(op) > hoard_by_10("First strike, lifelink") + 1

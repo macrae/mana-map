@@ -5051,6 +5051,15 @@ _COPY_ENTRY_RE = re.compile(
 _SPIRIT_DRAGONS_WIN_RE = re.compile(
     r"for each colou?r, put a \+1/\+1 counter on a Dragon you control of that colou?r\. If you put "
     r"\+1/\+1 counters on five Dragons this way, you win the game", re.I)
+#: OCELOT PRIDE (2026-11-27), the only card with either clause: "At the beginning of your end step,
+#: if you gained life this turn, create a 1/1 white Cat creature token. Then if you have the city's
+#: blessing, for each token you control that entered this turn, create a token that's a copy of it."
+_END_STEP_LIFE_TOKEN_RE = re.compile(
+    r"at the beginning of your end step, if you gained life this turn, create (?:a|an|one) "
+    r"(\d+)/(\d+) (\w+) (\w+) creature token", re.I)
+_END_STEP_TOKEN_COPY_RE = re.compile(
+    r"for each token you control that entered (?:the battlefield )?this turn, create a token "
+    r"that.s a copy of it", re.I)
 _LOYALTY_LOOT_RE = re.compile(r"\+\d+: Draw a card, then discard a card", re.I)
 _ACTIVATION_DISCOUNT_RE = re.compile(
     r"abilities you activate that aren't mana abilities cost \{(\d+)\} less to activate", re.I)
@@ -5071,6 +5080,9 @@ def engine_profile(card):
            "cast_double_strike_cost": None, "cast_double_strike_pips": [],
            "draw_pump": False, "equip_haste": None, "copy_entry": False, "copy_entry_any": False,
            "spirit_dragons_win": False,
+           # Ocelot Pride: the end-step Cat on a life-gain turn, and the token copies with the
+           # city's blessing (`ascend`).
+           "end_step_life_token": None, "end_step_token_copy": None,
            "loyalty_loot": False, "activation_discount": 0, "free_with_commander": False,
            "cycling": None, "flashback": None, "end_step_wheel": False}
     _cy = _CYCLING_RE.search(text)
@@ -5105,6 +5117,12 @@ def engine_profile(card):
         _ec = _EQUIP_COST_RE.search(text)
         out["equip_haste"] = _activation_mana(_ec.group(1)) if _ec else None
     out["spirit_dragons_win"] = bool(_SPIRIT_DRAGONS_WIN_RE.search(text))
+    _elt = _END_STEP_LIFE_TOKEN_RE.search(text)
+    if _elt:
+        out["end_step_life_token"] = {"power": int(_elt.group(1)), "toughness": int(_elt.group(2)),
+                                      "type": _elt.group(4).capitalize()}
+    if _END_STEP_TOKEN_COPY_RE.search(text):
+        out["end_step_token_copy"] = {"ascend": bool(re.search(r"\bAscend\b", text))}
     _ce = _COPY_ENTRY_RE.search(text)
     out["copy_entry"] = bool(_ce)
     # CLEVER IMPERSONATOR (2026-11-27): "any nonland permanent", not only an artifact or enchantment.
