@@ -375,6 +375,8 @@ def channels_for(profile):
             "static_extra", "fruition", "folio", "spell_each_draw", "scroll_rack", "top", "dig",
             "target_draw", "self_bounce", "trisk", "x_pinger")):
         found.add("flash_window")
+    if (profile.get("engine") or {}).get("token_entry_ladder"):
+        found.add("draw")       # Belladonna Took's life, card and counters (2026-11-27)
     if (profile.get("engine") or {}).get("draw_counter_token"):
         found.add("bodies")     # a token per eight cards drawn (Ominous Seas, 2026-11-27)
     if (profile.get("engine") or {}).get("extra_land_drops"):

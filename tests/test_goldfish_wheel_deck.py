@@ -1111,3 +1111,25 @@ def test_ominous_seas_makes_a_kraken_per_eight_cards_drawn():
     seas_p = power_by_8(seas)
     cyc_p = power_by_8("Cycling {2} ({2}, Discard this card: Draw a card.)")
     assert cyc_p + 2 < seas_p < cyc_p * 1.5
+
+def test_belladonna_pays_life_then_a_card_then_counters_on_token_entries():
+    """Belladonna Took (2026-11-27): the turn's first token entering gains a life, the second draws a
+    card, the third puts a +1/+1 counter on each creature. She read as a vanilla 2/2 with an
+    unmodelled draw. Six ladders on edgar's threat-v1 (eminence tokens) draw more extra cards by
+    turn eight than six vanilla 2/2s; put the bug back -- no ladder -- and they match."""
+    import copy
+    from manamap.pilot import card_pool, common
+    bt = card_pool.corpus_oracle()["Belladonna Took"]
+    base = common.load_deck_cards("edgar-vampires", branch="threat-v1")
+    crea = [c["name"] for c in base["cards"]
+            if "Creature" in (c.get("type_line") or "") and not c.get("is_commander")][-6:]
+
+    def extra_by_8(text):
+        d = copy.deepcopy(base)
+        for i, c in enumerate(c for c in d["cards"] if c["name"] in crea):
+            c.update({"name": f"Belladonna {i}", "oracle_text": text, "cmc": 2.0,
+                      "type_line": "Creature — Halfling Citizen", "mana_cost": "{1}{W}",
+                      "colors": ["W"], "power": "2", "toughness": "2"})
+        return goldfish.run("edgar-vampires", doc=d, iterations=2000, seed=7, quiet=True,
+                            _band=False)["metrics"]["mean_extra_cards_drawn_by_turn"]["8"]
+    assert extra_by_8(bt) > extra_by_8("") + 0.3

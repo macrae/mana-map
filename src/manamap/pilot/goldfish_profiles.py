@@ -2878,6 +2878,8 @@ def draw_profile(card):
     that a silent zero was indistinguishable from a deck with no draw in it.
     """
     text = card.get("oracle_text", "") or ""
+    # Belladonna Took's ladder is read by `engine_profile` (token_entry_ladder), not here.
+    text = _TOKEN_ENTRY_LADDER_RE.sub(" ", text)
     type_line = card.get("type_line", "") or ""
     out = {"etb_draw": 0, "spell_draw": 0, "recurring_draw": 0,
            # THE OPPONENTS' HALF of a symmetric engine ("each player's draw
@@ -5072,6 +5074,13 @@ _SPIRIT_DRAGONS_WIN_RE = re.compile(
 #: OMINOUS SEAS (2026-11-27), the one card: "Whenever you draw a card, put a foreshadow counter on
 #: this enchantment. Remove eight foreshadow counters from this enchantment: Create an 8/8 blue
 #: Kraken creature token."
+#: BELLADONNA TOOK (2026-11-27), the one card: "Whenever a token you control enters, you gain 1 life
+#: if this is the first time this ability has resolved this turn. If it's the second time, draw a
+#: card. If it's the third time, put a +1/+1 counter on each creature you control."
+_TOKEN_ENTRY_LADDER_RE = re.compile(
+    r"whenever a token you control enters, you gain 1 life if this is the first time this ability "
+    r"has resolved this turn\. if it.s the second time, draw a card\. if it.s the third time, put a "
+    r"\+1/\+1 counter on each creature you control", re.I)
 _DRAW_COUNTER_TOKEN_RE = re.compile(
     r"whenever you draw a card, put an? (\w+) counter on this (?:enchantment|artifact)\. remove "
     r"(\w+) \1 counters from this (?:enchantment|artifact): create an? (\d+)/(\d+) (\w+) (\w+) "
@@ -5114,6 +5123,8 @@ def engine_profile(card):
            "extra_land_drops": 0,
            # Ominous Seas: a counter per card drawn, cashed in at N for a token; None when none.
            "draw_counter_token": None,
+           # Belladonna Took: the three-step payout on the turn's token entries.
+           "token_entry_ladder": False,
            "loyalty_loot": False, "activation_discount": 0, "free_with_commander": False,
            "cycling": None, "flashback": None, "end_step_wheel": False}
     _cy = _CYCLING_RE.search(text)
@@ -5148,6 +5159,7 @@ def engine_profile(card):
         _ec = _EQUIP_COST_RE.search(text)
         out["equip_haste"] = _activation_mana(_ec.group(1)) if _ec else None
     out["spirit_dragons_win"] = bool(_SPIRIT_DRAGONS_WIN_RE.search(text))
+    out["token_entry_ladder"] = bool(_TOKEN_ENTRY_LADDER_RE.search(text))
     _dct = _DRAW_COUNTER_TOKEN_RE.search(text)
     if _dct:
         _per = _NUMBER_WORDS.get(_dct.group(2).lower()) or (int(_dct.group(2)) if _dct.group(2).isdigit() else 0)

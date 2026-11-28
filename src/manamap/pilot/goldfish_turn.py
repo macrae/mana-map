@@ -221,6 +221,9 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
     # Extra land drops granted by permanents on the battlefield (a one-item list, so the door
     # that registers it can add to it without a nonlocal).
     extra_land_drops = [0]
+    # BELLADONNA TOOK (2026-11-27): how many ladders are out, and how often one resolved this turn.
+    token_ladders = [0]
+    token_ladder_resolved = [0]
     # OMINOUS SEAS (2026-11-27): each engine's counter count, one dict per permanent out.
     draw_counter_engines = []
     city_blessing = False
@@ -493,6 +496,8 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             end_step_discovers.append(card["engine"]["end_step_discover"])
         # AN EXTRA LAND DROP (2026-11-27, Wayward Swordtooth): on every one of our turns from now.
         extra_land_drops[0] += card["engine"]["extra_land_drops"]
+        if card["engine"]["token_entry_ladder"]:
+            token_ladders[0] += 1
         if card["engine"]["draw_counter_token"]:
             draw_counter_engines.append(dict(card["engine"]["draw_counter_token"], n=0))
         if commander_recursion:
@@ -1160,6 +1165,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
         for _rec in treasure_engines:
             _rec["seen"] = _rec["seats"] = _rec["one_seen"] = 0
         artifact_sacs_this_turn = 0
+        token_ladder_resolved[0] = 0
         noncreature_casts_this_turn = 0
         treasure_cascade_used = False
         treasures += tapped_treasures      # Mary Read's, tapped since last turn
@@ -1572,9 +1578,21 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             reported, because a loop that terminates silently cannot be told
             from one that never ran.
             """
-            nonlocal etb_chain_hits, tokens_made, blood
+            nonlocal etb_chain_hits, tokens_made, blood, etb_gained
             if is_token:
                 tokens_made += 1
+                # BELLADONNA TOOK (2026-11-27): the turn's first creature token is a life, the
+                # second a card, the third a +1/+1 counter on each creature we control. A FLOOR:
+                # Treasure and Blood are tokens too and enter through many doors, not counted here.
+                for _ in range(token_ladders[0]):
+                    token_ladder_resolved[0] += 1
+                    _rung = token_ladder_resolved[0]
+                    if _rung == 1:
+                        etb_gained += 1
+                    elif _rung == 2 and model_draw:
+                        draw_n(1)
+                    elif _rung == 3:
+                        battlefield[:] = [(e[0] + 1,) + tuple(e[1:]) for e in battlefield]
             # ANJE'S BLOOD: once a turn when one of her type enters (2026-11-24).
             if (blood_arrival_types and not blood_arrival_used[0]
                     and any(t in (type_line or "") for t in blood_arrival_types)):
