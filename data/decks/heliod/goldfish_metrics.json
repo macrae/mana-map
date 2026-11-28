@@ -101,9 +101,9 @@
       "TREASURE OFF THEIR DRAWS RESTS ON AN AUTHORED RATE. Smothering Tithe makes a Treasure per opponent draw unless that opponent pays {2}; how often a table pays is not measurable here, so TITHE_PAY_RATE (0.5, config.py) decides each draw. Every Tithe figure is conditional on it, and `try` says so when a list relies on it.",
       "DISCARD: A WHEEL THAT DRAWS 'CARDS EQUAL TO THE GREATEST NUMBER A PLAYER DISCARDED' IS A FLOOR HERE, AND THE FLOOR IS LOW. This model has no opponents holding cards, so Jace's Archivist and Windfall draw what OUR hand held -- and the gate only lets them fire when our hand is thin, which is exactly the board on which a real table pays them seven. The figure is not corrected, because the correction would be an authored opponent hand size driving a headline; read it as a lower bound and settle the question in Forge."
     ],
-    "model_version": "d7c77f59579b",
+    "model_version": "b8153e3ebb09",
     "seed": 42,
-    "targets_sha256": "1d44a68593afd97135c94490d49e41f4f656b0f50449fb2ad42124a8118db39b",
+    "targets_sha256": "95be5b0de04e472fbb0a08fd7d77ce47677ccdb1e96ff2cd32bd872238c6c34d",
     "treasure_sources_not_modelled": [
       "An Offer You Can't Refuse"
     ]
@@ -137,51 +137,83 @@
         "9": 0.2
       }
     },
+    "clock": {
+      "basis": "shares of ALL games, summing to the kill rate by turn 10. A life kill is 'combat' when the attacks dealt at least as much as everything else by the kill turn, else 'noncombat'; combo, approach, trisk and poison are their own clocks. Combat here is into an empty board.",
+      "combo_assembled_by_turn": {
+        "1": 0.0,
+        "10": 0.0,
+        "2": 0.0,
+        "3": 0.0,
+        "4": 0.0,
+        "5": 0.0,
+        "6": 0.0,
+        "7": 0.0,
+        "8": 0.0,
+        "9": 0.0
+      },
+      "kill_source_by_turn_10": {
+        "approach": 0.303,
+        "combat": 0.187,
+        "noncombat": 0.02
+      },
+      "mean_noncombat_life_by_turn": {
+        "1": 0.0,
+        "10": 6.912,
+        "2": 0.001,
+        "3": 0.017,
+        "4": 0.061,
+        "5": 0.159,
+        "6": 0.435,
+        "7": 1.094,
+        "8": 2.328,
+        "9": 4.308
+      }
+    },
     "combat": {
       "kill_by_poison_rate": 0.0,
       "kill_by_turn_rate": {
         "1": 0.0,
-        "10": 0.509,
+        "10": 0.51,
         "2": 0.0,
         "3": 0.0,
         "4": 0.0,
         "5": 0.001,
         "6": 0.01,
-        "7": 0.042,
+        "7": 0.041,
         "8": 0.139,
-        "9": 0.306
+        "9": 0.307
       },
       "kill_turn_histogram": {
-        "10": 2029,
+        "10": 2031,
         "5": 10,
-        "6": 89,
-        "7": 316,
-        "8": 976,
+        "6": 90,
+        "7": 314,
+        "8": 980,
         "9": 1673
       },
       "mean_board_power_by_turn": {
         "1": 0.072,
-        "10": 10.619,
+        "10": 10.579,
         "2": 0.237,
         "3": 0.539,
         "4": 0.733,
         "5": 1.115,
         "6": 2.031,
-        "7": 3.378,
-        "8": 5.131,
-        "9": 7.463
+        "7": 3.376,
+        "8": 5.124,
+        "9": 7.433
       },
       "mean_damage_by_turn": {
         "1": 0.0,
-        "10": 9.319,
+        "10": 9.267,
         "2": 0.078,
         "3": 0.252,
         "4": 0.489,
         "5": 0.739,
-        "6": 1.294,
-        "7": 2.436,
-        "8": 4.174,
-        "9": 6.425
+        "6": 1.293,
+        "7": 2.433,
+        "8": 4.165,
+        "9": 6.393
       },
       "mean_kill_turn": 9.022,
       "mean_poison_by_turn": {
@@ -197,7 +229,7 @@
         "9": 0.0
       },
       "median_kill_turn": 9,
-      "no_kill_by_max_turn_rate": 0.491
+      "no_kill_by_max_turn_rate": 0.49
     },
     "commander": {
       "cast_by_turn_6_rate": 0.883,
@@ -244,7 +276,7 @@
         "6": 0.017,
         "7": 0.019,
         "8": 0.023,
-        "9": 0.031
+        "9": 0.03
       },
       "mean_commander_counters_by_turn": {
         "1": 0.0,
@@ -260,15 +292,15 @@
       },
       "mean_cumulative_event_damage_by_turn": {
         "1": 0.0,
-        "10": 5.371,
+        "10": 5.34,
         "2": 0.001,
         "3": 0.017,
         "4": 0.061,
         "5": 0.14,
         "6": 0.337,
         "7": 0.773,
-        "8": 1.634,
-        "9": 3.103
+        "8": 1.632,
+        "9": 3.09
       },
       "mean_dead_wheels_in_hand_by_turn": {
         "1": 0.0,
@@ -284,31 +316,43 @@
       },
       "mean_event_damage_by_turn": {
         "1": 0.0,
-        "10": 2.267,
+        "10": 2.25,
         "2": 0.001,
         "3": 0.016,
         "4": 0.044,
         "5": 0.08,
         "6": 0.197,
         "7": 0.436,
-        "8": 0.861,
-        "9": 1.47
+        "8": 0.859,
+        "9": 1.457
       },
       "mean_first_wheel_turn": {
         "mean": null,
         "n": 0
       },
+      "mean_opponent_cards_given_by_turn": {
+        "1": 0.0,
+        "10": 2.082,
+        "2": 0.0,
+        "3": 0.005,
+        "4": 0.031,
+        "5": 0.083,
+        "6": 0.22,
+        "7": 0.493,
+        "8": 0.887,
+        "9": 1.417
+      },
       "mean_total_damage_by_turn": {
         "1": 0.0,
-        "10": 11.586,
+        "10": 11.517,
         "2": 0.078,
         "3": 0.268,
         "4": 0.533,
         "5": 0.818,
-        "6": 1.491,
-        "7": 2.872,
-        "8": 5.035,
-        "9": 7.894
+        "6": 1.49,
+        "7": 2.868,
+        "8": 5.025,
+        "9": 7.85
       },
       "mean_wheels_cast_by_turn": {
         "1": 0.0,
@@ -345,68 +389,68 @@
       "basis": "the last opponent's end step: base = the active opponent's own draws (the draw step, Howling Mine-style extras, Forced Fruition at FRUITION_OPPONENT_SPELLS_PER_TURN); reachable = base plus what our each-player and target-player draws could force with the window's mana (a dry run); reached = what the window actually did. Six off makes Approach cost only its {W}.",
       "engine_damage_by_turn": {
         "1": null,
-        "10": 1.403,
+        "10": 1.608,
         "2": null,
         "3": 0.0,
-        "4": 0.0,
-        "5": 0.023,
-        "6": 0.097,
-        "7": 0.304,
-        "8": 0.641,
-        "9": 1.104
+        "4": 0.002,
+        "5": 0.027,
+        "6": 0.119,
+        "7": 0.359,
+        "8": 0.744,
+        "9": 1.266
       },
       "engine_drawn_by_turn": {
         "1": null,
-        "10": 3.907,
+        "10": 3.9,
         "2": null,
         "3": 0.004,
         "4": 0.043,
         "5": 0.178,
         "6": 0.65,
         "7": 1.275,
-        "8": 2.17,
-        "9": 3.163
+        "8": 2.168,
+        "9": 3.162
       },
       "engine_max_x": {
-        "max": 50,
+        "max": 97,
         "median": 0,
         "p90": 2
       },
       "engine_mv_by_turn": {
         "1": null,
-        "10": 14.694,
+        "10": 15.024,
         "2": null,
         "3": 0.25,
-        "4": 0.501,
-        "5": 1.546,
-        "6": 4.025,
-        "7": 6.706,
-        "8": 9.726,
-        "9": 12.486
+        "4": 0.504,
+        "5": 1.551,
+        "6": 4.062,
+        "7": 6.795,
+        "8": 9.896,
+        "9": 12.75
       },
       "engine_saved_by_turn": {
         "1": null,
-        "10": 6.916,
+        "10": 7.201,
         "2": null,
         "3": 0.096,
-        "4": 0.203,
-        "5": 0.63,
-        "6": 1.707,
-        "7": 2.949,
-        "8": 4.393,
-        "9": 5.792
+        "4": 0.206,
+        "5": 0.635,
+        "6": 1.739,
+        "7": 3.022,
+        "8": 4.54,
+        "9": 6.022
       },
       "engine_spells_by_turn": {
         "1": null,
-        "10": 3.25,
+        "10": 3.227,
         "2": null,
         "3": 0.139,
         "4": 0.192,
         "5": 0.461,
-        "6": 1.007,
-        "7": 1.592,
-        "8": 2.231,
-        "9": 2.808
+        "6": 1.006,
+        "7": 1.586,
+        "8": 2.221,
+        "9": 2.792
       },
       "flipped_by_turn": {
         "1": 0.0,
@@ -427,26 +471,26 @@
       },
       "mean_base_discount_by_turn": {
         "1": null,
-        "10": 2.382,
+        "10": 2.381,
         "2": null,
         "3": 1.0,
         "4": 1.069,
         "5": 1.332,
         "6": 1.553,
         "7": 1.702,
-        "8": 1.879,
+        "8": 1.878,
         "9": 2.104
       },
       "mean_reached_discount_by_turn": {
         "1": null,
-        "10": 2.792,
+        "10": 2.789,
         "2": null,
         "3": 1.0,
         "4": 1.095,
         "5": 1.417,
         "6": 1.881,
-        "7": 2.117,
-        "8": 2.373,
+        "7": 2.116,
+        "8": 2.37,
         "9": 2.593
       },
       "median_reachable_discount_by_turn": {
@@ -471,7 +515,7 @@
         "6": 0.181,
         "7": 0.205,
         "8": 0.233,
-        "9": 0.264
+        "9": 0.263
       }
     },
     "interaction_castable_by_turn": {
@@ -514,7 +558,7 @@
     },
     "mean_available_mana_by_turn": {
       "1": 0.998,
-      "10": 8.765,
+      "10": 8.764,
       "2": 2.133,
       "3": 3.28,
       "4": 4.168,
@@ -526,27 +570,27 @@
     },
     "mean_bodies_by_turn": {
       "1": 0.22,
-      "10": 3.234,
+      "10": 3.194,
       "2": 0.326,
       "3": 0.466,
       "4": 0.567,
-      "5": 0.747,
-      "6": 1.1,
-      "7": 1.563,
-      "8": 2.061,
-      "9": 2.607
+      "5": 0.746,
+      "6": 1.099,
+      "7": 1.558,
+      "8": 2.048,
+      "9": 2.581
     },
     "mean_extra_cards_drawn_by_turn": {
       "1": 0.039,
-      "10": 15.871,
+      "10": 15.825,
       "2": 0.141,
       "3": 0.295,
       "4": 0.517,
       "5": 0.912,
-      "6": 1.959,
-      "7": 3.844,
-      "8": 6.789,
-      "9": 10.906
+      "6": 1.958,
+      "7": 3.841,
+      "8": 6.778,
+      "9": 10.887
     },
     "opening_hand": {
       "first_seven_land_histogram": {
@@ -588,20 +632,20 @@
         "by_turn_6_rate_assisted": 0.642,
         "label": "Heliod plus the mana to flip him ({3}{U/P} on top of {2}{W}{W})",
         "mean_turn": 5.322,
-        "mean_turn_assisted": 5.174
+        "mean_turn_assisted": 5.175
       },
       {
-        "assembled_rate": 0.548,
+        "assembled_rate": 0.547,
         "assembled_rate_assisted": 0.641,
         "by_turn_6_rate": 0.294,
         "by_turn_6_rate_assisted": 0.408,
         "label": "Psychosis Crawler or Scrawling Crawler drawn (a body that scales with our own draw, and drains beside it)",
         "mean_turn": 5.462,
-        "mean_turn_assisted": 4.903
+        "mean_turn_assisted": 4.902
       },
       {
         "assembled_rate": 0.524,
-        "assembled_rate_assisted": 0.623,
+        "assembled_rate_assisted": 0.622,
         "by_turn_6_rate": 0.229,
         "by_turn_6_rate_assisted": 0.339,
         "label": "Table draw engine plus a draw-triggered drain, both drawn",
@@ -621,9 +665,9 @@
         "assembled_rate": 0.905,
         "assembled_rate_assisted": 0.929,
         "by_turn_6_rate": 0.717,
-        "by_turn_6_rate_assisted": 0.771,
+        "by_turn_6_rate_assisted": 0.77,
         "label": "Free or cheap interaction held",
-        "mean_turn": 3.341,
+        "mean_turn": 3.342,
         "mean_turn_assisted": 3.103
       },
       {
@@ -641,16 +685,16 @@
         "by_turn_6_rate": 0.373,
         "by_turn_6_rate_assisted": 0.406,
         "label": "Win condition access (Approach, or a tutor that can actually find a sorcery)",
-        "mean_turn": 5.247,
-        "mean_turn_assisted": 5.092
+        "mean_turn": 5.246,
+        "mean_turn_assisted": 5.091
       },
       {
-        "assembled_rate": 0.794,
+        "assembled_rate": 0.793,
         "assembled_rate_assisted": 0.877,
         "by_turn_6_rate": 0.542,
         "by_turn_6_rate_assisted": 0.669,
         "label": "Heliod protected, or a flash grant that does not need him",
-        "mean_turn": 4.263,
+        "mean_turn": 4.262,
         "mean_turn_assisted": 3.795
       },
       {
@@ -659,8 +703,8 @@
         "by_turn_6_rate": 0.53,
         "by_turn_6_rate_assisted": 0.554,
         "label": "A body that can block the SEAT THAT KILLS US (giada-angels took 39 of heliod's 53 damage eliminations in run 996adb84; Kefnet needs seven cards in hand to block)",
-        "mean_turn": 3.959,
-        "mean_turn_assisted": 3.891
+        "mean_turn": 3.96,
+        "mean_turn_assisted": 3.892
       },
       {
         "assembled_rate": 0.631,
@@ -668,14 +712,14 @@
         "by_turn_6_rate": 0.373,
         "by_turn_6_rate_assisted": 0.497,
         "label": "A taxer down (attackers pay, flying or not)",
-        "mean_turn": 4.95,
-        "mean_turn_assisted": 4.596
+        "mean_turn": 4.949,
+        "mean_turn_assisted": 4.597
       }
     ],
     "treasure": {
       "engine_online_rate_by_turn": {
         "1": 0.0,
-        "10": 0.297,
+        "10": 0.298,
         "2": 0.0,
         "3": 0.028,
         "4": 0.047,
@@ -687,15 +731,15 @@
       },
       "mean_treasures_in_hoard_by_turn": {
         "1": 0.0,
-        "10": 0.894,
+        "10": 0.887,
         "2": 0.0,
         "3": 0.005,
         "4": 0.017,
         "5": 0.045,
         "6": 0.134,
         "7": 0.287,
-        "8": 0.461,
-        "9": 0.652
+        "8": 0.459,
+        "9": 0.647
       }
     }
   }

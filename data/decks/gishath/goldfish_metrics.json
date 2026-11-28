@@ -91,63 +91,81 @@
       "LIFE LOSS ON ARRIVAL COUNTS AS DAMAGE. 'Each opponent loses 1 life' (Corpse Knight) and 'deals 1 damage to each opponent' (Impact Tremors) are the same event, the same cadence and the same number against one opponent at 40 life, and only the second was priced until 2026-08-28. They are NOT the same in the rules — lifelink, damage prevention and 'whenever an opponent loses life' all separate them — and this model has none of those. Nine corpus cards read through this channel, plus Mirkwood Bats through a token-creation channel of its own.",
       "DEATH-TRIGGERED DRAIN FIRES ONLY ON THE DEATHS THIS MODEL PRODUCES. Blood Artist, Cruel Celebrant, Zulaport Cutthroat, Bastion of Remembrance, Vraan and Vein Ripper key on a creature DYING, and a death happens here in three places and nowhere else: a free sacrifice outlet converting tokens (`model_sacrifice`), a one-turn copy leaving at the end step, and the per-turn rate read off a Forge run (`model_deaths`). No blockers and no removal, so a deck with neither channel on has no deaths and the contribution is ABSENT, not zero; a deck whose kill runs through them is understated by however much that line is worth. `simulate` against a real pod is where that number lives."
     ],
-    "model_version": "ac1f8a6f777f",
+    "model_version": "b8153e3ebb09",
     "restricted_mana_counted_as_free": [
       "Ixalli's Lorekeeper (1)"
     ],
     "seed": 42,
-    "targets_sha256": "10a1c49573124d926bcf13f332d595ab5a212ae881f6aa54ca5c1512444b0b18",
+    "targets_sha256": "a7884df72a1c8f4d114a9aaeab4c08c7805a96c5b0476f506be0be9c2421c7fe",
     "treasure_sources_not_modelled": []
   },
   "metrics": {
+    "clock": {
+      "basis": "shares of ALL games, summing to the kill rate by turn 10. A life kill is 'combat' when the attacks dealt at least as much as everything else by the kill turn, else 'noncombat'; combo, approach, trisk and poison are their own clocks. Combat here is into an empty board.",
+      "kill_source_by_turn_10": {
+        "combat": 0.962
+      },
+      "mean_noncombat_life_by_turn": {
+        "1": 0.0,
+        "10": 0.0,
+        "2": 0.0,
+        "3": 0.0,
+        "4": 0.0,
+        "5": 0.0,
+        "6": 0.0,
+        "7": 0.0,
+        "8": 0.0,
+        "9": 0.0
+      }
+    },
     "combat": {
       "kill_by_poison_rate": 0.0,
       "kill_by_turn_rate": {
         "1": 0.0,
-        "10": 0.963,
+        "10": 0.962,
         "2": 0.0,
         "3": 0.0,
-        "4": 0.002,
-        "5": 0.035,
-        "6": 0.182,
-        "7": 0.497,
-        "8": 0.782,
-        "9": 0.915
+        "4": 0.003,
+        "5": 0.039,
+        "6": 0.194,
+        "7": 0.509,
+        "8": 0.783,
+        "9": 0.914
       },
       "kill_turn_histogram": {
         "10": 477,
-        "4": 23,
-        "5": 323,
-        "6": 1470,
-        "7": 3156,
-        "8": 2848,
-        "9": 1331
+        "4": 28,
+        "5": 363,
+        "6": 1547,
+        "7": 3151,
+        "8": 2745,
+        "9": 1310
       },
       "mean_board_power_by_turn": {
         "1": 0.0,
-        "10": 81.326,
+        "10": 82.398,
         "2": 0.248,
-        "3": 1.939,
-        "4": 5.714,
-        "5": 11.545,
-        "6": 20.137,
-        "7": 31.363,
-        "8": 45.189,
-        "9": 61.837
+        "3": 1.933,
+        "4": 5.683,
+        "5": 11.425,
+        "6": 19.987,
+        "7": 31.265,
+        "8": 45.305,
+        "9": 62.236
       },
       "mean_damage_by_turn": {
         "1": 0.0,
-        "10": 86.803,
+        "10": 96.577,
         "2": 0.066,
-        "3": 0.497,
-        "4": 2.88,
-        "5": 7.837,
-        "6": 15.492,
-        "7": 26.668,
-        "8": 41.713,
-        "9": 61.631
+        "3": 0.508,
+        "4": 2.986,
+        "5": 8.213,
+        "6": 16.148,
+        "7": 28.061,
+        "8": 44.141,
+        "9": 66.993
       },
-      "mean_kill_turn": 7.494,
+      "mean_kill_turn": 7.461,
       "mean_poison_by_turn": {
         "1": 0.0,
         "10": 0.0,
@@ -161,30 +179,30 @@
         "9": 0.0
       },
       "median_kill_turn": 7,
-      "no_kill_by_max_turn_rate": 0.037
+      "no_kill_by_max_turn_rate": 0.038
     },
     "commander": {
-      "cast_by_turn_6_rate": 0.405,
+      "cast_by_turn_6_rate": 0.403,
       "cast_turn_histogram": {
-        "10": 662,
+        "10": 659,
         "3": 213,
-        "4": 845,
-        "5": 1320,
-        "6": 1667,
-        "7": 1612,
-        "8": 1390,
-        "9": 895,
-        "not_by_max_turn": 1396
+        "4": 843,
+        "5": 1319,
+        "6": 1657,
+        "7": 1604,
+        "8": 1389,
+        "9": 899,
+        "not_by_max_turn": 1417
       },
-      "mean_cast_turn": 6.706,
+      "mean_cast_turn": 6.707,
       "median_cast_turn": 7
     },
     "commander_reveal": {
       "ceiling_note": "this model has no blockers; the rate is Forge's, not this model's",
       "declared": true,
-      "games_it_fired": 8290,
-      "mean_bodies": 5.226,
-      "mean_fired": 2.586,
+      "games_it_fired": 8267,
+      "mean_bodies": 5.216,
+      "mean_fired": 2.58,
       "rate": {
         "connects_per_attack": 0.7,
         "source": "sim/sythis-enchantress-vs-jarad-graveyard-vs-abaddon-n40-432faa65 (V3, 40 games): Gishath assigned to attack 60 times, the reveal trigger resolved 42 times = 0.70 per attack, read 2026-09-11 from the logs' `Combat: … assigned … to attack` and `Resolve Stack: Whenever Gishath` lines",
@@ -193,76 +211,76 @@
     },
     "interaction_castable_by_turn": {
       "1": 0.116,
-      "10": 0.55,
+      "10": 0.545,
       "2": 0.181,
-      "3": 0.162,
-      "4": 0.215,
-      "5": 0.237,
-      "6": 0.283,
-      "7": 0.346,
-      "8": 0.407,
-      "9": 0.485
+      "3": 0.161,
+      "4": 0.214,
+      "5": 0.232,
+      "6": 0.279,
+      "7": 0.342,
+      "8": 0.404,
+      "9": 0.483
     },
     "interaction_in_hand_by_turn": {
       "1": 0.751,
-      "10": 0.791,
+      "10": 0.797,
       "2": 0.767,
-      "3": 0.775,
-      "4": 0.764,
-      "5": 0.751,
-      "6": 0.748,
-      "7": 0.751,
-      "8": 0.754,
-      "9": 0.769
+      "3": 0.776,
+      "4": 0.765,
+      "5": 0.755,
+      "6": 0.753,
+      "7": 0.758,
+      "8": 0.762,
+      "9": 0.775
     },
     "iterations": 10000,
     "land_drop_hit_rate_by_turn": {
       "1": 0.999,
-      "10": 0.601,
+      "10": 0.604,
       "2": 0.998,
       "3": 0.894,
       "4": 0.747,
       "5": 0.619,
       "6": 0.555,
-      "7": 0.536,
-      "8": 0.546,
-      "9": 0.577
+      "7": 0.535,
+      "8": 0.547,
+      "9": 0.578
     },
     "mean_available_mana_by_turn": {
       "1": 0.999,
-      "10": 11.423,
+      "10": 11.456,
       "2": 2.197,
       "3": 3.641,
       "4": 4.943,
       "5": 5.958,
-      "6": 6.98,
+      "6": 6.979,
       "7": 7.945,
-      "8": 8.976,
-      "9": 10.159
+      "8": 8.98,
+      "9": 10.169
     },
     "mean_bodies_by_turn": {
       "1": 0.0,
-      "10": 12.895,
-      "2": 0.123,
-      "3": 0.581,
-      "4": 1.312,
-      "5": 2.291,
-      "6": 3.594,
-      "7": 5.314,
-      "8": 7.471,
-      "9": 10.026
+      "10": 12.387,
+      "2": 0.114,
+      "3": 0.506,
+      "4": 1.163,
+      "5": 2.053,
+      "6": 3.293,
+      "7": 4.958,
+      "8": 7.065,
+      "9": 9.567
     },
     "mean_extra_cards_drawn_by_turn": {
       "1": 0.0,
-      "10": 6.026,
+      "10": 6.199,
       "2": 0.0,
       "3": 0.007,
-      "4": 0.084,
+      "4": 0.083,
       "5": 0.349,
-      "6": 0.918,
-      "7": 1.724,
-      "8": 2.79,
-      "9": 4.219
+      "6": 0.92,
+      "7": 1.747,
+      "8": 2.856,
+      "9": 4.325
     },
     "opening_hand": {
       "first_seven_land_histogram": {
@@ -291,91 +309,91 @@
       {
         "assembled_rate": 0.979,
         "assembled_rate_assisted": 0.989,
-        "by_turn_6_rate": 0.906,
+        "by_turn_6_rate": 0.905,
         "by_turn_6_rate_assisted": 0.935,
         "label": "Ramp or fixing drawn",
         "mean_turn": 2.018,
-        "mean_turn_assisted": 1.925
+        "mean_turn_assisted": 1.927
       },
       {
         "assembled_rate": 0.711,
-        "assembled_rate_assisted": 0.847,
+        "assembled_rate_assisted": 0.845,
         "by_turn_6_rate": 0.525,
         "by_turn_6_rate_assisted": 0.668,
         "label": "Cost reducer or cheat-into-play drawn",
-        "mean_turn": 3.827,
-        "mean_turn_assisted": 3.708
+        "mean_turn": 3.824,
+        "mean_turn_assisted": 3.7
       },
       {
-        "assembled_rate": 0.885,
-        "assembled_rate_assisted": 0.937,
+        "assembled_rate": 0.886,
+        "assembled_rate_assisted": 0.938,
         "by_turn_6_rate": 0.654,
         "by_turn_6_rate_assisted": 0.752,
         "label": "Dinosaur payoff drawn (per-dino trigger engine)",
-        "mean_turn": 3.924,
-        "mean_turn_assisted": 3.583
+        "mean_turn": 3.933,
+        "mean_turn_assisted": 3.589
       },
       {
-        "assembled_rate": 0.896,
-        "assembled_rate_assisted": 0.946,
+        "assembled_rate": 0.897,
+        "assembled_rate_assisted": 0.947,
         "by_turn_6_rate": 0.697,
         "by_turn_6_rate_assisted": 0.791,
         "label": "The Gishath connection kit (haste or evasion for the 7/6)",
-        "mean_turn": 3.554,
-        "mean_turn_assisted": 3.256
+        "mean_turn": 3.557,
+        "mean_turn_assisted": 3.26
       },
       {
-        "assembled_rate": 0.407,
+        "assembled_rate": 0.408,
         "assembled_rate_assisted": 0.61,
         "by_turn_6_rate": 0.172,
         "by_turn_6_rate_assisted": 0.341,
         "label": "Enrage engine drawn",
-        "mean_turn": 6.335,
-        "mean_turn_assisted": 5.705
+        "mean_turn": 6.339,
+        "mean_turn_assisted": 5.703
       },
       {
-        "assembled_rate": 0.717,
-        "assembled_rate_assisted": 0.717,
+        "assembled_rate": 0.719,
+        "assembled_rate_assisted": 0.719,
         "by_turn_6_rate": 0.526,
         "by_turn_6_rate_assisted": 0.526,
         "label": "Protection held for the board",
-        "mean_turn": 3.859,
-        "mean_turn_assisted": 3.859
+        "mean_turn": 3.869,
+        "mean_turn_assisted": 3.869
       },
       {
-        "assembled_rate": 0.099,
-        "assembled_rate_assisted": 0.139,
-        "by_turn_6_rate": 0.02,
+        "assembled_rate": 0.1,
+        "assembled_rate_assisted": 0.14,
+        "by_turn_6_rate": 0.019,
         "by_turn_6_rate_assisted": 0.038,
         "label": "THE ONE-SIDED APOCALYPSE (stack 004): Blasphemous Act + Temple Altisaur",
-        "mean_turn": 7.852,
-        "mean_turn_assisted": 7.46
+        "mean_turn": 7.851,
+        "mean_turn_assisted": 7.471
       }
     ],
     "treasure": {
       "engine_online_rate_by_turn": {
         "1": 0.0,
-        "10": 0.281,
+        "10": 0.279,
         "2": 0.0,
         "3": 0.0,
         "4": 0.003,
         "5": 0.015,
-        "6": 0.046,
-        "7": 0.089,
-        "8": 0.146,
-        "9": 0.21
+        "6": 0.044,
+        "7": 0.086,
+        "8": 0.142,
+        "9": 0.207
       },
       "mean_treasures_in_hoard_by_turn": {
         "1": 0.0,
-        "10": 0.548,
+        "10": 0.53,
         "2": 0.0,
         "3": 0.0,
         "4": 0.002,
-        "5": 0.013,
-        "6": 0.039,
-        "7": 0.096,
-        "8": 0.197,
-        "9": 0.345
+        "5": 0.012,
+        "6": 0.037,
+        "7": 0.091,
+        "8": 0.189,
+        "9": 0.333
       }
     }
   }

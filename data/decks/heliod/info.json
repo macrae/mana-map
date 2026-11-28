@@ -16,11 +16,7 @@
     "complete": 18,
     "of": 19,
     "stale": [],
-    "older_model": [
-      "goldfish",
-      "mana",
-      "benchmark"
-    ],
+    "older_model": [],
     "invalid": [],
     "verified": true,
     "missing": [
@@ -464,13 +460,13 @@
       "verdict": {
         "state": "profile only",
         "word": "profile only",
-        "rose": 8,
-        "fell": 5,
+        "rose": 9,
+        "fell": 6,
         "no_call": 2
       },
-      "measured": false,
-      "measured_why": "net_change.json describes an older list of this branch",
+      "measured": true,
       "blind_spots": [
+        "An Offer You Can't Refuse",
         "Austere Command",
         "Cathar Commando",
         "City of Brass",
@@ -510,60 +506,62 @@
           "mulliganed",
           "extra cards by T8",
           "finisher wheel by T8",
-          "wheels cast by T10"
+          "wheels cast by T10",
+          "cards seen by T5"
         ],
         "fell": [
           "damage @T10",
           "board power @T6",
           "stall, 2 in a row",
           "interaction affordable @T6",
-          "dead wheels in hand @T5"
+          "dead wheels in hand @T5",
+          "cards handed to each opponent by T8"
         ],
         "headline": [
           {
             "measure": "damage @T10",
-            "delta": -2.2598,
+            "delta": -2.3952,
             "ci95_diff": [
-              -2.5913,
-              -1.9283
+              -2.7164,
+              -2.074
             ],
-            "mde": 0.4738,
+            "mde": 0.4591,
             "verdict": "worse",
             "unit": "mean",
             "better_is": "higher"
           },
           {
             "measure": "killed by T10",
-            "delta": 0.1317,
+            "delta": 0.1226,
             "ci95_diff": [
-              0.1187,
-              0.1447
+              0.1095,
+              0.1357
             ],
-            "mde": 0.0186,
+            "mde": 0.0187,
             "verdict": "better",
             "unit": "rate",
             "better_is": "higher"
           },
           {
             "measure": "board power @T6",
-            "delta": -0.7603,
+            "delta": -0.7088,
             "ci95_diff": [
-              -0.8247,
-              -0.6959
+              -0.7739,
+              -0.6437
             ],
-            "mde": 0.0921,
+            "mde": 0.0931,
             "verdict": "worse",
             "unit": "mean",
             "better_is": "higher"
           },
           {
             "measure": "extra cards by T8",
-            "delta": 1.2706,
+            "delta": 1.1788,
             "ci95_diff": [
-              0.9717,
-              1.5695
+              0.8795,
+              1.4781
             ],
-            "mde": 0.4272,
+            "mde": 0.4278,
             "verdict": "better",
             "unit": "mean",
             "better_is": "higher"
@@ -3274,39 +3272,39 @@
         },
         "hand_size": {
           "7": {
-            "rate": 7.0344,
+            "rate": 7.0349,
             "ci95": [
-              6.9471,
-              7.1217
+              6.9476,
+              7.1222
             ],
-            "sd": 4.454,
+            "sd": 4.4564,
             "n": 10000
           },
           "8": {
-            "rate": 8.5406,
+            "rate": 8.5425,
             "ci95": [
-              8.3977,
-              8.6835
+              8.3992,
+              8.6858
             ],
-            "sd": 7.2896,
+            "sd": 7.3128,
             "n": 10000
           },
           "9": {
-            "rate": 11.0676,
+            "rate": 11.0618,
             "ci95": [
-              10.8516,
-              11.2836
+              10.8456,
+              11.278
             ],
-            "sd": 11.0229,
+            "sd": 11.0327,
             "n": 10000
           },
           "10": {
-            "rate": 14.486,
+            "rate": 14.475,
             "ci95": [
-              14.1974,
-              14.7746
+              14.1864,
+              14.7636
             ],
-            "sd": 14.7226,
+            "sd": 14.725,
             "n": 10000
           }
         },
@@ -3342,7 +3340,7 @@
         "7": 6.169,
         "8": 6.926,
         "9": 7.777,
-        "10": 8.743
+        "10": 8.742
       },
       "fleet": "above the fleet median",
       "correlated": "missed-drop-by-five, the all-turn drop rate and the mulligan rate move together across the fleet (r = +0.96 to +0.99): they are one measurement seen three ways, all driven by land count. Read them as one signal.",
@@ -3654,7 +3652,7 @@
         "mana_by_turn": {
           "value": {
             "1": 0.998,
-            "10": 8.765,
+            "10": 8.764,
             "2": 2.133,
             "3": 3.28,
             "4": 4.168,
@@ -3692,15 +3690,15 @@
         "bodies_by_turn": {
           "value": {
             "1": 0.22,
-            "10": 3.234,
+            "10": 3.194,
             "2": 0.326,
             "3": 0.466,
             "4": 0.567,
-            "5": 0.747,
-            "6": 1.1,
-            "7": 1.563,
-            "8": 2.061,
-            "9": 2.607
+            "5": 0.746,
+            "6": 1.099,
+            "7": 1.558,
+            "8": 2.048,
+            "9": 2.581
           },
           "tier": "data",
           "weight": "detail",
@@ -3726,11 +3724,11 @@
         },
         "kill_distribution": {
           "value": {
-            "10": 2029,
+            "10": 2031,
             "5": 10,
-            "6": 89,
-            "7": 316,
-            "8": 976,
+            "6": 90,
+            "7": 314,
+            "8": 980,
             "9": 1673
           },
           "tier": "data",
@@ -3803,11 +3801,11 @@
       "max_turn": 10,
       "no_kill_by_max_turn_pct": 49,
       "kill_turn_histogram": {
-        "10": 2029,
+        "10": 2031,
         "5": 10,
-        "6": 89,
-        "7": 316,
-        "8": 976,
+        "6": 90,
+        "7": 314,
+        "8": 980,
         "9": 1673
       }
     }
@@ -4101,7 +4099,6 @@
     ]
   },
   "next": [
-    "measured under an older simulator: goldfish, mana, benchmark — the figures were right when taken; `manamap pilot regen --slug heliod` re-reads them when you want, never on its own",
     "1 logged game(s) not yet debriefed (003) — `/debrief heliod`",
     "`b3-v1` was proposed as v2.0.0 and the list has changed since — recompute its study's facts (`study heliod facts <NNN> --write --force`), read them, and propose again with `--study`, or `deck-branch heliod withdraw b3-v1`",
     "diagnosis.json describes an older list — `/diagnose-deck heliod`",

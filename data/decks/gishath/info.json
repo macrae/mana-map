@@ -17,12 +17,10 @@
     "complete": 18,
     "of": 19,
     "stale": [],
-    "older_model": [
-      "goldfish",
-      "mana",
-      "benchmark"
+    "older_model": [],
+    "invalid": [
+      "CONTEXT.md"
     ],
-    "invalid": [],
     "verified": true,
     "missing": [
       "brief"
@@ -2671,34 +2669,34 @@
           "n": 10000
         },
         "5": {
-          "rate": 0.9068,
+          "rate": 0.9064,
           "ci95": [
-            0.9009,
-            0.9123
+            0.9005,
+            0.912
           ],
           "n": 10000
         },
         "6": {
-          "rate": 0.9336,
+          "rate": 0.9334,
           "ci95": [
-            0.9286,
-            0.9383
+            0.9283,
+            0.9381
           ],
           "n": 10000
         },
         "7": {
-          "rate": 0.9562,
+          "rate": 0.9558,
           "ci95": [
-            0.952,
-            0.96
+            0.9516,
+            0.9597
           ],
           "n": 10000
         },
         "8": {
-          "rate": 0.9729,
+          "rate": 0.9728,
           "ci95": [
-            0.9695,
-            0.9759
+            0.9694,
+            0.9758
           ],
           "n": 10000
         },
@@ -2711,10 +2709,10 @@
           "n": 10000
         },
         "10": {
-          "rate": 0.9912,
+          "rate": 0.9909,
           "ci95": [
-            0.9892,
-            0.9929
+            0.9888,
+            0.9926
           ],
           "n": 10000
         }
@@ -2753,50 +2751,50 @@
           "n": 10000
         },
         "5": {
-          "rate": 0.7223,
+          "rate": 0.7224,
           "ci95": [
-            0.7134,
-            0.731
+            0.7135,
+            0.7311
           ],
           "n": 10000
         },
         "6": {
-          "rate": 0.779,
+          "rate": 0.7795,
           "ci95": [
-            0.7708,
-            0.787
+            0.7713,
+            0.7875
           ],
           "n": 10000
         },
         "7": {
-          "rate": 0.8334,
+          "rate": 0.8337,
           "ci95": [
-            0.826,
-            0.8406
+            0.8263,
+            0.8409
           ],
           "n": 10000
         },
         "8": {
-          "rate": 0.8772,
+          "rate": 0.8784,
           "ci95": [
-            0.8706,
-            0.8835
+            0.8718,
+            0.8847
           ],
           "n": 10000
         },
         "9": {
-          "rate": 0.9167,
+          "rate": 0.9179,
           "ci95": [
-            0.9111,
-            0.922
+            0.9124,
+            0.9231
           ],
           "n": 10000
         },
         "10": {
-          "rate": 0.9459,
+          "rate": 0.9466,
           "ci95": [
-            0.9413,
-            0.9502
+            0.942,
+            0.9508
           ],
           "n": 10000
         }
@@ -2833,143 +2831,143 @@
           "n": 10000
         },
         "3": {
-          "rate": 0.113,
+          "rate": 0.1132,
           "ci95": [
-            0.1069,
-            0.1194
+            0.1071,
+            0.1196
           ],
           "n": 10000
         },
         "4": {
-          "rate": 0.0684,
+          "rate": 0.069,
           "ci95": [
-            0.0636,
-            0.0735
+            0.0642,
+            0.0741
           ],
           "n": 10000
         },
         "5": {
-          "rate": 0.0459,
+          "rate": 0.0475,
           "ci95": [
-            0.042,
-            0.0502
+            0.0435,
+            0.0518
           ],
           "n": 10000
         },
         "6": {
-          "rate": 0.0407,
+          "rate": 0.0437,
           "ci95": [
-            0.037,
-            0.0448
+            0.0399,
+            0.0479
           ],
           "n": 10000
         },
         "7": {
-          "rate": 0.043,
+          "rate": 0.0468,
           "ci95": [
-            0.0392,
-            0.0472
+            0.0428,
+            0.0511
           ],
           "n": 10000
         },
         "8": {
-          "rate": 0.0447,
+          "rate": 0.0495,
           "ci95": [
-            0.0408,
-            0.0489
+            0.0454,
+            0.0539
           ],
           "n": 10000
         },
         "9": {
-          "rate": 0.0397,
+          "rate": 0.0462,
           "ci95": [
-            0.036,
-            0.0437
+            0.0423,
+            0.0505
           ],
           "n": 10000
         },
         "10": {
-          "rate": 0.0326,
+          "rate": 0.0372,
           "ci95": [
-            0.0293,
-            0.0363
+            0.0337,
+            0.0411
           ],
           "n": 10000
         }
       },
       "two_in_a_row": {
-        "rate": 0.1533,
+        "rate": 0.1591,
         "ci95": [
-          0.1464,
-          0.1605
+          0.1521,
+          0.1664
         ],
         "n": 10000
       },
       "fleet": "worse than any tracked deck",
       "from_turn": 2,
       "cause": {
-        "stall_turns": 7321,
-        "hand_empty": 981,
-        "mana_short": 6340
+        "stall_turns": 7572,
+        "hand_empty": 1095,
+        "mana_short": 6477
       },
       "late": {
         "from_turn": 7,
-        "stall_turns": 1600,
-        "hand_empty": 881,
-        "mana_short": 719,
+        "stall_turns": 1797,
+        "hand_empty": 988,
+        "mana_short": 809,
         "stall_rate": {
-          "rate": 0.04,
+          "rate": 0.0449,
           "ci95": [
-            0.0381,
-            0.042
+            0.0429,
+            0.047
           ],
           "n": 40000
         },
         "vs_floor": {
           "from_turn": 6,
-          "floor_rate": 0.0407,
-          "diff": -0.0007,
+          "floor_rate": 0.0437,
+          "diff": 0.0012,
           "ci95": [
-            -0.0052,
-            0.0035
+            -0.0034,
+            0.0056
           ],
           "excludes_zero": false
         },
         "hand_size": {
           "7": {
-            "rate": 4.5588,
+            "rate": 4.535,
             "ci95": [
-              4.5046,
-              4.613
+              4.4803,
+              4.5897
             ],
-            "sd": 2.7631,
+            "sd": 2.7913,
             "n": 10000
           },
           "8": {
-            "rate": 4.8478,
+            "rate": 4.8253,
             "ci95": [
-              4.7824,
-              4.9132
+              4.7582,
+              4.8924
             ],
-            "sd": 3.3381,
+            "sd": 3.4215,
             "n": 10000
           },
           "9": {
-            "rate": 5.3286,
+            "rate": 5.3222,
             "ci95": [
-              5.2473,
-              5.4099
+              5.2389,
+              5.4055
             ],
-            "sd": 4.146,
+            "sd": 4.2518,
             "n": 10000
           },
           "10": {
-            "rate": 5.988,
+            "rate": 5.9911,
             "ci95": [
-              5.8911,
-              6.0849
+              5.891,
+              6.0912
             ],
-            "sd": 4.9429,
+            "sd": 5.107,
             "n": 10000
           }
         },
@@ -2986,7 +2984,7 @@
         ],
         "n": 10000
       },
-      "missed_land_drop_rate": 0.2881,
+      "missed_land_drop_rate": 0.2879,
       "mulliganed": {
         "rate": 0.2107,
         "ci95": [
@@ -3001,15 +2999,15 @@
         "3": 3.628,
         "4": 4.935,
         "5": 5.992,
-        "6": 7.014,
-        "7": 8.005,
-        "8": 9.059,
-        "9": 10.209,
-        "10": 11.494
+        "6": 7.013,
+        "7": 8.004,
+        "8": 9.064,
+        "9": 10.207,
+        "10": 11.506
       },
       "fleet": "above the fleet median",
       "correlated": "missed-drop-by-five, the all-turn drop rate and the mulligan rate move together across the fleet (r = +0.96 to +0.99): they are one measurement seen three ways, all driven by land count. Read them as one signal.",
-      "mana_stdev_turn_five": 2.2122
+      "mana_stdev_turn_five": 2.2125
     },
     "decklist_sha256": "d58a86fb118247cd6bde75b3694d2f449127ad54e57db553f60b4598cb1d77cb"
   },
@@ -3128,7 +3126,7 @@
           "source": "goldfish_metrics.json"
         },
         "commander_mean_turn": {
-          "value": 6.706,
+          "value": 6.707,
           "tier": "data",
           "weight": "body",
           "definition": "mean turn the commander is first cast",
@@ -3136,7 +3134,7 @@
           "source": "goldfish_metrics.json"
         },
         "target:Ramp or fixing drawn": {
-          "value": 91,
+          "value": 90,
           "tier": "data",
           "weight": "body",
           "definition": "share of games assembling 'Ramp or fixing drawn' by turn six",
@@ -3261,15 +3259,15 @@
         "mana_by_turn": {
           "value": {
             "1": 0.999,
-            "10": 11.423,
+            "10": 11.456,
             "2": 2.197,
             "3": 3.641,
             "4": 4.943,
             "5": 5.958,
-            "6": 6.98,
+            "6": 6.979,
             "7": 7.945,
-            "8": 8.976,
-            "9": 10.159
+            "8": 8.98,
+            "9": 10.169
           },
           "tier": "data",
           "weight": "detail",
@@ -3280,15 +3278,15 @@
         "land_drops_by_turn": {
           "value": {
             "1": 0.999,
-            "10": 0.601,
+            "10": 0.604,
             "2": 0.998,
             "3": 0.894,
             "4": 0.747,
             "5": 0.619,
             "6": 0.555,
-            "7": 0.536,
-            "8": 0.546,
-            "9": 0.577
+            "7": 0.535,
+            "8": 0.547,
+            "9": 0.578
           },
           "tier": "data",
           "weight": "detail",
@@ -3299,15 +3297,15 @@
         "bodies_by_turn": {
           "value": {
             "1": 0.0,
-            "10": 12.895,
-            "2": 0.123,
-            "3": 0.581,
-            "4": 1.312,
-            "5": 2.291,
-            "6": 3.594,
-            "7": 5.314,
-            "8": 7.471,
-            "9": 10.026
+            "10": 12.387,
+            "2": 0.114,
+            "3": 0.506,
+            "4": 1.163,
+            "5": 2.053,
+            "6": 3.293,
+            "7": 4.958,
+            "8": 7.065,
+            "9": 9.567
           },
           "tier": "data",
           "weight": "detail",
@@ -3334,12 +3332,12 @@
         "kill_distribution": {
           "value": {
             "10": 477,
-            "4": 23,
-            "5": 323,
-            "6": 1470,
-            "7": 3156,
-            "8": 2848,
-            "9": 1331
+            "4": 28,
+            "5": 363,
+            "6": 1547,
+            "7": 3151,
+            "8": 2745,
+            "9": 1310
           },
           "tier": "data",
           "weight": "detail",
@@ -3355,12 +3353,12 @@
   "goldfish": {
     "seed": 42,
     "iterations": 10000,
-    "commander_mean_cast_turn": 6.706,
+    "commander_mean_cast_turn": 6.707,
     "commander_cast_by_turn_6_pct": 40,
     "targets": [
       {
         "label": "Ramp or fixing drawn",
-        "by_turn_6_pct": 91
+        "by_turn_6_pct": 90
       },
       {
         "label": "Cost reducer or cheat-into-play drawn",
@@ -3388,29 +3386,29 @@
       }
     ],
     "combat": {
-      "mean_kill_turn": 7.494,
+      "mean_kill_turn": 7.461,
       "median_kill_turn": 7,
-      "kill_by_turn_6_pct": 18,
+      "kill_by_turn_6_pct": 19,
       "kill_by_turn_8_pct": 78,
       "max_turn": 10,
       "no_kill_by_max_turn_pct": 4,
       "kill_turn_histogram": {
         "10": 477,
-        "4": 23,
-        "5": 323,
-        "6": 1470,
-        "7": 3156,
-        "8": 2848,
-        "9": 1331
+        "4": 28,
+        "5": 363,
+        "6": 1547,
+        "7": 3151,
+        "8": 2745,
+        "9": 1310
       }
     }
   },
   "engine_health": {
     "word": "EXCEPTIONAL",
-    "rate": 0.9068,
+    "rate": 0.9064,
     "ci95": [
-      0.9009,
-      0.9123
+      0.9005,
+      0.912
     ],
     "n": 10000,
     "turn": 5,
@@ -3710,7 +3708,7 @@
     ]
   },
   "next": [
-    "measured under an older simulator: goldfish, mana, benchmark — the figures were right when taken; `manamap pilot regen --slug gishath` re-reads them when you want, never on its own",
+    "1 artifact(s) fail their own gate (CONTEXT.md) — `deck-status gishath` names them; fix before anything else reads them",
     "1 logged game(s) not yet debriefed (003) — `/debrief gishath`",
     "diagnosis.json describes an older list — `/diagnose-deck gishath`",
     "engine.json's reading was written for another list — `/engine-reading gishath` rewrites it over the computed graph",

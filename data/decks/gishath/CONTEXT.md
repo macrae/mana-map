@@ -98,8 +98,8 @@ Goldfish, 10,000 seeded games, measured on v1.2.0 (V6), 2026-11-06. Each group b
 
 - share of seeded games where the commander was CAST by turn six: **40%**
 - MEDIAN turn the goldfish kills on, not the mean: **turn 7**
-- mean turn the commander is first cast: **turn 6.706**
-- Ramp or fixing drawn: **91%**
+- mean turn the commander is first cast: **turn 6.707**
+- Ramp or fixing drawn: **90%**
 - Cost reducer or cheat-into-play drawn: **52%**
 - Dinosaur payoff drawn (per-dino trigger engine): **65%**
 - The Gishath connection kit (haste or evasion for the 7/6): **70%**

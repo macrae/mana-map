@@ -20,11 +20,7 @@
     "stale": [
       "frame"
     ],
-    "older_model": [
-      "goldfish",
-      "mana",
-      "benchmark"
-    ],
+    "older_model": [],
     "invalid": [],
     "verified": true,
     "missing": [],
@@ -557,8 +553,7 @@
         "fell": 9,
         "no_call": 3
       },
-      "measured": false,
-      "measured_why": "net_change.json describes an older list of this branch",
+      "measured": true,
       "blind_spots": [
         "Banishing Light",
         "Brotherhood Regalia",
@@ -601,48 +596,48 @@
         "headline": [
           {
             "measure": "damage @T10",
-            "delta": -100.4739,
+            "delta": -90.3195,
             "ci95_diff": [
-              -108.3652,
-              -92.5826
+              -98.4878,
+              -82.1512
             ],
-            "mde": 11.2798,
+            "mde": 11.6756,
             "verdict": "worse",
             "unit": "mean",
             "better_is": "higher"
           },
           {
             "measure": "killed by T10",
-            "delta": -0.0011,
+            "delta": -0.0009,
             "ci95_diff": [
-              -0.0029,
-              0.0007
+              -0.0027,
+              0.0009
             ],
-            "mde": 0.0025,
+            "mde": 0.0026,
             "verdict": "noise",
             "unit": "rate",
             "better_is": "higher"
           },
           {
             "measure": "board power @T6",
-            "delta": -1.6741,
+            "delta": -0.6087,
             "ci95_diff": [
-              -1.9283,
-              -1.4199
+              -0.8778,
+              -0.3396
             ],
-            "mde": 0.3634,
+            "mde": 0.3846,
             "verdict": "worse",
             "unit": "mean",
             "better_is": "higher"
           },
           {
             "measure": "extra cards by T8",
-            "delta": -5.9675,
+            "delta": -5.6482,
             "ci95_diff": [
-              -6.3341,
-              -5.6009
+              -6.0321,
+              -5.2643
             ],
-            "mde": 0.5241,
+            "mde": 0.5488,
             "verdict": "worse",
             "unit": "mean",
             "better_is": "higher"
@@ -11185,7 +11180,6 @@
   },
   "next": [
     "stale: frame — regenerate against the current list (`/publish-deck` sequences it)",
-    "measured under an older simulator: goldfish, mana, benchmark — the figures were right when taken; `manamap pilot regen --slug sharknado` re-reads them when you want, never on its own",
     "DeckCheck copy is V12, sleeved is V14 — `manamap pilot deck-export sharknado --format moxfield`, paste it on DeckCheck, then `manamap pilot deck-link sharknado deckcheck <url>`",
     "DTI (2026-10-28) describes an older list — scan on DeckCheck, then `manamap pilot deckcheck sharknado --write`",
     "study 030 is open: Flare of Duplication (copy target instant or sorcery; free by sacrific — `manamap pilot study sharknado call 030 …`, then `install`",

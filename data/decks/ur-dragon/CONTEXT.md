@@ -105,9 +105,6 @@ Goldfish, 10,000 seeded games, measured on v1.3.0 (V6), 2026-09-20. Each group b
 - THE COMBAT KILL (UNVERIFIED — no passing stack): a Dragon-damage MULTIPLIER AND a Dragon to attack with: **17%**
 - Sneak Attack drawn (cheats a Dragon in off any turn; stacks 005, 009): **13%**
 - share of opening sevens the model would keep: **77%**
-- Engine online by turn 5: **37%** (95% CI 36%–38%) — brittle
-- A win route assembled by turn 6: **36%** (95% CI 35%–37%)
-- A win route assembled by turn 8: **44%** (95% CI 43%–45%)
 - Colour on curve (lands + rocks): W 88%, U 88%, B 73%, R 82%, G 91%
 - Forge (an optional probe, not a gate): last run 2026-09-10, 12/40 won (35% (95% CI 22%–52%)) on V4 — on an older list
 <!-- /ctx:gen numbers -->
@@ -139,6 +136,7 @@ The pilot's own words are the source here. The record above has the tally; games
 ## Studies
 
 <!-- ctx:gen studies -->
+- **004 open** (—) — move on to Call the Spirit Dragons ... we should measure how often we have a dragon of each color ... maintaining our sharp, flying, targete · on `spirit-v1` · open · goldfish saw 0/1 named cards
 - **003 no-change** (pilot, deck-doctor) — I have Morophon the Boundless too, which is a changeling that taps for one of each color · on `spirit-v1` · 2026-11-27 · goldfish saw 1/1 named cards · “hold morophon, move on to Call the Spirit Dragons”
 - **002 approve** (pilot, deck-doctor) — continue Dragonclaw strike + Utvara Hellkite and these two as a package deal... consider what combos Dragonclaw strike enables... Utvara Hel · 2026-11-27 · goldfish saw 1/1 named cards · “I would rather have Utvara Hellkite than Steel Hellkite, I thnink... Utvar almost feels like a secret commander”
 - **001 no-change** (pilot, deck-doctor) — Dragonclaw strike for Ur Dragon; sorcery that doubles power and toughness of target creature, then fights up to one target creature. on Ur D · 2026-11-27 · goldfish saw 1/1 named cards · “I would rather have Utvara Hellkite than Steel Hellkite, I thnink... Utvar almost feels like a secret commander”

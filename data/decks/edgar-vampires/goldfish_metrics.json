@@ -101,7 +101,7 @@
       "LIFE LOSS ON ARRIVAL COUNTS AS DAMAGE. 'Each opponent loses 1 life' (Corpse Knight) and 'deals 1 damage to each opponent' (Impact Tremors) are the same event, the same cadence and the same number against one opponent at 40 life, and only the second was priced until 2026-08-28. They are NOT the same in the rules — lifelink, damage prevention and 'whenever an opponent loses life' all separate them — and this model has none of those. Nine corpus cards read through this channel, plus Mirkwood Bats through a token-creation channel of its own.",
       "DEATH-TRIGGERED DRAIN FIRES ONLY ON THE DEATHS THIS MODEL PRODUCES. Blood Artist, Cruel Celebrant, Zulaport Cutthroat, Bastion of Remembrance, Vraan and Vein Ripper key on a creature DYING, and a death happens here in three places and nowhere else: a free sacrifice outlet converting tokens (`model_sacrifice`), a one-turn copy leaving at the end step, and the per-turn rate read off a Forge run (`model_deaths`). No blockers and no removal, so a deck with neither channel on has no deaths and the contribution is ABSENT, not zero; a deck whose kill runs through them is understated by however much that line is worth. `simulate` against a real pod is where that number lives."
     ],
-    "model_version": "0941a845ac3c",
+    "model_version": "b8153e3ebb09",
     "pilot_policy": {
       "rules": [
         "sac-pref"
@@ -109,7 +109,7 @@
       "sha": "5a8d962f81ed"
     },
     "seed": 42,
-    "targets_sha256": "0e5462f0be7c4b0c6379809cf227ba1261962e16353bc932db430bc5c4678967",
+    "targets_sha256": "1394e972650491c7bfd8376305d617ee887f5ed05fff9824bb1565f6c594b27e",
     "treasure_sources_not_modelled": []
   },
   "metrics": {
@@ -376,15 +376,15 @@
     },
     "mean_bodies_by_turn": {
       "1": 0.233,
-      "10": 11.169,
+      "10": 10.991,
       "2": 0.885,
-      "3": 2.154,
-      "4": 2.847,
-      "5": 3.532,
-      "6": 4.33,
-      "7": 5.506,
-      "8": 6.901,
-      "9": 8.515
+      "3": 2.152,
+      "4": 2.833,
+      "5": 3.501,
+      "6": 4.276,
+      "7": 5.425,
+      "8": 6.788,
+      "9": 8.37
     },
     "mean_extra_cards_drawn_by_turn": {
       "1": 0.0,

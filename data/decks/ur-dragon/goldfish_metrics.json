@@ -21,7 +21,6 @@
       "Desolation of Smaug",
       "Dragon Tempest",
       "Drakuseth, Maw of Flames",
-      "Firespitter Whelp",
       "Flawless Maneuver",
       "Generous Gift",
       "Glorybringer",
@@ -91,12 +90,12 @@
       "LIFE LOSS ON ARRIVAL COUNTS AS DAMAGE. 'Each opponent loses 1 life' (Corpse Knight) and 'deals 1 damage to each opponent' (Impact Tremors) are the same event, the same cadence and the same number against one opponent at 40 life, and only the second was priced until 2026-08-28. They are NOT the same in the rules — lifelink, damage prevention and 'whenever an opponent loses life' all separate them — and this model has none of those. Nine corpus cards read through this channel, plus Mirkwood Bats through a token-creation channel of its own.",
       "DEATH-TRIGGERED DRAIN FIRES ONLY ON THE DEATHS THIS MODEL PRODUCES. Blood Artist, Cruel Celebrant, Zulaport Cutthroat, Bastion of Remembrance, Vraan and Vein Ripper key on a creature DYING, and a death happens here in three places and nowhere else: a free sacrifice outlet converting tokens (`model_sacrifice`), a one-turn copy leaving at the end step, and the per-turn rate read off a Forge run (`model_deaths`). No blockers and no removal, so a deck with neither channel on has no deaths and the contribution is ABSENT, not zero; a deck whose kill runs through them is understated by however much that line is worth. `simulate` against a real pod is where that number lives."
     ],
-    "model_version": "ac1f8a6f777f",
+    "model_version": "b8153e3ebb09",
     "restricted_mana_counted_as_free": [
       "Delighted Halfling (1)"
     ],
     "seed": 42,
-    "targets_sha256": "ec26b36dd8f42786c2e883432aebc72ef29dccfd87c5edb5c1d7f3eaf3dcc474",
+    "targets_sha256": "ebe74c3cb78eb0fc157b0f31ead0cc39794ab9d2e6f9403da082aab8f59c5f4e",
     "treasure_sources_not_modelled": [
       "Atsushi, the Blazing Sky",
       "Gadrak, the Crown-Scourge",
@@ -104,6 +103,49 @@
     ]
   },
   "metrics": {
+    "clock": {
+      "basis": "shares of ALL games, summing to the kill rate by turn 10. A life kill is 'combat' when the attacks dealt at least as much as everything else by the kill turn, else 'noncombat'; combo, approach, trisk and poison are their own clocks. Combat here is into an empty board.",
+      "five_colour_dragons_by_turn": {
+        "1": 0.0,
+        "10": 0.107,
+        "2": 0.0,
+        "3": 0.0,
+        "4": 0.0,
+        "5": 0.0,
+        "6": 0.002,
+        "7": 0.01,
+        "8": 0.033,
+        "9": 0.066
+      },
+      "kill_source_by_turn_10": {
+        "combat": 0.934,
+        "noncombat": 0.015
+      },
+      "mean_dragon_colours_by_turn": {
+        "1": 0.0,
+        "10": 3.1,
+        "2": 0.0,
+        "3": 0.097,
+        "4": 0.329,
+        "5": 0.828,
+        "6": 1.348,
+        "7": 1.874,
+        "8": 2.351,
+        "9": 2.762
+      },
+      "mean_noncombat_life_by_turn": {
+        "1": 0.0,
+        "10": 18.779,
+        "2": 0.003,
+        "3": 0.095,
+        "4": 0.508,
+        "5": 1.512,
+        "6": 3.327,
+        "7": 6.033,
+        "8": 9.482,
+        "9": 13.779
+      }
+    },
     "combat": {
       "kill_by_poison_rate": 0.0,
       "kill_by_turn_rate": {
@@ -196,15 +238,15 @@
       "9": 0.721
     },
     "interaction_in_hand_by_turn": {
-      "1": 0.859,
+      "1": 0.846,
       "10": 0.888,
-      "2": 0.866,
-      "3": 0.878,
+      "2": 0.858,
+      "3": 0.876,
       "4": 0.879,
-      "5": 0.868,
+      "5": 0.867,
       "6": 0.858,
       "7": 0.854,
-      "8": 0.865,
+      "8": 0.864,
       "9": 0.877
     },
     "iterations": 10000,
