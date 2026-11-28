@@ -139,13 +139,15 @@ The pilot's own words are the source here. The record above has the tally; games
 ## Studies
 
 <!-- ctx:gen studies -->
+- **009 no-change** (pilot, deck-doctor) — fix black!!! — black sources on spirit-v1 are 9 short of target (21 of 30); fix it with lands or fixing · on `spirit-v1` · 2026-11-28 · “stage Call for Crux of Fate, no land changes”
+- **008 approve** (pilot, deck-doctor) — yeah, we need to keep Garruk's !!!!! — Call the Spirit Dragons stays in the branch, so what does it replace instead? · on `spirit-v1` · 2026-11-28 · goldfish saw 2/2 named cards · “stage Call for Crux of Fate, no land changes; garukk's is back in baby! I can live with it!”
 - **007 approve** (pilot, deck-doctor, card-scout) — eh, we have enough green I feel like... ok we need more white and black dragons, and we can cut steel hellkite, it feels of base now :) more · on `spirit-v1` · 2026-11-28 · goldfish saw 1/1 named cards · “yes! stage Shadrix Silverquill for Steel Hellkite on spirit-v1; easy call”
 - **006 approve** (pilot, deck-doctor, card-scout) — multi-colored dragons count for many different colors, so it's a way to increase color distribution... what type of dragon optimizations exi · on `spirit-v1` · 2026-11-28 · “yes, Galazeth Prismari in for Gadrak, the Crown-Scourge! excellent choice! ... nicol bolas is too expensive!!! Sonic Shr”
 - **005 approve** (pilot, deck-doctor) — open a study for Mox Jasper and Scaled nurturer on the Spirit Dragons branch (spirit-v1). it's objective is still reigning hell fire, but we · on `spirit-v1` · 2026-11-28 · goldfish saw 3/3 named cards · “hold Nurturer and Jasper; no change; stage Ziatora for Thunderbreak”
 - **004 approve** (pilot, deck-doctor) — move on to Call the Spirit Dragons ... we should measure how often we have a dragon of each color ... maintaining our sharp, flying, targete · on `spirit-v1` · 2026-11-28 · goldfish saw 1/1 named cards · “Call the Spirit Dragons for Garruk's sounds right...”
 - **003 no-change** (pilot, deck-doctor) — I have Morophon the Boundless too, which is a changeling that taps for one of each color · on `spirit-v1` · 2026-11-27 · goldfish saw 1/1 named cards · “hold morophon, move on to Call the Spirit Dragons”
 - **002 approve** (pilot, deck-doctor) — continue Dragonclaw strike + Utvara Hellkite and these two as a package deal... consider what combos Dragonclaw strike enables... Utvara Hel · 2026-11-27 · goldfish saw 1/1 named cards · “I would rather have Utvara Hellkite than Steel Hellkite, I thnink... Utvar almost feels like a secret commander”
-- **001 no-change** (pilot, deck-doctor) — Dragonclaw strike for Ur Dragon; sorcery that doubles power and toughness of target creature, then fights up to one target creature. on Ur D · 2026-11-27 · goldfish saw 1/1 named cards · “I would rather have Utvara Hellkite than Steel Hellkite, I thnink... Utvar almost feels like a secret commander”
+- … 1 earlier: `manamap pilot study ur-dragon list`
 <!-- /ctx:gen studies -->
 
 ## Change history

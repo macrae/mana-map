@@ -20,9 +20,7 @@
     "of": 19,
     "stale": [],
     "older_model": [],
-    "invalid": [
-      "CONTEXT.md"
-    ],
+    "invalid": [],
     "verified": true,
     "missing": [
       "brief"
@@ -47,8 +45,8 @@
       "proposal": null,
       "base_version": 6,
       "size": 100,
-      "add": 3,
-      "out": 3,
+      "add": 4,
+      "out": 4,
       "cards": [
         {
           "name": "Ancient Gold Dragon",
@@ -107,6 +105,10 @@
           "is_new": false
         },
         {
+          "name": "Call the Spirit Dragons",
+          "is_new": true
+        },
+        {
           "name": "Canopy Vista",
           "is_new": false
         },
@@ -132,10 +134,6 @@
         },
         {
           "name": "Command Tower",
-          "is_new": false
-        },
-        {
-          "name": "Crux of Fate",
           "is_new": false
         },
         {
@@ -441,27 +439,20 @@
       ],
       "has_cards": true,
       "study": {
-        "id": "007",
-        "question": "eh, we have enough green I feel like... ok we need more white and black dragons, and we can cut steel hellkite, it feels of base now :) more research, dig deeper, we also need tutors to find the right dragons if we have 3 colors on the board and call of the spirit dragon, we need to tutor for and find the other 2 colors: dragons that tutor for dragons are great, especially ones that pump up our lower end colors",
+        "id": "009",
+        "question": "fix black!!! — black sources on spirit-v1 are 9 short of target (21 of 30); fix it with lands or fixing",
         "branch": "spirit-v1",
-        "file": "007-eh-we-have-enough-green-i-feel-like-ok-we-need-m.json",
-        "decision": "approve",
+        "file": "009-fix-black-black-sources-on-spirit-v1-are-9-short.json",
+        "decision": "no-change",
         "decided_by": [
           "pilot",
-          "deck-doctor",
-          "card-scout"
+          "deck-doctor"
         ],
-        "pilot_words": "yes! stage Shadrix Silverquill for Steel Hellkite on spirit-v1; easy call",
+        "pilot_words": "stage Call for Crux of Fate, no land changes",
         "decided_at": "2026-11-28",
         "opened": "2026-11-28",
-        "swap": {
-          "out": "Steel Hellkite",
-          "in": null
-        },
-        "goldfish_saw": [
-          1,
-          1
-        ]
+        "swap": null,
+        "goldfish_saw": null
       },
       "objective": {
         "axis": "kill_by_10",
@@ -470,7 +461,7 @@
       },
       "summary": {
         "title": "Dragons of every colour, so Call the Spirit Dragons can win",
-        "blurb": "Keeps the flying, burning Dragon plan and swaps in gold Dragons that add the thin colours (Ziatora, Galazeth Prismari, Shadrix Silverquill) plus Call the Spirit Dragons for indestructible Dragons and a five-colour win.",
+        "blurb": "Keeps the flying, burning Dragon plan and Garruk's card draw, swaps in gold Dragons that add the thin colours (Ziatora, Galazeth Prismari, Shadrix Silverquill), and trades Crux of Fate for Call the Spirit Dragons: indestructible Dragons, a five-colour win, and black that casts on curve.",
         "by": "jarvis",
         "at": "2026-11-28"
       }
@@ -4817,10 +4808,13 @@
       "question": "fix black!!! — black sources on spirit-v1 are 9 short of target (21 of 30); fix it with lands or fixing",
       "branch": "spirit-v1",
       "file": "009-fix-black-black-sources-on-spirit-v1-are-9-short.json",
-      "decision": "open",
-      "decided_by": [],
-      "pilot_words": "",
-      "decided_at": null,
+      "decision": "no-change",
+      "decided_by": [
+        "pilot",
+        "deck-doctor"
+      ],
+      "pilot_words": "stage Call for Crux of Fate, no land changes",
+      "decided_at": "2026-11-28",
       "opened": "2026-11-28",
       "swap": null,
       "goldfish_saw": null
@@ -4830,10 +4824,13 @@
       "question": "yeah, we need to keep Garruk's !!!!! — Call the Spirit Dragons stays in the branch, so what does it replace instead?",
       "branch": "spirit-v1",
       "file": "008-yeah-we-need-to-keep-garruk-s-call-the-spirit-dr.json",
-      "decision": "open",
-      "decided_by": [],
-      "pilot_words": "",
-      "decided_at": null,
+      "decision": "approve",
+      "decided_by": [
+        "pilot",
+        "deck-doctor"
+      ],
+      "pilot_words": "stage Call for Crux of Fate, no land changes; garukk's is back in baby! I can live with it!",
+      "decided_at": "2026-11-28",
       "opened": "2026-11-28",
       "swap": {
         "out": null,
@@ -6317,11 +6314,8 @@
     ]
   },
   "next": [
-    "1 artifact(s) fail their own gate (CONTEXT.md) — `deck-status ur-dragon` names them; fix before anything else reads them",
-    "branch `spirit-v1` is open (latest study 007) — keep staging, or `manamap pilot deck-branch ur-dragon propose spirit-v1 --study <NNN>` on the pilot's word, or `withdraw`",
+    "branch `spirit-v1` is open (latest study 009) — keep staging, or `manamap pilot deck-branch ur-dragon propose spirit-v1 --study <NNN>` on the pilot's word, or `withdraw`",
     "branch `utvara-v1` has no study — `manamap pilot study ur-dragon new \"<question>\" --branch utvara-v1`, then add the agents' answers, call, install",
-    "study 009 is open: fix black!!! — black sources on spirit-v1 are 9 short of target (21 of — `manamap pilot study ur-dragon call 009 …`, then `install`",
-    "study 008 is open: yeah, we need to keep Garruk's !!!!! — Call the Spirit Dragons stays i — `manamap pilot study ur-dragon call 008 …`, then `install`",
     "diagnosis.json describes an older list — `/diagnose-deck ur-dragon`",
     "engine.json's reading was written for another list — `/engine-reading ur-dragon` rewrites it over the computed graph",
     "open questions routed: diagnose ×6, goldfish ×11, research-strategy ×6, resolve-stack ×11"
