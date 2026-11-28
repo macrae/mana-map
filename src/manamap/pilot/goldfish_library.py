@@ -37,6 +37,7 @@ from manamap.pilot.goldfish_profiles import (
     discard_to_top,
     draw_trigger_doubler,
     land_gate,
+    mana_gate,
     engine_profile,
     tutor_filter,
     tutor_reaches,
@@ -218,6 +219,7 @@ def classify(card, pool=None):
         "produces_gross": 0 if "Land" in type_line else (
             net_produced_mana(card.get("oracle_text"), type_line)[1]),
         "land_mana_bonus": 0 if "Land" in type_line else _land_mana_bonus(text),
+        "mana_gate": mana_gate(card),
         # THE FRONT FACE DECIDES (2026-11-27, Legion's Landing): a transform card whose BACK is a land
         # is cast as its front, and the front's entry token is a body.
         "bodies": 0 if "Land" in _body_type_line else (

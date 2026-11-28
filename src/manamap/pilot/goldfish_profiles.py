@@ -4975,6 +4975,26 @@ _LAND_GATED_MODE_RE = re.compile(
 _LAND_FILTER_RE = re.compile(r"\{([WUBRG])/([WUBRG])\}, \{T\}: Add ([^.\n]+)", re.I)
 
 
+#: A NONLAND ROCK WHOSE ONLY MANA NEEDS A CREATURE TYPE (2026-11-28, Mox Jasper: "{T}: Add one
+#: mana of any color. Activate only if you control a Dragon."). It read as a free Arcane Signet
+#: from turn one. Corpus sweep of nonland "Add …. Activate only if you control a/an …": three
+#: cards. Mox Jasper is gated on a type; Fanatic of Rhonas and Whisperer of the Wilds tap for {G}
+#: unconditionally and only their ferocious mode is gated (power 4, not a type), which is unread.
+_ROCK_TYPE_GATE_RE = re.compile(
+    r"\{T\}[^:\n]*: ?Add ([^.\n]+)\.\s*Activate only if you control an? ([A-Z][a-z]+)\.", re.M)
+
+
+def mana_gate(card):
+    """The creature type a nonland rock's ONLY mana ability needs, or None."""
+    text = _REMINDER_RE.sub(" ", card.get("oracle_text") or "")
+    if "Land" in (card.get("type_line") or ""):
+        return None
+    m = _ROCK_TYPE_GATE_RE.search(text)
+    if not m or re.search(r"\bAdd\b", text[:m.start()]):
+        return None
+    return m.group(2)
+
+
 def land_gate(card):
     """How this land's colours depend on the board. `None` for a plain land; else
     `{"base", "gated", "types", "artifact", "colors", "one_of"}`."""

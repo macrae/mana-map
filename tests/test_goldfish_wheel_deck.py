@@ -1212,3 +1212,32 @@ def test_an_open_branchs_add_does_not_strand_the_declaration():
     assert dg.declaration_fits(t, {"Utvara Hellkite"}, in_flight=set()) == {"payoff": ["Glorybringer"]}
     assert "Utvara Hellkite" in dg._open_branch_adds("ur-dragon", None)
     assert "Glorybringer" not in dg._open_branch_adds("ur-dragon", None)
+
+
+def _ur_dragon_rocks(text):
+    import copy
+    from manamap.pilot import common
+    base = common.load_deck_cards("ur-dragon")
+    d = copy.deepcopy(base)
+    k = 0
+    for c in d["cards"]:
+        tl = c.get("type_line") or ""
+        if k < 6 and "Land" not in tl and "Dragon" not in tl and c["name"] != "The Ur-Dragon":
+            k += 1
+            c.update({"name": f"Gated Rock {k}", "oracle_text": text, "type_line": "Legendary Artifact",
+                      "mana_cost": "{0}", "cmc": 0, "colors": [], "power": None, "toughness": None,
+                      "layout": "normal"})
+    assert k == 6
+    return goldfish.run("ur-dragon", doc=d, iterations=1500, seed=7, quiet=True,
+                        _band=False)["metrics"]["mean_available_mana_by_turn"]
+
+
+def test_mox_jasper_makes_mana_only_once_a_dragon_is_out():
+    """Mox Jasper (2026-11-28): "Activate only if you control a Dragon" read as a free Arcane Signet
+    from turn one. Six copies on ur-dragon now make no more on turn two than six blanks, and less
+    than the same rock with no condition; put the bug back and they read as the ungated rock."""
+    from manamap.pilot import card_pool
+    jasper = _ur_dragon_rocks(card_pool.corpus_oracle()["Mox Jasper"])
+    free = _ur_dragon_rocks("{T}: Add one mana of any color.")
+    assert jasper["2"] < free["2"] - 0.3
+    assert jasper["6"] > jasper["2"] + 3

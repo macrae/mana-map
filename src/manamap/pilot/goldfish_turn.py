@@ -207,6 +207,11 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
 
     lands_in_play = 0
     rock_production = 0
+    # A ROCK GATED ON A CREATURE TYPE (2026-11-28, Mox Jasper): [type, mana, colours, on]. It
+    # joins `rock_production` at the start of the first turn we control that type, and stays
+    # on (the goldfish rarely loses a creature): a Dragon cast mid-turn turns it on next turn,
+    # a floor.
+    gated_rocks = []
     # EMINENCE IS ON FROM TURN ONE. It works from the command zone, so it is
     # live before the commander is ever cast and cannot be removed — which is
     # exactly why leaving it unmodelled mispriced the whole deck rather than
@@ -1097,6 +1102,18 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
     # pilot named: turns after it landed, by the commander's event profile.
     commander_first_counter = {}
 
+    def _controls_type(t):
+        """Do we control a permanent of creature type `t` (board creatures, the commander)?"""
+        for _i, _e in enumerate(battlefield):
+            _card = (_e[12] or {}).get("card") if len(_e) > 12 and _e[12] else None
+            if (_card is not None and t in _card["subtypes"]) or t in (creature_types[_i] or ""):
+                return True
+        for _ct, _t0 in ((commander_card, commander_turn), (partner, partner_turn)):
+            if _ct and _t0 is not None and (t in (_ct.get("subtypes") or ())
+                                            or t in (_ct.get("type_line") or "")):
+                return True
+        return False
+
     def _spirit_dragons_match():
         """How many of the five colours can each go to a DIFFERENT Dragon we control (a
         bipartite matching). Board Dragons by their own types or a changeling's subtypes;
@@ -1537,6 +1554,11 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                 if eng["recurring_each_player_draw"]:
                     opponent_draws_this_turn += eng["recurring_each_player_draw"]
 
+        for _g in gated_rocks:
+            if not _g[3] and _controls_type(_g[0]):
+                _g[3] = True
+                rock_production += _g[1]
+                sources.extend([_g[2]] * _g[1])
         pool = lands_in_play * (1 + land_mana_bonus) + rock_production
         # Reported WITHOUT the stockpile, so this series keeps meaning exactly
         # what it has always meant: repeatable mana per turn. Treasures are a
@@ -3701,7 +3723,9 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             nonlocal rock_production, token_multiplier, treasure_multiplier, treasure_bonus
             nonlocal death_trigger_mult, life_loss_mult
             nonlocal first_right_card_turn
-            if c["produces"] > 0:
+            if c["produces"] > 0 and c["mana_gate"]:
+                gated_rocks.append([c["mana_gate"], c["produces"], c["colors"] or frozenset(), False])
+            elif c["produces"] > 0:
                 rock_production += c["produces"]
                 sources.extend([c["colors"] or frozenset()] * max(c["produces"], c["produces_gross"]))
             if model_discard and has_event_payoff(c["event"]):
@@ -3856,12 +3880,16 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                         # constraint-only flag cannot raise a cast rate.
                         colors = frozenset().union(*sources) if sources else frozenset()
                         made = max(1, min(len(colors), 5))
+                    if card["mana_gate"]:
+                        gated_rocks.append([card["mana_gate"], made, colors, False])
+                        made = 0
                     rock_production += made
                     # A rock adds as many sources as it makes mana — tracked always,
                     # for the same reason the land above is. A SIGNET'S GROSS, not its
                     # net (2026-11-04): {1}, {T}: Add {W}{U} adds one mana to the turn
                     # and still pays both of its colours.
-                    sources.extend([colors] * max(made, card["produces_gross"]))
+                    if made:
+                        sources.extend([colors] * max(made, card["produces_gross"]))
                     _note_cast(card)
                     # THE FLAG THE ROCK SET IS ACTED ON (2026-11-04): Mind Stone's draw was read
                     # and this door never told anyone. Spent at the end of the main phase.
