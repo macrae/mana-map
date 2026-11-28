@@ -282,6 +282,7 @@ One line each for the older games: 001 (2026-10-06, no result): Sol Ring fast st
 ## Studies
 
 <!-- ctx:gen studies -->
+- **047 approve** (pilot, deck-doctor) — I have a generous plunderer, is he in any open branch? sharknado possibly? ... it feels good in sharknado · on `jaws-v1` · 2026-11-27 · goldfish saw 1/1 named cards · “stage it for Talisman, next card coming...”
 - **046 no-change** (pilot, deck-doctor) — i have no idea which deck would benefit most from this, Shabraz or Heliod... but Clever Impoersonator enters as a copy of ANY PERMANENT on t · on `jaws-v1` · 2026-11-27 · goldfish saw 1/1 named cards · “stage it for mirrormade in heliod, next card coming.”
 - **045 no-change** (pilot, deck-doctor) — Cephalid Broker for Shabraz/Brallin; tap to draw two, discard two. untapping this thing would make this broken · on `jaws-v1` · 2026-11-27 · goldfish saw 1/1 named cards · “hold it, next card coming.”
 - **044 no-change** (pilot, deck-doctor) — whirlpool warrior 2/2 merfolk... asymmetric card draw that can buff shabraz if I have a lot of cards in hand, then I can sac the creature an · on `jaws-v1` · 2026-11-27 · goldfish saw 1/1 named cards · “hold it with the others”
@@ -289,8 +290,7 @@ One line each for the older games: 001 (2026-10-06, no result): Sol Ring fast st
 - **042 no-change** (pilot, deck-doctor) — and this 2 drop human is dope!!! · on `jaws-v1` · 2026-11-26 · goldfish saw 1/1 named cards · “hold these cards for later consideration.”
 - **041 no-change** (pilot, deck-doctor) — jfc.. this mfer too · on `jaws-v1` · 2026-11-26 · goldfish saw 1/1 named cards · “hold these cards for later consideration.”
 - **040 no-change** (pilot, deck-doctor) — this one looks good... 2/2 human with card draw on it.. but copying an instant or sorcery for the cost of it plus one red is :chefs kiss:!!! · on `jaws-v1` · 2026-11-26 · goldfish saw 1/1 named cards · “hold these cards for later consideration.”
-- **039 approve** (pilot, deck-doctor) — magus is a goated wheel on legs... probably should make room for that one in here, yeah!? · on `jaws-v1` · 2026-11-26 · goldfish saw 1/1 named cards · “yes, swap Valeria for Magus and push it”
-- … 38 earlier: `manamap pilot study sharknado list`
+- … 39 earlier: `manamap pilot study sharknado list`
 <!-- /ctx:gen studies -->
 
 ## Change history

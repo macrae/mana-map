@@ -1,0 +1,276 @@
+{
+  "id": "018",
+  "slug": "edgar-vampires",
+  "branch": "threat-v1",
+  "question": "opening the Reconnaissance study is a good idea.. the goldfish can't measure this amount of interaction, we need the strategists... make the case based on the strentgs, weaknesses, alignment and an overall recommendation if it improves the deck in any real way",
+  "opened": "2026-11-27",
+  "decided_at": "2026-11-27",
+  "cards": [
+    "Reconnaissance"
+  ],
+  "swap": {
+    "out": null,
+    "in": "Reconnaissance"
+  },
+  "contributions": [
+    {
+      "agent": "strategist",
+      "model": "sonnet",
+      "slice": "facts, threat-v1 list and why, context, keep list, captain's log, strategy companion",
+      "text": "Recommendation: NO CHANGE. Reconnaissance does not improve threat-v1 in any real way I can support. I did not write `data/decks/edgar-vampires/.agent-out/strategist-018.md`. My charter forbids writing files, so the full answer is below and Jarvis can save it.\n\nSTRENGTHS (argument, then evidence)\n- Argument: it is a free, instant way to bank attack triggers. Edgar's attack puts a +1/+1 counter on each Vampire, and Reconnaissance lets him pull out afterwards, so he swings without losing his counters.\n- It fits the other attack-trigger cards: Sanctum Seeker, Tithe Drinker, Crossway Troublemakers (deathtouch and lifelink on attackers) and Vish Kal. A blocked attacker comes out of combat, untaps and blocks on the crack-back. After first-strike damage it also acts as pseudo-vigilance.\n- Evidence: the oracle text is verified (S-950189de-04), and Drana and Linvala (0.81) and Bloodtithe Harvester (0.80) are the nearest neighbours by function (S-950189de-06).\n- Most of the attack-trigger cards named above (Edgar's pump, Seeker, Tithe Drinker, Crossway) do not need the attacker to survive the swing, because the trigger fires on the declaration.\n\nWEAKNESSES\n- Evidence: the goldfish cannot read it. It is dark, with the attack_enabler channel off (S-950189de-07). The paired rows (damage @T10 -7.38 [-8.21, -6.56], board power @T6 -1.64) only measure what the slot cost, and a blind result like this decides nothing.\n- Argument: it does nothing on its own. It adds no draw and no body, and it is a W enchantment, so the A table's enchantment removal can hit it.\n- Argument: the deck's losses did not come from combat blocks. The record is 1 win, 5 losses; wipes ended 3 games, a combo 1, a race 1 and a stall 1 (S-950189de-01). The captain's log I searched has no game lost to a block or to Edgar dying in combat. The complaints are wipes, running out of steam by T8-10, and a clock the deck could not block.\n- Argument: Edgar has first strike, so blockers rarely kill him. His real risk is removal, and Reconnaissance does not touch that.\n- Argument: it does not help against a sweeper, and it gives no card flow. The pilot requires a draw axis on every Edgar change.\n\nALIGNMENT\n- Argument: the identity is blood drain, life gain, action at a distance and ferocious, with Vampires as fuel and not the engine. Log 008's win came from tokens converting through Blood Artist, an Altar mana burst and Edgar swinging, not from careful combat.\n- strategy:conversion.combat-channel says combat converts badly in a pod: three sets of blockers, one step a turn, and an attack opens you to the other two seats. A card that polishes combat serves the weakest channel in the deck.\n- strategy:multiplayer.commander-insurance asks how critical the commander is and what removal the table runs. Boros Charm, Selfless Spirit and Giver of Runes already cover that in the branch, and the recon (S-950189de-05) says protection is already above consensus.\n- Argument: the pilot's idea works best in a combat-first Edgar. His own refactor moved away from that, and recon S-950189de-03 describes a Bracket 3 Edgar that wins by combat with a drain rider.\n\nRECOMMENDATION: no change. The upside is real but narrow, and no log game was lost to what it fixes.\n- If the pilot overrides this, the cut should be a redundant fuel body. I name Markov Purifier, but I did not read its text this run, so treat that as unverified.\n- It must not be a land, a keep, protection or card draw.\n- The lightest test is a table trial: log each game where a block or attacker loss actually mattered. A scenario slice (`sim-scenario`) cannot settle this.\n\nopen: Does the A table's removal, and not blocks, take Edgar? A log field for how Edgar left the board would settle it. Topic for /research-strategy: pseudo-vigilance and untap effects in Commander. Companion gap: it has nothing on combat-removal effects like Reconnaissance.\n\nran:\n.venv/bin/manamap pilot study edgar-vampires show 018 --facts\ncat data/decks/edgar-vampires/branches/threat-v1/decklist.txt\ncat data/decks/edgar-vampires/protected.json\n.venv/bin/manamap pilot context edgar-vampires --slice summary plays pilot questions\n.venv/bin/manamap pilot query-strategy \"removing attackers from combat, pseudo-vigilance, attack for triggers without risking creatures\" --json\n.venv/bin/manamap pilot query-strategy \"creature combat tricks fog untap defensive attacker as blocker commander multiplayer\" --json\n.venv/bin/manamap pilot deck-notes edgar-vampires list (grep for block, attack, combat, removal)\n.venv/bin/manamap pilot lookup-strategy strategy:conversion.combat-channel --json\n.venv/bin/manamap pilot lookup-strategy strategy:multiplayer.commander-insurance --json\npython3 read of branches/threat-v1/branch.json (the why field)",
+      "cites": {
+        "facts": [
+          "S-950189de-01",
+          "S-950189de-03",
+          "S-950189de-04",
+          "S-950189de-05",
+          "S-950189de-06",
+          "S-950189de-07"
+        ],
+        "strategy": [
+          "strategy:conversion.combat-channel",
+          "strategy:multiplayer.commander-insurance"
+        ],
+        "rules": []
+      },
+      "added_at": "2026-11-27T21:32:38-08:00",
+      "from": "data/decks/edgar-vampires/.agent-out/strategist-018.md"
+    },
+    {
+      "agent": "rules-question",
+      "model": "haiku",
+      "slice": "the two cards' text and rulings, CR 506 and 511",
+      "text": "Not written: my instructions forbid writing any file, so I did not create data/decks/edgar-vampires/.agent-out/rules-question-018.md. The answer is below for you to save if you want it.\n\nVerdict: (a) Yes, yes, yes. (b) Yes. (c) No, the resolved trigger is not undone, and only the removed creature stops attacking.\n\n(a) Activating Reconnaissance on Edgar in the declare blockers step, after the attack trigger resolved:\n- Counter kept: the official ruling (2004-10-04) says Reconnaissance \"Does not undo any effects which triggered on declaration of attackers or blockers.\"\n- Removed from combat: CR 506.4: \"A creature that's removed from combat stops being an attacking, blocking, blocked, and/or unblocked creature.\" So Edgar deals and takes no combat damage, and a blocker deals its damage to nothing.\n- Untapped: the card text says \"remove ... from combat and untap it.\" CR 506.4b says untapping an attacker \"doesn't remove it from combat and doesn't prevent its combat damage,\" so the untap does not depend on combat status.\n- Blocking on the opponent's turn: follows from the untap, but I did not look up the untap-step rule, so that step is not cited.\n\n(b) Activating during the end of combat step after first-strike and regular damage:\n- The card's own parenthetical says \"If you activate during end of combat, the creature will untap after it deals combat damage.\" So yes, Edgar untaps (pseudo-vigilance). He stays untapped through the opponent's turn, which the untap-step rule would need to confirm (not fetched).\n- CR 511.3: \"As soon as the end of combat step ends, all creatures, battles, and planeswalkers are removed from combat.\" Activation must happen before that step ends, so Edgar is still in combat when Reconnaissance resolves.\n\n(c) Removing an attacker after attack triggers resolved:\n- No. The same 2004 ruling says the effect \"Does not undo any effects which triggered on declaration of attackers or blockers.\" The counters stay.\n- Other attackers are unaffected: CR 506.4 removes only the creature the effect acts on, and Reconnaissance targets one creature you control. A token created \"tapped and attacking\" by another creature's trigger stays attacking unless Reconnaissance targets that token. I did not fetch CR 508.4 (the rule on creatures entering attacking), so that is not cited.\n- CR 508.3a, fetched: \"Such abilities won't trigger if a creature is put onto the battlefield attacking,\" which is a separate point about entering attacking.\n\nQuoted from lookup-rule: 506.4, 506.4a, 506.4b, 506.4c, 508.3a, 511.3, glossary:remove-from-combat. Rulings: Reconnaissance 2004-10-04; Edgar Markov 2025-01-24 (eminence rulings, not needed for these answers).\n\nNot settled: the untap-step rule (CR 502) and CR 508.4 were not looked up, so the \"stays untapped through the opponent's turn\" and \"token stays attacking\" points rest on the card text and CR 506.4 alone.",
+      "cites": {
+        "facts": [],
+        "strategy": [],
+        "rules": [
+          "502",
+          "506.4",
+          "506.4a",
+          "506.4b",
+          "506.4c",
+          "508.3a",
+          "508.4",
+          "511.3"
+        ]
+      },
+      "added_at": "2026-11-27T21:32:50-08:00",
+      "from": "data/decks/edgar-vampires/.agent-out/rules-question-018.md"
+    }
+  ],
+  "call": {
+    "decision": "no-change",
+    "decided_by": [
+      "pilot",
+      "strategist",
+      "rules-question"
+    ],
+    "pilot_words": "no on reconnaissance (it's going back in with the bulk)",
+    "reading": "",
+    "at": "2026-11-27"
+  },
+  "slug_name": "opening-the-reconnaissance-study-is-a-good-idea",
+  "facts": [
+    {
+      "id": "S-950189de-01",
+      "kind": "record",
+      "text": "8 game(s): 1W 5L; how they ended: wipe 3, combo 1, raced 1, stalled 1, won 1; not yet debriefed: 007",
+      "tier": "data",
+      "source": "log.jsonl + log_causes.json",
+      "as_of": "2026-11-12",
+      "n": 8,
+      "figure": {
+        "win": 1,
+        "loss": 5
+      }
+    },
+    {
+      "id": "S-950189de-02",
+      "kind": "deckcheck",
+      "text": "DeckCheck bracket 3 score 44/96 as of 2026-11-11",
+      "tier": "data",
+      "source": "deckcheck.json",
+      "as_of": "2026-11-11",
+      "figure": 44
+    },
+    {
+      "id": "S-950189de-03",
+      "kind": "recon",
+      "text": "recon as of 2026-11-20: Bracket-3 Edgar in late 2026 is a lord-dense Vampire swarm that wins by combat with a drain rider, not a drain deck with Vampires as fuel. EDHREC's 'Upgraded' (bracket 3) filter holds 5,876 self-tagged decks, averages 35 lands and 34 creatures, and its top ten",
+      "tier": "coach",
+      "source": "deck_recon.json",
+      "as_of": "2026-11-20"
+    },
+    {
+      "id": "S-950189de-04",
+      "kind": "oracle",
+      "text": "Enchantment · {W} — {0}: Remove target attacking creature you control from combat and untap it. (If you activate during end of combat, the creature will untap after it deals combat damage.)",
+      "tier": "data",
+      "source": "cards.csv",
+      "card": "Reconnaissance"
+    },
+    {
+      "id": "S-950189de-05",
+      "kind": "recon",
+      "text": "recon (2026-11-20): On protection the branch is already above consensus, not below it. Bracket-3 lists run two or three: Teferi's Protection 30.9% (1,815), Boros Charm 29.3% (1,721), Akroma's Will 23.1% (1,355), and the average bracket-3 aristocrats 99 carries",
+      "tier": "coach",
+      "source": "deck_recon.json",
+      "card": "Reconnaissance",
+      "as_of": "2026-11-20",
+      "confidence": "contested"
+    },
+    {
+      "id": "S-950189de-06",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: Deflecting Swat (0.83), Drana and Linvala (0.81), Bloodtithe Harvester (0.80)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "Reconnaissance",
+      "neighbours": [
+        {
+          "name": "Deflecting Swat",
+          "score": 0.8304
+        },
+        {
+          "name": "Drana and Linvala",
+          "score": 0.8061
+        },
+        {
+          "name": "Bloodtithe Harvester",
+          "score": 0.8
+        }
+      ]
+    },
+    {
+      "id": "S-950189de-07",
+      "kind": "coverage",
+      "text": "goldfish: dark (channels off: attack_enabler)",
+      "tier": "data",
+      "source": "model_coverage.card_state",
+      "card": "Reconnaissance",
+      "state": "dark",
+      "channels": []
+    },
+    {
+      "id": "S-950189de-08",
+      "kind": "goldfish_profile",
+      "text": "goldfish, 0 of 1 named card(s) read: 7 rows better, 7 worse, 4 no call over 10000 paired games. No blockers, no removal, no opponents: the rows are one input, never the call.",
+      "tier": "data",
+      "source": "branches/threat-v1/net_change.json",
+      "instrument": "goldfish",
+      "current": true,
+      "coverage_share": 0.0,
+      "n": 10000
+    },
+    {
+      "id": "S-950189de-09",
+      "kind": "goldfish_row",
+      "text": "damage @T10: 44.71 -> 37.33, a change of -7.38 (-17%) [-8.2105, -6.5593] — worse",
+      "tier": "data",
+      "source": "branches/threat-v1/net_change.json#damage @T10",
+      "instrument": "goldfish",
+      "figure": -7.3849,
+      "ci95": [
+        -8.2105,
+        -6.5593
+      ],
+      "measure": "damage @T10",
+      "verdict": "worse"
+    },
+    {
+      "id": "S-950189de-10",
+      "kind": "goldfish_row",
+      "text": "killed by T10: 89 games in 100 -> 87 in 100, a swing of 2 games per 100 [-0.0324, -0.016] — worse",
+      "tier": "data",
+      "source": "branches/threat-v1/net_change.json#killed by T10",
+      "instrument": "goldfish",
+      "figure": -0.0242,
+      "ci95": [
+        -0.0324,
+        -0.016
+      ],
+      "measure": "killed by T10",
+      "verdict": "worse"
+    },
+    {
+      "id": "S-950189de-11",
+      "kind": "goldfish_row",
+      "text": "board power @T6: 11.70 -> 10.07, a change of -1.64 (-14%) [-1.8183, -1.4573] — worse",
+      "tier": "data",
+      "source": "branches/threat-v1/net_change.json#board power @T6",
+      "instrument": "goldfish",
+      "figure": -1.6378,
+      "ci95": [
+        -1.8183,
+        -1.4573
+      ],
+      "measure": "board power @T6",
+      "verdict": "worse"
+    },
+    {
+      "id": "S-950189de-12",
+      "kind": "goldfish_row",
+      "text": "extra cards by T8: 2.94 -> 2.53, a change of -0.41 (-14%) [-0.4827, -0.3307] — worse",
+      "tier": "data",
+      "source": "branches/threat-v1/net_change.json#extra cards by T8",
+      "instrument": "goldfish",
+      "figure": -0.4067,
+      "ci95": [
+        -0.4827,
+        -0.3307
+      ],
+      "measure": "extra cards by T8",
+      "verdict": "worse"
+    },
+    {
+      "id": "S-950189de-13",
+      "kind": "goldfish_row",
+      "text": "missed drop by T5: no call — the gap of 0.001 is smaller than the 0.015 this run can resolve [-0.0094, 0.0112] — noise",
+      "tier": "data",
+      "source": "branches/threat-v1/net_change.json#missed drop by T5",
+      "instrument": "goldfish",
+      "figure": 0.0009,
+      "ci95": [
+        -0.0094,
+        0.0112
+      ],
+      "measure": "missed drop by T5",
+      "verdict": "noise"
+    },
+    {
+      "id": "S-950189de-14",
+      "kind": "goldfish_row",
+      "text": "mulliganed: no call — the gap of 0.003 is smaller than the 0.011 this run can resolve [-0.01, 0.0048] — noise",
+      "tier": "data",
+      "source": "branches/threat-v1/net_change.json#mulliganed",
+      "instrument": "goldfish",
+      "figure": -0.0026,
+      "ci95": [
+        -0.01,
+        0.0048
+      ],
+      "measure": "mulliganed",
+      "verdict": "noise"
+    }
+  ],
+  "goldfish_coverage": {
+    "named": 1,
+    "seen": [],
+    "partial": [],
+    "dark": [
+      "Reconnaissance"
+    ],
+    "invisible": [],
+    "unknown": [],
+    "share": 0.0
+  },
+  "absent": [],
+  "decklist_sha256": "5b550a9d66877852d1141e55eba0bbc98db2238cdaae8bfdc39151bdc3a626e7",
+  "base_decklist_sha256": "1df3a33540a6148a34c9476182cba433c2574ae4f8895c42471b5008d5c4df82",
+  "_meta": {
+    "v": 1,
+    "built_at": "2026-11-27T21:36:56-08:00",
+    "facts": 14
+  }
+}

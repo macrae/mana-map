@@ -184,15 +184,15 @@ The first six games were all on lists before v3.0.0 (the record block counts eve
 ## Studies
 
 <!-- ctx:gen studies -->
+- **018 no-change** (pilot, strategist, rules-question) — opening the Reconnaissance study is a good idea.. the goldfish can't measure this amount of interaction, we need the strategists... make the · on `threat-v1` · 2026-11-27 · goldfish saw 0/1 named cards · “no on reconnaissance (it's going back in with the bulk)”
+- **017 no-change** (pilot, deck-doctor) — how about bone-cairn butcher for edgar.. gives 2 1/1 creaturre tokens as fodder on attack with mobilize 2, and gives attacking tokens deatht · on `threat-v1` · 2026-11-27 · goldfish saw 1/1 named cards · “ok... so no on bone-cairn (not enough upside)”
 - **016 approve** (pilot, deck-doctor, strategist) — Drana's Emissary on threat-v1 -- a Vampire that gains life every upkeep, so Oathsworn's graveyard cast is always on and Edgar gets a token - · on `threat-v1` · 2026-11-24 · goldfish saw 2/2 named cards · “no change on emissary ... I understand the value of reassembling skeleton, I really do— but I want to approve, just to m”
 - **015 no-change** (pilot, deck-doctor, strategist) — Zagras, Thief of Heartbeats on threat-v1: other creatures we control have deathtouch (a deathtouch wall of Edgar tokens), a 4/4 flying death · on `threat-v1` · 2026-11-24 · goldfish saw 1/1 named cards · “ok... no change!”
 - **014 approve** (pilot, deck-doctor, rules-question) — Susurian Voidborn on threat-v1: a drain on every creature or artifact death (Treasure and Blood count), and warp — cast it for {B}, recast i · on `threat-v1` · 2026-11-24 · goldfish saw 1/1 named cards · “approve the change”
 - **013 no-change** (pilot, deck-doctor, strategist) — Vito, Fanatic of Aclazotz on threat-v1: whenever we sacrifice another permanent — gain 2, then each opponent loses 2, then a 4/3 flying Vamp · on `threat-v1` · 2026-11-24 · goldfish saw 1/1 named cards · “no, no... no none of these cards will work”
 - **012 no-change** (pilot, deck-doctor, strategist) — Indulging Patrician on threat-v1: a 3-mana flying lifelink Vampire that drains each opponent 3 at our end step if we gained 3 life — in, and · on `threat-v1` · 2026-11-24 · goldfish saw 1/1 named cards · “no change, on to vito”
 - **011 no-change** (pilot, deck-doctor, strategist) — Card one of the worse-rows pass on threat-v1: Tocasia's Welcome for Anje, Maid of Dishonor — draw that survives a wipe, for the steam rows? · on `threat-v1` · 2026-11-24 · goldfish saw 2/2 named cards · “no keep Anje”
-- **010 no-change** (pilot, deck-doctor, card-scout) — Card four on threat-v1: a token-arrival drain (Mirkwood Bats) for Drana and Linvala, the weakest fit for the thesis? · on `threat-v1` · 2026-11-24 · goldfish saw 2/2 named cards · “no change, keep Drana; next please”
-- **009 no-change** (pilot, strategist, deck-doctor) — Card three on threat-v1: Mirkwood Bats for Elenda, the Dusk Rose — a token-arrival drain (the pilot's 'tax the front end')? · on `threat-v1` · 2026-11-24 · goldfish saw 2/2 named cards · “no change, keep Elenda; next please”
-- … 8 earlier: `manamap pilot study edgar-vampires list`
+- … 10 earlier: `manamap pilot study edgar-vampires list`
 <!-- /ctx:gen studies -->
 
 ## Change history
