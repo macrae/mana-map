@@ -231,6 +231,8 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
     # INTANGIBLE VIRTUE / DIVINE VISITATION (2026-11-27): +N to creature tokens; the replacement.
     token_anthem = [0]
     etb_doublers = [0]            # Panharmonicon and kin: each entry trigger fires 1 + this
+    sneak_attacks = [0]           # Sneak Attacks on the battlefield (2026-11-28)
+    dragon_rebuys = []            # Breaching Dragonstorm: back to hand when a Dragon enters
     token_replace = [None]
     token_ladder_resolved = [0]
     # OMINOUS SEAS (2026-11-27): each engine's counter count, one dict per permanent out.
@@ -508,6 +510,10 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
         if card["engine"]["token_entry_ladder"]:
             token_ladders[0] += 1
         etb_doublers[0] += card["engine"]["etb_trigger_doubler"]
+        if card["engine"]["sneak_attack"]:
+            sneak_attacks[0] += 1
+        if card["engine"]["rebuy_on_dragon"]:
+            dragon_rebuys.append(card)
         if card["engine"]["token_anthem"]:
             _ta = card["engine"]["token_anthem"]
             token_anthem[0] += _ta
@@ -1716,6 +1722,10 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                             continue
                         arrival_draw_used.add(i)
                     draw_n(n)
+            # THE DRAGONSTORM'S REBUY (2026-11-28): a nontoken Dragon entering returns it to hand.
+            if dragon_rebuys and not is_token and "Dragon" in (type_line or ""):
+                hand.extend(dragon_rebuys)
+                dragon_rebuys.clear()
             if not model_combat or depth >= ETB_CHAIN_LIMIT:
                 if depth >= ETB_CHAIN_LIMIT:
                     etb_chain_hits += 1
@@ -4439,6 +4449,11 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                 # AN ENTRY-TRIGGER DOUBLER (Panharmonicon) once an entry payoff is out.
                 if c["engine"]["etb_trigger_doubler"] and etb_engines:
                     return True
+                # SNEAK ATTACK and a DRAGONSTORM are worth casting whenever they can be.
+                if c["engine"]["sneak_attack"]:
+                    return not sneak_attacks[0]     # one is enough: the {R} is the limit
+                if c["engine"]["etb_discover_cap"]:
+                    return True
                 if model_drain and (any(c["drain"][k] for k in (
                         "payoff_equal", "payoff_fixed", "gain_recurring",
                         "gain_per_enchantment", "gain_per_creature",
@@ -4573,6 +4588,8 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                     _register_statics(card)
                     if card["engine"]["copy_entry"]:
                         _enter_as_copy(_copy_target(card["engine"]["copy_entry_any"]))
+                    if card["engine"]["etb_discover_cap"]:
+                        _discover(card["engine"]["etb_discover_cap"])
                     battlefield_pips.append(card["pips"])
                     battlefield_types.append(card.get("type_line") or "")
                     # THREE PARALLEL LISTS AND THIS LOOP FED TWO OF THEM. Every
@@ -5024,11 +5041,40 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                 if _wp["activated_wheel_sacs_self"] and _we["is_creature"]:
                     _pop_own_row(_we["name"])
 
+        # SNEAK ATTACK (2026-11-28): BEFORE the main phase spends it (a pilot holds the {R}), each {R} puts the biggest
+        # creature still in hand onto the battlefield with haste; it dies at the end step. Its
+        # body swings and the entry triggers already out fire; its own text is not read, a floor.
+        # A STATED POLICY: only a creature out of reach -- more than two mana past next turn's -- or
+        # anything on the last turn played. Sneaking a Dragon
+        # the deck casts next turn throws it away at the end step (six copies read 46.5 damage @T10
+        # against 66.0 for blanks before). Requiring an entry payoff out as well left it firing in
+        # 3 of 300 games (2026-11-28).
+        if sneak_attacks[0] and model_combat:
+            _red = [frozenset("R")]
+            _next_mana = lands_in_play * (1 + land_mana_bonus) + rock_production + treasures + 1
+            while True:
+                _ci = max((i for i, c in enumerate(hand) if c["combat"]["is_creature"]
+                           and (c["cmc"] > _next_mana + 2 or turn == max_turn)),
+                          key=lambda i: hand[i]["combat"]["power"], default=None)
+                if _ci is None or not spend(1, _red):
+                    break
+                _sn = hand.pop(_ci)
+                _sc = _sn["combat"]
+                _tl = _sn.get("type_line") or ""
+                seen.add(_sn["name"])
+                creature_entered(_sc["power"], turn, True, 2 if _sc["double_strike"] else 1,
+                                 toughness=_sc["toughness"], is_legendary="Legendary" in _tl,
+                                 type_line=_tl, flying=_sc["flying"], temporary=True,
+                                 attack_gate=_sc.get("attack_gate"))
+                bodies_cum += 1
+                _to_yard([_sn])
+
         if _digging() and (model_draw and model_discard):
             _fire_wheels()
         _deploy()
         _fire_wheels()
         _deploy()
+
 
         # ── X SPELLS: the mana sink, cast LAST with whatever is left ─────
         #

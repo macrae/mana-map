@@ -1351,3 +1351,62 @@ def test_panharmonicon_fires_each_entry_trigger_again():
         return goldfish.run("ur-dragon", doc=d, iterations=1500, seed=7, quiet=True,
                             _band=False)["metrics"]["combat"]["mean_damage_by_turn"]["10"]
     assert dmg(card_pool.corpus_oracle()["Panharmonicon"]) > dmg("Scry 1.") + 5
+
+
+def test_sneak_attack_puts_a_creature_it_cannot_cast_in_with_haste():
+    """2026-11-28 (ur-dragon): Sneak Attack read as nothing. With six 10/10s no one can cast (mana
+    value 12) in ur-dragon, Sneak Attack as printed deals more damage by turn ten than the same slot
+    blank; put the bug back -- no Sneak Attack reader -- and they match. Stated policy: only a
+    creature next turn's mana cannot cast, {R} held before the main phase."""
+    import copy
+    from manamap.pilot import card_pool, common
+
+    def dmg(sneak_text):
+        d = copy.deepcopy(common.load_deck_cards("ur-dragon"))
+        k = 0
+        for c in d["cards"]:
+            if c["name"] == "Sneak Attack":
+                c["oracle_text"] = sneak_text
+        for c in d["cards"]:
+            tl = c.get("type_line") or ""
+            if k < 11 and "Land" not in tl and "Dragon" not in tl and c["name"] not in (
+                    "The Ur-Dragon", "Sneak Attack"):
+                k += 1
+                if k <= 6:
+                    c.update({"name": f"Huge Thing {k}", "oracle_text": "",
+                              "type_line": "Creature — Giant", "mana_cost": "{12}", "cmc": 12,
+                              "colors": [], "power": "10", "toughness": "10", "layout": "normal"})
+                else:     # more copies of Sneak, so it is drawn; only one is ever cast
+                    c.update({"name": f"Sneak Copy {k}", "oracle_text": sneak_text,
+                              "type_line": "Enchantment", "mana_cost": "{3}{R}", "cmc": 4,
+                              "colors": ["R"], "power": None, "toughness": None, "layout": "normal"})
+        assert k == 11
+        return goldfish.run("ur-dragon", doc=d, iterations=1500, seed=7, quiet=True,
+                            _band=False)["metrics"]["combat"]["mean_damage_by_turn"]["10"]
+    assert dmg(card_pool.corpus_oracle()["Sneak Attack"]) > dmg("Scry 1.") + 2
+
+
+def test_breaching_dragonstorm_casts_a_free_spell_on_entry():
+    """2026-11-28 (ur-dragon): Breaching Dragonstorm read as nothing. Six copies deal more damage by
+    turn ten than six blank enchantments (64.1 vs 61.4); put the bug back and they match."""
+    import copy
+    from manamap.pilot import card_pool, common
+
+    def dmg(text):
+        d = copy.deepcopy(common.load_deck_cards("ur-dragon"))
+        k = 0
+        for c in d["cards"]:
+            if c["name"] == "Breaching Dragonstorm":
+                c["oracle_text"] = text
+        for c in d["cards"]:
+            tl = c.get("type_line") or ""
+            if k < 5 and "Land" not in tl and "Dragon" not in tl and c["name"] not in (
+                    "The Ur-Dragon", "Breaching Dragonstorm", "Panharmonicon", "Sneak Attack"):
+                k += 1
+                c.update({"name": f"Storm {k}", "oracle_text": text, "type_line": "Enchantment",
+                          "mana_cost": "{4}{R}", "cmc": 5, "colors": ["R"], "power": None,
+                          "toughness": None, "layout": "normal"})
+        assert k == 5
+        return goldfish.run("ur-dragon", doc=d, iterations=1500, seed=7, quiet=True,
+                            _band=False)["metrics"]["combat"]["mean_damage_by_turn"]["10"]
+    assert dmg(card_pool.corpus_oracle()["Breaching Dragonstorm"]) > dmg("Scry 1.") + 1.5

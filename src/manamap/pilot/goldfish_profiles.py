@@ -5030,6 +5030,27 @@ _ETB_TRIGGER_DOUBLER_RE = re.compile(
     r"a permanent you control to trigger, that ability triggers an additional time", re.I)
 
 
+#: SNEAK ATTACK (2026-11-28, ur-dragon): "{R}: You may put a creature card from your hand onto the
+#: battlefield. That creature gains haste. Sacrifice the creature at the beginning of the next end
+#: step." Corpus sweep: Sneak Attack alone in this exact form (Through the Breach is a one-shot
+#: instant; Kiki-Jiki and Kiki variants copy). Read as its body only: the creature's own text
+#: (its entry trigger, its attack trigger, its statics) is not registered, a floor; the entry
+#: triggers of what is already out fire.
+_SNEAK_ATTACK_RE = re.compile(
+    r"\{R\}: You may put a creature card from your hand onto the battlefield\. That creature gains "
+    r"haste\. Sacrifice the creature at the beginning of the next end step", re.I)
+#: THE DRAGONSTORM CYCLE'S ENTRY (2026-11-28, Breaching Dragonstorm): exile to the first nonland
+#: card and cast it free at mana value N or less, else to hand -- read as discover N (the one
+#: difference, a card over N goes to hand rather than being passed, does not arise below 9).
+_ETB_DISCOVER_ANY_RE = re.compile(
+    r"When this \w+ enters, exile cards from the top of your library until you exile a nonland "
+    r"card\. You may cast it without paying its mana cost if that spell's mana value is (\d+) or less", re.I)
+#: "When a Dragon you control enters, return this enchantment to its owner's hand" -- the
+#: Dragonstorm cycle's rebuy. A Dragon TOKEN carries no type line here and does not return it: a floor.
+_REBUY_ON_DRAGON_RE = re.compile(
+    r"When a Dragon you control enters, return this \w+ to its owner's hand", re.I)
+
+
 def mana_gate(card):
     """The creature type a nonland rock's ONLY mana ability needs, or None."""
     text = _REMINDER_RE.sub(" ", card.get("oracle_text") or "")
@@ -5202,6 +5223,7 @@ def engine_profile(card):
            "token_entry_ladder": False,
            # Intangible Virtue's +N to creature tokens; Divine Visitation's replacement token.
            "token_anthem": 0, "token_replace": None, "etb_trigger_doubler": 0,
+           "sneak_attack": False, "etb_discover_cap": 0, "rebuy_on_dragon": False,
            "loyalty_loot": False, "activation_discount": 0, "free_with_commander": False,
            "cycling": None, "flashback": None, "end_step_wheel": False}
     _cy = _CYCLING_RE.search(text)
@@ -5239,6 +5261,11 @@ def engine_profile(card):
     out["token_entry_ladder"] = bool(_TOKEN_ENTRY_LADDER_RE.search(text))
     if _ETB_TRIGGER_DOUBLER_RE.search(text):
         out["etb_trigger_doubler"] = 1
+    out["sneak_attack"] = bool(_SNEAK_ATTACK_RE.search(text))
+    _edc = _ETB_DISCOVER_ANY_RE.search(text)
+    if _edc:
+        out["etb_discover_cap"] = int(_edc.group(1))
+    out["rebuy_on_dragon"] = bool(_REBUY_ON_DRAGON_RE.search(text))
     _tan = _TOKEN_ANTHEM_RE.search(text)
     if _tan:
         out["token_anthem"] = int(_tan.group(1))
