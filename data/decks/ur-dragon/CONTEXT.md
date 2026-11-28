@@ -139,6 +139,7 @@ The pilot's own words are the source here. The record above has the tally; games
 ## Studies
 
 <!-- ctx:gen studies -->
+- **006 approve** (pilot, deck-doctor, card-scout) — multi-colored dragons count for many different colors, so it's a way to increase color distribution... what type of dragon optimizations exi · on `spirit-v1` · 2026-11-28 · “yes, Galazeth Prismari in for Gadrak, the Crown-Scourge! excellent choice! ... nicol bolas is too expensive!!! Sonic Shr”
 - **005 approve** (pilot, deck-doctor) — open a study for Mox Jasper and Scaled nurturer on the Spirit Dragons branch (spirit-v1). it's objective is still reigning hell fire, but we · on `spirit-v1` · 2026-11-28 · goldfish saw 3/3 named cards · “hold Nurturer and Jasper; no change; stage Ziatora for Thunderbreak”
 - **004 approve** (pilot, deck-doctor) — move on to Call the Spirit Dragons ... we should measure how often we have a dragon of each color ... maintaining our sharp, flying, targete · on `spirit-v1` · 2026-11-28 · goldfish saw 1/1 named cards · “Call the Spirit Dragons for Garruk's sounds right...”
 - **003 no-change** (pilot, deck-doctor) — I have Morophon the Boundless too, which is a changeling that taps for one of each color · on `spirit-v1` · 2026-11-27 · goldfish saw 1/1 named cards · “hold morophon, move on to Call the Spirit Dragons”

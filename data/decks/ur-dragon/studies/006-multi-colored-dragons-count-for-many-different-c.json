@@ -1,0 +1,97 @@
+{
+  "id": "006",
+  "slug": "ur-dragon",
+  "branch": "spirit-v1",
+  "question": "multi-colored dragons count for many different colors, so it's a way to increase color distribution... what type of dragon optimizations exist in that vein?!? ... we have some very special and powerful ones and need to maintain early creatures on the board so we aren't open turns 1 — 4 until we can cast our first dragon, but there is still room for optimization here",
+  "opened": "2026-11-28",
+  "decided_at": "2026-11-28",
+  "cards": [],
+  "swap": null,
+  "contributions": [
+    {
+      "agent": "card-scout",
+      "model": "sonnet",
+      "slice": "spirit-v1 list, watch set, Dragon colour counts, card-search",
+      "text": "Multicolour Dragons for ur-dragon / spirit-v1, ranked on your four criteria (under-covered colour, mana value <=4, burn/Dragon payoff, light pips). I read the texts from a full card-search dump of Dragon creatures, filtered to two or more colours with at least one of W/U/B. I did not run similar-cards on the shortlist.\n\n1. Silverquill, the Disputant {2}{W}{B}, W/B, 4 mana. It is the only card here that adds both W and B, one pip each. It is a 4-mana flier with vigilance, and casualty 1 on your instants and sorceries copies Boros Charm, Chaos Warp and similar spells. Replaces Gadrak, the Crown-Scourge: Gadrak can't attack without four artifacts, and both cost 4 or less, so the early Dragon count stays level.\n\n2. Nicol Bolas, the Ravager {1}{U}{B}{R}, U/B/R, 4 mana. It covers U and B with three single pips. It flies, and its ETB makes each opponent discard. Replaces Atsushi, the Blazing Sky. That keeps the count of Dragons at 4 or less the same, but you lose Atsushi's death-trigger Treasure. A cheaper swap is Hellkite Courser, which leaves one more Dragon at 4 or less.\n\n3. Neriv, Heart of the Storm {1}{R}{W}{B}, R/W/B, 4 mana. Watched (on spirit-dragons-2026-11-27). It adds W and B at 4 mana. A creature that entered this turn deals double damage, which doubles haste Dragons like Goldspan Dragon and Glorybringer on the turn they land. Replaces Hellkite Courser, which is 6 mana and only puts a commander in for a turn.\n\n4. Galazeth Prismari {2}{U}{R}, U/R, 4 mana. It adds U, flies and makes a Treasure on entry, which is early ramp and fixing. Its Treasure-mana clause only pays for instants and sorceries, but the Treasure itself is the point. Replaces Firespitter Whelp if you want to keep Gadrak, a one-for-one swap at the same mana value.\n\n5. Sprite Dragon {U}{R}, U/R, 2 mana. It is the only Dragon here you can cast on turn 2. It has flying and haste and grows with each noncreature spell. It holds the early board best of the list. The single U pip still costs a base that is 2 short on blue. Replaces Gadrak.\n\n6. Immersturm Predator {2}{B}{R}, B/R, 4 mana. It adds B on one pip, flies, and grows each time it taps. It can gain indestructible by sacrificing another creature. Replaces Hellkite Courser, but then it adds a Dragon at 4 or less only if Courser is the card it replaces.\n\n7. Sonic Shrieker {2}{R}{W}{B}, R/W/B, 5 mana. It fits the burn plan best of the group. The ETB deals 2 damage to any target and gains 2 life, and a player dealt damage this way discards a card. It adds W and B with three single pips. Replaces Scourge of Valkas or Hellkite Courser, both mono-red with weak text for the cost.\n\n8. Adult Gold Dragon {3}{R}{W}, R/W, 5 mana. It adds W on one pip and has flying, lifelink and haste. Replaces Hellkite Courser.\n\nConsidered and dropped:\n- Dragonlord Silumgar {4}{U}{B}: strong steal effect, but it costs six mana.\n- Shadrix Silverquill {3}{W}{B}: on the watch list, but it needs two colours at five mana, so I ranked it below Silverquill, the Disputant.\n- Kolaghan, the Storm's Fury {3}{B}{R}: it pumps your Dragons, but it costs five mana.\n- Korlessa, Scale Singer {G}{U}: casts Dragons from the top of the library at 2 mana, but it has no flying and no red.\n- Dragon Man, Reformed Robot {2}{W}{U}: a 4-mana W/U body whose text doesn't fit the burn plan.\n\nChangeling note: Changeling Outcast ({B}, watched) is a 1-mana black Dragon that can't be blocked. It is the cheapest way to add B and a body on turn 1.\n\nNo prices quoted, and I did not check prices.json.\n\nran:\n.venv/bin/manamap pilot watch ur-dragon list\n.venv/bin/manamap pilot card-search --deck ur-dragon --type \"Creature.*Dragon\" --oracle \".\"\n.venv/bin/manamap pilot card-search --deck ur-dragon --type \"Dragon\" --oracle \".\" --limit 500\n.venv/bin/manamap pilot card-dossier ur-dragon \"<card>\" for the red Dragons named above.",
+      "cites": {
+        "facts": [],
+        "strategy": [],
+        "rules": [
+          "500"
+        ]
+      },
+      "added_at": "2026-11-28T10:52:55-08:00",
+      "from": "data/decks/ur-dragon/.agent-out/card-scout-006.md"
+    },
+    {
+      "agent": "deck-doctor",
+      "slice": "study 006 facts and scout list, spirit-v1 list, screens, goldfish clock rows",
+      "text": "# deck-doctor — ur-dragon @ spirit-v1, study 006 (multicolour Dragons)\nSources: `try` x6 (10,000 paired games each), goldfish.run colour/Call reads (10,000, point figures, no interval printed), log tally, stacks/, oracle text.\n\n**Premise check.** Colour spread buys little on this list. Five-colour Dragon cover by T10 is 14.4% now. Every multicolour add moves it to 17.8-18.7%. Call's five-colour win by T10 moves 1.7% -> 2.1% on every add. Call earns its slot through indestructible, not the alt-win. Black-pip adds cost mana: Silverquill, Bolas and Neriv each take B from -9 to -12 sources vs target.\n\n**Screens (vs spirit-v1; kill rows = killed by T6 / T10, damage @T10):**\n- Galazeth Prismari for Gadrak: kills +0.9 pts [+0.7,+1.1] / +0.8 [+0.6,+1.0]; dmg +0.9; hoard@T6 +0.050 [+0.044,+0.056]; board power -0.2; hand acts by T3 -0.4 [-0.5,-0.3]. Colour sources unchanged. Best profile of the six.\n- Silverquill for Gadrak: trade. Kills +0.6/+0.6, hoard -0.014, board power -0.3, act by T3 -0.4. B short -9 -> -12.\n- Sprite Dragon for Gadrak: trade. Act by T3 +0.9 [+0.7,+1.0], stall -0.5; kill T6 no call, T10 +0.3; board power -0.5.\n- Nicol Bolas for Atsushi: worse. Kills -1.2 [-1.5,-1.0] / -1.0; dmg -1.2; B -12.\n- Sonic Shrieker for Scourge of Valkas: worse. Kills -0.8 [-1.0,-0.6] / -0.2; dmg -1.0.\n- Neriv for Gadrak: BLIND, rows withheld (no --blind-ok). B -12.\n\n**What the goldfish cannot see (argued, not measured):** Galazeth's artifacts tap for any colour toward instants. That fixes Boros Charm, Deflecting Swat, Heroic Intervention, Teferi's Protection and Sarkhan's Triumph off Treasure, Signet and Lantern (unmeasured upside). Silverquill's casualty copy is the real prize (two Sarkhan's Triumphs, two Swords), but it costs a body and black is the worst-short colour. Neriv only doubles damage from a creature that entered this turn: hasty Glorybringer/Goldspan swings and Scourge of Valkas's own ETB ping. Terror's triggers come from Terror, so they are not doubled. Bolas's discard and Shrieker's discard are unmodelled, but neither covers the kill-row loss.\n\n**Recommend ONE swap: Galazeth Prismari in, Gadrak, the Crown-Scourge out.** Difficulty: contested.\n- Why: the only screen that holds every kill row and improves them, adds U at no colour-source cost, and adds a Treasure on entry.\n- Gadrak can't attack without four artifacts. Log 003 read it under: \"Tom removed all three artifacts so Gadrak could not activate\".\n- Cost of cutting: orphans stack 009 (Sneak Attack + Gadrak end-step Treasure, checker pass). The 3-drop flier becomes a 4-drop, so T3 action drops 0.4 pts and the early board gets thinner by one turn.\n- Sprite Dragon is the alternative for the same slot if the pilot rates the T2 body above the kill rows. They compete for Gadrak's slot, so take one, not both.\n\n**No change on the rest.** Firespitter Whelp stays: logged over twice (005, 007), and it is one of only four Dragons at MV <=4. Atsushi and Scourge of Valkas lost their screens. Courser untouched.\n**Open:** Neriv `forge-cast-check` plus a strategist read before any slot. Silverquill only after black sources reach the target (a land pass, not a Dragon swap).",
+      "cites": {
+        "facts": [],
+        "strategy": [],
+        "rules": []
+      },
+      "added_at": "2026-11-28T11:00:09-08:00",
+      "from": "data/decks/ur-dragon/.agent-out/deck-doctor-006.md"
+    }
+  ],
+  "call": {
+    "decision": "approve",
+    "decided_by": [
+      "pilot",
+      "deck-doctor",
+      "card-scout"
+    ],
+    "pilot_words": "yes, Galazeth Prismari in for Gadrak, the Crown-Scourge! excellent choice! ... nicol bolas is too expensive!!! Sonic Shrieker is kind of weak compared to Scourge of Valkas... but I would be open to cutting scourge for the right dragon.",
+    "reading": "Galazeth Prismari in for Gadrak, the Crown-Scourge: a blue flier that makes a Treasure on entry and lets the deck's artifacts fix for instants and sorceries; Gadrak could not attack without four artifacts. The other multicolour Dragons are held; Scourge of Valkas is open to the right Dragon.",
+    "at": "2026-11-28"
+  },
+  "slug_name": "multi-colored-dragons-count-for-many-different-c",
+  "facts": [
+    {
+      "id": "S-efa4430c-01",
+      "kind": "record",
+      "text": "7 game(s): 3W 4L; how they ended: won 3, mana-drought 2, politics 2",
+      "tier": "data",
+      "source": "log.jsonl + log_causes.json",
+      "as_of": "2026-09-29",
+      "n": 7,
+      "figure": {
+        "win": 3,
+        "loss": 4
+      }
+    },
+    {
+      "id": "S-efa4430c-02",
+      "kind": "deckcheck",
+      "text": "DeckCheck bracket 3 score 35/96 as of 2026-10-18",
+      "tier": "data",
+      "source": "deckcheck.json",
+      "as_of": "2026-10-18",
+      "figure": 35
+    }
+  ],
+  "goldfish_coverage": {
+    "named": 0,
+    "seen": [],
+    "partial": [],
+    "dark": [],
+    "invisible": [],
+    "unknown": [],
+    "share": null
+  },
+  "absent": [
+    {
+      "source": "net_change.json",
+      "why": "the instrument has not read this branch"
+    }
+  ],
+  "decklist_sha256": "e9d6afdff911f46064aea46349a74353ab17897fe8b8f15339afae984b0967e7",
+  "base_decklist_sha256": "99419d5b9145729b8c8fc3fd58c8e7bc5de71e6ba5af37ba4436c0ab84525170",
+  "_meta": {
+    "v": 1,
+    "built_at": "2026-11-28T11:08:51-08:00",
+    "facts": 2
+  }
+}
