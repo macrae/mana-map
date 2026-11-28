@@ -184,7 +184,7 @@ def channels_for(profile):
     found = set()
     if profile["is_land"] or profile["produces"] or profile.get("land_mana_bonus") or profile["reduces"] \
             or profile.get("reduces_pips") \
-            or profile["scales_with_colors"] or profile.get("ritual"):
+            or profile["scales_with_colors"] or profile.get("ritual") or profile.get("land_ramp"):
         found.add("mana")
     if profile["creature_bodies"] or profile["bodies"]:
         found.add("bodies")
@@ -415,6 +415,7 @@ def never_cast(profile, flags):
             or profile.get("land_mana_bonus") \
             or profile["tutor"] or profile["reduces"] \
             or profile.get("ritual") \
+            or profile.get("land_ramp") \
             or profile.get("discover_n") \
             or (profile.get("engine") or {}).get("end_step_discover") \
             or (profile.get("engine") or {}).get("draw_counter_token") \

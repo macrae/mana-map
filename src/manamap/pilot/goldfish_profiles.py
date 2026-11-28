@@ -4984,6 +4984,40 @@ _ROCK_TYPE_GATE_RE = re.compile(
     r"\{T\}[^:\n]*: ?Add ([^.\n]+)\.\s*Activate only if you control an? ([A-Z][a-z]+)\.", re.M)
 
 
+#: A SPELL THAT PUTS LANDS ONTO THE BATTLEFIELD (2026-11-28, ur-dragon: Farseek, Nature's Lore and
+#: Skyshroud Claim read as cards that do nothing -- the tutor reader left land fetches to "the
+#: land-ramp channel", which was never built). The spell's OWN effect only (`\A`), an instant or a
+#: sorcery. Corpus sweep: 39 cards (Rampant Growth, Cultivate, Kodama's Reach, Explosive
+#: Vegetation, Farseek, Nature's Lore, Skyshroud Claim, Three Visits, Nissa's Renewal ...). A land
+#: put in tapped (most) pays from the next turn; one put in untapped is read the same way, a floor.
+#: Riders (a Clue, a Spawn, bolster, life) are not read.
+_LAND_RAMP_RE = re.compile(
+    r"\ASearch your library for (up to (?:one|two|three)|an?|one|two) "
+    r"((?:basic land|land|Forest|Plains|Island|Swamp|Mountain)[\w ,'/-]{0,80}?)cards?"
+    r"(?: with [^,.]{0,40})?(?:,| and)[^.]{0,80}?put (?:it|them|that card|those cards|one of them|both|one) "
+    r"onto the battlefield( tapped)?", re.I)
+_LAND_RAMP_N = {"a": 1, "an": 1, "one": 1, "two": 2, "up to one": 1, "up to two": 2, "up to three": 3}
+
+
+def land_ramp(card):
+    """`{"bf", "hand", "kind"}` for a land-ramp spell, else None. `kind` is "basic", "land" or a
+    tuple of basic land types the search names."""
+    if not re.search(r"\b(Instant|Sorcery)\b", card.get("type_line") or ""):
+        return None
+    text = _REMINDER_RE.sub(" ", card.get("oracle_text") or "")
+    m = _LAND_RAMP_RE.search(text)
+    if not m:
+        return None
+    n = _LAND_RAMP_N[m.group(1).lower()]
+    bf, hand = n, 0
+    if re.search(r"put one onto the battlefield[^.]{0,20}? and the other into your hand", text, re.I):
+        bf, hand = 1, n - 1
+    what = m.group(2)
+    types = tuple(t for t in ("Plains", "Island", "Swamp", "Mountain", "Forest") if t in what)
+    kind = "basic" if "basic land" in what.lower() else (types or "land")
+    return {"bf": bf, "hand": hand, "kind": kind}
+
+
 def mana_gate(card):
     """The creature type a nonland rock's ONLY mana ability needs, or None."""
     text = _REMINDER_RE.sub(" ", card.get("oracle_text") or "")

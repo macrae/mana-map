@@ -3783,7 +3783,23 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
         # zone. Then the wheel or the loot goes first, because it is what finds the mana.
         #
         # `hold_until.wheel` still ANDs onto the gate, untouched, inside `_wheel_castable`.
+        def _ramp_fetch(kind):
+            """The land a ramp spell takes: one its search reaches, the one that best covers the
+            colour the board has the fewest sources of (a stated policy)."""
+            _fit = [c for c in deck if c["is_land"] and (
+                "Basic" in (c.get("type_line") or "") if kind == "basic" else
+                True if kind == "land" else
+                any(t in (c.get("type_line") or "") for t in kind))]
+            if not _fit:
+                return None
+            _have = {col: sum(1 for s_ in sources if col in s_) for col in "WUBRG"}
+            _pick = max(_fit, key=lambda c: (sum(1.0 / (1 + _have[col]) for col in (c["colors"] or ())
+                                                 if col in _have), len(c["colors"] or ())))
+            deck.remove(_pick)
+            return _pick
+
         def _deploy():
+            nonlocal lands_in_play
             nonlocal attack_enabler_out, bodies_cum, enchantments_entered
             nonlocal kill_turn, kill_by, approach_first_turn, approach_win_turn
             nonlocal etb_drained, etb_gained, extra_combat_free
@@ -3867,6 +3883,28 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                         _register_wheel(card)
                         _register_statics(card)
 
+            # LAND-RAMP SPELLS (2026-11-28), cheapest first, beside the rocks: each land it finds
+            # enters (tapped, so it pays from next turn) or goes to hand.
+            for card in sorted((c for c in hand if c["land_ramp"]), key=lambda c: c["cmc"]):
+                if card not in hand:
+                    continue
+                if not any(c["is_land"] for c in deck):
+                    break
+                if spend(reduced_cost(card, reductions, chosen_type, pip_reductions),
+                         reduced_pips(card, pip_reductions, chosen_type)):
+                    _lr = card["land_ramp"]
+                    for _k in range(_lr["bf"]):
+                        _got = _ramp_fetch(_lr["kind"])
+                        if _got is None:
+                            break
+                        lands_in_play += 1
+                        sources.append(_got["colors"])
+                    for _k in range(_lr["hand"]):
+                        _got = _ramp_fetch(_lr["kind"])
+                        if _got is None:
+                            break
+                        hand.append(_got)
+                    _note_cast(card)
             # Cast rocks cheapest-first; they produce starting next turn.
             for card in sorted((c for c in hand if c["produces"] > 0 or c["land_mana_bonus"]),
                                key=lambda c: c["cmc"]):

@@ -1289,3 +1289,38 @@ def test_the_dragon_colour_rows_read_only_on_a_deck_that_declares_them():
             "Call the Spirit Dragons ready by T10"} <= labels
     assert dg.PER_GAME[("dragons", "five_colour_by_turn", "10")](rows[0]) == 1
     assert dg.PER_GAME[("dragons", "five_colour_by_turn", "10")]({"kill_turn": 3}) is None
+
+
+def test_a_land_ramp_spell_puts_a_land_onto_the_battlefield():
+    """2026-11-28 (ur-dragon: Farseek, Nature's Lore, Skyshroud Claim read as nothing). Six copies of
+    Rampant Growth on ur-dragon make more mana by turn five than six blanks at the same cost; put the
+    bug back -- no land-ramp reader -- and they match."""
+    import copy
+    from manamap.pilot import card_pool, common
+
+    def mana_t5(text):
+        d = copy.deepcopy(common.load_deck_cards("ur-dragon"))
+        k = 0
+        for c in d["cards"]:
+            tl = c.get("type_line") or ""
+            if k < 6 and "Land" not in tl and "Dragon" not in tl and c["name"] != "The Ur-Dragon":
+                k += 1
+                c.update({"name": f"Ramp Slot {k}", "oracle_text": text, "type_line": "Sorcery",
+                          "mana_cost": "{1}{G}", "cmc": 2, "colors": ["G"], "power": None,
+                          "toughness": None, "layout": "normal"})
+        assert k == 6
+        return goldfish.run("ur-dragon", doc=d, iterations=1500, seed=7, quiet=True,
+                            _band=False)["metrics"]["mean_available_mana_by_turn"]["5"]
+    assert mana_t5(card_pool.corpus_oracle()["Rampant Growth"]) > mana_t5("Scry 1.") + 0.5
+
+
+def test_the_land_ramp_reader_counts_what_each_shape_fetches():
+    from manamap.pilot import card_pool, goldfish_profiles as gp
+    o, p = card_pool.corpus_oracle(), card_pool.load_pool()
+    want = {"Rampant Growth": (1, 0, "basic"), "Cultivate": (1, 1, "basic"),
+            "Explosive Vegetation": (2, 0, "basic"), "Skyshroud Claim": (2, 0, ("Forest",)),
+            "Farseek": (1, 0, ("Plains", "Island", "Swamp", "Mountain")), "Nissa's Renewal": (3, 0, "basic")}
+    for n, (bf, hand, kind) in want.items():
+        got = gp.land_ramp({"oracle_text": o[n], "type_line": p[n]["type_line"]})
+        assert (got["bf"], got["hand"], got["kind"]) == (bf, hand, kind), n
+    assert gp.land_ramp({"oracle_text": o["Sol Ring"], "type_line": p["Sol Ring"]["type_line"]}) is None
