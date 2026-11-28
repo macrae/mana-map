@@ -1,0 +1,362 @@
+{
+  "id": "015",
+  "slug": "ur-dragon",
+  "branch": "spirit-v1",
+  "question": "there are tutors we will bring in and an assessment of our 3 game changers is in order here too actually, I feel like worldy and enlightened tutor are necessary, I don't know what our current game changer situation is, but we need to tweak and tune another round on Ur dragon",
+  "opened": "2026-11-28",
+  "decided_at": null,
+  "cards": [
+    "Worldly Tutor",
+    "Enlightened Tutor",
+    "Teferi's Protection"
+  ],
+  "swap": {
+    "out": null,
+    "in": "Worldly Tutor"
+  },
+  "contributions": [
+    {
+      "agent": "deck-doctor",
+      "slice": "study 015 facts, spirit-v1 list, context, seven screens, the Tiamat curve rows",
+      "text": "# deck-doctor, study 015: ur-dragon@spirit-v1, tutors and Game Changers\nNow: 2 Game Changers (Enlightened Tutor, Teferi's Protection); bracket 3 allows 3. Tiamat castable 57.0% by T5, 74.1% by T6, 89.7% by T8, mean 5.80 turns. Goldfish = one instrument, 10,000 paired games, 95% intervals.\n## 1. Worldly Tutor as the third Game Changer: IN. Cut Drakuseth, Maw of Flames (contested)\n- Five screens, Worldly Tutor in for each card:\n  - Drakuseth: flat. No call on kill by T6 (+0.0 [-0.3,+0.3]) or damage@T10 (+1.0 [-1.4,+3.4]). Five colours by T10 +1.7 [+1.3,+2.1]. Missed drop by T5 +1.1 [+0.9,+1.3] (worse).\n  - Temur Ascendancy: best read. Kill T6 +0.6, damage +3.3 [+1.8,+4.7], mean turn -0.04. But CONTEXT.md lists it in the haste suite with Sneak Attack and Greaves. The goldfish cannot weigh that, so I am not recommending this cut.\n  - Thrakkus: damage -9.4 [-10.5,-8.3], worse. Twinflame Tyrant: damage -14.5 [-17.0,-12.0], worse. Keep both.\n  - Desolation of Smaug: the goldfish cannot see it (INVISIBLE), so that screen is blind.\n- Why Drakuseth: a 7-drop with no haste, and it does nothing until it attacks. The deck has other top-end Dragons, and swapping it out costs nothing measurable. What it costs: one evasive finisher body and its attack-trigger burn.\n- What decided it: the pilot's word (\"necessary\") and the deck's plan (find the Dragon or haste piece). The goldfish only confirms the cut is free.\n- Worldly is a consistency card, not a speed card. It does not move the Tiamat curve: mean 5.80 -> 5.79, no call. It is also a card behind, because it puts the creature on top of the library.\n- Best fetches: Tiamat on T5-6 (cast it next turn), Miirym, Terror of the Peaks. Worldly is unpriced (not in the branch's prices.json).\n## 2. Teferi's Protection: KEEP. No clear reason to swap\n- Game Changers in WUBRG that fit a Dragon ramp deck: Mana Vault, Smothering Tithe, The One Ring, Rhystic Study, Natural Order. Natural Order finds a green Dragon: Miirym, Ziatora, Old Gnawbone, Tiamat. Tiamat put onto the battlefield gets no cast trigger.\n- Screened in for Temur Ascendancy, only to price speed:\n  - Mana Vault reads better on every row: kill T6 +4.2 [+3.8,+4.6], damage +8.7 [+6.0,+11.5], mean turn -0.09.\n  - Smothering Tithe: mean turn -0.11, castable by T5 +2.6. It rests on an authored 50% tax-pay rate.\n- The goldfish has no opponents, so Teferi's Protection reads as nothing there. Protection is for the A team (the pilot's rule).\n- Mana Vault is the one Game Changer worth asking about if the pilot ever drops Worldly. It is not a reason to cut Teferi's Protection. Price: Teferi's Protection $40.63 NM. Mana Vault and Tithe are unpriced.\n## 3. Enlightened Tutor: KEEP ($33.85 NM)\n- Fetch by situation:\n  - T1-3: Urza's Incubator or Chromatic Lantern, for the curve.\n  - Fast-mana hand: Sneak Attack.\n  - Dragons on board, no haste: Lightning Greaves.\n  - Wide board: Dragon Tempest.\n  - Late: Call the Spirit Dragons, only once Dragons cover four colours (the goldfish's policy).\n## What pushes the Tiamat curve left most\n- Mana, not tutors. Fast mana and enchantment ramp moved the mean turn by -0.09 to -0.11. Worldly moved it -0.01.\n- Without a fourth Game Changer: more cheap rocks or ramp that make all colours. Cut a slow top-end body for them, never a land: the floor is 35 lands, and R is already 3 sources short of target.\n- Open: screen colour-fixing non-Game Changer rocks one at a time (say, Fellwar Stone or Three Visits). They are unscreened, so I am not recommending them yet.",
+      "cites": {
+        "facts": [],
+        "strategy": [],
+        "rules": []
+      },
+      "added_at": "2026-11-28T15:26:34-08:00",
+      "from": "data/decks/ur-dragon/.agent-out/deck-doctor-015.md"
+    }
+  ],
+  "call": {
+    "decision": "open",
+    "decided_by": [],
+    "pilot_words": "",
+    "reading": ""
+  },
+  "slug_name": "there-are-tutors-we-will-bring-in-and-an-assessm",
+  "facts": [
+    {
+      "id": "S-5b0994fa-01",
+      "kind": "record",
+      "text": "7 game(s): 3W 4L; how they ended: won 3, mana-drought 2, politics 2",
+      "tier": "data",
+      "source": "log.jsonl + log_causes.json",
+      "as_of": "2026-09-29",
+      "n": 7,
+      "figure": {
+        "win": 3,
+        "loss": 4
+      }
+    },
+    {
+      "id": "S-5b0994fa-02",
+      "kind": "deckcheck",
+      "text": "DeckCheck bracket 3 score 35/96 as of 2026-10-18",
+      "tier": "data",
+      "source": "deckcheck.json",
+      "as_of": "2026-10-18",
+      "figure": 35
+    },
+    {
+      "id": "S-5b0994fa-03",
+      "kind": "oracle",
+      "text": "Instant · {G} — Search your library for a creature card, reveal it, then shuffle and put the card on top.",
+      "tier": "data",
+      "source": "cards.csv",
+      "card": "Worldly Tutor",
+      "game_changer": true
+    },
+    {
+      "id": "S-5b0994fa-04",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: Sarkhan's Triumph (0.98), Enlightened Tutor (0.98), Nature's Lore (0.97)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "Worldly Tutor",
+      "neighbours": [
+        {
+          "name": "Sarkhan's Triumph",
+          "score": 0.9823
+        },
+        {
+          "name": "Enlightened Tutor",
+          "score": 0.9819
+        },
+        {
+          "name": "Nature's Lore",
+          "score": 0.9658
+        }
+      ]
+    },
+    {
+      "id": "S-5b0994fa-05",
+      "kind": "coverage",
+      "text": "goldfish: seen",
+      "tier": "data",
+      "source": "model_coverage.card_state",
+      "card": "Worldly Tutor",
+      "state": "seen",
+      "channels": [
+        "tutor"
+      ]
+    },
+    {
+      "id": "S-5b0994fa-06",
+      "kind": "oracle",
+      "text": "Instant · {W} — Search your library for an artifact or enchantment card, reveal it, then shuffle and put that card on top.",
+      "tier": "data",
+      "source": "cards.json",
+      "card": "Enlightened Tutor"
+    },
+    {
+      "id": "S-5b0994fa-07",
+      "kind": "log",
+      "text": "log 005 (2026-09-08, loss): “Enlightened Tutor went for Sol Ring.”",
+      "tier": "coach",
+      "source": "log.jsonl#005",
+      "card": "Enlightened Tutor",
+      "as_of": "2026-09-08",
+      "game": "005"
+    },
+    {
+      "id": "S-5b0994fa-08",
+      "kind": "card_read",
+      "text": "log 005: read under — the pilot's own call on the get, not on the card: 'It should have gone for a green rock or a signet. I had the fixing problem in front of me and tutored for speed instead.'",
+      "tier": "coach",
+      "source": "log_annotations.json#005",
+      "card": "Enlightened Tutor",
+      "read": "under",
+      "game": "005"
+    },
+    {
+      "id": "S-5b0994fa-09",
+      "kind": "engine_stage",
+      "text": "engine stage ignition: Ignition",
+      "tier": "data",
+      "source": "engine.json",
+      "card": "Enlightened Tutor",
+      "stage": "ignition",
+      "as_of": "99419d5b9145"
+    },
+    {
+      "id": "S-5b0994fa-10",
+      "kind": "engine_events",
+      "text": "consumes nothing; produces TUTOR (read by forge)",
+      "tier": "data",
+      "source": "engine.json",
+      "card": "Enlightened Tutor",
+      "consumes": [],
+      "produces": [
+        "TUTOR"
+      ],
+      "reader": "forge",
+      "as_of": "99419d5b9145"
+    },
+    {
+      "id": "S-5b0994fa-11",
+      "kind": "engine_feeds",
+      "text": "feeds on CAST: Firespitter Whelp",
+      "tier": "data",
+      "source": "engine.json",
+      "card": "Enlightened Tutor",
+      "event": "CAST",
+      "cards": [
+        "Firespitter Whelp"
+      ]
+    },
+    {
+      "id": "S-5b0994fa-12",
+      "kind": "context",
+      "text": "CONTEXT pilot: **Tutor use.** Game 005: Enlightened Tutor fetched Sol Ring when a green source was what the hand needed.",
+      "tier": "coach",
+      "source": "CONTEXT.md#pilot",
+      "card": "Enlightened Tutor"
+    },
+    {
+      "id": "S-5b0994fa-13",
+      "kind": "context",
+      "text": "CONTEXT cards: - Sarkhan's Triumph, Enlightened Tutor.",
+      "tier": "coach",
+      "source": "CONTEXT.md#cards",
+      "card": "Enlightened Tutor"
+    },
+    {
+      "id": "S-5b0994fa-14",
+      "kind": "context",
+      "text": "CONTEXT cards: Enlightened Tutor reaches the rocks, the discounts and the protection pieces too.",
+      "tier": "coach",
+      "source": "CONTEXT.md#cards",
+      "card": "Enlightened Tutor"
+    },
+    {
+      "id": "S-5b0994fa-15",
+      "kind": "price",
+      "text": "$33.85 NM ((DMR) 6) as of 2026-11-28",
+      "tier": "data",
+      "source": "prices.json",
+      "card": "Enlightened Tutor",
+      "as_of": "2026-11-28",
+      "figure": 33.85
+    },
+    {
+      "id": "S-5b0994fa-16",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: Sarkhan's Triumph (0.97), Nature's Lore (0.93), Skyshroud Claim (0.93)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "Enlightened Tutor",
+      "neighbours": [
+        {
+          "name": "Sarkhan's Triumph",
+          "score": 0.9724
+        },
+        {
+          "name": "Nature's Lore",
+          "score": 0.9325
+        },
+        {
+          "name": "Skyshroud Claim",
+          "score": 0.9254
+        }
+      ]
+    },
+    {
+      "id": "S-5b0994fa-17",
+      "kind": "coverage",
+      "text": "goldfish: seen",
+      "tier": "data",
+      "source": "model_coverage.card_state",
+      "card": "Enlightened Tutor",
+      "state": "seen",
+      "channels": [
+        "tutor"
+      ]
+    },
+    {
+      "id": "S-5b0994fa-18",
+      "kind": "oracle",
+      "text": "Instant · {2}{W} — Until your next turn, your life total can't change and you gain protection from everything. All permanents you control phase out. (While they're phased out, they're treated as though they don't exist. They phase in before you untap during your untap step.) | Exile Teferi's Protection.",
+      "tier": "data",
+      "source": "cards.json",
+      "card": "Teferi's Protection"
+    },
+    {
+      "id": "S-5b0994fa-19",
+      "kind": "engine_stage",
+      "text": "engine stage protection: Protection",
+      "tier": "data",
+      "source": "engine.json",
+      "card": "Teferi's Protection",
+      "stage": "protection",
+      "as_of": "99419d5b9145"
+    },
+    {
+      "id": "S-5b0994fa-20",
+      "kind": "engine_events",
+      "text": "consumes nothing; produces PUMP, REMOVAL (read by forge, partial)",
+      "tier": "data",
+      "source": "engine.json",
+      "card": "Teferi's Protection",
+      "consumes": [],
+      "produces": [
+        "PUMP",
+        "REMOVAL"
+      ],
+      "reader": "forge",
+      "as_of": "99419d5b9145"
+    },
+    {
+      "id": "S-5b0994fa-21",
+      "kind": "context",
+      "text": "CONTEXT cards: - Heroic Intervention, Flawless Maneuver, Teferi's Protection, Deflecting Swat, Asceticism, Mithril Coat, Stubborn Denial",
+      "tier": "coach",
+      "source": "CONTEXT.md#cards",
+      "card": "Teferi's Protection"
+    },
+    {
+      "id": "S-5b0994fa-22",
+      "kind": "price",
+      "text": "$40.63 NM ((2X2) 32) as of 2026-11-28",
+      "tier": "data",
+      "source": "prices.json",
+      "card": "Teferi's Protection",
+      "as_of": "2026-11-28",
+      "figure": 40.63
+    },
+    {
+      "id": "S-5b0994fa-23",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: Heroic Intervention (0.93), Flawless Maneuver (0.93), Asceticism (0.90)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "Teferi's Protection",
+      "neighbours": [
+        {
+          "name": "Heroic Intervention",
+          "score": 0.9279
+        },
+        {
+          "name": "Flawless Maneuver",
+          "score": 0.9252
+        },
+        {
+          "name": "Asceticism",
+          "score": 0.9037
+        }
+      ]
+    },
+    {
+      "id": "S-5b0994fa-24",
+      "kind": "coverage",
+      "text": "goldfish: invisible — no channel reads it",
+      "tier": "data",
+      "source": "model_coverage.card_state",
+      "card": "Teferi's Protection",
+      "state": "invisible",
+      "channels": []
+    }
+  ],
+  "goldfish_coverage": {
+    "named": 3,
+    "seen": [
+      "Worldly Tutor",
+      "Enlightened Tutor"
+    ],
+    "partial": [],
+    "dark": [],
+    "invisible": [
+      "Teferi's Protection"
+    ],
+    "unknown": [],
+    "share": 0.667
+  },
+  "absent": [
+    {
+      "card": "Worldly Tutor",
+      "source": "deck_recon.json",
+      "why": "no dated recon"
+    },
+    {
+      "card": "Enlightened Tutor",
+      "source": "deck_recon.json",
+      "why": "no dated recon"
+    },
+    {
+      "card": "Teferi's Protection",
+      "source": "deck_recon.json",
+      "why": "no dated recon"
+    },
+    {
+      "source": "net_change.json",
+      "why": "the instrument has not read this branch"
+    }
+  ],
+  "decklist_sha256": "bcbad9b17cf5fee27101afa1931e3d41718a371fd2295eec5d92327b205e9b37",
+  "base_decklist_sha256": "99419d5b9145729b8c8fc3fd58c8e7bc5de71e6ba5af37ba4436c0ab84525170",
+  "_meta": {
+    "v": 1,
+    "built_at": "2026-11-28T15:21:53-08:00",
+    "facts": 24
+  }
+}
