@@ -102,6 +102,10 @@
           "is_new": false
         },
         {
+          "name": "Belladonna Took",
+          "is_new": true
+        },
+        {
           "name": "Black Market Connections",
           "is_new": true
         },
@@ -286,10 +290,6 @@
           "is_new": false
         },
         {
-          "name": "Markov Purifier",
-          "is_new": true
-        },
-        {
           "name": "Marsh Flats",
           "is_new": false
         },
@@ -464,26 +464,25 @@
       ],
       "has_cards": true,
       "study": {
-        "id": "018",
-        "question": "opening the Reconnaissance study is a good idea.. the goldfish can't measure this amount of interaction, we need the strategists... make the case based on the strentgs, weaknesses, alignment and an overall recommendation if it improves the deck in any real way",
+        "id": "019",
+        "question": "belladonna took for edgar... include legion's landing, duty beyond death, and intangible virtue in the assessment... and what if we transformed our 1/1 vampire tokens to 4/4 white angel tokens with the divine visitation enchantment",
         "branch": "threat-v1",
-        "file": "018-opening-the-reconnaissance-study-is-a-good-idea.json",
-        "decision": "no-change",
+        "file": "019-belladonna-took-for-edgar-include-legion-s-landi.json",
+        "decision": "approve",
         "decided_by": [
           "pilot",
-          "strategist",
-          "rules-question"
+          "deck-doctor"
         ],
-        "pilot_words": "no on reconnaissance (it's going back in with the bulk)",
-        "decided_at": "2026-11-27",
-        "opened": "2026-11-27",
+        "pilot_words": "stage belladonna for markov purifier, hold the rest",
+        "decided_at": "2026-11-28",
+        "opened": "2026-11-28",
         "swap": {
           "out": null,
-          "in": "Reconnaissance"
+          "in": "Belladonna Took"
         },
         "goldfish_saw": [
-          0,
-          1
+          4,
+          5
         ]
       },
       "summary": {
@@ -499,7 +498,8 @@
         "fell": 7,
         "no_call": 4
       },
-      "measured": true,
+      "measured": false,
+      "measured_why": "net_change.json describes an older list of this branch",
       "blind_spots": [
         "Akroma's Will",
         "Anowon, the Ruin Sage",
@@ -9979,6 +9979,28 @@
     }
   ],
   "studies": [
+    {
+      "id": "019",
+      "question": "belladonna took for edgar... include legion's landing, duty beyond death, and intangible virtue in the assessment... and what if we transformed our 1/1 vampire tokens to 4/4 white angel tokens with the divine visitation enchantment",
+      "branch": "threat-v1",
+      "file": "019-belladonna-took-for-edgar-include-legion-s-landi.json",
+      "decision": "approve",
+      "decided_by": [
+        "pilot",
+        "deck-doctor"
+      ],
+      "pilot_words": "stage belladonna for markov purifier, hold the rest",
+      "decided_at": "2026-11-28",
+      "opened": "2026-11-28",
+      "swap": {
+        "out": null,
+        "in": "Belladonna Took"
+      },
+      "goldfish_saw": [
+        4,
+        5
+      ]
+    },
     {
       "id": "018",
       "question": "opening the Reconnaissance study is a good idea.. the goldfish can't measure this amount of interaction, we need the strategists... make the case based on the strentgs, weaknesses, alignment and an overall recommendation if it improves the deck in any real way",
