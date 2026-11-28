@@ -137,6 +137,7 @@ The branch is a plan, not a result: nothing in it has been played.
 ## Studies
 
 <!-- ctx:gen studies -->
+- **011 approve** (pilot) — Live Long and Prosper a 7 drop for Heliod that doubles life, no maximum hand size... extra life is a big benefit of this card; it's a star t · on `b3-v1` · 2026-11-27 · goldfish saw 1/2 named cards · “stage it for Scrawling Crawler, next card coming”
 - **010 approve** (pilot) — if we kept Loran then she becomes reuabel artifact/enchantment removal with displacer kitten :) · on `b3-v1` · 2026-11-27 · goldfish saw 1/2 named cards · “Loran back in, kitten for An Offer, next card coming”
 - **009 approve** (pilot, deck-doctor) — the infinite card draw to find approach of the second sun is legit kind of dope! but I just don't want to move this to a hard bracket 4... I · on `b3-v1` · 2026-11-27 · goldfish saw 1/1 named cards · “stage kitten for loran, next card coming”
 - **008 approve** (pilot, deck-doctor) — i have no idea which deck would benefit most from this, Shabraz or Heliod... but Clever Impoersonator enters as a copy of ANY PERMANENT on t · on `b3-v1` · 2026-11-27 · goldfish saw 1/1 named cards · “stage it for mirrormade in heliod, next card coming.”
@@ -144,8 +145,7 @@ The branch is a plan, not a result: nothing in it has been played.
 - **006 approve** (pilot, strategist, card-scout, goldfish) — heliod is an approach deck... my card draw is for finding approach and quickly casting it a 2nd time... the next line is making opponents dr · on `b3-v1` · 2026-11-23 · “approve, make the swap; next please [Remand for Isochron Scepter] / no change, keep the lantern; but I like the artifact”
 - **005 approve** (pilot, strategist, card-scout) — what if we went all in on drain on my draws... when they draw, I get discounts that help me draw, tutor, and cast appraoch of the second sun · on `b3-v1` · 2026-11-23 · “approve! [Windfall for Sapphire Medallion] / ok.. no monument, it's not a fit; also, this is not a wheels deck, per se /”
 - **004 approve** (pilot, goldfish) — The land pass on b3-v1: Island to Prismatic Vista, Island to Plains, or a 36th land for Stroke of Genius? · on `b3-v1` · 2026-11-23 · goldfish saw 4/4 named cards · “run b3-v1's land pass / sure [three Islands for Port Town, City of Brass and Exotic Orchard]”
-- **003 no-change** (pilot, strategist, rules-question, data-analyst) — Card three on b3-v1: Words of Wisdom, Archive, Narset or another draw piece — or no change? · on `b3-v1` · 2026-11-21 · goldfish saw 2/6 named cards · “yup... and a last pass to tighten up the mana please”
-- … 2 earlier: `manamap pilot study heliod list`
+- … 3 earlier: `manamap pilot study heliod list`
 <!-- /ctx:gen studies -->
 
 ## Change history
