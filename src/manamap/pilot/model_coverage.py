@@ -379,7 +379,8 @@ def channels_for(profile):
             or (profile.get("engine") or {}).get("token_replace") \
             or (profile.get("engine") or {}).get("etb_trigger_doubler") \
             or (profile.get("engine") or {}).get("sneak_attack") \
-            or (profile.get("engine") or {}).get("etb_discover_cap"):
+            or (profile.get("engine") or {}).get("etb_discover_cap") \
+            or (profile.get("engine") or {}).get("etb_tutor_dragons"):
         found.add("combat")     # Intangible Virtue, Divine Visitation (2026-11-27); Panharmonicon,
         #                         Sneak Attack, Breaching Dragonstorm (2026-11-28)
     if (profile.get("engine") or {}).get("token_entry_ladder"):

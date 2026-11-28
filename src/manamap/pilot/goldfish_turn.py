@@ -2832,6 +2832,14 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                 _ct = _copy_target(card["engine"]["copy_entry_any"])
                 if _ct is not None:
                     _enter_as_copy(_ct)
+            # TIAMAT (2026-11-28): cast, it fetches up to N Dragons with different names to hand,
+            # each the tutor policy's pick (the missing colour for Call first).
+            for _k in range(card["engine"]["etb_tutor_dragons"]):
+                _got = _tutor_fetch((("Dragon",),))
+                if _got is None or _got["name"] == card["name"]:
+                    break
+                deck.remove(_got)
+                hand.append(_got)
             # AN INSTANT OR SORCERY THAT MAKES TOKENS reaches this loop because
             # its tokens count as bodies — and until 2026-10-11 its own spell
             # text went unresolved here: Big Score made no Treasure and drew no

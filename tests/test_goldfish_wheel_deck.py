@@ -1243,34 +1243,42 @@ def test_mox_jasper_makes_mana_only_once_a_dragon_is_out():
     assert jasper["6"] > jasper["2"] + 3
 
 
-def _spirit_v1_with(text, n=12):
-    import copy
-    from manamap.pilot import common
-    base = common.load_deck_cards("ur-dragon", branch="spirit-v1")
-    d = copy.deepcopy(base)
-    k = 0
-    for c in d["cards"]:
-        tl = c.get("type_line") or ""
-        if k < n and "Land" not in tl and "Dragon" not in tl and c["name"] not in (
-                "The Ur-Dragon", "Call the Spirit Dragons", "Enlightened Tutor"):
-            k += 1
-            c.update({"name": f"Slot {k}", "oracle_text": text, "type_line": "Sorcery",
-                      "mana_cost": "{1}{B}", "cmc": 2, "colors": ["B"], "power": None,
-                      "toughness": None, "layout": "normal"})
-    assert k == n
-    return goldfish.run("ur-dragon", branch="spirit-v1", doc=d, iterations=3000, seed=7, quiet=True,
-                        _band=False)["metrics"]["clock"]["spirit_dragons_ready_by_turn"]
+def _colour_bottleneck(tutor_text):
+    """ur-dragon's lands and commander around a deck where COLOUR is the bottleneck: Call the Spirit
+    Dragons, five cheap mono-coloured Dragons (one per colour), twenty slots of `tutor_text`, and big
+    red Dragons in every other slot -- what a "biggest the mana pays" tutor would take."""
+    import copy, json
+    from manamap.config import DATA_DIR
+    from manamap.pilot import card_pool, common
+    d = copy.deepcopy(common.load_deck_cards("ur-dragon"))
+    slots = [c for c in d["cards"] if "Land" not in (c.get("type_line") or "")
+             and c["name"] != "The Ur-Dragon"]
+    plan = [("Call the Spirit Dragons", card_pool.corpus_oracle()["Call the Spirit Dragons"],
+             "Enchantment", "{W}{U}{B}{R}{G}", 5, list("WUBRG"), None)]
+    plan += [(f"Little {col} Dragon", "Flying", "Creature — Dragon", "{2}{%s}" % col, 3, [col], "2")
+             for col in "WUBRG"]
+    plan += [(f"Dragon Tutor {i}", tutor_text, "Sorcery", "{1}", 1, [], None) for i in range(20)]
+    while len(plan) < len(slots):
+        plan.append((f"Big Red {len(plan)}", "Flying", "Creature — Dragon", "{4}{R}", 5, ["R"], "5"))
+    for c, (n, t, tl, mc, cmc, cols, pw) in zip(slots, plan):
+        c.update({"name": n, "oracle_text": t, "type_line": tl, "mana_cost": mc, "cmc": cmc,
+                  "colors": cols, "power": pw, "toughness": pw, "layout": "normal"})
+    tdoc = dict(json.loads((DATA_DIR / "decks" / "ur-dragon" / "goldfish_targets.json").read_text()),
+                model_dragon_colours=True)
+    return goldfish.run("ur-dragon", doc=d, iterations=1500, seed=7, quiet=True, _band=False,
+                        _targets_doc=tdoc)["metrics"]["clock"]["spirit_dragons_ready_by_turn"]
 
 
 def test_a_tutor_finds_the_missing_colour_for_call_the_spirit_dragons():
     """The pilot (2026-11-28): "if we have 3 colors on the board and call of the spirit dragon, we
     need to tutor for and find the other 2 colors". A tutor took the biggest Dragon next turn's mana
-    could pay, whatever its colour. Twelve Dragon tutors on spirit-v1 now ready Call's win by turn
-    ten 2.9 times as often as twelve blanks (4.3% vs 1.5%, 2026-11-28); with the colour rule taken
-    out they reach only 2.0 times (3.0%)."""
-    tutors = _spirit_v1_with("Search your library for a Dragon card, reveal it, put it into your hand, then shuffle.")
-    blanks = _spirit_v1_with("Scry 1.")
-    assert tutors["10"] > 2.5 * blanks["10"]
+    could pay, whatever its colour. Where colour is the bottleneck, twenty Dragon tutors now ready
+    Call's win by turn ten in 3.2% of games against 0.1% for blanks; with the colour rule taken out
+    they reach 0.7% (2026-11-28). Rebuilt that day on a fixture: the first version read the
+    spirit-v1 branch, which moved under it."""
+    tutors = _colour_bottleneck("Search your library for a Dragon card, reveal it, put it into your hand, then shuffle.")
+    blanks = _colour_bottleneck("Scry 1.")
+    assert tutors["10"] > blanks["10"] + 0.015
 
 
 def test_the_dragon_colour_rows_read_only_on_a_deck_that_declares_them():
@@ -1410,3 +1418,28 @@ def test_breaching_dragonstorm_casts_a_free_spell_on_entry():
         return goldfish.run("ur-dragon", doc=d, iterations=1500, seed=7, quiet=True,
                             _band=False)["metrics"]["combat"]["mean_damage_by_turn"]["10"]
     assert dmg(card_pool.corpus_oracle()["Breaching Dragonstorm"]) > dmg("Scry 1.") + 1.5
+
+
+def test_tiamat_fetches_dragons_to_hand_when_cast():
+    """2026-11-28 (ur-dragon): Tiamat's "search your library for up to five Dragon cards ... put them
+    into your hand" read as a body only. Six Tiamat-shaped 7-drops on spirit-v1 deal more damage by
+    turn ten with the fetch than without (133.3 vs 51.6 at 3000 games); put the bug back and they match."""
+    import copy
+    from manamap.pilot import card_pool, common
+    slots = ("Ganax, Astral Hunter", "Hellkite Courser", "Drakuseth, Maw of Flames", "Old Gnawbone",
+             "Atarka, World Render", "Lathliss, Dragon Queen")
+
+    def dmg(text):
+        d = copy.deepcopy(common.load_deck_cards("ur-dragon", branch="spirit-v1"))
+        k = 0
+        for c in d["cards"]:
+            if c["name"] in slots:
+                k += 1
+                c.update({"name": f"Tiamat-shaped {k}", "oracle_text": text,
+                          "type_line": "Legendary Creature — Dragon God", "mana_cost": "{2}{W}{U}{B}{R}{G}",
+                          "cmc": 7, "colors": list("WUBRG"), "power": "7", "toughness": "7",
+                          "layout": "normal"})
+        assert k == 6
+        return goldfish.run("ur-dragon", branch="spirit-v1", doc=d, iterations=1500, seed=7, quiet=True,
+                            _band=False)["metrics"]["combat"]["mean_damage_by_turn"]["10"]
+    assert dmg(card_pool.corpus_oracle()["Tiamat"]) > dmg("Flying") + 20

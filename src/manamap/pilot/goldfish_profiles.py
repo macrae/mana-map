@@ -5051,6 +5051,16 @@ _REBUY_ON_DRAGON_RE = re.compile(
     r"When a Dragon you control enters, return this \w+ to its owner's hand", re.I)
 
 
+#: TIAMAT (2026-11-28, ur-dragon): "When Tiamat enters, if you cast it, search your library for up to
+#: five Dragon cards not named Tiamat that each have different names ... put them into your hand".
+#: Corpus sweep of a creature whose entry fetches several cards to hand: Tiamat, and two that fetch
+#: lands (Fblthp, Vorinclex -- not this). Each fetch is the tutor policy's pick (the missing colour
+#: for Call the Spirit Dragons first), on a CAST only.
+_ETB_TUTOR_DRAGONS_RE = re.compile(
+    r"When [^.]{0,40}? enters, if you cast it, search your library for up to (\w+) Dragon cards", re.I)
+_WORD_N = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5}
+
+
 def mana_gate(card):
     """The creature type a nonland rock's ONLY mana ability needs, or None."""
     text = _REMINDER_RE.sub(" ", card.get("oracle_text") or "")
@@ -5224,6 +5234,7 @@ def engine_profile(card):
            # Intangible Virtue's +N to creature tokens; Divine Visitation's replacement token.
            "token_anthem": 0, "token_replace": None, "etb_trigger_doubler": 0,
            "sneak_attack": False, "etb_discover_cap": 0, "rebuy_on_dragon": False,
+           "etb_tutor_dragons": 0,
            "loyalty_loot": False, "activation_discount": 0, "free_with_commander": False,
            "cycling": None, "flashback": None, "end_step_wheel": False}
     _cy = _CYCLING_RE.search(text)
@@ -5266,6 +5277,9 @@ def engine_profile(card):
     if _edc:
         out["etb_discover_cap"] = int(_edc.group(1))
     out["rebuy_on_dragon"] = bool(_REBUY_ON_DRAGON_RE.search(text))
+    _etd = _ETB_TUTOR_DRAGONS_RE.search(text)
+    if _etd:
+        out["etb_tutor_dragons"] = _WORD_N.get(_etd.group(1).lower(), 0)
     _tan = _TOKEN_ANTHEM_RE.search(text)
     if _tan:
         out["token_anthem"] = int(_tan.group(1))
