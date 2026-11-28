@@ -96,6 +96,7 @@ from manamap.pilot.goldfish_profiles import (
     is_death_engine,
     is_etb_engine,
     reduced_cost,
+    reduced_pips,
     apply_counter_mod,
     bonus_for,
     tutor_reaches,
@@ -209,6 +210,8 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
     # exactly why leaving it unmodelled mispriced the whole deck rather than
     # just its late game. Reducers cast from hand are appended as they land.
     reductions = list(command_zone_reduction)
+    # COLOURED REDUCERS ON THE BATTLEFIELD (Morophon, 2026-11-27): (applies_to, colours).
+    pip_reductions = []
     # WHAT A DOUBLER REACHES, kept apart since 2026-11-04 (`permanent_damage_scale`). A
     # double strike grant is not a multiplier at all: it is one more strike, it does not stack
     # with itself or a creature's own, and it is read where strikes are counted.
@@ -2158,6 +2161,8 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             bodies_cum += card["creature_bodies"] if model_combat else card["bodies"]
             if card["reduces"]:
                 reductions.append(card["reduces"])
+            if card["reduces_pips"]:
+                pip_reductions.append(card["reduces_pips"])
             tl = card.get("type_line") or ""
             battlefield_pips.append(card["pips"])
             battlefield_types.append(tl)
@@ -2758,6 +2763,8 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             # also reduce; from here on they pay for every Dragon behind them.
             if card["reduces"]:
                 reductions.append(card["reduces"])
+            if card["reduces_pips"]:
+                pip_reductions.append(card["reduces_pips"])
             combat = card["combat"]
             # THE DOOR OPENS FOR EITHER MODEL, and it used to open only for
             # combat. `creature_entered` is where the arrival-draw channel
@@ -3324,7 +3331,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             for card in [c for c in hand if (c["window"]["static_extra"] or c["window"]["fruition"]
                                             or c["window"]["folio"] or c["window"]["scroll_rack"])
                          and not c["is_land"]]:
-                if spend(reduced_cost(card, reductions, chosen_type), card["pips"]):
+                if spend(reduced_cost(card, reductions, chosen_type, pip_reductions), reduced_pips(card, pip_reductions, chosen_type)):
                     _note_cast(card)
                     battlefield_pips.append(card["pips"])
                     battlefield_types.append(card.get("type_line") or "")
@@ -3659,7 +3666,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                                key=lambda c: c["cmc"]):
                 if card not in hand:      # a free cast's discard took it
                     continue
-                if spend(reduced_cost(card, reductions, chosen_type), card["pips"]):
+                if spend(reduced_cost(card, reductions, chosen_type, pip_reductions), reduced_pips(card, pip_reductions, chosen_type)):
                     reductions.append(card["reduces"])
                     _note_cast(card)
 
@@ -3694,7 +3701,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                                    key=lambda c: c["cmc"]):
                     if card not in hand:      # a free cast's discard took it
                         continue
-                    if spend(reduced_cost(card, reductions, chosen_type), card["pips"]):
+                    if spend(reduced_cost(card, reductions, chosen_type, pip_reductions), reduced_pips(card, pip_reductions, chosen_type)):
                         if is_etb_engine(card["combat"]):
                             etb_engines.append(card["combat"])
                         if card["combat"]["team_haste"]:
@@ -3716,7 +3723,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                                key=lambda c: c["cmc"]):
                 if card not in hand:      # a free cast's discard took it
                     continue
-                if spend(reduced_cost(card, reductions, chosen_type), card["pips"]):
+                if spend(reduced_cost(card, reductions, chosen_type, pip_reductions), reduced_pips(card, pip_reductions, chosen_type)):
                     if card["reduces"]:
                         reductions.append(card["reduces"])
                     # A LAND-MANA BONUS IS A ROCK THAT PAYS PER LAND, from next turn.
@@ -4077,7 +4084,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                         continue          # `_fire_wheels`, after the turn has deployed
                     if card["draw"]["spell_draw_greatest_power"] and not battlefield:
                         continue          # draws nothing with no creature; held
-                    if not spend(reduced_cost(card, reductions, chosen_type), card["pips"]):
+                    if not spend(reduced_cost(card, reductions, chosen_type, pip_reductions), reduced_pips(card, pip_reductions, chosen_type)):
                         continue
                     _note_cast(card)
                     _resolve_draw(card)
@@ -4092,7 +4099,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                     _toks = [i for i, e in enumerate(battlefield) if e[4]]
                     if card not in hand or not _toks:
                         continue
-                    if not spend(reduced_cost(card, reductions, chosen_type), card["pips"]):
+                    if not spend(reduced_cost(card, reductions, chosen_type, pip_reductions), reduced_pips(card, pip_reductions, chosen_type)):
                         continue
                     _note_cast(card)
                     _ti = min(_toks, key=lambda i: (battlefield[i][1] != turn, battlefield[i][0]))
@@ -4127,7 +4134,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                                key=lambda c: -reduced_cost(c, reductions, chosen_type)):
                 if card not in hand:
                     continue
-                if not spend(reduced_cost(card, reductions, chosen_type), card["pips"]):
+                if not spend(reduced_cost(card, reductions, chosen_type, pip_reductions), reduced_pips(card, pip_reductions, chosen_type)):
                     continue
                 _note_cast(card)
                 _resolve_discover(card)
@@ -4151,7 +4158,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                 sc = card["spell_count"]
                 if not (sc["storm_damage"] or sc["storm_token_bodies"]):
                     continue          # nothing this model can price; left in hand
-                if not spend(reduced_cost(card, reductions, chosen_type), card["pips"]):
+                if not spend(reduced_cost(card, reductions, chosen_type, pip_reductions), reduced_pips(card, pip_reductions, chosen_type)):
                     continue
                 copies = spells_cast_this_turn      # the count BEFORE this cast
                 _note_cast(card)                    # ...which this then increments
@@ -4172,7 +4179,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                                    key=lambda c: -reduced_cost(c, reductions, chosen_type)):
                     if card not in hand:
                         continue
-                    if not spend(reduced_cost(card, reductions, chosen_type), card["pips"]):
+                    if not spend(reduced_cost(card, reductions, chosen_type, pip_reductions), reduced_pips(card, pip_reductions, chosen_type)):
                         continue
                     _note_cast(card)
                     _resolve_pump(card)
@@ -4344,8 +4351,8 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                                    key=lambda c: reduced_cost(c, reductions, chosen_type)):
                     if card not in hand:      # a free cast's discard took it
                         continue
-                    if not spend(reduced_cost(card, reductions, chosen_type),
-                                 card["pips"]):
+                    if not spend(reduced_cost(card, reductions, chosen_type, pip_reductions),
+                                 reduced_pips(card, pip_reductions, chosen_type)):
                         continue
                     _note_cast(card)
                     _register_wheel(card)
@@ -4522,7 +4529,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                                    key=lambda c: reduced_cost(c, reductions, chosen_type)):
                     if card not in hand:      # a free cast's discard took it
                         continue
-                    if not spend(reduced_cost(card, reductions, chosen_type), card["pips"]):
+                    if not spend(reduced_cost(card, reductions, chosen_type, pip_reductions), reduced_pips(card, pip_reductions, chosen_type)):
                         continue
                     _note_cast(card)
                     battlefield_pips.append(card["pips"])
@@ -4543,7 +4550,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             # no counterspell, no discard, no "can't win" piece at the table.
             if model_approach and kill_turn is None:
                 for card in [c for c in hand if c["approach"]]:
-                    if not spend(reduced_cost(card, reductions, chosen_type), card["pips"]):
+                    if not spend(reduced_cost(card, reductions, chosen_type, pip_reductions), reduced_pips(card, pip_reductions, chosen_type)):
                         continue
                     _note_cast(card)
                     if approach_first_turn is not None:
@@ -4552,14 +4559,14 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                         break
                     approach_first_turn = turn
                     _bn = next((c for c in hand if c["window"]["self_bounce"]), None)
-                    if _bn is not None and spend(reduced_cost(_bn, reductions, chosen_type), _bn["pips"]):
+                    if _bn is not None and spend(reduced_cost(_bn, reductions, chosen_type, pip_reductions), reduced_pips(_bn, pip_reductions, chosen_type)):
                         _note_cast(_bn)
                         if _bn["bodies"] > 0 and "Creature" in (_bn["type_line"] or ""):
                             _resolve_body(_bn)
                         if _bn["window"]["bounce_draws"]:
                             draw_n(_bn["window"]["bounce_draws"])
                         hand.append(card)            # back in hand: the first cast counted
-                        if spend(reduced_cost(card, reductions, chosen_type), card["pips"]):
+                        if spend(reduced_cost(card, reductions, chosen_type, pip_reductions), reduced_pips(card, pip_reductions, chosen_type)):
                             _note_cast(card)
                             approach_win_turn = turn
                             kill_turn, kill_by = turn, "approach"
@@ -4575,7 +4582,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                                key=lambda c: reduced_cost(c, reductions, chosen_type)):
                 if card not in hand:      # a free cast's discard took it
                     continue
-                if spend(reduced_cost(card, reductions, chosen_type), card["pips"]):
+                if spend(reduced_cost(card, reductions, chosen_type, pip_reductions), reduced_pips(card, pip_reductions, chosen_type)):
                     bodies_cum += card["creature_bodies"] if model_combat else card["bodies"]
                     _note_cast(card)
                     _resolve_body(card)
@@ -4599,7 +4606,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                                key=lambda c: -reduced_cost(c, reductions, chosen_type)):
                 if card not in hand:
                     continue
-                if not spend(reduced_cost(card, reductions, chosen_type), card["pips"]):
+                if not spend(reduced_cost(card, reductions, chosen_type, pip_reductions), reduced_pips(card, pip_reductions, chosen_type)):
                     continue
                 if card["bodies"] > 0:
                     bodies_cum += card["creature_bodies"] if model_combat else card["bodies"]
@@ -4682,7 +4689,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                     continue
                 if not _wheel_castable(sum(1 for c in hand if not c["is_land"]) - 1):
                     continue          # the hand is worth more than seven fresh cards
-                if not spend(reduced_cost(card, reductions, chosen_type), card["pips"]):
+                if not spend(reduced_cost(card, reductions, chosen_type, pip_reductions), reduced_pips(card, pip_reductions, chosen_type)):
                     continue
                 _note_cast(card)
                 _copy_spell(card)
@@ -5109,7 +5116,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                                key=lambda c: reduced_cost(c, reductions, chosen_type)):
                 if card not in hand:
                     continue
-                if not spend(reduced_cost(card, reductions, chosen_type), card["pips"]):
+                if not spend(reduced_cost(card, reductions, chosen_type, pip_reductions), reduced_pips(card, pip_reductions, chosen_type)):
                     continue
                 _note_cast(card)
                 _face_spell(card, len(hand))
@@ -5339,8 +5346,8 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                                    key=lambda c: reduced_cost(c, reductions, chosen_type)):
                     if turn_double_strike or team_double_strike:
                         break
-                    if card not in hand or not spend(reduced_cost(card, reductions, chosen_type),
-                                                     card["pips"]):
+                    if card not in hand or not spend(reduced_cost(card, reductions, chosen_type, pip_reductions),
+                                                     reduced_pips(card, pip_reductions, chosen_type)):
                         continue
                     _note_cast(card)
                     turn_double_strike = True
@@ -5658,7 +5665,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                                  if x["combat"]["spell_untap"]
                                  and not x["is_land"]),
                                 key=lambda x: reduced_cost(x, reductions, chosen_type)):
-                    if not spend(reduced_cost(c, reductions, chosen_type), c["pips"]):
+                    if not spend(reduced_cost(c, reductions, chosen_type, pip_reductions), reduced_pips(c, pip_reductions, chosen_type)):
                         continue
                     _note_cast(c)
                     _all = (commander_copy and commander_turn is not None

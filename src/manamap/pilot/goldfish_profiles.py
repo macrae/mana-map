@@ -5974,6 +5974,57 @@ _ALL_SPELLS_REDUCTION_RE = re.compile(r"(?:^|\n|\. )spells (?:you cast )?cost \{
 _CLASS_LEVEL_RE = re.compile(r"\{[^}]*\}(?:\{[^}]*\})*: Level \d")
 
 
+#: A COLOURED REDUCTION (2026-11-27, Morophon, the Boundless): "Spells of the chosen type you
+#: cast cost {W}{U}{B}{R}{G} less to cast. This effect reduces only the amount of colored mana
+#: you pay." Also Ragemonger ({B}{R}, Minotaur) and Edgewalker ({W}{B}, Cleric). The strict
+#: suffix keeps out the Defilers (a life payment), Goblin Influx Array (its generic fallback)
+#: and Avatar Aang (which also cuts generic).
+_PIP_REDUCTION_RE = re.compile(
+    r"(?:spells of the (?P<chosen>chosen) type|(?P<what>[A-Z][a-z]+) spells) you cast cost "
+    r"(?P<pips>(?:\{[WUBRG]\})+) less to cast\. This effect reduces only the amount of "
+    r"colou?red mana you pay", re.I)
+
+
+def pip_reduction(card, creature_types=None):
+    """`(applies_to, "WUBRG"-style colours)` for a coloured-mana reducer, else None. `applies_to`
+    is CHOSEN_TYPE or a creature subtype."""
+    text = card.get("oracle_text") or ""
+    _lvl = _CLASS_LEVEL_RE.search(text)
+    if _lvl:
+        text = text[:_lvl.start()]
+    got = _PIP_REDUCTION_RE.search(text)
+    if not got:
+        return None
+    colours = "".join(re.findall(r"[WUBRG]", got.group("pips").upper()))
+    if got.group("chosen"):
+        return (CHOSEN_TYPE, colours)
+    what = got.group("what").capitalize()
+    if creature_types is not None and what not in creature_types:
+        return None
+    return (what, colours)
+
+
+def _pip_reduction_applies(card, applies, chosen):
+    subs = card.get("subtypes") or ()
+    return (chosen in subs) if applies is CHOSEN_TYPE else (applies in subs)
+
+
+def reduced_pips(card, pip_reductions, chosen=None):
+    """The coloured pips left to pay once every coloured reducer that applies has taken its
+    colours off (one pip per colour symbol, an exact single-colour pip first)."""
+    left = list(card["pips"])
+    for applies, colours in pip_reductions or ():
+        if not _pip_reduction_applies(card, applies, chosen):
+            continue
+        for col in colours:
+            _i = next((i for i, p in enumerate(left) if p == frozenset(col)), None)
+            if _i is None:
+                _i = next((i for i, p in enumerate(left) if col in p), None)
+            if _i is not None:
+                left.pop(_i)
+    return left
+
+
 def cost_reduction(card, creature_types=None):
     """`(amount, applies_to, excludes_self)` for a static reducer, else None.
 
@@ -6047,7 +6098,7 @@ _UNSET = object()
 _CREATURE_TYPES_CACHE = _UNSET
 
 
-def reduced_cost(card, reductions, chosen=None):
+def reduced_cost(card, reductions, chosen=None, pip_reductions=()):
     """What this spell costs with these static reducers in play.
 
     GENERIC ONLY, floored at the coloured pip count. A cost reduction can never
@@ -6085,7 +6136,10 @@ def reduced_cost(card, reductions, chosen=None):
     # behind a membership test, not `.get`: the commander's hand-built record carries none, and
     # `test_every_signal_the_model_sets_is_read_by_something` counts only a subscript as a read.
     _saving = card["twobrid_saving"] if "twobrid_saving" in card else 0
-    return max(len(card["pips"]), int(card["cmc"]) - _saving - total)
+    # A COLOURED REDUCER (Morophon) takes pips off, and the mana value with them.
+    _pips = reduced_pips(card, pip_reductions, chosen) if pip_reductions else card["pips"]
+    _off = len(card["pips"]) - len(_pips)
+    return max(len(_pips), int(card["cmc"]) - _saving - _off - total)
 
 
 #: The fallback when no corpus is loaded — the classes the sweep actually found,

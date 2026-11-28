@@ -843,3 +843,42 @@ def test_call_the_spirit_dragons_wins_with_five_dragons_one_per_colour():
                          _band=False)["metrics"]["clock"]
     assert clock["spirit_dragons_ready_by_turn"]["10"] > 0.01
     assert clock["kill_source_by_turn_10"].get("spirit_dragons", 0) > 0
+
+
+def test_a_coloured_reducer_takes_pips_off_the_spells_it_names():
+    """Morophon, the Boundless: "Spells of the chosen type you cast cost {W}{U}{B}{R}{G} less to
+    cast. This effect reduces only the amount of colored mana you pay." (2026-11-27). The cost
+    rule was generic only. With Morophon out naming Dragon, Scion of the Ur-Dragon is free, Tiamat
+    costs two, Ancient Gold Dragon keeps one white; Call the Spirit Dragons (not a Dragon) is
+    unchanged. And on ur-dragon six cheap "Dragon spells cost {R}{G} less" bodies put more power
+    on the board by turn six. Put the bug back -- the cast sites ignore the coloured reducer --
+    and the board matches."""
+    import copy
+    from manamap.pilot import card_pool, common, goldfish_library as gl
+    from manamap.pilot.goldfish_profiles import reduced_cost
+    o, p = card_pool.corpus_oracle(), card_pool.load_pool()
+
+    def cl(n):
+        return gl.classify({"name": n, "oracle_text": o[n], "type_line": p[n]["type_line"],
+                            "mana_cost": p[n]["mana_cost"], "cmc": p[n]["cmc"], "quantity": 1})
+    mor = cl("Morophon, the Boundless")["reduces_pips"]
+    assert mor is not None
+    for n, want in (("Scion of the Ur-Dragon", 0), ("Tiamat", 2), ("Ancient Gold Dragon", 6),
+                    ("Call the Spirit Dragons", 5)):
+        assert reduced_cost(cl(n), [], "Dragon", [mor]) == want, n
+
+    base = common.load_deck_cards("ur-dragon")
+    names = {"Boros Charm", "Chaos Warp", "Crux of Fate", "Deflecting Swat",
+             "Desolation of Smaug", "Flawless Maneuver"}
+
+    def board_by_6(text):
+        d = copy.deepcopy(base)
+        for i, c in enumerate(c for c in d["cards"] if c["name"] in names):
+            c.update({"name": f"Reducer {i}", "oracle_text": text, "cmc": 2.0,
+                      "type_line": "Creature — Human", "mana_cost": "{1}{G}",
+                      "colors": ["G"], "power": "1", "toughness": "1"})
+        return goldfish.run("ur-dragon", doc=d, iterations=1500, seed=7, quiet=True,
+                            _band=False)["metrics"]["combat"]["mean_board_power_by_turn"]["6"]
+    red = ("Dragon spells you cast cost {R}{G} less to cast. This effect reduces only the amount "
+           "of colored mana you pay.")
+    assert board_by_6(red) > board_by_6("") + 0.5

@@ -177,6 +177,7 @@ def channels_for(profile):
     """Every channel this card's text would feed, flags ignored."""
     found = set()
     if profile["is_land"] or profile["produces"] or profile.get("land_mana_bonus") or profile["reduces"] \
+            or profile.get("reduces_pips") \
             or profile["scales_with_colors"] or profile.get("ritual"):
         found.add("mana")
     if profile["creature_bodies"] or profile["bodies"]:
