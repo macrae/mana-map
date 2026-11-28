@@ -1271,3 +1271,21 @@ def test_a_tutor_finds_the_missing_colour_for_call_the_spirit_dragons():
     tutors = _spirit_v1_with("Search your library for a Dragon card, reveal it, put it into your hand, then shuffle.")
     blanks = _spirit_v1_with("Scry 1.")
     assert tutors["10"] > 2.5 * blanks["10"]
+
+
+def test_the_dragon_colour_rows_read_only_on_a_deck_that_declares_them():
+    """2026-11-28, the pilot: "make sure the goldfish metrics are measuring the right thing too...
+    distribution of dragons on the board". `try` never printed the five-colour rows. A deck with
+    `model_dragon_colours` gets a `dragons` block and three rows; any other deck's family is unchanged."""
+    from manamap.pilot import diagnostic as dg, net_change as nc
+    rows = [{"dragon_colours_by_turn": [0] * 7 + [3, 4, 5], "spirit_ready_turn": 10},
+            {"dragon_colours_by_turn": [0] * 7 + [2, 2, 2], "spirit_ready_turn": None}]
+    got = dg.dragons(rows)
+    assert got["five_colour_by_turn"]["10"]["rate"] == 0.5
+    assert got["spirit_ready_by_turn"]["10"]["rate"] == 0.5
+    assert dg.dragons([{"kill_turn": None}]) is None
+    labels = {r[0] for r in nc.ROWS}
+    assert {"Dragon colours @T8", "Dragons cover all five colours by T10",
+            "Call the Spirit Dragons ready by T10"} <= labels
+    assert dg.PER_GAME[("dragons", "five_colour_by_turn", "10")](rows[0]) == 1
+    assert dg.PER_GAME[("dragons", "five_colour_by_turn", "10")]({"kill_turn": 3}) is None

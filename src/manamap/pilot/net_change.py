@@ -137,6 +137,11 @@ ROWS = (
     ("a combo line whole by T8", "clock", "combo_assembled_by_turn", "8", +1),
     ("life gained by T8", "clock", "life_gained_by_turn", "8", +1),
     ("cards in hand @T8", "clock", "hand_size_by_turn", "8", +1),
+    # DRAGONS OF EVERY COLOUR (2026-11-28, ur-dragon). Absent on every deck that does not
+    # declare `model_dragon_colours`, so no other deck's family changes.
+    ("Dragon colours @T8", "dragons", "colours_by_turn", "8", +1),
+    ("Dragons cover all five colours by T10", "dragons", "five_colour_by_turn", "10", +1),
+    ("Call the Spirit Dragons ready by T10", "dragons", "spirit_ready_by_turn", "10", +1),
 )
 
 #: THE HEADLINE ROWS A READER SCANS A BRANCH BY (2026-10-20), in the order the
@@ -156,6 +161,31 @@ IMPACT_MEASURES = ("damage @T10", "killed by T10", "board power @T6", "extra car
 #: says what they are. `scale` is the yardstick the number is only meaningful
 #: against — 40 life for damage, the fleet band for the three consistency rows.
 METRICS = {
+    "Dragon colours @T8": {
+        "unit": "mean",
+        "scale": "out of five",
+        "what": "How many of the five colours our Dragons cover at the end of turn 8, one "
+                "Dragon a colour (a gold Dragon fills any one of its colours), averaged over "
+                "every game.",
+        "why": "The pilot (2026-11-28): \"make sure the goldfish metrics are measuring the "
+               "right thing too... distribution of dragons on the board\". Call the Spirit "
+               "Dragons wins when five Dragons cover all five.",
+    },
+    "Dragons cover all five colours by T10": {
+        "unit": "rate",
+        "scale": "against the games themselves",
+        "what": "The share of games where, by the end of turn 10, five different Dragons we "
+                "control cover the five colours.",
+        "why": "The board Call the Spirit Dragons needs, whether or not Call is drawn.",
+    },
+    "Call the Spirit Dragons ready by T10": {
+        "unit": "rate",
+        "scale": "against the games themselves",
+        "what": "The share of games where Call the Spirit Dragons is on the battlefield and "
+                "the Dragons cover all five colours by the end of turn 10 -- its win at the "
+                "next upkeep.",
+        "why": "Call is the branch's alternate win; this is how often it is live.",
+    },
     "experience @T7": {
         "unit": "mean",
         "scale": "against the mana values she returns: a 6-drop needs six",
@@ -2296,6 +2326,8 @@ ROW_GROUPS = (
     ("Fodder into value", ("tokens converted by T8", "life lost outside combat @T10",
                            "killed outside combat by T10", "a combo line whole by T8",
                            "life gained by T8")),
+    ("Dragons", ("Dragon colours @T8", "Dragons cover all five colours by T10",
+                 "Call the Spirit Dragons ready by T10")),
 )
 
 ROW_KEY = ("No call: smaller than this run can resolve, which is not the same as no "

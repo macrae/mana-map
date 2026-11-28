@@ -824,6 +824,32 @@ def clock(rows):
     }
 
 
+def dragons(rows):
+    """DRAGONS OF EVERY COLOUR (2026-11-28, the pilot: "make sure the goldfish metrics are
+    measuring the right thing too... distribution of dragons on the board"). How many of the
+    five colours our Dragons cover, one Dragon a colour (the matching Call the Spirit Dragons
+    asks), the share of games at all five, and the turn Call's win is ready. On a deck that
+    declares `model_dragon_colours` only, so no other deck's family changes."""
+    if not rows or "dragon_colours_by_turn" not in rows[0]:
+        return None
+    n = len(rows)
+    T = range(1, len(rows[0]["dragon_colours_by_turn"]) + 1)
+    return {
+        "colours_by_turn": {str(t): _mean_cell([r["dragon_colours_by_turn"][t - 1] for r in rows])
+                            for t in T},
+        "five_colour_by_turn": {str(t): _rate(sum(1 for r in rows
+                                                  if r["dragon_colours_by_turn"][t - 1] >= 5), n)
+                                for t in T},
+        **({"spirit_ready_by_turn": {
+            str(t): _rate(sum(1 for r in rows if r["spirit_ready_turn"] is not None
+                              and r["spirit_ready_turn"] <= t), n) for t in T}}
+           if "spirit_ready_turn" in rows[0] else {}),
+        "basis": ("a colour counts when a DIFFERENT Dragon we control covers it (a bipartite "
+                  "matching): gold Dragons by their pips, a changeling as a Dragon, the commander "
+                  "once it is out. The goldfish has no removal, so a Dragon never leaves."),
+    }
+
+
 #: ONE VALUE PER GAME for each row `net_change.ROWS` reads, keyed by its
 #: (block, key, turn). With a seed per game (`goldfish.run`), game i of two lists
 #: deals the same shuffle, so the difference can be read GAME BY GAME — a paired
@@ -882,6 +908,14 @@ PER_GAME = {
         lambda r: None if "tokens_converted_by_turn" not in r else _at("life_gained_by_turn", 7)(r),
     ("clock", "hand_size_by_turn", "8"):
         lambda r: None if "tokens_converted_by_turn" not in r else _at("hand_size_by_turn", 7)(r),
+    # Dragons of every colour (2026-11-28). Absent on a deck without `model_dragon_colours`.
+    ("dragons", "colours_by_turn", "8"): _at("dragon_colours_by_turn", 7),
+    ("dragons", "five_colour_by_turn", "10"):
+        lambda r: None if "dragon_colours_by_turn" not in r else (
+            1 if r["dragon_colours_by_turn"][9] >= 5 else 0),
+    ("dragons", "spirit_ready_by_turn", "10"):
+        lambda r: None if "spirit_ready_turn" not in r else (
+            1 if r["spirit_ready_turn"] is not None and r["spirit_ready_turn"] <= 10 else 0),
     ("clock", "combo_assembled_by_turn", "8"):
         lambda r: None if "tokens_converted_by_turn" not in r or "combo_assembled_turn" not in r
         else (1 if r["combo_assembled_turn"] is not None and r["combo_assembled_turn"] <= 8 else 0),
@@ -988,6 +1022,8 @@ def run_on(doc, slug, branch=None, iterations=None, seed=None, quiet=False,
         # ABSENT unless the deck declares `model_sacrifice` (Edgar's thesis, 2026-11-24).
         **({"fodder": _f} if (_f := fodder(rows)) else {}),
         **({"clock": _k} if (_k := clock(rows)) else {}),
+        # ABSENT unless the deck declares `model_dragon_colours` (2026-11-28).
+        **({"dragons": _d} if (_d := dragons(rows)) else {}),
         "output": output(got),
         # Per-game values for paired comparison — only on request, so the
         # tracked diagnostic.json never carries ten thousand numbers per row.

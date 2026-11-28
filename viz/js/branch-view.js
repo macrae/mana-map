@@ -255,7 +255,9 @@
                    'experience 5+ by T6', 'a 5+ drop via Meren by T6']],
     ['Fodder into value', ['tokens converted by T8', 'life lost outside combat @T10',
                            'killed outside combat by T10', 'a combo line whole by T8',
-                           'life gained by T8']]
+                           'life gained by T8']],
+    ['Dragons', ['Dragon colours @T8', 'Dragons cover all five colours by T10',
+                 'Call the Spirit Dragons ready by T10']]
   ];
   var READ_WORD = { better: 'Better', worse: 'Worse', noise: 'No call' };
 
