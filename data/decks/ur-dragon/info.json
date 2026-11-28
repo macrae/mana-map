@@ -19,7 +19,11 @@
     "complete": 18,
     "of": 19,
     "stale": [],
-    "older_model": [],
+    "older_model": [
+      "goldfish",
+      "mana",
+      "benchmark"
+    ],
     "invalid": [],
     "verified": true,
     "missing": [
@@ -45,8 +49,8 @@
       "proposal": null,
       "base_version": 6,
       "size": 100,
-      "add": 4,
-      "out": 4,
+      "add": 9,
+      "out": 9,
       "cards": [
         {
           "name": "Ancient Gold Dragon",
@@ -66,10 +70,6 @@
         },
         {
           "name": "Atarka, World Render",
-          "is_new": false
-        },
-        {
-          "name": "Atsushi, the Blazing Sky",
           "is_new": false
         },
         {
@@ -245,6 +245,10 @@
           "is_new": false
         },
         {
+          "name": "Inspiring Vantage",
+          "is_new": true
+        },
+        {
           "name": "Island",
           "is_new": false
         },
@@ -285,8 +289,8 @@
           "is_new": false
         },
         {
-          "name": "Overgrown Tomb",
-          "is_new": false
+          "name": "Oros, the Avenger",
+          "is_new": true
         },
         {
           "name": "Panharmonicon",
@@ -294,10 +298,6 @@
         },
         {
           "name": "Path of Ancestry",
-          "is_new": false
-        },
-        {
-          "name": "Plains",
           "is_new": false
         },
         {
@@ -322,10 +322,6 @@
         },
         {
           "name": "Scourge of Valkas",
-          "is_new": false
-        },
-        {
-          "name": "Scourge of the Throne",
           "is_new": false
         },
         {
@@ -381,8 +377,8 @@
           "is_new": false
         },
         {
-          "name": "Talisman of Dominance",
-          "is_new": false
+          "name": "Talisman of Creativity",
+          "is_new": true
         },
         {
           "name": "Teferi's Protection",
@@ -403,6 +399,10 @@
         {
           "name": "Thrakkus the Butcher",
           "is_new": false
+        },
+        {
+          "name": "Tiamat",
+          "is_new": true
         },
         {
           "name": "Transcendent Dragon",
@@ -429,6 +429,10 @@
           "is_new": false
         },
         {
+          "name": "Windswept Heath",
+          "is_new": true
+        },
+        {
           "name": "Wooded Foothills",
           "is_new": false
         },
@@ -439,16 +443,16 @@
       ],
       "has_cards": true,
       "study": {
-        "id": "009",
-        "question": "fix black!!! — black sources on spirit-v1 are 9 short of target (21 of 30); fix it with lands or fixing",
+        "id": "014",
+        "question": "also-can we tighten the mana distribution... looking a bit catty wompus still",
         "branch": "spirit-v1",
-        "file": "009-fix-black-black-sources-on-spirit-v1-are-9-short.json",
-        "decision": "no-change",
+        "file": "014-also-can-we-tighten-the-mana-distribution-lookin.json",
+        "decision": "approve",
         "decided_by": [
           "pilot",
           "deck-doctor"
         ],
-        "pilot_words": "stage Call for Crux of Fate, no land changes",
+        "pilot_words": "1. YES! Tiamat for Scourge of the Throne. 2. YES! Oros for Atsushi. 3. No on Twinmaw; hold. 4. No on Scion; hold. 5. the mana study looks good, apply the three swaps!!!!",
         "decided_at": "2026-11-28",
         "opened": "2026-11-28",
         "swap": null,
@@ -461,7 +465,7 @@
       },
       "summary": {
         "title": "Dragons of every colour, so Call the Spirit Dragons can win",
-        "blurb": "Keeps the flying, burning Dragon plan and Garruk's card draw, swaps in gold Dragons that add the thin colours (Ziatora, Galazeth Prismari, Shadrix Silverquill), and trades Crux of Fate for Call the Spirit Dragons: indestructible Dragons, a five-colour win, and black that casts on curve.",
+        "blurb": "Keeps the flying, burning Dragon plan and Garruk's card draw; adds gold Dragons in the thin colours, Tiamat to fetch the missing ones, Oros for an optional sweep, and Call the Spirit Dragons for indestructible Dragons and a five-colour win, on a mana base retuned toward red.",
         "by": "jarvis",
         "at": "2026-11-28"
       }
@@ -4804,6 +4808,110 @@
   ],
   "studies": [
     {
+      "id": "014",
+      "question": "also-can we tighten the mana distribution... looking a bit catty wompus still",
+      "branch": "spirit-v1",
+      "file": "014-also-can-we-tighten-the-mana-distribution-lookin.json",
+      "decision": "approve",
+      "decided_by": [
+        "pilot",
+        "deck-doctor"
+      ],
+      "pilot_words": "1. YES! Tiamat for Scourge of the Throne. 2. YES! Oros for Atsushi. 3. No on Twinmaw; hold. 4. No on Scion; hold. 5. the mana study looks good, apply the three swaps!!!!",
+      "decided_at": "2026-11-28",
+      "opened": "2026-11-28",
+      "swap": null,
+      "goldfish_saw": null
+    },
+    {
+      "id": "013",
+      "question": "scion of the ur-dragon for tutoring dragons to graveyard.. a cool line would be regenerating/recursing dragons, making scion act as a tutor possibly",
+      "branch": "spirit-v1",
+      "file": "013-scion-of-the-ur-dragon-for-tutoring-dragons-to-g.json",
+      "decision": "no-change",
+      "decided_by": [
+        "pilot",
+        "strategist"
+      ],
+      "pilot_words": "1. YES! Tiamat for Scourge of the Throne. 2. YES! Oros for Atsushi. 3. No on Twinmaw; hold. 4. No on Scion; hold. 5. the mana study looks good, apply the three swaps!!!!",
+      "decided_at": "2026-11-28",
+      "opened": "2026-11-28",
+      "swap": {
+        "out": null,
+        "in": "Scion of the Ur-Dragon"
+      },
+      "goldfish_saw": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "012",
+      "question": "we have tiamt for all colors plus finding all the dragons we need",
+      "branch": "spirit-v1",
+      "file": "012-we-have-tiamt-for-all-colors-plus-finding-all-th.json",
+      "decision": "approve",
+      "decided_by": [
+        "pilot",
+        "deck-doctor"
+      ],
+      "pilot_words": "1. YES! Tiamat for Scourge of the Throne. 2. YES! Oros for Atsushi. 3. No on Twinmaw; hold. 4. No on Scion; hold. 5. the mana study looks good, apply the three swaps!!!!",
+      "decided_at": "2026-11-28",
+      "opened": "2026-11-28",
+      "swap": {
+        "out": null,
+        "in": "Tiamat"
+      },
+      "goldfish_saw": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "011",
+      "question": "twinmay stormbrrod is a sorcery/crearure adventure modal that does 5 damage to a target for 2 (also helping our removal) and then we can casty from the graveyard for 5 w/ ur dragon discount to gain 5 life and get a 5/4 flier",
+      "branch": "spirit-v1",
+      "file": "011-twinmay-stormbrrod-is-a-sorcery-crearure-adventu.json",
+      "decision": "no-change",
+      "decided_by": [
+        "pilot",
+        "deck-doctor"
+      ],
+      "pilot_words": "1. YES! Tiamat for Scourge of the Throne. 2. YES! Oros for Atsushi. 3. No on Twinmaw; hold. 4. No on Scion; hold. 5. the mana study looks good, apply the three swaps!!!!",
+      "decided_at": "2026-11-28",
+      "opened": "2026-11-28",
+      "swap": {
+        "out": null,
+        "in": "Twinmaw Stormbrood // Charring Bite"
+      },
+      "goldfish_saw": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "010",
+      "question": "I really like Oros, the Avenger as a WBR 6 drop (5-drop w/ Ur, 4-drop with at least one dragon reducer on board)... and whenever you deal combat damage, pay 3 and deal 3 damage to each non-white creature. that's the removal, wrath we just lost with dropping Crux!!!!",
+      "branch": "spirit-v1",
+      "file": "010-i-really-like-oros-the-avenger-as-a-wbr-6-drop-5.json",
+      "decision": "approve",
+      "decided_by": [
+        "pilot",
+        "deck-doctor"
+      ],
+      "pilot_words": "1. YES! Tiamat for Scourge of the Throne. 2. YES! Oros for Atsushi. 3. No on Twinmaw; hold. 4. No on Scion; hold. 5. the mana study looks good, apply the three swaps!!!!",
+      "decided_at": "2026-11-28",
+      "opened": "2026-11-28",
+      "swap": {
+        "out": null,
+        "in": "Oros, the Avenger"
+      },
+      "goldfish_saw": [
+        1,
+        1
+      ]
+    },
+    {
       "id": "009",
       "question": "fix black!!! — black sources on spirit-v1 are 9 short of target (21 of 30); fix it with lands or fixing",
       "branch": "spirit-v1",
@@ -6314,7 +6422,8 @@
     ]
   },
   "next": [
-    "branch `spirit-v1` is open (latest study 009) — keep staging, or `manamap pilot deck-branch ur-dragon propose spirit-v1 --study <NNN>` on the pilot's word, or `withdraw`",
+    "measured under an older simulator: goldfish, mana, benchmark — the figures were right when taken; `manamap pilot regen --slug ur-dragon` re-reads them when you want, never on its own",
+    "branch `spirit-v1` is open (latest study 014) — keep staging, or `manamap pilot deck-branch ur-dragon propose spirit-v1 --study <NNN>` on the pilot's word, or `withdraw`",
     "branch `utvara-v1` has no study — `manamap pilot study ur-dragon new \"<question>\" --branch utvara-v1`, then add the agents' answers, call, install",
     "diagnosis.json describes an older list — `/diagnose-deck ur-dragon`",
     "engine.json's reading was written for another list — `/engine-reading ur-dragon` rewrites it over the computed graph",
