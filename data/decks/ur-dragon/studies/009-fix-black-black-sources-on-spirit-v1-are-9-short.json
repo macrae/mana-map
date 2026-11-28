@@ -7,7 +7,20 @@
   "decided_at": null,
   "cards": [],
   "swap": null,
-  "contributions": [],
+  "contributions": [
+    {
+      "agent": "deck-doctor",
+      "slice": "mana-fit and mana-analysis on spirit-v1, the branch's lands, prices",
+      "text": "# deck-doctor 009: fix black on spirit-v1 (mana base only)\nSources: mana-fit and mana-analysis --branch spirit-v1, read 2026-11-28. Branch mana_analysis.json deleted afterwards. Hypergeometric figures from manabase.achieved_probability on the same counts.\nToday: 35 lands. B 21 total (15 lands + 6 rocks/dorks), target 30, on-curve B 0.524 lands-only, 0.729 with rocks. R 30/36, on-curve 0.822.\n**The B target comes from Crux alone.** Recomputed without Crux the target is 18, and B 21 is already 3 OVER it (on-curve 0.853 lands-only, 0.938 with rocks).\n**CRUX OUT: NO CHANGE.** Black is fine. Red is the real shortfall (51% of pips) and that is a separate question.\n**CRUX IN: two clean swaps, with an optional third.** Count stays 35 after each one.\n1. Plains -> Godless Shrine. B goes from 21 to 22. W is unchanged, R is untouched, and it enters untapped for 2 life. Farseek, Arid Mesa and Bloodstained Mire can fetch it.\n2. Island -> Watery Grave. B goes to 23. U is unchanged, R is untouched, and it enters untapped for 2 life. Farseek, Scalding Tarn and Mire can fetch it. Together with swap 1: B on-curve 0.600 lands-only, 0.780 with rocks.\n3. (optional, contested) Mountain -> Xander's Lounge. B goes to 24 and U to 21, R is unchanged, on-curve 0.636 / 0.803. Cost: it always enters tapped, so always-tapped lands go from 1 to 2. Savai Triome (adds W) or Ziatora's Proving Ground (adds G) do the same job; Xander's covers U, which is short, and G is already at target.\nEven after all three swaps black is still 6 short (24/30). Three lands cannot close a gap set by one BB sorcery, so mana-fit's own note applies: drop the card before buying sources for it.\nWhy each cut is the weakest:\n- A mono basic gives one colour. A shock that keeps that colour and adds B loses nothing except 2 life.\n- The real cost: basics go from 7 to 5 (4 with the third swap). Smoldering Marsh, Cinder Glade and Canopy Vista enter untapped only with two or more basics. This weighs most against swap 3.\nKept, and why:\n- Path of Ancestry: always tapped, but it makes all five colours. Any dual in its slot loses B or R.\n- Unclaimed Territory and Cavern of Souls: mana-analysis counts them as 0 coloured sources, but they pay B for 3 of the 4 black cards (Shadrix, Ziatora, the commander are Dragons). They cannot pay for Crux. That is one more reason the gap is Crux's.\n- Mountains beyond the one in swap 3: R is short by 6.\nPrices: Godless Shrine, Watery Grave and the triomes are not in spirit-v1/prices.json, so they are UNPRICED.\nThe goldfish cannot rank these swaps (same colours, `try` not used). Evidence: mana-fit plus the hypergeometric above.",
+      "cites": {
+        "facts": [],
+        "strategy": [],
+        "rules": []
+      },
+      "added_at": "2026-11-28T13:35:31-08:00",
+      "from": "data/decks/ur-dragon/.agent-out/deck-doctor-009.md"
+    }
+  ],
   "call": {
     "decision": "open",
     "decided_by": [],

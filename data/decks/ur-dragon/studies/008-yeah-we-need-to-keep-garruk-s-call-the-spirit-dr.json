@@ -13,7 +13,20 @@
     "out": null,
     "in": "Call the Spirit Dragons"
   },
-  "contributions": [],
+  "contributions": [
+    {
+      "agent": "deck-doctor",
+      "slice": "study 008 facts, study 004, spirit-v1 list, context, seven screens",
+      "text": "# deck-doctor, study 008: a cut for Call the Spirit Dragons on spirit-v1 (Garruk's Uprising kept)\nCUT: Crux of Fate. RUNNER-UP: Ganax, Astral Hunter. Call coming in is the pilot's call; this ranks only what makes room.\nWhy Crux: Call is a wipe answer, and Crux is a wipe. It is also the branch's only BB card, and that alone sets the black target at 30. Cutting it moves B from -9 to +3 (try CHECKS), so study 009's job mostly goes away and no land has to change.\nCost of cutting Crux (contested): it is the deck's one-sided kill for creatures with 4+ toughness (CONTEXT: \"set to kill only the non-Dragons\"; \"Token decks are common\"). What covers it after the cut: Desolation of Smaug (3 to each non-Dragon, which handles small tokens) plus spot removal (Swords, Chaos Warp, Generous Gift). Big non-Dragon boards lose their answer. Crux also triggers Firespitter Whelp on cast.\nScreens: try --branch spirit-v1 --in \"Call the Spirit Dragons\" --blind-ok, one at a time, 10,000 paired games. NO row prices Call's indestructible (unread). Invisible cuts are a FLOOR: those rows are Call measured against a blank.\n  Crux of Fate (invisible): dmg@T10 -2.8 [-3.6,-1.9]; kill T6 -0.9 [-1.1,-0.7]; stall +1.0 [+0.8,+1.2]\n  Desolation of Smaug (invisible): dmg -2.9 [-3.8,-2.1]; kill T6 -0.9 [-1.0,-0.7]; stall +1.3. Also a Dragon-only mana mode, so treat it as ramp and keep it.\n  Generous Gift (invisible): dmg -3.5 [-5.2,-1.9]; kill T6 -0.8; stall +1.8 [+1.5,+2.0]. It is our only answer to any permanent type. Keep.\n  Ganax (seen): dmg -3.7 [-5.2,-2.3]; kill T6 -0.5 [-0.7,-0.3]; stall +0.1 (no call)\n  Herald's Horn (seen): dmg -3.8 [-5.8,-1.9]; kill T6 -0.2 (no call); five-colour cover -1.2. It is a cost reducer, which puts it in the ramp class. Keep.\n  Dragon Tempest (seen): dmg -6.4 [-8.0,-4.7]; kill T6 -1.9 [-2.2,-1.6]. Keep.\n  Thrakkus the Butcher (seen): dmg -11.6 [-12.4,-10.8]; kill T6 -3.0; cover -4.4. Keep.\nReading: the goldfish cannot tell the top four apart. Their damage intervals overlap, all near the -2.8 that Call itself costs over a blank. Thrakkus and Tempest are clearly worse cuts. Judgment and mana decide, not the rows.\nWhy Ganax is the runner-up: it is a 5-mana mono-red Dragon whose treasure doubles up the ramp already in the list. The goldfish prices it at about 1 damage over a blank. Cutting it keeps Crux but leaves B at -9 for study 009.\nMana after the Crux cut: still W -2, U -2, R -6, and Call costs WUBRG. The log's colour losses (games 001, 002, 005) still apply, so Call will sometimes sit in hand.\nFor the orchestrator: if Crux goes, re-scope study 009. Its premise (\"9 short\") comes from Crux. Re-read sources with Call in before buying any land.\nOpen: no instrument prices Crux's one-sided wipe or Call's indestructible; only table play settles that. Call has no Forge record (forge-cast-check owed before any arm).",
+      "cites": {
+        "facts": [],
+        "strategy": [],
+        "rules": []
+      },
+      "added_at": "2026-11-28T13:38:06-08:00",
+      "from": "data/decks/ur-dragon/.agent-out/deck-doctor-008.md"
+    }
+  ],
   "call": {
     "decision": "open",
     "decided_by": [],
