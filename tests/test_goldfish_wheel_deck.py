@@ -1443,3 +1443,23 @@ def test_tiamat_fetches_dragons_to_hand_when_cast():
         return goldfish.run("ur-dragon", branch="spirit-v1", doc=d, iterations=1500, seed=7, quiet=True,
                             _band=False)["metrics"]["combat"]["mean_damage_by_turn"]["10"]
     assert dmg(card_pool.corpus_oracle()["Tiamat"]) > dmg("Flying") + 20
+
+
+def test_the_watched_card_is_castable_when_the_mana_pays_it():
+    """2026-11-28, the pilot: "measure the speed/turn by which tiamat becomes castable... don't worry
+    about if we have tiamat or not". `castable_watch` asks each turn whether the mana pays the named
+    card, held or not. A one-mana colourless card is payable by turn one in nearly every game; a
+    seven-drop five-colour card later, and more often by T8 than by T4. Put the bug back -- no check
+    -- and neither is ever payable."""
+    import json
+    from manamap.config import DATA_DIR
+    doc = json.loads((DATA_DIR / "decks" / "ur-dragon" / "goldfish_targets.json").read_text())
+
+    def by_turn(name):
+        m = goldfish.run("ur-dragon", iterations=600, seed=7, quiet=True, _band=False,
+                         _targets_doc=dict(doc, castable_watch=name))["metrics"]["clock"]
+        assert m["watched_card"] == name
+        return m["watched_castable_by_turn"]
+    sol, tiamat = by_turn("Sol Ring"), by_turn("Tiamat")
+    assert sol["1"] > 0.9
+    assert tiamat["4"] < tiamat["8"] and tiamat["8"] > 0.5

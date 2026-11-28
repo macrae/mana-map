@@ -850,6 +850,26 @@ def dragons(rows):
     }
 
 
+def castable(rows):
+    """THE WATCHED CARD (2026-11-28, ur-dragon's Tiamat): the share of games whose mana could pay
+    the card named in `castable_watch` by each turn -- lands, rocks, Treasures, colours, the
+    eminence and the reducers out -- whether or not it is in hand. Absent on any other deck."""
+    if not rows or "castable_turn" not in rows[0]:
+        return None
+    n = len(rows)
+    T = range(1, 11)
+    return {
+        "card": rows[0]["castable_watch"],
+        "castable_by_turn": {str(t): _rate(sum(1 for r in rows if r["castable_turn"] is not None
+                                               and r["castable_turn"] <= t), n) for t in T},
+        "mean_first_turn": _mean_cell([r["castable_turn"] if r["castable_turn"] is not None else 11
+                                       for r in rows]),
+        "basis": ("payable after the turn's land drop and before anything is cast; held or not. "
+                  "Treasures count as wildcards; the goldfish has no Blood Moon and no land "
+                  "destruction."),
+    }
+
+
 #: ONE VALUE PER GAME for each row `net_change.ROWS` reads, keyed by its
 #: (block, key, turn). With a seed per game (`goldfish.run`), game i of two lists
 #: deals the same shuffle, so the difference can be read GAME BY GAME — a paired
@@ -908,6 +928,14 @@ PER_GAME = {
         lambda r: None if "tokens_converted_by_turn" not in r else _at("life_gained_by_turn", 7)(r),
     ("clock", "hand_size_by_turn", "8"):
         lambda r: None if "tokens_converted_by_turn" not in r else _at("hand_size_by_turn", 7)(r),
+    # The watched card castable (2026-11-28). Absent on a deck without `castable_watch`.
+    **{("castable", "castable_by_turn", str(_t)):
+       (lambda _t: lambda r: None if "castable_turn" not in r else (
+           1 if r["castable_turn"] is not None and r["castable_turn"] <= _t else 0))(_t)
+       for _t in range(5, 11)},
+    ("castable", "mean_first_turn", None):
+        lambda r: None if "castable_turn" not in r else (
+            r["castable_turn"] if r["castable_turn"] is not None else 11),
     # Dragons of every colour (2026-11-28). Absent on a deck without `model_dragon_colours`.
     ("dragons", "colours_by_turn", "8"): _at("dragon_colours_by_turn", 7),
     ("dragons", "five_colour_by_turn", "10"):
@@ -1024,6 +1052,8 @@ def run_on(doc, slug, branch=None, iterations=None, seed=None, quiet=False,
         **({"clock": _k} if (_k := clock(rows)) else {}),
         # ABSENT unless the deck declares `model_dragon_colours` (2026-11-28).
         **({"dragons": _d} if (_d := dragons(rows)) else {}),
+        # ABSENT unless the deck declares `castable_watch` (2026-11-28).
+        **({"castable": _cw} if (_cw := castable(rows)) else {}),
         "output": output(got),
         # Per-game values for paired comparison — only on request, so the
         # tracked diagnostic.json never carries ten thousand numbers per row.

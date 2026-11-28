@@ -1155,6 +1155,16 @@ def aggregate(results, targets, max_turn, model_treasures=False,
                     1 for r in results if r["dragon_colours_by_turn"][t - 1] >= 5) / n)
                     for t in turns}}
                if results and "dragon_colours_by_turn" in results[0] else {}),
+            # THE WATCHED CARD CASTABLE (2026-11-28): the share of games whose mana could pay it by
+            # each turn, held or not, and the mean first turn among the games that got there.
+            **({"watched_card": results[0]["castable_watch"],
+                "watched_castable_by_turn": {str(t): _round(sum(
+                    1 for r in results if r["castable_turn"] is not None
+                    and r["castable_turn"] <= t) / n) for t in turns},
+                "watched_mean_first_castable_turn": _round(
+                    sum(r["castable_turn"] for r in results if r["castable_turn"] is not None)
+                    / max(1, sum(1 for r in results if r["castable_turn"] is not None)))}
+               if results and "castable_turn" in results[0] else {}),
             # Call the Spirit Dragons' win on the table (five Dragons, one per colour) by each
             # turn, whatever else won the game first (2026-11-27). Only for a list that runs one.
             **({"spirit_dragons_ready_by_turn": {str(t): _round(sum(
@@ -1657,6 +1667,24 @@ def run(slug, iterations=None, seed=None, max_turn=None,
     # closed form, not so a deck can decline to have colours.
     declared_colors = bool((targets_doc or {}).get("model_colors", True))
     model_colors = declared_colors if model_colors is None else bool(model_colors)
+    # THE WATCHED CARD (2026-11-28, ur-dragon: "measure the speed/turn by which tiamat becomes
+    # castable... don't worry about if we have tiamat or not"). `castable_watch` names one card;
+    # each turn the goldfish asks whether that turn's mana -- lands, rocks, Treasures, colour
+    # sources, the eminence and every cost reducer out -- would pay it, held or not. The card is
+    # read from the list if it runs it, else from the corpus.
+    _castable_watch = None
+    _cw_name = targets_doc.get("castable_watch")
+    if _cw_name:
+        _cw_card = next((c for c in library if c["name"] == _cw_name), None)
+        if _cw_card is None:
+            from manamap.pilot import card_pool as _cp
+            _o, _p = _cp.corpus_oracle(), _cp.load_pool()
+            if _cw_name in _p:
+                _cw_card = classify({"name": _cw_name, "oracle_text": _o.get(_cw_name, ""),
+                                     "type_line": _p[_cw_name]["type_line"],
+                                     "mana_cost": _p[_cw_name]["mana_cost"],
+                                     "cmc": _p[_cw_name]["cmc"], "quantity": 1})
+        _castable_watch = _cw_card
     commander_pips = cast_pips(
         front_field(commanders[0], "mana_cost") or "") if commanders else []
 
@@ -1958,6 +1986,7 @@ def run(slug, iterations=None, seed=None, max_turn=None,
                               combo_lines=combo_lines,
                               track_dragon_colours=bool(targets_doc.get("model_dragon_colours")),
                               model_approach=bool(targets_doc.get("model_approach")),
+                              castable_watch=_castable_watch,
                               commander_flash_discount=commander_flash_discount))
             t.advance()
 

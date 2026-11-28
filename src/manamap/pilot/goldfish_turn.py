@@ -121,7 +121,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                   commander_copy=False, hold_until=None, keep_rule=None,
                   tutor_first=(),
                   commander_recursion=None, combo_lines=None, model_approach=False,
-                  track_dragon_colours=False,
+                  track_dragon_colours=False, castable_watch=None,
                   commander_flash_discount=None):
     """One goldfish iteration. Returns a per-iteration result dict.
 
@@ -969,6 +969,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
     # not the game was already won another way. Reported only for a list that runs one.
     spirit_deck = any(c["engine"]["spirit_dragons_win"] for c in library)
     spirit_ready_turn = None
+    castable_turn = None          # the watched card's first payable turn (`castable_watch`)
     # `model_dragon_colours`: the best colour cover by Dragons so far, one entry per turn.
     dragon_colours_by_turn = []
     _dragon_colours_best = 0
@@ -1569,6 +1570,15 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                 rock_production += _g[1]
                 sources.extend([_g[2]] * _g[1])
         pool = lands_in_play * (1 + land_mana_bonus) + rock_production
+        # THE WATCHED CARD (2026-11-28): would this turn's mana pay it, after the land drop and
+        # before anything is cast? Reduced by every reducer out and the eminence; colours checked
+        # against the sources in play, Treasures as wildcards. Held or not.
+        if castable_watch is not None and castable_turn is None:
+            _cwc = reduced_cost(castable_watch, reductions, chosen_type, pip_reductions)
+            _cwp = reduced_pips(castable_watch, pip_reductions, chosen_type)
+            if pool + treasures >= _cwc and (not model_colors or not _cwp
+                                             or can_pay(_cwp, sources, treasures)):
+                castable_turn = turn
         # Reported WITHOUT the stockpile, so this series keeps meaning exactly
         # what it has always meant: repeatable mana per turn. Treasures are a
         # one-shot reserve and get their own series.
@@ -7442,6 +7452,8 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
         # Declared and no line in the list is a ZERO, not an absence: the channel looked.
         **({"combo_assembled_turn": combo_assembled_turn} if combo_lines is not None else {}),
         **({"spirit_ready_turn": spirit_ready_turn} if spirit_deck else {}),
+        **({"castable_turn": castable_turn, "castable_watch": castable_watch["name"]}
+           if castable_watch is not None else {}),
         **({"dragon_colours_by_turn": dragon_colours_by_turn} if track_dragon_colours else {}),
         **({"experience_by_turn": experience_by_turn,
             # (mana value, turn, route) of the first arrival of each big body (2026-11-07)

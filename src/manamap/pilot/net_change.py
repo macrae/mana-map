@@ -139,6 +139,17 @@ ROWS = (
     ("cards in hand @T8", "clock", "hand_size_by_turn", "8", +1),
     # DRAGONS OF EVERY COLOUR (2026-11-28, ur-dragon). Absent on every deck that does not
     # declare `model_dragon_colours`, so no other deck's family changes.
+    # THE WATCHED CARD (2026-11-28, ur-dragon: "how fast we can ramp into casting tiamat"). Absent
+    # on every deck that does not declare `castable_watch`.
+    # The pilot, the same day: "I want it measured across T5, T6, T7, T8, T9 and T10... we want to
+    # push the area of the curve to the left" -- one row a turn, and the area itself.
+    ("watched card castable by T5", "castable", "castable_by_turn", "5", +1),
+    ("watched card castable by T6", "castable", "castable_by_turn", "6", +1),
+    ("watched card castable by T7", "castable", "castable_by_turn", "7", +1),
+    ("watched card castable by T8", "castable", "castable_by_turn", "8", +1),
+    ("watched card castable by T9", "castable", "castable_by_turn", "9", +1),
+    ("watched card castable by T10", "castable", "castable_by_turn", "10", +1),
+    ("turns until the watched card is castable", "castable", "mean_first_turn", None, -1),
     ("Dragon colours @T8", "dragons", "colours_by_turn", "8", +1),
     ("Dragons cover all five colours by T10", "dragons", "five_colour_by_turn", "10", +1),
     ("Call the Spirit Dragons ready by T10", "dragons", "spirit_ready_by_turn", "10", +1),
@@ -161,6 +172,24 @@ IMPACT_MEASURES = ("damage @T10", "killed by T10", "board power @T6", "extra car
 #: says what they are. `scale` is the yardstick the number is only meaningful
 #: against — 40 life for damage, the fleet band for the three consistency rows.
 METRICS = {
+    **{f"watched card castable by T{_t}": {
+        "unit": "rate",
+        "scale": "against the games themselves",
+        "what": (f"The share of games whose mana, after the turn-{_t} land drop and before anything "
+                 "is cast, could pay the card the deck names in `castable_watch` -- lands, rocks, "
+                 "Treasures, colour sources, the commander's discount and every cost reducer out "
+                 "-- whether or not the card is in hand."),
+        "why": "The ramp's curve into a named card, one turn at a time (the pilot, 2026-11-28: "
+               "\"I want it measured across T5, T6, T7, T8, T9 and T10\").",
+    } for _t in range(5, 11)},
+    "turns until the watched card is castable": {
+        "unit": "mean",
+        "scale": "turns; a game that never gets there counts as turn 11",
+        "what": "The mean turn the watched card first becomes payable (as in the rows above), a "
+                "game that never pays it by turn 10 counted as 11. It is the area above the curve "
+                "of those rows: lower is the curve pushed left.",
+        "why": "The pilot (2026-11-28): \"we want to push the area of the curve to the left\".",
+    },
     "Dragon colours @T8": {
         "unit": "mean",
         "scale": "out of five",
@@ -2316,7 +2345,11 @@ ROW_GROUPS = (
     ("Board", ("board power @T6", "hoard @T6", "hoard @T10")),
     ("Mana and hands", ("stall, 2 in a row", "missed drop by T5", "mulliganed",
                         "hand can act by T3",
-                        "kept hand passes the pilot's keep rule")),
+                        "kept hand passes the pilot's keep rule",
+                        "watched card castable by T5", "watched card castable by T6",
+                        "watched card castable by T7", "watched card castable by T8",
+                        "watched card castable by T9", "watched card castable by T10",
+                        "turns until the watched card is castable")),
     ("Cards and answers", ("extra cards by T8", "interaction affordable @T6",
                            "finisher wheel by T8", "wheels cast by T10",
                            "dead wheels in hand @T5", "cards in hand @T8",
