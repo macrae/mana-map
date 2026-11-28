@@ -991,3 +991,23 @@ def test_ocelot_pride_copies_the_turns_tokens_with_the_citys_blessing():
         return goldfish.run("sharknado", doc=d, iterations=1500, seed=7, quiet=True,
                             _band=False)["metrics"]["treasure"]["mean_treasures_in_hoard_by_turn"]["10"]
     assert hoard_by_10(op) > hoard_by_10("First strike, lifelink") + 1
+
+
+def test_chimil_discovers_five_at_every_end_step():
+    """Chimil, the Inner Sun (2026-11-27): "At the beginning of your end step, discover 5." It read
+    as a blank six-mana artifact the deck never cast. One Chimil in gishath out-damages a blank
+    six-mana artifact by turn ten; put the bug back -- no end-step discover -- and the arms match
+    (neither is cast)."""
+    import copy
+    from manamap.pilot import card_pool, common
+    ch = card_pool.corpus_oracle()["Chimil, the Inner Sun"]
+    base = common.load_deck_cards("gishath")
+
+    def damage_by_10(text):
+        d = copy.deepcopy(base)
+        c = next(c for c in d["cards"] if c["name"] == "Worldly Tutor")
+        c.update({"name": "Chimil", "oracle_text": text, "type_line": "Legendary Artifact",
+                  "mana_cost": "{6}", "cmc": 6.0, "colors": [], "power": None, "toughness": None})
+        return goldfish.run("gishath", doc=d, iterations=3000, seed=7, quiet=True,
+                            _band=False)["metrics"]["combat"]["mean_damage_by_turn"]["10"]
+    assert damage_by_10(ch) > damage_by_10("") + 1

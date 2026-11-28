@@ -5054,6 +5054,8 @@ _SPIRIT_DRAGONS_WIN_RE = re.compile(
 #: OCELOT PRIDE (2026-11-27), the only card with either clause: "At the beginning of your end step,
 #: if you gained life this turn, create a 1/1 white Cat creature token. Then if you have the city's
 #: blessing, for each token you control that entered this turn, create a token that's a copy of it."
+#: CHIMIL, THE INNER SUN (2026-11-27), the one card: "At the beginning of your end step, discover 5."
+_END_STEP_DISCOVER_RE = re.compile(r"at the beginning of your end step, discover (\d+)", re.I)
 _END_STEP_LIFE_TOKEN_RE = re.compile(
     r"at the beginning of your end step, if you gained life this turn, create (?:a|an|one) "
     r"(\d+)/(\d+) (\w+) (\w+) creature token", re.I)
@@ -5083,6 +5085,8 @@ def engine_profile(card):
            # Ocelot Pride: the end-step Cat on a life-gain turn, and the token copies with the
            # city's blessing (`ascend`).
            "end_step_life_token": None, "end_step_token_copy": None,
+           # Chimil: discover N at each of our end steps; 0 when the card has none.
+           "end_step_discover": 0,
            "loyalty_loot": False, "activation_discount": 0, "free_with_commander": False,
            "cycling": None, "flashback": None, "end_step_wheel": False}
     _cy = _CYCLING_RE.search(text)
@@ -5117,6 +5121,9 @@ def engine_profile(card):
         _ec = _EQUIP_COST_RE.search(text)
         out["equip_haste"] = _activation_mana(_ec.group(1)) if _ec else None
     out["spirit_dragons_win"] = bool(_SPIRIT_DRAGONS_WIN_RE.search(text))
+    _esd = _END_STEP_DISCOVER_RE.search(text)
+    if _esd:
+        out["end_step_discover"] = int(_esd.group(1))
     _elt = _END_STEP_LIFE_TOKEN_RE.search(text)
     if _elt:
         out["end_step_life_token"] = {"power": int(_elt.group(1)), "toughness": int(_elt.group(2)),

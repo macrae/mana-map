@@ -216,6 +216,8 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
     pip_reductions = []
     # OCELOT PRIDE (2026-11-27): its end-step engines, and the city's blessing (ascend) once won.
     ocelot_engines = []
+    # CHIMIL (2026-11-27): the discover N each permanent on the battlefield gives at our end step.
+    end_step_discovers = []
     city_blessing = False
     # WHAT A DOUBLER REACHES, kept apart since 2026-11-04 (`permanent_damage_scale`). A
     # double strike grant is not a multiplier at all: it is one more strike, it does not stack
@@ -481,6 +483,9 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
         nonlocal player_plus, player_times, landfall_experience, landfall_proliferate
         counter_plus += card["counter_mod"]["plus"]
         counter_times *= card["counter_mod"]["times"]
+        # CHIMIL (2026-11-27): an end-step discover rides on the permanent, whatever door it took.
+        if card["engine"]["end_step_discover"]:
+            end_step_discovers.append(card["engine"]["end_step_discover"])
         if commander_recursion:
             _xp = card["experience"]
             player_plus += _xp.get("player_plus") or 0
@@ -4256,6 +4261,9 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                 # CALL THE SPIRIT DRAGONS IS A KILL ON THE TABLE (2026-11-27): cast it.
                 if c["engine"]["spirit_dragons_win"]:
                     return True
+                # CHIMIL'S END-STEP DISCOVER (2026-11-27) is the card: cast it.
+                if c["engine"]["end_step_discover"]:
+                    return True
                 if model_drain and (any(c["drain"][k] for k in (
                         "payoff_equal", "payoff_fixed", "gain_recurring",
                         "gain_per_enchantment", "gain_per_creature",
@@ -6714,6 +6722,10 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
         # one extra draw of ours (a wheel, an each-player draw) qualifies every seat. CARRIED, like a
         # combat draw: the payoffs settled this turn, so Shabraz is paid at the next settlement. A
         # floor: their own turns (their own extra draws) and the Treasure clause are not read.
+        # CHIMIL, THE INNER SUN (2026-11-27): "At the beginning of your end step, discover 5." The
+        # one discover door: a free cast when the dispatcher can resolve the hit, else to hand.
+        for _n_disc in end_step_discovers:
+            _discover(_n_disc)
         if model_draw and opponent_draws_this_turn >= 2:
             _ssh = sum(e["end_step_opp_two_draws"] for e in draw_engines)
             if _ssh:
