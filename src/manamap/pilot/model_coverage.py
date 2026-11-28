@@ -242,7 +242,7 @@ def channels_for(profile):
             # THE PUMP LOOP'S KEYS, 2026-10-11. goldfish_turn's pump loop casts
             # on every one of these and `_try_untap` on the last; only the
             # token copy had been listed, so Haze of Rage read as invisible.
-            "spell_pump_single", "spell_pump_team", "spell_counters",
+            "spell_pump_single", "spell_pump_team", "spell_pump_team_greatest", "spell_counters",
             "spell_double_strike", "spell_power_to_each_opponent",
             "spell_extra_combat", "spell_untap",
             # With their channels, 2026-11-04.
@@ -375,6 +375,8 @@ def channels_for(profile):
             "static_extra", "fruition", "folio", "spell_each_draw", "scroll_rack", "top", "dig",
             "target_draw", "self_bounce", "trisk", "x_pinger")):
         found.add("flash_window")
+    if (profile.get("engine") or {}).get("extra_land_drops"):
+        found.add("mana")       # an extra land drop each turn (Wayward Swordtooth, 2026-11-27)
     if profile.get("discover_n") or (profile.get("engine") or {}).get("end_step_discover"):
         found.add("discover")
     if profile.get("cascade"):
@@ -443,6 +445,7 @@ def never_cast(profile, flags):
                 # copy had been listed, so every pump in the fleet read as
                 # never cast while the loop cast it (2026-10-11).
                 cb.get("spell_pump_single"), cb.get("spell_pump_team"),
+                cb.get("spell_pump_team_greatest"),
                 cb.get("spell_counters"), cb.get("spell_double_strike"),
                 (cb.get("spell_power_multiplier") or 1) > 1,
                 cb.get("spell_power_to_each_opponent"),

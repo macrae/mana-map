@@ -218,6 +218,9 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
     ocelot_engines = []
     # CHIMIL (2026-11-27): the discover N each permanent on the battlefield gives at our end step.
     end_step_discovers = []
+    # Extra land drops granted by permanents on the battlefield (a one-item list, so the door
+    # that registers it can add to it without a nonlocal).
+    extra_land_drops = [0]
     city_blessing = False
     # WHAT A DOUBLER REACHES, kept apart since 2026-11-04 (`permanent_damage_scale`). A
     # double strike grant is not a multiplier at all: it is one more strike, it does not stack
@@ -486,6 +489,8 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
         # CHIMIL (2026-11-27): an end-step discover rides on the permanent, whatever door it took.
         if card["engine"]["end_step_discover"]:
             end_step_discovers.append(card["engine"]["end_step_discover"])
+        # AN EXTRA LAND DROP (2026-11-27, Wayward Swordtooth): on every one of our turns from now.
+        extra_land_drops[0] += card["engine"]["extra_land_drops"]
         if commander_recursion:
             _xp = card["experience"]
             player_plus += _xp.get("player_plus") or 0
@@ -1182,8 +1187,13 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             cards_to_hand += 1
             drawn_this_turn = 1
 
-        land_index = next((i for i, c in enumerate(hand) if c["is_land"]), None)
-        if land_index is not None:
+        # ONE LAND A TURN, PLUS ONE PER EXTRA LAND DROP (Wayward Swordtooth, 2026-11-27).
+        _played_a_land = False
+        for _drop in range(1 + extra_land_drops[0]):
+            land_index = next((i for i, c in enumerate(hand) if c["is_land"]), None)
+            if land_index is None:
+                break
+            _played_a_land = True
             played = hand.pop(land_index)
             lands_in_play += 1
             own_deaths["landfall_turn"] = turn       # Bloodghast (2026-11-07)
@@ -1205,7 +1215,6 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                 sources.append(_rec["now"])
                 gated_lands.append(_rec)
             _refresh_gated_lands()
-            land_hits.append(True)
             # LANDFALL FOR THE PLAYER'S COUNTERS: a fetch is two events, itself and what it
             # finds (its shuffle is not modelled). Ramp spells that put lands in are not
             # counted — a floor. Toph's counter lands before Sage proliferates it.
@@ -1224,8 +1233,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             # A LAND THAT SACRIFICES ITSELF FOR A CARD (Fiery Islet, 2026-11-04) was flagged
             # and never used: this door did not call the door every other permanent uses.
             _register_wheel(played)
-        else:
-            land_hits.append(False)
+        land_hits.append(_played_a_land)
 
         # Recurring Treasure engines already in play fire before you spend.
         # `landfall` only pays out on a turn a land actually entered, which is
@@ -2505,6 +2513,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             return (not c["is_land"]
                     and (c["combat"]["spell_pump_single"]
                          or c["combat"]["spell_pump_team"]
+                         or c["combat"]["spell_pump_team_greatest"]
                          or c["combat"]["spell_counters"]
                          or c["combat"]["spell_double_strike"]
                          or c["combat"]["spell_power_multiplier"] > 1
@@ -2550,6 +2559,12 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                     and card["copy_fodder"] and len(battlefield) > 1):
                 _magecraft(len(battlefield) - 1)
             team = card["combat"]["spell_pump_team"]
+            # OVERWHELMING STAMPEDE (2026-11-27): X is the greatest power among our creatures,
+            # read as it resolves (the commander included). Trample has no blocker to beat here.
+            if card["combat"]["spell_pump_team_greatest"]:
+                _cmd_pw = (commander_combat["power"] if commander_combat
+                           and commander_combat["is_creature"] and commander_turn is not None else 0)
+                team += max([_cmd_pw] + [e[0] + team_anthem for e in battlefield])
             single = card["combat"]["spell_pump_single"]
             _tpx = (card.get("own_death") or {}).get("team_pump_x")
             if commander_recursion and _tpx and _tpx["when"] == "spell":

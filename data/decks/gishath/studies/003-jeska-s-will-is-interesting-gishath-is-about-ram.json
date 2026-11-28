@@ -1,0 +1,132 @@
+{
+  "id": "003",
+  "slug": "gishath",
+  "branch": "chimil-v1",
+  "question": "jeska's will is interesting.. gishath is about ramping fast, it fits the theme",
+  "opened": "2026-11-27",
+  "decided_at": null,
+  "cards": [
+    "Jeska's Will"
+  ],
+  "swap": {
+    "out": null,
+    "in": "Jeska's Will"
+  },
+  "contributions": [
+    {
+      "agent": "deck-doctor",
+      "slice": "facts, chimil-v1 list, context, three try screens",
+      "text": "# deck-doctor, prescribe, study 003: Jeska's Will on gishath@chimil-v1. Lean: NO CHANGE (not a clear upgrade)\n1. It fits the theme but not the gap. Audit (branch): ramp is OVER, 18 copies vs target 10-12, and 15 ramp/fixing cards put ramp in 97.9% of openers. card-advantage is UNDER at 5 vs >=10. Jeska's impulse half only fires once Gishath is already out.\n2. Mana maths: it costs 3 and makes R x the target opponent's hand (goldfish authored 4, 7 after a wheel), so +1 to +4 net, all red. Gishath ({5}{R}{G}{W}) still needs G+W from other sources. A T4 Gishath needs 5 sources (2 of them G and W) and an opponent on 6 or more cards, so it is a narrow window. More often it is a T5 cast that the 5-6 mana dorks/rocks already reach. Sleeved commander_cast_by_turn_6 = 40% (info.json). `try` prints no commander-cast row, so this is unmeasured on the swap.\n3. Chimil anti-synergy: Chimil discovers at OUR end step. Ritual mana there has nothing to spend on, and the impulse cards are playable \"this turn\" only, so lands and sorcery-speed dinosaurs cannot be played. As a discover hit (MV 3) it is near-blank.\n4. Ritual-policy caveat: it casts only when the net mana makes something castable this turn. That fits the main prize (Gishath early) and is how a fast-ramp pilot would use it. It probably under-casts it as a post-Gishath \"choose both\" card-advantage spell, so the impulse value may be undercounted.\n5. Game Changers: Enlightened Tutor, Natural Order, plus Jeska = 3, still bracket floor 3 (bracket-check). It takes the slot Teferi's Protection (study 002) is also bidding for. Pick at most one. No combo/infinite is opened (0 two-card infinites). Lands stay 36.\n6. try, one cut at a time, 10,000 paired goldfish games. \"Killed by T6\" was a No call in all three. \"Missed drop by T5\" was No call (46.3%) in all three.\n - Hulking Raptor: TRADE. Kill T6 +0.1 [-0.1,+0.3]; damage@T10 -1.6 [-2.0,-1.1]; stall -0.4 pts better; hand acts by T3 +0.6 better.\n - Drover of the Mighty: WORSE on 7 rows. Kill T10 -0.4 [-0.5,-0.2]; damage@T10 -1.7; stall +0.7 worse; hand acts by T3 -1.1. Do not cut it.\n - Ghalta and Mavren: TRADE. Kill T10 +0.2 [+0.1,+0.3]; damage@T10 -11.0 [-11.8,-10.2]; extra cards -0.06. Too costly.\n7. Call: no clear advantage on speed and a loss on damage, for a ramp card in an over-ramped deck. Recommend NO CHANGE. If the pilot wants it anyway, the least-cost cut is Hulking Raptor (a 5-mana ramp body; goldfish trade, not a gain).\nOpen: Forge has no record of Jeska's Will (forge-cast-check before any arm). No dated recon. Commander-cast-turn delta unmeasured.",
+      "cites": {
+        "facts": [],
+        "strategy": [],
+        "rules": []
+      },
+      "added_at": "2026-11-27T23:34:38-08:00",
+      "from": "data/decks/gishath/.agent-out/deck-doctor-003.md"
+    }
+  ],
+  "call": {
+    "decision": "open",
+    "decided_by": [],
+    "pilot_words": "",
+    "reading": ""
+  },
+  "slug_name": "jeska-s-will-is-interesting-gishath-is-about-ram",
+  "facts": [
+    {
+      "id": "S-6de91e2e-01",
+      "kind": "record",
+      "text": "3 game(s): 1W 2L; how they ended: politics 2, won 1; not yet debriefed: 003",
+      "tier": "data",
+      "source": "log.jsonl + log_causes.json",
+      "as_of": "2026-10-29",
+      "n": 3,
+      "figure": {
+        "win": 1,
+        "loss": 2
+      }
+    },
+    {
+      "id": "S-6de91e2e-02",
+      "kind": "deckcheck",
+      "text": "DeckCheck bracket 3 score 36/96 as of 2026-11-06",
+      "tier": "data",
+      "source": "deckcheck.json",
+      "as_of": "2026-11-06",
+      "figure": 36
+    },
+    {
+      "id": "S-6de91e2e-03",
+      "kind": "oracle",
+      "text": "Sorcery · {2}{R} — Choose one. If you control a commander as you cast this spell, you may choose both instead. • Add {R} for each card in target opponent's hand. • Exile the top three cards of your library. You may play them this turn.",
+      "tier": "data",
+      "source": "cards.csv",
+      "card": "Jeska's Will",
+      "game_changer": true
+    },
+    {
+      "id": "S-6de91e2e-04",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: Etali, Primal Storm (0.82), Bonehoard Dracosaur (0.81), Intrepid Paleontologist (0.77)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "Jeska's Will",
+      "neighbours": [
+        {
+          "name": "Etali, Primal Storm",
+          "score": 0.8216
+        },
+        {
+          "name": "Bonehoard Dracosaur",
+          "score": 0.8127
+        },
+        {
+          "name": "Intrepid Paleontologist",
+          "score": 0.771
+        }
+      ]
+    },
+    {
+      "id": "S-6de91e2e-05",
+      "kind": "coverage",
+      "text": "goldfish: seen",
+      "tier": "data",
+      "source": "model_coverage.card_state",
+      "card": "Jeska's Will",
+      "state": "seen",
+      "channels": [
+        "mana"
+      ]
+    }
+  ],
+  "goldfish_coverage": {
+    "named": 1,
+    "seen": [
+      "Jeska's Will"
+    ],
+    "partial": [],
+    "dark": [],
+    "invisible": [],
+    "unknown": [],
+    "share": 1.0
+  },
+  "absent": [
+    {
+      "card": "Jeska's Will",
+      "source": "deck_recon.json",
+      "why": "no dated recon"
+    },
+    {
+      "source": "net_change.json",
+      "why": "the instrument has not read this branch"
+    }
+  ],
+  "decklist_sha256": "e9527ba4e571999cb1279691ff801fda0c3e4bb289142145c4f72588ec30e549",
+  "base_decklist_sha256": "d58a86fb118247cd6bde75b3694d2f449127ad54e57db553f60b4598cb1d77cb",
+  "_meta": {
+    "v": 1,
+    "built_at": "2026-11-27T23:30:00-08:00",
+    "facts": 5
+  }
+}

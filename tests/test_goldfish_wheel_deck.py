@@ -1037,3 +1037,47 @@ def test_an_inline_bullet_starts_a_ritual_mode():
                         "type_line": "Sorcery"})
     assert r is not None and r["kind"] == "opp_hand" and r["colors"] == frozenset({"R"})
     assert r["impulse"] == 3
+
+
+def test_overwhelming_stampede_pumps_the_team_by_the_greatest_power():
+    """Overwhelming Stampede (2026-11-27): "creatures you control gain trample and get +X/+X, where
+    X is the greatest power among creatures you control." Gishath's finisher read as a blank
+    five-mana sorcery. As printed it out-damages a blanked copy on gishath's chimil-v1; put the bug
+    back -- no pump -- and they match."""
+    import copy
+    from manamap.pilot import common
+    base = common.load_deck_cards("gishath", branch="chimil-v1")
+
+    def damage_by_10(blank):
+        d = copy.deepcopy(base)
+        if blank:
+            next(c for c in d["cards"] if c["name"] == "Overwhelming Stampede")["oracle_text"] = "Scry 1."
+        return goldfish.run("gishath", doc=d, iterations=2000, seed=7, quiet=True,
+                            _band=False)["metrics"]["combat"]["mean_damage_by_turn"]["10"]
+    assert damage_by_10(False) > damage_by_10(True) + 2
+
+
+def test_an_extra_land_drop_casts_the_commander_sooner():
+    """Wayward Swordtooth (2026-11-27): "You may play an additional land on each of your turns."
+    The goldfish played one land a turn whatever was out. Six Swordtooths on gishath's chimil-v1
+    cast Gishath by turn six more often than six with the land line struck; put the bug back -- one
+    land a turn -- and they match."""
+    import copy
+    from manamap.pilot import card_pool, common
+    sw = card_pool.corpus_oracle()["Wayward Swordtooth"]
+    no_land = sw.replace(" You may play an additional land on each of your turns.", "")
+    assert no_land != sw
+    base = common.load_deck_cards("gishath", branch="chimil-v1")
+    crea = [c["name"] for c in base["cards"]
+            if "Creature" in (c.get("type_line") or "") and not c.get("is_commander")][:6]
+
+    def cast_by_6(text):
+        d = copy.deepcopy(base)
+        for i, c in enumerate(c for c in d["cards"] if c["name"] in crea):
+            c.update({"name": f"Swordtooth {i}", "oracle_text": text, "cmc": 3.0,
+                      "type_line": "Creature — Dinosaur", "mana_cost": "{2}{G}", "colors": ["G"],
+                      "power": "5", "toughness": "5"})
+        h = goldfish.run("gishath", doc=d, iterations=2000, seed=7, quiet=True,
+                         _band=False)["metrics"]["commander"]["cast_turn_histogram"]
+        return sum(v for k, v in h.items() if k.isdigit() and int(k) <= 6) / 2000
+    assert cast_by_6(sw) > cast_by_6(no_land) + 0.01

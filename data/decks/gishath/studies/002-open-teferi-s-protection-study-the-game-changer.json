@@ -1,0 +1,139 @@
+{
+  "id": "002",
+  "slug": "gishath",
+  "branch": "chimil-v1",
+  "question": "open Teferi's Protection study -- the Game Changer slot Worldly Tutor freed, for the wipe protection Gishath wants",
+  "opened": "2026-11-27",
+  "decided_at": null,
+  "cards": [
+    "Teferi's Protection"
+  ],
+  "swap": {
+    "out": null,
+    "in": "Teferi's Protection"
+  },
+  "contributions": [
+    {
+      "agent": "strategist",
+      "model": "sonnet",
+      "slice": "facts, chimil-v1 list, context, captain's log, stacks, strategy companion",
+      "text": "RECOMMENDATION: NO CHANGE. Teferi's Protection is a good card but not a clear upgrade here. If the pilot wants it anyway, cut Eerie Interlude.\n\nSTRENGTHS\n- Evidence: it is the broadest of the six protection pieces. It phases out every permanent, so it covers noncreatures that Eerie Interlude and Heroic Intervention don't (Mirari's Wake, Roaming Throne, Urza's Incubator, Sol Ring). Nothing in the list does that (S-6d00c6ab-03; list read).\n- Argument: \"life can't change\" would have blanked the drain that killed the pilot in game 002 (log 002 and Context). It also holds off a lethal swing.\n- Argument: it saves the board in the face of a wipe, which the pilot asked for. Strategy treats a single-use instant that covers the board as one of the three protection shapes, priced against the recast tax (strategy:multiplayer.commander-insurance).\n\nWEAKNESSES\n- Evidence: the list already runs five protection or wipe-answer spells: Heroic Intervention, Flawless Maneuver, Akroma's Will, Boros Charm and Eerie Interlude. Plus Blasphemous Act, Temple Altisaur, Atzocan Seer and Rydia's Return. Its nearest in-deck neighbours are Heroic Intervention (0.93) and Flawless Maneuver (0.93) (S-6d00c6ab-04). The role is covered.\n- Evidence: it is not card advantage. Phased-out permanents return at your untap, so Gishath's reveal and the ETBs do not re-trigger. Eerie Interlude blinks creatures, which does re-trigger them. This is unverified (no stack).\n- Argument: protection slots cost you every game, while removal only costs you some (strategy:multiplayer.commander-insurance, strategy:resource-hedging).\n- Evidence: the goldfish cannot see it (invisible, S-6d00c6ab-05). There is no recon or net-change on it, so the study has no measurement to lean on.\n\nALIGNMENT\n- Evidence: none of the three logged games (1W 2L, S-6d00c6ab-01) was lost to a wipe. 001 was won after the table spent its wraths. 002 was a closing error plus a drain. 003 was a closing error, and the loss itself was the pilot's piloting error. The Context says all three games \"turned on closing, not the list\".\n- Argument: wipe protection is a stated ask, but the list already answers it. Adding a sixth piece trades a body or a ramp slot for insurance against a problem the log hasn't shown. The pilot's rule is to pitch a swap only when it is clearly advantageous.\n- Argument: it is a noncreature, non-dinosaur slot in a deck he wants \"creatures through and through\".\n\nCUT, IF APPROVED: Eerie Interlude.\n- It is the closest functional overlap, an instant at {2}{W} (the same slot).\n- Teferi's covers the same wipe-dodge plus noncreatures and life.\n- It is in no checked stack (checked: stacks 001-005 name Garruk's Uprising and Wrathful Raptors, not Interlude). It is not a land (36 stays) and not a recursion piece.\n- The cost is the ETB re-trigger from blinking. Garruk's Uprising and Wrathful Raptors are in stacks, so they are not cut candidates.\n- The third Game Changer slot would be filled, with the Enlightened Tutor and Natural Order GCs already counted as given.\n- If the pilot wants a slot to stay open rather than cut Interlude, that is also fine.\n\nopen:\n- Is there a wipe-loss frequency at his table? Debrief game 003 and log the next v1.2.0 games before adding more insurance.\n- Does Teferi's Protection's phase-in at untap interact badly with Gishath's reveal and Roaming Throne? Needs a rules question, not a stack.\n\nran:\n.venv/bin/manamap pilot study gishath show 002 --facts\n.venv/bin/manamap pilot context gishath --slice summary plays pilot questions\n.venv/bin/manamap pilot deck-notes gishath list\n.venv/bin/manamap pilot query-strategy \"board wipe protection phase out Teferi's Protection\" --json\ncat data/decks/gishath/branches/chimil-v1/decklist.txt; grep over data/decks/gishath/stacks/*.json for the cut candidates",
+      "cites": {
+        "facts": [
+          "S-6d00c6ab-01",
+          "S-6d00c6ab-03",
+          "S-6d00c6ab-04",
+          "S-6d00c6ab-05"
+        ],
+        "strategy": [
+          "strategy:multiplayer.commander-insurance",
+          "strategy:resource-hedging"
+        ],
+        "rules": []
+      },
+      "added_at": "2026-11-27T23:18:11-08:00",
+      "from": "data/decks/gishath/.agent-out/strategist-002.md"
+    }
+  ],
+  "call": {
+    "decision": "open",
+    "decided_by": [],
+    "pilot_words": "",
+    "reading": ""
+  },
+  "slug_name": "open-teferi-s-protection-study-the-game-changer",
+  "facts": [
+    {
+      "id": "S-6d00c6ab-01",
+      "kind": "record",
+      "text": "3 game(s): 1W 2L; how they ended: politics 2, won 1; not yet debriefed: 003",
+      "tier": "data",
+      "source": "log.jsonl + log_causes.json",
+      "as_of": "2026-10-29",
+      "n": 3,
+      "figure": {
+        "win": 1,
+        "loss": 2
+      }
+    },
+    {
+      "id": "S-6d00c6ab-02",
+      "kind": "deckcheck",
+      "text": "DeckCheck bracket 3 score 36/96 as of 2026-11-06",
+      "tier": "data",
+      "source": "deckcheck.json",
+      "as_of": "2026-11-06",
+      "figure": 36
+    },
+    {
+      "id": "S-6d00c6ab-03",
+      "kind": "oracle",
+      "text": "Instant · {2}{W} — Until your next turn, your life total can't change and you gain protection from everything. All permanents you control phase out. (While they're phased out, they're treated as though they don't exist. They phase in before you untap during your untap step.) Exile Teferi's Protection.",
+      "tier": "data",
+      "source": "cards.csv",
+      "card": "Teferi's Protection",
+      "game_changer": true
+    },
+    {
+      "id": "S-6d00c6ab-04",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: Heroic Intervention (0.93), Flawless Maneuver (0.93), Carnage Tyrant (0.91)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "Teferi's Protection",
+      "neighbours": [
+        {
+          "name": "Heroic Intervention",
+          "score": 0.9279
+        },
+        {
+          "name": "Flawless Maneuver",
+          "score": 0.9252
+        },
+        {
+          "name": "Carnage Tyrant",
+          "score": 0.9059
+        }
+      ]
+    },
+    {
+      "id": "S-6d00c6ab-05",
+      "kind": "coverage",
+      "text": "goldfish: invisible — no channel reads it",
+      "tier": "data",
+      "source": "model_coverage.card_state",
+      "card": "Teferi's Protection",
+      "state": "invisible",
+      "channels": []
+    }
+  ],
+  "goldfish_coverage": {
+    "named": 1,
+    "seen": [],
+    "partial": [],
+    "dark": [],
+    "invisible": [
+      "Teferi's Protection"
+    ],
+    "unknown": [],
+    "share": 0.0
+  },
+  "absent": [
+    {
+      "card": "Teferi's Protection",
+      "source": "deck_recon.json",
+      "why": "no dated recon"
+    },
+    {
+      "source": "net_change.json",
+      "why": "the instrument has not read this branch"
+    }
+  ],
+  "decklist_sha256": "e9527ba4e571999cb1279691ff801fda0c3e4bb289142145c4f72588ec30e549",
+  "base_decklist_sha256": "d58a86fb118247cd6bde75b3694d2f449127ad54e57db553f60b4598cb1d77cb",
+  "_meta": {
+    "v": 1,
+    "built_at": "2026-11-27T23:17:05-08:00",
+    "facts": 5
+  }
+}

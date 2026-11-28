@@ -4423,6 +4423,11 @@ _SPELL_PUMP_SINGLE_RE = re.compile(
     r"target creature (?:you control )?gets \+(\d+)/\+\d+", re.I)
 _SPELL_PUMP_TEAM_RE = re.compile(
     r"creatures you control get \+(\d+)/\+\d+", re.I)
+#: Overwhelming Stampede, the one card (2026-11-27): "creatures you control gain trample and get
+#: +X/+X, where X is the greatest power among creatures you control."
+_SPELL_PUMP_TEAM_GREATEST_RE = re.compile(
+    r"creatures you control (?:gain trample and )?get \+X/\+X,? where X is the greatest power "
+    r"among creatures you control", re.I)
 
 
 #: A TREASURE THE SPELL ITSELF MAKES, and the reason this needed its own reader:
@@ -5057,6 +5062,11 @@ _SPIRIT_DRAGONS_WIN_RE = re.compile(
 #: if you gained life this turn, create a 1/1 white Cat creature token. Then if you have the city's
 #: blessing, for each token you control that entered this turn, create a token that's a copy of it."
 #: CHIMIL, THE INNER SUN (2026-11-27), the one card: "At the beginning of your end step, discover 5."
+#: AN EXTRA LAND DROP (2026-11-27, Wayward Swordtooth; also Exploration, Azusa (two), Oracle of
+#: Mul Daya, Dryad of the Ilysian Grove...): "You may play an additional land on each of your
+#: turns." A Class's later levels are cut off before the read.
+_EXTRA_LAND_DROP_RE = re.compile(
+    r"you may play (an|two) additional lands? on each of your turns", re.I)
 _END_STEP_DISCOVER_RE = re.compile(r"at the beginning of your end step, discover (\d+)", re.I)
 _END_STEP_LIFE_TOKEN_RE = re.compile(
     r"at the beginning of your end step, if you gained life this turn, create (?:a|an|one) "
@@ -5089,6 +5099,8 @@ def engine_profile(card):
            "end_step_life_token": None, "end_step_token_copy": None,
            # Chimil: discover N at each of our end steps; 0 when the card has none.
            "end_step_discover": 0,
+           # Extra land drops each of our turns while this permanent is out (0 when none).
+           "extra_land_drops": 0,
            "loyalty_loot": False, "activation_discount": 0, "free_with_commander": False,
            "cycling": None, "flashback": None, "end_step_wheel": False}
     _cy = _CYCLING_RE.search(text)
@@ -5123,6 +5135,10 @@ def engine_profile(card):
         _ec = _EQUIP_COST_RE.search(text)
         out["equip_haste"] = _activation_mana(_ec.group(1)) if _ec else None
     out["spirit_dragons_win"] = bool(_SPIRIT_DRAGONS_WIN_RE.search(text))
+    _lvl_text = text[:_CLASS_LEVEL_RE.search(text).start()] if _CLASS_LEVEL_RE.search(text) else text
+    _eld = _EXTRA_LAND_DROP_RE.search(_lvl_text)
+    if _eld:
+        out["extra_land_drops"] = 2 if _eld.group(1).lower() == "two" else 1
     _esd = _END_STEP_DISCOVER_RE.search(text)
     if _esd:
         out["end_step_discover"] = int(_esd.group(1))
@@ -5268,6 +5284,8 @@ def combat_profile(card):
         "spell_untap": False,
         "spell_pump_single": 0,
         "spell_pump_team": 0,
+        # OVERWHELMING STAMPEDE (2026-11-27): +X/+X to the team, X the greatest power among them.
+        "spell_pump_team_greatest": False,
         "double_strike": False,
         # 2026-11-04. `power_scales`: "hand" (Psychosis Crawler) or "yard_spells" (Rielle),
         # read at the moment power is asked for. `prowess` and `vigilance` are the keywords:
@@ -5587,6 +5605,8 @@ def combat_profile(card):
     # THE ONE-TURN PUMP. Set here so `classify` carries it and the turn loop can
     # read it; `spell_pump` holds the patterns and the corpus sweep.
     profile["spell_pump_single"], profile["spell_pump_team"] = spell_pump(card)
+    if ("Instant" in type_line or "Sorcery" in type_line) and _SPELL_PUMP_TEAM_GREATEST_RE.search(text):
+        profile["spell_pump_team_greatest"] = True
     profile["spell_treasure"] = spell_treasure(card)
     profile["spell_counters"] = spell_counters(card)
     profile["spell_token_copy"] = spell_token_copy(card)
