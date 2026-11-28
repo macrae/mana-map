@@ -375,6 +375,8 @@ def channels_for(profile):
             "static_extra", "fruition", "folio", "spell_each_draw", "scroll_rack", "top", "dig",
             "target_draw", "self_bounce", "trisk", "x_pinger")):
         found.add("flash_window")
+    if (profile.get("engine") or {}).get("draw_counter_token"):
+        found.add("bodies")     # a token per eight cards drawn (Ominous Seas, 2026-11-27)
     if (profile.get("engine") or {}).get("extra_land_drops"):
         found.add("mana")       # an extra land drop each turn (Wayward Swordtooth, 2026-11-27)
     if profile.get("discover_n") or (profile.get("engine") or {}).get("end_step_discover"):
@@ -410,6 +412,7 @@ def never_cast(profile, flags):
             or profile.get("ritual") \
             or profile.get("discover_n") \
             or (profile.get("engine") or {}).get("end_step_discover") \
+            or (profile.get("engine") or {}).get("draw_counter_token") \
             or profile.get("cascade") \
             or (profile.get("approach") and flags.get("model_approach")) \
             or (profile.get("engine") or {}).get("spirit_dragons_win") \

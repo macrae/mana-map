@@ -1087,6 +1087,10 @@ def event_payoffs(card):
     # (2026-10-04, found when GOLDFISH_OPPONENTS tripled it). As a line break the
     # window stops there, and a trigger printed on a back face still matches.
     text = _REMINDER_RE.sub(" ", card.get("oracle_text", "") or "").replace(" // ", "\n")
+    # OMINOUS SEAS IS A COUNTER ENGINE, NOT A TOKEN PER DRAW (2026-11-27): its "Whenever you draw a
+    # card, put a foreshadow counter ... Remove eight ...: Create an 8/8" read here as an 8/8 per
+    # card drawn. `engine_profile`'s `draw_counter_token` reads it; this reader does not see it.
+    text = _DRAW_COUNTER_TOKEN_RE.sub(" ", text)
     out = {"per_discard_damage": 0, "per_discard_counter": 0,
            "per_discard_draw": 0, "per_discard_token_power": 0,
            "first_discard_draw": bool(_FIRST_DISCARD_DRAW_RE.search(text)),
@@ -5065,6 +5069,13 @@ _SPIRIT_DRAGONS_WIN_RE = re.compile(
 #: AN EXTRA LAND DROP (2026-11-27, Wayward Swordtooth; also Exploration, Azusa (two), Oracle of
 #: Mul Daya, Dryad of the Ilysian Grove...): "You may play an additional land on each of your
 #: turns." A Class's later levels are cut off before the read.
+#: OMINOUS SEAS (2026-11-27), the one card: "Whenever you draw a card, put a foreshadow counter on
+#: this enchantment. Remove eight foreshadow counters from this enchantment: Create an 8/8 blue
+#: Kraken creature token."
+_DRAW_COUNTER_TOKEN_RE = re.compile(
+    r"whenever you draw a card, put an? (\w+) counter on this (?:enchantment|artifact)\. remove "
+    r"(\w+) \1 counters from this (?:enchantment|artifact): create an? (\d+)/(\d+) (\w+) (\w+) "
+    r"creature token", re.I)
 _EXTRA_LAND_DROP_RE = re.compile(
     r"you may play (an|two) additional lands? on each of your turns", re.I)
 _END_STEP_DISCOVER_RE = re.compile(r"at the beginning of your end step, discover (\d+)", re.I)
@@ -5101,6 +5112,8 @@ def engine_profile(card):
            "end_step_discover": 0,
            # Extra land drops each of our turns while this permanent is out (0 when none).
            "extra_land_drops": 0,
+           # Ominous Seas: a counter per card drawn, cashed in at N for a token; None when none.
+           "draw_counter_token": None,
            "loyalty_loot": False, "activation_discount": 0, "free_with_commander": False,
            "cycling": None, "flashback": None, "end_step_wheel": False}
     _cy = _CYCLING_RE.search(text)
@@ -5135,6 +5148,14 @@ def engine_profile(card):
         _ec = _EQUIP_COST_RE.search(text)
         out["equip_haste"] = _activation_mana(_ec.group(1)) if _ec else None
     out["spirit_dragons_win"] = bool(_SPIRIT_DRAGONS_WIN_RE.search(text))
+    _dct = _DRAW_COUNTER_TOKEN_RE.search(text)
+    if _dct:
+        _per = _NUMBER_WORDS.get(_dct.group(2).lower()) or (int(_dct.group(2)) if _dct.group(2).isdigit() else 0)
+        if _per:
+            out["draw_counter_token"] = {"per": _per, "power": int(_dct.group(3)),
+                                         "toughness": int(_dct.group(4)),
+                                         "color": _dct.group(5).lower(),
+                                         "type": _dct.group(6).capitalize()}
     _lvl_text = text[:_CLASS_LEVEL_RE.search(text).start()] if _CLASS_LEVEL_RE.search(text) else text
     _eld = _EXTRA_LAND_DROP_RE.search(_lvl_text)
     if _eld:

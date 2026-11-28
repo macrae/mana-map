@@ -170,7 +170,9 @@ def classify(card, pool=None):
     # "create a 1/1 white Cat" and its token copies as bodies made on the cast (three in all). The
     # turn loop makes them at the end step instead (`end_step_life_token`, `end_step_token_copy`).
     _engine = engine_profile(card)
-    _end_step_tokens = bool(_engine["end_step_life_token"] or _engine["end_step_token_copy"])
+    # Ominous Seas' Kraken is made off draws in the turn loop, not on the cast (2026-11-27).
+    _end_step_tokens = bool(_engine["end_step_life_token"] or _engine["end_step_token_copy"]
+                            or _engine["draw_counter_token"])
     _combat = combat_profile(card)
     if _end_step_tokens:
         _combat = dict(_combat, token_bodies=0, token_power=0)

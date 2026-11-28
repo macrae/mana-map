@@ -1081,3 +1081,33 @@ def test_an_extra_land_drop_casts_the_commander_sooner():
                          _band=False)["metrics"]["commander"]["cast_turn_histogram"]
         return sum(v for k, v in h.items() if k.isdigit() and int(k) <= 6) / 2000
     assert cast_by_6(sw) > cast_by_6(no_land) + 0.01
+
+
+def test_ominous_seas_makes_a_kraken_per_eight_cards_drawn():
+    """Ominous Seas (2026-11-27): a foreshadow counter per card drawn; remove eight for an 8/8 Kraken.
+    The per-draw event reader read it as an 8/8 PER CARD DRAWN (board power by turn eight doubled);
+    now it is one Kraken per eight draws. Six Seas on jaws-v1 put more power on the board by turn
+    eight than six cycling-only cards -- but nowhere near double. Put either bug back -- no Kraken,
+    or the 8/8-per-draw read -- and one bound fails."""
+    import copy
+    from manamap.pilot import card_pool, common
+    seas = card_pool.corpus_oracle()["Ominous Seas"]
+    base = common.load_deck_cards("sharknado", branch="jaws-v1")
+    swap = {"Willie Lumpkin, Postman", "Brainstorm", "Shelter", "Loran's Escape",
+            "Slip Out the Back", "Get Lost"}
+
+    def power_by_8(text):
+        d = copy.deepcopy(base)
+        hit = 0
+        for c in d["cards"]:
+            if c["name"] in swap:
+                hit += 1
+                c.update({"name": f"Seas {hit}", "oracle_text": text, "type_line": "Enchantment",
+                          "mana_cost": "{1}{U}", "cmc": 2.0, "colors": ["U"],
+                          "power": None, "toughness": None})
+        assert hit == 6
+        return goldfish.run("sharknado", doc=d, iterations=1500, seed=7, quiet=True,
+                            _band=False)["metrics"]["combat"]["mean_board_power_by_turn"]["8"]
+    seas_p = power_by_8(seas)
+    cyc_p = power_by_8("Cycling {2} ({2}, Discard this card: Draw a card.)")
+    assert cyc_p + 2 < seas_p < cyc_p * 1.5

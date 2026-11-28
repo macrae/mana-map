@@ -221,6 +221,8 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
     # Extra land drops granted by permanents on the battlefield (a one-item list, so the door
     # that registers it can add to it without a nonlocal).
     extra_land_drops = [0]
+    # OMINOUS SEAS (2026-11-27): each engine's counter count, one dict per permanent out.
+    draw_counter_engines = []
     city_blessing = False
     # WHAT A DOUBLER REACHES, kept apart since 2026-11-04 (`permanent_damage_scale`). A
     # double strike grant is not a multiplier at all: it is one more strike, it does not stack
@@ -491,6 +493,8 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             end_step_discovers.append(card["engine"]["end_step_discover"])
         # AN EXTRA LAND DROP (2026-11-27, Wayward Swordtooth): on every one of our turns from now.
         extra_land_drops[0] += card["engine"]["extra_land_drops"]
+        if card["engine"]["draw_counter_token"]:
+            draw_counter_engines.append(dict(card["engine"]["draw_counter_token"], n=0))
         if commander_recursion:
             _xp = card["experience"]
             player_plus += _xp.get("player_plus") or 0
@@ -1186,6 +1190,8 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             seen.add(drawn["name"])
             cards_to_hand += 1
             drawn_this_turn = 1
+            for _dce in draw_counter_engines:      # the draw step is a draw too (Ominous Seas)
+                _dce["n"] += 1
 
         # ONE LAND A TURN, PLUS ONE PER EXTRA LAND DROP (Wayward Swordtooth, 2026-11-27).
         _played_a_land = False
@@ -1348,6 +1354,8 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                 seen.add(got["name"])
                 drawn_extra += 1
                 drawn_this_turn += 1
+                for _dce in draw_counter_engines:
+                    _dce["n"] += 1
 
         def _discover(n):
             """DISCOVER N (CR 701.57a): exile from the top until a nonland card
@@ -3698,6 +3706,17 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             nonlocal team_anthem, treasure_bonus, treasure_multiplier
             nonlocal sacrifices, tokens_converted, treasures
 
+            # OMINOUS SEAS (2026-11-27): a Kraken for every eight counters banked, cashed in as the
+            # main phase opens (the ability can be activated any time; it waits for a full eight).
+            for _dce in draw_counter_engines:
+                while _dce["n"] >= _dce["per"]:
+                    _dce["n"] -= _dce["per"]
+                    creature_entered(_dce["power"], turn, False, 1, toughness=_dce["toughness"],
+                                     is_token=True, type_line="Creature — " + _dce["type"],
+                                     colors=({"blue": "U", "white": "W", "black": "B", "red": "R",
+                                              "green": "G"}.get(_dce["color"], ""),))
+                    bodies_cum += 1
+
             # A COST REDUCER IS NEITHER A ROCK, A TUTOR NOR A BODY — the third card
             # to fall through this hole, after Aggravated Assault and Primal Vigor.
             # Urza's Incubator and Herald's Horn are artifacts with `produces` 0 and
@@ -4278,6 +4297,9 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                     return True
                 # CHIMIL'S END-STEP DISCOVER (2026-11-27) is the card: cast it.
                 if c["engine"]["end_step_discover"]:
+                    return True
+                # OMINOUS SEAS (2026-11-27): a counter per draw is the card: cast it.
+                if c["engine"]["draw_counter_token"]:
                     return True
                 if model_drain and (any(c["drain"][k] for k in (
                         "payoff_equal", "payoff_fixed", "gain_recurring",
