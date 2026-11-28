@@ -261,9 +261,10 @@ def test_a_deck_that_has_not_opted_into_draw_has_no_draw_series():
 
     THE EXAMPLE MOVED, NOT THE RULE. This read `heliod` until 2026-09-07, when
     that deck declared `model_draw` — so the test began asserting the opposite
-    of the deck's own declaration and failed, correctly. `ur-dragon` is the
-    replacement: it has not opted in, and it is already the fixture two other
-    tests in this file use for the byte-identical opt-out contract.
+    of the deck's own declaration and failed, correctly. `ur-dragon` replaced it
+    until 2026-11-28, when it declared `model_draw` too (the pilot: "make sure
+    the goldfish metrics are measuring the right thing too... card draw") and
+    this guard fired as written; `radagast` stands in now.
 
     A test that names a deck as its example inherits that deck's declarations.
     There is no way around it here — the contract IS about a real deck's
@@ -272,11 +273,11 @@ def test_a_deck_that_has_not_opted_into_draw_has_no_draw_series():
     being true."""
     import json as _json
     assert not _json.loads(
-        (DATA_DIR / "decks" / "ur-dragon" / "goldfish_targets.json").read_text()
+        (DATA_DIR / "decks" / "radagast" / "goldfish_targets.json").read_text()
     ).get("model_draw"), (
-        "ur-dragon has opted into model_draw — this test needs a deck that has "
+        "radagast has opted into model_draw — this test needs a deck that has "
         "not, or it proves nothing")
-    off = goldfish.run("ur-dragon", iterations=300, quiet=True)
+    off = goldfish.run("radagast", iterations=300, quiet=True)
     assert "mean_extra_cards_drawn_by_turn" not in off["metrics"]
     assert off["meta"]["card_advantage"]["modelled"] == 0
 

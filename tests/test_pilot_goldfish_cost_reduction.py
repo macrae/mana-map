@@ -216,15 +216,25 @@ def test_pricing_a_deck_correctly_moves_what_it_casts_and_not_what_it_draws(monk
     # TUTORS OUT OF BOTH ARMS (2026-11-04). A tutor now moves a card out of the library and which
     # one depends on the mana, as it does at a table, so it changes later draws honestly. This
     # asks whether a REDUCTION leaks into the shuffle, which a tutor would only hide.
+    # LAND RAMP, CARD DRAW AND A DRAGONSTORM'S DIG OUT TOO (2026-11-28), for the same reason: a ramp
+    # spell takes a land out of the library, a draw spell draws, Breaching Dragonstorm exiles to a hit, and both are cast when the mana allows -- an
+    # honest change to later draws that would hide a leak, not show one. ur-dragon declared
+    # `model_draw` that day, so its declaration is read here with the draw channel off.
+    import json as _json
+    from manamap.config import DATA_DIR
     real_classify = goldfish.classify
     patch_model(monkeypatch, "classify",
-                lambda card, **kw: dict(real_classify(card, **kw), tutor=False))
-    with_red = goldfish.run("ur-dragon", iterations=400, seed=7, quiet=True)
+                lambda card, **kw: (lambda p: dict(p, tutor=False, land_ramp=None,
+                                                   engine=dict(p["engine"], etb_discover_cap=0)))(
+                    real_classify(card, **kw)))
+    _doc = _json.loads((DATA_DIR / "decks" / "ur-dragon" / "goldfish_targets.json").read_text())
+    _doc["model_draw"] = False
+    with_red = goldfish.run("ur-dragon", iterations=400, seed=7, quiet=True, _targets_doc=_doc)
     # Re-run with every reduction stripped: same seed, same shuffle, and the
     # ONLY difference is what things cost.
     real = goldfish.cost_reduction
     patch_model(monkeypatch, "cost_reduction", lambda *a, **k: None)
-    without = goldfish.run("ur-dragon", iterations=400, seed=7, quiet=True)
+    without = goldfish.run("ur-dragon", iterations=400, seed=7, quiet=True, _targets_doc=_doc)
 
     a = {t["label"]: t["assembled_rate"] for t in without["metrics"]["targets"]}
     b = {t["label"]: t["assembled_rate"] for t in with_red["metrics"]["targets"]}
