@@ -73,6 +73,9 @@ CHANNELS = {
     # APPROACH OF THE SECOND SUN (2026-11-23): an alternate win the turn loop casts twice and
     # wins on, under the deck's `model_approach` declaration.
     "approach": "model_approach",
+    # CALL THE SPIRIT DRAGONS (2026-11-27): an alternate win read off the board at our upkeep,
+    # always on -- a list without the card never reaches it.
+    "spirit_dragons": None,
     # HELIOD'S FLASH WINDOW (2026-11-23): Howling Mine, Forced Fruition, Folio, Vision Skeins,
     # Scroll Rack, Sensei's Top and Dig Through Time, played in the opponents' turns under the
     # commander's `model_commander_flash_discount` declaration.
@@ -363,6 +366,8 @@ def channels_for(profile):
         found.add("recursion")
     if profile.get("approach"):
         found.add("approach")
+    if (profile.get("engine") or {}).get("spirit_dragons_win"):
+        found.add("spirit_dragons")
     if any((profile.get("window") or {}).get(k) for k in (
             "static_extra", "fruition", "folio", "spell_each_draw", "scroll_rack", "top", "dig",
             "target_draw", "self_bounce", "trisk", "x_pinger")):
@@ -401,6 +406,7 @@ def never_cast(profile, flags):
             or profile.get("discover_n") \
             or profile.get("cascade") \
             or (profile.get("approach") and flags.get("model_approach")) \
+            or (profile.get("engine") or {}).get("spirit_dragons_win") \
             or (flags.get("model_commander_flash_discount") and any(
                 (profile.get("window") or {}).get(k) for k in (
                     "static_extra", "fruition", "folio", "scroll_rack", "top")

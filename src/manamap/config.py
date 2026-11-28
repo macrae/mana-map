@@ -2115,9 +2115,10 @@ ENGINE_EVENTS = {
     "COPY": {"triggers": ["SpellCopy"], "effects": ["CopyPermanent", "CopySpellAbility", "Clone"],
              "replacements": [], "channel": None},
     "TURN_PHASE": {"triggers": ["Phase", "NewGame"], "effects": [], "replacements": ["BeginPhase"], "channel": None},
-    # The goldfish plays one alternate win, Approach of the Second Sun (`model_approach`, 2026-11-23).
+    # The goldfish plays two alternate wins: Approach of the Second Sun (`model_approach`,
+    # 2026-11-23) and Call the Spirit Dragons (`spirit_dragons`, always on, 2026-11-27).
     "ALT_WIN": {"triggers": [], "effects": ["WinsGame"], "replacements": [],
-                "channel": ["approach", "flash_window"], "terminal": True},
+                "channel": ["approach", "flash_window", "spirit_dragons"], "terminal": True},
     "GAME_LOSS": {"triggers": ["LosesGame"], "effects": ["LosesGame"], "replacements": ["GameLoss"], "channel": None},
 }
 #: Events that end the game when aimed at an opponent; a node that produces one is

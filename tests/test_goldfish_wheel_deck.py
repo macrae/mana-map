@@ -907,3 +907,14 @@ def test_dragon_colour_coverage_rises_with_a_black_dragon():
     without, with_ = five_by_10(False), five_by_10(True)
     assert without > 0
     assert with_ > without + 0.02
+
+
+def test_call_the_spirit_dragons_reads_as_seen_not_invisible():
+    """`model-coverage` called Call the Spirit Dragons INVISIBLE after its win was taught, so `try`
+    withheld its rows (2026-11-27, the deck-doctor in ur-dragon study 004)."""
+    from manamap.pilot import card_pool, goldfish_library as gl, model_coverage as mc
+    o, p = card_pool.corpus_oracle(), card_pool.load_pool()
+    n = "Call the Spirit Dragons"
+    pr = gl.classify({"name": n, "oracle_text": o[n], "type_line": p[n]["type_line"],
+                      "mana_cost": p[n]["mana_cost"], "cmc": 5, "quantity": 1})
+    assert "spirit_dragons" in mc.channels_for(pr)

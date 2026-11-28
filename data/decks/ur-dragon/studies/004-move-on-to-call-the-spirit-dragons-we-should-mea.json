@@ -12,7 +12,20 @@
     "out": null,
     "in": "Call the Spirit Dragons"
   },
-  "contributions": [],
+  "contributions": [
+    {
+      "agent": "deck-doctor",
+      "slice": "facts, spirit-v1 list, context, three try screens, in-memory spirit and colour reads",
+      "text": "# deck-doctor, study 004: Call the Spirit Dragons on spirit-v1 (= v1.3.0)\nVerdict: this is NOT a clear upgrade by the measurements. It is defensible as the pilot's pick. If it goes in, cut Garruk's Uprising (contested).\nBonus win (goldfish, 10,000 games, harness seed): Call's win is ready by T10 in 1.0-1.1% of games (about ±0.2 pts), 0.1-0.2% by T8, 0.0% by T6. It is capped by five-colour Dragon cover, which this list reaches in 10.6% of games by T10 (3.2% by T8; mean 3.08 colours at T10). The goldfish already kills by T10 in 94.8%, so the win mostly arrives after the main plan has already won. As a win, Call adds about 1 game in 100.\nThe other half of the card is unread: indestructible Dragons. The CONTEXT says \"the deck does not recover from board wipes\". This is the real case for Call. It beats destroy and damage wipes, not exile or -X/-X. No instrument prices it; only the table can.\nCost to the main plan (paired goldfish rows, all three cuts read alike): killed by T6 20.4% -> 19.6/19.8/19.9% (-0.9/-0.7/-0.6 pts), damage@T10 50.2 -> 49.8 (-0.4), killed by T10 -0.2 pts. Small, but every one is Worse after Holm.\nMana: Call costs WUBRG on a base that is already short: W -2, U -2, B -9, R -6 vs target. The log has colour losses (games 001, 002, 005), so Call will often be a dead card in hand.\nScreened cuts, one at a time, try --branch spirit-v1 --blind-ok (both cards blind or DARK, so the rows are a floor or ceiling, not a verdict):\n1. Garruk's Uprising -> Call: kill T6 -0.7 [-0.9,-0.5]; stall +1.2 pts [+1.0,+1.4]; hand acts by T3 -0.5; spirit T10 1.1%; colour cover T10 10.4%.\n   Why this cut: it gives a flying deck trample, and its card is conditional. The goldfish is DARK on its draw, so the stall row overstates the cost. Contested.\n2. Crux of Fate -> Call: kill T6 -0.9 [-1.1,-0.7]; stall +0.3; spirit T10 1.1%; colour cover T10 10.4%; B sources -9 -> +3 (sheds a BB card).\n   Cost: a sweeper against a table where \"token decks are common\". Desolation of Smaug stays as a non-Dragon sweep. Contested.\n3. Sneak Attack -> Call: kill T6 -0.6 [-0.7,-0.4]; stall +0.6; spirit T10 1.0%. Do NOT cut it: checker-passed stacks 005 and 009 rest on it, and it is the deck's haste. Painful.\nNot screened, by the brief: the Ur-Dragon protection (Flawless Maneuver, Boros Charm, Asceticism, Mithril Coat, Heroic Intervention, Stubborn Denial, Deflecting Swat, Lightning Greaves), lands, ramp/fixing, Enlightened Tutor, Teferi's Protection, Utvara Hellkite/Steel Hellkite.\nTutor rule (\"Enlightened Tutor takes Call first\"): worth a test only as a CONDITIONAL rule, \"take Call when Dragons already cover >= 4 colours\". Its ceiling is the 10.6% five-colour cover. Unconditional, it would steal the tutor from fixing. Game 005's lesson was \"tutor for the fixing first\", so do not test that form.\nBefore an arm: `forge-cast-check ur-dragon --card \"Call the Spirit Dragons\"` (no Forge record). Two-card infinite: none. Call is an alt-win that needs five Dragons, not a combo. Bracket unaffected (needs bracket-check to confirm).\nGaps: indestructible's value at the table (only play-testing or a wipe-aware model settles it); no dated recon on Call in Ur-Dragon lists.\nBase figures are from my run (10.6% cover by T10). The brief's 11.2% came from an earlier probe, presumably a different seed or N.",
+      "cites": {
+        "facts": [],
+        "strategy": [],
+        "rules": []
+      },
+      "added_at": "2026-11-27T20:42:53-08:00",
+      "from": "data/decks/ur-dragon/.agent-out/deck-doctor-004.md"
+    }
+  ],
   "call": {
     "decision": "open",
     "decided_by": [],
