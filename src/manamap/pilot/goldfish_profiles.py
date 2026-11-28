@@ -5148,6 +5148,12 @@ def tutor_reaches(filt, type_line):
     return any(all(w in tl for w in alt) for alt in filt)
 
 
+#: MOBILIZE N (keyword, 2026-11-27): "Whenever this creature attacks, create N tapped and
+#: attacking 1/1 red Warrior creature tokens. Sacrifice them at the beginning of the next end
+#: step." Sixteen corpus cards; Mobilize X is not read.
+_MOBILIZE_RE = re.compile(r"\bMobilize (\d+)\b")
+
+
 def combat_profile(card):
     """What this card does once there is a combat step.
 
@@ -5207,6 +5213,9 @@ def combat_profile(card):
         "attack_damage": 0,
         "attack_token_power": 0,
         "attack_token_bodies": 0,
+        # MOBILIZE N (2026-11-27, Bone-Cairn Butcher): N tapped and attacking 1/1 red Warriors
+        # on each attack, sacrificed at the next end step.
+        "mobilize": 0,
         # The token's power is the best OTHER attacker's (Ghalta and Mavren).
         "attack_token_scales": False,
         "damage_scales_with_treasure": False,
@@ -5462,12 +5471,16 @@ def combat_profile(card):
         if _ATTACK_COPIES_PER_DISCARD_RE.search(text):
             profile["attack_copies_per_discard"] = profile["power"]
             profile["attack_copies_name"] = card.get("name")
+        _mob = _MOBILIZE_RE.search(text)
+        if _mob:
+            profile["mobilize"] = int(_mob.group(1))
         if _ATTACK_TOKEN_SCALES_RE.search(window):
             profile["attack_token_bodies"] += 1
             profile["attack_token_scales"] = True
         if not any((profile["attack_mana"], profile["attack_treasure"],
                     profile["attack_draw"], profile["damage_scales_with_treasure"],
                     profile["attack_damage"], profile["attack_token_bodies"],
+                    profile["mobilize"],
                     # A multiplier IS priced now, so a card carrying one must
                     # not be reported as unreadable — that list is a promise
                     # about what the figures leave out.

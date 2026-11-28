@@ -946,3 +946,27 @@ def test_a_draw_the_size_of_the_hand_draws_the_hand():
         return goldfish.run("heliod", doc=d, iterations=1500, seed=7, quiet=True,
                             _band=False)["metrics"]["mean_extra_cards_drawn_by_turn"]["10"]
     assert extra_by_10(t) > extra_by_10("Scry 1.") + 2
+
+
+def test_mobilize_tokens_attack_and_die_into_the_drains():
+    """Mobilize 2 (Bone-Cairn Butcher, 2026-11-27): two tapped and attacking 1/1 Warriors on each
+    attack, sacrificed at the next end step. The keyword read as unreadable. On edgar's threat-v1
+    the sacrificed tokens pay the death drains, so six Butchers drain more by turn ten than six
+    vanilla 4/4s. Put the bug back -- no tokens -- and the drain matches."""
+    import copy
+    from manamap.pilot import card_pool, common
+    bcb = card_pool.corpus_oracle()["Bone-Cairn Butcher"]
+    base = common.load_deck_cards("edgar-vampires", branch="threat-v1")
+    crea = [c["name"] for c in base["cards"]
+            if "Creature" in (c.get("type_line") or "") and not c.get("is_commander")]
+    names = set(crea[-6:])
+
+    def drain_by_10(text):
+        d = copy.deepcopy(base)
+        for i, c in enumerate(c for c in d["cards"] if c["name"] in names):
+            c.update({"name": f"Butcher {i}", "oracle_text": text, "type_line": "Creature — Demon",
+                      "mana_cost": "{1}{R}{W}{B}", "cmc": 4.0, "colors": ["R", "W", "B"],
+                      "power": "4", "toughness": "4"})
+        return goldfish.run("edgar-vampires", doc=d, iterations=1500, seed=7, quiet=True,
+                            _band=False)["metrics"]["clock"]["mean_noncombat_life_by_turn"]["10"]
+    assert drain_by_10(bcb) > drain_by_10("") + 3

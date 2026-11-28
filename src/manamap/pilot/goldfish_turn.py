@@ -1809,7 +1809,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                 _register_damage_scale(cprof)
                 if any((cprof["attack_mana"], cprof["attack_damage"],
                         cprof["attack_treasure"], cprof["attack_draw"],
-                        cprof["attack_token_bodies"],
+                        cprof["attack_token_bodies"], cprof["mobilize"],
                         cprof["attack_ping_per_attacker"],
                         cprof["attack_drain_typed"], cprof["attack_counters_typed"],
                         cprof.get("attack_discard_counter"),
@@ -2218,7 +2218,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                     extra_combat_costs.append(combat["extra_combat_cost"])
                 if any((combat["attack_mana"], combat["attack_treasure"],
                         combat["attack_draw"], combat["damage_scales_with_treasure"],
-                        combat["attack_damage"], combat["attack_token_bodies"],
+                        combat["attack_damage"], combat["attack_token_bodies"], combat["mobilize"],
                         combat["attack_ping_per_attacker"],
                         combat["attack_drain_typed"], combat["attack_counters_typed"],
                         combat.get("attack_discard_counter"),
@@ -2913,7 +2913,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                     extra_combat_costs.append(combat["extra_combat_cost"])
                 if any((combat["attack_mana"], combat["attack_treasure"],
                         combat["attack_draw"], combat["damage_scales_with_treasure"],
-                        combat["attack_damage"], combat["attack_token_bodies"],
+                        combat["attack_damage"], combat["attack_token_bodies"], combat["mobilize"],
                         combat["attack_ping_per_attacker"],
                         combat["attack_drain_typed"], combat["attack_counters_typed"],
                         combat.get("attack_discard_counter"),
@@ -5765,6 +5765,16 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                         carried_draws += drawn_this_turn - _b4
                         if model_discard and engine.get("attack_discard"):
                             discard_n(engine["attack_discard"])
+                    # MOBILIZE N (2026-11-27): tapped and ATTACKING, so they hit this combat; they
+                    # are one-turn tokens, sacrificed at the next end step through the one
+                    # temporary-token door, which pays every death trigger out.
+                    if engine["mobilize"]:
+                        for _ in range(engine["mobilize"]):
+                            creature_entered(1, turn, True, 1, is_token=True,
+                                             type_line="Creature — Warrior", colors=("R",),
+                                             temporary=True)
+                        bodies_cum += engine["mobilize"]
+                        swing += engine["mobilize"] * (1 + team_anthem + turn_pump) * _power_mult
                     # Tokens made mid-combat are summoning-sick, so they swell
                     # the board for NEXT turn rather than this swing.
                     if engine["attack_token_bodies"]:
