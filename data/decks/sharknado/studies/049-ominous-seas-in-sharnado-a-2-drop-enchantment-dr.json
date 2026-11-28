@@ -1,0 +1,264 @@
+{
+  "id": "049",
+  "slug": "sharknado",
+  "branch": "jaws-v1",
+  "question": "ominous seas in sharnado.. a 2 drop enchantment, draw 8 cards to put 8 foreshadow counters on it, remove 8 counters and create an 8/8 blue kraken.. also has cycling 2.... on theme with the whole ocean, sea monster thing, which I like",
+  "opened": "2026-11-28",
+  "decided_at": "2026-11-28",
+  "cards": [
+    "Ominous Seas"
+  ],
+  "swap": {
+    "out": null,
+    "in": "Ominous Seas"
+  },
+  "contributions": [
+    {
+      "agent": "deck-doctor",
+      "slice": "facts, branch list, context, dated recon, three try screens",
+      "text": "# deck-doctor, study 049: Ominous Seas into jaws-v1. Call: NO CHANGE (not a clear upgrade)\nQuestion: the pilot wants Ominous Seas, a 2-mana enchantment that banks a counter per draw and makes an 8/8 Kraken per eight, for its ocean theme. Which card comes out?\nGoldfish (Seas is seen, trust high, paired runs, Holm) against three soft cuts, one at a time:\n- Brainstorm -> Seas: 2 better, 11 worse. damage @T10 224.7 -> 209.7 (-15.0 [-18.5, -11.5]); extra cards by T8 -1.4; killed by T6 -1.3 pts [-1.5, -1.0]\n- Longshot -> Seas: 2 better, 9 worse. damage @T10 -13.6 [-16.5, -10.7]; board power @T6 -0.3; wheels cast by T10 -0.07; killed by T6 -0.8 pts\n- Fellwar Stone -> Seas: 2 better, 11 worse. damage @T10 -13.6 [-16.5, -10.6]; hoard @T6 -0.013; blue sources go from 2 short to 3 short (W -1 and R -1 too)\n- In all three: finisher wheel by T8 drops by 0.7 to 1.0 pts, and dead wheels in hand @T5 goes up.\nWhy this counts: the goldfish lets the Kraken through unblocked every turn, which is the best case for Seas, and Seas still loses to all three of the weakest cuts. At a real table it does worse. The Kraken is a ground 8/8 with no evasion, Shabraz's flying is for Humans only, and every opponent has a chump blocker.\nFit with the strategy: Seas is a permanent (\"too many wheels, not enough permanent spells\"), but it is a slow one. The plan is to grow a flying Shabraz and win on commander damage, and an 8/8 on the ground is a second plan the table can ignore. Games 003 and 007 said \"slow\"; 4 of 9 games ended with us raced.\nThe wheel argument cuts both ways. One wheel is seven counters, so Seas needs a wheel plus about one draw step. In those turns Shabraz already turns the same draws into flying counters.\nRecon (2026-11-20, dated): 118/274 solo-Shabraz decks and 161/339 Upgraded pair decks run Seas. That is evidence other builders like it. It is not a reason it fits this list.\nColour: it adds a blue pip to a list already 2 blue sources short (34/36). A Fellwar cut makes that 3 short.\nCut ranking, if the pilot wants it anyway for theme: Longshot (the smallest goldfish loss, keeps the mana) > Brainstorm > Fellwar Stone (never: it costs colour).\nEarlier Seas figures overcounted (an 8/8 per card drawn). The 217.1 vs 215.0 probe against Willie is a different swap; the three screens above are the honest read.\nGap: no Forge record for Seas; its defence (an 8/8 blocker against Krenko or Purphoros) is unpriced. That is the one case for it, and a table game would settle it.",
+      "cites": {
+        "facts": [],
+        "strategy": [],
+        "rules": [
+          "118",
+          "161",
+          "209.7",
+          "215.0",
+          "217.1",
+          "224.7",
+          "274",
+          "339"
+        ]
+      },
+      "added_at": "2026-11-28T00:14:16-08:00",
+      "from": "data/decks/sharknado/.agent-out/deck-doctor-049.md"
+    }
+  ],
+  "call": {
+    "decision": "no-change",
+    "decided_by": [
+      "pilot",
+      "deck-doctor"
+    ],
+    "pilot_words": "hold both, next card coming",
+    "reading": "",
+    "at": "2026-11-28"
+  },
+  "slug_name": "ominous-seas-in-sharnado-a-2-drop-enchantment-dr",
+  "facts": [
+    {
+      "id": "S-3f419793-01",
+      "kind": "record",
+      "text": "9 game(s): 0W 6L; how they ended: raced 4, combo 3, stalled 1, won 1",
+      "tier": "data",
+      "source": "log.jsonl + log_causes.json",
+      "as_of": "2026-11-12",
+      "n": 9,
+      "figure": {
+        "win": 0,
+        "loss": 6
+      }
+    },
+    {
+      "id": "S-3f419793-02",
+      "kind": "deckcheck",
+      "text": "DeckCheck bracket 3 score 39/96 as of 2026-10-28 (an older list)",
+      "tier": "data",
+      "source": "deckcheck.json",
+      "as_of": "2026-10-28",
+      "figure": 39
+    },
+    {
+      "id": "S-3f419793-03",
+      "kind": "recon",
+      "text": "recon as of 2026-11-20: Nobody builds Shabraz-first at scale on the PAIR. EDHREC's 3,974 Brallin//Shabraz decks are a wheel/discard deck in every filter the brief asked for: the Upgraded (bracket 3, 339 decks) page's top non-mana cards are Windfall 74%, Faithless Looting 70%, Frantic",
+      "tier": "coach",
+      "source": "deck_recon.json",
+      "as_of": "2026-11-20"
+    },
+    {
+      "id": "S-3f419793-04",
+      "kind": "oracle",
+      "text": "Enchantment · {1}{U} — Whenever you draw a card, put a foreshadow counter on this enchantment. Remove eight foreshadow counters from this enchantment: Create an 8/8 blue Kraken creature token. Cycling {2} ({2}, Discard this card: Draw a card.)",
+      "tier": "data",
+      "source": "cards.csv",
+      "card": "Ominous Seas"
+    },
+    {
+      "id": "S-3f419793-05",
+      "kind": "recon",
+      "text": "recon (2026-11-20): SOLO SHABRAZ (274 DECKS) IS THE SHABRAZ-FIRST ARCHETYPE, AND ITS SPINE IS PARALLEL GROWERS PLUS NO-MAXIMUM-HAND-SIZE. The solo page's top synergy cards are all draw-matters bodies and engines: Chasm Skulker 151/274 (55%, +0.49), Teferi's Ag",
+      "tier": "coach",
+      "source": "deck_recon.json",
+      "card": "Ominous Seas",
+      "as_of": "2026-11-20",
+      "confidence": "widely agreed"
+    },
+    {
+      "id": "S-3f419793-06",
+      "kind": "recon",
+      "text": "recon (2026-11-20): WHAT THE UPGRADED (BRACKET 3) PAIR PAGE RUNS THAT JAWS-V1 LACKS, SPLIT BY WHETHER THE PILOT CUT IT ON PURPOSE. 49 nonland cards sit at 20%+ of the 339 Upgraded decks and are not in the branch. 33 are discard-side (oracle text contains 'disc",
+      "tier": "coach",
+      "source": "deck_recon.json",
+      "card": "Ominous Seas",
+      "as_of": "2026-11-20",
+      "confidence": "widely agreed"
+    },
+    {
+      "id": "S-3f419793-07",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: Shark Typhoon (0.91), Esper Sentinel (0.90), Enduring Curiosity (0.88)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "Ominous Seas",
+      "neighbours": [
+        {
+          "name": "Shark Typhoon",
+          "score": 0.909
+        },
+        {
+          "name": "Esper Sentinel",
+          "score": 0.9031
+        },
+        {
+          "name": "Enduring Curiosity",
+          "score": 0.881
+        }
+      ]
+    },
+    {
+      "id": "S-3f419793-08",
+      "kind": "coverage",
+      "text": "goldfish: seen",
+      "tier": "data",
+      "source": "model_coverage.card_state",
+      "card": "Ominous Seas",
+      "state": "seen",
+      "channels": [
+        "bodies",
+        "discard"
+      ]
+    },
+    {
+      "id": "S-3f419793-09",
+      "kind": "goldfish_profile",
+      "text": "goldfish, 1 of 1 named card(s) read; an OLDER list of this branch: 6 rows better, 9 worse, 3 no call over 10000 paired games. No blockers, no removal, no opponents: the rows are one input, never the call.",
+      "tier": "data",
+      "source": "branches/jaws-v1/net_change.json",
+      "instrument": "goldfish",
+      "current": false,
+      "coverage_share": 1.0,
+      "n": 10000
+    },
+    {
+      "id": "S-3f419793-10",
+      "kind": "goldfish_row",
+      "text": "damage @T10: 309.97 -> 209.49, a change of -100.47 (-32%) [-108.3652, -92.5826] — worse",
+      "tier": "data",
+      "source": "branches/jaws-v1/net_change.json#damage @T10",
+      "instrument": "goldfish",
+      "figure": -100.4739,
+      "ci95": [
+        -108.3652,
+        -92.5826
+      ],
+      "measure": "damage @T10",
+      "verdict": "worse"
+    },
+    {
+      "id": "S-3f419793-11",
+      "kind": "goldfish_row",
+      "text": "killed by T10: no call — the gap of 0.001 is smaller than the 0.003 this run can resolve [-0.0029, 0.0007] — noise",
+      "tier": "data",
+      "source": "branches/jaws-v1/net_change.json#killed by T10",
+      "instrument": "goldfish",
+      "figure": -0.0011,
+      "ci95": [
+        -0.0029,
+        0.0007
+      ],
+      "measure": "killed by T10",
+      "verdict": "noise"
+    },
+    {
+      "id": "S-3f419793-12",
+      "kind": "goldfish_row",
+      "text": "board power @T6: 17.17 -> 15.50, a change of -1.67 (-10%) [-1.9283, -1.4199] — worse",
+      "tier": "data",
+      "source": "branches/jaws-v1/net_change.json#board power @T6",
+      "instrument": "goldfish",
+      "figure": -1.6741,
+      "ci95": [
+        -1.9283,
+        -1.4199
+      ],
+      "measure": "board power @T6",
+      "verdict": "worse"
+    },
+    {
+      "id": "S-3f419793-13",
+      "kind": "goldfish_row",
+      "text": "extra cards by T8: 26.95 -> 20.98, a change of -5.97 (-22%) [-6.3341, -5.6009] — worse",
+      "tier": "data",
+      "source": "branches/jaws-v1/net_change.json#extra cards by T8",
+      "instrument": "goldfish",
+      "figure": -5.9675,
+      "ci95": [
+        -6.3341,
+        -5.6009
+      ],
+      "measure": "extra cards by T8",
+      "verdict": "worse"
+    },
+    {
+      "id": "S-3f419793-14",
+      "kind": "goldfish_row",
+      "text": "missed drop by T5: 31 games in 100 -> 34 in 100, a swing of 3 games per 100 [0.0197, 0.0359] — worse",
+      "tier": "data",
+      "source": "branches/jaws-v1/net_change.json#missed drop by T5",
+      "instrument": "goldfish",
+      "figure": 0.0278,
+      "ci95": [
+        0.0197,
+        0.0359
+      ],
+      "measure": "missed drop by T5",
+      "verdict": "worse"
+    },
+    {
+      "id": "S-3f419793-15",
+      "kind": "goldfish_row",
+      "text": "mulliganed: 18 games in 100 -> 20 in 100, a swing of 1 games per 100 [0.0069, 0.0177] — worse",
+      "tier": "data",
+      "source": "branches/jaws-v1/net_change.json#mulliganed",
+      "instrument": "goldfish",
+      "figure": 0.0123,
+      "ci95": [
+        0.0069,
+        0.0177
+      ],
+      "measure": "mulliganed",
+      "verdict": "worse"
+    }
+  ],
+  "goldfish_coverage": {
+    "named": 1,
+    "seen": [
+      "Ominous Seas"
+    ],
+    "partial": [],
+    "dark": [],
+    "invisible": [],
+    "unknown": [],
+    "share": 1.0
+  },
+  "absent": [],
+  "decklist_sha256": "48a37719c5fd1e02c13be00a71183225a81619a19ae9620f8159f9de32199820",
+  "base_decklist_sha256": "55ebf09cf33fe6ea4303b8f4d0fec52a3237bb8b3e7cf90901f1ad3df5539969",
+  "_meta": {
+    "v": 1,
+    "built_at": "2026-11-28T00:18:56-08:00",
+    "facts": 15
+  }
+}

@@ -282,6 +282,7 @@ One line each for the older games: 001 (2026-10-06, no result): Sol Ring fast st
 ## Studies
 
 <!-- ctx:gen studies -->
+- **049 no-change** (pilot, deck-doctor) — ominous seas in sharnado.. a 2 drop enchantment, draw 8 cards to put 8 foreshadow counters on it, remove 8 counters and create an 8/8 blue k · on `jaws-v1` · 2026-11-28 · goldfish saw 1/1 named cards · “hold both, next card coming”
 - **048 approve** (pilot, deck-doctor) — ocelet pride for sharknado.. double the blood and treasure tokens :) · on `jaws-v1` · 2026-11-27 · goldfish saw 1/1 named cards · “stage it for Azorius Signet, next card coming”
 - **047 approve** (pilot, deck-doctor) — I have a generous plunderer, is he in any open branch? sharknado possibly? ... it feels good in sharknado · on `jaws-v1` · 2026-11-27 · goldfish saw 1/1 named cards · “stage it for Talisman, next card coming...”
 - **046 no-change** (pilot, deck-doctor) — i have no idea which deck would benefit most from this, Shabraz or Heliod... but Clever Impoersonator enters as a copy of ANY PERMANENT on t · on `jaws-v1` · 2026-11-27 · goldfish saw 1/1 named cards · “stage it for mirrormade in heliod, next card coming.”
@@ -289,8 +290,7 @@ One line each for the older games: 001 (2026-10-06, no result): Sol Ring fast st
 - **044 no-change** (pilot, deck-doctor) — whirlpool warrior 2/2 merfolk... asymmetric card draw that can buff shabraz if I have a lot of cards in hand, then I can sac the creature an · on `jaws-v1` · 2026-11-27 · goldfish saw 1/1 named cards · “hold it with the others”
 - **043 no-change** (pilot, deck-doctor) — a big piece of this deck is builyt around treasures, blood tokens, and a big piece of that is Jaws... ways to find and cast Jaws sooner!?!?! · on `jaws-v1` · 2026-11-26 · goldfish saw 1/1 named cards · “hold search for glory, keep jaws-first, push it...”
 - **042 no-change** (pilot, deck-doctor) — and this 2 drop human is dope!!! · on `jaws-v1` · 2026-11-26 · goldfish saw 1/1 named cards · “hold these cards for later consideration.”
-- **041 no-change** (pilot, deck-doctor) — jfc.. this mfer too · on `jaws-v1` · 2026-11-26 · goldfish saw 1/1 named cards · “hold these cards for later consideration.”
-- … 40 earlier: `manamap pilot study sharknado list`
+- … 41 earlier: `manamap pilot study sharknado list`
 <!-- /ctx:gen studies -->
 
 ## Change history
