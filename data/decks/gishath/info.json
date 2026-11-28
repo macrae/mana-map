@@ -425,21 +425,21 @@
       ],
       "has_cards": true,
       "study": {
-        "id": "003",
-        "question": "jeska's will is interesting.. gishath is about ramping fast, it fits the theme",
+        "id": "004",
+        "question": "wayward swordtooth ... allows us to play an additional land card",
         "branch": "chimil-v1",
-        "file": "003-jeska-s-will-is-interesting-gishath-is-about-ram.json",
+        "file": "004-wayward-swordtooth-allows-us-to-play-an-addition.json",
         "decision": "no-change",
         "decided_by": [
           "pilot",
           "deck-doctor"
         ],
-        "pilot_words": "no on jeska's will",
+        "pilot_words": "no on swordtooth, next card coming -- done with gishath for now.",
         "decided_at": "2026-11-27",
         "opened": "2026-11-27",
         "swap": {
           "out": null,
-          "in": "Jeska's Will"
+          "in": "Wayward Swordtooth"
         },
         "goldfish_saw": [
           1,
@@ -2454,10 +2454,13 @@
       "question": "wayward swordtooth ... allows us to play an additional land card",
       "branch": "chimil-v1",
       "file": "004-wayward-swordtooth-allows-us-to-play-an-addition.json",
-      "decision": "open",
-      "decided_by": [],
-      "pilot_words": "",
-      "decided_at": null,
+      "decision": "no-change",
+      "decided_by": [
+        "pilot",
+        "deck-doctor"
+      ],
+      "pilot_words": "no on swordtooth, next card coming -- done with gishath for now.",
+      "decided_at": "2026-11-27",
       "opened": "2026-11-27",
       "swap": {
         "out": null,
@@ -3709,7 +3712,6 @@
   "next": [
     "measured under an older simulator: goldfish, mana, benchmark — the figures were right when taken; `manamap pilot regen --slug gishath` re-reads them when you want, never on its own",
     "1 logged game(s) not yet debriefed (003) — `/debrief gishath`",
-    "study 004 is open: wayward swordtooth ... allows us to play an additional land card — `manamap pilot study gishath call 004 …`, then `install`",
     "diagnosis.json describes an older list — `/diagnose-deck gishath`",
     "engine.json's reading was written for another list — `/engine-reading gishath` rewrites it over the computed graph",
     "open questions routed: diagnose ×2, goldfish ×4, research-strategy ×2, resolve-stack ×10"
