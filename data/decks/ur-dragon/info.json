@@ -49,8 +49,8 @@
       "proposal": null,
       "base_version": 6,
       "size": 100,
-      "add": 9,
-      "out": 9,
+      "add": 10,
+      "out": 10,
       "cards": [
         {
           "name": "Ancient Gold Dragon",
@@ -166,10 +166,6 @@
         },
         {
           "name": "Dragonspeaker Shaman",
-          "is_new": false
-        },
-        {
-          "name": "Drakuseth, Maw of Flames",
           "is_new": false
         },
         {
@@ -437,26 +433,36 @@
           "is_new": false
         },
         {
+          "name": "Worldly Tutor",
+          "is_new": true
+        },
+        {
           "name": "Ziatora, the Incinerator",
           "is_new": true
         }
       ],
       "has_cards": true,
       "study": {
-        "id": "014",
-        "question": "also-can we tighten the mana distribution... looking a bit catty wompus still",
+        "id": "015",
+        "question": "there are tutors we will bring in and an assessment of our 3 game changers is in order here too actually, I feel like worldy and enlightened tutor are necessary, I don't know what our current game changer situation is, but we need to tweak and tune another round on Ur dragon",
         "branch": "spirit-v1",
-        "file": "014-also-can-we-tighten-the-mana-distribution-lookin.json",
+        "file": "015-there-are-tutors-we-will-bring-in-and-an-assessm.json",
         "decision": "approve",
         "decided_by": [
           "pilot",
           "deck-doctor"
         ],
-        "pilot_words": "1. YES! Tiamat for Scourge of the Throne. 2. YES! Oros for Atsushi. 3. No on Twinmaw; hold. 4. No on Scion; hold. 5. the mana study looks good, apply the three swaps!!!!",
+        "pilot_words": "yes Worldly for Drakuseth, then run the speed round",
         "decided_at": "2026-11-28",
         "opened": "2026-11-28",
-        "swap": null,
-        "goldfish_saw": null
+        "swap": {
+          "out": null,
+          "in": "Worldly Tutor"
+        },
+        "goldfish_saw": [
+          2,
+          3
+        ]
       },
       "objective": {
         "axis": "kill_by_10",
@@ -4808,6 +4814,28 @@
   ],
   "studies": [
     {
+      "id": "015",
+      "question": "there are tutors we will bring in and an assessment of our 3 game changers is in order here too actually, I feel like worldy and enlightened tutor are necessary, I don't know what our current game changer situation is, but we need to tweak and tune another round on Ur dragon",
+      "branch": "spirit-v1",
+      "file": "015-there-are-tutors-we-will-bring-in-and-an-assessm.json",
+      "decision": "approve",
+      "decided_by": [
+        "pilot",
+        "deck-doctor"
+      ],
+      "pilot_words": "yes Worldly for Drakuseth, then run the speed round",
+      "decided_at": "2026-11-28",
+      "opened": "2026-11-28",
+      "swap": {
+        "out": null,
+        "in": "Worldly Tutor"
+      },
+      "goldfish_saw": [
+        2,
+        3
+      ]
+    },
+    {
       "id": "014",
       "question": "also-can we tighten the mana distribution... looking a bit catty wompus still",
       "branch": "spirit-v1",
@@ -6423,7 +6451,7 @@
   },
   "next": [
     "measured under an older simulator: goldfish, mana, benchmark — the figures were right when taken; `manamap pilot regen --slug ur-dragon` re-reads them when you want, never on its own",
-    "branch `spirit-v1` is open (latest study 014) — keep staging, or `manamap pilot deck-branch ur-dragon propose spirit-v1 --study <NNN>` on the pilot's word, or `withdraw`",
+    "branch `spirit-v1` is open (latest study 015) — keep staging, or `manamap pilot deck-branch ur-dragon propose spirit-v1 --study <NNN>` on the pilot's word, or `withdraw`",
     "branch `utvara-v1` has no study — `manamap pilot study ur-dragon new \"<question>\" --branch utvara-v1`, then add the agents' answers, call, install",
     "diagnosis.json describes an older list — `/diagnose-deck ur-dragon`",
     "engine.json's reading was written for another list — `/engine-reading ur-dragon` rewrites it over the computed graph",
