@@ -139,6 +139,9 @@ Three games are logged, all before v1.2.0. The Record block has the count. The p
 ## Studies
 
 <!-- ctx:gen studies -->
+- **004 open** (—) — wayward swordtooth ... allows us to play an additional land card · on `chimil-v1` · open · goldfish saw 1/1 named cards
+- **003 no-change** (pilot, deck-doctor) — jeska's will is interesting.. gishath is about ramping fast, it fits the theme · on `chimil-v1` · 2026-11-27 · goldfish saw 1/1 named cards · “no on jeska's will”
+- **002 no-change** (pilot, strategist) — open Teferi's Protection study -- the Game Changer slot Worldly Tutor freed, for the wipe protection Gishath wants · on `chimil-v1` · 2026-11-27 · goldfish saw 0/1 named cards · “hold teferi's protection”
 - **001 approve** (pilot, deck-doctor) — Chimil, the Inner Sun is a 6 drop legendsry artifact that dicsovers 5 ever end step and spells I control can't be countered... dragons or di · 2026-11-27 · goldfish saw 1/1 named cards · “stage Chimil for Worldly Tutor and open Teferi's Protection study”
 <!-- /ctx:gen studies -->
 

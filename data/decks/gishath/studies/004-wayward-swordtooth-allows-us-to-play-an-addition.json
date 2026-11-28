@@ -1,0 +1,119 @@
+{
+  "id": "004",
+  "slug": "gishath",
+  "branch": "chimil-v1",
+  "question": "wayward swordtooth ... allows us to play an additional land card",
+  "opened": "2026-11-27",
+  "decided_at": null,
+  "cards": [
+    "Wayward Swordtooth"
+  ],
+  "swap": {
+    "out": null,
+    "in": "Wayward Swordtooth"
+  },
+  "contributions": [],
+  "call": {
+    "decision": "open",
+    "decided_by": [],
+    "pilot_words": "",
+    "reading": ""
+  },
+  "slug_name": "wayward-swordtooth-allows-us-to-play-an-addition",
+  "facts": [
+    {
+      "id": "S-a857f24e-01",
+      "kind": "record",
+      "text": "3 game(s): 1W 2L; how they ended: politics 2, won 1; not yet debriefed: 003",
+      "tier": "data",
+      "source": "log.jsonl + log_causes.json",
+      "as_of": "2026-10-29",
+      "n": 3,
+      "figure": {
+        "win": 1,
+        "loss": 2
+      }
+    },
+    {
+      "id": "S-a857f24e-02",
+      "kind": "deckcheck",
+      "text": "DeckCheck bracket 3 score 36/96 as of 2026-11-06",
+      "tier": "data",
+      "source": "deckcheck.json",
+      "as_of": "2026-11-06",
+      "figure": 36
+    },
+    {
+      "id": "S-a857f24e-03",
+      "kind": "oracle",
+      "text": "Creature — Dinosaur · {2}{G} — Ascend (If you control ten or more permanents, you get the city's blessing for the rest of the game.) You may play an additional land on each of your turns. This creature can't attack or block unless you have the city's blessing.",
+      "tier": "data",
+      "source": "cards.csv",
+      "card": "Wayward Swordtooth"
+    },
+    {
+      "id": "S-a857f24e-04",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: Rishkar's Expertise (0.93), Overwhelming Stampede (0.92), Pantlaza, Sun-Favored (0.91)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "Wayward Swordtooth",
+      "neighbours": [
+        {
+          "name": "Rishkar's Expertise",
+          "score": 0.9265
+        },
+        {
+          "name": "Overwhelming Stampede",
+          "score": 0.9165
+        },
+        {
+          "name": "Pantlaza, Sun-Favored",
+          "score": 0.9134
+        }
+      ]
+    },
+    {
+      "id": "S-a857f24e-05",
+      "kind": "coverage",
+      "text": "goldfish: seen",
+      "tier": "data",
+      "source": "model_coverage.card_state",
+      "card": "Wayward Swordtooth",
+      "state": "seen",
+      "channels": [
+        "bodies",
+        "mana"
+      ]
+    }
+  ],
+  "goldfish_coverage": {
+    "named": 1,
+    "seen": [
+      "Wayward Swordtooth"
+    ],
+    "partial": [],
+    "dark": [],
+    "invisible": [],
+    "unknown": [],
+    "share": 1.0
+  },
+  "absent": [
+    {
+      "card": "Wayward Swordtooth",
+      "source": "deck_recon.json",
+      "why": "no dated recon"
+    },
+    {
+      "source": "net_change.json",
+      "why": "the instrument has not read this branch"
+    }
+  ],
+  "decklist_sha256": "e9527ba4e571999cb1279691ff801fda0c3e4bb289142145c4f72588ec30e549",
+  "base_decklist_sha256": "d58a86fb118247cd6bde75b3694d2f449127ad54e57db553f60b4598cb1d77cb",
+  "_meta": {
+    "v": 1,
+    "built_at": "2026-11-27T23:42:04-08:00",
+    "facts": 5
+  }
+}
