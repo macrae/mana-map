@@ -1070,6 +1070,9 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
         turn_power_mult = 1          # a spell doubled power; ONE turn
         spell_each_opponent = 0      # Chandra's Ignition, resolved at the swing
         flat_pump = 0        # a single-target pump with no copy ability
+        # DRAGONCLAW STRIKE (2026-11-27): an uncopied "double the power of target creature" this
+        # turn, landed on the commander when one attacks (else on the biggest body, via flat_pump).
+        single_double_on_commander = False
         enchantments_entered = 0
         # Rooms whose SECOND door opened this turn. Separate from
         # `enchantments_entered` because only Eerie reads it — see _EERIE_RE.
@@ -2381,9 +2384,49 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                         and not c.get("ritual") and not c["tutor"]
                         and not c.get("discover_n") and not c.get("cascade"))
 
+        #: A non-commander body worth doubling (AUTHORED, 2026-11-27): measured on ur-dragon, a lone
+        #: doubling on anything smaller cost the turn more than it added (the mana casts a Dragon).
+        BIG_BODY_DOUBLE_MIN = 6
+
+        def _biggest_attacker_power():
+            """THE BIGGEST POWER THAT CAN SWING THIS TURN, non-commander bodies only: untapped and
+            not summoning sick (or hasty). 0 when none."""
+            return max((e[0] + team_anthem for e in battlefield
+                        if not e[7] and (e[1] < turn or e[2])), default=0)
+
+        def _commander_swing_power():
+            """The biggest commander that can attack this turn, as its hit reads it; 0 if none."""
+            best = 0
+            for _cp_, _ce_, _t0_ in ((commander_combat, commander_event, commander_turn),
+                                     ((partner or {}).get("combat"), (partner or {}).get("event"),
+                                      partner_turn)):
+                if _cp_ and _cp_["is_creature"] and _t0_ is not None \
+                        and (turn > _t0_ or _cp_["haste"]):
+                    best = max(best, _cp_["power"] + team_anthem
+                               + commander_counter_of.get(id(_ce_), 0))
+            return best
+
+        def _cmd_can_attack():
+            """A commander creature on the battlefield that can attack this turn."""
+            return any(_cp_ and _cp_["is_creature"] and _t0_ is not None
+                       and (turn > _t0_ or _cp_["haste"])
+                       for _cp_, _t0_ in ((commander_combat, commander_turn),
+                                          ((partner or {}).get("combat"), partner_turn)))
+
         def _pump_castable(c):
             """THE PUMP LOOP'S PREDICATE (the board-and-flag gate is the
             caller's: `model_combat and battlefield`)."""
+            # A LONE DOUBLING WAITS FOR A SWING (2026-11-27, Dragonclaw Strike): uncopied, its only
+            # read effect is one creature's power, so it needs something that can attack this turn.
+            # POLICY, AUTHORED, and an UPPER BOUND by the pilot's word ("you can apply it to any
+            # dragon when it makes sense.. we want a guage on the upper bound"): it lands on the
+            # biggest attacker, commander or not.
+            _cb = c["combat"]
+            if (_cb["spell_power_multiplier"] > 1 and not _cb["spell_pump_single"]
+                    and not _cb["spell_pump_team"] and not _cb["spell_double_strike"]
+                    and not (commander_copy and c["copy_fodder"])
+                    and not (_cmd_can_attack() or _biggest_attacker_power() >= BIG_BODY_DOUBLE_MIN)):
+                return False
             return (not c["is_land"]
                     and (c["combat"]["spell_pump_single"]
                          or c["combat"]["spell_pump_team"]
@@ -2420,6 +2463,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             """THE PUMP LOOP'S RESOLUTION, after the cast."""
             nonlocal bodies_cum, extra_combat_free, flat_pump, spell_each_opponent
             nonlocal treasures, turn_double_strike, turn_power_mult, turn_pump
+            nonlocal single_double_on_commander
             # MAGECRAFT ON THE COPIES. `_magecraft` reads "cast OR copy", and
             # until 2026-10-11 only the storm and discover sites fired it for a
             # copy: a Zada-copied pump made N Treasures off its own text and
@@ -2539,6 +2583,16 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             if _cbt["spell_power_multiplier"] > 1 and _copied:
                 turn_power_mult = max(turn_power_mult,
                                       _cbt["spell_power_multiplier"])
+            elif _cbt["spell_power_multiplier"] > 1 and battlefield:
+                # UNCOPIED IT DOUBLES ONE CREATURE (2026-11-27). POLICY, AUTHORED, an upper bound
+                # by the pilot's word: the BIGGEST creature that can attack this turn -- the
+                # commander when it is the biggest, else that body. Its fight half is removal of
+                # one blocker, not read: a floor.
+                _cmd_p, _body_p = _commander_swing_power(), _biggest_attacker_power()
+                if _cmd_p > 0 and _cmd_p >= _body_p and not single_double_on_commander:
+                    single_double_on_commander = True
+                elif _body_p > 0:
+                    flat_pump += _body_p
             if _cbt["spell_power_to_each_opponent"]:
                 # Every creature deals its own power to each opponent. This
                 # model tracks ONE seat, so one seat's worth is the sum of the
@@ -5464,9 +5518,18 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                               or id(_cp) in _eq_ds) else 1
                 _b_c = bonus_for({"colors": (_src or {}).get("colors", ()), "deals": True},
                                  damage_bonuses, combat=True)
-                _hit = (((_cp["power"] + team_anthem + turn_pump + _eq_pow.get(id(_cp), 0)
-                          + commander_counter_of.get(id(_ce), 0) + qala_pump) * _power_mult + _b_c)
-                        * _strk * _combat_mult())
+                _pw_c = (_cp["power"] + team_anthem + turn_pump + _eq_pow.get(id(_cp), 0)
+                         + commander_counter_of.get(id(_ce), 0) + qala_pump)
+                # The uncopied doubling lands on the first commander that swings, once.
+                _dbl = 0
+                if single_double_on_commander:
+                    _dbl = _pw_c
+                    _pw_c *= 2
+                    single_double_on_commander = False
+                _hit = ((_pw_c * _power_mult + _b_c) * _strk * _combat_mult())
+                # ...and the extra power is damage dealt, so it joins the swing too.
+                if _dbl:
+                    swing += _dbl * _power_mult * _strk * _combat_mult()
                 # HIS COUNTERS STRIKE TWICE TOO when the double strike is his own Equipment's
                 # (a team grant already doubled them in `_ctr_strikes` above).
                 if id(_cp) in _eq_ds and not (team_double_strike or turn_double_strike) \

@@ -4473,7 +4473,7 @@ _SPELL_DOUBLE_STRIKE_RE = re.compile(
 _SPELL_TEAM_DOUBLE_STRIKE_RE = re.compile(
     r"creatures you control gain [^.\n]{0,40}?double strike[^.\n]{0,40}?until end of turn", re.I)
 _SPELL_POWER_DOUBLE_RE = re.compile(
-    r"double (?:target creature's|the power of target creature)", re.I)
+    r"double (?:target creature's|the power (?:and toughness )?of target creature)", re.I)
 _SPELL_POWER_TO_EACH_RE = re.compile(
     r"target creature you control deals damage equal to its power to each", re.I)
 _SPELL_EXTRA_COMBAT_RE = re.compile(r"there is an additional combat phase", re.I)
@@ -6073,7 +6073,9 @@ def reduced_cost(card, reductions, chosen=None):
                 total += amount
         elif applies in card["subtypes"]:
             total += amount
-    return max(len(card["pips"]), int(card["cmc"]) - total)
+    # A {2/C} symbol costs one coloured mana, not two (`twobrid_saving`, classify). `.get`: the
+    # commander's hand-built record carries none.
+    return max(len(card["pips"]), int(card["cmc"]) - card.get("twobrid_saving", 0) - total)
 
 
 #: The fallback when no corpus is loaded — the classes the sweep actually found,

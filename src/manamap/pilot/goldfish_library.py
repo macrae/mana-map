@@ -114,6 +114,9 @@ from manamap.pilot.goldfish_profiles import (
 X_DRAW_MIN = 2
 
 
+#: A TWO-OR-COLOUR SYMBOL, "{2/G}": payable with two generic or one of the colour.
+_TWOBRID_RE = re.compile(r"\{2/([WUBRG])\}", re.I)
+
 def classify(card, pool=None):
     """Return a compact sim-card dict for one physical copy.
 
@@ -339,7 +342,12 @@ def classify(card, pool=None):
         # always answers with the left half, which is the wrong half on the six
         # Rooms whose back door is cheaper.
         "pips": room["entry_pips"] if room
-                else cast_pips(front_field(card, "mana_cost") or ""),
+                else cast_pips(front_field(card, "mana_cost") or "")
+                + [frozenset(c) for c in _TWOBRID_RE.findall(front_field(card, "mana_cost") or "")],
+        # A {2/C} SYMBOL IS PAID WITH ONE MANA OF ITS COLOUR (2026-11-27, Dragonclaw Strike): its
+        # mana value counts two, but a deck that makes the colour spends one. `cmc` stays the mana
+        # value; `reduced_cost` subtracts this, and the colour joins `pips` above.
+        "twobrid_saving": 0 if room else len(_TWOBRID_RE.findall(front_field(card, "mana_cost") or "")),
         "treasure_bonus": bool(TREASURE_BONUS_RE.search(text)),
         # Anointed Procession et al. make none either, and DOUBLE every event.
         # Rides on the card always and is read only under `model_treasures`, so

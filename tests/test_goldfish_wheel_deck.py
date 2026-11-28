@@ -773,3 +773,46 @@ def test_clever_impersonator_enters_as_a_copy_of_a_permanent():
         return goldfish.run("sharknado", doc=d, iterations=1500, seed=7, quiet=True,
                             _band=False)["metrics"]["treasure"]["mean_treasures_in_hoard_by_turn"]["10"]
     assert hoard_by_10(ci) > hoard_by_10("") + 3
+
+
+def test_a_lone_doubling_lands_on_the_commanders_swing():
+    """Dragonclaw Strike: "Double the power and toughness of target creature you control until end
+    of turn." Uncopied, a doubling counted for nothing (only a commander copy ability credited it),
+    and "power and toughness" was not read at all (2026-11-27). Six doublings on jaws-v1, held for
+    the commander's swing, out-damage six blank sorceries by turn ten. Put the bug back -- no
+    credit when uncopied -- and the arms match."""
+    import copy
+    from manamap.pilot import card_pool, common
+    dc = card_pool.corpus_oracle()["Dragonclaw Strike"]
+    base = common.load_deck_cards("sharknado", branch="jaws-v1")
+    swap = {"Willie Lumpkin, Postman", "Brainstorm", "Shelter", "Loran's Escape",
+            "Slip Out the Back", "Get Lost"}
+
+    def damage_by_10(text):
+        d = copy.deepcopy(base)
+        hit = 0
+        for c in d["cards"]:
+            if c["name"] in swap:
+                hit += 1
+                c.update({"name": f"Doubling {hit}", "oracle_text": text, "cmc": 3.0,
+                          "type_line": "Sorcery", "mana_cost": "{2}{R}",
+                          "power": None, "toughness": None})
+        assert hit == 6
+        return goldfish.run("sharknado", doc=d, iterations=1500, seed=7, quiet=True,
+                            _band=False)["metrics"]["combat"]["mean_damage_by_turn"]["10"]
+    assert damage_by_10(dc) > damage_by_10("Scry 1.") + 10
+
+
+def test_a_two_or_colour_symbol_costs_one_coloured_mana():
+    """{2/G}{2/U}{2/R} (Dragonclaw Strike) is mana value six, but a deck that makes the colours
+    pays three (2026-11-27). Read as two generic each, it cost six. Put the bug back -- no
+    `twobrid_saving` -- and the cost reads six."""
+    from manamap.pilot import card_pool, goldfish_library as gl
+    from manamap.pilot.goldfish_profiles import reduced_cost
+    o, p = card_pool.corpus_oracle(), card_pool.load_pool()
+    n = "Dragonclaw Strike"
+    c = gl.classify({"name": n, "oracle_text": o[n], "type_line": p[n]["type_line"],
+                     "mana_cost": p[n]["mana_cost"], "cmc": p[n]["cmc"], "quantity": 1})
+    assert c["cmc"] == 6
+    assert reduced_cost(c, []) == 3
+    assert sorted("".join(sorted(x)) for x in c["pips"]) == ["G", "R", "U"]
