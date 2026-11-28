@@ -1,0 +1,131 @@
+{
+  "id": "001",
+  "slug": "ur-dragon",
+  "branch": null,
+  "question": "Dragonclaw strike for Ur Dragon; sorcery that doubles power and toughness of target creature, then fights up to one target creature. on Ur Dragon that's 30 damage, flying, plus an Ur trigger!!!",
+  "opened": "2026-11-27",
+  "decided_at": "2026-11-27",
+  "cards": [
+    "Dragonclaw Strike"
+  ],
+  "swap": {
+    "out": null,
+    "in": "Dragonclaw Strike"
+  },
+  "contributions": [
+    {
+      "agent": "deck-doctor",
+      "slice": "facts, sleeved list, context, three try screens",
+      "text": "# deck-doctor, study 001: Dragonclaw Strike into ur-dragon v1.3.0. Call: NO CHANGE (it is not a clear upgrade)\nUpper bound, from the card text: doubled, The Ur-Dragon is a 20/20 flier, so one swing deals 20 commander damage, one short of 21 (not 30). The spell itself gives no Ur trigger; attacking does.\nThe 21 needs a second multiplier already in the 99. Atarka's double strike or Thrakkus doubling it again would make it lethal. Needs a stack scenario; not asserted here.\nThe fight removes ONE creature, at sorcery speed, and only before combat.\nGoldfish (today's simulator, 10,000 paired games, both arms on that simulator, every swapped card seen). Every cut it can read made the deck WORSE on damage@T10:\n- Steel Hellkite: -1.4 [-1.5,-1.3]; killed by T10 -0.6 pts [-0.8,-0.4]; board power@T6 -0.4.\n- Hellkite Courser: -1.0 [-1.2,-0.9]; killed by T10 -0.4 [-0.5,-0.2]. Stack 008 is checker-fail, so no verified stack is orphaned.\n- Sarkhan's Triumph: -2.0 [-2.2,-1.8]. Killed by T6 +0.9 [+0.7,+1.1], but 7 rows got worse.\nCaveat: the goldfish does not read the fight half, so these rows are a floor. Your six-copy probe read about zero (+1.2 commander-only) even as an upper bound. The Ur-Dragon is not out by T10 in about 24% of games, and then the spell has no 10-power target.\nBlind cuts: Boros Charm, Chaos Warp, Crux of Fate, Deflecting Swat, Desolation of Smaug, Flawless Maneuver, Swords, Generous Gift, Heroic Intervention, Teferi's Protection. The goldfish cannot see them, so a row on any of them means nothing.\nSo the honest comparison is judgment: Strike as a removal-plus-burst spell against a removal slot. Decided by the card text and the log, not the goldfish.\nAgainst Swords to Plowshares or Chaos Warp, it is worse removal. It needs a big creature of yours, costs 3 at sorcery speed, and does nothing on an empty board.\nProtection is for the A team, so the protection spells are not cuts.\nThe log (7 games) shows no game lost for want of a one-shot pump. Losses were telegraphing (003/004/005) and colour (001/002/005).\nThe pilot's standing line after game 007: \"leave this deck alone\".\nIf he wants it anyway, the least-bad readable cut is Hellkite Courser (-1.0 damage@T10). Call it a preference, not an upgrade.\nOpen: stack scenario (resolve-stack). Strike on The Ur-Dragon plus Atarka attacking: is that 40 commander damage in one combat?",
+      "cites": {
+        "facts": [],
+        "strategy": [],
+        "rules": []
+      },
+      "added_at": "2026-11-27T19:31:59-08:00",
+      "from": "data/decks/ur-dragon/.agent-out/deck-doctor-001.md"
+    }
+  ],
+  "call": {
+    "decision": "no-change",
+    "decided_by": [
+      "pilot",
+      "deck-doctor"
+    ],
+    "pilot_words": "I would rather have Utvara Hellkite than Steel Hellkite, I thnink... Utvar almost feels like a secret commander",
+    "reading": "",
+    "at": "2026-11-27"
+  },
+  "slug_name": "dragonclaw-strike-for-ur-dragon-sorcery-that-dou",
+  "facts": [
+    {
+      "id": "S-2fddb200-01",
+      "kind": "record",
+      "text": "7 game(s): 3W 4L; how they ended: won 3, mana-drought 2, politics 2",
+      "tier": "data",
+      "source": "log.jsonl + log_causes.json",
+      "as_of": "2026-09-29",
+      "n": 7,
+      "figure": {
+        "win": 3,
+        "loss": 4
+      }
+    },
+    {
+      "id": "S-2fddb200-02",
+      "kind": "deckcheck",
+      "text": "DeckCheck bracket 3 score 35/96 as of 2026-10-18",
+      "tier": "data",
+      "source": "deckcheck.json",
+      "as_of": "2026-10-18",
+      "figure": 35
+    },
+    {
+      "id": "S-2fddb200-03",
+      "kind": "oracle",
+      "text": "Sorcery · {2/G}{2/U}{2/R} — Double the power and toughness of target creature you control until end of turn. Then it fights up to one target creature an opponent controls. (Each deals damage equal to its power to the other.)",
+      "tier": "data",
+      "source": "cards.csv",
+      "card": "Dragonclaw Strike"
+    },
+    {
+      "id": "S-2fddb200-04",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: Scourge of Valkas (0.80), Lathliss, Dragon Queen (0.78), Boros Charm (0.77)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "Dragonclaw Strike",
+      "neighbours": [
+        {
+          "name": "Scourge of Valkas",
+          "score": 0.7962
+        },
+        {
+          "name": "Lathliss, Dragon Queen",
+          "score": 0.7819
+        },
+        {
+          "name": "Boros Charm",
+          "score": 0.773
+        }
+      ]
+    },
+    {
+      "id": "S-2fddb200-05",
+      "kind": "coverage",
+      "text": "goldfish: seen",
+      "tier": "data",
+      "source": "model_coverage.card_state",
+      "card": "Dragonclaw Strike",
+      "state": "seen",
+      "channels": [
+        "combat"
+      ]
+    }
+  ],
+  "goldfish_coverage": {
+    "named": 1,
+    "seen": [
+      "Dragonclaw Strike"
+    ],
+    "partial": [],
+    "dark": [],
+    "invisible": [],
+    "unknown": [],
+    "share": 1.0
+  },
+  "absent": [
+    {
+      "card": "Dragonclaw Strike",
+      "source": "deck_recon.json",
+      "why": "no dated recon"
+    }
+  ],
+  "decklist_sha256": "99419d5b9145729b8c8fc3fd58c8e7bc5de71e6ba5af37ba4436c0ab84525170",
+  "base_decklist_sha256": null,
+  "_meta": {
+    "v": 1,
+    "built_at": "2026-11-27T19:45:03-08:00",
+    "facts": 5
+  }
+}

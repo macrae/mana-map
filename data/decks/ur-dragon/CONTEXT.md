@@ -139,7 +139,8 @@ The pilot's own words are the source here. The record above has the tally; games
 ## Studies
 
 <!-- ctx:gen studies -->
-- No studies yet — a question to Jarvis opens one (`manamap pilot study ur-dragon new "<question>" [--branch B]`).
+- **002 approve** (pilot, deck-doctor) — continue Dragonclaw strike + Utvara Hellkite and these two as a package deal... consider what combos Dragonclaw strike enables... Utvara Hel · 2026-11-27 · goldfish saw 1/1 named cards · “I would rather have Utvara Hellkite than Steel Hellkite, I thnink... Utvar almost feels like a secret commander”
+- **001 no-change** (pilot, deck-doctor) — Dragonclaw strike for Ur Dragon; sorcery that doubles power and toughness of target creature, then fights up to one target creature. on Ur D · 2026-11-27 · goldfish saw 1/1 named cards · “I would rather have Utvara Hellkite than Steel Hellkite, I thnink... Utvar almost feels like a secret commander”
 <!-- /ctx:gen studies -->
 
 ## Change history

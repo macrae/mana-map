@@ -1,0 +1,131 @@
+{
+  "id": "002",
+  "slug": "ur-dragon",
+  "branch": null,
+  "question": "continue Dragonclaw strike + Utvara Hellkite and these two as a package deal... consider what combos Dragonclaw strike enables... Utvara Hellkite is great value, and I think I cut it in a pass that dropped the CMC curve.. but both of these feel good to me in Ur Dragon right now for some reason",
+  "opened": "2026-11-27",
+  "decided_at": "2026-11-27",
+  "cards": [
+    "Utvara Hellkite"
+  ],
+  "swap": {
+    "out": null,
+    "in": "Utvara Hellkite"
+  },
+  "contributions": [
+    {
+      "agent": "deck-doctor",
+      "slice": "facts, sleeved list, context, final-v2 branch, five try screens",
+      "text": "# deck-doctor, ur-dragon study 002: Dragonclaw Strike + Utvara Hellkite as a package (sleeved v1.3.0)\nCALL: NO CHANGE on the package. If anything moves, it is Utvara ALONE, and that is contested, not obvious.\nHistory: Utvara left on 2026-09-20 (final-v2, merged as v1.3.0) for Transcendent Dragon: \"Eight mana for a token engine that must connect first\". That was about cost plus having to attack, not about the curve. Forge cast it 8 of 40 (responses-v1).\nGoldfish, 10,000 paired games, current simulator, damage @T10 base 50.2 (both cards seen; Dragonclaw's fight, Transcendent's counter and Steel Hellkite's removal are not read):\n- Utvara alone, out Transcendent Dragon: +5.7 [+5.4,+6.1]; killed by T6 +0.6 pts [+0.4,+0.8]; T10 kill no call (94.8%).\n- Utvara alone, out Steel Hellkite: +4.9 [+4.5,+5.2]; T6 +0.4 [+0.1,+0.6]; T10 kill -0.3 [-0.4,-0.2].\n- Package, out Steel Hellkite + Transcendent: +4.4 [+4.0,+4.8]; T6 +0.8 [+0.5,+1.1]; T10 kill -0.4 [-0.6,-0.2]; interaction affordable +2.1 [+0.7,+3.6].\n- Package, out Courser + Transcendent: +4.7 [+4.3,+5.1]; T6 +0.7 [+0.4,+1.0].\n- Package, out Courser + Steel Hellkite: +3.9 [+3.5,+4.2]; T6 no call; T10 kill -0.7 [-0.8,-0.5].\nWhat the rows say: every package reads BELOW Utvara alone. The goldfish rates Dragonclaw a net cost of 0.6 to 1.8 damage in every pairing, the same as study 001. The kill-by-T6 gains are under 1 point, and T10 kills sit at 94.8% whatever you do.\nWhy no to Dragonclaw: it is a six-mana sorcery that doubles one body until end of turn. It is in 0 combo lines. What it does: Ur-Dragon 10/10 becomes 20/20, one point short of 21 commander damage, so it needs Atarka's double strike or a Thrakkus attack trigger as well. That is a three-card, sorcery-speed setup that removal can answer in response. Instant speed needs Whirlwing Stormbrood on the battlefield. Not an infinite. Not a clear upgrade over any of the three cuts.\nWhy Utvara is only contested: the goldfish has no blockers, so a 6/6 token engine that must attack reads at its best case. The log never lost a game for lack of damage. It lost to telegraphing (003, 004, 005) and mana (002, 005), and an eight-drop that grows the board is exactly the telegraph. Game 007, the only game on this list, was a win, and the pilot said \"leave this deck alone\".\nCuts, if he wants Utvara anyway: Steel Hellkite (contested; it loses an X-removal effect the goldfish cannot see). Do NOT cut Transcendent Dragon. Its flash counterspell is protection for the A team, which the goldfish scores at zero.\nNever cut: lands (35), Courser (commander deploy with haste, kept by the pilot's final-v2 call).\nOpen: forge-cast-check Utvara (8/40 cast) before any branch; whether the token engine connects into token-deck blockers is something only table play or Forge will settle.",
+      "cites": {
+        "facts": [],
+        "strategy": [],
+        "rules": []
+      },
+      "added_at": "2026-11-27T19:41:11-08:00",
+      "from": "data/decks/ur-dragon/.agent-out/deck-doctor-002.md"
+    }
+  ],
+  "call": {
+    "decision": "approve",
+    "decided_by": [
+      "pilot",
+      "deck-doctor"
+    ],
+    "pilot_words": "I would rather have Utvara Hellkite than Steel Hellkite, I thnink... Utvar almost feels like a secret commander",
+    "reading": "Utvara Hellkite for Steel Hellkite only; Dragonclaw Strike held.",
+    "at": "2026-11-27"
+  },
+  "slug_name": "continue-dragonclaw-strike-utvara-hellkite-and-t",
+  "facts": [
+    {
+      "id": "S-85246486-01",
+      "kind": "record",
+      "text": "7 game(s): 3W 4L; how they ended: won 3, mana-drought 2, politics 2",
+      "tier": "data",
+      "source": "log.jsonl + log_causes.json",
+      "as_of": "2026-09-29",
+      "n": 7,
+      "figure": {
+        "win": 3,
+        "loss": 4
+      }
+    },
+    {
+      "id": "S-85246486-02",
+      "kind": "deckcheck",
+      "text": "DeckCheck bracket 3 score 35/96 as of 2026-10-18",
+      "tier": "data",
+      "source": "deckcheck.json",
+      "as_of": "2026-10-18",
+      "figure": 35
+    },
+    {
+      "id": "S-85246486-03",
+      "kind": "oracle",
+      "text": "Creature — Dragon · {6}{R}{R} — Flying Whenever a Dragon you control attacks, create a 6/6 red Dragon creature token with flying.",
+      "tier": "data",
+      "source": "cards.csv",
+      "card": "Utvara Hellkite"
+    },
+    {
+      "id": "S-85246486-04",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: Lathliss, Dragon Queen (0.93), Ancient Gold Dragon (0.85), Terror of the Peaks (0.83)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "Utvara Hellkite",
+      "neighbours": [
+        {
+          "name": "Lathliss, Dragon Queen",
+          "score": 0.9276
+        },
+        {
+          "name": "Ancient Gold Dragon",
+          "score": 0.8539
+        },
+        {
+          "name": "Terror of the Peaks",
+          "score": 0.8279
+        }
+      ]
+    },
+    {
+      "id": "S-85246486-05",
+      "kind": "coverage",
+      "text": "goldfish: seen",
+      "tier": "data",
+      "source": "model_coverage.card_state",
+      "card": "Utvara Hellkite",
+      "state": "seen",
+      "channels": [
+        "bodies"
+      ]
+    }
+  ],
+  "goldfish_coverage": {
+    "named": 1,
+    "seen": [
+      "Utvara Hellkite"
+    ],
+    "partial": [],
+    "dark": [],
+    "invisible": [],
+    "unknown": [],
+    "share": 1.0
+  },
+  "absent": [
+    {
+      "card": "Utvara Hellkite",
+      "source": "deck_recon.json",
+      "why": "no dated recon"
+    }
+  ],
+  "decklist_sha256": "99419d5b9145729b8c8fc3fd58c8e7bc5de71e6ba5af37ba4436c0ab84525170",
+  "base_decklist_sha256": null,
+  "_meta": {
+    "v": 1,
+    "built_at": "2026-11-27T19:44:49-08:00",
+    "facts": 5
+  }
+}
