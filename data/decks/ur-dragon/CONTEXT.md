@@ -139,7 +139,7 @@ The pilot's own words are the source here. The record above has the tally; games
 ## Studies
 
 <!-- ctx:gen studies -->
-- **007 open** (—) — eh, we have enough green I feel like... ok we need more white and black dragons, and we can cut steel hellkite, it feels of base now :) more · on `spirit-v1` · open · goldfish saw 1/1 named cards
+- **007 approve** (pilot, deck-doctor, card-scout) — eh, we have enough green I feel like... ok we need more white and black dragons, and we can cut steel hellkite, it feels of base now :) more · on `spirit-v1` · 2026-11-28 · goldfish saw 1/1 named cards · “yes! stage Shadrix Silverquill for Steel Hellkite on spirit-v1; easy call”
 - **006 approve** (pilot, deck-doctor, card-scout) — multi-colored dragons count for many different colors, so it's a way to increase color distribution... what type of dragon optimizations exi · on `spirit-v1` · 2026-11-28 · “yes, Galazeth Prismari in for Gadrak, the Crown-Scourge! excellent choice! ... nicol bolas is too expensive!!! Sonic Shr”
 - **005 approve** (pilot, deck-doctor) — open a study for Mox Jasper and Scaled nurturer on the Spirit Dragons branch (spirit-v1). it's objective is still reigning hell fire, but we · on `spirit-v1` · 2026-11-28 · goldfish saw 3/3 named cards · “hold Nurturer and Jasper; no change; stage Ziatora for Thunderbreak”
 - **004 approve** (pilot, deck-doctor) — move on to Call the Spirit Dragons ... we should measure how often we have a dragon of each color ... maintaining our sharp, flying, targete · on `spirit-v1` · 2026-11-28 · goldfish saw 1/1 named cards · “Call the Spirit Dragons for Garruk's sounds right...”

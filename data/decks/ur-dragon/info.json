@@ -45,8 +45,8 @@
       "proposal": null,
       "base_version": 6,
       "size": 100,
-      "add": 3,
-      "out": 3,
+      "add": 4,
+      "out": 4,
       "cards": [
         {
           "name": "Ancient Gold Dragon",
@@ -329,6 +329,10 @@
           "is_new": false
         },
         {
+          "name": "Shadrix Silverquill",
+          "is_new": true
+        },
+        {
           "name": "Skyshroud Claim",
           "is_new": false
         },
@@ -358,10 +362,6 @@
         },
         {
           "name": "Steam Vents",
-          "is_new": false
-        },
-        {
-          "name": "Steel Hellkite",
           "is_new": false
         },
         {
@@ -439,21 +439,27 @@
       ],
       "has_cards": true,
       "study": {
-        "id": "006",
-        "question": "multi-colored dragons count for many different colors, so it's a way to increase color distribution... what type of dragon optimizations exist in that vein?!? ... we have some very special and powerful ones and need to maintain early creatures on the board so we aren't open turns 1 — 4 until we can cast our first dragon, but there is still room for optimization here",
+        "id": "007",
+        "question": "eh, we have enough green I feel like... ok we need more white and black dragons, and we can cut steel hellkite, it feels of base now :) more research, dig deeper, we also need tutors to find the right dragons if we have 3 colors on the board and call of the spirit dragon, we need to tutor for and find the other 2 colors: dragons that tutor for dragons are great, especially ones that pump up our lower end colors",
         "branch": "spirit-v1",
-        "file": "006-multi-colored-dragons-count-for-many-different-c.json",
+        "file": "007-eh-we-have-enough-green-i-feel-like-ok-we-need-m.json",
         "decision": "approve",
         "decided_by": [
           "pilot",
           "deck-doctor",
           "card-scout"
         ],
-        "pilot_words": "yes, Galazeth Prismari in for Gadrak, the Crown-Scourge! excellent choice! ... nicol bolas is too expensive!!! Sonic Shrieker is kind of weak compared to Scourge of Valkas... but I would be open to cutting scourge for the right dragon.",
+        "pilot_words": "yes! stage Shadrix Silverquill for Steel Hellkite on spirit-v1; easy call",
         "decided_at": "2026-11-28",
         "opened": "2026-11-28",
-        "swap": null,
-        "goldfish_saw": null
+        "swap": {
+          "out": "Steel Hellkite",
+          "in": null
+        },
+        "goldfish_saw": [
+          1,
+          1
+        ]
       },
       "objective": {
         "axis": "kill_by_10",
@@ -4809,10 +4815,14 @@
       "question": "eh, we have enough green I feel like... ok we need more white and black dragons, and we can cut steel hellkite, it feels of base now :) more research, dig deeper, we also need tutors to find the right dragons if we have 3 colors on the board and call of the spirit dragon, we need to tutor for and find the other 2 colors: dragons that tutor for dragons are great, especially ones that pump up our lower end colors",
       "branch": "spirit-v1",
       "file": "007-eh-we-have-enough-green-i-feel-like-ok-we-need-m.json",
-      "decision": "open",
-      "decided_by": [],
-      "pilot_words": "",
-      "decided_at": null,
+      "decision": "approve",
+      "decided_by": [
+        "pilot",
+        "deck-doctor",
+        "card-scout"
+      ],
+      "pilot_words": "yes! stage Shadrix Silverquill for Steel Hellkite on spirit-v1; easy call",
+      "decided_at": "2026-11-28",
       "opened": "2026-11-28",
       "swap": {
         "out": "Steel Hellkite",
@@ -6273,9 +6283,8 @@
     ]
   },
   "next": [
-    "branch `spirit-v1` is open (latest study 006) — keep staging, or `manamap pilot deck-branch ur-dragon propose spirit-v1 --study <NNN>` on the pilot's word, or `withdraw`",
+    "branch `spirit-v1` is open (latest study 007) — keep staging, or `manamap pilot deck-branch ur-dragon propose spirit-v1 --study <NNN>` on the pilot's word, or `withdraw`",
     "branch `utvara-v1` has no study — `manamap pilot study ur-dragon new \"<question>\" --branch utvara-v1`, then add the agents' answers, call, install",
-    "study 007 is open: eh, we have enough green I feel like... ok we need more white and blac — `manamap pilot study ur-dragon call 007 …`, then `install`",
     "diagnosis.json describes an older list — `/diagnose-deck ur-dragon`",
     "engine.json's reading was written for another list — `/engine-reading ur-dragon` rewrites it over the computed graph",
     "open questions routed: diagnose ×6, goldfish ×11, research-strategy ×6, resolve-stack ×11"
