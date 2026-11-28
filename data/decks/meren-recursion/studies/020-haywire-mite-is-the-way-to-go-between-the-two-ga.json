@@ -1,0 +1,126 @@
+{
+  "id": "020",
+  "slug": "meren-recursion",
+  "branch": null,
+  "question": "haywire mite is the way to go between the two... gain 2 life when it dies, Meren brings it back for 1 experience counter (itself) sac it again and exile noncreature artifact or enchantment... how is our artifact / enchantent removal in Meren? open the study",
+  "opened": "2026-11-27",
+  "decided_at": "2026-11-27",
+  "cards": [
+    "Haywire Mite"
+  ],
+  "swap": {
+    "out": null,
+    "in": "Haywire Mite"
+  },
+  "contributions": [],
+  "call": {
+    "decision": "no-change",
+    "decided_by": [
+      "pilot"
+    ],
+    "pilot_words": "okay, I've seen enough, I think we're covered.. no on haywire mite",
+    "reading": "The pilot judged Meren's artifact and enchantment answers sufficient (Cankerbloom, Assassin's Trophy, Golgari Charm, Boseiju, Grist); the deck-doctor was stopped before it answered.",
+    "at": "2026-11-27"
+  },
+  "slug_name": "haywire-mite-is-the-way-to-go-between-the-two-ga",
+  "facts": [
+    {
+      "id": "S-0cf5826e-01",
+      "kind": "record",
+      "text": "no games logged",
+      "tier": "data",
+      "source": "log.jsonl"
+    },
+    {
+      "id": "S-0cf5826e-02",
+      "kind": "recon",
+      "text": "recon as of 2026-11-23: The aggregate bracket-3 list (EDHREC 'Upgraded', 2,710 decks) is a creature-dense sacrifice/reanimator deck: about 37 creatures and 35 lands. Its staples are cheap bodies whose value repeats on every Meren return. Those are ramp bodies (Sakura-Tribe Elder 89%)",
+      "tier": "coach",
+      "source": "deck_recon.json",
+      "as_of": "2026-11-23"
+    },
+    {
+      "id": "S-0cf5826e-03",
+      "kind": "oracle",
+      "text": "Artifact Creature — Insect · {1} — When this creature dies, you gain 2 life. {G}, Sacrifice this creature: Exile target noncreature artifact or noncreature enchantment.",
+      "tier": "data",
+      "source": "cards.csv",
+      "card": "Haywire Mite"
+    },
+    {
+      "id": "S-0cf5826e-04",
+      "kind": "recon",
+      "text": "recon (2026-11-23): Strong lists answer artifacts and enchantments, the common graveyard hate, with creature bodies Meren can loop. Haywire Mite is the standout: MV1 and colourless, so it returns to the battlefield with a single experience counter. Its sacrifi",
+      "tier": "coach",
+      "source": "deck_recon.json",
+      "card": "Haywire Mite",
+      "as_of": "2026-11-23",
+      "confidence": "widely agreed"
+    },
+    {
+      "id": "S-0cf5826e-05",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: Cavalier of Night (0.90), Cankerbloom (0.89), Scavenging Ooze (0.89)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "Haywire Mite",
+      "neighbours": [
+        {
+          "name": "Cavalier of Night",
+          "score": 0.898
+        },
+        {
+          "name": "Cankerbloom",
+          "score": 0.8939
+        },
+        {
+          "name": "Scavenging Ooze",
+          "score": 0.8918
+        }
+      ]
+    },
+    {
+      "id": "S-0cf5826e-06",
+      "kind": "coverage",
+      "text": "goldfish: seen",
+      "tier": "data",
+      "source": "model_coverage.card_state",
+      "card": "Haywire Mite",
+      "state": "seen",
+      "channels": [
+        "bodies",
+        "sacrifice"
+      ]
+    }
+  ],
+  "goldfish_coverage": {
+    "named": 1,
+    "seen": [
+      "Haywire Mite"
+    ],
+    "partial": [],
+    "dark": [],
+    "invisible": [],
+    "unknown": [],
+    "share": 1.0
+  },
+  "absent": [
+    {
+      "card": "Haywire Mite",
+      "source": "log.jsonl",
+      "why": "no games logged"
+    },
+    {
+      "card": "Haywire Mite",
+      "source": "engine.json",
+      "why": "no engine model"
+    }
+  ],
+  "decklist_sha256": "62503cb59767d1dea517722bf3a80b7d578f687888c4a1e93fca82eefc045f8b",
+  "base_decklist_sha256": null,
+  "_meta": {
+    "v": 1,
+    "built_at": "2026-11-27T21:48:19-08:00",
+    "facts": 6
+  }
+}

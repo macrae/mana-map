@@ -237,6 +237,7 @@ Earlier calls still standing: the pilot turned down Ancient Tomb (another Game C
 ## Studies
 
 <!-- ctx:gen studies -->
+- **020 no-change** (pilot) — haywire mite is the way to go between the two... gain 2 life when it dies, Meren brings it back for 1 experience counter (itself) sac it aga · 2026-11-27 · goldfish saw 1/1 named cards · “okay, I've seen enough, I think we're covered.. no on haywire mite”
 - **019 no-change** (pilot, deck-doctor) — Tergrid, God of Fright as the third Game Changer (the pilot: "teregrid is the one") — back in after study 010 cut it for Hangarback Walker;  · 2026-11-24 · goldfish saw 1/1 named cards · “no change on tergrid, keep the slot open”
 - **018 no-change** (pilot, deck-doctor, strategist) — Necropotence as the third Game Changer: life into cards whenever we want them, for the thinnest axis (draw, 3 counted against 10) — in, and  · 2026-11-24 · goldfish saw 0/1 named cards · “no change on necro”
 - **017 approve** (pilot, deck-doctor) — Bitterbloom Bearer: Bitterblossom on a 2-mana flash flyer — a Faerie every upkeep (a death a turn with an outlet), a body Meren returns at t · 2026-11-24 · goldfish saw 1/1 named cards · “approve, make the swap!!!!  Bitterbloom Bearer in for Sheoldred”
@@ -244,8 +245,7 @@ Earlier calls still standing: the pilot turned down Ancient Tomb (another Game C
 - **015 no-change** (pilot, deck-doctor, strategist) — Vile Entomber back in, keeping Vampiric Tutor — for something else: a tutor straight to the graveyard on a body Meren loops at four · 2026-11-24 · goldfish saw 1/1 named cards · “no change, park it”
 - **014 no-change** (pilot, deck-doctor, rules-question) — Gulping Scraptrap: proliferate when it enters or dies, two to three experience a death and a loop at four — in, and for what (a top-end cut  · 2026-11-24 · goldfish saw 1/1 named cards · “no change.. I agree.. too expensive.”
 - **013 no-change** (pilot, deck-doctor, strategist) — Primal Witchstalker: a 3-mana 2/1 that mills four and returns a land from the graveyard — in, and for what? · 2026-11-24 · goldfish saw 1/1 named cards · “no change, and yes teach the goldfish self-mill (add in plan), not yet”
-- **012 no-change** (pilot, deck-doctor, strategist) — Puppeteer Clique: a solid 5 drop that gets at least two experience counters with a sac outlet (persist; steals a creature card from an oppon · 2026-11-24 · goldfish saw 1/1 named cards · “makes sense...”
-- … 11 earlier: `manamap pilot study meren-recursion list`
+- … 12 earlier: `manamap pilot study meren-recursion list`
 <!-- /ctx:gen studies -->
 
 ## Change history
