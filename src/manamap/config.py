@@ -1528,6 +1528,9 @@ CUMULATIVE_UPKEEP_MAX_AGE = 3
 #: AUTHORED (2026-11-04). The mana a deck must still have after sacrificing a rock or a land for a
 #: card (Mind Stone, Fiery Islet). Below this the mana is worth more than the card.
 ROCK_SAC_MIN_MANA = 7
+#: A DRAW THE SIZE OF THE HAND (Live Long and Prosper, 2026-11-27) is cast only with at least this
+#: many other cards held. AUTHORED: a pilot holds a seven-mana "draw your hand" for a full grip.
+DRAW_HAND_MIN = 4
 # AUTHORED (2026-11-04). The cards a pilot leaves in the library when a may-pay draw chain
 # could run it out (Well of Lost Dreams with Shabraz): he chooses when to stop, and decking
 # himself on purpose is not a line. A guess at the sensible margin, not a measure.

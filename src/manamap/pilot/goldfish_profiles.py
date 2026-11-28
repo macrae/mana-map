@@ -224,6 +224,14 @@ def no_max_hand(card):
 _FIRST_DISCARD_DRAW_RE = re.compile(
     r"whenever you discard one or more cards for the first time each turn, draw that many cards",
     re.I)
+#: A DRAW THE SIZE OF THE HAND (2026-11-27, Live Long and Prosper; Sea Gate Restoration "plus
+#: one"): "Draw cards equal to the number of cards in your hand". Ancient Excavation's ", then
+#: discard a card for each card drawn" is card-neutral and stays out.
+_DRAW_HAND_RE = re.compile(
+    r"draw cards equal to the number of cards in your hand(?: plus (?P<plus>one|two))?(?!, then discard)",
+    re.I)
+#: "You have no maximum hand size until your next turn" -- one turn's cleanup, not a standing fact.
+_NO_MAX_HAND_ONE_TURN_RE = re.compile(r"you have no maximum hand size until your next turn", re.I)
 # A DRAW NO CHANNEL READS, so it is NAMED rather than scored a silent zero.
 _DRAW_UNREAD_RE = re.compile(r"\bdraws? cards\b", re.I)
 # DRAW A CARD FOR EACH <TYPE> ON ENTRY (Earthshaker Dreadmaw): ten corpus
@@ -2929,6 +2937,9 @@ def draw_profile(card):
            "grant_flashback": None,
            # Smuggler's Share: a card at an end step per opponent who drew two or more that turn.
            "end_step_opp_two_draws": 0,
+           # Live Long and Prosper (2026-11-27): a spell that draws the hand's size, plus N; None
+           # when it does not. And a one-turn lift of the maximum hand size.
+           "spell_draw_hand": None, "spell_no_max_hand_one_turn": False,
            # League Guildmage: {X}+these pips, {T}: copy an instant or sorcery of mana value X.
            # None when the card has no such ability; a (possibly empty) list of pips when it does.
            "spell_copy_x_pips": None,
@@ -2939,6 +2950,11 @@ def draw_profile(card):
            "unmodelled": None}
     if _END_STEP_OPP_TWO_DRAWS_RE.search(text):
         out["end_step_opp_two_draws"] = 1
+    if "Instant" in type_line or "Sorcery" in type_line:
+        _dh = _DRAW_HAND_RE.search(text)
+        if _dh:
+            out["spell_draw_hand"] = {"one": 1, "two": 2}.get((_dh.group("plus") or "").lower(), 0)
+        out["spell_no_max_hand_one_turn"] = bool(_NO_MAX_HAND_ONE_TURN_RE.search(text))
     out["etb_hand_redraw"] = bool(_ETB_HAND_REDRAW_RE.search(text))
     _srg = _SAC_REGROW_SPELL_RE.search(text)
     if _srg:
@@ -3091,6 +3107,7 @@ def draw_profile(card):
             and not out["recurring_draw"] and not out["spell_draw_greatest_power"]
             and not out["spell_draw_greatest_mv"] and not out["life_gain_paid_draw"]
             and not out["first_discard_draw"]
+            and out["spell_draw_hand"] is None
             # "Each player draws three cards" never says "draw N card".
             and not _EACH_DRAWS_THEN_DISCARDS_RE.search(text)
             # "• Target player draws two cards, then discards two" never does either.
@@ -3217,7 +3234,7 @@ def draw_profile(card):
                 out["draw_multiplier"] > 1,
                 out["spell_draw_greatest_power"], out["etb_draw_per_type"],
                 out["spell_draw_greatest_mv"], out["life_gain_paid_draw"],
-                out["first_discard_draw"])):
+                out["first_discard_draw"], out["spell_draw_hand"] is not None)):
         out["unmodelled"] = card.get("name")
     return out
 

@@ -74,6 +74,7 @@ from manamap.config import (
     CUMULATIVE_UPKEEP_MAX_AGE,
     LIFE_CHAIN_LIBRARY_FLOOR,
     ROCK_SAC_MIN_MANA,
+    DRAW_HAND_MIN,
     TITHE_PAY_RATE,
 )
 from manamap.pilot import manabase
@@ -639,6 +640,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
     # THE CLEANUP STEP (CR 514.1), opt-in like every channel (`model_hand_limit`): a hand
     # over seven discards down at end of turn, unless something says no maximum hand size.
     hand_limit_off = False
+    hand_limit_off_turn = None    # a one-turn lift (Live Long and Prosper): this turn's cleanup
     # WHAT OUR DRAW EFFECTS HAND THE TABLE (2026-11-25): cards each opponent drew beyond their own
     # draw step, cumulative -- a symmetric wheel's seven, an each-player draw, Faerie Mastermind's
     # activation. `opponent_draws_this_turn` is per seat and resets to that one draw each turn.
@@ -2286,7 +2288,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             loop and the free cast, so a discovered or cascaded cantrip resolves
             exactly as a paid one does — Zada's copies included."""
             nonlocal life_paid_draws, treasures, event_gain_events, event_gain_total
-            nonlocal opponent_draws_this_turn
+            nonlocal opponent_draws_this_turn, hand_limit_off_turn
             # THE FACE HALF OF A MODAL DRAW SPELL, dealt at resolution and
             # before its own discard (Fateful Showdown counts the hand it is
             # about to throw away). A choose-ONE card resolved here chose its
@@ -2338,7 +2340,13 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             # Reunion discarded the two best of the three cards it had just drawn.
             if model_discard and card["draw"]["spell_discard_is_cost"]:
                 discard_n(card["draw"]["spell_discard"])
-            draw_n(card["draw"]["spell_draw"] + card["draw"]["etb_draw"])
+            # LIVE LONG AND PROSPER (2026-11-27): "Draw cards equal to the number of cards in
+            # your hand" -- counted at resolution, the spell itself already gone from it.
+            _dh = card["draw"]["spell_draw_hand"]
+            draw_n(card["draw"]["spell_draw"] + card["draw"]["etb_draw"]
+                   + ((len(hand) + _dh) if _dh is not None else 0))
+            if card["draw"]["spell_no_max_hand_one_turn"]:
+                hand_limit_off_turn = turn
             if card["draw"]["spell_put_back"]:
                 _put_back(card["draw"]["spell_put_back"])
             # THE COMMANDER COPIES IT FOR EACH OTHER CREATURE YOU CONTROL.
@@ -4006,6 +4014,8 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                                     # without this line she sits in hand for ten
                                     # turns while her profile says what she'd draw.
                                     and any((c["draw"]["spell_draw"],
+                                             # Live Long and Prosper: the hand's size.
+                                             c["draw"]["spell_draw_hand"] is not None,
                                              c["draw"]["etb_draw"],
                                              c["draw"]["recurring_draw"],
                                              c["draw"]["arrival_draw"],
@@ -4089,6 +4099,11 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                         continue
                     if card["draw"]["wheel_draws"]:
                         continue          # `_fire_wheels`, after the turn has deployed
+                    # A DRAW THE SIZE OF THE HAND WAITS FOR A HAND (2026-11-27, Live Long and
+                    # Prosper). POLICY, AUTHORED: at least DRAW_HAND_MIN other cards held.
+                    if card["draw"]["spell_draw_hand"] is not None \
+                            and len(hand) - 1 < DRAW_HAND_MIN:
+                        continue
                     if card["draw"]["spell_draw_greatest_power"] and not battlefield:
                         continue          # draws nothing with no creature; held
                     if not spend(reduced_cost(card, reductions, chosen_type, pip_reductions), reduced_pips(card, pip_reductions, chosen_type)):
@@ -6666,7 +6681,8 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
         impulse_cards[:] = [(c, t) for c, t in impulse_cards if id(c) in _in_hand and t > turn]
         _exiled_ids = {id(c) for c, _t in impulse_cards}
         _held = [c for c in hand if id(c) not in _exiled_ids]
-        if model_hand_limit and not hand_limit_off and len(_held) > 7:
+        if model_hand_limit and not hand_limit_off and hand_limit_off_turn != turn \
+                and len(_held) > 7:
             discard_n(len(_held) - 7)
         hand_size_by_turn.append(len(hand))
         opponent_cards_given += max(0, opponent_draws_this_turn - 1)

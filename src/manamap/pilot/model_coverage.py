@@ -257,6 +257,8 @@ def channels_for(profile):
             or (profile.get("damage_bonus") or {}).get("amount") \
             or (profile.get("face_damage") or {}).get("kind"):
         found.add("combat")
+    if (profile.get("draw") or {}).get("spell_draw_hand") is not None:
+        found.add("draw")       # Live Long and Prosper (2026-11-27): 0 means "equal to the hand"
     if _nonzero(profile.get("draw"), (
             "etb_draw", "spell_draw", "recurring_draw", "arrival_draw",
             # Pre-existing drift folded in: cast_draw and the X path were
@@ -269,6 +271,7 @@ def channels_for(profile):
             "end_step_opp_two_draws",
             # League Guildmage's wheel copy (2026-11-26), with the reading.
             "spell_copy_x_pips", "sac_regrow_spell", "etb_hand_redraw",
+            "spell_no_max_hand_one_turn",
             # THE FOURTH DRIFT OF THIS MIRROR, and the file predicted it two
             # channels up. `activated_draw` and `draw_multiplier` shipped on
             # 2026-09-14 and were taught to `never_cast` — which asks whether a
@@ -490,6 +493,8 @@ def never_cast(profile, flags):
             "spell_draw_greatest_power", "etb_draw_per_type",
             "spell_draw_greatest_mv", "life_gain_paid_draw", "end_step_opp_two_draws",
             "spell_copy_x_pips", "sac_regrow_spell")):
+        return False
+    if flags.get("model_draw") and (profile.get("draw") or {}).get("spell_draw_hand") is not None:
         return False
     # A wheel is selected by the draw loop under model_discard; a payoff
     # permanent by the engine loop.

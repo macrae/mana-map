@@ -918,3 +918,31 @@ def test_call_the_spirit_dragons_reads_as_seen_not_invisible():
     pr = gl.classify({"name": n, "oracle_text": o[n], "type_line": p[n]["type_line"],
                       "mana_cost": p[n]["mana_cost"], "cmc": 5, "quantity": 1})
     assert "spirit_dragons" in mc.channels_for(pr)
+
+
+def test_a_draw_the_size_of_the_hand_draws_the_hand():
+    """Live Long and Prosper (pasted by the pilot 2026-11-27; not in the corpus yet): "Draw cards
+    equal to the number of cards in your hand. You have no maximum hand size until your next turn."
+    The draw read as unmodelled. Six on heliod's b3-v1 draw more extra cards by turn ten than six
+    blank sorceries; put the bug back -- the draw resolves for nothing -- and they match."""
+    import copy
+    from manamap.pilot import common
+    t = ("This spell can’t be countered.\nDouble your life total. Draw cards equal to the "
+         "number of cards in your hand. You have no maximum hand size until your next turn.")
+    base = common.load_deck_cards("heliod", branch="b3-v1")
+    names = {"Psychosis Crawler", "Scrawling Crawler", "Guardian of Faith", "Faerie Mastermind",
+             "Bard, King of Dale", "Loran of the Third Path"}
+
+    def extra_by_10(text):
+        d = copy.deepcopy(base)
+        hit = 0
+        for c in d["cards"]:
+            if c["name"] in names:
+                hit += 1
+                c.update({"name": f"Prosper {hit}", "oracle_text": text, "type_line": "Sorcery",
+                          "mana_cost": "{5}{W}{U}", "cmc": 7.0, "colors": ["W", "U"],
+                          "power": None, "toughness": None})
+        assert hit == 6
+        return goldfish.run("heliod", doc=d, iterations=1500, seed=7, quiet=True,
+                            _band=False)["metrics"]["mean_extra_cards_drawn_by_turn"]["10"]
+    assert extra_by_10(t) > extra_by_10("Scry 1.") + 2
