@@ -49,8 +49,8 @@
       "proposal": null,
       "base_version": 6,
       "size": 100,
-      "add": 10,
-      "out": 10,
+      "add": 12,
+      "out": 12,
       "cards": [
         {
           "name": "Ancient Gold Dragon",
@@ -277,11 +277,11 @@
           "is_new": false
         },
         {
-          "name": "Nature's Lore",
-          "is_new": false
+          "name": "Mox Jasper",
+          "is_new": true
         },
         {
-          "name": "Old Gnawbone",
+          "name": "Nature's Lore",
           "is_new": false
         },
         {
@@ -315,6 +315,10 @@
         {
           "name": "Scalding Tarn",
           "is_new": false
+        },
+        {
+          "name": "Scaled Nurturer",
+          "is_new": true
         },
         {
           "name": "Scourge of Valkas",
@@ -401,10 +405,6 @@
           "is_new": true
         },
         {
-          "name": "Transcendent Dragon",
-          "is_new": false
-        },
-        {
           "name": "Turbulent Springs",
           "is_new": false
         },
@@ -443,25 +443,24 @@
       ],
       "has_cards": true,
       "study": {
-        "id": "015",
-        "question": "there are tutors we will bring in and an assessment of our 3 game changers is in order here too actually, I feel like worldy and enlightened tutor are necessary, I don't know what our current game changer situation is, but we need to tweak and tune another round on Ur dragon",
+        "id": "016",
+        "question": "then run the speed round -- push the Tiamat castability curve to the left: Mox Jasper, Jasper with Scaled Nurturer, Fellwar Stone, Three Visits",
         "branch": "spirit-v1",
-        "file": "015-there-are-tutors-we-will-bring-in-and-an-assessm.json",
+        "file": "016-then-run-the-speed-round-push-the-tiamat-castabi.json",
         "decision": "approve",
         "decided_by": [
-          "pilot",
-          "deck-doctor"
+          "pilot"
         ],
-        "pilot_words": "yes Worldly for Drakuseth, then run the speed round",
+        "pilot_words": "yeah—transcendant dragon is too hard toi actually use as a counter! I need to have 6 mana (2 of which is blue) open to cast it with flash, that's crazy, it doesn't fit this deck! ... old gnawbone is also crazy expensive, I'd be good cutting both honestly... if it helps the overall deck strategy, taking that dragon curve down is fine by me... still have big beasty bad ass flying fiureballers!!!! [chose: Jasper + Nurturer]",
         "decided_at": "2026-11-28",
         "opened": "2026-11-28",
         "swap": {
           "out": null,
-          "in": "Worldly Tutor"
+          "in": "Mox Jasper"
         },
         "goldfish_saw": [
-          2,
-          3
+          4,
+          4
         ]
       },
       "objective": {
@@ -4814,6 +4813,27 @@
   ],
   "studies": [
     {
+      "id": "016",
+      "question": "then run the speed round -- push the Tiamat castability curve to the left: Mox Jasper, Jasper with Scaled Nurturer, Fellwar Stone, Three Visits",
+      "branch": "spirit-v1",
+      "file": "016-then-run-the-speed-round-push-the-tiamat-castabi.json",
+      "decision": "approve",
+      "decided_by": [
+        "pilot"
+      ],
+      "pilot_words": "yeah—transcendant dragon is too hard toi actually use as a counter! I need to have 6 mana (2 of which is blue) open to cast it with flash, that's crazy, it doesn't fit this deck! ... old gnawbone is also crazy expensive, I'd be good cutting both honestly... if it helps the overall deck strategy, taking that dragon curve down is fine by me... still have big beasty bad ass flying fiureballers!!!! [chose: Jasper + Nurturer]",
+      "decided_at": "2026-11-28",
+      "opened": "2026-11-28",
+      "swap": {
+        "out": null,
+        "in": "Mox Jasper"
+      },
+      "goldfish_saw": [
+        4,
+        4
+      ]
+    },
+    {
       "id": "015",
       "question": "there are tutors we will bring in and an assessment of our 3 game changers is in order here too actually, I feel like worldy and enlightened tutor are necessary, I don't know what our current game changer situation is, but we need to tweak and tune another round on Ur dragon",
       "branch": "spirit-v1",
@@ -6451,7 +6471,7 @@
   },
   "next": [
     "measured under an older simulator: goldfish, mana, benchmark — the figures were right when taken; `manamap pilot regen --slug ur-dragon` re-reads them when you want, never on its own",
-    "branch `spirit-v1` is open (latest study 015) — keep staging, or `manamap pilot deck-branch ur-dragon propose spirit-v1 --study <NNN>` on the pilot's word, or `withdraw`",
+    "branch `spirit-v1` is open (latest study 016) — keep staging, or `manamap pilot deck-branch ur-dragon propose spirit-v1 --study <NNN>` on the pilot's word, or `withdraw`",
     "branch `utvara-v1` has no study — `manamap pilot study ur-dragon new \"<question>\" --branch utvara-v1`, then add the agents' answers, call, install",
     "diagnosis.json describes an older list — `/diagnose-deck ur-dragon`",
     "engine.json's reading was written for another list — `/engine-reading ur-dragon` rewrites it over the computed graph",

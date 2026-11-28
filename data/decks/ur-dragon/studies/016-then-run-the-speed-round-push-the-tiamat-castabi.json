@@ -1,0 +1,283 @@
+{
+  "id": "016",
+  "slug": "ur-dragon",
+  "branch": "spirit-v1",
+  "question": "then run the speed round -- push the Tiamat castability curve to the left: Mox Jasper, Jasper with Scaled Nurturer, Fellwar Stone, Three Visits",
+  "opened": "2026-11-28",
+  "decided_at": "2026-11-28",
+  "cards": [
+    "Mox Jasper",
+    "Scaled Nurturer",
+    "Fellwar Stone",
+    "Three Visits"
+  ],
+  "swap": {
+    "out": null,
+    "in": "Mox Jasper"
+  },
+  "contributions": [
+    {
+      "agent": "deck-doctor",
+      "slice": "study 016 facts, study 005, spirit-v1 list, context, nine screens on the Tiamat curve",
+      "text": "# deck-doctor, study 016: the speed round, Tiamat's castability curve on spirit-v1\nYardstick: `watched card castable by T5..T10` and `turns until the watched card is castable` (mean, lower is better). try's baseline on this list: 55.7% T5, 73.3% T6, 88.7% T8, mean 5.84. That is 5.84, not 5.80. Every screen: `try --branch spirit-v1`, 10,000 paired games, interval on the difference. The goldfish saw every card.\nScreens (9). Mean turns, then T5, then the burn rows:\n1. Ancient Gold Dragon -> Mox Jasper: -0.09 [-0.10,-0.08]; T5 +1.5; dmg@T10 +3.1 Better; stall +0.3 Worse. AGD is stacks 001/007 and the only white Dragon, so it is not the cut.\n2-5. Atarka cut for Mox / Nurturer / Fellwar / Three Visits: -0.09 / -0.09 / -0.13 / -0.09. But damage@T10 falls about 12-13 every time and killed-by-T6 goes Worse. Atarka's double strike is part of the burn plan, so Atarka is not a cut.\n6. Transcendent Dragon -> Fellwar Stone: -0.14 [-0.15,-0.12]; T5 +3.2, T6 +2.7; dmg@T10 +5.5 no call; kill@T10 +0.5 Better; stall -0.4 Better.\n7. Old Gnawbone -> Fellwar: -0.12; dmg +1.8 no call; hoard Worse. 8. Lathliss -> Fellwar: -0.13, but dmg -15.0 and board -0.8. Lathliss is not a cut.\n9. PAIR, Transcendent -> Fellwar + Old Gnawbone -> Three Visits: -0.20 [-0.22,-0.19]; T5 55.7->61.2% (+5.5), T6 +4.0, T8 +2.1; dmg@T10 +4.1 [+1.5,+6.7] Better; kill@T6 no call; kill@T10 +0.5 Better; stall -1.0 Better. Costs: hoard@T10 -0.48 Worse, five-colour Dragon cover -4.0 Worse, Call ready by T10 -0.8 Worse.\nNot screened as a pair: Mox Jasper + Nurturer. Neither moved the curve more than 0.09 on any cut, and Mox makes the stall worse (as in study 005).\n\nRECOMMEND (two, as separate one-card calls):\nA. Fellwar Stone for Transcendent Dragon. This is the cleanest curve move. No burn row pays for it, and no verified stack names Transcendent.\n   Cost: the flash counterspell, which the goldfish cannot read (it has no opponents). It is also one of the blue Dragons for Call, but Miirym, Whirlwing and Galazeth still cover blue.\n   CAVEAT: the colour row reads Fellwar as +1 to every colour. At the table it makes only what opponents' lands make, and his pods run little to no white. Its real fixing is lower than the row says. The ramp itself is real.\nB. Three Visits for Old Gnawbone (contested). It takes the pair from -0.14 to -0.20. It fetches an untapped Breeding Pool or Stomping Ground.\n   Cost: Gnawbone's Treasure (hoard -0.48) and a green Dragon for Call. Stacks 003/006 name Gnawbone, but their partner Aggravated Assault is not in this 99, so neither line is live here.\nNO CHANGE on Mox Jasper and Scaled Nurturer. Each moves the curve only 0.09, and Mox worsens the stall.\nPrices: Fellwar Stone, Three Visits, Mox Jasper and Scaled Nurturer are not in branches/spirit-v1/prices.json, so all four are unpriced.\nOpen: forge-cast-check Fellwar and Three Visits before any arm. Both are 2 MV and push the curve down, but neither is a Dragon, so neither feeds the Dragon count or Call.",
+      "cites": {
+        "facts": [],
+        "strategy": [],
+        "rules": []
+      },
+      "added_at": "2026-11-28T15:36:55-08:00",
+      "from": "data/decks/ur-dragon/.agent-out/deck-doctor-016.md"
+    }
+  ],
+  "call": {
+    "decision": "approve",
+    "decided_by": [
+      "pilot"
+    ],
+    "pilot_words": "yeah—transcendant dragon is too hard toi actually use as a counter! I need to have 6 mana (2 of which is blue) open to cast it with flash, that's crazy, it doesn't fit this deck! ... old gnawbone is also crazy expensive, I'd be good cutting both honestly... if it helps the overall deck strategy, taking that dragon curve down is fine by me... still have big beasty bad ass flying fiureballers!!!! [chose: Jasper + Nurturer]",
+    "reading": "Mox Jasper and Scaled Nurturer in for Transcendent Dragon and Old Gnawbone, the pilot's pick. The deck-doctor recommended Fellwar Stone with Three Visits and held Jasper and Nurturer one at a time; Jarvis then screened Jasper and Nurturer as a pair on the same two cuts, and the pair pulled Tiamat's castable turn earlier nearly as far as the doctor's pair, with honest colours and a Dragon body. Both cuts are expensive cards the pilot cannot use well here.",
+    "at": "2026-11-28"
+  },
+  "slug_name": "then-run-the-speed-round-push-the-tiamat-castabi",
+  "facts": [
+    {
+      "id": "S-c7b0ec4f-01",
+      "kind": "record",
+      "text": "7 game(s): 3W 4L; how they ended: won 3, mana-drought 2, politics 2",
+      "tier": "data",
+      "source": "log.jsonl + log_causes.json",
+      "as_of": "2026-09-29",
+      "n": 7,
+      "figure": {
+        "win": 3,
+        "loss": 4
+      }
+    },
+    {
+      "id": "S-c7b0ec4f-02",
+      "kind": "deckcheck",
+      "text": "DeckCheck bracket 3 score 35/96 as of 2026-10-18",
+      "tier": "data",
+      "source": "deckcheck.json",
+      "as_of": "2026-10-18",
+      "figure": 35
+    },
+    {
+      "id": "S-c7b0ec4f-03",
+      "kind": "oracle",
+      "text": "Legendary Artifact · {0} — {T}: Add one mana of any color. Activate only if you control a Dragon.",
+      "tier": "data",
+      "source": "cards.csv",
+      "card": "Mox Jasper"
+    },
+    {
+      "id": "S-c7b0ec4f-04",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: Chromatic Lantern (0.98), Arcane Signet (0.98), Sol Ring (0.98)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "Mox Jasper",
+      "neighbours": [
+        {
+          "name": "Chromatic Lantern",
+          "score": 0.9807
+        },
+        {
+          "name": "Arcane Signet",
+          "score": 0.978
+        },
+        {
+          "name": "Sol Ring",
+          "score": 0.9751
+        }
+      ]
+    },
+    {
+      "id": "S-c7b0ec4f-05",
+      "kind": "coverage",
+      "text": "goldfish: seen",
+      "tier": "data",
+      "source": "model_coverage.card_state",
+      "card": "Mox Jasper",
+      "state": "seen",
+      "channels": [
+        "mana"
+      ]
+    },
+    {
+      "id": "S-c7b0ec4f-06",
+      "kind": "oracle",
+      "text": "Creature — Dragon Druid · {1}{G} — {T}: Add {G}. When you spend this mana to cast a Dragon creature spell, you gain 2 life.",
+      "tier": "data",
+      "source": "cards.csv",
+      "card": "Scaled Nurturer"
+    },
+    {
+      "id": "S-c7b0ec4f-07",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: Birds of Paradise (0.95), Bloom Tender (0.95), Faeburrow Elder (0.94)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "Scaled Nurturer",
+      "neighbours": [
+        {
+          "name": "Birds of Paradise",
+          "score": 0.9497
+        },
+        {
+          "name": "Bloom Tender",
+          "score": 0.9467
+        },
+        {
+          "name": "Faeburrow Elder",
+          "score": 0.9406
+        }
+      ]
+    },
+    {
+      "id": "S-c7b0ec4f-08",
+      "kind": "coverage",
+      "text": "goldfish: seen",
+      "tier": "data",
+      "source": "model_coverage.card_state",
+      "card": "Scaled Nurturer",
+      "state": "seen",
+      "channels": [
+        "bodies",
+        "mana"
+      ]
+    },
+    {
+      "id": "S-c7b0ec4f-09",
+      "kind": "oracle",
+      "text": "Artifact · {2} — {T}: Add one mana of any color that a land an opponent controls could produce.",
+      "tier": "data",
+      "source": "cards.csv",
+      "card": "Fellwar Stone"
+    },
+    {
+      "id": "S-c7b0ec4f-10",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: Arcane Signet (0.99), Chromatic Lantern (0.99), Sol Ring (0.98)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "Fellwar Stone",
+      "neighbours": [
+        {
+          "name": "Arcane Signet",
+          "score": 0.9895
+        },
+        {
+          "name": "Chromatic Lantern",
+          "score": 0.9883
+        },
+        {
+          "name": "Sol Ring",
+          "score": 0.9815
+        }
+      ]
+    },
+    {
+      "id": "S-c7b0ec4f-11",
+      "kind": "coverage",
+      "text": "goldfish: seen",
+      "tier": "data",
+      "source": "model_coverage.card_state",
+      "card": "Fellwar Stone",
+      "state": "seen",
+      "channels": [
+        "mana"
+      ]
+    },
+    {
+      "id": "S-c7b0ec4f-12",
+      "kind": "oracle",
+      "text": "Sorcery · {1}{G} — Search your library for a Forest card, put it onto the battlefield, then shuffle.",
+      "tier": "data",
+      "source": "cards.csv",
+      "card": "Three Visits"
+    },
+    {
+      "id": "S-c7b0ec4f-13",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: Nature's Lore (1.00), Skyshroud Claim (0.99), Farseek (0.99)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "Three Visits",
+      "neighbours": [
+        {
+          "name": "Nature's Lore",
+          "score": 0.9994
+        },
+        {
+          "name": "Skyshroud Claim",
+          "score": 0.994
+        },
+        {
+          "name": "Farseek",
+          "score": 0.9896
+        }
+      ]
+    },
+    {
+      "id": "S-c7b0ec4f-14",
+      "kind": "coverage",
+      "text": "goldfish: seen",
+      "tier": "data",
+      "source": "model_coverage.card_state",
+      "card": "Three Visits",
+      "state": "seen",
+      "channels": [
+        "mana"
+      ]
+    }
+  ],
+  "goldfish_coverage": {
+    "named": 4,
+    "seen": [
+      "Mox Jasper",
+      "Scaled Nurturer",
+      "Fellwar Stone",
+      "Three Visits"
+    ],
+    "partial": [],
+    "dark": [],
+    "invisible": [],
+    "unknown": [],
+    "share": 1.0
+  },
+  "absent": [
+    {
+      "card": "Mox Jasper",
+      "source": "deck_recon.json",
+      "why": "no dated recon"
+    },
+    {
+      "card": "Scaled Nurturer",
+      "source": "deck_recon.json",
+      "why": "no dated recon"
+    },
+    {
+      "card": "Fellwar Stone",
+      "source": "deck_recon.json",
+      "why": "no dated recon"
+    },
+    {
+      "card": "Three Visits",
+      "source": "deck_recon.json",
+      "why": "no dated recon"
+    },
+    {
+      "source": "net_change.json",
+      "why": "the instrument has not read this branch"
+    }
+  ],
+  "decklist_sha256": "a8e7b0e4de1eaeac3d1492b8e88d5e7fa143a13c6a0181191e210b8ee9658dde",
+  "base_decklist_sha256": "99419d5b9145729b8c8fc3fd58c8e7bc5de71e6ba5af37ba4436c0ab84525170",
+  "_meta": {
+    "v": 1,
+    "built_at": "2026-11-28T15:43:07-08:00",
+    "facts": 14
+  },
+  "decided_on_decklist_sha256": "6f69351e04f27f6529cceb3ff7d0e288d1a52a4b9126bbf34a5d38ea4c6b4e00"
+}

@@ -139,6 +139,7 @@ The pilot's own words are the source here. The record above has the tally; games
 ## Studies
 
 <!-- ctx:gen studies -->
+- **016 approve** (pilot) — then run the speed round -- push the Tiamat castability curve to the left: Mox Jasper, Jasper with Scaled Nurturer, Fellwar Stone, Three Vis · on `spirit-v1` · 2026-11-28 · goldfish saw 4/4 named cards · “yeah—transcendant dragon is too hard toi actually use as a counter! I need to have 6 mana (2 of which is blue) open to c”
 - **015 approve** (pilot, deck-doctor) — there are tutors we will bring in and an assessment of our 3 game changers is in order here too actually, I feel like worldy and enlightened · on `spirit-v1` · 2026-11-28 · goldfish saw 2/3 named cards · “yes Worldly for Drakuseth, then run the speed round”
 - **014 approve** (pilot, deck-doctor) — also-can we tighten the mana distribution... looking a bit catty wompus still · on `spirit-v1` · 2026-11-28 · “1. YES! Tiamat for Scourge of the Throne. 2. YES! Oros for Atsushi. 3. No on Twinmaw; hold. 4. No on Scion; hold. 5. the”
 - **013 no-change** (pilot, strategist) — scion of the ur-dragon for tutoring dragons to graveyard.. a cool line would be regenerating/recursing dragons, making scion act as a tutor  · on `spirit-v1` · 2026-11-28 · goldfish saw 0/1 named cards · “1. YES! Tiamat for Scourge of the Throne. 2. YES! Oros for Atsushi. 3. No on Twinmaw; hold. 4. No on Scion; hold. 5. the”
@@ -146,8 +147,7 @@ The pilot's own words are the source here. The record above has the tally; games
 - **011 no-change** (pilot, deck-doctor) — twinmay stormbrrod is a sorcery/crearure adventure modal that does 5 damage to a target for 2 (also helping our removal) and then we can cas · on `spirit-v1` · 2026-11-28 · goldfish saw 1/1 named cards · “1. YES! Tiamat for Scourge of the Throne. 2. YES! Oros for Atsushi. 3. No on Twinmaw; hold. 4. No on Scion; hold. 5. the”
 - **010 approve** (pilot, deck-doctor) — I really like Oros, the Avenger as a WBR 6 drop (5-drop w/ Ur, 4-drop with at least one dragon reducer on board)... and whenever you deal co · on `spirit-v1` · 2026-11-28 · goldfish saw 1/1 named cards · “1. YES! Tiamat for Scourge of the Throne. 2. YES! Oros for Atsushi. 3. No on Twinmaw; hold. 4. No on Scion; hold. 5. the”
 - **009 no-change** (pilot, deck-doctor) — fix black!!! — black sources on spirit-v1 are 9 short of target (21 of 30); fix it with lands or fixing · on `spirit-v1` · 2026-11-28 · “stage Call for Crux of Fate, no land changes”
-- **008 approve** (pilot, deck-doctor) — yeah, we need to keep Garruk's !!!!! — Call the Spirit Dragons stays in the branch, so what does it replace instead? · on `spirit-v1` · 2026-11-28 · goldfish saw 2/2 named cards · “stage Call for Crux of Fate, no land changes; garukk's is back in baby! I can live with it!”
-- … 7 earlier: `manamap pilot study ur-dragon list`
+- … 8 earlier: `manamap pilot study ur-dragon list`
 <!-- /ctx:gen studies -->
 
 ## Change history
