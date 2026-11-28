@@ -1011,3 +1011,15 @@ def test_chimil_discovers_five_at_every_end_step():
         return goldfish.run("gishath", doc=d, iterations=3000, seed=7, quiet=True,
                             _band=False)["metrics"]["combat"]["mean_damage_by_turn"]["10"]
     assert damage_by_10(ch) > damage_by_10("") + 1
+
+
+def test_chimil_reads_as_seen_not_invisible():
+    """`model-coverage` called Chimil INVISIBLE after its end-step discover was taught, so `try`
+    withheld its rows (2026-11-27, the deck-doctor in gishath study 001)."""
+    from manamap.pilot import card_pool, goldfish_library as gl, model_coverage as mc
+    o, p = card_pool.corpus_oracle(), card_pool.load_pool()
+    n = "Chimil, the Inner Sun"
+    pr = gl.classify({"name": n, "oracle_text": o[n], "type_line": p[n]["type_line"],
+                      "mana_cost": p[n]["mana_cost"], "cmc": 6, "quantity": 1})
+    assert "discover" in mc.channels_for(pr)
+    assert not mc.never_cast(pr, {"model_combat": True, "model_draw": True})

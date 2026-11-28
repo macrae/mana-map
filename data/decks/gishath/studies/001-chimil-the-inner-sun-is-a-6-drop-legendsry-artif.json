@@ -1,0 +1,125 @@
+{
+  "id": "001",
+  "slug": "gishath",
+  "branch": null,
+  "question": "Chimil, the Inner Sun is a 6 drop legendsry artifact that dicsovers 5 ever end step and spells I control can't be countered... dragons or dinos is the best fit for something like this... the art makes me think dinos, and it's inline with the design of the deck to drop dinos on the board without casting them",
+  "opened": "2026-11-27",
+  "decided_at": null,
+  "cards": [
+    "Chimil, the Inner Sun"
+  ],
+  "swap": {
+    "out": null,
+    "in": "Chimil, the Inner Sun"
+  },
+  "contributions": [
+    {
+      "agent": "deck-doctor",
+      "slice": "facts, sleeved list, context, three try screens (--blind-ok, coverage bug since fixed)",
+      "text": "# gishath study 001: Chimil, the Inner Sun. Deck doctor (prescribe), against sleeved v1.2.0\n**Premise, gently corrected.** Discover does not put the hit onto the battlefield. You exile until a nonland card with mana value 5 or less, then either CAST it free (cast triggers fire, and the spell can be countered, though not with Chimil out) or put it in hand. So it is a free spell every end step, not a Gishath-style drop. It does fire on the turn you cast it in main phase 2.\n**What it hits.** 52 of the 63 nonland cards in the 99 have MV 5 or less. 19 of those 52 are Dinosaurs (28 Dinosaurs in total; 9 are 6+ and can't be hit: Carnage Tyrant, Dreadmaw, Etali, both Ghaltas, Regal Behemoth, Trumpeting Carnosaur, Vaultborn, Zacama). The rest are ramp and tutors (late-game misses), Path and Swords (live), and 6 protection instants that are wasted at your own end step, so they go to hand. That is still card advantage. The library almost never whiffs, but only about 1 hit in 3 is a Dinosaur.\n**The deck's case for it.** It is an artifact, so it survives a creature wipe and casts a free spell each turn after one. That is the rebuild the pilot asked for in game 003 (the log has one entry on this, so it is an anecdote). \"Can't be countered\" is unmodelled, and at the A table it covers Gishath and every big Dinosaur. It is not a Game Changer. There is no two-card infinite: no untap or loop on it, and the Trumpeting Carnosaur chain ends.\n**The case against.** It is a 6-drop noncreature in a deck now \"creatures through and through\", where Purphoros and Molten Echoes left as not aligned. Chimil is closer in spirit because it puts Dinosaurs out without paying for them, but it does nothing in combat.\n**Screens** (`try --blind-ok`, 10,000 paired games). TOOL BUG: model_coverage keys on `discover_n` and the new profile key is `end_step_discover`, so `try` labels Chimil INVISIBLE and holds back the rows even though the turn loop reads it. Fix this at the source.\n- cut Worldly Tutor: damage @T10 90.2 -> 89.9 (-0.3 [-0.9, +0.4], no call). Worse: killed by T6 -0.7 pts [-0.9, -0.4], hand can act by T3 -1.6 pts. Better: missed drop by T5 -0.9 pts. The goldfish reads this as a TIE, and it cannot price either card's table value.\n- cut Wrathful Raptors: damage @T10 -2.1 [-2.7, -1.4], worse on 5 rows. It also ORPHANS checker-passed stack 004 (Raptors + Blasphemous Act + Temple Altisaur). Rejected.\n- cut Rishkar's Expertise: damage @T10 -3.9 [-4.6, -3.2], extra cards by T8 -0.83. Rejected.\n**Call (contested).** If Chimil goes in, the cut is Worldly Tutor. Cost of cutting it: a 1-mana creature tutor and Natural Order or Throne access, which takes the turn-3 hand from 85.4% to 83.8%. This is NOT a clear, obvious upgrade on the evidence. The goldfish calls it a tie, and the whole edge is unmeasured: counter protection at the A table and grinding back after a wipe. If he plays the A table often, lean yes. Otherwise NO CHANGE is a sound call. He decides.\n**Open.** `forge-cast-check gishath --card \"Chimil, the Inner Sun\"`: does the AI cast it? Fix the coverage label, then re-screen without --blind-ok.",
+      "cites": {
+        "facts": [],
+        "strategy": [],
+        "rules": []
+      },
+      "added_at": "2026-11-27T22:51:41-08:00",
+      "from": "data/decks/gishath/.agent-out/deck-doctor-001.md"
+    }
+  ],
+  "call": {
+    "decision": "open",
+    "decided_by": [],
+    "pilot_words": "",
+    "reading": ""
+  },
+  "slug_name": "chimil-the-inner-sun-is-a-6-drop-legendsry-artif",
+  "facts": [
+    {
+      "id": "S-eaacccd1-01",
+      "kind": "record",
+      "text": "3 game(s): 1W 2L; how they ended: politics 2, won 1; not yet debriefed: 003",
+      "tier": "data",
+      "source": "log.jsonl + log_causes.json",
+      "as_of": "2026-10-29",
+      "n": 3,
+      "figure": {
+        "win": 1,
+        "loss": 2
+      }
+    },
+    {
+      "id": "S-eaacccd1-02",
+      "kind": "deckcheck",
+      "text": "DeckCheck bracket 3 score 36/96 as of 2026-11-06",
+      "tier": "data",
+      "source": "deckcheck.json",
+      "as_of": "2026-11-06",
+      "figure": 36
+    },
+    {
+      "id": "S-eaacccd1-03",
+      "kind": "oracle",
+      "text": "Legendary Artifact · {6} — Spells you control can't be countered. At the beginning of your end step, discover 5. (Exile cards from the top of your library until you exile a nonland card with mana value 5 or less. Cast it without paying its mana cost or put it into your hand. Put the rest on the bottom in a random order.)",
+      "tier": "data",
+      "source": "cards.csv",
+      "card": "Chimil, the Inner Sun"
+    },
+    {
+      "id": "S-eaacccd1-04",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: Rishkar's Expertise (0.90), Pantlaza, Sun-Favored (0.89), Eerie Interlude (0.88)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "Chimil, the Inner Sun",
+      "neighbours": [
+        {
+          "name": "Rishkar's Expertise",
+          "score": 0.9032
+        },
+        {
+          "name": "Pantlaza, Sun-Favored",
+          "score": 0.894
+        },
+        {
+          "name": "Eerie Interlude",
+          "score": 0.8838
+        }
+      ]
+    },
+    {
+      "id": "S-eaacccd1-05",
+      "kind": "coverage",
+      "text": "goldfish: invisible — no channel reads it",
+      "tier": "data",
+      "source": "model_coverage.card_state",
+      "card": "Chimil, the Inner Sun",
+      "state": "invisible",
+      "channels": []
+    }
+  ],
+  "goldfish_coverage": {
+    "named": 1,
+    "seen": [],
+    "partial": [],
+    "dark": [],
+    "invisible": [
+      "Chimil, the Inner Sun"
+    ],
+    "unknown": [],
+    "share": 0.0
+  },
+  "absent": [
+    {
+      "card": "Chimil, the Inner Sun",
+      "source": "deck_recon.json",
+      "why": "no dated recon"
+    }
+  ],
+  "decklist_sha256": "d58a86fb118247cd6bde75b3694d2f449127ad54e57db553f60b4598cb1d77cb",
+  "base_decklist_sha256": null,
+  "_meta": {
+    "v": 1,
+    "built_at": "2026-11-27T22:43:34-08:00",
+    "facts": 5
+  }
+}

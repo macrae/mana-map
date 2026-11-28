@@ -375,7 +375,7 @@ def channels_for(profile):
             "static_extra", "fruition", "folio", "spell_each_draw", "scroll_rack", "top", "dig",
             "target_draw", "self_bounce", "trisk", "x_pinger")):
         found.add("flash_window")
-    if profile.get("discover_n"):
+    if profile.get("discover_n") or (profile.get("engine") or {}).get("end_step_discover"):
         found.add("discover")
     if profile.get("cascade"):
         found.add("cascade")
@@ -407,6 +407,7 @@ def never_cast(profile, flags):
             or profile["tutor"] or profile["reduces"] \
             or profile.get("ritual") \
             or profile.get("discover_n") \
+            or (profile.get("engine") or {}).get("end_step_discover") \
             or profile.get("cascade") \
             or (profile.get("approach") and flags.get("model_approach")) \
             or (profile.get("engine") or {}).get("spirit_dragons_win") \
