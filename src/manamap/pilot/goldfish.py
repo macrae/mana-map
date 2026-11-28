@@ -1146,6 +1146,12 @@ def aggregate(results, targets, max_turn, model_treasures=False,
                 1 for r in results if r["combo_assembled_turn"] is not None
                 and r["combo_assembled_turn"] <= t) / n) for t in turns}}
                if results and "combo_assembled_turn" in results[0] else {}),
+            # Call the Spirit Dragons' win on the table (five Dragons, one per colour) by each
+            # turn, whatever else won the game first (2026-11-27). Only for a list that runs one.
+            **({"spirit_dragons_ready_by_turn": {str(t): _round(sum(
+                1 for r in results if r["spirit_ready_turn"] is not None
+                and r["spirit_ready_turn"] <= t) / n) for t in turns}}
+               if results and "spirit_ready_turn" in results[0] else {}),
             "basis": ("shares of ALL games, summing to the kill rate by turn 10. A life kill "
                       "is 'combat' when the attacks dealt at least as much as everything "
                       "else by the kill turn, else 'noncombat'; combo, approach, trisk and "

@@ -816,3 +816,30 @@ def test_a_two_or_colour_symbol_costs_one_coloured_mana():
     assert c["cmc"] == 6
     assert reduced_cost(c, []) == 3
     assert sorted("".join(sorted(x)) for x in c["pips"]) == ["G", "R", "U"]
+
+
+def test_call_the_spirit_dragons_wins_with_five_dragons_one_per_colour():
+    """Call the Spirit Dragons: at our upkeep, five DIFFERENT Dragons, one of each colour, wins
+    (2026-11-27). On ur-dragon with Call and black and white Dragons added, the win is ready in
+    some games by turn ten; put the bug back -- the matching never reaches five -- and it never
+    is. The matching is what makes a five-colour Dragon fill one colour, not five."""
+    import copy
+    import re as _re
+    from manamap.pilot import card_pool, common
+    o, P = card_pool.corpus_oracle(), card_pool.load_pool()
+    d = copy.deepcopy(common.load_deck_cards("ur-dragon"))
+    cut = [c for c in d["cards"] if c["name"] in (
+        "Boros Charm", "Chaos Warp", "Deflecting Swat", "Flawless Maneuver", "Crux of Fate")]
+    adds = ["Call the Spirit Dragons", "Changeling Outcast", "Mirror Entity",
+            "Shadrix Silverquill", "Scion of the Ur-Dragon"]
+    assert len(cut) == 5
+    for c, n in zip(cut, adds):
+        cols = sorted(set(_re.findall(r"[WUBRG]", P[n]["mana_cost"])))
+        c.update({"name": n, "oracle_text": o[n], "type_line": P[n]["type_line"],
+                  "mana_cost": P[n]["mana_cost"], "cmc": P[n]["cmc"], "colors": cols,
+                  "color_identity": cols, "power": P[n].get("power"),
+                  "toughness": P[n].get("toughness")})
+    clock = goldfish.run("ur-dragon", doc=d, iterations=1500, seed=7, quiet=True,
+                         _band=False)["metrics"]["clock"]
+    assert clock["spirit_dragons_ready_by_turn"]["10"] > 0.01
+    assert clock["kill_source_by_turn_10"].get("spirit_dragons", 0) > 0

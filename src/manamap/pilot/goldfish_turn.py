@@ -914,6 +914,10 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
     kill_by = None
     combo_win = None              # the Spellbook line that ended the game (`model_combos`)
     combo_assembled_turn = None   # the first turn any line had every piece out (2026-11-24)
+    # CALL THE SPIRIT DRAGONS (2026-11-27): the first upkeep its win was on the table, whether or
+    # not the game was already won another way. Reported only for a list that runs one.
+    spirit_deck = any(c["engine"]["spirit_dragons_win"] for c in library)
+    spirit_ready_turn = None
     # APPROACH OF THE SECOND SUN (`model_approach`, 2026-11-23): the turn of the first cast
     # (it went seventh from the top) and of the second (from hand: the game is won).
     approach_first_turn = None
@@ -1110,6 +1114,16 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                 len(e) > 12 and e[12] and ((e[12].get("card") or {}).get("window") or {}).get("trisk")
                 for e in battlefield):
             kill_turn, kill_by = turn, "trisk"
+        # CALL THE SPIRIT DRAGONS, at the beginning of our upkeep (2026-11-27): five DIFFERENT
+        # Dragons we control, one per colour, wins the game. A multicolour Dragon fills one colour,
+        # so it is a matching of colours to Dragons. Unopposed, like every kill here; the
+        # indestructible half has nothing to protect against in a goldfish.
+        if spirit_deck and any(c["engine"]["spirit_dragons_win"] for c in permanents_in_play) \
+                and _spirit_dragons_match() >= 5:
+            if spirit_ready_turn is None:
+                spirit_ready_turn = turn
+            if kill_turn is None:
+                kill_turn, kill_by = turn, "spirit_dragons"
         if deck:
             drawn = deck.pop(0)
             hand.append(drawn)
@@ -1873,6 +1887,35 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                         hand.append(_got)
             else:
                 _resolve_draw(pick)
+
+        def _spirit_dragons_match():
+            """How many of the five colours can each go to a DIFFERENT Dragon we control (a
+            bipartite matching). Board Dragons by their own types or a changeling's subtypes;
+            the commander and partner by their type lines, coloured by their pips. A token with
+            no recorded colour fills nothing: a floor."""
+            slots = []
+            for _i, _e in enumerate(battlefield):
+                _card = (_e[12] or {}).get("card") if len(_e) > 12 and _e[12] else None
+                _dr = (_card is not None and "Dragon" in _card["subtypes"]) \
+                    or "Dragon" in (creature_types[_i] or "")
+                if _dr:
+                    slots.append(frozenset(_e[11]) & frozenset("WUBRG"))
+            for _ct, _t0, _pp in ((commander_card, commander_turn, commander_pips),
+                                  (partner, partner_turn, (partner or {}).get("pips"))):
+                if _ct and _t0 is not None and ("Dragon" in (_ct.get("subtypes") or ())
+                                                or "Dragon" in (_ct.get("type_line") or "")):
+                    slots.append(frozenset().union(*(_pp or [frozenset()])) & frozenset("WUBRG"))
+            owner = {}
+
+            def _try(col, seen_):
+                for _k, _s in enumerate(slots):
+                    if col in _s and _k not in seen_:
+                        seen_.add(_k)
+                        if _k not in owner or _try(owner[_k], seen_):
+                            owner[_k] = col
+                            return True
+                return False
+            return sum(1 for col in "WUBRG" if _try(col, set()))
 
         def _hand_redraw(card):
             """WHIRLPOOL WARRIOR (2026-11-26): "When this creature enters, shuffle the cards from your
@@ -4172,6 +4215,9 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                     return True
                 if c["is_land"] or c["bodies"] > 0:
                     return False
+                # CALL THE SPIRIT DRAGONS IS A KILL ON THE TABLE (2026-11-27): cast it.
+                if c["engine"]["spirit_dragons_win"]:
+                    return True
                 if model_drain and (any(c["drain"][k] for k in (
                         "payoff_equal", "payoff_fixed", "gain_recurring",
                         "gain_per_enchantment", "gain_per_creature",
@@ -7071,6 +7117,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
         "combat_only_by_turn": combat_only_by_turn,
         # Declared and no line in the list is a ZERO, not an absence: the channel looked.
         **({"combo_assembled_turn": combo_assembled_turn} if combo_lines is not None else {}),
+        **({"spirit_ready_turn": spirit_ready_turn} if spirit_deck else {}),
         **({"experience_by_turn": experience_by_turn,
             # (mana value, turn, route) of the first arrival of each big body (2026-11-07)
             "big_arrivals": list(own_deaths["arrivals"].values()),

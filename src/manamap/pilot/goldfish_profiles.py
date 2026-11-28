@@ -5028,6 +5028,12 @@ _EQUIP_COST_RE = re.compile(r"\b(?:Equip|Reconfigure) ((?:\{[^}]+\})+)")
 _COPY_ENTRY_RE = re.compile(
     r"you may have this (?:artifact|enchantment|creature) enter as a copy of any "
     r"(artifact or enchantment|nonland permanent)", re.I)
+#: CALL THE SPIRIT DRAGONS (2026-11-27): "At the beginning of your upkeep, for each color, put a
+#: +1/+1 counter on a Dragon you control of that color. If you put +1/+1 counters on five Dragons
+#: this way, you win the game."
+_SPIRIT_DRAGONS_WIN_RE = re.compile(
+    r"for each colou?r, put a \+1/\+1 counter on a Dragon you control of that colou?r\. If you put "
+    r"\+1/\+1 counters on five Dragons this way, you win the game", re.I)
 _LOYALTY_LOOT_RE = re.compile(r"\+\d+: Draw a card, then discard a card", re.I)
 _ACTIVATION_DISCOUNT_RE = re.compile(
     r"abilities you activate that aren't mana abilities cost \{(\d+)\} less to activate", re.I)
@@ -5047,6 +5053,7 @@ def engine_profile(card):
     out = {"cast_loot": None, "cast_team_pump": 0, "cast_token_x": None,
            "cast_double_strike_cost": None, "cast_double_strike_pips": [],
            "draw_pump": False, "equip_haste": None, "copy_entry": False, "copy_entry_any": False,
+           "spirit_dragons_win": False,
            "loyalty_loot": False, "activation_discount": 0, "free_with_commander": False,
            "cycling": None, "flashback": None, "end_step_wheel": False}
     _cy = _CYCLING_RE.search(text)
@@ -5080,6 +5087,7 @@ def engine_profile(card):
     if "Equipment" in tl and _EQUIP_HASTE_RE.search(text):
         _ec = _EQUIP_COST_RE.search(text)
         out["equip_haste"] = _activation_mana(_ec.group(1)) if _ec else None
+    out["spirit_dragons_win"] = bool(_SPIRIT_DRAGONS_WIN_RE.search(text))
     _ce = _COPY_ENTRY_RE.search(text)
     out["copy_entry"] = bool(_ce)
     # CLEVER IMPERSONATOR (2026-11-27): "any nonland permanent", not only an artifact or enchantment.
@@ -6073,9 +6081,11 @@ def reduced_cost(card, reductions, chosen=None):
                 total += amount
         elif applies in card["subtypes"]:
             total += amount
-    # A {2/C} symbol costs one coloured mana, not two (`twobrid_saving`, classify). `.get`: the
-    # commander's hand-built record carries none.
-    return max(len(card["pips"]), int(card["cmc"]) - card.get("twobrid_saving", 0) - total)
+    # A {2/C} symbol costs one coloured mana, not two (`twobrid_saving`, classify). Subscripted
+    # behind a membership test, not `.get`: the commander's hand-built record carries none, and
+    # `test_every_signal_the_model_sets_is_read_by_something` counts only a subscript as a read.
+    _saving = card["twobrid_saving"] if "twobrid_saving" in card else 0
+    return max(len(card["pips"]), int(card["cmc"]) - _saving - total)
 
 
 #: The fallback when no corpus is loaded — the classes the sweep actually found,
