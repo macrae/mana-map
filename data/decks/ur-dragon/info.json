@@ -20,7 +20,9 @@
     "of": 19,
     "stale": [],
     "older_model": [],
-    "invalid": [],
+    "invalid": [
+      "CONTEXT.md"
+    ],
     "verified": true,
     "missing": [
       "brief"
@@ -45,8 +47,8 @@
       "proposal": null,
       "base_version": 6,
       "size": 100,
-      "add": 4,
-      "out": 4,
+      "add": 3,
+      "out": 3,
       "cards": [
         {
           "name": "Ancient Gold Dragon",
@@ -103,10 +105,6 @@
         {
           "name": "Breeding Pool",
           "is_new": false
-        },
-        {
-          "name": "Call the Spirit Dragons",
-          "is_new": true
         },
         {
           "name": "Canopy Vista",
@@ -210,6 +208,10 @@
         },
         {
           "name": "Ganax, Astral Hunter",
+          "is_new": false
+        },
+        {
+          "name": "Garruk's Uprising",
           "is_new": false
         },
         {
@@ -4811,6 +4813,38 @@
   ],
   "studies": [
     {
+      "id": "009",
+      "question": "fix black!!! — black sources on spirit-v1 are 9 short of target (21 of 30); fix it with lands or fixing",
+      "branch": "spirit-v1",
+      "file": "009-fix-black-black-sources-on-spirit-v1-are-9-short.json",
+      "decision": "open",
+      "decided_by": [],
+      "pilot_words": "",
+      "decided_at": null,
+      "opened": "2026-11-28",
+      "swap": null,
+      "goldfish_saw": null
+    },
+    {
+      "id": "008",
+      "question": "yeah, we need to keep Garruk's !!!!! — Call the Spirit Dragons stays in the branch, so what does it replace instead?",
+      "branch": "spirit-v1",
+      "file": "008-yeah-we-need-to-keep-garruk-s-call-the-spirit-dr.json",
+      "decision": "open",
+      "decided_by": [],
+      "pilot_words": "",
+      "decided_at": null,
+      "opened": "2026-11-28",
+      "swap": {
+        "out": null,
+        "in": "Call the Spirit Dragons"
+      },
+      "goldfish_saw": [
+        2,
+        2
+      ]
+    },
+    {
       "id": "007",
       "question": "eh, we have enough green I feel like... ok we need more white and black dragons, and we can cut steel hellkite, it feels of base now :) more research, dig deeper, we also need tutors to find the right dragons if we have 3 colors on the board and call of the spirit dragon, we need to tutor for and find the other 2 colors: dragons that tutor for dragons are great, especially ones that pump up our lower end colors",
       "branch": "spirit-v1",
@@ -6283,8 +6317,11 @@
     ]
   },
   "next": [
+    "1 artifact(s) fail their own gate (CONTEXT.md) — `deck-status ur-dragon` names them; fix before anything else reads them",
     "branch `spirit-v1` is open (latest study 007) — keep staging, or `manamap pilot deck-branch ur-dragon propose spirit-v1 --study <NNN>` on the pilot's word, or `withdraw`",
     "branch `utvara-v1` has no study — `manamap pilot study ur-dragon new \"<question>\" --branch utvara-v1`, then add the agents' answers, call, install",
+    "study 009 is open: fix black!!! — black sources on spirit-v1 are 9 short of target (21 of — `manamap pilot study ur-dragon call 009 …`, then `install`",
+    "study 008 is open: yeah, we need to keep Garruk's !!!!! — Call the Spirit Dragons stays i — `manamap pilot study ur-dragon call 008 …`, then `install`",
     "diagnosis.json describes an older list — `/diagnose-deck ur-dragon`",
     "engine.json's reading was written for another list — `/engine-reading ur-dragon` rewrites it over the computed graph",
     "open questions routed: diagnose ×6, goldfish ×11, research-strategy ×6, resolve-stack ×11"

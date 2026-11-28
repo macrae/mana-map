@@ -1,0 +1,273 @@
+{
+  "id": "008",
+  "slug": "ur-dragon",
+  "branch": "spirit-v1",
+  "question": "yeah, we need to keep Garruk's !!!!! — Call the Spirit Dragons stays in the branch, so what does it replace instead?",
+  "opened": "2026-11-28",
+  "decided_at": null,
+  "cards": [
+    "Call the Spirit Dragons",
+    "Garruk's Uprising"
+  ],
+  "swap": {
+    "out": null,
+    "in": "Call the Spirit Dragons"
+  },
+  "contributions": [],
+  "call": {
+    "decision": "open",
+    "decided_by": [],
+    "pilot_words": "",
+    "reading": ""
+  },
+  "slug_name": "yeah-we-need-to-keep-garruk-s-call-the-spirit-dr",
+  "facts": [
+    {
+      "id": "S-4796d45d-01",
+      "kind": "record",
+      "text": "7 game(s): 3W 4L; how they ended: won 3, mana-drought 2, politics 2",
+      "tier": "data",
+      "source": "log.jsonl + log_causes.json",
+      "as_of": "2026-09-29",
+      "n": 7,
+      "figure": {
+        "win": 3,
+        "loss": 4
+      }
+    },
+    {
+      "id": "S-4796d45d-02",
+      "kind": "deckcheck",
+      "text": "DeckCheck bracket 3 score 35/96 as of 2026-10-18",
+      "tier": "data",
+      "source": "deckcheck.json",
+      "as_of": "2026-10-18",
+      "figure": 35
+    },
+    {
+      "id": "S-4796d45d-03",
+      "kind": "oracle",
+      "text": "Enchantment · {W}{U}{B}{R}{G} — Dragons you control have indestructible. | At the beginning of your upkeep, for each color, put a +1/+1 counter on a Dragon you control of that color. If you put +1/+1 counters on five Dragons this way, you win the game.",
+      "tier": "data",
+      "source": "cards.json",
+      "card": "Call the Spirit Dragons"
+    },
+    {
+      "id": "S-4796d45d-04",
+      "kind": "staged",
+      "text": "staged 2026-11-28: Garruk's Uprising → Call the Spirit Dragons — Call the Spirit Dragons for Garruk's sounds right... (study 004: indestructible Dragons, and the five-colour win)",
+      "tier": "coach",
+      "source": "branches/spirit-v1/branch.json",
+      "card": "Call the Spirit Dragons",
+      "as_of": "2026-11-28"
+    },
+    {
+      "id": "S-4796d45d-05",
+      "kind": "price",
+      "text": "$1.51 NM ((TDM) 174) as of 2026-11-28",
+      "tier": "data",
+      "source": "prices.json",
+      "card": "Call the Spirit Dragons",
+      "as_of": "2026-11-28",
+      "figure": 1.51
+    },
+    {
+      "id": "S-4796d45d-06",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: Flawless Maneuver (0.86), Scourge of the Throne (0.86), Asceticism (0.85)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "Call the Spirit Dragons",
+      "neighbours": [
+        {
+          "name": "Flawless Maneuver",
+          "score": 0.858
+        },
+        {
+          "name": "Scourge of the Throne",
+          "score": 0.8578
+        },
+        {
+          "name": "Asceticism",
+          "score": 0.8529
+        }
+      ]
+    },
+    {
+      "id": "S-4796d45d-07",
+      "kind": "coverage",
+      "text": "goldfish: seen",
+      "tier": "data",
+      "source": "model_coverage.card_state",
+      "card": "Call the Spirit Dragons",
+      "state": "seen",
+      "channels": [
+        "spirit_dragons"
+      ]
+    },
+    {
+      "id": "S-4796d45d-08",
+      "kind": "oracle",
+      "text": "Enchantment · {2}{G} — When this enchantment enters, if you control a creature with power 4 or greater, draw a card. | Creatures you control have trample. (Each of those creatures can deal excess combat damage to the player or planeswalker it's attacking.) | Whenever a creature you control with power 4 or greater enters, ",
+      "tier": "data",
+      "source": "cards.json",
+      "card": "Garruk's Uprising"
+    },
+    {
+      "id": "S-4796d45d-09",
+      "kind": "engine_stage",
+      "text": "engine stage conversion: Conversion",
+      "tier": "data",
+      "source": "engine.json",
+      "card": "Garruk's Uprising",
+      "stage": "conversion",
+      "as_of": "99419d5b9145"
+    },
+    {
+      "id": "S-4796d45d-10",
+      "kind": "engine_events",
+      "text": "consumes ETB; produces DRAW (read by forge)",
+      "tier": "data",
+      "source": "engine.json",
+      "card": "Garruk's Uprising",
+      "consumes": [
+        "ETB"
+      ],
+      "produces": [
+        "DRAW"
+      ],
+      "reader": "forge",
+      "as_of": "99419d5b9145"
+    },
+    {
+      "id": "S-4796d45d-11",
+      "kind": "engine_fed_by",
+      "text": "fed by on ETB: Ancient Gold Dragon, Arid Mesa (unproven), Atarka, World Render, Atsushi, the Blazing Sky, Bloodstained Mire (unproven), Drakuseth, Maw of Flames, Farseek (unproven), Gadrak, the Crown-Scourge … (29)",
+      "tier": "data",
+      "source": "engine.json",
+      "card": "Garruk's Uprising",
+      "event": "ETB",
+      "cards": [
+        "Ancient Gold Dragon",
+        "Arid Mesa (unproven)",
+        "Atarka, World Render",
+        "Atsushi, the Blazing Sky",
+        "Bloodstained Mire (unproven)",
+        "Drakuseth, Maw of Flames",
+        "Farseek (unproven)",
+        "Gadrak, the Crown-Scourge",
+        "Glorybringer",
+        "Goldspan Dragon",
+        "Hellkite Courser",
+        "Lathliss, Dragon Queen",
+        "Miirym, Sentinel Wyrm",
+        "Nature's Lore (unproven)",
+        "Old Gnawbone",
+        "Scalding Tarn (unproven)",
+        "Scourge of Valkas",
+        "Scourge of the Throne",
+        "Skyshroud Claim (unproven)",
+        "Smaug the Magnificent",
+        "Sneak Attack (unproven)",
+        "Solphim, Mayhem Dominus",
+        "Steel Hellkite",
+        "Terror of the Peaks",
+        "The Ur-Dragon",
+        "Thunderbreak Regent",
+        "Transcendent Dragon",
+        "Wooded Foothills (unproven)",
+        "token:r_5_5_dragon_flying"
+      ]
+    },
+    {
+      "id": "S-4796d45d-12",
+      "kind": "engine_feeds",
+      "text": "feeds on CAST: Firespitter Whelp",
+      "tier": "data",
+      "source": "engine.json",
+      "card": "Garruk's Uprising",
+      "event": "CAST",
+      "cards": [
+        "Firespitter Whelp"
+      ]
+    },
+    {
+      "id": "S-4796d45d-13",
+      "kind": "context",
+      "text": "CONTEXT cards: - Roiling Dragonstorm, Garruk's Uprising, Atsushi, the Blazing Sky",
+      "tier": "coach",
+      "source": "CONTEXT.md#cards",
+      "card": "Garruk's Uprising"
+    },
+    {
+      "id": "S-4796d45d-14",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: Temur Ascendancy (0.93), Roiling Dragonstorm (0.87), Breaching Dragonstorm (0.79)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "Garruk's Uprising",
+      "neighbours": [
+        {
+          "name": "Temur Ascendancy",
+          "score": 0.9338
+        },
+        {
+          "name": "Roiling Dragonstorm",
+          "score": 0.8724
+        },
+        {
+          "name": "Breaching Dragonstorm",
+          "score": 0.7925
+        }
+      ]
+    },
+    {
+      "id": "S-4796d45d-15",
+      "kind": "coverage",
+      "text": "goldfish: seen",
+      "tier": "data",
+      "source": "model_coverage.card_state",
+      "card": "Garruk's Uprising",
+      "state": "seen",
+      "channels": [
+        "draw",
+        "target"
+      ]
+    }
+  ],
+  "goldfish_coverage": {
+    "named": 2,
+    "seen": [
+      "Call the Spirit Dragons",
+      "Garruk's Uprising"
+    ],
+    "partial": [],
+    "dark": [],
+    "invisible": [],
+    "unknown": [],
+    "share": 1.0
+  },
+  "absent": [
+    {
+      "card": "Call the Spirit Dragons",
+      "source": "deck_recon.json",
+      "why": "no dated recon"
+    },
+    {
+      "card": "Garruk's Uprising",
+      "source": "deck_recon.json",
+      "why": "no dated recon"
+    },
+    {
+      "source": "net_change.json",
+      "why": "the instrument has not read this branch"
+    }
+  ],
+  "decklist_sha256": "52aa1ef14aba531a6af69f720132e7dd4f24b24d00de16f1d46e4e03db41ba5a",
+  "base_decklist_sha256": "99419d5b9145729b8c8fc3fd58c8e7bc5de71e6ba5af37ba4436c0ab84525170",
+  "_meta": {
+    "v": 1,
+    "built_at": "2026-11-28T13:32:36-08:00",
+    "facts": 15
+  }
+}
