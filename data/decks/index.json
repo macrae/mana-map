@@ -3718,7 +3718,7 @@
         "log_annotations": true,
         "deck_versions": true,
         "captains_log": true,
-        "watchlist": false,
+        "watchlist": true,
         "considering": false,
         "combos": true,
         "bracket_report": true,
@@ -3729,6 +3729,40 @@
         "context": true
       },
       "branches": [
+        {
+          "name": "spirit-v1",
+          "state": "OPEN",
+          "opened": "2026-11-27",
+          "add": 0,
+          "out": 0,
+          "study": {
+            "id": "003",
+            "question": "I have Morophon the Boundless too, which is a changeling that taps for one of each color",
+            "branch": "spirit-v1",
+            "file": "003-i-have-morophon-the-boundless-too-which-is-a-cha.json",
+            "decision": "no-change",
+            "decided_by": [
+              "pilot",
+              "deck-doctor"
+            ],
+            "pilot_words": "hold morophon, move on to Call the Spirit Dragons",
+            "decided_at": "2026-11-27",
+            "opened": "2026-11-27",
+            "swap": {
+              "out": null,
+              "in": "Morophon, the Boundless"
+            },
+            "goldfish_saw": [
+              1,
+              1
+            ]
+          },
+          "verdict": null,
+          "verdict_word": null,
+          "objective_grade": null,
+          "as_version": null,
+          "measured": null
+        },
         {
           "name": "utvara-v1",
           "state": "OPEN",
@@ -3847,29 +3881,26 @@
           "measured": true
         }
       ],
-      "branches_open": 1,
+      "branches_open": 2,
       "studies": {
-        "count": 2,
-        "open": 0,
+        "count": 4,
+        "open": 1,
         "latest": {
-          "id": "002",
-          "question": "continue Dragonclaw strike + Utvara Hellkite and these two as a package deal... consider what combos Dragonclaw strike enables... Utvara Hellkite is great value, and I think I cut it in a pass that dropped the CMC curve.. but both of these feel good to me in Ur Dragon right now for some reason",
-          "branch": null,
-          "file": "002-continue-dragonclaw-strike-utvara-hellkite-and-t.json",
-          "decision": "approve",
-          "decided_by": [
-            "pilot",
-            "deck-doctor"
-          ],
-          "pilot_words": "I would rather have Utvara Hellkite than Steel Hellkite, I thnink... Utvar almost feels like a secret commander",
-          "decided_at": "2026-11-27",
+          "id": "004",
+          "question": "move on to Call the Spirit Dragons ... we should measure how often we have a dragon of each color ... maintaining our sharp, flying, targeted damage, flaming fireball strategy!!!",
+          "branch": "spirit-v1",
+          "file": "004-move-on-to-call-the-spirit-dragons-we-should-mea.json",
+          "decision": "open",
+          "decided_by": [],
+          "pilot_words": "",
+          "decided_at": null,
           "opened": "2026-11-27",
           "swap": {
             "out": null,
-            "in": "Utvara Hellkite"
+            "in": "Call the Spirit Dragons"
           },
           "goldfish_saw": [
-            1,
+            0,
             1
           ]
         }

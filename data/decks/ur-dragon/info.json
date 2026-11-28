@@ -16,7 +16,7 @@
   "size": 100,
   "lands": 35,
   "status": {
-    "complete": 18,
+    "complete": 17,
     "of": 19,
     "stale": [],
     "older_model": [
@@ -24,7 +24,10 @@
       "mana",
       "benchmark"
     ],
-    "invalid": [],
+    "invalid": [
+      "engine",
+      "CONTEXT.md"
+    ],
     "verified": true,
     "missing": [
       "brief"
@@ -464,9 +467,14 @@
           1
         ]
       },
+      "objective": {
+        "axis": "kill_by_10",
+        "op": ">=",
+        "value": 0.94
+      },
       "summary": {
-        "title": "Call the Spirit Dragons: a second way to win",
-        "blurb": "Investigating the five-colour Dragon win: Call the Spirit Dragons and Scion of the Ur-Dragon, with black and white Dragons added so five different colours can be on board at once.",
+        "title": "Dragons of every colour, so Call the Spirit Dragons can win",
+        "blurb": "Keep the flying, burning Dragon plan exactly as it is, and add black and white Dragons so all five colours show up more often; when Call the Spirit Dragons is drawn it can be cast and win, and it makes the Dragons indestructible.",
         "by": "jarvis",
         "at": "2026-11-27"
       }
@@ -4809,6 +4817,25 @@
   ],
   "studies": [
     {
+      "id": "004",
+      "question": "move on to Call the Spirit Dragons ... we should measure how often we have a dragon of each color ... maintaining our sharp, flying, targeted damage, flaming fireball strategy!!!",
+      "branch": "spirit-v1",
+      "file": "004-move-on-to-call-the-spirit-dragons-we-should-mea.json",
+      "decision": "open",
+      "decided_by": [],
+      "pilot_words": "",
+      "decided_at": null,
+      "opened": "2026-11-27",
+      "swap": {
+        "out": null,
+        "in": "Call the Spirit Dragons"
+      },
+      "goldfish_saw": [
+        0,
+        1
+      ]
+    },
+    {
       "id": "003",
       "question": "I have Morophon the Boundless too, which is a changeling that taps for one of each color",
       "branch": "spirit-v1",
@@ -6197,8 +6224,10 @@
     ]
   },
   "next": [
+    "2 artifact(s) fail their own gate (engine, CONTEXT.md) — `deck-status ur-dragon` names them; fix before anything else reads them",
     "measured under an older simulator: goldfish, mana, benchmark — the figures were right when taken; `manamap pilot regen --slug ur-dragon` re-reads them when you want, never on its own",
     "branch `utvara-v1` has no study — `manamap pilot study ur-dragon new \"<question>\" --branch utvara-v1`, then add the agents' answers, call, install",
+    "study 004 is open: move on to Call the Spirit Dragons ... we should measure how often we  — `manamap pilot study ur-dragon call 004 …`, then `install`",
     "diagnosis.json describes an older list — `/diagnose-deck ur-dragon`",
     "engine.json's reading was written for another list — `/engine-reading ur-dragon` rewrites it over the computed graph",
     "open questions routed: diagnose ×6, goldfish ×11, research-strategy ×6, resolve-stack ×11"

@@ -1,0 +1,116 @@
+{
+  "id": "004",
+  "slug": "ur-dragon",
+  "branch": "spirit-v1",
+  "question": "move on to Call the Spirit Dragons ... we should measure how often we have a dragon of each color ... maintaining our sharp, flying, targeted damage, flaming fireball strategy!!!",
+  "opened": "2026-11-27",
+  "decided_at": null,
+  "cards": [
+    "Call the Spirit Dragons"
+  ],
+  "swap": {
+    "out": null,
+    "in": "Call the Spirit Dragons"
+  },
+  "contributions": [],
+  "call": {
+    "decision": "open",
+    "decided_by": [],
+    "pilot_words": "",
+    "reading": ""
+  },
+  "slug_name": "move-on-to-call-the-spirit-dragons-we-should-mea",
+  "facts": [
+    {
+      "id": "S-04072a6f-01",
+      "kind": "record",
+      "text": "7 game(s): 3W 4L; how they ended: won 3, mana-drought 2, politics 2",
+      "tier": "data",
+      "source": "log.jsonl + log_causes.json",
+      "as_of": "2026-09-29",
+      "n": 7,
+      "figure": {
+        "win": 3,
+        "loss": 4
+      }
+    },
+    {
+      "id": "S-04072a6f-02",
+      "kind": "deckcheck",
+      "text": "DeckCheck bracket 3 score 35/96 as of 2026-10-18",
+      "tier": "data",
+      "source": "deckcheck.json",
+      "as_of": "2026-10-18",
+      "figure": 35
+    },
+    {
+      "id": "S-04072a6f-03",
+      "kind": "oracle",
+      "text": "Enchantment · {W}{U}{B}{R}{G} — Dragons you control have indestructible. At the beginning of your upkeep, for each color, put a +1/+1 counter on a Dragon you control of that color. If you put +1/+1 counters on five Dragons this way, you win the game.",
+      "tier": "data",
+      "source": "cards.csv",
+      "card": "Call the Spirit Dragons"
+    },
+    {
+      "id": "S-04072a6f-04",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: Flawless Maneuver (0.86), Scourge of the Throne (0.86), Asceticism (0.85)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "Call the Spirit Dragons",
+      "neighbours": [
+        {
+          "name": "Flawless Maneuver",
+          "score": 0.858
+        },
+        {
+          "name": "Scourge of the Throne",
+          "score": 0.8578
+        },
+        {
+          "name": "Asceticism",
+          "score": 0.8529
+        }
+      ]
+    },
+    {
+      "id": "S-04072a6f-05",
+      "kind": "coverage",
+      "text": "goldfish: invisible — no channel reads it",
+      "tier": "data",
+      "source": "model_coverage.card_state",
+      "card": "Call the Spirit Dragons",
+      "state": "invisible",
+      "channels": []
+    }
+  ],
+  "goldfish_coverage": {
+    "named": 1,
+    "seen": [],
+    "partial": [],
+    "dark": [],
+    "invisible": [
+      "Call the Spirit Dragons"
+    ],
+    "unknown": [],
+    "share": 0.0
+  },
+  "absent": [
+    {
+      "card": "Call the Spirit Dragons",
+      "source": "deck_recon.json",
+      "why": "no dated recon"
+    },
+    {
+      "source": "net_change.json",
+      "why": "the instrument has not read this branch"
+    }
+  ],
+  "decklist_sha256": "99419d5b9145729b8c8fc3fd58c8e7bc5de71e6ba5af37ba4436c0ab84525170",
+  "base_decklist_sha256": "99419d5b9145729b8c8fc3fd58c8e7bc5de71e6ba5af37ba4436c0ab84525170",
+  "_meta": {
+    "v": 1,
+    "built_at": "2026-11-27T20:35:45-08:00",
+    "facts": 5
+  }
+}
