@@ -5018,6 +5018,18 @@ def land_ramp(card):
     return {"bf": bf, "hand": hand, "kind": kind}
 
 
+#: AN ENTRY TRIGGER FIRES AGAIN (2026-11-28, ur-dragon's Panharmonicon). A creature entering
+#: triggers each of our permanents' entry triggers one more time per copy: Scourge of Valkas,
+#: Terror of the Peaks, Miirym, Dragon Tempest. Corpus sweep of "entering causes a triggered
+#: ability": Panharmonicon, Elesh Norn (Mother of Machines), Virtue of Knowledge, Yarok -- a
+#: creature entering counts for all four. Ancient Greenwarden (lands), Naban (Wizards) and Strict
+#: Proctor (a tax) are not this. The ENTERING creature's own entry triggers are not doubled here,
+#: nor an arrival draw: a floor.
+_ETB_TRIGGER_DOUBLER_RE = re.compile(
+    r"If (?:an artifact or creature|a permanent|a creature) entering causes a triggered ability of "
+    r"a permanent you control to trigger, that ability triggers an additional time", re.I)
+
+
 def mana_gate(card):
     """The creature type a nonland rock's ONLY mana ability needs, or None."""
     text = _REMINDER_RE.sub(" ", card.get("oracle_text") or "")
@@ -5189,7 +5201,7 @@ def engine_profile(card):
            # Belladonna Took: the three-step payout on the turn's token entries.
            "token_entry_ladder": False,
            # Intangible Virtue's +N to creature tokens; Divine Visitation's replacement token.
-           "token_anthem": 0, "token_replace": None,
+           "token_anthem": 0, "token_replace": None, "etb_trigger_doubler": 0,
            "loyalty_loot": False, "activation_discount": 0, "free_with_commander": False,
            "cycling": None, "flashback": None, "end_step_wheel": False}
     _cy = _CYCLING_RE.search(text)
@@ -5225,6 +5237,8 @@ def engine_profile(card):
         out["equip_haste"] = _activation_mana(_ec.group(1)) if _ec else None
     out["spirit_dragons_win"] = bool(_SPIRIT_DRAGONS_WIN_RE.search(text))
     out["token_entry_ladder"] = bool(_TOKEN_ENTRY_LADDER_RE.search(text))
+    if _ETB_TRIGGER_DOUBLER_RE.search(text):
+        out["etb_trigger_doubler"] = 1
     _tan = _TOKEN_ANTHEM_RE.search(text)
     if _tan:
         out["token_anthem"] = int(_tan.group(1))

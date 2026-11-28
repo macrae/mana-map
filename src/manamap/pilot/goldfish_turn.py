@@ -230,6 +230,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
     token_ladders = [0]
     # INTANGIBLE VIRTUE / DIVINE VISITATION (2026-11-27): +N to creature tokens; the replacement.
     token_anthem = [0]
+    etb_doublers = [0]            # Panharmonicon and kin: each entry trigger fires 1 + this
     token_replace = [None]
     token_ladder_resolved = [0]
     # OMINOUS SEAS (2026-11-27): each engine's counter count, one dict per permanent out.
@@ -506,6 +507,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
         extra_land_drops[0] += card["engine"]["extra_land_drops"]
         if card["engine"]["token_entry_ladder"]:
             token_ladders[0] += 1
+        etb_doublers[0] += card["engine"]["etb_trigger_doubler"]
         if card["engine"]["token_anthem"]:
             _ta = card["engine"]["token_anthem"]
             token_anthem[0] += _ta
@@ -1719,7 +1721,8 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                     etb_chain_hits += 1
                 return
             spawned = []
-            for eng in etb_engines:
+            # PANHARMONICON (2026-11-28): every entry trigger below fires once more per doubler.
+            for eng in [e for e in etb_engines for _rep in range(1 + etb_doublers[0])]:
                 # "another NONTOKEN Dragon you control enters" — a token copy
                 # does not re-trigger the thing that made it. This is the brake
                 # the rules already had, and without it the board compounds
@@ -4432,6 +4435,9 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                 # A TOKEN ANTHEM OR A TOKEN REPLACEMENT (Intangible Virtue, Divine Visitation) is
                 # worth casting once the deck makes tokens, which every deck running one does.
                 if c["engine"]["token_anthem"] or c["engine"]["token_replace"]:
+                    return True
+                # AN ENTRY-TRIGGER DOUBLER (Panharmonicon) once an entry payoff is out.
+                if c["engine"]["etb_trigger_doubler"] and etb_engines:
                     return True
                 if model_drain and (any(c["drain"][k] for k in (
                         "payoff_equal", "payoff_fixed", "gain_recurring",

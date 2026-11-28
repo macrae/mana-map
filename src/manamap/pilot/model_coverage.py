@@ -376,8 +376,9 @@ def channels_for(profile):
             "target_draw", "self_bounce", "trisk", "x_pinger")):
         found.add("flash_window")
     if (profile.get("engine") or {}).get("token_anthem") \
-            or (profile.get("engine") or {}).get("token_replace"):
-        found.add("combat")     # Intangible Virtue, Divine Visitation (2026-11-27)
+            or (profile.get("engine") or {}).get("token_replace") \
+            or (profile.get("engine") or {}).get("etb_trigger_doubler"):
+        found.add("combat")     # Intangible Virtue, Divine Visitation (2026-11-27); Panharmonicon
     if (profile.get("engine") or {}).get("token_entry_ladder"):
         found.add("draw")       # Belladonna Took's life, card and counters (2026-11-27)
     if (profile.get("engine") or {}).get("draw_counter_token"):
@@ -421,6 +422,7 @@ def never_cast(profile, flags):
             or (profile.get("engine") or {}).get("draw_counter_token") \
             or (profile.get("engine") or {}).get("token_anthem") \
             or (profile.get("engine") or {}).get("token_replace") \
+            or (profile.get("engine") or {}).get("etb_trigger_doubler") \
             or profile.get("cascade") \
             or (profile.get("approach") and flags.get("model_approach")) \
             or (profile.get("engine") or {}).get("spirit_dragons_win") \

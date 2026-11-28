@@ -1324,3 +1324,30 @@ def test_the_land_ramp_reader_counts_what_each_shape_fetches():
         got = gp.land_ramp({"oracle_text": o[n], "type_line": p[n]["type_line"]})
         assert (got["bf"], got["hand"], got["kind"]) == (bf, hand, kind), n
     assert gp.land_ramp({"oracle_text": o["Sol Ring"], "type_line": p["Sol Ring"]["type_line"]}) is None
+
+
+def test_panharmonicon_fires_each_entry_trigger_again():
+    """2026-11-28 (ur-dragon): Panharmonicon read as nothing. Six copies on ur-dragon (Scourge of
+    Valkas, Terror of the Peaks, Miirym) deal more damage by turn ten than six blank artifacts at
+    the same cost (71.7 vs 58.3); put the bug back -- no doubler -- and they match."""
+    import copy
+    from manamap.pilot import card_pool, common
+
+    def dmg(text):
+        d = copy.deepcopy(common.load_deck_cards("ur-dragon"))
+        k = 0
+        for c in d["cards"]:
+            if c["name"] == "Panharmonicon":
+                c["oracle_text"] = text
+        for c in d["cards"]:
+            tl = c.get("type_line") or ""
+            if k < 5 and "Land" not in tl and "Dragon" not in tl and c["name"] not in (
+                    "The Ur-Dragon", "Panharmonicon"):
+                k += 1
+                c.update({"name": f"Doubler {k}", "oracle_text": text, "type_line": "Artifact",
+                          "mana_cost": "{4}", "cmc": 4, "colors": [], "power": None,
+                          "toughness": None, "layout": "normal"})
+        assert k == 5
+        return goldfish.run("ur-dragon", doc=d, iterations=1500, seed=7, quiet=True,
+                            _band=False)["metrics"]["combat"]["mean_damage_by_turn"]["10"]
+    assert dmg(card_pool.corpus_oracle()["Panharmonicon"]) > dmg("Scry 1.") + 5
