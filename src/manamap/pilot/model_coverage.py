@@ -670,7 +670,9 @@ def unread_replacement(card, profile):
             or profile["draw"]["draw_multiplier"] > 1
             or profile["combat"]["team_damage_multiplier"] > 1
             or profile["treasure_bonus"] or profile["treasure_doubler"]
-            or profile.get("life_loss_doubler"))
+            or profile.get("life_loss_doubler")
+            # Divine Visitation's token replacement is read (2026-11-27).
+            or (profile.get("engine") or {}).get("token_replace"))
     return None if read else m.group(0).strip()
 
 

@@ -1188,3 +1188,14 @@ def test_legions_landing_makes_its_front_face_token():
                          "layout": "transform", "power": p[n].get("power"),
                          "toughness": p[n].get("toughness")})
         assert c["bodies"] == want, (n, c["bodies"])
+
+
+def test_divine_visitations_replacement_is_not_reported_unread():
+    """`try` reported Divine Visitation's replacement sentence as "engine text unread" after it was
+    taught (2026-11-27, the deck-doctor in edgar study 019)."""
+    from manamap.pilot import card_pool, goldfish_library as gl, model_coverage as mc
+    o, p = card_pool.corpus_oracle(), card_pool.load_pool()
+    n = "Divine Visitation"
+    card = {"name": n, "oracle_text": o[n], "type_line": p[n]["type_line"],
+            "mana_cost": p[n]["mana_cost"], "cmc": 5, "quantity": 1}
+    assert mc.unread_replacement(card, gl.classify(card)) is None

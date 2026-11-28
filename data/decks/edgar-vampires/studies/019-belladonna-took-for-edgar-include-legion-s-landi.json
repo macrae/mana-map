@@ -1,0 +1,427 @@
+{
+  "id": "019",
+  "slug": "edgar-vampires",
+  "branch": "threat-v1",
+  "question": "belladonna took for edgar... include legion's landing, duty beyond death, and intangible virtue in the assessment... and what if we transformed our 1/1 vampire tokens to 4/4 white angel tokens with the divine visitation enchantment",
+  "opened": "2026-11-28",
+  "decided_at": null,
+  "cards": [
+    "Belladonna Took",
+    "Legion's Landing // Adanto, the First Fort",
+    "Duty Beyond Death",
+    "Intangible Virtue",
+    "Divine Visitation"
+  ],
+  "swap": {
+    "out": null,
+    "in": "Belladonna Took"
+  },
+  "contributions": [
+    {
+      "agent": "deck-doctor",
+      "slice": "facts, threat-v1 list and why, context, keep list, screens for four cards, Duty by argument",
+      "text": "# deck-doctor, study 019: threat-v1, five token cards, each judged on its own\nGoldfish: paired, Holm-corrected, 95% interval on the difference; no blockers, removal or opponents. The study skeleton's goldfish_profile rows (damage@T10 44.71->37.33 and so on) compare BRANCH with SLEEVED. Ignored here.\n## Belladonna Took: IN, cutting Markov Purifier (contested)\n- vs Purifier: damage@T10 36.8->37.4 [+0.4,+0.8], extra cards by T8 +0.11 [+0.09,+0.12], cards in hand @T8 +0.04, hand can act by T3 +0.3 pts. Worse on life gained by T8 (-0.56 [-0.62,-0.51]), board power @T6 (-0.10), tokens converted (-0.06) and killed by T10 (-0.3 pts). A trade, and it leans toward draw, which is a required axis on every Edgar change.\n- It is a floor. Treasure and Blood tokens are not counted, and the \"first time this turn\" ladder resets every turn, so Conqueror's tokens on opponents' turns are worth more than shown. Step one (1 life) feeds Vito, Sanguine Bond, Tenacity and Blight-Priest, which is drain at a distance.\n- Cost of the cut: Purifier is a Vampire, so it is an eminence token, and the pilot added it on 2026-11-24 (study 016) for the Vampire theme. Belladonna is a Halfling and makes no Edgar token. Cutting it orphans no stack (013 only mentions it in a withheld note).\n- Rejected cuts: Black Market Connections (worse on 11 rows: damage -3.6 [-3.9,-3.2], extra cards -0.33). Clever Concealment (the goldfish cannot see it, and it is A-team phase-out protection).\n## Legion's Landing: NO CHANGE (closest of the four); best cut Urza's Incubator\n- vs Incubator: worse on damage@T10 (-0.5 [-0.7,-0.3]), life lost outside combat (-1.5 [-1.9,-1.2]), killed by T6 (-1.0 pts) and life gained (-0.66). Better on cards in hand (+0.07). The Adanto flip is not modelled, so this is a floor.\n- Adanto needs three attackers in a deck that wants damage at a distance. It is worth a second look once the flip is modelled. It is not a clear upgrade today.\n## Intangible Virtue: NO CHANGE; best cut Susurian Voidborn\n- vs Voidborn: worse on 11 rows (damage -1.2 [-1.4,-1.1], tokens converted -0.26, life lost outside combat -2.0). It is a flat +1/+1, which the pilot's rule calls too slow. It also turns Skullclamp off on 1/1 tokens: a 2/2 wearing Clamp is a 3/1 and does not die.\n## Duty Beyond Death: NO CHANGE (by argument; the goldfish cannot see it); best cut Boros Charm\n- The sacrifice is one drain trigger, and the counter on each creature is permanent. Its indestructible overlaps Selfless Spirit and Boros Charm's third mode, and the branch already has five protection pieces. Against Charm it trades 4 reach and double strike for the counters. No evidence says that trade is clearly better.\n## Divine Visitation: NO CHANGE, a clear no; best cut Champion of Dusk\n- try still reports its \"engine text unread\" (coverage partial, despite today's commit). The --blind-ok CEILING vs Champion is worse on every row that called: damage -2.9 [-3.1,-2.7], extra cards -0.39, cards in hand -0.26, killed by T10 -1.9 pts.\n- By rules, Angels are not Vampires. They miss Edgar's attack counters, Sanctum Seeker, Bloodline Keeper's flip, Champion's X and Malakir Bloodwitch. Being power 4, they also miss Wispdrinker and Welcoming Vampire, and they lose lifelink from Conqueror's and Landing's tokens. Skullclamp no longer kills them. It strips the fuel out of the deck.",
+      "cites": {
+        "facts": [],
+        "strategy": [],
+        "rules": []
+      },
+      "added_at": "2026-11-28T00:51:49-08:00",
+      "from": "data/decks/edgar-vampires/.agent-out/deck-doctor-019.md"
+    }
+  ],
+  "call": {
+    "decision": "open",
+    "decided_by": [],
+    "pilot_words": "",
+    "reading": ""
+  },
+  "slug_name": "belladonna-took-for-edgar-include-legion-s-landi",
+  "facts": [
+    {
+      "id": "S-d5bbdcfe-01",
+      "kind": "record",
+      "text": "8 game(s): 1W 5L; how they ended: wipe 3, combo 1, raced 1, stalled 1, won 1; not yet debriefed: 007",
+      "tier": "data",
+      "source": "log.jsonl + log_causes.json",
+      "as_of": "2026-11-12",
+      "n": 8,
+      "figure": {
+        "win": 1,
+        "loss": 5
+      }
+    },
+    {
+      "id": "S-d5bbdcfe-02",
+      "kind": "deckcheck",
+      "text": "DeckCheck bracket 3 score 44/96 as of 2026-11-11",
+      "tier": "data",
+      "source": "deckcheck.json",
+      "as_of": "2026-11-11",
+      "figure": 44
+    },
+    {
+      "id": "S-d5bbdcfe-03",
+      "kind": "recon",
+      "text": "recon as of 2026-11-20: Bracket-3 Edgar in late 2026 is a lord-dense Vampire swarm that wins by combat with a drain rider, not a drain deck with Vampires as fuel. EDHREC's 'Upgraded' (bracket 3) filter holds 5,876 self-tagged decks, averages 35 lands and 34 creatures, and its top ten",
+      "tier": "coach",
+      "source": "deck_recon.json",
+      "as_of": "2026-11-20"
+    },
+    {
+      "id": "S-d5bbdcfe-04",
+      "kind": "oracle",
+      "text": "Legendary Creature — Halfling Citizen · {1}{W} — Whenever a token you control enters, you gain 1 life if this is the first time this ability has resolved this turn. If it's the second time, draw a card. If it's the third time, put a +1/+1 counter on each creature you control.",
+      "tier": "data",
+      "source": "cards.csv",
+      "card": "Belladonna Took"
+    },
+    {
+      "id": "S-d5bbdcfe-05",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: Elenda, the Dusk Rose (0.94), Cordial Vampire (0.92), Edgar Markov (0.90)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "Belladonna Took",
+      "neighbours": [
+        {
+          "name": "Elenda, the Dusk Rose",
+          "score": 0.9413
+        },
+        {
+          "name": "Cordial Vampire",
+          "score": 0.916
+        },
+        {
+          "name": "Edgar Markov",
+          "score": 0.8961
+        }
+      ]
+    },
+    {
+      "id": "S-d5bbdcfe-06",
+      "kind": "coverage",
+      "text": "goldfish: seen",
+      "tier": "data",
+      "source": "model_coverage.card_state",
+      "card": "Belladonna Took",
+      "state": "seen",
+      "channels": [
+        "bodies",
+        "draw"
+      ]
+    },
+    {
+      "id": "S-d5bbdcfe-07",
+      "kind": "oracle",
+      "text": "Legendary Enchantment // Legendary Land · {W} — When Legion's Landing enters, create a 1/1 white Vampire creature token with lifelink. When you attack with three or more creatures, transform Legion's Landing. // (Transforms from Legion's Landing.) {T}: Add {W}. {2}{W}, {T}: Create a 1/1 white Vampire creature token with lifelink.",
+      "tier": "data",
+      "source": "cards.csv",
+      "card": "Legion's Landing // Adanto, the First Fort"
+    },
+    {
+      "id": "S-d5bbdcfe-08",
+      "kind": "recon",
+      "text": "recon (2026-11-20): The pilot's remaining weighed cards, with what the strong lists say — which is mostly a number and no prose. Shared Animosity 38.7% Upgraded (2,275), 36.8% Upgraded Aristocrats, in the average 99 and Nerd Leagues' combat win conditions ('a ",
+      "tier": "coach",
+      "source": "deck_recon.json",
+      "card": "Legion's Landing // Adanto, the First Fort",
+      "as_of": "2026-11-20",
+      "confidence": "widely agreed"
+    },
+    {
+      "id": "S-d5bbdcfe-09",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: Arcane Signet (0.95), Orzhov Signet (0.94), Rakdos Signet (0.94)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "Legion's Landing // Adanto, the First Fort",
+      "neighbours": [
+        {
+          "name": "Arcane Signet",
+          "score": 0.9458
+        },
+        {
+          "name": "Orzhov Signet",
+          "score": 0.9393
+        },
+        {
+          "name": "Rakdos Signet",
+          "score": 0.9372
+        }
+      ]
+    },
+    {
+      "id": "S-d5bbdcfe-10",
+      "kind": "coverage",
+      "text": "goldfish: seen",
+      "tier": "data",
+      "source": "model_coverage.card_state",
+      "card": "Legion's Landing // Adanto, the First Fort",
+      "state": "seen",
+      "channels": [
+        "mana"
+      ]
+    },
+    {
+      "id": "S-d5bbdcfe-11",
+      "kind": "oracle",
+      "text": "Instant · {1}{W} — As an additional cost to cast this spell, sacrifice a creature. Creatures you control gain indestructible until end of turn. Put a +1/+1 counter on each creature you control. (Damage and effects that say \"destroy\" don't destroy those creatures.)",
+      "tier": "data",
+      "source": "cards.csv",
+      "card": "Duty Beyond Death"
+    },
+    {
+      "id": "S-d5bbdcfe-12",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: Flawless Maneuver (0.94), Teferi's Protection (0.88), Akroma's Will (0.88)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "Duty Beyond Death",
+      "neighbours": [
+        {
+          "name": "Flawless Maneuver",
+          "score": 0.9371
+        },
+        {
+          "name": "Teferi's Protection",
+          "score": 0.8835
+        },
+        {
+          "name": "Akroma's Will",
+          "score": 0.8791
+        }
+      ]
+    },
+    {
+      "id": "S-d5bbdcfe-13",
+      "kind": "coverage",
+      "text": "goldfish: invisible — no channel reads it",
+      "tier": "data",
+      "source": "model_coverage.card_state",
+      "card": "Duty Beyond Death",
+      "state": "invisible",
+      "channels": []
+    },
+    {
+      "id": "S-d5bbdcfe-14",
+      "kind": "oracle",
+      "text": "Enchantment · {1}{W} — Creature tokens you control get +1/+1 and have vigilance.",
+      "tier": "data",
+      "source": "cards.csv",
+      "card": "Intangible Virtue"
+    },
+    {
+      "id": "S-d5bbdcfe-15",
+      "kind": "recon",
+      "text": "recon (2026-11-20): Slow kindred artifacts are minority picks in bracket 3 and the branch runs one. Herald's Horn is the one the lists keep (32.3% Upgraded, in the average 99; Roberts' answer to Horn versus Gathering Stone is 'Why not both?'). Vanquisher's Ban",
+      "tier": "coach",
+      "source": "deck_recon.json",
+      "card": "Intangible Virtue",
+      "as_of": "2026-11-20",
+      "confidence": "contested"
+    },
+    {
+      "id": "S-d5bbdcfe-16",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: Captivating Vampire (0.88), Anointed Procession (0.86), Bloodline Keeper // Lord of Lineage (0.84)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "Intangible Virtue",
+      "neighbours": [
+        {
+          "name": "Captivating Vampire",
+          "score": 0.877
+        },
+        {
+          "name": "Anointed Procession",
+          "score": 0.8612
+        },
+        {
+          "name": "Bloodline Keeper // Lord of Lineage",
+          "score": 0.8423
+        }
+      ]
+    },
+    {
+      "id": "S-d5bbdcfe-17",
+      "kind": "coverage",
+      "text": "goldfish: seen",
+      "tier": "data",
+      "source": "model_coverage.card_state",
+      "card": "Intangible Virtue",
+      "state": "seen",
+      "channels": [
+        "combat"
+      ]
+    },
+    {
+      "id": "S-d5bbdcfe-18",
+      "kind": "oracle",
+      "text": "Enchantment · {3}{W}{W} — If one or more creature tokens would be created under your control, that many 4/4 white Angel creature tokens with flying and vigilance are created instead.",
+      "tier": "data",
+      "source": "cards.csv",
+      "card": "Divine Visitation"
+    },
+    {
+      "id": "S-d5bbdcfe-19",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: Anointed Procession (0.94), Elspeth, Storm Slayer (0.89), Charismatic Conqueror (0.89)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "Divine Visitation",
+      "neighbours": [
+        {
+          "name": "Anointed Procession",
+          "score": 0.9369
+        },
+        {
+          "name": "Elspeth, Storm Slayer",
+          "score": 0.8929
+        },
+        {
+          "name": "Charismatic Conqueror",
+          "score": 0.8925
+        }
+      ]
+    },
+    {
+      "id": "S-d5bbdcfe-20",
+      "kind": "coverage",
+      "text": "goldfish: partial; unread: If one or more creature tokens would be created under your control, that many 4/",
+      "tier": "data",
+      "source": "model_coverage.card_state",
+      "card": "Divine Visitation",
+      "state": "partial",
+      "channels": [
+        "combat"
+      ]
+    },
+    {
+      "id": "S-d5bbdcfe-21",
+      "kind": "goldfish_profile",
+      "text": "goldfish, 4 of 5 named card(s) read: 7 rows better, 7 worse, 4 no call over 10000 paired games. No blockers, no removal, no opponents: the rows are one input, never the call.",
+      "tier": "data",
+      "source": "branches/threat-v1/net_change.json",
+      "instrument": "goldfish",
+      "current": true,
+      "coverage_share": 0.8,
+      "n": 10000
+    },
+    {
+      "id": "S-d5bbdcfe-22",
+      "kind": "goldfish_row",
+      "text": "damage @T10: 44.71 -> 37.33, a change of -7.38 (-17%) [-8.2105, -6.5593] — worse",
+      "tier": "data",
+      "source": "branches/threat-v1/net_change.json#damage @T10",
+      "instrument": "goldfish",
+      "figure": -7.3849,
+      "ci95": [
+        -8.2105,
+        -6.5593
+      ],
+      "measure": "damage @T10",
+      "verdict": "worse"
+    },
+    {
+      "id": "S-d5bbdcfe-23",
+      "kind": "goldfish_row",
+      "text": "killed by T10: 89 games in 100 -> 87 in 100, a swing of 2 games per 100 [-0.0324, -0.016] — worse",
+      "tier": "data",
+      "source": "branches/threat-v1/net_change.json#killed by T10",
+      "instrument": "goldfish",
+      "figure": -0.0242,
+      "ci95": [
+        -0.0324,
+        -0.016
+      ],
+      "measure": "killed by T10",
+      "verdict": "worse"
+    },
+    {
+      "id": "S-d5bbdcfe-24",
+      "kind": "goldfish_row",
+      "text": "board power @T6: 11.70 -> 10.07, a change of -1.64 (-14%) [-1.8183, -1.4573] — worse",
+      "tier": "data",
+      "source": "branches/threat-v1/net_change.json#board power @T6",
+      "instrument": "goldfish",
+      "figure": -1.6378,
+      "ci95": [
+        -1.8183,
+        -1.4573
+      ],
+      "measure": "board power @T6",
+      "verdict": "worse"
+    },
+    {
+      "id": "S-d5bbdcfe-25",
+      "kind": "goldfish_row",
+      "text": "extra cards by T8: 2.94 -> 2.53, a change of -0.41 (-14%) [-0.4827, -0.3307] — worse",
+      "tier": "data",
+      "source": "branches/threat-v1/net_change.json#extra cards by T8",
+      "instrument": "goldfish",
+      "figure": -0.4067,
+      "ci95": [
+        -0.4827,
+        -0.3307
+      ],
+      "measure": "extra cards by T8",
+      "verdict": "worse"
+    },
+    {
+      "id": "S-d5bbdcfe-26",
+      "kind": "goldfish_row",
+      "text": "missed drop by T5: no call — the gap of 0.001 is smaller than the 0.015 this run can resolve [-0.0094, 0.0112] — noise",
+      "tier": "data",
+      "source": "branches/threat-v1/net_change.json#missed drop by T5",
+      "instrument": "goldfish",
+      "figure": 0.0009,
+      "ci95": [
+        -0.0094,
+        0.0112
+      ],
+      "measure": "missed drop by T5",
+      "verdict": "noise"
+    },
+    {
+      "id": "S-d5bbdcfe-27",
+      "kind": "goldfish_row",
+      "text": "mulliganed: no call — the gap of 0.003 is smaller than the 0.011 this run can resolve [-0.01, 0.0048] — noise",
+      "tier": "data",
+      "source": "branches/threat-v1/net_change.json#mulliganed",
+      "instrument": "goldfish",
+      "figure": -0.0026,
+      "ci95": [
+        -0.01,
+        0.0048
+      ],
+      "measure": "mulliganed",
+      "verdict": "noise"
+    }
+  ],
+  "goldfish_coverage": {
+    "named": 5,
+    "seen": [
+      "Belladonna Took",
+      "Legion's Landing // Adanto, the First Fort",
+      "Intangible Virtue"
+    ],
+    "partial": [
+      "Divine Visitation"
+    ],
+    "dark": [],
+    "invisible": [
+      "Duty Beyond Death"
+    ],
+    "unknown": [],
+    "share": 0.8
+  },
+  "absent": [],
+  "decklist_sha256": "5b550a9d66877852d1141e55eba0bbc98db2238cdaae8bfdc39151bdc3a626e7",
+  "base_decklist_sha256": "1df3a33540a6148a34c9476182cba433c2574ae4f8895c42471b5008d5c4df82",
+  "_meta": {
+    "v": 1,
+    "built_at": "2026-11-28T00:47:06-08:00",
+    "facts": 27
+  }
+}
