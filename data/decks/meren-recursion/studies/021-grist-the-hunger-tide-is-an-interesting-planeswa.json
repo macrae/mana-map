@@ -1,0 +1,136 @@
+{
+  "id": "021",
+  "slug": "meren-recursion",
+  "branch": null,
+  "question": "grist the hunger tide is an interesting planeswalker, because it's an insect when not in the battlefield, so it can be brought back by Meren (maybe the only planeswalker that can) and they die constantly (planeswalkers).. it gives fodder for +1 and -2 is a sacoutlet that destroys target creature or planeswalker",
+  "opened": "2026-11-27",
+  "decided_at": "2026-11-27",
+  "cards": [
+    "Grist, the Hunger Tide"
+  ],
+  "swap": {
+    "out": null,
+    "in": "Grist, the Hunger Tide"
+  },
+  "contributions": [
+    {
+      "agent": "strategist",
+      "model": "sonnet",
+      "slice": "facts, V33 list, context, strategy companion",
+      "text": "RECOMMENDATION: no change (lean). Grist is a real card here, but it is not a clear upgrade. The pilot's rule is to pitch a swap only when the gain is clear, and I can't show one. If he wants it, the cut is Cankerbloom (see below).\n\nSTRENGTHS\n- Evidence (S-e0f2f9c5-03): the oracle text and the creature-in-graveyard fact let Meren return Grist (MV 3) at an end step.\n- Evidence (S-e0f2f9c5-04): its nearest in-deck neighbours are Grist, Voracious Larva // Grist, the Plague Swarm (0.92), Cavalier of Night (0.87) and Animate Dead (0.85).\n- Argument: +1 makes a 1/1 Insect every turn for Viscera Seer, Phyrexian Altar, Ashnod's Altar, Skullclamp, Yawgmoth and Zulaport. -2 is a sacrifice outlet that removes a creature or planeswalker. -5 drains for the creature cards in the graveyard, a payoff that fits a yard-fill deck (Buried Alive, Entomb).\n- Argument: it is a body with a built-in sac outlet, which is the pilot's own recipe for early engine assembly. The strategy doc names the three aristocrat parts as fodder, outlet and payoff (strategy:aristocrats).\n\nWEAKNESSES\n- Evidence: the goldfish cannot read it. It has no planeswalker model, and the coverage line says \"seen\" only because the card is named. No games are logged. Nothing here is measured.\n- Argument: Meren returns one card per end step, and Grist competes with the fatty loop for that slot. It is a 3-mana walker, so it is only worth returning once it has died.\n- Argument: its death gives no experience, because a walker dying is not a creature dying. Only the Insects and the -2 sacrifice do, so it feeds the experience ramp less than a real creature would.\n- Argument: it can die before it does anything. A 3-mana, 3-loyalty walker at the A table draws attacks, and the strategy doc warns that a free outlet \"eats the removal your payoffs would draw\" (strategy:aristocrats).\n- Evidence: it was in the list until V16 and was cut with the pilot's \"lean into the combos\". No combo line completes with it.\n- Argument: it adds a second 1/1-fodder source to a list that already has Scute Swarm, Bitterblossom, Ophiomancer and Grist, Voracious Larva. The aggregate recon (S-e0f2f9c5-02, ★) describes the bracket-3 average as creature-dense, so Grist is on-theme but not scarce.\n\nALIGNMENT\n- Argument: it fits \"bodies with built-in sac outlets\" and the graveyard-fill and fodder balance.\n- Argument: it fights \"Meren's end step is the plan\", because it adds a card that wants the single return slot.\n- Argument: the draw axis, which is the short one, gets nothing from it. A deck whose Meren recursion keys on creatures may also fight the engine it is meant to feed.\n\nCUT, if he approves\n- Cankerbloom, which is a 3-mana vanilla-ish body. Its role (a 3-drop body with a modest sac or hate-piece use) is the same job Grist does, only worse.\n- This is not on his keep list, so no stated reason is needed to cut it. I did not verify Cankerbloom's text against the dossier. Run `card-dossier meren-recursion \"Cankerbloom\"` first. If it has a function Grist lacks, cut Wriggling Grub instead.\n\nTest: ask the pilot whether he wants Grist as another engine piece or as a Meren-return target. If the second, it only earns its slot if a game shows him returning it.\n\nopen: should a `/research-strategy` topic cover planeswalkers in recursion or sacrifice decks? The companion has no section on it (only strategy:aristocrats was relevant).\n\nran:\n.venv/bin/manamap pilot study meren-recursion show 021 --facts\ncat/sed data/decks/meren-recursion/decklist.txt\n.venv/bin/manamap pilot context meren-recursion --slice summary plays pilot\n.venv/bin/manamap pilot query-strategy (2 queries) --json\n.venv/bin/manamap pilot lookup-strategy strategy:aristocrats --json",
+      "cites": {
+        "facts": [
+          "S-e0f2f9c5-02",
+          "S-e0f2f9c5-03",
+          "S-e0f2f9c5-04"
+        ],
+        "strategy": [
+          "strategy:aristocrats"
+        ],
+        "rules": []
+      },
+      "added_at": "2026-11-27T22:33:51-08:00",
+      "from": "data/decks/meren-recursion/.agent-out/strategist-021.md"
+    }
+  ],
+  "call": {
+    "decision": "no-change",
+    "decided_by": [
+      "pilot",
+      "strategist"
+    ],
+    "pilot_words": "hold grist, next card coming",
+    "reading": "",
+    "at": "2026-11-27"
+  },
+  "slug_name": "grist-the-hunger-tide-is-an-interesting-planeswa",
+  "facts": [
+    {
+      "id": "S-e0f2f9c5-01",
+      "kind": "record",
+      "text": "no games logged",
+      "tier": "data",
+      "source": "log.jsonl"
+    },
+    {
+      "id": "S-e0f2f9c5-02",
+      "kind": "recon",
+      "text": "recon as of 2026-11-23: The aggregate bracket-3 list (EDHREC 'Upgraded', 2,710 decks) is a creature-dense sacrifice/reanimator deck: about 37 creatures and 35 lands. Its staples are cheap bodies whose value repeats on every Meren return. Those are ramp bodies (Sakura-Tribe Elder 89%)",
+      "tier": "coach",
+      "source": "deck_recon.json",
+      "as_of": "2026-11-23"
+    },
+    {
+      "id": "S-e0f2f9c5-03",
+      "kind": "oracle",
+      "text": "Legendary Planeswalker — Grist · {1}{B}{G} — As long as Grist isn't on the battlefield, it's a 1/1 Insect creature in addition to its other types. +1: Create a 1/1 black and green Insect creature token, then mill a card. If an Insect card was milled this way, put a loyalty counter on Grist and repeat this process. −2: You may sacrifice a creat",
+      "tier": "data",
+      "source": "cards.csv",
+      "card": "Grist, the Hunger Tide"
+    },
+    {
+      "id": "S-e0f2f9c5-04",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: Grist, Voracious Larva // Grist, the Plague Swarm (0.92), Cavalier of Night (0.87), Animate Dead (0.85)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "Grist, the Hunger Tide",
+      "neighbours": [
+        {
+          "name": "Grist, Voracious Larva // Grist, the Plague Swarm",
+          "score": 0.9213
+        },
+        {
+          "name": "Cavalier of Night",
+          "score": 0.8719
+        },
+        {
+          "name": "Animate Dead",
+          "score": 0.8528
+        }
+      ]
+    },
+    {
+      "id": "S-e0f2f9c5-05",
+      "kind": "coverage",
+      "text": "goldfish: seen",
+      "tier": "data",
+      "source": "model_coverage.card_state",
+      "card": "Grist, the Hunger Tide",
+      "state": "seen",
+      "channels": [
+        "bodies"
+      ]
+    }
+  ],
+  "goldfish_coverage": {
+    "named": 1,
+    "seen": [
+      "Grist, the Hunger Tide"
+    ],
+    "partial": [],
+    "dark": [],
+    "invisible": [],
+    "unknown": [],
+    "share": 1.0
+  },
+  "absent": [
+    {
+      "card": "Grist, the Hunger Tide",
+      "source": "log.jsonl",
+      "why": "no games logged"
+    },
+    {
+      "card": "Grist, the Hunger Tide",
+      "source": "engine.json",
+      "why": "no engine model"
+    }
+  ],
+  "decklist_sha256": "62503cb59767d1dea517722bf3a80b7d578f687888c4a1e93fca82eefc045f8b",
+  "base_decklist_sha256": null,
+  "_meta": {
+    "v": 1,
+    "built_at": "2026-11-27T22:34:36-08:00",
+    "facts": 5
+  }
+}
