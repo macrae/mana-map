@@ -87,27 +87,27 @@ A five-colour base with a lot of untapped duals. Special ones: [Cavern of Souls]
 <!-- ctx:gen numbers -->
 - **DeckCheck (external, dated):** 35/96 → bracket 3, as of 2026-10-18
 - **Proven lines:** 8 of 9 stack scenario(s) checker-passed (✓)
-- **The goldfish — one instrument.** It reads 76 of 97 distinct cards (3 DARK, 18 invisible); no blockers, no removal, no opponents. Its figures below are inputs to a study, never the call.
+- **The goldfish — one instrument.** It reads 85 of 97 distinct cards (0 DARK, 12 invisible); no blockers, no removal, no opponents. Its figures below are inputs to a study, never the call.
 Goldfish, 10,000 seeded games, measured on v1.3.0 (V6), 2026-09-20. Each group below is the share of games that have DRAWN it by turn six. No blockers and no removal: read board quality with care.
 
-- share of seeded games where the commander was CAST by turn six: **32%**
-- MEDIAN turn the goldfish kills on, not the mean: **turn 7**
-- mean turn the commander is first cast: **turn 6.949**
-- Cost reducer drawn (the deck's real curve fixer): **42%**
-- Ramp or fixing drawn: **82%**
-- Dragon payoff drawn (per-dragon trigger engine): **63%**
-- Reducer + ramp assembled (the turn-5-Ur-Dragon hand): **34%**
-- Payoff + a castable dragon by mid-game: **48%**
-- Protection or a RESPONSE held for the big turn (v1.3.0 added three: Asceticism, Mithril Coat, Stubborn Denial): **72%**
-- Dragon-restricted mana drawn (counts for nothing in mana_analysis, everything for casting a Dragon): **12%**
-- A Treasure source drawn — six in the 99, of which the model can SPEND only two: **55%**
-- THE ENTRY KILL (UNVERIFIED — no passing stack): a per-dragon DAMAGE payoff AND a way to put several Dragons on the battlefield at once: **10%**
-- THE COMBAT KILL (UNVERIFIED — no passing stack): a Dragon-damage MULTIPLIER AND a Dragon to attack with: **17%**
-- Sneak Attack drawn (cheats a Dragon in off any turn; stacks 005, 009): **13%**
+- share of seeded games where the commander was CAST by turn six: **39%**
+- MEDIAN turn the goldfish kills on, not the mean: **turn 8**
+- mean turn the commander is first cast: **turn 6.821**
+- Cost reducer drawn (the deck's real curve fixer): **45%**
+- Ramp or fixing drawn: **84%**
+- Dragon payoff drawn (per-dragon trigger engine): **65%**
+- Reducer + ramp assembled (the turn-5-Ur-Dragon hand): **37%**
+- Payoff + a castable dragon by mid-game: **51%**
+- Protection or a RESPONSE held for the big turn (v1.3.0 added three: Asceticism, Mithril Coat, Stubborn Denial): **75%**
+- Dragon-restricted mana drawn (counts for nothing in mana_analysis, everything for casting a Dragon): **13%**
+- A Treasure source drawn — six in the 99, of which the model can SPEND only two: **57%**
+- THE ENTRY KILL (UNVERIFIED — no passing stack): a per-dragon DAMAGE payoff AND a way to put several Dragons on the battlefield at once: **12%**
+- THE COMBAT KILL (UNVERIFIED — no passing stack): a Dragon-damage MULTIPLIER AND a Dragon to attack with: **19%**
+- Sneak Attack drawn (cheats a Dragon in off any turn; stacks 005, 009): **14%**
 - share of opening sevens the model would keep: **77%**
-- Engine online by turn 5: **37%** (95% CI 36%–38%) — brittle
-- A win route assembled by turn 6: **36%** (95% CI 35%–37%)
-- A win route assembled by turn 8: **44%** (95% CI 43%–45%)
+- Engine online by turn 5: **40%** (95% CI 39%–41%) — healthy
+- A win route assembled by turn 6: **39%** (95% CI 38%–40%)
+- A win route assembled by turn 8: **50%** (95% CI 49%–51%)
 - Colour on curve (lands + rocks): W 88%, U 88%, B 73%, R 82%, G 91%
 - Forge (an optional probe, not a gate): last run 2026-09-10, 12/40 won (35% (95% CI 22%–52%)) on V4 — on an older list
 <!-- /ctx:gen numbers -->
@@ -139,6 +139,7 @@ The pilot's own words are the source here. The record above has the tally; games
 ## Studies
 
 <!-- ctx:gen studies -->
+- **007 open** (—) — eh, we have enough green I feel like... ok we need more white and black dragons, and we can cut steel hellkite, it feels of base now :) more · on `spirit-v1` · open · goldfish saw 1/1 named cards
 - **006 approve** (pilot, deck-doctor, card-scout) — multi-colored dragons count for many different colors, so it's a way to increase color distribution... what type of dragon optimizations exi · on `spirit-v1` · 2026-11-28 · “yes, Galazeth Prismari in for Gadrak, the Crown-Scourge! excellent choice! ... nicol bolas is too expensive!!! Sonic Shr”
 - **005 approve** (pilot, deck-doctor) — open a study for Mox Jasper and Scaled nurturer on the Spirit Dragons branch (spirit-v1). it's objective is still reigning hell fire, but we · on `spirit-v1` · 2026-11-28 · goldfish saw 3/3 named cards · “hold Nurturer and Jasper; no change; stage Ziatora for Thunderbreak”
 - **004 approve** (pilot, deck-doctor) — move on to Call the Spirit Dragons ... we should measure how often we have a dragon of each color ... maintaining our sharp, flying, targete · on `spirit-v1` · 2026-11-28 · goldfish saw 1/1 named cards · “Call the Spirit Dragons for Garruk's sounds right...”
