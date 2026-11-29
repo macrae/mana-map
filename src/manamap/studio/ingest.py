@@ -84,7 +84,7 @@ def issues(rec: dict) -> list[str]:
         out.append("white-label with no real card named")
     said = rec["identity"].upper() if re.fullmatch(r"[WUBRG]+", rec["identity"].upper()) else ""
     ruled = rules_identity(rec["mana_cost"], rec["oracle"], rec["subtype"])
-    if set(said) != set(ruled):
+    if rec["identity"] and set(said) != set(ruled):     # a blank column claims nothing
         out.append(f"colour identity column says {said or 'colourless'}, "
                    f"the card's symbols make it {ruled or 'colourless'}")
     if "name open" in rec["name"].lower():
