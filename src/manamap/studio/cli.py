@@ -27,6 +27,13 @@ def add_parser(subparsers) -> None:
     art.add_argument("cards", nargs="*", help="card numbers or names (default: none)")
     art.add_argument("--n", type=int, default=1, help="candidates per card")
     art.add_argument("--dry-run", action="store_true", help="print the prompt, spend nothing")
+    art.add_argument("--go", action="store_true",
+                     help="actually call OpenAI (without it every run is a dry run)")
+    art.add_argument("--again", action="store_true",
+                     help="pay for a prompt that already has candidates")
+    art.add_argument("--model", help="image model (default: art.DEFAULT_MODEL)")
+    art.add_argument("--size", help="WxH, edges multiples of 16 (default: art.DEFAULT_SIZE)")
+    art.add_argument("--quality", help="low|medium|high|xhigh|max (default: high)")
 
     nb = sub.add_parser("neighbors", help="each card's nearest REAL cards in CardBERT space")
     nb.add_argument("slug")

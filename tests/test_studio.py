@@ -267,3 +267,102 @@ def test_the_newest_flavor_proposal_is_the_one_the_viewer_reviews(private):
     (d / "007-flavor.json").write_text('{"title": "new", "rows": [{"num": 1}]}')
     (d / "008-other.json").write_text('{"title": "not flavour"}')
     assert server.flavor_proposal("demo")["title"] == "new"
+
+
+# --- generation: the style card, the references, the call ---------------------------
+
+STYLE_CARD = """# Style card
+## A. What the nearest real cards teach (never sent)
+| A real card by A Real Artist | lesson |
+## B. The style card (this is what feeds the prompt)
+**Moment.** Dawn at the dojo, a rising kick.
+---
+## C. Fed back into the story
+- the east doors
+"""
+
+
+def _set_with_card(private, tie="Levi"):
+    root = private / "demo"
+    (root / "art" / "5").mkdir(parents=True)
+    (root / "style.md").write_text("Painterly.")
+    (root / "art" / "5" / "style-card.md").write_text(STYLE_CARD)
+    return {"num": 5, "name": "Levi", "type_line": "Legendary Creature — Human Monk",
+            "art_direction": "A kick.", "tie": tie}
+
+
+def _png(path, size=(40, 30)):
+    from PIL import Image
+    path.parent.mkdir(parents=True, exist_ok=True)
+    Image.new("RGB", size, (200, 30, 30)).save(path)
+    return path
+
+
+def test_only_the_style_cards_own_description_reaches_the_prompt(private):
+    """The generator never sees real art or reads a real artist's name: section A (the study
+    notes on real cards) and C stay home; B is the prompt. Put the whole file in and A leaks."""
+    card = _set_with_card(private)
+    p = art.prompt("demo", card)
+    assert "Dawn at the dojo, a rising kick." in p and p.startswith("Painterly.")
+    assert "A Real Artist" not in p and "real card" not in p and "east doors" not in p
+    assert "no text" in p
+
+
+def test_references_are_base_images_then_the_tied_people_and_never_outside_the_set(private):
+    card = _set_with_card(private, tie="Sean and Levi")
+    root = private / "demo"
+    base = _png(root / "art" / "5" / "base" / "mock.png")
+    levi = _png(root / "photos" / "levi" / "face.jpg")
+    sean = _png(root / "photos" / "sean" / "face.jpg")
+    _png(root / "photos" / "alice" / "cat.jpg")                   # not tied to this card
+    outside = _png(private / "style-refs" / "real-card-art.jpg")   # a real card's art
+    (root / "photos" / "levi" / "sneaky.jpg").symlink_to(outside)
+    got = art.references("demo", card)
+    assert got[0] == base.resolve()
+    assert set(got) == {base.resolve(), levi.resolve(), sean.resolve()}
+    assert outside.resolve() not in got
+
+
+def test_a_generation_writes_candidates_records_its_cost_and_never_pays_twice(private):
+    import base64
+    import io
+
+    from PIL import Image
+    card = _set_with_card(private)
+    _png(private / "demo" / "photos" / "levi" / "face.jpg", size=(3000, 4000))
+    buf = io.BytesIO()
+    Image.new("RGB", (8, 6)).save(buf, "PNG")
+    sent = []
+
+    class Resp:
+        status_code = 200
+        def json(self):
+            return {"data": [{"b64_json": base64.b64encode(buf.getvalue()).decode()}] * 2,
+                    "usage": {"input_tokens": 1500, "output_tokens": 6000,
+                              "input_tokens_details": {"image_tokens": 1000,
+                                                       "text_tokens": 500}}}
+
+    def post(url, **kw):
+        sent.append((url, kw))
+        return Resp()
+
+    rec = art.generate("demo", card, n=2, post=post, key="test")
+    url, kw = sent[0]
+    assert url.endswith("/images/edits") and kw["data"]["n"] == "2"
+    from PIL import Image as I
+    uploaded = I.open(io.BytesIO(kw["files"][0][1][1]))
+    assert max(uploaded.size) <= art.MAX_EDGE and not uploaded.getexif()
+    assert rec["written"] == [f"{rec['hash']}-1.png", f"{rec['hash']}-2.png"]
+    assert rec["cost_usd"] == round((1000 * 8 + 500 * 5 + 6000 * 30) / 1e6, 4)
+    d = private / "demo" / "art" / "5"
+    assert (d / f"{rec['hash']}.prompt.txt").exists()
+    with pytest.raises(SystemExit):
+        art.generate("demo", card, n=2, post=post, key="test")
+    assert len(sent) == 1
+    again = art.generate("demo", card, n=2, post=post, key="test", again=True)
+    assert again["written"] == [f"{rec['hash']}-3.png", f"{rec['hash']}-4.png"]
+    assert len(json.loads((d / f"{rec['hash']}.calls.json").read_text())) == 2
+
+
+def test_a_model_missing_from_the_checked_price_table_has_no_cost():
+    assert art.cost({"output_tokens": 10}, "some-future-model") is None
