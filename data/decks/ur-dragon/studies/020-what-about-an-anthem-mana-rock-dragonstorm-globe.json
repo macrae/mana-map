@@ -1,0 +1,242 @@
+{
+  "id": "020",
+  "slug": "ur-dragon",
+  "branch": "spirit-v1",
+  "question": "what about an anthem mana rock? Dragonstorm Globe",
+  "opened": "2026-11-28",
+  "decided_at": "2026-11-28",
+  "cards": [
+    "Dragonstorm Globe"
+  ],
+  "swap": {
+    "out": null,
+    "in": "Dragonstorm Globe"
+  },
+  "contributions": [],
+  "call": {
+    "decision": "no-change",
+    "decided_by": [
+      "pilot"
+    ],
+    "pilot_words": "ok, no on  Dragonstorm Globe then :)",
+    "reading": "Dragonstorm Globe does a three-mana rock's job no better than Dragon's Hoard, which draws, or Chromatic Lantern, which fixes every land; its counter is a flat buff. The goldfish could not separate the three rocks, so it decided nothing.",
+    "at": "2026-11-28"
+  },
+  "slug_name": "what-about-an-anthem-mana-rock-dragonstorm-globe",
+  "facts": [
+    {
+      "id": "S-2967886e-01",
+      "kind": "record",
+      "text": "7 game(s): 3W 4L; how they ended: won 3, mana-drought 2, politics 2",
+      "tier": "data",
+      "source": "log.jsonl + log_causes.json",
+      "as_of": "2026-09-29",
+      "n": 7,
+      "figure": {
+        "win": 3,
+        "loss": 4
+      }
+    },
+    {
+      "id": "S-2967886e-02",
+      "kind": "deckcheck",
+      "text": "DeckCheck bracket 3 score 35/96 as of 2026-10-18",
+      "tier": "data",
+      "source": "deckcheck.json",
+      "as_of": "2026-10-18",
+      "figure": 35
+    },
+    {
+      "id": "S-2967886e-03",
+      "kind": "oracle",
+      "text": "Artifact · {3} — Each Dragon you control enters with an additional +1/+1 counter on it. {T}: Add one mana of any color.",
+      "tier": "data",
+      "source": "cards.csv",
+      "card": "Dragonstorm Globe"
+    },
+    {
+      "id": "S-2967886e-04",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: Dragon's Hoard (0.98), Arcane Signet (0.98), Chromatic Lantern (0.98)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "Dragonstorm Globe",
+      "neighbours": [
+        {
+          "name": "Dragon's Hoard",
+          "score": 0.9808
+        },
+        {
+          "name": "Arcane Signet",
+          "score": 0.9787
+        },
+        {
+          "name": "Chromatic Lantern",
+          "score": 0.9781
+        }
+      ]
+    },
+    {
+      "id": "S-2967886e-05",
+      "kind": "coverage",
+      "text": "goldfish: seen",
+      "tier": "data",
+      "source": "model_coverage.card_state",
+      "card": "Dragonstorm Globe",
+      "state": "seen",
+      "channels": [
+        "mana"
+      ]
+    },
+    {
+      "id": "S-2967886e-06",
+      "kind": "decision",
+      "text": "decision 010 propose (2026-11-28): pilot 2026-11-28: 'yes, open the study and propose it as v1.4.0' -- still reigning hell fire; Call the Spirit Dragons for the indestructible piece and the five-",
+      "tier": "coach",
+      "source": "decisions.jsonl",
+      "as_of": "2026-11-28"
+    },
+    {
+      "id": "S-2967886e-07",
+      "kind": "decision",
+      "text": "decision 011 amend (2026-11-28): pilot 2026-11-28: 'yes, open the study and propose it as v1.4.0' -- still reigning hell fire; Call the Spirit Dragons for the indestructible piece and the five-",
+      "tier": "coach",
+      "source": "decisions.jsonl",
+      "as_of": "2026-11-28"
+    },
+    {
+      "id": "S-2967886e-08",
+      "kind": "decision",
+      "text": "decision 012 amend (2026-11-28): pilot 2026-11-28: 'yes, open the study and propose it as v1.4.0' -- still reigning hell fire; Call the Spirit Dragons for the indestructible piece and the five-",
+      "tier": "coach",
+      "source": "decisions.jsonl",
+      "as_of": "2026-11-28"
+    },
+    {
+      "id": "S-2967886e-09",
+      "kind": "goldfish_profile",
+      "text": "goldfish, 1 of 1 named card(s) read: 12 rows better, 3 worse, 6 no call over 10000 paired games. No blockers, no removal, no opponents: the rows are one input, never the call.",
+      "tier": "data",
+      "source": "branches/spirit-v1/net_change.json",
+      "instrument": "goldfish",
+      "current": true,
+      "coverage_share": 1.0,
+      "n": 10000
+    },
+    {
+      "id": "S-2967886e-10",
+      "kind": "goldfish_row",
+      "text": "damage @T10: 75.09 -> 97.84, a change of +22.74 (+30%) [15.0134, 30.474] — better",
+      "tier": "data",
+      "source": "branches/spirit-v1/net_change.json#damage @T10",
+      "instrument": "goldfish",
+      "figure": 22.7437,
+      "ci95": [
+        15.0134,
+        30.474
+      ],
+      "measure": "damage @T10",
+      "verdict": "better"
+    },
+    {
+      "id": "S-2967886e-11",
+      "kind": "goldfish_row",
+      "text": "killed by T10: no call — the gap of 0.005 is smaller than the 0.006 this run can resolve [-0.0094, -0.0008] — noise",
+      "tier": "data",
+      "source": "branches/spirit-v1/net_change.json#killed by T10",
+      "instrument": "goldfish",
+      "figure": -0.0051,
+      "ci95": [
+        -0.0094,
+        -0.0008
+      ],
+      "measure": "killed by T10",
+      "verdict": "noise"
+    },
+    {
+      "id": "S-2967886e-12",
+      "kind": "goldfish_row",
+      "text": "board power @T6: 14.04 -> 13.65, a change of -0.39 (-3%) [-0.5431, -0.2357] — worse",
+      "tier": "data",
+      "source": "branches/spirit-v1/net_change.json#board power @T6",
+      "instrument": "goldfish",
+      "figure": -0.3894,
+      "ci95": [
+        -0.5431,
+        -0.2357
+      ],
+      "measure": "board power @T6",
+      "verdict": "worse"
+    },
+    {
+      "id": "S-2967886e-13",
+      "kind": "goldfish_row",
+      "text": "extra cards by T8: 1.39 -> 1.30, a change of -0.09 (-6%) [-0.1197, -0.0521] — worse",
+      "tier": "data",
+      "source": "branches/spirit-v1/net_change.json#extra cards by T8",
+      "instrument": "goldfish",
+      "figure": -0.0859,
+      "ci95": [
+        -0.1197,
+        -0.0521
+      ],
+      "measure": "extra cards by T8",
+      "verdict": "worse"
+    },
+    {
+      "id": "S-2967886e-14",
+      "kind": "goldfish_row",
+      "text": "missed drop by T5: no call — the gap of 0.004 is smaller than the 0.011 this run can resolve [-0.0036, 0.0116] — noise",
+      "tier": "data",
+      "source": "branches/spirit-v1/net_change.json#missed drop by T5",
+      "instrument": "goldfish",
+      "figure": 0.004,
+      "ci95": [
+        -0.0036,
+        0.0116
+      ],
+      "measure": "missed drop by T5",
+      "verdict": "noise"
+    },
+    {
+      "id": "S-2967886e-15",
+      "kind": "goldfish_row",
+      "text": "mulliganed: no call — the gap of 0.003 is smaller than the 0.007 this run can resolve [-0.0081, 0.0021] — noise",
+      "tier": "data",
+      "source": "branches/spirit-v1/net_change.json#mulliganed",
+      "instrument": "goldfish",
+      "figure": -0.003,
+      "ci95": [
+        -0.0081,
+        0.0021
+      ],
+      "measure": "mulliganed",
+      "verdict": "noise"
+    }
+  ],
+  "goldfish_coverage": {
+    "named": 1,
+    "seen": [
+      "Dragonstorm Globe"
+    ],
+    "partial": [],
+    "dark": [],
+    "invisible": [],
+    "unknown": [],
+    "share": 1.0
+  },
+  "absent": [
+    {
+      "card": "Dragonstorm Globe",
+      "source": "deck_recon.json",
+      "why": "no dated recon"
+    }
+  ],
+  "decklist_sha256": "59555b3070f39e4d5a519ab25a98531dd77f2ab4a4a09bbdcc3b074ae9645dbb",
+  "base_decklist_sha256": "99419d5b9145729b8c8fc3fd58c8e7bc5de71e6ba5af37ba4436c0ab84525170",
+  "_meta": {
+    "v": 1,
+    "built_at": "2026-11-28T22:51:39-08:00",
+    "facts": 15
+  }
+}
