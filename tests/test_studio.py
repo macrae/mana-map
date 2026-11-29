@@ -220,3 +220,12 @@ def test_prototypes_are_indexed_by_their_card_number(private):
         (d / f).write_bytes(b"x")
     assert server.prototypes("demo") == {"0": ["000-style.png"], "4": ["004-charlotte.png"],
                                          "19": ["019-warp.png"]}
+
+
+def test_a_reskin_changed_on_purpose_is_not_a_mismatch():
+    real = "Create two 1/1 colorless Spirit creature tokens."
+    ours = card("Chinatown", "Sokenzan", "Create two 1/1 red Cat creature tokens.")
+    assert verify.check(ours, {"Sokenzan": real}, {})["status"] == "differs"
+    ours["text_source"] = "Modified: lion dancers are Cats"
+    row = verify.check(ours, {"Sokenzan": real}, {})
+    assert row["status"] == "modified by design" and row["proposed"] == real

@@ -53,7 +53,10 @@ def check(card: dict, oracle: dict, pool: dict) -> dict:
     want = oracle[real]
     names = (real, short(real), card["name"], short(card["name"]))
     same = fold(card["oracle"], *names) == fold(want, *names)
-    row["status"] = "match" if same else "differs"
+    # A reskin the designer changed on purpose says so in its text source ("Modified: …");
+    # it still shows the real text beside it, but it is not a mismatch to fix.
+    on_purpose = (card.get("text_source") or "").lower().startswith("modified")
+    row["status"] = "match" if same else ("modified by design" if on_purpose else "differs")
     if not same:
         row["csv"] = card["oracle"]
         row["proposed"] = rename(want, real, card["name"])
@@ -104,9 +107,12 @@ def verify(slug: str) -> dict:
 def main(args) -> int:
     payload = verify(args.slug)
     rows = payload["rows"]
-    bad = [r for r in rows if r["status"] != "match" or "cost" in r or "game_changer" in r]
+    OK = ("match", "modified by design")
+    bad = [r for r in rows if r["status"] not in OK or "cost" in r or "game_changer" in r]
     print(f"{args.slug}: {payload['checked']} reskins checked against the corpus; "
-          f"{len(rows) - len(bad)} clean, {len(bad)} to look at")
+          f"{len(rows) - len(bad)} clean, {len(bad)} to look at"
+          + (f" ({sum(r['status'] == 'modified by design' for r in rows)} modified by design)"
+             if any(r['status'] == 'modified by design' for r in rows) else ""))
     for r in bad:
         bits = [r["status"]]
         if "cost" in r:

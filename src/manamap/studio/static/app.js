@@ -21,7 +21,7 @@
   }
 
   const artOf = c => { const a = S.art[String(c.num)]; return a && a.selected ? `/art/${a.selected}` : null; };
-  const verifyBad = c => { const r = S.verifyBy[c.num]; return r && (r.status !== 'match' || r.cost || r.game_changer); };
+  const verifyBad = c => { const r = S.verifyBy[c.num]; return r && (r.status === 'differs' || r.cost || r.game_changer); };
   const openFb = k => (S.fbBy[k] || []).filter(f => f.status !== 'done');
 
   function visible() {
@@ -111,7 +111,7 @@
       <h2>#${c.num} ${esc(c.name)} <button id="ed-open" class="ghost small">${editing ? 'Editing…' : 'Edit card'}</button></h2>
       <div class="meta">${esc(c.group)}${c.plays_as ? ' · plays as <b>' + esc(c.plays_as) + '</b>' : ''} · ${esc(c.tie)}${c.game_changer ? ' · Game Changer' : ''}</div>
       ${c.issues.length ? `<div class="warn">${c.issues.map(esc).join('<br>')}</div>` : ''}
-      ${v && v.status !== 'match' ? `<div class="warn diff"><b>Text differs from ${esc(c.plays_as)}</b>
+      ${v && v.status !== 'match' ? `<div class="warn diff"><b>${v.status === 'differs' ? 'Text differs from' : 'Modified by design from'} ${esc(c.plays_as)}</b>
           <dt>CSV</dt><dd>${esc(v.csv)}</dd><dt>Real card (renamed)</dt><dd>${esc(v.proposed)}</dd></div>` : ''}
       ${v && v.cost ? `<div class="warn">Cost ${esc(v.cost.csv)} vs real ${esc(v.cost.real)}</div>` : ''}
       ${editing ? editForm(c) : `<dl>
