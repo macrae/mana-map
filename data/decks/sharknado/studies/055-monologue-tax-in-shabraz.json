@@ -1,0 +1,259 @@
+{
+  "id": "055",
+  "slug": "sharknado",
+  "branch": "jaws-v1",
+  "question": "monologue tax in Shabraz!?!??!",
+  "opened": "2026-11-29",
+  "decided_at": "2026-11-29",
+  "cards": [
+    "Monologue Tax"
+  ],
+  "swap": {
+    "out": null,
+    "in": "Monologue Tax"
+  },
+  "contributions": [
+    {
+      "agent": "strategist",
+      "model": "sonnet",
+      "text": "NO CHANGE — Monologue Tax is a real but slow Treasure source here, duplicating Smothering Tithe's job; it doesn't clearly beat anything on jaws-v1.\n\n1. Trigger rate (argument; no per-turn spell counts in the captain's log or the opponent NOTES.md grepped — krenko-tokens, purphoros-pingers, magda-treasure): the A table (Krenko, Purphoros, Tiny Bones) is fast and cheap-spell-heavy, so second spells land from ~T3; slower B-team seats (Golem, Magda) rarely cast two a turn before T5. A 3-mana permanent that makes no mana on our turn. Grand Abolisher turns off its triggers on our turn only (minor). S-d6d26694-04 oracle. strategy:tempo: \"bounce and taxes buy turns, not wins\" — convert tax into engines.\n2. Vs Smothering Tithe (argument): nearest neighbour 0.89 (S-d6d26694-05). Tithe fires on every opponent draw and has a record — game 009's Tithe plus a Jace's Archivist wheel paid \"a huge pile of Treasure\" (pilot log). Draws happen every turn, second spells don't. Rhystic Study, Esper Sentinel, Faerie Mastermind already tax the table; a third tax piece is mostly redundancy; Bard doubles whichever is out; Tithe gets better with wheels, Monologue Tax doesn't.\n3. Treasure to the clock (argument): partly — funds Humans and flying activations (\"spend the Treasure\", game 009 lesson); draws/discards/wheels nothing; only Jaws (ping on a Blood or Treasure sacrifice) turns it into damage. The problem is a slow start with too few permanents (logs 001, 002, 003, 005, 007); a reactive 3-mana enchantment doesn't fix it.\n4. Goldfish (evidence, caveat): \"seen\" but no opponent spells, so it never triggers there; damage @T10 309.97 -> 219.65, board power @T6 17.17 -> 16.56, extra cards by T8 26.95 -> 21.30 (S-d6d26694-08, -10, -11) show only slot cost, not benefit; cannot decide this.\n5. Slot: none. Nearest cut a rock (Fellwar Stone or a Talisman), but trading real ramp for conditional ramp is the opposite of an upgrade; a tax card without a clear cut is filler.\nopen: count opponents' spells per turn from game 008's log / the A-table seats if a number is wanted; /research-strategy topic on Treasure-tax enchantments in multiplayer.",
+      "cites": {
+        "facts": [
+          "S-d6d26694-04",
+          "S-d6d26694-05",
+          "S-d6d26694-08"
+        ],
+        "strategy": [
+          "strategy:tempo"
+        ],
+        "rules": [
+          "219.65",
+          "309.97"
+        ]
+      },
+      "added_at": "2026-11-29T12:17:54-08:00",
+      "from": "/private/tmp/claude-501/-Users-michellemacrae-mana-map/6a45df4c-e7d8-4f53-9cb9-a4ea8b688d55/scratchpad/strategist-055.md"
+    },
+    {
+      "agent": "deck-doctor",
+      "text": "# Study 055 — \"monologue tax in Shabraz!?!??!\" (jaws-v1)\n\n**Call: NO CHANGE.** It is a fine card, and it is not clearly better than anything on jaws-v1.\n\n## What decided it\n- **It does not grow with wheels, and Tithe does.** Monologue Tax gives at most one Treasure per opponent per turn: it triggers only on an opponent's *second* spell each turn. Smothering Tithe triggers on every card an opponent draws. Log 009: one wheel, \"Everyone drew about five. Tithe made 14 treasure.\" The same wheel gets about 3 from Monologue Tax, one turn at a time. This deck pays off on mass draws, so Tithe is the card that fits. The pilot's own rule is that a slot is earned by something that scales.\n- **Grand Abolisher on jaws-v1 switches it off on our turn.** Opponents cast nothing on our turn, so it fires only on their turns.\n- **It is slower than the rocks.** It costs 3 and makes nothing the turn it lands, or ever on our own turn. Sol Ring, Arcane Signet, Fellwar Stone, Izzet Signet and both Talismans cost 1–2 and make mana the next turn. That is what puts Shabraz down on turn 4–5. Ramp is already **OVER: 13 copies against a 10–12 band** (deck-audit --branch jaws-v1; \"36–38 lands, 10–12 ramp…\", strategy:deckbuilding.ratios). Monologue Tax is tagged `ramp:treasure`, so any swap keeps it at 13.\n- **The log cannot give us a trigger rate.** None of the 9 entries counts how many spells opponents cast per turn. What the log does show: optimized seats aiming to win \"around turn four\" (008, Oliver's), Goblin Storm on the other side (004/005) and Magda's cheap dwarves (009). Those tables would trigger it often. B-team seats like the Golem deck would not. This is argument, not measurement, and it is a gap.\n- **The goldfish cannot see the trigger.** model-coverage lists it as \"seen\", but `treasure_profile` returns `(1, 'unmodelled')` on its text. The goldfish has no opponent spells, so it models a 3-mana enchantment that does nothing. The try rows in the facts (damage @T10 −90, extra cards −5.65, missed drop +3/100) price a dead card in the slot. They say nothing about this card. They decided nothing.\n\n## If he wants it anyway: the one cut\n**Talisman of Conviction** (2-mana rock, taps for R or W).\n- **Why that rock:** colour-sources is UNDER only on blue (U 34 against 36). Conviction is the one coloured rock on the branch that makes no blue. Cutting Izzet Signet, Talisman of Creativity, Arcane Signet or Fellwar Stone would deepen the blue shortfall. Sol Ring is never the cut.\n- **What is lost:** a turn-2 accelerant. Shabraz on turn 4 gets worse. You trade mana you can count on now for conditional mana from turn 4 onward.\n- **What is gained:** about 1–3 Treasure per turn cycle at a fast table, which also feeds Jaws. That is a sideways trade, not an upgrade.\n- Lands stay at 37 (none touched), ramp stays at 13, and nothing goes into a two-card infinite.\n\n## Game Changers\nMonologue Tax is **not** a Game Changer (cards.csv `game_changer: False`). Smothering Tithe is. jaws-v1 runs Consecrated Sphinx, Rhystic Study and Smothering Tithe, so it is at 3/3. Adding Monologue Tax keeps it at 3. Swapping it *for* Tithe would free a slot, but Tithe is the better card here (log 009), so that is not a proposal.\n\n## Gaps\n- No spells-per-turn count for any opponent at his tables. One night of tally marks would settle the trigger rate.",
+      "cites": {
+        "facts": [],
+        "strategy": [
+          "strategy:deckbuilding.ratios"
+        ],
+        "rules": [
+          "100"
+        ]
+      },
+      "added_at": "2026-11-29T12:19:06-08:00",
+      "from": "data/decks/sharknado/.agent-out/deck-doctor-055.md"
+    }
+  ],
+  "call": {
+    "decision": "no-change",
+    "decided_by": [
+      "pilot",
+      "strategist",
+      "deck-doctor"
+    ],
+    "pilot_words": "cool, no change.",
+    "reading": "",
+    "at": "2026-11-29"
+  },
+  "slug_name": "monologue-tax-in-shabraz",
+  "facts": [
+    {
+      "id": "S-d6d26694-01",
+      "kind": "record",
+      "text": "9 game(s): 0W 6L; how they ended: raced 4, combo 3, stalled 1, won 1",
+      "tier": "data",
+      "source": "log.jsonl + log_causes.json",
+      "as_of": "2026-11-12",
+      "n": 9,
+      "figure": {
+        "win": 0,
+        "loss": 6
+      }
+    },
+    {
+      "id": "S-d6d26694-02",
+      "kind": "deckcheck",
+      "text": "DeckCheck bracket 3 score 39/96 as of 2026-10-28 (an older list)",
+      "tier": "data",
+      "source": "deckcheck.json",
+      "as_of": "2026-10-28",
+      "figure": 39
+    },
+    {
+      "id": "S-d6d26694-03",
+      "kind": "recon",
+      "text": "recon as of 2026-11-20: Nobody builds Shabraz-first at scale on the PAIR. EDHREC's 3,974 Brallin//Shabraz decks are a wheel/discard deck in every filter the brief asked for: the Upgraded (bracket 3, 339 decks) page's top non-mana cards are Windfall 74%, Faithless Looting 70%, Frantic",
+      "tier": "coach",
+      "source": "deck_recon.json",
+      "as_of": "2026-11-20"
+    },
+    {
+      "id": "S-d6d26694-04",
+      "kind": "oracle",
+      "text": "Enchantment · {2}{W} — Whenever an opponent casts their second spell each turn, you create a Treasure token.",
+      "tier": "data",
+      "source": "cards.csv",
+      "card": "Monologue Tax"
+    },
+    {
+      "id": "S-d6d26694-05",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: Smothering Tithe (0.89), Prismari Command (0.87), Kitsa, Otterball Elite (0.73)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "Monologue Tax",
+      "neighbours": [
+        {
+          "name": "Smothering Tithe",
+          "score": 0.894
+        },
+        {
+          "name": "Prismari Command",
+          "score": 0.8738
+        },
+        {
+          "name": "Kitsa, Otterball Elite",
+          "score": 0.7339
+        }
+      ]
+    },
+    {
+      "id": "S-d6d26694-06",
+      "kind": "coverage",
+      "text": "goldfish: seen",
+      "tier": "data",
+      "source": "model_coverage.card_state",
+      "card": "Monologue Tax",
+      "state": "seen",
+      "channels": [
+        "bodies"
+      ]
+    },
+    {
+      "id": "S-d6d26694-07",
+      "kind": "goldfish_profile",
+      "text": "goldfish, 1 of 1 named card(s) read: 6 rows better, 9 worse, 3 no call over 10000 paired games. No blockers, no removal, no opponents: the rows are one input, never the call.",
+      "tier": "data",
+      "source": "branches/jaws-v1/net_change.json",
+      "instrument": "goldfish",
+      "current": true,
+      "coverage_share": 1.0,
+      "n": 10000
+    },
+    {
+      "id": "S-d6d26694-08",
+      "kind": "goldfish_row",
+      "text": "damage @T10: 309.97 -> 219.65, a change of -90.32 (-29%) [-98.4878, -82.1512] — worse",
+      "tier": "data",
+      "source": "branches/jaws-v1/net_change.json#damage @T10",
+      "instrument": "goldfish",
+      "figure": -90.3195,
+      "ci95": [
+        -98.4878,
+        -82.1512
+      ],
+      "measure": "damage @T10",
+      "verdict": "worse"
+    },
+    {
+      "id": "S-d6d26694-09",
+      "kind": "goldfish_row",
+      "text": "killed by T10: no call — the gap of 0.001 is smaller than the 0.003 this run can resolve [-0.0027, 0.0009] — noise",
+      "tier": "data",
+      "source": "branches/jaws-v1/net_change.json#killed by T10",
+      "instrument": "goldfish",
+      "figure": -0.0009,
+      "ci95": [
+        -0.0027,
+        0.0009
+      ],
+      "measure": "killed by T10",
+      "verdict": "noise"
+    },
+    {
+      "id": "S-d6d26694-10",
+      "kind": "goldfish_row",
+      "text": "board power @T6: 17.17 -> 16.56, a change of -0.61 (-4%) [-0.8778, -0.3396] — worse",
+      "tier": "data",
+      "source": "branches/jaws-v1/net_change.json#board power @T6",
+      "instrument": "goldfish",
+      "figure": -0.6087,
+      "ci95": [
+        -0.8778,
+        -0.3396
+      ],
+      "measure": "board power @T6",
+      "verdict": "worse"
+    },
+    {
+      "id": "S-d6d26694-11",
+      "kind": "goldfish_row",
+      "text": "extra cards by T8: 26.95 -> 21.30, a change of -5.65 (-21%) [-6.0321, -5.2643] — worse",
+      "tier": "data",
+      "source": "branches/jaws-v1/net_change.json#extra cards by T8",
+      "instrument": "goldfish",
+      "figure": -5.6482,
+      "ci95": [
+        -6.0321,
+        -5.2643
+      ],
+      "measure": "extra cards by T8",
+      "verdict": "worse"
+    },
+    {
+      "id": "S-d6d26694-12",
+      "kind": "goldfish_row",
+      "text": "missed drop by T5: 31 games in 100 -> 34 in 100, a swing of 3 games per 100 [0.0171, 0.0335] — worse",
+      "tier": "data",
+      "source": "branches/jaws-v1/net_change.json#missed drop by T5",
+      "instrument": "goldfish",
+      "figure": 0.0253,
+      "ci95": [
+        0.0171,
+        0.0335
+      ],
+      "measure": "missed drop by T5",
+      "verdict": "worse"
+    },
+    {
+      "id": "S-d6d26694-13",
+      "kind": "goldfish_row",
+      "text": "mulliganed: 18 games in 100 -> 19 in 100, a swing of 1 games per 100 [0.0063, 0.0171] — worse",
+      "tier": "data",
+      "source": "branches/jaws-v1/net_change.json#mulliganed",
+      "instrument": "goldfish",
+      "figure": 0.0117,
+      "ci95": [
+        0.0063,
+        0.0171
+      ],
+      "measure": "mulliganed",
+      "verdict": "worse"
+    }
+  ],
+  "goldfish_coverage": {
+    "named": 1,
+    "seen": [
+      "Monologue Tax"
+    ],
+    "partial": [],
+    "dark": [],
+    "invisible": [],
+    "unknown": [],
+    "share": 1.0
+  },
+  "absent": [],
+  "decklist_sha256": "48a37719c5fd1e02c13be00a71183225a81619a19ae9620f8159f9de32199820",
+  "base_decklist_sha256": "55ebf09cf33fe6ea4303b8f4d0fec52a3237bb8b3e7cf90901f1ad3df5539969",
+  "_meta": {
+    "v": 1,
+    "built_at": "2026-11-29T12:31:15-08:00",
+    "facts": 13
+  }
+}

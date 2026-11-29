@@ -1075,6 +1075,24 @@
    }
   },
   "rows": {
+   "Call the Spirit Dragons ready by T10": {
+    "scale": "against the games themselves",
+    "unit": "rate",
+    "what": "The share of games where Call the Spirit Dragons is on the battlefield and the Dragons cover all five colours by the end of turn 10 -- its win at the next upkeep.",
+    "why": "Call is the branch's alternate win; this is how often it is live."
+   },
+   "Dragon colours @T8": {
+    "scale": "out of five",
+    "unit": "mean",
+    "what": "How many of the five colours our Dragons cover at the end of turn 8, one Dragon a colour (a gold Dragon fills any one of its colours), averaged over every game.",
+    "why": "The pilot (2026-11-28): \"make sure the goldfish metrics are measuring the right thing too... distribution of dragons on the board\". Call the Spirit Dragons wins when five Dragons cover all five."
+   },
+   "Dragons cover all five colours by T10": {
+    "scale": "against the games themselves",
+    "unit": "rate",
+    "what": "The share of games where, by the end of turn 10, five different Dragons we control cover the five colours.",
+    "why": "The board Call the Spirit Dragons needs, whether or not Call is drawn."
+   },
    "a 5+ drop via Meren by T6": {
     "scale": "against the games themselves",
     "unit": "rate",
@@ -1239,6 +1257,48 @@
     "unit": "mean",
     "what": "For every creature of mana value 5+ that entered by turn 10, the turns between its arrival and the first turn that game's own mana could have cast it (11 if it never could), floored at zero; summed per game, averaged.",
     "why": "The cheat dividend: what the graveyard engine buys over hard-casting. A hard-cast body saves nothing; a turn-3 Animate Dead on a turn-8 Archon saves five."
+   },
+   "turns until the watched card is castable": {
+    "scale": "turns; a game that never gets there counts as turn 11",
+    "unit": "mean",
+    "what": "The mean turn the watched card first becomes payable (as in the rows above), a game that never pays it by turn 10 counted as 11. It is the area above the curve of those rows: lower is the curve pushed left.",
+    "why": "The pilot (2026-11-28): \"we want to push the area of the curve to the left\"."
+   },
+   "watched card castable by T10": {
+    "scale": "against the games themselves",
+    "unit": "rate",
+    "what": "The share of games whose mana, after the turn-10 land drop and before anything is cast, could pay the card the deck names in `castable_watch` -- lands, rocks, Treasures, colour sources, the commander's discount and every cost reducer out -- whether or not the card is in hand.",
+    "why": "The ramp's curve into a named card, one turn at a time (the pilot, 2026-11-28: \"I want it measured across T5, T6, T7, T8, T9 and T10\")."
+   },
+   "watched card castable by T5": {
+    "scale": "against the games themselves",
+    "unit": "rate",
+    "what": "The share of games whose mana, after the turn-5 land drop and before anything is cast, could pay the card the deck names in `castable_watch` -- lands, rocks, Treasures, colour sources, the commander's discount and every cost reducer out -- whether or not the card is in hand.",
+    "why": "The ramp's curve into a named card, one turn at a time (the pilot, 2026-11-28: \"I want it measured across T5, T6, T7, T8, T9 and T10\")."
+   },
+   "watched card castable by T6": {
+    "scale": "against the games themselves",
+    "unit": "rate",
+    "what": "The share of games whose mana, after the turn-6 land drop and before anything is cast, could pay the card the deck names in `castable_watch` -- lands, rocks, Treasures, colour sources, the commander's discount and every cost reducer out -- whether or not the card is in hand.",
+    "why": "The ramp's curve into a named card, one turn at a time (the pilot, 2026-11-28: \"I want it measured across T5, T6, T7, T8, T9 and T10\")."
+   },
+   "watched card castable by T7": {
+    "scale": "against the games themselves",
+    "unit": "rate",
+    "what": "The share of games whose mana, after the turn-7 land drop and before anything is cast, could pay the card the deck names in `castable_watch` -- lands, rocks, Treasures, colour sources, the commander's discount and every cost reducer out -- whether or not the card is in hand.",
+    "why": "The ramp's curve into a named card, one turn at a time (the pilot, 2026-11-28: \"I want it measured across T5, T6, T7, T8, T9 and T10\")."
+   },
+   "watched card castable by T8": {
+    "scale": "against the games themselves",
+    "unit": "rate",
+    "what": "The share of games whose mana, after the turn-8 land drop and before anything is cast, could pay the card the deck names in `castable_watch` -- lands, rocks, Treasures, colour sources, the commander's discount and every cost reducer out -- whether or not the card is in hand.",
+    "why": "The ramp's curve into a named card, one turn at a time (the pilot, 2026-11-28: \"I want it measured across T5, T6, T7, T8, T9 and T10\")."
+   },
+   "watched card castable by T9": {
+    "scale": "against the games themselves",
+    "unit": "rate",
+    "what": "The share of games whose mana, after the turn-9 land drop and before anything is cast, could pay the card the deck names in `castable_watch` -- lands, rocks, Treasures, colour sources, the commander's discount and every cost reducer out -- whether or not the card is in hand.",
+    "why": "The ramp's curve into a named card, one turn at a time (the pilot, 2026-11-28: \"I want it measured across T5, T6, T7, T8, T9 and T10\")."
    },
    "wheels cast by T10": {
     "scale": "against the wheel-shaped cards the declaration names",
@@ -2163,7 +2223,7 @@
    "reads_as": "every add the branch stages was played in its arms"
   },
   "iterations": 10000,
-  "model_version": "b8153e3ebb09",
+  "model_version": "3f05b0159354",
   "seed": 20260826
  },
  "limits": [

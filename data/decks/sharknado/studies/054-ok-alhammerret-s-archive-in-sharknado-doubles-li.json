@@ -1,0 +1,269 @@
+{
+  "id": "054",
+  "slug": "sharknado",
+  "branch": "jaws-v1",
+  "question": "ok alhammerret's archive in sharknado.. doubles life, doubles card draw, which also doubles life.. .this one feels NASTY!!!!",
+  "opened": "2026-11-29",
+  "decided_at": "2026-11-29",
+  "cards": [
+    "Alhammarret's Archive"
+  ],
+  "swap": {
+    "out": null,
+    "in": "Alhammarret's Archive"
+  },
+  "contributions": [
+    {
+      "agent": "strategist",
+      "model": "sonnet",
+      "text": "NO CHANGE — Archive is a real multiplier on a wheel turn, but a five-mana do-nothing that costs a turn the deck is already short of, risks decking the pilot on the same turn, and the earlier cut reason is only partly gone.\n\n1. Multiplier (argument; my arithmetic, not a measurement): Shabraz triggers per card drawn, so a doubled draw is two counters and two life, and Archive doubles the life too. Wheel of Fortune (7) -> 14 counters instead of 7; life 7 -> 28. Archive skips only the first draw-step draw, so it is no doubler on a normal turn. Stacking with Teferi's Ageless Insight and Bard could in principle make 4x-8x — needs a rules check (query-rules); unproven. Goldfish (S-3c7e2867-07 seen; S-3c7e2867-08): 6 better, 9 worse, 3 no-call; damage @T10 309.97 -> 219.65 [-98.5, -82.2]; extra cards by T8 down (S-3c7e2867-09, -12); no blockers or opponents, and I don't know which card the study put out — even so it shows no ceiling gain.\n2. Cost/risk: evidence — the pilot calls the deck slow in logs 001, 002, 003, 005, 007 (\"clunky and slow as hell\"); 009 lost on a land-heavy keep with no play. Argument — five mana with no board effect is the wrong shape; an off-curve turn costs three opponents' worth of development (strategy:deckbuilding.curve). It pays only once the engine runs: on-plan draw that fails with the plan (strategy:card-advantage.plan-draw). Decking: Wheel with Teferi + Bard is already 28; Archive makes 56 from a ~50-card library — the deck would need a rule against wheeling with all three out. It leans harder on the wheels the pilot says there are too many of; Archive is a permanent but adds no body.\n3. Earlier cut (evidence): in with torbran-v1 (v1.3.0, 2026-10-19), out with answers-v1 (v2.1.0, 2026-10-26) for Mystic Remora (\"A one-mana draw engine; every draw is a Shabraz counter\"). The log never mentions Archive (games 002 and 003 fall in that window). Remora gone removes the replacement but doesn't make Archive cheaper; Rhystic Study (0.93) and Bard (0.91), its nearest neighbours, already cover the function sooner and cheaper.\n4. Slot: NO CHANGE; an open slot is fine. If overridden, the least costly cut is a slow rock or Library of Leng, not a draw engine. Run bracket-check on the branch before adding. No known draw/lifegain loop in the log or context (0 known combos); any two-card infinite needs a stack scenario.\nopen: do Archive, Teferi's Ageless Insight and Bard multiply (4x-8x) or only add? Does a wheel with all doublers out deck the pilot?",
+      "cites": {
+        "facts": [
+          "S-3c7e2867-07",
+          "S-3c7e2867-08",
+          "S-3c7e2867-09"
+        ],
+        "strategy": [
+          "strategy:card-advantage.plan-draw",
+          "strategy:deckbuilding.curve"
+        ],
+        "rules": [
+          "219.65",
+          "309.97"
+        ]
+      },
+      "added_at": "2026-11-29T12:13:16-08:00",
+      "from": "/private/tmp/claude-501/-Users-michellemacrae-mana-map/6a45df4c-e7d8-4f53-9cb9-a4ea8b688d55/scratchpad/strategist-054.md"
+    },
+    {
+      "agent": "deck-doctor",
+      "text": "# deck-doctor, prescribe: study 054, Alhammarret's Archive on jaws-v1\n\n**Verdict: NO CHANGE.** Archive is not a clear, obvious upgrade. The only slot it fits like-for-like is Teferi's Ageless Insight, and in that slot it does the same job for one more mana. What it adds on top is doubled life on a deck with no life payoff.\n\n## What the card adds here\n- **Draw doubling: already in the list twice.** Teferi's Ageless Insight ({2}{U}{U}) and Bard, King of Dale ({4}{W}{U}) both carry Archive's exact draw clause. Archive's other half (doubling life) is the only new thing it brings. Every extra draw already makes Shabraz grow twice as fast with one doubler out.\n- **\"Doubles life\": there is nothing on the branch to pay off.** The life sources are Shabraz (1 per draw, so 2 under Archive) and the lifelink from Ocelot Pride and Akroma's Will. Ocelot Pride's end-step token checks only whether you gained life, so doubling does nothing for it. No card on the branch draws, grows or deals damage off life gained. The extra life is a buffer, not a multiplier.\n- **The Shabraz-counter multiplier is real but redundant.** A third doubler turns each non-first draw into 8 cards, and 8 counters. Shabraz needs 21 commander damage, not 80 power. One doubler already gets there.\n- **Cost.** It is a 5-mana do-nothing artifact on a deck whose commanders cost 5 and come down slowly. It is also weaker to artifact removal than Ageless Insight's enchantment, and it is legendary.\n\n## Decking risk (the real liability)\nThe branch runs six wheels or hand-refills: Wheel of Fortune, Windfall, Magus of the Wheel, Will of the Jeskai, Jace's Archivist and Collective Defiance. Doublers stack, because each replacement draw is a new draw (the Thought Reflection pattern).\n- With Ageless Insight or Bard out, Wheel of Fortune draws 14.\n- With Archive plus one of them, it draws 28.\n- With all three out, it draws 56, which is game over for us.\n\n**The goldfish cannot see decking.** Its trust line names \"a repeated activation stops 10 cards short of the library (an authored floor)\", so this risk does not show up in any row below.\n\n## Infinite check\n**There is no two-card or three-card infinite on the branch.** I searched every branch card's oracle text for draw-on-lifegain and lifegain-on-draw. Shabraz is the only \"draw → gain life\" card. Nothing on the branch draws when you gain life. Ocelot Pride makes a token, Inti exiles cards, and Monument to Endurance triggers on discard. So Shabraz + Archive does not loop.\n\n`combo_index.json` lists 42 combos with Archive. Not one is complete with branch cards. The nearest is Archive + Peer into the Abyss (not in the 99). Archive is not a Game Changer, so the bracket does not move.\n\n## The log\nArchive was in the list for two logged games:\n- 002 (2026-10-20, v1.3.0)\n- 003 (2026-10-25, v2.0.0)\n\nNeither entry, nor its debrief, mentions it (grep: 0 hits in log.jsonl, captains_log.json and log_annotations.json). Entry 003 is the \"it's slooooowwwww\" night. The pilot left no words about the card at the table. Its cut in answers-v1 went uncontested. Ageless Insight, by contrast, is on record pulling weight: in debrief 006 it is read as \"as-expected\" (\"Dug 9–10 cards off Remora and Teferi looking for any wheel\").\n\n## Instrument: one input, labelled\n`try sharknado --branch jaws-v1 --out \"Teferi's Ageless Insight\" --in \"Alhammarret's Archive\"`. Both cards read `seen`, so trust is high, but decking is not modelled. Result over paired games:\n- **Overall:** 2 better, 3 worse, 13 no call (\"trade\").\n- **Worse:** damage @T10 224.7 → 215.5 (−9.2, 95% range [−12.5, −5.8]); extra cards by T8 21.4 → 20.5 (−0.9, [−1.0, −0.7]); board power @T6 −0.1 [−0.1, −0.0].\n- **Better:** hoard @T6 +0.015 [+0.008, +0.023]; missed drop by T5 −0.2 pts [−0.4, −0.1].\n- **No call:** killed by T6, 22.7% → 22.8%, [−0.1, +0.3].\n\nThe study's facts file has a second screen (S-08 to S-14, out-card unnamed): 6 better, 9 worse, 3 no call. In it, damage @T10 falls −90.32 [−98.49, −82.15] and extra cards by T8 falls −5.65 [−6.03, −5.26].\n\nNeither screen decided this call. The redundancy, the missing life payoff and the decking risk did. The goldfish only agrees that a mana more for the same job is a little slower.\n\n## If he wants it anyway\nThere is no rock-for-Archive swap I would call clear. It is a 5-drop replacing a 2-drop on a deck that is already slow. Lands stay at 38 either way. The only defensible slot is Ageless Insight's, and that is a sidegrade that loses a mana. This falls under \"an open slot is fine, no filler\".\n\n## Gaps\n- Decking under stacked doublers is unmeasured by any instrument. Settled by: goldfish (a library-out loss channel), or a resolve-stack on Wheel + two doublers.\n- The stacking ruling is cited from the known Thought Reflection ruling, not from a rules DB lookup in this run.",
+      "cites": {
+        "facts": [],
+        "strategy": [],
+        "rules": [
+          "215.5",
+          "224.7"
+        ]
+      },
+      "added_at": "2026-11-29T12:14:35-08:00",
+      "from": "data/decks/sharknado/.agent-out/deck-doctor-054.md"
+    }
+  ],
+  "call": {
+    "decision": "no-change",
+    "decided_by": [
+      "pilot",
+      "strategist",
+      "deck-doctor"
+    ],
+    "pilot_words": "cool, no change.",
+    "reading": "",
+    "at": "2026-11-29"
+  },
+  "slug_name": "ok-alhammerret-s-archive-in-sharknado-doubles-li",
+  "facts": [
+    {
+      "id": "S-3c7e2867-01",
+      "kind": "record",
+      "text": "9 game(s): 0W 6L; how they ended: raced 4, combo 3, stalled 1, won 1",
+      "tier": "data",
+      "source": "log.jsonl + log_causes.json",
+      "as_of": "2026-11-12",
+      "n": 9,
+      "figure": {
+        "win": 0,
+        "loss": 6
+      }
+    },
+    {
+      "id": "S-3c7e2867-02",
+      "kind": "deckcheck",
+      "text": "DeckCheck bracket 3 score 39/96 as of 2026-10-28 (an older list)",
+      "tier": "data",
+      "source": "deckcheck.json",
+      "as_of": "2026-10-28",
+      "figure": 39
+    },
+    {
+      "id": "S-3c7e2867-03",
+      "kind": "recon",
+      "text": "recon as of 2026-11-20: Nobody builds Shabraz-first at scale on the PAIR. EDHREC's 3,974 Brallin//Shabraz decks are a wheel/discard deck in every filter the brief asked for: the Upgraded (bracket 3, 339 decks) page's top non-mana cards are Windfall 74%, Faithless Looting 70%, Frantic",
+      "tier": "coach",
+      "source": "deck_recon.json",
+      "as_of": "2026-11-20"
+    },
+    {
+      "id": "S-3c7e2867-04",
+      "kind": "oracle",
+      "text": "Legendary Artifact · {5} — If you would gain life, you gain twice that much life instead. If you would draw a card except the first one you draw in each of your draw steps, draw two cards instead.",
+      "tier": "data",
+      "source": "cards.csv",
+      "card": "Alhammarret's Archive"
+    },
+    {
+      "id": "S-3c7e2867-05",
+      "kind": "recon",
+      "text": "recon (2026-11-20): SOLO SHABRAZ (274 DECKS) IS THE SHABRAZ-FIRST ARCHETYPE, AND ITS SPINE IS PARALLEL GROWERS PLUS NO-MAXIMUM-HAND-SIZE. The solo page's top synergy cards are all draw-matters bodies and engines: Chasm Skulker 151/274 (55%, +0.49), Teferi's Ag",
+      "tier": "coach",
+      "source": "deck_recon.json",
+      "card": "Alhammarret's Archive",
+      "as_of": "2026-11-20",
+      "confidence": "widely agreed"
+    },
+    {
+      "id": "S-3c7e2867-06",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: Rhystic Study (0.93), Bard, King of Dale (0.91), Esper Sentinel (0.91)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "Alhammarret's Archive",
+      "neighbours": [
+        {
+          "name": "Rhystic Study",
+          "score": 0.9285
+        },
+        {
+          "name": "Bard, King of Dale",
+          "score": 0.9085
+        },
+        {
+          "name": "Esper Sentinel",
+          "score": 0.907
+        }
+      ]
+    },
+    {
+      "id": "S-3c7e2867-07",
+      "kind": "coverage",
+      "text": "goldfish: seen",
+      "tier": "data",
+      "source": "model_coverage.card_state",
+      "card": "Alhammarret's Archive",
+      "state": "seen",
+      "channels": [
+        "draw"
+      ]
+    },
+    {
+      "id": "S-3c7e2867-08",
+      "kind": "goldfish_profile",
+      "text": "goldfish, 1 of 1 named card(s) read: 6 rows better, 9 worse, 3 no call over 10000 paired games. No blockers, no removal, no opponents: the rows are one input, never the call.",
+      "tier": "data",
+      "source": "branches/jaws-v1/net_change.json",
+      "instrument": "goldfish",
+      "current": true,
+      "coverage_share": 1.0,
+      "n": 10000
+    },
+    {
+      "id": "S-3c7e2867-09",
+      "kind": "goldfish_row",
+      "text": "damage @T10: 309.97 -> 219.65, a change of -90.32 (-29%) [-98.4878, -82.1512] — worse",
+      "tier": "data",
+      "source": "branches/jaws-v1/net_change.json#damage @T10",
+      "instrument": "goldfish",
+      "figure": -90.3195,
+      "ci95": [
+        -98.4878,
+        -82.1512
+      ],
+      "measure": "damage @T10",
+      "verdict": "worse"
+    },
+    {
+      "id": "S-3c7e2867-10",
+      "kind": "goldfish_row",
+      "text": "killed by T10: no call — the gap of 0.001 is smaller than the 0.003 this run can resolve [-0.0027, 0.0009] — noise",
+      "tier": "data",
+      "source": "branches/jaws-v1/net_change.json#killed by T10",
+      "instrument": "goldfish",
+      "figure": -0.0009,
+      "ci95": [
+        -0.0027,
+        0.0009
+      ],
+      "measure": "killed by T10",
+      "verdict": "noise"
+    },
+    {
+      "id": "S-3c7e2867-11",
+      "kind": "goldfish_row",
+      "text": "board power @T6: 17.17 -> 16.56, a change of -0.61 (-4%) [-0.8778, -0.3396] — worse",
+      "tier": "data",
+      "source": "branches/jaws-v1/net_change.json#board power @T6",
+      "instrument": "goldfish",
+      "figure": -0.6087,
+      "ci95": [
+        -0.8778,
+        -0.3396
+      ],
+      "measure": "board power @T6",
+      "verdict": "worse"
+    },
+    {
+      "id": "S-3c7e2867-12",
+      "kind": "goldfish_row",
+      "text": "extra cards by T8: 26.95 -> 21.30, a change of -5.65 (-21%) [-6.0321, -5.2643] — worse",
+      "tier": "data",
+      "source": "branches/jaws-v1/net_change.json#extra cards by T8",
+      "instrument": "goldfish",
+      "figure": -5.6482,
+      "ci95": [
+        -6.0321,
+        -5.2643
+      ],
+      "measure": "extra cards by T8",
+      "verdict": "worse"
+    },
+    {
+      "id": "S-3c7e2867-13",
+      "kind": "goldfish_row",
+      "text": "missed drop by T5: 31 games in 100 -> 34 in 100, a swing of 3 games per 100 [0.0171, 0.0335] — worse",
+      "tier": "data",
+      "source": "branches/jaws-v1/net_change.json#missed drop by T5",
+      "instrument": "goldfish",
+      "figure": 0.0253,
+      "ci95": [
+        0.0171,
+        0.0335
+      ],
+      "measure": "missed drop by T5",
+      "verdict": "worse"
+    },
+    {
+      "id": "S-3c7e2867-14",
+      "kind": "goldfish_row",
+      "text": "mulliganed: 18 games in 100 -> 19 in 100, a swing of 1 games per 100 [0.0063, 0.0171] — worse",
+      "tier": "data",
+      "source": "branches/jaws-v1/net_change.json#mulliganed",
+      "instrument": "goldfish",
+      "figure": 0.0117,
+      "ci95": [
+        0.0063,
+        0.0171
+      ],
+      "measure": "mulliganed",
+      "verdict": "worse"
+    }
+  ],
+  "goldfish_coverage": {
+    "named": 1,
+    "seen": [
+      "Alhammarret's Archive"
+    ],
+    "partial": [],
+    "dark": [],
+    "invisible": [],
+    "unknown": [],
+    "share": 1.0
+  },
+  "absent": [],
+  "decklist_sha256": "48a37719c5fd1e02c13be00a71183225a81619a19ae9620f8159f9de32199820",
+  "base_decklist_sha256": "55ebf09cf33fe6ea4303b8f4d0fec52a3237bb8b3e7cf90901f1ad3df5539969",
+  "_meta": {
+    "v": 1,
+    "built_at": "2026-11-29T12:16:21-08:00",
+    "facts": 14
+  }
+}

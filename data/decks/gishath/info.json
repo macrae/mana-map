@@ -451,6 +451,77 @@
         "blurb": "A free discover every end step and spells that cannot be countered, in for a Game Changer tutor; the slot it frees goes to protecting the board from wipes.",
         "by": "jarvis",
         "at": "2026-11-27"
+      },
+      "verdict": {
+        "state": "profile only",
+        "word": "profile only",
+        "rose": 2,
+        "fell": 3,
+        "no_call": 7
+      },
+      "measured": true,
+      "blind_spots": null,
+      "impact": {
+        "state": "profile only",
+        "rose": [
+          "stall, 2 in a row",
+          "missed drop by T5"
+        ],
+        "fell": [
+          "board power @T6",
+          "killed by T6",
+          "hand can act by T3"
+        ],
+        "headline": [
+          {
+            "measure": "damage @T10",
+            "delta": -1.7459,
+            "ci95_diff": [
+              -4.1056,
+              0.6138
+            ],
+            "mde": 3.373,
+            "verdict": "noise",
+            "unit": "mean",
+            "better_is": "higher"
+          },
+          {
+            "measure": "killed by T10",
+            "delta": -0.0014,
+            "ci95_diff": [
+              -0.0025,
+              -0.0003
+            ],
+            "mde": 0.0016,
+            "verdict": "noise",
+            "unit": "rate",
+            "better_is": "higher"
+          },
+          {
+            "measure": "board power @T6",
+            "delta": -0.4744,
+            "ci95_diff": [
+              -0.5789,
+              -0.3699
+            ],
+            "mde": 0.1493,
+            "verdict": "worse",
+            "unit": "mean",
+            "better_is": "higher"
+          },
+          {
+            "measure": "extra cards by T8",
+            "delta": -0.013,
+            "ci95_diff": [
+              -0.0439,
+              0.0179
+            ],
+            "mde": 0.0442,
+            "verdict": "noise",
+            "unit": "mean",
+            "better_is": "higher"
+          }
+        ]
       }
     },
     {

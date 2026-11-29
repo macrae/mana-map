@@ -282,15 +282,15 @@ One line each for the older games: 001 (2026-10-06, no result): Sol Ring fast st
 ## Studies
 
 <!-- ctx:gen studies -->
+- **055 no-change** (pilot, strategist, deck-doctor) — monologue tax in Shabraz!?!??! · on `jaws-v1` · 2026-11-29 · goldfish saw 1/1 named cards · “cool, no change.”
+- **054 no-change** (pilot, strategist, deck-doctor) — ok alhammerret's archive in sharknado.. doubles life, doubles card draw, which also doubles life.. .this one feels NASTY!!!! · on `jaws-v1` · 2026-11-29 · goldfish saw 1/1 named cards · “cool, no change.”
 - **053 no-change** (pilot, strategist, deck-doctor) — ok... chandra's ignition in sharknado!??!? · on `jaws-v1` · 2026-11-29 · goldfish saw 1/1 named cards · “no change on sharknado”
 - **052 no-change** (pilot, strategist, deck-doctor) — I have a spare swan song on hand :) would that improve/upgrade either shabraz or heliod!??! · on `jaws-v1` · 2026-11-29 · goldfish saw 0/1 named cards · “cool, no change.”
 - **051 no-change** (pilot, strategist, deck-doctor) — how about Mikaeus, the Lunarch for Shabraz... bring him in with some +1/+1 counters 4 or 5 easily with treasure's going... and then remove t · on `jaws-v1` · 2026-11-29 · goldfish saw 1/1 named cards · “no change on sharknado”
 - **050 no-change** (pilot, strategist) — nimble obstructionist a 3 drop bird crearture, flash and flying... cycling... counter target activated or triggered ability... it's protecti · on `jaws-v1` · 2026-11-28 · goldfish saw 1/1 named cards · “hold it, next card coming”
 - **049 no-change** (pilot, deck-doctor) — ominous seas in sharnado.. a 2 drop enchantment, draw 8 cards to put 8 foreshadow counters on it, remove 8 counters and create an 8/8 blue k · on `jaws-v1` · 2026-11-28 · goldfish saw 1/1 named cards · “hold both, next card coming”
 - **048 approve** (pilot, deck-doctor) — ocelet pride for sharknado.. double the blood and treasure tokens :) · on `jaws-v1` · 2026-11-27 · goldfish saw 1/1 named cards · “stage it for Azorius Signet, next card coming”
-- **047 approve** (pilot, deck-doctor) — I have a generous plunderer, is he in any open branch? sharknado possibly? ... it feels good in sharknado · on `jaws-v1` · 2026-11-27 · goldfish saw 1/1 named cards · “stage it for Talisman, next card coming...”
-- **046 no-change** (pilot, deck-doctor) — i have no idea which deck would benefit most from this, Shabraz or Heliod... but Clever Impoersonator enters as a copy of ANY PERMANENT on t · on `jaws-v1` · 2026-11-27 · goldfish saw 1/1 named cards · “stage it for mirrormade in heliod, next card coming.”
-- … 45 earlier: `manamap pilot study sharknado list`
+- … 47 earlier: `manamap pilot study sharknado list`
 <!-- /ctx:gen studies -->
 
 ## Change history

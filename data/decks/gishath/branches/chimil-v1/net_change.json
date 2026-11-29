@@ -1,0 +1,1118 @@
+{
+ "blind_spots": [],
+ "branch": "chimil-v1",
+ "changes": {
+  "count": 1,
+  "counts": {
+   "in": 1,
+   "out": 1,
+   "rows": 1
+  },
+  "diff": {
+   "base_names": 93,
+   "base_size": 100,
+   "changed": [],
+   "counts": {
+    "in": 1,
+    "in_copies": 1,
+    "lands_in": 0,
+    "lands_out": 0,
+    "out": 1,
+    "out_copies": 1,
+    "spells_in": 1,
+    "spells_out": 1
+   },
+   "in": [
+    {
+     "cmc": 6,
+     "copies": 1,
+     "kind": "spell",
+     "name": "Chimil, the Inner Sun",
+     "pair": "Worldly Tutor",
+     "type_line": "Legendary Artifact",
+     "why": "stage Chimil for Worldly Tutor and open Teferi's Protection study"
+    }
+   ],
+   "names": 93,
+   "out": [
+    {
+     "cmc": 1,
+     "copies": 1,
+     "kind": "spell",
+     "name": "Worldly Tutor",
+     "pair": "Chimil, the Inner Sun",
+     "type_line": "Instant",
+     "why": "stage Chimil for Worldly Tutor and open Teferi's Protection study"
+    }
+   ],
+   "size": 100,
+   "unexplained": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "lands": [],
+  "opened": "2026-11-27",
+  "spells": [
+   {
+    "at": "2026-11-27",
+    "in": "Chimil, the Inner Sun",
+    "out": "Worldly Tutor",
+    "why": "stage Chimil for Worldly Tutor and open Teferi's Protection study"
+   }
+  ],
+  "staged_count": 1,
+  "why": "pilot 2026-11-27: 'stage Chimil for Worldly Tutor and open Teferi's Protection study' -- Chimil's end-step discover and uncounterable spells for the A table; the freed Game Changer slot goes to wipe protection"
+ },
+ "coverage": {
+  "available": true,
+  "dark": [],
+  "invisible": [],
+  "named": 2,
+  "names": [
+   "Chimil, the Inner Sun",
+   "Worldly Tutor"
+  ],
+  "partial": [],
+  "seen": [
+   "Chimil, the Inner Sun",
+   "Worldly Tutor"
+  ],
+  "share": 1.0,
+  "text": "* ONE INSTRUMENT \u2014 the goldfish sees 2 of 2 card(s) in question (seen: Chimil, the Inner Sun, Worldly Tutor). No blockers, no removal, no opponents: the rows are one input, never the call.",
+  "unknown": []
+ },
+ "decklist_sha256": "e9527ba4e571999cb1279691ff801fda0c3e4bb289142145c4f72588ec30e549",
+ "definitions": {
+  "derived": [
+   {
+    "name": "THE OBJECTIVE",
+    "what": "One falsifiable threshold, written when the branch was OPENED and before anything was measured.",
+    "why": "Optional. When one is named it is the claim the branch made about itself, graded against its own minimum detectable difference, and it sets the rule's word. The branch is still judged on the whole profile."
+   },
+   {
+    "name": "THE MANA",
+    "what": "Karsten's hypergeometric source targets against the pip distribution each list actually has, and the on-curve probability the base achieves.",
+    "why": "Deterministic, and the sampled rows cannot see it. A branch that changes its spells changes its pip distribution, so the target moves underneath the base \u2014 which is why the GAP is the figure and not the source count."
+   },
+   {
+    "name": "PRIMARY AND EXPLORATORY",
+    "what": "The objective is the one pre-registered test. The rows are a family of looks, each with an interval on its difference, and a row's verdict is Holm-corrected across the family.",
+    "why": "Twelve rows at alpha 0.05 with no correction is one false 'better' in every other report. `experiment.py` pre-registers `win_rate` for the same reason. Measured over 42 tracked reports before shipping: Holm flips no verdict \u2014 the MDE rule was already near Bonferroni at the top rank \u2014 so this is what a verdict means, not which rows carry one."
+   },
+   {
+    "name": "MDE",
+    "what": "The minimum detectable difference: the smallest gap this many games could resolve at 95% confidence.",
+    "why": "A row marked `noise` is NOT a row where nothing happened. It is a row where whatever happened is smaller than this run can see, which rules out a large effect and says nothing about a small one."
+   }
+  ],
+  "forge_endpoints": {
+   "forge.answers_cast": {
+    "conditional": false,
+    "kind": "mean",
+    "lower_is_better": false,
+    "per_game": "answers_cast",
+    "what": "removal, bounce, sweepers, edicts, fight and tax effects our seat cast or activated per game, by the card's corpus role (damage removal only on a noncreature card)",
+    "why": "whether the list answers the table, read from what the AI actually cast"
+   },
+   "forge.biggest_hit": {
+    "conditional": false,
+    "kind": "mean",
+    "lower_is_better": false,
+    "per_game": "biggest_hit",
+    "what": "the largest single-source combat damage dealt to a player, per game",
+    "why": "one big lifelinker connecting reads differently from twelve tokens; this is the number that separates them"
+   },
+   "forge.combat_damage_dealt_to_players": {
+    "conditional": false,
+    "kind": "mean",
+    "lower_is_better": false,
+    "per_game": "combat_damage_dealt_to_players",
+    "what": "combat damage our seat dealt to players, mean per game, with the median beside it because the sample is mostly zeros with a tail",
+    "why": "the shape of the kill on a combat deck"
+   },
+   "forge.commander_damage_max_on_one_defender": {
+    "conditional": false,
+    "kind": "mean",
+    "lower_is_better": false,
+    "per_game": "commander_damage_max_on_one_defender",
+    "what": "per game, the most combat damage one of our commanders dealt to any single opponent (21 is lethal); 0 in a game where no commander connected",
+    "why": "the voltron clock: how close the deck gets to a commander kill, readable before the kills themselves are frequent enough to count"
+   },
+   "forge.commander_resolved_rate": {
+    "conditional": false,
+    "kind": "proportion",
+    "lower_is_better": false,
+    "what": "games in which the commander resolved at least once, over games played",
+    "why": "a FLOOR on commander access under Forge's AI \u2014 the deck's plan cannot start until it does"
+   },
+   "forge.commander_uptime": {
+    "conditional": true,
+    "kind": "mean",
+    "lower_is_better": false,
+    "per_game": "commander_uptime",
+    "what": "per game: of the own turns after a commander first resolved, the share on which one was still on the battlefield (either partner), from the board series' cleanup snapshots; conditional on a commander resolving",
+    "why": "the deck cannot start until a commander is out and cannot finish if the table keeps removing it \u2014 the recast-tax question as a figure"
+   },
+   "forge.counters_cast": {
+    "conditional": false,
+    "kind": "mean",
+    "lower_is_better": false,
+    "per_game": "counters_cast",
+    "what": "counterspells our seat cast per game (corpus role `counterspell`)",
+    "why": "the held-up answer; the AI under-uses it, so a difference is a floor"
+   },
+   "forge.drain_dealt": {
+    "conditional": false,
+    "kind": "mean",
+    "lower_is_better": false,
+    "per_game": "drain_dealt",
+    "what": "life LOSS dealt to opponents that was not damage, per game, credited to the seat whose life-loss ability resolved last that turn; a floor",
+    "why": "the drain engine's output, which no damage total sees"
+   },
+   "forge.eliminated_turn": {
+    "conditional": true,
+    "kind": "mean",
+    "lower_is_better": false,
+    "per_game": "eliminated_turn",
+    "what": "the global turn our seat was eliminated, mean over the games it lost",
+    "why": "survival; conditional on losing, so a deck that wins more can read worse here for dying faster in the games it still loses"
+   },
+   "forge.empty_hand_turns": {
+    "conditional": false,
+    "kind": "mean",
+    "lower_is_better": true,
+    "per_game": "empty_hand_turns",
+    "what": "own turns that ended with ZERO cards in hand, per game \u2014 exact under the telemetry patch, absent on a plain record",
+    "why": "the complaint itself, counted: a turn spent with nothing to rebuild with"
+   },
+   "forge.evasive_damage_share": {
+    "conditional": true,
+    "kind": "mean",
+    "lower_is_better": false,
+    "per_game": "evasive_damage_share",
+    "what": "share of our combat damage to players dealt by sources with flying, trample, menace or another evasion keyword, per game with any combat damage (from the deck's own keywords, so our seat only)",
+    "why": "the damage that got through because it could not be blocked"
+   },
+   "forge.extra_draw_per_turn": {
+    "conditional": false,
+    "kind": "mean",
+    "lower_is_better": false,
+    "per_game": "extra_draw_per_turn",
+    "what": "cards that reached our hand from the library BEYOND the natural draw step, per own turn, per game \u2014 (library_to_hand minus one per own turn, minus nothing for the first turn on the play) over own turns; a wheel, a cantrip, a tutor and a death-trigger draw all count, a mulligan does not",
+    "why": "the draw the DECK added, so a list that refills its hand reads apart from one that only draws for the turn; telemetry records only"
+   },
+   "forge.first_attack_turn": {
+    "conditional": true,
+    "kind": "mean",
+    "lower_is_better": true,
+    "per_game": "first_attack_turn",
+    "what": "the GLOBAL turn of our seat's first declared attack, mean over the games in which it attacked at all",
+    "why": "how long the AI sat on the deck; conditional, so a branch that attacks in more games can read WORSE here by attacking late in games it used to skip"
+   },
+   "forge.first_wheel_turn": {
+    "conditional": true,
+    "kind": "mean",
+    "lower_is_better": false,
+    "per_game": "first_wheel_turn",
+    "what": "the own turn our seat's first wheel spell resolved, over games with one",
+    "why": "later means a finisher rather than an opening; read beside the share above, since a deck that never wheels reads nothing here"
+   },
+   "forge.interaction_cast": {
+    "conditional": false,
+    "kind": "mean",
+    "lower_is_better": false,
+    "per_game": "interaction_cast",
+    "what": "stack objects our seat cast or activated that targeted an opponent or an opponent's permanent, once per opposing seat per object \u2014 a floor, since a permanent nobody attacked or blocked with cannot be attributed",
+    "why": "interaction aimed at the table, of any kind; not a removal count"
+   },
+   "forge.interaction_received": {
+    "conditional": false,
+    "kind": "mean",
+    "lower_is_better": true,
+    "per_game": "interaction_received",
+    "what": "stack objects opponents aimed at our seat or our permanents, per game, by the same rule",
+    "why": "how much of the table's interaction the list draws; lower is better"
+   },
+   "forge.kills_by_ability": {
+    "conditional": false,
+    "kind": "mean",
+    "lower_is_better": false,
+    "per_game": "kills_by_ability",
+    "what": "opposing permanents that left the battlefield directly after one of our activated abilities resolved, per game, such as a -X/-X ability or an outlet's kill; a ceiling per card",
+    "why": "removal the deck does with its own creatures rather than with spells"
+   },
+   "forge.life_gained": {
+    "conditional": false,
+    "kind": "mean",
+    "lower_is_better": false,
+    "per_game": "life_gained",
+    "what": "life gained per game, all sources (the record splits it: lifelink, trigger, other)",
+    "why": "the gain half of a gain/drain deck, and the input to any lifegain payoff"
+   },
+   "forge.life_removed_total": {
+    "conditional": false,
+    "kind": "mean",
+    "lower_is_better": false,
+    "per_game": "life_removed_total",
+    "what": "every point of life this seat removed from opponents in a game \u2014 combat damage plus noncombat damage plus drain, summed, with the median beside the mean because the sample has a long tail",
+    "why": "the only axis that cannot be gamed by trading one kind of output for a smaller amount of another: a list can raise drain while losing more combat damage, and this row says so"
+   },
+   "forge.mulligans": {
+    "conditional": false,
+    "kind": "mean",
+    "lower_is_better": true,
+    "per_game": "mulligans",
+    "what": "mulligans our seat took per game (Forge gives the first free)",
+    "why": "the kept-hand question at a table: a list the AI ships more often is one the pilot would too"
+   },
+   "forge.noncombat_damage_dealt_to_players": {
+    "conditional": false,
+    "kind": "mean",
+    "lower_is_better": false,
+    "per_game": "noncombat_damage_dealt_to_players",
+    "what": "damage to players that did not come from combat, per game \u2014 an ETB pinger, a Purphoros, a direct-damage spell",
+    "why": "the output an ENTRY payoff produces, which needs no attack step and no blocker maths"
+   },
+   "forge.protection_cast": {
+    "conditional": false,
+    "kind": "mean",
+    "lower_is_better": false,
+    "per_game": "protection_cast",
+    "what": "protection pieces our seat cast or activated per game (any `protection*` role)",
+    "why": "resolve: keeping the commanders and the engine on the table"
+   },
+   "forge.wheels_with_commander_share": {
+    "conditional": false,
+    "counts": [
+     "wheels_with_commander",
+     "wheels_cast_total"
+    ],
+    "kind": "proportion",
+    "lower_is_better": false,
+    "what": "of the wheel spells our seat cast, the share cast on an own turn whose cleanup board held a commander, pooled over every game (`wheel_timing`)",
+    "why": "a wheel as a finisher dropped onto a commander, read at a table. Forge's AI fires on its own rule, so this reads whether the LIST gets a commander down before the AI's wheels fire, never the hold"
+   },
+   "forge.win_rate": {
+    "conditional": false,
+    "kind": "proportion",
+    "lower_is_better": false,
+    "what": "wins over DECIDED games at the named pod (clock-outs have no winner and leave the denominator), pooled across every run of that list under one harness",
+    "why": "the only figure with external validity on this bench, read against the table's null rather than a quarter"
+   }
+  },
+  "rows": {
+   "Call the Spirit Dragons ready by T10": {
+    "scale": "against the games themselves",
+    "unit": "rate",
+    "what": "The share of games where Call the Spirit Dragons is on the battlefield and the Dragons cover all five colours by the end of turn 10 -- its win at the next upkeep.",
+    "why": "Call is the branch's alternate win; this is how often it is live."
+   },
+   "Dragon colours @T8": {
+    "scale": "out of five",
+    "unit": "mean",
+    "what": "How many of the five colours our Dragons cover at the end of turn 8, one Dragon a colour (a gold Dragon fills any one of its colours), averaged over every game.",
+    "why": "The pilot (2026-11-28): \"make sure the goldfish metrics are measuring the right thing too... distribution of dragons on the board\". Call the Spirit Dragons wins when five Dragons cover all five."
+   },
+   "Dragons cover all five colours by T10": {
+    "scale": "against the games themselves",
+    "unit": "rate",
+    "what": "The share of games where, by the end of turn 10, five different Dragons we control cover the five colours.",
+    "why": "The board Call the Spirit Dragons needs, whether or not Call is drawn."
+   },
+   "a 5+ drop via Meren by T6": {
+    "scale": "against the games themselves",
+    "unit": "rate",
+    "what": "The share of games in which Meren's end step put a creature of mana value 5 or more onto the battlefield by the end of turn 6. Casts, reanimation spells and tutors do not count here; 'a 6+ drop out by T6' counts them.",
+    "why": "The goal itself, by its own route: the fatty returned free by experience, not the one Reanimate or a hard cast puts out."
+   },
+   "a 6+ drop out by T6": {
+    "scale": "against the games themselves",
+    "unit": "rate",
+    "what": "The share of games with a creature of mana value 6 or more on the battlefield by the end of turn 6, by any route: cast, reanimated, returned by Meren or tutored onto it.",
+    "why": "The deck's payoff is its big bodies early. The pilot named it (2026-11-07): when the fatties arrive, against the turn they could be cast."
+   },
+   "a combo line whole by T8": {
+    "scale": "against the games themselves",
+    "unit": "rate",
+    "what": "The share of games in which every piece of a known combo line (Commander Spellbook, `model_combos`) was on the battlefield by the end of turn 8, whether or not its finisher was out.",
+    "why": "A sacrifice loop (a recursive body, an outlet that makes mana, a piece that makes Treasure on a death) can be whole with no finisher out: how often it comes together at all, apart from how often it ends the game."
+   },
+   "board power @T6": {
+    "unit": "mean",
+    "what": "Total power on the battlefield at the end of turn 6: printed power, anthems, lords, power that reads the hand or the graveyard, and +1/+1 counters (since 2026-11-04; they had been left out). One-turn pumps and prowess have worn off.",
+    "why": "The deck's turn-6 threat, before any of it has connected. It is what a table sees and decides to answer, and it moves earlier than damage does."
+   },
+   "cards handed to each opponent by T8": {
+    "scale": "cards per opponent, cumulative",
+    "unit": "mean",
+    "what": "Cards each opponent drew off our effects by the end of turn 8, beyond their own draw step: a symmetric wheel's seven, an each-player draw, a draw we activate for every player.",
+    "why": "The cost of a wheel that the other rows count only as a benefit. It is a cost, not a verdict: whether the table can use those cards is not modelled."
+   },
+   "cards in hand @T8": {
+    "scale": "cards, end of turn",
+    "unit": "mean",
+    "what": "Cards in hand at the end of turn 8, after the model cast everything it could afford -- a floor on what a pilot holding cards back would have.",
+    "why": "The captain's log: by turn eight or ten the hand was empty, game after game. Extra cards drawn says how much came in; this says what is left to play."
+   },
+   "cards seen by T5": {
+    "scale": "distinct cards, cumulative",
+    "unit": "mean",
+    "what": "Cards that reached our hand by the end of turn 5, counted as cards (copies included): the kept hand, every draw, impulse and discover. A floor -- what opponents' effects hand us beyond the modelled rates is not counted.",
+    "why": "How fast the deck digs to its key pieces (Krang, a wheel, an answer). Extra cards says how many came in; this says how much of the library the deck has looked at."
+   },
+   "damage @T10": {
+    "scale": "one turn's damage, so 40.0 would be lethal in a single swing from an opponent at full life \u2014 not a total across the game",
+    "unit": "mean",
+    "what": "Damage dealt to the single goldfish opponent ON turn 10, averaged over every game \u2014 the clock at its tenth turn, not a running total. THE SWING AND WHAT FIRES AROUND IT: combat damage, attack triggers, arrival and burn. IT EXCLUDES the payoffs on a discard or a draw and the drain; `output.total_damage_by_turn` in the diagnostic is the figure with them (not a row: it tracks this one game for game, one measurement twice). The cumulative series does not exist for this pillar; `mean_cumulative_event_damage_by_turn` is the only running total the model keeps, and it covers event damage alone.",
+    "why": "The headline output figure and the one a doubler moves. It has no ceiling, so unlike the kill rate it keeps separating two lists after both of them already win."
+   },
+   "dead wheels in hand @T5": {
+    "scale": "against the cards in hand at the end of turn 5",
+    "unit": "mean",
+    "what": "Wheel cards held at the end of turn 5 while no discard or draw payoff is on the battlefield, averaged over every game; zero whenever a payoff is out.",
+    "why": "The clog: a hand of wheels with little else to play, as a number. It rises with the wheel count and with a hold policy, which is the point \u2014 a branch that cuts wheels is graded here, and a branch that cannot land a commander shows up here before it shows up in damage."
+   },
+   "experience 5+ by T6": {
+    "scale": "against the games themselves",
+    "unit": "rate",
+    "what": "The share of games in which Meren's experience is 5 or more by the end of turn 6. Experience is the player's: our creatures dying while she is out, Toph's landfall, proliferate, each through Winding Constrictor.",
+    "why": "The pilot's goal (2026-11-23): a 5-6 drop back to the battlefield through experience by turn six. Five is the cheapest fatty she returns free."
+   },
+   "experience @T7": {
+    "scale": "against the mana values she returns: a 6-drop needs six",
+    "unit": "mean",
+    "what": "Meren of Clan Nel Toth's experience counters at the end of turn 7, averaged over every game: one for every other creature of ours that died while she was out.",
+    "why": "Her end step returns the biggest creature card in the graveyard to the BATTLEFIELD only if its mana value is within her experience, otherwise to hand. This is the clock on the free returns."
+   },
+   "extra cards by T8": {
+    "scale": "against the 8 cards every deck draws for free by then",
+    "unit": "mean",
+    "what": "Cards drawn BEYOND the one-a-turn draw step, cumulative to the end of turn 8, averaged over every game. Counts only draw the model can price \u2014 a card's own ETB draw, an instant or sorcery that draws, an upkeep trigger, a trigger that draws when other creatures or tokens enter, and (since 2026-10-19) a trigger that draws when a creature dies, on the deaths the sacrifice and death channels produce and no others, activated draws at the end of the main phase while spare mana pays and X-cost draw spells with what is left (2026-11-04: this said those were not counted, and they have been). A draw whose cost has no reader ('you may pay 2 life. If you do') is NOT counted, and the card is named in the goldfish artifact.",
+    "why": "A board with nothing in hand has no way to rebuild, and until 2026-08-28 the model could not see it: it drew one card a turn whatever the list said. Read it against the count of draw cards, not alone \u2014 a deck listing twelve draw sources whose modelled figure is one has almost no UNCONDITIONAL card advantage, and that is a fact about the deck rather than a limit of the parser."
+   },
+   "finisher wheel by T8": {
+    "scale": "against the games themselves \u2014 one finisher per game counts, however many wheels followed it",
+    "unit": "rate",
+    "what": "The share of games in which, by the end of turn 8, a wheel resolved with a COMMANDER on the battlefield. (Until 2026-11-04 it also needed four nonlands left in hand, which the model's deploy-first turn now spends before it wheels.) Spell wheels and activated wheels both count; the discard wheels the model cannot parse are named in the goldfish declaration and are in no figure here.",
+    "why": "A wheel played as a finisher dropped onto a commander rather than as early tempo. Under a hold policy every wheel waits for a commander, so this row is when the first one LANDS, and a list that cannot get a commander down with a wheel in hand by turn 8 reads low here before it reads low anywhere else."
+   },
+   "hand can act by T3": {
+    "scale": "against the keep rate itself \u2014 this is a property of the seven cards kept, assuming no draws",
+    "unit": "rate",
+    "what": "The share of kept opening hands containing a nonland card the hand's own lands can pay for by turn three, counting at most three land drops and no draws.",
+    "why": "A stricter threshold than the 2-5 lands rule the model actually mulligans by, and it is REPORTED rather than enforced, so it cannot restate a figure on any deck. It separates \"this hand had lands\" from \"this hand could do something\" \u2014 the distinction behind a two-land keep that never got going."
+   },
+   "hoard @T10": {
+    "unit": "mean",
+    "what": "Treasures still standing at the END of turn 10, after the turn has spent what it spent, averaged over every game. (Until 2026-11-04 the number was read before the turn's spending, under this same label.)",
+    "why": "The second axis, and the only one that is not combat. It is near-uncorrelated with damage, power and kill (r = 0.08-0.25 across the fleet), so it can fall while they rise and mean it."
+   },
+   "hoard @T6": {
+    "unit": "mean",
+    "what": "The same count at the end of turn 6 \u2014 the hoard you actually have when the deck wants to deploy, rather than the one you end up with.",
+    "why": "A big turn-10 hoard that was not there on turn 6 arrived too late to cast anything that mattered."
+   },
+   "interaction affordable @T6": {
+    "scale": "conditional on holding one \u2014 the denominator is games where an answer was in hand, not all games",
+    "unit": "rate",
+    "what": "Of the games where an answer was in hand on turn 6, the share where the turn also ended with enough unspent mana to cast it, or where it is free for controlling a commander and one is out. The suite is removal + sweepers + protection, the same set `deck-audit` counts.",
+    "why": "Whether the deck can spend its mana developing and still hold up the answer in its hand. It is CONDITIONAL on purpose: the raw castable rate falls when you simply cut interaction, which answers a different question. Measured at the END OF THE MAIN PHASE, before combat is paid for. And it is a FLOOR \u2014 the model casts everything it can afford every turn, so a pilot choosing to hold up scores higher."
+   },
+   "kept hand passes the pilot's keep rule": {
+    "scale": "against the keep rate itself \u2014 a property of the seven cards kept, assuming no draws",
+    "unit": "rate",
+    "what": "The share of kept opening hands that the pilot's own keep rule (`pilot_policy.json`, verb `keep`: a cap per class, one card of a needed class) would also have kept.",
+    "why": "REPORTED and never enforced, so it cannot restate a figure on any deck, and absent on a deck that has written no rule. It prices how often the list deals a seven the pilot would ship."
+   },
+   "killed by T10": {
+    "scale": "a CLOCK against one unblocking opponent, never a win rate",
+    "unit": "rate",
+    "what": "The same, by the end of turn 10 \u2014 the harness's last turn.",
+    "why": "Whether the deck closes at all. It saturates near 1.0, so on a list that already wins it stops discriminating and damage @T10 is the honest axis instead."
+   },
+   "killed by T6": {
+    "scale": "a CLOCK against one unblocking opponent, never a win rate",
+    "unit": "rate",
+    "what": "The share of games in which cumulative damage reaches 40 by the end of turn 6.",
+    "why": "THE CLOCK, at the turn a real pod is still setting up. This is the figure a faster list is bought for."
+   },
+   "killed outside combat by T10": {
+    "scale": "against the games themselves",
+    "unit": "rate",
+    "what": "The share of games won by the end of turn 10 where the drains and triggers out-dealt the attacks by the kill turn, or a combo line ended it.",
+    "why": "Which clock wins, not only how fast. A list that kills sooner by attacking an empty board is not the deck the pilot is building."
+   },
+   "life gained by T8": {
+    "scale": "life, cumulative",
+    "unit": "mean",
+    "what": "Life we gained by the end of turn 8, every gain event counted: lifelink on the damage dealt, death and arrival triggers, attack triggers.",
+    "why": "Half of the pilot's four words (2026-11-11): life gain, life drain. Gained life is what the gain-to-loss converters turn into the table's life loss."
+   },
+   "life lost outside combat @T10": {
+    "scale": "life, one opponent at 40",
+    "unit": "mean",
+    "what": "Life the tracked opponent lost by the end of turn 10 that was not the attack itself: drains, death and arrival triggers, pings. Cumulative per game.",
+    "why": "Action at a distance (the pilot, 2026-11-11): damage that is not combat damage. The goldfish's attacks meet no blockers, so this is the half of the clock a table cannot simply block."
+   },
+   "missed drop by T5": {
+    "fleet": "missed_land_drop_by_five",
+    "unit": "rate",
+    "what": "The share of games that miss at least one land drop across turns 1 to 5.",
+    "why": "The single best predictor of a slow start, and the row most sensitive to a land count change."
+   },
+   "mulliganed": {
+    "fleet": "mulliganed",
+    "unit": "rate",
+    "what": "The share of games that took at least one mulligan under the harness rule: keep a 7 with 2-5 lands, up to two redraws.",
+    "why": "A proxy for whether the land count fits the curve. It should barely move unless the land count did."
+   },
+   "stall, 2 in a row": {
+    "fleet": "stall_two_in_a_row",
+    "unit": "rate",
+    "what": "The share of games with two consecutive turns, from turn 2 on, where nothing in hand could be cast with the mana available.",
+    "why": "Two dead turns in a row is how a deck loses without ever being interacted with. Curve and colour problems both surface here."
+   },
+   "tokens converted by T8": {
+    "scale": "tokens per game",
+    "unit": "mean",
+    "what": "Creature tokens that died by the end of turn 8 into value: while a death payoff was out to pay on them (a drain, a draw, a Treasure), whatever killed them, or eaten by an outlet that grows by what it eats. Cumulative per game.",
+    "why": "The pilot's thesis (2026-11-24): the tokens are the fodder for the engine. A token that dies to nothing, or never dies, was not converted into value."
+   },
+   "turns saved on big bodies": {
+    "scale": "turns, summed over the 5+ drops that entered in a game",
+    "unit": "mean",
+    "what": "For every creature of mana value 5+ that entered by turn 10, the turns between its arrival and the first turn that game's own mana could have cast it (11 if it never could), floored at zero; summed per game, averaged.",
+    "why": "The cheat dividend: what the graveyard engine buys over hard-casting. A hard-cast body saves nothing; a turn-3 Animate Dead on a turn-8 Archon saves five."
+   },
+   "turns until the watched card is castable": {
+    "scale": "turns; a game that never gets there counts as turn 11",
+    "unit": "mean",
+    "what": "The mean turn the watched card first becomes payable (as in the rows above), a game that never pays it by turn 10 counted as 11. It is the area above the curve of those rows: lower is the curve pushed left.",
+    "why": "The pilot (2026-11-28): \"we want to push the area of the curve to the left\"."
+   },
+   "watched card castable by T10": {
+    "scale": "against the games themselves",
+    "unit": "rate",
+    "what": "The share of games whose mana, after the turn-10 land drop and before anything is cast, could pay the card the deck names in `castable_watch` -- lands, rocks, Treasures, colour sources, the commander's discount and every cost reducer out -- whether or not the card is in hand.",
+    "why": "The ramp's curve into a named card, one turn at a time (the pilot, 2026-11-28: \"I want it measured across T5, T6, T7, T8, T9 and T10\")."
+   },
+   "watched card castable by T5": {
+    "scale": "against the games themselves",
+    "unit": "rate",
+    "what": "The share of games whose mana, after the turn-5 land drop and before anything is cast, could pay the card the deck names in `castable_watch` -- lands, rocks, Treasures, colour sources, the commander's discount and every cost reducer out -- whether or not the card is in hand.",
+    "why": "The ramp's curve into a named card, one turn at a time (the pilot, 2026-11-28: \"I want it measured across T5, T6, T7, T8, T9 and T10\")."
+   },
+   "watched card castable by T6": {
+    "scale": "against the games themselves",
+    "unit": "rate",
+    "what": "The share of games whose mana, after the turn-6 land drop and before anything is cast, could pay the card the deck names in `castable_watch` -- lands, rocks, Treasures, colour sources, the commander's discount and every cost reducer out -- whether or not the card is in hand.",
+    "why": "The ramp's curve into a named card, one turn at a time (the pilot, 2026-11-28: \"I want it measured across T5, T6, T7, T8, T9 and T10\")."
+   },
+   "watched card castable by T7": {
+    "scale": "against the games themselves",
+    "unit": "rate",
+    "what": "The share of games whose mana, after the turn-7 land drop and before anything is cast, could pay the card the deck names in `castable_watch` -- lands, rocks, Treasures, colour sources, the commander's discount and every cost reducer out -- whether or not the card is in hand.",
+    "why": "The ramp's curve into a named card, one turn at a time (the pilot, 2026-11-28: \"I want it measured across T5, T6, T7, T8, T9 and T10\")."
+   },
+   "watched card castable by T8": {
+    "scale": "against the games themselves",
+    "unit": "rate",
+    "what": "The share of games whose mana, after the turn-8 land drop and before anything is cast, could pay the card the deck names in `castable_watch` -- lands, rocks, Treasures, colour sources, the commander's discount and every cost reducer out -- whether or not the card is in hand.",
+    "why": "The ramp's curve into a named card, one turn at a time (the pilot, 2026-11-28: \"I want it measured across T5, T6, T7, T8, T9 and T10\")."
+   },
+   "watched card castable by T9": {
+    "scale": "against the games themselves",
+    "unit": "rate",
+    "what": "The share of games whose mana, after the turn-9 land drop and before anything is cast, could pay the card the deck names in `castable_watch` -- lands, rocks, Treasures, colour sources, the commander's discount and every cost reducer out -- whether or not the card is in hand.",
+    "why": "The ramp's curve into a named card, one turn at a time (the pilot, 2026-11-28: \"I want it measured across T5, T6, T7, T8, T9 and T10\")."
+   },
+   "wheels cast by T10": {
+    "scale": "against the wheel-shaped cards the declaration names",
+    "unit": "mean",
+    "what": "Wheels resolved \u2014 spell or activated \u2014 cumulative to the end of turn 10, averaged over every game.",
+    "why": "A wheel engine's trigger count: a discard or draw payoff has nothing to do until a hand empties. Reported with a direction for the report's sake, but the table's dislike of a wheel is in no figure here \u2014 this counts what the model fired, not what a pod forgave \u2014 so read it beside the finisher row, never alone."
+   }
+  }
+ },
+ "design": {
+  "alpha": 0.05,
+  "correction": "Holm step-down over the exploratory rows",
+  "exploratory_rows": 12,
+  "primary": null,
+  "rule": "a row is better/worse only if its delta clears the MDE AND its |z| survives Holm across the family; the objective is graded on its own, uncorrected, because it was declared before the measurement"
+ },
+ "forge": {
+  "available": false,
+  "superseded": {
+   "champion": [
+    {
+     "games": 20,
+     "played": "0480aaf7d19e",
+     "pod": "vito-era",
+     "run": "giada-angels-vs-vito-vs-baylen-tokens-n20-dc51d18a-s1696349578"
+    },
+    {
+     "games": 40,
+     "played": "0480aaf7d19e",
+     "pod": "standard-v3",
+     "run": "sythis-enchantress-vs-jarad-graveyard-vs-abaddon-n40-432faa65-s1127197285-podExperimental-c600"
+    },
+    {
+     "games": 40,
+     "played": "b394917f7b1b",
+     "pod": "standard-v3",
+     "run": "sythis-enchantress-vs-jarad-graveyard-vs-abaddon-n40-7a29734e-s49536846-podExperimental-c600"
+    }
+   ]
+  },
+  "why": "no Forge run on the branch \u2014 `manamap pilot simulate gishath@chimil-v1 --vs <pod>` puts it at a table and writes where this reads"
+ },
+ "harness": {
+  "cast_proofs": null,
+  "iterations": 10000,
+  "model_version": "3f05b0159354",
+  "seed": 20260826
+ },
+ "limits": [
+  "The goldfish has no opponents and nothing blocks: its kill turn is a CLOCK, not a win rate, and it cannot see interaction, removal or any alternate win.",
+  "Nothing here reads `goldfish_targets.json`'s `required` flags. The engine lift did, and was deleted for it: the declaration is authored, so the same hand set the target and read the verdict.",
+  "Card advantage is measured only where the model can price it. Activated, X-based, sacrifice-gated and death-triggered draw are unmodelled and named per deck in `goldfish_metrics.json`; on a sacrifice-based list that is most of it.",
+  "Death-triggered drain and damage are NOT modelled on this deck: it declares no `model_deaths` rate, so nothing dies in this simulation and a death trigger contributes nothing to any damage or kill row. A branch built on them is understated by however much that line is worth, and `simulate` against a real pod is the only place it can be measured."
+ ],
+ "mana": {
+  "available": true,
+  "colours": [
+   {
+    "colour": "W",
+    "delta": 0,
+    "gap": [
+     -1,
+     -1
+    ],
+    "have": [
+     21,
+     21
+    ],
+    "target": [
+     22,
+     22
+    ]
+   },
+   {
+    "colour": "U",
+    "delta": 0,
+    "gap": [
+     0,
+     0
+    ],
+    "have": [
+     0,
+     0
+    ],
+    "target": [
+     0,
+     0
+    ]
+   },
+   {
+    "colour": "B",
+    "delta": 0,
+    "gap": [
+     0,
+     0
+    ],
+    "have": [
+     0,
+     0
+    ],
+    "target": [
+     0,
+     0
+    ]
+   },
+   {
+    "colour": "R",
+    "delta": 0,
+    "gap": [
+     -12,
+     -12
+    ],
+    "have": [
+     24,
+     24
+    ],
+    "target": [
+     36,
+     36
+    ]
+   },
+   {
+    "colour": "G",
+    "delta": 0,
+    "gap": [
+     -2,
+     -2
+    ],
+    "have": [
+     34,
+     34
+    ],
+    "target": [
+     36,
+     36
+    ]
+   }
+  ],
+  "enters_tapped_always": [
+   2,
+   2
+  ],
+  "lands": [
+   36,
+   36
+  ],
+  "life": [
+   {
+    "one_time_on_entry": 9,
+    "recurring_per_tap_cycle": 4
+   },
+   {
+    "one_time_on_entry": 9,
+    "recurring_per_tap_cycle": 4
+   }
+  ],
+  "note": "Deterministic, not sampled \u2014 Karsten's tables against the pip distribution each list actually has. No interval, because there is no sampling error to carry.",
+  "on_curve": {
+   "B": [
+    null,
+    null
+   ],
+   "G": [
+    0.882,
+    0.882
+   ],
+   "R": [
+    0.694,
+    0.694
+   ],
+   "U": [
+    null,
+    null
+   ],
+   "W": [
+    0.895,
+    0.895
+   ]
+  }
+ },
+ "objective": null,
+ "objective_grade": null,
+ "recommendation": {
+  "because": "No guard was named, so nothing here grades the branch \u2014 only what changed: read the rows as a whole profile.",
+  "fell": [
+   "board power @T6",
+   "killed by T6",
+   "hand can act by T3"
+  ],
+  "no_call": [
+   "hoard @T10",
+   "hoard @T6",
+   "damage @T10",
+   "killed by T10",
+   "mulliganed",
+   "extra cards by T8",
+   "interaction affordable @T6"
+  ],
+  "notes": [],
+  "reward": [
+   {
+    "measure": "stall, 2 in a row",
+    "reads_as": "21 games in 100 -> 20 in 100, a swing of 0 games per 100",
+    "why_we_care": "Two dead turns in a row is how a deck loses without ever being interacted with. Curve and colour problems both surface here."
+   },
+   {
+    "measure": "missed drop by T5",
+    "reads_as": "47 games in 100 -> 46 in 100, a swing of 1 games per 100",
+    "why_we_care": "The single best predictor of a slow start, and the row most sensitive to a land count change."
+   }
+  ],
+  "risk": [
+   {
+    "detail": "21.92 -> 21.45, a change of -0.47 (-2%)",
+    "kind": "paid",
+    "what": "board power @T6",
+    "why_it_matters": "The deck's turn-6 threat, before any of it has connected. It is what a table sees and decides to answer, and it moves earlier than damage does."
+   },
+   {
+    "detail": "21 games in 100 -> 21 in 100, a swing of 1 games per 100",
+    "kind": "paid",
+    "what": "killed by T6",
+    "why_it_matters": "THE CLOCK, at the turn a real pod is still setting up. This is the figure a faster list is bought for."
+   },
+   {
+    "detail": "85 games in 100 -> 84 in 100, a swing of 2 games per 100",
+    "kind": "paid",
+    "what": "hand can act by T3",
+    "why_it_matters": "A stricter threshold than the 2-5 lands rule the model actually mulligans by, and it is REPORTED rather than enforced, so it cannot restate a figure on any deck. It separates \"this hand had lands\" from \"this hand could do something\" \u2014 the distinction behind a two-land keep that never got going."
+   },
+   {
+    "detail": "the largest is killed by T10 at -0.001 against an MDE of 0.002. This run rules out a difference bigger than that and says nothing about a smaller one.",
+    "kind": "unresolved",
+    "what": "7 row(s) returned no call",
+    "why_it_matters": "an unresolved row is an open question, not a settled zero"
+   },
+   {
+    "detail": "no Forge run on the branch \u2014 `manamap pilot simulate gishath@chimil-v1 --vs <pod>` puts it at a table and writes where this reads",
+    "kind": "structural",
+    "what": "no game has been played at a real table",
+    "why_it_matters": "every figure above is a goldfish: no blockers, no removal, damage measured against one seat at 40 life who does nothing (three seats only for what we gain off their draws)"
+   }
+  ],
+  "rose": [
+   "stall, 2 in a row",
+   "missed drop by T5"
+  ],
+  "state": "profile only"
+ },
+ "slug": "gishath",
+ "staged": 1,
+ "table": [
+  {
+   "better_is": "higher",
+   "branch": 0.5788,
+   "champion": 0.5836,
+   "ci95_diff": [
+    -0.013,
+    0.0034
+   ],
+   "delta": -0.0048,
+   "excludes_zero": false,
+   "holm": {
+    "family": 12,
+    "rank": 8,
+    "significant": false,
+    "threshold": 2.576
+   },
+   "mde": 0.0118,
+   "measure": "hoard @T10",
+   "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
+   "reads_as": "no call \u2014 the gap of 0.005 is smaller than the 0.012 this run can resolve",
+   "role": "exploratory",
+   "scale": null,
+   "unit": "mean",
+   "verdict": "noise",
+   "what": "Treasures still standing at the END of turn 10, after the turn has spent what it spent, averaged over every game. (Until 2026-11-04 the number was read before the turn's spending, under this same label.)",
+   "why_we_care": "The second axis, and the only one that is not combat. It is near-uncorrelated with damage, power and kill (r = 0.08-0.25 across the fleet), so it can fall while they rise and mean it.",
+   "z": -1.142
+  },
+  {
+   "better_is": "higher",
+   "branch": 0.0373,
+   "champion": 0.037,
+   "ci95_diff": [
+    -0.0012,
+    0.0018
+   ],
+   "delta": 0.0003,
+   "excludes_zero": false,
+   "holm": {
+    "family": 12,
+    "rank": 11,
+    "significant": false,
+    "threshold": 2.241
+   },
+   "mde": 0.0022,
+   "measure": "hoard @T6",
+   "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
+   "reads_as": "no call \u2014 the gap of 0.000 is smaller than the 0.002 this run can resolve",
+   "role": "exploratory",
+   "scale": null,
+   "unit": "mean",
+   "verdict": "noise",
+   "what": "The same count at the end of turn 6 \u2014 the hoard you actually have when the deck wants to deploy, rather than the one you end up with.",
+   "why_we_care": "A big turn-10 hoard that was not there on turn 6 arrived too late to cast anything that mattered.",
+   "z": 0.384
+  },
+  {
+   "better_is": "higher",
+   "branch": 107.6706,
+   "champion": 109.4165,
+   "ci95_diff": [
+    -4.1056,
+    0.6138
+   ],
+   "delta": -1.7459,
+   "excludes_zero": false,
+   "holm": {
+    "family": 12,
+    "rank": 7,
+    "significant": false,
+    "threshold": 2.638
+   },
+   "mde": 3.373,
+   "measure": "damage @T10",
+   "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
+   "reads_as": "no call \u2014 the gap of 1.746 is smaller than the 3.373 this run can resolve",
+   "role": "exploratory",
+   "scale": "one turn's damage, so 40.0 would be lethal in a single swing from an opponent at full life \u2014 not a total across the game",
+   "unit": "mean",
+   "verdict": "noise",
+   "what": "Damage dealt to the single goldfish opponent ON turn 10, averaged over every game \u2014 the clock at its tenth turn, not a running total. THE SWING AND WHAT FIRES AROUND IT: combat damage, attack triggers, arrival and burn. IT EXCLUDES the payoffs on a discard or a draw and the drain; `output.total_damage_by_turn` in the diagnostic is the figure with them (not a row: it tracks this one game for game, one measurement twice). The cumulative series does not exist for this pillar; `mean_cumulative_event_damage_by_turn` is the only running total the model keeps, and it covers event damage alone.",
+   "why_we_care": "The headline output figure and the one a doubler moves. It has no ceiling, so unlike the kill rate it keeps separating two lists after both of them already win.",
+   "z": -1.45
+  },
+  {
+   "better_is": "higher",
+   "branch": 21.4493,
+   "champion": 21.9237,
+   "ci95_diff": [
+    -0.5789,
+    -0.3699
+   ],
+   "delta": -0.4744,
+   "excludes_zero": true,
+   "holm": {
+    "family": 12,
+    "rank": 2,
+    "significant": true,
+    "threshold": 2.838
+   },
+   "mde": 0.1493,
+   "measure": "board power @T6",
+   "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
+   "reads_as": "21.92 -> 21.45, a change of -0.47 (-2%)",
+   "role": "exploratory",
+   "scale": null,
+   "unit": "mean",
+   "verdict": "worse",
+   "what": "Total power on the battlefield at the end of turn 6: printed power, anthems, lords, power that reads the hand or the graveyard, and +1/+1 counters (since 2026-11-04; they had been left out). One-turn pumps and prowess have worn off.",
+   "why_we_care": "The deck's turn-6 threat, before any of it has connected. It is what a table sees and decides to answer, and it moves earlier than damage does.",
+   "z": -8.9
+  },
+  {
+   "better_is": "higher",
+   "branch": 0.2081,
+   "champion": 0.2147,
+   "ci95_diff": [
+    -0.0091,
+    -0.0041
+   ],
+   "delta": -0.0066,
+   "excludes_zero": true,
+   "holm": {
+    "family": 12,
+    "rank": 4,
+    "significant": true,
+    "threshold": 2.773
+   },
+   "mde": 0.0036,
+   "measure": "killed by T6",
+   "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
+   "reads_as": "21 games in 100 -> 21 in 100, a swing of 1 games per 100",
+   "role": "exploratory",
+   "scale": "a CLOCK against one unblocking opponent, never a win rate",
+   "unit": "rate",
+   "verdict": "worse",
+   "what": "The share of games in which cumulative damage reaches 40 by the end of turn 6.",
+   "why_we_care": "THE CLOCK, at the turn a real pod is still setting up. This is the figure a faster list is bought for.",
+   "z": -5.16
+  },
+  {
+   "better_is": "higher",
+   "branch": 0.9733,
+   "champion": 0.9747,
+   "ci95_diff": [
+    -0.0025,
+    -0.0003
+   ],
+   "delta": -0.0014,
+   "excludes_zero": true,
+   "holm": {
+    "family": 12,
+    "rank": 6,
+    "significant": false,
+    "threshold": 2.69
+   },
+   "mde": 0.0016,
+   "measure": "killed by T10",
+   "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
+   "reads_as": "no call \u2014 the gap of 0.001 is smaller than the 0.002 this run can resolve",
+   "role": "exploratory",
+   "scale": "a CLOCK against one unblocking opponent, never a win rate",
+   "unit": "rate",
+   "verdict": "noise",
+   "what": "The same, by the end of turn 10 \u2014 the harness's last turn.",
+   "why_we_care": "Whether the deck closes at all. It saturates near 1.0, so on a list that already wins it stops discriminating and damage @T10 is the honest axis instead.",
+   "z": -2.476
+  },
+  {
+   "better_is": "lower",
+   "branch": 0.2022,
+   "champion": 0.2072,
+   "ci95_diff": [
+    -0.0081,
+    -0.0019
+   ],
+   "delta": -0.005,
+   "excludes_zero": true,
+   "holm": {
+    "family": 12,
+    "rank": 5,
+    "significant": true,
+    "threshold": 2.734
+   },
+   "mde": 0.0044,
+   "measure": "stall, 2 in a row",
+   "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
+   "reads_as": "21 games in 100 -> 20 in 100, a swing of 0 games per 100",
+   "role": "exploratory",
+   "scale": null,
+   "unit": "rate",
+   "verdict": "better",
+   "what": "The share of games with two consecutive turns, from turn 2 on, where nothing in hand could be cast with the mana available.",
+   "why_we_care": "Two dead turns in a row is how a deck loses without ever being interacted with. Curve and colour problems both surface here.",
+   "z": -3.151
+  },
+  {
+   "better_is": "lower",
+   "branch": 0.4646,
+   "champion": 0.4726,
+   "ci95_diff": [
+    -0.01,
+    -0.006
+   ],
+   "delta": -0.008,
+   "excludes_zero": true,
+   "holm": {
+    "family": 12,
+    "rank": 3,
+    "significant": true,
+    "threshold": 2.807
+   },
+   "mde": 0.0028,
+   "measure": "missed drop by T5",
+   "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
+   "reads_as": "47 games in 100 -> 46 in 100, a swing of 1 games per 100",
+   "role": "exploratory",
+   "scale": null,
+   "unit": "rate",
+   "verdict": "better",
+   "what": "The share of games that miss at least one land drop across turns 1 to 5.",
+   "why_we_care": "The single best predictor of a slow start, and the row most sensitive to a land count change.",
+   "z": -8.025
+  },
+  {
+   "better_is": "lower",
+   "branch": 0.2107,
+   "champion": 0.2107,
+   "ci95_diff": [
+    0.0,
+    0.0
+   ],
+   "delta": 0.0,
+   "excludes_zero": false,
+   "holm": {
+    "family": 12,
+    "rank": 12,
+    "significant": false,
+    "threshold": 1.96
+   },
+   "mde": 0.0,
+   "measure": "mulliganed",
+   "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
+   "reads_as": "no call \u2014 the gap of 0.000 is smaller than the 0.000 this run can resolve",
+   "role": "exploratory",
+   "scale": null,
+   "unit": "rate",
+   "verdict": "noise",
+   "what": "The share of games that took at least one mulligan under the harness rule: keep a 7 with 2-5 lands, up to two redraws.",
+   "why_we_care": "A proxy for whether the land count fits the curve. It should barely move unless the land count did.",
+   "z": 0.0
+  },
+  {
+   "better_is": "higher",
+   "branch": 3.1577,
+   "champion": 3.1707,
+   "ci95_diff": [
+    -0.0439,
+    0.0179
+   ],
+   "delta": -0.013,
+   "excludes_zero": false,
+   "holm": {
+    "family": 12,
+    "rank": 9,
+    "significant": false,
+    "threshold": 2.498
+   },
+   "mde": 0.0442,
+   "measure": "extra cards by T8",
+   "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
+   "reads_as": "no call \u2014 the gap of 0.013 is smaller than the 0.044 this run can resolve",
+   "role": "exploratory",
+   "scale": "against the 8 cards every deck draws for free by then",
+   "unit": "mean",
+   "verdict": "noise",
+   "what": "Cards drawn BEYOND the one-a-turn draw step, cumulative to the end of turn 8, averaged over every game. Counts only draw the model can price \u2014 a card's own ETB draw, an instant or sorcery that draws, an upkeep trigger, a trigger that draws when other creatures or tokens enter, and (since 2026-10-19) a trigger that draws when a creature dies, on the deaths the sacrifice and death channels produce and no others, activated draws at the end of the main phase while spare mana pays and X-cost draw spells with what is left (2026-11-04: this said those were not counted, and they have been). A draw whose cost has no reader ('you may pay 2 life. If you do') is NOT counted, and the card is named in the goldfish artifact.",
+   "why_we_care": "A board with nothing in hand has no way to rebuild, and until 2026-08-28 the model could not see it: it drew one card a turn whatever the list said. Read it against the count of draw cards, not alone \u2014 a deck listing twelve draw sources whose modelled figure is one has almost no UNCONDITIONAL card advantage, and that is a fact about the deck rather than a limit of the parser.",
+   "z": -0.824
+  },
+  {
+   "better_is": "higher",
+   "branch": 0.3701,
+   "champion": 0.3751,
+   "ci95_diff": [
+    -0.0203,
+    0.0102
+   ],
+   "delta": -0.005,
+   "excludes_zero": false,
+   "holm": {
+    "family": 12,
+    "rank": 10,
+    "significant": false,
+    "threshold": 2.394
+   },
+   "mde": 0.0219,
+   "measure": "interaction affordable @T6",
+   "method": "Newcombe score interval on the difference of proportions",
+   "reads_as": "no call \u2014 the gap of 0.005 is smaller than the 0.022 this run can resolve",
+   "role": "exploratory",
+   "scale": "conditional on holding one \u2014 the denominator is games where an answer was in hand, not all games",
+   "unit": "rate",
+   "verdict": "noise",
+   "what": "Of the games where an answer was in hand on turn 6, the share where the turn also ended with enough unspent mana to cast it, or where it is free for controlling a commander and one is out. The suite is removal + sweepers + protection, the same set `deck-audit` counts.",
+   "why_we_care": "Whether the deck can spend its mana developing and still hold up the answer in its hand. It is CONDITIONAL on purpose: the raw castable rate falls when you simply cut interaction, which answers a different question. Measured at the END OF THE MAIN PHASE, before combat is paid for. And it is a FLOOR \u2014 the model casts everything it can afford every turn, so a pilot choosing to hold up scores higher.",
+   "z": -0.642
+  },
+  {
+   "better_is": "higher",
+   "branch": 0.838,
+   "champion": 0.8537,
+   "ci95_diff": [
+    -0.0181,
+    -0.0133
+   ],
+   "delta": -0.0157,
+   "excludes_zero": true,
+   "holm": {
+    "family": 12,
+    "rank": 1,
+    "significant": true,
+    "threshold": 2.865
+   },
+   "mde": 0.0035,
+   "measure": "hand can act by T3",
+   "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
+   "reads_as": "85 games in 100 -> 84 in 100, a swing of 2 games per 100",
+   "role": "exploratory",
+   "scale": "against the keep rate itself \u2014 this is a property of the seven cards kept, assuming no draws",
+   "unit": "rate",
+   "verdict": "worse",
+   "what": "The share of kept opening hands containing a nonland card the hand's own lands can pay for by turn three, counting at most three land drops and no draws.",
+   "why_we_care": "A stricter threshold than the 2-5 lands rule the model actually mulligans by, and it is REPORTED rather than enforced, so it cannot restate a figure on any deck. It separates \"this hand had lands\" from \"this hand could do something\" \u2014 the distinction behind a two-land keep that never got going.",
+   "z": -12.629
+  }
+ ]
+}
