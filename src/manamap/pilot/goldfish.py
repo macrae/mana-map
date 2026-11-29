@@ -1678,7 +1678,13 @@ def run(slug, iterations=None, seed=None, max_turn=None,
         _cw_card = next((c for c in library if c["name"] == _cw_name), None)
         if _cw_card is None:
             from manamap.pilot import card_pool as _cp
-            _o, _p = _cp.corpus_oracle(), _cp.load_pool()
+            # NO CORPUS, NO WATCH -- never a crash (2026-11-29: `load_pool()` is None without
+            # cards.csv, as on CI's push job, and every ur-dragon goldfish raised on `in None`).
+            # The figure is then ABSENT, a missing key, and the warning says why.
+            _o, _p = _cp.corpus_oracle() or {}, _cp.load_pool() or {}
+            if _cw_name not in _p and not quiet:
+                print(f"  WARNING castable_watch names {_cw_name!r}, which this list does not "
+                      "run and the corpus (cards.csv) does not have: no watched-card figure.")
             if _cw_name in _p:
                 _cw_card = classify({"name": _cw_name, "oracle_text": _o.get(_cw_name, ""),
                                      "type_line": _p[_cw_name]["type_line"],

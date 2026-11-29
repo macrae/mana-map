@@ -1493,7 +1493,25 @@ def test_tiamat_fetches_dragons_to_hand_when_cast():
     assert dmg(card_pool.corpus_oracle()["Tiamat"]) > dmg("Flying") + 20
 
 
-@requires_tracked('ur-dragon')
+def test_a_watched_card_the_list_and_the_corpus_lack_is_absent_not_a_crash(monkeypatch):
+    """2026-11-29, CI's regression job: ur-dragon watches Tiamat, which the sleeved list does not
+    run, so the goldfish read it from the corpus -- and `load_pool()` is None without cards.csv.
+    `"Tiamat" in None` raised in seventeen ur-dragon tests. Without the card anywhere, the watched
+    figure is ABSENT (a missing key) and the run completes; put the bug back and this raises."""
+    from manamap.pilot import card_pool
+    monkeypatch.setattr(card_pool, "load_pool", lambda *a, **k: None)
+    monkeypatch.setattr(card_pool, "corpus_oracle", lambda *a, **k: {})
+    commander = dict(_c("A Commander", "Flying", 5, "Legendary Creature — Dragon", power="5",
+                        toughness="5"), is_commander=True)
+    doc = _doc(commander, _c("Arcane Signet", "{T}: Add one mana of any color in your "
+                             "commander's color identity.", 2, "Artifact"))
+    clock = goldfish.run("ur-dragon", doc=doc, iterations=50, seed=7, quiet=True, _band=False,
+                         _targets_doc={"targets": [], "castable_watch": "A Card Nobody Runs"}
+                         )["metrics"]["clock"]
+    assert "watched_card" not in clock and "watched_castable_by_turn" not in clock
+
+
+@requires_tracked('ur-dragon', corpus=True)
 def test_the_watched_card_is_castable_when_the_mana_pays_it():
     """2026-11-28, the pilot: "measure the speed/turn by which tiamat becomes castable... don't worry
     about if we have tiamat or not". `castable_watch` asks each turn whether the mana pays the named

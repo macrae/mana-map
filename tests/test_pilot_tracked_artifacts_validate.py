@@ -120,6 +120,12 @@ def test_the_test_does_not_know_about_a_gate_the_status_command_lacks():
 NEEDS_CORPUS = {"build_plan.json", "deck_recon.json", "cards.json", "brief.json",
                 "candidate_scan.json", "edhrec_cards.json", "combos.json"}
 
+# `engine.json` is recomputed from Forge's card scripts (`_meta.forge_digest`); where Forge is
+# absent, `validate-engine` says the record is UNVERIFIABLE, which is honest at the terminal and a
+# failure here. CI has no Forge, so every deck a push moved read red on that line (sharknado,
+# 2026-11-29). A gate that cannot run here SKIPS with the reason, as the corpus gates do.
+NEEDS_FORGE = {"engine.json"}
+
 
 #: Validators that can be pointed at a branch. The rest take a slug only, so a
 #: branch copy of their artifact is genuinely ungatable until they learn one —
@@ -244,6 +250,10 @@ def test_tracked_artifact_passes_its_validator(case, capsys, unchanged, request)
         pytest.skip("requires the strategy DB (run `manamap pilot build-strategy-db`)")
     if artifact in NEEDS_CORPUS and not OUTPUT_CSV_PATH.exists():
         pytest.skip("requires the card corpus (run `manamap extract`)")
+    if artifact in NEEDS_FORGE:
+        from manamap.sim import forge_cards
+        if forge_cards.cardsfolder_digest() is None:
+            pytest.skip("requires Forge's card scripts (`manamap pilot forge-install`)")
     unchanged(*INPUTS, DECKS_DIR / slug)
     try:
         GATED[artifact].main(
