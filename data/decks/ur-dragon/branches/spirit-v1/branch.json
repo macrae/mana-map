@@ -15,7 +15,7 @@
  "base_sha256": "99419d5b9145729b8c8fc3fd58c8e7bc5de71e6ba5af37ba4436c0ab84525170",
  "summary": {
   "title": "Dragons of every colour, so Call the Spirit Dragons can win, and Tiamat sooner",
-  "blurb": "Keeps the flying, burning Dragon plan and Garruk's draw; adds gold Dragons in the thin colours, Tiamat to fetch the rest, Oros for a sweep, Call the Spirit Dragons for indestructible Dragons, Worldly Tutor, Mox Jasper and Scaled Nurturer for speed, on a mana base retuned toward red.",
+  "blurb": "Keeps the flying, burning Dragon plan and Garruk's draw; adds gold Dragons in the thin colours, Tiamat to fetch the rest, Oros for a sweep, Call the Spirit Dragons for indestructible Dragons, and Worldly Tutor, Mox Jasper, Scaled Nurturer and Sarkhan for speed, on a mana base retuned toward red.",
   "by": "jarvis",
   "at": "2026-11-28"
  },
@@ -117,25 +117,31 @@
    "in": "Scaled Nurturer",
    "strength": null,
    "why": "old gnawbone is also crazy expensive, I'd be good cutting both honestly... (study 016, the pilot chose Jasper + Nurturer)"
+  },
+  {
+   "at": "2026-11-28",
+   "out": "Herald's Horn",
+   "in": "Sarkhan, Soul Aflame",
+   "strength": null,
+   "why": "yes!  Herald's Horn out, Sarkhan in. 100% such a great trade!!!! (study 018)"
   }
  ],
  "proposal": {
   "at": "2026-11-28",
   "as_version": "v1.4.0",
-  "why": "pilot 2026-11-28: 'yes, open the study and propose it as v1.4.0' -- still reigning hell fire; Call the Spirit Dragons for the indestructible piece and the five-colour win; the best Dragons from each colour; Tiamat castable sooner",
+  "why": "pilot 2026-11-28: 'yes, open the study and propose it as v1.4.0' -- still reigning hell fire; Call the Spirit Dragons for the indestructible piece and the five-colour win; the best Dragons from each colour; Tiamat castable sooner\npilot 2026-11-28: 'yes, open the study and propose it as v1.4.0' (study 017), amended with Sarkhan, Soul Aflame for Herald's Horn: 'yes!  Herald's Horn out, Sarkhan in. 100% such a great trade!!!!' (study 018)",
   "base_version": 6,
-  "decklist_sha256": "6f69351e04f27f6529cceb3ff7d0e288d1a52a4b9126bbf34a5d38ea4c6b4e00",
+  "decklist_sha256": "f242b3f8282b4622ab95fdceba3c373172e9455aaf95dd46963ef3ad4abd250c",
   "accepted_on": {
-   "study": "017",
-   "question": "yes, open the study and propose it as v1.4.0 -- the whole spirit-v1 branch: still reigning hell fire, Call the Spirit Dragons for the indestructible piece, the best Dragons from each colour, and Tiamat castable sooner",
+   "study": "018",
+   "question": "got damn this mfer kind of goes hard -- Sarkhan, Soul Aflame on spirit-v1: Open the study on spirit-v1 now, and propose v1.4.0 again with Sarkhan in it",
    "decision": "approve",
    "decided_by": [
     "pilot",
-    "goldfish",
-    "mana"
+    "deck-doctor"
    ],
-   "pilot_words": "yes, open the study and propose it as v1.4.0",
-   "decklist_sha256": "6f69351e04f27f6529cceb3ff7d0e288d1a52a4b9126bbf34a5d38ea4c6b4e00",
+   "pilot_words": "yes!  Herald's Horn out, Sarkhan in. 100% such a great trade!!!!",
+   "decklist_sha256": "f242b3f8282b4622ab95fdceba3c373172e9455aaf95dd46963ef3ad4abd250c",
    "instrument": {
     "state": "guard met, rows fell",
     "objective": {
@@ -145,16 +151,56 @@
      "why": "pilot 2026-11-27: 'maintaining our sharp, flying, targeted damage, flaming fireball strategy!!!' -- the main plan must hold (kill by turn ten at v1.3.0's level, about 0.94 in the goldfish), while the branch raises how often Dragons cover all five colours (clock.five_colour_dragons_by_turn, 0.112 by turn ten on v1.3.0) so Call the Spirit Dragons can win when it is drawn"
     },
     "grade": "met",
-    "reading": 0.9574,
+    "reading": 0.9581,
     "harness": {
      "cast_proofs": null,
      "iterations": 10000,
      "model_version": "3f05b0159354",
      "seed": 20260826
     },
-    "decklist_sha256": "6f69351e04f27f6529cceb3ff7d0e288d1a52a4b9126bbf34a5d38ea4c6b4e00",
+    "decklist_sha256": "f242b3f8282b4622ab95fdceba3c373172e9455aaf95dd46963ef3ad4abd250c",
     "current": true
    }
-  }
+  },
+  "history": [
+   {
+    "at": "2026-11-28",
+    "as_version": "v1.4.0",
+    "why": "pilot 2026-11-28: 'yes, open the study and propose it as v1.4.0' -- still reigning hell fire; Call the Spirit Dragons for the indestructible piece and the five-colour win; the best Dragons from each colour; Tiamat castable sooner",
+    "base_version": 6,
+    "decklist_sha256": "6f69351e04f27f6529cceb3ff7d0e288d1a52a4b9126bbf34a5d38ea4c6b4e00",
+    "accepted_on": {
+     "study": "017",
+     "question": "yes, open the study and propose it as v1.4.0 -- the whole spirit-v1 branch: still reigning hell fire, Call the Spirit Dragons for the indestructible piece, the best Dragons from each colour, and Tiamat castable sooner",
+     "decision": "approve",
+     "decided_by": [
+      "pilot",
+      "goldfish",
+      "mana"
+     ],
+     "pilot_words": "yes, open the study and propose it as v1.4.0",
+     "decklist_sha256": "6f69351e04f27f6529cceb3ff7d0e288d1a52a4b9126bbf34a5d38ea4c6b4e00",
+     "instrument": {
+      "state": "guard met, rows fell",
+      "objective": {
+       "axis": "kill_by_10",
+       "op": ">=",
+       "value": 0.94,
+       "why": "pilot 2026-11-27: 'maintaining our sharp, flying, targeted damage, flaming fireball strategy!!!' -- the main plan must hold (kill by turn ten at v1.3.0's level, about 0.94 in the goldfish), while the branch raises how often Dragons cover all five colours (clock.five_colour_dragons_by_turn, 0.112 by turn ten on v1.3.0) so Call the Spirit Dragons can win when it is drawn"
+      },
+      "grade": "met",
+      "reading": 0.9574,
+      "harness": {
+       "cast_proofs": null,
+       "iterations": 10000,
+       "model_version": "3f05b0159354",
+       "seed": 20260826
+      },
+      "decklist_sha256": "6f69351e04f27f6529cceb3ff7d0e288d1a52a4b9126bbf34a5d38ea4c6b4e00",
+      "current": true
+     }
+    }
+   }
+  ]
  }
 }
