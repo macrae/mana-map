@@ -1,0 +1,267 @@
+{
+  "id": "053",
+  "slug": "sharknado",
+  "branch": "jaws-v1",
+  "question": "ok... chandra's ignition in sharknado!??!?",
+  "opened": "2026-11-29",
+  "decided_at": "2026-11-29",
+  "cards": [
+    "Chandra's Ignition"
+  ],
+  "swap": {
+    "out": null,
+    "in": "Chandra's Ignition"
+  },
+  "contributions": [
+    {
+      "agent": "strategist",
+      "model": "sonnet",
+      "text": "NO CHANGE — Chandra's Ignition is not a clear, obvious upgrade over any jaws-v1 card; if tested, Delayed Blast Fireball is the one it duplicates. Argument unless labelled evidence.\n\n1. Finisher (argument): Shabraz's power is a counter per card drawn — a wheel plus Bard or Teferi's Ageless Insight can make him 10-20+, and Ignition deals that to every opponent at once. Fiery Emancipation is on the branch and triples it — a real table-kill. But only in the same turn as the wheel, and the pilot says wheels finish games and don't start them (log 001, 002). A Shabraz that size already wins by attacking; the plan is commander damage; Torbran is \"weak now\" and not on the branch, so his +2 is not counted. Evidence: goldfish 6 better, 9 worse, 3 no call; damage @T10 309.97 -> 219.65, -90.32 [-98.49, -82.15] (S-8e7db1f9-08/09); it has no blockers or removal. Read it as Ignition replacing a card the goldfish values more, not a verdict.\n2. Sweeper (argument): kills our own Humans and Brallin — the draw engine and the flying blockers — against \"too many wheels, too few permanents\". Losses: 4 of 9 raced, 3 combo (S-8e7db1f9-01); mostly Krenko or Magda token boards Ignition would clear, but only T6+. The branch already has Delayed Blast Fireball and Collective Defiance, which hit the table without killing our side; the audit's \"0 sweepers\" gap is only partly real. strategy:resource-hedging.wrath-math: sweepers are best held as a hedge, not a plan — a different job.\n3. Cost/timing: five mana at sorcery speed; Shabraz must survive to resolution (branch protection covers it); recon says the crowd closes with ping loops or draw-outs; strategy:deckbuilding.interaction-suite treats ~3 mana as the most to pay for interaction.\n4. Combos: no two-card infinite. Will of the Jeskai can flash Ignition back with a commander out — a double cast, not a loop; unverified, needs a stack scenario.\n5. Replacement: no branch card clearly worse; an open slot is fine. Lightest test: try --out \"Delayed Blast Fireball\" --in \"Chandra's Ignition\" — reports only.\nopen: a scenario slice — how often is Shabraz at power 10+ on the turn a wheel resolves (T5-8)?",
+      "cites": {
+        "facts": [
+          "S-8e7db1f9-01",
+          "S-8e7db1f9-08"
+        ],
+        "strategy": [
+          "strategy:deckbuilding.interaction-suite",
+          "strategy:resource-hedging.wrath-math"
+        ],
+        "rules": [
+          "219.65",
+          "309.97"
+        ]
+      },
+      "added_at": "2026-11-29T12:05:56-08:00",
+      "from": "/private/tmp/claude-501/-Users-michellemacrae-mana-map/6a45df4c-e7d8-4f53-9cb9-a4ea8b688d55/scratchpad/strategist-053.md"
+    },
+    {
+      "agent": "deck-doctor",
+      "text": "# deck-doctor — study 053: \"ok... chandra's ignition in sharknado!??!?\"\nBranch jaws-v1. MODE prescribe.\n\n## Call: NO CHANGE. It is not a clear, obvious upgrade.\nIf the pilot wants to test it anyway, the one card it replaces is **Delayed Blast Fireball**. That is the closest card in function (both are table-wide red damage), and it is the card it does worse than.\n\n## The premise check: is \"sweepers 0\" really a gap?\n- `deck-audit --branch jaws-v1` reads **sweepers 0 copies (target 1-3)**. That count is wrong.\n- I read the oracle text of every branch card that damages more than one target. **Delayed Blast Fireball** is a one-sided sweeper: \"2 damage to each opponent and each creature they control\", or 5 if cast from foretell. The heuristic files it as `removal:damage`.\n- Nothing else on the branch sweeps. Collective Defiance and Prismari Command are single-target.\n- So the real count is 1 sweeper. The gap is one card, not three, and the card holding it is better at sweeping than Ignition.\n\n## (a) Ignition as a finisher off a big Shabraz\n- Shabraz gets +1/+1 per card drawn. Bard, King of Dale doubles the extra draws, and the wheels pump him.\n- Log 009 is the one game where Shabraz got big: \"18 flying, trample, commander damage\". Two 6/6 dragons blocked, and only 6 commander damage got through. Ignition on that board would have dealt 18 to each opponent and killed both dragons. That is the best case for the card. It is one entry, so it is an anecdote.\n- **Torbran is not on jaws-v1.** I checked the branch decklist. His +2 per source does not apply.\n- **Fiery Emancipation is on the branch** and triples the damage: a 10-power Shabraz deals 30 to each opponent. But that is 6 + 5 = 11 mana across two sorcery-speed cards, and Shabraz has to survive to his own main phase.\n- It is a finisher only in a turn when the deck has already won the draw war. By then a Shabraz that size, with Brallin's trample, is already a commander-damage kill. The pilot's stated plan is commander damage (voltron). In the turns where the deck is actually losing, Ignition adds nothing.\n\n## (b) Ignition as a sweeper against the boards in the log\n- The log has wide boards: Rotcleaver zombies with decayed tokens (001, 009), Balin and Krenko tokens (008), Steven's dragons (009).\n- Losses: 4 of 9 raced and 3 to combo (study fact S-8e7db1f9-01). A sweeper answers the race.\n- **The cost is the problem.** Ignition hits \"each other creature\". That includes Brallin, the Humans, Kitsa, Longshot, Sokka, Shang-Chi, Ragavan, Willie, Queen of Dale, Ocelot Pride and Jaws: every creature we control except the one we target, out of 27 creature copies.\n- That runs against the pilot's own read (2026-11-25) of \"too few permanents\", and it kills Brallin, half of the commander pair.\n- Delayed Blast Fireball does the same job one-sided, at instant speed, for 3 mana or a foretold 6. On the sweeper axis Ignition is a downgrade.\n\n## Two-card infinite: none\n- Ignition has no recursion. Kitsa can copy it once (needs power 3+, costs {2}). That is two hits, not a loop.\n- Conspiracy Theorist recasts it once off a discard, also not a loop.\n- Fiery Emancipation multiplies the damage but does not repeat the spell.\n- It is not a Game Changer, so the Game Changer count is unchanged. No lands change: the branch stays at 38.\n\n## Instrument\n- I ran `try --branch jaws-v1 --out \"Delayed Blast Fireball\" --in \"Chandra's Ignition\"` once.\n- Result: **BLIND, rows withheld.** The goldfish sees Ignition, but Delayed Blast Fireball is **invisible**, so the run measures nothing about this swap.\n- Not run with --blind-ok. The goldfish has no blockers or removal, so it could not have valued the sweeper half anyway.\n- The study's earlier rows (damage @T10 −90.32, ci [−98.49, −82.15]) were not run on this swap. Do not read them as a verdict on it.\n- `try` also flags: colour sources \"SHORT after: U −2\". I have not explained that: the two cards have the same red cost.\n\n## What is lost if it went in for Delayed Blast Fireball\n- The only one-sided sweeper on the branch.\n- An instant-speed answer that can be foretold.\n- Study 017's stated reason for staging Delayed Blast Fireball: \"an answer the A table needs\".\n\n## Gaps\n- The log gives no opponent life totals at the 18-power moment (009), so whether Ignition would have killed anyone that turn is unknown.\n- The audit's sweeper count misses one-sided damage sweepers. That is a heuristic defect, not a deck finding.",
+      "cites": {
+        "facts": [
+          "S-8e7db1f9-01"
+        ],
+        "strategy": [],
+        "rules": []
+      },
+      "added_at": "2026-11-29T12:06:53-08:00",
+      "from": "data/decks/sharknado/.agent-out/deck-doctor-053.md"
+    }
+  ],
+  "call": {
+    "decision": "no-change",
+    "decided_by": [
+      "pilot",
+      "strategist",
+      "deck-doctor"
+    ],
+    "pilot_words": "no change on sharknado",
+    "reading": "",
+    "at": "2026-11-29"
+  },
+  "slug_name": "ok-chandra-s-ignition-in-sharknado",
+  "facts": [
+    {
+      "id": "S-8e7db1f9-01",
+      "kind": "record",
+      "text": "9 game(s): 0W 6L; how they ended: raced 4, combo 3, stalled 1, won 1",
+      "tier": "data",
+      "source": "log.jsonl + log_causes.json",
+      "as_of": "2026-11-12",
+      "n": 9,
+      "figure": {
+        "win": 0,
+        "loss": 6
+      }
+    },
+    {
+      "id": "S-8e7db1f9-02",
+      "kind": "deckcheck",
+      "text": "DeckCheck bracket 3 score 39/96 as of 2026-10-28 (an older list)",
+      "tier": "data",
+      "source": "deckcheck.json",
+      "as_of": "2026-10-28",
+      "figure": 39
+    },
+    {
+      "id": "S-8e7db1f9-03",
+      "kind": "recon",
+      "text": "recon as of 2026-11-20: Nobody builds Shabraz-first at scale on the PAIR. EDHREC's 3,974 Brallin//Shabraz decks are a wheel/discard deck in every filter the brief asked for: the Upgraded (bracket 3, 339 decks) page's top non-mana cards are Windfall 74%, Faithless Looting 70%, Frantic",
+      "tier": "coach",
+      "source": "deck_recon.json",
+      "as_of": "2026-11-20"
+    },
+    {
+      "id": "S-8e7db1f9-04",
+      "kind": "oracle",
+      "text": "Sorcery · {3}{R}{R} — Target creature you control deals damage equal to its power to each other creature and each opponent.",
+      "tier": "data",
+      "source": "cards.csv",
+      "card": "Chandra's Ignition"
+    },
+    {
+      "id": "S-8e7db1f9-05",
+      "kind": "recon",
+      "text": "recon (2026-11-20): FINISHERS: THE CROWD CLOSES WITH THE PING LOOP OR A DRAW-OUT, ALMOST NEVER WITH DOUBLE STRIKE AND NEVER WITH EXTRA COMBAT. On the pair page the finisher is the Brallin + Curiosity-class loop (Curiosity 2329/3974 = 59%; combo-tagged page 82/",
+      "tier": "coach",
+      "source": "deck_recon.json",
+      "card": "Chandra's Ignition",
+      "as_of": "2026-11-20",
+      "confidence": "widely agreed"
+    },
+    {
+      "id": "S-8e7db1f9-06",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: Torbran, Thane of Red Fell (0.95), Chaos Warp (0.89), Deflecting Swat (0.89)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "Chandra's Ignition",
+      "neighbours": [
+        {
+          "name": "Torbran, Thane of Red Fell",
+          "score": 0.9455
+        },
+        {
+          "name": "Chaos Warp",
+          "score": 0.8909
+        },
+        {
+          "name": "Deflecting Swat",
+          "score": 0.8887
+        }
+      ]
+    },
+    {
+      "id": "S-8e7db1f9-07",
+      "kind": "coverage",
+      "text": "goldfish: seen",
+      "tier": "data",
+      "source": "model_coverage.card_state",
+      "card": "Chandra's Ignition",
+      "state": "seen",
+      "channels": [
+        "combat"
+      ]
+    },
+    {
+      "id": "S-8e7db1f9-08",
+      "kind": "goldfish_profile",
+      "text": "goldfish, 1 of 1 named card(s) read: 6 rows better, 9 worse, 3 no call over 10000 paired games. No blockers, no removal, no opponents: the rows are one input, never the call.",
+      "tier": "data",
+      "source": "branches/jaws-v1/net_change.json",
+      "instrument": "goldfish",
+      "current": true,
+      "coverage_share": 1.0,
+      "n": 10000
+    },
+    {
+      "id": "S-8e7db1f9-09",
+      "kind": "goldfish_row",
+      "text": "damage @T10: 309.97 -> 219.65, a change of -90.32 (-29%) [-98.4878, -82.1512] — worse",
+      "tier": "data",
+      "source": "branches/jaws-v1/net_change.json#damage @T10",
+      "instrument": "goldfish",
+      "figure": -90.3195,
+      "ci95": [
+        -98.4878,
+        -82.1512
+      ],
+      "measure": "damage @T10",
+      "verdict": "worse"
+    },
+    {
+      "id": "S-8e7db1f9-10",
+      "kind": "goldfish_row",
+      "text": "killed by T10: no call — the gap of 0.001 is smaller than the 0.003 this run can resolve [-0.0027, 0.0009] — noise",
+      "tier": "data",
+      "source": "branches/jaws-v1/net_change.json#killed by T10",
+      "instrument": "goldfish",
+      "figure": -0.0009,
+      "ci95": [
+        -0.0027,
+        0.0009
+      ],
+      "measure": "killed by T10",
+      "verdict": "noise"
+    },
+    {
+      "id": "S-8e7db1f9-11",
+      "kind": "goldfish_row",
+      "text": "board power @T6: 17.17 -> 16.56, a change of -0.61 (-4%) [-0.8778, -0.3396] — worse",
+      "tier": "data",
+      "source": "branches/jaws-v1/net_change.json#board power @T6",
+      "instrument": "goldfish",
+      "figure": -0.6087,
+      "ci95": [
+        -0.8778,
+        -0.3396
+      ],
+      "measure": "board power @T6",
+      "verdict": "worse"
+    },
+    {
+      "id": "S-8e7db1f9-12",
+      "kind": "goldfish_row",
+      "text": "extra cards by T8: 26.95 -> 21.30, a change of -5.65 (-21%) [-6.0321, -5.2643] — worse",
+      "tier": "data",
+      "source": "branches/jaws-v1/net_change.json#extra cards by T8",
+      "instrument": "goldfish",
+      "figure": -5.6482,
+      "ci95": [
+        -6.0321,
+        -5.2643
+      ],
+      "measure": "extra cards by T8",
+      "verdict": "worse"
+    },
+    {
+      "id": "S-8e7db1f9-13",
+      "kind": "goldfish_row",
+      "text": "missed drop by T5: 31 games in 100 -> 34 in 100, a swing of 3 games per 100 [0.0171, 0.0335] — worse",
+      "tier": "data",
+      "source": "branches/jaws-v1/net_change.json#missed drop by T5",
+      "instrument": "goldfish",
+      "figure": 0.0253,
+      "ci95": [
+        0.0171,
+        0.0335
+      ],
+      "measure": "missed drop by T5",
+      "verdict": "worse"
+    },
+    {
+      "id": "S-8e7db1f9-14",
+      "kind": "goldfish_row",
+      "text": "mulliganed: 18 games in 100 -> 19 in 100, a swing of 1 games per 100 [0.0063, 0.0171] — worse",
+      "tier": "data",
+      "source": "branches/jaws-v1/net_change.json#mulliganed",
+      "instrument": "goldfish",
+      "figure": 0.0117,
+      "ci95": [
+        0.0063,
+        0.0171
+      ],
+      "measure": "mulliganed",
+      "verdict": "worse"
+    }
+  ],
+  "goldfish_coverage": {
+    "named": 1,
+    "seen": [
+      "Chandra's Ignition"
+    ],
+    "partial": [],
+    "dark": [],
+    "invisible": [],
+    "unknown": [],
+    "share": 1.0
+  },
+  "absent": [],
+  "decklist_sha256": "48a37719c5fd1e02c13be00a71183225a81619a19ae9620f8159f9de32199820",
+  "base_decklist_sha256": "55ebf09cf33fe6ea4303b8f4d0fec52a3237bb8b3e7cf90901f1ad3df5539969",
+  "_meta": {
+    "v": 1,
+    "built_at": "2026-11-29T12:09:59-08:00",
+    "facts": 14
+  }
+}

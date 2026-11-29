@@ -1,0 +1,148 @@
+{
+  "id": "024",
+  "slug": "meren-recursion",
+  "branch": null,
+  "question": "how about sylvan safekeeper... 1 drop green human, sac a land, target creature you control gains shroud until end of turn. nice protection for Meren",
+  "opened": "2026-11-29",
+  "decided_at": "2026-11-29",
+  "cards": [
+    "Sylvan Safekeeper"
+  ],
+  "swap": {
+    "out": null,
+    "in": "Sylvan Safekeeper"
+  },
+  "contributions": [
+    {
+      "agent": "strategist",
+      "model": "sonnet",
+      "text": "NO CHANGE — Sylvan Safekeeper is a real but narrow upgrade, not a clear, obvious one, and nothing it replaces is clearly worse. (Argument unless marked evidence.)\n\n(1) Protection: targeted removal only. Evidence (CONTEXT): the named exposure is \"Meren herself almost unprotected\" and graveyard hate (Rest in Peace, Leyline of the Void, Bojuka Bog), which shroud doesn't touch; nothing vs wraths, edicts or exile-all. Heroic Intervention (whole board, hexproof+indestructible) and Tamiyo's Safekeeping ({G}, one permanent, hexproof+indestructible) already cover more; Golgari Charm regenerates through destroy wipes. Shroud also blocks our own targeting of Meren (small cost). strategy:multiplayer.commander-insurance: the test is how critical the commander is and what removal the table runs — Meren is a value commander; strategy:resource-hedging: held protection costs slots every game, removal only some games.\n(2) Land cost. Evidence (list): no Crucible effect, no landfall payoff; 35 lands; thin land recursion (Sakura-Tribe Elder, Satyr Wayfinder, Six, ~8 fetches). Every activation is a real tempo loss in a deck whose Coffers+Urborg plan wants lands in play; a fetch in response costs almost nothing, a plain land costs a land drop. The 35-land list floor holds.\n(3) Second job (plausible but small): MV 1, returns with Meren at 1 experience; free Skullclamp/altar fodder feeding Jadar and Grave Pact — but the deck already has many MV 0-2 fodder bodies (Hangarback, Reassembling Skeleton, Stitcher's Supplier, Wriggling Grub, Pawn of Ulamog), so marginal value is low.\n(4) Downside: a 1/1 that dies to any ping, must be on board BEFORE the removal; poor topdeck on an established board; best as a turn-1 play when Meren is least at risk; a held instant like Tamiyo's Safekeeping is never dead. Needs green open.\n(5) Replacement: only a weak fodder body or a marginal protection slot by function, none the pilot would clearly lose; keeps off the table. At best one 1-drop body for a slightly different one.\nCheapest test: try vs the weakest fodder body — the goldfish sees the card (S-a00170c8-05) but has no removal; it can price land loss and fodder, not protection. Judgment decides.\nopen: /research-strategy topic — how often Meren decks face targeted removal vs wraths vs graveyard hate.",
+      "cites": {
+        "facts": [
+          "S-a00170c8-05"
+        ],
+        "strategy": [
+          "strategy:multiplayer.commander-insurance",
+          "strategy:resource-hedging"
+        ],
+        "rules": []
+      },
+      "added_at": "2026-11-29T10:44:42-08:00",
+      "from": "/private/tmp/claude-501/-Users-michellemacrae-mana-map/6a45df4c-e7d8-4f53-9cb9-a4ea8b688d55/scratchpad/strategist-024.md"
+    },
+    {
+      "agent": "deck-doctor",
+      "text": "# deck-doctor, MODE prescribe — study 024: Sylvan Safekeeper\n\nDiagnosed list: cards.json sha256 62503cb59767d1dea517722bf3a80b7d578f687888c4a1e93fca82eefc045f8b (V33, 35 lands).\nLog entries read: none (the captain's log is empty, so there is no table evidence either way).\n\n## My call: NO CHANGE. It is not a clear, obvious upgrade.\n\nThe protection axis does read UNDER (deck-audit: 2 copies, target 5-7, `strategy:deckbuilding.threat-density`:\n\"5-7 protection slots\"). But that count misses how this deck actually survives targeted removal, and the\nSafekeeper's cost lands on two axes that are also UNDER.\n\n## How much protection it adds (targeted removal only)\n\n- **What it guards against:** targeted removal on Meren. Meren is the one creature here that does not simply\n  come back. Shroud stops targeted destroy, exile, bounce, -X/-X and \"tuck\" effects.\n- **What it does not guard:** artifacts and enchantments. Grave Pact, Phyrexian Altar, Ashnod's Altar, Altar of\n  Dementia, Skullclamp, Bitterblossom and Cauldron of Essence all stay exposed to Assassin's Trophy-style answers.\n  The deck's two counted protection cards, Tamiyo's Safekeeping (\"target permanent\") and Heroic Intervention\n  (\"permanents you control\"), cover these. The Safekeeper only says \"target creature you control\".\n- **What already answers targeted removal on any other creature:** the sacrifice outlet, used in response.\n  The deck runs Viscera Seer, Woe Strider, Phyrexian Altar, Ashnod's Altar, Altar of Dementia, Yawgmoth, Jarad,\n  Ghoulcaller Gisa, Fiend Artisan, Phyrexian Tower and High Market. The creature dies on our terms, Meren gets an\n  experience counter, and Meren brings it back. Removal aimed at a fodder body is already wasted removal.\n- **Wipe and edict coverage already in the list:** Golgari Charm's regenerate mode and Heroic Intervention.\n  Neither counts toward this question.\n- **What is real:** it costs no mana and can be used again and again. After it lands, Meren is protected with no\n  mana held open, and you can do it every turn. Neither instant gives you that.\n\n## The land cost\n\n- Each activation costs a land, permanently. The deck is at 35 lands, below the audit's 36-38 target\n  (mana-base UNDER), with ramp at 8 against a target of 10-12 (UNDER). Your floor is 35.\n- Nothing in the list gets a sacrificed land back. Six's retrace covers nonland cards only. Jarad's\n  \"Sacrifice a Swamp and a Forest\" already competes for the same lands.\n- Fetchlands are the cheap land to sacrifice, but sacrificing one throws away its fetch, and with it a\n  landfall trigger for Scute Swarm and Toph.\n- Taken together, each save on Meren costs about one turn of development. Against one removal spell that is a fair\n  trade. Against a table with several answers it is a slow bleed on the axis that is already short.\n\n## Its value as a 1-MV body Meren returns\n\n- It does work. At 1 MV it goes back to the battlefield on a single experience counter, so it can be sacrificed\n  and returned every turn.\n- But it is a vanilla 1/1 on the loop: no ETB, no death trigger. The fodder already here does more each time\n  around. Stitcher's Supplier mills 3 when it enters and again when it dies. Reassembling Skeleton brings itself\n  back. Wriggling Grub leaves two bodies. Woe Strider comes with a Goat, and Pawn of Ulamog makes Spawn.\n  With 40 creatures, extra bodies are not what this deck is short of.\n\n## If you want it anyway\n\nTreat it as a matter of taste, not a fix. It takes a nonland slot, never a land, because 35 is the floor.\nI am not naming a cut. Every weak-looking nonland I checked turned out to be doing a job:\n- Twilight Diviner copies creatures returned from the graveyard, which is the core of the Meren loop.\n- Satyr Wayfinder fills the graveyard.\n- Golgari Charm is the wipe insurance.\n\nYour keep list stays where it is. None of those cards should make room for this.\n\n## Open question\n\n- Does the table actually point targeted removal at Meren? The log is empty. If game debriefs keep showing Meren\n  killed by spot removal while you were tapped out, ask again. That is the one case where repeatable, free shroud\n  beats the instants. (settled_by: the captain's log, not the goldfish, which has no removal.)\n\n## Gaps\n\n- The goldfish cannot read protection. It has no removal, so it was not consulted.\n- No Forge cast-check was run. It is not needed unless the card is staged.",
+      "cites": {
+        "facts": [],
+        "strategy": [
+          "strategy:deckbuilding.threat-density"
+        ],
+        "rules": []
+      },
+      "added_at": "2026-11-29T10:45:14-08:00",
+      "from": "data/decks/meren-recursion/.agent-out/deck-doctor-024.md"
+    }
+  ],
+  "call": {
+    "decision": "no-change",
+    "decided_by": [
+      "pilot",
+      "strategist",
+      "deck-doctor"
+    ],
+    "pilot_words": "cool, no change.",
+    "reading": "",
+    "at": "2026-11-29"
+  },
+  "slug_name": "how-about-sylvan-safekeeper-1-drop-green-human-s",
+  "facts": [
+    {
+      "id": "S-a00170c8-01",
+      "kind": "record",
+      "text": "no games logged",
+      "tier": "data",
+      "source": "log.jsonl"
+    },
+    {
+      "id": "S-a00170c8-02",
+      "kind": "recon",
+      "text": "recon as of 2026-11-23: The aggregate bracket-3 list (EDHREC 'Upgraded', 2,710 decks) is a creature-dense sacrifice/reanimator deck: about 37 creatures and 35 lands. Its staples are cheap bodies whose value repeats on every Meren return. Those are ramp bodies (Sakura-Tribe Elder 89%)",
+      "tier": "coach",
+      "source": "deck_recon.json",
+      "as_of": "2026-11-23"
+    },
+    {
+      "id": "S-a00170c8-03",
+      "kind": "oracle",
+      "text": "Creature — Human Wizard · {G} — Sacrifice a land: Target creature you control gains shroud until end of turn. (It can't be the target of spells or abilities.)",
+      "tier": "data",
+      "source": "cards.csv",
+      "card": "Sylvan Safekeeper"
+    },
+    {
+      "id": "S-a00170c8-04",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: Tamiyo's Safekeeping (0.92), Heroic Intervention (0.92), Unshakable Tail (0.82)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "Sylvan Safekeeper",
+      "neighbours": [
+        {
+          "name": "Tamiyo's Safekeeping",
+          "score": 0.9213
+        },
+        {
+          "name": "Heroic Intervention",
+          "score": 0.9178
+        },
+        {
+          "name": "Unshakable Tail",
+          "score": 0.819
+        }
+      ]
+    },
+    {
+      "id": "S-a00170c8-05",
+      "kind": "coverage",
+      "text": "goldfish: seen",
+      "tier": "data",
+      "source": "model_coverage.card_state",
+      "card": "Sylvan Safekeeper",
+      "state": "seen",
+      "channels": [
+        "bodies"
+      ]
+    }
+  ],
+  "goldfish_coverage": {
+    "named": 1,
+    "seen": [
+      "Sylvan Safekeeper"
+    ],
+    "partial": [],
+    "dark": [],
+    "invisible": [],
+    "unknown": [],
+    "share": 1.0
+  },
+  "absent": [
+    {
+      "card": "Sylvan Safekeeper",
+      "source": "log.jsonl",
+      "why": "no games logged"
+    },
+    {
+      "card": "Sylvan Safekeeper",
+      "source": "engine.json",
+      "why": "no engine model"
+    }
+  ],
+  "decklist_sha256": "62503cb59767d1dea517722bf3a80b7d578f687888c4a1e93fca82eefc045f8b",
+  "base_decklist_sha256": null,
+  "_meta": {
+    "v": 1,
+    "built_at": "2026-11-29T10:50:09-08:00",
+    "facts": 5
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "id": "022",
+  "slug": "meren-recursion",
+  "branch": null,
+  "question": "how about nykthos, shrine to nyx? 2 and tap it for mana equal to devotion to a color",
+  "opened": "2026-11-29",
+  "decided_at": "2026-11-29",
+  "cards": [
+    "Nykthos, Shrine to Nyx"
+  ],
+  "swap": {
+    "out": null,
+    "in": "Nykthos, Shrine to Nyx"
+  },
+  "contributions": [
+    {
+      "agent": "strategist",
+      "model": "sonnet",
+      "text": "NO CHANGE — Nykthos is not a clear upgrade for meren-recursion, and I can't name a land it should replace. (Argument throughout, not evidence, except where marked.)\n\n1. Devotion. Evidence: ~54 black pips over 53 permanents (~1.02/permanent); Nykthos adds no green, so black is the only colour that scales. Argument: Meren sacrifices bodies to outlets on a loop, and Hangarback Walker and the Bitterblossom tokens carry zero or one pip. A realistic midgame board holds 3-5 black-pip permanents, so Nykthos reads 3-5. Paying {2} to net 1-3 extra mana is barely better than a plain {C} tap. A sweep or removal on the engine empties the board, and Nykthos then adds nothing.\n2. What the mana buys. Evidence: Cabal Coffers + Urborg already turn on Swamp count, not on the board, and make far more black mana. The Context records the pilot cut extra ramp in V21: \"the ramp that matters now is experience, not mana\". Argument: the sinks are cheap (Skeleton {1}{B}, Cankerbloom {1}, free altars, Meren's free return); Nykthos only helps the occasional big turn (Reanimate into Archon).\n3. Cost. Evidence: colour-sources UNDER; Nykthos taps for {C} without paying {2}. \"a utility land that can't produce the colour you need is not a source\" (strategy:deckbuilding.mana-base); land count as a budget of sources (strategy:deckbuilding.mana-base.color-sources). Nykthos would be a fourth colourless slot beside High Market, Karn's Bastion and Phyrexian Tower, which each do a job (two free outlets, proliferate).\n4. Replacement. Every candidate is worse to remove: the colourless lands are outlets or proliferate, a coloured land deepens colour-sources, the Swamps are what Sakura-Tribe Elder and Coffers want. Revisit only if the pilot wants a mana sink first (big X, second Cabal-style payoff), which needs a stack scenario. Land count stays at 35.\n\nLightest test: try --out \"Swamp\" --in \"Nykthos, Shrine to Nyx\" — the goldfish sees Nykthos (S-41684ec3-05) but has no removal; it overstates devotion and cannot judge the colour cost, so it cannot decide this.\nopen: a /research-strategy topic on devotion lands in sacrifice decks (the companion has no section; the devotion query returned nothing relevant).",
+      "cites": {
+        "facts": [
+          "S-41684ec3-05"
+        ],
+        "strategy": [
+          "strategy:deckbuilding.mana-base",
+          "strategy:deckbuilding.mana-base.color-sources"
+        ],
+        "rules": []
+      },
+      "added_at": "2026-11-29T10:29:45-08:00",
+      "from": "/private/tmp/claude-501/-Users-michellemacrae-mana-map/6a45df4c-e7d8-4f53-9cb9-a4ea8b688d55/scratchpad/strategist-022.md"
+    }
+  ],
+  "call": {
+    "decision": "no-change",
+    "decided_by": [
+      "pilot",
+      "strategist"
+    ],
+    "pilot_words": "cool, no change!",
+    "reading": "",
+    "at": "2026-11-29"
+  },
+  "slug_name": "how-about-nykthos-shrine-to-nyx-2-and-tap-it-for",
+  "facts": [
+    {
+      "id": "S-41684ec3-01",
+      "kind": "record",
+      "text": "no games logged",
+      "tier": "data",
+      "source": "log.jsonl"
+    },
+    {
+      "id": "S-41684ec3-02",
+      "kind": "recon",
+      "text": "recon as of 2026-11-23: The aggregate bracket-3 list (EDHREC 'Upgraded', 2,710 decks) is a creature-dense sacrifice/reanimator deck: about 37 creatures and 35 lands. Its staples are cheap bodies whose value repeats on every Meren return. Those are ramp bodies (Sakura-Tribe Elder 89%)",
+      "tier": "coach",
+      "source": "deck_recon.json",
+      "as_of": "2026-11-23"
+    },
+    {
+      "id": "S-41684ec3-03",
+      "kind": "oracle",
+      "text": "Legendary Land — {T}: Add {C}. {2}, {T}: Choose a color. Add an amount of mana of that color equal to your devotion to that color. (Your devotion to a color is the number of mana symbols of that color in the mana costs of permanents you control.)",
+      "tier": "data",
+      "source": "cards.csv",
+      "card": "Nykthos, Shrine to Nyx"
+    },
+    {
+      "id": "S-41684ec3-04",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: Exotic Orchard (0.98), Command Tower (0.98), Nurturing Peatland (0.98)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "Nykthos, Shrine to Nyx",
+      "neighbours": [
+        {
+          "name": "Exotic Orchard",
+          "score": 0.9842
+        },
+        {
+          "name": "Command Tower",
+          "score": 0.9826
+        },
+        {
+          "name": "Nurturing Peatland",
+          "score": 0.9756
+        }
+      ]
+    },
+    {
+      "id": "S-41684ec3-05",
+      "kind": "coverage",
+      "text": "goldfish: seen",
+      "tier": "data",
+      "source": "model_coverage.card_state",
+      "card": "Nykthos, Shrine to Nyx",
+      "state": "seen",
+      "channels": [
+        "mana"
+      ]
+    }
+  ],
+  "goldfish_coverage": {
+    "named": 1,
+    "seen": [
+      "Nykthos, Shrine to Nyx"
+    ],
+    "partial": [],
+    "dark": [],
+    "invisible": [],
+    "unknown": [],
+    "share": 1.0
+  },
+  "absent": [
+    {
+      "card": "Nykthos, Shrine to Nyx",
+      "source": "log.jsonl",
+      "why": "no games logged"
+    },
+    {
+      "card": "Nykthos, Shrine to Nyx",
+      "source": "engine.json",
+      "why": "no engine model"
+    }
+  ],
+  "decklist_sha256": "62503cb59767d1dea517722bf3a80b7d578f687888c4a1e93fca82eefc045f8b",
+  "base_decklist_sha256": null,
+  "_meta": {
+    "v": 1,
+    "built_at": "2026-11-29T10:32:06-08:00",
+    "facts": 5
+  }
+}

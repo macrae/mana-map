@@ -1,0 +1,146 @@
+{
+  "id": "023",
+  "slug": "meren-recursion",
+  "branch": null,
+  "question": "how about The Master of Lake-town in Meren for mill and card draw?!?",
+  "opened": "2026-11-29",
+  "decided_at": "2026-11-29",
+  "cards": [
+    "The Master of Lake-town"
+  ],
+  "swap": {
+    "out": null,
+    "in": "The Master of Lake-town"
+  },
+  "contributions": [
+    {
+      "agent": "strategist",
+      "model": "sonnet",
+      "text": "NO CHANGE — The Master of Lake-town is a fine Meren card but not a clear, obvious upgrade: the death-draw is a strong but unreliable burst, the mill is mostly neutral, and I can't name a slot it clearly beats.\n\n1. Death trigger (argument). It counts EVERY graveyard at 7+, ours included. Our yard is usually 7+ by turn 5-6 because the deck fills it on purpose (Entomb, Buried Alive, Wayfinder, Six, Nyx Weaver, Supplier) — an assumption from the Context's plan, not measured; the goldfish has no opponents, so it doesn't measure their yards. An opponent's yard reaches 7+ only mid-to-late game, or sooner if the mill clause has been working on them. Realistically 1 card early, 2-3 later: a burst, which is what death-draw is for (strategy:aristocrats.wipe-insurance). MV 3, so Meren returns it to hand until she has 3 counters — rarely a free recursion target before turn 6-8; the deck already has several cheap death-triggered bodies.\n2. Mill (argument). On us: fetches, Mana Confluence, Peatland, Llanowar Wastes, Dark Prophecy, Bitterbloom, Vampiric Tutor all mill us — mostly feeds Meren; decking from 99 is a minor risk; the deck already has Tail and Wayfinder to fill the yard, so it adds little. On opponents: our drain (Zulaport, Kokusho, Jarad, Blasting Station, Meathook) and combat now mill them, which helps the Master's own draw count but fuels any opponent's reanimator/graveyard deck, and we can't choose who gets milled. A real risk at a reanimator or flashback table; neutral otherwise.\n3. Legendary: matters little.\n4. Replacement: no clear one. Nearest in-deck neighbours by function (S-81be2dba-04): Dark Prophecy (0.91), Zulaport Cutthroat (0.90), Archon of Cruelty (0.90) — all drain/draw payoffs that do more per slot. If insisting, the likeliest cut is a vanilla-ish 3-drop body, not named without its dossier.\nInfinites: none — it only mills and draws, so it starts no loop; the existing Ozox + two-altar line is untouched. Opponents decking would be a new win route, not a loop. Lands and Survival unaffected.\nEvidence: S-81be2dba-03 (oracle), S-81be2dba-05 (goldfish seen). No games logged.\nopen: is opponent-mill-fuels-reanimation worth a /research-strategy topic? Would a dossier on the weakest 3-drop justify a swap?",
+      "cites": {
+        "facts": [
+          "S-81be2dba-03",
+          "S-81be2dba-04",
+          "S-81be2dba-05"
+        ],
+        "strategy": [
+          "strategy:aristocrats.wipe-insurance"
+        ],
+        "rules": []
+      },
+      "added_at": "2026-11-29T10:34:06-08:00",
+      "from": "/private/tmp/claude-501/-Users-michellemacrae-mana-map/6a45df4c-e7d8-4f53-9cb9-a4ea8b688d55/scratchpad/strategist-023.md"
+    },
+    {
+      "agent": "deck-doctor",
+      "text": "# Study 023: The Master of Lake-town in Meren (deck-doctor, MODE prescribe)\n\n**Pilot's question:** \"how about The Master of Lake-town in Meren for mill and card draw?!?\"\n**List:** meren-recursion V33, 35 lands (unchanged), bracket 3, Game Changers 2 (unchanged)\n\n## Call: YES. It is a clear upgrade. Swap it in for Ozox, the Clattering King.\n\n## Why\n- **It plugs the axis the deck is short on.** deck-audit reads `card-advantage` UNDER at 3 copies against a target of >= 10. The pilot has called draw \"the short axis\" since V30. The deck's only repeatable draw today is Dark Prophecy, Skullclamp and Sylvan Library, plus Fell Stinger's exploit and Unshakable Tail's Clues, which the taxonomy doesn't count.\n- **The death draw repeats under Meren.** It costs 3, so Meren returns it to the battlefield at end step once we have 3 or more experience. Otherwise it comes back to hand. The goldfish reads experience @T7 as 6.20, so from mid-game on it is a battlefield return every turn.\n- **The deck has many ways to kill it for free.** Free sacrifice outlets: Viscera Seer, Woe Strider, Ashnod's Altar, Phyrexian Altar and Altar of Dementia. Outlets that cost a little: Yawgmoth (1 life), Blasting Station and Fiend Artisan. The audit's free-outlet component reads 87.3% in an opener.\n- **So the loop is:** sacrifice it, gain an experience counter, draw one card per graveyard of 7 or more, and Meren brings it back.\n- **How many cards per death.** Our own graveyard reaches 7 early: Satyr Wayfinder, Stitcher's Supplier, Nyx Weaver, Six, Buried Alive and Altar of Dementia all fill it. The Master also mills each opponent by the life they lose. That includes Zulaport, Cauldron, Meathook, Jarad, Kokusho and Massacre Wurm drains, and all combat damage. That pushes their graveyards past 7 quickly.\n- **My estimate is 2 cards per death around T4-5 and 3-4 from about T7.** That is 2-4 cards per turn cycle from a 3-drop. This is my judgment; the bench has no measured figure for it.\n- **Extra Skullclamp value.** Skullclamp on the Master adds 2 more cards per death.\n- **It fits his curve rule** (keep the 1-4 creatures).\n- **It defends.** It is a deathtouch blocker, unlike the card it replaces.\n- **Bonus target for Reanimate.** Reanimate can target any graveyard, so opponents' milled fatties become extra targets.\n\n## Self-mill from our own life loss (mostly upside; one trap)\nThe Master mills us whenever we lose life. Sources in the 99:\n- Dark Prophecy: 1 per death\n- Bitterblossom and Bitterbloom Bearer: 1 each upkeep\n- Yawgmoth: 1 per activation\n- Reanimate: the card's mana value (8 for Archon)\n- Sylvan Library: 4 per card paid for\n- Vampiric Tutor: 2\n- Fell Stinger's exploit: 2, when it targets us\n- Shocks and painlands\n\nAll of this feeds Meren's yard and Unshakable Tail's Clues.\n\n**Trap: Vampiric Tutor.** Its life loss comes after the card goes on top, so the Master's trigger mills the tutored card. For a creature, that is the pilot's own \"Vampiric = Entomb\" line. For a non-creature it is a disaster: Grave Pact, Animate Dead or Skullclamp would be milled. Do not Vampiric for a non-creature while the Master is out.\n\nLibrary depth is not a real risk in a 99-card deck that ends games by around T10. Note that the existing loops would mill as they drain. For example, Yawgmoth's 1 life per activation mills 1 per iteration. These loops are optional, so loop only as far as is lethal.\n\n## Two-card infinites: none\n- No card in the 99 returns it from the graveyard repeatedly for free. Meren returns one card once per end step. Reassembling Skeleton only rebuys itself.\n- The mill and the death draw add no loop to any existing combo.\n- combos.json reports `two_card_infinite: 0` and that stays true.\n- The five existing 3-card lines are B3-legal and are not new. Bracket stays 3, and the Game Changer count is unchanged at 2. The Master is not a Game Changer.\n\n## The cut: Ozox, the Clattering King (contested)\n**What Ozox does here:**\n- A 3-mana 3/1 that can't block.\n- When it dies it makes Jumblebones, and when Jumblebones dies Ozox returns to hand. That is two deaths per cast.\n\n**Why it is the weakest card for its job:**\n- It returns to hand, never to the graveyard. Meren can never loop it, so each rebuy costs 3 mana again.\n- It can't block.\n- The repeatable-fodder component already has 7 cards at 80.0% in an opener.\n- The Master does the same fodder job from the same mana value and colour, and draws cards while doing it.\n\n**What is lost:**\n- **Two of the deck's five 3-card infinites:** Ozox + Ashnod's Altar + Phyrexian Altar, and Ozox + Phyrexian Altar + Pawn of Ulamog.\n- Three lines remain: Reassembling Skeleton + Phyrexian Altar + Pawn, and both Yawgmoth + Pawn lines.\n- `try` measured \"a combo line whole by T8\" falling from 2.0% to 1.2% (-0.8 pts, interval [-0.9, -0.6]).\n- The goldfish's experience, board and speed rows are all \"no call\" (unchanged).\n\nOzox was on his old combo-piece keep list. Keeps are strong priors, not bans. My reason: it is the one card the swap costs nothing to remove from the engine, and it trades a small slice of combo assembly for the deck's missing draw.\n\n**Rejected cut: Wriggling Grub.** `try` read it worse on 14 rows, including experience 5+ by T6 at -2.5 pts [-2.9, -2.2]. That conflicts with his V31 experience-ramp direction.\n\n**Other cuts not proposed:**\n- Keeps: Six, Kokusho, Satyr Wayfinder, Blasting Station, Unshakable Tail, Nyx Weaver.\n- Free outlets: Woe Strider, the altars.\n- Same-job draw: Fell Stinger.\n- Protection, which is already UNDER at 2: Tamiyo's Safekeeping, Heroic Intervention.\n\n## What the goldfish can and cannot see\n- `model-coverage` says \"seen\". That covers only the 3/2 deathtouch body. The goldfish code has no reader for \"each graveyard with seven or more\" or for the life-loss mill.\n- For the Ozox swap, `try` read extra cards by T8 at 2.26 -> 2.27 and cards in hand @T8 at 4.18 -> 4.19 (Better, +0.00 [+0.00, +0.01]).\n- Its null on draw is the model's blindness, not evidence. Its \"worse\" on life lost outside combat (-0.04) is just the body change.\n- **What decided this:** the audit's card-advantage axis, the oracle text, and the deck's sacrifice-outlet and recursion density. The goldfish did not.\n\n## Other notes\n- **Colour:** the Master costs BB where Ozox costs one B. The colour check was \"unchanged, SHORT after: B -2\". Black was already 2 short and stays there. Lands are untouched at 35.\n- **Symmetric risk:** it mills opponents too, which can feed a graveyard deck at the table. Scavenging Ooze stays in to answer that.\n- **Legendary:** irrelevant here, since it is the only copy.\n\n## Gaps\n- The captain's log is empty, so there is no table evidence.\n- The 2-4 cards-per-death figure is a judgment. Nothing on the bench models opponents' graveyard sizes.",
+      "cites": {
+        "facts": [],
+        "strategy": [],
+        "rules": []
+      },
+      "added_at": "2026-11-29T10:39:00-08:00",
+      "from": "data/decks/meren-recursion/.agent-out/deck-doctor-023.md"
+    }
+  ],
+  "call": {
+    "decision": "no-change",
+    "decided_by": [
+      "pilot",
+      "strategist"
+    ],
+    "pilot_words": "cool, no change.",
+    "reading": "",
+    "at": "2026-11-29"
+  },
+  "slug_name": "how-about-the-master-of-lake-town-in-meren-for-m",
+  "facts": [
+    {
+      "id": "S-81be2dba-01",
+      "kind": "record",
+      "text": "no games logged",
+      "tier": "data",
+      "source": "log.jsonl"
+    },
+    {
+      "id": "S-81be2dba-02",
+      "kind": "recon",
+      "text": "recon as of 2026-11-23: The aggregate bracket-3 list (EDHREC 'Upgraded', 2,710 decks) is a creature-dense sacrifice/reanimator deck: about 37 creatures and 35 lands. Its staples are cheap bodies whose value repeats on every Meren return. Those are ramp bodies (Sakura-Tribe Elder 89%)",
+      "tier": "coach",
+      "source": "deck_recon.json",
+      "as_of": "2026-11-23"
+    },
+    {
+      "id": "S-81be2dba-03",
+      "kind": "oracle",
+      "text": "Legendary Creature — Human Advisor · {1}{B}{B} — Deathtouch Whenever a player loses life, that player mills that many cards. (Damage causes loss of life.) When The Master of Lake-town dies, draw a card for each graveyard with seven or more cards in it.",
+      "tier": "data",
+      "source": "cards.csv",
+      "card": "The Master of Lake-town"
+    },
+    {
+      "id": "S-81be2dba-04",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: Dark Prophecy (0.91), Zulaport Cutthroat (0.90), Archon of Cruelty (0.90)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "The Master of Lake-town",
+      "neighbours": [
+        {
+          "name": "Dark Prophecy",
+          "score": 0.9145
+        },
+        {
+          "name": "Zulaport Cutthroat",
+          "score": 0.9043
+        },
+        {
+          "name": "Archon of Cruelty",
+          "score": 0.8959
+        }
+      ]
+    },
+    {
+      "id": "S-81be2dba-05",
+      "kind": "coverage",
+      "text": "goldfish: seen",
+      "tier": "data",
+      "source": "model_coverage.card_state",
+      "card": "The Master of Lake-town",
+      "state": "seen",
+      "channels": [
+        "bodies"
+      ]
+    }
+  ],
+  "goldfish_coverage": {
+    "named": 1,
+    "seen": [
+      "The Master of Lake-town"
+    ],
+    "partial": [],
+    "dark": [],
+    "invisible": [],
+    "unknown": [],
+    "share": 1.0
+  },
+  "absent": [
+    {
+      "card": "The Master of Lake-town",
+      "source": "log.jsonl",
+      "why": "no games logged"
+    },
+    {
+      "card": "The Master of Lake-town",
+      "source": "engine.json",
+      "why": "no engine model"
+    }
+  ],
+  "decklist_sha256": "62503cb59767d1dea517722bf3a80b7d578f687888c4a1e93fca82eefc045f8b",
+  "base_decklist_sha256": null,
+  "_meta": {
+    "v": 1,
+    "built_at": "2026-11-29T10:43:27-08:00",
+    "facts": 5
+  }
+}

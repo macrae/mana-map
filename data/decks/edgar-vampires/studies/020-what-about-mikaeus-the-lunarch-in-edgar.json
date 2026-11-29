@@ -1,0 +1,255 @@
+{
+  "id": "020",
+  "slug": "edgar-vampires",
+  "branch": "threat-v1",
+  "question": "what about [Mikaeus, the Lunarch] in Edgar",
+  "opened": "2026-11-29",
+  "decided_at": "2026-11-29",
+  "cards": [
+    "Mikaeus, the Lunarch"
+  ],
+  "swap": {
+    "out": null,
+    "in": "Mikaeus, the Lunarch"
+  },
+  "contributions": [
+    {
+      "agent": "strategist",
+      "model": "sonnet",
+      "text": "NO CHANGE — Mikaeus doesn't clear the pilot's bar in Edgar, and I would not name a cut for it.\n\n1. Scaling or flat anthem (argument): mostly the flat anthem he rejects. +1 counter per untapped turn is linear; the team pump costs a tap and a counter, so after the first activation it is a repeating +1/+1 to everything. \"the number of creatures it touches\" (strategy:deckbuilding.typal-density) — a wide Procession/Elspeth board makes it stronger, but that is bodies scaling the pump, not a multiplier. Closer to Legion Lieutenant than Shared Animosity, with a slow ramp on top. The same section favours pumps that give evasion/deathtouch, which Crossway Troublemakers covers.\n2. Identity fit (argument): poor. The pilot wants non-combat damage and action at a distance; Mikaeus feeds the combat-swarm read in recon S-bbdaabda-03, which he moved away from on 2026-11-11 (\"Vampires are the fuel, not the engine\"). strategy:conversion.combat-channel: combat converts badly in a pod; nothing here is multiplicative.\n3. Wipes (argument + logged evidence): bad. Wipes ended 3 of 8 games (S-bbdaabda-01). It dies to every wrath and its counters go with it. strategy:resource-hedging.wrath-math (buy resilience or rebuilders), strategy:aristocrats.wipe-insurance (turn the dying board into cards and drain). Mikaeus is a card to over-commit; its X and tap costs make it a poor rebuild card; it draws no card, which breaks the standing draw axis.\n4. Speed and body (argument): X=1 for {1}{W} is a 1/1 that needs another turn before it pumps. Non-Vampire, so no Edgar token — against the Context's \"cheap creatures should be Vampires\". Goldfish (ceiling check only, an instrument): worse on 7 of 18 rows; damage @T10 44.71 -> 38.01 [-7.59, -5.82], board power @T6 11.70 -> 9.99 [-1.90, -1.54] (S-bbdaabda-08, -10); no blockers/removal, cannot judge board quality.\n5. Two-card infinites: none verifiable — no untapper, proliferate or counter doubler; Anointed Procession doubles tokens, Teysa doubles death triggers; neither touches Mikaeus's counters.\n6. Replacement: none named. Candidate slots (Zulaport, Sanctum Seeker, Vraan, Susurian Voidborn, Pitiless Plunderer) are drain or loop pieces the branch was built around; cutting one for a slow anthem body is filler.\nopen: only if the pilot wants it tested, try edgar-vampires --branch threat-v1 --in \"Mikaeus, the Lunarch\" --out <X>.",
+      "cites": {
+        "facts": [
+          "S-bbdaabda-01",
+          "S-bbdaabda-03",
+          "S-bbdaabda-08"
+        ],
+        "strategy": [
+          "strategy:aristocrats.wipe-insurance",
+          "strategy:conversion.combat-channel",
+          "strategy:deckbuilding.typal-density",
+          "strategy:resource-hedging.wrath-math"
+        ],
+        "rules": []
+      },
+      "added_at": "2026-11-29T11:32:46-08:00",
+      "from": "/private/tmp/claude-501/-Users-michellemacrae-mana-map/6a45df4c-e7d8-4f53-9cb9-a4ea8b688d55/scratchpad/strategist-020.md"
+    },
+    {
+      "agent": "deck-doctor",
+      "text": "# deck-doctor — prescribe 020: \"what about Mikaeus, the Lunarch in Edgar\" (threat-v1)\n\n**Verdict: NO CHANGE.** It is not a clear, obvious upgrade. The one branch card it maps onto is\nBelladonna Took, which does the same job better and adds draw. Every other cut loses a token\nmaker, a drainer or a keep for a card that does neither.\n\n## What Mikaeus actually does here\n- {X}{W}, enters with X counters. Each team pump costs one tap **and** one of his own counters.\n  At X=1 (2 mana) he can pump once, and that kills him (0/0). To keep him alive you alternate\n  grow and pump, which gives +1/+1 to the team every other turn. At X=3 (4 mana) he gets three\n  pumps, starting the turn after he lands.\n- That rate is one counter per turn at best. It is permanent but does not multiply, so it fails\n  the pilot's flat-anthem rule (multiply or scale, or no slot). The branch already has three\n  team-counter effects that come with a body or a trigger: Edgar's attack trigger (each\n  Vampire), Elspeth's 0, and Belladonna's third token trigger.\n- He is a Human Cleric, not a Vampire. Casting him makes no eminence token, and Crossway\n  Troublemakers does not give him deathtouch or lifelink. One small plus: Master of Dark Rites\n  mana can pay for him, because he is a Cleric.\n- **Draw (a required axis): zero.** **Drain: zero.** Counters cause no life loss. The one real\n  scaling tie is Vish Kal, whose sacrifice gives X = the fodder's power. Elenda's death tokens\n  and Edgar, Ancient Bloodlord already grow without him.\n\n## Priced\n- **Board width.** The branch has 39 creature cards (counted from threat-v1 cards.json). Its\n  token makers are Edgar's eminence, Bloodline Keeper, Charismatic Conqueror, Elenda (on death),\n  Elspeth +1, Liliana +1, Bastion, Black Market Connections, Caretaker's Talent and Kalitas.\n  Anointed Procession and Elspeth double them. So the board is wide and a team counter is worth\n  a lot per pump. But it comes one pump per turn, after a full turn of summoning sickness, and\n  he must be protected.\n- **Wipes.** The log has eight games. Three ended to a wipe (study fact S-01). Log 006 says\n  \"board wipe after board wipe\". Log 002 says \"no way to rebuild after each wipe\". Counters\n  die with the board, and Mikaeus restarts from zero. What beats a wipe in this deck is cards\n  in hand and death-drain, and he is neither. Belladonna rebuilds faster: one token-heavy\n  turn gives life, a card and the team counter, with no tap delay.\n- **Two-card infinite: none.** I grepped every threat-v1 oracle for untap, proliferate and\n  counter doublers. Nothing matches. Anointed Procession and Elspeth double tokens, not\n  counters. Charismatic Conqueror says \"untapped\" but untaps nothing. (Mikaeus, the\n  Unhallowed is a different card; combos.json lists it only as a missing piece.)\n\n## The one swap, and what it costs\n**Out: Belladonna Took** (the only role-matched slot). The pilot staged it on 2026-11-28 in\nstudy 019 (\"life, card draw, and even a +1/+1... it's great!!!\"). Cutting it loses a 2-mana\ndraw source and a lifegain trigger that feeds Vito, Marauding Blight-Priest and Enduring\nTenacity. Mikaeus gives back only a slower team counter. Other cuts cost more: Charismatic\nConqueror and Welcoming Vampire are a token maker and a draw engine, and the keeps are refused.\n\n## Instrument (one input, labelled; both cards read `seen`)\nI ran `try edgar-vampires --branch threat-v1 --out \"Belladonna Took\" --in \"Mikaeus, the Lunarch\"`\nover 10,000 paired games. It read a **trade**: 4 rows better, 6 worse, 8 no call.\n- Better: killed by T6 11.9% to 12.3% [+0.2, +0.5].\n- Worse:\n  - damage @T10 38.2 to 37.2 [-1.2, -0.8]\n  - extra cards by T8 2.58 to 2.53 [-0.07, -0.04]\n  - cards in hand @T8 4.02 to 3.95 [-0.08, -0.06]\n  - life gained by T8 8.83 to 8.59 [-0.29, -0.20]\n  - stall, 2 in a row 17.5% to 18.2% [+0.6, +1.0]\n\nThe goldfish has no blockers and no wipes, so it is blind to the wipe cost above, which is the\npart that matters most. It still reads the draw and life loss on its own. Study 020's own row\n(cut unnamed) read worse still: damage @T10 -6.70 [-7.59, -5.82]. **What decided this: the log\n(three wipe losses, running out of cards), the pilot's flat-anthem and draw rules, and his\nstated enthusiasm for Belladonna. Not the goldfish.**\n\n## Open\n- If the pilot wants Mikaeus anyway, the only defensible slot is Belladonna. That is the\n  pilot's call against his own 11-28 words, and it should come with a table game.",
+      "cites": {
+        "facts": [],
+        "strategy": [],
+        "rules": []
+      },
+      "added_at": "2026-11-29T11:34:23-08:00",
+      "from": "data/decks/edgar-vampires/.agent-out/deck-doctor-020.md"
+    }
+  ],
+  "call": {
+    "decision": "no-change",
+    "decided_by": [
+      "pilot",
+      "strategist",
+      "deck-doctor"
+    ],
+    "pilot_words": "ok...",
+    "reading": "",
+    "at": "2026-11-29"
+  },
+  "slug_name": "what-about-mikaeus-the-lunarch-in-edgar",
+  "facts": [
+    {
+      "id": "S-bbdaabda-01",
+      "kind": "record",
+      "text": "8 game(s): 1W 5L; how they ended: wipe 3, combo 1, raced 1, stalled 1, won 1; not yet debriefed: 007",
+      "tier": "data",
+      "source": "log.jsonl + log_causes.json",
+      "as_of": "2026-11-12",
+      "n": 8,
+      "figure": {
+        "win": 1,
+        "loss": 5
+      }
+    },
+    {
+      "id": "S-bbdaabda-02",
+      "kind": "deckcheck",
+      "text": "DeckCheck bracket 3 score 44/96 as of 2026-11-11",
+      "tier": "data",
+      "source": "deckcheck.json",
+      "as_of": "2026-11-11",
+      "figure": 44
+    },
+    {
+      "id": "S-bbdaabda-03",
+      "kind": "recon",
+      "text": "recon as of 2026-11-20: Bracket-3 Edgar in late 2026 is a lord-dense Vampire swarm that wins by combat with a drain rider, not a drain deck with Vampires as fuel. EDHREC's 'Upgraded' (bracket 3) filter holds 5,876 self-tagged decks, averages 35 lands and 34 creatures, and its top ten",
+      "tier": "coach",
+      "source": "deck_recon.json",
+      "as_of": "2026-11-20"
+    },
+    {
+      "id": "S-bbdaabda-04",
+      "kind": "oracle",
+      "text": "Legendary Creature — Human Cleric · {X}{W} — Mikaeus enters with X +1/+1 counters on it. {T}: Put a +1/+1 counter on Mikaeus. {T}, Remove a +1/+1 counter from Mikaeus: Put a +1/+1 counter on each other creature you control.",
+      "tier": "data",
+      "source": "cards.csv",
+      "card": "Mikaeus, the Lunarch"
+    },
+    {
+      "id": "S-bbdaabda-05",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: Cordial Vampire (0.93), Olivia Voldaren (0.89), Elenda, the Dusk Rose (0.87)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "Mikaeus, the Lunarch",
+      "neighbours": [
+        {
+          "name": "Cordial Vampire",
+          "score": 0.9348
+        },
+        {
+          "name": "Olivia Voldaren",
+          "score": 0.8855
+        },
+        {
+          "name": "Elenda, the Dusk Rose",
+          "score": 0.8701
+        }
+      ]
+    },
+    {
+      "id": "S-bbdaabda-06",
+      "kind": "coverage",
+      "text": "goldfish: seen",
+      "tier": "data",
+      "source": "model_coverage.card_state",
+      "card": "Mikaeus, the Lunarch",
+      "state": "seen",
+      "channels": [
+        "bodies"
+      ]
+    },
+    {
+      "id": "S-bbdaabda-07",
+      "kind": "goldfish_profile",
+      "text": "goldfish, 1 of 1 named card(s) read: 7 rows better, 7 worse, 4 no call over 10000 paired games. No blockers, no removal, no opponents: the rows are one input, never the call.",
+      "tier": "data",
+      "source": "branches/threat-v1/net_change.json",
+      "instrument": "goldfish",
+      "current": true,
+      "coverage_share": 1.0,
+      "n": 10000
+    },
+    {
+      "id": "S-bbdaabda-08",
+      "kind": "goldfish_row",
+      "text": "damage @T10: 44.71 -> 38.01, a change of -6.70 (-15%) [-7.5887, -5.8175] — worse",
+      "tier": "data",
+      "source": "branches/threat-v1/net_change.json#damage @T10",
+      "instrument": "goldfish",
+      "figure": -6.7031,
+      "ci95": [
+        -7.5887,
+        -5.8175
+      ],
+      "measure": "damage @T10",
+      "verdict": "worse"
+    },
+    {
+      "id": "S-bbdaabda-09",
+      "kind": "goldfish_row",
+      "text": "killed by T10: 89 games in 100 -> 86 in 100, a swing of 4 games per 100 [-0.0439, -0.0271] — worse",
+      "tier": "data",
+      "source": "branches/threat-v1/net_change.json#killed by T10",
+      "instrument": "goldfish",
+      "figure": -0.0355,
+      "ci95": [
+        -0.0439,
+        -0.0271
+      ],
+      "measure": "killed by T10",
+      "verdict": "worse"
+    },
+    {
+      "id": "S-bbdaabda-10",
+      "kind": "goldfish_row",
+      "text": "board power @T6: 11.70 -> 9.99, a change of -1.72 (-15%) [-1.8985, -1.5385] — worse",
+      "tier": "data",
+      "source": "branches/threat-v1/net_change.json#board power @T6",
+      "instrument": "goldfish",
+      "figure": -1.7185,
+      "ci95": [
+        -1.8985,
+        -1.5385
+      ],
+      "measure": "board power @T6",
+      "verdict": "worse"
+    },
+    {
+      "id": "S-bbdaabda-11",
+      "kind": "goldfish_row",
+      "text": "extra cards by T8: 2.94 -> 2.59, a change of -0.35 (-12%) [-0.43, -0.2736] — worse",
+      "tier": "data",
+      "source": "branches/threat-v1/net_change.json#extra cards by T8",
+      "instrument": "goldfish",
+      "figure": -0.3518,
+      "ci95": [
+        -0.43,
+        -0.2736
+      ],
+      "measure": "extra cards by T8",
+      "verdict": "worse"
+    },
+    {
+      "id": "S-bbdaabda-12",
+      "kind": "goldfish_row",
+      "text": "missed drop by T5: no call — the gap of 0.003 is smaller than the 0.015 this run can resolve [-0.0141, 0.0073] — noise",
+      "tier": "data",
+      "source": "branches/threat-v1/net_change.json#missed drop by T5",
+      "instrument": "goldfish",
+      "figure": -0.0034,
+      "ci95": [
+        -0.0141,
+        0.0073
+      ],
+      "measure": "missed drop by T5",
+      "verdict": "noise"
+    },
+    {
+      "id": "S-bbdaabda-13",
+      "kind": "goldfish_row",
+      "text": "mulliganed: no call — the gap of 0.001 is smaller than the 0.011 this run can resolve [-0.0069, 0.0089] — noise",
+      "tier": "data",
+      "source": "branches/threat-v1/net_change.json#mulliganed",
+      "instrument": "goldfish",
+      "figure": 0.001,
+      "ci95": [
+        -0.0069,
+        0.0089
+      ],
+      "measure": "mulliganed",
+      "verdict": "noise"
+    }
+  ],
+  "goldfish_coverage": {
+    "named": 1,
+    "seen": [
+      "Mikaeus, the Lunarch"
+    ],
+    "partial": [],
+    "dark": [],
+    "invisible": [],
+    "unknown": [],
+    "share": 1.0
+  },
+  "absent": [],
+  "decklist_sha256": "32911ec2a5f8ecc6557db970e8ec59ea151da6a542a7341be1ce701f538d683e",
+  "base_decklist_sha256": "1df3a33540a6148a34c9476182cba433c2574ae4f8895c42471b5008d5c4df82",
+  "_meta": {
+    "v": 1,
+    "built_at": "2026-11-29T11:41:47-08:00",
+    "facts": 13
+  }
+}

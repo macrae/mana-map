@@ -523,21 +523,22 @@
       ],
       "has_cards": true,
       "study": {
-        "id": "050",
-        "question": "nimble obstructionist a 3 drop bird crearture, flash and flying... cycling... counter target activated or triggered ability... it's protection/interaction so don't over rely on goldfish, which struggles to measure this intricacy",
+        "id": "053",
+        "question": "ok... chandra's ignition in sharknado!??!?",
         "branch": "jaws-v1",
-        "file": "050-nimble-obstructionist-a-3-drop-bird-crearture-fl.json",
+        "file": "053-ok-chandra-s-ignition-in-sharknado.json",
         "decision": "no-change",
         "decided_by": [
           "pilot",
-          "strategist"
+          "strategist",
+          "deck-doctor"
         ],
-        "pilot_words": "hold it, next card coming",
-        "decided_at": "2026-11-28",
-        "opened": "2026-11-28",
+        "pilot_words": "no change on sharknado",
+        "decided_at": "2026-11-29",
+        "opened": "2026-11-29",
         "swap": {
           "out": null,
-          "in": "Nimble Obstructionist"
+          "in": "Chandra's Ignition"
         },
         "goldfish_saw": [
           1,
@@ -8769,6 +8770,75 @@
   ],
   "studies": [
     {
+      "id": "053",
+      "question": "ok... chandra's ignition in sharknado!??!?",
+      "branch": "jaws-v1",
+      "file": "053-ok-chandra-s-ignition-in-sharknado.json",
+      "decision": "no-change",
+      "decided_by": [
+        "pilot",
+        "strategist",
+        "deck-doctor"
+      ],
+      "pilot_words": "no change on sharknado",
+      "decided_at": "2026-11-29",
+      "opened": "2026-11-29",
+      "swap": {
+        "out": null,
+        "in": "Chandra's Ignition"
+      },
+      "goldfish_saw": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "052",
+      "question": "I have a spare swan song on hand :) would that improve/upgrade either shabraz or heliod!??!",
+      "branch": "jaws-v1",
+      "file": "052-i-have-a-spare-swan-song-on-hand-would-that-impr.json",
+      "decision": "no-change",
+      "decided_by": [
+        "pilot",
+        "strategist",
+        "deck-doctor"
+      ],
+      "pilot_words": "cool, no change.",
+      "decided_at": "2026-11-29",
+      "opened": "2026-11-29",
+      "swap": {
+        "out": null,
+        "in": "Swan Song"
+      },
+      "goldfish_saw": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "051",
+      "question": "how about Mikaeus, the Lunarch for Shabraz... bring him in with some +1/+1 counters 4 or 5 easily with treasure's going... and then remove them one by one each turn to buff shabraz!??!!? kind of slow... but it is a human",
+      "branch": "jaws-v1",
+      "file": "051-how-about-mikaeus-the-lunarch-for-shabraz-bring.json",
+      "decision": "no-change",
+      "decided_by": [
+        "pilot",
+        "strategist",
+        "deck-doctor"
+      ],
+      "pilot_words": "no change on sharknado",
+      "decided_at": "2026-11-29",
+      "opened": "2026-11-29",
+      "swap": {
+        "out": null,
+        "in": "Mikaeus, the Lunarch"
+      },
+      "goldfish_saw": [
+        1,
+        1
+      ]
+    },
+    {
       "id": "050",
       "question": "nimble obstructionist a 3 drop bird crearture, flash and flying... cycling... counter target activated or triggered ability... it's protection/interaction so don't over rely on goldfish, which struggles to measure this intricacy",
       "branch": "jaws-v1",
@@ -11187,7 +11257,7 @@
     "measured under an older simulator: goldfish, mana, benchmark — the figures were right when taken; `manamap pilot regen --slug sharknado` re-reads them when you want, never on its own",
     "DeckCheck copy is V12, sleeved is V14 — `manamap pilot deck-export sharknado --format moxfield`, paste it on DeckCheck, then `manamap pilot deck-link sharknado deckcheck <url>`",
     "DTI (2026-10-28) describes an older list — scan on DeckCheck, then `manamap pilot deckcheck sharknado --write`",
-    "branch `jaws-v1` is open (latest study 050) — keep staging, or `manamap pilot deck-branch sharknado propose jaws-v1 --study <NNN>` on the pilot's word, or `withdraw`",
+    "branch `jaws-v1` is open (latest study 053) — keep staging, or `manamap pilot deck-branch sharknado propose jaws-v1 --study <NNN>` on the pilot's word, or `withdraw`",
     "study 030 is open: Flare of Duplication (copy target instant or sorcery; free by sacrific — `manamap pilot study sharknado call 030 …`, then `install`",
     "study 006 is open: Audit: things seem sideways. The strategy, in the pilot's words: land  — `manamap pilot study sharknado call 006 …`, then `install`",
     "engine.json's reading was written for another list — `/engine-reading sharknado` rewrites it over the computed graph",

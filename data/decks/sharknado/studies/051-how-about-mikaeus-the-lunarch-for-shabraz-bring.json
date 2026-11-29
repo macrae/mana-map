@@ -1,0 +1,251 @@
+{
+  "id": "051",
+  "slug": "sharknado",
+  "branch": "jaws-v1",
+  "question": "how about Mikaeus, the Lunarch for Shabraz... bring him in with some +1/+1 counters 4 or 5 easily with treasure's going... and then remove them one by one each turn to buff shabraz!??!!? kind of slow... but it is a human",
+  "opened": "2026-11-29",
+  "decided_at": "2026-11-29",
+  "cards": [
+    "Mikaeus, the Lunarch"
+  ],
+  "swap": {
+    "out": null,
+    "in": "Mikaeus, the Lunarch"
+  },
+  "contributions": [
+    {
+      "agent": "strategist",
+      "model": "sonnet",
+      "text": "NO CHANGE — Mikaeus is a Human with a slow, flat effect; leave him out. Argument, not evidence; nothing goldfish-tested.\n\n1. One counter a turn is not material. Shabraz already gets a counter + life per card drawn, and this deck draws in bursts: Wheel of Fortune, Windfall, Magus of the Wheel, Teferi's Ageless Insight (doubles draws), Bard (doubles draws). One wheel is ~7 counters on Shabraz, ~14 with a doubler. Mikaeus adds 1 a turn after he untaps; the remove mode is +1 per tap and shrinks him by 1 — roughly +1 a turn from a 2-3 mana card, below the 21-damage clock's noise.\n2. The team mode is a flat anthem: one counter on each other creature per tap; the branch has ~15 creatures among wheels, signets and spells, mostly dorks or flash bodies that rarely sit together; no counter doubler or proliferate (Lae'zel is not on jaws-v1). The pilot's flat-anthem case (too slow, like Legion Lieutenant); nothing scales like Shared Animosity. \"the +1/+1 is worth the number of creatures it touches\" (strategy:deckbuilding.typal-density); this deck is the opposite of wide — \"too many wheels, too few permanents\".\n3. Speed: {X}{W} is a 0/0 unless X≥1; counters only on turns he taps; can't tap the turn he enters; T4-5 with Treasure competes with landing Shabraz — the opposite of early relentless pressure.\n4. Human tag real but small: Shabraz's flying grant does nothing for a tapper; the deck's Humans that draw (Willie Lumpkin, Sokka, Shang-Chi, Esper Sentinel) feed Shabraz; Mikaeus feeds nothing.\n5. No card to cut: nearest candidates are low-impact Humans (Conspiracy Theorist, Generous Plunderer), but swapping a draw for a non-draw loses Shabraz triggers.\n6. No two-card infinite: no doubler/proliferate in the list.\nLightest test: try --out \"<Human>\" --in Mikaeus, after model-coverage (the goldfish may not read the tap-for-team ability).\nopen: does the pilot want a counters-on-creatures payoff (doubler/proliferate)? A /research-strategy topic; the only thing that makes Mikaeus scale.",
+      "cites": {
+        "facts": [],
+        "strategy": [
+          "strategy:deckbuilding.typal-density"
+        ],
+        "rules": []
+      },
+      "added_at": "2026-11-29T11:20:36-08:00",
+      "from": "/private/tmp/claude-501/-Users-michellemacrae-mana-map/6a45df4c-e7d8-4f53-9cb9-a4ea8b688d55/scratchpad/strategist-051.md"
+    },
+    {
+      "agent": "deck-doctor",
+      "text": "# deck-doctor — study 051: Mikaeus, the Lunarch on jaws-v1\n\n**Answer: NO CHANGE. It is not a clear, obvious upgrade.**\n\n## Which card it would replace\nIf it came in, it would replace **Conspiracy Theorist**. That is the cheapest Human body on the branch whose job overlaps: a 2-mana 2/2 that attacks to loot for {1} and lets you cast a discarded nonland card. Cutting it costs the deck one discard-to-cast outlet, and it was the pilot's own pick in study 013 (Theorist beat Irencrag, and it took the Greatshark slot). Every other Human on the list does more for the plan: Irencrag deals 3 when you draw your second card each turn, Longshot cheapens and pings off noncreature spells, Generous Plunderer makes Treasure, and Blade Historian gives attackers double strike.\n\n## The commander-damage clock\n- Mikaeus puts at most **one counter on Shabraz per turn**, and only on turns he taps to pump the team instead of growing himself.\n- Shabraz already gets +1 per card drawn, and Krang doubles draw triggers. On jaws-v1 the goldfish reads **21.4 extra cards by T8** (try, below). Mikaeus cast for X=4 on about turn 5 adds roughly +3 to Shabraz by T8. That is a small share of the 21 commander damage, and draws already supply it.\n- This is the pilot's flat-anthem case. It is +1/+1 to each creature once per turn, in a straight line: it does not multiply and it does not scale off the engine. The closest thing to a multiplier on the list is Blade Historian's double strike, and that doubles counters that are already there. Mikaeus adds nothing to it.\n- \"4 or 5 easily with treasure\" means X=4 costs 5 mana, the same as Shabraz. Logs 005 and 007 both say the commanders already come down too slowly, and this would compete with them for that mana.\n\n## Bodies on board\n- The branch runs **25 creatures in the 99**, plus the two commanders. **15 of those 25 are Human** (Unsettled Mariner counts as a changeling), plus Brallin.\n- The Human tag is real: Shabraz's {W/U} gives a Human flying, and log 009's takeaway was to \"cast the humans as blockers\". But the list does not lack Humans. Mikaeus would be a 16th.\n- When the table is wide, his pump helps those blockers a little. The goldfish cannot price that (it has no blockers).\n\n## Two-card infinites\n**None.** I read the branch's oracle text for untappers, proliferate and counter doublers and found none. Kitsa copies instants and sorceries only. Bard doubles tokens, not counters. Krang doubles draw triggers, not counters. Lae'zel, the only counter doubler the similarity search names, is not on the branch. Without an untap effect Mikaeus only grows the board by a fixed amount each turn.\n\n## Instrument (one input, not the call)\n`try sharknado --branch jaws-v1 --out \"Conspiracy Theorist\" --in \"Mikaeus, the Lunarch\"`. Both cards read `seen`, trust high. Result: **0 better, 10 worse, 8 no call** (paired, Holm-corrected):\n- damage @T10: 224.7 → 211.0, change −13.7 [−17.3, −10.2]\n- killed by T6: 22.7% → 21.6%, change −1.1 pts [−1.3, −0.8]\n- extra cards by T8: 21.4 → 20.2, change −1.2 [−1.3, −1.1]\n- stall, 2 in a row: 7.2% → 8.5%, change +1.3 pts [+1.1, +1.6]\n- The colour check also flags **U −2 short after**.\n\nThe goldfish has no blockers, removal or opponents, so it cannot see the defensive value. What decided the call: the clock arithmetic and the flat-anthem rule. The goldfish result points the same way.\n\n## Log\n9 games: 0W 6L; 4 were raced, 3 lost to combo. The recurring finding (004, 005, 007) is that the deck is **slow to deploy** and the commanders \"just aren't coming out fast enough\". The losses were races, and a slow team pump is the wrong answer to a race. No log entry names a lack of team pump or board size.\n\n## Gaps\n- The defensive value of +1/+1 counters on flying Human blockers (log 009's line) is unmeasured. Forge or table play would settle it, not the goldfish.\n- I did not run `deck-audit` or `bracket-check`. Mikaeus is not a Game Changer, so the Game Changer count is unchanged. The land count is unchanged at 38.",
+      "cites": {
+        "facts": [],
+        "strategy": [],
+        "rules": [
+          "211.0",
+          "224.7"
+        ]
+      },
+      "added_at": "2026-11-29T11:22:29-08:00",
+      "from": "data/decks/sharknado/.agent-out/deck-doctor-051.md"
+    }
+  ],
+  "call": {
+    "decision": "no-change",
+    "decided_by": [
+      "pilot",
+      "strategist",
+      "deck-doctor"
+    ],
+    "pilot_words": "no change on sharknado",
+    "reading": "",
+    "at": "2026-11-29"
+  },
+  "slug_name": "how-about-mikaeus-the-lunarch-for-shabraz-bring",
+  "facts": [
+    {
+      "id": "S-465e9c49-01",
+      "kind": "record",
+      "text": "9 game(s): 0W 6L; how they ended: raced 4, combo 3, stalled 1, won 1",
+      "tier": "data",
+      "source": "log.jsonl + log_causes.json",
+      "as_of": "2026-11-12",
+      "n": 9,
+      "figure": {
+        "win": 0,
+        "loss": 6
+      }
+    },
+    {
+      "id": "S-465e9c49-02",
+      "kind": "deckcheck",
+      "text": "DeckCheck bracket 3 score 39/96 as of 2026-10-28 (an older list)",
+      "tier": "data",
+      "source": "deckcheck.json",
+      "as_of": "2026-10-28",
+      "figure": 39
+    },
+    {
+      "id": "S-465e9c49-03",
+      "kind": "recon",
+      "text": "recon as of 2026-11-20: Nobody builds Shabraz-first at scale on the PAIR. EDHREC's 3,974 Brallin//Shabraz decks are a wheel/discard deck in every filter the brief asked for: the Upgraded (bracket 3, 339 decks) page's top non-mana cards are Windfall 74%, Faithless Looting 70%, Frantic",
+      "tier": "coach",
+      "source": "deck_recon.json",
+      "as_of": "2026-11-20"
+    },
+    {
+      "id": "S-465e9c49-04",
+      "kind": "oracle",
+      "text": "Legendary Creature — Human Cleric · {X}{W} — Mikaeus enters with X +1/+1 counters on it. {T}: Put a +1/+1 counter on Mikaeus. {T}, Remove a +1/+1 counter from Mikaeus: Put a +1/+1 counter on each other creature you control.",
+      "tier": "data",
+      "source": "cards.csv",
+      "card": "Mikaeus, the Lunarch"
+    },
+    {
+      "id": "S-465e9c49-05",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: Lae'zel, Vlaakith's Champion (0.87), Brallin, Skyshark Rider (0.85), Shabraz, the Skyshark (0.85)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "Mikaeus, the Lunarch",
+      "neighbours": [
+        {
+          "name": "Lae'zel, Vlaakith's Champion",
+          "score": 0.8703
+        },
+        {
+          "name": "Brallin, Skyshark Rider",
+          "score": 0.8473
+        },
+        {
+          "name": "Shabraz, the Skyshark",
+          "score": 0.8457
+        }
+      ]
+    },
+    {
+      "id": "S-465e9c49-06",
+      "kind": "coverage",
+      "text": "goldfish: seen",
+      "tier": "data",
+      "source": "model_coverage.card_state",
+      "card": "Mikaeus, the Lunarch",
+      "state": "seen",
+      "channels": [
+        "bodies"
+      ]
+    },
+    {
+      "id": "S-465e9c49-07",
+      "kind": "goldfish_profile",
+      "text": "goldfish, 1 of 1 named card(s) read: 6 rows better, 9 worse, 3 no call over 10000 paired games. No blockers, no removal, no opponents: the rows are one input, never the call.",
+      "tier": "data",
+      "source": "branches/jaws-v1/net_change.json",
+      "instrument": "goldfish",
+      "current": true,
+      "coverage_share": 1.0,
+      "n": 10000
+    },
+    {
+      "id": "S-465e9c49-08",
+      "kind": "goldfish_row",
+      "text": "damage @T10: 309.97 -> 219.65, a change of -90.32 (-29%) [-98.4878, -82.1512] — worse",
+      "tier": "data",
+      "source": "branches/jaws-v1/net_change.json#damage @T10",
+      "instrument": "goldfish",
+      "figure": -90.3195,
+      "ci95": [
+        -98.4878,
+        -82.1512
+      ],
+      "measure": "damage @T10",
+      "verdict": "worse"
+    },
+    {
+      "id": "S-465e9c49-09",
+      "kind": "goldfish_row",
+      "text": "killed by T10: no call — the gap of 0.001 is smaller than the 0.003 this run can resolve [-0.0027, 0.0009] — noise",
+      "tier": "data",
+      "source": "branches/jaws-v1/net_change.json#killed by T10",
+      "instrument": "goldfish",
+      "figure": -0.0009,
+      "ci95": [
+        -0.0027,
+        0.0009
+      ],
+      "measure": "killed by T10",
+      "verdict": "noise"
+    },
+    {
+      "id": "S-465e9c49-10",
+      "kind": "goldfish_row",
+      "text": "board power @T6: 17.17 -> 16.56, a change of -0.61 (-4%) [-0.8778, -0.3396] — worse",
+      "tier": "data",
+      "source": "branches/jaws-v1/net_change.json#board power @T6",
+      "instrument": "goldfish",
+      "figure": -0.6087,
+      "ci95": [
+        -0.8778,
+        -0.3396
+      ],
+      "measure": "board power @T6",
+      "verdict": "worse"
+    },
+    {
+      "id": "S-465e9c49-11",
+      "kind": "goldfish_row",
+      "text": "extra cards by T8: 26.95 -> 21.30, a change of -5.65 (-21%) [-6.0321, -5.2643] — worse",
+      "tier": "data",
+      "source": "branches/jaws-v1/net_change.json#extra cards by T8",
+      "instrument": "goldfish",
+      "figure": -5.6482,
+      "ci95": [
+        -6.0321,
+        -5.2643
+      ],
+      "measure": "extra cards by T8",
+      "verdict": "worse"
+    },
+    {
+      "id": "S-465e9c49-12",
+      "kind": "goldfish_row",
+      "text": "missed drop by T5: 31 games in 100 -> 34 in 100, a swing of 3 games per 100 [0.0171, 0.0335] — worse",
+      "tier": "data",
+      "source": "branches/jaws-v1/net_change.json#missed drop by T5",
+      "instrument": "goldfish",
+      "figure": 0.0253,
+      "ci95": [
+        0.0171,
+        0.0335
+      ],
+      "measure": "missed drop by T5",
+      "verdict": "worse"
+    },
+    {
+      "id": "S-465e9c49-13",
+      "kind": "goldfish_row",
+      "text": "mulliganed: 18 games in 100 -> 19 in 100, a swing of 1 games per 100 [0.0063, 0.0171] — worse",
+      "tier": "data",
+      "source": "branches/jaws-v1/net_change.json#mulliganed",
+      "instrument": "goldfish",
+      "figure": 0.0117,
+      "ci95": [
+        0.0063,
+        0.0171
+      ],
+      "measure": "mulliganed",
+      "verdict": "worse"
+    }
+  ],
+  "goldfish_coverage": {
+    "named": 1,
+    "seen": [
+      "Mikaeus, the Lunarch"
+    ],
+    "partial": [],
+    "dark": [],
+    "invisible": [],
+    "unknown": [],
+    "share": 1.0
+  },
+  "absent": [],
+  "decklist_sha256": "48a37719c5fd1e02c13be00a71183225a81619a19ae9620f8159f9de32199820",
+  "base_decklist_sha256": "55ebf09cf33fe6ea4303b8f4d0fec52a3237bb8b3e7cf90901f1ad3df5539969",
+  "_meta": {
+    "v": 1,
+    "built_at": "2026-11-29T11:31:15-08:00",
+    "facts": 13
+  }
+}

@@ -1,0 +1,253 @@
+{
+  "id": "052",
+  "slug": "sharknado",
+  "branch": "jaws-v1",
+  "question": "I have a spare swan song on hand :) would that improve/upgrade either shabraz or heliod!??!",
+  "opened": "2026-11-29",
+  "decided_at": "2026-11-29",
+  "cards": [
+    "Swan Song"
+  ],
+  "swap": {
+    "out": null,
+    "in": "Swan Song"
+  },
+  "contributions": [
+    {
+      "agent": "strategist",
+      "model": "sonnet",
+      "text": "NO CHANGE — Swan Song is a fine card but not for Sharknado: a third Negate-class counter that hands a flier to a deck that loses races. (Argument throughout, except where marked evidence.)\n\n1. What it answers: at {U}, enchantment/instant/sorcery — wipes, opposing wheels, storm/combo spells, protecting the turn. Jaws-v1's counters are Counterspell and Mana Drain (hit anything, UU); protection is Deflecting Swat, Flawless Maneuver, Slip Out the Back, Swiftfoot Boots, Grand Abolisher, Venser. The sleeved 99 has Negate and Stubborn Denial, its nearest neighbours (0.92 each; S-a09ab062-05). So it adds only a one-mana answer to a class the deck already has. Evidence: the context says nothing in the 99 counters a creature spell, and Swan Song doesn't either.\n2. The Bird: each use gives an opponent a 2/2 flier — against a flying commander-damage plan in a deck that loses races (raced 4 of 9; S-a09ab062-01): a flying chump blocker or a clock on our fliers. Fair vs combo or a wheel, a real cost vs fast aggro. strategy:tempo: pure tempo buys turns, not wins, in four-player.\n3. The losses (evidence, the log): 008 lost to Krenko, Sean's \"100% piloting error\" (held removal, cast Shabraz) — a creature; Swan Song couldn't counter it. 009: a board/blocker problem — land-heavy keep, Humans held, died at one life to creature attacks. 004/005/006: outrun; 006 was Teval going infinite, and the log doesn't say whether that line used a spell Swan Song hits. No loss shows an instant/sorcery/enchantment as the clear cause.\n4. Holding up U: the deck taps out for Shabraz (5) and wheels; Sean's lesson from 009 is spend mana on Humans, not hold it. A reactive counter that leaves the shark undefended is 008's mistake; the deck already carries several free protection spells.\n5. Slot: no clear cut — every candidate is liked or a filler swap (Bard and Sokka just kept). The goldfish cannot see Swan Song (S-a09ab062-06); the -90 damage @T10 (S-a09ab062-08) is the branch profile / whatever card it cut — no evidence either way.\nTest if wanted: play it as a third Negate-class counter in a real game, or check whether Teval's line in 006 used a spell it hits.\nopen: (a) a creature-hitting counter for the gap the context names — /research-strategy; (b) a rules/log check on game 006.",
+      "cites": {
+        "facts": [
+          "S-a09ab062-01",
+          "S-a09ab062-05",
+          "S-a09ab062-06",
+          "S-a09ab062-08"
+        ],
+        "strategy": [
+          "strategy:tempo"
+        ],
+        "rules": [
+          "100"
+        ]
+      },
+      "added_at": "2026-11-29T11:53:42-08:00",
+      "from": "/private/tmp/claude-501/-Users-michellemacrae-mana-map/6a45df4c-e7d8-4f53-9cb9-a4ea8b688d55/scratchpad/strategist-052.md"
+    },
+    {
+      "agent": "deck-doctor",
+      "text": "# Study 052 — Swan Song on Sharknado jaws-v1 (deck doctor, MODE prescribe)\n\n**Answer: NO CHANGE.** It is a good card, but not a clear, obvious upgrade on jaws-v1. Heliod is out of scope here.\n\n## What the evidence says\n- **The log's killers are creatures, and Swan Song cannot touch a creature spell.** Study 004 listed every killer named in the log and in the A-team lists. There were 13: Krenko, Tannuk, Teval, Magda, Wilhelt, Neyith, Zur, Purphoros, Utvara Hellkite, Blood Artist, Gravecrawler, Phyrexian Altar and Sundial of the Infinite. Eleven are creatures, two are artifacts, and none is an instant or sorcery. Swan Song hits only **Purphoros**, and only on the way in, because he is an enchantment creature spell. The record backs this up: 9 games, 0W 6L, raced 4, combo 3. Game 008 lost to Krenko (Swords held), 005 to Purphoros, 006 to a T'Vol/Teval infinite, and 009 to a slow keep plus Wilhelt and Magda. A {U} counter for noncreature spells would have changed at most one of these, and possibly none.\n- **The branch already turned this shape down, four days ago.** In study 017 (2026-11-25) the pilot approved Counterspell for Negate and Mana Drain for Stubborn Denial, recorded as \"an answer the A table needs\". The point of those swaps was counters that also hit creature spells. Swan Song is the Stubborn Denial / Negate shape coming back.\n- **No axis it would fill is short.** From deck-audit on jaws-v1:\n  - interaction: **10 copies (target >= 8)**\n  - protection: **8 copies (target 6-8)**, already at the top of the band\n  - interaction-breadth: **3 classes, UNDER**. The missing classes are graveyard and land. Counters are left out of this axis by construction, and Swan Song fixes neither class.\n  - sweepers: **0, UNDER**. Swan Song does not fix this either.\n- **The Bird it gives away works against the plan.** The deck wins on flying commander damage. Shabraz flies, and so do the Humans he grants flying. A 2/2 flier handed to the player you are racing is a free chump block against Shabraz. Early on, while Shabraz is small, it can trade with him. In a B3 pod that already races you (4 of 6 losses), that is a real cost every time you cast it.\n\n## What it would genuinely do well\n- For {U} it lets a wheel or the Shabraz turn resolve through a counterspell seat (game 001, Steven). Game 001 is one entry, so that is an anecdote.\n- It counters sorcery-speed wraths and spot removal aimed at Shabraz. It also counters combo spells that are instants or sorceries.\n- Treat it as an anti-control card. Only one logged table (001, Steven) was a control table, and the A table was not.\n\n## If the pilot wants it anyway: the one card it replaces\n**Loran's Escape** (contested). Escape costs {U} and gives an artifact or creature you control hexproof and indestructible until end of turn, then scry 1. Swan Song does part of that job: it stops a removal instant or sorcery aimed at Shabraz, and it also stops a counter or a wrath.\n- **What is lost:** protection against removal from **abilities** and creature ETBs, which no counter can stop. Also its cover against destroy-based wipes, its cheap protection for the Jaws/Krang artifacts, and the scry.\n- **What is gained:** an answer to a counterspell on our wheels, and the option to counter a combo instant or sorcery.\n- **The price:** every cast gives an opponent a flier that can block Shabraz.\n- Protection stays at 8 and the land count stays 38. Swan Song is not a Game Changer, so the count stays 3 (Consecrated Sphinx, Rhystic Study, Smothering Tithe) and the floor stays bracket 3. No combo line is opened.\n\nDo not cut Slip Out the Back for it. Slip phases Shabraz out, and that also survives exile wipes and ability removal.\n\n## Instruments\nThe goldfish reports Swan Song INVISIBLE, so no goldfish row is cited. This call rests on the log (001, 004, 005, 006, 008, 009), study 004's list of killers, study 017's approved swaps and deck-audit on the jaws-v1 branch.\n\n## Open question\n- What did game 006's infinite actually win with? (settled by: research-strategy.) If Teval's or T'Vol's combo turns on an instant or sorcery, Swan Song gains a real case at that seat. The annotations do not name the pieces.",
+      "cites": {
+        "facts": [],
+        "strategy": [],
+        "rules": []
+      },
+      "added_at": "2026-11-29T11:54:30-08:00",
+      "from": "data/decks/sharknado/.agent-out/deck-doctor-052.md"
+    }
+  ],
+  "call": {
+    "decision": "no-change",
+    "decided_by": [
+      "pilot",
+      "strategist",
+      "deck-doctor"
+    ],
+    "pilot_words": "cool, no change.",
+    "reading": "",
+    "at": "2026-11-29"
+  },
+  "slug_name": "i-have-a-spare-swan-song-on-hand-would-that-impr",
+  "facts": [
+    {
+      "id": "S-a09ab062-01",
+      "kind": "record",
+      "text": "9 game(s): 0W 6L; how they ended: raced 4, combo 3, stalled 1, won 1",
+      "tier": "data",
+      "source": "log.jsonl + log_causes.json",
+      "as_of": "2026-11-12",
+      "n": 9,
+      "figure": {
+        "win": 0,
+        "loss": 6
+      }
+    },
+    {
+      "id": "S-a09ab062-02",
+      "kind": "deckcheck",
+      "text": "DeckCheck bracket 3 score 39/96 as of 2026-10-28 (an older list)",
+      "tier": "data",
+      "source": "deckcheck.json",
+      "as_of": "2026-10-28",
+      "figure": 39
+    },
+    {
+      "id": "S-a09ab062-03",
+      "kind": "recon",
+      "text": "recon as of 2026-11-20: Nobody builds Shabraz-first at scale on the PAIR. EDHREC's 3,974 Brallin//Shabraz decks are a wheel/discard deck in every filter the brief asked for: the Upgraded (bracket 3, 339 decks) page's top non-mana cards are Windfall 74%, Faithless Looting 70%, Frantic",
+      "tier": "coach",
+      "source": "deck_recon.json",
+      "as_of": "2026-11-20"
+    },
+    {
+      "id": "S-a09ab062-04",
+      "kind": "oracle",
+      "text": "Instant · {U} — Counter target enchantment, instant, or sorcery spell. Its controller creates a 2/2 blue Bird creature token with flying.",
+      "tier": "data",
+      "source": "cards.csv",
+      "card": "Swan Song"
+    },
+    {
+      "id": "S-a09ab062-05",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: Negate (0.92), Stubborn Denial (0.92), Slip Out the Back (0.78)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "Swan Song",
+      "neighbours": [
+        {
+          "name": "Negate",
+          "score": 0.9195
+        },
+        {
+          "name": "Stubborn Denial",
+          "score": 0.9175
+        },
+        {
+          "name": "Slip Out the Back",
+          "score": 0.7787
+        }
+      ]
+    },
+    {
+      "id": "S-a09ab062-06",
+      "kind": "coverage",
+      "text": "goldfish: invisible — no channel reads it",
+      "tier": "data",
+      "source": "model_coverage.card_state",
+      "card": "Swan Song",
+      "state": "invisible",
+      "channels": []
+    },
+    {
+      "id": "S-a09ab062-07",
+      "kind": "goldfish_profile",
+      "text": "goldfish, 0 of 1 named card(s) read: 6 rows better, 9 worse, 3 no call over 10000 paired games. No blockers, no removal, no opponents: the rows are one input, never the call.",
+      "tier": "data",
+      "source": "branches/jaws-v1/net_change.json",
+      "instrument": "goldfish",
+      "current": true,
+      "coverage_share": 0.0,
+      "n": 10000
+    },
+    {
+      "id": "S-a09ab062-08",
+      "kind": "goldfish_row",
+      "text": "damage @T10: 309.97 -> 219.65, a change of -90.32 (-29%) [-98.4878, -82.1512] — worse",
+      "tier": "data",
+      "source": "branches/jaws-v1/net_change.json#damage @T10",
+      "instrument": "goldfish",
+      "figure": -90.3195,
+      "ci95": [
+        -98.4878,
+        -82.1512
+      ],
+      "measure": "damage @T10",
+      "verdict": "worse"
+    },
+    {
+      "id": "S-a09ab062-09",
+      "kind": "goldfish_row",
+      "text": "killed by T10: no call — the gap of 0.001 is smaller than the 0.003 this run can resolve [-0.0027, 0.0009] — noise",
+      "tier": "data",
+      "source": "branches/jaws-v1/net_change.json#killed by T10",
+      "instrument": "goldfish",
+      "figure": -0.0009,
+      "ci95": [
+        -0.0027,
+        0.0009
+      ],
+      "measure": "killed by T10",
+      "verdict": "noise"
+    },
+    {
+      "id": "S-a09ab062-10",
+      "kind": "goldfish_row",
+      "text": "board power @T6: 17.17 -> 16.56, a change of -0.61 (-4%) [-0.8778, -0.3396] — worse",
+      "tier": "data",
+      "source": "branches/jaws-v1/net_change.json#board power @T6",
+      "instrument": "goldfish",
+      "figure": -0.6087,
+      "ci95": [
+        -0.8778,
+        -0.3396
+      ],
+      "measure": "board power @T6",
+      "verdict": "worse"
+    },
+    {
+      "id": "S-a09ab062-11",
+      "kind": "goldfish_row",
+      "text": "extra cards by T8: 26.95 -> 21.30, a change of -5.65 (-21%) [-6.0321, -5.2643] — worse",
+      "tier": "data",
+      "source": "branches/jaws-v1/net_change.json#extra cards by T8",
+      "instrument": "goldfish",
+      "figure": -5.6482,
+      "ci95": [
+        -6.0321,
+        -5.2643
+      ],
+      "measure": "extra cards by T8",
+      "verdict": "worse"
+    },
+    {
+      "id": "S-a09ab062-12",
+      "kind": "goldfish_row",
+      "text": "missed drop by T5: 31 games in 100 -> 34 in 100, a swing of 3 games per 100 [0.0171, 0.0335] — worse",
+      "tier": "data",
+      "source": "branches/jaws-v1/net_change.json#missed drop by T5",
+      "instrument": "goldfish",
+      "figure": 0.0253,
+      "ci95": [
+        0.0171,
+        0.0335
+      ],
+      "measure": "missed drop by T5",
+      "verdict": "worse"
+    },
+    {
+      "id": "S-a09ab062-13",
+      "kind": "goldfish_row",
+      "text": "mulliganed: 18 games in 100 -> 19 in 100, a swing of 1 games per 100 [0.0063, 0.0171] — worse",
+      "tier": "data",
+      "source": "branches/jaws-v1/net_change.json#mulliganed",
+      "instrument": "goldfish",
+      "figure": 0.0117,
+      "ci95": [
+        0.0063,
+        0.0171
+      ],
+      "measure": "mulliganed",
+      "verdict": "worse"
+    }
+  ],
+  "goldfish_coverage": {
+    "named": 1,
+    "seen": [],
+    "partial": [],
+    "dark": [],
+    "invisible": [
+      "Swan Song"
+    ],
+    "unknown": [],
+    "share": 0.0
+  },
+  "absent": [],
+  "decklist_sha256": "48a37719c5fd1e02c13be00a71183225a81619a19ae9620f8159f9de32199820",
+  "base_decklist_sha256": "55ebf09cf33fe6ea4303b8f4d0fec52a3237bb8b3e7cf90901f1ad3df5539969",
+  "_meta": {
+    "v": 1,
+    "built_at": "2026-11-29T11:58:43-08:00",
+    "facts": 13
+  }
+}

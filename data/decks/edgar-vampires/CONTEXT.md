@@ -184,6 +184,7 @@ The first six games were all on lists before v3.0.0 (the record block counts eve
 ## Studies
 
 <!-- ctx:gen studies -->
+- **020 no-change** (pilot, strategist, deck-doctor) — what about [Mikaeus, the Lunarch] in Edgar · on `threat-v1` · 2026-11-29 · goldfish saw 1/1 named cards · “ok...”
 - **019 approve** (pilot, deck-doctor) — belladonna took for edgar... include legion's landing, duty beyond death, and intangible virtue in the assessment... and what if we transfor · on `threat-v1` · 2026-11-28 · goldfish saw 4/5 named cards · “stage belladonna for markov purifier, hold the rest”
 - **018 no-change** (pilot, strategist, rules-question) — opening the Reconnaissance study is a good idea.. the goldfish can't measure this amount of interaction, we need the strategists... make the · on `threat-v1` · 2026-11-27 · goldfish saw 0/1 named cards · “no on reconnaissance (it's going back in with the bulk)”
 - **017 no-change** (pilot, deck-doctor) — how about bone-cairn butcher for edgar.. gives 2 1/1 creaturre tokens as fodder on attack with mobilize 2, and gives attacking tokens deatht · on `threat-v1` · 2026-11-27 · goldfish saw 1/1 named cards · “ok... so no on bone-cairn (not enough upside)”
@@ -191,8 +192,7 @@ The first six games were all on lists before v3.0.0 (the record block counts eve
 - **015 no-change** (pilot, deck-doctor, strategist) — Zagras, Thief of Heartbeats on threat-v1: other creatures we control have deathtouch (a deathtouch wall of Edgar tokens), a 4/4 flying death · on `threat-v1` · 2026-11-24 · goldfish saw 1/1 named cards · “ok... no change!”
 - **014 approve** (pilot, deck-doctor, rules-question) — Susurian Voidborn on threat-v1: a drain on every creature or artifact death (Treasure and Blood count), and warp — cast it for {B}, recast i · on `threat-v1` · 2026-11-24 · goldfish saw 1/1 named cards · “approve the change”
 - **013 no-change** (pilot, deck-doctor, strategist) — Vito, Fanatic of Aclazotz on threat-v1: whenever we sacrifice another permanent — gain 2, then each opponent loses 2, then a 4/3 flying Vamp · on `threat-v1` · 2026-11-24 · goldfish saw 1/1 named cards · “no, no... no none of these cards will work”
-- **012 no-change** (pilot, deck-doctor, strategist) — Indulging Patrician on threat-v1: a 3-mana flying lifelink Vampire that drains each opponent 3 at our end step if we gained 3 life — in, and · on `threat-v1` · 2026-11-24 · goldfish saw 1/1 named cards · “no change, on to vito”
-- … 11 earlier: `manamap pilot study edgar-vampires list`
+- … 12 earlier: `manamap pilot study edgar-vampires list`
 <!-- /ctx:gen studies -->
 
 ## Change history

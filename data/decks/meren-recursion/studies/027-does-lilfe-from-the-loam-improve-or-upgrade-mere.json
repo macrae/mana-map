@@ -1,0 +1,146 @@
+{
+  "id": "027",
+  "slug": "meren-recursion",
+  "branch": null,
+  "question": "does lilfe from the loam improve or upgrade merene??!?!",
+  "opened": "2026-11-29",
+  "decided_at": "2026-11-29",
+  "cards": [
+    "Life from the Loam"
+  ],
+  "swap": {
+    "out": null,
+    "in": "Life from the Loam"
+  },
+  "contributions": [
+    {
+      "agent": "strategist",
+      "model": "sonnet",
+      "text": "NO CHANGE — Life from the Loam is not a clear, obvious upgrade here: a mid-to-late value engine in a list with no dredge payoff and no way to feed it.\n\nEvidence (decklist, facts; no instrument row): goldfish invisible, \"no channel reads it\" (S-0023088d-05); no games logged (S-0023088d-01). Land cards that reach the yard: 6 fetches (Bloodstained Mire, Marsh Flats, Misty Rainforest, Polluted Delta, Verdant Catacombs, Wooded Foothills) + Fabled Passage; Boseiju and Takenuma only via channel from hand; Nurturing Peatland sacs to draw; Bojuka Bog is replayable graveyard hate. ~10 recurrable lands, but each fetch only fills the yard after it was played; Loam returns up to 3 and you still spend land drops replaying them. Not loopable: Sakura-Tribe Elder is a creature; MDFCs are not land cards in the yard; Buried Alive/Entomb find creatures. Missing engine: no Crucible, Ramunap Ruins or Zuran Orb-style outlet. Landfall: Scute Swarm (real); Toph, Earthbending Master unconfirmed (card-search returned Toph, the Blind Bandit).\nArgument: early it doesn't fix the missed drop — a landless hand has nothing in the yard; T2 Loam with an empty yard is dead; at ~42% missed T5 drop it helps after the stumble, not before. Dredge 3 is self-mill Meren wants but replaces a draw, and the short axis is draw; without a dredge payoff it's a lateral move. strategy:card-advantage.plan-draw: a deck that empties its hand by T7 wants steady + on-plan draw; Loam is neither. strategy:deckbuilding.ratios: counts from failure modes (mana, draw) — Loam answers neither alone, so filler by the no-filler rule. Nearest neighbours (Nyx Weaver 0.93, Six 0.92, Reassembling Skeleton 0.92; S-0023088d-04) are graveyard creatures; the only by-function cut is Nyx Weaver, which I would not cut; no keep is a cut.\nLightest test: table play only — log whether it returned 2+ lands and what was drawn instead.\nopen: (1) is Toph, Earthbending Master landfall? (2) a /research-strategy topic on dredge-without-payoff land recursion in a sacrifice deck.",
+      "cites": {
+        "facts": [
+          "S-0023088d-01",
+          "S-0023088d-04",
+          "S-0023088d-05"
+        ],
+        "strategy": [
+          "strategy:card-advantage.plan-draw",
+          "strategy:deckbuilding.ratios"
+        ],
+        "rules": []
+      },
+      "added_at": "2026-11-29T11:06:10-08:00",
+      "from": "/private/tmp/claude-501/-Users-michellemacrae-mana-map/6a45df4c-e7d8-4f53-9cb9-a4ea8b688d55/scratchpad/strategist-027.md"
+    },
+    {
+      "agent": "deck-doctor",
+      "text": "# deck-doctor 027: \"does life from the loam improve or upgrade meren??!?!\"\n\n**Verdict: NO CHANGE. Life from the Loam is a reasonable card here, but it is not a clear, obvious upgrade.**\n\n## What it would rebuy: 12 of the 35 lands (enumerated from cards.json)\n- **Fetches (7):** Bloodstained Mire, Fabled Passage, Marsh Flats, Misty Rainforest, Polluted Delta, Verdant Catacombs, Wooded Foothills. Each one rebought is a land drop that also triggers landfall twice.\n- **Lands you sacrifice or discard for a card (2):** Nurturing Peatland ({1}, sacrifice: draw a card) and Festering Thicket (cycling {2}).\n- **Channel lands (2):** Boseiju, Who Endures (removal) and Takenuma, Abandoned Mire (mill 3 and return a creature to hand).\n- **Bojuka Bog (1):** repeatable graveyard hate against an opposing graveyard deck.\n- **Do not count:** Agadeem, Malakir and Bala Ged. These double-faced cards are sorceries or instants while in the graveyard, not land cards, so Loam cannot target them.\n- **Land-sacrifice outlets:** there are none that pay you for it. The deck has no Crucible of Worlds, no Ramunap and no Zuran Orb. Jarad's \"sacrifice a Swamp and a Forest\" is a way to get Jarad back, not an engine.\n\n## What it feeds\n- **Landfall payoffs (2):** Scute Swarm and Toph. With one fetch, Loam gives 2 landfall triggers per land drop.\n- **Discard outlets that want spare land cards (3):** Six's retrace (you discard a land to cast a permanent card from the graveyard), Yawgmoth ({B}{B}, discard a card: proliferate) and Formidable Speaker. **Six plus Loam is the real synergy:** each Loam turns 3 rebought lands into 3 retrace casts. This line needs a stack scenario before anyone calls it an engine.\n\n## Dredge: self-mill vs a lost draw\n- Dredge 3 swaps a draw for 3 cards into the graveyard. Meren, Fiend Artisan, Jarad, Hapatra and Reanimate all want a full graveyard.\n- But the yard is already the deck's strongest component. The audit's yard-loader component is 8 cards and measured 84.0%. Dredging away a draw means buying more yard when the deck is short on cards in hand.\n- **card-advantage is UNDER at 3 copies (target >= 10).** That deficit is about cards in hand, and Loam only adds cards when there are fetches or Peatland already in the yard. Early in the game it is a 2-mana sorcery that gives back 0 or 1 lands.\n- **ramp is UNDER at 8 (target 10-12), and mana-base is 35 (target 36-38).** Loam guarantees land drops but adds no mana. Consistency already measures 0.91 (target >= 0.74), so missed land drops are not what costs games here.\n\n## Why it is not clear\n- It is a grindy late-game engine in a deck whose weak axes are ramp, card draw in hand, and protection (2, target 5-7). Loam fixes none of these directly.\n- With only 2 landfall payoffs and no land-recursion permanent, it is a value spell, not an engine. The recon (as of 2026-11-23) never mentions it.\n- The goldfish cannot see it (INVISIBLE), so it gives no measurement. No games are logged. The case rests on reading the card alone, and that reading comes out close to a tie. The standing rule says a close call means no change.\n\n## If the pilot wants it anyway: the one cut\n- **Golgari Charm (contested).** interaction is 16 (target >= 8), the deck's biggest surplus. Cutting it loses a flexible instant: -1/-1 to every creature (kills opposing tokens), enchantment removal, and \"regenerate each creature you control\", which is real protection against a board wipe. That hurts, because protection is already UNDER at 2.\n- Not Satyr Wayfinder or Stitcher's Supplier. They also overlap with Loam, but they are bodies for Meren's sacrifice engine, and Loam is not a body.\n\n## Open questions\n- **Six + Loam retrace loop:** what does it net per turn cycle? Settled by: resolve-stack.\n- **Is the Bojuka Bog lock worth a slot at this table?** It depends on whether the pod plays graveyard decks. No log exists yet; settled by: research-strategy or a debrief.\n\n## Gaps\n- No captain's log entries exist for this deck.\n- The goldfish has no channel for land recursion or dredge.\n- The recon is silent on Loam.",
+      "cites": {
+        "facts": [],
+        "strategy": [],
+        "rules": []
+      },
+      "added_at": "2026-11-29T11:06:25-08:00",
+      "from": "data/decks/meren-recursion/.agent-out/deck-doctor-027.md"
+    }
+  ],
+  "call": {
+    "decision": "no-change",
+    "decided_by": [
+      "pilot",
+      "strategist",
+      "deck-doctor"
+    ],
+    "pilot_words": "no change..",
+    "reading": "",
+    "at": "2026-11-29"
+  },
+  "slug_name": "does-lilfe-from-the-loam-improve-or-upgrade-mere",
+  "facts": [
+    {
+      "id": "S-0023088d-01",
+      "kind": "record",
+      "text": "no games logged",
+      "tier": "data",
+      "source": "log.jsonl"
+    },
+    {
+      "id": "S-0023088d-02",
+      "kind": "recon",
+      "text": "recon as of 2026-11-23: The aggregate bracket-3 list (EDHREC 'Upgraded', 2,710 decks) is a creature-dense sacrifice/reanimator deck: about 37 creatures and 35 lands. Its staples are cheap bodies whose value repeats on every Meren return. Those are ramp bodies (Sakura-Tribe Elder 89%)",
+      "tier": "coach",
+      "source": "deck_recon.json",
+      "as_of": "2026-11-23"
+    },
+    {
+      "id": "S-0023088d-03",
+      "kind": "oracle",
+      "text": "Sorcery · {1}{G} — Return up to three target land cards from your graveyard to your hand. Dredge 3 (If you would draw a card, you may mill three cards instead. If you do, return this card from your graveyard to your hand.)",
+      "tier": "data",
+      "source": "cards.csv",
+      "card": "Life from the Loam"
+    },
+    {
+      "id": "S-0023088d-04",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: Nyx Weaver (0.93), Six (0.92), Reassembling Skeleton (0.92)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "Life from the Loam",
+      "neighbours": [
+        {
+          "name": "Nyx Weaver",
+          "score": 0.9271
+        },
+        {
+          "name": "Six",
+          "score": 0.9175
+        },
+        {
+          "name": "Reassembling Skeleton",
+          "score": 0.9173
+        }
+      ]
+    },
+    {
+      "id": "S-0023088d-05",
+      "kind": "coverage",
+      "text": "goldfish: invisible — no channel reads it",
+      "tier": "data",
+      "source": "model_coverage.card_state",
+      "card": "Life from the Loam",
+      "state": "invisible",
+      "channels": []
+    }
+  ],
+  "goldfish_coverage": {
+    "named": 1,
+    "seen": [],
+    "partial": [],
+    "dark": [],
+    "invisible": [
+      "Life from the Loam"
+    ],
+    "unknown": [],
+    "share": 0.0
+  },
+  "absent": [
+    {
+      "card": "Life from the Loam",
+      "source": "log.jsonl",
+      "why": "no games logged"
+    },
+    {
+      "card": "Life from the Loam",
+      "source": "engine.json",
+      "why": "no engine model"
+    }
+  ],
+  "decklist_sha256": "62503cb59767d1dea517722bf3a80b7d578f687888c4a1e93fca82eefc045f8b",
+  "base_decklist_sha256": null,
+  "_meta": {
+    "v": 1,
+    "built_at": "2026-11-29T11:14:19-08:00",
+    "facts": 5
+  }
+}

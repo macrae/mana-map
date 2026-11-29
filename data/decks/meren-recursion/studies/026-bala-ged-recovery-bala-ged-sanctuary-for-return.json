@@ -1,0 +1,149 @@
+{
+  "id": "026",
+  "slug": "meren-recursion",
+  "branch": null,
+  "question": "bala ged recovery//bala ged sanctuary for return target card from graveyard to hand, for redundnant graveyard recusion in a sorcery / land modal",
+  "opened": "2026-11-29",
+  "decided_at": "2026-11-29",
+  "cards": [
+    "Bala Ged Recovery // Bala Ged Sanctuary"
+  ],
+  "swap": {
+    "out": null,
+    "in": "Bala Ged Recovery // Bala Ged Sanctuary"
+  },
+  "contributions": [
+    {
+      "agent": "strategist",
+      "model": "sonnet",
+      "text": "NO CHANGE — Bala Ged Recovery // Bala Ged Sanctuary is not a clear, obvious upgrade. Argument, not evidence: the goldfish saw the card (S-77cc5e8c-05) but no games are logged (S-77cc5e8c-01).\n\n1. What it adds: the deck's ONLY noncreature return to hand. Meren returns a creature every end step; Agadeem's Awakening, Malakir Rebirth, Unshakable Tail and Cauldron of Essence are creature-only; Reanimate and Animate Dead are reanimation, not regrowth. Targets would be Grave Pact, Animate Dead, the altars, Skullclamp, the tutors — real, but {2}{G} for one card, and the deck has no Eternal Witness. Study 008 added Cauldron as a second return lane; Bala Ged is a weaker version (sorcery speed, to hand, paid). The short axis is card draw (study 009), which regrowth does not fix. Not checked: whether any of the 258 one-card-short combos is a Bala Ged line.\n2. The slot: an MDFC is a land first. The Context counts 35 lands; the list shows 37 land-type cards with the two MDFCs, so the bench appears to count 35 true lands (verify how deck-audit counts MDFCs). Replacing a true land drops true lands to 34, under the 35+ rule; replacing a spell makes 36 effective, 35 true. The Sanctuary side is green-only and tapped; colour-sources read UNDER (-2); the V24 mana pass found black two short and green six over — cutting a dual or Swamp makes black worse and adds nothing green lacks. Audit: 41 mana-source copies vs target 37, 4 taplands vs limit 8 — no need for more land count. No spell to name: most nonland slots are keeps or combo pieces, and the rest are not clearly worse than a regrowth spell.\n3. Graveyard hate: no help vs Rest in Peace or Bojuka Bog effects; the answers are Boseiju, Golgari Charm, Tamiyo's Safekeeping (V24). strategy:deckbuilding.mana-base treats a tapped utility land that doesn't make the needed colour as less than a full source.\nLightest test: try --out \"<weakest nonland>\" --in Bala Ged — shows only mana/land-count effects; the goldfish can't value a noncreature return. Games settle it.\nopen: (a) how deck-audit counts MDFCs toward the land total; (b) a /research-strategy topic on any-card regrowth vs creature-only recursion in Meren.",
+      "cites": {
+        "facts": [
+          "S-77cc5e8c-01",
+          "S-77cc5e8c-05"
+        ],
+        "strategy": [
+          "strategy:deckbuilding.mana-base"
+        ],
+        "rules": [
+          "258"
+        ]
+      },
+      "added_at": "2026-11-29T10:55:20-08:00",
+      "from": "/private/tmp/claude-501/-Users-michellemacrae-mana-map/6a45df4c-e7d8-4f53-9cb9-a4ea8b688d55/scratchpad/strategist-026.md"
+    },
+    {
+      "agent": "deck-doctor",
+      "text": "# deck-doctor, MODE prescribe — study 026: Bala Ged Recovery // Bala Ged Sanctuary\n\nDecklist sha256: 62503cb59767d1dea517722bf3a80b7d578f687888c4a1e93fca82eefc045f8b (cards.json). diagnosis.json is stale (it was written for c9e7d416…). No games are logged, so there is no captain's-log evidence (log_entries_read: none).\n\n## Verdict\n**Yes, it is an upgrade, but only in a SPELL slot. Replace Blasting Station.** It is a modest upgrade, not a large one. The case is the land count, not the regrowth:\n- The deck runs 35 lands against a target of 36-38 (deck-audit mana-base). strategy:deckbuilding.ratios: \"36–38 lands, 10–12 ramp, 10 card draw, 10–12 targeted removal, 3–4 board wipes\".\n- The goldfish reads `missed drop by T5` at 41.9%.\n- An MDFC adds a land drop without removing a spell's function. A late copy is still a spell.\n\n**Never in a land slot.**\n- deck-audit counts lands as real land copies only: 35 copies from 32 entries. Agadeem and Malakir Mire are counted under ramp, not mana-base. Bala Ged would not count as a land either.\n- So cutting a land for it drops the counted total to **34**, which breaks the 35-land floor.\n- It is also a green-only tapped source. Green is +3 over its Karsten target and black is 2 short (B 34/36). A land swap moves G to +4 and leaves B at -2.\n\n**Counted land total after the recommended swap: 35** by deck-audit (unchanged), plus 3 MDFC land faces (Agadeem, Malakir, Bala Ged), up from 2. Black stays 2 short. This swap does not fix black, and nothing in it claims to.\n\n## The existing recursion, priced (to hand or cast, noncreature included)\nI enumerated every card in cards.json whose oracle text mentions the graveyard together with \"return\" or \"cast\":\n- **Nyx Weaver**: the ONLY card that returns *any* card to hand ({1}{B}{G}, exile it). It is one use, and it costs a body.\n- **Six**: retrace for nonland permanents, on your turn only. It covers Grave Pact, Skullclamp, the altars, Animate Dead and Bitterblossom. It never covers an instant or sorcery.\n- Creature-only, so no help for noncreatures: Meren, Takenuma (creature or planeswalker), Agadeem's Awakening, Cauldron of Essence, Cavalier of Night, Animate Dead, Reanimate.\n- Self-only: Jarad, Ozox, Reassembling Skeleton, Unshakable Tail, Woe Strider (escape).\n\nThe redundancy is real but narrow. Bala Ged becomes the second \"any card to hand\" effect and the first that reaches the sorceries and instants: Demonic Tutor, Vampiric Tutor, Entomb, Buried Alive, Reanimate, Deadly Rollick, Assassin's Trophy. It can also rebuy a dead Grave Pact. Grave Pact is the thinnest engine group: 1 card, measured 21.1%.\n\n## The cut: Blasting Station (difficulty: contested)\n- **Why this card:** it is one of 9 free sacrifice outlets (that component is measured at 87.3% in an opener). It is also one of 10 removal cards (93.1%), and interaction is 16 against a target of 8. Both of its jobs are covered several times over. It is not on the keep list.\n- **cost_of_cutting:**\n  - It is the deck's only repeatable pinger. It kills X/1s and finishes planeswalkers, and it untaps on every creature that enters (Scute Swarm, Bitterblossom).\n  - It is also the deck's one instant-speed answer that costs no mana once it is on the battlefield.\n  - combos.json lists it only in a near-miss infinite with Mikaeus, the Unhallowed, which the deck does not run. No verified stack uses it. orphans_stack: [].\n- **Alternative cut: Satyr Wayfinder** (the goldfish rows read about the same). I rejected it because it is a yard-volume card the pilot added on purpose (CONTEXT pilot quote: \"we need to fill the graveyard faster…\"). The yard-loader component is 84.0%.\n- Do not cut Woe Strider or Ozox. Both are on the keep and combo-piece list, although the stale diagnosis named them.\n\n## Instrument (goldfish, one input; all swapped cards seen, trust high)\n`try --out \"Blasting Station\" --in \"Bala Ged Recovery // Bala Ged Sanctuary\"`: 14 better, 2 worse, 7 no call.\n- missed drop by T5: 41.9% -> 39.3% (-2.6, [-3.0, -2.2])\n- mulliganed: 19.4% -> 17.9% (-1.5, [-1.7, -1.2])\n- killed by T10: 94.2% -> 95.6% (+1.4, [+1.1, +1.7])\n- stall, 2 in a row: worse, +0.6 [+0.3, +0.8]\n- cards in hand @T8: worse, -0.04 [-0.06, -0.02]\n\nIt reads Bala Ged mostly as a land. It cannot value the regrowth target choice, and it does not see Blasting Station's defensive pings: it has no opponents' creatures. A cut of Satyr Wayfinder reads about the same: 11 better and 1 worse, with missed drop -2.9 [-3.3, -2.5]. None of this decided the call. The deck-audit land axis and the recursion enumeration decided it. Bracket: unchanged. Bala Ged is not a Game Changer and opens no two-card infinite.\n\n## Open questions / gaps\n- No games logged. Whether Blasting Station's pings matter at this table is unknown (settled_by: the table and the log).\n- This swap does not address black being 2 short. A land pass to fix black (via `mana-fit`) is a separate question.",
+      "cites": {
+        "facts": [],
+        "strategy": [
+          "strategy:deckbuilding.ratios"
+        ],
+        "rules": []
+      },
+      "added_at": "2026-11-29T10:57:39-08:00",
+      "from": "data/decks/meren-recursion/.agent-out/deck-doctor-026.md"
+    }
+  ],
+  "call": {
+    "decision": "no-change",
+    "decided_by": [
+      "pilot",
+      "strategist"
+    ],
+    "pilot_words": "cool, no change.",
+    "reading": "",
+    "at": "2026-11-29"
+  },
+  "slug_name": "bala-ged-recovery-bala-ged-sanctuary-for-return",
+  "facts": [
+    {
+      "id": "S-77cc5e8c-01",
+      "kind": "record",
+      "text": "no games logged",
+      "tier": "data",
+      "source": "log.jsonl"
+    },
+    {
+      "id": "S-77cc5e8c-02",
+      "kind": "recon",
+      "text": "recon as of 2026-11-23: The aggregate bracket-3 list (EDHREC 'Upgraded', 2,710 decks) is a creature-dense sacrifice/reanimator deck: about 37 creatures and 35 lands. Its staples are cheap bodies whose value repeats on every Meren return. Those are ramp bodies (Sakura-Tribe Elder 89%)",
+      "tier": "coach",
+      "source": "deck_recon.json",
+      "as_of": "2026-11-23"
+    },
+    {
+      "id": "S-77cc5e8c-03",
+      "kind": "oracle",
+      "text": "Sorcery // Land · {2}{G} — Return target card from your graveyard to your hand. // This land enters tapped. {T}: Add {G}.",
+      "tier": "data",
+      "source": "cards.csv",
+      "card": "Bala Ged Recovery // Bala Ged Sanctuary"
+    },
+    {
+      "id": "S-77cc5e8c-04",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: Agadeem's Awakening // Agadeem, the Undercrypt (0.98), Malakir Rebirth // Malakir Mire (0.96), Twilight Mire (0.75)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "Bala Ged Recovery // Bala Ged Sanctuary",
+      "neighbours": [
+        {
+          "name": "Agadeem's Awakening // Agadeem, the Undercrypt",
+          "score": 0.9782
+        },
+        {
+          "name": "Malakir Rebirth // Malakir Mire",
+          "score": 0.9619
+        },
+        {
+          "name": "Twilight Mire",
+          "score": 0.751
+        }
+      ]
+    },
+    {
+      "id": "S-77cc5e8c-05",
+      "kind": "coverage",
+      "text": "goldfish: seen",
+      "tier": "data",
+      "source": "model_coverage.card_state",
+      "card": "Bala Ged Recovery // Bala Ged Sanctuary",
+      "state": "seen",
+      "channels": [
+        "mana"
+      ]
+    }
+  ],
+  "goldfish_coverage": {
+    "named": 1,
+    "seen": [
+      "Bala Ged Recovery // Bala Ged Sanctuary"
+    ],
+    "partial": [],
+    "dark": [],
+    "invisible": [],
+    "unknown": [],
+    "share": 1.0
+  },
+  "absent": [
+    {
+      "card": "Bala Ged Recovery // Bala Ged Sanctuary",
+      "source": "log.jsonl",
+      "why": "no games logged"
+    },
+    {
+      "card": "Bala Ged Recovery // Bala Ged Sanctuary",
+      "source": "engine.json",
+      "why": "no engine model"
+    }
+  ],
+  "decklist_sha256": "62503cb59767d1dea517722bf3a80b7d578f687888c4a1e93fca82eefc045f8b",
+  "base_decklist_sha256": null,
+  "_meta": {
+    "v": 1,
+    "built_at": "2026-11-29T11:04:36-08:00",
+    "facts": 5
+  }
+}
