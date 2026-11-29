@@ -469,10 +469,109 @@
         "value": 0.94
       },
       "summary": {
-        "title": "Dragons of every colour, so Call the Spirit Dragons can win",
-        "blurb": "Keeps the flying, burning Dragon plan and Garruk's card draw; adds gold Dragons in the thin colours, Tiamat to fetch the missing ones, Oros for an optional sweep, and Call the Spirit Dragons for indestructible Dragons and a five-colour win, on a mana base retuned toward red.",
+        "title": "Dragons of every colour, so Call the Spirit Dragons can win, and Tiamat sooner",
+        "blurb": "Keeps the flying, burning Dragon plan and Garruk's draw; adds gold Dragons in the thin colours, Tiamat to fetch the rest, Oros for a sweep, Call the Spirit Dragons for indestructible Dragons, Worldly Tutor, Mox Jasper and Scaled Nurturer for speed, on a mana base retuned toward red.",
         "by": "jarvis",
         "at": "2026-11-28"
+      },
+      "verdict": {
+        "state": "guard met, rows fell",
+        "word": "guard met, rows fell",
+        "rose": 14,
+        "fell": 3,
+        "no_call": 4
+      },
+      "objective_grade": {
+        "state": "met",
+        "reading": 0.9574,
+        "shortfall": null
+      },
+      "measured": true,
+      "blind_spots": [
+        "Call the Spirit Dragons",
+        "Crux of Fate",
+        "Drakuseth, Maw of Flames",
+        "Inspiring Vantage",
+        "Oros, the Avenger",
+        "Overgrown Tomb",
+        "Plains",
+        "Steel Hellkite",
+        "Transcendent Dragon",
+        "Windswept Heath"
+      ],
+      "impact": {
+        "state": "guard met, rows fell",
+        "rose": [
+          "hoard @T6",
+          "damage @T10",
+          "killed by T6",
+          "interaction affordable @T6",
+          "hand can act by T3",
+          "watched card castable by T5",
+          "watched card castable by T6",
+          "watched card castable by T7",
+          "watched card castable by T8",
+          "watched card castable by T9",
+          "watched card castable by T10",
+          "turns until the watched card is castable",
+          "Dragon colours @T8",
+          "Dragons cover all five colours by T10"
+        ],
+        "fell": [
+          "hoard @T10",
+          "board power @T6",
+          "extra cards by T8"
+        ],
+        "headline": [
+          {
+            "measure": "damage @T10",
+            "delta": 22.1405,
+            "ci95_diff": [
+              14.6964,
+              29.5846
+            ],
+            "mde": 10.6405,
+            "verdict": "better",
+            "unit": "mean",
+            "better_is": "higher"
+          },
+          {
+            "measure": "killed by T10",
+            "delta": -0.0035,
+            "ci95_diff": [
+              -0.0077,
+              0.0007
+            ],
+            "mde": 0.0059,
+            "verdict": "noise",
+            "unit": "rate",
+            "better_is": "higher"
+          },
+          {
+            "measure": "board power @T6",
+            "delta": -0.4863,
+            "ci95_diff": [
+              -0.6359,
+              -0.3367
+            ],
+            "mde": 0.2139,
+            "verdict": "worse",
+            "unit": "mean",
+            "better_is": "higher"
+          },
+          {
+            "measure": "extra cards by T8",
+            "delta": -0.0801,
+            "ci95_diff": [
+              -0.113,
+              -0.0472
+            ],
+            "mde": 0.0471,
+            "verdict": "worse",
+            "unit": "mean",
+            "better_is": "higher"
+          }
+        ]
       }
     },
     {
