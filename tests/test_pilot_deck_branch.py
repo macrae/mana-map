@@ -200,9 +200,13 @@ def test_reads_fall_back_to_the_deck_but_writes_do_not():
     # exactly the behaviour the fallback exists to allow.)
     missing = deck_file(SLUG, "strategic_frame.json", BRANCH)
     assert missing == deck_dir(SLUG) / "strategic_frame.json"
-    # measured, branch has its own -> stays in the branch
-    mana = deck_file(SLUG, "mana_analysis.json", BRANCH)
-    assert mana.parent.name == BRANCH, mana
+    # measured, branch has its own -> stays in the branch. `cards.json` because
+    # every branch owns one (`fetch-deck --branch`); `mana_analysis.json` served
+    # here until the branch with the most staged swaps (A_BRANCH) became one that
+    # never ran `mana-analysis --branch` (ur-dragon/spirit-v1, 2026-11-28).
+    assert (deck_dir(SLUG, BRANCH) / "cards.json").exists()
+    measured = deck_file(SLUG, "cards.json", BRANCH)
+    assert measured.parent.name == BRANCH, measured
 
 
 @needs_branch
