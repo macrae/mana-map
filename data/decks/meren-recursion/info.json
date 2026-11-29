@@ -21,14 +21,12 @@
   "size": 100,
   "lands": 35,
   "status": {
-    "complete": 12,
+    "complete": 11,
     "of": 19,
-    "stale": [],
-    "older_model": [
-      "goldfish",
-      "mana",
-      "benchmark"
+    "stale": [
+      "map"
     ],
+    "older_model": [],
     "invalid": [],
     "verified": true,
     "missing": [
@@ -120,8 +118,8 @@
       "proposal": null,
       "base_version": 24,
       "size": 100,
-      "add": 13,
-      "out": 13,
+      "add": 14,
+      "out": 14,
       "cards": [
         {
           "name": "Agadeem's Awakening // Agadeem, the Undercrypt",
@@ -177,7 +175,7 @@
         },
         {
           "name": "Boseiju, Who Endures",
-          "is_new": false
+          "is_new": true
         },
         {
           "name": "Buried Alive",
@@ -530,8 +528,8 @@
       "proposal": null,
       "base_version": null,
       "size": 100,
-      "add": 26,
-      "out": 26,
+      "add": 27,
+      "out": 27,
       "cards": [
         {
           "name": "Agadeem's Awakening // Agadeem, the Undercrypt",
@@ -583,7 +581,7 @@
         },
         {
           "name": "Boseiju, Who Endures",
-          "is_new": false
+          "is_new": true
         },
         {
           "name": "Buried Alive",
@@ -941,8 +939,8 @@
       "proposal": null,
       "base_version": 1,
       "size": 100,
-      "add": 68,
-      "out": 68,
+      "add": 69,
+      "out": 69,
       "cards": [
         {
           "name": "Abstergo Entertainment",
@@ -990,7 +988,7 @@
         },
         {
           "name": "Boseiju, Who Endures",
-          "is_new": false
+          "is_new": true
         },
         {
           "name": "Buried Alive",
@@ -1439,6 +1437,50 @@
     }
   ],
   "studies": [
+    {
+      "id": "029",
+      "question": "castle locthwain in meren!?!?",
+      "branch": null,
+      "file": "029-castle-locthwain-in-meren.json",
+      "decision": "approve",
+      "decided_by": [
+        "pilot",
+        "deck-doctor"
+      ],
+      "pilot_words": "approve, locthwain in for boseiju",
+      "decided_at": "2026-11-29",
+      "opened": "2026-11-29",
+      "swap": {
+        "out": null,
+        "in": "Castle Locthwain"
+      },
+      "goldfish_saw": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "028",
+      "question": "how about prismatic vista as an upgrade for any deck? [Meren: black is 2 sources short; Vista fetches a Swamp, two landfall triggers for Toph and Scute Swarm, a Swamp for Coffers — which land comes out]",
+      "branch": null,
+      "file": "028-how-about-prismatic-vista-as-an-upgrade-for-any.json",
+      "decision": "no-change",
+      "decided_by": [
+        "pilot",
+        "deck-doctor"
+      ],
+      "pilot_words": "no change on vista",
+      "decided_at": "2026-11-29",
+      "opened": "2026-11-29",
+      "swap": {
+        "out": null,
+        "in": "Prismatic Vista"
+      },
+      "goldfish_saw": [
+        1,
+        1
+      ]
+    },
     {
       "id": "027",
       "question": "does lilfe from the loam improve or upgrade merene??!?!",
@@ -2029,8 +2071,8 @@
     }
   ],
   "handbook": {
-    "list_sha": "62503cb59767",
-    "list_version": 33,
+    "list_sha": "f99f35ec2330",
+    "list_version": null,
     "prose": null,
     "procedures": null,
     "tutors": null,
@@ -2199,7 +2241,7 @@
           "source": "goldfish_metrics.json"
         },
         "commander_mean_turn": {
-          "value": 4.289,
+          "value": 4.292,
           "tier": "data",
           "weight": "body",
           "definition": "mean turn the commander is first cast",
@@ -2223,7 +2265,7 @@
           "source": "goldfish_metrics.json"
         },
         "target:THE EXPERIENCE ENGINE drawn — a free outlet AND a repeatable fodder engine; the pair that puts a counter on Meren every turn": {
-          "value": 47,
+          "value": 48,
           "tier": "data",
           "weight": "body",
           "definition": "share of games assembling 'THE EXPERIENCE ENGINE drawn — a free outlet AND a repeatable fodder engine; the pair that puts a counter on Meren every turn' by turn six",
@@ -2231,7 +2273,7 @@
           "source": "goldfish_metrics.json"
         },
         "target:AN EXPERIENCE MULTIPLIER drawn — more counters per event or counters without a death (Constrictor, Toph, proliferate)": {
-          "value": 54,
+          "value": 53,
           "tier": "data",
           "weight": "body",
           "definition": "share of games assembling 'AN EXPERIENCE MULTIPLIER drawn — more counters per event or counters without a death (Constrictor, Toph, proliferate)' by turn six",
@@ -2239,7 +2281,7 @@
           "source": "goldfish_metrics.json"
         },
         "target:A YARD LOADER drawn — a fatty in the graveyard for Meren (or a reanimation spell) to return": {
-          "value": 71,
+          "value": 70,
           "tier": "data",
           "weight": "body",
           "definition": "share of games assembling 'A YARD LOADER drawn — a fatty in the graveyard for Meren (or a reanimation spell) to return' by turn six",
@@ -2287,7 +2329,7 @@
           "source": "goldfish_metrics.json"
         },
         "target:REMOVAL drawn — a spell or a returning body that answers a permanent": {
-          "value": 83,
+          "value": 79,
           "tier": "data",
           "weight": "body",
           "definition": "share of games assembling 'REMOVAL drawn — a spell or a returning body that answers a permanent' by turn six",
@@ -2372,15 +2414,15 @@
         "mana_by_turn": {
           "value": {
             "1": 0.999,
-            "10": 7.752,
-            "2": 2.191,
-            "3": 3.151,
-            "4": 3.978,
-            "5": 4.686,
-            "6": 5.342,
-            "7": 5.94,
-            "8": 6.535,
-            "9": 7.141
+            "10": 7.763,
+            "2": 2.188,
+            "3": 3.147,
+            "4": 3.979,
+            "5": 4.684,
+            "6": 5.351,
+            "7": 5.957,
+            "8": 6.55,
+            "9": 7.155
           },
           "tier": "data",
           "weight": "detail",
@@ -2391,15 +2433,15 @@
         "land_drops_by_turn": {
           "value": {
             "1": 0.999,
-            "10": 0.557,
-            "2": 0.998,
-            "3": 0.91,
-            "4": 0.787,
-            "5": 0.692,
-            "6": 0.601,
-            "7": 0.56,
-            "8": 0.552,
-            "9": 0.552
+            "10": 0.556,
+            "2": 0.997,
+            "3": 0.909,
+            "4": 0.792,
+            "5": 0.689,
+            "6": 0.61,
+            "7": 0.567,
+            "8": 0.553,
+            "9": 0.551
           },
           "tier": "data",
           "weight": "detail",
@@ -2409,16 +2451,16 @@
         },
         "bodies_by_turn": {
           "value": {
-            "1": 0.176,
-            "10": 17.573,
-            "2": 0.875,
-            "3": 1.601,
-            "4": 2.193,
-            "5": 3.935,
-            "6": 6.19,
-            "7": 8.684,
-            "8": 11.407,
-            "9": 14.366
+            "1": 0.115,
+            "10": 16.465,
+            "2": 0.751,
+            "3": 1.432,
+            "4": 1.999,
+            "5": 3.647,
+            "6": 5.761,
+            "7": 8.111,
+            "8": 10.654,
+            "9": 13.44
           },
           "tier": "data",
           "weight": "detail",
@@ -2428,14 +2470,14 @@
         },
         "opening_land_distribution": {
           "value": {
-            "0": 333,
-            "1": 1454,
-            "2": 2890,
-            "3": 2986,
-            "4": 1675,
-            "5": 560,
-            "6": 92,
-            "7": 10
+            "0": 315,
+            "1": 1458,
+            "2": 2871,
+            "3": 3037,
+            "4": 1659,
+            "5": 556,
+            "6": 90,
+            "7": 14
           },
           "tier": "data",
           "weight": "detail",
@@ -2444,13 +2486,12 @@
         },
         "kill_distribution": {
           "value": {
-            "10": 1331,
-            "4": 1,
-            "5": 12,
+            "10": 1337,
+            "5": 14,
             "6": 229,
-            "7": 1728,
-            "8": 3265,
-            "9": 2837
+            "7": 1705,
+            "8": 3235,
+            "9": 2868
           },
           "tier": "data",
           "weight": "detail",
@@ -2466,7 +2507,7 @@
   "goldfish": {
     "seed": 42,
     "iterations": 10000,
-    "commander_mean_cast_turn": 4.289,
+    "commander_mean_cast_turn": 4.292,
     "commander_cast_by_turn_6_pct": 91,
     "targets": [
       {
@@ -2479,15 +2520,15 @@
       },
       {
         "label": "THE EXPERIENCE ENGINE drawn — a free outlet AND a repeatable fodder engine; the pair that puts a counter on Meren every turn",
-        "by_turn_6_pct": 47
+        "by_turn_6_pct": 48
       },
       {
         "label": "AN EXPERIENCE MULTIPLIER drawn — more counters per event or counters without a death (Constrictor, Toph, proliferate)",
-        "by_turn_6_pct": 54
+        "by_turn_6_pct": 53
       },
       {
         "label": "A YARD LOADER drawn — a fatty in the graveyard for Meren (or a reanimation spell) to return",
-        "by_turn_6_pct": 71
+        "by_turn_6_pct": 70
       },
       {
         "label": "CHEAP REANIMATION drawn — a fatty to the battlefield without waiting on experience",
@@ -2511,7 +2552,7 @@
       },
       {
         "label": "REMOVAL drawn — a spell or a returning body that answers a permanent",
-        "by_turn_6_pct": 83
+        "by_turn_6_pct": 79
       },
       {
         "label": "A SACRIFICE TAX drawn — Grave Pact, which turns our deaths into the table's",
@@ -2519,20 +2560,19 @@
       }
     ],
     "combat": {
-      "mean_kill_turn": 8.348,
+      "mean_kill_turn": 8.355,
       "median_kill_turn": 8,
       "kill_by_turn_6_pct": 2,
       "kill_by_turn_8_pct": 52,
       "max_turn": 10,
       "no_kill_by_max_turn_pct": 6,
       "kill_turn_histogram": {
-        "10": 1331,
-        "4": 1,
-        "5": 12,
+        "10": 1337,
+        "5": 14,
         "6": 229,
-        "7": 1728,
-        "8": 3265,
-        "9": 2837
+        "7": 1705,
+        "8": 3235,
+        "9": 2868
       }
     }
   },
@@ -2627,9 +2667,10 @@
     ]
   },
   "next": [
-    "measured under an older simulator: goldfish, mana, benchmark — the figures were right when taken; `manamap pilot regen --slug meren-recursion` re-reads them when you want, never on its own",
+    "stale: map — regenerate against the current list (`/publish-deck` sequences it)",
+    "decklist.txt differs from every committed version — commit it so the log can stamp games against a version (`deck-version` will then show it)",
     "not marked as built in paper — if it is sleeved, `deck-version meren-recursion paper --note \"…\"` locks the list you hold (then drift is computed on every swap); if it is not, it is a build plan and the play suggestions below do not apply yet",
-    "DeckCheck copy is V1, the list is V33 — `manamap pilot deck-export meren-recursion --format moxfield`, paste it on DeckCheck, then `manamap pilot deck-link meren-recursion deckcheck <url>`",
+    "DeckCheck link carries no version stamp — commit the list, then re-link: `manamap pilot deck-link meren-recursion deckcheck https://deckcheck.co/app/builder/9J8nL50CvGoI`",
     "nothing in the captain's log — play it, then `deck-notes meren-recursion add \"…\" --result win|loss --opponents N`",
     "branch `budget-v1`: 25 unproven add(s) under the current harness — `manamap pilot forge-cast-check meren-recursion --branch budget-v1 --adds --write` — the Forge probe for cards the goldfish cannot see",
     "branch `drain-density-v1`: 45 unproven add(s) under the current harness — `manamap pilot forge-cast-check meren-recursion --branch drain-density-v1 --adds --write` — the Forge probe for cards the goldfish cannot see",

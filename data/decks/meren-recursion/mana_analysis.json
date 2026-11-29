@@ -1,7 +1,7 @@
 {
   "slug": "meren-recursion",
-  "decklist_sha256": "62503cb59767d1dea517722bf3a80b7d578f687888c4a1e93fca82eefc045f8b",
-  "model_version": "0941a845ac3c",
+  "decklist_sha256": "f99f35ec233004630fe412b8da36eb32d701a821a0e8ab5282e2081f59a1916b",
+  "model_version": "3f05b0159354",
   "lands": {
     "total": 35,
     "entries": 32,
@@ -9,13 +9,13 @@
       "recurring_per_tap_cycle": 3,
       "one_time_on_entry": 8
     },
-    "enters_tapped": 9,
+    "enters_tapped": 10,
     "enters_tapped_always": 4,
     "classes": {
       "basic": 4,
       "fetch": 7,
       "fixing": 4,
-      "tapped": 9,
+      "tapped": 10,
       "untapped-dual": 9,
       "utility": 16
     },
@@ -54,20 +54,21 @@
         ]
       },
       {
-        "name": "Boseiju, Who Endures",
-        "copies": 1,
-        "classes": [
-          "utility"
-        ],
-        "produces": [
-          "G"
-        ]
-      },
-      {
         "name": "Cabal Coffers",
         "copies": 1,
         "classes": [
           "untapped-dual"
+        ],
+        "produces": [
+          "B"
+        ]
+      },
+      {
+        "name": "Castle Locthwain",
+        "copies": 1,
+        "classes": [
+          "tapped",
+          "utility"
         ],
         "produces": [
           "B"
@@ -376,9 +377,9 @@
     "lands": {
       "W": 0,
       "U": 0,
-      "B": 31,
+      "B": 32,
       "R": 0,
-      "G": 23
+      "G": 22
     },
     "nonland": {
       "W": 0,
@@ -390,9 +391,9 @@
     "total": {
       "W": 0,
       "U": 0,
-      "B": 34,
+      "B": 35,
       "R": 0,
-      "G": 25
+      "G": 24
     },
     "gated": {
       "count": 1,
@@ -474,11 +475,11 @@
   "shares": {
     "B": {
       "pip_share": 0.73,
-      "source_share": 0.574
+      "source_share": 0.593
     },
     "G": {
       "pip_share": 0.27,
-      "source_share": 0.426
+      "source_share": 0.407
     }
   },
   "source_targets": {
@@ -487,16 +488,16 @@
   },
   "on_curve_probability": {
     "lands_only": {
-      "B": 0.839,
-      "G": 0.918
+      "B": 0.855,
+      "G": 0.907
     },
     "with_rocks_and_dorks": {
-      "B": 0.882,
-      "G": 0.936
+      "B": 0.895,
+      "G": 0.927
     },
     "lands_only_ungated": {
-      "B": 0.822,
-      "G": 0.918
+      "B": 0.839,
+      "G": 0.907
     }
   },
   "ramp": {
@@ -508,27 +509,27 @@
   "goldfish": {
     "land_drop_hit_rate_by_turn": {
       "1": 0.999,
-      "10": 0.557,
-      "2": 0.998,
-      "3": 0.91,
-      "4": 0.787,
-      "5": 0.692,
-      "6": 0.601,
-      "7": 0.56,
-      "8": 0.552,
-      "9": 0.552
+      "10": 0.556,
+      "2": 0.997,
+      "3": 0.909,
+      "4": 0.792,
+      "5": 0.689,
+      "6": 0.61,
+      "7": 0.567,
+      "8": 0.553,
+      "9": 0.551
     },
     "mean_available_mana_by_turn": {
       "1": 0.999,
-      "10": 7.752,
-      "2": 2.191,
-      "3": 3.151,
-      "4": 3.978,
-      "5": 4.686,
-      "6": 5.342,
-      "7": 5.94,
-      "8": 6.535,
-      "9": 7.141
+      "10": 7.763,
+      "2": 2.188,
+      "3": 3.147,
+      "4": 3.979,
+      "5": 4.684,
+      "6": 5.351,
+      "7": 5.957,
+      "8": 6.55,
+      "9": 7.155
     }
   },
   "assumptions": [
@@ -538,6 +539,6 @@
     "Rocks and dorks are counted as sources from the turn they can tap, with no survival discount on creatures."
   ],
   "notes": [
-    "B: 31 land sources against the 36 a 90% on-curve rate would take — the target is a yardstick, not a possibility, in a 35-land deck; rocks and dorks lift the count to 34."
+    "B: 32 land sources against the 36 a 90% on-curve rate would take — the target is a yardstick, not a possibility, in a 35-land deck; rocks and dorks lift the count to 35."
   ]
 }

@@ -1,0 +1,129 @@
+{
+  "id": "029",
+  "slug": "meren-recursion",
+  "branch": null,
+  "question": "castle locthwain in meren!?!?",
+  "opened": "2026-11-29",
+  "decided_at": "2026-11-29",
+  "cards": [
+    "Castle Locthwain"
+  ],
+  "swap": {
+    "out": null,
+    "in": "Castle Locthwain"
+  },
+  "contributions": [
+    {
+      "agent": "deck-doctor",
+      "text": "# deck-doctor — study 029: \"castle locthwain in meren!?!?\"\n\n**Call: YES, a clear upgrade. Castle Locthwain IN, Karn's Bastion OUT.**\n\n## Why it is clear\n- **It moves black.** mana-fit: B 34 of 36 (short by 2), G 25 vs 22 (over by 3). Bastion makes only {C}, so the swap is a pure +1 B. `try` CHECKS: \"B -2 -> -1\". Exotic Orchard already counts as B (study 028), so Locthwain-for-Orchard would move nothing.\n- **It is a Swamp deck, so it enters untapped.** Swamp-typed: 4 basic Swamps, Overgrown Tomb, Festering Thicket, Underground Mortuary, plus Urborg making every land a Swamp. Seven fetches (Bloodstained Mire, Marsh Flats, Misty Rainforest, Polluted Delta, Verdant Catacombs, Wooded Foothills, Fabled Passage) can find one. It enters tapped only when it is the first land and the opener has no Swamp.\n- **Card advantage at no slot cost.** The audit's short axis is card advantage (3 vs a 10+ target). Locthwain is a draw outlet that lives in a land slot, so it costs no spell.\n- **The life loss is real but under the pilot's control.** It costs life equal to cards in hand AFTER the draw. Goldfish cards in hand @T8 reads 4.18, so a mid-game draw costs about 5 life. Meren dumps her hand and recurs from the yard, so the late-game draw is cheap: hand of 1 → 2 life. Use it on an empty hand, not every turn. The deck also bleeds life from 7 fetches, Mana Confluence, Vampiric Tutor and Dark Prophecy. That is the one honest caution: it is an optional draw, never a forced one.\n- `try --out \"Karn's Bastion\" --in \"Castle Locthwain\"`: both cards seen, trust high. 4 better, 1 worse, 18 no call. Better: extra cards by T8 2.26 → 2.29 [+0.01, +0.03]. Worse: stall, 2 in a row 11.4% → 11.5% [+0.1, +0.2]. Every move is tiny. That is one labelled input. It did not decide the call; the B count and the axis did.\n\n## The cut: Karn's Bastion, weighed against the other candidates\n| land | colour | job here | verdict |\n|---|---|---|---|\n| **Karn's Bastion** | {C} | {4},{T}: proliferate. Touches Winding Constrictor and Hangarback-style counters, and Yawgmoth's -1/-1 counters. It is a slow 5-mana activation in a deck whose mana goes to Meren and recursion. | **CUT.** Its job is the thinnest, and a colourless slot is exactly where B moves. |\n| High Market | {C} | A free sac outlet. It turns fodder into Meren experience and answers removal in response. Outlets are the engine. | keep |\n| Phyrexian Tower | {C}/BB | A sac outlet plus a burst of BB. | keep (engine) |\n| Boseiju, Who Endures | G | Uncounterable artifact/enchantment/land removal from a land slot. It is the only green-only land, and mana-fit names it as its one cut candidate. | keep. Cutting it buys the same +1 B but spends real interaction. Second choice only. |\n| Wastewood Verge | G/B | Already a B source. | cutting it moves nothing |\n| Exotic Orchard | any | Already counted B (study 028). | cutting it moves nothing |\n\n**What is lost:** the proliferate activation, which is a late-game nicety, not an engine piece. There is no keep list (no `protected.json`).\n\n## After the swap\n- Lands: **35 → 35** (land for land).\n- B sources **34 → 35** of 36 (still short by 1). G sources **25** (unchanged, still 3 over target 22).\n- Game Changers: unchanged. Bracket: unchanged (no combo opened).\n\n## Gaps\n- No games are logged for this deck, so there is no table evidence on life pressure.\n- The goldfish cannot rank two lands by their non-mana text. It has no opponents, so it cannot price the life loss against aggression.\n- mana-analysis was not re-run. Nothing tracked was written.",
+      "cites": {
+        "facts": [],
+        "strategy": [],
+        "rules": []
+      },
+      "added_at": "2026-11-29T12:44:09-08:00",
+      "from": "data/decks/meren-recursion/.agent-out/deck-doctor-029.md"
+    }
+  ],
+  "call": {
+    "decision": "approve",
+    "decided_by": [
+      "pilot",
+      "deck-doctor"
+    ],
+    "pilot_words": "approve, locthwain in for boseiju",
+    "reading": "",
+    "at": "2026-11-29"
+  },
+  "slug_name": "castle-locthwain-in-meren",
+  "facts": [
+    {
+      "id": "S-2a91ab49-01",
+      "kind": "record",
+      "text": "no games logged",
+      "tier": "data",
+      "source": "log.jsonl"
+    },
+    {
+      "id": "S-2a91ab49-02",
+      "kind": "recon",
+      "text": "recon as of 2026-11-23: The aggregate bracket-3 list (EDHREC 'Upgraded', 2,710 decks) is a creature-dense sacrifice/reanimator deck: about 37 creatures and 35 lands. Its staples are cheap bodies whose value repeats on every Meren return. Those are ramp bodies (Sakura-Tribe Elder 89%)",
+      "tier": "coach",
+      "source": "deck_recon.json",
+      "as_of": "2026-11-23"
+    },
+    {
+      "id": "S-2a91ab49-03",
+      "kind": "oracle",
+      "text": "Land — This land enters tapped unless you control a Swamp. {T}: Add {B}. {1}{B}{B}, {T}: Draw a card, then you lose life equal to the number of cards in your hand.",
+      "tier": "data",
+      "source": "cards.csv",
+      "card": "Castle Locthwain"
+    },
+    {
+      "id": "S-2a91ab49-04",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: Festering Thicket (0.98), Overgrown Tomb (0.96), Undergrowth Stadium (0.96)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "Castle Locthwain",
+      "neighbours": [
+        {
+          "name": "Festering Thicket",
+          "score": 0.9779
+        },
+        {
+          "name": "Overgrown Tomb",
+          "score": 0.964
+        },
+        {
+          "name": "Undergrowth Stadium",
+          "score": 0.9631
+        }
+      ]
+    },
+    {
+      "id": "S-2a91ab49-05",
+      "kind": "coverage",
+      "text": "goldfish: seen",
+      "tier": "data",
+      "source": "model_coverage.card_state",
+      "card": "Castle Locthwain",
+      "state": "seen",
+      "channels": [
+        "draw",
+        "mana"
+      ]
+    }
+  ],
+  "goldfish_coverage": {
+    "named": 1,
+    "seen": [
+      "Castle Locthwain"
+    ],
+    "partial": [],
+    "dark": [],
+    "invisible": [],
+    "unknown": [],
+    "share": 1.0
+  },
+  "absent": [
+    {
+      "card": "Castle Locthwain",
+      "source": "log.jsonl",
+      "why": "no games logged"
+    },
+    {
+      "card": "Castle Locthwain",
+      "source": "engine.json",
+      "why": "no engine model"
+    }
+  ],
+  "decklist_sha256": "62503cb59767d1dea517722bf3a80b7d578f687888c4a1e93fca82eefc045f8b",
+  "base_decklist_sha256": null,
+  "_meta": {
+    "v": 1,
+    "built_at": "2026-11-29T12:45:05-08:00",
+    "facts": 5
+  }
+}

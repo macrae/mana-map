@@ -1,0 +1,131 @@
+{
+  "id": "028",
+  "slug": "meren-recursion",
+  "branch": null,
+  "question": "how about prismatic vista as an upgrade for any deck? [Meren: black is 2 sources short; Vista fetches a Swamp, two landfall triggers for Toph and Scute Swarm, a Swamp for Coffers — which land comes out]",
+  "opened": "2026-11-29",
+  "decided_at": "2026-11-29",
+  "cards": [
+    "Prismatic Vista"
+  ],
+  "swap": {
+    "out": null,
+    "in": "Prismatic Vista"
+  },
+  "contributions": [
+    {
+      "agent": "deck-doctor",
+      "text": "# deck-doctor — study 028: Prismatic Vista in meren-recursion (V33, sha 62503cb5…)\n\n**Call: NO CHANGE.** Vista is not a clear, obvious upgrade here. If it ever goes in, the one slot is **Exotic Orchard**, not any utility land.\n\n## What the deck already has (checked from cards.json, not assumed)\n- **Basics: 4 Swamps, 0 Forests.** Vista can only ever find a Swamp.\n- **The brief's premise needs a fix: there are THREE typed Swamp Forests, not one.** They are Overgrown Tomb, Festering Thicket and Underground Mortuary.\n- **Land searchers already in: 8.**\n  - Swamp-typed fetches (Bloodstained Mire, Marsh Flats, Polluted Delta, Verdant Catacombs) can find 4 Swamps or 3 duals, so 7 targets.\n  - Forest-typed fetches (Misty Rainforest, Wooded Foothills) can find only the 3 duals.\n  - Basic-only searchers (Fabled Passage, Sakura-Tribe Elder) can find only the 4 Swamps.\n- **With Vista:** 3 basic-only searchers share 4 Swamps, and 9 searchers share 7 targets. That works if the typed fetches go to the duals first. It is still a crowded pool.\n- **Landfall:** Toph (experience) and Scute Swarm. A fetch already counts twice for them, and six fetches plus Passage already supply that. Cabal Coffers + Urborg already make every land a Swamp. So the extra Swamp from Vista adds little.\n\n## Evidence for the land swap\n- **mana-fit:** B is short by 2 (34 sources vs a target of 36). G is over by 3 (25 vs 22). Vista is listed at #192 among lands that cover B.\n- **mana_analysis.json:** 31 lands make B and 23 make G. It already counts Exotic Orchard as B+G. B on curve, lands only: 0.839.\n- **Orchard → Vista:** the B land count stays at 31, so the shortfall stays at -2 (`try` CHECKS: \"G +3 -> +2, SHORT after: B -2\"). **The swap does not close the gap mana-fit names.**\n- **Utility land → Vista:** this would lift B by one source, but each candidate does a job the Context names.\n  - Boseiju: an uncounterable answer to an artifact, enchantment or land.\n  - High Market: a free sac outlet.\n  - Karn's Bastion: proliferates experience counters.\n  - Wastewood Verge: already makes B and G.\n  - Boseiju is mana-fit's cut candidate only because mana-fit cannot see its channel ability.\n- **The goldfish (`try`, 10,000 paired games; both cards `seen`): one input.**\n  - 0 rows better, 3 worse, 20 no call.\n  - Worse: killed by T10 94.2%→94.0% [-0.2, -0.1]; experience @T7 6.20→6.18 [-0.03, -0.01]; experience 5+ by T6 27.7%→27.5% [-0.3, -0.1].\n  - These moves are tiny. They are biased too, because the goldfish has no opponents and reads Orchard as an always-on B/G land (see the manabase.py comment). It cannot see Orchard's real weakness, which is turn one on the play.\n\n## What Vista would really gain over Orchard\n- It always taps on turn 1, where Orchard has nothing to copy if you go first.\n- It is a real Swamp, which turns on Tainted Wood, Woodland Cemetery and Wastewood Verge without Urborg.\n- It thins the deck and puts a land in the yard.\n- Cost: 1 life and no G, and G is in surplus anyway.\n\nThese gains are real but small, close to a tie. Under the standing rule, that means no change.\n\n**Land count: 35 either way** (35 → 35 if Orchard → Vista is ever made). No bracket change: Vista is not a Game Changer and adds no combo. No keep list file exists.\n\n## The real upgrade in this slot\nThe Context says Exotic Orchard and Fabled Passage are \"standing in for the dearer duals\". Bayou was cut in budget-v2. Bayou in Orchard's slot would be the clear upgrade: an untapped Swamp Forest that all six fetches can find, and it closes part of the B gap without losing G. Price and taste are the pilot's call.\n\n## Fleet scope (\"any deck\")\nThis answers for Meren only. Vista helps most in a deck with several basic types and few typed fetches. In a two-colour deck with one basic type and six fetches already, like this one, it helps least. Other decks need their own `mana-fit`.\n\n## Gaps\n- No games are logged, so the log gives no evidence on turn-1 Orchard misses.\n- Not checked: whether the goldfish's fetch policy cracks Vista for a Swamp it needed for Coffers.",
+      "cites": {
+        "facts": [],
+        "strategy": [],
+        "rules": [
+          "192"
+        ]
+      },
+      "added_at": "2026-11-29T12:38:09-08:00",
+      "from": "data/decks/meren-recursion/.agent-out/deck-doctor-028.md"
+    }
+  ],
+  "call": {
+    "decision": "no-change",
+    "decided_by": [
+      "pilot",
+      "deck-doctor"
+    ],
+    "pilot_words": "no change on vista",
+    "reading": "",
+    "at": "2026-11-29"
+  },
+  "slug_name": "how-about-prismatic-vista-as-an-upgrade-for-any",
+  "facts": [
+    {
+      "id": "S-91d946aa-01",
+      "kind": "record",
+      "text": "no games logged",
+      "tier": "data",
+      "source": "log.jsonl"
+    },
+    {
+      "id": "S-91d946aa-02",
+      "kind": "recon",
+      "text": "recon as of 2026-11-23: The aggregate bracket-3 list (EDHREC 'Upgraded', 2,710 decks) is a creature-dense sacrifice/reanimator deck: about 37 creatures and 35 lands. Its staples are cheap bodies whose value repeats on every Meren return. Those are ramp bodies (Sakura-Tribe Elder 89%)",
+      "tier": "coach",
+      "source": "deck_recon.json",
+      "as_of": "2026-11-23"
+    },
+    {
+      "id": "S-91d946aa-03",
+      "kind": "oracle",
+      "text": "Land — {T}, Pay 1 life, Sacrifice this land: Search your library for a basic land card, put it onto the battlefield, then shuffle.",
+      "tier": "data",
+      "source": "cards.csv",
+      "card": "Prismatic Vista"
+    },
+    {
+      "id": "S-91d946aa-04",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: Verdant Catacombs (1.00), Misty Rainforest (1.00), Wooded Foothills (1.00)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "Prismatic Vista",
+      "neighbours": [
+        {
+          "name": "Verdant Catacombs",
+          "score": 0.9975
+        },
+        {
+          "name": "Misty Rainforest",
+          "score": 0.9974
+        },
+        {
+          "name": "Wooded Foothills",
+          "score": 0.9972
+        }
+      ]
+    },
+    {
+      "id": "S-91d946aa-05",
+      "kind": "coverage",
+      "text": "goldfish: seen",
+      "tier": "data",
+      "source": "model_coverage.card_state",
+      "card": "Prismatic Vista",
+      "state": "seen",
+      "channels": [
+        "mana"
+      ]
+    }
+  ],
+  "goldfish_coverage": {
+    "named": 1,
+    "seen": [
+      "Prismatic Vista"
+    ],
+    "partial": [],
+    "dark": [],
+    "invisible": [],
+    "unknown": [],
+    "share": 1.0
+  },
+  "absent": [
+    {
+      "card": "Prismatic Vista",
+      "source": "log.jsonl",
+      "why": "no games logged"
+    },
+    {
+      "card": "Prismatic Vista",
+      "source": "engine.json",
+      "why": "no engine model"
+    }
+  ],
+  "decklist_sha256": "62503cb59767d1dea517722bf3a80b7d578f687888c4a1e93fca82eefc045f8b",
+  "base_decklist_sha256": null,
+  "_meta": {
+    "v": 1,
+    "built_at": "2026-11-29T12:35:00-08:00",
+    "facts": 5
+  },
+  "decided_on_decklist_sha256": "f99f35ec233004630fe412b8da36eb32d701a821a0e8ab5282e2081f59a1916b"
+}
