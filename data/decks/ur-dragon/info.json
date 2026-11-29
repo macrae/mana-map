@@ -43,10 +43,47 @@
       "name": "spirit-v1",
       "opened": "2026-11-27",
       "why": "pilot 2026-11-27: 'I am now interested in openeing a branch investigathing the Call of the Spirit Dragon win condition' -- Call the Spirit Dragons and Scion of the Ur-Dragon, plus the black and white Dragons the win needs",
-      "state": "OPEN",
-      "state_why": "no proposal — this is an experiment, not a decision",
+      "state": "PROPOSED",
+      "state_why": "accepted as v1.4.0 — `deck-branch ur-dragon merge spirit-v1 --write` on the pilot's word",
       "base_moved": null,
-      "proposal": null,
+      "proposal": {
+        "at": "2026-11-28",
+        "as_version": "v1.4.0",
+        "why": "pilot 2026-11-28: 'yes, open the study and propose it as v1.4.0' -- still reigning hell fire; Call the Spirit Dragons for the indestructible piece and the five-colour win; the best Dragons from each colour; Tiamat castable sooner",
+        "base_version": 6,
+        "decklist_sha256": "6f69351e04f27f6529cceb3ff7d0e288d1a52a4b9126bbf34a5d38ea4c6b4e00",
+        "accepted_on": {
+          "study": "017",
+          "question": "yes, open the study and propose it as v1.4.0 -- the whole spirit-v1 branch: still reigning hell fire, Call the Spirit Dragons for the indestructible piece, the best Dragons from each colour, and Tiamat castable sooner",
+          "decision": "approve",
+          "decided_by": [
+            "pilot",
+            "goldfish",
+            "mana"
+          ],
+          "pilot_words": "yes, open the study and propose it as v1.4.0",
+          "decklist_sha256": "6f69351e04f27f6529cceb3ff7d0e288d1a52a4b9126bbf34a5d38ea4c6b4e00",
+          "instrument": {
+            "state": "guard met, rows fell",
+            "objective": {
+              "axis": "kill_by_10",
+              "op": ">=",
+              "value": 0.94,
+              "why": "pilot 2026-11-27: 'maintaining our sharp, flying, targeted damage, flaming fireball strategy!!!' -- the main plan must hold (kill by turn ten at v1.3.0's level, about 0.94 in the goldfish), while the branch raises how often Dragons cover all five colours (clock.five_colour_dragons_by_turn, 0.112 by turn ten on v1.3.0) so Call the Spirit Dragons can win when it is drawn"
+            },
+            "grade": "met",
+            "reading": 0.9574,
+            "harness": {
+              "cast_proofs": null,
+              "iterations": 10000,
+              "model_version": "3f05b0159354",
+              "seed": 20260826
+            },
+            "decklist_sha256": "6f69351e04f27f6529cceb3ff7d0e288d1a52a4b9126bbf34a5d38ea4c6b4e00",
+            "current": true
+          }
+        }
+      },
       "base_version": 6,
       "size": 100,
       "add": 12,
@@ -443,25 +480,21 @@
       ],
       "has_cards": true,
       "study": {
-        "id": "016",
-        "question": "then run the speed round -- push the Tiamat castability curve to the left: Mox Jasper, Jasper with Scaled Nurturer, Fellwar Stone, Three Visits",
+        "id": "017",
+        "question": "yes, open the study and propose it as v1.4.0 -- the whole spirit-v1 branch: still reigning hell fire, Call the Spirit Dragons for the indestructible piece, the best Dragons from each colour, and Tiamat castable sooner",
         "branch": "spirit-v1",
-        "file": "016-then-run-the-speed-round-push-the-tiamat-castabi.json",
+        "file": "017-yes-open-the-study-and-propose-it-as-v1-4-0-the.json",
         "decision": "approve",
         "decided_by": [
-          "pilot"
+          "pilot",
+          "goldfish",
+          "mana"
         ],
-        "pilot_words": "yeah—transcendant dragon is too hard toi actually use as a counter! I need to have 6 mana (2 of which is blue) open to cast it with flash, that's crazy, it doesn't fit this deck! ... old gnawbone is also crazy expensive, I'd be good cutting both honestly... if it helps the overall deck strategy, taking that dragon curve down is fine by me... still have big beasty bad ass flying fiureballers!!!! [chose: Jasper + Nurturer]",
+        "pilot_words": "yes, open the study and propose it as v1.4.0",
         "decided_at": "2026-11-28",
         "opened": "2026-11-28",
-        "swap": {
-          "out": null,
-          "in": "Mox Jasper"
-        },
-        "goldfish_saw": [
-          4,
-          4
-        ]
+        "swap": null,
+        "goldfish_saw": null
       },
       "objective": {
         "axis": "kill_by_10",
@@ -4912,6 +4945,23 @@
   ],
   "studies": [
     {
+      "id": "017",
+      "question": "yes, open the study and propose it as v1.4.0 -- the whole spirit-v1 branch: still reigning hell fire, Call the Spirit Dragons for the indestructible piece, the best Dragons from each colour, and Tiamat castable sooner",
+      "branch": "spirit-v1",
+      "file": "017-yes-open-the-study-and-propose-it-as-v1-4-0-the.json",
+      "decision": "approve",
+      "decided_by": [
+        "pilot",
+        "goldfish",
+        "mana"
+      ],
+      "pilot_words": "yes, open the study and propose it as v1.4.0",
+      "decided_at": "2026-11-28",
+      "opened": "2026-11-28",
+      "swap": null,
+      "goldfish_saw": null
+    },
+    {
       "id": "016",
       "question": "then run the speed round -- push the Tiamat castability curve to the left: Mox Jasper, Jasper with Scaled Nurturer, Fellwar Stone, Three Visits",
       "branch": "spirit-v1",
@@ -6480,7 +6530,7 @@
   },
   "experiments": null,
   "decisions": {
-    "count": 9,
+    "count": 10,
     "awaiting_outcome": [
       {
         "id": "002",
@@ -6491,21 +6541,6 @@
       }
     ],
     "latest": [
-      {
-        "id": "005",
-        "at": "2026-10-19T16:37:39-07:00",
-        "kind": "reject",
-        "branch": "responses-v3",
-        "as_version": null,
-        "predicted": {
-          "endpoint": "kill_by_8",
-          "grade": "met",
-          "forge_delta": null,
-          "forge_ci95": null,
-          "pod": null
-        },
-        "realised": null
-      },
       {
         "id": "006",
         "at": "2026-10-19T16:37:47-07:00",
@@ -6565,12 +6600,27 @@
           "pod": null
         },
         "realised": null
+      },
+      {
+        "id": "010",
+        "at": "2026-11-28T19:34:43-08:00",
+        "kind": "propose",
+        "branch": "spirit-v1",
+        "as_version": "v1.4.0",
+        "predicted": {
+          "endpoint": "kill_by_10",
+          "grade": "met",
+          "forge_delta": null,
+          "forge_ci95": null,
+          "pod": null
+        },
+        "realised": null
       }
     ]
   },
   "next": [
     "measured under an older simulator: goldfish, mana, benchmark — the figures were right when taken; `manamap pilot regen --slug ur-dragon` re-reads them when you want, never on its own",
-    "branch `spirit-v1` is open (latest study 016) — keep staging, or `manamap pilot deck-branch ur-dragon propose spirit-v1 --study <NNN>` on the pilot's word, or `withdraw`",
+    "`spirit-v1` is PROPOSED as v1.4.0 — when the list is in the sleeves, `manamap pilot deck-branch ur-dragon merge spirit-v1 --write`",
     "branch `utvara-v1` has no study — `manamap pilot study ur-dragon new \"<question>\" --branch utvara-v1`, then add the agents' answers, call, install",
     "diagnosis.json describes an older list — `/diagnose-deck ur-dragon`",
     "engine.json's reading was written for another list — `/engine-reading ur-dragon` rewrites it over the computed graph",
