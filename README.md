@@ -826,6 +826,16 @@ one, and the newest row can lag by one until then. That is a lag, not the struct
 this section used to describe: the panel renders from the tracked file like every other panel,
 and a panel whose artifact is genuinely absent still renders nothing rather than an error.
 
+## The custom-card studio (a private sandbox)
+
+`manamap studio` designs, checks and prints a **custom card set**: homemade cards for a
+private gift deck, not Magic's real card pool. Each set lives in `private/<set>/`, which git
+ignores and which is never pushed. The cards there never enter `cards.csv`, the embeddings,
+training data, card search, the decks or any page. The studio only *reads* the real corpus,
+to check a reskin's text and to place a custom card beside its nearest real cards in CardBERT
+space. It runs its own viewer on `127.0.0.1` (`manamap studio serve <set>`). See
+`docs/studio.md`; each set's own `AGENTS.md` is where its work picks up.
+
 ## Where to read next
 
 `docs/README.md` indexes and sorts all of it — current reference above, historical design
@@ -846,6 +856,7 @@ records below, which saves reading 12,000 lines of the latter by accident.
 | `docs/viz.md` | Frontend structure, the `window.MM` API, Pages layout |
 | `docs/testing.md` | Test layout, skip markers, conventions — **and the only stated runtimes** |
 | `docs/agent-cost.md` | Where LLM spend lives, per-routine costs, the cache |
+| `docs/studio.md` | The custom-card studio: a private, gitignored sandbox that never feeds the bench or training |
 
 **The gotcha pages are the expensive part.** `CLAUDE.md` loads into every session; these do
 not, and they hold every measurement this project has paid for, verbatim. Read the one that

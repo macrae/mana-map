@@ -33,9 +33,6 @@ def add_parser(subparsers) -> None:
     nb.add_argument("--k", type=int, default=8, help="neighbours kept per card (default 8)")
     nb.add_argument("--show", type=int, default=3, help="neighbours printed per card")
 
-    ren = sub.add_parser("render", help="print-ready PNGs through the viewer's template")
-    ren.add_argument("slug")
-    ren.add_argument("cards", nargs="*", help="card numbers (default: all)")
 
 
 def main(args) -> int:
@@ -55,7 +52,4 @@ def main(args) -> int:
     if cmd == "neighbors":
         from manamap.studio import neighbors
         return neighbors.main(args)
-    if cmd == "render":
-        from manamap.studio import render
-        return render.main(args)
     raise SystemExit(f"unknown studio command {cmd}")

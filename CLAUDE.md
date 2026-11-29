@@ -342,5 +342,6 @@ archived deck is read-only until `deck-state revive`.
 - `docs/prd.md` — what is being built (Sept 2026); `PLAN.md` — current state and next steps
 - `/publish-deck` — the deck lifecycle end to end, every phase with its gate
 - `docs/architecture.md`, `docs/pipeline.md`, `docs/data-artifacts.md`, `docs/viz.md` — the card pipeline, every `data/` file, the frontend
+- `docs/studio.md` — the custom-card studio: a PRIVATE gift-deck sandbox in gitignored `private/<set>/`; never feeds the corpus, training or pages; each set's `AGENTS.md` is where its work picks up
 - `docs/agent-inventory.md` — every agent and skill; read before touching a charter. `docs/agent-cost.md` — where LLM spend lives
 - `docs/README.md` — indexes every doc, current reference above history
