@@ -175,7 +175,53 @@
     wireFeedback('deck', deckPane);
   }
 
+  // A small markdown reader for the set's own pages (headings, lists, quotes, tables, bold).
+  function md(src) {
+    const inline = x => esc(x).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\*([^*]+)\*/g, '<i>$1</i>')
+      .replace(/`([^`]+)`/g, '<code>$1</code>');
+    const out = []; let list = false, table = [];
+    const flushTable = () => { if (!table.length) return;
+      const rows = table.filter(r => !/^\|[\s|:-]+\|$/.test(r)).map(r => r.slice(1, -1).split('|').map(c => inline(c.trim())));
+      out.push('<table>' + rows.map((r, i) => '<tr>' + r.map(c => i ? `<td>${c}</td>` : `<th>${c}</th>`).join('') + '</tr>').join('') + '</table>');
+      table = []; };
+    src.split('\n').forEach(line => {
+      if (line.startsWith('|')) { table.push(line.trim()); return; } flushTable();
+      if (/^\s*[-*] /.test(line) || /^\d+\. /.test(line)) { if (!list) { out.push('<ul>'); list = true; }
+        out.push('<li>' + inline(line.replace(/^\s*([-*]|\d+\.) /, '')) + '</li>'); return; }
+      if (list) { out.push('</ul>'); list = false; }
+      if (/^### /.test(line)) out.push('<h3>' + inline(line.slice(4)) + '</h3>');
+      else if (/^## /.test(line)) out.push('<h2>' + inline(line.slice(3)) + '</h2>');
+      else if (/^# /.test(line)) out.push('<h1>' + inline(line.slice(2)) + '</h1>');
+      else if (/^> ?/.test(line)) out.push('<blockquote>' + inline(line.replace(/^> ?/, '')) + '</blockquote>');
+      else if (/^---+$/.test(line.trim())) out.push('<hr>');
+      else if (line.trim()) out.push('<p>' + inline(line) + '</p>');
+    });
+    flushTable(); if (list) out.push('</ul>');
+    return out.join('');
+  }
+
+  function docPane(folder, which) {
+    current = null; draw();
+    const pages = S.docs[folder] || {};
+    const names = Object.keys(pages);
+    which = which || names[0];
+    const d = $('detail');
+    d.innerHTML = `<div class="tabs">${names.map(n => `<a href="#" data-n="${esc(n)}">${esc(n)}</a>`).join('')}</div>
+      <div class="doc">${names.length ? md(pages[which]) : '<p>Nothing here yet.</p>'}</div>
+      <dt>Notes on this page</dt>${feedbackBlock('deck')}`;
+    d.querySelectorAll('.tabs a').forEach(a => a.onclick = e => { e.preventDefault(); docPane(folder, a.dataset.n); });
+    wireFeedback('deck', () => docPane(folder, which));
+    const ta = $('fb-text'); if (ta) ta.placeholder = `Notes on ${folder}/${which}…`;
+    $('fb-send').onclick = async () => {
+      const text = $('fb-text').value.trim(); if (!text) return;
+      await post('/api/feedback', { num: null, kind: `${folder}/${which}`, text });
+      await load(); docPane(folder, which);
+    };
+  }
+
   await load();
+  $('family-btn').onclick = () => docPane('characters');
+  $('prop-btn').onclick = () => docPane('proposals');
   options($('f-group'), S.set.cards.map(c => c.group));
   options($('f-tie'), S.set.cards.map(c => c.tie));
   options($('f-type'), S.set.cards.map(c => c.card_type));

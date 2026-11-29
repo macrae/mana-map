@@ -85,6 +85,16 @@ def history(slug: str, limit: int = 30) -> list[dict]:
             for line in out.splitlines() if line]
 
 
+def docs(slug: str) -> dict:
+    """The set's hand-written pages: characters/*.md and proposals/*.md."""
+    out = {}
+    for folder in ("characters", "proposals"):
+        d = sandbox.path(slug, folder)
+        out[folder] = ({f.stem: f.read_text(encoding="utf-8") for f in sorted(d.glob("*.md"))}
+                       if d.exists() else {})
+    return out
+
+
 def snapshot(slug: str) -> dict:
     data = sandbox.load_set(slug)
     vp = sandbox.path(slug, "verify.json")
@@ -93,7 +103,8 @@ def snapshot(slug: str) -> dict:
             "feedback": read_feedback(slug),
             "art": art_mod.index(slug),
             "prototypes": prototypes(slug),
-            "history": history(slug)}
+            "history": history(slug),
+            "docs": docs(slug)}
 
 
 def make_handler(slug: str):
