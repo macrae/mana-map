@@ -28,6 +28,11 @@ def add_parser(subparsers) -> None:
     art.add_argument("--n", type=int, default=1, help="candidates per card")
     art.add_argument("--dry-run", action="store_true", help="print the prompt, spend nothing")
 
+    nb = sub.add_parser("neighbors", help="each card's nearest REAL cards in CardBERT space")
+    nb.add_argument("slug")
+    nb.add_argument("--k", type=int, default=8, help="neighbours kept per card (default 8)")
+    nb.add_argument("--show", type=int, default=3, help="neighbours printed per card")
+
     ren = sub.add_parser("render", help="print-ready PNGs through the viewer's template")
     ren.add_argument("slug")
     ren.add_argument("cards", nargs="*", help="card numbers (default: all)")
@@ -47,6 +52,9 @@ def main(args) -> int:
     if cmd == "art":
         from manamap.studio import art
         return art.main(args)
+    if cmd == "neighbors":
+        from manamap.studio import neighbors
+        return neighbors.main(args)
     if cmd == "render":
         from manamap.studio import render
         return render.main(args)

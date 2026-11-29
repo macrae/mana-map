@@ -100,6 +100,16 @@
       <p><button id="ed-save">Save card</button> <button id="ed-cancel" class="ghost">Cancel</button> <span id="ed-ok" class="ok"></span></p></div>`;
   }
 
+  // The card's nearest REAL cards in CardBERT space (studio neighbors), art first.
+  function nearBlock(c) {
+    const near = (S.neighbors || {})[String(c.num)] || [];
+    if (!near.length) return '';
+    return `<dt>Closest real cards (CardBERT)</dt><div class="near">${near.map(n => `
+      <a href="${esc(n.scryfall)}" target="_blank" title="${esc(n.name)} — ${esc(n.artist || '')}${n.set ? ', ' + esc(n.set) : ''}">
+        ${n.art ? `<img src="${esc(n.art)}" loading="lazy">` : '<span class="noart"></span>'}
+        <span>${esc(n.name)}<br><small>${n.cosine.toFixed(2)}${n.artist ? ' · ' + esc(n.artist) : ''}</small></span></a>`).join('')}</div>`;
+  }
+
   function detail(c) {
     const d = $('detail');
     const v = S.verifyBy[c.num];
@@ -120,6 +130,7 @@
       ${protos.length ? `<dt>Prototype</dt><div class="protos">${protos.map(f => `<a href="/proto/${esc(f)}" target="_blank"><img src="/proto/${esc(f)}"></a>`).join('')}</div>` : ''}
       ${a && a.candidates.length ? `<dt>Art candidates (click to pick)</dt><div class="cands">${a.candidates.map(f =>
           `<img src="/art/${esc(f)}" data-f="${esc(f)}" class="${f === a.selected ? 'on' : ''}" title="${esc(f)}">`).join('')}</div>` : ''}
+      ${nearBlock(c)}
       <dt>Feedback</dt>${feedbackBlock(c.num)}`;
     const big = MCard.renderCard(c, { width: 380, art: artOf(c) });
     d.querySelector('.big').appendChild(big);

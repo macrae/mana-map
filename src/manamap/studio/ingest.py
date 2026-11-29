@@ -44,6 +44,21 @@ def mana_value(symbols: list[str]) -> int:
     return total
 
 
+BASIC_TYPES = {"Plains": "W", "Island": "U", "Swamp": "B", "Mountain": "R", "Forest": "G"}
+
+
+def rules_identity(mana_cost: str, oracle: str, subtype: str = "") -> str:
+    """Colour identity by the rules (CR 903.4): every coloured mana symbol in the
+    cost and the rules text (reminder text excluded), plus the colour of each basic
+    land type, whose mana ability is intrinsic (CR 305.6) — Hallowed Fountain is WU,
+    Command Tower is colourless. WUBRG order; '' = colourless."""
+    text = re.sub(r"\([^)]*\)", "", oracle or "")
+    found = {BASIC_TYPES[t] for t in (subtype or "").split() if t in BASIC_TYPES}
+    for sym in SYMBOL.findall((mana_cost or "") + " " + text):
+        found.update(ch for ch in sym.upper() if ch in "WUBRG")
+    return "".join(c for c in "WUBRG" if c in found)
+
+
 def type_line(rec: dict) -> str:
     left = " ".join(x for x in (rec["supertype"], rec["card_type"]) if x)
     return f"{left} — {rec['subtype']}" if rec["subtype"] else left
@@ -67,6 +82,11 @@ def issues(rec: dict) -> list[str]:
         out.append("creature with no P/T")
     if rec["group"] == "White-label" and not rec["plays_as"]:
         out.append("white-label with no real card named")
+    said = rec["identity"].upper() if re.fullmatch(r"[WUBRG]+", rec["identity"].upper()) else ""
+    ruled = rules_identity(rec["mana_cost"], rec["oracle"], rec["subtype"])
+    if set(said) != set(ruled):
+        out.append(f"colour identity column says {said or 'colourless'}, "
+                   f"the card's symbols make it {ruled or 'colourless'}")
     if "name open" in rec["name"].lower():
         out.append("name still open")
     return out

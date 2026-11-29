@@ -95,6 +95,14 @@ def docs(slug: str) -> dict:
     return out
 
 
+def _neighbors(slug: str) -> dict:
+    """{num: [nearest real cards]} from neighbors.json, {} until it is computed."""
+    p = sandbox.path(slug, "neighbors.json")
+    if not p.exists():
+        return {}
+    return {str(r["num"]): r["nearest"] for r in json.loads(p.read_text())["cards"]}
+
+
 def snapshot(slug: str) -> dict:
     data = sandbox.load_set(slug)
     vp = sandbox.path(slug, "verify.json")
@@ -104,7 +112,8 @@ def snapshot(slug: str) -> dict:
             "art": art_mod.index(slug),
             "prototypes": prototypes(slug),
             "history": history(slug),
-            "docs": docs(slug)}
+            "docs": docs(slug),
+            "neighbors": _neighbors(slug)}
 
 
 def make_handler(slug: str):

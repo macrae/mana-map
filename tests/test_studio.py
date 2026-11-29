@@ -229,3 +229,31 @@ def test_a_reskin_changed_on_purpose_is_not_a_mismatch():
     ours["text_source"] = "Modified: lion dancers are Cats"
     row = verify.check(ours, {"Sokenzan": real}, {})
     assert row["status"] == "modified by design" and row["proposed"] == real
+
+
+# --- placing a custom card in CardBERT space --------------------------------------------
+
+def test_colour_identity_follows_the_rules_not_the_designers_column():
+    assert ingest.rules_identity("{2}{W}{U/P}", "") == "WU"
+    assert ingest.rules_identity("", "{T}: Add one mana of any color in your commander's "
+                                     "color identity.") == ""            # Command Tower
+    assert ingest.rules_identity("", "({T}: Add {W} or {U}.)", "Plains Island") == "WU"
+    assert ingest.rules_identity("", "({T}: Add {W} or {U}.)") == ""     # reminder alone
+    assert ingest.rules_identity("{1}", "Channel — {2}{R}: deal 2.") == "R"
+
+
+def test_the_encoder_reads_keywords_and_mana_the_way_scryfall_lists_them():
+    from manamap.studio.neighbors import keywords, produced_mana
+    vocab = {"Flying", "Trample", "Haste", "Equip", "Crew", "Landfall", "Eminence",
+             "Double strike", "Menace", "Cumulative upkeep", "Ward"}
+    assert keywords("Eminence — As long as\nFlying, trample, haste\nWhen it enters, draw.",
+                    vocab) == ["Eminence", "Flying", "Haste", "Trample"]
+    assert keywords("Equipped creature gets +1/+1.\nEquip {2}", vocab) == ["Equip"]
+    assert keywords("Trample\nWhenever it attacks, scry 1.\nCrew 3", vocab) == ["Crew", "Trample"]
+    assert keywords("Cumulative upkeep {1} (At the beginning…)", vocab) == ["Cumulative upkeep"]
+    assert keywords("Whenever a creature with flying attacks, draw.", vocab) == []
+    assert produced_mana("{T}: Add {C}.\n{T}: Add one mana of any color.") == list("BCGRUW")
+    assert produced_mana("{T}: Add one mana of any type that a land you control could "
+                         "produce.") == list("BGRUW")
+    assert produced_mana("{T}: Add {R}.\nChannel — create two tokens.") == ["R"]
+    assert produced_mana("Draw a card.") == []
