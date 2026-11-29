@@ -35,6 +35,7 @@
   }
 
   function draw() {
+    if (flavorMode) return;
     const grid = $('grid');
     grid.innerHTML = '';
     const cards = visible();
@@ -230,7 +231,55 @@
     };
   }
 
+  // Flavor review: every card's current line beside the proposal, editable; "Use" writes it
+  // through /api/edit (one private commit each), "Keep current" just closes the row, a note
+  // lands in feedback.jsonl as kind "flavor".
+  let flavorMode = false;
+  function flavorPane() {
+    flavorMode = true;
+    const grid = $('grid');
+    grid.className = 'flavor';
+    const P = S.flavor;
+    if (!P) { grid.innerHTML = '<p>No flavour proposal yet.</p>'; return; }
+    const byNum = Object.fromEntries(S.set.cards.map(c => [c.num, c]));
+    const decided = r => byNum[r.num] && (byNum[r.num].flavor === r.proposed || r._kept);
+    const open = P.rows.filter(r => !decided(r));
+    grid.innerHTML = `<div class="fl-head"><b>${esc(P.title)}</b> · ${open.length} of ${P.rows.length} undecided ·
+      written from the story bible (Story button) <button id="fl-all" class="ghost small">Use every undecided proposal</button>
+      <button id="fl-back" class="ghost small">Back to cards</button></div>` +
+      P.rows.map(r => { const c = byNum[r.num] || {}; const same = c.flavor === r.proposed;
+        return `<div class="fl-row ${decided(r) ? 'done' : ''}" data-n="${r.num}">
+          <div class="fl-name" data-open="${r.num}">#${r.num} ${esc(c.name || r.name)}<small>${esc(c.type_line || '')}</small></div>
+          <div class="fl-cur ${same ? '' : 'old'}">${esc(c.flavor) || '<span style="color:#666">(none)</span>'}</div>
+          <div class="fl-new"><textarea data-n="${r.num}">${esc(same ? c.flavor : r.proposed)}</textarea></div>
+          <div class="fl-act"><button data-use="${r.num}">Use this</button>
+            <button class="ghost" data-keep="${r.num}">Keep current</button>
+            <input data-note="${r.num}" placeholder="note for Jarvis…">
+            <span class="fl-state">${same ? 'on the card' : ''}</span></div></div>`; }).join('');
+    $('fl-back').onclick = () => { flavorMode = false; grid.className = ''; draw(); deckPane(); };
+    grid.querySelectorAll('[data-open]').forEach(el => el.onclick = () => {
+      const c = byNum[+el.dataset.open]; current = c.num; detail(c); });
+    grid.querySelectorAll('[data-use]').forEach(b => b.onclick = async () => {
+      const n = +b.dataset.use, text = grid.querySelector(`textarea[data-n="${n}"]`).value;
+      const note = grid.querySelector(`input[data-note="${n}"]`).value.trim();
+      await post('/api/edit', { num: n, fields: { flavor: text }, reason: 'flavor pass' + (note ? ': ' + note : '') });
+      if (note) await post('/api/feedback', { num: n, kind: 'flavor', text: note });
+      await load(); flavorPane(); });
+    grid.querySelectorAll('[data-keep]').forEach(b => b.onclick = async () => {
+      const n = +b.dataset.keep, note = grid.querySelector(`input[data-note="${n}"]`).value.trim();
+      P.rows.find(r => r.num === n)._kept = true;
+      if (note) { await post('/api/feedback', { num: n, kind: 'flavor', text: note }); await load(); }
+      flavorPane(); });
+    $('fl-all').onclick = async () => {
+      const changes = {};
+      open.forEach(r => { changes[r.num] = { flavor: grid.querySelector(`textarea[data-n="${r.num}"]`).value }; });
+      await post('/api/edit-many', { changes, reason: `flavor pass: ${open.length} proposals used as written` });
+      await load(); flavorPane(); };
+  }
+
   await load();
+  $('flavor-btn').onclick = flavorPane;
+  $('story-btn').onclick = () => { if (flavorMode) { flavorMode = false; $('grid').className = ''; } docPane('story'); };
   $('family-btn').onclick = () => docPane('characters');
   $('prop-btn').onclick = () => docPane('proposals');
   options($('f-group'), S.set.cards.map(c => c.group));

@@ -87,7 +87,10 @@ def history(slug: str, limit: int = 30) -> list[dict]:
 
 def docs(slug: str) -> dict:
     """The set's hand-written pages: characters/*.md and proposals/*.md."""
-    out = {}
+    out = {"story": {}}
+    lore = sandbox.path(slug, "lore.md")
+    if lore.exists():
+        out["story"]["lore"] = lore.read_text(encoding="utf-8")
     for folder in ("characters", "proposals"):
         d = sandbox.path(slug, folder)
         out[folder] = ({f.stem: f.read_text(encoding="utf-8") for f in sorted(d.glob("*.md"))}
@@ -103,6 +106,13 @@ def _neighbors(slug: str) -> dict:
     return {str(r["num"]): r["nearest"] for r in json.loads(p.read_text())["cards"]}
 
 
+def flavor_proposal(slug: str) -> dict | None:
+    """The newest proposals/*flavor*.json: rows of {num, current, proposed, keep}."""
+    files = sorted(sandbox.path(slug, "proposals").glob("*flavor*.json")) \
+        if sandbox.path(slug, "proposals").exists() else []
+    return json.loads(files[-1].read_text()) if files else None
+
+
 def snapshot(slug: str) -> dict:
     data = sandbox.load_set(slug)
     vp = sandbox.path(slug, "verify.json")
@@ -113,7 +123,8 @@ def snapshot(slug: str) -> dict:
             "prototypes": prototypes(slug),
             "history": history(slug),
             "docs": docs(slug),
-            "neighbors": _neighbors(slug)}
+            "neighbors": _neighbors(slug),
+            "flavor": flavor_proposal(slug)}
 
 
 def make_handler(slug: str):
@@ -167,6 +178,10 @@ def make_handler(slug: str):
                     label = ", ".join(sorted(fields))
                     msg = f"viewer edit #{body['num']}: {label}" + (f" -- {reason}" if reason else "")
                     return self._json(200, edit_mod.update(slug, {body["num"]: fields}, msg))
+                if p == "/api/edit-many":
+                    changes = {int(k): v for k, v in (body.get("changes") or {}).items()}
+                    reason = str(body.get("reason") or "viewer edit").strip()
+                    return self._json(200, edit_mod.update(slug, changes, reason))
                 if p == "/api/feedback-status":
                     return self._json(200, set_feedback_status(
                         slug, body["ts"], body.get("num"), body["status"]))

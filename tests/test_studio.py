@@ -257,3 +257,13 @@ def test_the_encoder_reads_keywords_and_mana_the_way_scryfall_lists_them():
                          "produce.") == list("BGRUW")
     assert produced_mana("{T}: Add {R}.\nChannel — create two tokens.") == ["R"]
     assert produced_mana("Draw a card.") == []
+
+
+def test_the_newest_flavor_proposal_is_the_one_the_viewer_reviews(private):
+    d = private / "demo" / "proposals"
+    d.mkdir(parents=True)
+    assert server.flavor_proposal("demo") is None
+    (d / "003-flavor.json").write_text('{"title": "old", "rows": []}')
+    (d / "007-flavor.json").write_text('{"title": "new", "rows": [{"num": 1}]}')
+    (d / "008-other.json").write_text('{"title": "not flavour"}')
+    assert server.flavor_proposal("demo")["title"] == "new"
