@@ -139,6 +139,7 @@ The pilot's own words are the source here. The record above has the tally; games
 ## Studies
 
 <!-- ctx:gen studies -->
+- **024 approve** (pilot, deck-doctor, goldfish) — yes, study Realmwalker and Black Market Connections and mirror entity -- changelings to help the early game without skimping on power, damag · on `spirit-v1` · 2026-11-28 · goldfish saw 3/3 named cards · “yes, option 2, screen it first, no on Mirror Entity”
 - **023 approve** (pilot, deck-doctor) — here's a white/black/red 4 cmc drop that doubles ETB damage!!! -- Neriv, Heart of the Storm on spirit-v1 · on `spirit-v1` · 2026-11-28 · goldfish saw 1/1 named cards · “call of the spirit dragon gives indestructible, mithril coat can cut... keep lathliss, drop mithril for Neriv!!!”
 - **022 no-change** (deck-doctor) — ehhh.. the jump-start is weak... 5 color, fixer for call... sure open a quick study... -- Niv-Mizzet, Supreme on spirit-v1 · on `spirit-v1` · 2026-11-28 · goldfish saw 1/1 named cards · “cool... any specifici color dragon we are short on, or two colors we are short on???”
 - **021 no-change** (pilot) — kind of cool, but I don't always have a way to sac it: Draconic Muralists · on `spirit-v1` · 2026-11-28 · goldfish saw 1/1 named cards · “yeah, pass on it...”
@@ -146,8 +147,7 @@ The pilot's own words are the source here. The record above has the tally; games
 - **019 approve** (pilot, mana) — yes, Haven for Forest · on `spirit-v1` · 2026-11-28 · goldfish saw 2/2 named cards · “yes, Haven for Forest.”
 - **018 approve** (pilot, deck-doctor) — got damn this mfer kind of goes hard -- Sarkhan, Soul Aflame on spirit-v1: Open the study on spirit-v1 now, and propose v1.4.0 again with Sa · on `spirit-v1` · 2026-11-28 · goldfish saw 1/1 named cards · “yes!  Herald's Horn out, Sarkhan in. 100% such a great trade!!!!”
 - **017 approve** (pilot, goldfish, mana) — yes, open the study and propose it as v1.4.0 -- the whole spirit-v1 branch: still reigning hell fire, Call the Spirit Dragons for the indest · on `spirit-v1` · 2026-11-28 · “yes, open the study and propose it as v1.4.0”
-- **016 approve** (pilot) — then run the speed round -- push the Tiamat castability curve to the left: Mox Jasper, Jasper with Scaled Nurturer, Fellwar Stone, Three Vis · on `spirit-v1` · 2026-11-28 · goldfish saw 4/4 named cards · “yeah—transcendant dragon is too hard toi actually use as a counter! I need to have 6 mana (2 of which is blue) open to c”
-- … 15 earlier: `manamap pilot study ur-dragon list`
+- … 16 earlier: `manamap pilot study ur-dragon list`
 <!-- /ctx:gen studies -->
 
 ## Change history
