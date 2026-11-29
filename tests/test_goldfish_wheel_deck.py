@@ -16,6 +16,8 @@ import random
 
 from manamap.pilot import goldfish
 
+from conftest import requires_tracked
+
 LENG = ("You have no maximum hand size.\nIf an effect causes you to discard a card, discard "
         "it, but you may put it on top of your library instead of into your graveyard.")
 INTI = ("Whenever you attack, you may discard a card. When you do, put a +1/+1 counter on "
@@ -368,6 +370,7 @@ def test_qala_pumps_the_other_attackers_by_her_own_counters():
     assert pump > flat + 5, (pump, flat)
 
 
+@requires_tracked('ur-dragon', corpus=True)
 def test_rain_of_riches_cascades_the_first_treasure_paid_spell():
     """Rain of Riches gives the turn's first Treasure-paid spell cascade, and a pilot spends a
     Treasure on purpose to get it: about 1.4 cascades a game against none with the grant struck
@@ -389,6 +392,7 @@ def test_rain_of_riches_cascades_the_first_treasure_paid_spell():
     assert sum(g["cascades"] for g in without) == 0
 
 
+@requires_tracked('sharknado', branch='jaws-v1', corpus=True)
 def test_iron_man_aims_his_draw_counters_at_the_commander():
     """Iron Man, Armored Avenger: "Whenever you draw a card, put a +1/+1 counter on target
     creature." The pilot aims it at Shabraz, so it joins the commander-damage clock. On sharknado's
@@ -430,6 +434,7 @@ def test_iron_man_aims_his_draw_counters_at_the_commander():
     assert aimed > selfish + 0.02, (aimed, selfish)
 
 
+@requires_tracked('sharknado', branch='jaws-v1', corpus=True)
 def test_living_laser_copies_itself_per_card_discarded_this_turn():
     """Living Laser: on attack, a hasty copy per card discarded THIS turn, tapped and attacking.
     Six of them in sharknado's branch read damage by turn ten 251 against 190 for a plain hasty
@@ -457,6 +462,7 @@ def test_living_laser_copies_itself_per_card_discarded_this_turn():
     assert damage_by_10(laser) > damage_by_10("Haste") + 20
 
 
+@requires_tracked('sharknado', branch='jaws-v1', corpus=True)
 def test_thor_pings_for_each_noncreature_spells_mana_value():
     """Thor, God of Thunder: whenever you cast a noncreature spell, damage equal to its mana value,
     and on entry a spell back from the graveyard. Six Thors on sharknado's branch out-damage six
@@ -490,6 +496,7 @@ def test_thor_pings_for_each_noncreature_spells_mana_value():
     assert damage_by_10(thor) > damage_by_10(no_ping) + 3
 
 
+@requires_tracked('sharknado', branch='jaws-v1', corpus=True)
 def test_thor_hands_back_a_spell_from_the_graveyard_on_entry():
     """Thor's other half: on entry, an instant or sorcery from the graveyard to play until the end
     of next turn (a wheel first). Six Thors with only that half read more wheels cast by turn ten
@@ -528,6 +535,7 @@ def test_thor_hands_back_a_spell_from_the_graveyard_on_entry():
     assert wheels_by_10(entry_only) > wheels_by_10("Flying") + 0.05
 
 
+@requires_tracked('sharknado', branch='jaws-v1', corpus=True)
 def test_league_guildmage_copies_a_wheel_so_it_resolves_twice():
     """League Guildmage: "{X}{R}, {T}: Copy target instant or sorcery spell you control with mana
     value X." Six Guildmages on sharknado's branch resolve more wheels by turn ten than six
@@ -568,6 +576,7 @@ def test_league_guildmage_copies_a_wheel_so_it_resolves_twice():
     assert wheels_by_10(gm) > wheels_by_10(draw_only) + 0.05
 
 
+@requires_tracked('sharknado', branch='jaws-v1', corpus=True)
 def test_professor_zei_sacrifices_to_bring_back_a_wheel():
     """Professor Zei: "{1}, {T}, Sacrifice Professor Zei: Return target instant or sorcery card
     from your graveyard to your hand." Six Zeis on sharknado's branch cast more wheels by turn ten
@@ -608,6 +617,7 @@ def test_professor_zei_sacrifices_to_bring_back_a_wheel():
     assert wheels_by_10(zei) > wheels_by_10(loot_only) + 0.05
 
 
+@requires_tracked('ur-dragon', corpus=True)
 def test_search_for_glory_reads_its_whole_list_and_the_seriema_is_a_tutor():
     """The tutor reader (2026-11-26). Search for Glory's "a snow permanent card, a legendary card,
     or a Saga card" read as snow alone and never reached Jaws; The Seriema's entry and a Saga's
@@ -629,6 +639,7 @@ def test_search_for_glory_reads_its_whole_list_and_the_seriema_is_a_tutor():
     assert not is_tutor(card("Imperial Recruiter", "Creature — Human Advisor"))
 
 
+@requires_tracked('sharknado', branch='jaws-v1', corpus=True)
 def test_a_tutor_first_rule_changes_what_the_tutor_takes(monkeypatch):
     """`pilot_policy` verb `tutor_first` (2026-11-26, sharknado's "jaws-first"): six Search for
     Glory on jaws-v1 play differently when the policy names Jaws than under the built-in pick
@@ -664,6 +675,7 @@ def test_a_tutor_first_rule_changes_what_the_tutor_takes(monkeypatch):
     assert abs(damage_by_10(("Jaws, Relentless Predator",)) - damage_by_10(())) > 3
 
 
+@requires_tracked('sharknado', branch='jaws-v1', corpus=True)
 def test_whirlpool_warrior_redraws_your_hand_when_it_enters():
     """Whirlpool Warrior: "When this creature enters, shuffle the cards from your hand into your
     library, then draw that many cards." Every card redrawn is a draw, so six Warriors on jaws-v1
@@ -694,6 +706,7 @@ def test_whirlpool_warrior_redraws_your_hand_when_it_enters():
     assert extra_by_8(ww) > extra_by_8(sac_only) + 2
 
 
+@requires_tracked('heliod', branch='b3-v1', corpus=True)
 def test_torrential_gearhulk_recasts_a_tutor_for_approach():
     """Torrential Gearhulk: "When this creature enters, you may cast target instant card from your
     graveyard without paying its mana cost." On heliod's b3-v1 it recasts a spent Mystical Tutor
@@ -718,6 +731,7 @@ def test_torrential_gearhulk_recasts_a_tutor_for_approach():
     assert approach_rate(gh) > approach_rate("Flash") + 0.02
 
 
+@requires_tracked('sharknado', branch='jaws-v1', corpus=True)
 def test_cephalid_broker_loots_two_for_the_player_it_targets():
     """Cephalid Broker: "{T}: Target player draws two cards, then discards two cards." The loot
     reader knew "draw", "each player draws" and "two target players each draw", not "target
@@ -747,6 +761,7 @@ def test_cephalid_broker_loots_two_for_the_player_it_targets():
     assert extra_by_8(cb) > extra_by_8("") + 0.5
 
 
+@requires_tracked('sharknado', branch='jaws-v1', corpus=True)
 def test_clever_impersonator_enters_as_a_copy_of_a_permanent():
     """Clever Impersonator: "You may have this creature enter as a copy of any nonland permanent
     on the battlefield." The copy reader knew Mirrormade's "any artifact or enchantment" only, and
@@ -775,6 +790,7 @@ def test_clever_impersonator_enters_as_a_copy_of_a_permanent():
     assert hoard_by_10(ci) > hoard_by_10("") + 3
 
 
+@requires_tracked('sharknado', branch='jaws-v1', corpus=True)
 def test_a_lone_doubling_lands_on_the_commanders_swing():
     """Dragonclaw Strike: "Double the power and toughness of target creature you control until end
     of turn." Uncopied, a doubling counted for nothing (only a commander copy ability credited it),
@@ -803,6 +819,7 @@ def test_a_lone_doubling_lands_on_the_commanders_swing():
     assert damage_by_10(dc) > damage_by_10("Scry 1.") + 10
 
 
+@requires_tracked('ur-dragon', corpus=True)
 def test_a_two_or_colour_symbol_costs_one_coloured_mana():
     """{2/G}{2/U}{2/R} (Dragonclaw Strike) is mana value six, but a deck that makes the colours
     pays three (2026-11-27). Read as two generic each, it cost six. Put the bug back -- no
@@ -818,6 +835,7 @@ def test_a_two_or_colour_symbol_costs_one_coloured_mana():
     assert sorted("".join(sorted(x)) for x in c["pips"]) == ["G", "R", "U"]
 
 
+@requires_tracked('ur-dragon', corpus=True)
 def test_call_the_spirit_dragons_wins_with_five_dragons_one_per_colour():
     """Call the Spirit Dragons: at our upkeep, five DIFFERENT Dragons, one of each colour, wins
     (2026-11-27). On ur-dragon with Call and black and white Dragons added, the win is ready in
@@ -845,6 +863,7 @@ def test_call_the_spirit_dragons_wins_with_five_dragons_one_per_colour():
     assert clock["kill_source_by_turn_10"].get("spirit_dragons", 0) > 0
 
 
+@requires_tracked('ur-dragon', corpus=True)
 def test_a_coloured_reducer_takes_pips_off_the_spells_it_names():
     """Morophon, the Boundless: "Spells of the chosen type you cast cost {W}{U}{B}{R}{G} less to
     cast. This effect reduces only the amount of colored mana you pay." (2026-11-27). The cost
@@ -884,6 +903,7 @@ def test_a_coloured_reducer_takes_pips_off_the_spells_it_names():
     assert board_by_6(red) > board_by_6("") + 0.5
 
 
+@requires_tracked('ur-dragon', corpus=True)
 def test_dragon_colour_coverage_rises_with_a_black_dragon():
     """`model_dragon_colours` (2026-11-27, ur-dragon): each upkeep, how many of the five colours
     DIFFERENT Dragons we control cover. ur-dragon runs no black Dragon, so a one-mana black
@@ -909,6 +929,7 @@ def test_dragon_colour_coverage_rises_with_a_black_dragon():
     assert with_ > without + 0.02
 
 
+@requires_tracked('ur-dragon', corpus=True)
 def test_call_the_spirit_dragons_reads_as_seen_not_invisible():
     """`model-coverage` called Call the Spirit Dragons INVISIBLE after its win was taught, so `try`
     withheld its rows (2026-11-27, the deck-doctor in ur-dragon study 004)."""
@@ -920,6 +941,7 @@ def test_call_the_spirit_dragons_reads_as_seen_not_invisible():
     assert "spirit_dragons" in mc.channels_for(pr)
 
 
+@requires_tracked('heliod', branch='b3-v1')
 def test_a_draw_the_size_of_the_hand_draws_the_hand():
     """Live Long and Prosper (pasted by the pilot 2026-11-27; not in the corpus yet): "Draw cards
     equal to the number of cards in your hand. You have no maximum hand size until your next turn."
@@ -948,6 +970,7 @@ def test_a_draw_the_size_of_the_hand_draws_the_hand():
     assert extra_by_10(t) > extra_by_10("Scry 1.") + 2
 
 
+@requires_tracked('edgar-vampires', branch='threat-v1', corpus=True)
 def test_mobilize_tokens_attack_and_die_into_the_drains():
     """Mobilize 2 (Bone-Cairn Butcher, 2026-11-27): two tapped and attacking 1/1 Warriors on each
     attack, sacrificed at the next end step. The keyword read as unreadable. On edgar's threat-v1
@@ -972,6 +995,7 @@ def test_mobilize_tokens_attack_and_die_into_the_drains():
     assert drain_by_10(bcb) > drain_by_10("") + 3
 
 
+@requires_tracked('sharknado', branch='jaws-v1', corpus=True)
 def test_ocelot_pride_copies_the_turns_tokens_with_the_citys_blessing():
     """Ocelot Pride (2026-11-27): an end-step Cat on a life-gain turn, then -- with the city's
     blessing -- a copy of every token that entered this turn. Its Cat read as a body made on cast
@@ -993,6 +1017,7 @@ def test_ocelot_pride_copies_the_turns_tokens_with_the_citys_blessing():
     assert hoard_by_10(op) > hoard_by_10("First strike, lifelink") + 1
 
 
+@requires_tracked('gishath', corpus=True)
 def test_chimil_discovers_five_at_every_end_step():
     """Chimil, the Inner Sun (2026-11-27): "At the beginning of your end step, discover 5." It read
     as a blank six-mana artifact the deck never cast. One Chimil in gishath out-damages a blank
@@ -1013,6 +1038,7 @@ def test_chimil_discovers_five_at_every_end_step():
     assert damage_by_10(ch) > damage_by_10("") + 1
 
 
+@requires_tracked('ur-dragon', corpus=True)
 def test_chimil_reads_as_seen_not_invisible():
     """`model-coverage` called Chimil INVISIBLE after its end-step discover was taught, so `try`
     withheld its rows (2026-11-27, the deck-doctor in gishath study 001)."""
@@ -1025,6 +1051,7 @@ def test_chimil_reads_as_seen_not_invisible():
     assert not mc.never_cast(pr, {"model_combat": True, "model_draw": True})
 
 
+@requires_tracked('ur-dragon', corpus=True)
 def test_an_inline_bullet_starts_a_ritual_mode():
     """Jeska's Will (2026-11-27): the corpus writes its modes inline ("... instead. • Add {R} for
     each card in target opponent's hand. • Exile the top three cards ..."), and the ritual reader
@@ -1039,6 +1066,7 @@ def test_an_inline_bullet_starts_a_ritual_mode():
     assert r["impulse"] == 3
 
 
+@requires_tracked('gishath', branch='chimil-v1')
 def test_overwhelming_stampede_pumps_the_team_by_the_greatest_power():
     """Overwhelming Stampede (2026-11-27): "creatures you control gain trample and get +X/+X, where
     X is the greatest power among creatures you control." Gishath's finisher read as a blank
@@ -1057,6 +1085,7 @@ def test_overwhelming_stampede_pumps_the_team_by_the_greatest_power():
     assert damage_by_10(False) > damage_by_10(True) + 2
 
 
+@requires_tracked('gishath', branch='chimil-v1', corpus=True)
 def test_an_extra_land_drop_casts_the_commander_sooner():
     """Wayward Swordtooth (2026-11-27): "You may play an additional land on each of your turns."
     The goldfish played one land a turn whatever was out. Six Swordtooths on gishath's chimil-v1
@@ -1083,6 +1112,7 @@ def test_an_extra_land_drop_casts_the_commander_sooner():
     assert cast_by_6(sw) > cast_by_6(no_land) + 0.01
 
 
+@requires_tracked('sharknado', branch='jaws-v1', corpus=True)
 def test_ominous_seas_makes_a_kraken_per_eight_cards_drawn():
     """Ominous Seas (2026-11-27): a foreshadow counter per card drawn; remove eight for an 8/8 Kraken.
     The per-draw event reader read it as an 8/8 PER CARD DRAWN (board power by turn eight doubled);
@@ -1112,6 +1142,7 @@ def test_ominous_seas_makes_a_kraken_per_eight_cards_drawn():
     cyc_p = power_by_8("Cycling {2} ({2}, Discard this card: Draw a card.)")
     assert cyc_p + 2 < seas_p < cyc_p * 1.5
 
+@requires_tracked('edgar-vampires', branch='threat-v1', corpus=True)
 def test_belladonna_pays_life_then_a_card_then_counters_on_token_entries():
     """Belladonna Took (2026-11-27): the turn's first token entering gains a life, the second draws a
     card, the third puts a +1/+1 counter on each creature. She read as a vanilla 2/2 with an
@@ -1154,6 +1185,7 @@ def _token_enchantment_board(text, cost, cmc):
                         _band=False)["metrics"]["combat"]["mean_board_power_by_turn"]["8"]
 
 
+@requires_tracked('sharknado', branch='jaws-v1')
 def test_a_token_anthem_grows_the_tokens():
     """Intangible Virtue (2026-11-27): "Creature tokens you control get +1/+1". It read as nothing.
     The same card at +5/+5 (cast exactly alike) puts more power on jaws-v1's board by turn eight than
@@ -1163,6 +1195,7 @@ def test_a_token_anthem_grows_the_tokens():
     assert _token_enchantment_board(plus5, "{1}{W}", 2.0) > _token_enchantment_board(plus1, "{1}{W}", 2.0) + 3
 
 
+@requires_tracked('sharknado', branch='jaws-v1', corpus=True)
 def test_divine_visitation_replaces_the_tokens_with_angels():
     """Divine Visitation (2026-11-27): creature tokens are created as 4/4 flying Angels instead. It read
     as nothing. The card as printed puts more power on jaws-v1's board by turn eight than the same
@@ -1175,6 +1208,7 @@ def test_divine_visitation_replaces_the_tokens_with_angels():
     assert _token_enchantment_board(dv, "{3}{W}{W}", 5.0) > _token_enchantment_board(small, "{3}{W}{W}", 5.0) + 1
 
 
+@requires_tracked('ur-dragon', corpus=True)
 def test_legions_landing_makes_its_front_face_token():
     """Legion's Landing (2026-11-27): a transform card whose back face is a land counted ZERO bodies,
     so its entry Vampire never entered; the four Ojer gods and Aclazotz counted zero too. The front
@@ -1190,6 +1224,7 @@ def test_legions_landing_makes_its_front_face_token():
         assert c["bodies"] == want, (n, c["bodies"])
 
 
+@requires_tracked('ur-dragon', corpus=True)
 def test_divine_visitations_replacement_is_not_reported_unread():
     """`try` reported Divine Visitation's replacement sentence as "engine text unread" after it was
     taught (2026-11-27, the deck-doctor in edgar study 019)."""
@@ -1201,6 +1236,7 @@ def test_divine_visitations_replacement_is_not_reported_unread():
     assert mc.unread_replacement(card, gl.classify(card)) is None
 
 
+@requires_tracked('ur-dragon')
 def test_an_open_branchs_add_does_not_strand_the_declaration():
     """2026-11-28: ur-dragon's declaration names Utvara Hellkite (utvara-v1's add) in two groups, and
     the sleeved list's whole engine reading was withheld for it. Another open branch's ADD is held;
@@ -1232,6 +1268,7 @@ def _ur_dragon_rocks(text):
                         _band=False)["metrics"]["mean_available_mana_by_turn"]
 
 
+@requires_tracked('ur-dragon', corpus=True)
 def test_mox_jasper_makes_mana_only_once_a_dragon_is_out():
     """Mox Jasper (2026-11-28): "Activate only if you control a Dragon" read as a free Arcane Signet
     from turn one. Six copies on ur-dragon now make no more on turn two than six blanks, and less
@@ -1269,6 +1306,7 @@ def _colour_bottleneck(tutor_text):
                         _targets_doc=tdoc)["metrics"]["clock"]["spirit_dragons_ready_by_turn"]
 
 
+@requires_tracked('ur-dragon', corpus=True)
 def test_a_tutor_finds_the_missing_colour_for_call_the_spirit_dragons():
     """The pilot (2026-11-28): "if we have 3 colors on the board and call of the spirit dragon, we
     need to tutor for and find the other 2 colors". A tutor took the biggest Dragon next turn's mana
@@ -1299,6 +1337,7 @@ def test_the_dragon_colour_rows_read_only_on_a_deck_that_declares_them():
     assert dg.PER_GAME[("dragons", "five_colour_by_turn", "10")]({"kill_turn": 3}) is None
 
 
+@requires_tracked('ur-dragon', corpus=True)
 def test_a_land_ramp_spell_puts_a_land_onto_the_battlefield():
     """2026-11-28 (ur-dragon: Farseek, Nature's Lore, Skyshroud Claim read as nothing). Six copies of
     Rampant Growth on ur-dragon make more mana by turn five than six blanks at the same cost; put the
@@ -1322,6 +1361,7 @@ def test_a_land_ramp_spell_puts_a_land_onto_the_battlefield():
     assert mana_t5(card_pool.corpus_oracle()["Rampant Growth"]) > mana_t5("Scry 1.") + 0.5
 
 
+@requires_tracked('ur-dragon', corpus=True)
 def test_the_land_ramp_reader_counts_what_each_shape_fetches():
     from manamap.pilot import card_pool, goldfish_profiles as gp
     o, p = card_pool.corpus_oracle(), card_pool.load_pool()
@@ -1334,6 +1374,7 @@ def test_the_land_ramp_reader_counts_what_each_shape_fetches():
     assert gp.land_ramp({"oracle_text": o["Sol Ring"], "type_line": p["Sol Ring"]["type_line"]}) is None
 
 
+@requires_tracked('ur-dragon', corpus=True)
 def test_panharmonicon_fires_each_entry_trigger_again():
     """2026-11-28 (ur-dragon): Panharmonicon read as nothing. Six copies on ur-dragon (Scourge of
     Valkas, Terror of the Peaks, Miirym) deal more damage by turn ten than six blank artifacts at
@@ -1361,6 +1402,7 @@ def test_panharmonicon_fires_each_entry_trigger_again():
     assert dmg(card_pool.corpus_oracle()["Panharmonicon"]) > dmg("Scry 1.") + 5
 
 
+@requires_tracked('ur-dragon', corpus=True)
 def test_sneak_attack_puts_a_creature_it_cannot_cast_in_with_haste():
     """2026-11-28 (ur-dragon): Sneak Attack read as nothing. With six 10/10s no one can cast (mana
     value 12) in ur-dragon, Sneak Attack as printed deals more damage by turn ten than the same slot
@@ -1394,6 +1436,7 @@ def test_sneak_attack_puts_a_creature_it_cannot_cast_in_with_haste():
     assert dmg(card_pool.corpus_oracle()["Sneak Attack"]) > dmg("Scry 1.") + 2
 
 
+@requires_tracked('ur-dragon', corpus=True)
 def test_breaching_dragonstorm_casts_a_free_spell_on_entry():
     """2026-11-28 (ur-dragon): Breaching Dragonstorm read as nothing. Six copies deal more damage by
     turn ten than six blank enchantments (64.1 vs 61.4); put the bug back and they match."""
@@ -1420,6 +1463,7 @@ def test_breaching_dragonstorm_casts_a_free_spell_on_entry():
     assert dmg(card_pool.corpus_oracle()["Breaching Dragonstorm"]) > dmg("Scry 1.") + 1.5
 
 
+@requires_tracked('ur-dragon', branch='spirit-v1', corpus=True)
 def test_tiamat_fetches_dragons_to_hand_when_cast():
     """2026-11-28 (ur-dragon): Tiamat's "search your library for up to five Dragon cards ... put them
     into your hand" read as a body only. Six Tiamat-shaped 7-drops on spirit-v1 deal more damage by
@@ -1449,6 +1493,7 @@ def test_tiamat_fetches_dragons_to_hand_when_cast():
     assert dmg(card_pool.corpus_oracle()["Tiamat"]) > dmg("Flying") + 20
 
 
+@requires_tracked('ur-dragon')
 def test_the_watched_card_is_castable_when_the_mana_pays_it():
     """2026-11-28, the pilot: "measure the speed/turn by which tiamat becomes castable... don't worry
     about if we have tiamat or not". `castable_watch` asks each turn whether the mana pays the named

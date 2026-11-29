@@ -443,7 +443,9 @@ def test_the_page_groups_rows_exactly_as_the_terminal_does():
             quoted = f"'{name}'" if "'" not in name else f'"{name}"'
             assert quoted in block[at:], f"{name} is not under {title} on the page"
     grouped = sum(len(n) for _, n in net_change.ROW_GROUPS)
-    # every row label's wording, so a label on the page and in no group is counted
-    # ("big bodies": Meren's turns-saved row, 2026-11-07)
-    assert len(re.findall(r"""['"][^'"]*(?:@T|by T|mulliganed|in a row|keep rule|big bodies)[^'"]*['"]""",
-                          block)) == grouped
+    # EVERY quoted string in the block is a group title or a row label, so a label on the page
+    # and in no group is counted whatever its wording. A wording list ("@T|by T|…|big bodies")
+    # missed each new label until someone added its word: Meren's turns-saved row (2026-11-07),
+    # then "turns until the watched card is castable" (2026-11-28, CI red since).
+    quoted_strings = re.findall(r"""'[^']*'|"[^"]*\"""", block)
+    assert len(quoted_strings) - len(net_change.ROW_GROUPS) == grouped

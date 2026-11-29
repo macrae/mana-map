@@ -124,6 +124,27 @@ requires_branch = pytest.mark.skipif(
             f"--objective \"<measure> <op> <number>\"`)"),
 )
 
+def requires_tracked(slug=None, branch=None, corpus=False):
+    """A data gate for a test that reads a REAL deck (or one of its branches) and/or the corpus.
+
+    2026-11-29: forty-three goldfish tests built their boards from `load_deck_cards("sharknado",
+    branch="jaws-v1")` and `card_pool.corpus_oracle()` with no gate, so `tier_of` filed them as
+    UNIT; they failed in `make test-unit-isolated` and in CI's unit job (no corpus there) on every
+    push from 2026-11-28. Being a `skipif`, this files the test as regression, and it skips cleanly
+    when the deck, the branch or `cards.csv` is absent — a branch is a pilot artifact and goes away.
+    """
+    missing = []
+    if slug is not None:
+        path = config.DECKS_DIR / slug
+        if branch is not None:
+            path = path / "branches" / branch
+        if not (path / "cards.json").exists():
+            missing.append(f"{slug}{'@' + branch if branch else ''}/cards.json")
+    if corpus and not config.OUTPUT_CSV_PATH.exists():
+        missing.append("cards.csv")
+    return pytest.mark.skipif(bool(missing), reason=f"requires {', '.join(missing) or 'tracked data'}")
+
+
 requires_roles = pytest.mark.skipif(
     not config.CARD_ROLES_PATH.exists(),
     reason="requires the role index (run `manamap card-roles`)",
