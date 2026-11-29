@@ -769,8 +769,8 @@
       "name": "utvara-v1",
       "opened": "2026-11-27",
       "why": "I would rather have Utvara Hellkite than Steel Hellkite, I thnink... Utvar almost feels like a secret commander",
-      "state": "OPEN",
-      "state_why": "no proposal — this is an experiment, not a decision",
+      "state": "REJECTED",
+      "state_why": "rejected 2026-11-29: pilot 2026-11-29: close the utvara hellkite branch... spirit-v1 is the only open",
       "base_moved": null,
       "proposal": null,
       "base_version": 6,
@@ -6840,7 +6840,7 @@
   },
   "experiments": null,
   "decisions": {
-    "count": 14,
+    "count": 15,
     "awaiting_outcome": [
       {
         "id": "002",
@@ -6851,21 +6851,6 @@
       }
     ],
     "latest": [
-      {
-        "id": "006",
-        "at": "2026-10-19T16:37:47-07:00",
-        "kind": "reject",
-        "branch": "mana-v1",
-        "as_version": null,
-        "predicted": {
-          "endpoint": "stall",
-          "grade": "not met",
-          "forge_delta": null,
-          "forge_ci95": null,
-          "pod": null
-        },
-        "realised": null
-      },
       {
         "id": "007",
         "at": "2026-10-19T16:37:55-07:00",
@@ -6925,13 +6910,21 @@
           "pod": null
         },
         "realised": null
+      },
+      {
+        "id": "015",
+        "at": "2026-11-29T07:18:43-08:00",
+        "kind": "reject",
+        "branch": "utvara-v1",
+        "as_version": null,
+        "predicted": null,
+        "realised": null
       }
     ]
   },
   "next": [
     "measured under an older simulator: goldfish, mana, benchmark — the figures were right when taken; `manamap pilot regen --slug ur-dragon` re-reads them when you want, never on its own",
     "`spirit-v1` is PROPOSED as v1.4.0 — when the list is in the sleeves, `manamap pilot deck-branch ur-dragon merge spirit-v1 --write`",
-    "branch `utvara-v1` has no study — `manamap pilot study ur-dragon new \"<question>\" --branch utvara-v1`, then add the agents' answers, call, install",
     "diagnosis.json describes an older list — `/diagnose-deck ur-dragon`",
     "engine.json's reading was written for another list — `/engine-reading ur-dragon` rewrites it over the computed graph",
     "open questions routed: diagnose ×6, goldfish ×11, research-strategy ×6, resolve-stack ×11"
