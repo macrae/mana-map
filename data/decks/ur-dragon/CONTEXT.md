@@ -139,15 +139,15 @@ The pilot's own words are the source here. The record above has the tally; games
 ## Studies
 
 <!-- ctx:gen studies -->
+- **023 approve** (pilot, deck-doctor) — here's a white/black/red 4 cmc drop that doubles ETB damage!!! -- Neriv, Heart of the Storm on spirit-v1 · on `spirit-v1` · 2026-11-28 · goldfish saw 1/1 named cards · “call of the spirit dragon gives indestructible, mithril coat can cut... keep lathliss, drop mithril for Neriv!!!”
+- **022 no-change** (deck-doctor) — ehhh.. the jump-start is weak... 5 color, fixer for call... sure open a quick study... -- Niv-Mizzet, Supreme on spirit-v1 · on `spirit-v1` · 2026-11-28 · goldfish saw 1/1 named cards · “cool... any specifici color dragon we are short on, or two colors we are short on???”
+- **021 no-change** (pilot) — kind of cool, but I don't always have a way to sac it: Draconic Muralists · on `spirit-v1` · 2026-11-28 · goldfish saw 1/1 named cards · “yeah, pass on it...”
+- **020 no-change** (pilot) — what about an anthem mana rock? Dragonstorm Globe · on `spirit-v1` · 2026-11-28 · goldfish saw 1/1 named cards · “ok, no on  Dragonstorm Globe then :)”
 - **019 approve** (pilot, mana) — yes, Haven for Forest · on `spirit-v1` · 2026-11-28 · goldfish saw 2/2 named cards · “yes, Haven for Forest.”
 - **018 approve** (pilot, deck-doctor) — got damn this mfer kind of goes hard -- Sarkhan, Soul Aflame on spirit-v1: Open the study on spirit-v1 now, and propose v1.4.0 again with Sa · on `spirit-v1` · 2026-11-28 · goldfish saw 1/1 named cards · “yes!  Herald's Horn out, Sarkhan in. 100% such a great trade!!!!”
 - **017 approve** (pilot, goldfish, mana) — yes, open the study and propose it as v1.4.0 -- the whole spirit-v1 branch: still reigning hell fire, Call the Spirit Dragons for the indest · on `spirit-v1` · 2026-11-28 · “yes, open the study and propose it as v1.4.0”
 - **016 approve** (pilot) — then run the speed round -- push the Tiamat castability curve to the left: Mox Jasper, Jasper with Scaled Nurturer, Fellwar Stone, Three Vis · on `spirit-v1` · 2026-11-28 · goldfish saw 4/4 named cards · “yeah—transcendant dragon is too hard toi actually use as a counter! I need to have 6 mana (2 of which is blue) open to c”
-- **015 approve** (pilot, deck-doctor) — there are tutors we will bring in and an assessment of our 3 game changers is in order here too actually, I feel like worldy and enlightened · on `spirit-v1` · 2026-11-28 · goldfish saw 2/3 named cards · “yes Worldly for Drakuseth, then run the speed round”
-- **014 approve** (pilot, deck-doctor) — also-can we tighten the mana distribution... looking a bit catty wompus still · on `spirit-v1` · 2026-11-28 · “1. YES! Tiamat for Scourge of the Throne. 2. YES! Oros for Atsushi. 3. No on Twinmaw; hold. 4. No on Scion; hold. 5. the”
-- **013 no-change** (pilot, strategist) — scion of the ur-dragon for tutoring dragons to graveyard.. a cool line would be regenerating/recursing dragons, making scion act as a tutor  · on `spirit-v1` · 2026-11-28 · goldfish saw 0/1 named cards · “1. YES! Tiamat for Scourge of the Throne. 2. YES! Oros for Atsushi. 3. No on Twinmaw; hold. 4. No on Scion; hold. 5. the”
-- **012 approve** (pilot, deck-doctor) — we have tiamt for all colors plus finding all the dragons we need · on `spirit-v1` · 2026-11-28 · goldfish saw 1/1 named cards · “1. YES! Tiamat for Scourge of the Throne. 2. YES! Oros for Atsushi. 3. No on Twinmaw; hold. 4. No on Scion; hold. 5. the”
-- … 11 earlier: `manamap pilot study ur-dragon list`
+- … 15 earlier: `manamap pilot study ur-dragon list`
 <!-- /ctx:gen studies -->
 
 ## Change history
