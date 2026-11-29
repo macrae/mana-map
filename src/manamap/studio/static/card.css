@@ -1,0 +1,112 @@
+/* THE card template: the viewer and the print render both draw through this file.
+   Every size is in em of the card's own font-size, which card.js sets to width/26,
+   so a card renders identically at 240px in the grid and 822px for print. */
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=block");
+
+.mcard {
+  --frame: #c9a84a;         /* set per colour by card.js */
+  --frame2: #8a6a1d;
+  --panel: #f6efdc;
+  --bar: #efe3c0;
+  position: relative;
+  box-sizing: border-box;
+  width: var(--w, 252px);
+  height: calc(var(--w, 252px) * 88 / 63);
+  font-size: calc(var(--w, 252px) / 26);
+  border-radius: 0.9em;
+  padding: 0.55em;
+  background: linear-gradient(135deg, var(--frame) 0%, var(--frame2) 50%, var(--frame) 100%);
+  box-shadow: inset 0 0 0 0.12em rgba(255,255,255,0.35), 0 0.15em 0.5em rgba(0,0,0,0.35);
+  font-family: "EB Garamond", Georgia, serif;
+  color: #1c1710;
+  display: flex;
+  flex-direction: column;
+  gap: 0.28em;
+  overflow: hidden;
+}
+.mcard.bleed { border-radius: 0; }
+.mcard.rainbow {
+  background: linear-gradient(135deg, #f7e8a0, #f2c94c 12%, #e9f1ff 24%, #6aa9e9 36%,
+              #3b3346 50%, #e45c3a 64%, #3f9a55 78%, #f2c94c 90%, #f7e8a0);
+}
+.mcard .bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 0.3em;
+  background: linear-gradient(180deg, #fffaf0, var(--bar));
+  border: 0.08em solid rgba(60,40,10,0.55);
+  border-radius: 0.5em;
+  padding: 0.18em 0.45em;
+  min-height: 1.75em;
+  box-shadow: 0 0.06em 0.12em rgba(0,0,0,0.3);
+}
+.mcard .name, .mcard .type {
+  font-family: "Cinzel", "Trajan Pro", serif; font-weight: 700;
+  white-space: nowrap; overflow: hidden; text-overflow: clip;
+}
+.mcard .name { font-size: 0.98em; flex: 1 1 auto; min-width: 0; }
+.mcard .type { flex: 1 1 auto; min-width: 0; }
+.mcard .type { font-size: 0.8em; }
+.mcard .cost { display: flex; gap: 0.08em; flex: none; }
+.mcard .art {
+  position: relative;
+  flex: 0 0 47%;
+  border: 0.1em solid rgba(40,25,5,0.7);
+  border-radius: 0.2em;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 40%, #fff8 0, #0002 70%), var(--frame2);
+}
+.mcard .art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.mcard .art .placeholder {
+  position: absolute; inset: 0; padding: 0.6em; overflow: hidden;
+  font-size: 0.62em; font-style: italic; line-height: 1.25;
+  color: #fffbe8; text-shadow: 0 0.08em 0.2em #000;
+  display: flex; align-items: center; text-align: center;
+}
+.mcard .setsym {
+  width: 1.05em; height: 1.05em; flex: none; border-radius: 50%;
+  display: grid; place-items: center; font-size: 0.85em; line-height: 1;
+  border: 0.07em solid #222;
+}
+.mcard .setsym.common { background: #1d1d1d; color: #fff; }
+.mcard .setsym.uncommon { background: linear-gradient(135deg,#c8d3dc,#6d7c88); }
+.mcard .setsym.rare { background: linear-gradient(135deg,#f3dd8c,#a4801f); }
+.mcard .setsym.mythic { background: linear-gradient(135deg,#ffb36b,#c4361c); }
+.mcard .textbox {
+  position: relative; flex: 1 1 auto; min-height: 0;
+  background: linear-gradient(180deg, #fffdf6, var(--panel));
+  border: 0.08em solid rgba(60,40,10,0.55);
+  border-radius: 0.25em;
+  padding: 0.4em 0.55em 0.4em;
+  overflow: hidden;
+  display: flex; flex-direction: column; justify-content: center;
+}
+.mcard .rules { font-size: var(--fs, 0.86em); line-height: 1.17; }
+.mcard .rules p { margin: 0 0 0.32em; }
+.mcard .rules p:last-child { margin-bottom: 0; }
+.mcard .rules .reminder { font-style: italic; }
+.mcard .rules .flavor { font-style: italic; border-top: 0.05em solid #b39b63; padding-top: 0.3em; margin-top: 0.4em; }
+.mcard .pt {
+  position: absolute; right: 0.55em; bottom: 1.25em;
+  font-family: "Cinzel", serif; font-weight: 700; font-size: 1.02em;
+  background: linear-gradient(180deg, #fffaf0, var(--bar));
+  border: 0.08em solid rgba(60,40,10,0.7); border-radius: 0.45em;
+  padding: 0.05em 0.5em; box-shadow: 0 0.06em 0.15em rgba(0,0,0,0.4);
+}
+.mcard.has-pt .textbox { margin-bottom: 0.55em; }
+.mcard .footer {
+  display: flex; justify-content: space-between; font-size: 0.5em;
+  color: #fff; text-shadow: 0 0.05em 0.12em #000; padding: 0 0.6em; letter-spacing: 0.04em;
+  min-height: 1.3em; align-items: center;
+}
+/* Our own mana symbols: a coloured disc and a glyph, nothing borrowed. */
+.ms {
+  display: inline-grid; place-items: center; box-sizing: border-box;
+  width: 1.05em; height: 1.05em; border-radius: 50%;
+  font-family: "Cinzel", serif; font-weight: 700; font-size: 0.92em; line-height: 1;
+  vertical-align: -0.14em; margin: 0 0.02em;
+  box-shadow: -0.04em 0.07em 0 rgba(0,0,0,0.75);
+  color: #111;
+}
+.ms.W { background: #f8f3d6; } .ms.U { background: #a9d4f0; } .ms.B { background: #b9aeab; }
+.ms.R { background: #f0a17f; } .ms.G { background: #9ccc9c; } .ms.C, .ms.N { background: #d4cec8; }
+.ms.T { background: #d4cec8; font-size: 0.8em; }
+.ms.H { background: linear-gradient(135deg, var(--h1) 50%, var(--h2) 50%); font-size: 0.6em; }

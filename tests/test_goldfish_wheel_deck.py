@@ -1426,11 +1426,15 @@ def test_tiamat_fetches_dragons_to_hand_when_cast():
     turn ten with the fetch than without (133.3 vs 51.6 at 3000 games); put the bug back and they match."""
     import copy
     from manamap.pilot import card_pool, common
-    slots = ("Ganax, Astral Hunter", "Hellkite Courser", "Drakuseth, Maw of Flames", "Old Gnawbone",
-             "Atarka, World Render", "Lathliss, Dragon Queen")
+    # The slots by RULE, not by name: the branch is live and its cards move (Drakuseth and Old
+    # Gnawbone left it in studies 015-016, and a named list silently found four slots).
+    base = common.load_deck_cards("ur-dragon", branch="spirit-v1")
+    slots = sorted(c["name"] for c in base["cards"]
+                   if "Creature" in (c.get("type_line") or "") and (c.get("cmc") or 0) >= 5
+                   and c["name"] != "Tiamat" and not c.get("is_commander"))[:6]
 
     def dmg(text):
-        d = copy.deepcopy(common.load_deck_cards("ur-dragon", branch="spirit-v1"))
+        d = copy.deepcopy(base)
         k = 0
         for c in d["cards"]:
             if c["name"] in slots:

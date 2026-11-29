@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Card Studio</title>
+<link rel="stylesheet" href="card.css">
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; font-family: -apple-system, system-ui, sans-serif; background: #17151c; color: #eee; }
+  header { position: sticky; top: 0; z-index: 5; background: #201d27; border-bottom: 1px solid #333;
+           padding: 10px 16px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  header h1 { font-size: 16px; margin: 0 12px 0 0; font-weight: 600; }
+  header select, header input { background: #2b2734; color: #eee; border: 1px solid #444; border-radius: 6px; padding: 5px 8px; }
+  header .count { color: #aaa; font-size: 13px; margin-left: auto; }
+  main { display: flex; }
+  #grid { flex: 1; display: grid; grid-template-columns: repeat(auto-fill, minmax(252px, 1fr));
+          gap: 18px; padding: 18px; justify-items: center; align-content: start; }
+  .cell { cursor: pointer; position: relative; }
+  .cell.sel .mcard { outline: 3px solid #7cc4ff; outline-offset: 3px; }
+  .badge { position: absolute; top: -6px; right: -6px; z-index: 2; font-size: 11px; padding: 2px 6px;
+           border-radius: 10px; background: #c0392b; color: #fff; }
+  .badge.fb { background: #2d7dd2; right: auto; left: -6px; }
+  aside { width: 430px; flex: none; border-left: 1px solid #333; height: calc(100vh - 54px);
+          position: sticky; top: 54px; overflow: auto; padding: 16px; box-sizing: border-box; background: #1c1a22; }
+  aside h2 { margin: 0 0 4px; font-size: 18px; }
+  aside .meta { color: #aaa; font-size: 13px; margin-bottom: 12px; }
+  aside dt { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: #8f8aa0; margin-top: 12px; }
+  aside dd { margin: 3px 0 0; font-size: 14px; line-height: 1.4; white-space: pre-wrap; }
+  .warn { background: #3a2323; border: 1px solid #6b3434; border-radius: 6px; padding: 8px; font-size: 13px; margin-top: 10px; }
+  .diff { font-size: 13px; }
+  .diff b { color: #f5b971; }
+  textarea { width: 100%; min-height: 80px; box-sizing: border-box; background: #2b2734; color: #eee;
+             border: 1px solid #444; border-radius: 6px; padding: 8px; font: inherit; font-size: 14px; }
+  button { background: #2d7dd2; color: #fff; border: 0; border-radius: 6px; padding: 7px 14px; font-size: 14px; cursor: pointer; }
+  .fbitem { font-size: 13px; border-left: 3px solid #2d7dd2; padding: 4px 8px; margin: 6px 0; background: #24212c; }
+  .fbitem.done { border-color: #3c9a5f; opacity: .7; }
+  .fbitem small { color: #999; }
+  .big { display: flex; justify-content: center; margin-bottom: 12px; }
+  .cands { display: flex; flex-wrap: wrap; gap: 6px; }
+  .cands img { width: 92px; height: 70px; object-fit: cover; border-radius: 4px; cursor: pointer; border: 2px solid transparent; }
+  .cands img.on { border-color: #7cc4ff; }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title">Card Studio</h1>
+  <select id="f-group"><option value="">All groups</option></select>
+  <select id="f-tie"><option value="">Everyone</option></select>
+  <select id="f-type"><option value="">All types</option></select>
+  <select id="f-flag">
+    <option value="">Any status</option>
+    <option value="issues">Has issues</option>
+    <option value="verify">Text differs from real card</option>
+    <option value="feedback">Has open feedback</option>
+    <option value="noart">No art picked</option>
+  </select>
+  <input id="f-q" placeholder="search text…" size="18">
+  <span class="count" id="count"></span>
+</header>
+<main>
+  <div id="grid"></div>
+  <aside id="detail"><p style="color:#999">Click a card.</p></aside>
+</main>
+<script src="card.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

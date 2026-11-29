@@ -214,6 +214,9 @@ def build_parser():
 
     add_pilot_parser(subparsers)
 
+    from manamap.studio import cli as _studio_cli
+    _studio_cli.add_parser(subparsers)
+
     return parser
 
 
@@ -387,6 +390,9 @@ def main():
         eval_commander_search.main(args)
     elif args.command == "ask":
         raise SystemExit(_ask(args))
+    elif args.command == "studio":
+        from manamap.studio import cli as studio_cli
+        raise SystemExit(studio_cli.main(args))
     elif args.command == "pilot":
         import sys
 

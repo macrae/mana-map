@@ -1,0 +1,176 @@
+"""The custom-card studio (src/manamap/studio): a PRIVATE set, never read by the pilot.
+
+All inline data in tmp_path; the real private set is never touched.
+"""
+from __future__ import annotations
+
+import ast
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+from manamap.studio import art, ingest, sandbox, server, verify
+
+REPO = Path(__file__).resolve().parents[1]
+SRC = REPO / "src" / "manamap"
+
+HEADER = ('"#","Card name","Group","Plays as (real card)","Mana cost","Mana value",'
+          '"Supertype","Card type","Subtype","Rarity","P/T","Oracle text","Art direction"')
+
+
+@pytest.fixture
+def private(tmp_path, monkeypatch):
+    monkeypatch.setattr(sandbox, "PRIVATE_ROOT", tmp_path)
+    return tmp_path
+
+
+def write_csv(path, rows):
+    path.write_text(HEADER + "\n" + "\n".join(rows) + "\n", encoding="utf-8")
+    return path
+
+
+# --- the isolation guards -----------------------------------------------------------
+
+def test_the_private_tree_is_gitignored_and_untracked():
+    """The repo is public and Pages-served; a family set must never be tracked."""
+    probe = subprocess.run(["git", "check-ignore", "-q", "private/anyset/cards.csv"],
+                           cwd=REPO)
+    assert probe.returncode == 0, "private/ is not gitignored"
+    tracked = subprocess.run(["git", "ls-files", "private"], cwd=REPO,
+                             capture_output=True, text=True).stdout.strip()
+    assert tracked == "", f"tracked files under private/: {tracked}"
+
+
+def studio_importers():
+    """Every module outside manamap.studio that imports it (cli.py's dispatch excepted)."""
+    out = []
+    for py in SRC.rglob("*.py"):
+        rel = py.relative_to(SRC)
+        if rel.parts[0] == "studio" or rel == Path("cli.py"):
+            continue
+        for node in ast.walk(ast.parse(py.read_text())):
+            mods = []
+            if isinstance(node, ast.Import):
+                mods = [a.name for a in node.names]
+            elif isinstance(node, ast.ImportFrom) and node.module:
+                mods = [node.module] + [f"{node.module}.{a.name}" for a in node.names]
+            if any(m == "manamap.studio" or m.startswith("manamap.studio.") for m in mods):
+                out.append(str(rel))
+    return out
+
+
+def test_nothing_outside_the_studio_reads_a_private_set():
+    """One-way isolation: the pilot, card search and the builder never see custom cards."""
+    assert studio_importers() == []
+
+
+def test_the_isolation_guard_catches_an_importer(tmp_path, monkeypatch):
+    """The guard above, proved red: a pilot module importing the sandbox is caught."""
+    fake = tmp_path / "manamap"
+    (fake / "pilot").mkdir(parents=True)
+    (fake / "pilot" / "leak.py").write_text("from manamap.studio import sandbox\n")
+    monkeypatch.setattr(sys.modules[__name__], "SRC", fake)
+    assert studio_importers() == ["pilot/leak.py"]
+
+
+# --- ingest -------------------------------------------------------------------------
+
+def test_ingest_parses_costs_type_lines_and_flags_what_is_missing(private, tmp_path):
+    src = write_csv(tmp_path / "in.csv", [
+        '"1","Hero, the Brave","Custom","","{2}{W}{U/P}","4","Legendary","Creature",'
+        '"Human Knight","Rare","2/2","Flying","A hero"',
+        '"2","Wrong Sum","Custom","","{3}{G}","2","","Sorcery","","Common","","Draw.",""',
+        '"3","No Body","Custom","","{1}","1","","Creature","","Common","","Hi","x"',
+        '"4","Plains","Land","Plains","","","Basic","Land","Plains","Common","","","fields"',
+    ])
+    payload = ingest.ingest("demo", src)
+    by = {c["num"]: c for c in payload["cards"]}
+    assert by[1]["symbols"] == ["2", "W", "U/P"]
+    assert by[1]["type_line"] == "Legendary Creature — Human Knight"
+    assert by[1]["issues"] == []
+    assert any("mana value 2" in i for i in by[2]["issues"])
+    assert "no art direction" in by[2]["issues"]
+    assert "creature with no P/T" in by[3]["issues"]
+    assert by[4]["issues"] == []                       # a basic needs no oracle text
+    assert (private / "demo" / "cards.csv").exists()
+    assert json.loads((private / "demo" / "set.json").read_text())["count"] == 4
+
+
+def test_a_set_slug_cannot_escape_the_private_root(private):
+    with pytest.raises(ValueError):
+        sandbox.set_dir("../data")
+
+
+# --- verify -------------------------------------------------------------------------
+
+def card(name, real, oracle, cost="{1}{B}", gc=False, ctype="Creature"):
+    return {"num": 7, "name": name, "plays_as": real, "oracle": oracle,
+            "mana_cost": cost, "game_changer": gc, "card_type": ctype}
+
+
+def test_a_faithful_reskin_matches_across_names_and_self_reference():
+    real = "Whenever this creature or another creature dies, target player loses 1 life."
+    ours = card("Backyard Mosquito", "Blood Artist",
+                "Whenever Backyard Mosquito or another creature dies, target player loses 1 life.")
+    row = verify.check(ours, {"Blood Artist": real}, {})
+    assert row["status"] == "match"
+
+
+def test_an_ability_word_and_reminder_text_do_not_count_as_a_difference():
+    real = "Vivid — {T}: Add one mana. (This is reminder text.)"
+    ours = card("Tender", "Bloom Tender", "{T}: Add one mana.")
+    assert verify.check(ours, {"Bloom Tender": real}, {})["status"] == "match"
+
+
+def test_a_missing_ability_differs_and_proposes_the_real_text_renamed():
+    real = "Sisay, Weatherlight Captain gets +1/+1. Sisay draws."
+    ours = card("Auntie Maria, Family Organizer", "Sisay, Weatherlight Captain",
+                "Auntie Maria, Family Organizer gets +1/+1.")
+    row = verify.check(ours, {"Sisay, Weatherlight Captain": real},
+                       {"Sisay, Weatherlight Captain": {"mana_cost": "{2}{W}",
+                                                         "game_changer": True}})
+    assert row["status"] == "differs"
+    assert row["proposed"] == "Auntie Maria, Family Organizer gets +1/+1. Auntie Maria draws."
+    assert row["cost"] == {"csv": "{1}{B}", "real": "{2}{W}"}
+    assert row["game_changer"] == {"csv": False, "real": True}
+
+
+def test_a_card_the_corpus_lacks_says_so():
+    assert verify.check(card("X", "Nope", "t"), {}, {})["status"] == "not in corpus"
+
+
+# --- feedback and art ---------------------------------------------------------------
+
+def test_feedback_appends_and_refuses_an_empty_note(private):
+    server.append_feedback("demo", {"num": 3, "kind": "art", "text": " bluer sky "})
+    server.append_feedback("demo", {"num": 4, "text": "rename"})
+    rows = server.read_feedback("demo")
+    assert [(r["num"], r["kind"], r["text"], r["status"]) for r in rows] == [
+        (3, "art", "bluer sky", "open"), (4, "note", "rename", "open")]
+    with pytest.raises(ValueError):
+        server.append_feedback("demo", {"num": 5, "text": "   "})
+
+
+def test_art_selection_stays_inside_the_set(private):
+    d = private / "demo" / "art" / "1"
+    d.mkdir(parents=True)
+    (d / "abc-0.png").write_bytes(b"\x89PNG")
+    assert art.select("demo", 1, "1/abc-0.png") == {"num": "1", "selected": "1/abc-0.png"}
+    assert art.index("demo")["1"] == {"selected": "1/abc-0.png", "candidates": ["1/abc-0.png"]}
+    (private / "secret.txt").write_text("x")
+    with pytest.raises(ValueError):
+        art.select("demo", 1, "../../secret.txt")
+
+
+def test_the_prompt_is_stable_and_forbids_text_in_the_image(private):
+    (private / "demo").mkdir()
+    (private / "demo" / "style.md").write_text("Painterly.")
+    c = {"name": "Hero", "type_line": "Creature — Human", "art_direction": "On a hill."}
+    p1, p2 = art.prompt("demo", c), art.prompt("demo", dict(c))
+    assert p1 == p2 and art.prompt_hash(p1) == art.prompt_hash(p2)
+    assert p1.startswith("Painterly.") and "no text" in p1
+    c2 = dict(c, art_direction="In a cave.")
+    assert art.prompt_hash(art.prompt("demo", c2)) != art.prompt_hash(p1)

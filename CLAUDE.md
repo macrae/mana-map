@@ -79,6 +79,10 @@ src/manamap/          # the Python package (pip install -e ".[dev]")
                       #           deck_state.py (THE ONE lifecycle writer), deck_delete.py
                       # PAGE:     deck_info.py (`--write` -> info.json), poh*.py,
                       #           deck_manifest.py (data/decks/index.json)
+  studio/             # `manamap studio`: a PRIVATE custom card set (private/<set>/, gitignored —
+                      #   family names, places, faces) — ingest, verify a reskin against the real
+                      #   card, a viewer with feedback, art prompts, print renders. One-way: the
+                      #   studio reads card_pool; nothing else imports the studio (test_studio.py)
 tests/                # two tiers; counts and runtimes ONLY in docs/testing.md
 data/                 # artifacts; mostly gitignored, viz-served files tracked
   decks/<slug>/       #   one deck: decklist, cards.json, measurements, branches/, log
