@@ -39,6 +39,19 @@
   .cands { display: flex; flex-wrap: wrap; gap: 6px; }
   .cands img { width: 92px; height: 70px; object-fit: cover; border-radius: 4px; cursor: pointer; border: 2px solid transparent; }
   .cands img.on { border-color: #7cc4ff; }
+  button.ghost { background: transparent; border: 1px solid #555; color: #ddd; }
+  button.small { font-size: 12px; padding: 3px 8px; vertical-align: middle; margin-left: 6px; }
+  .ok { color: #7c7; font-size: 13px; }
+  .edit label { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: #8f8aa0; margin-top: 8px; }
+  .edit input, .edit textarea { display: block; width: 100%; box-sizing: border-box; margin-top: 3px; background: #2b2734;
+    color: #eee; border: 1px solid #444; border-radius: 6px; padding: 6px 8px; font: 14px/1.35 -apple-system, system-ui, sans-serif;
+    text-transform: none; letter-spacing: 0; min-height: 0; }
+  .protos img { width: 120px; border-radius: 6px; margin: 4px 6px 0 0; }
+  .bar-row { display: flex; align-items: center; gap: 8px; font-size: 13px; margin: 3px 0; }
+  .bar-row span { width: 150px; color: #ccc; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .bar-row i { display: inline-block; height: 10px; background: #2d7dd2; border-radius: 2px; }
+  .hist { font-size: 12px; margin: 6px 0; color: #ccc; }
+  .hist small { color: #888; }
 </style>
 </head>
 <body>
@@ -55,6 +68,7 @@
     <option value="noart">No art picked</option>
   </select>
   <input id="f-q" placeholder="search text…" size="18">
+  <button id="deck-btn" class="ghost">Deck notes</button>
   <span class="count" id="count"></span>
 </header>
 <main>

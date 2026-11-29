@@ -174,3 +174,49 @@ def test_the_prompt_is_stable_and_forbids_text_in_the_image(private):
     assert p1.startswith("Painterly.") and "no text" in p1
     c2 = dict(c, art_direction="In a cave.")
     assert art.prompt_hash(art.prompt("demo", c2)) != art.prompt_hash(p1)
+
+
+# --- the one CSV writer -------------------------------------------------------------
+
+def test_an_edit_rewrites_one_field_keeps_the_rest_and_commits(private, tmp_path):
+    from manamap.studio import edit
+    src = write_csv(tmp_path / "in.csv", [
+        '"1","Hero","Custom","","{1}{W}","2","","Creature","Human","Rare","2/2","Flying","A hill"',
+        '"2","Other","Custom","","{G}","1","","Sorcery","","Common","","Grow.","A field"'])
+    ingest.ingest("demo", src)
+    d = private / "demo"
+    subprocess.run(["git", "init", "-q"], cwd=d, check=True)
+    subprocess.run(["git", "-c", "user.email=t@t", "-c", "user.name=t", "commit", "-qam", "x",
+                    "--allow-empty"], cwd=d, check=True)
+    subprocess.run(["git", "config", "user.email", "t@t"], cwd=d, check=True)
+    subprocess.run(["git", "config", "user.name", "t"], cwd=d, check=True)
+    out = edit.update("demo", {1: {"oracle": "Flying\nVigilance", "pt": "3/3"}}, "kid asked")
+    assert sorted(x["field"] for x in out["changed"]) == ["oracle", "pt"] and out["commit"]
+    cards = {c["num"]: c for c in sandbox.load_set("demo")["cards"]}
+    assert cards[1]["oracle"] == "Flying\nVigilance" and cards[1]["pt"] == "3/3"
+    assert cards[2]["oracle"] == "Grow." and cards[2]["art_direction"] == "A field"
+    log = subprocess.run(["git", "log", "-1", "--format=%s"], cwd=d, capture_output=True,
+                         text=True).stdout.strip()
+    assert log == "kid asked"
+    assert edit.update("demo", {1: {"pt": "3/3"}}, "again") == {"changed": [], "commit": None}
+    with pytest.raises(ValueError):
+        edit.update("demo", {1: {"num": "9"}}, "no")
+    with pytest.raises(ValueError):
+        edit.update("demo", {99: {"pt": "1/1"}}, "no")
+
+
+def test_feedback_can_be_closed_and_reopened(private):
+    row = server.append_feedback("demo", {"num": None, "kind": "note", "text": "deck too slow"})
+    assert server.set_feedback_status("demo", row["ts"], None, "done")["status"] == "done"
+    assert server.read_feedback("demo")[0]["status"] == "done"
+    with pytest.raises(ValueError):
+        server.set_feedback_status("demo", row["ts"], None, "maybe")
+
+
+def test_prototypes_are_indexed_by_their_card_number(private):
+    d = private / "demo" / "prototypes"
+    d.mkdir(parents=True)
+    for f in ("004-charlotte.png", "019-warp.png", "000-style.png", "notes.txt"):
+        (d / f).write_bytes(b"x")
+    assert server.prototypes("demo") == {"0": ["000-style.png"], "4": ["004-charlotte.png"],
+                                         "19": ["019-warp.png"]}

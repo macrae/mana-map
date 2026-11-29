@@ -110,5 +110,12 @@
     return fs;
   }
 
-  window.MCard = { renderCard, fitText, symbol, rules };
+  // Load the card fonts BEFORE measuring anything: document.fonts.ready resolves at once
+  // when no text has asked for a face yet, and a card fitted in the fallback font clips.
+  function ready() {
+    return Promise.all(['700 12px Cinzel', '12px "EB Garamond"', 'italic 12px "EB Garamond"']
+      .map(f => document.fonts.load(f))).then(() => document.fonts.ready);
+  }
+
+  window.MCard = { renderCard, fitText, symbol, rules, ready };
 })();

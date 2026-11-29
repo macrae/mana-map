@@ -6,6 +6,9 @@ GET  /api/set               set.json + verify.json + feedback + art index
 GET  /art/<num>/<file>      an art candidate from private/<set>/art/
 POST /api/feedback          {num, kind, text} -> appended to feedback.jsonl
 POST /api/select-art        {num, file} -> art/selected.json
+POST /api/edit              {num, fields, reason} -> cards.csv (studio.edit; private git commit)
+POST /api/feedback-status   {ts, num, status} -> marks a note open/done
+GET  /proto/<file>          a prototype image from private/<set>/prototypes/
 """
 from __future__ import annotations
 
@@ -18,6 +21,7 @@ from pathlib import Path
 from urllib.parse import unquote, urlparse
 
 from manamap.studio import art as art_mod
+from manamap.studio import edit as edit_mod
 from manamap.studio import sandbox
 
 STATIC = Path(__file__).parent / "static"
@@ -43,17 +47,58 @@ def append_feedback(slug: str, item: dict) -> dict:
     return row
 
 
+def set_feedback_status(slug: str, ts: str, num, status: str) -> dict:
+    if status not in ("open", "done"):
+        raise ValueError(f"status must be open or done, not {status!r}")
+    rows, hit = read_feedback(slug), None
+    for r in rows:
+        if r["ts"] == ts and r.get("num") == num:
+            r["status"], hit = status, r
+    if hit is None:
+        raise ValueError("no such feedback")
+    sandbox.path(slug, "feedback.jsonl").write_text(
+        "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
+    return hit
+
+
+def prototypes(slug: str) -> dict:
+    """{num: [file, …]} from prototypes/NNN-*.png (000 = a style reference)."""
+    d = sandbox.path(slug, "prototypes")
+    out = {}
+    if d.exists():
+        for f in sorted(d.iterdir()):
+            head = f.name.split("-", 1)[0]
+            if head.isdigit() and f.suffix.lower() in art_mod.IMAGE_EXT:
+                out.setdefault(str(int(head)), []).append(f.name)
+    return out
+
+
+def history(slug: str, limit: int = 30) -> list[dict]:
+    import subprocess
+    d = sandbox.set_dir(slug)
+    if not (d / ".git").exists():
+        return []
+    out = subprocess.run(["git", "log", f"-{limit}", "--format=%h%x09%ad%x09%s",
+                          "--date=format:%Y-%m-%d %H:%M"], cwd=d,
+                         capture_output=True, text=True).stdout
+    return [dict(zip(("sha", "date", "subject"), line.split("\t", 2)))
+            for line in out.splitlines() if line]
+
+
 def snapshot(slug: str) -> dict:
     data = sandbox.load_set(slug)
     vp = sandbox.path(slug, "verify.json")
     return {"set": data,
             "verify": json.loads(vp.read_text()) if vp.exists() else None,
             "feedback": read_feedback(slug),
-            "art": art_mod.index(slug)}
+            "art": art_mod.index(slug),
+            "prototypes": prototypes(slug),
+            "history": history(slug)}
 
 
 def make_handler(slug: str):
     art_root = sandbox.path(slug, "art").resolve()
+    proto_root = sandbox.path(slug, "prototypes").resolve()
 
     class Handler(BaseHTTPRequestHandler):
         def log_message(self, *a):                       # quiet
@@ -75,9 +120,10 @@ def make_handler(slug: str):
             p = unquote(url.path)
             if p == "/api/set":
                 return self._json(200, snapshot(slug))
-            if p.startswith("/art/"):
-                target = (art_root / p[len("/art/"):]).resolve()
-                if art_root not in target.parents or not target.is_file():
+            if p.startswith("/art/") or p.startswith("/proto/"):
+                root = art_root if p.startswith("/art/") else proto_root
+                target = (root / p.split("/", 2)[2]).resolve()
+                if root not in target.parents or not target.is_file():
                     return self._send(404, b"not found", "text/plain")
                 ctype = mimetypes.guess_type(target.name)[0] or "application/octet-stream"
                 return self._send(200, target.read_bytes(), ctype)
@@ -95,6 +141,15 @@ def make_handler(slug: str):
                 body = json.loads(self.rfile.read(n) or b"{}")
                 if p == "/api/feedback":
                     return self._json(200, append_feedback(slug, body))
+                if p == "/api/edit":
+                    fields = body.get("fields") or {}
+                    reason = str(body.get("reason") or "").strip()
+                    label = ", ".join(sorted(fields))
+                    msg = f"viewer edit #{body['num']}: {label}" + (f" -- {reason}" if reason else "")
+                    return self._json(200, edit_mod.update(slug, {body["num"]: fields}, msg))
+                if p == "/api/feedback-status":
+                    return self._json(200, set_feedback_status(
+                        slug, body["ts"], body.get("num"), body["status"]))
                 if p == "/api/select-art":
                     return self._json(200, art_mod.select(slug, body["num"], body["file"]))
             except (ValueError, KeyError) as exc:

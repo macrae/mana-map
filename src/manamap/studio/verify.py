@@ -8,6 +8,7 @@ the CSV — a fix lands only on the designer's word.
 """
 from __future__ import annotations
 
+import json
 import re
 
 from manamap.pilot import card_pool
@@ -66,9 +67,34 @@ def check(card: dict, oracle: dict, pool: dict) -> dict:
     return row
 
 
+def scryfall_oracle(names) -> dict:
+    """{name: oracle text WITH its line breaks} for `names`, from the Scryfall bulk
+    (cards.csv flattens the breaks, and a printed card needs them). A double-faced
+    card joins its faces' text. Empty when the bulk is absent."""
+    import gzip
+
+    from manamap.config import RAW_JSON_PATH
+    if not RAW_JSON_PATH.exists():
+        return {}
+    want, out = set(names), {}
+    with gzip.open(RAW_JSON_PATH, "rt", encoding="utf-8") as fh:
+        for line in fh:                               # the bulk is JSONL since 2026-08
+            line = line.strip().rstrip(",")
+            if not line or line in "[]" or not any(n in line for n in want):
+                continue
+            card = json.loads(line)
+            if card.get("name") in want:
+                text = card.get("oracle_text")
+                if text is None and card.get("card_faces"):
+                    text = "\n".join(f.get("oracle_text", "") for f in card["card_faces"])
+                out[card["name"]] = text or ""
+    return out
+
+
 def verify(slug: str) -> dict:
     data = sandbox.load_set(slug)
-    oracle, pool = card_pool.corpus_oracle(), card_pool.load_pool() or {}
+    oracle, pool = dict(card_pool.corpus_oracle()), card_pool.load_pool() or {}
+    oracle.update(scryfall_oracle({c["plays_as"] for c in data["cards"] if c["plays_as"]}))
     rows = [check(c, oracle, pool) for c in data["cards"] if c["plays_as"]]
     payload = {"slug": slug, "checked": len(rows), "rows": rows}
     sandbox.write_json(slug, "verify.json", payload)

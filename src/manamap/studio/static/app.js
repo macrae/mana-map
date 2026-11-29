@@ -1,7 +1,10 @@
-// The studio viewer: the whole set through card.js, filters, a detail pane, feedback.
+// The studio viewer: the whole set through card.js, filters, a card pane (read, edit,
+// feedback, prototypes, art picks) and a deck pane (stats, deck notes, history).
 (async function () {
   const $ = id => document.getElementById(id);
-  let S = null, current = null;
+  const esc = t => String(t ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+  const post = (url, body) => fetch(url, { method: 'POST', body: JSON.stringify(body) });
+  let S = null, current = null, editing = false;
 
   async function load() {
     S = await (await fetch('/api/set')).json();
@@ -9,25 +12,17 @@
     S.verifyBy = {};
     (S.verify?.rows || []).forEach(r => { S.verifyBy[r.num] = r; });
     S.fbBy = {};
-    S.feedback.forEach(f => { (S.fbBy[f.num] = S.fbBy[f.num] || []).push(f); });
+    S.feedback.forEach(f => { const k = f.num ?? 'deck'; (S.fbBy[k] = S.fbBy[k] || []).push(f); });
   }
 
   function options(sel, values) {
     const have = new Set([...sel.options].map(o => o.value));
-    [...new Set(values)].filter(Boolean).sort().forEach(v => {
-      if (!have.has(v)) sel.add(new Option(v, v));
-    });
+    [...new Set(values)].filter(Boolean).sort().forEach(v => { if (!have.has(v)) sel.add(new Option(v, v)); });
   }
 
-  const artOf = c => {
-    const a = S.art[String(c.num)];
-    return a && a.selected ? `/art/${a.selected}` : null;
-  };
-  const verifyBad = c => {
-    const r = S.verifyBy[c.num];
-    return r && (r.status !== 'match' || r.cost || r.game_changer);
-  };
-  const openFb = c => (S.fbBy[c.num] || []).filter(f => f.status !== 'done');
+  const artOf = c => { const a = S.art[String(c.num)]; return a && a.selected ? `/art/${a.selected}` : null; };
+  const verifyBad = c => { const r = S.verifyBy[c.num]; return r && (r.status !== 'match' || r.cost || r.game_changer); };
+  const openFb = k => (S.fbBy[k] || []).filter(f => f.status !== 'done');
 
   function visible() {
     const g = $('f-group').value, t = $('f-tie').value, ty = $('f-type').value,
@@ -35,8 +30,8 @@
     return S.set.cards.filter(c =>
       (!g || c.group === g) && (!t || c.tie === t) && (!ty || c.card_type === ty) &&
       (!fl || (fl === 'issues' && c.issues.length) || (fl === 'verify' && verifyBad(c)) ||
-              (fl === 'feedback' && openFb(c).length) || (fl === 'noart' && !artOf(c))) &&
-      (!q || [c.name, c.oracle, c.plays_as, c.art_direction, c.job, c.flavor].join(' ').toLowerCase().includes(q)));
+              (fl === 'feedback' && openFb(c.num).length) || (fl === 'noart' && !artOf(c))) &&
+      (!q || [c.name, c.oracle, c.plays_as, c.art_direction, c.job, c.flavor, c.type_line].join(' ').toLowerCase().includes(q)));
   }
 
   function draw() {
@@ -44,65 +39,140 @@
     grid.innerHTML = '';
     const cards = visible();
     $('count').textContent = `${cards.length} shown`;
+    $('deck-btn').textContent = `Deck notes (${openFb('deck').length})`;
     cards.forEach(c => {
       const cell = document.createElement('div');
       cell.className = 'cell' + (current === c.num ? ' sel' : '');
       const el = MCard.renderCard(c, { width: 252, art: artOf(c) });
       cell.appendChild(el);
       const warn = c.issues.length + (verifyBad(c) ? 1 : 0);
-      if (warn) cell.insertAdjacentHTML('beforeend', `<span class="badge" title="issues">${warn}</span>`);
-      const fb = openFb(c).length;
+      if (warn) cell.insertAdjacentHTML('beforeend', `<span class="badge" title="${esc(c.issues.join('; '))}">${warn}</span>`);
+      const fb = openFb(c.num).length;
       if (fb) cell.insertAdjacentHTML('beforeend', `<span class="badge fb" title="open feedback">${fb}</span>`);
-      cell.onclick = () => { current = c.num; draw(); detail(c); };
+      cell.onclick = () => { current = c.num; editing = false; draw(); detail(c); };
       grid.appendChild(cell);
-      MCard.fitText(el);
     });
+    // Fit after the grid has laid out: measured mid-build, a name can read as fitting.
+    requestAnimationFrame(() => grid.querySelectorAll('.mcard').forEach(MCard.fitText));
   }
 
-  const esc = t => String(t ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  function feedbackBlock(key) {
+    return `${(S.fbBy[key] || []).map(f => `
+      <div class="fbitem ${f.status === 'done' ? 'done' : ''}"><small>${esc(f.ts)} · ${esc(f.kind)} ·
+        <a href="#" class="fbtoggle" data-ts="${esc(f.ts)}" data-status="${f.status === 'done' ? 'open' : 'done'}">${f.status === 'done' ? 'done ↺' : 'mark done'}</a></small><br>${esc(f.text)}</div>`).join('')}
+      <p><select id="fb-kind">
+        <option value="text">Rules text / ability</option><option value="art">Art direction</option>
+        <option value="name">Name / flavor</option><option value="power">Power / tuning</option>
+        <option value="swap">Swap this card</option><option value="note">Other</option>
+      </select></p>
+      <textarea id="fb-text" placeholder="${key === 'deck' ? 'Notes on the whole deck…' : 'What should change on this card?'}"></textarea>
+      <p><button id="fb-send">Save feedback</button> <span id="fb-ok" class="ok"></span></p>`;
+  }
+
+  function wireFeedback(key, refresh) {
+    document.querySelectorAll('.fbtoggle').forEach(a => a.onclick = async e => {
+      e.preventDefault();
+      await post('/api/feedback-status', { ts: a.dataset.ts, num: key === 'deck' ? null : key, status: a.dataset.status });
+      await load(); draw(); refresh();
+    });
+    $('fb-send').onclick = async () => {
+      const text = $('fb-text').value.trim();
+      if (!text) return;
+      const r = await post('/api/feedback', { num: key === 'deck' ? null : key, kind: $('fb-kind').value, text });
+      if (r.ok) { await load(); draw(); refresh(); $('fb-ok').textContent = 'Saved'; }
+    };
+  }
+
+  const FIELDS = [
+    ['name', 'Name'], ['mana_cost', 'Mana cost ({2}{W}{U})'], ['mv', 'Mana value'],
+    ['supertype', 'Supertype'], ['card_type', 'Card type'], ['subtype', 'Subtype'], ['pt', 'P/T'],
+    ['rarity', 'Rarity'], ['colors', 'Colors (WUBRG / Colorless)'], ['identity', 'Color identity'],
+    ['oracle', 'Rules text', 6], ['flavor', 'Flavor text', 2], ['plain', 'In plain English', 3],
+    ['art_direction', 'Art direction', 5], ['job', 'Deck job'], ['tie', 'Family tie'],
+    ['plays_as', 'Plays as (real card)'], ['inspired_by', 'Inspired by', 2], ['notes', 'Design notes', 4],
+  ];
+
+  function editForm(c) {
+    return `<div class="edit">${FIELDS.map(([k, label, rows]) => `<label>${label}${rows
+      ? `<textarea data-k="${k}" rows="${rows}">${esc(c[k])}</textarea>`
+      : `<input data-k="${k}" value="${esc(c[k])}">`}</label>`).join('')}
+      <label>Why (goes in the history)<input id="ed-why" placeholder="e.g. Levi wants a dragon kick"></label>
+      <p><button id="ed-save">Save card</button> <button id="ed-cancel" class="ghost">Cancel</button> <span id="ed-ok" class="ok"></span></p></div>`;
+  }
 
   function detail(c) {
     const d = $('detail');
     const v = S.verifyBy[c.num];
     const a = S.art[String(c.num)];
+    const protos = S.prototypes[String(c.num)] || [];
     const field = (k, label) => c[k] ? `<dt>${label}</dt><dd>${esc(c[k])}</dd>` : '';
     d.innerHTML = `
       <div class="big"></div>
-      <h2>#${c.num} ${esc(c.name)}</h2>
+      <h2>#${c.num} ${esc(c.name)} <button id="ed-open" class="ghost small">${editing ? 'Editing…' : 'Edit card'}</button></h2>
       <div class="meta">${esc(c.group)}${c.plays_as ? ' · plays as <b>' + esc(c.plays_as) + '</b>' : ''} · ${esc(c.tie)}${c.game_changer ? ' · Game Changer' : ''}</div>
       ${c.issues.length ? `<div class="warn">${c.issues.map(esc).join('<br>')}</div>` : ''}
-      ${v && v.status !== 'match' ? `<div class="warn diff"><b>Text differs from ${esc(c.plays_as)}</b><br>
+      ${v && v.status !== 'match' ? `<div class="warn diff"><b>Text differs from ${esc(c.plays_as)}</b>
           <dt>CSV</dt><dd>${esc(v.csv)}</dd><dt>Real card (renamed)</dt><dd>${esc(v.proposed)}</dd></div>` : ''}
       ${v && v.cost ? `<div class="warn">Cost ${esc(v.cost.csv)} vs real ${esc(v.cost.real)}</div>` : ''}
-      ${v && v.game_changer ? `<div class="warn">Game Changer: CSV ${v.game_changer.csv}, real ${v.game_changer.real}</div>` : ''}
-      <dl>
+      ${editing ? editForm(c) : `<dl>
         ${field('job', 'Deck job')}${field('plain', 'In plain English')}${field('art_direction', 'Art direction')}
-        ${field('inspired_by', 'Inspired by')}${field('notes', 'Design notes')}${field('text_source', 'Text source')}
-      </dl>
-      ${a && a.candidates.length ? `<dt>Art candidates</dt><div class="cands">${a.candidates.map(f =>
+        ${field('inspired_by', 'Inspired by')}${field('notes', 'Design notes')}${field('text_source', 'Text source')}</dl>`}
+      ${protos.length ? `<dt>Prototype</dt><div class="protos">${protos.map(f => `<a href="/proto/${esc(f)}" target="_blank"><img src="/proto/${esc(f)}"></a>`).join('')}</div>` : ''}
+      ${a && a.candidates.length ? `<dt>Art candidates (click to pick)</dt><div class="cands">${a.candidates.map(f =>
           `<img src="/art/${esc(f)}" data-f="${esc(f)}" class="${f === a.selected ? 'on' : ''}" title="${esc(f)}">`).join('')}</div>` : ''}
-      <dt>Feedback</dt>
-      ${(S.fbBy[c.num] || []).map(f => `<div class="fbitem ${f.status === 'done' ? 'done' : ''}"><small>${esc(f.ts)} · ${esc(f.kind)} · ${esc(f.status)}</small><br>${esc(f.text)}</div>`).join('')}
-      <p><select id="fb-kind">
-        <option value="text">Rules text / ability</option><option value="art">Art direction</option>
-        <option value="name">Name / flavor</option><option value="power">Power / tuning</option><option value="note">Other</option>
-      </select></p>
-      <textarea id="fb-text" placeholder="What should change on this card?"></textarea>
-      <p><button id="fb-send">Save feedback</button> <span id="fb-ok" style="color:#7c7"></span></p>`;
+      <dt>Feedback</dt>${feedbackBlock(c.num)}`;
     const big = MCard.renderCard(c, { width: 380, art: artOf(c) });
     d.querySelector('.big').appendChild(big);
     MCard.fitText(big);
+    const refresh = () => detail(S.set.cards.find(x => x.num === c.num));
+    $('ed-open').onclick = () => { editing = !editing; refresh(); };
+    if (editing) {
+      $('ed-cancel').onclick = () => { editing = false; refresh(); };
+      $('ed-save').onclick = async () => {
+        const fields = {};
+        d.querySelectorAll('.edit [data-k]').forEach(i => { if (i.value !== (c[i.dataset.k] ?? '')) fields[i.dataset.k] = i.value; });
+        if (!Object.keys(fields).length) { $('ed-ok').textContent = 'Nothing changed'; return; }
+        const r = await post('/api/edit', { num: c.num, fields, reason: $('ed-why').value });
+        const out = await r.json();
+        if (!r.ok) { $('ed-ok').textContent = out.error; return; }
+        editing = false; await load(); draw(); refresh();
+      };
+    }
     d.querySelectorAll('.cands img').forEach(img => img.onclick = async () => {
-      await fetch('/api/select-art', { method: 'POST', body: JSON.stringify({ num: c.num, file: img.dataset.f }) });
-      await load(); draw(); detail(c);
+      await post('/api/select-art', { num: c.num, file: img.dataset.f });
+      await load(); draw(); refresh();
     });
-    $('fb-send').onclick = async () => {
-      const text = $('fb-text').value.trim();
-      if (!text) return;
-      const r = await fetch('/api/feedback', { method: 'POST',
-        body: JSON.stringify({ num: c.num, kind: $('fb-kind').value, text }) });
-      if (r.ok) { await load(); draw(); detail(c); $('fb-ok').textContent = 'Saved'; }
-    };
+    wireFeedback(c.num, refresh);
+  }
+
+  function count(list, key) {
+    const m = {};
+    list.forEach(c => { const k = key(c); if (k !== null && k !== undefined) m[k] = (m[k] || 0) + 1; });
+    return m;
+  }
+  const bars = m => Object.entries(m).map(([k, n]) => `<div class="bar-row"><span>${esc(k)}</span><i style="width:${n * 6}px"></i><b>${n}</b></div>`).join('');
+
+  function deckPane() {
+    current = null; draw();
+    const cards = S.set.cards;
+    const nonland = cards.filter(c => c.card_type !== 'Land');
+    const curve = count(nonland, c => { const v = parseInt(c.mv || '0', 10); return v >= 7 ? '7+' : String(v); });
+    const sorted = Object.fromEntries(Object.entries(curve).sort());
+    const pips = {};
+    nonland.forEach(c => (c.symbols || []).forEach(s => { if ('WUBRG'.includes(s)) pips[s] = (pips[s] || 0) + 1; }));
+    const d = $('detail');
+    d.innerHTML = `
+      <h2>The deck</h2>
+      <div class="meta">${cards.length} cards · ${cards.filter(c => c.card_type === 'Land').length} lands ·
+        ${cards.filter(c => c.supertype === 'Legendary').length} legendary · ${cards.filter(c => c.game_changer).length} Game Changers</div>
+      <dt>Groups</dt>${bars(count(cards, c => c.group))}
+      <dt>Card types</dt>${bars(count(cards, c => c.card_type))}
+      <dt>Curve (nonland)</dt>${bars(sorted)}
+      <dt>Coloured pips (nonland)</dt>${bars(pips)}
+      <dt>Who's in it</dt>${bars(count(cards, c => c.tie))}
+      <dt>Deck notes</dt>${feedbackBlock('deck')}
+      <dt>History</dt>${S.history.map(h => `<div class="hist"><small>${esc(h.sha)} · ${esc(h.date)}</small><br>${esc(h.subject)}</div>`).join('')}`;
+    wireFeedback('deck', deckPane);
   }
 
   await load();
@@ -111,6 +181,8 @@
   options($('f-type'), S.set.cards.map(c => c.card_type));
   ['f-group', 'f-tie', 'f-type', 'f-flag'].forEach(id => $(id).onchange = draw);
   $('f-q').oninput = draw;
-  await document.fonts.ready;
+  $('deck-btn').onclick = deckPane;
+  await MCard.ready();
   draw();
+  deckPane();
 })();
