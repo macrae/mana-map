@@ -115,10 +115,42 @@
       "name": "jaws-v1",
       "opened": "2026-11-14",
       "why": "Sharks, Humans and Blood (pilot, 2026-11-14): more Sharks and Humans for Shabraz's flying and Brallin's trample, and a Blood-token line — a Blood activation discards (Brallin: counter, ping) and draws (Shabraz: counter, life), and Jaws pings again on the sacrifice. Strong and uncompromising: nothing given up unless it buys something bigger.",
-      "state": "OPEN",
-      "state_why": "no proposal — this is an experiment, not a decision",
+      "state": "PROPOSED",
+      "state_why": "accepted as v3.1.0 — `deck-branch sharknado merge jaws-v1 --write` on the pilot's word",
       "base_moved": null,
-      "proposal": null,
+      "proposal": {
+        "at": "2026-11-30",
+        "as_version": "v3.1.0",
+        "why": "",
+        "base_version": 14,
+        "decklist_sha256": "48a37719c5fd1e02c13be00a71183225a81619a19ae9620f8159f9de32199820",
+        "accepted_on": {
+          "study": "056",
+          "question": "is jaws-v1 good to go as the next version? the pilot: good to go, propose it",
+          "decision": "approve",
+          "decided_by": [
+            "pilot",
+            "strategist",
+            "deck-doctor"
+          ],
+          "pilot_words": "hell yes!!!! bro, sharknado and edgar are good to go, mfer!!! propose those too... we about to pimp out these decks sonnn!!!!",
+          "decklist_sha256": "48a37719c5fd1e02c13be00a71183225a81619a19ae9620f8159f9de32199820",
+          "instrument": {
+            "state": "profile only",
+            "objective": null,
+            "grade": null,
+            "reading": null,
+            "harness": {
+              "cast_proofs": null,
+              "iterations": 10000,
+              "model_version": "3f05b0159354",
+              "seed": 20260826
+            },
+            "decklist_sha256": "48a37719c5fd1e02c13be00a71183225a81619a19ae9620f8159f9de32199820",
+            "current": true
+          }
+        }
+      },
       "base_version": 14,
       "size": 100,
       "add": 21,
@@ -523,27 +555,21 @@
       ],
       "has_cards": true,
       "study": {
-        "id": "055",
-        "question": "monologue tax in Shabraz!?!??!",
+        "id": "056",
+        "question": "is jaws-v1 good to go as the next version? the pilot: good to go, propose it",
         "branch": "jaws-v1",
-        "file": "055-monologue-tax-in-shabraz.json",
-        "decision": "no-change",
+        "file": "056-is-jaws-v1-good-to-go-as-the-next-version-the-pi.json",
+        "decision": "approve",
         "decided_by": [
           "pilot",
           "strategist",
           "deck-doctor"
         ],
-        "pilot_words": "cool, no change.",
-        "decided_at": "2026-11-29",
-        "opened": "2026-11-29",
-        "swap": {
-          "out": null,
-          "in": "Monologue Tax"
-        },
-        "goldfish_saw": [
-          1,
-          1
-        ]
+        "pilot_words": "hell yes!!!! bro, sharknado and edgar are good to go, mfer!!! propose those too... we about to pimp out these decks sonnn!!!!",
+        "decided_at": "2026-11-30",
+        "opened": "2026-11-30",
+        "swap": null,
+        "goldfish_saw": null
       },
       "summary": {
         "title": "Sharks, Humans and Blood, with the wheels kept in hand and a turn-two body",
@@ -8770,6 +8796,23 @@
   ],
   "studies": [
     {
+      "id": "056",
+      "question": "is jaws-v1 good to go as the next version? the pilot: good to go, propose it",
+      "branch": "jaws-v1",
+      "file": "056-is-jaws-v1-good-to-go-as-the-next-version-the-pi.json",
+      "decision": "approve",
+      "decided_by": [
+        "pilot",
+        "strategist",
+        "deck-doctor"
+      ],
+      "pilot_words": "hell yes!!!! bro, sharknado and edgar are good to go, mfer!!! propose those too... we about to pimp out these decks sonnn!!!!",
+      "decided_at": "2026-11-30",
+      "opened": "2026-11-30",
+      "swap": null,
+      "goldfish_saw": null
+    },
+    {
       "id": "055",
       "question": "monologue tax in Shabraz!?!??!",
       "branch": "jaws-v1",
@@ -11133,7 +11176,7 @@
     }
   },
   "decisions": {
-    "count": 21,
+    "count": 22,
     "awaiting_outcome": [
       {
         "id": "001",
@@ -11222,21 +11265,6 @@
     ],
     "latest": [
       {
-        "id": "017",
-        "at": "2026-10-27T12:23:37-07:00",
-        "kind": "merge",
-        "branch": "sharks-v1",
-        "as_version": "v2.2.0",
-        "predicted": {
-          "endpoint": "kill_by_6",
-          "grade": "not met",
-          "forge_delta": null,
-          "forge_ci95": null,
-          "pod": null
-        },
-        "realised": null
-      },
-      {
         "id": "018",
         "at": "2026-11-05T10:57:34-08:00",
         "kind": "propose",
@@ -11295,6 +11323,21 @@
           "pod": null
         },
         "realised": null
+      },
+      {
+        "id": "022",
+        "at": "2026-11-30T11:18:30-08:00",
+        "kind": "propose",
+        "branch": "jaws-v1",
+        "as_version": "v3.1.0",
+        "predicted": {
+          "endpoint": null,
+          "grade": null,
+          "forge_delta": null,
+          "forge_ci95": null,
+          "pod": null
+        },
+        "realised": null
       }
     ]
   },
@@ -11303,7 +11346,7 @@
     "measured under an older simulator: goldfish, mana, benchmark — the figures were right when taken; `manamap pilot regen --slug sharknado` re-reads them when you want, never on its own",
     "DeckCheck copy is V12, sleeved is V14 — `manamap pilot deck-export sharknado --format moxfield`, paste it on DeckCheck, then `manamap pilot deck-link sharknado deckcheck <url>`",
     "DTI (2026-10-28) describes an older list — scan on DeckCheck, then `manamap pilot deckcheck sharknado --write`",
-    "branch `jaws-v1` is open (latest study 055) — keep staging, or `manamap pilot deck-branch sharknado propose jaws-v1 --study <NNN>` on the pilot's word, or `withdraw`",
+    "`jaws-v1` is PROPOSED as v3.1.0 — when the list is in the sleeves, `manamap pilot deck-branch sharknado merge jaws-v1 --write`",
     "study 030 is open: Flare of Duplication (copy target instant or sorcery; free by sacrific — `manamap pilot study sharknado call 030 …`, then `install`",
     "study 006 is open: Audit: things seem sideways. The strategy, in the pilot's words: land  — `manamap pilot study sharknado call 006 …`, then `install`",
     "engine.json's reading was written for another list — `/engine-reading sharknado` rewrites it over the computed graph",

@@ -1,0 +1,172 @@
+{
+  "id": "021",
+  "slug": "edgar-vampires",
+  "branch": "threat-v1",
+  "question": "is threat-v1 good to go as the next version? the pilot: good to go, propose it",
+  "opened": "2026-11-30",
+  "decided_at": "2026-11-30",
+  "cards": [],
+  "swap": null,
+  "contributions": [],
+  "call": {
+    "decision": "approve",
+    "decided_by": [
+      "pilot",
+      "strategist",
+      "deck-doctor"
+    ],
+    "pilot_words": "hell yes!!!! bro, sharknado and edgar are good to go, mfer!!! propose those too... we about to pimp out these decks sonnn!!!!",
+    "reading": "The branch is the sum of its card-by-card studies on threat-v1, each called in the pilot's words; the pilot declares the whole list good to go as the deck's next version.",
+    "at": "2026-11-30"
+  },
+  "slug_name": "is-threat-v1-good-to-go-as-the-next-version-the",
+  "facts": [
+    {
+      "id": "S-6a2eba79-01",
+      "kind": "record",
+      "text": "8 game(s): 1W 5L; how they ended: wipe 3, combo 1, raced 1, stalled 1, won 1; not yet debriefed: 007",
+      "tier": "data",
+      "source": "log.jsonl + log_causes.json",
+      "as_of": "2026-11-12",
+      "n": 8,
+      "figure": {
+        "win": 1,
+        "loss": 5
+      }
+    },
+    {
+      "id": "S-6a2eba79-02",
+      "kind": "deckcheck",
+      "text": "DeckCheck bracket 3 score 44/96 as of 2026-11-11",
+      "tier": "data",
+      "source": "deckcheck.json",
+      "as_of": "2026-11-11",
+      "figure": 44
+    },
+    {
+      "id": "S-6a2eba79-03",
+      "kind": "recon",
+      "text": "recon as of 2026-11-20: Bracket-3 Edgar in late 2026 is a lord-dense Vampire swarm that wins by combat with a drain rider, not a drain deck with Vampires as fuel. EDHREC's 'Upgraded' (bracket 3) filter holds 5,876 self-tagged decks, averages 35 lands and 34 creatures, and its top ten",
+      "tier": "coach",
+      "source": "deck_recon.json",
+      "as_of": "2026-11-20"
+    },
+    {
+      "id": "S-6a2eba79-04",
+      "kind": "goldfish_profile",
+      "text": "goldfish, 0 of 0 named card(s) read: 7 rows better, 7 worse, 4 no call over 10000 paired games. No blockers, no removal, no opponents: the rows are one input, never the call.",
+      "tier": "data",
+      "source": "branches/threat-v1/net_change.json",
+      "instrument": "goldfish",
+      "current": true,
+      "n": 10000
+    },
+    {
+      "id": "S-6a2eba79-05",
+      "kind": "goldfish_row",
+      "text": "damage @T10: 44.71 -> 38.01, a change of -6.70 (-15%) [-7.5887, -5.8175] — worse",
+      "tier": "data",
+      "source": "branches/threat-v1/net_change.json#damage @T10",
+      "instrument": "goldfish",
+      "figure": -6.7031,
+      "ci95": [
+        -7.5887,
+        -5.8175
+      ],
+      "measure": "damage @T10",
+      "verdict": "worse"
+    },
+    {
+      "id": "S-6a2eba79-06",
+      "kind": "goldfish_row",
+      "text": "killed by T10: 89 games in 100 -> 86 in 100, a swing of 4 games per 100 [-0.0439, -0.0271] — worse",
+      "tier": "data",
+      "source": "branches/threat-v1/net_change.json#killed by T10",
+      "instrument": "goldfish",
+      "figure": -0.0355,
+      "ci95": [
+        -0.0439,
+        -0.0271
+      ],
+      "measure": "killed by T10",
+      "verdict": "worse"
+    },
+    {
+      "id": "S-6a2eba79-07",
+      "kind": "goldfish_row",
+      "text": "board power @T6: 11.70 -> 9.99, a change of -1.72 (-15%) [-1.8985, -1.5385] — worse",
+      "tier": "data",
+      "source": "branches/threat-v1/net_change.json#board power @T6",
+      "instrument": "goldfish",
+      "figure": -1.7185,
+      "ci95": [
+        -1.8985,
+        -1.5385
+      ],
+      "measure": "board power @T6",
+      "verdict": "worse"
+    },
+    {
+      "id": "S-6a2eba79-08",
+      "kind": "goldfish_row",
+      "text": "extra cards by T8: 2.94 -> 2.59, a change of -0.35 (-12%) [-0.43, -0.2736] — worse",
+      "tier": "data",
+      "source": "branches/threat-v1/net_change.json#extra cards by T8",
+      "instrument": "goldfish",
+      "figure": -0.3518,
+      "ci95": [
+        -0.43,
+        -0.2736
+      ],
+      "measure": "extra cards by T8",
+      "verdict": "worse"
+    },
+    {
+      "id": "S-6a2eba79-09",
+      "kind": "goldfish_row",
+      "text": "missed drop by T5: no call — the gap of 0.003 is smaller than the 0.015 this run can resolve [-0.0141, 0.0073] — noise",
+      "tier": "data",
+      "source": "branches/threat-v1/net_change.json#missed drop by T5",
+      "instrument": "goldfish",
+      "figure": -0.0034,
+      "ci95": [
+        -0.0141,
+        0.0073
+      ],
+      "measure": "missed drop by T5",
+      "verdict": "noise"
+    },
+    {
+      "id": "S-6a2eba79-10",
+      "kind": "goldfish_row",
+      "text": "mulliganed: no call — the gap of 0.001 is smaller than the 0.011 this run can resolve [-0.0069, 0.0089] — noise",
+      "tier": "data",
+      "source": "branches/threat-v1/net_change.json#mulliganed",
+      "instrument": "goldfish",
+      "figure": 0.001,
+      "ci95": [
+        -0.0069,
+        0.0089
+      ],
+      "measure": "mulliganed",
+      "verdict": "noise"
+    }
+  ],
+  "goldfish_coverage": {
+    "named": 0,
+    "seen": [],
+    "partial": [],
+    "dark": [],
+    "invisible": [],
+    "unknown": [],
+    "share": null
+  },
+  "absent": [],
+  "decklist_sha256": "32911ec2a5f8ecc6557db970e8ec59ea151da6a542a7341be1ce701f538d683e",
+  "base_decklist_sha256": "1df3a33540a6148a34c9476182cba433c2574ae4f8895c42471b5008d5c4df82",
+  "_meta": {
+    "v": 1,
+    "built_at": "2026-11-30T11:18:48-08:00",
+    "facts": 10
+  }
+}
