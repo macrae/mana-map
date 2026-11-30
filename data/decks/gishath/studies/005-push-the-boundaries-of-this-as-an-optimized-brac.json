@@ -4,7 +4,7 @@
   "branch": "chimil-v1",
   "question": "push the boundaries of this as an optimized bracket 3, 3 game changers, possibly some infinite combos, possibly some fun interesting unexpected win cons... making big dinos appear and stomp, and have trample is fun... i don't want to change the formula... I just want to empower and make it stronger, better, meaner, faster",
   "opened": "2026-11-29",
-  "decided_at": null,
+  "decided_at": "2026-11-30",
   "cards": [],
   "swap": null,
   "contributions": [
@@ -185,15 +185,20 @@
     }
   ],
   "call": {
-    "decision": "open",
-    "decided_by": [],
-    "pilot_words": "",
-    "reading": ""
+    "decision": "approve",
+    "decided_by": [
+      "pilot",
+      "strategist",
+      "deck-doctor"
+    ],
+    "pilot_words": "that's great! gishath is proposed!!!! this is banger bro, banger!",
+    "reading": "Nine swaps, each its own study: bigger, meaner Dinosaurs (Henge, Ghalta, Herdcaller, Kogla and Yidaro, Etali), Aura Shards as the third Game Changer, Chimil, and a red mana pass. The formula is kept: ramp into big trampling Dinosaurs. The late game is stronger; the early game was studied and left as it is.",
+    "at": "2026-11-30"
   },
   "slug_name": "push-the-boundaries-of-this-as-an-optimized-brac",
   "facts": [
     {
-      "id": "S-bb4e69a7-01",
+      "id": "S-3cd093b5-01",
       "kind": "record",
       "text": "3 game(s): 1W 2L; how they ended: politics 2, won 1; not yet debriefed: 003",
       "tier": "data",
@@ -206,7 +211,7 @@
       }
     },
     {
-      "id": "S-bb4e69a7-02",
+      "id": "S-3cd093b5-02",
       "kind": "deckcheck",
       "text": "DeckCheck bracket 3 score 36/96 as of 2026-11-06",
       "tier": "data",
@@ -215,9 +220,9 @@
       "figure": 36
     },
     {
-      "id": "S-bb4e69a7-03",
+      "id": "S-3cd093b5-03",
       "kind": "goldfish_profile",
-      "text": "goldfish, 0 of 0 named card(s) read: 2 rows better, 3 worse, 7 no call over 10000 paired games. No blockers, no removal, no opponents: the rows are one input, never the call.",
+      "text": "goldfish, 0 of 0 named card(s) read: 2 rows better, 5 worse, 5 no call over 10000 paired games. No blockers, no removal, no opponents: the rows are one input, never the call.",
       "tier": "data",
       "source": "branches/chimil-v1/net_change.json",
       "instrument": "goldfish",
@@ -225,91 +230,91 @@
       "n": 10000
     },
     {
-      "id": "S-bb4e69a7-04",
+      "id": "S-3cd093b5-04",
       "kind": "goldfish_row",
-      "text": "damage @T10: no call — the gap of 1.746 is smaller than the 3.373 this run can resolve [-4.1056, 0.6138] — noise",
+      "text": "damage @T10: 112.48 -> 137.87, a change of +25.39 (+23%) [19.833, 30.9434] — better",
       "tier": "data",
       "source": "branches/chimil-v1/net_change.json#damage @T10",
       "instrument": "goldfish",
-      "figure": -1.7459,
+      "figure": 25.3882,
       "ci95": [
-        -4.1056,
-        0.6138
+        19.833,
+        30.9434
       ],
       "measure": "damage @T10",
-      "verdict": "noise"
+      "verdict": "better"
     },
     {
-      "id": "S-bb4e69a7-05",
+      "id": "S-3cd093b5-05",
       "kind": "goldfish_row",
-      "text": "killed by T10: no call — the gap of 0.001 is smaller than the 0.002 this run can resolve [-0.0025, -0.0003] — noise",
+      "text": "killed by T10: 98 games in 100 -> 96 in 100, a swing of 1 games per 100 [-0.0177, -0.0083] — worse",
       "tier": "data",
       "source": "branches/chimil-v1/net_change.json#killed by T10",
       "instrument": "goldfish",
-      "figure": -0.0014,
+      "figure": -0.013,
       "ci95": [
-        -0.0025,
-        -0.0003
+        -0.0177,
+        -0.0083
       ],
       "measure": "killed by T10",
-      "verdict": "noise"
+      "verdict": "worse"
     },
     {
-      "id": "S-bb4e69a7-06",
+      "id": "S-3cd093b5-06",
       "kind": "goldfish_row",
-      "text": "board power @T6: 21.92 -> 21.45, a change of -0.47 (-2%) [-0.5789, -0.3699] — worse",
+      "text": "board power @T6: 22.61 -> 21.80, a change of -0.81 (-4%) [-1.2828, -0.3292] — worse",
       "tier": "data",
       "source": "branches/chimil-v1/net_change.json#board power @T6",
       "instrument": "goldfish",
-      "figure": -0.4744,
+      "figure": -0.806,
       "ci95": [
-        -0.5789,
-        -0.3699
+        -1.2828,
+        -0.3292
       ],
       "measure": "board power @T6",
       "verdict": "worse"
     },
     {
-      "id": "S-bb4e69a7-07",
+      "id": "S-3cd093b5-07",
       "kind": "goldfish_row",
-      "text": "extra cards by T8: no call — the gap of 0.013 is smaller than the 0.044 this run can resolve [-0.0439, 0.0179] — noise",
+      "text": "extra cards by T8: 3.23 -> 4.76, a change of +1.53 (+47%) [1.3628, 1.6972] — better",
       "tier": "data",
       "source": "branches/chimil-v1/net_change.json#extra cards by T8",
       "instrument": "goldfish",
-      "figure": -0.013,
+      "figure": 1.53,
       "ci95": [
-        -0.0439,
-        0.0179
+        1.3628,
+        1.6972
       ],
       "measure": "extra cards by T8",
-      "verdict": "noise"
-    },
-    {
-      "id": "S-bb4e69a7-08",
-      "kind": "goldfish_row",
-      "text": "missed drop by T5: 47 games in 100 -> 46 in 100, a swing of 1 games per 100 [-0.01, -0.006] — better",
-      "tier": "data",
-      "source": "branches/chimil-v1/net_change.json#missed drop by T5",
-      "instrument": "goldfish",
-      "figure": -0.008,
-      "ci95": [
-        -0.01,
-        -0.006
-      ],
-      "measure": "missed drop by T5",
       "verdict": "better"
     },
     {
-      "id": "S-bb4e69a7-09",
+      "id": "S-3cd093b5-08",
       "kind": "goldfish_row",
-      "text": "mulliganed: no call — the gap of 0.000 is smaller than the 0.000 this run can resolve [0.0, 0.0] — noise",
+      "text": "missed drop by T5: no call — the gap of 0.018 is smaller than the 0.018 this run can resolve [-0.0304, -0.005] — noise",
+      "tier": "data",
+      "source": "branches/chimil-v1/net_change.json#missed drop by T5",
+      "instrument": "goldfish",
+      "figure": -0.0177,
+      "ci95": [
+        -0.0304,
+        -0.005
+      ],
+      "measure": "missed drop by T5",
+      "verdict": "noise"
+    },
+    {
+      "id": "S-3cd093b5-09",
+      "kind": "goldfish_row",
+      "text": "mulliganed: no call — the gap of 0.005 is smaller than the 0.015 this run can resolve [-0.015, 0.0056] — noise",
       "tier": "data",
       "source": "branches/chimil-v1/net_change.json#mulliganed",
       "instrument": "goldfish",
-      "figure": 0.0,
+      "figure": -0.0047,
       "ci95": [
-        0.0,
-        0.0
+        -0.015,
+        0.0056
       ],
       "measure": "mulliganed",
       "verdict": "noise"
@@ -325,11 +330,11 @@
     "share": null
   },
   "absent": [],
-  "decklist_sha256": "e9527ba4e571999cb1279691ff801fda0c3e4bb289142145c4f72588ec30e549",
+  "decklist_sha256": "a8e095521fdaf095e941c7a36d6c8f9c749fbb0ea33717b0906fcbf76d1270c6",
   "base_decklist_sha256": "d58a86fb118247cd6bde75b3694d2f449127ad54e57db553f60b4598cb1d77cb",
   "_meta": {
     "v": 1,
-    "built_at": "2026-11-29T15:28:36-08:00",
+    "built_at": "2026-11-30T11:13:52-08:00",
     "facts": 9
   }
 }
