@@ -103,6 +103,27 @@
         "grep -n -i -E 'blasphemous act|temple altisaur|wrathful raptor' data/decks/gishath/log.jsonl"
       ],
       "from": "/private/tmp/claude-501/-Users-michellemacrae-mana-map/ffc516da-1268-41ae-b6ca-f0ca7b2474c9/scratchpad/analyst-act.md"
+    },
+    {
+      "agent": "rules-question",
+      "model": "haiku",
+      "slice": "board from Jarvis; stack 004",
+      "text": "rules-question, Blasphemous Act + Temple Altisaur (+ Wrathful Raptors) on the chimil-v1 board (verbatim summary):\nQ1 yes: Temple takes the full 13 and dies (its ability covers \"another Dinosaur you control\"); every other Dinosaur survives with 1 damage (Gishath, Devil Dinosaur, Crested Herdcaller and token, Ghalta). Note: it read the sleeved decklist, which has Ghalta, Primal Hunger; survival holds for any Ghalta.\nQ2 yes: with Wrathful Raptors, 19 damage across seven triggers (Temple 13 + six 1s incl. Raptors itself), all at players; ruling 2023-11-10 \"triggers for itself and for each of those Dinosaurs, regardless of whether or not Wrathful Raptors was dealt lethal damage\"; CR 608.2h last known information for Temple.\nQ3 yes: prevention applies to the simultaneous damage — CR 604.2 \"These effects are active as long as the permanent with the ability remains on the battlefield and has the ability\"; CR 611.3b; lethal damage checked afterwards as a state-based action (CR 704.5g).",
+      "cites": {
+        "facts": [],
+        "strategy": [],
+        "rules": [
+          "604.2",
+          "608.2h",
+          "611.3b",
+          "704.5g"
+        ]
+      },
+      "added_at": "2026-11-29T17:03:29-08:00",
+      "commands": [
+        "manamap pilot lookup-rule 608.2h 611.3b 604.2 704.5g --json"
+      ],
+      "from": "/private/tmp/claude-501/-Users-michellemacrae-mana-map/ffc516da-1268-41ae-b6ca-f0ca7b2474c9/scratchpad/rules-act.md"
     }
   ],
   "call": {
