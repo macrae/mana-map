@@ -574,3 +574,12 @@ def test_the_crown_opens_along_its_own_silhouette_not_its_box(private):
     assert a(100, 20) == 0            # the crown itself: open
     assert a(45, 12) == 255           # black inside the crown's box, in the border: kept
     assert a(30, 150) == 0            # the frame: open
+
+
+def test_a_dual_lands_polish_keeps_its_two_colours():
+    """Tilden Park (black/green) came back even bronze: the land prompt named no colours."""
+    from manamap.studio import polish
+    dual = {"name": "Tilden Park", "colors": "Colorless", "identity": "BG", "card_type": "Land"}
+    one = {"name": "Chinatown", "colors": "Colorless", "identity": "R", "card_type": "Land"}
+    assert "left half tinted black and the right half tinted green" in polish.prompt(dual)
+    assert "tinted red" in polish.prompt(one)

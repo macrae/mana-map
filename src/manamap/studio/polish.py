@@ -81,6 +81,15 @@ def prompt(card: dict) -> str:
     frame, material = MATERIAL[tone(card)]
     legendary = "Legendary" in (card.get("supertype") or card.get("type_line") or "")
     raw = (card.get("colors") or "").upper()
+    ident = "".join(c for c in (card.get("identity") or "").upper() if c in NAMES)
+    if tone(card) == "land" and len(ident) == 2:
+        # A dual land shows its two colours, split down the middle (Tilden, 2026-11-29: the
+        # polish turned its black/green split into even bronze).
+        material = (f"carved stone and aged bronze texture, with the frame's colours kept exactly "
+                    f"as drawn: the left half tinted {NAMES[ident[0]]} and the right half tinted "
+                    f"{NAMES[ident[1]]}, meeting softly in the middle")
+    elif tone(card) == "land" and len(ident) == 1:
+        material = (f"carved stone and aged bronze texture, tinted {NAMES[ident[0]]} as drawn")
     if tone(card) == "gold" and len(raw) == 2 and all(c in NAMES for c in raw):
         material += (f", with the thin inner pinline split half {NAMES[raw[0]]} and half "
                      f"{NAMES[raw[1]]} exactly as it is drawn")
