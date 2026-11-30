@@ -202,7 +202,7 @@
            <span class="signed">“${esc(signed.words)}” <small>${esc(String(signed.at).slice(0, 16).replace('T', ' '))}</small></span><span id="ap-${which}-msg" class="err"></span></div>`
       : `<div class="approve"><button class="toggle" data-approve="${which}" data-on="false">${label}</button><input id="ap-${which}" placeholder="optional note"><span id="ap-${which}-msg" class="err"></span></div>`;
     const finals = s.framed ? `<div class="finals">${s.framed ? `<figure><img src="/art/${esc(s.framed)}"><figcaption>framed</figcaption></figure>` : ''}${s.polished ? `<figure><img src="/art/${esc(s.polished)}"><figcaption>polished</figcaption></figure>` : ''}</div>` : '';
-    return `<dt>Pipeline — ${s.stage > 9 ? 'DONE' : 'stage ' + s.stage + ': ' + esc(s.label)}${s.spent_usd ? ' · $' + s.spent_usd.toFixed(2) : ''}</dt>
+    return `<dt>Pipeline — ${s.stage > 9 ? 'DONE (final approved)' : 'waiting on stage ' + s.stage + ': ' + esc(s.label)}${s.spent_usd ? ' · $' + s.spent_usd.toFixed(2) : ''}</dt>
       <div class="stages">${ticks}</div>${s.missing ? `<div class="next">${esc(s.missing)}</div>` : ''}
       ${s.stage >= 6 || s.art_approved ? sign('art', 'Approve art', s.art_approved) : ''}
       ${finals}

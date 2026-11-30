@@ -174,7 +174,8 @@ def status_main(args) -> int:
         s = stage_of(args.slug, c)
         ticks = "".join("✓" if s["done"][n] else "·" for n in range(1, 10))
         print(f"#{c['num']:>3} {c['name'][:38]:38s} [{ticks}] "
-              + ("DONE" if s["stage"] > 9 else f"stage {s['stage']}: {s['label']}")
+              + ("DONE (final approved)" if s["stage"] > 9
+                 else f"waiting on stage {s['stage']}: {s['label']}")
               + (f"  ${s['spent_usd']:.2f}" if s["spent_usd"] else ""))
         if args.cards and s["missing"]:
             print(f"      next: {s['missing']}")
