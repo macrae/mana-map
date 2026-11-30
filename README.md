@@ -836,6 +836,19 @@ to check a reskin's text and to place a custom card beside its nearest real card
 space. It runs its own viewer on `127.0.0.1` (`manamap studio serve <set>`). See
 `docs/studio.md`; each set's own `AGENTS.md` is where its work picks up.
 
+Every card goes through **one nine-stage pipeline** (2026-11-29):
+1. reference photos;
+2. base images;
+3. the prompt;
+4. a style card, written from the card's nearest real cards' art (that art is never sent anywhere);
+5. generated art at the modern frame's 626:457 art box;
+6. **the designer approves the art**;
+7. the house frame;
+8. an AI polish of the frame only, with every letter, pip, icon and the art pasted back pixel-exact;
+9. QA, a print file with 1/8in bleed, and **the designer's final sign-off**.
+
+`manamap studio status <set>` shows where every card stands. Paid calls are dry runs without `--go`.
+
 ## Where to read next
 
 `docs/README.md` indexes and sorts all of it — current reference above, historical design

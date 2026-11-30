@@ -81,7 +81,10 @@ src/manamap/          # the Python package (pip install -e ".[dev]")
                       #           deck_manifest.py (data/decks/index.json)
   studio/             # `manamap studio`: a PRIVATE custom card set (private/<set>/, gitignored —
                       #   family names, places, faces) — ingest, verify a reskin against the real
-                      #   card, a viewer with feedback, art prompts, print renders. One-way: the
+                      #   card, a viewer with feedback, and THE CARD PIPELINE: pipeline.py (nine
+                      #   stages, card.json the one state writer, the two sign-offs), art.py (style
+                      #   card -> prompt -> OpenAI art at 626:457), polish.py (frame, masked frame
+                      #   polish with protected pixels pasted back, QA, print render). One-way: the
                       #   studio reads card_pool; nothing else imports the studio (test_studio.py)
 tests/                # two tiers; counts and runtimes ONLY in docs/testing.md
 data/                 # artifacts; mostly gitignored, viz-served files tracked
@@ -342,6 +345,6 @@ archived deck is read-only until `deck-state revive`.
 - `docs/prd.md` — what is being built (Sept 2026); `PLAN.md` — current state and next steps
 - `/publish-deck` — the deck lifecycle end to end, every phase with its gate
 - `docs/architecture.md`, `docs/pipeline.md`, `docs/data-artifacts.md`, `docs/viz.md` — the card pipeline, every `data/` file, the frontend
-- `docs/studio.md` — the custom-card studio: a PRIVATE gift-deck sandbox in gitignored `private/<set>/`; never feeds the corpus, training or pages; each set's `AGENTS.md` is where its work picks up
+- `docs/studio.md` — the custom-card studio: a PRIVATE gift-deck sandbox in gitignored `private/<set>/`; never feeds the corpus, training or pages; the nine-stage card pipeline (`studio status`); each set's `AGENTS.md` is where its work picks up
 - `docs/agent-inventory.md` — every agent and skill; read before touching a charter. `docs/agent-cost.md` — where LLM spend lives
 - `docs/README.md` — indexes every doc, current reference above history
