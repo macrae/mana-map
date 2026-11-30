@@ -124,6 +124,27 @@
         "manamap pilot lookup-rule 608.2h 611.3b 604.2 704.5g --json"
       ],
       "from": "/private/tmp/claude-501/-Users-michellemacrae-mana-map/ffc516da-1268-41ae-b6ca-f0ca7b2474c9/scratchpad/rules-act.md"
+    },
+    {
+      "agent": "strategist",
+      "model": "sonnet",
+      "slice": "context summary plays pilot; GC list",
+      "text": "strategist, the open Game Changer slot (verbatim summary): Best: Aura Shards (\"Whenever a creature you control enters, you may destroy target artifact or enchantment\") — restores the artifact/enchantment answer the branch lost with Thrashing Brontodon, scales with every creature a Gishath reveal drops, no combo, inside B3 (strategy:deckbuilding.power-level; strategy:deckbuilding.interaction-suite); dead when the table has no artifacts/enchantments; \"may\" never hits our own. Proposed cut: Congregation at Dawn, or Garruk's Uprising if the pilot prizes Congregation. Runner-up: Biorhythm (each player's life becomes their creature count) as the unexpected one-card win con, for Garruk's Uprising (strategy:deckbuilding.threat-density). Not: Ancient Tomb (colourless land slot; green is the weak spot), The One Ring (strategy:conversion.raising-the-ceiling points to inputs), Survival of the Fittest. Open: does the pod run enough artifacts/enchantments to keep Aura Shards live?",
+      "cites": {
+        "facts": [],
+        "strategy": [
+          "strategy:conversion.raising-the-ceiling",
+          "strategy:deckbuilding.interaction-suite",
+          "strategy:deckbuilding.power-level",
+          "strategy:deckbuilding.threat-density"
+        ],
+        "rules": []
+      },
+      "added_at": "2026-11-29T18:39:02-08:00",
+      "commands": [
+        "manamap pilot query-strategy --json"
+      ],
+      "from": "/private/tmp/claude-501/-Users-michellemacrae-mana-map/ffc516da-1268-41ae-b6ca-f0ca7b2474c9/scratchpad/strat-gc.md"
     }
   ],
   "call": {

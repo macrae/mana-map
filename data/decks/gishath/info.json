@@ -425,22 +425,20 @@
       ],
       "has_cards": true,
       "study": {
-        "id": "011",
-        "question": "Etali, Primal Conqueror for Wrathful Raptors (from study 005: free spells from every library on entry; enrage idles and Temple is gone)",
+        "id": "012",
+        "question": "Gaea's Cradle for a Forest as the third Game Changer (from study 005)",
         "branch": "chimil-v1",
-        "file": "011-etali-primal-conqueror-for-wrathful-raptors-from.json",
-        "decision": "approve",
+        "file": "012-gaea-s-cradle-for-a-forest-as-the-third-game-cha.json",
+        "decision": "decline",
         "decided_by": [
-          "pilot",
-          "card-scout",
-          "goldfish"
+          "pilot"
         ],
-        "pilot_words": "yes, Etali for Raptors",
+        "pilot_words": "pass on cradle, any other game changer is welcome though",
         "decided_at": "2026-11-29",
         "opened": "2026-11-29",
         "swap": {
-          "out": "Wrathful Raptors",
-          "in": "Etali, Primal Conqueror // Etali, Primal Sickness"
+          "out": "Forest",
+          "in": "Gaea's Cradle"
         },
         "goldfish_saw": [
           2,
@@ -2529,6 +2527,27 @@
   ],
   "studies": [
     {
+      "id": "012",
+      "question": "Gaea's Cradle for a Forest as the third Game Changer (from study 005)",
+      "branch": "chimil-v1",
+      "file": "012-gaea-s-cradle-for-a-forest-as-the-third-game-cha.json",
+      "decision": "decline",
+      "decided_by": [
+        "pilot"
+      ],
+      "pilot_words": "pass on cradle, any other game changer is welcome though",
+      "decided_at": "2026-11-29",
+      "opened": "2026-11-29",
+      "swap": {
+        "out": "Forest",
+        "in": "Gaea's Cradle"
+      },
+      "goldfish_saw": [
+        2,
+        2
+      ]
+    },
+    {
       "id": "011",
       "question": "Etali, Primal Conqueror for Wrathful Raptors (from study 005: free spells from every library on entry; enrage idles and Temple is gone)",
       "branch": "chimil-v1",
@@ -3939,7 +3958,7 @@
   "next": [
     "measured under an older simulator: goldfish, mana, benchmark — the figures were right when taken; `manamap pilot regen --slug gishath` re-reads them when you want, never on its own",
     "1 logged game(s) not yet debriefed (003) — `/debrief gishath`",
-    "branch `chimil-v1` is open (latest study 011) — keep staging, or `manamap pilot deck-branch gishath propose chimil-v1 --study <NNN>` on the pilot's word, or `withdraw`",
+    "branch `chimil-v1` is open (latest study 012) — keep staging, or `manamap pilot deck-branch gishath propose chimil-v1 --study <NNN>` on the pilot's word, or `withdraw`",
     "study 005 is open: push the boundaries of this as an optimized bracket 3, 3 game changers — `manamap pilot study gishath call 005 …`, then `install`",
     "diagnosis.json describes an older list — `/diagnose-deck gishath`",
     "engine.json's reading was written for another list — `/engine-reading gishath` rewrites it over the computed graph",
