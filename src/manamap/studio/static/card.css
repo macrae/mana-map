@@ -265,3 +265,37 @@
 .mcard.fx.f-showcase .crown path, .mcard.fx.f-showcase .crown circle { fill: #e5c56e; }
 .mcard.fx.f-showcase .crown path:first-child { stroke: #e5c56e; fill: none; }
 .mcard.fx.f-showcase .setsym .sym { filter: drop-shadow(0 0 0.06em #f1d58a); }
+
+/* ── THE FRAME FAMILY (Modern is the house frame, 2026-11-29). ─────────────────────── */
+/* A land that makes one colour: the land frame, tinted with that colour. */
+.mcard.fx.tone-land.land-1 .frame {
+  background: var(--grain),
+    radial-gradient(120% 70% at 30% 18%, rgba(255,255,255,0.3), transparent 60%),
+    linear-gradient(160deg, color-mix(in srgb, var(--c1) 55%, #c7ad84) 0%,
+      color-mix(in srgb, var(--c1) 45%, #8f744d) 50%, color-mix(in srgb, var(--c1) 30%, #3e3020) 100%);
+}
+/* A dual land: half one colour, half the other, meeting soft in the middle. */
+.mcard.fx.tone-land.land-2 .frame {
+  background: var(--grain),
+    radial-gradient(120% 70% at 30% 18%, rgba(255,255,255,0.28), transparent 60%),
+    linear-gradient(180deg, transparent 55%, rgba(30,20,10,0.45) 100%),
+    linear-gradient(90deg, color-mix(in srgb, var(--c1) 60%, #b39771) 0%, color-mix(in srgb, var(--c1) 60%, #b39771) 42%,
+      color-mix(in srgb, var(--c2) 60%, #b39771) 58%, color-mix(in srgb, var(--c2) 60%, #b39771) 100%);
+}
+/* Land plates and text box read a shade earthier. */
+.mcard.fx.tone-land { --plate: #f1e7cf; --plate2: #d6c39b; }
+/* Two-colour gold: the gold frame keeps a split pinline in its two colours. */
+.mcard.fx.duo .frame::before {
+  content: ""; position: absolute; inset: 0.22em; border-radius: 0.42em; pointer-events: none;
+  padding: 0.13em;
+  background: linear-gradient(90deg, var(--c1) 0%, var(--c1) 46%, var(--c2) 54%, var(--c2) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  box-shadow: inset 0 0 0 0.03em rgba(0,0,0,0.4);
+}
+/* A basic land: the one big mana symbol in the text box, as real basics carry. */
+.mcard.fx.basic .textbox { display: grid; place-items: center; }
+.mcard.fx.basic .bigpip .ms {
+  width: 4.2em; height: 4.2em; font-size: 1em; box-shadow: -0.18em 0.24em 0 rgba(0,0,0,0.85);
+}
+.mcard.fx.basic .bigpip .ms svg { width: 3.2em; height: 3.2em; }

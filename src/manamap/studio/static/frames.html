@@ -27,6 +27,8 @@
   <span style="color:#999;font-size:13px">Large preview above; real printed size below (hold a real card to the screen to compare).</span>
 </header>
 <div class="row" id="big"></div>
+<h2 style="text-align:center;font-weight:500;font-size:15px;color:#ccc;margin:8px 0 0">The frame family in Modern — one card per variant</h2>
+<div class="row" id="family"></div>
 <div class="life" id="life"><p>At real size, 63 × 88 mm, if your screen is about 110 dpi:</p></div>
 <script src="card.js"></script>
 <script>
@@ -57,6 +59,23 @@ async function draw() {
     g.appendChild(small); life.appendChild(g); MCard.fitText(small);
   }
 }
+const FAMILY = [[3,'White'],[6,'Blue'],[2,'Black'],[17,'Red'],[9,'Green'],[4,'Two-colour gold'],
+  [5,'Gold (three colours)'],[1,'Commander'],[30,'Artifact'],[22,'Legendary artifact'],[94,'Land: one colour'],
+  [71,'Land: dual'],[84,'Land: any colour'],[90,'Legendary land'],[100,'Basic land']];
+async function family() {
+  if (!S) S = await (await fetch('/api/set')).json();
+  await MCard.ready();
+  const box = document.getElementById('family'); box.innerHTML = '';
+  for (const [n, label] of FAMILY) {
+    const card = S.set.cards.find(c => c.num === n);
+    const pick = S.art[String(n)] && S.art[String(n)].selected;
+    const f = document.createElement('figure');
+    const el = MCard.renderCard(card, { frame: 'modern', art: pick ? `/art/${pick}` : null, width: 250 });
+    f.appendChild(el); f.insertAdjacentHTML('beforeend', `<figcaption><b>${label}</b>${card.name}</figcaption>`);
+    box.appendChild(f); MCard.fitText(el);
+  }
+}
+family();
 document.getElementById('num').addEventListener('change', draw);
 document.getElementById('guide').addEventListener('change', draw);
 draw();

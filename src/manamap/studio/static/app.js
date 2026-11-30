@@ -2,6 +2,8 @@
 // feedback, prototypes, art picks) and a deck pane (stats, deck notes, history).
 (async function () {
   const $ = id => document.getElementById(id);
+  // THE HOUSE FRAME (Sean, 2026-11-29: "A is my choice"). ?frame=classic|showcase|none to compare.
+  const FRAME = (new URLSearchParams(location.search).get('frame') || 'modern').replace('none', '') || undefined;
   const esc = t => String(t ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
   const post = (url, body) => fetch(url, { method: 'POST', body: JSON.stringify(body) });
   let S = null, current = null, editing = false;
@@ -44,7 +46,7 @@
     cards.forEach(c => {
       const cell = document.createElement('div');
       cell.className = 'cell' + (current === c.num ? ' sel' : '');
-      const el = MCard.renderCard(c, { width: 252, art: artOf(c) });
+      const el = MCard.renderCard(c, { width: 252, art: artOf(c), frame: FRAME });
       cell.appendChild(el);
       const warn = c.issues.length + (verifyBad(c) ? 1 : 0);
       if (warn) cell.insertAdjacentHTML('beforeend', `<span class="badge" title="${esc(c.issues.join('; '))}">${warn}</span>`);
@@ -133,7 +135,7 @@
           `<img src="/art/${esc(f)}" data-f="${esc(f)}" class="${f === a.selected ? 'on' : ''}" title="${esc(f)}">`).join('')}</div>` : ''}
       ${nearBlock(c)}
       <dt>Feedback</dt>${feedbackBlock(c.num)}`;
-    const big = MCard.renderCard(c, { width: 380, art: artOf(c) });
+    const big = MCard.renderCard(c, { width: 380, art: artOf(c), frame: FRAME });
     d.querySelector('.big').appendChild(big);
     MCard.fitText(big);
     const refresh = () => detail(S.set.cards.find(x => x.num === c.num));

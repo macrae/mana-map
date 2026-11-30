@@ -75,17 +75,26 @@
     const rarity = (card.rarity || 'common').toLowerCase();
     const raw = (card.colors || '').toUpperCase();
     const cols = (/^[WUBRG]+$/.test(raw) ? raw : '').split('');
-    const tone = card.group === 'Commander' ? 'rainbow' : card.card_type === 'Land' ? 'land'
+    // THE FRAME FAMILY, as real Magic assigns it: a colour frame for one colour, gold for two
+    // or more (two get a split pinline), silver for a colourless artifact, a land frame for a
+    // land -- tinted by the one colour it makes, split for a dual, plain otherwise -- and the
+    // commander's five. A land's colours are its identity (what it makes), never its cost.
+    const isLand = /Land/.test(card.card_type || '');
+    const lcols = isLand ? (String(card.identity || '').toUpperCase().match(/[WUBRG]/g) || []) : [];
+    const tone = card.group === 'Commander' ? 'rainbow' : isLand ? 'land'
       : cols.length === 1 ? cols[0] : cols.length > 1 ? 'gold' : 'artifact';
+    const pair = isLand ? lcols : cols;
     const legendary = /Legendary/.test(card.supertype || card.type_line || '');
+    const basic = card.supertype === 'Basic';
     el.className = `mcard fx f-${t} tone-${tone} rar-${rarity}` + (legendary ? ' legendary' : '') +
-      (card.pt ? ' has-pt' : '');
-    if (cols.length === 2) { el.style.setProperty('--c1', `var(--${cols[0]})`); el.style.setProperty('--c2', `var(--${cols[1]})`); }
+      (card.pt ? ' has-pt' : '') + (basic ? ' basic' : '') +
+      (isLand && lcols.length === 1 ? ' land-1' : '') + (isLand && lcols.length === 2 ? ' land-2' : '') +
+      (!isLand && cols.length === 2 ? ' duo' : '');
+    if (pair.length >= 1) el.style.setProperty('--c1', `var(--${pair[0]})`);
+    if (pair.length >= 2) el.style.setProperty('--c2', `var(--${pair[1]})`);
     let oracle = card.oracle;
-    if (!oracle && card.supertype === 'Basic') {
-      const b = (card.subtype || '').split(' ').find(x => BASIC[x]);
-      if (b) oracle = `{T}: Add {${BASIC[b]}}.`;
-    }
+    const basicSym = basic ? ((card.subtype || '').split(' ').map(x => BASIC[x]).find(Boolean)) : null;
+    if (!oracle && basic && basicSym) oracle = `{T}: Add {${basicSym}}.`;
     const cost = (card.symbols || []).map(symbol).join('');
     const art = opts.art ? `<img src="${esc(opts.art)}" alt="">`
       : `<div class="placeholder">${esc(card.art_direction || 'Art to come')}</div>`;
@@ -99,7 +108,7 @@
         <div class="bar namebar"><span class="name">${esc(card.name)}</span><span class="cost">${cost}</span></div>
         <div class="art">${art}</div>
         <div class="bar typebar"><span class="type">${esc(card.type_line)}</span><span class="setsym ${rarity}">${SETSYM}</span></div>
-        <div class="textbox"><div class="rules">${rules(oracle)}${flavor}</div></div>
+        <div class="textbox">${basicSym ? `<div class="bigpip">${symbol(basicSym)}</div>` : `<div class="rules">${rules(oracle)}${flavor}</div>`}</div>
         ${card.pt ? `<div class="pt"><span>${esc(card.pt)}</span></div>` : ''}
       </div>
       <div class="info">
