@@ -41,8 +41,9 @@ def add_parser(subparsers) -> None:
     stt.add_argument("cards", nargs="*", help="card numbers or names (default: all)")
     ph = sub.add_parser("photos", help="stage 1/2: import reference photos, metadata stripped")
     ph.add_argument("slug")
-    ph.add_argument("subject", nargs="?", help="person, pet, place or thing (one folder each)")
-    ph.add_argument("files", nargs="*")
+    ph.add_argument("items", nargs="+", metavar="SUBJECT FILE",
+                    help="the subject (person, pet, place or thing; one folder each), then the "
+                         "files -- or, with --base, only the files")
     ph.add_argument("--base", type=int, metavar="NUM", help="import as card NUM's base images")
     sj = sub.add_parser("subjects", help="who/what appears on a card (photos/<subject>/)")
     sj.add_argument("slug")
@@ -96,7 +97,10 @@ def main(args) -> int:
                 "render": polish.render_main}[cmd](args)
     if cmd == "photos":
         from manamap.studio import art
-        got = art.import_photos(args.slug, args.files, subject=args.subject, base_of=args.base)
+        subject, files = (None, args.items) if args.base is not None else (args.items[0], args.items[1:])
+        if not files:
+            raise SystemExit("no files given")
+        got = art.import_photos(args.slug, files, subject=subject, base_of=args.base)
         for g in got:
             print(f"  {g.relative_to(g.parents[2])}  (metadata stripped)")
         return 0

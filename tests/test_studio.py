@@ -518,3 +518,16 @@ def test_imported_photos_carry_no_metadata(private, tmp_path):
     (private / "demo").mkdir(exist_ok=True)
     got = art.import_photos("demo", [src], subject="Big Benji")
     assert got[0].parent.name == "big-benji" and not Image.open(got[0]).getexif()
+
+
+def test_studio_photos_takes_a_subject_then_files_or_with_base_only_files():
+    """`studio photos <set> --base 12 <file>` read the file as the subject and refused it."""
+    import argparse
+
+    from manamap.studio import cli
+    root = argparse.ArgumentParser()
+    cli.add_parser(root.add_subparsers(dest="command"))
+    a = root.parse_args(["studio", "photos", "demo", "--base", "12", "x.jpg"])
+    assert a.base == 12 and a.items == ["x.jpg"]
+    b = root.parse_args(["studio", "photos", "demo", "levi", "a.jpg", "b.jpg"])
+    assert b.base is None and b.items == ["levi", "a.jpg", "b.jpg"]
