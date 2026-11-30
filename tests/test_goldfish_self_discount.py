@@ -66,3 +66,16 @@ def test_henge_draws_on_every_creature_arrival_not_once_on_its_own():
     d = draw_profile({**HENGE, "oracle_text": text})
     assert d["arrival_draw"] == 1
     assert not d["etb_draw"]
+
+
+def test_etali_primal_conqueror_reads_its_free_cast_on_entry():
+    """Etali read as a vanilla 7/7: its entry walk of every library was invisible. Our half is
+    read now (the opponents' libraries are not the goldfish's to see)."""
+    from manamap.pilot.goldfish_profiles import engine_profile
+    etali = _c("Etali, Primal Conqueror", "Trample\nWhen Etali enters, each player exiles cards "
+               "from the top of their library until they exile a nonland card. You may cast any "
+               "number of spells from among the nonland cards exiled this way without paying their "
+               "mana costs.\n{9}{G/P}: Transform Etali. Activate only as a sorcery.",
+               "Legendary Creature — Elder Dinosaur")
+    assert engine_profile(etali)["etb_exile_cast_each"]
+    assert not engine_profile(HENGE)["etb_exile_cast_each"]

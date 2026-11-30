@@ -2295,6 +2295,8 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             battlefield_types.append(tl)
             battlefield_mv.append(card["cmc"])
             battlefield_rooms.append(None)
+            if card["engine"]["etb_exile_cast_each"]:
+                _exile_cast_ours()
             if model_draw:
                 draw_n(card["draw"]["etb_draw"])
                 _hand_redraw(card)
@@ -2846,6 +2848,9 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                 _ct = _copy_target(card["engine"]["copy_entry_any"])
                 if _ct is not None:
                     _enter_as_copy(_ct)
+            # ETALI, PRIMAL CONQUEROR (2026-11-29): our library's free cast on entry.
+            if card["engine"]["etb_exile_cast_each"]:
+                _exile_cast_ours()
             # TIAMAT (2026-11-28): cast, it fetches up to N Dragons with different names to hand,
             # each the tutor policy's pick (the missing colour for Call first).
             for _k in range(card["engine"]["etb_tutor_dragons"]):
@@ -3304,6 +3309,23 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                 skipped.append(hit)
             rng.shuffle(skipped)
             deck.extend(skipped)
+            if route is not None:
+                _free_cast(hit, route)
+
+        def _exile_cast_ours():
+            """ETALI'S OUR-LIBRARY HALF (`etb_exile_cast_each`): exile from the top until a nonland
+            card and cast it free when the dispatcher can resolve it. Nothing goes back: the lands
+            passed and an unresolvable hit stay exiled, as the card says."""
+            hit = None
+            while deck:
+                c = deck.pop(0)
+                if not c["is_land"]:
+                    hit = c
+                    break
+            if hit is None:
+                return
+            seen.add(hit["name"])
+            route = _free_cast_route(hit)
             if route is not None:
                 _free_cast(hit, route)
 

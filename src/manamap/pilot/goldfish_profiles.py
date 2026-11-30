@@ -5050,6 +5050,17 @@ _SNEAK_ATTACK_RE = re.compile(
 #: THE DRAGONSTORM CYCLE'S ENTRY (2026-11-28, Breaching Dragonstorm): exile to the first nonland
 #: card and cast it free at mana value N or less, else to hand -- read as discover N (the one
 #: difference, a card over N goes to hand rather than being passed, does not arise below 9).
+#: ETALI, PRIMAL CONQUEROR (2026-11-29, Gishath chimil-v1): "When Etali enters, each player exiles
+#: cards from the top of their library until they exile a nonland card. You may cast any number of
+#: spells from among the nonland cards exiled this way without paying their mana costs." It read as
+#: a vanilla 7/7. OUR half is read: one walk of our library, the hit cast free when the dispatcher
+#: can resolve it; a hit it cannot resolve STAYS EXILED (never to hand), and so do the lands above
+#: it. The OPPONENTS' halves are not: the goldfish has no opponents' libraries -- a floor, named.
+#: Corpus sweep 2026-11-29: Etali alone.
+_ETB_EXILE_CAST_EACH_RE = re.compile(
+    r"When [^.]{1,40} enters, each player exiles cards from the top of their library until they "
+    r"exile a nonland card\. You may cast any number of spells from among the nonland cards exiled "
+    r"this way without paying their mana costs", re.I)
 _ETB_DISCOVER_ANY_RE = re.compile(
     r"When this \w+ enters, exile cards from the top of your library until you exile a nonland "
     r"card\. You may cast it without paying its mana cost if that spell's mana value is (\d+) or less", re.I)
@@ -5241,7 +5252,8 @@ def engine_profile(card):
            "token_entry_ladder": False,
            # Intangible Virtue's +N to creature tokens; Divine Visitation's replacement token.
            "token_anthem": 0, "token_replace": None, "etb_trigger_doubler": 0,
-           "sneak_attack": False, "etb_discover_cap": 0, "rebuy_on_dragon": False,
+           "sneak_attack": False, "etb_discover_cap": 0, "etb_exile_cast_each": False,
+           "rebuy_on_dragon": False,
            "etb_tutor_dragons": 0,
            "loyalty_loot": False, "activation_discount": 0, "free_with_commander": False,
            "cycling": None, "flashback": None, "end_step_wheel": False}
@@ -5281,6 +5293,7 @@ def engine_profile(card):
     if _ETB_TRIGGER_DOUBLER_RE.search(text):
         out["etb_trigger_doubler"] = 1
     out["sneak_attack"] = bool(_SNEAK_ATTACK_RE.search(text))
+    out["etb_exile_cast_each"] = bool(_ETB_EXILE_CAST_EACH_RE.search(text))
     _edc = _ETB_DISCOVER_ANY_RE.search(text)
     if _edc:
         out["etb_discover_cap"] = int(_edc.group(1))
