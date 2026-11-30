@@ -433,26 +433,22 @@
       ],
       "has_cards": true,
       "study": {
-        "id": "015",
-        "question": "Aura Shards for Arcane Signet (the third Game Changer slot; Garruk's Uprising is a keep)",
+        "id": "019",
+        "question": "Runic Armasaur (2/5, the best blocker, draws when opponents activate abilities) for something else",
         "branch": "chimil-v1",
-        "file": "015-aura-shards-for-arcane-signet-the-third-game-cha.json",
-        "decision": "approve",
+        "file": "019-runic-armasaur-2-5-the-best-blocker-draws-when-o.json",
+        "decision": "no-change",
         "decided_by": [
           "pilot",
-          "data-analyst",
           "strategist"
         ],
-        "pilot_words": "aura shards is goated, let's do it! (cut: Arcane Signet)",
-        "decided_at": "2026-11-29",
+        "pilot_words": "no, we aren't losing onslaught",
+        "decided_at": "2026-11-30",
         "opened": "2026-11-29",
-        "swap": {
-          "out": "Arcane Signet",
-          "in": "Aura Shards"
-        },
+        "swap": null,
         "goldfish_saw": [
           1,
-          2
+          1
         ]
       },
       "summary": {
@@ -468,9 +464,9 @@
         "fell": 5,
         "no_call": 5
       },
-      "measured": false,
-      "measured_why": "net_change.json describes an older list of this branch",
+      "measured": true,
       "blind_spots": [
+        "Aura Shards",
         "Etali, Primal Conqueror // Etali, Primal Sickness",
         "Kogla and Yidaro",
         "Rockfall Vale",
@@ -485,56 +481,56 @@
         ],
         "fell": [
           "hoard @T10",
+          "board power @T6",
           "killed by T6",
           "killed by T10",
-          "interaction affordable @T6",
           "hand can act by T3"
         ],
         "headline": [
           {
             "measure": "damage @T10",
-            "delta": 28.9885,
+            "delta": 25.3882,
             "ci95_diff": [
-              23.3352,
-              34.6418
+              19.833,
+              30.9434
             ],
-            "mde": 8.0807,
+            "mde": 7.9405,
             "verdict": "better",
             "unit": "mean",
             "better_is": "higher"
           },
           {
             "measure": "killed by T10",
-            "delta": -0.0083,
+            "delta": -0.013,
             "ci95_diff": [
-              -0.0128,
-              -0.0038
+              -0.0177,
+              -0.0083
             ],
-            "mde": 0.0065,
+            "mde": 0.0067,
             "verdict": "worse",
             "unit": "rate",
             "better_is": "higher"
           },
           {
             "measure": "board power @T6",
-            "delta": -0.359,
+            "delta": -0.806,
             "ci95_diff": [
-              -0.835,
-              0.117
+              -1.2828,
+              -0.3292
             ],
-            "mde": 0.6804,
-            "verdict": "noise",
+            "mde": 0.6815,
+            "verdict": "worse",
             "unit": "mean",
             "better_is": "higher"
           },
           {
             "measure": "extra cards by T8",
-            "delta": 1.6391,
+            "delta": 1.53,
             "ci95_diff": [
-              1.4701,
-              1.8081
+              1.3628,
+              1.6972
             ],
-            "mde": 0.2415,
+            "mde": 0.2391,
             "verdict": "better",
             "unit": "mean",
             "better_is": "higher"
@@ -2539,6 +2535,84 @@
   ],
   "studies": [
     {
+      "id": "019",
+      "question": "Runic Armasaur (2/5, the best blocker, draws when opponents activate abilities) for something else",
+      "branch": "chimil-v1",
+      "file": "019-runic-armasaur-2-5-the-best-blocker-draws-when-o.json",
+      "decision": "no-change",
+      "decided_by": [
+        "pilot",
+        "strategist"
+      ],
+      "pilot_words": "no, we aren't losing onslaught",
+      "decided_at": "2026-11-30",
+      "opened": "2026-11-29",
+      "swap": null,
+      "goldfish_saw": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "016",
+      "question": "re-visit that early game... I want to get that early game back up, how do we do it without losing the power... we just want to not have an empty board state for the first 3 or 4 turns... gishath hits turn 6ish at best... we need action interaction, blockers, something",
+      "branch": "chimil-v1",
+      "file": "016-re-visit-that-early-game-i-want-to-get-that-earl.json",
+      "decision": "no-change",
+      "decided_by": [
+        "pilot",
+        "strategist"
+      ],
+      "pilot_words": "no change",
+      "decided_at": "2026-11-30",
+      "opened": "2026-11-29",
+      "swap": null,
+      "goldfish_saw": null
+    },
+    {
+      "id": "018",
+      "question": "run a study on Belligerent Yearling in for Three Visits",
+      "branch": "chimil-v1",
+      "file": "018-run-a-study-on-belligerent-yearling-in-for-three.json",
+      "decision": "no-change",
+      "decided_by": [
+        "pilot",
+        "strategist"
+      ],
+      "pilot_words": "no change on yearling",
+      "decided_at": "2026-11-29",
+      "opened": "2026-11-29",
+      "swap": {
+        "out": "Three Visits",
+        "in": "Belligerent Yearling"
+      },
+      "goldfish_saw": [
+        2,
+        2
+      ]
+    },
+    {
+      "id": "017",
+      "question": "Nightshade Dryad for Three Visits (early game, study 016)",
+      "branch": "chimil-v1",
+      "file": "017-nightshade-dryad-for-three-visits-early-game-stu.json",
+      "decision": "decline",
+      "decided_by": [
+        "pilot"
+      ],
+      "pilot_words": "no. what about dinos? we need dinos, this is a dino typal... don't bring me a druid lol",
+      "decided_at": "2026-11-29",
+      "opened": "2026-11-29",
+      "swap": {
+        "out": "Three Visits",
+        "in": "Nightshade Dryad"
+      },
+      "goldfish_saw": [
+        2,
+        2
+      ]
+    },
+    {
       "id": "015",
       "question": "Aura Shards for Arcane Signet (the third Game Changer slot; Garruk's Uprising is a keep)",
       "branch": "chimil-v1",
@@ -4037,7 +4111,7 @@
   "next": [
     "measured under an older simulator: goldfish, mana, benchmark — the figures were right when taken; `manamap pilot regen --slug gishath` re-reads them when you want, never on its own",
     "1 logged game(s) not yet debriefed (003) — `/debrief gishath`",
-    "branch `chimil-v1` is open (latest study 015) — keep staging, or `manamap pilot deck-branch gishath propose chimil-v1 --study <NNN>` on the pilot's word, or `withdraw`",
+    "branch `chimil-v1` is open (latest study 019) — keep staging, or `manamap pilot deck-branch gishath propose chimil-v1 --study <NNN>` on the pilot's word, or `withdraw`",
     "study 005 is open: push the boundaries of this as an optimized bracket 3, 3 game changers — `manamap pilot study gishath call 005 …`, then `install`",
     "diagnosis.json describes an older list — `/diagnose-deck gishath`",
     "engine.json's reading was written for another list — `/engine-reading gishath` rewrites it over the computed graph",
