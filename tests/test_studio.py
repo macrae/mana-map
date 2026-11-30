@@ -558,3 +558,19 @@ def test_the_paste_back_restores_the_black_border_too(private):
     assert not polish.kept_changed(out, framed, REGIONS)
     out.putpixel((5, 150), (90, 90, 90))
     assert polish.kept_changed(out, framed, REGIONS)
+
+
+def test_the_crown_opens_along_its_own_silhouette_not_its_box(private):
+    """The crown's bounding box rises into the black border; opened as a box, the model painted a
+    grey haze across the border above the frame. With the render, only the crown's drawn pixels
+    (and a small margin) open; the black around it stays the render's."""
+    from PIL import Image, ImageDraw
+
+    from manamap.studio import polish
+    base = Image.new("RGB", (200, 280), (0, 0, 0))
+    ImageDraw.Draw(base).rectangle([95, 12, 105, 28], fill=(220, 180, 60))   # a crown spike
+    m = polish.mask(REGIONS, (200, 280), base)
+    a = lambda x, y: m.getpixel((x, y))[3]
+    assert a(100, 20) == 0            # the crown itself: open
+    assert a(45, 12) == 255           # black inside the crown's box, in the border: kept
+    assert a(30, 150) == 0            # the frame: open

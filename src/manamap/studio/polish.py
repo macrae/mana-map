@@ -154,14 +154,26 @@ def boxes(regions: dict, size=(WIDTH, HEIGHT)):
     return opened, keep
 
 
-def mask(regions: dict, size=(WIDTH, HEIGHT)):
+def mask(regions: dict, size=(WIDTH, HEIGHT), base=None):
     """RGBA: opaque = KEEP (the black border and every panel), transparent = the model may
-    repaint (the frame and the crown, minus the panels)."""
-    from PIL import Image
+    repaint (the frame and the crown, minus the panels). Given the render (`base`), the crown
+    is opened along ITS OWN SILHOUETTE (its drawn pixels, dilated a few px), not its bounding
+    box -- the box rises into the black border, and the model painted a grey haze across it
+    (Michelle, 2026-11-29)."""
+    from PIL import Image, ImageFilter
     m = Image.new("RGBA", size, (0, 0, 0, 255))
     opened, keep = boxes(regions, size)
-    for b in opened:
-        m.paste((0, 0, 0, 0), b)
+    m.paste((0, 0, 0, 0), opened[0])                          # the frame
+    if len(opened) > 1:                                       # the crown
+        cb = opened[1]
+        if base is None:
+            m.paste((0, 0, 0, 0), cb)
+        else:
+            drawn = base.convert("L").crop(cb).point(lambda v: 255 if v > 40 else 0)
+            drawn = drawn.filter(ImageFilter.MaxFilter(9))     # a small margin round it
+            alpha = m.getchannel("A")
+            alpha.paste(Image.new("L", drawn.size, 0), cb[:2], drawn)
+            m.putalpha(alpha)
     for b in keep:
         m.paste((0, 0, 0, 255), b)
     return m
@@ -174,14 +186,14 @@ def paste_back(out_img, framed_img, regions: dict):
     border, which the model had been asked, but not made, to keep.)"""
     from PIL import Image
     base = framed_img.convert("RGB")
-    keep = mask(regions, base.size).getchannel("A")          # 255 = keep the render's pixel
+    keep = mask(regions, base.size, base).getchannel("A")    # 255 = keep the render's pixel
     return Image.composite(base, out_img.convert("RGB").resize(base.size), keep)
 
 
 def kept_changed(pol, framed, regions: dict) -> bool:
     """True when any pixel the mask keeps differs from the render."""
     from PIL import Image, ImageChops
-    keep = mask(regions, framed.size).getchannel("A")
+    keep = mask(regions, framed.size, framed).getchannel("A")
     diff = ImageChops.difference(pol.convert("RGB"), framed.convert("RGB")).convert("L")
     return bool(ImageChops.multiply(diff.point(lambda v: 255 if v else 0), keep).getbbox())
 
@@ -224,7 +236,7 @@ def polish(slug: str, card: dict, go: bool = False, again: bool = False,
     if not go:
         return dict(plan, dry_run=True)
     framed = Image.open(out / "framed.png").convert("RGB")
-    m = mask(regions, framed.size)
+    m = mask(regions, framed.size, framed)
 
     def png(im):
         b = io.BytesIO()
