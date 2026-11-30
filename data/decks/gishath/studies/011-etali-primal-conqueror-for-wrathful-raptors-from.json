@@ -1,0 +1,433 @@
+{
+  "id": "011",
+  "slug": "gishath",
+  "branch": "chimil-v1",
+  "question": "Etali, Primal Conqueror for Wrathful Raptors (from study 005: free spells from every library on entry; enrage idles and Temple is gone)",
+  "opened": "2026-11-29",
+  "decided_at": "2026-11-29",
+  "cards": [
+    "Wrathful Raptors",
+    "Etali, Primal Conqueror // Etali, Primal Sickness"
+  ],
+  "swap": {
+    "out": "Wrathful Raptors",
+    "in": "Etali, Primal Conqueror // Etali, Primal Sickness"
+  },
+  "contributions": [
+    {
+      "agent": "card-scout",
+      "model": "sonnet",
+      "slice": "chimil-v1 list",
+      "text": "card-scout (second pass, Dinosaurs to add), study 005 — verbatim summary:\nAdds ranked: 1 Crested Herdcaller (trample + ETB 3/3 trample Dino token); 2 Burning Sun's Avatar (ETB 3 to an opponent and 3 to a creature; RRR); 3 Etali, Primal Conqueror (ETB free casts from each library; model cannot price); 4 Ghalta the Unstoppable (costs X less, X = greatest power; other creatures have trample); 5 Thundering Spineback (flat anthem + token sink; weakest case); 6 Kogla and Yidaro (ETB haste+trample or fight); 7 Sauron, Dino Devotee (flying; ETB/attack makes a 5/5 Dinosaur); 8 Zilortha, Strength Incarnate. None is a Game Changer, none a two-card infinite. Passed: Tyrranax Rex, Wakening Sun's Avatar, Marauding Raptor, Rampaging Geoderm.\nWeakest incumbent Dinosaurs (text only): Thrashing Brontodon, Hunting Velociraptor, Temple Altisaur.\nran: card-search --deck gishath --type Dinosaur --limit 200; card-search --oracle sweeps; cards.csv game_changer flags.",
+      "cites": {
+        "facts": [],
+        "strategy": [],
+        "rules": [
+          "200"
+        ]
+      },
+      "added_at": "2026-11-29T17:51:59-08:00",
+      "commands": [
+        "manamap pilot card-search --deck gishath --type Dinosaur --limit 200"
+      ],
+      "from": "/private/tmp/claude-501/-Users-michellemacrae-mana-map/ffc516da-1268-41ae-b6ca-f0ca7b2474c9/scratchpad/scout005b.md"
+    }
+  ],
+  "call": {
+    "decision": "approve",
+    "decided_by": [
+      "pilot",
+      "card-scout",
+      "goldfish"
+    ],
+    "pilot_words": "yes, Etali for Raptors",
+    "reading": "Etali casts a free spell from every library on entry, from hand or off a Gishath reveal; the goldfish now reads our library's half (a wash against Raptors on its rows) and cannot see the opponents' libraries, which carry the case. Wrathful Raptors' enrage idles (the captain's log, CONTEXT) and its Blasphemous Act line left with Temple Altisaur.",
+    "at": "2026-11-29"
+  },
+  "slug_name": "etali-primal-conqueror-for-wrathful-raptors-from",
+  "facts": [
+    {
+      "id": "S-5f63ad2f-01",
+      "kind": "record",
+      "text": "3 game(s): 1W 2L; how they ended: politics 2, won 1; not yet debriefed: 003",
+      "tier": "data",
+      "source": "log.jsonl + log_causes.json",
+      "as_of": "2026-10-29",
+      "n": 3,
+      "figure": {
+        "win": 1,
+        "loss": 2
+      }
+    },
+    {
+      "id": "S-5f63ad2f-02",
+      "kind": "deckcheck",
+      "text": "DeckCheck bracket 3 score 36/96 as of 2026-11-06",
+      "tier": "data",
+      "source": "deckcheck.json",
+      "as_of": "2026-11-06",
+      "figure": 36
+    },
+    {
+      "id": "S-5f63ad2f-03",
+      "kind": "oracle",
+      "text": "Creature — Dinosaur · {4}{R} — Trample | Whenever a Dinosaur you control is dealt damage, it deals that much damage to any target that isn't a Dinosaur.",
+      "tier": "data",
+      "source": "cards.json",
+      "card": "Wrathful Raptors"
+    },
+    {
+      "id": "S-5f63ad2f-04",
+      "kind": "stack",
+      "text": "stack 004 — Wrathful Raptors + Blasphemous Act + Temple Altisaur: the one-sided apocalypse (checker: pass)",
+      "tier": "verified",
+      "source": "stacks/004",
+      "card": "Wrathful Raptors",
+      "stack": "004"
+    },
+    {
+      "id": "S-5f63ad2f-05",
+      "kind": "engine_stage",
+      "text": "engine stage wincon: Win condition",
+      "tier": "data",
+      "source": "engine.json",
+      "card": "Wrathful Raptors",
+      "stage": "wincon",
+      "as_of": "d58a86fb1182"
+    },
+    {
+      "id": "S-5f63ad2f-06",
+      "kind": "engine_events",
+      "text": "consumes DAMAGE; produces DAMAGE (read by forge)",
+      "tier": "data",
+      "source": "engine.json",
+      "card": "Wrathful Raptors",
+      "consumes": [
+        "DAMAGE"
+      ],
+      "produces": [
+        "DAMAGE"
+      ],
+      "reader": "forge",
+      "as_of": "d58a86fb1182"
+    },
+    {
+      "id": "S-5f63ad2f-07",
+      "kind": "engine_fed_by",
+      "text": "fed by on DAMAGE: Blasphemous Act, Boros Charm, Brushland, City of Brass, Itzquinth, Firstborn of Gishath, Karplusan Forest, Trumpeting Carnosaur, Zacama, Primal Calamity",
+      "tier": "data",
+      "source": "engine.json",
+      "card": "Wrathful Raptors",
+      "event": "DAMAGE",
+      "cards": [
+        "Blasphemous Act",
+        "Boros Charm",
+        "Brushland",
+        "City of Brass",
+        "Itzquinth, Firstborn of Gishath",
+        "Karplusan Forest",
+        "Trumpeting Carnosaur",
+        "Zacama, Primal Calamity"
+      ]
+    },
+    {
+      "id": "S-5f63ad2f-08",
+      "kind": "engine_feeds",
+      "text": "feeds on ATTACK: Ghalta and Mavren",
+      "tier": "data",
+      "source": "engine.json",
+      "card": "Wrathful Raptors",
+      "event": "ATTACK",
+      "cards": [
+        "Ghalta and Mavren"
+      ]
+    },
+    {
+      "id": "S-5f63ad2f-09",
+      "kind": "engine_feeds",
+      "text": "feeds on CAST: Intrepid Paleontologist (unproven)",
+      "tier": "data",
+      "source": "engine.json",
+      "card": "Wrathful Raptors",
+      "event": "CAST",
+      "cards": [
+        "Intrepid Paleontologist (unproven)"
+      ]
+    },
+    {
+      "id": "S-5f63ad2f-10",
+      "kind": "engine_feeds",
+      "text": "feeds on COMBAT_DAMAGE: Curious Altisaur",
+      "tier": "data",
+      "source": "engine.json",
+      "card": "Wrathful Raptors",
+      "event": "COMBAT_DAMAGE",
+      "cards": [
+        "Curious Altisaur"
+      ]
+    },
+    {
+      "id": "S-5f63ad2f-11",
+      "kind": "engine_feeds",
+      "text": "feeds on DAMAGE: Quartzwood Crasher (unproven)",
+      "tier": "data",
+      "source": "engine.json",
+      "card": "Wrathful Raptors",
+      "event": "DAMAGE",
+      "cards": [
+        "Quartzwood Crasher (unproven)"
+      ]
+    },
+    {
+      "id": "S-5f63ad2f-12",
+      "kind": "engine_feeds",
+      "text": "feeds on ETB: Garruk's Uprising, Pantlaza, Sun-Favored, Selvala, Heart of the Wilds, Vaultborn Tyrant",
+      "tier": "data",
+      "source": "engine.json",
+      "card": "Wrathful Raptors",
+      "event": "ETB",
+      "cards": [
+        "Garruk's Uprising",
+        "Pantlaza, Sun-Favored",
+        "Selvala, Heart of the Wilds",
+        "Vaultborn Tyrant"
+      ]
+    },
+    {
+      "id": "S-5f63ad2f-13",
+      "kind": "context",
+      "text": "CONTEXT plays: The enrage package (Wrathful Raptors, Temple Altisaur) idles because the deck has few ways to ping its own dinosaurs.",
+      "tier": "coach",
+      "source": "CONTEXT.md#plays",
+      "card": "Wrathful Raptors"
+    },
+    {
+      "id": "S-5f63ad2f-14",
+      "kind": "context",
+      "text": "CONTEXT cards: Wrathful Raptors, Temple Altisaur",
+      "tier": "coach",
+      "source": "CONTEXT.md#cards",
+      "card": "Wrathful Raptors"
+    },
+    {
+      "id": "S-5f63ad2f-15",
+      "kind": "price",
+      "text": "$7.29 NM ((LCC) 88) as of 2026-11-27",
+      "tier": "data",
+      "source": "prices.json",
+      "card": "Wrathful Raptors",
+      "as_of": "2026-11-27",
+      "figure": 7.29
+    },
+    {
+      "id": "S-5f63ad2f-16",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: Ghalta, Primal Hunger (0.95), Pantlaza, Sun-Favored (0.91), Pugnacious Hammerskull (0.91)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "Wrathful Raptors",
+      "neighbours": [
+        {
+          "name": "Ghalta, Primal Hunger",
+          "score": 0.9477
+        },
+        {
+          "name": "Pantlaza, Sun-Favored",
+          "score": 0.9149
+        },
+        {
+          "name": "Pugnacious Hammerskull",
+          "score": 0.9109
+        }
+      ]
+    },
+    {
+      "id": "S-5f63ad2f-17",
+      "kind": "coverage",
+      "text": "goldfish: seen",
+      "tier": "data",
+      "source": "model_coverage.card_state",
+      "card": "Wrathful Raptors",
+      "state": "seen",
+      "channels": [
+        "bodies",
+        "combat",
+        "target"
+      ]
+    },
+    {
+      "id": "S-5f63ad2f-18",
+      "kind": "oracle",
+      "text": "Legendary Creature — Elder Dinosaur // Legendary Creature — Phyrexian Elder Dinosaur · {5}{R}{R} — Trample When Etali enters, each player exiles cards from the top of their library until they exile a nonland card. You may cast any number of spells from among the nonland cards exiled this way without paying their mana costs. {9}{G/P}: Transform Etali. Activate only as a sorcery. // Trample, indest",
+      "tier": "data",
+      "source": "cards.csv",
+      "card": "Etali, Primal Conqueror // Etali, Primal Sickness"
+    },
+    {
+      "id": "S-5f63ad2f-19",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: Carnage Tyrant (0.89), Devil Dinosaur (0.86), Flawless Maneuver (0.86)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "Etali, Primal Conqueror // Etali, Primal Sickness",
+      "neighbours": [
+        {
+          "name": "Carnage Tyrant",
+          "score": 0.8871
+        },
+        {
+          "name": "Devil Dinosaur",
+          "score": 0.8634
+        },
+        {
+          "name": "Flawless Maneuver",
+          "score": 0.8627
+        }
+      ]
+    },
+    {
+      "id": "S-5f63ad2f-20",
+      "kind": "coverage",
+      "text": "goldfish: seen",
+      "tier": "data",
+      "source": "model_coverage.card_state",
+      "card": "Etali, Primal Conqueror // Etali, Primal Sickness",
+      "state": "seen",
+      "channels": [
+        "bodies"
+      ]
+    },
+    {
+      "id": "S-5f63ad2f-21",
+      "kind": "goldfish_profile",
+      "text": "goldfish, 2 of 2 named card(s) read: 3 rows better, 5 worse, 4 no call over 10000 paired games. No blockers, no removal, no opponents: the rows are one input, never the call.",
+      "tier": "data",
+      "source": "branches/chimil-v1/net_change.json",
+      "instrument": "goldfish",
+      "current": true,
+      "coverage_share": 1.0,
+      "n": 10000
+    },
+    {
+      "id": "S-5f63ad2f-22",
+      "kind": "goldfish_row",
+      "text": "damage @T10: 112.48 -> 142.78, a change of +30.30 (+27%) [25.6149, 34.9823] — better",
+      "tier": "data",
+      "source": "branches/chimil-v1/net_change.json#damage @T10",
+      "instrument": "goldfish",
+      "figure": 30.2986,
+      "ci95": [
+        25.6149,
+        34.9823
+      ],
+      "measure": "damage @T10",
+      "verdict": "better"
+    },
+    {
+      "id": "S-5f63ad2f-23",
+      "kind": "goldfish_row",
+      "text": "killed by T10: 98 games in 100 -> 97 in 100, a swing of 1 games per 100 [-0.0091, -0.0049] — worse",
+      "tier": "data",
+      "source": "branches/chimil-v1/net_change.json#killed by T10",
+      "instrument": "goldfish",
+      "figure": -0.007,
+      "ci95": [
+        -0.0091,
+        -0.0049
+      ],
+      "measure": "killed by T10",
+      "verdict": "worse"
+    },
+    {
+      "id": "S-5f63ad2f-24",
+      "kind": "goldfish_row",
+      "text": "board power @T6: no call — the gap of 0.115 is smaller than the 0.208 this run can resolve [-0.2607, 0.0307] — noise",
+      "tier": "data",
+      "source": "branches/chimil-v1/net_change.json#board power @T6",
+      "instrument": "goldfish",
+      "figure": -0.115,
+      "ci95": [
+        -0.2607,
+        0.0307
+      ],
+      "measure": "board power @T6",
+      "verdict": "noise"
+    },
+    {
+      "id": "S-5f63ad2f-25",
+      "kind": "goldfish_row",
+      "text": "extra cards by T8: 3.23 -> 4.81, a change of +1.58 (+49%) [1.4631, 1.6871] — better",
+      "tier": "data",
+      "source": "branches/chimil-v1/net_change.json#extra cards by T8",
+      "instrument": "goldfish",
+      "figure": 1.5751,
+      "ci95": [
+        1.4631,
+        1.6871
+      ],
+      "measure": "extra cards by T8",
+      "verdict": "better"
+    },
+    {
+      "id": "S-5f63ad2f-26",
+      "kind": "goldfish_row",
+      "text": "missed drop by T5: 47 games in 100 -> 46 in 100, a swing of 1 games per 100 [-0.01, -0.0058] — better",
+      "tier": "data",
+      "source": "branches/chimil-v1/net_change.json#missed drop by T5",
+      "instrument": "goldfish",
+      "figure": -0.0079,
+      "ci95": [
+        -0.01,
+        -0.0058
+      ],
+      "measure": "missed drop by T5",
+      "verdict": "better"
+    },
+    {
+      "id": "S-5f63ad2f-27",
+      "kind": "goldfish_row",
+      "text": "mulliganed: no call — the gap of 0.000 is smaller than the 0.000 this run can resolve [0.0, 0.0] — noise",
+      "tier": "data",
+      "source": "branches/chimil-v1/net_change.json#mulliganed",
+      "instrument": "goldfish",
+      "figure": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "measure": "mulliganed",
+      "verdict": "noise"
+    }
+  ],
+  "goldfish_coverage": {
+    "named": 2,
+    "seen": [
+      "Wrathful Raptors",
+      "Etali, Primal Conqueror // Etali, Primal Sickness"
+    ],
+    "partial": [],
+    "dark": [],
+    "invisible": [],
+    "unknown": [],
+    "share": 1.0
+  },
+  "absent": [
+    {
+      "card": "Wrathful Raptors",
+      "source": "deck_recon.json",
+      "why": "no dated recon"
+    },
+    {
+      "card": "Etali, Primal Conqueror // Etali, Primal Sickness",
+      "source": "deck_recon.json",
+      "why": "no dated recon"
+    }
+  ],
+  "decklist_sha256": "7853913012ac5e12c8e445260dd5f492ec1bab5d921b07b42df76dbc9b34b683",
+  "base_decklist_sha256": "d58a86fb118247cd6bde75b3694d2f449127ad54e57db553f60b4598cb1d77cb",
+  "_meta": {
+    "v": 1,
+    "built_at": "2026-11-29T17:52:13-08:00",
+    "facts": 27
+  }
+}

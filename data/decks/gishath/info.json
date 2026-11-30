@@ -47,8 +47,8 @@
       "proposal": null,
       "base_version": 6,
       "size": 100,
-      "add": 5,
-      "out": 5,
+      "add": 6,
+      "out": 6,
       "cards": [
         {
           "name": "Akroma's Will",
@@ -161,6 +161,10 @@
         {
           "name": "Enlightened Tutor",
           "is_new": false
+        },
+        {
+          "name": "Etali, Primal Conqueror // Etali, Primal Sickness",
+          "is_new": true
         },
         {
           "name": "Etali, Primal Storm",
@@ -415,33 +419,28 @@
           "is_new": false
         },
         {
-          "name": "Wrathful Raptors",
-          "is_new": false
-        },
-        {
           "name": "Zacama, Primal Calamity",
           "is_new": false
         }
       ],
       "has_cards": true,
       "study": {
-        "id": "010",
-        "question": "Kogla and Yidaro for Temple Altisaur (from study 005: a dinosaur that tramples/fights on entry and restores an artifact/enchantment answer; the Blasphemous Act + Temple line rarely assembles)",
+        "id": "011",
+        "question": "Etali, Primal Conqueror for Wrathful Raptors (from study 005: free spells from every library on entry; enrage idles and Temple is gone)",
         "branch": "chimil-v1",
-        "file": "010-kogla-and-yidaro-for-temple-altisaur-from-study.json",
+        "file": "011-etali-primal-conqueror-for-wrathful-raptors-from.json",
         "decision": "approve",
         "decided_by": [
           "pilot",
           "card-scout",
-          "data-analyst",
-          "rules-question"
+          "goldfish"
         ],
-        "pilot_words": "yes",
+        "pilot_words": "yes, Etali for Raptors",
         "decided_at": "2026-11-29",
         "opened": "2026-11-29",
         "swap": {
-          "out": "Temple Altisaur",
-          "in": "Kogla and Yidaro"
+          "out": "Wrathful Raptors",
+          "in": "Etali, Primal Conqueror // Etali, Primal Sickness"
         },
         "goldfish_saw": [
           2,
@@ -458,12 +457,13 @@
         "state": "profile only",
         "word": "profile only",
         "rose": 3,
-        "fell": 6,
-        "no_call": 3
+        "fell": 5,
+        "no_call": 4
       },
       "measured": false,
       "measured_why": "net_change.json describes an older list of this branch",
       "blind_spots": [
+        "Kogla and Yidaro",
         "Thrashing Brontodon"
       ],
       "impact": {
@@ -475,7 +475,6 @@
         ],
         "fell": [
           "hoard @T10",
-          "board power @T6",
           "killed by T6",
           "killed by T10",
           "stall, 2 in a row",
@@ -484,22 +483,22 @@
         "headline": [
           {
             "measure": "damage @T10",
-            "delta": 26.5655,
+            "delta": 30.2986,
             "ci95_diff": [
-              22.3199,
-              30.8111
+              25.6149,
+              34.9823
             ],
-            "mde": 6.0686,
+            "mde": 6.6949,
             "verdict": "better",
             "unit": "mean",
             "better_is": "higher"
           },
           {
             "measure": "killed by T10",
-            "delta": -0.0072,
+            "delta": -0.007,
             "ci95_diff": [
-              -0.0093,
-              -0.0051
+              -0.0091,
+              -0.0049
             ],
             "mde": 0.003,
             "verdict": "worse",
@@ -508,24 +507,24 @@
           },
           {
             "measure": "board power @T6",
-            "delta": -0.4268,
+            "delta": -0.115,
             "ci95_diff": [
-              -0.5667,
-              -0.2869
+              -0.2607,
+              0.0307
             ],
-            "mde": 0.1999,
-            "verdict": "worse",
+            "mde": 0.2082,
+            "verdict": "noise",
             "unit": "mean",
             "better_is": "higher"
           },
           {
             "measure": "extra cards by T8",
-            "delta": 1.5263,
+            "delta": 1.5751,
             "ci95_diff": [
-              1.4159,
-              1.6367
+              1.4631,
+              1.6871
             ],
-            "mde": 0.1577,
+            "mde": 0.16,
             "verdict": "better",
             "unit": "mean",
             "better_is": "higher"
@@ -2530,6 +2529,29 @@
   ],
   "studies": [
     {
+      "id": "011",
+      "question": "Etali, Primal Conqueror for Wrathful Raptors (from study 005: free spells from every library on entry; enrage idles and Temple is gone)",
+      "branch": "chimil-v1",
+      "file": "011-etali-primal-conqueror-for-wrathful-raptors-from.json",
+      "decision": "approve",
+      "decided_by": [
+        "pilot",
+        "card-scout",
+        "goldfish"
+      ],
+      "pilot_words": "yes, Etali for Raptors",
+      "decided_at": "2026-11-29",
+      "opened": "2026-11-29",
+      "swap": {
+        "out": "Wrathful Raptors",
+        "in": "Etali, Primal Conqueror // Etali, Primal Sickness"
+      },
+      "goldfish_saw": [
+        2,
+        2
+      ]
+    },
+    {
       "id": "010",
       "question": "Kogla and Yidaro for Temple Altisaur (from study 005: a dinosaur that tramples/fights on entry and restores an artifact/enchantment answer; the Blasphemous Act + Temple line rarely assembles)",
       "branch": "chimil-v1",
@@ -3917,7 +3939,7 @@
   "next": [
     "measured under an older simulator: goldfish, mana, benchmark — the figures were right when taken; `manamap pilot regen --slug gishath` re-reads them when you want, never on its own",
     "1 logged game(s) not yet debriefed (003) — `/debrief gishath`",
-    "branch `chimil-v1` is open (latest study 010) — keep staging, or `manamap pilot deck-branch gishath propose chimil-v1 --study <NNN>` on the pilot's word, or `withdraw`",
+    "branch `chimil-v1` is open (latest study 011) — keep staging, or `manamap pilot deck-branch gishath propose chimil-v1 --study <NNN>` on the pilot's word, or `withdraw`",
     "study 005 is open: push the boundaries of this as an optimized bracket 3, 3 game changers — `manamap pilot study gishath call 005 …`, then `install`",
     "diagnosis.json describes an older list — `/diagnose-deck gishath`",
     "engine.json's reading was written for another list — `/engine-reading gishath` rewrites it over the computed graph",
