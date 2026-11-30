@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Frames — Card Studio</title>
+<link rel="stylesheet" href="card.css">
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #1b1a1f; color: #eee; font-family: -apple-system, system-ui, sans-serif; }
+  header { padding: 14px 22px; border-bottom: 1px solid #333; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+  header h1 { font-size: 16px; margin: 0; }
+  header label { font-size: 13px; color: #bbb; }
+  header select, header input { background: #2b2734; color: #eee; border: 1px solid #444; border-radius: 6px; padding: 4px 8px; }
+  .row { display: flex; gap: 34px; padding: 26px; justify-content: center; flex-wrap: wrap; align-items: flex-start; }
+  figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  figcaption { font-size: 14px; color: #ddd; text-align: center; max-width: 380px; }
+  figcaption b { display: block; font-size: 16px; color: #fff; margin-bottom: 3px; }
+  .life { display: flex; gap: 22px; padding: 0 26px 30px; justify-content: center; align-items: flex-end; flex-wrap: wrap; }
+  .life p { width: 100%; text-align: center; color: #aaa; font-size: 13px; margin: 0 0 6px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Frame treatments</h1>
+  <label>Card <input id="num" type="number" value="5" min="1" max="100" style="width:64px"></label>
+  <label><input id="guide" type="checkbox" checked> show the foil-sticker zone</label>
+  <span style="color:#999;font-size:13px">Large preview above; real printed size below (hold a real card to the screen to compare).</span>
+</header>
+<div class="row" id="big"></div>
+<div class="life" id="life"><p>At real size, 63 × 88 mm, if your screen is about 110 dpi:</p></div>
+<script src="card.js"></script>
+<script>
+const FRAMES = [
+  ['modern', 'A · Modern', 'The 2015+ reading: rounded plates, a bevelled art window, a bold small-caps title face.'],
+  ['classic', 'B · Classic', 'The older stone frame: square plates, a carved border, a book-face title.'],
+  ['showcase', 'C · Showcase', 'Premium: a dark frame inlaid with the colour, double gold rules, gold lettering.'],
+];
+let S = null;
+async function draw() {
+  if (!S) S = await (await fetch('/api/set')).json();
+  await MCard.ready();
+  const num = String(document.getElementById('num').value);
+  const card = S.set.cards.find(c => String(c.num) === num);
+  const pick = S.art[num] && S.art[num].selected;
+  const art = pick ? `/art/${pick}` : null;
+  const guide = document.getElementById('guide').checked;
+  const big = document.getElementById('big'), life = document.getElementById('life');
+  big.innerHTML = ''; life.querySelectorAll('figure').forEach(f => f.remove());
+  for (const [frame, title, why] of FRAMES) {
+    const f = document.createElement('figure');
+    const el = MCard.renderCard(card, { frame, art, width: 380, stickerGuide: guide });
+    f.appendChild(el);
+    f.insertAdjacentHTML('beforeend', `<figcaption><b>${title}</b>${why}</figcaption>`);
+    big.appendChild(f); MCard.fitText(el);
+    const g = document.createElement('figure');
+    const small = MCard.renderCard(card, { frame, art, width: 273, stickerGuide: guide });
+    g.appendChild(small); life.appendChild(g); MCard.fitText(small);
+  }
+}
+document.getElementById('num').addEventListener('change', draw);
+document.getElementById('guide').addEventListener('change', draw);
+draw();
+</script>
+</body>
+</html>

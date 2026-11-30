@@ -9,7 +9,7 @@
          return `<line x1="${12 + 6.3 * c}" y1="${12 + 6.3 * s}" x2="${12 + 8.6 * c}" y2="${12 + 8.6 * s}"/>`;
        }).join('') + '</g>',
     U: '<path d="M12 3.2C12 3.2 6.2 10.6 6.2 14.6a5.8 5.8 0 0 0 11.6 0C17.8 10.6 12 3.2 12 3.2Z"/>',
-    B: '<path d="M15.5 3.8a8.6 8.6 0 1 0 4.7 13.4A7 7 0 1 1 15.5 3.8Z"/>',
+    B: '<path fill-rule="evenodd" d="M12 3.2c-4.4 0-7.6 3-7.6 7.2 0 2.5 1.2 4.4 3 5.5v2.6c0 .9.7 1.6 1.6 1.6h6c.9 0 1.6-.7 1.6-1.6v-2.6c1.8-1.1 3-3 3-5.5 0-4.2-3.2-7.2-7.6-7.2ZM9.2 9.6a1.9 1.9 0 1 1 0 3.8 1.9 1.9 0 0 1 0-3.8Zm5.6 0a1.9 1.9 0 1 1 0 3.8 1.9 1.9 0 0 1 0-3.8ZM12 13.6l1.2 2.2h-2.4Z"/>',
     R: '<path d="M12.6 2.8c.6 3.2 4.9 5.2 4.9 10.2a5.5 5.5 0 0 1-11 0c0-2.6 1.4-4.2 2.6-5.3.1 1.8.9 3 2.1 3.4-.6-3 .1-6 1.4-8.3Z"/>',
     G: '<circle cx="12" cy="9.3" r="6"/><rect x="10.6" y="13" width="2.8" height="7.6" rx="0.6"/>',
     T: '<path d="M7 16.5V9.2a3.6 3.6 0 0 1 3.6-3.6H17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M15 2.8 18.6 5.6 15 8.4Z"/>',
@@ -55,11 +55,71 @@
     return ['#c3c7cc', '#6c7279'];                          // colourless: silver
   }
 
+  // ── THE FRAMES (2026-11-29): three treatments of one layout, Magic's reading order, every
+  // graphic our own (no Wizards frame files, symbols or fonts). frames.css draws them.
+  const RARITY_LETTER = { common: 'C', uncommon: 'U', rare: 'R', mythic: 'M' };
+  // The set symbol: 41 Muth Drive -- a house with the porch light on.
+  const SETSYM = '<svg viewBox="0 0 32 28" class="sym"><path class="ink" d="M16 1.5 1.5 13.2h4.2V26.5h20.6V13.2h4.2Z"/>' +
+    '<path class="fill" d="M16 4.6 5.2 13.4h2.6v11h16.4v-11h2.6Z"/>' +
+    '<rect class="ink" x="12.6" y="16" width="6.8" height="8.4" rx="0.6"/>' +
+    '<circle class="light" cx="22" cy="17.2" r="1.9"/></svg>';
+  // The legendary crown: a filigree arch of our own over the name plate.
+  const CROWN = '<svg class="crown" viewBox="0 0 400 46" preserveAspectRatio="none"><path d="M6 44C40 44 60 30 92 30c22 0 30-14 52-14 18 0 26-12 56-14 30 2 38 14 56 14 22 0 30 14 52 14 32 0 52 14 86 14" fill="none"/>' +
+    '<path class="inner" d="M6 44C40 44 60 30 92 30c22 0 30-14 52-14 18 0 26-12 56-14 30 2 38 14 56 14 22 0 30 14 52 14 32 0 52 14 86 14"/>' +
+    '<path d="M200 2c-8 8-8 16 0 24 8-8 8-16 0-24Z"/><circle cx="144" cy="16" r="3.2"/><circle cx="256" cy="16" r="3.2"/>' +
+    '<circle cx="92" cy="30" r="2.6"/><circle cx="308" cy="30" r="2.6"/></svg>';
+  const BRUSH = '<svg viewBox="0 0 16 16" class="brush"><path d="M14.5 1.5c-2 1-6.4 5-8.2 7.6l1.6 1.6c2.6-1.8 6.6-6.2 7.6-8.2Z"/><path d="M5.6 9.8c-1.6.2-2.6 1.4-2.8 2.8-.2 1-.8 1.6-1.8 1.9 2.8.9 6 .2 6.4-2.9Z"/></svg>';
+
+  function framedCard(card, opts, el) {
+    const t = opts.frame;
+    const rarity = (card.rarity || 'common').toLowerCase();
+    const raw = (card.colors || '').toUpperCase();
+    const cols = (/^[WUBRG]+$/.test(raw) ? raw : '').split('');
+    const tone = card.group === 'Commander' ? 'rainbow' : card.card_type === 'Land' ? 'land'
+      : cols.length === 1 ? cols[0] : cols.length > 1 ? 'gold' : 'artifact';
+    const legendary = /Legendary/.test(card.supertype || card.type_line || '');
+    el.className = `mcard fx f-${t} tone-${tone} rar-${rarity}` + (legendary ? ' legendary' : '') +
+      (card.pt ? ' has-pt' : '');
+    if (cols.length === 2) { el.style.setProperty('--c1', `var(--${cols[0]})`); el.style.setProperty('--c2', `var(--${cols[1]})`); }
+    let oracle = card.oracle;
+    if (!oracle && card.supertype === 'Basic') {
+      const b = (card.subtype || '').split(' ').find(x => BASIC[x]);
+      if (b) oracle = `{T}: Add {${BASIC[b]}}.`;
+    }
+    const cost = (card.symbols || []).map(symbol).join('');
+    const art = opts.art ? `<img src="${esc(opts.art)}" alt="">`
+      : `<div class="placeholder">${esc(card.art_direction || 'Art to come')}</div>`;
+    const flavor = card.flavor ? `<p class="flavor">${esc(card.flavor)}</p>` : '';
+    const num = String(card.num).padStart(3, '0');
+    const stamp = (rarity === 'rare' || rarity === 'mythic')
+      ? `<div class="holo${opts.stickerGuide ? ' guide' : ''}"></div>` : '';
+    el.innerHTML = `
+      <div class="frame">
+        ${legendary ? CROWN : ''}
+        <div class="bar namebar"><span class="name">${esc(card.name)}</span><span class="cost">${cost}</span></div>
+        <div class="art">${art}</div>
+        <div class="bar typebar"><span class="type">${esc(card.type_line)}</span><span class="setsym ${rarity}">${SETSYM}</span></div>
+        <div class="textbox"><div class="rules">${rules(oracle)}${flavor}</div></div>
+        ${card.pt ? `<div class="pt"><span>${esc(card.pt)}</span></div>` : ''}
+      </div>
+      <div class="info">
+        <div class="l"><span>${num}/100 ${RARITY_LETTER[rarity] || 'C'}</span><span>${esc(opts.setCode || 'FAM')} • EN ${BRUSH} ${esc(opts.artist || 'OpenAI')}</span></div>
+        <div class="r">™ &amp; © 2026 MacRae Household</div>
+      </div>
+      ${stamp}`;
+    return el;
+  }
+
   function renderCard(card, opts = {}) {
     const w = opts.width || 252;
     const el = document.createElement('div');
     el.className = 'mcard';
     el.style.setProperty('--w', w + 'px');
+    if (opts.frame) {
+      framedCard(card, opts, el);
+      if (opts.bleed) el.classList.add('bleed');
+      return el;
+    }
     if (opts.bleed) el.classList.add('bleed');
     const pal = palette(card);
     if (pal[0] === 'rainbow') el.classList.add('rainbow');
@@ -93,6 +153,7 @@
   function fitText(el) {
     const box = el.querySelector('.textbox'), r = el.querySelector('.rules');
     if (!box || !r) return null;
+    el.querySelectorAll('.cost').forEach(c => c.closest('.bar') && c.closest('.bar').style.setProperty('--costw', c.offsetWidth + 'px'));
     const cs = getComputedStyle(box);
     const room = () => box.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
     let fs = 0.9;
@@ -113,7 +174,9 @@
   // Load the card fonts BEFORE measuring anything: document.fonts.ready resolves at once
   // when no text has asked for a face yet, and a card fitted in the fallback font clips.
   function ready() {
-    return Promise.all(['700 12px Cinzel', '12px "EB Garamond"', 'italic 12px "EB Garamond"']
+    return Promise.all(['700 12px Cinzel', '12px "EB Garamond"', 'italic 12px "EB Garamond"',
+      '800 12px "Alegreya SC"', '12px "Crimson Pro"', 'italic 12px "Crimson Pro"',
+      '12px "Goudy Bookletter 1911"', '700 12px "Cinzel Decorative"']
       .map(f => document.fonts.load(f))).then(() => document.fonts.ready);
   }
 

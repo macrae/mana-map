@@ -1,7 +1,7 @@
 /* THE card template: the viewer and the print render both draw through this file.
    Every size is in em of the card's own font-size, which card.js sets to width/26,
    so a card renders identically at 240px in the grid and 822px for print. */
-@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=block");
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Alegreya+SC:wght@700;800&family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400&family=Goudy+Bookletter+1911&family=Cinzel+Decorative:wght@700&display=block");
 
 .mcard {
   --frame: #c9a84a;         /* set per colour by card.js */
@@ -113,3 +113,155 @@
 .ms.R { background: #f0a17f; } .ms.G { background: #9ccc9c; } .ms.C, .ms.N { background: #d4cec8; }
 .ms.T { background: #d4cec8; font-size: 0.8em; }
 .ms.H { background: linear-gradient(135deg, var(--h1) 50%, var(--h2) 50%); font-size: 0.6em; }
+
+
+/* ══ THE FRAMES (2026-11-29) ══════════════════════════════════════════════════════════
+   card.js renderCard(card, {frame: 'modern'|'classic'|'showcase'}) adds .fx and these
+   classes. Magic's reading order (name and cost, art, type and set symbol, rules, P/T, the
+   info line in the black border), every graphic our own. The card is 26em wide, so 1em is
+   63/26 mm = 2.42 mm: the black border is about 2.5 mm, as on a real card.            */
+.mcard.fx {
+  --W:#f2ecd8; --U:#3d86c9; --B:#3d3539; --R:#cf5432; --G:#3b8650;
+  --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  --grain-soft: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.35  0 0 0 0 0.25  0 0 0 0 0.1  0 0 0 0.12 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  --plate: #f6eed8; --plate2: #e0d0a8; --edge: #2a1d10;
+  background: #0d0d0d; border-radius: 1.15em; padding: 1.02em 1.02em 2.35em;
+  box-shadow: 0 0.15em 0.6em rgba(0,0,0,0.45); gap: 0; color: #15110b;
+  font-family: "Crimson Pro", "EB Garamond", Georgia, serif;
+}
+.mcard.fx.bleed { border-radius: 0; }
+.mcard.fx.tone-W { --t1:#f6f1e1; --t2:#d6ccb0; --t3:#a59a7b; }
+.mcard.fx.tone-U { --t1:#5aa2df; --t2:#2a6aa8; --t3:#163f6b; }
+.mcard.fx.tone-B { --t1:#6a5f66; --t2:#3a3237; --t3:#1b1619; }
+.mcard.fx.tone-R { --t1:#e57552; --t2:#b2401f; --t3:#6e200f; }
+.mcard.fx.tone-G { --t1:#5aa56d; --t2:#2f7544; --t3:#16452a; }
+.mcard.fx.tone-gold { --t1:#f0d98c; --t2:#c79c3c; --t3:#7d5a17; }
+.mcard.fx.tone-artifact { --t1:#d3d8dd; --t2:#9aa2aa; --t3:#5c636b; }
+.mcard.fx.tone-land { --t1:#c7ad84; --t2:#8f744d; --t3:#54422a; }
+.mcard.fx.tone-rainbow { --t1:#f0d98c; --t2:#c79c3c; --t3:#7d5a17; }
+
+.mcard.fx .frame {
+  position: relative; height: 100%; box-sizing: border-box;
+  display: flex; flex-direction: column; gap: 0.3em; padding: 0.42em 0.42em 0.5em;
+  border-radius: 0.55em;
+  background:
+    var(--grain),
+    radial-gradient(120% 70% at 30% 18%, rgba(255,255,255,0.35), transparent 60%),
+    linear-gradient(160deg, var(--t1) 0%, var(--t2) 45%, var(--t3) 100%);
+  box-shadow: inset 0 0 0 0.09em rgba(0,0,0,0.55), inset 0 0 0 0.2em rgba(255,255,255,0.18);
+}
+.mcard.fx.tone-rainbow .frame {
+  background: var(--grain), linear-gradient(135deg, #f2ecd8 0%, #5aa2df 22%, #3d3539 44%, #cf5432 66%, #3b8650 84%, #f0d98c 100%);
+}
+.mcard.fx .bar {
+  position: relative; z-index: 1; min-height: 1.72em; padding: 0.12em 0.42em 0.12em 0.55em;
+  background: var(--grain-soft), linear-gradient(180deg, #fffaf0 0%, var(--plate) 45%, var(--plate2) 100%);
+  border: 0.09em solid var(--edge); border-radius: 0.9em / 0.85em;
+  box-shadow: 0 0.08em 0.14em rgba(0,0,0,0.55), inset 0 0.05em 0 rgba(255,255,255,0.8);
+}
+.mcard.fx .name { font-family: "Alegreya SC", "Cinzel", serif; font-weight: 800; font-size: 1.04em; letter-spacing: 0.01em; }
+.mcard.fx .type { font-family: "Alegreya SC", "Cinzel", serif; font-weight: 700; font-size: 0.86em; }
+.mcard.fx .art {
+  border: 0.11em solid #1a120a; border-radius: 0.08em; margin: 0 0.12em;
+  box-shadow: 0 0 0 0.07em rgba(255,255,255,0.35), inset 0 0 0.5em rgba(0,0,0,0.35);
+}
+.mcard.fx .textbox {
+  margin: 0 0.18em; border-radius: 0.08em; padding: 0.45em 0.6em;
+  background: var(--grain-soft), radial-gradient(140% 90% at 50% 20%, #fdf9ee 0%, #f3ead2 70%, #e9dcbc 100%);
+  border: 0.08em solid #3a2a16;
+  box-shadow: 0 0 0 0.07em rgba(255,255,255,0.3), inset 0 0 0.35em rgba(120,90,40,0.25);
+}
+.mcard.fx .rules { font-size: var(--fs, 0.9em); line-height: 1.16; }
+.mcard.fx .rules .flavor { border-top: 0.06em solid rgba(90,64,28,0.55); }
+.mcard.fx .pt {
+  right: 0.2em; bottom: -0.1em; z-index: 2; padding: 0.1em 0.55em;
+  font-family: "Alegreya SC", "Cinzel", serif; font-weight: 800; font-size: 1.06em;
+  background: var(--grain-soft), linear-gradient(180deg, #fffaf0 0%, var(--plate) 45%, var(--plate2) 100%);
+  border: 0.09em solid var(--edge); border-radius: 0.55em;
+  box-shadow: 0 0.08em 0.16em rgba(0,0,0,0.6), 0 0 0 0.16em var(--t2);
+}
+.mcard.fx.has-pt .textbox { margin-bottom: 0.7em; }
+/* The set symbol: 41 Muth Drive with the porch light on, coloured by rarity. */
+.mcard.fx .setsym { border: 0; border-radius: 0; width: 1.35em; height: 1.2em; background: none !important; }
+.mcard.fx .setsym .sym { width: 100%; height: 100%; overflow: visible; }
+.mcard.fx .setsym .ink { fill: #0e0c0a; }
+.mcard.fx .setsym .light { fill: #fff3b8; }
+.mcard.fx .setsym.common .fill { fill: #0e0c0a; }
+.mcard.fx .setsym.uncommon .fill { fill: #b8c2cc; }
+.mcard.fx .setsym.rare .fill { fill: #d8ab45; }
+.mcard.fx .setsym.mythic .fill { fill: #e5562a; }
+.mcard.fx .setsym .sym { filter: drop-shadow(0 0 0.05em rgba(255,255,255,0.9)); }
+/* Mana symbols in a frame: a crisper disc and the offset shadow real pips carry. */
+.mcard.fx .ms { width: 1.1em; height: 1.1em; box-shadow: -0.06em 0.09em 0 #000; border: 0.03em solid rgba(0,0,0,0.25); }
+.mcard.fx .ms.W { background: radial-gradient(circle at 35% 30%, #fffdf0, #efe7c4); }
+.mcard.fx .ms.U { background: radial-gradient(circle at 35% 30%, #d4ecfb, #8fc4ea); }
+.mcard.fx .ms.B { background: radial-gradient(circle at 35% 30%, #d6ccc8, #a69894); }
+.mcard.fx .ms.R { background: radial-gradient(circle at 35% 30%, #ffc6a8, #ec8c63); }
+.mcard.fx .ms.G { background: radial-gradient(circle at 35% 30%, #c8ecc8, #8fc493); }
+.mcard.fx .ms.N, .mcard.fx .ms.C, .mcard.fx .ms.T { background: radial-gradient(circle at 35% 30%, #f1ece6, #c9c2b9); }
+.mcard.fx .ms.N { font-family: "Alegreya SC", serif; font-weight: 800; }
+/* The legendary crown, over the name plate. */
+.mcard.fx .crown { position: absolute; left: 4%; right: 4%; top: -0.78em; height: 1.35em; width: 92%; z-index: 2; overflow: visible;
+  filter: drop-shadow(0 0.05em 0.05em rgba(0,0,0,0.7)); }
+.mcard.fx .crown path, .mcard.fx .crown circle { fill: var(--t1); stroke: #1a120a; stroke-width: 3.5; }
+.mcard.fx .crown path:first-child { fill: none; stroke: #1a120a; stroke-width: 13; }
+.mcard.fx .crown .inner { fill: none; stroke: var(--t1); stroke-width: 8; }
+.mcard.fx.legendary .namebar { margin-top: 0.38em; }
+.mcard.fx.legendary .frame { box-shadow: inset 0 0 0 0.09em rgba(0,0,0,0.55), inset 0 0 0 0.2em rgba(255,255,255,0.18), inset 0 0 0 0.34em var(--t3); }
+/* The info line, in the black border, as a real card prints it. */
+.mcard.fx .info {
+  position: absolute; left: 1.25em; right: 1.25em; bottom: 0.48em;
+  display: flex; justify-content: space-between; align-items: flex-end;
+  font-family: "Alegreya SC", "Crimson Pro", serif; font-weight: 700; font-size: 0.5em;
+  line-height: 1.2; color: #ece7dc; letter-spacing: 0.04em;
+}
+.mcard.fx .info .l { display: flex; flex-direction: column; }
+.mcard.fx .info .r { font-family: "Crimson Pro", serif; font-weight: 400; font-size: 0.92em; }
+.mcard.fx .info .brush { width: 0.95em; height: 0.95em; fill: #ece7dc; vertical-align: -0.12em; }
+/* The foil sticker goes here on rares and mythics. Invisible in print; .guide shows where. */
+.mcard.fx .holo { position: absolute; left: 50%; bottom: 0.35em; width: 2.3em; height: 1.45em;
+  transform: translateX(-50%); border-radius: 50%; }
+.mcard.fx .holo.guide {
+  background: conic-gradient(from 20deg, #e9f3ff, #f7d9ff, #d8fff1, #fff3c9, #dbe7ff, #e9f3ff);
+  box-shadow: inset 0 0 0.25em rgba(255,255,255,0.9), 0 0 0 0.05em rgba(255,255,255,0.6); opacity: 0.92;
+}
+
+/* ── CLASSIC: the older stone frame -- square plates, a heavier carved border, a book face. */
+.mcard.fx.f-classic .frame { border-radius: 0.15em; padding: 0.55em 0.55em 0.6em; gap: 0.32em;
+  box-shadow: inset 0 0 0 0.12em rgba(0,0,0,0.6), inset 0.15em 0.15em 0.3em rgba(255,255,255,0.3), inset -0.2em -0.2em 0.4em rgba(0,0,0,0.45); }
+.mcard.fx.f-classic .bar { border-radius: 0.12em; border-width: 0.07em;
+  background: var(--grain-soft), linear-gradient(180deg, rgba(255,250,235,0.95), rgba(235,222,190,0.95)); }
+.mcard.fx.f-classic .name { font-family: "Goudy Bookletter 1911", Georgia, serif; font-weight: 400; font-size: 1.12em; }
+.mcard.fx.f-classic .type { font-family: "Goudy Bookletter 1911", Georgia, serif; font-weight: 400; font-size: 0.9em; }
+.mcard.fx.f-classic .art { border: 0.14em solid; border-color: #120b05 #6b5a44 #6b5a44 #120b05; border-radius: 0; }
+.mcard.fx.f-classic .textbox { border-radius: 0; border-width: 0.12em; border-style: solid; border-color: #6b5a44 #120b05 #120b05 #6b5a44; }
+.mcard.fx.f-classic .pt { border-radius: 0.12em; font-family: "Goudy Bookletter 1911", serif; font-weight: 400; box-shadow: 0 0.06em 0.12em rgba(0,0,0,0.6); }
+.mcard.fx.f-classic .crown { top: -0.5em; }
+
+/* ── SHOWCASE: the premium treatment -- a dark frame inlaid with the colour, double gold
+   rules, gold lettering on dark plates, the art framed like a painting. */
+.mcard.fx.f-showcase .frame {
+  background: var(--grain), radial-gradient(130% 80% at 50% 0%, var(--t2) 0%, var(--t3) 55%, #120d09 100%);
+  box-shadow: inset 0 0 0 0.1em #e5c56e, inset 0 0 0 0.2em #120d09, inset 0 0 0 0.27em #a8812f;
+  border-radius: 0.4em; padding: 0.55em 0.55em 0.6em;
+}
+.mcard.fx.f-showcase .bar {
+  background: var(--grain), linear-gradient(180deg, #2a2018, #140f0b);
+  border: 0.08em solid #d9b45a; border-radius: 0.3em;
+  box-shadow: 0 0 0 0.07em #120d09, 0 0 0 0.14em #8a6a22, 0 0.1em 0.2em rgba(0,0,0,0.6);
+}
+.mcard.fx.f-showcase .name, .mcard.fx.f-showcase .type {
+  font-family: "Cinzel Decorative", "Cinzel", serif; font-weight: 700; color: #f1d58a;
+  text-shadow: 0 0.04em 0 #000;
+}
+.mcard.fx.f-showcase .name { font-size: 0.96em; }
+.mcard.fx.f-showcase .type { font-family: "Cinzel", serif; font-size: 0.8em; }
+.mcard.fx.f-showcase .art { border: 0.1em solid #d9b45a; border-radius: 0.15em;
+  box-shadow: 0 0 0 0.07em #120d09, 0 0 0 0.15em #8a6a22, 0 0.12em 0.3em rgba(0,0,0,0.7); }
+.mcard.fx.f-showcase .textbox { border: 0.08em solid #d9b45a; border-radius: 0.2em;
+  box-shadow: 0 0 0 0.07em #120d09, 0 0 0 0.14em #8a6a22; }
+.mcard.fx.f-showcase .pt { background: var(--grain), linear-gradient(180deg, #2a2018, #140f0b); color: #f1d58a;
+  border-color: #d9b45a; font-family: "Cinzel", serif; box-shadow: 0 0 0 0.07em #120d09, 0 0 0 0.14em #8a6a22; }
+.mcard.fx.f-showcase .crown path, .mcard.fx.f-showcase .crown circle { fill: #e5c56e; }
+.mcard.fx.f-showcase .crown path:first-child { stroke: #e5c56e; fill: none; }
+.mcard.fx.f-showcase .setsym .sym { filter: drop-shadow(0 0 0.06em #f1d58a); }
