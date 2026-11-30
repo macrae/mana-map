@@ -69,6 +69,40 @@
       },
       "added_at": "2026-11-29T16:19:13-08:00",
       "from": "/private/tmp/claude-501/-Users-michellemacrae-mana-map/ffc516da-1268-41ae-b6ca-f0ca7b2474c9/scratchpad/analyst005.md"
+    },
+    {
+      "agent": "card-scout",
+      "model": "sonnet",
+      "slice": "chimil-v1 list",
+      "text": "card-scout (second pass, Dinosaurs to add), study 005 — verbatim summary:\nAdds ranked: 1 Crested Herdcaller (trample + ETB 3/3 trample Dino token); 2 Burning Sun's Avatar (ETB 3 to an opponent and 3 to a creature; RRR); 3 Etali, Primal Conqueror (ETB free casts from each library; model cannot price); 4 Ghalta the Unstoppable (costs X less, X = greatest power; other creatures have trample); 5 Thundering Spineback (flat anthem + token sink; weakest case); 6 Kogla and Yidaro (ETB haste+trample or fight); 7 Sauron, Dino Devotee (flying; ETB/attack makes a 5/5 Dinosaur); 8 Zilortha, Strength Incarnate. None is a Game Changer, none a two-card infinite. Passed: Tyrranax Rex, Wakening Sun's Avatar, Marauding Raptor, Rampaging Geoderm.\nWeakest incumbent Dinosaurs (text only): Thrashing Brontodon, Hunting Velociraptor, Temple Altisaur.\nran: card-search --deck gishath --type Dinosaur --limit 200; card-search --oracle sweeps; cards.csv game_changer flags.",
+      "cites": {
+        "facts": [],
+        "strategy": [],
+        "rules": [
+          "200"
+        ]
+      },
+      "added_at": "2026-11-29T16:46:49-08:00",
+      "commands": [
+        "manamap pilot card-search --deck gishath --type Dinosaur --limit 200"
+      ],
+      "from": "/private/tmp/claude-501/-Users-michellemacrae-mana-map/ffc516da-1268-41ae-b6ca-f0ca7b2474c9/scratchpad/scout005b.md"
+    },
+    {
+      "agent": "data-analyst",
+      "model": "haiku",
+      "slice": "chimil-v1 list, log.jsonl, stack 004",
+      "text": "data-analyst, Blasphemous Act line on chimil-v1 (verbatim summary): exact hypergeometric, seen by T = 7+(T-1). Act+Temple: T6 1.4%, T8 1.9%, T10 2.5%. Act+Temple+Raptors: T6 0.1%, T8 0.2%, T10 0.4%. Congregation at Dawn can stack Temple and Raptors (not Act); Natural Order and Enlightened Tutor find neither; Gishath's reveal can put Temple and Raptors onto the battlefield. Four instant protections also make Act one-sided: Akroma's Will, Boros Charm, Flawless Maneuver, Heroic Intervention. Act + (Temple or any of the four): T6 5.5%, T8 7.3%, T10 9.3%; Act + any of the four, no Temple: T8 6.2%. Log: one mention (001, win): Act cleared their board while his was empty; no mention of Temple or Raptors.",
+      "cites": {
+        "facts": [],
+        "strategy": [],
+        "rules": []
+      },
+      "added_at": "2026-11-29T17:02:18-08:00",
+      "commands": [
+        "grep -n -i -E 'blasphemous act|temple altisaur|wrathful raptor' data/decks/gishath/log.jsonl"
+      ],
+      "from": "/private/tmp/claude-501/-Users-michellemacrae-mana-map/ffc516da-1268-41ae-b6ca-f0ca7b2474c9/scratchpad/analyst-act.md"
     }
   ],
   "call": {
