@@ -1,0 +1,222 @@
+{
+  "id": "005",
+  "slug": "gishath",
+  "branch": "chimil-v1",
+  "question": "push the boundaries of this as an optimized bracket 3, 3 game changers, possibly some infinite combos, possibly some fun interesting unexpected win cons... making big dinos appear and stomp, and have trample is fun... i don't want to change the formula... I just want to empower and make it stronger, better, meaner, faster",
+  "opened": "2026-11-29",
+  "decided_at": null,
+  "cards": [],
+  "swap": null,
+  "contributions": [
+    {
+      "agent": "card-scout",
+      "model": "sonnet",
+      "slice": "context summary plays; near-combos list",
+      "text": "card-scout, study 005 (verbatim summary of ranked list):\n1. Aggravated Assault {2}{R} — untap all creatures + extra combat for {3}{R}{R}; with Selvala (in deck) and a power-6+ creature (Gishath 7) loops for infinite mana + infinite combats (each loop draws every player a card). Hand-worked from text; needs bracket call.\n2. Surrak and Goreclaw {4}{G}{G} — others have trample; each other nontoken creature entering gets +1/+1 counter and haste.\n3. Aurelia, the Warleader {2}{R}{R}{W}{W} — first attack each turn: untap all, extra combat. RRWW on a green-first base.\n4. Combat Celebrant {2}{R} — exert: untap others, extra combat.\n5. Impact Tremors {1}{R} — 1 to each opponent per creature entering; noncreature red, pilot call.\n6. Zopandrel, Hunger Dominus {5}{G}{G} — doubles P/T of each creature you control at each combat.\n7. Pathbreaker Ibex {4}{G}{G} — on attack: trample and +X/+X, X = greatest power.\n8. Craterhoof Behemoth {5}{G}{G}{G} — haste; trample and +X/+X, X = creature count.\nNone is a Game Changer. No other one-card-short line reaches three cards.",
+      "cites": {
+        "facts": [],
+        "strategy": [],
+        "rules": []
+      },
+      "added_at": "2026-11-29T15:30:14-08:00",
+      "from": "/private/tmp/claude-501/-Users-michellemacrae-mana-map/ffc516da-1268-41ae-b6ca-f0ca7b2474c9/scratchpad/scout005.md"
+    },
+    {
+      "agent": "strategist",
+      "model": "sonnet",
+      "slice": "context summary plays pilot; near-combos list",
+      "text": "strategist, study 005 (verbatim summary):\nCeiling is INPUT (mana, deployment), not payoffs (strategy:conversion.raising-the-ceiling; strategy:deckbuilding.curve; strategy:conversion.availability). Best axis: extra combat / haste for Gishath's arrivals, plus mana. Near-combo lines (Staff of Domination, Sword of the Paruns, Aggravated Assault + Selvala/Bloom Tender/Faeburrow Elder) are effectively two-card infinites = B4, out.\nCards: 1. Gaea's Cradle (GC) — open-slot pick, replaces a utility/basic land, keep 36. Risk: dead after a wrath. 2. Rhythm of the Wild — riot/haste + uncounterable; replaces e.g. Congregation at Dawn. 3. Moraug, Fury of Akoum — landfall extra combats that untap. 4. Craterhoof Behemoth — behind 1-3 unless more ramp. 5. Selvala's Stampede — insurance vs Gishath answered.\n\"No change\" beyond Chimil is defensible; no clear case for more than one or two. Open: Cradle vs green-source risk; does the pilot want a noncreature enchantment like Rhythm. All argument (tier star).",
+      "cites": {
+        "facts": [],
+        "strategy": [
+          "strategy:conversion.availability",
+          "strategy:conversion.raising-the-ceiling",
+          "strategy:deckbuilding.curve"
+        ],
+        "rules": []
+      },
+      "added_at": "2026-11-29T15:30:47-08:00",
+      "from": "/private/tmp/claude-501/-Users-michellemacrae-mana-map/ffc516da-1268-41ae-b6ca-f0ca7b2474c9/scratchpad/strat005.md"
+    },
+    {
+      "agent": "deck-doctor",
+      "slice": "log, context, study facts",
+      "text": "{\n  \"slug\": \"gishath\",\n  \"reading\": \"The pilot asks for a stronger, meaner, faster Gishath inside B3 without changing the formula. The audit says the formula is sound where it binds: lands 36, consistency 0.894 at the turn-3 drop, ramp 18 against a 10-12 target. What is under is draw (card-advantage 5 against 10). The log says the deck has already lost two won boards by not converting (002, 003). So the lever is not more mana. It is more cards and more reveals per connect. That means a second combat each turn, a draw on every Dinosaur the reveal drops, and the third Game Changer spent on speed. Five swaps clear the bar. I left the sixth slot empty on purpose: the land swap I screened is a trade, not an upgrade.\",\n  \"log_entries_read\": [\n    \"001\",\n    \"002\",\n    \"003\"\n  ],\n  \"axes_engaged\": [\n    {\n      \"axis\": \"card-advantage\",\n      \"verdict\": \"weakness\",\n      \"measured\": {\n        \"value\": 5\n      },\n      \"reading\": \"Five tagged draw pieces, plus four the audit's probe finds by oracle text (Earthshaker Dreadmaw, Jetmir's Garden, Rishkar's Expertise, Vaultborn Tyrant). Six of those nine need a board or a connect first. Bonehoard Dracosaur's upkeep exile, Jetmir's Garden's cycling and Vaultborn Tyrant's own arrival are the exceptions. A reveal that drops five Dinosaurs draws nothing unless something is paid on the arrival.\",\n      \"citations\": [\n        {\n          \"rule\": \"strategy:deckbuilding.ratios\",\n          \"quote\": \"36–38 lands, 10–12 ramp, 10 card draw, 10–12 targeted removal, 3–4 board wipes\"\n        }\n      ]\n    },\n    {\n      \"axis\": \"ramp\",\n      \"verdict\": \"strength\",\n      \"measured\": {\n        \"value\": 18\n      },\n      \"reading\": \"Six over the high end of the target. This is why a ramp slot can become a draw slot here without making the deck slower.\",\n      \"citations\": [\n        {\n          \"rule\": \"strategy:deckbuilding.ratios\",\n          \"quote\": \"36–38 lands, 10–12 ramp, 10 card draw, 10–12 targeted removal, 3–4 board wipes\"\n        }\n      ]\n    },\n    {\n      \"axis\": \"protection\",\n      \"verdict\": \"adequate\",\n      \"measured\": {\n        \"value\": 8\n      },\n      \"reading\": \"One over the 5-7 band. One protection slot can turn into a threat and the deck stays in band at 7.\",\n      \"citations\": [\n        {\n          \"rule\": \"strategy:deckbuilding.threat-density\",\n          \"quote\": \"3-5 finishers, \\\"at least 3 finishers in your deck\\\", 5-7 protection slots, 20-25 flexible strategy cards\"\n        }\n      ]\n    },\n    {\n      \"axis\": \"threat-density\",\n      \"verdict\": \"adequate\",\n      \"measured\": {\n        \"value\": 4\n      },\n      \"reading\": \"At the floor, but the count is only roles. Karlach and Craterhoof carry no wincon:* role, so this number will not move when they go in. Judge them on conversion, not on this count.\",\n      \"citations\": [\n        {\n          \"rule\": \"strategy:deckbuilding.threat-density\",\n          \"quote\": \"Countable floor, Zupke's structure: 3-5 finishers, \\\"at least 3 finishers in your deck\\\", 5-7 protection slots, 20-25 flexible strategy cards\"\n        }\n      ]\n    },\n    {\n      \"axis\": \"colour-sources\",\n      \"verdict\": \"weakness\",\n      \"measured\": {\n        \"value\": -12\n      },\n      \"reading\": \"Red is the short colour (the audit notes mana_analysis is stale against this list). None of these swaps adds a red pip beyond Karlach's single R. Sacred Foundry for the lone Plains was screened. It reads R -12 -> -11 and W -1 -> -2, so it is a trade, not a fix.\",\n      \"citations\": [\n        {\n          \"rule\": \"strategy:deckbuilding.mana-base\",\n          \"quote\": \"a utility land that can't produce the colour you need is\\nnot a source\"\n        }\n      ]\n    },\n    {\n      \"axis\": \"power\",\n      \"verdict\": \"adequate\",\n      \"measured\": {\n        \"value\": 3\n      },\n      \"reading\": \"Floor 3 on Enlightened Tutor and Natural Order on the branch. One Game Changer slot is open (Teferi's Protection held in study 002, Jeska's Will declined in study 003).\",\n      \"citations\": [\n        {\n          \"rule\": \"strategy:deckbuilding.power-level\",\n          \"quote\": \"Contents give a floor, never a verdict.\"\n        }\n      ]\n    }\n  ],\n  \"cut_candidates\": [\n    {\n      \"card\": \"Skyshroud Claim\",\n      \"why\": \"By oracle text it is four-mana land ramp, in a deck six over its ramp target. The audit files it as tutor:narrow. The Great Henge taps for {G}{G} in its place.\",\n      \"cost_of_cutting\": \"Two untapped typed lands at once. Stomping Ground plus Cinder Glade are two red sources onto the battlefield, and red is the short colour. Nature's Lore and Three Visits still fetch one each. The audit's tutors count drops by one.\",\n      \"orphans_stack\": [],\n      \"difficulty\": \"contested\"\n    },\n    {\n      \"card\": \"Regal Imperiosaur\",\n      \"why\": \"A flat +1/+1 to other Dinosaurs on a 2/2. Devil Dinosaur and Mirari's Wake already pay the same bonus. A static pump adds; it does not multiply.\",\n      \"cost_of_cutting\": \"A three-drop Dinosaur on curve, in a deck whose log says turn four can be an empty board (003). Every reveal is one point smaller with it gone. The goldfish reads board power @T6 down 1.1 [-1.2, -1.0] for this swap.\",\n      \"orphans_stack\": [],\n      \"difficulty\": \"contested\"\n    },\n    {\n      \"card\": \"Eerie Interlude\",\n      \"why\": \"Protection is 8 against a 5-7 band. Heroic Intervention, Flawless Maneuver, Akroma's Will and Boros Charm still cover destroy and damage wipes. Teferi's Protection study 002 already named it the slot to give up.\",\n      \"cost_of_cutting\": \"The only answer to an EXILE wipe in the list. It is also the list's only blink, the one way to re-trigger ETBs in place (Earthshaker Dreadmaw's draw, Regisaur Alpha's token, Bronzebeak Foragers' exile). The goldfish cannot see it, so its rows are silent on this loss.\",\n      \"orphans_stack\": [],\n      \"difficulty\": \"painful\"\n    },\n    {\n      \"card\": \"Forest\",\n      \"why\": \"One of seven basic Forests, the cheapest slot for the third Game Changer. The land count stays 36.\",\n      \"cost_of_cutting\": \"An untapped green source on an empty board. Gaea's Cradle makes nothing with no creatures out, and log 003 had nothing on board on turn four. Nature's Lore, Three Visits, Skyshroud Claim and Huatli lose one basic target. Stack 005 names a basic Forest in its library, though its pieces have left the 99.\",\n      \"orphans_stack\": [\n        \"005\"\n      ],\n      \"difficulty\": \"easy\"\n    },\n    {\n      \"card\": \"Ghalta, Primal Hunger\",\n      \"why\": \"Same gate as Craterhoof: it only matters off a board the deck has already built. Forge cast it once in the v1.0.0 record (a floor on the AI, not a verdict). Craterhoof wins the turn it lands; Ghalta is one more trampler that cannot attack the turn the reveal drops it.\",\n      \"cost_of_cutting\": \"A Dinosaur. Gishath can reveal it, it takes the cost reducers and Cavern/Unclaimed Territory mana, and it gives Selvala or Rishkar's Expertise an X of 12. Craterhoof is none of those. It arrives only by a hard cast at 8 or by Natural Order. The goldfish reads damage @T10 down 5.2 [-6.1, -4.3], but it cannot see Craterhoof.\",\n      \"orphans_stack\": [],\n      \"difficulty\": \"painful\"\n    }\n  ],\n  \"add_candidates\": [\n    {\n      \"card\": \"The Great Henge\",\n      \"closes\": \"card-advantage\",\n      \"source\": \"pool\",\n      \"why\": \"'Whenever a nontoken creature you control enters, put a +1/+1 counter on it and draw a card.' Every Dinosaur Gishath reveals is nontoken, so a connect that drops five draws five. That is the on-plan draw the axis is missing. It costs {X} less for the greatest power: {G}{G} with Gishath out, three with Pugnacious Hammerskull. It taps for {G}{G}, so it pays back Skyshroud Claim's mana. It is an artifact, so Enlightened Tutor finds it. Colour: G to GG, both green. Curve: nominal 9, effective 2-5. The goldfish reads it worse: damage @T10 -6.6 [-8.5, -4.6], extra cards by T8 -0.17 [-0.20, -0.14]. But I grepped goldfish_profiles.py and goldfish_turn.py and found no reader for 'costs {X} less to cast, where X is the greatest power'. So it plays the Henge as a nine-mana artifact, and that row is a floor. What decided this: the oracle text and the audit axis.\",\n      \"natural_cut\": \"Skyshroud Claim\",\n      \"citations\": [\n        {\n          \"rule\": \"strategy:card-advantage.plan-draw\",\n          \"quote\": \"On-plan draw pays only when the\\ndeck does what it does\"\n        }\n      ]\n    },\n    {\n      \"card\": \"Karlach, Fury of Avernus\",\n      \"closes\": \"conversion: a second combat phase every turn, so a second Gishath connect and reveal (threat-density counts wincon:* roles and will not register it)\",\n      \"source\": \"pool\",\n      \"why\": \"'Whenever you attack, if it's the first combat phase of the turn, untap all attacking creatures. They gain first strike... After this phase, there is an additional combat phase.' It does not need to attack itself. Gishath swings twice, so up to two reveals a turn, or four with Roaming Throne naming Dinosaur. Dinosaurs from the first reveal swing in the second combat under Regisaur Alpha, Palani's Hatcher or Otepec. That answers both of the pilot's lost games, where the board was ahead and did not convert (002, 003). Colour: one R in place of Regal Imperiosaur's GG. Curve: a 3-drop becomes a 5-drop. The goldfish reads it worse: damage @T10 -4.4 [-6.4, -2.4]. It parses the extra phase, but grep finds no reader for 'untap all attacking creatures'. So its second combat swings only the creatures that stayed untapped. What decided this: the oracle text and the log.\",\n      \"natural_cut\": \"Regal Imperiosaur\",\n      \"citations\": [\n        {\n          \"rule\": \"strategy:conversion\",\n          \"quote\": \"The\\npoint of your deck's engine is not to make resources. The point of your engine\\nis to win the game.\"\n        }\n      ]\n    },\n    {\n      \"card\": \"Gaea's Cradle\",\n      \"closes\": \"power: the third Game Changer slot, spent on speed\",\n      \"source\": \"prompt\",\n      \"why\": \"The pilot asked for three Game Changers. This one is a land, so it costs no spell slot and keeps the count at 36. With 40 creatures and eight mana creatures, two bodies make it a Sol Ring and a reveal makes it a ritual for the recast. It replaces a basic, so no colour is lost while creatures are out. The goldfish makes no call at its resolution (killed by T6 +1.0 [+0.0, +2.0], resolves 1.4). Against the branch the floor stays 3 with three Game Changers. I left out bracket_delta because the validator recomputes against the sleeved list, which still holds Worldly Tutor and would read four.\",\n      \"natural_cut\": \"Forest\"\n    },\n    {\n      \"card\": \"Apex Altisaur\",\n      \"closes\": \"engine component: Enrage engine drawn (1 card, the thinnest declared group)\",\n      \"source\": \"pool\",\n      \"why\": \"A Dinosaur the reveal can drop, and the self-pinger log 002 said the enrage package lacked. Its ETB fight and each enrage fight damage it, so it chains into a one-sided creature sweep. With Wrathful Raptors in play, every point it takes is also dealt to any non-Dinosaur target. Spellbook lists Apex Altisaur + Wrathful Raptors + Akroma's Will, Heroic Intervention or Flawless Maneuver as 'Near-infinite damage'. That is a three-card line, inside the pilot's B3 bounds, and all three protection pieces are already in the 99. Colour: GG for Eerie's W. Curve: nominal 9, reduced by Knight of the Stampede, Otepec, Urza's Incubator and prowl. This is the one add the goldfish reads well: damage @T10 +3.9 [+2.9, +4.9], killed by T6 +0.4 [+0.2, +0.5], but stall +2.9 pts [+2.6, +3.3]. It cannot see the Eerie cut.\",\n      \"natural_cut\": \"Eerie Interlude\",\n      \"evidence\": {\n        \"combo_lines_opened\": [\n          {\n            \"cards\": [\n              \"Apex Altisaur\",\n              \"Wrathful Raptors\",\n              \"Akroma's Will\"\n            ],\n            \"status\": \"needs a stack scenario\"\n          },\n          {\n            \"cards\": [\n              \"Apex Altisaur\",\n              \"Wrathful Raptors\",\n              \"Heroic Intervention\"\n            ],\n            \"status\": \"needs a stack scenario\"\n          },\n          {\n            \"cards\": [\n              \"Apex Altisaur\",\n              \"Wrathful Raptors\",\n              \"Flawless Maneuver\"\n            ],\n            \"status\": \"needs a stack scenario\"\n          }\n        ]\n      }\n    },\n    {\n      \"card\": \"Craterhoof Behemoth\",\n      \"closes\": \"conversion: Natural Order's finisher (threat-density counts wincon:* roles and will not register it)\",\n      \"source\": \"pool\",\n      \"why\": \"'Haste. When this creature enters, creatures you control gain trample and get +X/+X, where X is the number of creatures you control.' This is the multiplying, trampling stomp the pilot named. Unlike a flat anthem it scales with the board the reveal built. Natural Order and Congregation at Dawn find it, and Ancient Ziggurat pays for it. It is ranked last because it is not a Dinosaur (see the cut's price). The goldfish cannot see it (DARK), so this is judgment alone. forge-cast-check is owed before any Forge arm.\",\n      \"natural_cut\": \"Ghalta, Primal Hunger\"\n    }\n  ],\n  \"open_questions\": [\n    {\n      \"question\": \"Does Apex Altisaur + Wrathful Raptors + an indestructible grant (Akroma's Will / Heroic Intervention / Flawless Maneuver) loop the way Spellbook says? When does it end, how much damage reaches each opponent, and does Temple Altisaur's prevention cut the damage Raptors redirects?\",\n      \"settled_by\": \"resolve-stack\",\n      \"why_it_matters\": \"This is the 'interesting win con' half of the question, and the third-ranked add's ceiling rests on it.\"\n    },\n    {\n      \"question\": \"Breath of Fury + Ghalta and Mavren + Regisaur Alpha (or Otepec Huntmaster) is a Spellbook three-card infinite combat, and both other pieces are in the 99. Its sacrifice is MANDATORY ('sacrifice it and attach this Aura'), and it costs {2}{R}{R} for an Aura with no body. Is the line real, and is it worth a slot over the swaps above?\",\n      \"settled_by\": \"resolve-stack\",\n      \"why_it_matters\": \"The pilot invited 3+-card infinites. The near-combo list has five lines of three or more cards. Two are this one, with either haste source. The other three are the Apex Altisaur line ranked above. So this is the list's only infinite-combat line. I left it unranked: it adds a second RR card to the short colour, and there is no proof yet.\"\n    },\n    {\n      \"question\": \"Teach the goldfish two shapes: 'This spell costs {X} less to cast, where X is the greatest power among creatures you control' (The Great Henge), and 'untap all attacking creatures' before an additional combat (Karlach). Then re-read both swaps.\",\n      \"settled_by\": \"goldfish\",\n      \"why_it_matters\": \"The top two adds both read worse on an instrument that, by my grep, has no reader for the clause each is bought for. Until it does, their rows are floors, not evidence against them.\"\n    },\n    {\n      \"question\": \"Does Forge's AI cast The Great Henge, Karlach, Apex Altisaur and Craterhoof Behemoth?\",\n      \"settled_by\": \"goldfish\",\n      \"why_it_matters\": \"No add has a Forge record. forge-cast-check is the preflight before any pod arm.\"\n    }\n  ],\n  \"gaps\": [\n    \"No deck_recon.json exists for gishath, so these adds rest on oracle text, the audit and the log. Nothing here says how often strong Gishath lists run them. A dated recon would settle it.\",\n    \"No game has been logged on v1.2.0 or the chimil-v1 branch. The log's lessons (001-003) are from older lists, and 003 is not yet debriefed.\",\n    \"The red shortfall (colour-sources -12) is not closed. The mana_analysis it reads is stale against this list. The clean levers are fewer {R}{R} cards (Berserkers' Onslaught, Bonehoard Dracosaur, Etali, Quartzwood Crasher, Trumpeting Carnosaur), or a mana-fit land pass. Sacred Foundry for Plains trades a white source for a red one.\",\n    \"These swaps push the 8+ curve from four to six cards (Gishath, Blasphemous Act, Zacama, plus The Great Henge, Apex Altisaur and Craterhoof). Henge and Act discount themselves; the others need a reveal, Natural Order or the reducers. The pilot's 'faster' and a heavier top are in tension, and only play will price it.\",\n    \"Ranks 1-2 go against a goldfish 'worse' with trust 'high'. I judge both rows to be model gaps, on a grep of the goldfish source, not on a test. A deck-engineer should confirm before the study leans on it.\"\n  ]\n}",
+      "cites": {
+        "facts": [],
+        "strategy": [
+          "strategy:card-advantage.plan-draw",
+          "strategy:conversion",
+          "strategy:deckbuilding.mana-base",
+          "strategy:deckbuilding.power-level",
+          "strategy:deckbuilding.ratios",
+          "strategy:deckbuilding.threat-density"
+        ],
+        "rules": []
+      },
+      "added_at": "2026-11-29T15:48:18-08:00",
+      "from": "data/decks/gishath/.agent-out/deck-doctor-prescribe-e350b1e9c215.json"
+    },
+    {
+      "agent": "data-analyst",
+      "model": "haiku",
+      "slice": "branch list, deck-audit, goldfish_metrics, cards.csv",
+      "text": "data-analyst, study 005 (verbatim summary): Branch 39 creatures (28 Dinosaurs). 7-card reveal from 99: E[dinos]=1.98, P(>=1)=0.911, P(>=2)=0.641; after all five swaps 27 dinos, E=1.91, P(>=1)=0.901, P(>=2)=0.618 (Karlach and Craterhoof are not Dinosaurs; Apex is). Mana creatures 8 by role; creatures CMC<=3: 17. goldfish_metrics.json mean_bodies_by_turn (v1.2.0, no interval): T4 1.16, T6 3.29, T8 7.07. Lands 36; Forest 7, Mountain 2, Plains 1; coarse sources R 18, G 27, W 15. deck-audit: card-advantage 5 (target >=10), ramp 18 (target 10-12); Henge would move both by +1 (projection). GCs on branch: 2 (Enlightened Tutor, Natural Order); Cradle would make 3; none of Henge/Karlach/Craterhoof/Apex is a GC.",
+      "cites": {
+        "facts": [],
+        "strategy": [],
+        "rules": []
+      },
+      "added_at": "2026-11-29T16:19:13-08:00",
+      "from": "/private/tmp/claude-501/-Users-michellemacrae-mana-map/ffc516da-1268-41ae-b6ca-f0ca7b2474c9/scratchpad/analyst005.md"
+    }
+  ],
+  "call": {
+    "decision": "open",
+    "decided_by": [],
+    "pilot_words": "",
+    "reading": ""
+  },
+  "slug_name": "push-the-boundaries-of-this-as-an-optimized-brac",
+  "facts": [
+    {
+      "id": "S-bb4e69a7-01",
+      "kind": "record",
+      "text": "3 game(s): 1W 2L; how they ended: politics 2, won 1; not yet debriefed: 003",
+      "tier": "data",
+      "source": "log.jsonl + log_causes.json",
+      "as_of": "2026-10-29",
+      "n": 3,
+      "figure": {
+        "win": 1,
+        "loss": 2
+      }
+    },
+    {
+      "id": "S-bb4e69a7-02",
+      "kind": "deckcheck",
+      "text": "DeckCheck bracket 3 score 36/96 as of 2026-11-06",
+      "tier": "data",
+      "source": "deckcheck.json",
+      "as_of": "2026-11-06",
+      "figure": 36
+    },
+    {
+      "id": "S-bb4e69a7-03",
+      "kind": "goldfish_profile",
+      "text": "goldfish, 0 of 0 named card(s) read: 2 rows better, 3 worse, 7 no call over 10000 paired games. No blockers, no removal, no opponents: the rows are one input, never the call.",
+      "tier": "data",
+      "source": "branches/chimil-v1/net_change.json",
+      "instrument": "goldfish",
+      "current": true,
+      "n": 10000
+    },
+    {
+      "id": "S-bb4e69a7-04",
+      "kind": "goldfish_row",
+      "text": "damage @T10: no call — the gap of 1.746 is smaller than the 3.373 this run can resolve [-4.1056, 0.6138] — noise",
+      "tier": "data",
+      "source": "branches/chimil-v1/net_change.json#damage @T10",
+      "instrument": "goldfish",
+      "figure": -1.7459,
+      "ci95": [
+        -4.1056,
+        0.6138
+      ],
+      "measure": "damage @T10",
+      "verdict": "noise"
+    },
+    {
+      "id": "S-bb4e69a7-05",
+      "kind": "goldfish_row",
+      "text": "killed by T10: no call — the gap of 0.001 is smaller than the 0.002 this run can resolve [-0.0025, -0.0003] — noise",
+      "tier": "data",
+      "source": "branches/chimil-v1/net_change.json#killed by T10",
+      "instrument": "goldfish",
+      "figure": -0.0014,
+      "ci95": [
+        -0.0025,
+        -0.0003
+      ],
+      "measure": "killed by T10",
+      "verdict": "noise"
+    },
+    {
+      "id": "S-bb4e69a7-06",
+      "kind": "goldfish_row",
+      "text": "board power @T6: 21.92 -> 21.45, a change of -0.47 (-2%) [-0.5789, -0.3699] — worse",
+      "tier": "data",
+      "source": "branches/chimil-v1/net_change.json#board power @T6",
+      "instrument": "goldfish",
+      "figure": -0.4744,
+      "ci95": [
+        -0.5789,
+        -0.3699
+      ],
+      "measure": "board power @T6",
+      "verdict": "worse"
+    },
+    {
+      "id": "S-bb4e69a7-07",
+      "kind": "goldfish_row",
+      "text": "extra cards by T8: no call — the gap of 0.013 is smaller than the 0.044 this run can resolve [-0.0439, 0.0179] — noise",
+      "tier": "data",
+      "source": "branches/chimil-v1/net_change.json#extra cards by T8",
+      "instrument": "goldfish",
+      "figure": -0.013,
+      "ci95": [
+        -0.0439,
+        0.0179
+      ],
+      "measure": "extra cards by T8",
+      "verdict": "noise"
+    },
+    {
+      "id": "S-bb4e69a7-08",
+      "kind": "goldfish_row",
+      "text": "missed drop by T5: 47 games in 100 -> 46 in 100, a swing of 1 games per 100 [-0.01, -0.006] — better",
+      "tier": "data",
+      "source": "branches/chimil-v1/net_change.json#missed drop by T5",
+      "instrument": "goldfish",
+      "figure": -0.008,
+      "ci95": [
+        -0.01,
+        -0.006
+      ],
+      "measure": "missed drop by T5",
+      "verdict": "better"
+    },
+    {
+      "id": "S-bb4e69a7-09",
+      "kind": "goldfish_row",
+      "text": "mulliganed: no call — the gap of 0.000 is smaller than the 0.000 this run can resolve [0.0, 0.0] — noise",
+      "tier": "data",
+      "source": "branches/chimil-v1/net_change.json#mulliganed",
+      "instrument": "goldfish",
+      "figure": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "measure": "mulliganed",
+      "verdict": "noise"
+    }
+  ],
+  "goldfish_coverage": {
+    "named": 0,
+    "seen": [],
+    "partial": [],
+    "dark": [],
+    "invisible": [],
+    "unknown": [],
+    "share": null
+  },
+  "absent": [],
+  "decklist_sha256": "e9527ba4e571999cb1279691ff801fda0c3e4bb289142145c4f72588ec30e549",
+  "base_decklist_sha256": "d58a86fb118247cd6bde75b3694d2f449127ad54e57db553f60b4598cb1d77cb",
+  "_meta": {
+    "v": 1,
+    "built_at": "2026-11-29T15:28:36-08:00",
+    "facts": 9
+  }
+}
