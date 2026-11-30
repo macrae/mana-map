@@ -29,14 +29,13 @@ MODEL = "gpt-image-2.6-sunburst"
 
 PROMPT = (
     "This is a finished trading-card design. Repaint ONLY the transparent (masked) areas: the "
-    "{frame} between the black outer border and the panels, and the ornamental crown above the "
-    "name. Make that frame look like a real, professionally printed premium fantasy trading card "
-    "frame: {material}, subtle embossed bevels and highlights, crisp thin dark pinlines framing "
-    "each panel, a refined engraved filigree crown arching over the name plate, and soft "
-    "consistent light from the upper left. The solid black outer border is protected and stays "
-    "plain black. Keep the layout, every edge and every proportion exactly where they are. Do "
-    "not add any text, letters, numbers, symbols, logos or watermarks. Do not change anything "
-    "inside the protected areas.")
+    "{frame} between the black outer border and the panels{crown_area}. Make that frame look like "
+    "a real, professionally printed premium fantasy trading card frame: {material}, subtle "
+    "embossed bevels and highlights, crisp thin dark pinlines framing each panel{crown_look}, and "
+    "soft consistent light from the upper left. The solid black outer border is protected and "
+    "stays plain black. Keep the layout, every edge and every proportion exactly where they are. "
+    "Do not add any text, letters, numbers, symbols, logos, crowns or ornaments that are not "
+    "already there, and no watermarks. Do not change anything inside the protected areas.")
 MATERIAL = {
     "gold": ("multicolour gold card frame", "fine metallic gold-leaf texture"),
     "rainbow": ("five-colour card frame", "a rich iridescent blend of white, blue, black, red and "
@@ -72,9 +71,24 @@ def tone(card: dict) -> str:
     return "gold" if len(cols) > 1 else "artifact"
 
 
+NAMES = {"W": "white", "U": "blue", "B": "black", "R": "red", "G": "green"}
+
+
 def prompt(card: dict) -> str:
+    """The polish prompt for this card's tone. A crown is named only on a legendary card (a
+    plain card has none, and naming one invites the model to paint one); a two-colour gold card
+    keeps its split pinline in its two colours."""
     frame, material = MATERIAL[tone(card)]
-    return PROMPT.format(frame=frame, material=material)
+    legendary = "Legendary" in (card.get("supertype") or card.get("type_line") or "")
+    raw = (card.get("colors") or "").upper()
+    if tone(card) == "gold" and len(raw) == 2 and all(c in NAMES for c in raw):
+        material += (f", with the thin inner pinline split half {NAMES[raw[0]]} and half "
+                     f"{NAMES[raw[1]]} exactly as it is drawn")
+    return PROMPT.format(
+        frame=frame, material=material,
+        crown_area=", and the ornamental crown above the name" if legendary else "",
+        crown_look=(", a refined engraved filigree crown arching over the name plate"
+                    if legendary else ""))
 
 
 # --- 7. frame ------------------------------------------------------------------------

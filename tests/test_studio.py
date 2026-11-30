@@ -531,3 +531,14 @@ def test_studio_photos_takes_a_subject_then_files_or_with_base_only_files():
     assert a.base == 12 and a.items == ["x.jpg"]
     b = root.parse_args(["studio", "photos", "demo", "levi", "a.jpg", "b.jpg"])
     assert b.base is None and b.items == ["levi", "a.jpg", "b.jpg"]
+
+
+def test_the_polish_names_a_crown_only_on_a_legendary_card():
+    """Recess (not legendary) was sent 'the ornamental crown above the name' -- an invitation to
+    paint a crown on a card that has none. Two colours keep their split pinline."""
+    from manamap.studio import polish
+    plain = {"name": "Recess", "colors": "GW", "supertype": "", "card_type": "Sorcery"}
+    legend = {"name": "Levi", "colors": "RWB", "supertype": "Legendary", "card_type": "Creature"}
+    assert "crown above" not in polish.prompt(plain) and "filigree crown" not in polish.prompt(plain)
+    assert "split half green and half white" in polish.prompt(plain)
+    assert "crown above the name" in polish.prompt(legend)
