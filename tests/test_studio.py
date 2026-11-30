@@ -625,3 +625,41 @@ def test_each_style_card_states_its_treatment_and_the_collection_counts_them(pri
     assert col["counts"]["punctuation"] == 1 and col["rows"][0]["text"].startswith("A carved")
     p.write_text(text)                                         # no Treatment line: unstated
     assert art.treatment("demo", 5) is None and art.collection("demo", [card])["counts"]["unstated"] == 1
+
+
+def test_a_touchup_repaints_only_its_boxes(private):
+    """A masked fix to one candidate: the model may repaint only the boxes; every pixel outside
+    them is the candidate's own (the fake model repaints EVERYTHING white to prove it)."""
+    import base64
+    import io
+
+    from PIL import Image
+
+    from manamap.studio import polish
+    card = _pipeline_set(private)
+    src = private / "demo" / "art" / "5" / "h-1.png"
+    Image.new("RGB", (626, 457), (40, 80, 120)).save(src)
+
+    class Fake:
+        status_code = 200
+
+        def json(self):
+            b = io.BytesIO()
+            Image.new("RGB", (626, 457), (255, 255, 255)).save(b, "PNG")
+            return {"data": [{"b64_json": base64.b64encode(b.getvalue()).decode()}],
+                    "usage": {"input_tokens": 10, "output_tokens": 10}}
+    sent = {}
+
+    def post(url, **kw):
+        sent.update(kw)
+        return Fake()
+    box = (0.5, 0.5, 0.25, 0.25)
+    dry = polish.touchup("demo", card, "h-1.png", [box], "fix the face")
+    assert dry["dry_run"] and not sent
+    rec = polish.touchup("demo", card, "h-1.png", [box], "fix the face", go=True, post=post, key="k")
+    out = Image.open(private / "demo" / "art" / "5" / rec["out"]).convert("RGB")
+    assert out.getpixel((10, 10)) == (40, 80, 120)            # outside: the candidate's own
+    assert out.getpixel((313 - 2, 228 - 2)) == (40, 80, 120)  # just outside the box's corner
+    assert out.getpixel((390, 285)) == (255, 255, 255)        # inside: repainted
+    with pytest.raises(SystemExit):
+        polish.touchup("demo", card, "h-1.png", [(0.9, 0.9, 0.5, 0.5)], "x")   # off the image

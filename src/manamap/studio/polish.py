@@ -275,6 +275,119 @@ def polish(slug: str, card: dict, go: bool = False, again: bool = False,
     return rec
 
 
+# --- a touch-up: a masked fix to ONE candidate, everything else pasted back ------------------
+
+TOUCHUP_PROMPT = ("Repaint ONLY the transparent (masked) areas of this image; everything else must "
+                  "stay exactly as it is, and the repainted areas must match it seamlessly in "
+                  "style, light and colour. The fix: ")
+
+
+def touchup_mask(size, boxes):
+    """RGBA, opaque everywhere (keep) except the boxes (x, y, w, h as fractions of the image),
+    which are transparent (repaint)."""
+    from PIL import Image, ImageDraw
+    w, h = size
+    m = Image.new("RGBA", size, (0, 0, 0, 255))
+    d = ImageDraw.Draw(m)
+    for (x, y, bw, bh) in boxes:
+        d.rectangle([int(x * w), int(y * h), int((x + bw) * w), int((y + bh) * h)],
+                    fill=(0, 0, 0, 0))
+    return m
+
+
+def touchup_blend(raw, base, boxes, feather: int = 6):
+    """The model's pixels inside the boxes, the base's everywhere else, with a few pixels of
+    feather inside each box's edge so the seam does not show. Outside the boxes: identical."""
+    from PIL import Image, ImageFilter
+    keep = touchup_mask(base.size, boxes).getchannel("A")
+    soft = keep.filter(ImageFilter.MaxFilter(feather * 2 + 1)).filter(ImageFilter.GaussianBlur(feather))
+    soft = Image.composite(keep, soft, keep)            # never soften INTO the kept area
+    return Image.composite(base, raw, soft)
+
+
+def touchup(slug: str, card: dict, src: str, boxes: list, note: str, refs: list = (),
+            go: bool = False, post=None, key: str | None = None) -> dict:
+    """A dry run unless `go`: one OpenAI masked edit of candidate `src` (art/<num>/<src>) that
+    may repaint only `boxes`, with optional reference images (inside the set) attached after
+    it; the result is blended back so every pixel outside the boxes is the candidate's own.
+    Writes art/<num>/<stem>-touch-<hash>.png beside the candidates."""
+    import base64
+
+    from PIL import Image
+
+    from manamap.studio import art, pipeline, sandbox
+    num = card["num"]
+    d = sandbox.path(slug, f"art/{num}")
+    base_p = d / src
+    if not base_p.is_file():
+        raise SystemExit(f"#{num}: no candidate {src}")
+    if not boxes or not (note or "").strip():
+        raise SystemExit("a touch-up needs at least one --box and a --note")
+    for b in boxes:
+        if len(b) != 4 or not all(0 <= v <= 1 for v in b) or b[0] + b[2] > 1 or b[1] + b[3] > 1:
+            raise SystemExit(f"box {b} is not x,y,w,h fractions inside the image")
+    root = sandbox.path(slug, "").resolve()
+    ref_paths = []
+    for r in refs:
+        rp = (root / r).resolve() if not str(r).startswith("/") else Path(r).resolve()
+        if root not in rp.parents or not rp.is_file():
+            raise SystemExit(f"reference {r} is not a file inside the set")
+        ref_paths.append(rp)
+    text = TOUCHUP_PROMPT + note.strip()
+    h = hashlib.sha256(f"{src}|{boxes}|{text}|{[str(p) for p in ref_paths]}|{MODEL}".encode()
+                      ).hexdigest()[:10]
+    out = d / f"{Path(src).stem}-touch-{h}.png"
+    plan = {"model": MODEL, "src": src, "boxes": boxes, "prompt": text,
+            "references": [str(p.relative_to(root)) for p in ref_paths], "out": out.name}
+    if not go:
+        return dict(plan, dry_run=True)
+    if out.exists():
+        raise SystemExit(f"#{num}: this exact touch-up already exists ({out.name})")
+    base = Image.open(base_p).convert("RGB")
+
+    def png(im):
+        b = io.BytesIO()
+        im.save(b, "PNG")
+        return b.getvalue()
+    if post is None:
+        import requests
+        post = requests.post
+    files = [("image[]", ("candidate.png", png(base), "image/png"))]
+    files += [("image[]", (f"ref-{i}.jpg", art._upload_bytes(p), "image/jpeg"))
+              for i, p in enumerate(ref_paths)]
+    files.append(("mask", ("mask.png", png(touchup_mask(base.size, boxes)), "image/png")))
+    resp = post(f"{art.API}/edits", headers={"Authorization": f"Bearer {key or art.api_key()}"},
+                data={"model": MODEL, "prompt": text, "n": "1",
+                      "size": f"{base.size[0]}x{base.size[1]}", "quality": "high"},
+                files=files, timeout=600)
+    if getattr(resp, "status_code", 200) >= 400:
+        raise SystemExit(f"OpenAI refused the touch-up ({resp.status_code}): {resp.text[:400]}")
+    body = resp.json()
+    raw = Image.open(io.BytesIO(base64.b64decode(body["data"][0]["b64_json"]))).convert("RGB")
+    if raw.size != base.size:
+        raw = raw.resize(base.size, Image.LANCZOS)
+    touchup_blend(raw, base, boxes).save(out)
+    usage = body.get("usage") or {}
+    rec = dict(plan, kind="touchup", hash=h, usage=usage, cost_usd=art.cost(usage, MODEL))
+    pipeline.log_call(slug, card, {k: rec[k] for k in ("kind", "hash", "model", "usage", "cost_usd")})
+    return rec
+
+
+def touchup_main(args) -> int:
+    from manamap.studio import art, sandbox
+    card = art.find(sandbox.load_set(args.slug)["cards"], [args.card])[0]
+    boxes = [tuple(float(v) for v in b.split(",")) for b in args.box]
+    rec = touchup(args.slug, card, args.src, boxes, args.note, args.ref or [], go=args.go)
+    print(f"#{card['num']} {card['name']}: touch-up of {rec['src']}, {len(boxes)} area(s), "
+          f"{len(rec['references'])} reference(s) -> {rec['out']}")
+    print("  prompt: " + rec["prompt"])
+    if rec.get("dry_run"):
+        print("nothing sent: this was a dry run. Add --go to touch it up.")
+    else:
+        print(f"  cost ${rec['cost_usd']}")
+    return 0
+
+
 # --- 9. QA and the print render ---------------------------------------------------------
 
 def qa(slug: str, card: dict) -> list[str]:

@@ -71,6 +71,16 @@ def add_parser(subparsers) -> None:
             x.add_argument("--go", action="store_true")
             x.add_argument("--again", action="store_true")
 
+    tu = sub.add_parser("touchup", help="a masked fix to one candidate (dry run unless --go)")
+    tu.add_argument("slug")
+    tu.add_argument("card")
+    tu.add_argument("src", help="the candidate file in art/<num>/, e.g. abc123-2.png")
+    tu.add_argument("--box", action="append", required=True,
+                    help="x,y,w,h as fractions of the image (repeatable): the only areas repainted")
+    tu.add_argument("--ref", action="append", help="a reference image inside the set (repeatable)")
+    tu.add_argument("--note", required=True, help="what to fix inside the boxes")
+    tu.add_argument("--go", action="store_true")
+
     nb = sub.add_parser("neighbors", help="each card's nearest REAL cards in CardBERT space")
     nb.add_argument("slug")
     nb.add_argument("--k", type=int, default=8, help="neighbours kept per card (default 8)")
@@ -93,10 +103,10 @@ def main(args) -> int:
         from manamap.studio import pipeline
         return {"status": pipeline.status_main, "approve": pipeline.approve_main,
                 "subjects": pipeline.subjects_main}[cmd](args)
-    if cmd in ("frame", "polish", "qa", "render"):
+    if cmd in ("frame", "polish", "qa", "render", "touchup"):
         from manamap.studio import polish
         return {"frame": polish.frame_main, "polish": polish.polish_main, "qa": polish.qa_main,
-                "render": polish.render_main}[cmd](args)
+                "render": polish.render_main, "touchup": polish.touchup_main}[cmd](args)
     if cmd == "photos":
         from manamap.studio import art
         subject, files = (None, args.items) if args.base is not None else (args.items[0], args.items[1:])
