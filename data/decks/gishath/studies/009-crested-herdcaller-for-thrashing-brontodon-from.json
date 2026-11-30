@@ -1,0 +1,381 @@
+{
+  "id": "009",
+  "slug": "gishath",
+  "branch": "chimil-v1",
+  "question": "Crested Herdcaller for Thrashing Brontodon (from study 005: more dinos, two trampling bodies per reveal hit)",
+  "opened": "2026-11-29",
+  "decided_at": "2026-11-29",
+  "cards": [
+    "Thrashing Brontodon",
+    "Crested Herdcaller"
+  ],
+  "swap": {
+    "out": "Thrashing Brontodon",
+    "in": "Crested Herdcaller"
+  },
+  "contributions": [
+    {
+      "agent": "card-scout",
+      "model": "sonnet",
+      "slice": "chimil-v1 list",
+      "text": "card-scout (second pass, Dinosaurs to add), study 005 — verbatim summary:\nAdds ranked: 1 Crested Herdcaller (trample + ETB 3/3 trample Dino token); 2 Burning Sun's Avatar (ETB 3 to an opponent and 3 to a creature; RRR); 3 Etali, Primal Conqueror (ETB free casts from each library; model cannot price); 4 Ghalta the Unstoppable (costs X less, X = greatest power; other creatures have trample); 5 Thundering Spineback (flat anthem + token sink; weakest case); 6 Kogla and Yidaro (ETB haste+trample or fight); 7 Sauron, Dino Devotee (flying; ETB/attack makes a 5/5 Dinosaur); 8 Zilortha, Strength Incarnate. None is a Game Changer, none a two-card infinite. Passed: Tyrranax Rex, Wakening Sun's Avatar, Marauding Raptor, Rampaging Geoderm.\nWeakest incumbent Dinosaurs (text only): Thrashing Brontodon, Hunting Velociraptor, Temple Altisaur.\nran: card-search --deck gishath --type Dinosaur --limit 200; card-search --oracle sweeps; cards.csv game_changer flags.",
+      "cites": {
+        "facts": [],
+        "strategy": [],
+        "rules": [
+          "200"
+        ]
+      },
+      "added_at": "2026-11-29T16:58:08-08:00",
+      "commands": [
+        "manamap pilot card-search --deck gishath --type Dinosaur --limit 200"
+      ],
+      "from": "/private/tmp/claude-501/-Users-michellemacrae-mana-map/ffc516da-1268-41ae-b6ca-f0ca7b2474c9/scratchpad/scout005b.md"
+    }
+  ],
+  "call": {
+    "decision": "approve",
+    "decided_by": [
+      "pilot",
+      "card-scout"
+    ],
+    "pilot_words": "yes, Crested Herdcaller in for Thrashing Brontodon",
+    "reading": "Herdcaller is two trampling Dinosaur bodies per reveal hit; Brontodon's only text is an artifact/enchantment answer, which leaves Tranquil Frillback and Zacama as the list's remaining answers — the pilot took that cost.",
+    "at": "2026-11-29"
+  },
+  "slug_name": "crested-herdcaller-for-thrashing-brontodon-from",
+  "facts": [
+    {
+      "id": "S-d6785044-01",
+      "kind": "record",
+      "text": "3 game(s): 1W 2L; how they ended: politics 2, won 1; not yet debriefed: 003",
+      "tier": "data",
+      "source": "log.jsonl + log_causes.json",
+      "as_of": "2026-10-29",
+      "n": 3,
+      "figure": {
+        "win": 1,
+        "loss": 2
+      }
+    },
+    {
+      "id": "S-d6785044-02",
+      "kind": "deckcheck",
+      "text": "DeckCheck bracket 3 score 36/96 as of 2026-11-06",
+      "tier": "data",
+      "source": "deckcheck.json",
+      "as_of": "2026-11-06",
+      "figure": 36
+    },
+    {
+      "id": "S-d6785044-03",
+      "kind": "oracle",
+      "text": "Creature — Dinosaur · {1}{G}{G} — {1}, Sacrifice this creature: Destroy target artifact or enchantment.",
+      "tier": "data",
+      "source": "cards.json",
+      "card": "Thrashing Brontodon"
+    },
+    {
+      "id": "S-d6785044-04",
+      "kind": "engine_stage",
+      "text": "engine stage output: Output",
+      "tier": "data",
+      "source": "engine.json",
+      "card": "Thrashing Brontodon",
+      "stage": "output",
+      "as_of": "d58a86fb1182"
+    },
+    {
+      "id": "S-d6785044-05",
+      "kind": "engine_events",
+      "text": "consumes nothing; produces DIES, REMOVAL (read by forge)",
+      "tier": "data",
+      "source": "engine.json",
+      "card": "Thrashing Brontodon",
+      "consumes": [],
+      "produces": [
+        "DIES",
+        "REMOVAL"
+      ],
+      "reader": "forge",
+      "as_of": "d58a86fb1182"
+    },
+    {
+      "id": "S-d6785044-06",
+      "kind": "engine_feeds",
+      "text": "feeds on ATTACK: Ghalta and Mavren",
+      "tier": "data",
+      "source": "engine.json",
+      "card": "Thrashing Brontodon",
+      "event": "ATTACK",
+      "cards": [
+        "Ghalta and Mavren"
+      ]
+    },
+    {
+      "id": "S-d6785044-07",
+      "kind": "engine_feeds",
+      "text": "feeds on CAST: Intrepid Paleontologist (unproven)",
+      "tier": "data",
+      "source": "engine.json",
+      "card": "Thrashing Brontodon",
+      "event": "CAST",
+      "cards": [
+        "Intrepid Paleontologist (unproven)"
+      ]
+    },
+    {
+      "id": "S-d6785044-08",
+      "kind": "engine_feeds",
+      "text": "feeds on COMBAT_DAMAGE: Curious Altisaur",
+      "tier": "data",
+      "source": "engine.json",
+      "card": "Thrashing Brontodon",
+      "event": "COMBAT_DAMAGE",
+      "cards": [
+        "Curious Altisaur"
+      ]
+    },
+    {
+      "id": "S-d6785044-09",
+      "kind": "engine_feeds",
+      "text": "feeds on ETB: Pantlaza, Sun-Favored, Selvala, Heart of the Wilds",
+      "tier": "data",
+      "source": "engine.json",
+      "card": "Thrashing Brontodon",
+      "event": "ETB",
+      "cards": [
+        "Pantlaza, Sun-Favored",
+        "Selvala, Heart of the Wilds"
+      ]
+    },
+    {
+      "id": "S-d6785044-10",
+      "kind": "context",
+      "text": "CONTEXT cards: Swords to Plowshares, Path to Exile, Bronzebeak Foragers, Boros Charm, Itzquinth, Firstborn of Gishath, Trumpeting Carnosaur, Thrashing Brontodon, Tranquil Frillback",
+      "tier": "coach",
+      "source": "CONTEXT.md#cards",
+      "card": "Thrashing Brontodon"
+    },
+    {
+      "id": "S-d6785044-11",
+      "kind": "price",
+      "text": "$0.15 NM ((FDN) 560) as of 2026-11-27",
+      "tier": "data",
+      "source": "prices.json",
+      "card": "Thrashing Brontodon",
+      "as_of": "2026-11-27",
+      "figure": 0.15
+    },
+    {
+      "id": "S-d6785044-12",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: Path to Exile (0.93), Swords to Plowshares (0.92), Tranquil Frillback (0.91)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "Thrashing Brontodon",
+      "neighbours": [
+        {
+          "name": "Path to Exile",
+          "score": 0.9325
+        },
+        {
+          "name": "Swords to Plowshares",
+          "score": 0.924
+        },
+        {
+          "name": "Tranquil Frillback",
+          "score": 0.9139
+        }
+      ]
+    },
+    {
+      "id": "S-d6785044-13",
+      "kind": "coverage",
+      "text": "goldfish: dark (channels off: sacrifice)",
+      "tier": "data",
+      "source": "model_coverage.card_state",
+      "card": "Thrashing Brontodon",
+      "state": "dark",
+      "channels": [
+        "bodies",
+        "combat"
+      ]
+    },
+    {
+      "id": "S-d6785044-14",
+      "kind": "oracle",
+      "text": "Creature — Dinosaur · {3}{G}{G} — Trample When this creature enters, create a 3/3 green Dinosaur creature token with trample.",
+      "tier": "data",
+      "source": "cards.csv",
+      "card": "Crested Herdcaller"
+    },
+    {
+      "id": "S-d6785044-15",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: Regisaur Alpha (0.98), Regal Behemoth (0.90), Quartzwood Crasher (0.89)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "Crested Herdcaller",
+      "neighbours": [
+        {
+          "name": "Regisaur Alpha",
+          "score": 0.9808
+        },
+        {
+          "name": "Regal Behemoth",
+          "score": 0.899
+        },
+        {
+          "name": "Quartzwood Crasher",
+          "score": 0.8941
+        }
+      ]
+    },
+    {
+      "id": "S-d6785044-16",
+      "kind": "coverage",
+      "text": "goldfish: seen",
+      "tier": "data",
+      "source": "model_coverage.card_state",
+      "card": "Crested Herdcaller",
+      "state": "seen",
+      "channels": [
+        "bodies"
+      ]
+    },
+    {
+      "id": "S-d6785044-17",
+      "kind": "goldfish_profile",
+      "text": "goldfish, 1 of 2 named card(s) read; an OLDER list of this branch: 2 rows better, 3 worse, 7 no call over 10000 paired games. No blockers, no removal, no opponents: the rows are one input, never the call.",
+      "tier": "data",
+      "source": "branches/chimil-v1/net_change.json",
+      "instrument": "goldfish",
+      "current": false,
+      "coverage_share": 0.5,
+      "n": 10000
+    },
+    {
+      "id": "S-d6785044-18",
+      "kind": "goldfish_row",
+      "text": "damage @T10: no call — the gap of 1.746 is smaller than the 3.373 this run can resolve [-4.1056, 0.6138] — noise",
+      "tier": "data",
+      "source": "branches/chimil-v1/net_change.json#damage @T10",
+      "instrument": "goldfish",
+      "figure": -1.7459,
+      "ci95": [
+        -4.1056,
+        0.6138
+      ],
+      "measure": "damage @T10",
+      "verdict": "noise"
+    },
+    {
+      "id": "S-d6785044-19",
+      "kind": "goldfish_row",
+      "text": "killed by T10: no call — the gap of 0.001 is smaller than the 0.002 this run can resolve [-0.0025, -0.0003] — noise",
+      "tier": "data",
+      "source": "branches/chimil-v1/net_change.json#killed by T10",
+      "instrument": "goldfish",
+      "figure": -0.0014,
+      "ci95": [
+        -0.0025,
+        -0.0003
+      ],
+      "measure": "killed by T10",
+      "verdict": "noise"
+    },
+    {
+      "id": "S-d6785044-20",
+      "kind": "goldfish_row",
+      "text": "board power @T6: 21.92 -> 21.45, a change of -0.47 (-2%) [-0.5789, -0.3699] — worse",
+      "tier": "data",
+      "source": "branches/chimil-v1/net_change.json#board power @T6",
+      "instrument": "goldfish",
+      "figure": -0.4744,
+      "ci95": [
+        -0.5789,
+        -0.3699
+      ],
+      "measure": "board power @T6",
+      "verdict": "worse"
+    },
+    {
+      "id": "S-d6785044-21",
+      "kind": "goldfish_row",
+      "text": "extra cards by T8: no call — the gap of 0.013 is smaller than the 0.044 this run can resolve [-0.0439, 0.0179] — noise",
+      "tier": "data",
+      "source": "branches/chimil-v1/net_change.json#extra cards by T8",
+      "instrument": "goldfish",
+      "figure": -0.013,
+      "ci95": [
+        -0.0439,
+        0.0179
+      ],
+      "measure": "extra cards by T8",
+      "verdict": "noise"
+    },
+    {
+      "id": "S-d6785044-22",
+      "kind": "goldfish_row",
+      "text": "missed drop by T5: 47 games in 100 -> 46 in 100, a swing of 1 games per 100 [-0.01, -0.006] — better",
+      "tier": "data",
+      "source": "branches/chimil-v1/net_change.json#missed drop by T5",
+      "instrument": "goldfish",
+      "figure": -0.008,
+      "ci95": [
+        -0.01,
+        -0.006
+      ],
+      "measure": "missed drop by T5",
+      "verdict": "better"
+    },
+    {
+      "id": "S-d6785044-23",
+      "kind": "goldfish_row",
+      "text": "mulliganed: no call — the gap of 0.000 is smaller than the 0.000 this run can resolve [0.0, 0.0] — noise",
+      "tier": "data",
+      "source": "branches/chimil-v1/net_change.json#mulliganed",
+      "instrument": "goldfish",
+      "figure": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "measure": "mulliganed",
+      "verdict": "noise"
+    }
+  ],
+  "goldfish_coverage": {
+    "named": 2,
+    "seen": [
+      "Crested Herdcaller"
+    ],
+    "partial": [],
+    "dark": [
+      "Thrashing Brontodon"
+    ],
+    "invisible": [],
+    "unknown": [],
+    "share": 0.5
+  },
+  "absent": [
+    {
+      "card": "Thrashing Brontodon",
+      "source": "deck_recon.json",
+      "why": "no dated recon"
+    },
+    {
+      "card": "Crested Herdcaller",
+      "source": "deck_recon.json",
+      "why": "no dated recon"
+    }
+  ],
+  "decklist_sha256": "fc665d5d92423b4a8b4adeaaa97b1dbefb46ffc30d5d3d40d7d4a15855e269af",
+  "base_decklist_sha256": "d58a86fb118247cd6bde75b3694d2f449127ad54e57db553f60b4598cb1d77cb",
+  "_meta": {
+    "v": 1,
+    "built_at": "2026-11-29T16:58:12-08:00",
+    "facts": 23
+  }
+}
