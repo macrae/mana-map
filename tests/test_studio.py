@@ -542,3 +542,19 @@ def test_the_polish_names_a_crown_only_on_a_legendary_card():
     assert "crown above" not in polish.prompt(plain) and "filigree crown" not in polish.prompt(plain)
     assert "split half green and half white" in polish.prompt(plain)
     assert "crown above the name" in polish.prompt(legend)
+
+
+def test_the_paste_back_restores_the_black_border_too(private):
+    """Michelle's polish left a grey haze in the black border: only the panels were pasted back.
+    Everything the mask keeps comes back from the render; QA fails on a changed border pixel."""
+    from PIL import Image
+
+    from manamap.studio import polish
+    framed = Image.new("RGB", (200, 280), (0, 0, 0))
+    scribble = Image.new("RGB", (200, 280), (120, 120, 120))
+    out = polish.paste_back(scribble, framed, REGIONS)
+    assert out.getpixel((5, 150)) == (0, 0, 0)            # the border: the render's
+    assert out.getpixel((30, 150)) == (120, 120, 120)     # the frame: the model's
+    assert not polish.kept_changed(out, framed, REGIONS)
+    out.putpixel((5, 150), (90, 90, 90))
+    assert polish.kept_changed(out, framed, REGIONS)

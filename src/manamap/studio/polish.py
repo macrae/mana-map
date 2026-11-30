@@ -168,12 +168,22 @@ def mask(regions: dict, size=(WIDTH, HEIGHT)):
 
 
 def paste_back(out_img, framed_img, regions: dict):
-    """Every protected rect, from the render, exactly."""
-    final = out_img.convert("RGB").copy()
+    """EVERYTHING THE MASK KEEPS, from the render, exactly: the black border, every panel and
+    the info line. Only the opened frame and crown take the model's pixels. (2026-11-29: the
+    first version restored only the panels, and Michelle's polish left a grey haze in the black
+    border, which the model had been asked, but not made, to keep.)"""
+    from PIL import Image
     base = framed_img.convert("RGB")
-    for b in boxes(regions, base.size)[1]:
-        final.paste(base.crop(b), b[:2])
-    return final
+    keep = mask(regions, base.size).getchannel("A")          # 255 = keep the render's pixel
+    return Image.composite(base, out_img.convert("RGB").resize(base.size), keep)
+
+
+def kept_changed(pol, framed, regions: dict) -> bool:
+    """True when any pixel the mask keeps differs from the render."""
+    from PIL import Image, ImageChops
+    keep = mask(regions, framed.size).getchannel("A")
+    diff = ImageChops.difference(pol.convert("RGB"), framed.convert("RGB")).convert("L")
+    return bool(ImageChops.multiply(diff.point(lambda v: 255 if v else 0), keep).getbbox())
 
 
 def latest(slug: str, card: dict) -> dict | None:
@@ -276,7 +286,20 @@ def qa(slug: str, card: dict) -> list[str]:
     for b in boxes(regions)[1]:
         if ImageChops.difference(pol.crop(b), framed.crop(b)).getbbox():
             fails.append(f"protected pixels changed in {b}")
+    if kept_changed(pol, framed, regions):
+        fails.append("pixels outside the frame and crown changed (the black border or a panel)")
     return fails
+
+
+def repaste(slug: str, card: dict) -> dict:
+    """Re-apply the paste-back to the latest polish from its saved raw output: no new call."""
+    from PIL import Image
+    rec = latest(slug, card)
+    out = _final(slug, card["num"])
+    regions = framed_record(slug, card)
+    raw = Image.open(out / rec["file"].replace(".png", ".raw.png"))
+    paste_back(raw, Image.open(out / "framed.png"), regions).save(out / rec["file"])
+    return rec
 
 
 def render_print(slug: str, card: dict) -> dict:
