@@ -97,6 +97,7 @@ from manamap.pilot.goldfish_profiles import (
     is_death_engine,
     is_etb_engine,
     reduced_cost,
+    SELF_BOARD,
     reduced_pips,
     apply_counter_mod,
     bonus_for,
@@ -909,6 +910,9 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
     # `team_damage_multiplier` because the two have different scopes and stack.
     # Kept only under model_combat so the resource-only path allocates nothing.
     battlefield = []
+    # THE LIVE BOARD RIDES IN `reductions` for a spell that discounts itself off it (Henge,
+    # the Ghaltas: `self_discount`). The same list object, so every later cast reads it as it is.
+    reductions.append((battlefield, SELF_BOARD, False))
     combat_engines = []           # per-attack triggers of creatures in play
     # ids of the Equipment engines whose equip has been paid (2026-11-06). Per game: the profile
     # dicts are shared across games, so the state lives here, never on them.
@@ -3982,6 +3986,13 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                     if made:
                         sources.extend([colors] * max(made, card["produces_gross"]))
                     _note_cast(card)
+                    # A ROCK THAT IS ALSO A DRAW ENGINE (2026-11-29, The Great Henge: {T}: Add
+                    # {G}{G}, and a card on every nontoken creature that enters). This door
+                    # registered the mana and never the engine, so Henge drew nothing.
+                    if model_draw and any(card["draw"][k] for k in
+                                          ("recurring_draw", "arrival_draw", "cast_draw",
+                                           "end_step_opp_two_draws")):
+                        draw_engines.append(card["draw"])
                     # THE FLAG THE ROCK SET IS ACTED ON (2026-11-04): Mind Stone's draw was read
                     # and this door never told anyone. Spent at the end of the main phase.
                     _register_wheel(card)

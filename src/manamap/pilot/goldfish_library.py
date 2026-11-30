@@ -69,6 +69,7 @@ from manamap.pilot.goldfish_profiles import (
     ritual_profile,
     cost_reduction,
     pip_reduction,
+    self_discount,
     creature_body_count,
     death_profile,
     devotion_gate,
@@ -383,6 +384,8 @@ def classify(card, pool=None):
         # tested against it. Both ride along always and are read only when a
         # reducer is actually in play, so a deck with none stays byte-identical.
         "reduces": cost_reduction(card, _corpus_creature_types()),
+        # A spell that costs {X} less off our own board (Henge, the Ghaltas); `reduced_cost` reads it.
+        "self_discount": self_discount(card),
         # Morophon's coloured reduction (2026-11-27); None for every other card.
         "reduces_pips": pip_reduction(card, _corpus_creature_types()),
         # Priced at CAST TIME from the colours actually in play, so it enters

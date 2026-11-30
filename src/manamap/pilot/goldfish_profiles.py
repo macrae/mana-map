@@ -286,7 +286,12 @@ _UPKEEP_REVEAL_RE = re.compile(
 _ARRIVAL_DRAW_RE = re.compile(
     r"whenever (?:this creature or )?(?:another |a |one or more )?"
     r"(?:other )?(?:nontoken )?([\w' ]{0,28}?)you control"
-    r"([^.,]{0,44}?)enters?[^.]{0,60}?,\s*(?:you )?draw (a|one|two) cards?", re.I)
+    r"([^.,]{0,44}?)enters?[^.]{0,60}?,\s*(?P<counter>put a \+1/\+1 counter on (?:it|that creature) and )?"
+    r"(?:you )?draw (a|one|two) cards?", re.I)
+#: ^ THE COUNTER FORM (2026-11-29, The Great Henge): "Whenever a nontoken creature you control
+#: enters, put a +1/+1 counter on it and draw a card" missed the comma-then-draw shape and fell to
+#: `_ETB_DRAW_RE`, which read it as ONE card when Henge itself lands. Corpus sweep: Henge alone is
+#: newly matched, nothing dropped. The draw-count group is group 4 now (the counter form is 3).
 #: CAST-TRIGGERED DRAW — THE ENCHANTRESS CHANNEL, and it read as NOTHING.
 #:
 #: "Whenever you cast an enchantment spell, you may draw a card" matched no
@@ -3130,7 +3135,7 @@ def draw_profile(card):
 
     m = _ARRIVAL_DRAW_RE.search(text)
     if m and _DRAW_QUALIFIER_OK_RE.match(m.group(2) or ""):
-        out["arrival_draw"] = _DRAW_WORDS[m.group(3).lower()]
+        out["arrival_draw"] = _DRAW_WORDS[m.group(4).lower()]
         out["arrival_draw_once"] = bool(_DRAW_ONCE_RE.search(text))
         lo = _DRAW_POWER_MIN_RE.search(m.group(2) or "")
         hi = _DRAW_POWER_MAX_RE.search(m.group(2) or "")
@@ -3159,7 +3164,10 @@ def draw_profile(card):
         out["cast_draw_cost"] = 1
 
     etb = _ETB_DRAW_RE.search(text)
-    if etb and not _DRAW_CONDITIONAL_RE.search(etb.group(0)) and not out["etb_draw_per_type"]:
+    # The counter-form arrival (Henge) is not a draw when the permanent itself enters.
+    _counter_arrival = bool(m and m.group("counter") and out["arrival_draw"])
+    if etb and not _DRAW_CONDITIONAL_RE.search(etb.group(0)) and not out["etb_draw_per_type"] \
+            and not _counter_arrival:
         out["etb_draw"] = _DRAW_WORDS[etb.group(1).lower()]
     rec = _RECURRING_DRAW_RE.search(text)
     if rec and not _DRAW_CONDITIONAL_RE.search(rec.group(0)) \
@@ -6312,6 +6320,42 @@ def cost_reduction(card, creature_types=None):
     return (int(got.group("amount")), applies, bool(got.group("other")))
 
 
+#: A SPELL THAT DISCOUNTS ITSELF OFF OUR BOARD (2026-11-29, Gishath chimil-v1): "This spell costs
+#: {X} less to cast, where X is the greatest power among creatures you control" (The Great Henge,
+#: Ghalta the Unstoppable, Molten Monstrosity, Mitotic Ultimus, The Skullspore Nexus), "the total
+#: power of creatures you control" (Ghalta, Primal Hunger, Volcanic Salvo, The Lord of the Eagles)
+#: and "the greatest toughness" (Ghalta the Immovable). The model priced every one at its printed
+#: mana value -- Henge and Ghalta read as nine-drops behind a 7/6 commander that makes them two --
+#: so net-change charged the branch for a cost it never pays. Corpus sweep, 2026-11-29: exactly
+#: those nine match; "for each creature on the battlefield" (Blasphemous Act, Vanquish the Horde)
+#: counts the opponents' boards too and is NOT read here. Printed power and toughness only (no
+#: anthem, no lord): a FLOOR on the discount, never more than paper gives.
+_SELF_DISCOUNT_RE = re.compile(
+    r"\bthis spell costs \{X\} less to cast, where X is the (?P<agg>greatest|total) "
+    r"(?P<stat>power|toughness) (?:among|of) creatures you control", re.IGNORECASE)
+
+#: The marker `goldfish_turn` puts in `reductions`, beside the live battlefield list, so
+#: `reduced_cost` can read the board without a new argument at every one of its call sites.
+SELF_BOARD = ("self_board",)
+
+
+def self_discount(card):
+    """`(agg, stat)` -- ("greatest"|"total", "power"|"toughness") -- for a spell that costs {X}
+    less off our own board, else None."""
+    got = _SELF_DISCOUNT_RE.search(card.get("oracle_text") or "")
+    return (got.group("agg").lower(), got.group("stat").lower()) if got else None
+
+
+def _self_discount_amount(how, battlefield):
+    """X for `self_discount`'s `(agg, stat)` over the battlefield tuples (power at [0],
+    toughness at [6])."""
+    agg, stat = how
+    vals = [max(int(e[0] if stat == "power" else e[6]), 0) for e in battlefield]
+    if not vals:
+        return 0
+    return max(vals) if agg == "greatest" else sum(vals)
+
+
 def _corpus_creature_types():
     """The corpus's own creature types, memoised.
 
@@ -6345,7 +6389,12 @@ def reduced_cost(card, reductions, chosen=None, pip_reductions=()):
     five-colour commander look castable off two lands.
     """
     total = 0
+    board = None
     for amount, applies, excludes_self in reductions:
+        if applies == SELF_BOARD:
+            # Not a reducer: the live battlefield, for a spell that discounts itself off it.
+            board = amount
+            continue
         # `is_commander` is NOT a key `classify` emits — the commander is never
         # in the library — so it stays a `.get`. Everything else is subscripted,
         # because `test_every_signal_the_model_sets_is_read_by_something` counts
@@ -6377,6 +6426,11 @@ def reduced_cost(card, reductions, chosen=None, pip_reductions=()):
     # A COLOURED REDUCER (Morophon) takes pips off, and the mana value with them.
     _pips = reduced_pips(card, pip_reductions, chosen) if pip_reductions else card["pips"]
     _off = len(card["pips"]) - len(_pips)
+    # A SPELL THAT DISCOUNTS ITSELF (`self_discount`): membership-tested and subscripted, like
+    # `twobrid_saving`, because the commander's hand-built record carries no such key.
+    _self = card["self_discount"] if "self_discount" in card else None
+    if _self and board:
+        total += _self_discount_amount(_self, board)
     return max(len(_pips), int(card["cmc"]) - _saving - _off - total)
 
 
