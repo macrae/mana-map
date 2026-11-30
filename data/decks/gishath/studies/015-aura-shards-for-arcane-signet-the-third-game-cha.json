@@ -1,0 +1,393 @@
+{
+  "id": "015",
+  "slug": "gishath",
+  "branch": "chimil-v1",
+  "question": "Aura Shards for Arcane Signet (the third Game Changer slot; Garruk's Uprising is a keep)",
+  "opened": "2026-11-29",
+  "decided_at": "2026-11-29",
+  "cards": [
+    "Arcane Signet",
+    "Aura Shards"
+  ],
+  "swap": {
+    "out": "Arcane Signet",
+    "in": "Aura Shards"
+  },
+  "contributions": [
+    {
+      "agent": "strategist",
+      "model": "sonnet",
+      "slice": "context; dossiers; opponent seats",
+      "text": "strategist, does Aura Shards clear the bar (verbatim summary): NO CHANGE. Aura Shards is invisible to the goldfish; nearest in-deck neighbours Thrashing Brontodon 0.94, Swords 0.94, Tranquil Frillback 0.92. For: reveals fire it several times; breadth matters in a pod (strategy:deckbuilding.interaction-suite). Against: value depends on the seat; answers are a budget spent where they buy wins (strategy:threat-assessment.answer-economy, strategy:multiplayer.asymmetry). No card in the 99, keeps excluded, is clearly worse (strategy:deckbuilding.cutting): Bronzebeak Foragers already answers any nonland permanent and feeds Pantlaza/Selvala; Huatli ramps. Biorhythm: an eight-mana symmetrical finisher, dead early; the losses were failures to commit attacks, not a finisher shortage. Leaving the Game Changer slot open is valid.",
+      "cites": {
+        "facts": [],
+        "strategy": [
+          "strategy:deckbuilding.cutting",
+          "strategy:deckbuilding.interaction-suite",
+          "strategy:multiplayer.asymmetry",
+          "strategy:threat-assessment.answer-economy"
+        ],
+        "rules": []
+      },
+      "added_at": "2026-11-29T20:36:03-08:00",
+      "commands": [
+        "manamap pilot card-dossier gishath 'Aura Shards' --branch chimil-v1"
+      ],
+      "from": "/private/tmp/claude-501/-Users-michellemacrae-mana-map/ffc516da-1268-41ae-b6ca-f0ca7b2474c9/scratchpad/strat-shards2.md"
+    },
+    {
+      "agent": "data-analyst",
+      "model": "haiku",
+      "slice": "pods, opponents, log, chimil-v1",
+      "text": "data-analyst, Aura Shards targets (verbatim summary): nonland artifacts+enchantments per opponent deck, EDHREC stand-in lists: olivers-table-nov avg 17.3 (krenko 20, purphoros 18, teval 14; engines Goblin Bombardment, Impact Tremors, Purphoros, Shared Animosity, Raid Bombardment); olivers-table avg 15.7 (araumi 15, teval 14, purphoros 18; Ripples of Undeath, Altar of Dementia, Phyrexian Reclamation); playgroup avg 19.0 (nekusar 25: Howling Mine, Propaganda, Phyrexian Tyranny; neyith 13: The Great Henge, Garruk's Uprising); standard-v3 avg 24.7 (sythis 44, jarad 12, abaddon 18). Mostly rocks, signets and talismans. Log 003: an opponent's removal \"blast off a bunch of enchantments\", Alex's \"robots and treasures\". Branch answers to artifacts/enchantments: Tranquil Frillback, Zacama (Kogla and Yidaro's discard mode not counted). Creature arrivals per game: ABSENT; closest is mean_bodies_by_turn on the sleeved list T6 3.29, T8 7.07, T10 12.39.",
+      "cites": {
+        "facts": [],
+        "strategy": [],
+        "rules": []
+      },
+      "added_at": "2026-11-29T20:36:03-08:00",
+      "commands": [
+        "manamap pilot deck-audit gishath"
+      ],
+      "from": "/private/tmp/claude-501/-Users-michellemacrae-mana-map/ffc516da-1268-41ae-b6ca-f0ca7b2474c9/scratchpad/analyst-shards.md"
+    }
+  ],
+  "call": {
+    "decision": "approve",
+    "decided_by": [
+      "pilot",
+      "data-analyst",
+      "strategist"
+    ],
+    "pilot_words": "aura shards is goated, let's do it! (cut: Arcane Signet)",
+    "reading": "The pilot overrode the strategist's no-change: every table he plays carries artifacts and enchantments worth destroying, Purphoros and Impact Tremors among them (data-analyst), and Shards turns every creature that enters, a Gishath reveal included, into an answer. Arcane Signet is cut from an overstocked ramp suite (deck-audit).",
+    "at": "2026-11-29"
+  },
+  "slug_name": "aura-shards-for-arcane-signet-the-third-game-cha",
+  "facts": [
+    {
+      "id": "S-a9451ef4-01",
+      "kind": "record",
+      "text": "3 game(s): 1W 2L; how they ended: politics 2, won 1; not yet debriefed: 003",
+      "tier": "data",
+      "source": "log.jsonl + log_causes.json",
+      "as_of": "2026-10-29",
+      "n": 3,
+      "figure": {
+        "win": 1,
+        "loss": 2
+      }
+    },
+    {
+      "id": "S-a9451ef4-02",
+      "kind": "deckcheck",
+      "text": "DeckCheck bracket 3 score 36/96 as of 2026-11-06",
+      "tier": "data",
+      "source": "deckcheck.json",
+      "as_of": "2026-11-06",
+      "figure": 36
+    },
+    {
+      "id": "S-a9451ef4-03",
+      "kind": "oracle",
+      "text": "Artifact · {2} — {T}: Add one mana of any color in your commander's color identity.",
+      "tier": "data",
+      "source": "cards.json",
+      "card": "Arcane Signet"
+    },
+    {
+      "id": "S-a9451ef4-04",
+      "kind": "log",
+      "text": "log 002 (2026-09-15, loss): “Turn one: land, Sol Ring, Arcane Signet — four mana.”",
+      "tier": "coach",
+      "source": "log.jsonl#002",
+      "card": "Arcane Signet",
+      "as_of": "2026-09-15",
+      "game": "002"
+    },
+    {
+      "id": "S-a9451ef4-05",
+      "kind": "card_read",
+      "text": "log 002: read over — \"Turn one: land, Sol Ring, Arcane Signet — four mana.\"",
+      "tier": "coach",
+      "source": "log_annotations.json#002",
+      "card": "Arcane Signet",
+      "read": "over",
+      "game": "002"
+    },
+    {
+      "id": "S-a9451ef4-06",
+      "kind": "engine_events",
+      "text": "consumes nothing; produces MANA (read by forge)",
+      "tier": "data",
+      "source": "engine.json",
+      "card": "Arcane Signet",
+      "consumes": [],
+      "produces": [
+        "MANA"
+      ],
+      "reader": "forge",
+      "as_of": "d58a86fb1182"
+    },
+    {
+      "id": "S-a9451ef4-07",
+      "kind": "engine_feeds",
+      "text": "feeds on CAST: Intrepid Paleontologist (unproven)",
+      "tier": "data",
+      "source": "engine.json",
+      "card": "Arcane Signet",
+      "event": "CAST",
+      "cards": [
+        "Intrepid Paleontologist (unproven)"
+      ]
+    },
+    {
+      "id": "S-a9451ef4-08",
+      "kind": "engine_feeds",
+      "text": "feeds on MANA: Mirari's Wake (unproven), Regal Behemoth (unproven)",
+      "tier": "data",
+      "source": "engine.json",
+      "card": "Arcane Signet",
+      "event": "MANA",
+      "cards": [
+        "Mirari's Wake (unproven)",
+        "Regal Behemoth (unproven)"
+      ]
+    },
+    {
+      "id": "S-a9451ef4-09",
+      "kind": "context",
+      "text": "CONTEXT plays: **The plan.** Ramp early with Sol Ring, Arcane Signet, Nature's Lore, Three Visits, Skyshroud Claim and a crop of mana creatures: Bloom Tender, Faeburrow Elder, Drover of the Mighty, Atzocan Seer, Ixalli's Lorekeeper …",
+      "tier": "coach",
+      "source": "CONTEXT.md#plays",
+      "card": "Arcane Signet"
+    },
+    {
+      "id": "S-a9451ef4-10",
+      "kind": "context",
+      "text": "CONTEXT cards: Sol Ring, Arcane Signet, Nature's Lore, Three Visits, Skyshroud Claim, Huatli, Poet of Unity",
+      "tier": "coach",
+      "source": "CONTEXT.md#cards",
+      "card": "Arcane Signet"
+    },
+    {
+      "id": "S-a9451ef4-11",
+      "kind": "price",
+      "text": "$0.38 NM ((M3C) 283) as of 2026-11-27",
+      "tier": "data",
+      "source": "prices.json",
+      "card": "Arcane Signet",
+      "as_of": "2026-11-27",
+      "figure": 0.38
+    },
+    {
+      "id": "S-a9451ef4-12",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: Sol Ring (0.98), Mirari's Wake (0.91), Plains (0.90)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "Arcane Signet",
+      "neighbours": [
+        {
+          "name": "Sol Ring",
+          "score": 0.9798
+        },
+        {
+          "name": "Mirari's Wake",
+          "score": 0.9062
+        },
+        {
+          "name": "Plains",
+          "score": 0.8957
+        }
+      ]
+    },
+    {
+      "id": "S-a9451ef4-13",
+      "kind": "coverage",
+      "text": "goldfish: seen",
+      "tier": "data",
+      "source": "model_coverage.card_state",
+      "card": "Arcane Signet",
+      "state": "seen",
+      "channels": [
+        "mana",
+        "target"
+      ]
+    },
+    {
+      "id": "S-a9451ef4-14",
+      "kind": "oracle",
+      "text": "Enchantment · {1}{G}{W} — Whenever a creature you control enters, you may destroy target artifact or enchantment.",
+      "tier": "data",
+      "source": "cards.csv",
+      "card": "Aura Shards",
+      "game_changer": true
+    },
+    {
+      "id": "S-a9451ef4-15",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: Thrashing Brontodon (0.94), Swords to Plowshares (0.94), Tranquil Frillback (0.92)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "Aura Shards",
+      "neighbours": [
+        {
+          "name": "Thrashing Brontodon",
+          "score": 0.9409
+        },
+        {
+          "name": "Swords to Plowshares",
+          "score": 0.9391
+        },
+        {
+          "name": "Tranquil Frillback",
+          "score": 0.9248
+        }
+      ]
+    },
+    {
+      "id": "S-a9451ef4-16",
+      "kind": "coverage",
+      "text": "goldfish: invisible — no channel reads it",
+      "tier": "data",
+      "source": "model_coverage.card_state",
+      "card": "Aura Shards",
+      "state": "invisible",
+      "channels": []
+    },
+    {
+      "id": "S-a9451ef4-17",
+      "kind": "goldfish_profile",
+      "text": "goldfish, 1 of 2 named card(s) read: 2 rows better, 5 worse, 5 no call over 10000 paired games. No blockers, no removal, no opponents: the rows are one input, never the call.",
+      "tier": "data",
+      "source": "branches/chimil-v1/net_change.json",
+      "instrument": "goldfish",
+      "current": true,
+      "coverage_share": 0.5,
+      "n": 10000
+    },
+    {
+      "id": "S-a9451ef4-18",
+      "kind": "goldfish_row",
+      "text": "damage @T10: 112.48 -> 141.47, a change of +28.99 (+26%) [23.3352, 34.6418] — better",
+      "tier": "data",
+      "source": "branches/chimil-v1/net_change.json#damage @T10",
+      "instrument": "goldfish",
+      "figure": 28.9885,
+      "ci95": [
+        23.3352,
+        34.6418
+      ],
+      "measure": "damage @T10",
+      "verdict": "better"
+    },
+    {
+      "id": "S-a9451ef4-19",
+      "kind": "goldfish_row",
+      "text": "killed by T10: 98 games in 100 -> 97 in 100, a swing of 1 games per 100 [-0.0128, -0.0038] — worse",
+      "tier": "data",
+      "source": "branches/chimil-v1/net_change.json#killed by T10",
+      "instrument": "goldfish",
+      "figure": -0.0083,
+      "ci95": [
+        -0.0128,
+        -0.0038
+      ],
+      "measure": "killed by T10",
+      "verdict": "worse"
+    },
+    {
+      "id": "S-a9451ef4-20",
+      "kind": "goldfish_row",
+      "text": "board power @T6: no call — the gap of 0.359 is smaller than the 0.680 this run can resolve [-0.835, 0.117] — noise",
+      "tier": "data",
+      "source": "branches/chimil-v1/net_change.json#board power @T6",
+      "instrument": "goldfish",
+      "figure": -0.359,
+      "ci95": [
+        -0.835,
+        0.117
+      ],
+      "measure": "board power @T6",
+      "verdict": "noise"
+    },
+    {
+      "id": "S-a9451ef4-21",
+      "kind": "goldfish_row",
+      "text": "extra cards by T8: 3.23 -> 4.87, a change of +1.64 (+51%) [1.4701, 1.8081] — better",
+      "tier": "data",
+      "source": "branches/chimil-v1/net_change.json#extra cards by T8",
+      "instrument": "goldfish",
+      "figure": 1.6391,
+      "ci95": [
+        1.4701,
+        1.8081
+      ],
+      "measure": "extra cards by T8",
+      "verdict": "better"
+    },
+    {
+      "id": "S-a9451ef4-22",
+      "kind": "goldfish_row",
+      "text": "missed drop by T5: no call — the gap of 0.016 is smaller than the 0.018 this run can resolve [-0.0289, -0.0035] — noise",
+      "tier": "data",
+      "source": "branches/chimil-v1/net_change.json#missed drop by T5",
+      "instrument": "goldfish",
+      "figure": -0.0162,
+      "ci95": [
+        -0.0289,
+        -0.0035
+      ],
+      "measure": "missed drop by T5",
+      "verdict": "noise"
+    },
+    {
+      "id": "S-a9451ef4-23",
+      "kind": "goldfish_row",
+      "text": "mulliganed: no call — the gap of 0.005 is smaller than the 0.015 this run can resolve [-0.015, 0.0056] — noise",
+      "tier": "data",
+      "source": "branches/chimil-v1/net_change.json#mulliganed",
+      "instrument": "goldfish",
+      "figure": -0.0047,
+      "ci95": [
+        -0.015,
+        0.0056
+      ],
+      "measure": "mulliganed",
+      "verdict": "noise"
+    }
+  ],
+  "goldfish_coverage": {
+    "named": 2,
+    "seen": [
+      "Arcane Signet"
+    ],
+    "partial": [],
+    "dark": [],
+    "invisible": [
+      "Aura Shards"
+    ],
+    "unknown": [],
+    "share": 0.5
+  },
+  "absent": [
+    {
+      "card": "Arcane Signet",
+      "source": "deck_recon.json",
+      "why": "no dated recon"
+    },
+    {
+      "card": "Aura Shards",
+      "source": "deck_recon.json",
+      "why": "no dated recon"
+    }
+  ],
+  "decklist_sha256": "230c0ba0fd4d394472d4d750c78104dd48b070d44841590154e5a0019af64ec5",
+  "base_decklist_sha256": "d58a86fb118247cd6bde75b3694d2f449127ad54e57db553f60b4598cb1d77cb",
+  "_meta": {
+    "v": 1,
+    "built_at": "2026-11-29T20:36:07-08:00",
+    "facts": 23
+  }
+}
