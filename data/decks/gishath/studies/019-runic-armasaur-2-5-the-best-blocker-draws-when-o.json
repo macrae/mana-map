@@ -1,0 +1,231 @@
+{
+  "id": "019",
+  "slug": "gishath",
+  "branch": "chimil-v1",
+  "question": "Runic Armasaur (2/5, the best blocker, draws when opponents activate abilities) for something else",
+  "opened": "2026-11-29",
+  "decided_at": null,
+  "cards": [
+    "Runic Armasaur"
+  ],
+  "swap": null,
+  "contributions": [
+    {
+      "agent": "strategist",
+      "model": "sonnet",
+      "slice": "context; dossiers",
+      "text": "strategist, study 019 (verbatim summary): cut Berserkers' Onslaught for Runic Armasaur; second choice Rishkar's Expertise. Armasaur is a {1}{G}{G} 2/5 Dinosaur, a real early blocker on type. Onslaught: {3}{R}{R} noncreature enchantment, RR on the short colour, an opponent's sweep cleared enchantments in log 003, nearest neighbour Boros Charm (0.85) partly covers double strike; a real loss (the context says double strike makes the swing bigger) but the cheapest on the list. Not Nature's Lore (turn-two ramp), Rydia's Return (two jobs incl. recursion the pilot asked for), Sunfrill Imitator (carried log 003), or the Dinosaur engine pieces. Rishkar's Expertise is the fallback: six mana, GG, stranded in log 002, but strong draw (strategy:deckbuilding.threat-density).",
+      "cites": {
+        "facts": [],
+        "strategy": [
+          "strategy:deckbuilding.threat-density"
+        ],
+        "rules": []
+      },
+      "added_at": "2026-11-29T21:24:42-08:00",
+      "commands": [
+        "manamap pilot card-dossier gishath \"Berserkers' Onslaught\" --branch chimil-v1"
+      ],
+      "from": "/private/tmp/claude-501/-Users-michellemacrae-mana-map/ffc516da-1268-41ae-b6ca-f0ca7b2474c9/scratchpad/strat-019.md"
+    }
+  ],
+  "call": {
+    "decision": "open",
+    "decided_by": [],
+    "pilot_words": "",
+    "reading": ""
+  },
+  "slug_name": "runic-armasaur-2-5-the-best-blocker-draws-when-o",
+  "facts": [
+    {
+      "id": "S-b64ea905-01",
+      "kind": "record",
+      "text": "3 game(s): 1W 2L; how they ended: politics 2, won 1; not yet debriefed: 003",
+      "tier": "data",
+      "source": "log.jsonl + log_causes.json",
+      "as_of": "2026-10-29",
+      "n": 3,
+      "figure": {
+        "win": 1,
+        "loss": 2
+      }
+    },
+    {
+      "id": "S-b64ea905-02",
+      "kind": "deckcheck",
+      "text": "DeckCheck bracket 3 score 36/96 as of 2026-11-06",
+      "tier": "data",
+      "source": "deckcheck.json",
+      "as_of": "2026-11-06",
+      "figure": 36
+    },
+    {
+      "id": "S-b64ea905-03",
+      "kind": "oracle",
+      "text": "Creature — Dinosaur · {1}{G}{G} — Whenever an opponent activates an ability of a creature or land that isn't a mana ability, you may draw a card.",
+      "tier": "data",
+      "source": "cards.csv",
+      "card": "Runic Armasaur"
+    },
+    {
+      "id": "S-b64ea905-04",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: Rishkar's Expertise (0.89), Garruk's Uprising (0.88), Curious Altisaur (0.87)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "Runic Armasaur",
+      "neighbours": [
+        {
+          "name": "Rishkar's Expertise",
+          "score": 0.8851
+        },
+        {
+          "name": "Garruk's Uprising",
+          "score": 0.8823
+        },
+        {
+          "name": "Curious Altisaur",
+          "score": 0.8717
+        }
+      ]
+    },
+    {
+      "id": "S-b64ea905-05",
+      "kind": "coverage",
+      "text": "goldfish: seen",
+      "tier": "data",
+      "source": "model_coverage.card_state",
+      "card": "Runic Armasaur",
+      "state": "seen",
+      "channels": [
+        "bodies"
+      ]
+    },
+    {
+      "id": "S-b64ea905-06",
+      "kind": "goldfish_profile",
+      "text": "goldfish, 1 of 1 named card(s) read: 2 rows better, 5 worse, 5 no call over 10000 paired games. No blockers, no removal, no opponents: the rows are one input, never the call.",
+      "tier": "data",
+      "source": "branches/chimil-v1/net_change.json",
+      "instrument": "goldfish",
+      "current": true,
+      "coverage_share": 1.0,
+      "n": 10000
+    },
+    {
+      "id": "S-b64ea905-07",
+      "kind": "goldfish_row",
+      "text": "damage @T10: 112.48 -> 137.87, a change of +25.39 (+23%) [19.833, 30.9434] — better",
+      "tier": "data",
+      "source": "branches/chimil-v1/net_change.json#damage @T10",
+      "instrument": "goldfish",
+      "figure": 25.3882,
+      "ci95": [
+        19.833,
+        30.9434
+      ],
+      "measure": "damage @T10",
+      "verdict": "better"
+    },
+    {
+      "id": "S-b64ea905-08",
+      "kind": "goldfish_row",
+      "text": "killed by T10: 98 games in 100 -> 96 in 100, a swing of 1 games per 100 [-0.0177, -0.0083] — worse",
+      "tier": "data",
+      "source": "branches/chimil-v1/net_change.json#killed by T10",
+      "instrument": "goldfish",
+      "figure": -0.013,
+      "ci95": [
+        -0.0177,
+        -0.0083
+      ],
+      "measure": "killed by T10",
+      "verdict": "worse"
+    },
+    {
+      "id": "S-b64ea905-09",
+      "kind": "goldfish_row",
+      "text": "board power @T6: 22.61 -> 21.80, a change of -0.81 (-4%) [-1.2828, -0.3292] — worse",
+      "tier": "data",
+      "source": "branches/chimil-v1/net_change.json#board power @T6",
+      "instrument": "goldfish",
+      "figure": -0.806,
+      "ci95": [
+        -1.2828,
+        -0.3292
+      ],
+      "measure": "board power @T6",
+      "verdict": "worse"
+    },
+    {
+      "id": "S-b64ea905-10",
+      "kind": "goldfish_row",
+      "text": "extra cards by T8: 3.23 -> 4.76, a change of +1.53 (+47%) [1.3628, 1.6972] — better",
+      "tier": "data",
+      "source": "branches/chimil-v1/net_change.json#extra cards by T8",
+      "instrument": "goldfish",
+      "figure": 1.53,
+      "ci95": [
+        1.3628,
+        1.6972
+      ],
+      "measure": "extra cards by T8",
+      "verdict": "better"
+    },
+    {
+      "id": "S-b64ea905-11",
+      "kind": "goldfish_row",
+      "text": "missed drop by T5: no call — the gap of 0.018 is smaller than the 0.018 this run can resolve [-0.0304, -0.005] — noise",
+      "tier": "data",
+      "source": "branches/chimil-v1/net_change.json#missed drop by T5",
+      "instrument": "goldfish",
+      "figure": -0.0177,
+      "ci95": [
+        -0.0304,
+        -0.005
+      ],
+      "measure": "missed drop by T5",
+      "verdict": "noise"
+    },
+    {
+      "id": "S-b64ea905-12",
+      "kind": "goldfish_row",
+      "text": "mulliganed: no call — the gap of 0.005 is smaller than the 0.015 this run can resolve [-0.015, 0.0056] — noise",
+      "tier": "data",
+      "source": "branches/chimil-v1/net_change.json#mulliganed",
+      "instrument": "goldfish",
+      "figure": -0.0047,
+      "ci95": [
+        -0.015,
+        0.0056
+      ],
+      "measure": "mulliganed",
+      "verdict": "noise"
+    }
+  ],
+  "goldfish_coverage": {
+    "named": 1,
+    "seen": [
+      "Runic Armasaur"
+    ],
+    "partial": [],
+    "dark": [],
+    "invisible": [],
+    "unknown": [],
+    "share": 1.0
+  },
+  "absent": [
+    {
+      "card": "Runic Armasaur",
+      "source": "deck_recon.json",
+      "why": "no dated recon"
+    }
+  ],
+  "decklist_sha256": "a8e095521fdaf095e941c7a36d6c8f9c749fbb0ea33717b0906fcbf76d1270c6",
+  "base_decklist_sha256": "d58a86fb118247cd6bde75b3694d2f449127ad54e57db553f60b4598cb1d77cb",
+  "_meta": {
+    "v": 1,
+    "built_at": "2026-11-29T21:23:13-08:00",
+    "facts": 12
+  }
+}

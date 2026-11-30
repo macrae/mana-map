@@ -1,0 +1,347 @@
+{
+  "id": "017",
+  "slug": "gishath",
+  "branch": "chimil-v1",
+  "question": "Nightshade Dryad for Three Visits (early game, study 016)",
+  "opened": "2026-11-29",
+  "decided_at": "2026-11-29",
+  "cards": [
+    "Three Visits",
+    "Nightshade Dryad"
+  ],
+  "swap": {
+    "out": "Three Visits",
+    "in": "Nightshade Dryad"
+  },
+  "contributions": [],
+  "call": {
+    "decision": "decline",
+    "decided_by": [
+      "pilot"
+    ],
+    "pilot_words": "no. what about dinos? we need dinos, this is a dino typal... don't bring me a druid lol",
+    "reading": "",
+    "at": "2026-11-29"
+  },
+  "slug_name": "nightshade-dryad-for-three-visits-early-game-stu",
+  "facts": [
+    {
+      "id": "S-958d42d7-01",
+      "kind": "record",
+      "text": "3 game(s): 1W 2L; how they ended: politics 2, won 1; not yet debriefed: 003",
+      "tier": "data",
+      "source": "log.jsonl + log_causes.json",
+      "as_of": "2026-10-29",
+      "n": 3,
+      "figure": {
+        "win": 1,
+        "loss": 2
+      }
+    },
+    {
+      "id": "S-958d42d7-02",
+      "kind": "deckcheck",
+      "text": "DeckCheck bracket 3 score 36/96 as of 2026-11-06",
+      "tier": "data",
+      "source": "deckcheck.json",
+      "as_of": "2026-11-06",
+      "figure": 36
+    },
+    {
+      "id": "S-958d42d7-03",
+      "kind": "oracle",
+      "text": "Sorcery · {1}{G} — Search your library for a Forest card, put it onto the battlefield, then shuffle.",
+      "tier": "data",
+      "source": "cards.json",
+      "card": "Three Visits"
+    },
+    {
+      "id": "S-958d42d7-04",
+      "kind": "engine_stage",
+      "text": "engine stage ignition: Ignition",
+      "tier": "data",
+      "source": "engine.json",
+      "card": "Three Visits",
+      "stage": "ignition",
+      "as_of": "d58a86fb1182"
+    },
+    {
+      "id": "S-958d42d7-05",
+      "kind": "engine_events",
+      "text": "consumes nothing; produces ETB, TUTOR (read by forge)",
+      "tier": "data",
+      "source": "engine.json",
+      "card": "Three Visits",
+      "consumes": [],
+      "produces": [
+        "ETB",
+        "TUTOR"
+      ],
+      "reader": "forge",
+      "as_of": "d58a86fb1182"
+    },
+    {
+      "id": "S-958d42d7-06",
+      "kind": "engine_feeds",
+      "text": "feeds on CAST: Intrepid Paleontologist (unproven)",
+      "tier": "data",
+      "source": "engine.json",
+      "card": "Three Visits",
+      "event": "CAST",
+      "cards": [
+        "Intrepid Paleontologist (unproven)"
+      ]
+    },
+    {
+      "id": "S-958d42d7-07",
+      "kind": "engine_feeds",
+      "text": "feeds on ETB: Garruk's Uprising (unproven), Pantlaza, Sun-Favored (unproven), Selvala, Heart of the Wilds (unproven), Vaultborn Tyrant (unproven)",
+      "tier": "data",
+      "source": "engine.json",
+      "card": "Three Visits",
+      "event": "ETB",
+      "cards": [
+        "Garruk's Uprising (unproven)",
+        "Pantlaza, Sun-Favored (unproven)",
+        "Selvala, Heart of the Wilds (unproven)",
+        "Vaultborn Tyrant (unproven)"
+      ]
+    },
+    {
+      "id": "S-958d42d7-08",
+      "kind": "context",
+      "text": "CONTEXT plays: **The plan.** Ramp early with Sol Ring, Arcane Signet, Nature's Lore, Three Visits, Skyshroud Claim and a crop of mana creatures: Bloom Tender, Faeburrow Elder, Drover of the Mighty, Atzocan Seer, Ixalli's Lorekeeper …",
+      "tier": "coach",
+      "source": "CONTEXT.md#plays",
+      "card": "Three Visits"
+    },
+    {
+      "id": "S-958d42d7-09",
+      "kind": "context",
+      "text": "CONTEXT cards: Sol Ring, Arcane Signet, Nature's Lore, Three Visits, Skyshroud Claim, Huatli, Poet of Unity",
+      "tier": "coach",
+      "source": "CONTEXT.md#cards",
+      "card": "Three Visits"
+    },
+    {
+      "id": "S-958d42d7-10",
+      "kind": "price",
+      "text": "$4.78 NM ((MSC) 181) as of 2026-11-27",
+      "tier": "data",
+      "source": "prices.json",
+      "card": "Three Visits",
+      "as_of": "2026-11-27",
+      "figure": 4.78
+    },
+    {
+      "id": "S-958d42d7-11",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: Nature's Lore (1.00), Skyshroud Claim (0.99), Worldly Tutor (0.97)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "Three Visits",
+      "neighbours": [
+        {
+          "name": "Nature's Lore",
+          "score": 0.9994
+        },
+        {
+          "name": "Skyshroud Claim",
+          "score": 0.994
+        },
+        {
+          "name": "Worldly Tutor",
+          "score": 0.9698
+        }
+      ]
+    },
+    {
+      "id": "S-958d42d7-12",
+      "kind": "coverage",
+      "text": "goldfish: seen",
+      "tier": "data",
+      "source": "model_coverage.card_state",
+      "card": "Three Visits",
+      "state": "seen",
+      "channels": [
+        "mana",
+        "target"
+      ]
+    },
+    {
+      "id": "S-958d42d7-13",
+      "kind": "oracle",
+      "text": "Creature — Dryad · {1}{G} — Deathtouch {T}: Add {C}. {T}: Add one mana of any color.",
+      "tier": "data",
+      "source": "cards.csv",
+      "card": "Nightshade Dryad"
+    },
+    {
+      "id": "S-958d42d7-14",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: Ixalli's Lorekeeper (0.97), Bloom Tender (0.96), Drover of the Mighty (0.96)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "Nightshade Dryad",
+      "neighbours": [
+        {
+          "name": "Ixalli's Lorekeeper",
+          "score": 0.967
+        },
+        {
+          "name": "Bloom Tender",
+          "score": 0.9608
+        },
+        {
+          "name": "Drover of the Mighty",
+          "score": 0.9607
+        }
+      ]
+    },
+    {
+      "id": "S-958d42d7-15",
+      "kind": "coverage",
+      "text": "goldfish: seen",
+      "tier": "data",
+      "source": "model_coverage.card_state",
+      "card": "Nightshade Dryad",
+      "state": "seen",
+      "channels": [
+        "bodies",
+        "mana"
+      ]
+    },
+    {
+      "id": "S-958d42d7-16",
+      "kind": "goldfish_profile",
+      "text": "goldfish, 2 of 2 named card(s) read: 2 rows better, 5 worse, 5 no call over 10000 paired games. No blockers, no removal, no opponents: the rows are one input, never the call.",
+      "tier": "data",
+      "source": "branches/chimil-v1/net_change.json",
+      "instrument": "goldfish",
+      "current": true,
+      "coverage_share": 1.0,
+      "n": 10000
+    },
+    {
+      "id": "S-958d42d7-17",
+      "kind": "goldfish_row",
+      "text": "damage @T10: 112.48 -> 137.87, a change of +25.39 (+23%) [19.833, 30.9434] — better",
+      "tier": "data",
+      "source": "branches/chimil-v1/net_change.json#damage @T10",
+      "instrument": "goldfish",
+      "figure": 25.3882,
+      "ci95": [
+        19.833,
+        30.9434
+      ],
+      "measure": "damage @T10",
+      "verdict": "better"
+    },
+    {
+      "id": "S-958d42d7-18",
+      "kind": "goldfish_row",
+      "text": "killed by T10: 98 games in 100 -> 96 in 100, a swing of 1 games per 100 [-0.0177, -0.0083] — worse",
+      "tier": "data",
+      "source": "branches/chimil-v1/net_change.json#killed by T10",
+      "instrument": "goldfish",
+      "figure": -0.013,
+      "ci95": [
+        -0.0177,
+        -0.0083
+      ],
+      "measure": "killed by T10",
+      "verdict": "worse"
+    },
+    {
+      "id": "S-958d42d7-19",
+      "kind": "goldfish_row",
+      "text": "board power @T6: 22.61 -> 21.80, a change of -0.81 (-4%) [-1.2828, -0.3292] — worse",
+      "tier": "data",
+      "source": "branches/chimil-v1/net_change.json#board power @T6",
+      "instrument": "goldfish",
+      "figure": -0.806,
+      "ci95": [
+        -1.2828,
+        -0.3292
+      ],
+      "measure": "board power @T6",
+      "verdict": "worse"
+    },
+    {
+      "id": "S-958d42d7-20",
+      "kind": "goldfish_row",
+      "text": "extra cards by T8: 3.23 -> 4.76, a change of +1.53 (+47%) [1.3628, 1.6972] — better",
+      "tier": "data",
+      "source": "branches/chimil-v1/net_change.json#extra cards by T8",
+      "instrument": "goldfish",
+      "figure": 1.53,
+      "ci95": [
+        1.3628,
+        1.6972
+      ],
+      "measure": "extra cards by T8",
+      "verdict": "better"
+    },
+    {
+      "id": "S-958d42d7-21",
+      "kind": "goldfish_row",
+      "text": "missed drop by T5: no call — the gap of 0.018 is smaller than the 0.018 this run can resolve [-0.0304, -0.005] — noise",
+      "tier": "data",
+      "source": "branches/chimil-v1/net_change.json#missed drop by T5",
+      "instrument": "goldfish",
+      "figure": -0.0177,
+      "ci95": [
+        -0.0304,
+        -0.005
+      ],
+      "measure": "missed drop by T5",
+      "verdict": "noise"
+    },
+    {
+      "id": "S-958d42d7-22",
+      "kind": "goldfish_row",
+      "text": "mulliganed: no call — the gap of 0.005 is smaller than the 0.015 this run can resolve [-0.015, 0.0056] — noise",
+      "tier": "data",
+      "source": "branches/chimil-v1/net_change.json#mulliganed",
+      "instrument": "goldfish",
+      "figure": -0.0047,
+      "ci95": [
+        -0.015,
+        0.0056
+      ],
+      "measure": "mulliganed",
+      "verdict": "noise"
+    }
+  ],
+  "goldfish_coverage": {
+    "named": 2,
+    "seen": [
+      "Three Visits",
+      "Nightshade Dryad"
+    ],
+    "partial": [],
+    "dark": [],
+    "invisible": [],
+    "unknown": [],
+    "share": 1.0
+  },
+  "absent": [
+    {
+      "card": "Three Visits",
+      "source": "deck_recon.json",
+      "why": "no dated recon"
+    },
+    {
+      "card": "Nightshade Dryad",
+      "source": "deck_recon.json",
+      "why": "no dated recon"
+    }
+  ],
+  "decklist_sha256": "a8e095521fdaf095e941c7a36d6c8f9c749fbb0ea33717b0906fcbf76d1270c6",
+  "base_decklist_sha256": "d58a86fb118247cd6bde75b3694d2f449127ad54e57db553f60b4598cb1d77cb",
+  "_meta": {
+    "v": 1,
+    "built_at": "2026-11-29T21:12:15-08:00",
+    "facts": 22
+  }
+}

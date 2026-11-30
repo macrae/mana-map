@@ -1,0 +1,212 @@
+{
+  "id": "016",
+  "slug": "gishath",
+  "branch": "chimil-v1",
+  "question": "re-visit that early game... I want to get that early game back up, how do we do it without losing the power... we just want to not have an empty board state for the first 3 or 4 turns... gishath hits turn 6ish at best... we need action interaction, blockers, something",
+  "opened": "2026-11-29",
+  "decided_at": null,
+  "cards": [],
+  "swap": null,
+  "contributions": [
+    {
+      "agent": "data-analyst",
+      "model": "haiku",
+      "slice": "chimil-v1 cards.json, net_change.json",
+      "text": "data-analyst, early game on chimil-v1 (verbatim summary): creatures MV<=2: 6 (4 mana creatures: Lorekeeper 1/1, Bloom Tender 1/1, Drover 1/1, Paleontologist 2/2; 2 bodies: Itzquinth 2/3, Otepec 1/2). MV<=3: 13 (7 mana, 6 bodies: Sunwing 2/3 flier, Regal Imperiosaur 5/4, Sunfrill Imitator 3/3, Tranquil Frillback 3/3 plus Itzquinth, Otepec). Hypergeometric N=99: P(>=1 MV<=2 creature in opening 7) 36.4%; P(>=1 MV<=3 creature in 9 cards) 73.4%; P(>=2 MV<=3 in 10 cards) 38.9%. With 4 MV6+ swapped for 4 MV<=2 creatures: 53.7% / 83.1% / 54.3%. net_change: hand can act by T3 0.854 -> 0.800 [-0.063, -0.043]; board power @T6 22.61 -> 21.80 [-1.28, -0.33]; no bodies-by-turn row. Cheap interaction: Swords, Path (MV1), Heroic Intervention, Boros Charm (MV2).",
+      "cites": {
+        "facts": [],
+        "strategy": [],
+        "rules": []
+      },
+      "added_at": "2026-11-29T20:57:54-08:00",
+      "commands": [
+        "python hypergeometric over branches/chimil-v1/cards.json"
+      ],
+      "from": "/private/tmp/claude-501/-Users-michellemacrae-mana-map/ffc516da-1268-41ae-b6ca-f0ca7b2474c9/scratchpad/analyst-early.md"
+    },
+    {
+      "agent": "card-scout",
+      "model": "sonnet",
+      "slice": "chimil-v1 list",
+      "text": "card-scout, early plays (verbatim summary): MV1-3 adds, none a Game Changer: Ranging Raptors {2}{G} 2/3 Dinosaur, enrage fetches a basic land; Nightshade Dryad {1}{G} 1/2 deathtouch, taps for any colour; Ruby, Daring Tracker {R}{G} haste, taps R or G, +2/+2 attacking beside a power-4 creature; Poison Dart Frog {1}{G} reach, any colour, {2}: deathtouch; Gyre Sage {1}{G} evolve, G per counter; Skyclave Apparition {1}{W}{W} ETB exiles an MV<=4 permanent; Bristly Bill {1}{G} landfall counters, doubles counters; Marauding Raptor {1}{R} creature spells cost 1 less, pings own creatures. Weakest top end (keeps excluded): Regal Behemoth, Earthshaker Dreadmaw, Ghalta and Mavren, Carnage Tyrant.",
+      "cites": {
+        "facts": [],
+        "strategy": [],
+        "rules": []
+      },
+      "added_at": "2026-11-29T20:58:19-08:00",
+      "commands": [
+        "manamap pilot card-search --deck gishath --cmc-max 3 --type Creature --role ramp:dork --limit 60"
+      ],
+      "from": "/private/tmp/claude-501/-Users-michellemacrae-mana-map/ffc516da-1268-41ae-b6ca-f0ca7b2474c9/scratchpad/scout-early.md"
+    },
+    {
+      "agent": "strategist",
+      "model": "sonnet",
+      "slice": "context summary plays pilot; chimil-v1 list",
+      "text": "strategist, early game (verbatim summary): the early board should ramp into Gishath AND look like a blocker wall (strategy:multiplayer.pod-management, strategy:multiplayer.threat-deflection): an empty T4 board reads as the quiet ramp player the table hits (log 003). Most presence per slot: a 2-3 mana creature that makes mana and blocks. Chip damage is the wrong job; don't hold up interaction on board. Pay with duplicated 6-9 mana top end, the ceiling card before the median one (strategy:deckbuilding.cutting). Trade candidates: Zacama, Primal Calamity; Ghalta, Primal Hunger (duplicates Ghalta the Unstoppable); Ghalta and Mavren; Vaultborn Tyrant or Trumpeting Carnosaur. The goldfish sees no blockers, so board quality is argument; \"hand can act by T3\" can show whether early actions return.",
+      "cites": {
+        "facts": [],
+        "strategy": [
+          "strategy:deckbuilding.cutting",
+          "strategy:multiplayer.pod-management",
+          "strategy:multiplayer.threat-deflection"
+        ],
+        "rules": []
+      },
+      "added_at": "2026-11-29T20:58:19-08:00",
+      "commands": [
+        "manamap pilot query-strategy --json"
+      ],
+      "from": "/private/tmp/claude-501/-Users-michellemacrae-mana-map/ffc516da-1268-41ae-b6ca-f0ca7b2474c9/scratchpad/strat-early.md"
+    }
+  ],
+  "call": {
+    "decision": "open",
+    "decided_by": [],
+    "pilot_words": "",
+    "reading": ""
+  },
+  "slug_name": "re-visit-that-early-game-i-want-to-get-that-earl",
+  "facts": [
+    {
+      "id": "S-8e86a6cf-01",
+      "kind": "record",
+      "text": "3 game(s): 1W 2L; how they ended: politics 2, won 1; not yet debriefed: 003",
+      "tier": "data",
+      "source": "log.jsonl + log_causes.json",
+      "as_of": "2026-10-29",
+      "n": 3,
+      "figure": {
+        "win": 1,
+        "loss": 2
+      }
+    },
+    {
+      "id": "S-8e86a6cf-02",
+      "kind": "deckcheck",
+      "text": "DeckCheck bracket 3 score 36/96 as of 2026-11-06",
+      "tier": "data",
+      "source": "deckcheck.json",
+      "as_of": "2026-11-06",
+      "figure": 36
+    },
+    {
+      "id": "S-8e86a6cf-03",
+      "kind": "goldfish_profile",
+      "text": "goldfish, 0 of 0 named card(s) read: 2 rows better, 5 worse, 5 no call over 10000 paired games. No blockers, no removal, no opponents: the rows are one input, never the call.",
+      "tier": "data",
+      "source": "branches/chimil-v1/net_change.json",
+      "instrument": "goldfish",
+      "current": true,
+      "n": 10000
+    },
+    {
+      "id": "S-8e86a6cf-04",
+      "kind": "goldfish_row",
+      "text": "damage @T10: 112.48 -> 137.87, a change of +25.39 (+23%) [19.833, 30.9434] — better",
+      "tier": "data",
+      "source": "branches/chimil-v1/net_change.json#damage @T10",
+      "instrument": "goldfish",
+      "figure": 25.3882,
+      "ci95": [
+        19.833,
+        30.9434
+      ],
+      "measure": "damage @T10",
+      "verdict": "better"
+    },
+    {
+      "id": "S-8e86a6cf-05",
+      "kind": "goldfish_row",
+      "text": "killed by T10: 98 games in 100 -> 96 in 100, a swing of 1 games per 100 [-0.0177, -0.0083] — worse",
+      "tier": "data",
+      "source": "branches/chimil-v1/net_change.json#killed by T10",
+      "instrument": "goldfish",
+      "figure": -0.013,
+      "ci95": [
+        -0.0177,
+        -0.0083
+      ],
+      "measure": "killed by T10",
+      "verdict": "worse"
+    },
+    {
+      "id": "S-8e86a6cf-06",
+      "kind": "goldfish_row",
+      "text": "board power @T6: 22.61 -> 21.80, a change of -0.81 (-4%) [-1.2828, -0.3292] — worse",
+      "tier": "data",
+      "source": "branches/chimil-v1/net_change.json#board power @T6",
+      "instrument": "goldfish",
+      "figure": -0.806,
+      "ci95": [
+        -1.2828,
+        -0.3292
+      ],
+      "measure": "board power @T6",
+      "verdict": "worse"
+    },
+    {
+      "id": "S-8e86a6cf-07",
+      "kind": "goldfish_row",
+      "text": "extra cards by T8: 3.23 -> 4.76, a change of +1.53 (+47%) [1.3628, 1.6972] — better",
+      "tier": "data",
+      "source": "branches/chimil-v1/net_change.json#extra cards by T8",
+      "instrument": "goldfish",
+      "figure": 1.53,
+      "ci95": [
+        1.3628,
+        1.6972
+      ],
+      "measure": "extra cards by T8",
+      "verdict": "better"
+    },
+    {
+      "id": "S-8e86a6cf-08",
+      "kind": "goldfish_row",
+      "text": "missed drop by T5: no call — the gap of 0.018 is smaller than the 0.018 this run can resolve [-0.0304, -0.005] — noise",
+      "tier": "data",
+      "source": "branches/chimil-v1/net_change.json#missed drop by T5",
+      "instrument": "goldfish",
+      "figure": -0.0177,
+      "ci95": [
+        -0.0304,
+        -0.005
+      ],
+      "measure": "missed drop by T5",
+      "verdict": "noise"
+    },
+    {
+      "id": "S-8e86a6cf-09",
+      "kind": "goldfish_row",
+      "text": "mulliganed: no call — the gap of 0.005 is smaller than the 0.015 this run can resolve [-0.015, 0.0056] — noise",
+      "tier": "data",
+      "source": "branches/chimil-v1/net_change.json#mulliganed",
+      "instrument": "goldfish",
+      "figure": -0.0047,
+      "ci95": [
+        -0.015,
+        0.0056
+      ],
+      "measure": "mulliganed",
+      "verdict": "noise"
+    }
+  ],
+  "goldfish_coverage": {
+    "named": 0,
+    "seen": [],
+    "partial": [],
+    "dark": [],
+    "invisible": [],
+    "unknown": [],
+    "share": null
+  },
+  "absent": [],
+  "decklist_sha256": "a8e095521fdaf095e941c7a36d6c8f9c749fbb0ea33717b0906fcbf76d1270c6",
+  "base_decklist_sha256": "d58a86fb118247cd6bde75b3694d2f449127ad54e57db553f60b4598cb1d77cb",
+  "_meta": {
+    "v": 1,
+    "built_at": "2026-11-29T20:56:10-08:00",
+    "facts": 9
+  }
+}
