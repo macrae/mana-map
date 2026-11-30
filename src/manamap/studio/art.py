@@ -115,8 +115,27 @@ PRICING = {
                               "gpt-image-2.5-sunburst", "gpt-image-2.5-flare", "gpt-image-2")},
 }
 DEFAULT_MODEL = "gpt-image-2.6-sunburst"
-#: The art box is about 4:3 landscape. Custom sizes on these models: edges multiples of 16.
-DEFAULT_SIZE = "1536x1152"
+#: THE ART BOX IS 626:457 (1.37:1), the modern Magic frame's art window, measured off the
+#: real art crops (336 of 400 style refs, 2026-11-29). card.css holds the same aspect-ratio,
+#: so every picture sits in the same window. The model takes custom sizes in multiples of 16;
+#: 1536x1120 is the nearest (1.371). A size off the ratio is refused (check_size).
+ART_RATIO = 626 / 457
+DEFAULT_SIZE = "1536x1120"
+
+
+def check_size(size: str) -> str:
+    """WxH, both multiples of 16, within 1% of ART_RATIO -- else refused, so a candidate is
+    always composed for the window it will sit in."""
+    try:
+        w, h = (int(x) for x in size.lower().split("x"))
+    except ValueError:
+        raise SystemExit(f"size {size!r} is not WxH")
+    if w % 16 or h % 16:
+        raise SystemExit(f"size {size}: both edges must be multiples of 16")
+    if abs(w / h - ART_RATIO) / ART_RATIO > 0.01:
+        raise SystemExit(f"size {size} is {w / h:.3f}:1; the art box is {ART_RATIO:.3f}:1 "
+                         f"(626x457) -- try {DEFAULT_SIZE}")
+    return f"{w}x{h}"
 DEFAULT_QUALITY = "high"
 API = "https://api.openai.com/v1/images"
 #: Who appears, by the card's tie column -> photos/<folder>/.
@@ -207,6 +226,7 @@ def generate(slug: str, card: dict, n: int = 1, model: str = DEFAULT_MODEL,
     cost). The SAME prompt is never paid for twice unless `again`."""
     import base64
 
+    size = check_size(size)
     text = prompt(slug, card)
     h = prompt_hash(f"{text}|{model}|{size}|{quality}")
     have = candidates_for(slug, card["num"], h)
@@ -255,7 +275,7 @@ def main(args) -> int:
     if not cards:
         raise SystemExit("name the cards: `manamap studio art <set> 1 2 …`")
     model = getattr(args, "model", None) or DEFAULT_MODEL
-    size = getattr(args, "size", None) or DEFAULT_SIZE
+    size = check_size(getattr(args, "size", None) or DEFAULT_SIZE)
     quality = getattr(args, "quality", None) or DEFAULT_QUALITY
     for c in cards:
         text = prompt(args.slug, c)

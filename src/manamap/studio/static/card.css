@@ -48,7 +48,10 @@
 .mcard .cost { display: flex; gap: 0.08em; flex: none; }
 .mcard .art {
   position: relative;
-  flex: 0 0 47%;
+  /* THE ART WINDOW IS 626:457, the modern Magic frame's (measured off the real art crops);
+     art.ART_RATIO and the generation size hold the same ratio. */
+  flex: none;
+  aspect-ratio: 626 / 457;
   border: 0.1em solid rgba(40,25,5,0.7);
   border-radius: 0.2em;
   overflow: hidden;

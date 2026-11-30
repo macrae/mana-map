@@ -366,3 +366,18 @@ def test_a_generation_writes_candidates_records_its_cost_and_never_pays_twice(pr
 
 def test_a_model_missing_from_the_checked_price_table_has_no_cost():
     assert art.cost({"output_tokens": 10}, "some-future-model") is None
+
+
+def test_the_art_box_is_the_modern_frames_626_by_457_everywhere():
+    """The generation size and the template's art window are one ratio in two places; a
+    candidate composed for 4:3 is cropped on the card. A size off the ratio is refused, and
+    card.css must carry the same aspect-ratio as art.ART_RATIO."""
+    import re
+    assert art.check_size(art.DEFAULT_SIZE) == "1536x1120"
+    with pytest.raises(SystemExit):
+        art.check_size("1536x1152")          # 4:3, the first round's size
+    with pytest.raises(SystemExit):
+        art.check_size("1530x1117")          # on the ratio, off the 16-pixel grid
+    css = (SRC / "studio" / "static" / "card.css").read_text()
+    m = re.search(r"\.mcard \.art \{[^}]*aspect-ratio:\s*(\d+)\s*/\s*(\d+)", css)
+    assert m and int(m.group(1)) / int(m.group(2)) == art.ART_RATIO
