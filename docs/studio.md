@@ -51,6 +51,7 @@ stored**: `pipeline.stage_of` derives it from what is on disk.
 - **The polish cannot change a letter.** The mask opens the frame and the crown only; the crown opens along its own silhouette. After the call, **everything else is pasted back from the render**: the black border, the name and type plates, the art, the text box, the P/T and the info line. QA fails on a single changed kept pixel.
   - The prompt names the crown only on legendary cards.
   - A two-colour card keeps its split pinline, and a land names its colours.
+- **A touch-up fixes a near-miss for cents.** `studio touchup <set> <num> <candidate> --box x,y,w,h [--ref …] --note "…"` is one masked edit of a picked candidate: only the boxes are repainted, and everything else is blended back pixel for pixel (`polish.touchup_blend`, tested).
 - **Style varies by design.** The set's bible fixes no medium: each card's Treatment does, as **core** (the set's shared look, most cards) or **punctuation** (a deliberate break: a print, ink line, hyperrealism, a graphic poster). `studio collection <set>` lists every Treatment and the counts, so each new card is written against the whole collection.
 - **Pausing is free.** Every paid call is a dry run without `--go`. To pause the art, run nothing with `--go`; the set's `AGENTS.md` says when it's paused.
 - **Paid calls are deliberate.** Each one is a dry run unless `--go`, refuses to pay twice for the same input, and is costed from the API's own usage at the checked `art.PRICING`. Each call is logged in `card.json`.
