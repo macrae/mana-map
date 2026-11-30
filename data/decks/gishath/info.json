@@ -47,8 +47,8 @@
       "proposal": null,
       "base_version": 6,
       "size": 100,
-      "add": 6,
-      "out": 6,
+      "add": 8,
+      "out": 8,
       "cards": [
         {
           "name": "Akroma's Will",
@@ -331,6 +331,14 @@
           "is_new": false
         },
         {
+          "name": "Rockfall Vale",
+          "is_new": true
+        },
+        {
+          "name": "Rootbound Crag",
+          "is_new": true
+        },
+        {
           "name": "Rydia's Return",
           "is_new": false
         },
@@ -425,20 +433,21 @@
       ],
       "has_cards": true,
       "study": {
-        "id": "012",
-        "question": "Gaea's Cradle for a Forest as the third Game Changer (from study 005)",
+        "id": "014",
+        "question": "Forest for Rockfall Vale (mana pass: red is the short colour)",
         "branch": "chimil-v1",
-        "file": "012-gaea-s-cradle-for-a-forest-as-the-third-game-cha.json",
-        "decision": "decline",
+        "file": "014-forest-for-rockfall-vale-mana-pass-red-is-the-sh.json",
+        "decision": "approve",
         "decided_by": [
-          "pilot"
+          "pilot",
+          "data-analyst"
         ],
-        "pilot_words": "pass on cradle, any other game changer is welcome though",
+        "pilot_words": "yes and yes!!!",
         "decided_at": "2026-11-29",
         "opened": "2026-11-29",
         "swap": {
           "out": "Forest",
-          "in": "Gaea's Cradle"
+          "in": "Rockfall Vale"
         },
         "goldfish_saw": [
           2,
@@ -455,12 +464,13 @@
         "state": "profile only",
         "word": "profile only",
         "rose": 3,
-        "fell": 5,
-        "no_call": 4
+        "fell": 7,
+        "no_call": 2
       },
       "measured": false,
       "measured_why": "net_change.json describes an older list of this branch",
       "blind_spots": [
+        "Etali, Primal Conqueror // Etali, Primal Sickness",
         "Kogla and Yidaro",
         "Thrashing Brontodon"
       ],
@@ -473,56 +483,58 @@
         ],
         "fell": [
           "hoard @T10",
+          "board power @T6",
           "killed by T6",
           "killed by T10",
           "stall, 2 in a row",
+          "interaction affordable @T6",
           "hand can act by T3"
         ],
         "headline": [
           {
             "measure": "damage @T10",
-            "delta": 30.2986,
+            "delta": 30.629,
             "ci95_diff": [
-              25.6149,
-              34.9823
+              26.0938,
+              35.1642
             ],
-            "mde": 6.6949,
+            "mde": 6.4826,
             "verdict": "better",
             "unit": "mean",
             "better_is": "higher"
           },
           {
             "measure": "killed by T10",
-            "delta": -0.007,
+            "delta": -0.0081,
             "ci95_diff": [
-              -0.0091,
-              -0.0049
+              -0.0103,
+              -0.0059
             ],
-            "mde": 0.003,
+            "mde": 0.0031,
             "verdict": "worse",
             "unit": "rate",
             "better_is": "higher"
           },
           {
             "measure": "board power @T6",
-            "delta": -0.115,
+            "delta": -0.28,
             "ci95_diff": [
-              -0.2607,
-              0.0307
+              -0.4333,
+              -0.1267
             ],
-            "mde": 0.2082,
-            "verdict": "noise",
+            "mde": 0.2192,
+            "verdict": "worse",
             "unit": "mean",
             "better_is": "higher"
           },
           {
             "measure": "extra cards by T8",
-            "delta": 1.5751,
+            "delta": 1.6595,
             "ci95_diff": [
-              1.4631,
-              1.6871
+              1.5435,
+              1.7755
             ],
-            "mde": 0.16,
+            "mde": 0.1658,
             "verdict": "better",
             "unit": "mean",
             "better_is": "higher"
@@ -2527,6 +2539,50 @@
   ],
   "studies": [
     {
+      "id": "014",
+      "question": "Forest for Rockfall Vale (mana pass: red is the short colour)",
+      "branch": "chimil-v1",
+      "file": "014-forest-for-rockfall-vale-mana-pass-red-is-the-sh.json",
+      "decision": "approve",
+      "decided_by": [
+        "pilot",
+        "data-analyst"
+      ],
+      "pilot_words": "yes and yes!!!",
+      "decided_at": "2026-11-29",
+      "opened": "2026-11-29",
+      "swap": {
+        "out": "Forest",
+        "in": "Rockfall Vale"
+      },
+      "goldfish_saw": [
+        2,
+        2
+      ]
+    },
+    {
+      "id": "013",
+      "question": "Forest for Rootbound Crag (mana pass: red is the short colour)",
+      "branch": "chimil-v1",
+      "file": "013-forest-for-rootbound-crag-mana-pass-red-is-the-s.json",
+      "decision": "approve",
+      "decided_by": [
+        "pilot",
+        "data-analyst"
+      ],
+      "pilot_words": "yes and yes!!!",
+      "decided_at": "2026-11-29",
+      "opened": "2026-11-29",
+      "swap": {
+        "out": "Forest",
+        "in": "Rootbound Crag"
+      },
+      "goldfish_saw": [
+        2,
+        2
+      ]
+    },
+    {
       "id": "012",
       "question": "Gaea's Cradle for a Forest as the third Game Changer (from study 005)",
       "branch": "chimil-v1",
@@ -3958,7 +4014,7 @@
   "next": [
     "measured under an older simulator: goldfish, mana, benchmark — the figures were right when taken; `manamap pilot regen --slug gishath` re-reads them when you want, never on its own",
     "1 logged game(s) not yet debriefed (003) — `/debrief gishath`",
-    "branch `chimil-v1` is open (latest study 012) — keep staging, or `manamap pilot deck-branch gishath propose chimil-v1 --study <NNN>` on the pilot's word, or `withdraw`",
+    "branch `chimil-v1` is open (latest study 014) — keep staging, or `manamap pilot deck-branch gishath propose chimil-v1 --study <NNN>` on the pilot's word, or `withdraw`",
     "study 005 is open: push the boundaries of this as an optimized bracket 3, 3 game changers — `manamap pilot study gishath call 005 …`, then `install`",
     "diagnosis.json describes an older list — `/diagnose-deck gishath`",
     "engine.json's reading was written for another list — `/engine-reading gishath` rewrites it over the computed graph",

@@ -1,0 +1,343 @@
+{
+  "id": "014",
+  "slug": "gishath",
+  "branch": "chimil-v1",
+  "question": "Forest for Rockfall Vale (mana pass: red is the short colour)",
+  "opened": "2026-11-29",
+  "decided_at": "2026-11-29",
+  "cards": [
+    "Forest",
+    "Rockfall Vale"
+  ],
+  "swap": {
+    "out": "Forest",
+    "in": "Rockfall Vale"
+  },
+  "contributions": [
+    {
+      "agent": "data-analyst",
+      "model": "haiku",
+      "slice": "chimil-v1 lands",
+      "text": "data-analyst (Jarvis ran it), mana pass on chimil-v1: `mana-fit gishath --branch chimil-v1` — 36 lands; R 24 sources vs target 36 (gap -12), W -1, G -1. `try gishath --branch chimil-v1 --out Forest --in \"Rootbound Crag\" --out Forest --in \"Rockfall Vale\"`: colour sources vs target R -12 -> -10, W -1, G -1 unchanged; lands stay 36; five Forests remain for Nature's Lore, Three Visits and Skyshroud Claim.",
+      "cites": {
+        "facts": [],
+        "strategy": [],
+        "rules": []
+      },
+      "added_at": "2026-11-29T18:44:09-08:00",
+      "commands": [
+        "manamap pilot mana-fit gishath --branch chimil-v1"
+      ],
+      "from": "/private/tmp/claude-501/-Users-michellemacrae-mana-map/ffc516da-1268-41ae-b6ca-f0ca7b2474c9/scratchpad/mana-pass.md"
+    }
+  ],
+  "call": {
+    "decision": "approve",
+    "decided_by": [
+      "pilot",
+      "data-analyst"
+    ],
+    "pilot_words": "yes and yes!!!",
+    "reading": "A red-green dual for a Forest narrows the red gap with green unchanged and the land count at thirty-six (data-analyst, mana-fit).",
+    "at": "2026-11-29"
+  },
+  "slug_name": "forest-for-rockfall-vale-mana-pass-red-is-the-sh",
+  "facts": [
+    {
+      "id": "S-91d652f4-01",
+      "kind": "record",
+      "text": "3 game(s): 1W 2L; how they ended: politics 2, won 1; not yet debriefed: 003",
+      "tier": "data",
+      "source": "log.jsonl + log_causes.json",
+      "as_of": "2026-10-29",
+      "n": 3,
+      "figure": {
+        "win": 1,
+        "loss": 2
+      }
+    },
+    {
+      "id": "S-91d652f4-02",
+      "kind": "deckcheck",
+      "text": "DeckCheck bracket 3 score 36/96 as of 2026-11-06",
+      "tier": "data",
+      "source": "deckcheck.json",
+      "as_of": "2026-11-06",
+      "figure": 36
+    },
+    {
+      "id": "S-91d652f4-03",
+      "kind": "oracle",
+      "text": "Basic Land — Forest — ({T}: Add {G}.)",
+      "tier": "data",
+      "source": "cards.json",
+      "card": "Forest"
+    },
+    {
+      "id": "S-91d652f4-04",
+      "kind": "stack",
+      "text": "stack 005 — One ping, five payoffs: the enrage web (checker: pass)",
+      "tier": "verified",
+      "source": "stacks/005",
+      "card": "Forest",
+      "stack": "005"
+    },
+    {
+      "id": "S-91d652f4-05",
+      "kind": "engine_stage",
+      "text": "engine stage mana: Mana",
+      "tier": "data",
+      "source": "engine.json",
+      "card": "Forest",
+      "stage": "mana",
+      "as_of": "d58a86fb1182"
+    },
+    {
+      "id": "S-91d652f4-06",
+      "kind": "engine_events",
+      "text": "consumes nothing; produces nothing the registry names (read by forge)",
+      "tier": "data",
+      "source": "engine.json",
+      "card": "Forest",
+      "consumes": [],
+      "produces": [],
+      "reader": "forge",
+      "as_of": "d58a86fb1182"
+    },
+    {
+      "id": "S-91d652f4-07",
+      "kind": "context",
+      "text": "CONTEXT cards: Command Tower, City of Brass, Mana Confluence, Exotic Orchard, Path of Ancestry, Secluded Courtyard, Unclaimed Territory, Cavern of Souls, Ancient Ziggurat, Jetmir's Garden, Canopy Vista, Cinder Glade, Stomping Ground…",
+      "tier": "coach",
+      "source": "CONTEXT.md#cards",
+      "card": "Forest"
+    },
+    {
+      "id": "S-91d652f4-08",
+      "kind": "staged",
+      "text": "staged 2026-11-29: Forest → Rootbound Crag — pilot 2026-11-29 (study 013): yes -- mana pass, Forest for Rootbound Crag",
+      "tier": "coach",
+      "source": "branches/chimil-v1/branch.json",
+      "card": "Forest",
+      "as_of": "2026-11-29"
+    },
+    {
+      "id": "S-91d652f4-09",
+      "kind": "price",
+      "text": "$0.15 NM ((TLA) 286) as of 2026-11-27",
+      "tier": "data",
+      "source": "prices.json",
+      "card": "Forest",
+      "as_of": "2026-11-27",
+      "figure": 0.15
+    },
+    {
+      "id": "S-91d652f4-10",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: Mountain (0.99), Plains (0.99), Thornspire Verge (0.98)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "Forest",
+      "neighbours": [
+        {
+          "name": "Mountain",
+          "score": 0.9903
+        },
+        {
+          "name": "Plains",
+          "score": 0.9891
+        },
+        {
+          "name": "Thornspire Verge",
+          "score": 0.9792
+        }
+      ]
+    },
+    {
+      "id": "S-91d652f4-11",
+      "kind": "coverage",
+      "text": "goldfish: seen",
+      "tier": "data",
+      "source": "model_coverage.card_state",
+      "card": "Forest",
+      "state": "seen",
+      "channels": [
+        "mana"
+      ]
+    },
+    {
+      "id": "S-91d652f4-12",
+      "kind": "oracle",
+      "text": "Land — This land enters tapped unless you control two or more other lands. {T}: Add {R} or {G}.",
+      "tier": "data",
+      "source": "cards.csv",
+      "card": "Rockfall Vale"
+    },
+    {
+      "id": "S-91d652f4-13",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: Copperline Gorge (1.00), Spire Garden (1.00), Cinder Glade (0.99)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "Rockfall Vale",
+      "neighbours": [
+        {
+          "name": "Copperline Gorge",
+          "score": 0.9997
+        },
+        {
+          "name": "Spire Garden",
+          "score": 0.9959
+        },
+        {
+          "name": "Cinder Glade",
+          "score": 0.9945
+        }
+      ]
+    },
+    {
+      "id": "S-91d652f4-14",
+      "kind": "coverage",
+      "text": "goldfish: seen",
+      "tier": "data",
+      "source": "model_coverage.card_state",
+      "card": "Rockfall Vale",
+      "state": "seen",
+      "channels": [
+        "mana"
+      ]
+    },
+    {
+      "id": "S-91d652f4-15",
+      "kind": "goldfish_profile",
+      "text": "goldfish, 2 of 2 named card(s) read; an OLDER list of this branch: 3 rows better, 7 worse, 2 no call over 10000 paired games. No blockers, no removal, no opponents: the rows are one input, never the call.",
+      "tier": "data",
+      "source": "branches/chimil-v1/net_change.json",
+      "instrument": "goldfish",
+      "current": false,
+      "coverage_share": 1.0,
+      "n": 10000
+    },
+    {
+      "id": "S-91d652f4-16",
+      "kind": "goldfish_row",
+      "text": "damage @T10: 112.48 -> 143.11, a change of +30.63 (+27%) [26.0938, 35.1642] — better",
+      "tier": "data",
+      "source": "branches/chimil-v1/net_change.json#damage @T10",
+      "instrument": "goldfish",
+      "figure": 30.629,
+      "ci95": [
+        26.0938,
+        35.1642
+      ],
+      "measure": "damage @T10",
+      "verdict": "better"
+    },
+    {
+      "id": "S-91d652f4-17",
+      "kind": "goldfish_row",
+      "text": "killed by T10: 98 games in 100 -> 97 in 100, a swing of 1 games per 100 [-0.0103, -0.0059] — worse",
+      "tier": "data",
+      "source": "branches/chimil-v1/net_change.json#killed by T10",
+      "instrument": "goldfish",
+      "figure": -0.0081,
+      "ci95": [
+        -0.0103,
+        -0.0059
+      ],
+      "measure": "killed by T10",
+      "verdict": "worse"
+    },
+    {
+      "id": "S-91d652f4-18",
+      "kind": "goldfish_row",
+      "text": "board power @T6: 22.61 -> 22.33, a change of -0.28 (-1%) [-0.4333, -0.1267] — worse",
+      "tier": "data",
+      "source": "branches/chimil-v1/net_change.json#board power @T6",
+      "instrument": "goldfish",
+      "figure": -0.28,
+      "ci95": [
+        -0.4333,
+        -0.1267
+      ],
+      "measure": "board power @T6",
+      "verdict": "worse"
+    },
+    {
+      "id": "S-91d652f4-19",
+      "kind": "goldfish_row",
+      "text": "extra cards by T8: 3.23 -> 4.89, a change of +1.66 (+51%) [1.5435, 1.7755] — better",
+      "tier": "data",
+      "source": "branches/chimil-v1/net_change.json#extra cards by T8",
+      "instrument": "goldfish",
+      "figure": 1.6595,
+      "ci95": [
+        1.5435,
+        1.7755
+      ],
+      "measure": "extra cards by T8",
+      "verdict": "better"
+    },
+    {
+      "id": "S-91d652f4-20",
+      "kind": "goldfish_row",
+      "text": "missed drop by T5: 47 games in 100 -> 46 in 100, a swing of 1 games per 100 [-0.0099, -0.0053] — better",
+      "tier": "data",
+      "source": "branches/chimil-v1/net_change.json#missed drop by T5",
+      "instrument": "goldfish",
+      "figure": -0.0076,
+      "ci95": [
+        -0.0099,
+        -0.0053
+      ],
+      "measure": "missed drop by T5",
+      "verdict": "better"
+    },
+    {
+      "id": "S-91d652f4-21",
+      "kind": "goldfish_row",
+      "text": "mulliganed: no call — the gap of 0.000 is smaller than the 0.000 this run can resolve [0.0, 0.0] — noise",
+      "tier": "data",
+      "source": "branches/chimil-v1/net_change.json#mulliganed",
+      "instrument": "goldfish",
+      "figure": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "measure": "mulliganed",
+      "verdict": "noise"
+    }
+  ],
+  "goldfish_coverage": {
+    "named": 2,
+    "seen": [
+      "Forest",
+      "Rockfall Vale"
+    ],
+    "partial": [],
+    "dark": [],
+    "invisible": [],
+    "unknown": [],
+    "share": 1.0
+  },
+  "absent": [
+    {
+      "card": "Forest",
+      "source": "deck_recon.json",
+      "why": "no dated recon"
+    },
+    {
+      "card": "Rockfall Vale",
+      "source": "deck_recon.json",
+      "why": "no dated recon"
+    }
+  ],
+  "decklist_sha256": "1f26531d7995a57838b5451028059b631a5a669b21d952e98d09673f4b94f4db",
+  "base_decklist_sha256": "d58a86fb118247cd6bde75b3694d2f449127ad54e57db553f60b4598cb1d77cb",
+  "_meta": {
+    "v": 1,
+    "built_at": "2026-11-29T18:44:13-08:00",
+    "facts": 21
+  }
+}
