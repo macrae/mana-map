@@ -1,0 +1,385 @@
+{
+  "id": "008",
+  "slug": "gishath",
+  "branch": "chimil-v1",
+  "question": "Ghalta the Unstoppable for Hunting Velociraptor (from study 005: more dinos, team trample, stronger meaner faster)",
+  "opened": "2026-11-29",
+  "decided_at": "2026-11-29",
+  "cards": [
+    "Hunting Velociraptor",
+    "Ghalta the Unstoppable"
+  ],
+  "swap": {
+    "out": "Hunting Velociraptor",
+    "in": "Ghalta the Unstoppable"
+  },
+  "contributions": [
+    {
+      "agent": "card-scout",
+      "model": "sonnet",
+      "slice": "chimil-v1 list",
+      "text": "card-scout (second pass, Dinosaurs to add), study 005 — verbatim summary:\nAdds ranked: 1 Crested Herdcaller (trample + ETB 3/3 trample Dino token); 2 Burning Sun's Avatar (ETB 3 to an opponent and 3 to a creature; RRR); 3 Etali, Primal Conqueror (ETB free casts from each library; model cannot price); 4 Ghalta the Unstoppable (costs X less, X = greatest power; other creatures have trample); 5 Thundering Spineback (flat anthem + token sink; weakest case); 6 Kogla and Yidaro (ETB haste+trample or fight); 7 Sauron, Dino Devotee (flying; ETB/attack makes a 5/5 Dinosaur); 8 Zilortha, Strength Incarnate. None is a Game Changer, none a two-card infinite. Passed: Tyrranax Rex, Wakening Sun's Avatar, Marauding Raptor, Rampaging Geoderm.\nWeakest incumbent Dinosaurs (text only): Thrashing Brontodon, Hunting Velociraptor, Temple Altisaur.\nran: card-search --deck gishath --type Dinosaur --limit 200; card-search --oracle sweeps; cards.csv game_changer flags.",
+      "cites": {
+        "facts": [],
+        "strategy": [],
+        "rules": [
+          "200"
+        ]
+      },
+      "added_at": "2026-11-29T16:52:14-08:00",
+      "commands": [
+        "manamap pilot card-search --deck gishath --type Dinosaur --limit 200"
+      ],
+      "from": "/private/tmp/claude-501/-Users-michellemacrae-mana-map/ffc516da-1268-41ae-b6ca-f0ca7b2474c9/scratchpad/scout005b.md"
+    }
+  ],
+  "call": {
+    "decision": "approve",
+    "decided_by": [
+      "pilot",
+      "card-scout"
+    ],
+    "pilot_words": "yes, ghalta for velociraptor",
+    "reading": "Ghalta the Unstoppable is cheap behind Gishath or any big dinosaur, revealable, and gives the team trample; Hunting Velociraptor is a small first-striker whose prowl needs combat damage first (card-scout). Dinosaur count unchanged.",
+    "at": "2026-11-29"
+  },
+  "slug_name": "ghalta-the-unstoppable-for-hunting-velociraptor",
+  "facts": [
+    {
+      "id": "S-340776d1-01",
+      "kind": "record",
+      "text": "3 game(s): 1W 2L; how they ended: politics 2, won 1; not yet debriefed: 003",
+      "tier": "data",
+      "source": "log.jsonl + log_causes.json",
+      "as_of": "2026-10-29",
+      "n": 3,
+      "figure": {
+        "win": 1,
+        "loss": 2
+      }
+    },
+    {
+      "id": "S-340776d1-02",
+      "kind": "deckcheck",
+      "text": "DeckCheck bracket 3 score 36/96 as of 2026-11-06",
+      "tier": "data",
+      "source": "deckcheck.json",
+      "as_of": "2026-11-06",
+      "figure": 36
+    },
+    {
+      "id": "S-340776d1-03",
+      "kind": "oracle",
+      "text": "Creature — Dinosaur · {2}{R} — First strike | Dinosaur spells you cast have prowl {2}{R}. (You may cast a spell for its prowl cost if you dealt combat damage to a player this turn with a creature with any of its creature types.)",
+      "tier": "data",
+      "source": "cards.json",
+      "card": "Hunting Velociraptor"
+    },
+    {
+      "id": "S-340776d1-04",
+      "kind": "engine_stage",
+      "text": "engine stage output: Output",
+      "tier": "data",
+      "source": "engine.json",
+      "card": "Hunting Velociraptor",
+      "stage": "output",
+      "as_of": "d58a86fb1182"
+    },
+    {
+      "id": "S-340776d1-05",
+      "kind": "engine_events",
+      "text": "consumes nothing; produces nothing the registry names (read by forge)",
+      "tier": "data",
+      "source": "engine.json",
+      "card": "Hunting Velociraptor",
+      "consumes": [],
+      "produces": [],
+      "reader": "forge",
+      "as_of": "d58a86fb1182"
+    },
+    {
+      "id": "S-340776d1-06",
+      "kind": "engine_feeds",
+      "text": "feeds on ATTACK: Ghalta and Mavren",
+      "tier": "data",
+      "source": "engine.json",
+      "card": "Hunting Velociraptor",
+      "event": "ATTACK",
+      "cards": [
+        "Ghalta and Mavren"
+      ]
+    },
+    {
+      "id": "S-340776d1-07",
+      "kind": "engine_feeds",
+      "text": "feeds on CAST: Intrepid Paleontologist (unproven)",
+      "tier": "data",
+      "source": "engine.json",
+      "card": "Hunting Velociraptor",
+      "event": "CAST",
+      "cards": [
+        "Intrepid Paleontologist (unproven)"
+      ]
+    },
+    {
+      "id": "S-340776d1-08",
+      "kind": "engine_feeds",
+      "text": "feeds on COMBAT_DAMAGE: Curious Altisaur",
+      "tier": "data",
+      "source": "engine.json",
+      "card": "Hunting Velociraptor",
+      "event": "COMBAT_DAMAGE",
+      "cards": [
+        "Curious Altisaur"
+      ]
+    },
+    {
+      "id": "S-340776d1-09",
+      "kind": "engine_feeds",
+      "text": "feeds on ETB: Pantlaza, Sun-Favored, Selvala, Heart of the Wilds",
+      "tier": "data",
+      "source": "engine.json",
+      "card": "Hunting Velociraptor",
+      "event": "ETB",
+      "cards": [
+        "Pantlaza, Sun-Favored",
+        "Selvala, Heart of the Wilds"
+      ]
+    },
+    {
+      "id": "S-340776d1-10",
+      "kind": "context",
+      "text": "CONTEXT plays: Cheapen the dinosaurs with Knight of the Stampede, Otepec Huntmaster, Urza's Incubator and Hunting Velociraptor.",
+      "tier": "coach",
+      "source": "CONTEXT.md#plays",
+      "card": "Hunting Velociraptor"
+    },
+    {
+      "id": "S-340776d1-11",
+      "kind": "context",
+      "text": "CONTEXT cards: Knight of the Stampede, Otepec Huntmaster, Urza's Incubator, Hunting Velociraptor, Ghalta, Primal Hunger",
+      "tier": "coach",
+      "source": "CONTEXT.md#cards",
+      "card": "Hunting Velociraptor"
+    },
+    {
+      "id": "S-340776d1-12",
+      "kind": "price",
+      "text": "$66.10 NM ((REX) 4) as of 2026-11-27",
+      "tier": "data",
+      "source": "prices.json",
+      "card": "Hunting Velociraptor",
+      "as_of": "2026-11-27",
+      "figure": 66.1
+    },
+    {
+      "id": "S-340776d1-13",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: Ghalta, Primal Hunger (0.91), Wrathful Raptors (0.91), Pantlaza, Sun-Favored (0.89)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "Hunting Velociraptor",
+      "neighbours": [
+        {
+          "name": "Ghalta, Primal Hunger",
+          "score": 0.9102
+        },
+        {
+          "name": "Wrathful Raptors",
+          "score": 0.9056
+        },
+        {
+          "name": "Pantlaza, Sun-Favored",
+          "score": 0.8938
+        }
+      ]
+    },
+    {
+      "id": "S-340776d1-14",
+      "kind": "coverage",
+      "text": "goldfish: seen",
+      "tier": "data",
+      "source": "model_coverage.card_state",
+      "card": "Hunting Velociraptor",
+      "state": "seen",
+      "channels": [
+        "bodies",
+        "combat"
+      ]
+    },
+    {
+      "id": "S-340776d1-15",
+      "kind": "oracle",
+      "text": "Legendary Creature — Elder Dinosaur · {8}{G} — This spell costs {X} less to cast, where X is the greatest power among creatures you control. Trample Other creatures you control have trample.",
+      "tier": "data",
+      "source": "cards.csv",
+      "card": "Ghalta the Unstoppable"
+    },
+    {
+      "id": "S-340776d1-16",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: Ghalta, Primal Hunger (0.94), Wrathful Raptors (0.91), Pantlaza, Sun-Favored (0.88)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "Ghalta the Unstoppable",
+      "neighbours": [
+        {
+          "name": "Ghalta, Primal Hunger",
+          "score": 0.9381
+        },
+        {
+          "name": "Wrathful Raptors",
+          "score": 0.9054
+        },
+        {
+          "name": "Pantlaza, Sun-Favored",
+          "score": 0.8818
+        }
+      ]
+    },
+    {
+      "id": "S-340776d1-17",
+      "kind": "coverage",
+      "text": "goldfish: seen",
+      "tier": "data",
+      "source": "model_coverage.card_state",
+      "card": "Ghalta the Unstoppable",
+      "state": "seen",
+      "channels": [
+        "bodies"
+      ]
+    },
+    {
+      "id": "S-340776d1-18",
+      "kind": "goldfish_profile",
+      "text": "goldfish, 2 of 2 named card(s) read; an OLDER list of this branch: 2 rows better, 3 worse, 7 no call over 10000 paired games. No blockers, no removal, no opponents: the rows are one input, never the call.",
+      "tier": "data",
+      "source": "branches/chimil-v1/net_change.json",
+      "instrument": "goldfish",
+      "current": false,
+      "coverage_share": 1.0,
+      "n": 10000
+    },
+    {
+      "id": "S-340776d1-19",
+      "kind": "goldfish_row",
+      "text": "damage @T10: no call — the gap of 1.746 is smaller than the 3.373 this run can resolve [-4.1056, 0.6138] — noise",
+      "tier": "data",
+      "source": "branches/chimil-v1/net_change.json#damage @T10",
+      "instrument": "goldfish",
+      "figure": -1.7459,
+      "ci95": [
+        -4.1056,
+        0.6138
+      ],
+      "measure": "damage @T10",
+      "verdict": "noise"
+    },
+    {
+      "id": "S-340776d1-20",
+      "kind": "goldfish_row",
+      "text": "killed by T10: no call — the gap of 0.001 is smaller than the 0.002 this run can resolve [-0.0025, -0.0003] — noise",
+      "tier": "data",
+      "source": "branches/chimil-v1/net_change.json#killed by T10",
+      "instrument": "goldfish",
+      "figure": -0.0014,
+      "ci95": [
+        -0.0025,
+        -0.0003
+      ],
+      "measure": "killed by T10",
+      "verdict": "noise"
+    },
+    {
+      "id": "S-340776d1-21",
+      "kind": "goldfish_row",
+      "text": "board power @T6: 21.92 -> 21.45, a change of -0.47 (-2%) [-0.5789, -0.3699] — worse",
+      "tier": "data",
+      "source": "branches/chimil-v1/net_change.json#board power @T6",
+      "instrument": "goldfish",
+      "figure": -0.4744,
+      "ci95": [
+        -0.5789,
+        -0.3699
+      ],
+      "measure": "board power @T6",
+      "verdict": "worse"
+    },
+    {
+      "id": "S-340776d1-22",
+      "kind": "goldfish_row",
+      "text": "extra cards by T8: no call — the gap of 0.013 is smaller than the 0.044 this run can resolve [-0.0439, 0.0179] — noise",
+      "tier": "data",
+      "source": "branches/chimil-v1/net_change.json#extra cards by T8",
+      "instrument": "goldfish",
+      "figure": -0.013,
+      "ci95": [
+        -0.0439,
+        0.0179
+      ],
+      "measure": "extra cards by T8",
+      "verdict": "noise"
+    },
+    {
+      "id": "S-340776d1-23",
+      "kind": "goldfish_row",
+      "text": "missed drop by T5: 47 games in 100 -> 46 in 100, a swing of 1 games per 100 [-0.01, -0.006] — better",
+      "tier": "data",
+      "source": "branches/chimil-v1/net_change.json#missed drop by T5",
+      "instrument": "goldfish",
+      "figure": -0.008,
+      "ci95": [
+        -0.01,
+        -0.006
+      ],
+      "measure": "missed drop by T5",
+      "verdict": "better"
+    },
+    {
+      "id": "S-340776d1-24",
+      "kind": "goldfish_row",
+      "text": "mulliganed: no call — the gap of 0.000 is smaller than the 0.000 this run can resolve [0.0, 0.0] — noise",
+      "tier": "data",
+      "source": "branches/chimil-v1/net_change.json#mulliganed",
+      "instrument": "goldfish",
+      "figure": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "measure": "mulliganed",
+      "verdict": "noise"
+    }
+  ],
+  "goldfish_coverage": {
+    "named": 2,
+    "seen": [
+      "Hunting Velociraptor",
+      "Ghalta the Unstoppable"
+    ],
+    "partial": [],
+    "dark": [],
+    "invisible": [],
+    "unknown": [],
+    "share": 1.0
+  },
+  "absent": [
+    {
+      "card": "Hunting Velociraptor",
+      "source": "deck_recon.json",
+      "why": "no dated recon"
+    },
+    {
+      "card": "Ghalta the Unstoppable",
+      "source": "deck_recon.json",
+      "why": "no dated recon"
+    }
+  ],
+  "decklist_sha256": "50e97f6147ea9a08e917c587592b35d9128ad69c6776d35f472961431c67e223",
+  "base_decklist_sha256": "d58a86fb118247cd6bde75b3694d2f449127ad54e57db553f60b4598cb1d77cb",
+  "_meta": {
+    "v": 1,
+    "built_at": "2026-11-29T16:52:18-08:00",
+    "facts": 24
+  }
+}

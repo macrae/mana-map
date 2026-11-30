@@ -47,8 +47,8 @@
       "proposal": null,
       "base_version": 6,
       "size": 100,
-      "add": 2,
-      "out": 2,
+      "add": 3,
+      "out": 3,
       "cards": [
         {
           "name": "Akroma's Will",
@@ -187,6 +187,10 @@
           "is_new": false
         },
         {
+          "name": "Ghalta the Unstoppable",
+          "is_new": true
+        },
+        {
           "name": "Ghalta, Primal Hunger",
           "is_new": false
         },
@@ -204,10 +208,6 @@
         },
         {
           "name": "Hulking Raptor",
-          "is_new": false
-        },
-        {
-          "name": "Hunting Velociraptor",
           "is_new": false
         },
         {
@@ -425,22 +425,21 @@
       ],
       "has_cards": true,
       "study": {
-        "id": "007",
-        "question": "The Great Henge for Pugnacious Hammerskull (from study 005/006: Henge's card draw, keep Hulking Raptor and Congregation at Dawn)",
+        "id": "008",
+        "question": "Ghalta the Unstoppable for Hunting Velociraptor (from study 005: more dinos, team trample, stronger meaner faster)",
         "branch": "chimil-v1",
-        "file": "007-the-great-henge-for-pugnacious-hammerskull-from.json",
+        "file": "008-ghalta-the-unstoppable-for-hunting-velociraptor.json",
         "decision": "approve",
         "decided_by": [
           "pilot",
-          "deck-doctor",
-          "data-analyst"
+          "card-scout"
         ],
-        "pilot_words": "congregation of dawn tutors for dinos before gishath!!! it's goated wtf is wrong with you. Hammerskull is fine, it's kind of a weak small dino anywya",
+        "pilot_words": "yes, ghalta for velociraptor",
         "decided_at": "2026-11-29",
         "opened": "2026-11-29",
         "swap": {
-          "out": "Pugnacious Hammerskull",
-          "in": "The Great Henge"
+          "out": "Hunting Velociraptor",
+          "in": "Ghalta the Unstoppable"
         },
         "goldfish_saw": [
           2,
@@ -2523,6 +2522,28 @@
   ],
   "studies": [
     {
+      "id": "008",
+      "question": "Ghalta the Unstoppable for Hunting Velociraptor (from study 005: more dinos, team trample, stronger meaner faster)",
+      "branch": "chimil-v1",
+      "file": "008-ghalta-the-unstoppable-for-hunting-velociraptor.json",
+      "decision": "approve",
+      "decided_by": [
+        "pilot",
+        "card-scout"
+      ],
+      "pilot_words": "yes, ghalta for velociraptor",
+      "decided_at": "2026-11-29",
+      "opened": "2026-11-29",
+      "swap": {
+        "out": "Hunting Velociraptor",
+        "in": "Ghalta the Unstoppable"
+      },
+      "goldfish_saw": [
+        2,
+        2
+      ]
+    },
+    {
       "id": "007",
       "question": "The Great Henge for Pugnacious Hammerskull (from study 005/006: Henge's card draw, keep Hulking Raptor and Congregation at Dawn)",
       "branch": "chimil-v1",
@@ -3842,7 +3863,7 @@
   "next": [
     "measured under an older simulator: goldfish, mana, benchmark — the figures were right when taken; `manamap pilot regen --slug gishath` re-reads them when you want, never on its own",
     "1 logged game(s) not yet debriefed (003) — `/debrief gishath`",
-    "branch `chimil-v1` is open (latest study 007) — keep staging, or `manamap pilot deck-branch gishath propose chimil-v1 --study <NNN>` on the pilot's word, or `withdraw`",
+    "branch `chimil-v1` is open (latest study 008) — keep staging, or `manamap pilot deck-branch gishath propose chimil-v1 --study <NNN>` on the pilot's word, or `withdraw`",
     "study 005 is open: push the boundaries of this as an optimized bracket 3, 3 game changers — `manamap pilot study gishath call 005 …`, then `install`",
     "diagnosis.json describes an older list — `/diagnose-deck gishath`",
     "engine.json's reading was written for another list — `/engine-reading gishath` rewrites it over the computed graph",
