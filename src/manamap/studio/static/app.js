@@ -131,6 +131,7 @@
         ${field('job', 'Deck job')}${field('plain', 'In plain English')}${field('art_direction', 'Art direction')}
         ${field('inspired_by', 'Inspired by')}${field('notes', 'Design notes')}${field('text_source', 'Text source')}</dl>`}
       ${protos.length ? `<dt>Prototype</dt><div class="protos">${protos.map(f => `<a href="/proto/${esc(f)}" target="_blank"><img src="/proto/${esc(f)}"></a>`).join('')}</div>` : ''}
+      ${stageBlock(c)}
       ${a && a.candidates.length ? `<dt>Art candidates (click to pick)</dt><div class="cands">${a.candidates.map(f =>
           `<img src="/art/${esc(f)}" data-f="${esc(f)}" class="${f === a.selected ? 'on' : ''}" title="${esc(f)}">`).join('')}</div>` : ''}
       ${nearBlock(c)}
@@ -157,6 +158,31 @@
       await load(); draw(); refresh();
     });
     wireFeedback(c.num, refresh);
+    d.querySelectorAll('[data-approve]').forEach(b => b.onclick = async () => {
+      const words = d.querySelector(`#ap-${b.dataset.approve}`).value;
+      const r = await post('/api/approve', { num: c.num, which: b.dataset.approve, words });
+      const out = await r.json();
+      if (!r.ok) { d.querySelector(`#ap-${b.dataset.approve}-msg`).textContent = out.error; return; }
+      await load(); draw(); refresh();
+    });
+  }
+
+  // THE NINE STAGES (studio/pipeline.py): where this card stands, what is missing, and Sean's
+  // two sign-offs -- the art (stage 6) and the finished card (stage 9), each in his words.
+  const STAGE_LABELS = ['refs', 'base', 'prompt', 'style card', 'art', 'art OK', 'frame', 'polish', 'final OK'];
+  function stageBlock(c) {
+    const s = (S.stages || {})[String(c.num)];
+    if (!s) return '';
+    const ticks = STAGE_LABELS.map((l, i) => `<span class="stg ${s.done[i + 1] ? 'ok' : ''}${s.stage === i + 1 ? ' now' : ''}">${i + 1} ${l}</span>`).join('');
+    const sign = (which, label, signed) => signed
+      ? `<div class="signed">✓ ${label}: “${esc(signed.words)}” <small>${esc(signed.at)}</small></div>`
+      : `<div class="approve"><input id="ap-${which}" placeholder="Sean's words"><button data-approve="${which}">${label}</button><span id="ap-${which}-msg" class="err"></span></div>`;
+    const finals = s.framed ? `<div class="finals">${s.framed ? `<figure><img src="/art/${esc(s.framed)}"><figcaption>framed</figcaption></figure>` : ''}${s.polished ? `<figure><img src="/art/${esc(s.polished)}"><figcaption>polished</figcaption></figure>` : ''}</div>` : '';
+    return `<dt>Pipeline — ${s.stage > 9 ? 'DONE' : 'stage ' + s.stage + ': ' + esc(s.label)}${s.spent_usd ? ' · $' + s.spent_usd.toFixed(2) : ''}</dt>
+      <div class="stages">${ticks}</div>${s.missing ? `<div class="next">${esc(s.missing)}</div>` : ''}
+      ${s.stage >= 6 || s.art_approved ? sign('art', 'Approve art', s.art_approved) : ''}
+      ${finals}
+      ${s.polished ? sign('final', 'Approve final', s.final_approved) : ''}`;
   }
 
   function count(list, key) {

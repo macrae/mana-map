@@ -35,6 +35,39 @@ def add_parser(subparsers) -> None:
     art.add_argument("--size", help="WxH, edges multiples of 16 (default: art.DEFAULT_SIZE)")
     art.add_argument("--quality", help="low|medium|high|xhigh|max (default: high)")
 
+    # ── the card pipeline (studio/pipeline.py, studio/polish.py) ──
+    stt = sub.add_parser("status", help="where each card stands in the nine stages")
+    stt.add_argument("slug")
+    stt.add_argument("cards", nargs="*", help="card numbers or names (default: all)")
+    ph = sub.add_parser("photos", help="stage 1/2: import reference photos, metadata stripped")
+    ph.add_argument("slug")
+    ph.add_argument("subject", nargs="?", help="person, pet, place or thing (one folder each)")
+    ph.add_argument("files", nargs="*")
+    ph.add_argument("--base", type=int, metavar="NUM", help="import as card NUM's base images")
+    sj = sub.add_parser("subjects", help="who/what appears on a card (photos/<subject>/)")
+    sj.add_argument("slug")
+    sj.add_argument("card")
+    sj.add_argument("subjects", nargs="+")
+    sj.add_argument("--reason")
+    sc = sub.add_parser("stylecard", help="stage 4: scaffold a card's style card from its refs")
+    sc.add_argument("slug")
+    sc.add_argument("card")
+    ap = sub.add_parser("approve", help="Sean's sign-off: art (stage 6) or final (stage 9)")
+    ap.add_argument("slug")
+    ap.add_argument("card")
+    ap.add_argument("which", choices=["art", "final"])
+    ap.add_argument("--words", required=True, help="Sean's words, kept verbatim")
+    for name, helptext in (("frame", "stage 7: render the card in the house frame"),
+                           ("polish", "stage 8: OpenAI repaints the frame only (dry run unless --go)"),
+                           ("qa", "stage 9: the checks before Sean's final sign-off"),
+                           ("render", "the print file (1/8in bleed) and a home-test PDF")):
+        x = sub.add_parser(name, help=helptext)
+        x.add_argument("slug")
+        x.add_argument("card")
+        if name == "polish":
+            x.add_argument("--go", action="store_true")
+            x.add_argument("--again", action="store_true")
+
     nb = sub.add_parser("neighbors", help="each card's nearest REAL cards in CardBERT space")
     nb.add_argument("slug")
     nb.add_argument("--k", type=int, default=8, help="neighbours kept per card (default 8)")
@@ -53,6 +86,25 @@ def main(args) -> int:
     if cmd == "serve":
         from manamap.studio import server
         return server.main(args)
+    if cmd in ("status", "approve", "subjects"):
+        from manamap.studio import pipeline
+        return {"status": pipeline.status_main, "approve": pipeline.approve_main,
+                "subjects": pipeline.subjects_main}[cmd](args)
+    if cmd in ("frame", "polish", "qa", "render"):
+        from manamap.studio import polish
+        return {"frame": polish.frame_main, "polish": polish.polish_main, "qa": polish.qa_main,
+                "render": polish.render_main}[cmd](args)
+    if cmd == "photos":
+        from manamap.studio import art
+        got = art.import_photos(args.slug, args.files, subject=args.subject, base_of=args.base)
+        for g in got:
+            print(f"  {g.relative_to(g.parents[2])}  (metadata stripped)")
+        return 0
+    if cmd == "stylecard":
+        from manamap.studio import art, sandbox
+        card = art.find(sandbox.load_set(args.slug)["cards"], [args.card])[0]
+        print(art.stylecard_scaffold(args.slug, card))
+        return 0
     if cmd == "art":
         from manamap.studio import art
         return art.main(args)

@@ -1,0 +1,354 @@
+"""Stages 7-9 of the card pipeline: frame, polish, QA, and the print render.
+
+    frame   the card through card.js (the house frame) at 1088x1520 -> art/<num>/final/framed.png,
+            plus regions.json: the frame and crown (repaintable) and the protected rects (the
+            name and type plates, the art, the text box, the P/T, the info line)
+    polish  an OpenAI masked edit that may repaint ONLY the frame and the crown; every protected
+            rect is then pasted back from framed.png, so the art, text, pips and icons are the
+            renderer's to the pixel whatever the model did -> final/polished-<hash>.png
+    qa      deterministic checks, the protected pixels above all
+    render  the polished card padded with 1/8" of black bleed -> print/<num>.png, and a
+            home-test PDF at true size with crop marks
+"""
+from __future__ import annotations
+
+import hashlib
+import io
+import json
+from pathlib import Path
+
+from manamap.studio import sandbox
+
+STATIC = Path(__file__).parent / "static"
+WIDTH, HEIGHT = 1088, 1520           # 63:88 to the pixel row; multiples of 16 for the model
+CARD_IN = 2.5                        # inches across a printed card
+BLEED_IN = 0.125
+PAD = 3                              # px of margin kept around each protected rect
+MIN_FS = 0.6                         # the smallest rules size (em) QA accepts
+MODEL = "gpt-image-2.6-sunburst"
+
+PROMPT = (
+    "This is a finished trading-card design. Repaint ONLY the transparent (masked) areas: the "
+    "{frame} between the black outer border and the panels, and the ornamental crown above the "
+    "name. Make that frame look like a real, professionally printed premium fantasy trading card "
+    "frame: {material}, subtle embossed bevels and highlights, crisp thin dark pinlines framing "
+    "each panel, a refined engraved filigree crown arching over the name plate, and soft "
+    "consistent light from the upper left. The solid black outer border is protected and stays "
+    "plain black. Keep the layout, every edge and every proportion exactly where they are. Do "
+    "not add any text, letters, numbers, symbols, logos or watermarks. Do not change anything "
+    "inside the protected areas.")
+MATERIAL = {
+    "gold": ("multicolour gold card frame", "fine metallic gold-leaf texture"),
+    "rainbow": ("five-colour card frame", "a rich iridescent blend of white, blue, black, red and "
+                "green under fine metallic gold-leaf detailing"),
+    "artifact": ("silver artifact card frame", "brushed and engraved silver-steel metal texture"),
+    "land": ("earth-toned land card frame", "carved stone and aged bronze texture, keeping the "
+             "frame's existing colours"),
+    "W": ("white card frame", "pale polished marble and ivory with fine gold detailing"),
+    "U": ("blue card frame", "deep sea-blue lacquer and polished sapphire-glass texture"),
+    "B": ("black card frame", "dark smoky obsidian stone with subtle silver detailing"),
+    "R": ("red card frame", "ember-red enamel over forged copper texture"),
+    "G": ("green card frame", "living green jade and carved wood texture"),
+}
+
+
+def _final(slug, num) -> Path:
+    return sandbox.path(slug, f"art/{num}/final")
+
+
+def _sha(path) -> str:
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()[:12]
+
+
+def tone(card: dict) -> str:
+    raw = (card.get("colors") or "").upper()
+    cols = [c for c in raw if c in "WUBRG"] if all(c in "WUBRG" for c in raw) else []
+    if card.get("group") == "Commander":
+        return "rainbow"
+    if "Land" in (card.get("card_type") or ""):
+        return "land"
+    if len(cols) == 1:
+        return cols[0]
+    return "gold" if len(cols) > 1 else "artifact"
+
+
+def prompt(card: dict) -> str:
+    frame, material = MATERIAL[tone(card)]
+    return PROMPT.format(frame=frame, material=material)
+
+
+# --- 7. frame ------------------------------------------------------------------------
+
+def frame(slug: str, card: dict) -> dict:
+    """Render the card in the house frame with its approved pick, record the regions."""
+    from playwright.sync_api import sync_playwright
+
+    from manamap.studio import art
+    num = card["num"]
+    pick = art.selected(slug).get(str(num))
+    if not pick:
+        raise SystemExit(f"#{num}: no art is picked yet")
+    art_file = (sandbox.path(slug, "art") / pick).resolve()
+    out = _final(slug, num)
+    out.mkdir(parents=True, exist_ok=True)
+    with sync_playwright() as p:
+        b = p.chromium.launch(args=["--allow-file-access-from-files"])
+        pg = b.new_page(viewport={"width": WIDTH + 200, "height": HEIGHT + 200},
+                        device_scale_factor=1)
+        pg.goto((STATIC / "render.html").as_uri())
+        pg.wait_for_function("window.studioReady === true")
+        regions = pg.evaluate("([c, a, w]) => renderOne(c, a, w)",
+                              [card, art_file.as_uri(), WIDTH])
+        pg.locator(".mcard").screenshot(path=str(out / "framed.png"))
+        b.close()
+    from PIL import Image
+    im = Image.open(out / "framed.png").convert("RGB")
+    if im.size != (WIDTH, HEIGHT):
+        im = im.resize((WIDTH, HEIGHT))
+        im.save(out / "framed.png")
+    regions.update({"art": pick, "sha": _sha(out / "framed.png"), "size": [WIDTH, HEIGHT]})
+    (out / "regions.json").write_text(json.dumps(regions, indent=1))
+    return regions
+
+
+def framed_record(slug: str, card: dict) -> dict | None:
+    p = _final(slug, card["num"]) / "regions.json"
+    if not p.exists() or not (_final(slug, card["num"]) / "framed.png").exists():
+        return None
+    rec = json.loads(p.read_text())
+    if rec.get("sha") != _sha(_final(slug, card["num"]) / "framed.png"):
+        return None                     # the PNG moved under the record: not a frame we can trust
+    return rec
+
+
+# --- 8. polish -----------------------------------------------------------------------
+
+def boxes(regions: dict, size=(WIDTH, HEIGHT)):
+    """(open, keep): the rects the model may repaint (the frame, the crown) and the protected
+    rects (each panel and the info line, padded), all clamped to the card."""
+    W, H = size
+
+    def clamp(x0, y0, x1, y1):
+        return (max(0, int(x0)), max(0, int(y0)), min(W, int(round(x1))), min(H, int(round(y1))))
+    f = regions["frame"]
+    opened = [clamp(f["x"] + 2, f["y"] + 2, f["x"] + f["w"] - 2, f["y"] + f["h"] - 2)]
+    if regions.get("crown"):
+        c = regions["crown"]
+        opened.append(clamp(c["x"] - PAD, c["y"] - PAD, c["x"] + c["w"] + PAD, c["y"] + c["h"] + PAD))
+    keep = [clamp(r["x"] - PAD, r["y"] - PAD, r["x"] + r["w"] + PAD, r["y"] + r["h"] + PAD)
+            for r in regions["keep"]]
+    return opened, keep
+
+
+def mask(regions: dict, size=(WIDTH, HEIGHT)):
+    """RGBA: opaque = KEEP (the black border and every panel), transparent = the model may
+    repaint (the frame and the crown, minus the panels)."""
+    from PIL import Image
+    m = Image.new("RGBA", size, (0, 0, 0, 255))
+    opened, keep = boxes(regions, size)
+    for b in opened:
+        m.paste((0, 0, 0, 0), b)
+    for b in keep:
+        m.paste((0, 0, 0, 255), b)
+    return m
+
+
+def paste_back(out_img, framed_img, regions: dict):
+    """Every protected rect, from the render, exactly."""
+    final = out_img.convert("RGB").copy()
+    base = framed_img.convert("RGB")
+    for b in boxes(regions, base.size)[1]:
+        final.paste(base.crop(b), b[:2])
+    return final
+
+
+def latest(slug: str, card: dict) -> dict | None:
+    """The newest polish of the CURRENT frame, or None."""
+    p = _final(slug, card["num"]) / "polishes.json"
+    if not p.exists():
+        return None
+    framed = framed_record(slug, card)
+    rows = [r for r in json.loads(p.read_text())
+            if framed and r.get("framed_sha") == framed.get("sha")
+            and (_final(slug, card["num"]) / r["file"]).exists()]
+    return rows[-1] if rows else None
+
+
+def polish(slug: str, card: dict, go: bool = False, again: bool = False,
+           post=None, key: str | None = None) -> dict:
+    """A dry run unless `go`. One OpenAI masked edit of the framed card, protected rects
+    pasted back, the call logged in card.json. The same frame + prompt is never paid twice."""
+    import base64
+
+    from PIL import Image
+
+    from manamap.studio import art, pipeline
+    num = card["num"]
+    regions = framed_record(slug, card)
+    if not regions:
+        raise SystemExit(f"#{num}: not framed (or the frame moved) -- `manamap studio frame {slug} {num}`")
+    out = _final(slug, num)
+    text = prompt(card)
+    h = hashlib.sha256(f"{regions['sha']}|{text}|{MODEL}".encode()).hexdigest()[:10]
+    log = out / "polishes.json"
+    rows = json.loads(log.read_text()) if log.exists() else []
+    if any(r["hash"] == h for r in rows) and not again:
+        raise SystemExit(f"#{num}: this frame is already polished with this prompt ({h}); "
+                         "pass --again to pay for another")
+    plan = {"model": MODEL, "size": f"{WIDTH}x{HEIGHT}", "tone": tone(card), "prompt": text,
+            "pricing": {"as_of": art.PRICING["as_of"], "source": art.PRICING["source"]}}
+    if not go:
+        return dict(plan, dry_run=True)
+    framed = Image.open(out / "framed.png").convert("RGB")
+    m = mask(regions, framed.size)
+
+    def png(im):
+        b = io.BytesIO()
+        im.save(b, "PNG")
+        return b.getvalue()
+    if post is None:
+        import requests
+        post = requests.post
+    resp = post(f"{art.API}/edits", headers={"Authorization": f"Bearer {key or art.api_key()}"},
+                data={"model": MODEL, "prompt": text, "n": "1", "size": f"{WIDTH}x{HEIGHT}",
+                      "quality": "high"},
+                files=[("image[]", ("card.png", png(framed), "image/png")),
+                       ("mask", ("mask.png", png(m), "image/png"))], timeout=600)
+    if getattr(resp, "status_code", 200) >= 400:
+        raise SystemExit(f"OpenAI refused the polish ({resp.status_code}): {resp.text[:400]}")
+    body = resp.json()
+    raw = Image.open(io.BytesIO(base64.b64decode(body["data"][0]["b64_json"]))).convert("RGB")
+    if raw.size != framed.size:
+        raw = raw.resize(framed.size, Image.LANCZOS)
+    raw.save(out / f"polished-{h}.raw.png")
+    paste_back(raw, framed, regions).save(out / f"polished-{h}.png")
+    usage = body.get("usage") or {}
+    rec = dict(plan, kind="polish", hash=h, file=f"polished-{h}.png", framed_sha=regions["sha"],
+               usage=usage, cost_usd=art.cost(usage, MODEL))
+    log.write_text(json.dumps(rows + [rec], indent=1))
+    pipeline.log_call(slug, card, {k: rec[k] for k in ("kind", "hash", "model", "usage", "cost_usd")})
+    return rec
+
+
+# --- 9. QA and the print render ---------------------------------------------------------
+
+def qa(slug: str, card: dict) -> list[str]:
+    """[] when the card is ready for Sean's final sign-off; else every reason it is not."""
+    from PIL import Image, ImageChops
+
+    from manamap.studio import art, pipeline
+    num = card["num"]
+    fails = []
+    doc = pipeline.load(slug, card)
+    pick = art.selected(slug).get(str(num))
+    regions = framed_record(slug, card)
+    if not (doc.get("art_approved") and doc["art_approved"].get("art") == pick):
+        fails.append("the art in use is not the art Sean approved")
+    if not regions:
+        return fails + ["not framed with the current art"]
+    if regions.get("art") != pick:
+        fails.append("the frame was rendered with a different pick")
+    if (regions.get("fs") or 0) < MIN_FS:
+        fails.append(f"rules text shrank to {regions.get('fs')}em (< {MIN_FS})")
+    rec = latest(slug, card)
+    if not rec:
+        return fails + ["not polished (or polished from an older frame)"]
+    out = _final(slug, num)
+    pol = Image.open(out / rec["file"]).convert("RGB")
+    framed = Image.open(out / "framed.png").convert("RGB")
+    if pol.size != (WIDTH, HEIGHT):
+        fails.append(f"polished card is {pol.size}, not {WIDTH}x{HEIGHT}")
+        return fails
+    for b in boxes(regions)[1]:
+        if ImageChops.difference(pol.crop(b), framed.crop(b)).getbbox():
+            fails.append(f"protected pixels changed in {b}")
+    return fails
+
+
+def render_print(slug: str, card: dict) -> dict:
+    """print/<num>.png: the polished card with 1/8\" of black bleed on every side (turn the
+    printer's margin toggle ON), and print/<num>-home-test.pdf: the card at true size on Letter
+    with crop marks, for a home printer at 100%."""
+    from PIL import Image, ImageDraw
+    num = card["num"]
+    rec = latest(slug, card)
+    if not rec:
+        raise SystemExit(f"#{num}: not polished yet")
+    pol = Image.open(_final(slug, num) / rec["file"]).convert("RGB")
+    dpi = pol.width / CARD_IN
+    pad = round(BLEED_IN * dpi)
+    bled = Image.new("RGB", (pol.width + 2 * pad, pol.height + 2 * pad), (0, 0, 0))
+    bled.paste(pol, (pad, pad))
+    d = sandbox.path(slug, "print")
+    d.mkdir(parents=True, exist_ok=True)
+    png = d / f"{int(num):03d}.png"
+    bled.save(png, dpi=(round(dpi), round(dpi)))
+    # home test: Letter at 300 dpi, the card at 2.5x3.5 in, crop marks outside it
+    P = 300
+    page = Image.new("RGB", (int(8.5 * P), int(11 * P)), "white")
+    cw, ch = int(2.5 * P), int(3.5 * P)
+    x0, y0 = (page.width - cw) // 2, (page.height - ch) // 2
+    page.paste(pol.resize((cw, ch), Image.LANCZOS), (x0, y0))
+    dr = ImageDraw.Draw(page)
+    L, G = 60, 18
+    for x in (x0, x0 + cw):
+        dr.line([(x, y0 - G - L), (x, y0 - G)], fill="black", width=2)
+        dr.line([(x, y0 + ch + G), (x, y0 + ch + G + L)], fill="black", width=2)
+    for y in (y0, y0 + ch):
+        dr.line([(x0 - G - L, y), (x0 - G, y)], fill="black", width=2)
+        dr.line([(x0 + cw + G, y), (x0 + cw + G + L, y)], fill="black", width=2)
+    pdf = d / f"{int(num):03d}-home-test.pdf"
+    Image.init()                  # the PDF writer encodes through the JPEG plugin; load it
+    page.save(pdf, resolution=P)
+    return {"png": str(png), "png_size": bled.size, "dpi": round(dpi), "bleed_px": pad,
+            "pdf": str(pdf)}
+
+
+# --- the commands -------------------------------------------------------------------------
+
+def _card(args):
+    from manamap.studio import art
+    return art.find(sandbox.load_set(args.slug)["cards"], [args.card])[0]
+
+
+def frame_main(args) -> int:
+    c = _card(args)
+    r = frame(args.slug, c)
+    print(f"#{c['num']} {c['name']}: framed {WIDTH}x{HEIGHT} with {r['art']} (rules {r['fs']}em) "
+          f"-> art/{c['num']}/final/framed.png")
+    return 0
+
+
+def polish_main(args) -> int:
+    c = _card(args)
+    r = polish(args.slug, c, go=args.go, again=args.again)
+    if r.get("dry_run"):
+        print(f"#{c['num']} {c['name']}: DRY RUN -- {r['model']} {r['size']}, tone {r['tone']}, "
+              f"repaints the frame and crown only; protected rects pasted back.\n  prompt: "
+              f"{r['prompt']}\n  price basis {r['pricing']['as_of']} ({r['pricing']['source']}); "
+              "about $0.06 per polish so far. Add --go to send it.")
+    else:
+        print(f"#{c['num']} {c['name']}: polished -> art/{c['num']}/final/{r['file']}  "
+              f"cost ${r['cost_usd']}")
+    return 0
+
+
+def qa_main(args) -> int:
+    c = _card(args)
+    fails = qa(args.slug, c)
+    if fails:
+        print(f"#{c['num']} {c['name']}: QA FAILS")
+        for f in fails:
+            print(f"  - {f}")
+        return 1
+    print(f"#{c['num']} {c['name']}: QA passes -- ready for Sean's final sign-off")
+    return 0
+
+
+def render_main(args) -> int:
+    c = _card(args)
+    r = render_print(args.slug, c)
+    print(f"#{c['num']} {c['name']}: print file {r['png']} {r['png_size'][0]}x{r['png_size'][1]} "
+          f"({r['dpi']} dpi, {r['bleed_px']}px bleed -- toggle the printer's margin ON); "
+          f"home test {r['pdf']} (print at 100%)")
+    return 0

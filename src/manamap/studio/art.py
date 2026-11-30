@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+from pathlib import Path
 
 from manamap.studio import sandbox
 
@@ -34,7 +35,7 @@ def index(slug: str) -> dict:
     if root.exists():
         for d in sorted(p for p in root.iterdir() if p.is_dir()):
             files = sorted(f"{d.name}/{f.name}" for f in d.iterdir()
-                           if f.suffix.lower() in IMAGE_EXT)
+                           if f.suffix.lower() in IMAGE_EXT and ".fit." not in f.name)
             if files:
                 out[d.name] = {"selected": picks.get(d.name), "candidates": files}
     for num, rel in picks.items():
@@ -48,10 +49,33 @@ def select(slug: str, num, rel: str) -> dict:
     root = sandbox.path(slug, "art").resolve()
     if root not in target.parents or not target.is_file():
         raise ValueError(f"no such art file: {rel}")
+    rel = fit(slug, rel)
     picks = selected(slug)
     picks[num] = rel
     sandbox.write_json(slug, "art/selected.json", picks)
     return {"num": num, "selected": rel}
+
+
+def fit(slug: str, rel: str) -> str:
+    """THE PICK IS THE ART BOX EXACTLY: a selected candidate is centre-cropped to 626:457
+    (ART_RATIO) and saved beside it as `<stem>.fit.png`; that is what the card shows and what
+    prints. A candidate already on the ratio (within 0.1%) is used as it is. Returns the rel
+    path to select."""
+    from PIL import Image
+    src = sandbox.path(slug, "art") / rel
+    im = Image.open(src)
+    w, h = im.size
+    if abs(w / h - ART_RATIO) / ART_RATIO <= 0.001:
+        return rel
+    if w / h > ART_RATIO:                       # too wide: trim the sides
+        nw = round(h * ART_RATIO)
+        box = ((w - nw) // 2, 0, (w - nw) // 2 + nw, h)
+    else:                                       # too tall: trim top and bottom
+        nh = round(w / ART_RATIO)
+        box = (0, (h - nh) // 2, w, (h - nh) // 2 + nh)
+    out = src.with_name(src.stem + ".fit.png")
+    im.crop(box).save(out)
+    return str(out.relative_to(sandbox.path(slug, "art")))
 
 
 def style(slug: str) -> str:
@@ -155,9 +179,11 @@ def references(slug: str, card: dict) -> list:
     strongest steer, first) then `photos/<person>/*` for everyone the card ties to. Only
     files INSIDE the set's private folder: the real-card style refs live outside it on
     purpose (data/cache/style-refs/) and can never be attached."""
+    from manamap.studio import pipeline
     root = sandbox.path(slug, "").resolve()
+    subjects = pipeline.load(slug, card)["subjects"]          # people, pets, places, things
     dirs = [sandbox.path(slug, f"art/{card['num']}/base")] + \
-           [sandbox.path(slug, f"photos/{p}") for p in people(card)]
+           [sandbox.path(slug, f"photos/{s}") for s in subjects]
     out = []
     for d in dirs:
         if d.is_dir():
@@ -166,6 +192,70 @@ def references(slug: str, card: dict) -> list:
                 if f.suffix.lower() in IMAGE_EXT and root in r.parents and r.is_file():
                     out.append(r)
     return out
+
+
+def import_photos(slug: str, files: list, subject: str | None = None, base_of=None) -> list:
+    """Stage 1/2: copy photos into photos/<subject>/ (or art/<num>/base/), upright, with EVERY
+    metadata field dropped (GPS, camera, date) -- these may be sent to OpenAI."""
+    import re
+
+    from PIL import Image, ImageOps
+    if base_of is not None:
+        dest, stem = sandbox.path(slug, f"art/{base_of}/base"), f"base-{base_of}"
+    else:
+        stem = re.sub(r"[^a-z0-9]+", "-", (subject or "").lower()).strip("-")
+        if not stem:
+            raise SystemExit("name the subject: `manamap studio photos <set> <subject> <files…>`")
+        dest = sandbox.path(slug, f"photos/{stem}")
+    dest.mkdir(parents=True, exist_ok=True)
+    n = len([f for f in dest.iterdir() if f.suffix.lower() in IMAGE_EXT])
+    out = []
+    for f in files:
+        im = ImageOps.exif_transpose(Image.open(f)).convert("RGB")
+        clean = Image.new("RGB", im.size)
+        clean.paste(im)
+        n += 1
+        target = dest / f"{stem}-{n:02d}.jpg"
+        clean.save(target, "JPEG", quality=92)
+        out.append(target)
+    return out
+
+
+def stylecard_scaffold(slug: str, card: dict, refs_root=None) -> Path:
+    """Stage 4's starting page: the card, its story hooks and its nearest REAL cards' art crops
+    (data/cache/style-refs/, never attached), with sections A-C for Claude to write. Never
+    overwrites a style card that exists."""
+    from manamap.config import DATA_DIR
+    p = sandbox.path(slug, f"art/{card['num']}/style-card.md")
+    if p.exists():
+        return p
+    root = Path(refs_root) if refs_root else DATA_DIR / "cache" / "style-refs"
+    man = root / "manifest.json"
+    refs = (json.loads(man.read_text()).get(str(card["num"])) or {}).get("refs", []) \
+        if man.exists() else []
+    lines = [f"# Style card — #{card['num']} {card['name']}", "",
+             f"**Card:** {card['type_line']} · {card.get('colors') or ''} · {card.get('rarity') or ''}",
+             f"**Rules:** {card.get('oracle') or ''}",
+             f"**Flavour:** {card.get('flavor') or ''}",
+             f"**Art direction (the designer's):** {card.get('art_direction') or ''}",
+             f"**Story:** read lore.md for {card.get('tie') or 'this card'}; feed anything new "
+             "back in section C.", "", "---", "",
+             "## A. What the nearest real cards teach (study notes: never sent to the generator)",
+             "", "Read each crop below. For each: what works (composition, camera, motion, light, "
+             "palette, texture, mood, iconography) and what this card takes from it.", ""]
+    lines += [f"- `{r['file']}` — {r['name']} ({r.get('artist') or 'unknown artist'}, "
+              f"cosine {r.get('cosine')})" for r in refs] or ["- (no style refs downloaded)"]
+    lines += ["", "**The common thread:** …", "", "---", "",
+              "## B. The style card (this is what feeds the prompt)", "",
+              "**Moment.** …", "", "**Setting.** …", "", "**Likeness** (from photos/…). …", "",
+              "**Camera and composition.** … everything well inside the frame.", "",
+              "**Light and palette.** …", "", "**Texture and finish.** Hand-painted oil and "
+              "gouache, visible brushwork, matte.", "", "**Mood.** …", "",
+              "**Never.** Text, letters, a frame or border, glitter, a neon glow.", "", "---", "",
+              "## C. Fed back into the story (written into `lore.md`)", "", "- …", ""]
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text("\n".join(lines), encoding="utf-8")
+    return p
 
 
 def _upload_bytes(path) -> bytes:
@@ -215,7 +305,7 @@ def cost(usage: dict, model: str) -> float | None:
 
 def candidates_for(slug: str, num, h: str) -> list:
     d = sandbox.path(slug, f"art/{num}")
-    return sorted(d.glob(f"{h}-*.png")) if d.is_dir() else []
+    return sorted(f for f in d.glob(f"{h}-*.png") if ".fit." not in f.name) if d.is_dir() else []
 
 
 def generate(slug: str, card: dict, n: int = 1, model: str = DEFAULT_MODEL,
@@ -267,6 +357,9 @@ def generate(slug: str, card: dict, n: int = 1, model: str = DEFAULT_MODEL,
     log = d / f"{h}.calls.json"
     calls = json.loads(log.read_text()) if log.exists() else []
     log.write_text(json.dumps(calls + [record], indent=1))
+    from manamap.studio import pipeline
+    pipeline.log_call(slug, card, {"kind": "art", "hash": h, "model": model, "n": n,
+                                   "usage": usage, "cost_usd": record["cost_usd"]})
     return record
 
 

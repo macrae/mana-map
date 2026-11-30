@@ -124,7 +124,24 @@ def snapshot(slug: str) -> dict:
             "history": history(slug),
             "docs": docs(slug),
             "neighbors": _neighbors(slug),
-            "flavor": flavor_proposal(slug)}
+            "flavor": flavor_proposal(slug),
+            "stages": stages(slug, data["cards"])}
+
+
+def stages(slug: str, cards: list) -> dict:
+    """Each card's place in the nine-stage pipeline, plus its framed and polished files."""
+    from manamap.studio import pipeline, polish
+    out = {}
+    for c in cards:
+        s = pipeline.stage_of(slug, c)
+        rec = polish.latest(slug, c)
+        doc = pipeline.load(slug, c)
+        s["framed"] = f"{c['num']}/final/framed.png" if polish.framed_record(slug, c) else None
+        s["polished"] = f"{c['num']}/final/{rec['file']}" if rec else None
+        s["art_approved"] = doc.get("art_approved")
+        s["final_approved"] = doc.get("final_approved")
+        out[str(c["num"])] = s
+    return out
 
 
 def make_handler(slug: str):
@@ -185,6 +202,12 @@ def make_handler(slug: str):
                 if p == "/api/feedback-status":
                     return self._json(200, set_feedback_status(
                         slug, body["ts"], body.get("num"), body["status"]))
+                if p == "/api/approve":
+                    from manamap.studio import pipeline
+                    card = next(c for c in sandbox.load_set(slug)["cards"]
+                                if str(c["num"]) == str(body["num"]))
+                    pipeline.approve(slug, card, body["which"], body.get("words", ""))
+                    return self._json(200, pipeline.stage_of(slug, card))
                 if p == "/api/select-art":
                     return self._json(200, art_mod.select(slug, body["num"], body["file"]))
             except (ValueError, KeyError) as exc:

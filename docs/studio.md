@@ -23,9 +23,39 @@ The tooling here is generic and tracked. Every set it works on lives in `private
 manamap studio ingest <set> --from <csv>   # the designer's CSV -> private/<set>/set.json, flags what is missing
 manamap studio verify <set>                # each reskin's text vs the real card's current Oracle
 manamap studio neighbors <set> [--k 8]     # each card's nearest REAL cards in CardBERT space (~12 s)
-manamap studio serve <set> [--port 8765]   # the viewer, on 127.0.0.1 only
-manamap studio art <set> <card…> --dry-run # the image prompt a card would send (generation is not wired yet)
+manamap studio serve <set> [--port 8765]   # the viewer, on 127.0.0.1 only (frames.html: the frame family)
+manamap studio status <set> [<card>…]      # where each card stands in the nine stages, and the next command
 ```
+
+## The card pipeline: nine stages, two sign-offs
+
+Every card goes through the same nine stages. Its state lives in `art/<num>/card.json`, which
+`studio/pipeline.py` alone writes (each write commits in the set's own git). The **stage is never
+stored**: `pipeline.stage_of` derives it from what is on disk.
+
+| # | Stage | Command | What proves it |
+|---|---|---|---|
+| 1 | Subject references | `studio photos <set> <subject> <files…>` (`studio subjects <set> <card> <subject…>` names who and what appears) | a photo in `photos/<subject>/` for every subject: people, pets, places, things. Imported upright with **every metadata field dropped** |
+| 2 | Base images (optional) | `studio photos <set> --base <num> <files…>` | `art/<num>/base/`, the strongest steer, attached first |
+| 3 | Prompt | `studio art <set> <num>` (a dry run, always) | `style.md` + the style card's section B + the card line |
+| 4 | Style card | `studio stylecard <set> <num>` writes the scaffold | `art/<num>/style-card.md`: **A** study notes on the card's nearest real cards' art (read from `data/cache/style-refs/`), **B** the description that becomes the prompt, **C** what fed back into the story. Claude writes A to C by reading the crops |
+| 5 | Generate | `studio art <set> <num> --n 4 --go` | candidates at 1536x1120, the modern frame's 626:457 art box |
+| 6 | **Art approved** | the viewer's Pick and **Approve art**, or `studio approve <set> <num> art --words "…"` | the pick (centre-cropped to 626:457) plus the designer's words in `card.json` |
+| 7 | Frame | `studio frame <set> <num>` | `final/framed.png` (1088x1520, the house frame through `card.js`) and `regions.json` |
+| 8 | Polish | `studio polish <set> <num>` (a dry run), then `--go` | `final/polished-<hash>.png`: the model repaints **only the frame and the crown**; every protected rect is pasted back from the render |
+| 9 | **Final approved** | `studio qa <set> <num>`, `studio render <set> <num>`, then **Approve final** | QA passes, and the designer's words are in `card.json` |
+
+**What the code guarantees:**
+- **Real art never leaves the machine.** Only section B of a style card reaches a prompt. Section A names real cards and artists and stays home. The real-card crops live outside the set folder, and `art.references` attaches only files inside it.
+- **Exact dimensions.** The art is 626:457 everywhere: `art.ART_RATIO`, `check_size`, and `card.css`'s `aspect-ratio`. One test holds all three together. The polished card is 1088x1520, the 63:88 card ratio.
+- **The polish cannot change a letter.** The mask opens the frame and the crown only. After the call, the name and type plates, the art, the text box, the P/T and the info line are pasted back from the render. QA fails on a single changed pixel inside them.
+- **Paid calls are deliberate.** Each one is a dry run unless `--go`, refuses to pay twice for the same input, and is costed from the API's own usage at the checked `art.PRICING`. Each call is logged in `card.json`.
+- **Two sign-offs, in the designer's words:**
+  - **The art (stage 6):** needs a pick.
+  - **The finished card (stage 9):** needs passing QA. A new pick clears the final sign-off.
+- **The key** is read from `OPENAI_API_KEY` or the macOS Keychain item `openai-api-key`. It is never printed or written.
+
+**The print file** (`studio render`) is the polished card with 1/8" of black bleed on every side (about 435 dpi: turn the printer's margin toggle ON), in `print/<num>.png`. Alongside it, `print/<num>-home-test.pdf` puts the card at true size on Letter with crop marks; print it at 100%.
 
 ## The set folder (`private/<set>/`)
 
@@ -37,6 +67,7 @@ manamap studio art <set> <card…> --dry-run # the image prompt a card would sen
 | `neighbors.json` / `.csv` / `.md` | The 8 nearest real cards per card, with cosine, artist, art crop and Scryfall link | `neighbors` |
 | `feedback.jsonl` | Notes left in the viewer, per card or for the whole deck, open or done | the viewer |
 | `proposals/` | Proposed changes as Markdown, plus the flavour proposal JSON | by hand or an agent; the designer applies them |
+| `art/<num>/card.json`, `art/<num>/final/`, `print/` | A card's pipeline state and sign-offs, its framed and polished renders, the print files | `pipeline`, `polish` |
 | `characters/`, `lore.md`, `style.md` | Character sheets, the story bible for flavour, the art bible for prompts | by hand |
 | `photos/<person>/`, `prototypes/`, `art/` | Face references, earlier mock-ups, generated art candidates and picks | the designer, `art` |
 | `AGENTS.md` | **Start here** when you pick up a set: its objective, decisions and open work | by hand |
@@ -56,5 +87,5 @@ manamap studio art <set> <card…> --dry-run # the image prompt a card would sen
 
 ## Not built yet
 
-- **Art generation.** `studio art` prints the prompt. The OpenAI call waits on the designer's key and an image model and price checked against current docs.
-- **Print render.** It will write PNGs at the printer's size, bleed and DPI through the same template, plus a contact-sheet PDF. Uploading and ordering are the designer's to do.
+- **Batch runs.** Every stage runs one card at a time, by design, while the first cards shake the process out.
+- **The card back** is drawn by hand for now.

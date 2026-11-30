@@ -157,7 +157,7 @@ def test_feedback_appends_and_refuses_an_empty_note(private):
 def test_art_selection_stays_inside_the_set(private):
     d = private / "demo" / "art" / "1"
     d.mkdir(parents=True)
-    (d / "abc-0.png").write_bytes(b"\x89PNG")
+    _png(d / "abc-0.png", size=(626, 457))
     assert art.select("demo", 1, "1/abc-0.png") == {"num": "1", "selected": "1/abc-0.png"}
     assert art.index("demo")["1"] == {"selected": "1/abc-0.png", "candidates": ["1/abc-0.png"]}
     (private / "secret.txt").write_text("x")
@@ -381,3 +381,140 @@ def test_the_art_box_is_the_modern_frames_626_by_457_everywhere():
     css = (SRC / "studio" / "static" / "card.css").read_text()
     m = re.search(r"\.mcard \.art \{[^}]*aspect-ratio:\s*(\d+)\s*/\s*(\d+)", css)
     assert m and int(m.group(1)) / int(m.group(2)) == art.ART_RATIO
+
+
+def test_a_pick_is_cropped_to_the_art_box_exactly(private):
+    """Round one was 1536x1152 (4:3); the card's window is 626:457. Selecting it writes a
+    centre crop on the ratio and selects THAT, so the card and the print show the same
+    window. Select without the crop and the pick keeps 4:3."""
+    from PIL import Image
+    d = private / "demo" / "art" / "5"
+    _png(d / "h-1.png", size=(1536, 1152))
+    got = art.select("demo", 5, "5/h-1.png")
+    w, h = Image.open(private / "demo" / "art" / got["selected"]).size
+    assert got["selected"] == "5/h-1.fit.png" and abs(w / h - art.ART_RATIO) < 0.002
+    assert art.index("demo")["5"]["candidates"] == ["5/h-1.png"]
+
+
+# --- the card pipeline: stages, sign-offs, polish, QA, print ---------------------------
+
+def _pipeline_set(private):
+    """A one-card set with a style bible, a style card, a candidate and a pick."""
+    from manamap.studio import pipeline  # noqa: F401
+    card = _set_with_card(private)                       # art/5/style-card.md, style.md
+    _png(private / "demo" / "photos" / "levi" / "face.jpg")
+    _png(private / "demo" / "art" / "5" / "h-1.png", size=(626, 457))
+    return card
+
+
+REGIONS = {"frame": {"x": 20, "y": 20, "w": 160, "h": 240},
+           "crown": {"x": 40, "y": 10, "w": 120, "h": 20},
+           "keep": [{"sel": ".art", "x": 40, "y": 60, "w": 120, "h": 80},
+                    {"sel": ".info", "x": 25, "y": 262, "w": 150, "h": 14}]}
+
+
+def test_the_stage_is_derived_from_disk_and_the_two_signoffs_are_seans(private):
+    """Stage 6 and 9 move only on Sean's words: no pick, no art approval; no QA, no final."""
+    from manamap.studio import pipeline
+    card = _pipeline_set(private)
+    assert pipeline.stage_of("demo", card)["stage"] == 6
+    with pytest.raises(ValueError):
+        pipeline.approve("demo", card, "art", "yes")          # nothing picked
+    art.select("demo", 5, "5/h-1.png")
+    with pytest.raises(ValueError):
+        pipeline.approve("demo", card, "art", "   ")          # no words, no sign-off
+    pipeline.approve("demo", card, "art", "yup, 1 it is")
+    s = pipeline.stage_of("demo", card)
+    assert s["stage"] == 7 and s["done"][6]
+    with pytest.raises(ValueError):
+        pipeline.approve("demo", card, "final", "ship it")    # not framed, not polished: QA fails
+    assert pipeline.load("demo", card)["art_approved"]["words"] == "yup, 1 it is"
+
+
+def test_the_polish_mask_opens_only_the_frame_and_the_crown(private):
+    """The black border and every panel stay KEEP (opaque); the frame and the crown's own rect
+    (which rises into the border) are open. Lock the crown out and its tip is clipped."""
+    from manamap.studio import polish
+    m = polish.mask(REGIONS, (200, 280))
+    a = lambda x, y: m.getpixel((x, y))[3]
+    assert a(5, 150) == 255                     # the black border
+    assert a(30, 150) == 0                      # the frame
+    assert a(100, 15) == 0                      # the crown, above the frame, inside the border
+    assert a(100, 100) == 255                   # the art panel
+    assert a(100, 268) == 255                   # the info line
+
+
+def test_the_paste_back_keeps_every_protected_pixel_whatever_the_model_did(private):
+    """The model scribbles over the whole card; after the paste-back the protected rects are the
+    render's to the pixel and QA passes. Change one protected pixel and QA fails."""
+    import base64
+    import io
+
+    from PIL import Image, ImageDraw
+
+    from manamap.studio import pipeline, polish
+    card = _pipeline_set(private)
+    art.select("demo", 5, "5/h-1.png")
+    pipeline.approve("demo", card, "art", "yes")
+    d = private / "demo" / "art" / "5" / "final"
+    d.mkdir(parents=True)
+    framed = Image.new("RGB", (polish.WIDTH, polish.HEIGHT), (10, 10, 10))
+    ImageDraw.Draw(framed).rectangle([200, 300, 800, 900], fill=(200, 160, 40))
+    framed.save(d / "framed.png")
+    regions = {"frame": {"x": 40, "y": 40, "w": 1000, "h": 1400}, "crown": None, "fs": 0.9,
+               "keep": [{"sel": ".art", "x": 200, "y": 300, "w": 600, "h": 600}],
+               "art": "5/h-1.fit.png" if (private / "demo/art/5/h-1.fit.png").exists() else "5/h-1.png",
+               "sha": polish._sha(d / "framed.png")}
+    (d / "regions.json").write_text(json.dumps(regions))
+    scribble = Image.new("RGB", (polish.WIDTH, polish.HEIGHT), (255, 0, 255))
+    buf = io.BytesIO()
+    scribble.save(buf, "PNG")
+
+    class Resp:
+        status_code = 200
+        def json(self):
+            return {"data": [{"b64_json": base64.b64encode(buf.getvalue()).decode()}],
+                    "usage": {"output_tokens": 100}}
+    rec = polish.polish("demo", card, go=True, post=lambda *a, **k: Resp(), key="t")
+    assert polish.qa("demo", card) == []
+    pol = Image.open(d / rec["file"])
+    assert pol.getpixel((500, 600)) == (200, 160, 40)          # protected: the render's
+    assert pol.getpixel((60, 60)) == (255, 0, 255)             # the frame: the model's
+    pol.putpixel((500, 600), (0, 0, 0))
+    pol.save(d / rec["file"])
+    assert any("protected pixels changed" in f for f in polish.qa("demo", card))
+    with pytest.raises(SystemExit):
+        polish.polish("demo", card, go=True, post=lambda *a, **k: Resp(), key="t")   # never paid twice
+
+
+def test_the_print_file_carries_an_eighth_inch_of_black_bleed(private):
+    from PIL import Image
+
+    from manamap.studio import polish
+    card = {"num": 5, "name": "Levi"}
+    d = private / "demo" / "art" / "5" / "final"
+    d.mkdir(parents=True)
+    Image.new("RGB", (polish.WIDTH, polish.HEIGHT), (200, 0, 0)).save(d / "framed.png")
+    (d / "regions.json").write_text(json.dumps({"sha": polish._sha(d / "framed.png")}))
+    Image.new("RGB", (polish.WIDTH, polish.HEIGHT), (200, 0, 0)).save(d / "polished-x.png")
+    (d / "polishes.json").write_text(json.dumps([{"file": "polished-x.png",
+                                                  "framed_sha": polish._sha(d / "framed.png")}]))
+    r = polish.render_print("demo", card)
+    pad = round(polish.BLEED_IN * polish.WIDTH / polish.CARD_IN)
+    im = Image.open(r["png"])
+    assert im.size == (polish.WIDTH + 2 * pad, polish.HEIGHT + 2 * pad) and r["bleed_px"] == pad
+    assert im.getpixel((2, 2)) == (0, 0, 0) and im.getpixel((pad + 5, pad + 5)) == (200, 0, 0)
+    assert Path(r["pdf"]).exists()
+
+
+def test_imported_photos_carry_no_metadata(private, tmp_path):
+    from PIL import Image
+    src = tmp_path / "phone.jpg"
+    im = Image.new("RGB", (40, 30), (1, 2, 3))
+    exif = im.getexif()
+    exif[0x0110] = "Phone Model X"                             # camera model
+    im.save(src, "JPEG", exif=exif.tobytes())
+    assert Image.open(src).getexif()
+    (private / "demo").mkdir(exist_ok=True)
+    got = art.import_photos("demo", [src], subject="Big Benji")
+    assert got[0].parent.name == "big-benji" and not Image.open(got[0]).getexif()

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>render</title>
+<link rel="stylesheet" href="card.css">
+<style>html, body { margin: 0; background: #000; } #stage { position: absolute; left: 0; top: 0; }</style>
+</head>
+<body>
+<div id="stage"></div>
+<script src="card.js"></script>
+<script>
+// studio/polish.py drives this page headless: one card through the house frame at print width,
+// then the rects the polish must keep (the panels and the info line) and may repaint (the frame
+// and the crown). The same card.js the viewer uses, so the proof is the print.
+window.renderOne = async function (card, art, width) {
+  await MCard.ready();
+  const stage = document.getElementById('stage');
+  stage.innerHTML = '';
+  const el = MCard.renderCard(card, { frame: 'modern', art, width });
+  el.style.boxShadow = 'none';
+  stage.appendChild(el);
+  if (art) await new Promise(r => { const i = el.querySelector('.art img'); i.complete ? r() : (i.onload = i.onerror = r); });
+  const fs = MCard.fitText(el);
+  await new Promise(r => setTimeout(r, 300));
+  const o = el.getBoundingClientRect();
+  const rect = e => { const r = e.getBoundingClientRect();
+    return { x: r.left - o.left, y: r.top - o.top, w: r.width, h: r.height }; };
+  const keep = ['.namebar', '.art', '.typebar', '.textbox', '.pt', '.info']
+    .flatMap(s => [...el.querySelectorAll(s)].map(e => Object.assign({ sel: s }, rect(e))));
+  const crown = el.querySelector('.crown');
+  return { w: o.width, h: o.height, fs, frame: rect(el.querySelector('.frame')),
+           crown: crown ? rect(crown) : null, keep };
+};
+window.studioReady = true;
+</script>
+</body>
+</html>
