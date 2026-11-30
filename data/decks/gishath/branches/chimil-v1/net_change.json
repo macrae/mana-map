@@ -2,34 +2,43 @@
  "blind_spots": [
   {
    "cards": [
+    "Kogla and Yidaro"
+   ],
+   "class": "draw",
+   "headline": "1 card(s) carrying a draw effect",
+   "why": "this card's draw is not one of the shapes the model reads \u2014 see `meta.draw_not_modelled` for what it does instead"
+  },
+  {
+   "cards": [
+    "Kogla and Yidaro",
     "Thrashing Brontodon"
    ],
    "class": "removal",
-   "headline": "1 card(s) carrying a removal effect",
+   "headline": "2 card(s) carrying a removal effect",
    "why": "the goldfish has no opponents, so a removal spell has nothing to remove and reads as a dead card"
   }
  ],
  "branch": "chimil-v1",
  "changes": {
-  "count": 4,
+  "count": 5,
   "counts": {
-   "in": 4,
-   "out": 4,
-   "rows": 4
+   "in": 5,
+   "out": 5,
+   "rows": 5
   },
   "diff": {
    "base_names": 93,
    "base_size": 100,
    "changed": [],
    "counts": {
-    "in": 4,
-    "in_copies": 4,
+    "in": 5,
+    "in_copies": 5,
     "lands_in": 0,
     "lands_out": 0,
-    "out": 4,
-    "out_copies": 4,
-    "spells_in": 4,
-    "spells_out": 4
+    "out": 5,
+    "out_copies": 5,
+    "spells_in": 5,
+    "spells_out": 5
    },
    "in": [
     {
@@ -49,6 +58,15 @@
      "pair": "Worldly Tutor",
      "type_line": "Legendary Artifact",
      "why": "stage Chimil for Worldly Tutor and open Teferi's Protection study"
+    },
+    {
+     "cmc": 6,
+     "copies": 1,
+     "kind": "spell",
+     "name": "Kogla and Yidaro",
+     "pair": "Temple Altisaur",
+     "type_line": "Legendary Creature \u2014 Ape Dinosaur Turtle",
+     "why": "pilot 2026-11-29 (study 010): yes -- Kogla and Yidaro for Temple Altisaur"
     },
     {
      "cmc": 9,
@@ -106,6 +124,15 @@
      "pair": "Crested Herdcaller",
      "type_line": "Creature \u2014 Dinosaur",
      "why": "pilot 2026-11-29 (study 009): yes, Crested Herdcaller in for Thrashing Brontodon"
+    },
+    {
+     "cmc": 5,
+     "copies": 1,
+     "kind": "spell",
+     "name": "Temple Altisaur",
+     "pair": "Kogla and Yidaro",
+     "type_line": "Creature \u2014 Dinosaur",
+     "why": "pilot 2026-11-29 (study 010): yes -- Kogla and Yidaro for Temple Altisaur"
     }
    ],
    "size": 100,
@@ -137,12 +164,18 @@
    },
    {
     "at": "2026-11-29",
+    "in": "Kogla and Yidaro",
+    "out": "Temple Altisaur",
+    "why": "pilot 2026-11-29 (study 010): yes -- Kogla and Yidaro for Temple Altisaur"
+   },
+   {
+    "at": "2026-11-29",
     "in": "The Great Henge",
     "out": "Pugnacious Hammerskull",
     "why": "pilot 2026-11-29 (study 007): Hammerskull is fine, it's kind of a weak small dino anyway; Henge for card draw on every reveal"
    }
   ],
-  "staged_count": 4,
+  "staged_count": 5,
   "why": "pilot 2026-11-27: 'stage Chimil for Worldly Tutor and open Teferi's Protection study' -- Chimil's end-step discover and uncounterable spells for the A table; the freed Game Changer slot goes to wipe protection"
  },
  "coverage": {
@@ -151,14 +184,16 @@
    "Thrashing Brontodon"
   ],
   "invisible": [],
-  "named": 8,
+  "named": 10,
   "names": [
    "Chimil, the Inner Sun",
    "Crested Herdcaller",
    "Ghalta the Unstoppable",
+   "Kogla and Yidaro",
    "The Great Henge",
    "Hunting Velociraptor",
    "Pugnacious Hammerskull",
+   "Temple Altisaur",
    "Thrashing Brontodon",
    "Worldly Tutor"
   ],
@@ -167,16 +202,18 @@
    "Chimil, the Inner Sun",
    "Crested Herdcaller",
    "Ghalta the Unstoppable",
+   "Kogla and Yidaro",
    "The Great Henge",
    "Hunting Velociraptor",
    "Pugnacious Hammerskull",
+   "Temple Altisaur",
    "Worldly Tutor"
   ],
-  "share": 0.875,
-  "text": "* ONE INSTRUMENT \u2014 the goldfish sees 7 of 8 card(s) in question (seen: Chimil, the Inner Sun, Crested Herdcaller, Ghalta the Unstoppable, The Great Henge, Hunting Velociraptor, Pugnacious Hammerskull, Worldly Tutor; DARK (a channel is off): Thrashing Brontodon). No blockers, no removal, no opponents: the rows are one input, never the call.",
+  "share": 0.9,
+  "text": "* ONE INSTRUMENT \u2014 the goldfish sees 9 of 10 card(s) in question (seen: Chimil, the Inner Sun, Crested Herdcaller, Ghalta the Unstoppable, Kogla and Yidaro, The Great Henge, Hunting Velociraptor, Pugnacious Hammerskull, Temple Altisaur, Worldly Tutor; DARK (a channel is off): Thrashing Brontodon). No blockers, no removal, no opponents: the rows are one input, never the call.",
   "unknown": []
  },
- "decklist_sha256": "006d8be418b32d25010cf485a413abbb74d6090b863584bb1b7871402b41d70c",
+ "decklist_sha256": "7853913012ac5e12c8e445260dd5f492ec1bab5d921b07b42df76dbc9b34b683",
  "definitions": {
   "derived": [
    {
@@ -806,7 +843,6 @@
   "because": "No guard was named, so nothing here grades the branch \u2014 only what changed: read the rows as a whole profile.",
   "fell": [
    "hoard @T10",
-   "board power @T6",
    "killed by T6",
    "killed by T10",
    "stall, 2 in a row",
@@ -814,6 +850,7 @@
   ],
   "no_call": [
    "hoard @T6",
+   "board power @T6",
    "mulliganed",
    "interaction affordable @T6"
   ],
@@ -821,7 +858,7 @@
   "reward": [
    {
     "measure": "damage @T10",
-    "reads_as": "112.48 -> 139.05, a change of +26.57 (+24%)",
+    "reads_as": "112.48 -> 142.78, a change of +30.30 (+27%)",
     "why_we_care": "The headline output figure and the one a doubler moves. It has no ceiling, so unlike the kill rate it keeps separating two lists after both of them already win."
    },
    {
@@ -831,22 +868,16 @@
    },
    {
     "measure": "extra cards by T8",
-    "reads_as": "3.23 -> 4.76, a change of +1.53 (+47%)",
+    "reads_as": "3.23 -> 4.81, a change of +1.58 (+49%)",
     "why_we_care": "A board with nothing in hand has no way to rebuild, and until 2026-08-28 the model could not see it: it drew one card a turn whatever the list said. Read it against the count of draw cards, not alone \u2014 a deck listing twelve draw sources whose modelled figure is one has almost no UNCONDITIONAL card advantage, and that is a fact about the deck rather than a limit of the parser."
    }
   ],
   "risk": [
    {
-    "detail": "0.59 -> 0.54, a change of -0.05 (-8%)",
+    "detail": "0.59 -> 0.54, a change of -0.04 (-7%)",
     "kind": "paid",
     "what": "hoard @T10",
     "why_it_matters": "The second axis, and the only one that is not combat. It is near-uncorrelated with damage, power and kill (r = 0.08-0.25 across the fleet), so it can fall while they rise and mean it."
-   },
-   {
-    "detail": "22.61 -> 22.18, a change of -0.43 (-2%)",
-    "kind": "paid",
-    "what": "board power @T6",
-    "why_it_matters": "The deck's turn-6 threat, before any of it has connected. It is what a table sees and decides to answer, and it moves earlier than damage does."
    },
    {
     "detail": "22 games in 100 -> 21 in 100, a swing of 1 games per 100",
@@ -873,18 +904,28 @@
     "why_it_matters": "A stricter threshold than the 2-5 lands rule the model actually mulligans by, and it is REPORTED rather than enforced, so it cannot restate a figure on any deck. It separates \"this hand had lands\" from \"this hand could do something\" \u2014 the distinction behind a two-land keep that never got going."
    },
    {
-    "detail": "the largest is hoard @T6 at +0.000 against an MDE of 0.003. This run rules out a difference bigger than that and says nothing about a smaller one.",
+    "detail": "the largest is interaction affordable @T6 at -0.014 against an MDE of 0.022. This run rules out a difference bigger than that and says nothing about a smaller one.",
     "kind": "unresolved",
-    "what": "3 row(s) returned no call",
+    "what": "4 row(s) returned no call",
     "why_it_matters": "an unresolved row is an open question, not a settled zero"
    },
    {
     "cards": [
+     "Kogla and Yidaro"
+    ],
+    "detail": "this card's draw is not one of the shapes the model reads \u2014 see `meta.draw_not_modelled` for what it does instead",
+    "kind": "unmeasured",
+    "what": "1 card(s) carrying a draw effect",
+    "why_it_matters": "it is the EFFECT that no figure above can price, not the whole card \u2014 a body or a trigger on the same card is still measured"
+   },
+   {
+    "cards": [
+     "Kogla and Yidaro",
      "Thrashing Brontodon"
     ],
     "detail": "the goldfish has no opponents, so a removal spell has nothing to remove and reads as a dead card",
     "kind": "unmeasured",
-    "what": "1 card(s) carrying a removal effect",
+    "what": "2 card(s) carrying a removal effect",
     "why_it_matters": "it is the EFFECT that no figure above can price, not the whole card \u2014 a body or a trigger on the same card is still measured"
    },
    {
@@ -902,73 +943,73 @@
   "state": "profile only"
  },
  "slug": "gishath",
- "staged": 4,
+ "staged": 5,
  "table": [
   {
    "better_is": "higher",
-   "branch": 0.5383,
+   "branch": 0.544,
    "champion": 0.5881,
    "ci95_diff": [
-    -0.0624,
-    -0.0372
+    -0.0569,
+    -0.0313
    ],
-   "delta": -0.0498,
+   "delta": -0.0441,
    "excludes_zero": true,
    "holm": {
     "family": 12,
-    "rank": 4,
+    "rank": 5,
     "significant": true,
-    "threshold": 2.773
+    "threshold": 2.734
    },
-   "mde": 0.018,
+   "mde": 0.0182,
    "measure": "hoard @T10",
    "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
-   "reads_as": "0.59 -> 0.54, a change of -0.05 (-8%)",
+   "reads_as": "0.59 -> 0.54, a change of -0.04 (-7%)",
    "role": "exploratory",
    "scale": null,
    "unit": "mean",
    "verdict": "worse",
    "what": "Treasures still standing at the END of turn 10, after the turn has spent what it spent, averaged over every game. (Until 2026-11-04 the number was read before the turn's spending, under this same label.)",
    "why_we_care": "The second axis, and the only one that is not combat. It is near-uncorrelated with damage, power and kill (r = 0.08-0.25 across the fleet), so it can fall while they rise and mean it.",
-   "z": -7.753
+   "z": -6.777
   },
   {
    "better_is": "higher",
-   "branch": 0.0373,
+   "branch": 0.0379,
    "champion": 0.0369,
    "ci95_diff": [
-    -0.0018,
-    0.0026
+    -0.0014,
+    0.0034
    ],
-   "delta": 0.0004,
+   "delta": 0.001,
    "excludes_zero": false,
    "holm": {
     "family": 12,
-    "rank": 10,
+    "rank": 11,
     "significant": false,
-    "threshold": 2.394
+    "threshold": 2.241
    },
-   "mde": 0.0031,
+   "mde": 0.0034,
    "measure": "hoard @T6",
    "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
-   "reads_as": "no call \u2014 the gap of 0.000 is smaller than the 0.003 this run can resolve",
+   "reads_as": "no call \u2014 the gap of 0.001 is smaller than the 0.003 this run can resolve",
    "role": "exploratory",
    "scale": null,
    "unit": "mean",
    "verdict": "noise",
    "what": "The same count at the end of turn 6 \u2014 the hoard you actually have when the deck wants to deploy, rather than the one you end up with.",
    "why_we_care": "A big turn-10 hoard that was not there on turn 6 arrived too late to cast anything that mattered.",
-   "z": 0.362
+   "z": 0.822
   },
   {
    "better_is": "higher",
-   "branch": 139.0472,
+   "branch": 142.7803,
    "champion": 112.4817,
    "ci95_diff": [
-    22.3199,
-    30.8111
+    25.6149,
+    34.9823
    ],
-   "delta": 26.5655,
+   "delta": 30.2986,
    "excludes_zero": true,
    "holm": {
     "family": 12,
@@ -976,27 +1017,55 @@
     "significant": true,
     "threshold": 2.807
    },
-   "mde": 6.0686,
+   "mde": 6.6949,
    "measure": "damage @T10",
    "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
-   "reads_as": "112.48 -> 139.05, a change of +26.57 (+24%)",
+   "reads_as": "112.48 -> 142.78, a change of +30.30 (+27%)",
    "role": "exploratory",
    "scale": "one turn's damage, so 40.0 would be lethal in a single swing from an opponent at full life \u2014 not a total across the game",
    "unit": "mean",
    "verdict": "better",
    "what": "Damage dealt to the single goldfish opponent ON turn 10, averaged over every game \u2014 the clock at its tenth turn, not a running total. THE SWING AND WHAT FIRES AROUND IT: combat damage, attack triggers, arrival and burn. IT EXCLUDES the payoffs on a discard or a draw and the drain; `output.total_damage_by_turn` in the diagnostic is the figure with them (not a row: it tracks this one game for game, one measurement twice). The cumulative series does not exist for this pillar; `mean_cumulative_event_damage_by_turn` is the only running total the model keeps, and it covers event damage alone.",
    "why_we_care": "The headline output figure and the one a doubler moves. It has no ceiling, so unlike the kill rate it keeps separating two lists after both of them already win.",
-   "z": 12.264
+   "z": 12.679
   },
   {
    "better_is": "higher",
-   "branch": 22.1802,
+   "branch": 22.492,
    "champion": 22.607,
    "ci95_diff": [
-    -0.5667,
-    -0.2869
+    -0.2607,
+    0.0307
    ],
-   "delta": -0.4268,
+   "delta": -0.115,
+   "excludes_zero": false,
+   "holm": {
+    "family": 12,
+    "rank": 10,
+    "significant": false,
+    "threshold": 2.394
+   },
+   "mde": 0.2082,
+   "measure": "board power @T6",
+   "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
+   "reads_as": "no call \u2014 the gap of 0.115 is smaller than the 0.208 this run can resolve",
+   "role": "exploratory",
+   "scale": null,
+   "unit": "mean",
+   "verdict": "noise",
+   "what": "Total power on the battlefield at the end of turn 6: printed power, anthems, lords, power that reads the hand or the graveyard, and +1/+1 counters (since 2026-11-04; they had been left out). One-turn pumps and prowess have worn off.",
+   "why_we_care": "The deck's turn-6 threat, before any of it has connected. It is what a table sees and decides to answer, and it moves earlier than damage does.",
+   "z": -1.547
+  },
+  {
+   "better_is": "higher",
+   "branch": 0.2124,
+   "champion": 0.2216,
+   "ci95_diff": [
+    -0.0135,
+    -0.0049
+   ],
+   "delta": -0.0092,
    "excludes_zero": true,
    "holm": {
     "family": 12,
@@ -1004,35 +1073,7 @@
     "significant": true,
     "threshold": 2.638
    },
-   "mde": 0.1999,
-   "measure": "board power @T6",
-   "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
-   "reads_as": "22.61 -> 22.18, a change of -0.43 (-2%)",
-   "role": "exploratory",
-   "scale": null,
-   "unit": "mean",
-   "verdict": "worse",
-   "what": "Total power on the battlefield at the end of turn 6: printed power, anthems, lords, power that reads the hand or the graveyard, and +1/+1 counters (since 2026-11-04; they had been left out). One-turn pumps and prowess have worn off.",
-   "why_we_care": "The deck's turn-6 threat, before any of it has connected. It is what a table sees and decides to answer, and it moves earlier than damage does.",
-   "z": -5.981
-  },
-  {
-   "better_is": "higher",
-   "branch": 0.2096,
-   "champion": 0.2216,
-   "ci95_diff": [
-    -0.016,
-    -0.008
-   ],
-   "delta": -0.012,
-   "excludes_zero": true,
-   "holm": {
-    "family": 12,
-    "rank": 8,
-    "significant": true,
-    "threshold": 2.576
-   },
-   "mde": 0.0058,
+   "mde": 0.0061,
    "measure": "killed by T6",
    "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
    "reads_as": "22 games in 100 -> 21 in 100, a swing of 1 games per 100",
@@ -1042,17 +1083,17 @@
    "verdict": "worse",
    "what": "The share of games in which cumulative damage reaches 40 by the end of turn 6.",
    "why_we_care": "THE CLOCK, at the turn a real pod is still setting up. This is the figure a faster list is bought for.",
-   "z": -5.824
+   "z": -4.229
   },
   {
    "better_is": "higher",
-   "branch": 0.9681,
+   "branch": 0.9683,
    "champion": 0.9753,
    "ci95_diff": [
-    -0.0093,
-    -0.0051
+    -0.0091,
+    -0.0049
    ],
-   "delta": -0.0072,
+   "delta": -0.007,
    "excludes_zero": true,
    "holm": {
     "family": 12,
@@ -1070,25 +1111,25 @@
    "verdict": "worse",
    "what": "The same, by the end of turn 10 \u2014 the harness's last turn.",
    "why_we_care": "Whether the deck closes at all. It saturates near 1.0, so on a list that already wins it stops discriminating and damage @T10 is the honest axis instead.",
-   "z": -6.819
+   "z": -6.457
   },
   {
    "better_is": "lower",
    "branch": 0.2155,
    "champion": 0.2078,
    "ci95_diff": [
-    0.0026,
-    0.0128
+    0.0025,
+    0.0129
    ],
    "delta": 0.0077,
    "excludes_zero": true,
    "holm": {
     "family": 12,
-    "rank": 9,
+    "rank": 8,
     "significant": true,
-    "threshold": 2.498
+    "threshold": 2.576
    },
-   "mde": 0.0072,
+   "mde": 0.0074,
    "measure": "stall, 2 in a row",
    "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
    "reads_as": "21 games in 100 -> 22 in 100, a swing of 1 games per 100",
@@ -1098,25 +1139,25 @@
    "verdict": "worse",
    "what": "The share of games with two consecutive turns, from turn 2 on, where nothing in hand could be cast with the mana available.",
    "why_we_care": "Two dead turns in a row is how a deck loses without ever being interacted with. Curve and colour problems both surface here.",
-   "z": 2.978
+   "z": 2.905
   },
   {
    "better_is": "lower",
-   "branch": 0.4648,
+   "branch": 0.4647,
    "champion": 0.4726,
    "ci95_diff": [
-    -0.0099,
-    -0.0057
+    -0.01,
+    -0.0058
    ],
-   "delta": -0.0078,
+   "delta": -0.0079,
    "excludes_zero": true,
    "holm": {
     "family": 12,
-    "rank": 5,
+    "rank": 4,
     "significant": true,
-    "threshold": 2.734
+    "threshold": 2.773
    },
-   "mde": 0.0031,
+   "mde": 0.003,
    "measure": "missed drop by T5",
    "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
    "reads_as": "47 games in 100 -> 46 in 100, a swing of 1 games per 100",
@@ -1126,7 +1167,7 @@
    "verdict": "better",
    "what": "The share of games that miss at least one land drop across turns 1 to 5.",
    "why_we_care": "The single best predictor of a slow start, and the row most sensitive to a land count change.",
-   "z": -7.138
+   "z": -7.261
   },
   {
    "better_is": "lower",
@@ -1158,13 +1199,13 @@
   },
   {
    "better_is": "higher",
-   "branch": 4.7569,
+   "branch": 4.8057,
    "champion": 3.2306,
    "ci95_diff": [
-    1.4159,
-    1.6367
+    1.4631,
+    1.6871
    ],
-   "delta": 1.5263,
+   "delta": 1.5751,
    "excludes_zero": true,
    "holm": {
     "family": 12,
@@ -1172,45 +1213,45 @@
     "significant": true,
     "threshold": 2.865
    },
-   "mde": 0.1577,
+   "mde": 0.16,
    "measure": "extra cards by T8",
    "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
-   "reads_as": "3.23 -> 4.76, a change of +1.53 (+47%)",
+   "reads_as": "3.23 -> 4.81, a change of +1.58 (+49%)",
    "role": "exploratory",
    "scale": "against the 8 cards every deck draws for free by then",
    "unit": "mean",
    "verdict": "better",
    "what": "Cards drawn BEYOND the one-a-turn draw step, cumulative to the end of turn 8, averaged over every game. Counts only draw the model can price \u2014 a card's own ETB draw, an instant or sorcery that draws, an upkeep trigger, a trigger that draws when other creatures or tokens enter, and (since 2026-10-19) a trigger that draws when a creature dies, on the deaths the sacrifice and death channels produce and no others, activated draws at the end of the main phase while spare mana pays and X-cost draw spells with what is left (2026-11-04: this said those were not counted, and they have been). A draw whose cost has no reader ('you may pay 2 life. If you do') is NOT counted, and the card is named in the goldfish artifact.",
    "why_we_care": "A board with nothing in hand has no way to rebuild, and until 2026-08-28 the model could not see it: it drew one card a turn whatever the list said. Read it against the count of draw cards, not alone \u2014 a deck listing twelve draw sources whose modelled figure is one has almost no UNCONDITIONAL card advantage, and that is a fact about the deck rather than a limit of the parser.",
-   "z": 27.107
+   "z": 27.574
   },
   {
    "better_is": "higher",
-   "branch": 0.3723,
+   "branch": 0.3607,
    "champion": 0.3743,
    "ci95_diff": [
-    -0.0173,
-    0.0132
+    -0.0287,
+    0.0014
    ],
-   "delta": -0.002,
+   "delta": -0.0136,
    "excludes_zero": false,
    "holm": {
     "family": 12,
-    "rank": 11,
+    "rank": 9,
     "significant": false,
-    "threshold": 2.241
+    "threshold": 2.498
    },
    "mde": 0.0219,
    "measure": "interaction affordable @T6",
    "method": "Newcombe score interval on the difference of proportions",
-   "reads_as": "no call \u2014 the gap of 0.002 is smaller than the 0.022 this run can resolve",
+   "reads_as": "no call \u2014 the gap of 0.014 is smaller than the 0.022 this run can resolve",
    "role": "exploratory",
    "scale": "conditional on holding one \u2014 the denominator is games where an answer was in hand, not all games",
    "unit": "rate",
    "verdict": "noise",
    "what": "Of the games where an answer was in hand on turn 6, the share where the turn also ended with enough unspent mana to cast it, or where it is free for controlling a commander and one is out. The suite is removal + sweepers + protection, the same set `deck-audit` counts.",
    "why_we_care": "Whether the deck can spend its mana developing and still hold up the answer in its hand. It is CONDITIONAL on purpose: the raw castable rate falls when you simply cut interaction, which answers a different question. Measured at the END OF THE MAIN PHASE, before combat is paid for. And it is a FLOOR \u2014 the model casts everything it can afford every turn, so a pilot choosing to hold up scores higher.",
-   "z": -0.257
+   "z": -1.768
   },
   {
    "better_is": "higher",
