@@ -145,6 +145,43 @@
         "manamap pilot query-strategy --json"
       ],
       "from": "/private/tmp/claude-501/-Users-michellemacrae-mana-map/ffc516da-1268-41ae-b6ca-f0ca7b2474c9/scratchpad/strat-gc.md"
+    },
+    {
+      "agent": "data-analyst",
+      "model": "haiku",
+      "slice": "pods, opponents, log, chimil-v1",
+      "text": "data-analyst, Aura Shards targets (verbatim summary): nonland artifacts+enchantments per opponent deck, EDHREC stand-in lists: olivers-table-nov avg 17.3 (krenko 20, purphoros 18, teval 14; engines Goblin Bombardment, Impact Tremors, Purphoros, Shared Animosity, Raid Bombardment); olivers-table avg 15.7 (araumi 15, teval 14, purphoros 18; Ripples of Undeath, Altar of Dementia, Phyrexian Reclamation); playgroup avg 19.0 (nekusar 25: Howling Mine, Propaganda, Phyrexian Tyranny; neyith 13: The Great Henge, Garruk's Uprising); standard-v3 avg 24.7 (sythis 44, jarad 12, abaddon 18). Mostly rocks, signets and talismans. Log 003: an opponent's removal \"blast off a bunch of enchantments\", Alex's \"robots and treasures\". Branch answers to artifacts/enchantments: Tranquil Frillback, Zacama (Kogla and Yidaro's discard mode not counted). Creature arrivals per game: ABSENT; closest is mean_bodies_by_turn on the sleeved list T6 3.29, T8 7.07, T10 12.39.",
+      "cites": {
+        "facts": [],
+        "strategy": [],
+        "rules": []
+      },
+      "added_at": "2026-11-29T18:58:25-08:00",
+      "commands": [
+        "python read data/pods/*.json data/opponents/*/decklist.txt"
+      ],
+      "from": "/private/tmp/claude-501/-Users-michellemacrae-mana-map/ffc516da-1268-41ae-b6ca-f0ca7b2474c9/scratchpad/analyst-shards.md"
+    },
+    {
+      "agent": "strategist",
+      "model": "sonnet",
+      "slice": "context; dossiers; opponent seats",
+      "text": "strategist, does Aura Shards clear the bar (verbatim summary): NO CHANGE. Aura Shards is invisible to the goldfish; nearest in-deck neighbours Thrashing Brontodon 0.94, Swords 0.94, Tranquil Frillback 0.92. For: reveals fire it several times; breadth matters in a pod (strategy:deckbuilding.interaction-suite). Against: value depends on the seat; answers are a budget spent where they buy wins (strategy:threat-assessment.answer-economy, strategy:multiplayer.asymmetry). No card in the 99, keeps excluded, is clearly worse (strategy:deckbuilding.cutting): Bronzebeak Foragers already answers any nonland permanent and feeds Pantlaza/Selvala; Huatli ramps. Biorhythm: an eight-mana symmetrical finisher, dead early; the losses were failures to commit attacks, not a finisher shortage. Leaving the Game Changer slot open is valid.",
+      "cites": {
+        "facts": [],
+        "strategy": [
+          "strategy:deckbuilding.cutting",
+          "strategy:deckbuilding.interaction-suite",
+          "strategy:multiplayer.asymmetry",
+          "strategy:threat-assessment.answer-economy"
+        ],
+        "rules": []
+      },
+      "added_at": "2026-11-29T18:59:02-08:00",
+      "commands": [
+        "manamap pilot card-dossier gishath 'Aura Shards' --branch chimil-v1"
+      ],
+      "from": "/private/tmp/claude-501/-Users-michellemacrae-mana-map/ffc516da-1268-41ae-b6ca-f0ca7b2474c9/scratchpad/strat-shards2.md"
     }
   ],
   "call": {
