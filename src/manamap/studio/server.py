@@ -206,7 +206,12 @@ def make_handler(slug: str):
                     from manamap.studio import pipeline
                     card = next(c for c in sandbox.load_set(slug)["cards"]
                                 if str(c["num"]) == str(body["num"]))
-                    pipeline.approve(slug, card, body["which"], body.get("words", ""))
+                    if body.get("on", True) is False:
+                        pipeline.unapprove(slug, card, body["which"], body.get("words", ""))
+                    else:
+                        # The viewer's toggle: an empty note is still Sean's click.
+                        words = (body.get("words") or "").strip() or "approved in the viewer"
+                        pipeline.approve(slug, card, body["which"], words)
                     return self._json(200, pipeline.stage_of(slug, card))
                 if p == "/api/select-art":
                     return self._json(200, art_mod.select(slug, body["num"], body["file"]))

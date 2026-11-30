@@ -16,7 +16,11 @@
   .stg.ok { background: #1f4d2e; color: #bfe8c9; } .stg.now { outline: 1px solid #7cc4ff; color: #fff; }
   .next { font-size: 12px; color: #c9b67a; margin-bottom: 6px; }
   .approve { display: flex; gap: 6px; margin: 6px 0; } .approve input { flex: 1; background: #2b2734; color: #eee; border: 1px solid #444; border-radius: 6px; padding: 4px 6px; }
-  .approve button { background: #2d7d4a; color: #fff; border: 0; border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+  .approve { align-items: center; flex-wrap: wrap; }
+  .approve .toggle { background: transparent; color: #9fe0b0; border: 1px solid #2d7d4a; border-radius: 14px; padding: 4px 12px; cursor: pointer; font-weight: 600; }
+  .approve .toggle.on { background: #2d7d4a; color: #fff; }
+  .approve .toggle:hover { filter: brightness(1.15); }
+  .approve .signed { margin: 0; }
   .signed { font-size: 12px; color: #9fe0b0; margin: 6px 0; } .err { color: #f08a7a; font-size: 12px; }
   .finals { display: flex; gap: 8px; margin: 6px 0; } .finals figure { margin: 0; flex: 1; } .finals img { width: 100%; border-radius: 6px; }
   .finals figcaption { font-size: 11px; color: #aaa; text-align: center; }

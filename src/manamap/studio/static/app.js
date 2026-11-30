@@ -168,11 +168,14 @@
       await load(); draw(); refresh();
     });
     wireFeedback(c.num, refresh);
+    // Sean's two sign-offs are TOGGLES: click to approve (an optional note), click again to
+    // withdraw. Both are commits in the set's own git.
     d.querySelectorAll('[data-approve]').forEach(b => b.onclick = async () => {
-      const words = d.querySelector(`#ap-${b.dataset.approve}`).value;
-      const r = await post('/api/approve', { num: c.num, which: b.dataset.approve, words });
+      const which = b.dataset.approve, on = b.dataset.on !== 'true';
+      const note = d.querySelector(`#ap-${which}`);
+      const r = await post('/api/approve', { num: c.num, which, on, words: note ? note.value : '' });
       const out = await r.json();
-      if (!r.ok) { d.querySelector(`#ap-${b.dataset.approve}-msg`).textContent = out.error; return; }
+      if (!r.ok) { d.querySelector(`#ap-${which}-msg`).textContent = out.error; return; }
       await load(); draw(); refresh();
     });
   }
@@ -195,8 +198,9 @@
     if (!s) return '';
     const ticks = STAGE_LABELS.map((l, i) => `<span class="stg ${s.done[i + 1] ? 'ok' : ''}${s.stage === i + 1 ? ' now' : ''}">${i + 1} ${l}</span>`).join('');
     const sign = (which, label, signed) => signed
-      ? `<div class="signed">✓ ${label}: “${esc(signed.words)}” <small>${esc(signed.at)}</small></div>`
-      : `<div class="approve"><input id="ap-${which}" placeholder="Sean's words"><button data-approve="${which}">${label}</button><span id="ap-${which}-msg" class="err"></span></div>`;
+      ? `<div class="approve on"><button class="toggle on" data-approve="${which}" data-on="true" title="click to withdraw">✓ ${label.replace('Approve', '').trim()} approved</button>
+           <span class="signed">“${esc(signed.words)}” <small>${esc(String(signed.at).slice(0, 16).replace('T', ' '))}</small></span><span id="ap-${which}-msg" class="err"></span></div>`
+      : `<div class="approve"><button class="toggle" data-approve="${which}" data-on="false">${label}</button><input id="ap-${which}" placeholder="optional note"><span id="ap-${which}-msg" class="err"></span></div>`;
     const finals = s.framed ? `<div class="finals">${s.framed ? `<figure><img src="/art/${esc(s.framed)}"><figcaption>framed</figcaption></figure>` : ''}${s.polished ? `<figure><img src="/art/${esc(s.polished)}"><figcaption>polished</figcaption></figure>` : ''}</div>` : '';
     return `<dt>Pipeline — ${s.stage > 9 ? 'DONE' : 'stage ' + s.stage + ': ' + esc(s.label)}${s.spent_usd ? ' · $' + s.spent_usd.toFixed(2) : ''}</dt>
       <div class="stages">${ticks}</div>${s.missing ? `<div class="next">${esc(s.missing)}</div>` : ''}

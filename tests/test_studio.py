@@ -583,3 +583,27 @@ def test_a_dual_lands_polish_keeps_its_two_colours():
     one = {"name": "Chinatown", "colors": "Colorless", "identity": "R", "card_type": "Land"}
     assert "left half tinted black and the right half tinted green" in polish.prompt(dual)
     assert "tinted red" in polish.prompt(one)
+
+
+def test_a_signoff_is_a_toggle_and_withdrawing_the_art_clears_the_final(private):
+    """The viewer's Approve buttons toggle. Withdrawing the final leaves the art; withdrawing the
+    art clears both (the finished card rests on the art). The CLI path still needs words."""
+    from manamap.studio import pipeline
+    card = _pipeline_set(private)
+    art.select("demo", 5, "5/h-1.png")
+    pipeline.approve("demo", card, "art", "yes")
+    doc = pipeline.load("demo", card)
+    doc["final_approved"] = {"at": "t", "words": "ship it", "polished": "x"}
+    pipeline.save("demo", card, doc, "test: a final sign-off")
+    pipeline.unapprove("demo", card, "final")
+    doc = pipeline.load("demo", card)
+    assert "final_approved" not in doc and doc["art_approved"]["words"] == "yes"
+    doc["final_approved"] = {"at": "t", "words": "ship it", "polished": "x"}
+    pipeline.save("demo", card, doc, "test: again")
+    pipeline.unapprove("demo", card, "art")
+    doc = pipeline.load("demo", card)
+    assert "art_approved" not in doc and "final_approved" not in doc
+    with pytest.raises(ValueError):
+        pipeline.approve("demo", card, "art", "  ")
+    pipeline.approve("demo", card, "art", "yup")
+    assert pipeline.load("demo", card)["art_approved"]["words"] == "yup"

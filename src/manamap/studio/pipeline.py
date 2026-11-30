@@ -94,6 +94,24 @@ def approve(slug: str, card: dict, which: str, words: str) -> dict:
     return save(slug, card, doc, f"{which} APPROVED -- \"{words}\"")
 
 
+def unapprove(slug: str, card: dict, which: str, words: str = "") -> dict:
+    """Withdraw a sign-off (the viewer's toggle). 'final' clears the final approval; 'art'
+    clears the art approval AND the final one (the finished card rests on the art). The private
+    git keeps both the sign-off and its withdrawal."""
+    doc = load(slug, card)
+    if which == "final":
+        gone = doc.pop("final_approved", None)
+    elif which == "art":
+        gone = doc.pop("art_approved", None)
+        doc.pop("final_approved", None)
+    else:
+        raise ValueError(f"withdraw what? {which!r} (art | final)")
+    if not gone:
+        return doc
+    note = f' -- "{words.strip()}"' if (words or "").strip() else ""
+    return save(slug, card, doc, f"{which} approval withdrawn{note}")
+
+
 def _now() -> str:
     return _dt.datetime.now().astimezone().isoformat(timespec="seconds")
 

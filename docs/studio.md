@@ -48,11 +48,15 @@ stored**: `pipeline.stage_of` derives it from what is on disk.
 **What the code guarantees:**
 - **Real art never leaves the machine.** Only section B of a style card reaches a prompt. Section A names real cards and artists and stays home. The real-card crops live outside the set folder, and `art.references` attaches only files inside it.
 - **Exact dimensions.** The art is 626:457 everywhere: `art.ART_RATIO`, `check_size`, and `card.css`'s `aspect-ratio`. One test holds all three together. The polished card is 1088x1520, the 63:88 card ratio.
-- **The polish cannot change a letter.** The mask opens the frame and the crown only. After the call, the name and type plates, the art, the text box, the P/T and the info line are pasted back from the render. QA fails on a single changed pixel inside them.
+- **The polish cannot change a letter.** The mask opens the frame and the crown only; the crown opens along its own silhouette. After the call, **everything else is pasted back from the render**: the black border, the name and type plates, the art, the text box, the P/T and the info line. QA fails on a single changed kept pixel.
+  - The prompt names the crown only on legendary cards.
+  - A two-colour card keeps its split pinline, and a land names its colours.
+- **Pausing is free.** Every paid call is a dry run without `--go`. To pause the art, run nothing with `--go`; the set's `AGENTS.md` says when it's paused.
 - **Paid calls are deliberate.** Each one is a dry run unless `--go`, refuses to pay twice for the same input, and is costed from the API's own usage at the checked `art.PRICING`. Each call is logged in `card.json`.
 - **Two sign-offs, in the designer's words:**
   - **The art (stage 6):** needs a pick.
   - **The finished card (stage 9):** needs passing QA. A new pick clears the final sign-off.
+  - **In the viewer both are toggles:** click to approve (with an optional note), click again to withdraw (`pipeline.unapprove`). Withdrawing the art also clears the final. Every sign-off and withdrawal is a commit in the set's own git.
 - **The key** is read from `OPENAI_API_KEY` or the macOS Keychain item `openai-api-key`. It is never printed or written.
 
 **The print file** (`studio render`) is the polished card with 1/8" of black bleed on every side (about 435 dpi: turn the printer's margin toggle ON), in `print/<num>.png`. Alongside it, `print/<num>-home-test.pdf` puts the card at true size on Letter with crop marks; print it at 100%.
