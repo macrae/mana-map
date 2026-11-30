@@ -46,8 +46,11 @@
     cards.forEach(c => {
       const cell = document.createElement('div');
       cell.className = 'cell' + (current === c.num ? ' sel' : '');
-      const el = MCard.renderCard(c, { width: 252, art: artOf(c), frame: FRAME });
+      // A card with a polished final shows THE FINAL (what will print), badged; else the live render.
+      const fin = finalOf(c);
+      const el = fin ? finalImg(fin, 252) : MCard.renderCard(c, { width: 252, art: artOf(c), frame: FRAME });
       cell.appendChild(el);
+      if (fin) cell.insertAdjacentHTML('beforeend', `<span class="badge final" title="the polished final">final${finalApproved(c) ? ' ✓' : ''}</span>`);
       const warn = c.issues.length + (verifyBad(c) ? 1 : 0);
       if (warn) cell.insertAdjacentHTML('beforeend', `<span class="badge" title="${esc(c.issues.join('; '))}">${warn}</span>`);
       const fb = openFb(c.num).length;
@@ -136,9 +139,16 @@
           `<img src="/art/${esc(f)}" data-f="${esc(f)}" class="${f === a.selected ? 'on' : ''}" title="${esc(f)}">`).join('')}</div>` : ''}
       ${nearBlock(c)}
       <dt>Feedback</dt>${feedbackBlock(c.num)}`;
-    const big = MCard.renderCard(c, { width: 380, art: artOf(c), frame: FRAME });
+    const fin = finalOf(c);
+    const big = fin && !showLive ? finalImg(fin, 380) : MCard.renderCard(c, { width: 380, art: artOf(c), frame: FRAME });
     d.querySelector('.big').appendChild(big);
-    MCard.fitText(big);
+    if (!fin || showLive) MCard.fitText(big);
+    if (fin) {
+      d.querySelector('.big').insertAdjacentHTML('beforeend', `<div class="finalbar">${showLive ? 'Live render (not the print)' : 'The polished final — this is what prints'}
+        <button id="live-toggle">${showLive ? 'Show the final' : 'Compare: live render'}</button>
+        <a href="/art/${esc(fin)}" target="_blank">open full size</a></div>`);
+      $('live-toggle').onclick = () => { showLive = !showLive; detail(c); };
+    }
     const refresh = () => detail(S.set.cards.find(x => x.num === c.num));
     $('ed-open').onclick = () => { editing = !editing; refresh(); };
     if (editing) {
@@ -165,6 +175,16 @@
       if (!r.ok) { d.querySelector(`#ap-${b.dataset.approve}-msg`).textContent = out.error; return; }
       await load(); draw(); refresh();
     });
+  }
+
+  let showLive = false;
+  const finalOf = c => ((S.stages || {})[String(c.num)] || {}).polished || null;
+  const finalApproved = c => !!(((S.stages || {})[String(c.num)] || {}).final_approved);
+  function finalImg(src, w) {
+    const img = document.createElement('img');
+    img.src = `/art/${src}`; img.className = 'finalimg';
+    img.style.width = w + 'px'; img.style.height = Math.round(w * 88 / 63) + 'px';
+    return img;
   }
 
   // THE NINE STAGES (studio/pipeline.py): where this card stands, what is missing, and Sean's
