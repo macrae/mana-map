@@ -37,8 +37,8 @@ stored**: `pipeline.stage_of` derives it from what is on disk.
 |---|---|---|---|
 | 1 | Subject references | `studio photos <set> <subject> <files…>` (`studio subjects <set> <card> <subject…>` names who and what appears) | a photo in `photos/<subject>/` for every subject: people, pets, places, things. Imported upright with **every metadata field dropped** |
 | 2 | Base images (optional) | `studio photos <set> --base <num> <files…>` | `art/<num>/base/`, the strongest steer, attached first |
-| 3 | Prompt | `studio art <set> <num>` (a dry run, always) | `style.md` + the style card's section B + the card line |
-| 4 | Style card | `studio stylecard <set> <num>` writes the scaffold | `art/<num>/style-card.md`: **A** study notes on the card's nearest real cards' art (read from `data/cache/style-refs/`), **B** the description that becomes the prompt, **C** what fed back into the story. Claude writes A to C by reading the crops |
+| 3 | Prompt | `studio art <set> <num>` (a dry run, always) | `style.md` (what every card shares: warmth, likeness, no AI gloss, no text, **no medium**) + the card line + the style card's section B, Treatment first |
+| 4 | Style card | `studio collection <set>` (the set so far), then `studio stylecard <set> <num>` writes the scaffold | `art/<num>/style-card.md`: **A** study notes on the card's nearest real cards' art (read from `data/cache/style-refs/`) — composition, iconography **and technique** — ending with where the card sits in the collection; **B** the description that becomes the prompt, opening with its **Treatment (core\|punctuation)**: the medium and technique; **C** what fed back into the story. Claude writes A to C by reading the crops |
 | 5 | Generate | `studio art <set> <num> --n 4 --go` | candidates at 1536x1120, the modern frame's 626:457 art box |
 | 6 | **Art approved** | the viewer's Pick and **Approve art**, or `studio approve <set> <num> art --words "…"` | the pick (centre-cropped to 626:457) plus the designer's words in `card.json` |
 | 7 | Frame | `studio frame <set> <num>` | `final/framed.png` (1088x1520, the house frame through `card.js`) and `regions.json` |
@@ -51,6 +51,7 @@ stored**: `pipeline.stage_of` derives it from what is on disk.
 - **The polish cannot change a letter.** The mask opens the frame and the crown only; the crown opens along its own silhouette. After the call, **everything else is pasted back from the render**: the black border, the name and type plates, the art, the text box, the P/T and the info line. QA fails on a single changed kept pixel.
   - The prompt names the crown only on legendary cards.
   - A two-colour card keeps its split pinline, and a land names its colours.
+- **Style varies by design.** The set's bible fixes no medium: each card's Treatment does, as **core** (the set's shared look, most cards) or **punctuation** (a deliberate break: a print, ink line, hyperrealism, a graphic poster). `studio collection <set>` lists every Treatment and the counts, so each new card is written against the whole collection.
 - **Pausing is free.** Every paid call is a dry run without `--go`. To pause the art, run nothing with `--go`; the set's `AGENTS.md` says when it's paused.
 - **Paid calls are deliberate.** Each one is a dry run unless `--go`, refuses to pay twice for the same input, and is costed from the API's own usage at the checked `art.PRICING`. Each call is logged in `card.json`.
 - **Two sign-offs, in the designer's words:**

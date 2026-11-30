@@ -50,6 +50,8 @@ def add_parser(subparsers) -> None:
     sj.add_argument("card")
     sj.add_argument("subjects", nargs="+")
     sj.add_argument("--reason")
+    co = sub.add_parser("collection", help="every style card's Treatment: core vs punctuation")
+    co.add_argument("slug")
     sc = sub.add_parser("stylecard", help="stage 4: scaffold a card's style card from its refs")
     sc.add_argument("slug")
     sc.add_argument("card")
@@ -112,6 +114,9 @@ def main(args) -> int:
     if cmd == "art":
         from manamap.studio import art
         return art.main(args)
+    if cmd == "collection":
+        from manamap.studio import art
+        return art.collection_main(args)
     if cmd == "neighbors":
         from manamap.studio import neighbors
         return neighbors.main(args)

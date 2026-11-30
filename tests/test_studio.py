@@ -607,3 +607,21 @@ def test_a_signoff_is_a_toggle_and_withdrawing_the_art_clears_the_final(private)
         pipeline.approve("demo", card, "art", "  ")
     pipeline.approve("demo", card, "art", "yup")
     assert pipeline.load("demo", card)["art_approved"]["words"] == "yup"
+
+
+def test_each_style_card_states_its_treatment_and_the_collection_counts_them(private):
+    """Style variety is a rule (Sean, 2026-11-30): section B opens with a Treatment, core or
+    punctuation, and `collection` reads every card's so the next one is written against the set."""
+    card = _pipeline_set(private)
+    p = private / "demo" / "art" / "5" / "style-card.md"
+    text = p.read_text()
+    i = text.index("## B.")
+    j = text.index("\n", i) + 1
+    p.write_text(text[:j] + "\n**Treatment (punctuation).** A carved linocut,\nflat ink.\n\n" + text[j:])
+    t = art.treatment("demo", 5)
+    assert t == {"kind": "punctuation", "text": "A carved linocut, flat ink."}
+    assert art.prompt("demo", card).index("carved linocut") < art.prompt("demo", card).index("Paint the")
+    col = art.collection("demo", [card])
+    assert col["counts"]["punctuation"] == 1 and col["rows"][0]["text"].startswith("A carved")
+    p.write_text(text)                                         # no Treatment line: unstated
+    assert art.treatment("demo", 5) is None and art.collection("demo", [card])["counts"]["unstated"] == 1

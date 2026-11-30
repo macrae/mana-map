@@ -102,6 +102,52 @@ def style_card(slug: str, num) -> str:
     return (body[:end] if end >= 0 else body).strip().strip("-").strip()
 
 
+#: Section B opens with the card's Treatment: its medium and technique, and whether it joins the
+#: set's warm painted CORE or PUNCTUATES it (Sean, 2026-11-30: "the point of the style clusters
+#: is not only for imagery… but for STYLE"). style.md holds only what every card shares.
+TREATMENT_KINDS = ("core", "punctuation")
+
+
+def treatment(slug: str, num) -> dict | None:
+    """{kind, text} from the `**Treatment (core|punctuation).** …` paragraph of a style card's
+    section B; None when the card has no style card or no Treatment line."""
+    import re
+    m = re.search(r"\*\*Treatment(?:\s*\((\w+)\))?\.\*\*\s*(.+?)(?:\n\s*\n|\Z)",
+                  style_card(slug, num), re.S)
+    if not m:
+        return None
+    kind = (m.group(1) or "").lower()
+    return {"kind": kind if kind in TREATMENT_KINDS else "unstated",
+            "text": " ".join(m.group(2).split())}
+
+
+def collection(slug: str, cards: list | None = None) -> dict:
+    """The whole set's art so far, as the next style card should read it: every card with a
+    style card, its Treatment and whether its art is approved, plus the counts by kind."""
+    from manamap.studio import pipeline
+    rows = []
+    for c in cards if cards is not None else sandbox.load_set(slug)["cards"]:
+        if not style_card(slug, c["num"]):
+            continue
+        t = treatment(slug, c["num"]) or {"kind": "unstated", "text": ""}
+        rows.append({"num": c["num"], "name": c["name"], "kind": t["kind"], "text": t["text"],
+                     "approved": bool(pipeline.load(slug, c).get("art_approved"))})
+    counts = {k: sum(1 for r in rows if r["kind"] == k) for k in (*TREATMENT_KINDS, "unstated")}
+    return {"rows": rows, "counts": counts}
+
+
+def collection_main(args) -> int:
+    col = collection(args.slug)
+    for r in col["rows"]:
+        print(f"#{r['num']:>3} {r['name'][:34]:34s} {'✓' if r['approved'] else '·'} "
+              f"{r['kind']:11s} {r['text'][:110]}")
+    c = col["counts"]
+    print(f"\n{len(col['rows'])} style cards: {c['core']} core, {c['punctuation']} punctuation"
+          + (f", {c['unstated']} with no Treatment line" if c["unstated"] else "")
+          + "  (target: about a third punctuation)")
+    return 0
+
+
 def prompt(slug: str, card: dict) -> str:
     """The style bible + this card's style card (or, without one, its art direction). The
     image must carry NO text or frame: the renderer draws both, so a typo fix never costs a
@@ -242,15 +288,20 @@ def stylecard_scaffold(slug: str, card: dict, refs_root=None) -> Path:
              "back in section C.", "", "---", "",
              "## A. What the nearest real cards teach (study notes: never sent to the generator)",
              "", "Read each crop below. For each: what works (composition, camera, motion, light, "
-             "palette, texture, mood, iconography) and what this card takes from it.", ""]
+             "palette, texture, mood, iconography) AND ITS TECHNIQUE (painterly, airbrushed, "
+             "hyperreal, flat digital, ink, print…), and what this card takes from it.", ""]
     lines += [f"- `{r['file']}` — {r['name']} ({r.get('artist') or 'unknown artist'}, "
               f"cosine {r.get('cosine')})" for r in refs] or ["- (no style refs downloaded)"]
-    lines += ["", "**The common thread:** …", "", "---", "",
+    lines += ["", "**The common thread:** …", "",
+              "**Where this sits in the collection** (`manamap studio collection <set>`): what the "
+              "set already looks like, and whether this card joins the core or punctuates it.", "",
+              "---", "",
               "## B. The style card (this is what feeds the prompt)", "",
+              "**Treatment (core|punctuation).** The medium and technique, line and edge, texture, "
+              "palette and mood. This leads the prompt.", "",
               "**Moment.** …", "", "**Setting.** …", "", "**Likeness** (from photos/…). …", "",
               "**Camera and composition.** … everything well inside the frame.", "",
-              "**Light and palette.** …", "", "**Texture and finish.** Hand-painted oil and "
-              "gouache, visible brushwork, matte.", "", "**Mood.** …", "",
+              "**Light and palette.** …", "", "**Mood.** …", "",
               "**Never.** Text, letters, a frame or border, glitter, a neon glow.", "", "---", "",
               "## C. Fed back into the story (written into `lore.md`)", "", "- …", ""]
     p.parent.mkdir(parents=True, exist_ok=True)
