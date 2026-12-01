@@ -14,16 +14,16 @@
   "size": 100,
   "lands": 35,
   "status": {
-    "complete": 15,
+    "complete": 16,
     "of": 19,
     "stale": [
       "frame",
-      "engine",
       "prose"
     ],
     "older_model": [],
     "invalid": [
-      "tutors"
+      "tutors",
+      "CONTEXT.md"
     ],
     "verified": true,
     "missing": [],
@@ -10718,7 +10718,7 @@
   ],
   "handbook": {
     "list_sha": "950e63a1ae0f",
-    "list_version": null,
+    "list_version": 8,
     "prose": {
       "written_for": "1df3a33540a6",
       "current": false,
@@ -10792,7 +10792,12 @@
             "006"
           ],
           "on_current_list": false,
-          "names_gone": []
+          "names_gone": [
+            {
+              "card": "Deflecting Swat",
+              "left_at": 8
+            }
+          ]
         },
         {
           "games": [
@@ -11168,12 +11173,12 @@
     ]
   },
   "paper": {
-    "version": 7,
-    "sha": "835b09c31415",
-    "decklist_sha256": "1df3a33540a6148a34c9476182cba433c2574ae4f8895c42471b5008d5c4df82",
-    "built_at": "2026-11-10",
-    "note": "sleeved 2026-11-10: Grim Haruspex, Kalitas, Midnight Reaper as printed proxies (to order); a Swamp for Ancient Tomb",
-    "release": "v3.0.0"
+    "version": 8,
+    "sha": "de611eacb46a",
+    "decklist_sha256": "950e63a1ae0f35f953af09b6c4b1ab7059a24824194880516eec9758c4cb5f75",
+    "built_at": "2026-12-01",
+    "note": "the pilot, 2026-12-01: 'edgar and heliod are officially sleeved up' (proxies for five cards)",
+    "release": "v3.1.0"
   },
   "record": {
     "games": 8,
@@ -11603,13 +11608,14 @@
     "reading_stale": true,
     "lines": 40,
     "verified_lines": 3,
-    "components": 6,
+    "components": 7,
     "spof": [
-      "Edgar Markov"
+      "Edgar Markov",
+      "Belladonna Took"
     ],
     "readers": {
-      "forge": 95,
-      "goldfish": 2
+      "forge": 97,
+      "goldfish": 1
     }
   },
   "diagnosis": {
@@ -11805,7 +11811,7 @@
     "stale": true,
     "ran_on_decklist_sha256": "7be137d0bfeb6a5ccc7337486ef4da50a312380c0eaf5f34b7325f0c4d37ffc6",
     "ran_on_version": 3,
-    "current_version": null,
+    "current_version": 8,
     "runs_on_current_list": 0,
     "games": 200,
     "wins": 48,
@@ -11991,10 +11997,9 @@
     ]
   },
   "next": [
-    "1 artifact(s) fail their own gate (tutors) — `deck-status edgar-vampires` names them; fix before anything else reads them",
-    "stale: frame, engine, prose — regenerate against the current list (`/publish-deck` sequences it)",
-    "decklist.txt differs from every committed version — commit it so the log can stamp games against a version (`deck-version` will then show it)",
-    "DeckCheck copy is V6, sleeved is V7 — `manamap pilot deck-export edgar-vampires --format moxfield`, paste it on DeckCheck, then `manamap pilot deck-link edgar-vampires deckcheck <url>`",
+    "2 artifact(s) fail their own gate (tutors, CONTEXT.md) — `deck-status edgar-vampires` names them; fix before anything else reads them",
+    "stale: frame, prose — regenerate against the current list (`/publish-deck` sequences it)",
+    "DeckCheck copy is V6, sleeved is V8 — `manamap pilot deck-export edgar-vampires --format moxfield`, paste it on DeckCheck, then `manamap pilot deck-link edgar-vampires deckcheck <url>`",
     "DTI (2026-11-11) describes an older list — scan on DeckCheck, then `manamap pilot deckcheck edgar-vampires --write`",
     "1 logged game(s) not yet debriefed (007) — `/debrief edgar-vampires`",
     "diagnosis.json describes an older list — `/diagnose-deck edgar-vampires`",

@@ -1,10 +1,10 @@
 # Edgar Markov — Deck Context
 
-<!-- ctx:written-for version=VNone sha=950e63a1ae0f at=2026-12-01 -->
+<!-- ctx:written-for version=v3.1.0 sha=950e63a1ae0f at=2026-12-01 -->
 
 <!-- ctx:gen summary -->
 - **Commander:** [Edgar Markov](https://manamap.seanmacrae.com/viz/index.html?cards=Edgar+Markov)
-- **Version:** VNone + uncommitted edits · **status:** sleeved since 2026-11-10
+- **Version:** v3.1.0 (V8) · **status:** sleeved since 2026-12-01
 - **Colours:** WBR · **lands:** 35 · **bracket floor:** 3 (Upgraded) · **DTI:** 44/96 → B3 (deckcheck.co, 2026-11-11, 4 readings) — older list
 - **Combos:** 2 known lines (2 infinite, 0 two-card) · 155 one card short
 - **Links:** [deck page](https://manamap.seanmacrae.com/viz/deck.html?deck=edgar-vampires) · [on the map](https://manamap.seanmacrae.com/viz/index.html?deck=edgar-vampires)
@@ -16,7 +16,7 @@ Edgar Markov is the pilot's bracket-3 Mardu vampire deck: white, black and a lea
 
 The list on disk is v3.1.0, the threat-v1 refactor, merged and sleeved on 2026-12-01. The pilot: "edgar and heliod are officially sleeved up." It is 26 cards in and 28 out from v3.0.0, built over twenty-two studies, and it is the pilot's own idea made real: **Vampires are the FUEL, not the engine** (log 007, 2026-11-11). The deck is Vampire-dense, not all-Vampire. It wants non-combat damage that snowballs, and combos are fine as long as they are not two-card infinites.
 
-There is no loop to assemble. The kill is a pile of drain triggers, and the pilot wants those triggers to fire early, when the tokens arrive, not only when things die. His four words still hold: blood drain, life gain, action at a distance, ferocious. So does his complaint about every old game: the hand is empty by turn eight. This version answers it with death draw, a real wipe suite and protection that does not need Edgar on the table.
+There is one loop in the list, and it is not the plan. The kill is mostly a pile of drain triggers, with a four-piece loop as the unbounded line when the pieces line up (stack 015, proved). The pilot wants those triggers to fire early, when the tokens arrive, not only when things die. His four words still hold: blood drain, life gain, action at a distance, ferocious. So does his complaint about every old game: the hand is empty by turn eight. This version answers it with death draw, a real wipe suite and protection that does not need Edgar on the table.
 
 ## How it plays
 
@@ -28,7 +28,8 @@ There is no loop to assemble. The kill is a pile of drain triggers, and the pilo
 
 **Value from every death.** [Kalitas, Traitor of Ghet](https://manamap.seanmacrae.com/viz/index.html?cards=Kalitas%2C+Traitor+of+Ghet) drains and gains for each creature of theirs that dies and makes a Vampire for the pilot. [Teysa Karlov](https://manamap.seanmacrae.com/viz/index.html?cards=Teysa+Karlov) doubles every death trigger on the board. [The Meathook Massacre](https://manamap.seanmacrae.com/viz/index.html?cards=The+Meathook+Massacre) is a sweeper that also drains on every death after it. [Liliana, Dreadhorde General](https://manamap.seanmacrae.com/viz/index.html?cards=Liliana%2C+Dreadhorde+General), [Morbid Opportunist](https://manamap.seanmacrae.com/viz/index.html?cards=Morbid+Opportunist), [Welcoming Vampire](https://manamap.seanmacrae.com/viz/index.html?cards=Welcoming+Vampire), [Twilight Prophet](https://manamap.seanmacrae.com/viz/index.html?cards=Twilight+Prophet) and [Champion of Dusk](https://manamap.seanmacrae.com/viz/index.html?cards=Champion+of+Dusk) keep the hand full.
 
-**The kill: a pile of drain, no loop.**
+**The kill: a pile of drain, with one loop behind it.**
+- The loop (stack 015, proved): [Pitiless Plunderer](https://manamap.seanmacrae.com/viz/index.html?cards=Pitiless+Plunderer), [Ashnod's Altar](https://manamap.seanmacrae.com/viz/index.html?cards=Ashnod%27s+Altar), [Oathsworn Vampire](https://manamap.seanmacrae.com/viz/index.html?cards=Oathsworn+Vampire) and a drain on every death such as [Zulaport Cutthroat](https://manamap.seanmacrae.com/viz/index.html?cards=Zulaport+Cutthroat). Sacrifice Oathsworn to the Altar, drain, take a Treasure, recast it from the yard for the Treasure plus a little Altar mana (the drain's life gain turns the yard cast on), and Edgar's eminence makes a Vampire token to sacrifice too. Each cycle ends with more mana than it began with and drains every opponent, so it kills the table in one turn. Every step is optional, so it is not a draw. It needs all four pieces, and none of them is a two-card infinite.
 - Life gain becomes damage: [Vito, Thorn of the Dusk Rose](https://manamap.seanmacrae.com/viz/index.html?cards=Vito%2C+Thorn+of+the+Dusk+Rose), [Sanguine Bond](https://manamap.seanmacrae.com/viz/index.html?cards=Sanguine+Bond), [Enduring Tenacity](https://manamap.seanmacrae.com/viz/index.html?cards=Enduring+Tenacity), [Marauding Blight-Priest](https://manamap.seanmacrae.com/viz/index.html?cards=Marauding+Blight-Priest) each drain when the pilot gains life. Lifelink tokens, Kalitas, Elas and Belladonna feed them.
 - Drain without combat: [Blood Artist](https://manamap.seanmacrae.com/viz/index.html?cards=Blood+Artist), [Cruel Celebrant](https://manamap.seanmacrae.com/viz/index.html?cards=Cruel+Celebrant), [Zulaport Cutthroat](https://manamap.seanmacrae.com/viz/index.html?cards=Zulaport+Cutthroat), [Sanctum Seeker](https://manamap.seanmacrae.com/viz/index.html?cards=Sanctum+Seeker), [Wispdrinker Vampire](https://manamap.seanmacrae.com/viz/index.html?cards=Wispdrinker+Vampire), [Vraan, Executioner Thane](https://manamap.seanmacrae.com/viz/index.html?cards=Vraan%2C+Executioner+Thane), [Malakir Bloodwitch](https://manamap.seanmacrae.com/viz/index.html?cards=Malakir+Bloodwitch) chip away every time something dies, attacks or arrives. [Crackling Doom](https://manamap.seanmacrae.com/viz/index.html?cards=Crackling+Doom) and [Boros Charm](https://manamap.seanmacrae.com/viz/index.html?cards=Boros+Charm) are burst damage that is also removal or protection.
 - The doubler: [Bloodletter of Aclazotz](https://manamap.seanmacrae.com/viz/index.html?cards=Bloodletter+of+Aclazotz) doubles all of it on the pilot's turn. The Numbers section has how often it is drawn with a drain source.
@@ -38,7 +39,7 @@ There is no loop to assemble. The kill is a pile of drain triggers, and the pilo
 
 **Protection that needs no commander.** Edgar costs six, so the old protection spells sat in hand. Now [Boros Charm](https://manamap.seanmacrae.com/viz/index.html?cards=Boros+Charm), [Selfless Spirit](https://manamap.seanmacrae.com/viz/index.html?cards=Selfless+Spirit), [Giver of Runes](https://manamap.seanmacrae.com/viz/index.html?cards=Giver+of+Runes) and [Clever Concealment](https://manamap.seanmacrae.com/viz/index.html?cards=Clever+Concealment) work from the board or the hand with convoke. [Teferi's Protection](https://manamap.seanmacrae.com/viz/index.html?cards=Teferi%27s+Protection) is still the whole-table answer. The pilot, on protection: "when I play with the A team, I will always need it."
 
-**Two tutors, kept.** [Demonic Tutor](https://manamap.seanmacrae.com/viz/index.html?cards=Demonic+Tutor) and [Vampiric Tutor](https://manamap.seanmacrae.com/viz/index.html?cards=Vampiric+Tutor) are here with [Diabolic Intent](https://manamap.seanmacrae.com/viz/index.html?cards=Diabolic+Intent), to fetch the engine piece the hand needs. With no loop to assemble, they find a payoff or an answer. The Forge AI plays tutors badly, so Forge understates the deck.
+**Two tutors, kept.** [Demonic Tutor](https://manamap.seanmacrae.com/viz/index.html?cards=Demonic+Tutor) and [Vampiric Tutor](https://manamap.seanmacrae.com/viz/index.html?cards=Vampiric+Tutor) are here with [Diabolic Intent](https://manamap.seanmacrae.com/viz/index.html?cards=Diabolic+Intent), to fetch the engine piece the hand needs. They find a payoff or an answer, or a missing piece of the loop ([Pitiless Plunderer](https://manamap.seanmacrae.com/viz/index.html?cards=Pitiless+Plunderer), [Ashnod's Altar](https://manamap.seanmacrae.com/viz/index.html?cards=Ashnod%27s+Altar) or [Oathsworn Vampire](https://manamap.seanmacrae.com/viz/index.html?cards=Oathsworn+Vampire)). The Forge AI plays tutors badly, so Forge understates the deck.
 
 **Where it hurts.** The deck is still creature-heavy, and wipes were what ended games 001, 002, 003 and 006. Sequencing matters: hold [Vish Kal, Blood Arbiter](https://manamap.seanmacrae.com/viz/index.html?cards=Vish+Kal%2C+Blood+Arbiter) and [Blood Artist](https://manamap.seanmacrae.com/viz/index.html?cards=Blood+Artist) until the wipe has passed, and do not swing a big lifelinker into a board of indestructible creatures (game 006).
 
@@ -121,7 +122,7 @@ Mostly dual and tri colour so all three colours are ready. Fetches, shocks, pain
 - **Recon (other people's lists, dated):** 10 finding(s) as of 2026-11-20
 - **Proven lines:** 15 of 15 stack scenario(s) checker-passed (✓)
 - **The goldfish — one instrument.** It reads 87 of 98 distinct cards (4 DARK, 7 invisible); no blockers, no removal, no opponents. Its figures below are inputs to a study, never the call.
-Goldfish, 10,000 seeded games, measured on the working list (uncommitted). Each group below is the share of games that have DRAWN it by turn six. No blockers and no removal: read board quality with care.
+Goldfish, 10,000 seeded games, measured on v3.1.0 (V8), 2026-12-01. Each group below is the share of games that have DRAWN it by turn six. No blockers and no removal: read board quality with care.
 
 - share of seeded games where the commander was CAST by turn six: **60%**
 - MEDIAN turn the goldfish kills on, not the mean: **turn 8**
@@ -187,6 +188,8 @@ The first games were on lists before v3.0.0, and the record block counts every g
 ## Change history
 
 <!-- ctx:gen history -->
+- **v3.1.0 · V8** (2026-12-01) — in: Bastion of Remembrance, Belladonna Took, Black Market Connections, Boros Charm, Champion of Dusk, Clever Concealment, Crackling Doom, Dragonskull Summit …; out: Akroma's Will, Anowon, the Ruin Sage, Captivating Vampire, Clavileño, First of the Blessed, Cordial Vampire, Deflecting Swat, Flawless Maneuver, Grim Haruspex …. _threat-v1 merged: front-end drain, sweepers, protection without Edgar, Trouble in Pairs (studies 001-022)_
+  - merge `threat-v1`
 - **v3.0.0 · V7** (2026-11-10) — in: Grim Haruspex, Kalitas, Traitor of Ghet, Midnight Reaper; out: Ancient Tomb, Bloodthirsty Conqueror, Enlightened Tutor, Exquisite Blood. _bracket3-v1 merged: Edgar at bracket 3 — the two-card infinites gone, drain kept_
   - played 2: 1W 0L
 - **v2.1.0 · V6** (2026-10-20) — in: Anowon, the Ruin Sage, Bloodghast, Captivating Vampire, Clavileño, First of the Blessed, Drana and Linvala, Enduring Tenacity, Exotic Orchard, Morbid Opportunist …; out: Bloodtracker, Boros Charm, Cosmos Elixir, Despark, Falkenrath Aristocrat, Florian, Voldaren Scion, Gifted Aetherborn, Herald's Horn …. _mean-v2 merged 2026-10-20: the profile package, four proactive-denial Vampires, Bloodghast, a land pass — fourteen swaps on the scan-confirmed v2.0.1_
@@ -244,4 +247,4 @@ Kept on purpose: [Vish Kal, Blood Arbiter](https://manamap.seanmacrae.com/viz/in
 - 2026-11-11 · Keeper · pilot log 007: identity — Vampires are the FUEL, not the engine; threat-v1 staged
 - 2026-11-13 · Keeper · pilot log 008: first win on v3.0.0 at Steven's; cheap vampires are fodder, converters (Blood Artist, Crossway Troublemakers, Ashnod's Altar) turn them into value
 - 2026-11-13 · Keeper · pilot direction 2026-11-13: front-end drain, protection for the A team, removal with fangs, 35 lands; threat-v1 open
-- 2026-12-01 · Keeper · deck change: threat-v1 merged as v3.1.0
+- 2026-12-01 · Keeper · correction: stack 015's four-piece loop is in the 99
