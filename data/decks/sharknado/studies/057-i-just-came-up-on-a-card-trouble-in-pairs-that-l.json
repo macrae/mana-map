@@ -1,0 +1,263 @@
+{
+  "id": "057",
+  "slug": "sharknado",
+  "branch": "jaws-v1",
+  "question": "I just came up on a card \"Trouble in Pairs\" that looks possibly amazing in Shabraz",
+  "opened": "2026-12-01",
+  "decided_at": "2026-12-01",
+  "cards": [
+    "Trouble in Pairs"
+  ],
+  "swap": null,
+  "contributions": [
+    {
+      "agent": "strategist",
+      "model": "sonnet",
+      "text": "# Study 057: Trouble in Pairs in sharknado (jaws-v1) -- strategist\n\n**Answer: no change for now. It is a real engine card, not a clear, obvious upgrade. It is a fourth copy of a job the list already does, and no slot is visibly its worst.**\n\n- EVIDENCE (S-123cae32-04, -05): oracle text is as the pilot quoted. Its nearest in-deck neighbours by function are Rhystic Study (0.95), Faerie Mastermind (0.93) and Archmage Emeritus (0.92). Rhystic Study and Faerie Mastermind are both in jaws-v1.\n- EVIDENCE (S-123cae32-06): the goldfish can read it. Its rows (S-123cae32-08..14) show a worse profile, but the facts do not say which swap that is. I quote none of them for or against, and the goldfish has no opponents to trigger the card anyway.\n- ARGUMENT, for: it needs no tax payment. Rhystic Study can be paid for, and a table that always pays blanks it. Trouble in Pairs triggers once per opponent per turn on each of three events: attacking with 2+ creatures, a 2nd draw, and a 2nd spell.\n- ARGUMENT, for: a wheel gives each opponent one trigger, not seven. \"Draws their second card\" fires once per turn per player. So Wheel of Fortune or Windfall is worth about 3 cards on a 4-player table, plus Shabraz counters. The A table (Purphoros, Krenko, Tiny Bones) casts several spells a turn, so the second-spell clause fires on ordinary turns.\n- ARGUMENT, against: this is the same slot as Rhystic Study, Faerie Mastermind, Consecrated Sphinx and Teferi's Ageless Insight. The pilot's own critique is \"the card draw and discard is laborious... convoluted\" (007) and \"too many wheels, not enough permanent spells\". A fourth passive enchantment adds to the first problem and only partly fixes the second.\n- ARGUMENT, against: it is a 4-mana do-nothing turn at a table that kills the player who does nothing (008, 009: died holding Treasure instead of casting Humans). It adds no body, no flyer and no blocker (strategy:card-advantage.plan-draw says on-plan draw fails with the plan and refills with it, so the deck wants steady draw only in the engine-less hand).\n- ARGUMENT, mana: WW at 4 cmc in a WUR, 38-land deck with many duals is castable but not free. Karsten's budget for 1CC is about 29 sources at 90% in a 40-land 99 (strategy:deckbuilding.mana-base.color-sources). I did not count the list's W sources. That needs `mana-analysis`.\n- If it belongs, the slot to test is Conspiracy Theorist, the least engine-aligned draw card on the list. I have no evidence ranking it as the weakest card, so I name it only as the first `try` candidate. I would not name Faerie Mastermind: it is a 2-drop flyer that did work in 009, and the pilot wants bodies.\n- Lightest test: `try sharknado --branch jaws-v1 --out \"Conspiracy Theorist\" --in \"Trouble in Pairs\"`. The goldfish cannot judge its upside, so a study call would rest on the pilot's reading of it.\n\nopen: does the pilot want a fourth passive draw enchantment, or a body? A /research-strategy topic: \"symmetrical-draw punisher enchantments (Rhystic, Trouble in Pairs, Esper Sentinel) at bracket-3 A tables\".\n\nran:\n- .venv/bin/manamap pilot study sharknado show 057 --facts\n- .venv/bin/manamap pilot context sharknado --slice summary pilot\n- .venv/bin/manamap pilot card-dossier sharknado \"Trouble in Pairs\" --branch jaws-v1\n- .venv/bin/manamap pilot query-strategy \"Rhystic Study style draw engine punishing opponents card draw\" --json\n- .venv/bin/manamap pilot query-strategy \"color requirements WW in three-colour deck mana base double pip\" --json",
+      "cites": {
+        "facts": [
+          "S-123cae32-04",
+          "S-123cae32-06",
+          "S-123cae32-08"
+        ],
+        "strategy": [
+          "strategy:card-advantage.plan-draw",
+          "strategy:deckbuilding.mana-base.color-sources"
+        ],
+        "rules": []
+      },
+      "added_at": "2026-12-01T11:11:17-08:00",
+      "from": "data/decks/sharknado/.agent-out/strategist-study057.md"
+    },
+    {
+      "agent": "deck-doctor",
+      "text": "# Study 057: Trouble in Pairs on jaws-v1 (deck-doctor, prescribe)\n\n**Call: NO CHANGE.** It is a strong card and it fits Shabraz. It is not a clear, obvious upgrade for this list. It adds a fifth engine that draws off the table to the deck's most over-served axis. It does not touch what the log says loses games: a slow start, no board until turn four, and being raced.\n\n## Is it in the list's lane? Yes. Here is what it does on jaws-v1\n- **Legal and fits the deck:** it is mono-W, Commander-legal and not a Game Changer (`cards.csv game_changer: False`). jaws-v1 stays at 3 Game Changers (Consecrated Sphinx, Rhystic Study, Smothering Tithe) and bracket 3.\n- **Each card it draws is a Shabraz counter and 1 life.** Shabraz: \"Whenever you draw a card, put a +1/+1 counter on Shabraz and you gain 1 life.\"\n- **Three cards in the list multiply it** (read from oracle text; none of these lines has a stack):\n  - Bard, King of Dale turns each of its draws into two. Bard replaces every draw except the first in your draw step.\n  - Krang, the All-Powerful triggers its second-draw clause an additional time, because that trigger is caused by a player drawing a card. Its attack clause and spell clause are not doubled.\n  - Irencrag Pyromancer deals 3 damage whenever it is your second draw of the turn. Two triggers on one opponent's turn do that.\n- **Grand Abolisher works against it.** Opponents cannot cast spells on your turn, so the second-spell clause only fires on their turns. That is minor.\n\n## Which wheels and draw-sevens trigger it: four reliably, two more on conditions\nI checked every card in jaws-v1 whose text makes an opponent draw. \"Draws their second card each turn\" fires **once per opponent per turn**, not once per card. A wheel at a four-player table is therefore **3 cards**: 6 with Bard out, and 3 more with Krang out.\n- **Reliable (4):** Wheel of Fortune, Windfall (when the biggest hand discarded is 2 or more), Magus of the Wheel, Jace's Archivist (repeatable, {U} each turn).\n- **Conditional (2):**\n  - Will of the Jeskai: each opponent *may* discard and draw five, so it is their choice.\n  - Prismari Command: its draw-two mode aimed at one opponent is 1 trigger.\n- **Do not trigger it:**\n  - Teferi's Ageless Insight only doubles your own draws.\n  - Willie Lumpkin's gift is one card on your turn, which is that opponent's first draw.\n  - Faerie Mastermind's {3}{U} gives each player one card. It only triggers on an opponent's own turn, after their draw step.\n- **The overlap:** Faerie Mastermind already has the same second-card clause, so every wheel already pays 3 cards through it. Trouble in Pairs doubles that. Its two other clauses (2+ attackers at you, a second spell) are what is new.\n\n## WW sources on jaws-v1\n- **The only WW card in jaws-v1 is Grand Abolisher.** I checked the mana cost of every card. Blade Historian's {R/W} hybrid pips do not need white.\n- **White sources: 22** (deck-audit `colour-sources`, W have 22 against target 22). That is 19 lands plus 3 rocks.\n  - **The 19 lands:** Adarkar Wastes, Arid Mesa, Battlefield Forge, City of Brass, Clifftop Retreat, Command Tower, Exotic Orchard, Flooded Strand, Hallowed Fountain, Inspiring Vantage, Mana Confluence, Needleverge Pathway, Polluted Delta, Raugrin Triome, Rugged Prairie, Sacred Foundry, Scalding Tarn, Sea of Clouds, Spire of Industry.\n  - **The 3 rocks:** Arcane Signet, Talisman of Conviction, Fellwar Stone.\n- **Several of those are conditional:**\n  - The four fetches all look for the same three white duals (Hallowed Fountain, Sacred Foundry, Raugrin Triome).\n  - Exotic Orchard and Fellwar Stone depend on the opponents' lands.\n  - Spire of Industry needs an artifact.\n  - Needleverge is W only if you play its back face.\n  - Rugged Prairie makes WW from one land.\n- **On-curve odds:** white on curve is 0.866 from lands only and 0.907 with rocks (`mana_analysis.json` on the branch). Those figures are for white as the bench sizes it, which is one pip. **No artifact computes the odds of WW on turn four.** `try` says colour sources are \"unchanged\" after the swap, but that is because the sizing quorum ignores one more WW card. It is not evidence that WW is easy. Blue is already the short colour: 34 against 36.\n\n## Why it is not a clear upgrade\n- **Card draw is the axis this list has the most of.** deck-audit `card-advantage`: **25** against a floor of 10 (\"36–38 lands, 10–12 ramp, 10 card draw, 10–12 targeted removal, 3–4 board wipes\", strategy:deckbuilding.ratios). It also lists 7 more cards as possibly uncounted. Rhystic Study, Faerie Mastermind, Consecrated Sphinx and Smothering Tithe already pay off on what the table does.\n- **The log's losses are about speed, not cards.**\n  - Out of 9 entries: raced 4 (003, 004, 005, 009), combo 3 (002, 006, 008), stalled 1 (007), won 1 (001).\n  - Two entries say the same thing: 008 was a turn-four clock at the A table, and 009 had \"no board until about turn four and took everyone's attacks\".\n  - Its four mana buys no body, no blocker and no flyer. The pilot said \"too many wheels, not enough permanent spells\". The strategy corpus adds: \"if games are ending between turns 6-9, this slow drip card advantage just isn't all that impressive\" (Zaccagnino, quoted in strategy:card-advantage.plan-draw).\n- **Its best day is a day the deck is already winning.** Entry 006's \"36 Treasures and NO cards\" is the case for it. But that game was on v2.2.0 (Mystic Remora, no Mastermind/Sphinx package). jaws-v1 already turns opponents' draws into cards.\n- **The precedent is consistent:** studies 049 (Ominous Seas), 054 (Alhammarret's Archive) and 055 (Monologue Tax) were all no-change for the same reason, an engine piece added to engines. Trouble in Pairs is the strongest of the four. \"Strongest of a no-change class\" is still not \"obvious\".\n\n## If he wants it anyway, the one cut is Mask of Memory\n- **Why Mask:**\n  - It is the other non-creature draw piece, so the creature count (27) does not drop. Cutting a 2-drop Human like Conspiracy Theorist or Faerie Mastermind would make the \"turns without a creature\" problem worse.\n  - Its job is partly covered. Enduring Curiosity draws on a combat hit for *every* creature, at flash speed, with no equip cost.\n  - Mask itself is conditional: 2 to cast, then a sorcery-speed equip for {1}, and it only pays on a hit.\n- **What the cut costs:**\n  - A cheap 2+1 draw piece goes, and a 4-mana WW card replaces it. That is a curve hit.\n  - Each connected hit stops paying draw 2 / discard 1. That is two Shabraz counters, plus a discard for Brallin's ping and counter, Monument to Endurance, Inti and Conspiracy Theorist.\n  - The pilot named Mask in Q042 as a cheap sink he wanted.\n  - It is in no checker-passed stack (`stacks/` has no Mask of Memory), so nothing verified is orphaned.\n  - Difficulty: **contested**.\n- **Why not Teferi, Master of Time:** it is the same cost, but it loots once on *every* player's turn. That is up to four draws and discards a round, each one a Shabraz counter and a Brallin ping. It is also 1 of the 8 protection pieces, and its −3 is a creature answer. It is a better Shabraz engine than Trouble in Pairs at a table that does not draw twice.\n\n## The goldfish: not evidence on this card, and it has a bug\n- **The study's goldfish rows (S-123cae32-08..14) are the BRANCH against the sleeved list, not this card.** Damage @T10 −90.32 and extra cards −5.65 are about jaws-v1 as a whole.\n- **The \"seen\" coverage is wrong.** I probed the goldfish profiles directly:\n  - `combat_profile` gives `attack_draw: 1`. It reads \"Whenever an opponent attacks you … you draw a card\" as a draw on *our* attack.\n  - `draw_profile` marks the card `unmodelled`.\n  - So the goldfish gives it a draw it never makes and models none of its three real clauses.\n- **The `try` screens show a worse card even with that free draw:**\n  - In for Mask of Memory: extra cards by T8 21.4 → 20.3 [−1.2, −1.0].\n  - In for Teferi: 21.4 → 19.4 [−2.1, −1.8].\n  - These are a misread, not a measurement. Nothing here rests on them.\n- **Fix to queue (fix-the-blind-spot):**\n  - The combat reader's attack window should exclude \"an opponent attacks you\".\n  - `_EVENT_TRIGGER_RE` should read the \"draws their second card each turn\" clause when it sits inside a compound \"whenever an opponent X, Y, or Z\" trigger.\n  - `model_coverage` should not call a card \"seen\" when every clause it has is unmodelled or misread.\n\n## Gaps\n- No log entry counts opponents' second spells, second draws or multi-creature attacks per turn, so the card's trigger rate at either table is argument only. One night of tally marks at Oliver's would settle it.\n- No artifact computes WW-by-turn-four odds for jaws-v1.\n\nran: study show 057 --facts; deck-notes list; log_annotations.json and log_causes.json; deck-facts --branch jaws-v1; deck-audit --branch jaws-v1; try --branch jaws-v1 (TiP for Mask of Memory, Loran's Escape and Teferi, Master of Time); card-dossier; goldfish_profiles probe; the jaws-v1 cards.json oracle text; lookup of studies 049/053/054/055/056 and strategist-study057.md.",
+      "cites": {
+        "facts": [
+          "S-123cae32-08"
+        ],
+        "strategy": [
+          "strategy:card-advantage.plan-draw",
+          "strategy:deckbuilding.ratios"
+        ],
+        "rules": []
+      },
+      "added_at": "2026-12-01T11:17:15-08:00",
+      "from": "data/decks/sharknado/.agent-out/deck-doctor-study057.md"
+    }
+  ],
+  "call": {
+    "decision": "no-change",
+    "decided_by": [
+      "pilot",
+      "strategist",
+      "deck-doctor"
+    ],
+    "pilot_words": "no change on sharknado, keep it",
+    "reading": "",
+    "at": "2026-12-01"
+  },
+  "slug_name": "i-just-came-up-on-a-card-trouble-in-pairs-that-l",
+  "facts": [
+    {
+      "id": "S-123cae32-01",
+      "kind": "record",
+      "text": "9 game(s): 0W 6L; how they ended: raced 4, combo 3, stalled 1, won 1",
+      "tier": "data",
+      "source": "log.jsonl + log_causes.json",
+      "as_of": "2026-11-12",
+      "n": 9,
+      "figure": {
+        "win": 0,
+        "loss": 6
+      }
+    },
+    {
+      "id": "S-123cae32-02",
+      "kind": "deckcheck",
+      "text": "DeckCheck bracket 3 score 39/96 as of 2026-10-28 (an older list)",
+      "tier": "data",
+      "source": "deckcheck.json",
+      "as_of": "2026-10-28",
+      "figure": 39
+    },
+    {
+      "id": "S-123cae32-03",
+      "kind": "recon",
+      "text": "recon as of 2026-11-20: Nobody builds Shabraz-first at scale on the PAIR. EDHREC's 3,974 Brallin//Shabraz decks are a wheel/discard deck in every filter the brief asked for: the Upgraded (bracket 3, 339 decks) page's top non-mana cards are Windfall 74%, Faithless Looting 70%, Frantic",
+      "tier": "coach",
+      "source": "deck_recon.json",
+      "as_of": "2026-11-20"
+    },
+    {
+      "id": "S-123cae32-04",
+      "kind": "oracle",
+      "text": "Enchantment · {2}{W}{W} — If an opponent would begin an extra turn, that player skips that turn instead. Whenever an opponent attacks you with two or more creatures, draws their second card each turn, or casts their second spell each turn, you draw a card.",
+      "tier": "data",
+      "source": "cards.csv",
+      "card": "Trouble in Pairs"
+    },
+    {
+      "id": "S-123cae32-05",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: Rhystic Study (0.95), Faerie Mastermind (0.93), Archmage Emeritus (0.92)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "Trouble in Pairs",
+      "neighbours": [
+        {
+          "name": "Rhystic Study",
+          "score": 0.9514
+        },
+        {
+          "name": "Faerie Mastermind",
+          "score": 0.9285
+        },
+        {
+          "name": "Archmage Emeritus",
+          "score": 0.9166
+        }
+      ]
+    },
+    {
+      "id": "S-123cae32-06",
+      "kind": "coverage",
+      "text": "goldfish: seen",
+      "tier": "data",
+      "source": "model_coverage.card_state",
+      "card": "Trouble in Pairs",
+      "state": "seen",
+      "channels": [
+        "combat"
+      ]
+    },
+    {
+      "id": "S-123cae32-07",
+      "kind": "decision",
+      "text": "decision 022 propose (2026-11-30)",
+      "tier": "coach",
+      "source": "decisions.jsonl",
+      "as_of": "2026-11-30"
+    },
+    {
+      "id": "S-123cae32-08",
+      "kind": "goldfish_profile",
+      "text": "goldfish, 1 of 1 named card(s) read: 6 rows better, 9 worse, 3 no call over 10000 paired games. No blockers, no removal, no opponents: the rows are one input, never the call.",
+      "tier": "data",
+      "source": "branches/jaws-v1/net_change.json",
+      "instrument": "goldfish",
+      "current": true,
+      "coverage_share": 1.0,
+      "n": 10000
+    },
+    {
+      "id": "S-123cae32-09",
+      "kind": "goldfish_row",
+      "text": "damage @T10: 309.97 -> 219.65, a change of -90.32 (-29%) [-98.4878, -82.1512] — worse",
+      "tier": "data",
+      "source": "branches/jaws-v1/net_change.json#damage @T10",
+      "instrument": "goldfish",
+      "figure": -90.3195,
+      "ci95": [
+        -98.4878,
+        -82.1512
+      ],
+      "measure": "damage @T10",
+      "verdict": "worse"
+    },
+    {
+      "id": "S-123cae32-10",
+      "kind": "goldfish_row",
+      "text": "killed by T10: no call — the gap of 0.001 is smaller than the 0.003 this run can resolve [-0.0027, 0.0009] — noise",
+      "tier": "data",
+      "source": "branches/jaws-v1/net_change.json#killed by T10",
+      "instrument": "goldfish",
+      "figure": -0.0009,
+      "ci95": [
+        -0.0027,
+        0.0009
+      ],
+      "measure": "killed by T10",
+      "verdict": "noise"
+    },
+    {
+      "id": "S-123cae32-11",
+      "kind": "goldfish_row",
+      "text": "board power @T6: 17.17 -> 16.56, a change of -0.61 (-4%) [-0.8778, -0.3396] — worse",
+      "tier": "data",
+      "source": "branches/jaws-v1/net_change.json#board power @T6",
+      "instrument": "goldfish",
+      "figure": -0.6087,
+      "ci95": [
+        -0.8778,
+        -0.3396
+      ],
+      "measure": "board power @T6",
+      "verdict": "worse"
+    },
+    {
+      "id": "S-123cae32-12",
+      "kind": "goldfish_row",
+      "text": "extra cards by T8: 26.95 -> 21.30, a change of -5.65 (-21%) [-6.0321, -5.2643] — worse",
+      "tier": "data",
+      "source": "branches/jaws-v1/net_change.json#extra cards by T8",
+      "instrument": "goldfish",
+      "figure": -5.6482,
+      "ci95": [
+        -6.0321,
+        -5.2643
+      ],
+      "measure": "extra cards by T8",
+      "verdict": "worse"
+    },
+    {
+      "id": "S-123cae32-13",
+      "kind": "goldfish_row",
+      "text": "missed drop by T5: 31 games in 100 -> 34 in 100, a swing of 3 games per 100 [0.0171, 0.0335] — worse",
+      "tier": "data",
+      "source": "branches/jaws-v1/net_change.json#missed drop by T5",
+      "instrument": "goldfish",
+      "figure": 0.0253,
+      "ci95": [
+        0.0171,
+        0.0335
+      ],
+      "measure": "missed drop by T5",
+      "verdict": "worse"
+    },
+    {
+      "id": "S-123cae32-14",
+      "kind": "goldfish_row",
+      "text": "mulliganed: 18 games in 100 -> 19 in 100, a swing of 1 games per 100 [0.0063, 0.0171] — worse",
+      "tier": "data",
+      "source": "branches/jaws-v1/net_change.json#mulliganed",
+      "instrument": "goldfish",
+      "figure": 0.0117,
+      "ci95": [
+        0.0063,
+        0.0171
+      ],
+      "measure": "mulliganed",
+      "verdict": "worse"
+    }
+  ],
+  "goldfish_coverage": {
+    "named": 1,
+    "seen": [
+      "Trouble in Pairs"
+    ],
+    "partial": [],
+    "dark": [],
+    "invisible": [],
+    "unknown": [],
+    "share": 1.0
+  },
+  "absent": [],
+  "decklist_sha256": "48a37719c5fd1e02c13be00a71183225a81619a19ae9620f8159f9de32199820",
+  "base_decklist_sha256": "55ebf09cf33fe6ea4303b8f4d0fec52a3237bb8b3e7cf90901f1ad3df5539969",
+  "_meta": {
+    "v": 1,
+    "built_at": "2026-12-01T11:35:07-08:00",
+    "facts": 14
+  }
+}

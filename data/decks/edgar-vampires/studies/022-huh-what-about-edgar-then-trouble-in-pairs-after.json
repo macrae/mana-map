@@ -1,0 +1,274 @@
+{
+  "id": "022",
+  "slug": "edgar-vampires",
+  "branch": "threat-v1",
+  "question": "huh... what about Edgar then?!?! [Trouble in Pairs, after Sharknado study 057 read no change]",
+  "opened": "2026-12-01",
+  "decided_at": "2026-12-01",
+  "cards": [
+    "Trouble in Pairs"
+  ],
+  "swap": null,
+  "contributions": [
+    {
+      "agent": "strategist",
+      "model": "sonnet",
+      "text": "Verdict: no change. Trouble in Pairs is not a clear, obvious upgrade for Edgar, and the pilot only takes those. I did not write data/decks/edgar-vampires/.agent-out/strategist-study022.md because my charter is read-only; the full answer is below.\n\nEvidence (study 022 facts):\n- The goldfish read the card and found 7 rows worse, 7 better and 4 no call over 10,000 paired games (S-df38bccb-08). It has no opponents or blockers, so it cannot settle this, but it gave no sign of a lift.\n- Damage @T10 fell 44.71 to 38.01, a change of -6.70 [-7.59, -5.82] (S-df38bccb-09).\n- Board power @T6 fell 11.70 to 9.99, a change of -1.72 (S-df38bccb-11).\n- Extra cards by T8 fell 2.94 to 2.59, a change of -0.35 [-0.43, -0.27] (S-df38bccb-12). That is the pilot's draw axis moving the wrong way.\n- The facts do not name which cut was paired with the card, so the cost is not isolated.\n\nArgument:\n- Draw shape: Trouble in Pairs pays only when opponents act (second spell, second draw, a two-creature attack). It is a bet on their behaviour, not on the deck's own plan. strategy:card-advantage.plan-draw says a deck that empties its hand by turn 7 wants steady draw and on-plan draw split. Edgar's on-plan draw already comes from tokens, deaths and gain: Caretaker's Talent and Welcoming Vampire. Welcoming Vampire is the card Trouble in Pairs is closest to in the deck (0.93, S-df38bccb-05). Phyrexian Arena (0.90) is steady and does not depend on opponents. Trouble in Pairs is neither.\n- Tempo and colour: At {2}{W}{W} it is four mana of do-nothing on the turns the deck wants to be casting Vampires for Edgar's eminence tokens. WW is a real cost in a Mardu list with a lean red touch. The branch's white sources (Godless Shrine, Caves of Koilos, Concealed Courtyard) can cast it. But the pilot's games are lost to wipes and clocks, not dry hands. The extra-turn skip is a minor upside.\n- threat-v1: The branch has no Phyrexian Arena, Midnight Reaper or Grim Haruspex; the sleeved list has all three. If anything the branch is thin on steady draw, so the card to look at is Arena-type draw, not a conditional one. That is a separate question.\n- No cut: Vish Kal is on protected.json, and Elspeth, Crossway, Tithe Drinker and Master of Dark Rites are the pilot's keeps. Any other cut trades a working slot for an untested conditional draw, which is the \"an addition is not a reliable experiment\" pattern (strategy:conversion.substitution).\n- Cheapest test if the pilot insists: `try edgar-vampires --branch threat-v1 --out \"<weakest draw or filler slot>\" --in \"Trouble in Pairs\"`. The result is a floor, not a verdict.\n\nopen: Does Edgar want steady draw in threat-v1, now that Arena, Reaper and Haruspex are absent from the branch? A `/research-strategy` topic would be \"steady vs on-plan draw split for typal aristocrats\".\n\nran:\n- manamap pilot study edgar-vampires show 022 --facts\n- manamap pilot context edgar-vampires --slice summary pilot\n- manamap pilot query-strategy \"extra card draw enchantment symmetrical punisher draw engine Trouble in Pairs\" --json\n- grep of data/decks/edgar-vampires/decklist.txt, branches/threat-v1/decklist.txt and protected.json",
+      "cites": {
+        "facts": [
+          "S-df38bccb-05",
+          "S-df38bccb-08",
+          "S-df38bccb-09",
+          "S-df38bccb-11",
+          "S-df38bccb-12"
+        ],
+        "strategy": [
+          "strategy:card-advantage.plan-draw",
+          "strategy:conversion.substitution"
+        ],
+        "rules": []
+      },
+      "added_at": "2026-12-01T11:27:35-08:00",
+      "from": "data/decks/edgar-vampires/.agent-out/strategist-study022.md"
+    },
+    {
+      "agent": "deck-doctor",
+      "text": "# Study 022: Trouble in Pairs on threat-v1 (deck-doctor, prescribe)\n\n**Call: UPGRADE. Trouble in Pairs in, Susurian Voidborn out. Lands stay at 35.**\nFor Sharknado this card was a fifth copy of a job that deck already does well. Edgar is the other case. Draw is Edgar's under-target axis and its recurring cause of losses, and this card draws in the one spot where the list's own draw stops: after a creature wipe.\n\n**What decided it:** the captain's log (the same loss shape in four entries), the audit's card-advantage axis, and dated recon (running out of gas is the archetype's named failure mode). **The goldfish did not decide it.** It reads \"an opponent attacks you\" as our own attack, so its rows on this card (S-df38bccb-08..14: 7 better, 7 worse) are not evidence either way and are not used here.\n\n## The question against the evidence\n- **The log shows a recurring loss shape.** The deck has an empty hand after a wipe and no way to rebuild.\n  - 001: \"needed one more vampire and had nothing\".\n  - 002: \"vampires on board, nothing in hand, and no way to rebuild after each wipe\".\n  - 003: \"it is not a new finding, it is the finding, again\".\n  - 006: \"get out to turn eight, nine, ten and not have enough cards in hand\".\n  - Causes on record (S-df38bccb-01): wipe 3, stalled 1, combo 1, raced 1, won 1.\n- **Caveat on the log:** all four of those entries are on lists before v3.0. The only v3.0 game (008) was a win. threat-v1 has already added Skullclamp, Black Market Connections and Champion of Dusk, and cut Phyrexian Arena. So the finding comes from older lists, and this branch has not been tested at the table.\n- **The audit (threat-v1):** card-advantage is **UNDER, 7 copies (target >= 10)**. The cited rule is strategy:deckbuilding.ratios: \"36–38 lands, 10–12 ramp, 10 card draw, 10–12 targeted removal, 3–4 board wipes\".\n  - The audit's own probe note flags 10 possibly uncounted cards. Read card by card, Black Market Connections, Champion of Dusk, Castle Locthwain and Minas Tirith are real draw. Twilight Prophet and Belladonna Took draw only under conditions. Anje, Bloodtithe Harvester, Lethal Scheme and the cycling lands only filter.\n  - So the axis is softer than \"7\" suggests. It is not over-filled the way Sharknado's was.\n- **Engine block:** \"A draw engine drawn\" has 7 cards. Its assembled rate is 73.5%, and 62.0% by turn 6.\n- **Recon (as_of 2026-11-20, dated):** under known failure modes it lists \"Running out of gas… these colours lack strong card draw\". It also quotes Perry: \"once the board is cleared and hands are low, your individual card quality should pull you ahead\". That is the post-wipe state this card is built for. Trouble in Pairs is not named in recon. The recon supports the gap, not this specific card.\n\n## Why this card and not \"more of the same\"\nI checked all seven draw-engine cards for what each one needs in order to draw:\n- **Need our own creatures or deaths:** Welcoming Vampire, Morbid Opportunist, Skullclamp, Champion of Dusk (X = our Vampires), Liliana (our creatures dying).\n- **Needs our own tokens entering:** Caretaker's Talent.\n- **Needs nothing from our board, but costs 2 life per card:** Black Market Connections.\n\n**None of the seven draws off the opponents.** Trouble in Pairs is the only one. It triggers when an opponent:\n- casts a second spell in a turn,\n- draws a second card in a turn, or\n- attacks us with two or more creatures.\n\nAt a four-seat table those all happen most often right after a wipe, when everyone rebuilds. It is an enchantment, so the creature wipes in this pod leave it alone (Toxic Deluge and Meathook are ours anyway). Log 001 makes Edgar the archenemy (\"the whole table decided Markov was the problem immediately\"), so the attack clause should fire too. How many cards it draws per round depends on the table, and no instrument here can measure it. That is a judgment, labelled as one.\n\n## Mana: the WW\n- threat-v1 has **23 white sources** (21 lands and 2 rocks). I computed this in memory with `mana_analysis.analyze(branch='threat-v1')` without writing anything. The tracked mana_analysis.json is stale against this list (the audit's note says so), and it reads 24.\n- The audit's Karsten W target is 22, written for one pip. `manabase.sources_needed(2, 4)` asks **33** sources for WW on turn 4 at 90%. **So the deck cannot reliably cast this on curve.**\n- My own hypergeometric check, counting only those 23 sources, on the play: two white sources seen by turn 4 about 0.73, by turn 5 about 0.78, by turn 6 about 0.82. This is my estimate, not an artifact figure.\n- That is acceptable for an engine that wants to land on turn 5 or 6, after the board. The deck already runs three WW cards (Clever Concealment, Drana and Linvala, Elspeth). Cutting a mono-B card does not change the land count (35, still inside the 35-36 rule).\n\n## The one cut: Susurian Voidborn ({2}{B}), difficulty: contested\n- **Why:** it is one of eight cards in the drain-on-death component, the deck's deepest non-Vampire component (8 cards, measured 86.3%). It is one of only two of the eight that drain a single target opponent (Blood Artist is the other). Bastion, Cruel Celebrant, Elas il-Kor, Meathook, Vraan and Zulaport hit each opponent. It appears in none of the 15 stack files (grep), so nothing verified rests on it.\n- **cost_of_cutting:** one Vampire body, which means:\n  - one fewer eminence trigger and one less to Champion of Dusk's X,\n  - the only drainer that also triggers on our own artifacts dying (Treasure from Black Market Connections, Blood tokens from Anje and Bloodtithe Harvester),\n  - a {B} warp mode for a cheap hit-and-run drain.\n  - Drain-on-death drops from 8 cards to 7. The cut moves one pip from B to W.\n- **orphans_stack:** none.\n\n**Cuts I rejected:**\n- **Urza's Incubator:** ramp is already UNDER (8 against 10-12), and it is one of only 4 rocks.\n- **Lethal Scheme:** interaction-breadth is UNDER.\n- **Drana and Linvala:** the hoser for Krenko and Sharpshooter activations.\n- **Sanctum Seeker:** recon's top non-combat finisher at 71.1%, and it appears in stacks 001/003/005/007.\n- **The keeps:** Vish Kal, Elspeth, Crossway, Tithe Drinker and Master of Dark Rites are not touched.\n\n## Bracket\nTrouble in Pairs is not a Game Changer (`cards.csv game_changer: False`), and it opens no combo line. Bracket floor stays 3. Its extra-turn clause is a free rider.\n\n## Open questions\n- **goldfish:** fix the \"an opponent attacks you\" misread, so the card's opponent-side triggers are modelled or marked DARK instead of being read as our own attack. Until then no `try` row on this card counts as evidence.\n- **forge-cast-check** before any Forge arm that includes it. Whether the AI casts a non-board enchantment is unproven.\n- **The table:** after the swap, log how many cards it draws per round at Oliver's and at Steven's. One game is an anecdote. Three games make a finding.\n\n## Gaps\n- No artifact measures what it draws per round. The call rests on the log, the audit and recon, not on a number.\n- The \"runs out of steam\" entries come from lists before v3.0. threat-v1's own draw has no games logged yet.",
+      "cites": {
+        "facts": [
+          "S-df38bccb-01",
+          "S-df38bccb-08"
+        ],
+        "strategy": [
+          "strategy:deckbuilding.ratios"
+        ],
+        "rules": []
+      },
+      "added_at": "2026-12-01T11:29:37-08:00",
+      "from": "data/decks/edgar-vampires/.agent-out/deck-doctor-study022.md"
+    }
+  ],
+  "call": {
+    "decision": "approve",
+    "decided_by": [
+      "pilot",
+      "deck-doctor",
+      "log"
+    ],
+    "pilot_words": "yes, put it into Edgar and Susurian Voidborn out!",
+    "reading": "",
+    "at": "2026-12-01"
+  },
+  "slug_name": "huh-what-about-edgar-then-trouble-in-pairs-after",
+  "facts": [
+    {
+      "id": "S-5179f326-01",
+      "kind": "record",
+      "text": "8 game(s): 1W 5L; how they ended: wipe 3, combo 1, raced 1, stalled 1, won 1; not yet debriefed: 007",
+      "tier": "data",
+      "source": "log.jsonl + log_causes.json",
+      "as_of": "2026-11-12",
+      "n": 8,
+      "figure": {
+        "win": 1,
+        "loss": 5
+      }
+    },
+    {
+      "id": "S-5179f326-02",
+      "kind": "deckcheck",
+      "text": "DeckCheck bracket 3 score 44/96 as of 2026-11-11",
+      "tier": "data",
+      "source": "deckcheck.json",
+      "as_of": "2026-11-11",
+      "figure": 44
+    },
+    {
+      "id": "S-5179f326-03",
+      "kind": "recon",
+      "text": "recon as of 2026-11-20: Bracket-3 Edgar in late 2026 is a lord-dense Vampire swarm that wins by combat with a drain rider, not a drain deck with Vampires as fuel. EDHREC's 'Upgraded' (bracket 3) filter holds 5,876 self-tagged decks, averages 35 lands and 34 creatures, and its top ten",
+      "tier": "coach",
+      "source": "deck_recon.json",
+      "as_of": "2026-11-20"
+    },
+    {
+      "id": "S-5179f326-04",
+      "kind": "oracle",
+      "text": "Enchantment · {2}{W}{W} — If an opponent would begin an extra turn, that player skips that turn instead. | Whenever an opponent attacks you with two or more creatures, draws their second card each turn, or casts their second spell each turn, you draw a card.",
+      "tier": "data",
+      "source": "cards.json",
+      "card": "Trouble in Pairs"
+    },
+    {
+      "id": "S-5179f326-05",
+      "kind": "staged",
+      "text": "staged 2026-12-01: Susurian Voidborn → Trouble in Pairs — the pilot, 2026-12-01: 'yes, put it into Edgar and Susurian Voidborn out!' (study 022)",
+      "tier": "coach",
+      "source": "branches/threat-v1/branch.json",
+      "card": "Trouble in Pairs",
+      "as_of": "2026-12-01"
+    },
+    {
+      "id": "S-5179f326-06",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: Welcoming Vampire (0.93), Caretaker's Talent (0.91), Phyrexian Arena (0.90)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "Trouble in Pairs",
+      "neighbours": [
+        {
+          "name": "Welcoming Vampire",
+          "score": 0.9297
+        },
+        {
+          "name": "Caretaker's Talent",
+          "score": 0.9076
+        },
+        {
+          "name": "Phyrexian Arena",
+          "score": 0.897
+        }
+      ]
+    },
+    {
+      "id": "S-5179f326-07",
+      "kind": "coverage",
+      "text": "goldfish: seen",
+      "tier": "data",
+      "source": "model_coverage.card_state",
+      "card": "Trouble in Pairs",
+      "state": "seen",
+      "channels": [
+        "combat"
+      ]
+    },
+    {
+      "id": "S-5179f326-08",
+      "kind": "decision",
+      "text": "decision 021 propose (2026-11-30)",
+      "tier": "coach",
+      "source": "decisions.jsonl",
+      "as_of": "2026-11-30"
+    },
+    {
+      "id": "S-5179f326-09",
+      "kind": "goldfish_profile",
+      "text": "goldfish, 1 of 1 named card(s) read: 7 rows better, 5 worse, 6 no call over 10000 paired games. No blockers, no removal, no opponents: the rows are one input, never the call.",
+      "tier": "data",
+      "source": "branches/threat-v1/net_change.json",
+      "instrument": "goldfish",
+      "current": true,
+      "coverage_share": 1.0,
+      "n": 10000
+    },
+    {
+      "id": "S-5179f326-10",
+      "kind": "goldfish_row",
+      "text": "damage @T10: 44.71 -> 36.73, a change of -7.98 (-18%) [-8.8617, -7.1001] — worse",
+      "tier": "data",
+      "source": "branches/threat-v1/net_change.json#damage @T10",
+      "instrument": "goldfish",
+      "figure": -7.9809,
+      "ci95": [
+        -8.8617,
+        -7.1001
+      ],
+      "measure": "damage @T10",
+      "verdict": "worse"
+    },
+    {
+      "id": "S-5179f326-11",
+      "kind": "goldfish_row",
+      "text": "killed by T10: 89 games in 100 -> 84 in 100, a swing of 6 games per 100 [-0.0648, -0.0474] — worse",
+      "tier": "data",
+      "source": "branches/threat-v1/net_change.json#killed by T10",
+      "instrument": "goldfish",
+      "figure": -0.0561,
+      "ci95": [
+        -0.0648,
+        -0.0474
+      ],
+      "measure": "killed by T10",
+      "verdict": "worse"
+    },
+    {
+      "id": "S-5179f326-12",
+      "kind": "goldfish_row",
+      "text": "board power @T6: 11.70 -> 9.62, a change of -2.09 (-18%) [-2.2675, -1.9083] — worse",
+      "tier": "data",
+      "source": "branches/threat-v1/net_change.json#board power @T6",
+      "instrument": "goldfish",
+      "figure": -2.0879,
+      "ci95": [
+        -2.2675,
+        -1.9083
+      ],
+      "measure": "board power @T6",
+      "verdict": "worse"
+    },
+    {
+      "id": "S-5179f326-13",
+      "kind": "goldfish_row",
+      "text": "extra cards by T8: no call — the gap of 0.050 is smaller than the 0.113 this run can resolve [-0.1284, 0.0294] — noise",
+      "tier": "data",
+      "source": "branches/threat-v1/net_change.json#extra cards by T8",
+      "instrument": "goldfish",
+      "figure": -0.0495,
+      "ci95": [
+        -0.1284,
+        0.0294
+      ],
+      "measure": "extra cards by T8",
+      "verdict": "noise"
+    },
+    {
+      "id": "S-5179f326-14",
+      "kind": "goldfish_row",
+      "text": "missed drop by T5: no call — the gap of 0.005 is smaller than the 0.015 this run can resolve [-0.0158, 0.0056] — noise",
+      "tier": "data",
+      "source": "branches/threat-v1/net_change.json#missed drop by T5",
+      "instrument": "goldfish",
+      "figure": -0.0051,
+      "ci95": [
+        -0.0158,
+        0.0056
+      ],
+      "measure": "missed drop by T5",
+      "verdict": "noise"
+    },
+    {
+      "id": "S-5179f326-15",
+      "kind": "goldfish_row",
+      "text": "mulliganed: no call — the gap of 0.001 is smaller than the 0.011 this run can resolve [-0.0069, 0.0089] — noise",
+      "tier": "data",
+      "source": "branches/threat-v1/net_change.json#mulliganed",
+      "instrument": "goldfish",
+      "figure": 0.001,
+      "ci95": [
+        -0.0069,
+        0.0089
+      ],
+      "measure": "mulliganed",
+      "verdict": "noise"
+    }
+  ],
+  "goldfish_coverage": {
+    "named": 1,
+    "seen": [
+      "Trouble in Pairs"
+    ],
+    "partial": [],
+    "dark": [],
+    "invisible": [],
+    "unknown": [],
+    "share": 1.0
+  },
+  "absent": [],
+  "decklist_sha256": "950e63a1ae0f35f953af09b6c4b1ab7059a24824194880516eec9758c4cb5f75",
+  "base_decklist_sha256": "1df3a33540a6148a34c9476182cba433c2574ae4f8895c42471b5008d5c4df82",
+  "_meta": {
+    "v": 1,
+    "built_at": "2026-12-01T11:37:14-08:00",
+    "facts": 15
+  }
+}

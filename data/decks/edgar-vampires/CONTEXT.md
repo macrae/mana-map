@@ -184,6 +184,7 @@ The first six games were all on lists before v3.0.0 (the record block counts eve
 ## Studies
 
 <!-- ctx:gen studies -->
+- **022 approve** (pilot, deck-doctor, log) — huh... what about Edgar then?!?! [Trouble in Pairs, after Sharknado study 057 read no change] · on `threat-v1` · 2026-12-01 · goldfish saw 1/1 named cards · “yes, put it into Edgar and Susurian Voidborn out!”
 - **021 approve** (pilot, strategist, deck-doctor) — is threat-v1 good to go as the next version? the pilot: good to go, propose it · on `threat-v1` · 2026-11-30 · “hell yes!!!! bro, sharknado and edgar are good to go, mfer!!! propose those too... we about to pimp out these decks sonn”
 - **020 no-change** (pilot, strategist, deck-doctor) — what about [Mikaeus, the Lunarch] in Edgar · on `threat-v1` · 2026-11-29 · goldfish saw 1/1 named cards · “ok...”
 - **019 approve** (pilot, deck-doctor) — belladonna took for edgar... include legion's landing, duty beyond death, and intangible virtue in the assessment... and what if we transfor · on `threat-v1` · 2026-11-28 · goldfish saw 4/5 named cards · “stage belladonna for markov purifier, hold the rest”
@@ -191,8 +192,7 @@ The first six games were all on lists before v3.0.0 (the record block counts eve
 - **017 no-change** (pilot, deck-doctor) — how about bone-cairn butcher for edgar.. gives 2 1/1 creaturre tokens as fodder on attack with mobilize 2, and gives attacking tokens deatht · on `threat-v1` · 2026-11-27 · goldfish saw 1/1 named cards · “ok... so no on bone-cairn (not enough upside)”
 - **016 approve** (pilot, deck-doctor, strategist) — Drana's Emissary on threat-v1 -- a Vampire that gains life every upkeep, so Oathsworn's graveyard cast is always on and Edgar gets a token - · on `threat-v1` · 2026-11-24 · goldfish saw 2/2 named cards · “no change on emissary ... I understand the value of reassembling skeleton, I really do— but I want to approve, just to m”
 - **015 no-change** (pilot, deck-doctor, strategist) — Zagras, Thief of Heartbeats on threat-v1: other creatures we control have deathtouch (a deathtouch wall of Edgar tokens), a 4/4 flying death · on `threat-v1` · 2026-11-24 · goldfish saw 1/1 named cards · “ok... no change!”
-- **014 approve** (pilot, deck-doctor, rules-question) — Susurian Voidborn on threat-v1: a drain on every creature or artifact death (Treasure and Blood count), and warp — cast it for {B}, recast i · on `threat-v1` · 2026-11-24 · goldfish saw 1/1 named cards · “approve the change”
-- … 13 earlier: `manamap pilot study edgar-vampires list`
+- … 14 earlier: `manamap pilot study edgar-vampires list`
 <!-- /ctx:gen studies -->
 
 ## Change history

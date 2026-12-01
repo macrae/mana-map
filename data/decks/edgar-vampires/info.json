@@ -14,7 +14,7 @@
   "size": 100,
   "lands": 35,
   "status": {
-    "complete": 17,
+    "complete": 16,
     "of": 19,
     "stale": [
       "frame",
@@ -25,7 +25,10 @@
       "mana",
       "benchmark"
     ],
-    "invalid": [],
+    "invalid": [
+      "targets",
+      "studies/"
+    ],
     "verified": true,
     "missing": [],
     "todo": []
@@ -64,22 +67,22 @@
       "state_why": "accepted as v3.1.0 — `deck-branch edgar-vampires merge threat-v1 --write` on the pilot's word",
       "base_moved": null,
       "proposal": {
-        "at": "2026-11-30",
+        "at": "2026-12-01",
         "as_version": "v3.1.0",
         "why": "",
         "base_version": 7,
-        "decklist_sha256": "32911ec2a5f8ecc6557db970e8ec59ea151da6a542a7341be1ce701f538d683e",
+        "decklist_sha256": "950e63a1ae0f35f953af09b6c4b1ab7059a24824194880516eec9758c4cb5f75",
         "accepted_on": {
-          "study": "021",
-          "question": "is threat-v1 good to go as the next version? the pilot: good to go, propose it",
+          "study": "022",
+          "question": "huh... what about Edgar then?!?! [Trouble in Pairs, after Sharknado study 057 read no change]",
           "decision": "approve",
           "decided_by": [
             "pilot",
-            "strategist",
-            "deck-doctor"
+            "deck-doctor",
+            "log"
           ],
-          "pilot_words": "hell yes!!!! bro, sharknado and edgar are good to go, mfer!!! propose those too... we about to pimp out these decks sonnn!!!!",
-          "decklist_sha256": "32911ec2a5f8ecc6557db970e8ec59ea151da6a542a7341be1ce701f538d683e",
+          "pilot_words": "yes, put it into Edgar and Susurian Voidborn out!",
+          "decklist_sha256": "950e63a1ae0f35f953af09b6c4b1ab7059a24824194880516eec9758c4cb5f75",
           "instrument": {
             "state": "profile only",
             "objective": null,
@@ -106,11 +109,11 @@
                   "Sacred Foundry",
                   "Selfless Spirit",
                   "Skullclamp",
-                  "Susurian Voidborn",
                   "Swords to Plowshares",
                   "Teysa Karlov",
                   "The Meathook Massacre",
                   "Toxic Deluge",
+                  "Trouble in Pairs",
                   "Vanishing Verse",
                   "Zulaport Cutthroat"
                 ],
@@ -122,13 +125,82 @@
                 "reads_as": "every add the branch stages was played in its arms"
               },
               "iterations": 10000,
-              "model_version": "3f05b0159354",
+              "model_version": "112c3a86ce7c",
               "seed": 20260826
             },
-            "decklist_sha256": "32911ec2a5f8ecc6557db970e8ec59ea151da6a542a7341be1ce701f538d683e",
+            "decklist_sha256": "950e63a1ae0f35f953af09b6c4b1ab7059a24824194880516eec9758c4cb5f75",
             "current": true
           }
-        }
+        },
+        "history": [
+          {
+            "at": "2026-11-30",
+            "as_version": "v3.1.0",
+            "why": "",
+            "base_version": 7,
+            "decklist_sha256": "32911ec2a5f8ecc6557db970e8ec59ea151da6a542a7341be1ce701f538d683e",
+            "accepted_on": {
+              "study": "021",
+              "question": "is threat-v1 good to go as the next version? the pilot: good to go, propose it",
+              "decision": "approve",
+              "decided_by": [
+                "pilot",
+                "strategist",
+                "deck-doctor"
+              ],
+              "pilot_words": "hell yes!!!! bro, sharknado and edgar are good to go, mfer!!! propose those too... we about to pimp out these decks sonnn!!!!",
+              "decklist_sha256": "32911ec2a5f8ecc6557db970e8ec59ea151da6a542a7341be1ce701f538d683e",
+              "instrument": {
+                "state": "profile only",
+                "objective": null,
+                "grade": null,
+                "reading": null,
+                "harness": {
+                  "cast_proofs": {
+                    "adds": [
+                      "Bastion of Remembrance",
+                      "Belladonna Took",
+                      "Black Market Connections",
+                      "Boros Charm",
+                      "Champion of Dusk",
+                      "Clever Concealment",
+                      "Crackling Doom",
+                      "Dragonskull Summit",
+                      "Elas il-Kor, Sadistic Pilgrim",
+                      "Giver of Runes",
+                      "Isolated Chapel",
+                      "Lethal Scheme",
+                      "Malakir Bloodwitch",
+                      "Oathsworn Vampire",
+                      "Pitiless Plunderer",
+                      "Sacred Foundry",
+                      "Selfless Spirit",
+                      "Skullclamp",
+                      "Susurian Voidborn",
+                      "Swords to Plowshares",
+                      "Teysa Karlov",
+                      "The Meathook Massacre",
+                      "Toxic Deluge",
+                      "Vanishing Verse",
+                      "Zulaport Cutthroat"
+                    ],
+                    "anyway": false,
+                    "floor": false,
+                    "gated_runs": [],
+                    "held": [],
+                    "late": [],
+                    "reads_as": "every add the branch stages was played in its arms"
+                  },
+                  "iterations": 10000,
+                  "model_version": "3f05b0159354",
+                  "seed": 20260826
+                },
+                "decklist_sha256": "32911ec2a5f8ecc6557db970e8ec59ea151da6a542a7341be1ce701f538d683e",
+                "current": true
+              }
+            }
+          }
+        ]
       },
       "base_version": 7,
       "size": 100,
@@ -436,10 +508,6 @@
           "is_new": false
         },
         {
-          "name": "Susurian Voidborn",
-          "is_new": true
-        },
-        {
           "name": "Swamp",
           "is_new": false
         },
@@ -469,6 +537,10 @@
         },
         {
           "name": "Toxic Deluge",
+          "is_new": true
+        },
+        {
+          "name": "Trouble in Pairs",
           "is_new": true
         },
         {
@@ -530,21 +602,24 @@
       ],
       "has_cards": true,
       "study": {
-        "id": "021",
-        "question": "is threat-v1 good to go as the next version? the pilot: good to go, propose it",
+        "id": "022",
+        "question": "huh... what about Edgar then?!?! [Trouble in Pairs, after Sharknado study 057 read no change]",
         "branch": "threat-v1",
-        "file": "021-is-threat-v1-good-to-go-as-the-next-version-the.json",
+        "file": "022-huh-what-about-edgar-then-trouble-in-pairs-after.json",
         "decision": "approve",
         "decided_by": [
           "pilot",
-          "strategist",
-          "deck-doctor"
+          "deck-doctor",
+          "log"
         ],
-        "pilot_words": "hell yes!!!! bro, sharknado and edgar are good to go, mfer!!! propose those too... we about to pimp out these decks sonnn!!!!",
-        "decided_at": "2026-11-30",
-        "opened": "2026-11-30",
+        "pilot_words": "yes, put it into Edgar and Susurian Voidborn out!",
+        "decided_at": "2026-12-01",
+        "opened": "2026-12-01",
         "swap": null,
-        "goldfish_saw": null
+        "goldfish_saw": [
+          1,
+          1
+        ]
       },
       "summary": {
         "title": "Vampires as fuel: drain every death, removal with fangs, draw, a finisher",
@@ -556,8 +631,8 @@
         "state": "profile only",
         "word": "profile only",
         "rose": 7,
-        "fell": 7,
-        "no_call": 4
+        "fell": 5,
+        "no_call": 6
       },
       "measured": true,
       "blind_spots": [
@@ -604,56 +679,54 @@
           "board power @T6",
           "killed by T6",
           "killed by T10",
-          "stall, 2 in a row",
-          "extra cards by T8",
-          "cards in hand @T8"
+          "stall, 2 in a row"
         ],
         "headline": [
           {
             "measure": "damage @T10",
-            "delta": -6.7031,
+            "delta": -7.9809,
             "ci95_diff": [
-              -7.5887,
-              -5.8175
+              -8.8617,
+              -7.1001
             ],
-            "mde": 1.2659,
+            "mde": 1.259,
             "verdict": "worse",
             "unit": "mean",
             "better_is": "higher"
           },
           {
             "measure": "killed by T10",
-            "delta": -0.0355,
+            "delta": -0.0561,
             "ci95_diff": [
-              -0.0439,
-              -0.0271
+              -0.0648,
+              -0.0474
             ],
-            "mde": 0.012,
+            "mde": 0.0124,
             "verdict": "worse",
             "unit": "rate",
             "better_is": "higher"
           },
           {
             "measure": "board power @T6",
-            "delta": -1.7185,
+            "delta": -2.0879,
             "ci95_diff": [
-              -1.8985,
-              -1.5385
+              -2.2675,
+              -1.9083
             ],
-            "mde": 0.2573,
+            "mde": 0.2567,
             "verdict": "worse",
             "unit": "mean",
             "better_is": "higher"
           },
           {
             "measure": "extra cards by T8",
-            "delta": -0.3518,
+            "delta": -0.0495,
             "ci95_diff": [
-              -0.43,
-              -0.2736
+              -0.1284,
+              0.0294
             ],
-            "mde": 0.1118,
-            "verdict": "worse",
+            "mde": 0.1128,
+            "verdict": "noise",
             "unit": "mean",
             "better_is": "higher"
           }
@@ -10039,6 +10112,26 @@
   ],
   "studies": [
     {
+      "id": "022",
+      "question": "huh... what about Edgar then?!?! [Trouble in Pairs, after Sharknado study 057 read no change]",
+      "branch": "threat-v1",
+      "file": "022-huh-what-about-edgar-then-trouble-in-pairs-after.json",
+      "decision": "approve",
+      "decided_by": [
+        "pilot",
+        "deck-doctor",
+        "log"
+      ],
+      "pilot_words": "yes, put it into Edgar and Susurian Voidborn out!",
+      "decided_at": "2026-12-01",
+      "opened": "2026-12-01",
+      "swap": null,
+      "goldfish_saw": [
+        1,
+        1
+      ]
+    },
+    {
       "id": "021",
       "question": "is threat-v1 good to go as the next version? the pilot: good to go, propose it",
       "branch": "threat-v1",
@@ -11622,7 +11715,7 @@
     }
   },
   "decisions": {
-    "count": 21,
+    "count": 22,
     "awaiting_outcome": [
       {
         "id": "002",
@@ -11735,6 +11828,7 @@
     ]
   },
   "next": [
+    "2 artifact(s) fail their own gate (targets, studies/) — `deck-status edgar-vampires` names them; fix before anything else reads them",
     "stale: frame, map — regenerate against the current list (`/publish-deck` sequences it)",
     "measured under an older simulator: goldfish, mana, benchmark — the figures were right when taken; `manamap pilot regen --slug edgar-vampires` re-reads them when you want, never on its own",
     "DeckCheck copy is V6, sleeved is V7 — `manamap pilot deck-export edgar-vampires --format moxfield`, paste it on DeckCheck, then `manamap pilot deck-link edgar-vampires deckcheck <url>`",
