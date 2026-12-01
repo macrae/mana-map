@@ -17,7 +17,9 @@
     "of": 19,
     "stale": [],
     "older_model": [],
-    "invalid": [],
+    "invalid": [
+      "CONTEXT.md"
+    ],
     "verified": true,
     "missing": [
       "log",
@@ -2636,7 +2638,8 @@
     "sha": "e82152da73d4",
     "decklist_sha256": "f99f35ec233004630fe412b8da36eb32d701a821a0e8ab5282e2081f59a1916b",
     "built_at": "2026-11-30",
-    "note": ""
+    "note": "",
+    "release": "v1.0.0"
   },
   "record": {
     "games": 0,
@@ -3205,6 +3208,7 @@
     ]
   },
   "next": [
+    "1 artifact(s) fail their own gate (CONTEXT.md) — `deck-status meren-recursion` names them; fix before anything else reads them",
     "DeckCheck copy is V1, sleeved is V34 — `manamap pilot deck-export meren-recursion --format moxfield`, paste it on DeckCheck, then `manamap pilot deck-link meren-recursion deckcheck <url>`",
     "nothing in the captain's log — play it, then `deck-notes meren-recursion add \"…\" --result win|loss --opponents N`",
     "open questions routed: goldfish ×3, parser ×5, research-strategy ×1, resolve-stack ×6"
