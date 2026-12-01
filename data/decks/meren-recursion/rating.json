@@ -1,7 +1,7 @@
 {
  "slug": "meren-recursion",
  "tier": "★",
- "label": "This rating is ★ coaching: a labelled judgment over ◆ measured inputs. It ranks within a bracket of 6 decks and claims no significance.",
+ "label": "This rating is ★ coaching: a labelled judgment over ◆ measured inputs. It ranks within a bracket of 7 decks and claims no significance.",
  "bracket": {
   "key": 3,
   "source": "floor",
@@ -15,14 +15,14 @@
    "weight": 0.12,
    "weight_validity": 1.0,
    "weight_effective": 0.1846,
-   "sub_score": 55.56,
+   "sub_score": 60.0,
    "sub_ci": [
-    50.63,
-    60.56
+    55.49,
+    64.45
    ],
-   "placement": 20.0,
+   "placement": 33.33,
    "anchor": 100.0,
-   "method": "0.556·placement + 0.444·anchor (λ at n=6): placement of kill_by_turn_8 within bracket 3 (n=6); anchor kill_by_turn_8 / 0.5 for a bracket-3 clock (config.BRACKETS expected turns); Beta posterior from the benchmark's n",
+   "method": "0.600·placement + 0.400·anchor (λ at n=7): placement of kill_by_turn_8 within bracket 3 (n=7); anchor kill_by_turn_8 / 0.5 for a bracket-3 clock (config.BRACKETS expected turns); Beta posterior from the benchmark's n",
    "inputs": [
     {
      "figure": "kill_by_turn_8",
@@ -49,14 +49,14 @@
    "weight": 0.08,
    "weight_validity": 1.0,
    "weight_effective": 0.1231,
-   "sub_score": 77.78,
+   "sub_score": 80.0,
    "sub_ci": [
-    72.77,
-    82.85
+    75.57,
+    84.48
    ],
-   "placement": 60.0,
+   "placement": 66.67,
    "anchor": 100.0,
-   "method": "0.556·placement + 0.444·anchor (λ at n=6): placement of missed_land_drop_rate (lower is better) within bracket 3; anchor band_score(turn-3 land-drop rate, low 0.74) from the audit's consistency axis",
+   "method": "0.600·placement + 0.400·anchor (λ at n=7): placement of missed_land_drop_rate (lower is better) within bracket 3; anchor band_score(turn-3 land-drop rate, low 0.74) from the audit's consistency axis",
    "inputs": [
     {
      "figure": "missed_land_drop_rate",
@@ -91,14 +91,14 @@
    "weight": 0.12,
    "weight_validity": 1.0,
    "weight_effective": 0.1846,
-   "sub_score": 88.89,
+   "sub_score": 80.0,
    "sub_ci": [
-    83.93,
-    93.91
+    75.55,
+    84.55
    ],
-   "placement": 80.0,
+   "placement": 66.67,
    "anchor": 100.0,
-   "method": "0.556·placement + 0.444·anchor (λ at n=6): placement of answer_cards within bracket 3; anchor = mean of band_score(answer_cards, 15, 20) and classes_answered/5·100 — CAPACITY, not performance",
+   "method": "0.600·placement + 0.400·anchor (λ at n=7): placement of answer_cards within bracket 3; anchor = mean of band_score(answer_cards, 15, 20) and classes_answered/5·100 — CAPACITY, not performance",
    "inputs": [
     {
      "figure": "answer_cards",
@@ -263,14 +263,14 @@
   "The weights are a Dirichlet prior (κ = 20.0) and the inputs are drawn from their posteriors: `score` is the median of 2000 seeded draws, `score_ci` its 90% interval, and every sd in `uncertainty` is declared, not estimated.",
   "A placement within a group of n is a (n−1)-point scale and earns the share λ = (n−1)/(n−1+4) of its component, the rest going to the cited anchor; at n=3 that is one third.",
   "A divergent `concordance` — the deck's instruments rank it far apart — prints the grade as a range, never a letter, and the judgment must address every outlier instrument.",
-  "rank over n=6 decks; no significance claim"
+  "rank over n=7 decks; no significance claim"
  ],
  "context": {
   "dti": null,
   "floor_vs_target": "floor 3, target None"
  },
  "decklist_sha256": "f99f35ec233004630fe412b8da36eb32d701a821a0e8ab5282e2081f59a1916b",
- "fleet_sha": "15f646ab7b8f",
+ "fleet_sha": "d1b7a69b69f6",
  "model_version": "fd483871b754",
  "spec_version": 2,
  "open_questions": [
@@ -325,23 +325,23 @@
   ],
   "iterations": 1
  },
- "code_score": 68.0,
- "score_point": 68.0,
- "score": 67.9,
+ "code_score": 67.2,
+ "score_point": 67.5,
+ "score": 67.5,
  "score_ci": [
-  61.8,
-  74.8
+  62.3,
+  72.8
  ],
  "grade": "B",
  "grade_range": [
   "C",
   "B"
  ],
- "grade_display": "C–B",
+ "grade_display": "B",
  "grade_probabilities": {
-  "A": 0.004,
-  "B": 0.759,
-  "C": 0.237,
+  "A": 0.0,
+  "B": 0.783,
+  "C": 0.216,
   "D": 0.0,
   "F": 0.0
  },
@@ -359,47 +359,47 @@
  "sensitivity": {
   "leave_one_out": {
    "speed": {
-    "score": 70.8,
+    "score": 69.2,
     "grade": "B"
    },
    "mana": {
-    "score": 66.7,
+    "score": 65.7,
     "grade": "B"
    },
    "resilience": {
-    "score": 63.3,
+    "score": 64.6,
     "grade": "C"
    },
    "construction": {
-    "score": 71.5,
+    "score": 70.8,
     "grade": "B"
    },
    "judgment": {
-    "score": 68.0,
+    "score": 67.2,
     "grade": "B"
    }
   },
   "flips": [
    {
-    "component": "resilience",
-    "share_now": 0.185,
-    "share_at_flip": 0.067,
-    "boundary": 65,
-    "grade_at_flip": "C",
-    "direction": "lower"
-   },
-   {
     "component": "construction",
     "share_now": 0.2,
-    "share_at_flip": 0.376,
+    "share_at_flip": 0.35,
     "boundary": 65,
     "grade_at_flip": "C",
     "direction": "raise"
    },
    {
+    "component": "resilience",
+    "share_now": 0.185,
+    "share_at_flip": 0.024,
+    "boundary": 65,
+    "grade_at_flip": "C",
+    "direction": "lower"
+   },
+   {
     "component": "speed",
     "share_now": 0.185,
-    "share_at_flip": 0.382,
+    "share_at_flip": 0.454,
     "boundary": 65,
     "grade_at_flip": "C",
     "direction": "raise"
@@ -407,16 +407,16 @@
   ]
  },
  "concordance": {
-  "level": "divergent",
+  "level": "mixed",
   "instruments": {
-   "construction": 6.0,
+   "construction": 7.0,
    "judgment": 3.0,
    "mana": 3.0,
-   "resilience": 2.0,
+   "resilience": 3.0,
    "speed": 5.0
   },
-  "of": 6,
-  "spread": 0.8,
+  "of": 7,
+  "spread": 0.667,
   "outliers": [
    {
     "instrument": "mana",
@@ -425,12 +425,12 @@
    },
    {
     "instrument": "resilience",
-    "rank": 2.0,
+    "rank": 3.0,
     "side": "better"
    },
    {
     "instrument": "construction",
-    "rank": 6.0,
+    "rank": 7.0,
     "side": "worse"
    },
    {
@@ -440,14 +440,14 @@
    }
   ],
   "group": {
-   "kendall_w": 0.178,
-   "p": 0.6597,
+   "kendall_w": 0.133,
+   "p": 0.8272,
    "p_method": "permutation, 5000 draws, seed 20261019",
    "m": 4,
-   "n": 6
+   "n": 7
   }
  },
- "resolution": "the 90% interval spans 1 grade boundary (65); concordance divergent",
+ "resolution": "the 90% interval spans 1 grade boundary (65); concordance mixed",
  "judgment": {
   "sub_score": 68,
   "argument": "The measured components are blind to what this deck does. No games are logged, no survey, no DeckCheck reading, no Forge run on this list, so everything rests on the goldfish and the audit. The goldfish has no blockers and no removal, and it never sees Meren's end step: the engine reading says her return lives in no computed line. A value engine that brings the yard back each turn reads slow on kill_by_turn_8, and that is the speed outlier (worse side). The deck is built for the Upgraded clock, \"strong synergy and one-big-turn kills off accrued resources\", but nothing measured proves the engine closes, and the pilot's own goal, a fatty by turn six, is the softest line in the diagnosis. So I do not lift it for speed. Construction is the other low outlier: protection and card advantage read under their bands. The audit counts draw spells and this deck draws through mill and investigate, so the count undersells it, but the record does not show by how much; I leave construction where the code puts it. Mana and resilience rank better: steady land drops and an answer suite covering every class. Both are capacity, not played games. The end-step loop with Kokusho has a passing stack, but the engine already carries that. With the outliers pulling both ways and nothing unmeasured to break the tie, this sits at the code score and no higher, since it has never been played.",
@@ -500,44 +500,48 @@
   "weight": 0.2,
   "weight_effective": 0.3077,
   "sub_ci": [
-   59.89,
-   76.13
+   59.91,
+   76.27
   ]
  },
  "rank": {
   "position": 2,
-  "of": 6,
+  "of": 7,
   "group": [
-   "sharknado",
+   "heliod",
    "meren-recursion",
-   "gishath",
-   "edgar-vampires",
+   "sharknado",
    "ur-dragon",
+   "edgar-vampires",
+   "gishath",
    "goblin-storm"
   ],
   "acceptability": {
-   "1": 0.306,
-   "2": 0.232,
-   "3": 0.228,
-   "4": 0.159,
-   "5": 0.073,
-   "6": 0.003
+   "1": 0.096,
+   "2": 0.398,
+   "3": 0.255,
+   "4": 0.14,
+   "5": 0.074,
+   "6": 0.036,
+   "7": 0.002
   },
   "basis": {
-   "edgar-vampires": "rating.json judgment",
+   "edgar-vampires": "skeleton",
    "gishath": "rating.json judgment",
    "goblin-storm": "skeleton",
+   "heliod": "skeleton",
    "meren-recursion": "this document",
    "sharknado": "rating.json judgment",
    "ur-dragon": "rating.json judgment"
   },
   "scores": {
-   "sharknado": 69.7,
-   "meren-recursion": 67.9,
-   "gishath": 66.1,
-   "edgar-vampires": 63.8,
-   "ur-dragon": 63.7,
-   "goblin-storm": 53.7
+   "heliod": 70.9,
+   "meren-recursion": 67.5,
+   "sharknado": 67.0,
+   "ur-dragon": 63.1,
+   "edgar-vampires": 62.5,
+   "gishath": 62.4,
+   "goblin-storm": 54.4
   }
  }
 }

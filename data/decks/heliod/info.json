@@ -13,13 +13,12 @@
   "size": 100,
   "lands": 35,
   "status": {
-    "complete": 18,
+    "complete": 17,
     "of": 19,
     "stale": [],
     "older_model": [],
     "invalid": [
-      "CONTEXT.md",
-      "rating.json"
+      "targets"
     ],
     "verified": true,
     "missing": [
@@ -3471,7 +3470,7 @@
   "bracket": {
     "floor": 3,
     "floor_name": "Upgraded",
-    "target": 4,
+    "target": 3,
     "within_target": true
   },
   "deckcheck": {
@@ -4006,7 +4005,7 @@
   },
   "engine": {
     "v": 2,
-    "thesis": "Every card an opponent draws this turn makes every spell I cast that turn a mana cheaper, once Heliod is flipped. So I make the whole table draw, take Treasure and triggers off it, and spend the discount to dig to Approach of the Second Sun and cast it a second time, at an opponent's end step if I can, before they can answer it. The record cannot draw that line: Heliod's discount and the second cast are both outside the event registry.",
+    "thesis": "Every card an opponent draws this turn makes every spell I cast that turn a mana cheaper, once Heliod is flipped. So I make the whole table draw, take Treasure and triggers off it, and spend the discount to dig to Approach of the Second Sun and cast it a second time, at an opponent's end step if I can, before they can answer it. Four checker-passed stacks on this list prove the routes to that second cast or a win beside it. Countering your own Approach with Remand (008) or bouncing it off the stack with Venser (009) counts as the first cast, and the recast from hand wins. Teferi's static holds the second cast safe from spells (007). Triskaidekaphile at exactly thirteen is the third win (011). The record still stamps 0/4 lines, because Heliod's discount and the second cast are both outside the event registry.",
     "critic": "pass",
     "reading_stale": false,
     "lines": 4,
@@ -4021,9 +4020,9 @@
     }
   },
   "diagnosis": {
-    "verdict": "The deck wins by casting Approach of the Second Sun twice and by almost nothing else: over the 99 decided games of run b0f44e4a, 12 of 12 games that reached a second cast won against 8 of 87 that did not (1 of 10 on a single cast, 7 of 77 on none) — a ratio close to DEFINITIONAL, since Approach wins on resolution and across 39 casts the logs show no counterspell ever aimed at one. WHAT THE FORGE RECORD DOES NOT ESTABLISH IS WHY THE DECK GETS THERE, and both of this document's earlier attempts to say are withdrawn. The commander does not predict winning (resolving 13/68 = 0.191 against 7/52 = 0.135, Newcombe ci95 [-0.1849, +0.0838]; flipping 6/35 against 14/85, ci95 [-0.1748, +0.1230]), and neither does mana once the confound is controlled properly: the land gap between Approach-cast and no-Approach games disappears on the seat's OWN turns (0.8178 against 0.7849, ci95 [-0.0960, +0.0301]) and among the 46 games heliod was not eliminated in (lands ci95 [-2.5120, +0.6152]), because elimination differs 0.33 against 0.70 between those arms. Lands do not separate the 12 two-cast games from the 15 one-cast games at all. SO THE PRESCRIPTION RESTS ON THE DETERMINISTIC SHORTFALL AND NOT ON A CROSS-TAB: 33 lands against the control band of 37-39, 25 white and 26 blue sources against Karsten's 36, benchmark.json's missed-land-drop rate of 0.2568 worst at turn six, and a finisher costing seven mana twice. Mana-base binds on the audit's own figures; win-condition access is second and its final step is unexplained; protection is adequate and is bought below against a measured exit table.",
+    "verdict": "v2.0.0 functions. Lands, draw, interaction and protection all read at or above target, and the table-draw engine lands in 0.906 of games. What limits it is conversion: win-condition access reaches 0.57 by turn six, but Approach is first cast by turn six in only 0.227 of games, and the median goldfish win is turn 9. Every structural fix tried here reads as a trade, not an upgrade. The only candidate is Tundra for an Island, which weakly dominates the Island and is worth about one white source. Otherwise the right call is no change until v2.0.0 has been played.",
     "skeptic": "pass",
-    "stale": true
+    "stale": false
   },
   "audit": {
     "archetype": "combo",
@@ -4054,7 +4053,12 @@
     },
     {
       "from": "engine",
-      "question": "Bard, King of Dale + Gleaming Splendor + Smothering Tithe (Spellbook: near-infinite Treasure and draws), and Teferi, Time Raveler + Displacer Kitten + Sol Ring (study 009): do the loops close on this board, and what ends them into Approach twice?",
+      "question": "Teferi, Time Raveler + Displacer Kitten + Sol Ring: does the loop close on this board, and what does it net?",
+      "settled_by": "resolve-stack"
+    },
+    {
+      "from": "engine",
+      "question": "Bard, King of Dale + Gleaming Splendor + Smothering Tithe (Spellbook: near-infinite Treasure and draws), and Clever Impersonator + Faerie Mastermind + Smothering Tithe: do these loops close on this board, at what mana, and what ends them into Approach twice? (The Teferi + Kitten + Sol Ring loop is settled by stack 010.)",
       "settled_by": "resolve-stack"
     },
     {
@@ -4073,34 +4077,34 @@
       "settled_by": "goldfish"
     },
     {
+      "from": "engine",
+      "question": "Triskaidekaphile at exactly thirteen: does the upkeep win hold when you reach thirteen on an opponent's turn?",
+      "settled_by": "resolve-stack"
+    },
+    {
       "from": "diagnosis",
-      "question": "What separates the 12 games that cast Approach of the Second Sun twice from the 15 that cast it once? Lands (9.58 vs 9.67, ci95 [-2.054, +2.221]), lands per own turn (ci95 [-0.0744, +0.1539]), global turn (41.17 vs 43.20) and tutor casts (0.75 vs 0.80) all span zero at n=12 against n=15, so the step that actually wins the game is unexplained and the verdict says so rather than asserting a chain through it.",
+      "question": "Does Faerie Mastermind + Smothering Tithe + Clever Impersonator loop (Spellbook: near-infinite mana and draw for all players), and does it stay inside the pilot's bracket-3 posture?",
+      "settled_by": "resolve-stack"
+    },
+    {
+      "from": "diagnosis",
+      "question": "Does Teferi, Time Raveler + Displacer Kitten + Sol Ring produce infinite draw here, and does it find Approach without decking us?",
+      "settled_by": "resolve-stack"
+    },
+    {
+      "from": "diagnosis",
+      "question": "Re-declare the blocker target in goldfish_targets.json for v2.0.0, with Bard, King of Dale and Clever Impersonator in, and the Kefnet and old-run language out.",
       "settled_by": "goldfish"
     },
     {
       "from": "diagnosis",
-      "question": "With Heliod, the Warped Eclipse on the battlefield, cast Prosperity or Skyscribing for X on an opponent's end step and then Approach of the Second Sun in the same window: what does Approach cost under 'Spells you cast cost {1} less to cast for each card your opponents have drawn this turn', and does the 'cast from your hand' win condition survive a flash cast?",
-      "settled_by": "resolve-stack"
-    },
-    {
-      "from": "diagnosis",
-      "question": "While Lightning Greaves is attached to Heliod, can Karametra's Blessing or Guardian of Faith's enters trigger target him, and can the Greaves be moved off at instant speed?",
-      "settled_by": "resolve-stack"
-    },
-    {
-      "from": "diagnosis",
-      "question": "Time Wipe with Heliod, the Warped Eclipse transformed on the battlefield: which face returns to hand, is the transformation lost, and can the returned card be recast the same turn under Leyline of Anticipation?",
-      "settled_by": "resolve-stack"
-    },
-    {
-      "from": "diagnosis",
-      "question": "Re-declare goldfish_targets.json: add Mind Stone to the flip group's any_of (it pays the {3} of {3}{U/P} identically and is omitted), add Solve the Equation and Personal Tutor to win-condition access, and add a target that measures Approach in hand WITH seven mana available rather than Approach merely drawn.",
+      "question": "Re-declare 'Heliod plus the mana to flip him' without the rock component, since heliod_window flips him by turn six in 0.87 of games.",
       "settled_by": "goldfish"
     },
     {
       "from": "diagnosis",
-      "question": "How many land slots should a deck whose only win route costs seven mana twice run, and what do strong Approach of the Second Sun lists actually play as a land count and a tutor package?",
-      "settled_by": "research-strategy"
+      "question": "With Heliod flipped and treasure up, what does the second Approach actually cost? This is the open question from log 002; stack 002 resolves it at full price.",
+      "settled_by": "resolve-stack"
     },
     {
       "from": "log:001",
@@ -4283,12 +4287,11 @@
     ]
   },
   "next": [
-    "2 artifact(s) fail their own gate (CONTEXT.md, rating.json) — `deck-status heliod` names them; fix before anything else reads them",
+    "1 artifact(s) fail their own gate (targets) — `deck-status heliod` names them; fix before anything else reads them",
     "DeckCheck copy is V12, sleeved is V13 — `manamap pilot deck-export heliod --format moxfield`, paste it on DeckCheck, then `manamap pilot deck-link heliod deckcheck <url>`",
     "DTI (2026-10-18) describes an older list — scan on DeckCheck, then `manamap pilot deckcheck heliod --write`",
     "1 logged game(s) not yet debriefed (003) — `/debrief heliod`",
-    "diagnosis.json describes an older list — `/diagnose-deck heliod`",
-    "open questions routed: diagnose ×2, goldfish ×3, parser ×2, research-strategy ×2, resolve-stack ×7"
+    "open questions routed: diagnose ×2, goldfish ×3, parser ×2, research-strategy ×1, resolve-stack ×9"
   ],
   "_note": "Written by `deck-info --write`. The version block is deliberately absent: it is a git walk, and a committed copy is one commit behind forever. The deck page reads versions.json instead."
 }

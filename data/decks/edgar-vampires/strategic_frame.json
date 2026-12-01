@@ -47,14 +47,14 @@
     },
     {
       "piece": "Teysa Karlov",
-      "engine": "THE MULTIPLIER on ev:DIES: 'If a creature dying causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time', and creature tokens gain vigilance and lifelink. Every per-death drain fires twice; the engine reading re-stages her from combat output to wincon for that reason. Stack 014 settles the boundary: she does NOT double Marauding Blight-Priest, because its trigger event is a life gain, not a death — so in 014 the deaths make four drain resolutions, each a separate gain, each one Blight-Priest trigger. She also doubles the death-triggered value cards (Pitiless Plunderer's Treasure, Skullclamp's draw, Morbid Opportunist) by her text — unverified, see candidate lines. strategy:conversion.yield: 'Yield per fire is scope × scaling' — Teysa is a third axis the doc does not price (gap below).",
-      "evidence": "verified stack 014; oracle text; engine.json stage_overrides (Teysa → wincon)",
+      "engine": "THE MULTIPLIER on ev:DIES: 'If a creature dying causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time', and creature tokens gain vigilance and lifelink. Every per-death drain fires twice; the engine reading re-stages her from combat output to wincon for that reason. Stack 014 settles the boundary: she does NOT double Marauding Blight-Priest, because its trigger event is a life gain, not a death — so in 014 the deaths make four drain resolutions, each a separate gain, each one Blight-Priest trigger. She also doubles the death-triggered value cards: stack 016 (checker pass) proves Skullclamp's draw and Pitiless Plunderer's Treasure each trigger twice (4 cards and 2 Treasures per clamped token); Morbid Opportunist's doubling rests on her text alone. strategy:conversion.yield: 'Yield per fire is scope × scaling' — Teysa is a third axis the doc does not price (gap below).",
+      "evidence": "verified stacks 014 and 016; oracle text; engine.json stage_overrides (Teysa → wincon)",
       "strategy_ref": "strategy:conversion.yield"
     },
     {
       "piece": "Vito, Thorn of the Dusk Rose",
       "engine": "THE SECOND BILL (L16): four gain-to-loss converters — Vito, Sanguine Bond, Enduring Tenacity ('target opponent loses that much life', AMOUNT-scaled, targeted) and Marauding Blight-Priest ('each opponent loses 1 life', COUNT-scaled, each opponent). No loss-to-gain half remains, so none of them closes a loop by itself (deck-facts: 0 two-card infinites). The engine reading puts a converter drawn by turn three at 0.32 and the whole L16 line live by then at 0.10 — 'this is the half to tutor for' once the death half is online. strategy:life-as-resource.lifegain-engine: 'Read a converter's scaling before its source'; strategy:conversion.yield: a deck whose gains are 1-life refunds 'collapses Vito and Bond to the lowest yield of the four quadrants — one life a fire'. This deck's gains are mostly 1-life events (Zulaport, Celebrant, Bastion, Elas's arrival gain, Teysa-lifelink 1/1s), which favours Blight-Priest over Vito/Bond — except on a Malakir Bloodwitch ETB or a Vish Kal lifelink hit, the two large single gains in the list. Durability: Sanguine Bond is an enchantment and Enduring Tenacity returns as one when it dies as a creature (strategy:conversion.durability: 'put the converter on a type the wipe does not read'). Goldfish: a converter drawn by T6 45%.",
-      "evidence": "engine.json L16 (by_turn_three 0.321, availability 0.0962); verified stack 014 (Blight-Priest half only); oracle text",
+      "evidence": "engine.json L16 (by_turn_three 0.321, availability 0.0962); verified stacks 014 (Blight-Priest) and 018 (Blight-Priest and Vito under Bloodletter); oracle text",
       "strategy_ref": "strategy:life-as-resource.lifegain-engine"
     },
     {
@@ -71,8 +71,8 @@
     },
     {
       "piece": "Bloodletter of Aclazotz",
-      "engine": "THE DOUBLER on your turn: 'If an opponent would lose life during your turn, they lose twice that much life instead.' Stack 003 (pass, current 99): seven attacking Vampires with Sanctum Seeker drain 14 a seat at the attack declaration, before blocks. Whether it also doubles a Teysa/Blight-Priest/Vito chain on a sacrifice turn is engine open question 2 (unverified). Goldfish: Bloodletter with a drain source drawn by T6 11%. It is a creature on the same type line as the fodder, so it is a pivot-turn piece, not a deploy-early piece (strategy:multiplayer.pivot-window: 'sequence the scariest piece last').",
-      "evidence": "verified stack 003; oracle text; goldfish group (11%)",
+      "engine": "THE DOUBLER on your turn: 'If an opponent would lose life during your turn, they lose twice that much life instead.' Stack 003 (pass, current 99): seven attacking Vampires with Sanctum Seeker drain 14 a seat at the attack declaration, before blocks. On a sacrifice turn it doubles the whole chain: stack 018 (checker pass) — Bloodletter, Teysa, Cruel Celebrant, Marauding Blight-Priest and Vito out, one token to Ashnod's Altar — doubles Celebrant's, Blight-Priest's and Vito's losses alike (Teysa doubles only the Celebrant death trigger, not the gain triggers), 28 across the pod from one token death; nothing loops. Goldfish: Bloodletter with a drain source drawn by T6 11%. It is a creature on the same type line as the fodder, so it is a pivot-turn piece, not a deploy-early piece (strategy:multiplayer.pivot-window: 'sequence the scariest piece last').",
+      "evidence": "verified stacks 003 and 018; oracle text; goldfish group (11%)",
       "strategy_ref": "strategy:multiplayer.pivot-window"
     },
     {
@@ -104,6 +104,30 @@
       "engine": "THREE TUTORS (Demonic Tutor, Vampiric Tutor, Diabolic Intent — the last a sacrifice-cost tutor that is itself a death). strategy:deckbuilding.redundancy-vs-tutors: 'k tutors plus the card act like k+1 copies of every card' — four effective copies of whichever piece is missing. The engine reading names the target: a converter once the death half is online (L16), or the missing loop piece. Forge's AI never casts any of the three (engine.json unseen[Viscera Seer]), so any Forge rate on this deck is a floor.",
       "evidence": "bracket_report tutors; engine.json L16 and unseen; oracle text",
       "strategy_ref": "strategy:deckbuilding.redundancy-vs-tutors"
+    },
+    {
+      "piece": "Skullclamp",
+      "engine": "VERIFIED (stack 016, current 99): Teysa + Skullclamp + Pitiless Plunderer + Zulaport on Edgar tokens. A clamped 1/1 becomes 2/0 and dies to state-based actions; under Teysa, Skullclamp, Plunderer and Zulaport each trigger twice — per token 4 cards, 2 Treasures and 2 drained from each opponent. Equip {1} is generic, so a Treasure pays it: four tokens became 16 cards, 8 Treasures (5 left), 8 lost per opponent. This is the deck's strongest answer to its named failure, the empty hand by turn eight, and it is not a loop, so it sits inside bracket 3. strategy:card-advantage.plan-draw: on-plan draw arrives 'in bursts once the engine runs'.",
+      "evidence": "verified stack 016",
+      "strategy_ref": "strategy:card-advantage.plan-draw"
+    },
+    {
+      "piece": "Anointed Procession",
+      "engine": "VERIFIED (stack 017, current 99): one eminence trigger through Anointed Procession and Elspeth, Storm Slayer makes 4 Vampire tokens (1 → 2 → 4, either order). With Wispdrinker Vampire out, casting Tithe Drinker drains 5 from each opponent (4 tokens + Tithe Drinker; 15 across the pod); Belladonna Took's triggers give +1 life, 1 card and a +1/+1 counter on each of six creatures. This is the front-end tax at full stretch, and it proves the CAST → token hop on this list that stacks 002 and 010 proved only on old boards. strategy:conversion.entries-vs-deaths: 'an entry costs nothing, because the entry already happened'.",
+      "evidence": "verified stack 017",
+      "strategy_ref": "strategy:conversion.entries-vs-deaths"
+    },
+    {
+      "piece": "Marauding Blight-Priest",
+      "engine": "VERIFIED (stack 018, current 99): the Bloodletter sacrifice turn. Bloodletter, Teysa, Cruel Celebrant, Blight-Priest and Vito out, one token to Ashnod's Altar: Teysa doubles Celebrant's death trigger (two gains), each gain makes a Blight-Priest and a Vito trigger (not doubled by Teysa), and Bloodletter doubles every opponent's loss: 28 across the pod per token (Celebrant 12, Blight-Priest 12, Vito 4); nothing loops. Two such deaths take a quarter of a 120-life table. strategy:conversion.yield: count-scaled each-opponent converters (Celebrant, Blight-Priest) out-yield the amount-scaled Vito on 1-life gains — here 12 each against Vito's 4.",
+      "evidence": "verified stack 018",
+      "strategy_ref": "strategy:conversion.yield"
+    },
+    {
+      "piece": "Kalitas, Traitor of Ghet",
+      "engine": "VERIFIED (stack 019, current 99): Kalitas + your own Toxic Deluge. Kalitas's replacement still applies when Kalitas dies in the same state-based-action event, so all opposing nontoken creatures are exiled and you create one 2/2 Zombie for each; the Zombies were not on the battlefield when Deluge resolved, so they survive. Only your creatures die: Zulaport drains 5 a seat, Blood Artist 5 aimed — 15-20 across the pod. The same stack proves the anti-synergy: the opposing creatures 'never die', so Blood Artist does not trigger on them. A sweeper you cast becomes a one-sided rebuild, the 'deploy in waves, hold a rebuild package' of strategy:resource-hedging.wrath-math from the casting side. Meathook's gain half and Morbid Opportunist going quiet under Kalitas rest on oracle text.",
+      "evidence": "verified stack 019",
+      "strategy_ref": "strategy:resource-hedging.wrath-math"
     }
   ],
   "candidate_missing_lines": [
@@ -117,18 +141,6 @@
         "Zulaport Cutthroat"
       ],
       "why_plausible": "Teysa's oracle ('If a creature dying causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time') reads both 015 triggers; stack 014 proves she doubles Zulaport. If it holds, the loop needs half the cycles and banks twice the Treasure — the five-piece version is the one the pilot most often has a Teysa for.",
-      "status": "needs a stack scenario"
-    },
-    {
-      "title": "Teysa + Skullclamp on an Edgar token: does one equipped 1/1's death draw four cards (and drain twice with any per-death payoff)? With Pitiless Plunderer out, is each equip paid by the previous death's Treasure?",
-      "cards": [
-        "Teysa Karlov",
-        "Skullclamp",
-        "Edgar Markov",
-        "Pitiless Plunderer",
-        "Zulaport Cutthroat"
-      ],
-      "why_plausible": "Skullclamp's 'Whenever equipped creature dies, draw two cards' is a triggered ability of a permanent you control caused by a creature dying — the exact shape Teysa doubles by text. This is the deck's strongest answer to its named failure (empty hand by turn eight) and is not a loop, so it is bracket-safe; the rules question is the leaves-the-battlefield look-back for an Equipment trigger.",
       "status": "needs a stack scenario"
     },
     {
@@ -147,19 +159,6 @@
       "status": "needs a stack scenario"
     },
     {
-      "title": "Kalitas on a sweeper turn: with Kalitas, Traitor of Ghet out, cast Toxic Deluge (or Meathook) — opponents' nontoken creatures are exiled and become your 2/2 Zombies; do the Zombies survive the -X/-X, and which of your death payoffs (Blood Artist, Meathook's gain half, Morbid Opportunist, Teysa) stop firing on the opposing creatures because they never die?",
-      "cards": [
-        "Kalitas, Traitor of Ghet",
-        "Toxic Deluge",
-        "The Meathook Massacre",
-        "Blood Artist",
-        "Morbid Opportunist",
-        "Teysa Karlov"
-      ],
-      "why_plausible": "Kalitas's oracle ('If a nontoken creature an opponent controls would die, instead exile that card and create a 2/2 black Zombie') is a replacement that turns the table's deaths into exiles: by text it is an ANTI-synergy with every 'any creature dies' payoff (Blood Artist, Meathook's gain, Morbid Opportunist, Crackling Doom's sacrifices) and a rebuild engine on a one-sided-looking wipe. CONTEXT.md says Kalitas 'drains and gains for each creature of theirs that dies'; the oracle text does not say that — the disagreement needs a stack, not a pick.",
-      "status": "needs a stack scenario"
-    },
-    {
       "title": "Teysa's lifelink tokens in combat: five Edgar tokens deal combat damage at once with Marauding Blight-Priest and Vito out — one life-gain event or five; how many Blight-Priest triggers, and what does Vito aim?",
       "cards": [
         "Teysa Karlov",
@@ -171,19 +170,6 @@
       "status": "needs a stack scenario"
     },
     {
-      "title": "Bloodletter on a sacrifice turn: Bloodletter, Teysa, Cruel Celebrant, Marauding Blight-Priest and Vito out, one token to Ashnod's Altar — total loss per seat, and does Bloodletter double Blight-Priest's and Vito's losses too? (014 without Bloodletter is 8 a seat.)",
-      "cards": [
-        "Bloodletter of Aclazotz",
-        "Teysa Karlov",
-        "Cruel Celebrant",
-        "Marauding Blight-Priest",
-        "Vito, Thorn of the Dusk Rose",
-        "Ashnod's Altar"
-      ],
-      "why_plausible": "engine.json open question 2; Bloodletter's replacement reads any opponent life loss during your turn.",
-      "status": "needs a stack scenario"
-    },
-    {
       "title": "Malakir Bloodwitch under Bloodletter with N Vampires: each opponent loses 2N — and since 'You gain life equal to the life lost this way', is the gain 6N in a four-player pod, aimed through Vito, Sanguine Bond or Enduring Tenacity as one AMOUNT event?",
       "cards": [
         "Malakir Bloodwitch",
@@ -192,19 +178,6 @@
         "Sanguine Bond"
       ],
       "why_plausible": "oracle text of Bloodwitch and Bloodletter; this is the deck's largest single gain event and the one place the amount-scaled converters out-yield Blight-Priest (strategy:conversion.yield: 'targeted wins only when the mean gain event exceeds 3').",
-      "status": "needs a stack scenario"
-    },
-    {
-      "title": "One eminence trigger through Anointed Procession and Elspeth, Storm Slayer: how many tokens, and with Wispdrinker Vampire and Belladonna Took out, how many drains, gains, cards and counters does casting Tithe Drinker make?",
-      "cards": [
-        "Edgar Markov",
-        "Anointed Procession",
-        "Elspeth, Storm Slayer",
-        "Wispdrinker Vampire",
-        "Belladonna Took",
-        "Tithe Drinker"
-      ],
-      "why_plausible": "engine.json open question 1; stack 010's doubler math ran on a board holding Mondrak (not in the 99), so on this list the token count is a claim. This is the front-end tax at full stretch.",
       "status": "needs a stack scenario"
     },
     {
@@ -226,7 +199,7 @@
     "vs_trigger_racer": "Another drain or Blood Artist seat (log 008 table lesson: 'If an opponent plays Blood Artist, remove it early'). An opposing Blood Artist triggers on YOUR sacrifices, so every death you make pays them too (strategy:aristocrats.drain-scope: Blood Artist 'triggers on every creature that dies, anyone's'). Spend the first answer on it — the bar strategy:threat-assessment.answer-economy sets is 'ends the game or ends my deck's function', and an opposing anyone-death drain taxes this deck's function. The Context's open question 'Is removing an opposing Blood Artist early worth a removal spell?' is this frame."
   },
   "distribution_notes": "Copies, not entries (deck-facts, sha 950e63a1): 100 copies across 98 entries — 35 land copies in 33 entries (Swamp x3), 65 nonland. Curve 7 / 20 / 13 / 17 / 4 / 3 / 1 at mana values 1-7: modal 2, 27 entries at mana value <= 2, nothing at 8+, 8 at 5+ — a low curve for a six-drop commander the deck no longer needs to cast. Roles (coverage 99%, Trouble in Pairs unroled): threat:body 38, wincon:drain 18, threat:tokens 9, sac-outlet 7, sac-cost 6, draw:engine 7, value:etb 8, removal:spot 5, removal:sweeper 2, removal:edict 2, removal:debuff 2, protection:self 5, protection:granted 2, tutor:unrestricted 3, doubler:tokens 2, doubler:triggers 1. deck-audit (this sha): mana-base UNDER (35 vs 36-38 — the pilot's standing floor is 35-36, met); colour-sources UNDER (B 34/36, R 20/22, W 23/22 against Karsten 90%); ramp UNDER (8 vs 10-12); card-advantage UNDER (7 counted vs 10, with Anje, Belladonna Took, Black Market Connections and others named possibly-uncounted); interaction AT (10); sweepers AT (2); protection AT (6); threat-density AT; interaction-breadth UNDER (creature 11 / artifact 1 / enchantment 1 / graveyard 0 / land 0); tutors 3 read UNDER only against the combo budget the STALE frame's archetype word selected (see summary). Goldfish (10,000 games, seed 42, model 112c3a86ce7c): keep first seven 77.9%, mean mulligans 0.271, can act by T3 94.6%; land drop hit by T4 0.763; Edgar cast by T6 60.0% (mean 6.262); median kill T8 (mean 7.955), 16.0% no kill by T10; mean extra cards by T8 2.90; mean tokens made by T8 5.07, converted 2.58; drain drawn by T10 in 93% of games. Coverage: 87 of 98 cards seen, 4 DARK (Bloodghast and Oathsworn Vampire — recursion channel off; Bloodtithe Harvester and Savai Triome — discard off), 7 invisible; the death rate is AUTHORED (0.858 own deaths a turn, from a 200-game Forge run on the V3 list), so the sacrifice channel cannot price a burst turn like stack 014.",
-  "overall_assessment": "This deck now plays the aristocrats-drain game the pilot asked for, and for the first time the list, the engine reading and the pilot's identity agree on what that game is: Vampires are the fuel, deaths and gains are the bill, and the kill is a pile of each-opponent triggers rather than a two-card loop. strategy:conversion frames the whole question — 'The point of your deck's engine is not to make resources. The point of your engine is to win the game.' — and asks for three numbers: units produced, the fraction a converter is live, and the life each unit removes. v3.1.0 moves all three. Production is eminence on every Vampire spell plus Bloodghast and Oathsworn recursion; the converters are spread across types (Bastion, Sanguine Bond, Meathook as enchantments; Tenacity returning as one — strategy:conversion.durability); and Teysa Karlov is the multiplier the old lists lacked, proven in stack 014 at 8 life a seat from one token death, five deaths a pod kill. The deck's unbounded line (stack 015) is four pieces and, by hypergeometric arithmetic, about 1.4% assembled by turn six even with tutors — a ceiling, which is exactly what the bracket-3 barometer wants (strategy:deckbuilding.power-level.barometers). Two corrections to the Context's prose, from oracle text and the engine reading: the front-end tax is one card deep (Wispdrinker Vampire drains per small arrival; Elas only gains on arrival; Bloodwitch and Seeker are an ETB and an attack trigger), and Kalitas does not drain on opposing deaths — it exiles them instead, which switches off Blood Artist, Meathook's gain half and Morbid Opportunist on the table's creatures (a candidate line, not a fact). The role is seat-relative and its clock soft (goldfish median kill T8 with no blockers; 74% of its kills credited to combat, which a table with blockers will not grant), so the deck should play as the each-opponent racer against slow seats and the lifelink buffer against fast ones (strategy:whos-the-beatdown), commit on the Teysa-plus-outlet turn with protection held (strategy:multiplayer.pivot-window), and treat its own sweepers as a burst turn rather than a reset. The questions only the table can answer are the Context's: does the split draw (Skullclamp, Champion of Dusk, Black Market Connections, Trouble in Pairs) stop the turn-eight empty hand, and does body-borne protection hold against the A team.",
+  "overall_assessment": "This deck now plays the aristocrats-drain game the pilot asked for, and for the first time the list, the engine reading and the pilot's identity agree on what that game is: Vampires are the fuel, deaths and gains are the bill, and the kill is a pile of each-opponent triggers rather than a two-card loop. strategy:conversion frames the whole question — 'The point of your deck's engine is not to make resources. The point of your engine is to win the game.' — and asks for three numbers: units produced, the fraction a converter is live, and the life each unit removes. v3.1.0 moves all three. Production is eminence on every Vampire spell plus Bloodghast and Oathsworn recursion; the converters are spread across types (Bastion, Sanguine Bond, Meathook as enchantments; Tenacity returning as one — strategy:conversion.durability); and Teysa Karlov is the multiplier the old lists lacked, proven in stack 014 at 8 life a seat from one token death, five deaths a pod kill. The deck's unbounded line (stack 015) is four pieces and, by hypergeometric arithmetic, about 1.4% assembled by turn six even with tutors — a ceiling, which is exactly what the bracket-3 barometer wants (strategy:deckbuilding.power-level.barometers). Two corrections to the Context's prose, from oracle text and the engine reading: the front-end tax is one card deep (Wispdrinker Vampire drains per small arrival; Elas only gains on arrival; Bloodwitch and Seeker are an ETB and an attack trigger), and Kalitas does not drain on opposing deaths — it exiles them instead. Stack 019 (checker pass) proves the Blood Artist half of that (the opposing creatures 'are exiled and never die', so Blood Artist reads only your own five deaths) and the upside: Kalitas plus your own Toxic Deluge turns the table's nontoken creatures into your surviving 2/2 Zombies and drains 15-20 across the pod. That Meathook's gain half and Morbid Opportunist go quiet the same way follows from their oracle text, not a stack. The role is seat-relative and its clock soft (goldfish median kill T8 with no blockers; 74% of its kills credited to combat, which a table with blockers will not grant), so the deck should play as the each-opponent racer against slow seats and the lifelink buffer against fast ones (strategy:whos-the-beatdown), commit on the Teysa-plus-outlet turn with protection held (strategy:multiplayer.pivot-window), and treat its own sweepers as a burst turn rather than a reset. The questions only the table can answer are the Context's: does the split draw (Skullclamp, Champion of Dusk, Black Market Connections, Trouble in Pairs) stop the turn-eight empty hand, and does body-borne protection hold against the A team.",
   "gaps": [
     "No section on DEATH-TRIGGER DOUBLERS (Teysa Karlov-class 'triggers an additional time'): the query 'Teysa Karlov death trigger doubler' top-scored strategy:conversion.entries-vs-deaths at 0.286. strategy:conversion.yield prices scope × scaling; a trigger doubler is a third multiplier, and it also doubles death-triggered value (Treasure, Skullclamp draw) — the doc has no line on what it does to an aristocrats deck's draw and mana, or on what it does NOT double (stack 014: life-gain triggers).",
     "No section on MULTI-PIECE (three- and four-card) LOOPS AT BRACKET 3: strategy:deckbuilding.power-level.barometers speaks to two-card infinites and 'if a combo could frequently come up'; query 'three or four card combo loop bracket 3 frequency' top-scored it at 0.367. Missing: how often a tutorable four-piece loop must assemble before it is 'frequent', and the table conversation for an all-optional mana-positive loop.",

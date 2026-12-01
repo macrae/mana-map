@@ -522,7 +522,12 @@
     {
       "question": "With Kalitas on the battlefield, Toxic Deluge or Meathook resolves and Kalitas dies at the same moment as opponents' nontoken creatures. Are those creatures exiled for Zombies, which turns off Blood Artist and Meathook's life gain, or do they die and trigger?",
       "settled_by": "resolve-stack",
-      "why_it_matters": "This decides whether to cast the deck's own sweeper with Kalitas out, the exact spot where the pilot said drain should be the engine."
+      "why_it_matters": "This decides whether to cast the deck's own sweeper with Kalitas out, the exact spot where the pilot said drain should be the engine. Stack 019 answers it for Toxic Deluge: cast it, the Zombies are the payoff. Meathook still needs its own stack.",
+      "settled": {
+        "stack": "019",
+        "status": "verified",
+        "answer": "Settled for Toxic Deluge by checker-passed stack 019. Kalitas's replacement still applies when Kalitas dies in the same state-based-action event, so opponents' nontoken creatures are exiled and never die, and we get a 2/2 Zombie for each. The Zombies survive, because Deluge's -X/-X locked its set of creatures on resolution. Our own creatures still die and trigger Blood Artist and Zulaport: in the stack's board of five bodies against four opposing creatures, the pod loses 15 to 20 life. So casting Deluge with Kalitas out trades the drain on opponents' creatures for Zombies, and keeps the drain on ours. The Meathook Massacre half of the question is not covered by stack 019 and remains open."
+      }
     },
     {
       "question": "Is a graveyard answer worth a land slot in this pod, for example Bojuka Bog for a second Swamp, which enters tapped and would leave one basic?",
@@ -548,41 +553,26 @@
     "verdict": "pass",
     "findings": [
       {
-        "where": "verdict",
+        "where": "open_questions[1].settled",
         "status": "supported",
-        "note": "Round-1 contradicts-artifact answered. The 'no spell slot and no tempo' sentence is gone. The verdict now calls colour-sources marginal (B 0.882, R 0.881 on-curve with rocks, from mana_analysis) and makes the call NO CHANGE under the pilot's clear-upgrades-only rule. That is consistent with an empty cut and add list. validate-diagnosis: OK, 0 cut / 0 add, 1 weak axis."
+        "note": "Read stack 019 in full. `validate-stack edgar-vampires --stack 019` reports OK with checker pass and no non-supported checker findings, and the stack file is tracked and clean. Every clause of the settled answer is in the stack. (a) Kalitas's replacement still applies when Kalitas dies in the same SBA event (step 3: 704.3, 614; the official Kalitas ruling is quoted), so all four opposing nontoken creatures are exiled and four 2/2 Zombies are made. (b) The Zombies survive because Deluge's -4/-4 set locked at resolution (step 4, 611.2c). (c) Only our five creatures die, and Blood Artist and Zulaport each trigger 5 times (step 5, 603.10a). The pod loses 15 to 20 (step 7 and final_state). The answer scopes itself to Toxic Deluge and correctly leaves the Meathook half open: no stack covers Meathook."
       },
       {
-        "where": "axes[4]",
+        "where": "open_questions[1].why_it_matters",
         "status": "supported",
-        "note": "Round-1 over-claim answered. The verdict is now 'adequate'. The reading treats Karsten as a budget (the section's own words) and cites mana-fit's SPLASH label for red (5 cards, 5.2% of pips; I re-ran mana-fit and it matches). It states that a land swap cannot close black. Figures re-checked: B 34/36, R 20/22, value -2, try's 'R -2 -> -1, SHORT after: B -2, R -1'."
+        "note": "'Stack 019 answers it for Toxic Deluge: cast it, the Zombies are the payoff. Meathook still needs its own stack.' The rules facts in it are covered by the stack. 'Cast it' is a ★ judgment the stack does not make, since the stack proves mechanics and not whether the play is right. The settled answer states the trade neutrally (the drain on opponents' creatures for Zombies, our own drain kept), so the line is not presented as verified strategy. The question stays open and is not marked settled, which is correct because Meathook is unproven."
       },
       {
-        "where": "add_candidates / cut_candidates",
+        "where": "engine.components (consolidator reading)",
         "status": "supported",
-        "note": "Both round-1 findings answered by withdrawing the swap. gaps[4] records why, and every point is accurate: it does not close the axis; the interaction-affordable @T6 row reads 32.0% -> 30.4% [-2.9, -0.1], not Holm-significant (I reproduced it with try); the land-ranking blind spot does not apply to lands of different colours; a third basic would go in two passes (V7 had 4 Swamps, now 3); and Badlands is unpriced."
+        "note": "The existing claim that with Kalitas out, Blood Artist, Morbid Opportunist, Elenda and Meathook's life gain do not trigger on opponents' nontoken creatures agrees with stack 019's step 5 for Blood Artist. No contradiction was introduced."
       },
       {
-        "where": "axes[7]",
+        "where": "verdict, axes, cut_candidates, add_candidates, other open_questions, gaps",
         "status": "supported",
-        "note": "Round-1 miscount answered. It now states both denominators: 0.27 of all games is held and affordable (goldfish_metrics interaction_castable_by_turn['6']), and 32.0% of the games that hold an answer can pay (try, conditional per net_change.METRICS). The same wording is carried into open_questions[3]. A minor point that does not change any conclusion: engine.components[11]'s reading attaches the interaction-wide 32.0%/0.27 to the 6-card removal component, whose drawn rate is 0.782."
-      },
-      {
-        "where": "axes[9]",
-        "status": "supported",
-        "note": "Round-1 over-claim answered. The reading now says the suite is 'meant to answer' log 002. It attributes the commander-gated holdouts correctly (Deflecting Swat and Flawless Maneuver, both cut), quotes the pilot's mana reason verbatim from log 002, says Teferi's Protection is unchanged, and says no v3.1.0 game has tested any of it."
-      },
-      {
-        "where": "axes[10]",
-        "status": "supported",
-        "note": "Round-1 over-claim answered. The verdict drops from 'strength' to 'adequate', matching the audit's 'at' (value 20, floor 3). The reading now says the goldfish's turn-8 median kill is into an empty board with no blockers, so real-table conversion is unmeasured."
-      },
-      {
-        "where": "axes (unchanged entries), engine, lean_into, open_questions, gaps",
-        "status": "supported",
-        "note": "Spot-checked the pieces that passed in round 1. They are unchanged in substance. Axis verdicts are now 2 strength (consistency, taplands), 13 adequate and 1 weakness (interaction-breadth, kept open via open_questions[2] with no logged loss, consistent with NO CHANGE). I searched for any leftover 'no tempo', 'answers the', 'closes' or Badlands-as-pitch text and found none. The protected cards (Vish Kal, Elspeth, Crossway Troublemakers, Tithe Drinker, Master of Dark Rites) are untouched."
+        "note": "Regression check against the round-2 pass. validate-diagnosis: OK, 16 axes, 1 weak, 0 cut / 0 add, 4 open questions. The verdict still reads NO CHANGE. All 16 axis verdicts and measured values are unchanged (consistency 0.889 strength, taplands 1 strength, interaction-breadth 3 weakness, the rest adequate). The round-1 fixes are intact in axes[4], [7], [9] and [10], and gaps still has 7 entries, including the withdrawn-Badlands record."
       }
     ],
-    "iterations": 2
+    "iterations": 3
   }
 }

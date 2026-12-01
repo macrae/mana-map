@@ -30033,27 +30033,37 @@
   "written_for": "950e63a1ae0f35f953af09b6c4b1ab7059a24824194880516eec9758c4cb5f75",
   "stale": false,
   "names_departed": [],
-  "thesis": "Every Vampire cast is a free 1/1 from the command zone, and every 1/1 is a death waiting for an outlet. Every death of ours bills the table through the death drains, with Teysa doubling them. With one of four converters out, it bills the table again on the gain. A converter is drawn by turn three 0.32 of the time, and the whole line is live by then 0.10 of the time (L16), so this is the half to tutor for. When Pitiless Plunderer, Ashnod's Altar and Oathsworn Vampire meet a per-death drain, the bill stops being finite (stack 015), and the record cannot draw that loop.",
+  "thesis": "Every Vampire cast is a free 1/1 from the command zone; through Anointed Procession and Elspeth, one cast is four (stack 017). Every 1/1 is a death waiting for an outlet. Every death of ours bills the table through the death drains, with Teysa doubling them: 8 a seat per token in stack 014. With one of four converters out, it bills the table again on the gain. On a Bloodletter turn with two of them out (Blight-Priest and Vito), one token is 28 across a 40-life pod (stack 018). A converter is drawn by turn three 0.32 of the time, and the whole line is live by then 0.10 of the time (L16), so this is the half to tutor for. When Pitiless Plunderer, Ashnod's Altar and Oathsworn Vampire meet a per-death drain, the bill stops being finite (stack 015), and the record cannot draw that loop.",
   "lines": [
    {
     "line": "L02",
     "name": "THE MINT",
-    "note": "CAST › TOKEN › COMBAT_DAMAGE, 27 Vampire casts into one consumer (P3 0.95). The thin hop is Edgar Markov, n=1, and he is the record's only single point of failure that cuts lines (14 of them). That is thinner on paper than at a table: eminence works from the command zone, so killing Edgar sends him back to where the mint still runs. Only exile-from-the-command-zone hate or a cast-lock severs it. The ✓ comes from stack 003, and 003 casts nothing. Its four tokens are given board state and Edgar is one attacker, so 003 does not prove the CAST hop. The current-list proof that a cast mints a token is stack 015, step (2): an Oathsworn recast from the graveyard makes one 1/1. That stack ends in drain, not combat, so it does not stamp L02. The doubler math (002, 010) ran on boards holding Cordial Vampire, Mondrak and Gifted Aetherborn, which are not in the 99, so on this list it is a claim, not a stamp."
+    "note": "CAST › TOKEN › COMBAT_DAMAGE, 27 Vampire casts into one consumer (P3 0.95). The thin hop is Edgar Markov, n=1, and he is the record's only single point of failure that cuts lines (14 of them). That is thinner on paper than at a table: eminence works from the command zone, so killing Edgar sends him back to where the mint still runs. Only exile-from-the-command-zone hate or a cast-lock severs it. The ✓ comes from stack 003, and 003 casts nothing. Its four tokens are given board state and Edgar is one attacker, so 003 does not prove the CAST hop. Stack 017 now does, on the current 99: casting Tithe Drinker with Anointed Procession and Elspeth out turns one eminence trigger into 4 tokens (1 → 2 → 4, either order). 017 does not stamp this line because Edgar sits only in the command zone there, so he is not among the stack's stamped cards. L02's one-card hop is Edgar, so a stack must name him to stamp it. 017 stamps L01 and L05. Stacks 002 and 010 (Cordial Vampire, Mondrak, Gifted Aetherborn) are superseded by 017 and still do not count."
    },
    {
-    "line": "L06",
+    "line": "L05",
+    "name": "THE FRONT-END TAX",
+    "note": "ETB › LIFE_LOSS (P3 0.25), ✓ stack 017. The record lists a three-card drain hop (Anje, Elas il-Kor, Wispdrinker), but only Wispdrinker drains on each other small arrival (see Elas in unseen). In 017 one Tithe Drinker cast through two doublers makes 5 arrivals, so Wispdrinker drains each opponent 5 (15 across the pod) before anything dies. Belladonna Took turns the same burst into 1 life, 1 card and a +1/+1 counter on 6 creatures. This is the pilot's 'tax the front end' made fact. It is one card deep at the drain, and the doublers are what make it count."
+   },
+   {
+    "line": "L08",
     "name": "THE DEATH BILL",
-    "note": "CAST › BODIES › DIES › LIFE_LOSS (P3 0.28): Edgar's token becomes a death, and the death becomes a drain at every seat. The DIES hop runs through the record's eight outlets. Three are free and repeatable (Ashnod's Altar, Viscera Seer, Vish Kal). Two are once per untap (Master of Dark Rites, Phyrexian Tower). Three cost mana (Anje, Erebos, Kalitas). The 99 holds a ninth the record keeps only among unproven producers: Edgar, Ancient Bloodlord ({2}, sacrifice another creature). Teysa Karlov is the record's one modifier on ev:DIES. Stack 014 is the current-list fact for the bottom of the line: one sacrificed token with Teysa, Zulaport, Cruel Celebrant and Marauding Blight-Priest costs each opponent 8, and five deaths kill a 40-life pod. 014 holds first-hop cards (Celebrant and Blight-Priest are Vampire casts in hop 0). What it does not hold is the bottleneck hop, Edgar Markov, or any cast, because its token is given board state. That is why the line stays ◆. No current-list stack runs a cast through eminence into a death drain on one board."
+    "note": "CAST › BODIES › DIES › LIFE_LOSS (P3 0.28): Edgar's token becomes a death, and the death becomes a drain at every seat. The DIES hop runs through the record's eight outlets. Three are free and repeatable (Ashnod's Altar, Viscera Seer, Vish Kal). Two are once per untap (Master of Dark Rites, Phyrexian Tower). Three cost mana (Anje, Erebos, Kalitas). The 99 holds a ninth the record keeps only among unproven producers: Edgar, Ancient Bloodlord ({2}, sacrifice another creature). Teysa Karlov is the record's one modifier on ev:DIES. Stack 014 proves the bottom of the line: one sacrificed token with Teysa, Zulaport, Cruel Celebrant and Marauding Blight-Priest costs each opponent 8, and five deaths kill a 40-life pod. Stack 016 proves the same death pays in cards. With Teysa, Skullclamp, Plunderer and Zulaport out, each clamped token draws 4, makes 2 Treasures and drains 2 a seat, and the Treasures pay every later equip: four tokens give 16 cards. The line stays ◆ because no current-list stack holds Edgar's cast and a death drain on one board. 017 holds the cast, 014 and 016 the death, and each gives its tokens as board state or ends at an arrival drain."
    },
    {
     "line": "L16",
     "name": "THE SECOND BILL",
-    "note": "BODIES › DIES › LIFE_GAIN › LIFE_LOSS. The bottleneck is the four converters (Enduring Tenacity, Marauding Blight-Priest, Sanguine Bond, Vito), n=4 at P3 0.10. Without one of them the death drains bill the table once. With one, they bill it again on every gain. By oracle, three of the four are 'that much' converters (Tenacity, Sanguine Bond, Vito: target opponent loses the amount gained), so they scale with both the number of gain events and the amount. Marauding Blight-Priest is per event and amount-blind, at 1 to each opponent. Stack 014 resolves only Blight-Priest's half of that rule: Teysa doubles the death triggers but not Blight-Priest's gain triggers, because a gain is not a death. This is the hop to tutor for (Demonic Tutor, Diabolic Intent, Vampiric Tutor) once the death half is online."
+    "note": "BODIES › DIES › LIFE_GAIN › LIFE_LOSS. The bottleneck is the four converters (Enduring Tenacity, Marauding Blight-Priest, Sanguine Bond, Vito), n=4. A converter is drawn by turn three 0.32 of the time, and the whole line is live by then 0.10 of the time. Without one of them the death drains bill the table once. With one, they bill it again on every gain. By oracle, three of the four are 'that much' converters (Tenacity, Sanguine Bond, Vito: target opponent loses the amount gained), so they scale with both the number of gain events and the amount. Marauding Blight-Priest is per event and amount-blind, at 1 to each opponent. Stacks 014 and 018 settle the counting on the current 99. Teysa doubles the death triggers but not the converters' gain triggers. On your turn, Bloodletter doubles every opponent loss, the converters' included. So in 018 one token to Ashnod's Altar with Teysa, Celebrant, Blight-Priest and Vito costs the pod 28 (Celebrant 12, Blight-Priest 12, Vito 4). Neither stack stamps L16: both give the token as board state, and the record's hop-0 makers are not on either board. This is the hop to tutor for (Demonic Tutor, Diabolic Intent, Vampiric Tutor) once the death half is online."
    },
    {
-    "line": "L03",
+    "line": "L07",
     "name": "THE ALPHA",
-    "note": "ATTACK › LIFE_LOSS through Sanctum Seeker alone (n=1, P3 0.09), stamped by 003. Of the three current-list stacks that kill, 003 is the only one that kills through combat-phase triggers. 014 kills by five sacrificed deaths and 015 by the loop. In 003, seven attacking Vampires make seven triggers, and Bloodletter doubles each on your turn to 2 a seat: 14 a seat before blockers are declared, enough to take one opponent from 14. Bloodletter is not a hop in the line. The record reads it as a LIFE_LOSS replacement (scales), so the doubling sits outside the computed shape. The line is one card deep and is the finisher only when Seeker is drawn or tutored. Crossway Troublemakers' lifelink for attacking Vampires would carry combat into the converters, but the record reads that grant as PUMP. No line holds that path (see unseen)."
+    "note": "ATTACK › LIFE_LOSS through Sanctum Seeker alone (n=1, P3 0.09), stamped by 003. Of the current-list stacks (003, 014–019), three kill, and 003 is the only one that kills through combat-phase triggers. 014 kills by five sacrificed deaths and 015 by the loop. In 003, seven attacking Vampires make seven triggers, and Bloodletter doubles each on your turn to 2 a seat: 14 a seat before blockers are declared, enough to take one opponent from 14. Bloodletter is not a hop in the line. The record reads it as a LIFE_LOSS replacement (scales), so the doubling sits outside the computed shape. The line is one card deep and is the finisher only when Seeker is drawn or tutored. Crossway Troublemakers' lifelink for attacking Vampires would carry combat into the converters, but the record reads that grant as PUMP. No line holds that path (see unseen)."
+   },
+   {
+    "line": "L04",
+    "name": "THE SWEEP",
+    "note": "BODIES › DIES › LIFE_LOSS (P3 0.30), ✓ stack 019. Read the stack before leaning on the stamp: 019's deaths do not come through the hop the record draws. The record's DIES hop is the outlets, and Kalitas is one of them, but in 019 the deaths come from your own Toxic Deluge, which the record reads as PUMP and leaves unplaced. Kalitas works there as a replacement, not as an outlet. The four opposing creatures are exiled instead of dying, and you get four 2/2 Zombies, which survive because Deluge locked its set at resolution. Those Zombies, Kalitas's own tokens, are the only bodies you have left. Every creature that was yours before the Deluge dies. Your five deaths trigger Blood Artist and Zulaport five times each, 15 to 20 across the pod. The stamp is a connected instance of the cards. The fact the stack adds is that a wipe of your own is a death burst that leaves you the only board."
    },
    {
     "line": "ev:DIES",
@@ -30108,7 +30118,7 @@
    },
    {
     "card": "Toxic Deluge",
-    "what": "Read as PUMP and left unplaced. It is −X/−X to everything: a mass DIES event on both sides. With Teysa and the death drains out, a wipe is a burst turn, not only an answer."
+    "what": "Read as PUMP and left unplaced. It is −X/−X to everything: a mass DIES event on both sides. Stack 019 proves what it does here. Cast with Kalitas out, every opposing nontoken creature is exiled into your 2/2 Zombie, the Zombies survive, and your own deaths fire the drains (15 to 20 across the pod). The record cannot draw that, which is why 019 stamps L03, L04 and L06 by the names of Kalitas, Blood Artist and Zulaport, not by Deluge's edge."
    },
    {
     "card": "The Meathook Massacre",
@@ -30116,11 +30126,11 @@
    },
    {
     "card": "Elas il-Kor, Sadistic Pilgrim",
-    "what": "L07/L08 list Elas (with Anje and Wispdrinker) as an ETB › LIFE_LOSS hop. Elas's ETB trigger only gains, and her loss comes from a DIES trigger. Anje's ETB makes Blood tokens, and her drain costs {2} and a sacrifice. Wispdrinker is the one card in the 99 that drains on each other small arrival, so the front-end tax is one card deep plus gains for L22."
+    "what": "L05/L09 list Elas (with Anje and Wispdrinker) as an ETB › LIFE_LOSS hop. Elas's ETB trigger only gains, and her loss comes from a DIES trigger. Anje's ETB makes Blood tokens, and her drain costs {2} and a sacrifice. Wispdrinker is the one card in the 99 that drains on each other small arrival, so the front-end tax is one card deep plus gains for L22. Stack 017, which stamps L05, drains through Wispdrinker alone."
    },
    {
     "card": "Edgar, Ancient Bloodlord",
-    "what": "Read only by the goldfish's readers, not from a Forge script. Its ETB, combat-damage and DIES edges are model claims. Its '{2}, Sacrifice another creature or planeswalker' is a repeatable outlet that ev:DIES holds only among unproven_producers, so L06's outlet hop of 8 is the record's count, not the 99's 9."
+    "what": "Read only by the goldfish's readers, not from a Forge script. Its ETB, combat-damage and DIES edges are model claims. Its '{2}, Sacrifice another creature or planeswalker' is a repeatable outlet that ev:DIES holds only among unproven_producers, so L08's outlet hop of 8 is the record's count, not the 99's 9."
    },
    {
     "card": "Bloodline Keeper // Lord of Lineage",
@@ -30152,19 +30162,21 @@
    },
    {
     "card": "Viscera Seer",
-    "what": "One of 13 cards Forge's AI never casts (AI:RemoveDeck), with Vish Kal and Phyrexian Tower (three of L06's eight outlets), Sanguine Bond (one of L16's four converters), Malakir Bloodwitch and all three tutors. The engine reading is unaffected. Any Forge evidence about L06 or L16 is a floor."
+    "what": "One of 13 cards Forge's AI never casts (AI:RemoveDeck), with Vish Kal and Phyrexian Tower (three of L08's eight outlets), Sanguine Bond (one of L16's four converters), Malakir Bloodwitch and all three tutors. The engine reading is unaffected. Any Forge evidence about L08 or L16 is a floor."
    }
   ],
   "open_questions": [
    {
     "question": "On the current 99: Edgar Markov in the command zone, Anointed Procession and Elspeth, Storm Slayer on the battlefield. Cast Tithe Drinker. How many 1/1 Vampire tokens does the one eminence trigger create? Then attack with them and Sanctum Seeker: what does each opponent lose?",
     "settled_by": "resolve-stack",
-    "line": "L02"
+    "line": "L02",
+    "settled": "HALF-ANSWERED by stack 017: one eminence trigger through Anointed Procession and Elspeth makes 4 tokens. The attack with Sanctum Seeker on that board is still open."
    },
    {
     "question": "Your turn, on the current 99: Bloodletter of Aclazotz, Teysa Karlov, Cruel Celebrant, Marauding Blight-Priest and Vito on the battlefield, Ashnod's Altar sacrifices an Edgar token. Per opponent, what is the total loss, and does Bloodletter double Blight-Priest's and Vito's triggered losses as well as Celebrant's? (Stack 014 without Bloodletter is 8 a seat.)",
     "settled_by": "resolve-stack",
-    "line": "L16"
+    "line": "L16",
+    "settled": "SETTLED by stack 018, which is this board exactly. Bloodletter doubles Celebrant's, Blight-Priest's and Vito's losses: per opponent 12/8/8 as resolved, 28 across the pod."
    },
    {
     "question": "Teysa Karlov on the battlefield (tokens have lifelink), five Edgar tokens deal combat damage at once, with Marauding Blight-Priest and Vito out: is that one life-gain event or five, and so how many Blight-Priest triggers and what does Vito aim?",
@@ -30191,37 +30203,50 @@
   ],
   "critic": {
    "verdict": "pass",
-   "iterations": 3,
+   "iterations": 2,
    "findings": [
     {
      "status": "supported",
-     "where": "round-2 #1 -> reading.thesis",
-     "claim": "A converter is drawn by turn three 0.32 of the time, and the whole line is live by then 0.10 of the time (L16)",
-     "evidence": "components[ev:LIFE_GAIN].activation.consumers.by_turn_three = 0.321 and L16.hops[4].by_turn_three = 0.321. L16.availability_by_turn_three = 0.0962. Both figures are now attached to what they measure. The record is unchanged since round 2: decklist_sha256 is 950e63a1ae0f, there are 40 lines, and the figures are the same."
+     "where": "reading.lines[0] (L02), prior mis-cited",
+     "claim": "017 does not stamp this line because Edgar sits only in the command zone there, so he is not among the stack's stamped cards. L02's one-card hop is Edgar ... 017 stamps L01 and L05.",
+     "evidence": "stamps.stacks['017'] = [Anointed Procession, Belladonna Took, Elspeth, Tithe Drinker, Wispdrinker Vampire], with no Edgar Markov. L02.bottleneck = hops[1] = Edgar Markov (n=1). L01.verified_by = ['003','017'] and L05.verified_by = ['017']. The false 'drain, not combat' reason is gone. 017's final_state confirms 4 tokens (1 -> 2 -> 4)."
     },
     {
      "status": "supported",
-     "where": "round-2 #2 -> reading.unseen[Crossway Troublemakers]",
-     "claim": "The record lists 18 life-gain producers, and Crossway's combat lifelink is not among them.",
-     "evidence": "components[ev:LIFE_GAIN].redundancy.producers = 18, and Crossway Troublemakers is absent from its producers list. 'main' is gone, so the entry no longer ranks anything."
+     "where": "reading.open_questions[0..1], prior contradicts-artifact",
+     "claim": "Q1 HALF-ANSWERED by 017; Q2 SETTLED by 018 (12/8/8, 28 across the pod)",
+     "evidence": "Each entry now carries a 'settled' field. 017's final_state gives 4 tokens, so the Sanctum Seeker attack half stays open. 018's final_state shows opponents at 28/32/32 (-12/-8/-8) and 'Celebrant 12, Blight-Priest 12, Vito 4' = 28, and its board matches Q2 exactly. MECHANICALLY CHECKABLE: if validate-engine reads 'settled', it should require the named stack to exist and pass."
     },
     {
      "status": "supported",
-     "where": "reading.lines[*] (L02, L06, L16, L03, ev:DIES)",
-     "claim": "no regression from round 2",
-     "evidence": "Spot-checked against the round-2 text, and every round-1 fix is still present: L06's first-hop and bottleneck wording and its ninth outlet; L16's 'that much' versus per-event split; L03's 'three current-list stacks that kill' and the Crossway-to-unseen pointer; ev:DIES's six per-death drains with Vraan excluded. All five notes end on their round-2 sentences."
+     "where": "reading.thesis, prior over-claimed",
+     "claim": "On a Bloodletter turn with two of them out (Blight-Priest and Vito), one token is 28 across a 40-life pod (stack 018)",
+     "evidence": "018's board holds Blight-Priest and Vito, plus Teysa, Celebrant, Bloodletter and the Altar, and the pod total is 28. The other thesis figures still match: 017 four tokens, 014 8 a seat, 0.32 = ev:LIFE_GAIN consumers.by_turn_three 0.321, and 0.10 = L16 availability 0.0962."
     },
     {
      "status": "supported",
-     "where": "reading.stage_overrides, unseen, open_questions, written_for",
-     "claim": "no regression from round 2",
-     "evidence": "There are still six overrides with the same cards and stages, 15 unseen entries (Crackling Doom's Teysa correction, Teysa's deferral to open question 3 and the Viscera Seer AI:RemoveDeck entry are intact), and 6 open questions. written_for equals decklist_sha256, stale is false and names_departed is empty. Coverage of the partial cards and unmapped names is unchanged from the round-1 check."
+     "where": "reading.lines[5] (L04), sharpened caveat",
+     "claim": "Those Zombies, Kalitas's own tokens, are the only bodies you have left. Every creature that was yours before the Deluge dies.",
+     "evidence": "019's final_state shows your battlefield as Zombie token x4 and Swamp x3 only, with Kalitas, Blood Artist and Zulaport in the graveyard and the two Vampire tokens gone. The caveat now says the stamp is a connected instance of the cards, not the drawn flow. P3 0.30 matches L04 availability 0.2995, and verified_by is ['019']."
+    },
+    {
+     "status": "supported",
+     "where": "reading.unseen[Edgar, Ancient Bloodlord], unseen[Viscera Seer]",
+     "claim": "L08's outlet hop of 8; three of L08's eight outlets; Forge evidence about L08 or L16 is a floor",
+     "evidence": "L08.hops[3] = Anje, Ashnod's Altar, Erebos, Kalitas, Master of Dark Rites, Phyrexian Tower, Viscera Seer, Vish Kal (n=8). Viscera Seer, Vish Kal and Phyrexian Tower are in coverage.ai_remove_deck."
+    },
+    {
+     "status": "supported",
+     "where": "reading.lines[1..4,6] (L05, L08, L16, L07, ev:DIES), stage_overrides, other unseen",
+     "claim": "no regression",
+     "evidence": "These were re-read in full. Every figure and stack citation verified in the previous round still holds: L05 017 (5 arrivals, 15 across the pod), L08 014/016 (8 a seat; 16 cards, 2 Treasures a token), L16 018 split, L07 'three kill' (003/014/015), and the ev:DIES drain enumeration with Vraan excluded. There are six overrides, unchanged, and 15 unseen entries with the earlier corrections intact (Crackling Doom/Teysa, Teysa defers to open question 3, Crossway's 18 producers). Every cited line id exists. written_for equals decklist_sha256, stale is false and names_departed is empty."
     }
    ],
    "blind_spots": [
-    "No current-list stack resolves a cast through Edgar's eminence into a death drain on one board, so L06's top is unproven on this list. The reading says so itself.",
-    "The record cannot carry combat lifelink (Teysa's tokens, Crossway's attackers) into LIFE_GAIN, so how many converter triggers a combat step makes is open until open_questions[2] is resolved.",
-    "The per-death-drain variants of the 015 loop other than Zulaport rest on oracle reading, not stacks (open_questions[3])."
+    "The stamp rule is card presence. 017 stamps L01 (TOKEN › COMBAT_DAMAGE) without any combat, and 019 stamps L03/L04/L06 without traversing their DIES hop. The reading flags L04 and says which lines 017 stamps, but L01's 017 stamp is not discussed because L01 is not a named line.",
+    "No current-list stack holds Edgar Markov's cast and a death drain on one board (L08 stays ◆), and a commander placed only in the command zone is invisible to the stamp.",
+    "Combat lifelink (Teysa's tokens, Crossway's attackers) into the converters is neither an edge nor a stack (open question, line L01).",
+    "The per-death-drain variants of the 015 loop other than Zulaport rest on oracle reading, not stacks."
    ]
   }
  }

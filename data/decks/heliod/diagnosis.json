@@ -482,10 +482,14 @@
     {
       "card": "Island",
       "why": "This is the natural slot for Tundra. Ten Islands sit against four Plains, so one Island becomes a land that makes both colours.",
-      "cost_of_cutting": "Nothing in colour: Tundra is a Plains Island, so it still satisfies Mystic Sanctuary, Port Town, Glacial Fortress and Floodfarm Verge. Prairie Stream counts basic lands, so the deck goes from 14 basics to 13, which is still far past its two. Stacks 002 and 007 name Islands among their lands, and a Tundra pays the same {U}.",
+      "cost_of_cutting": "Nothing in colour: Tundra is a Plains Island, so it still satisfies Mystic Sanctuary, Port Town, Glacial Fortress and Floodfarm Verge. Prairie Stream counts basic lands, so the deck goes from 14 basics to 13, which is still far past its two. Stacks 002, 007, 008, 009, 010 and 011 name Islands among their lands, and a Tundra pays the same {U}.",
       "orphans_stack": [
         "002",
-        "007"
+        "007",
+        "008",
+        "009",
+        "010",
+        "011"
       ],
       "difficulty": "easy",
       "citations": [
@@ -534,7 +538,13 @@
     {
       "question": "Does Teferi, Time Raveler + Displacer Kitten + Sol Ring produce infinite draw here, and does it find Approach without decking us?",
       "settled_by": "resolve-stack",
-      "why_it_matters": "Study 009 brought Kitten in on the Approach axis. The line needs a stack scenario, and recon names decking yourself as a known failure mode for this archetype."
+      "why_it_matters": "SETTLED by stack 010 (checker: pass). The loop closes. Each pass nets +1 colourless mana and +1 card. It is voluntary and bounded by the library: at most 60 passes from a 60-card library, and a 61st −3 would deck us. Approach is therefore findable without decking, by stopping once it is drawn. It is a draw and mana engine, not a win by itself. Study 009 brought Kitten in on the Approach axis, and recon names decking yourself as a known failure mode; 010 shows that stopping is the pilot's choice.",
+      "settled": {
+        "status": "settled",
+        "stacks": [
+          "010"
+        ]
+      }
     },
     {
       "question": "Re-declare the blocker target in goldfish_targets.json for v2.0.0, with Bard, King of Dale and Clever Impersonator in, and the Kefnet and old-run language out.",
@@ -549,7 +559,14 @@
     {
       "question": "With Heliod flipped and treasure up, what does the second Approach actually cost? This is the open question from log 002; stack 002 resolves it at full price.",
       "settled_by": "resolve-stack",
-      "why_it_matters": "The access-to-cast gap (0.57 vs 0.227 by turn six) is the binding step. Whether the table's draws close it in one window is a rules question the goldfish only approximates."
+      "why_it_matters": "SETTLED by stacks 008 and 009 (checker: pass). Heliod's reduction removes only generic mana, so with six cards drawn by opponents that turn, each Approach costs {W}. 008 recasts through Remand for {W}+{U}+{W}, and 009 through Venser for {W}+{U}{U}+{W}, which is four mana and Venser. Both win at instant speed in an opponent's end step. The cost rises by one generic for each opponent draw short of six. Whether the table supplies six draws in one window is still the access-to-cast gap (0.57 vs 0.227 by turn six), which is a table question.",
+      "settled": {
+        "status": "settled",
+        "stacks": [
+          "008",
+          "009"
+        ]
+      }
     }
   ],
   "gaps": [
@@ -567,7 +584,7 @@
       {
         "where": "axes[*].measured",
         "status": "supported",
-        "note": "Round 2. validate-diagnosis OK. Every one of the 16 measured.value still matches the deck-audit I re-ran on decklist af955bed… (35, 41, 3, -10, 8, 16, 13, 2, 5, 5, 14, 4, 0.896, 2, 3, 4), and all freshness flags are current. The goldfish and mana figures I checked in round 1 are unchanged."
+        "note": "Round 3. validate-diagnosis OK. I spot-checked that every round-2 fix persists: axes[3] adequate with the per-card reading, axes[14] recon minority keeps, engine.components[1] 0.555, add_candidates[0] 'narrows … does not close', lean_into[1] trades, and gaps[4] with study 011. All 16 axis verdicts and measured values are unchanged, and they match deck-audit on decklist af955bed… as in rounds 1 and 2."
       },
       {
         "where": "axes[3]",
@@ -612,7 +629,7 @@
       {
         "where": "cut_candidates[0]",
         "status": "supported",
-        "note": "Unchanged from round 1 and still sound: 10 Islands to 4 Plains, 14 basics to 13, and the Island checks still work for Tundra. orphans_stack 002/007 is priced, and nine Islands remain against the scenarios' 'Island x5'. Advisory only, not grounds to fail: the cost still does not mention exposure to nonbasic-land hate, or which pinned Island printing goes."
+        "note": "Round 3. orphans_stack is now 002, 007, 008, 009, 010, 011, and every one of those stacks is checker verdict pass. Their scenarios hold at most six Islands (002 and 007: Island x5; 008, 009 and 011: x6; 010: x4), and nine remain after the cut, so nothing is orphaned in fact, and Tundra is an Island for any of them. The cost names all six stacks. 'easy' stands. Advisory, unchanged from round 2: exposure to nonbasic-land hate, and which pinned Island printing goes."
       },
       {
         "where": "gaps[2]",
@@ -622,7 +639,17 @@
       {
         "where": "lean_into[0], lean_into[2], engine.single_points_of_failure[0], open_questions",
         "status": "supported",
-        "note": "Unchanged, and re-checked against the same evidence as round 1. Stacks 002 and 007 have checker verdict pass. The log 001/002/003 texts support the readings. The Faerie Mastermind single point is correctly called a stale target, and Bard, King of Dale is a 3/5 with reach. Both Spellbook lines are still held as 'needs a stack scenario'."
+        "note": "Unchanged, and re-checked against the same evidence as round 1. Stacks 002 and 007 have checker verdict pass. The log 001/002/003 texts support the readings. The Faerie Mastermind single point is correctly called a stale target, and Bard, King of Dale is a 3/5 with reach. Both Spellbook lines are still held as 'needs a stack scenario'. Round 3 advisory: lean_into[0] still says 'Two checker-passed stacks prove the second cast'. 008 (Remand) and 009 (Venser) are now passing second-cast stacks too, so the sentence understates the evidence. It is not false."
+      },
+      {
+        "where": "open_questions[1]",
+        "status": "supported",
+        "note": "Round 3. I read stack 010 (checker verdict pass, no unsupported findings). Its final_state.summary says: 'The loop closes', 'Each pass nets +1 colourless mana and +1 card', 'a voluntary loop bounded by the library: at most 60 passes (62 {C} floating, 60 cards drawn); a 61st −3 would decking-lose', 'it is a draw/mana engine, not a win by itself'. Step 10 says the loop is not mandatory, so you stop by not activating. The doctor's settled answer matches this point by point. 'Findable without decking' follows, because the loop can draw the whole 60-card library and stopping is optional. Teferi, Time Raveler, Displacer Kitten and Sol Ring are all in decklist.txt. The scenario has Heliod face up (no discount) and a 60-card library, which is the stack's assumption, and the answer does not stretch it."
+      },
+      {
+        "where": "open_questions[4]",
+        "status": "supported",
+        "note": "Round 3. I read stacks 008 and 009, both checker verdict pass with no unsupported findings. 008 final_state: Approach {W}, Remand {U}, Approach {W} = '{U}{W}{W} of 12 available', win in the first opponent's end step. 009 final_state: 'Net cost of the line: {W} + {U}{U} + {W} = four mana and Venser, at instant speed in an opponent's end step', a win. Both cite 118.7a: a generic reduction touches only generic mana. The doctor's figures match exactly. 'The cost rises by one generic for each opponent draw short of six' is arithmetic on the same 601.2f and 118.7a the stacks quote ({6}{W} minus k). The answer keeps the honest limit: whether six draws arrive in one window is still the 0.57 vs 0.227 access-to-cast gap, a table question. Remand, Venser, Vision Skeins and Sol Ring are in the 99."
       },
       {
         "where": "axes[0], axes[1], axes[2], axes[6], axes[7], axes[8], axes[10]-axes[13], axes[15] citations",
@@ -630,6 +657,6 @@
         "note": "Readings and quotes are unchanged from round 1, where I fetched every cited strategy section and found each quote verbatim and used inside its section's context."
       }
     ],
-    "iterations": 2
+    "iterations": 3
   }
 }

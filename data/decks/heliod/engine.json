@@ -10687,7 +10687,7 @@
   "written_for": "af955bed48de85e0ef83e88b102edba4eb6ee759eca13a1cf47c9b9cac13c37a",
   "stale": false,
   "names_departed": [],
-  "thesis": "Every card an opponent draws this turn makes every spell I cast that turn a mana cheaper, once Heliod is flipped. So I make the whole table draw, take Treasure and triggers off it, and spend the discount to dig to Approach of the Second Sun and cast it a second time, at an opponent's end step if I can, before they can answer it. The record cannot draw that line: Heliod's discount and the second cast are both outside the event registry.",
+  "thesis": "Every card an opponent draws this turn makes every spell I cast that turn a mana cheaper, once Heliod is flipped. So I make the whole table draw, take Treasure and triggers off it, and spend the discount to dig to Approach of the Second Sun and cast it a second time, at an opponent's end step if I can, before they can answer it. Four checker-passed stacks on this list prove the routes to that second cast or a win beside it. Countering your own Approach with Remand (008) or bouncing it off the stack with Venser (009) counts as the first cast, and the recast from hand wins. Teferi's static holds the second cast safe from spells (007). Triskaidekaphile at exactly thirteen is the third win (011). The record still stamps 0/4 lines, because Heliod's discount and the second cast are both outside the event registry.",
   "lines": [
    {
     "line": "ev:DRAW",
@@ -10697,7 +10697,7 @@
    {
     "line": "ev:TURN_PHASE",
     "name": "THE SYMMETRIC TAX",
-    "note": "Six consumers are fed by the turn itself and by no card: Howling Mine, Font of Mythos, Dictate of Kruphix, Scrawling Crawler, The Second Doctor and Triskaidekaphile. The odds read 0.00 because no card produces a turn. That is how the record shows a turn-fed engine; nothing is missing. Only three of them hand an opponent their SECOND card of the turn: Howling Mine, Font of Mythos (two cards) and Dictate of Kruphix all add to each player's draw step. That second card is what Gleaming Splendor and Faerie Mastermind trigger on. Scrawling Crawler (your upkeep) and The Second Doctor (your end step, optional) give an opponent their FIRST card on your turn. That still feeds Tithe, Scrawling's drain and Heliod's discount on your own turn, but not Splendor or Mastermind unless something else draws for them that turn, such as Splendor's {2}{W} or Mastermind's {3}{U}. Triskaidekaphile is the deck's third win (exactly thirteen cards at your upkeep). Folio of Fancies, Triskaidekaphile and The Second Doctor each remove the maximum hand size that would stop it. The Doctor's draw also stops each opponent who takes it from attacking you next turn: a Propaganda-like clause the record cannot see."
+    "note": "Six consumers are fed by the turn itself and by no card: Howling Mine, Font of Mythos, Dictate of Kruphix, Scrawling Crawler, The Second Doctor and Triskaidekaphile. The odds read 0.00 because no card produces a turn. That is how the record shows a turn-fed engine; nothing is missing. Only three of them hand an opponent their SECOND card of the turn: Howling Mine, Font of Mythos (two cards) and Dictate of Kruphix all add to each player's draw step. That second card is what Gleaming Splendor and Faerie Mastermind trigger on. Scrawling Crawler (your upkeep) and The Second Doctor (your end step, optional) give an opponent their FIRST card on your turn. That still feeds Tithe, Scrawling's drain and Heliod's discount on your own turn, but not Splendor or Mastermind unless something else draws for them that turn, such as Splendor's {2}{W} or Mastermind's {3}{U}. Triskaidekaphile is the deck's third win, proven by stack 011 (checker: pass). Draw to exactly thirteen at the last opponent's end step: the cleanup discard is theirs, not yours, and upkeep comes before your draw step. You win in your upkeep, provided you do not draw a fourteenth in response to the trigger. Folio of Fancies, Triskaidekaphile and The Second Doctor each remove the maximum hand size that would stop it. The Doctor's draw also stops each opponent who takes it from attacking you next turn: a Propaganda-like clause the record cannot see."
    },
    {
     "line": "L02",
@@ -10706,8 +10706,8 @@
    },
    {
     "line": "ev:CAST",
-    "name": "WHAT A CAST IS WORTH",
-    "note": "51 producers. Three consumers split two ways. Rhystic Study and Forced Fruition read OPPONENTS' casts and turn them into draws: Rhystic gives you the card, and Forced Fruition gives the CASTER seven, which is fuel for the second-card triggers, Smothering Tithe, Scrawling Crawler and Heliod's discount. Displacer Kitten is the one deck-fed consumer: every noncreature spell you cast blinks a permanent. It is a recorded cut vertex that severs no listed line, because its value is the loops the record does not trace. Teferi, Time Raveler + Sol Ring + Kitten is the loop from study 009: about +1 colourless and a card per pass, earliest turn 3 off a turn-1 Sol Ring, and it ends in Approach twice or a Psychosis Crawler kill. Venser + Pact of Negation + Kitten loops with no finisher. Both are Spellbook candidates with no stack."
+    "name": "THE SECOND CAST, AND WHAT A CAST IS WORTH",
+    "note": "This shape has no computed line id: Approach's 'you've cast another spell named Approach this game' is game history that no event carries. That is why the record stamps 0/4 lines while four stacks pass. The proven shapes, all on the current list under Heliod's flash and discount: (1) stack 008: cast Approach, Remand it yourself, recast from hand. The first cast counts though countered, and the whole line is {U}{W}{W} under a six-card discount. (2) stack 009: Venser returns Approach from the stack to hand at instant speed; the recast wins for {W}, and the whole line is four mana and Venser. (3) stack 007: the second cast at an opponent's end step under Teferi, Time Raveler, which no spell can answer, at {max(6-N,0)}{W}. (4) stack 002, the tutor route (Mystical Tutor puts the first Approach back on top), is a pass but its board holds Ancient Tomb and Swan Song, which have left the 99, so it is cited for the timing only. The thin hop is the discount itself: every one of 007, 008 and 009 assumes opponents drew this turn, which is the work of ev:DRAW and ev:TURN_PHASE. Beside the second cast, the cast event does two more jobs. 51 producers. Three consumers split two ways. Rhystic Study and Forced Fruition read OPPONENTS' casts and turn them into draws: Rhystic gives you the card, and Forced Fruition gives the CASTER seven, which is fuel for the second-card triggers, Smothering Tithe, Scrawling Crawler and Heliod's discount. Displacer Kitten is the one deck-fed consumer: every noncreature spell you cast blinks a permanent. It is a recorded cut vertex that severs no listed line, because its value is the loops the record does not trace. Teferi, Time Raveler + Sol Ring + Kitten is the loop from study 009, now checker-passed as stack 010. The flickered Teferi is a new object with 4 loyalty, so each pass nets +{C} and +1 card. Every -3 is main-phase sorcery timing, all the mana is spent in that phase, and it is bounded by the cards left in your library (60 passes in 010's scenario, which set a 60-card library). It is a mana and draw engine, not a kill: it drains nobody by itself. It ends in a win only through what it digs to: Approach twice, or a Psychosis Crawler already on board, which bills each card drawn. Venser + Pact of Negation + Kitten loops with no finisher and has no stack."
    }
   ],
   "stage_overrides": [
@@ -10729,12 +10729,12 @@
    {
     "card": "Remand",
     "stage": "wincon",
-    "why": "The pilot's second-cast tool (study 006). Countering your own first Approach puts it back in hand after it has been cast, so the next cast from hand is the winning one, cheap under Heliod's discount. The record reads only COUNTERSPELL and DRAW. The rules are unstacked: see open questions."
+    "why": "The pilot's second-cast tool (study 006), now proven by stack 008 (checker: pass). Countering your own first Approach puts it back in hand after it has been cast, so the recast from hand wins: {U}{W}{W} in all under a six-card Heliod discount. The record reads only COUNTERSPELL and DRAW."
    },
    {
     "card": "Venser, Shaper Savant",
     "stage": "wincon",
-    "why": "Placed as output on its bounce. In this deck it returns your own Approach from the stack to hand as the first cast (study 006, beside Remand). A flash creature, so it does this at instant speed."
+    "why": "Placed as output on its bounce. In this deck it returns your own Approach from the stack to hand as the first cast. Stack 009 (checker: pass): the recast for {W} under a six-card discount wins, at instant speed in an opponent's end step, four mana and Venser in all."
    },
    {
     "card": "Teferi, Time Raveler",
@@ -10744,7 +10744,7 @@
    {
     "card": "Displacer Kitten",
     "stage": "conversion",
-    "why": "Placed as output because it is a body that attacks. It is in the deck as a loop engine (study 009: Teferi + Sol Ring), turning each noncreature cast into a blink. It is not a clock."
+    "why": "Placed as output because it is a body that attacks. It is in the deck as a loop engine, turning each noncreature cast into a blink. With Teferi and Sol Ring, stack 010 (checker: pass) proves +{C} and +1 card per pass, bounded by the cards left in your library (60 passes in 010's scenario): a mana and draw engine, not a clock and not a kill by itself."
    },
    {
     "card": "Clever Impersonator",
@@ -10784,7 +10784,7 @@
    },
    {
     "card": "Approach of the Second Sun",
-    "what": "Partial read: ChangeZone ('seventh from the top') is unmapped, and the winning condition depends on game history ('you've cast another spell named Approach'), which no event models. So no computed line ends at the deck's primary win, and none ends at it twice. The engine-facts check has Approach as the only load-bearing card, in stacks 002 and 007."
+    "what": "Partial read: ChangeZone ('seventh from the top') is unmapped, and the winning condition depends on game history ('you've cast another spell named Approach'), which no event models. So no computed line ends at the deck's primary win, and none ends at it twice. engine-facts lists two load-bearing cards: Approach (stacks 002, 007, 008, 009) and Teferi, Time Raveler (007, 010)."
    },
    {
     "card": "Faerie Mastermind",
@@ -10796,11 +10796,11 @@
    },
    {
     "card": "Remand",
-    "what": "Read as COUNTERSPELL + DRAW. 'Put it into its owner's hand instead' is not an event, so the self-recast of Approach that the pilot added it for (study 006) is invisible."
+    "what": "Read as COUNTERSPELL + DRAW. 'Put it into its owner's hand instead' is not an event, so the self-recast of Approach that the pilot added it for (study 006) is invisible. Stack 008 proves the recast wins."
    },
    {
     "card": "Venser, Shaper Savant",
-    "what": "Its bounce is read as REMOVAL/LTB on a permanent. Its use on your own Approach on the stack is not modelled."
+    "what": "Its bounce is read as REMOVAL/LTB on a permanent. Its use on your own Approach on the stack is not modelled. Stack 009 proves the recast wins."
    },
    {
     "card": "Teferi, Time Raveler",
@@ -10879,14 +10879,21 @@
    {
     "question": "Is Approach countered by Remand (or bounced from the stack by Venser) still 'cast' for its condition, so that the next cast from hand wins? Does Heliod's discount bring that recast within one turn's mana?",
     "settled_by": "resolve-stack",
-    "line": "ev:CAST"
+    "line": "ev:CAST",
+    "settled": "stacks 008 and 009 (checker: pass): yes. Countered by your own Remand, or bounced from the stack by Venser, Approach still counts as cast, and the recast from hand wins. Under a six-card discount the whole line costs {U}{W}{W} (008) or four mana with Venser (009)."
    },
    {
     "question": "Stack 002's board holds Ancient Tomb, and Swan Song is in hand; neither is in the 99. Its conclusion (a second Approach off Mystical Tutor wins) is about timing, but should it be re-lifted onto the v2.0.0 board so the deck's tutor-to-second-cast route has support from the current list? Stack 007 needs nothing: its board (Heliod, the Warped Eclipse, Teferi at 4 loyalty, eight lands) is all in the 99, it already prices the discounted second cast at {max(6-N,0)}{W}, and the departed names in its prose are opponents' cards.",
     "settled_by": "resolve-stack"
    },
    {
-    "question": "Bard, King of Dale + Gleaming Splendor + Smothering Tithe (Spellbook: near-infinite Treasure and draws), and Teferi, Time Raveler + Displacer Kitten + Sol Ring (study 009): do the loops close on this board, and what ends them into Approach twice?",
+    "question": "Teferi, Time Raveler + Displacer Kitten + Sol Ring: does the loop close on this board, and what does it net?",
+    "settled_by": "resolve-stack",
+    "line": "ev:CAST",
+    "settled": "stack 010 (checker: pass): it closes. +{C} and +1 card per pass, bounded by the cards left in your library (60 passes in 010's scenario). A mana and draw engine, not a kill."
+   },
+   {
+    "question": "Bard, King of Dale + Gleaming Splendor + Smothering Tithe (Spellbook: near-infinite Treasure and draws), and Clever Impersonator + Faerie Mastermind + Smothering Tithe: do these loops close on this board, at what mana, and what ends them into Approach twice? (The Teferi + Kitten + Sol Ring loop is settled by stack 010.)",
     "settled_by": "resolve-stack",
     "line": "ev:DRAW"
    },
@@ -10901,6 +10908,12 @@
    {
     "question": "Should goldfish_targets carry a component for 'Approach cast twice', including the bounced-from-stack recast, rather than counting a hand that holds Approach or a tutor? The current declaration measures access, not the second cast.",
     "settled_by": "goldfish"
+   },
+   {
+    "question": "Triskaidekaphile at exactly thirteen: does the upkeep win hold when you reach thirteen on an opponent's turn?",
+    "settled_by": "resolve-stack",
+    "line": "ev:TURN_PHASE",
+    "settled": "stack 011 (checker: pass): yes. Draw to exactly thirteen at the last opponent's end step (the cleanup discard is the active player's), and you win in your upkeep. Do not draw a fourteenth in response."
    }
   ],
   "decided_by": [
@@ -10908,129 +10921,75 @@
   ],
   "critic": {
    "verdict": "pass",
-   "iterations": 3,
+   "iterations": 2,
    "findings": [
     {
      "status": "supported",
-     "where": "reading.lines[0] (ev:DRAW), L01 clause (round-2: contradicts-artifact, 'discard any card')",
-     "claim": "L01 (24 starts) runs to Eiganjo's channel: discard Eiganjo itself from hand to deal 4 damage to a target attacking or blocking creature. That is a combat trick, not reach, and not a plan.",
-     "evidence": "Matches the cards.json oracle ('Discard this card: It deals 4 damage to target attacking or blocking creature') and the record: graph.nodes[Eiganjo].abilities[1] produces DAMAGE amount 4 with targets Creature flagged attacking / blocking. Answered."
+     "where": "reading.unseen[Approach of the Second Sun] (round-4: contradicts-artifact)",
+     "claim": "engine-facts lists two load-bearing cards: Approach (stacks 002, 007, 008, 009) and Teferi, Time Raveler (007, 010).",
+     "evidence": "engine-facts: 'load-bearing cards 2 (in >= 2 passing stacks)'. verified.by_card: Approach [002, 007, 008, 009], Teferi [007, 010]. Answered."
     },
     {
      "status": "supported",
-     "where": "reading.lines[0] (ev:DRAW), NEW sentence",
-     "claim": "The record's HAND hop reads any card in hand as able to pay for it, which is wrong.",
-     "evidence": "True of the hop, but the basis needs one correction. The PARSE is right: graph.nodes[Eiganjo].abilities[1].costs[0] is {event: DISCARD, stock: HAND, amount: 1, filters: [{self: true}]}, so the record knows the discard is Eiganjo itself. The --abilities view prints this as 'DISCARD<1> MANA<2 W>' and omits the filter. The defect is in edge and line construction: graph.edges holds {kind: supplies, from: HAND, to: Eiganjo, event: HAND} with no filter, and L01.hops[0] then counts all 24 HAND producers as starts. Under the self filter, a HAND producer starts L01 only when it draws Eiganjo itself. The sentence's claim about the hop stands. Otawara, Soaring City carries the same self-filtered DISCARD<1> cost (no line runs through it today). MECHANICALLY CHECKABLE (record, not reading): a 'supplies' edge from a stock into a card whose matching cost carries filters [{self: true}] must not be built, or must not count other cards as starts."
+     "where": "reading.lines[3] (ev:CAST, Kitten loop); stage_overrides[Displacer Kitten]; open_questions (Teferi+Kitten+Sol Ring, settled) (round-4: over-claimed)",
+     "claim": "bounded by the cards left in your library (60 passes in 010's scenario, which set a 60-card library)",
+     "evidence": "This matches stack 010: extras.note_for_the_resolver 'Library has 60 cards', and step 10 shows a 61st -3 on an empty library loses. The figure is now labelled as the scenario's, in all three places. Answered."
     },
     {
      "status": "supported",
-     "where": "reading.thesis (round-1: contradicts-artifact, 'my next spell')",
-     "claim": "Every card an opponent draws this turn makes every spell I cast that turn a mana cheaper, once Heliod is flipped.",
-     "evidence": "Matches the Warped Eclipse oracle ('Spells you cast cost {1} less ... for each card your opponents have drawn this turn') and the flip condition. The end-step clause is backed by stack 007 (pass). Answered."
+     "where": "reading.thesis + ev:CAST (1) / stage_overrides[Remand] / open_questions[0].settled - stack 008",
+     "claim": "Countering your own Approach with Remand counts as the first cast, and the recast from hand wins: {U}{W}{W} in all under a six-card Heliod discount.",
+     "evidence": "stacks/008 checker.verdict pass. The board (Heliod, the Warped Eclipse; Island x6; Plains x4; Sol Ring; Remand in hand) is all in the 99, with 10 Islands and 4 Plains in decklist.txt. Step 5: cast at 601.2i, so a countered spell stays cast, and the returned card is a new object (400.7). Step 6 / final_state: Approach {W} + Remand {U} + Approach {W} = {U}{W}{W} of 12 available, and the second resolves to a win. The stack shows the flow the reading describes. The reading also labels the dependence on six opponent draws ('the thin hop is the discount itself'). Scenario nit, not a defect: the note says each opponent drew two after Vision Skeins, but the active opponent also drew in their draw step (7 total). The discount is capped at Approach's {6} generic, so the costs are unchanged."
     },
     {
      "status": "supported",
-     "where": "reading.thesis (engine named)",
-     "claim": "table draws -> Treasure and triggers -> discount -> Approach twice; outside the registry",
-     "evidence": "components[ev:DRAW] from_opponent true, consumers include Tithe and Scrawling Crawler. Heliod 'static scales COST_REDUCTION -> —'. Unchanged from round 1 and still sound."
+     "where": "reading.thesis + ev:CAST (2) / stage_overrides[Venser, Shaper Savant] - stack 009",
+     "claim": "Venser returns Approach from the stack to hand at instant speed; the recast wins for {W}, and the whole line is four mana and Venser.",
+     "evidence": "stacks/009 checker.verdict pass. Steps 6-7: Approach leaves the stack uncountered, the cast stands (601.2i), and the card is a new object (400.7). Step 2: Venser {2}{U}{U} becomes {U}{U}. Final_state: '{W} + {U}{U} + {W} = four mana and Venser'. The board is in the 99, and the flow matches the note."
     },
     {
      "status": "supported",
-     "where": "reading.lines[0] (round-1: miscounted, 'L01, L03 and L04 rank high on starts')",
-     "claim": "L03 and L04 (4 starts each, 0.0027 by turn three, the lowest in the record) start from a GRAVEYARD hop into Soul-Guide Lantern ... a parser artefact ... L03 then ends at Psychosis Crawler, and L04 at Eiganjo.",
-     "evidence": "lines[]: L01 24 / L02 19 / L03 4 / L04 4 starts, and L03/L04 availability 0.0027, the lowest of the four. L03.via ends at Psychosis Crawler (LIFE_LOSS) and L04 at Eiganjo (DAMAGE). Per --abilities, Lantern's ETB is 'RECURSION/REMOVAL→target' and its draw is a separate 'DIES<1> TAP<> MANA<1> -> DRAW'. Answered. Re-checked in round 3: the L03/L04 sentences are unchanged."
+     "where": "reading.lines[1] (ev:TURN_PHASE) / open_questions[Trisk].settled - stack 011",
+     "claim": "Draw to exactly thirteen at the last opponent's end step: the cleanup discard is theirs, not yours, and upkeep comes before your draw step. You win in your upkeep, provided you do not draw a fourteenth in response.",
+     "evidence": "stacks/011 checker.verdict pass. Step 4: the cleanup discard is the active player's only. Steps 5-6: upkeep comes before the draw step, and the intervening-if is checked on trigger. Steps 7-8: it is checked again on resolution, so a fourteenth card fizzles it. Nit, not a fail: by 011's step 4 the opponent's cleanup never checks your hand, and Triskaidekaphile has no maximum hand size itself, so 'Folio of Fancies ... and The Second Doctor each remove the maximum hand size that would stop it' credits two cards with nothing on this line. Consider dropping them from the Trisk sentence."
     },
     {
      "status": "supported",
-     "where": "reading.lines[0] (round-1: over-claimed, Bard/Ageless doubling)",
-     "claim": "They double only YOUR draws ... the doubling reaches Psychosis Crawler and nothing else ... Bard reaches the Treasure makers through his separate token clause ... Ageless Insight has no token clause.",
-     "evidence": "Both oracles say 'If you would draw'. --abilities: Bard 'replacement scales DRAW' + 'replacement scales TOKEN', and Ageless Insight 'scales DRAW' only. Superlative checked: of ev:DRAW's consumers, Psychosis Crawler is the only DRAW(you) reader. Answered."
+     "where": "reading.lines[3] (ev:CAST, Kitten loop mechanics) - stack 010",
+     "claim": "The flickered Teferi is a new object with 4 loyalty, so each pass nets +{C} and +1 card. Every -3 is main-phase sorcery timing ... a mana and draw engine, not a kill ... ends in a win only through what it digs to",
+     "evidence": "stacks/010 checker.verdict pass, and the board (Heliod front face, Teferi, Kitten, Sol Ring, 4 Island, 3 Plains) is in the 99. Final_state: new object at printed loyalty 4; +1 {C} and +1 card per pass; each -3 needs an empty stack in your main phase; mana empties at the end of the phase; 'it drains no opponent - it is a draw/mana engine, not a win by itself'. The reading correctly does not claim that the Approach-twice or Psychosis Crawler finish is stacked."
     },
     {
      "status": "supported",
-     "where": "reading.lines[0] (ev:DRAW) figures",
-     "claim": "28 producers, 0.91/0.96, three consumers, Mastermind and Splendor unlisted, consumer odds 0.199/0.251",
-     "evidence": "components[ev:DRAW]: redundancy.producers 28, odds 0.911/0.957, consumers 3, consumer odds 0.199/0.251. --abilities shows DRAW(opponent) triggers on Mastermind and Splendor."
+     "where": "reading.thesis (overall) and 'record still stamps 0/4 lines'",
+     "claim": "Four checker-passed stacks on this list prove the routes to that second cast or a win beside it ... The record still stamps 0/4 lines",
+     "evidence": "The four are 007, 008, 009 and 011, all with checker pass and all boards in the 99. lines[].verified_by is empty and stamp is ◆ for L01-L04, and stamps.stacks lists 002 and 007-011. validate-engine prints '0/4 lines stack-stamped'. The reason given (Approach's game-history condition carried by no event) matches --abilities (Approach: unmapped ChangeZone, loose:Branch). Note that 008 and 009 assume 'No opponent responds', so they prove the routes are legal, not that they are safe. The thesis gives the safety claim to 007 only, which is correct."
     },
     {
      "status": "supported",
-     "where": "reading.lines[1] (round-1: over-claimed, 'five of the six' second draws)",
-     "claim": "Only three of them hand an opponent their SECOND card of the turn: Howling Mine, Font of Mythos and Dictate of Kruphix ... Scrawling Crawler (your upkeep) and The Second Doctor (your end step, optional) give an opponent their FIRST card on your turn.",
-     "evidence": "Oracles: Howling/Font/Dictate 'each player's draw step'; Scrawling 'your upkeep, each player draws'; Second Doctor 'your end step, each player may draw'. Answered. The hand-size set {Folio of Fancies, The Second Doctor, Triskaidekaphile} enumerated from cards.json is exactly these three. The Doctor's attack clause is quoted correctly."
+     "where": "reading.lines[3] (ev:CAST, stack 002 and the thin hop)",
+     "claim": "stack 002 ... is a pass but its board holds Ancient Tomb and Swan Song, which have left the 99, so it is cited for the timing only ... every one of 007, 008 and 009 assumes opponents drew this turn",
+     "evidence": "Ancient Tomb and Swan Song are absent from decklist.txt (confirmed). Six opponent draws are assumed in 008 and 009, and N >= 1 in 007 (the opponent's draw-step draw)."
     },
     {
      "status": "supported",
-     "where": "reading.lines[2] (round-1: contradicts-artifact, 'no tutor fetches a creature')",
-     "claim": "Long-Term Plans is the one tutor that can fetch it, third from the top; Mystical Tutor, Personal Tutor and Solve the Equation find only instants and sorceries.",
-     "evidence": "Enumerated every 'Search your library' card in cards.json: Flooded Strand (land), Long-Term Plans (any card), Mystical Tutor (instant/sorcery), Personal Tutor (sorcery), Solve the Equation (instant/sorcery), Winds of Abandon (the opponent's basic). The superlative survives enumeration. Answered."
+     "where": "reading (carried from round 3)",
+     "claim": "ev:DRAW, L02, TURN_PHASE second-draw count, Bard/Ageless scope, Eiganjo channel, HAND-hop sentence, Long-Term Plans, Silence, Scroll Rack tutors, coverage of all 20 partial cards and all 8 unmapped names",
+     "evidence": "These are unchanged from the round-3 PASS. All figures were re-read against components and lines: 28 / 0.911 / 0.957 / 0.199 / 0.251; L01 24, L02 19 / 0.0787, L03 and L04 4 / 0.0027; spof Psychosis Crawler severs [L02, L03]. validate-engine reports form OK and the reading current."
     },
     {
      "status": "supported",
-     "where": "reading.lines[2] (L02) figures",
-     "claim": "19 starts, 0.0787, cut vertex severs L02 and L03, Spellbook candidates need stacks, study 005 sets drain aside",
-     "evidence": "L02.starts 19, availability 0.0787. spof Psychosis Crawler severs [L02, L03]. engine-facts candidate_lines hold both 'Near-infinite lifeloss' lines. Study 005's call reading matches."
-    },
-    {
-     "status": "supported",
-     "where": "reading.lines[3] (ev:CAST)",
-     "claim": "51 producers, three consumers, Kitten the one deck-fed consumer, loops from study 009 as Spellbook candidates",
-     "evidence": "components[ev:CAST]: 51 / 3 / deck_fed [Displacer Kitten]. spof Kitten severs []. Study 009 gives '+1 colourless and 1 card' and 'EARLIEST TURN: TURN 3, and only off a turn-1 Sol Ring'. Unchanged and sound."
-    },
-    {
-     "status": "supported",
-     "where": "reading.stage_overrides[Gleaming Splendor], [Faerie Mastermind] (round-1: over-claimed 'five')",
-     "claim": "Three draw-step engines start it ... as do its own {2}{W} activation and Faerie Mastermind's {3}{U}",
-     "evidence": "Oracles and --abilities (Splendor 'MANA<2 W> -> DRAW→player', Mastermind 'MANA<3 U> -> DRAW→player'). Candidate line Bard + Splendor + Tithe is in engine-facts. Answered."
-    },
-    {
-     "status": "supported",
-     "where": "reading.stage_overrides[Silence] (round-1: contradicts-artifact, 'sorcery-speed twin')",
-     "claim": "An instant ... stops every opponent from casting any spell this turn. Teferi's static only holds them to sorcery timing, so Silence is the harder lock, for one turn",
-     "evidence": "cards.json: Silence, Instant, 'Your opponents can't cast spells this turn.' Answered."
-    },
-    {
-     "status": "supported",
-     "where": "reading.stage_overrides (Heliod, Remand, Venser, Teferi, Kitten, Impersonator, Leyline, Concealment, Guardian, Spellskite)",
-     "claim": "unchanged from round 1",
-     "evidence": "Byte-identical in substance to round 1, where each was checked against placed[card].why, the engine-facts candidate_lines, studies 006/009/011 and stack 007 (pass). Remand/Venser remain labelled unstacked with a resolve-stack open question."
-    },
-    {
-     "status": "supported",
-     "where": "reading.unseen[Scroll Rack] (round-1: contradicts-artifact, Solve the Equation 'on top')",
-     "claim": "Mystical Tutor and Personal Tutor put a found Approach on top, Long-Term Plans puts it third from the top, and Solve the Equation puts it into hand.",
-     "evidence": "All four oracles match. Answered."
-    },
-    {
-     "status": "supported",
-     "where": "reading.unseen (round-1: unjustified, coverage gaps)",
-     "claim": "entries for Archmage's Charm, Austere Command, Blue Sun's Zenith, Fascination, The Second Doctor, Winds of Abandon; GainControl named",
-     "evidence": "All 20 coverage.partial cards now appear in unseen[] (Sensei's Divining Top inside Scroll Rack's entry). All 8 unmapped_forge_names appear in unseen or in open_questions[4], which now lists each with its cards. Each new entry checks against --abilities and its oracle: Austere 4×DIES/REMOVAL with loose:Charm; Fascination 'Choose one'; Winds' overload; Second Doctor loose:Effect; Blue Sun's ChangeZone. Answered."
-    },
-    {
-     "status": "supported",
-     "where": "reading.open_questions[1] (round-1: mis-cited, stack 007 under-read)",
-     "claim": "Stack 007 needs nothing ... already prices the discounted second cast at {max(6-N,0)}{W}",
-     "evidence": "stacks/007 final_state quotes {max(6-N,0)}{W}, its board is all in the 99, and checker.verdict is pass. Stack 002's Ancient Tomb and Swan Song are confirmed absent from decklist.txt. Answered."
-    },
-    {
-     "status": "supported",
-     "where": "reading.written_for / stale / names_departed",
-     "claim": "written for the current list",
-     "evidence": "reading.written_for == decklist_sha256 af955bed...; stale false; names_departed empty, and no card outside the 99 is named except stack 002's board, inside an open question."
-    },
-    {
-     "status": "supported",
-     "where": "reading (regression sweep, round 3)",
+     "where": "reading (regression sweep, round 5)",
      "claim": "nothing else changed for the worse",
-     "evidence": "validate-engine: 'OK ... reading current'. reading.written_for == decklist_sha256. Counts are 4 lines, 13 overrides, 24 unseen, 6 open questions. Every coverage.partial card is named in unseen and every unmapped_forge_names entry is named in the reading (checked programmatically). The thesis, TURN_PHASE, L02, CAST, Splendor, Silence, Scroll Rack and open_questions[1] all carry their round-2 fixes intact."
+     "evidence": "validate-engine: form OK, reading current. reading.written_for == decklist_sha256. The structure is unchanged (4 lines, 13 overrides, 24 unseen, 8 open questions). All 20 coverage.partial cards and all 8 unmapped_forge_names are still named, which was checked programmatically. The thesis and the 008/009/010/011 citations are as reviewed in round 4. The optional Folio/Second Doctor nit in the Trisk sentence was left in, and it was never a fail item."
     }
    ],
    "blind_spots": [
-    "Heliod's discount and the second Approach cast are both outside the event registry, so no computed line touches the primary plan. The reading is checked against oracle text, studies and stack 007, not against a shape.",
-    "Whether a Remand-countered or Venser-bounced Approach still counts as 'cast' has no stack. The Remand/Venser wincon overrides rest on Spellbook candidates and the pilot's word, labelled as such.",
-    "The Bard+Splendor+Tithe, Impersonator+Mastermind+Tithe and Teferi+Kitten+Sol Ring loops are Spellbook records with no stack.",
-    "ev:DRAW under-lists its consumers (Mastermind, Splendor), so its consumer odds are understated by the record itself.",
-    "16 AI:RemoveDeck cards make any Forge figure on the draw-and-tutor half a floor. Nothing here was checked against Forge."
+    "Stacks 008 and 009 assume no opponent responds, and 007 is the only proof of safety. An opponent's ability-based answer, or a counter on the FIRST Approach, is unstacked on this list.",
+    "Every discounted cost (008, 009) assumes six opponent draws this turn. How often the deck gets there is a goldfish question the declaration does not yet measure ('Approach cast twice' is an open goldfish question).",
+    "The Approach-twice or Psychosis Crawler finish off the Teferi + Kitten + Sol Ring loop (010) is inference: 010 proves the engine, not the kill.",
+    "The Bard + Splendor + Tithe and Impersonator + Mastermind + Tithe loops remain Spellbook records with no stack.",
+    "16 AI:RemoveDeck cards (Psychosis Crawler, Long-Term Plans, the tutors) make any Forge figure on the draw-and-tutor half a floor."
    ]
   }
  }
