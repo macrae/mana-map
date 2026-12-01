@@ -245,7 +245,7 @@
     {
      "as_of": "2026-11-11",
      "bracket": 3,
-     "current_list": true,
+     "current_list": false,
      "decklist_sha256": "1df3a33540a6148a34c9476182cba433c2574ae4f8895c42471b5008d5c4df82",
      "score": 44
     }
@@ -376,7 +376,7 @@
     "reading_as_of": "2026-11-11",
     "relation": "equal",
     "slug": "edgar-vampires",
-    "stale_list": false,
+    "stale_list": true,
     "target": 3
    },
    {
@@ -443,15 +443,15 @@
   "kill_curves": {
    "edgar-vampires": {
     "1": 0.0,
-    "10": 0.896,
+    "10": 0.84,
     "2": 0.0,
     "3": 0.0,
     "4": 0.0,
-    "5": 0.016,
-    "6": 0.143,
-    "7": 0.415,
-    "8": 0.642,
-    "9": 0.79
+    "5": 0.012,
+    "6": 0.1,
+    "7": 0.335,
+    "8": 0.563,
+    "9": 0.709
    },
    "emiel-blink": {
     "1": 0.0,
@@ -564,16 +564,16 @@
   },
   "land_curves": {
    "edgar-vampires": {
-    "1": 0.999,
-    "10": 0.605,
+    "1": 0.998,
+    "10": 0.626,
     "2": 0.994,
-    "3": 0.888,
-    "4": 0.76,
-    "5": 0.66,
-    "6": 0.605,
-    "7": 0.586,
-    "8": 0.594,
-    "9": 0.617
+    "3": 0.889,
+    "4": 0.763,
+    "5": 0.662,
+    "6": 0.598,
+    "7": 0.57,
+    "8": 0.576,
+    "9": 0.595
    },
    "emiel-blink": {
     "1": 0.999,
@@ -686,16 +686,16 @@
   },
   "mana_curves": {
    "edgar-vampires": {
-    "1": 0.999,
-    "10": 8.828,
-    "2": 2.142,
-    "3": 3.475,
-    "4": 4.396,
-    "5": 5.151,
-    "6": 5.855,
-    "7": 6.546,
-    "8": 7.292,
-    "9": 8.058
+    "1": 0.998,
+    "10": 8.021,
+    "2": 2.146,
+    "3": 3.216,
+    "4": 4.025,
+    "5": 4.729,
+    "6": 5.374,
+    "7": 5.994,
+    "8": 6.641,
+    "9": 7.316
    },
    "emiel-blink": {
     "1": 0.999,
@@ -808,9 +808,9 @@
   },
   "prices": [
    {
-    "as_of": "2026-11-10",
+    "as_of": "2026-12-01",
     "slug": "edgar-vampires",
-    "total_cents": 96937
+    "total_cents": 96685
    },
    {
     "as_of": "2026-11-03",
@@ -929,14 +929,14 @@
    "benchmark": {
     "answer_cards": {
      "basis": "CAPACITY counted from card_roles.json, not a measured response",
-     "decklist_sha256": "1df3a33540a6148a34c9476182cba433c2574ae4f8895c42471b5008d5c4df82",
+     "decklist_sha256": "950e63a1ae0f35f953af09b6c4b1ab7059a24824194880516eec9758c4cb5f75",
      "source": "benchmark.json#metrics.response.answer_cards",
      "stale": false,
-     "value": 15
+     "value": 17
     },
     "classes_covered": {
      "basis": "of 15 answer classes; CAPACITY",
-     "decklist_sha256": "1df3a33540a6148a34c9476182cba433c2574ae4f8895c42471b5008d5c4df82",
+     "decklist_sha256": "950e63a1ae0f35f953af09b6c4b1ab7059a24824194880516eec9758c4cb5f75",
      "source": "benchmark.json#metrics.response.classes_covered",
      "stale": false,
      "value": 8
@@ -945,56 +945,56 @@
     "kill_by_turn_10": {
      "basis": "Wilson 95% from k = rate·n at n = 10000",
      "ci95": [
-      0.8899,
-      0.9018
+      0.8327,
+      0.8471
      ],
-     "decklist_sha256": "1df3a33540a6148a34c9476182cba433c2574ae4f8895c42471b5008d5c4df82",
+     "decklist_sha256": "950e63a1ae0f35f953af09b6c4b1ab7059a24824194880516eec9758c4cb5f75",
      "n": 10000,
      "source": "benchmark.json#metrics.speed.kill_by_turn_10",
      "stale": false,
-     "value": 0.896
+     "value": 0.84
     },
     "kill_by_turn_6": {
      "basis": "Wilson 95% from k = rate·n at n = 10000",
      "ci95": [
-      0.1363,
-      0.15
+      0.0943,
+      0.106
      ],
-     "decklist_sha256": "1df3a33540a6148a34c9476182cba433c2574ae4f8895c42471b5008d5c4df82",
+     "decklist_sha256": "950e63a1ae0f35f953af09b6c4b1ab7059a24824194880516eec9758c4cb5f75",
      "n": 10000,
      "source": "benchmark.json#metrics.speed.kill_by_turn_6",
      "stale": false,
-     "value": 0.143
+     "value": 0.1
     },
     "kill_by_turn_8": {
      "basis": "Wilson 95% from k = rate·n at n = 10000",
      "ci95": [
-      0.6326,
-      0.6513
+      0.5533,
+      0.5727
      ],
-     "decklist_sha256": "1df3a33540a6148a34c9476182cba433c2574ae4f8895c42471b5008d5c4df82",
+     "decklist_sha256": "950e63a1ae0f35f953af09b6c4b1ab7059a24824194880516eec9758c4cb5f75",
      "n": 10000,
      "source": "benchmark.json#metrics.speed.kill_by_turn_8",
      "stale": false,
-     "value": 0.642
+     "value": 0.563
     },
     "mana_at_turn_five": {
      "basis": "a mean; no interval is stored",
-     "decklist_sha256": "1df3a33540a6148a34c9476182cba433c2574ae4f8895c42471b5008d5c4df82",
+     "decklist_sha256": "950e63a1ae0f35f953af09b6c4b1ab7059a24824194880516eec9758c4cb5f75",
      "n": 10000,
      "source": "benchmark.json#metrics.mana_screw.mana_at_turn_five",
      "stale": false,
-     "value": 5.151
+     "value": 4.729
     },
     "mana_stdev_turn_five": {
-     "decklist_sha256": "1df3a33540a6148a34c9476182cba433c2574ae4f8895c42471b5008d5c4df82",
+     "decklist_sha256": "950e63a1ae0f35f953af09b6c4b1ab7059a24824194880516eec9758c4cb5f75",
      "n": 10000,
      "source": "benchmark.json#metrics.consistency.mana_stdev_turn_five",
      "stale": false,
-     "value": 1.1844
+     "value": 1.118
     },
     "median_kill_turn": {
-     "decklist_sha256": "1df3a33540a6148a34c9476182cba433c2574ae4f8895c42471b5008d5c4df82",
+     "decklist_sha256": "950e63a1ae0f35f953af09b6c4b1ab7059a24824194880516eec9758c4cb5f75",
      "n": 10000,
      "source": "benchmark.json#metrics.speed.median_kill_turn",
      "stale": false,
@@ -1003,38 +1003,38 @@
     "missed_land_drop_rate": {
      "basis": "a per-turn rate over turns 2-6; Wilson from k = rate·n at n = 10000 is an approximation",
      "ci95": [
-      0.2106,
-      0.2268
+      0.2108,
+      0.227
      ],
-     "decklist_sha256": "1df3a33540a6148a34c9476182cba433c2574ae4f8895c42471b5008d5c4df82",
+     "decklist_sha256": "950e63a1ae0f35f953af09b6c4b1ab7059a24824194880516eec9758c4cb5f75",
      "n": 10000,
      "source": "benchmark.json#metrics.mana_screw.missed_land_drop_rate",
      "stale": false,
-     "value": 0.2186
+     "value": 0.2188
     },
     "mulligan_rate": {
      "basis": "Wilson 95% from k = rate·n at n = 10000",
      "ci95": [
-      0.2179,
-      0.2343
+      0.213,
+      0.2292
      ],
-     "decklist_sha256": "1df3a33540a6148a34c9476182cba433c2574ae4f8895c42471b5008d5c4df82",
+     "decklist_sha256": "950e63a1ae0f35f953af09b6c4b1ab7059a24824194880516eec9758c4cb5f75",
      "n": 10000,
      "source": "benchmark.json#metrics.mana_screw.mulligan_rate",
      "stale": false,
-     "value": 0.226
+     "value": 0.221
     },
     "never_kills_rate": {
      "basis": "Wilson 95% from k = rate·n at n = 10000",
      "ci95": [
-      0.0982,
-      0.1101
+      0.1529,
+      0.1673
      ],
-     "decklist_sha256": "1df3a33540a6148a34c9476182cba433c2574ae4f8895c42471b5008d5c4df82",
+     "decklist_sha256": "950e63a1ae0f35f953af09b6c4b1ab7059a24824194880516eec9758c4cb5f75",
      "n": 10000,
      "source": "benchmark.json#metrics.speed.never_kills_rate",
      "stale": false,
-     "value": 0.104
+     "value": 0.16
     }
    },
    "bracket": {
@@ -1045,41 +1045,41 @@
     "group_basis": "target",
     "target": 3
    },
-   "decklist_sha256": "1df3a33540a6148a34c9476182cba433c2574ae4f8895c42471b5008d5c4df82",
+   "decklist_sha256": "950e63a1ae0f35f953af09b6c4b1ab7059a24824194880516eec9758c4cb5f75",
    "diagnostic": {
     "harness_version": 2,
     "missed_land_drop_by_five": {
      "ci95": [
-      0.4572,
-      0.4768
+      0.4491,
+      0.4686
      ],
-     "decklist_sha256": "1df3a33540a6148a34c9476182cba433c2574ae4f8895c42471b5008d5c4df82",
+     "decklist_sha256": "950e63a1ae0f35f953af09b6c4b1ab7059a24824194880516eec9758c4cb5f75",
      "n": 10000,
      "source": "diagnostic.json#mana.missed_land_drop_by_five",
      "stale": false,
-     "value": 0.467
+     "value": 0.4588
     },
     "mulliganed": {
      "ci95": [
-      0.2189,
-      0.2353
+      0.2224,
+      0.239
      ],
-     "decklist_sha256": "1df3a33540a6148a34c9476182cba433c2574ae4f8895c42471b5008d5c4df82",
+     "decklist_sha256": "950e63a1ae0f35f953af09b6c4b1ab7059a24824194880516eec9758c4cb5f75",
      "n": 10000,
      "source": "diagnostic.json#mana.mulliganed",
      "stale": false,
-     "value": 0.227
+     "value": 0.2306
     },
     "stall_two_in_a_row": {
      "ci95": [
-      0.1376,
-      0.1514
+      0.1598,
+      0.1744
      ],
-     "decklist_sha256": "1df3a33540a6148a34c9476182cba433c2574ae4f8895c42471b5008d5c4df82",
+     "decklist_sha256": "950e63a1ae0f35f953af09b6c4b1ab7059a24824194880516eec9758c4cb5f75",
      "n": 10000,
      "source": "diagnostic.json#stall.two_in_a_row",
      "stale": false,
-     "value": 0.1444
+     "value": 0.167
     }
    },
    "dti": {
@@ -1101,7 +1101,7 @@
     "bracket": 3,
     "floor_vs_dti": {
      "floor": 3,
-     "floor_decklist_sha256": "1df3a33540a6148a34c9476182cba433c2574ae4f8895c42471b5008d5c4df82",
+     "floor_decklist_sha256": "950e63a1ae0f35f953af09b6c4b1ab7059a24824194880516eec9758c4cb5f75",
      "floor_name": "Upgraded",
      "reading_as_of": "2026-11-11",
      "relation": "equal",
@@ -1134,16 +1134,16 @@
      "decklist_sha256": "1df3a33540a6148a34c9476182cba433c2574ae4f8895c42471b5008d5c4df82",
      "n": 4,
      "source": "deckcheck.json#readings[-1].score",
-     "stale": false,
+     "stale": true,
      "value": 44
     },
-    "stale_list": false
+    "stale_list": true
    },
    "format": null,
    "lifecycle": null,
    "member": true,
    "own_goldfish": {
-    "commander_cast_by_turn_6_rate": 0.678,
+    "commander_cast_by_turn_6_rate": 0.6,
     "comparable": false,
     "declared_flags": {
      "model_combat": true,
@@ -1158,12 +1158,12 @@
      "model_sacrifice": true,
      "model_treasures": true
     },
-    "model_version": "b8153e3ebb09",
+    "model_version": "112c3a86ce7c",
     "why_not": "measured under the deck's own opt-in channels; see benchmark for the uniform figures"
    },
    "placements": {
     "fleet": {
-     "answer_cards": "below the fleet median",
+     "answer_cards": "above the fleet median",
      "dti_score": "above the fleet median",
      "kill_by_turn_6": "above the fleet median",
      "kill_by_turn_8": "above the fleet median",
@@ -1175,7 +1175,7 @@
      "stall_two_in_a_row": "above the fleet median"
     },
     "group": {
-     "answer_cards": "below the bracket median",
+     "answer_cards": "above the bracket median",
      "dti_score": "above the bracket median",
      "kill_by_turn_6": "below the bracket median",
      "kill_by_turn_8": "below the bracket median",
@@ -1188,16 +1188,16 @@
     }
    },
    "price": {
-    "as_of": "2026-11-10",
+    "as_of": "2026-12-01",
     "missing": 0,
     "source": "manapool",
     "total_cents": {
-     "as_of": "2026-11-10",
+     "as_of": "2026-12-01",
      "basis": "manapool; dated",
-     "decklist_sha256": "1df3a33540a6148a34c9476182cba433c2574ae4f8895c42471b5008d5c4df82",
+     "decklist_sha256": "950e63a1ae0f35f953af09b6c4b1ab7059a24824194880516eec9758c4cb5f75",
      "source": "prices.json#total_cents",
      "stale": false,
-     "value": 96937
+     "value": 96685
     }
    },
    "rating": null,
@@ -5469,7 +5469,7 @@
  "fleet_bands": {
   "answer_cards": {
    "max": 21,
-   "median": 16.0,
+   "median": 16.5,
    "min": 13,
    "n": 8
   },
@@ -5481,19 +5481,19 @@
   },
   "kill_by_turn_6": {
    "max": 0.266,
-   "median": 0.0955,
+   "median": 0.074,
    "min": 0.0,
    "n": 8
   },
   "kill_by_turn_8": {
    "max": 0.961,
-   "median": 0.58,
+   "median": 0.5405,
    "min": 0.055,
    "n": 8
   },
   "mana_at_turn_five": {
    "max": 6.269,
-   "median": 5.447,
+   "median": 5.316,
    "min": 4.684,
    "n": 8
   },
@@ -5517,7 +5517,7 @@
   },
   "never_kills_rate": {
    "max": 0.404,
-   "median": 0.0825,
+   "median": 0.1105,
    "min": 0.004,
    "n": 8
   },
@@ -5581,7 +5581,7 @@
    "bands": {
     "answer_cards": {
      "max": 21,
-     "median": 16.0,
+     "median": 16.5,
      "min": 13,
      "n": 6
     },
@@ -5593,31 +5593,31 @@
     },
     "kill_by_turn_6": {
      "max": 0.266,
-     "median": 0.1575,
+     "median": 0.136,
      "min": 0.024,
      "n": 6
     },
     "kill_by_turn_8": {
      "max": 0.961,
-     "median": 0.7,
+     "median": 0.6605,
      "min": 0.474,
      "n": 6
     },
     "mana_at_turn_five": {
      "max": 6.269,
-     "median": 5.4485,
+     "median": 5.2375,
      "min": 4.684,
      "n": 6
     },
     "missed_land_drop_by_five": {
      "max": 0.4866,
-     "median": 0.4437,
+     "median": 0.4396,
      "min": 0.3112,
      "n": 6
     },
     "missed_land_drop_rate": {
      "max": 0.2374,
-     "median": 0.2096,
+     "median": 0.2097,
      "min": 0.1134,
      "n": 6
     },
@@ -5635,7 +5635,7 @@
     },
     "stall_two_in_a_row": {
      "max": 0.2298,
-     "median": 0.1361,
+     "median": 0.1435,
      "min": 0.1008,
      "n": 6
     }
@@ -5765,7 +5765,7 @@
    }
   ],
   "built_from": {
-   "edgar-vampires": "1df3a33540a6148a34c9476182cba433c2574ae4f8895c42471b5008d5c4df82",
+   "edgar-vampires": "950e63a1ae0f35f953af09b6c4b1ab7059a24824194880516eec9758c4cb5f75",
    "elves": "47cac356359692e6caf5ea1572d478bf36527bcc4ab4d1fc16c0ae34a82315c4",
    "emiel-blink": "fc108f78135a73a561fc4672bd8e4ddfd8ae4e3171bd0bb75735455bdc9986a4",
    "gishath": "d58a86fb118247cd6bde75b3694d2f449127ad54e57db553f60b4598cb1d77cb",
@@ -5799,7 +5799,7 @@
   },
   "min_group": 3,
   "model_version": {
-   "edgar-vampires": "b8153e3ebb09",
+   "edgar-vampires": "112c3a86ce7c",
    "elves": null,
    "emiel-blink": "ac1f8a6f777f",
    "gishath": "b8153e3ebb09",

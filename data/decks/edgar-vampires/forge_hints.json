@@ -45,15 +45,6 @@
       "cites": [
         "log 006"
       ]
-    },
-    {
-      "card": "Deflecting Swat",
-      "ability": "SP$ ChangeTargets",
-      "ai_logic": "Deflect",
-      "why": "Held while castable on 59 own turns across 13 games and cast 0 times in 80, while 17 opposing spells or abilities were aimed at our seat or our permanents: the shipped ChangeTargetsAi 'can't otherwise play this ability' and the AI's new-target chooser returned null. `Deflect` (data/forge_patches/ChangeTargetsAi.java + PlayerControllerAi.chooseNewTargetsFor) fires on an opponent's targeted spell aimed at us and sends it to the caster's best permanent, or the caster.",
-      "cites": [
-        "log 006"
-      ]
     }
   ]
 }

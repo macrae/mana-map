@@ -1,24 +1,23 @@
 {
   "slug": "edgar-vampires",
-  "decklist_sha256": "1df3a33540a6148a34c9476182cba433c2574ae4f8895c42471b5008d5c4df82",
-  "model_version": "b8153e3ebb09",
+  "decklist_sha256": "950e63a1ae0f35f953af09b6c4b1ab7059a24824194880516eec9758c4cb5f75",
+  "model_version": "112c3a86ce7c",
   "lands": {
     "total": 35,
-    "entries": 32,
+    "entries": 33,
     "life": {
       "recurring_per_tap_cycle": 6,
-      "one_time_on_entry": 9
+      "one_time_on_entry": 11
     },
-    "enters_tapped": 12,
-    "enters_tapped_always": 2,
+    "enters_tapped": 14,
+    "enters_tapped_always": 1,
     "classes": {
-      "basic": 4,
+      "basic": 3,
       "fetch": 5,
-      "fixing": 6,
-      "mdfc": 1,
-      "tapped": 12,
-      "untapped-dual": 11,
-      "utility": 17
+      "fixing": 5,
+      "tapped": 14,
+      "untapped-dual": 10,
+      "utility": 16
     },
     "list": [
       {
@@ -154,6 +153,17 @@
         ]
       },
       {
+        "name": "Dragonskull Summit",
+        "copies": 1,
+        "classes": [
+          "tapped"
+        ],
+        "produces": [
+          "B",
+          "R"
+        ]
+      },
+      {
         "name": "Exotic Orchard",
         "copies": 1,
         "classes": [
@@ -186,6 +196,17 @@
         "produces": [
           "B",
           "R"
+        ]
+      },
+      {
+        "name": "Isolated Chapel",
+        "copies": 1,
+        "classes": [
+          "tapped"
+        ],
+        "produces": [
+          "B",
+          "W"
         ]
       },
       {
@@ -227,17 +248,6 @@
         ]
       },
       {
-        "name": "Midgar, City of Mako // Reactor Raid",
-        "copies": 1,
-        "classes": [
-          "mdfc",
-          "tapped"
-        ],
-        "produces": [
-          "B"
-        ]
-      },
-      {
         "name": "Minas Tirith",
         "copies": 1,
         "classes": [
@@ -265,6 +275,17 @@
           "fixing"
         ],
         "produces": []
+      },
+      {
+        "name": "Sacred Foundry",
+        "copies": 1,
+        "classes": [
+          "tapped"
+        ],
+        "produces": [
+          "R",
+          "W"
+        ]
       },
       {
         "name": "Savai Triome",
@@ -326,22 +347,8 @@
         ]
       },
       {
-        "name": "Survivors' Encampment",
-        "copies": 1,
-        "classes": [
-          "fixing",
-          "untapped-dual",
-          "utility"
-        ],
-        "produces": [
-          "B",
-          "R",
-          "W"
-        ]
-      },
-      {
         "name": "Swamp",
-        "copies": 4,
+        "copies": 3,
         "classes": [
           "basic"
         ],
@@ -400,24 +407,24 @@
   },
   "sources": {
     "lands": {
-      "W": 20,
+      "W": 21,
       "U": 0,
-      "B": 32,
-      "R": 18,
+      "B": 31,
+      "R": 19,
       "G": 0
     },
     "nonland": {
-      "W": 4,
+      "W": 2,
       "U": 0,
-      "B": 6,
-      "R": 4,
+      "B": 3,
+      "R": 1,
       "G": 0
     },
     "total": {
-      "W": 24,
+      "W": 23,
       "U": 0,
-      "B": 38,
-      "R": 22,
+      "B": 34,
+      "R": 20,
       "G": 0
     },
     "gated": {
@@ -460,84 +467,48 @@
         ]
       },
       {
-        "name": "Rakdos Signet",
-        "kind": "ramp:rock",
-        "cmc": 2.0,
-        "produces": [
-          "B",
-          "R"
-        ]
-      },
-      {
         "name": "Sol Ring",
         "kind": "ramp:rock",
         "cmc": 1.0,
         "produces": []
-      },
-      {
-        "name": "Talisman of Conviction",
-        "kind": "ramp:rock",
-        "cmc": 2.0,
-        "produces": [
-          "R",
-          "W"
-        ]
-      },
-      {
-        "name": "Talisman of Hierarchy",
-        "kind": "ramp:rock",
-        "cmc": 2.0,
-        "produces": [
-          "B",
-          "W"
-        ]
-      },
-      {
-        "name": "Talisman of Indulgence",
-        "kind": "ramp:rock",
-        "cmc": 2.0,
-        "produces": [
-          "B",
-          "R"
-        ]
       }
     ]
   },
   "pips": {
     "B": {
-      "total_pips": 63.0,
+      "total_pips": 61.0,
       "max_pips": 3,
       "cards": 46,
       "earliest_turn": 1,
       "effective_pips": 2
     },
     "R": {
-      "total_pips": 8.0,
-      "max_pips": 2,
-      "cards": 7,
+      "total_pips": 5.0,
+      "max_pips": 1,
+      "cards": 5,
       "earliest_turn": 2,
       "effective_pips": 1
     },
     "W": {
-      "total_pips": 21.0,
+      "total_pips": 30.0,
       "max_pips": 2,
-      "cards": 19,
+      "cards": 26,
       "earliest_turn": 1,
       "effective_pips": 1
     }
   },
   "shares": {
     "B": {
-      "pip_share": 0.685,
-      "source_share": 0.457
+      "pip_share": 0.635,
+      "source_share": 0.437
     },
     "R": {
-      "pip_share": 0.087,
-      "source_share": 0.257
+      "pip_share": 0.052,
+      "source_share": 0.268
     },
     "W": {
-      "pip_share": 0.228,
-      "source_share": 0.286
+      "pip_share": 0.312,
+      "source_share": 0.296
     }
   },
   "source_targets": {
@@ -547,50 +518,50 @@
   },
   "on_curve_probability": {
     "lands_only": {
-      "W": 0.881,
-      "B": 0.855,
-      "R": 0.849
+      "W": 0.895,
+      "B": 0.839,
+      "R": 0.866
     },
     "with_rocks_and_dorks": {
-      "W": 0.927,
-      "B": 0.925,
-      "R": 0.907
+      "W": 0.918,
+      "B": 0.882,
+      "R": 0.881
     },
     "lands_only_ungated": {
-      "W": 0.881,
-      "B": 0.855,
-      "R": 0.849
+      "W": 0.895,
+      "B": 0.839,
+      "R": 0.866
     }
   },
   "ramp": {
     "ramp:cost-reduction": 1,
     "ramp:dork": 1,
-    "ramp:rock": 8
+    "ramp:rock": 4
   },
   "goldfish": {
     "land_drop_hit_rate_by_turn": {
-      "1": 0.999,
-      "10": 0.605,
+      "1": 0.998,
+      "10": 0.626,
       "2": 0.994,
-      "3": 0.888,
-      "4": 0.76,
-      "5": 0.66,
-      "6": 0.605,
-      "7": 0.586,
-      "8": 0.594,
-      "9": 0.617
+      "3": 0.889,
+      "4": 0.763,
+      "5": 0.662,
+      "6": 0.598,
+      "7": 0.57,
+      "8": 0.576,
+      "9": 0.595
     },
     "mean_available_mana_by_turn": {
-      "1": 0.999,
-      "10": 8.828,
-      "2": 2.142,
-      "3": 3.475,
-      "4": 4.396,
-      "5": 5.151,
-      "6": 5.855,
-      "7": 6.546,
-      "8": 7.292,
-      "9": 8.058
+      "1": 0.998,
+      "10": 8.021,
+      "2": 2.146,
+      "3": 3.216,
+      "4": 4.025,
+      "5": 4.729,
+      "6": 5.374,
+      "7": 5.994,
+      "8": 6.641,
+      "9": 7.316
     }
   },
   "assumptions": [
@@ -600,9 +571,9 @@
     "Rocks and dorks are counted as sources from the turn they can tap, with no survival discount on creatures."
   ],
   "notes": [
-    "B: 32 land sources against the 36 a 90% on-curve rate would take — the target is a yardstick, not a possibility, in a 35-land deck; rocks and dorks lift the count to 38.",
-    "R: 18 land sources against the 22 a 90% on-curve rate would take — the target is a yardstick, not a possibility, in a 35-land deck; rocks and dorks lift the count to 22.",
-    "W: 20 land sources against the 22 a 90% on-curve rate would take — the target is a yardstick, not a possibility, in a 35-land deck; rocks and dorks lift the count to 24.",
-    "12 of 35 lands enter tapped (34%) — over the one-in-three budget the deck builder allows itself."
+    "B: 31 land sources against the 36 a 90% on-curve rate would take — the target is a yardstick, not a possibility, in a 35-land deck; rocks and dorks lift the count to 34.",
+    "R: 19 land sources against the 22 a 90% on-curve rate would take — the target is a yardstick, not a possibility, in a 35-land deck; rocks and dorks lift the count to 20.",
+    "W: 21 land sources against the 22 a 90% on-curve rate would take — the target is a yardstick, not a possibility, in a 35-land deck; rocks and dorks lift the count to 23.",
+    "14 of 35 lands enter tapped (40%) — over the one-in-three budget the deck builder allows itself."
   ]
 }
