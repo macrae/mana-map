@@ -239,15 +239,15 @@ Earlier calls still standing: the pilot turned down Ancient Tomb (another Game C
 ## Studies
 
 <!-- ctx:gen studies -->
+- **032 no-change** (pilot) — what about Unmarked Grave for two? · 2026-11-30 · goldfish saw 1/1 named cards · “leave it out, no change”
+- **031 no-change** (pilot, strategist, deck-doctor) — brooo, I just came up on a Yawgmoth's Will!!!! Meren could use a card like that, yeah!??!?!? · 2026-11-30 · goldfish saw 0/1 named cards · “no change, keep it for another deck”
+- **030 no-change** (pilot, strategist) — a basic Forest in for a Swamp (or for Mana Confluence / Exotic Orchard), so Misty Rainforest and Wooded Foothills have a basic to fetch; the · 2026-11-30 · goldfish saw 6/6 named cards · “ok, so keep it as is then?”
 - **029 approve** (pilot, deck-doctor) — castle locthwain in meren!?!? · 2026-11-29 · goldfish saw 1/1 named cards · “approve, locthwain in for boseiju”
 - **028 no-change** (pilot, deck-doctor) — how about prismatic vista as an upgrade for any deck? [Meren: black is 2 sources short; Vista fetches a Swamp, two landfall triggers for Top · 2026-11-29 · goldfish saw 1/1 named cards · “no change on vista”
 - **027 no-change** (pilot, strategist, deck-doctor) — does lilfe from the loam improve or upgrade merene??!?! · 2026-11-29 · goldfish saw 0/1 named cards · “no change..”
 - **026 no-change** (pilot, strategist) — bala ged recovery//bala ged sanctuary for return target card from graveyard to hand, for redundnant graveyard recusion in a sorcery / land m · 2026-11-29 · goldfish saw 1/1 named cards · “cool, no change.”
 - **025 no-change** (pilot, goldfish) — how about Evoluytion Saga in Meren!?!? a 3 drop elf with landfall that proliferates when a land enters!!!! very much on theme with Meren, we · 2026-11-29 · goldfish saw 2/2 named cards · “cool, no change.”
-- **024 no-change** (pilot, strategist, deck-doctor) — how about sylvan safekeeper... 1 drop green human, sac a land, target creature you control gains shroud until end of turn. nice protection f · 2026-11-29 · goldfish saw 1/1 named cards · “cool, no change.”
-- **023 no-change** (pilot, strategist) — how about The Master of Lake-town in Meren for mill and card draw?!? · 2026-11-29 · goldfish saw 1/1 named cards · “cool, no change.”
-- **022 no-change** (pilot, strategist) — how about nykthos, shrine to nyx? 2 and tap it for mana equal to devotion to a color · 2026-11-29 · goldfish saw 1/1 named cards · “cool, no change!”
-- … 21 earlier: `manamap pilot study meren-recursion list`
+- … 24 earlier: `manamap pilot study meren-recursion list`
 <!-- /ctx:gen studies -->
 
 ## Change history

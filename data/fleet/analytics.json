@@ -1165,13 +1165,13 @@
     "fleet": {
      "answer_cards": "below the fleet median",
      "dti_score": "above the fleet median",
-     "kill_by_turn_6": "below the fleet median",
-     "kill_by_turn_8": "below the fleet median",
+     "kill_by_turn_6": "above the fleet median",
+     "kill_by_turn_8": "above the fleet median",
      "mana_at_turn_five": "below the fleet median",
      "missed_land_drop_by_five": "below the fleet median",
-     "missed_land_drop_rate": "below the fleet median",
+     "missed_land_drop_rate": "above the fleet median",
      "mulligan_rate": "above the fleet median",
-     "never_kills_rate": "below the fleet median",
+     "never_kills_rate": "above the fleet median",
      "stall_two_in_a_row": "above the fleet median"
     },
     "group": {
@@ -1181,7 +1181,7 @@
      "kill_by_turn_8": "below the bracket median",
      "mana_at_turn_five": "below the bracket median",
      "missed_land_drop_by_five": "below the bracket median",
-     "missed_land_drop_rate": "below the bracket median",
+     "missed_land_drop_rate": "above the bracket median",
      "mulligan_rate": "above the bracket median",
      "never_kills_rate": "above the bracket median",
      "stall_two_in_a_row": "below the bracket median"
@@ -1766,7 +1766,7 @@
      "mana_at_turn_five": "above the fleet median",
      "missed_land_drop_by_five": "above the fleet median",
      "missed_land_drop_rate": "above the fleet median",
-     "mulligan_rate": "below the fleet median",
+     "mulligan_rate": "above the fleet median",
      "never_kills_rate": "below the fleet median",
      "stall_two_in_a_row": "above the fleet median"
     },
@@ -1778,7 +1778,7 @@
      "mana_at_turn_five": "above the bracket median",
      "missed_land_drop_by_five": "above the bracket median",
      "missed_land_drop_rate": "above the bracket median",
-     "mulligan_rate": "below the bracket median",
+     "mulligan_rate": "above the bracket median",
      "never_kills_rate": "below the bracket median",
      "stall_two_in_a_row": "above the bracket median"
     }
@@ -3131,7 +3131,7 @@
      "dti_score": "below the fleet median",
      "kill_by_turn_6": "below the fleet median",
      "kill_by_turn_8": "below the fleet median",
-     "mana_at_turn_five": "below the fleet median",
+     "mana_at_turn_five": "above the fleet median",
      "missed_land_drop_by_five": "below the fleet median",
      "missed_land_drop_rate": "below the fleet median",
      "mulligan_rate": "below the fleet median",
@@ -3331,7 +3331,7 @@
    },
    "format": null,
    "lifecycle": null,
-   "member": false,
+   "member": true,
    "own_goldfish": {
     "commander_cast_by_turn_6_rate": 0.914,
     "comparable": false,
@@ -3349,7 +3349,26 @@
     "model_version": "3f05b0159354",
     "why_not": "measured under the deck's own opt-in channels; see benchmark for the uniform figures"
    },
-   "placements": {},
+   "placements": {
+    "fleet": {
+     "answer_cards": "above the fleet median",
+     "kill_by_turn_6": "below the fleet median",
+     "kill_by_turn_8": "below the fleet median",
+     "mana_at_turn_five": "below the fleet median",
+     "missed_land_drop_rate": "below the fleet median",
+     "mulligan_rate": "below the fleet median",
+     "never_kills_rate": "below the fleet median"
+    },
+    "group": {
+     "answer_cards": "above the bracket median",
+     "kill_by_turn_6": "below the bracket median",
+     "kill_by_turn_8": "below the bracket median",
+     "mana_at_turn_five": "below the bracket median",
+     "missed_land_drop_rate": "below the bracket median",
+     "mulligan_rate": "below the bracket median",
+     "never_kills_rate": "above the bracket median"
+    }
+   },
    "price": {
     "as_of": "2026-11-14",
     "missing": 0,
@@ -3375,7 +3394,7 @@
     "win": 0
    },
    "slug": "meren-recursion",
-   "stage": "bench",
+   "stage": "sleeved",
    "survey": {
     "absent_because": "no --feel scores logged (`deck-notes add … --feel power=4`)",
     "source": "log.jsonl#feel"
@@ -3823,7 +3842,7 @@
      "dti_score": "below the bracket median",
      "kill_by_turn_6": "above the bracket median",
      "kill_by_turn_8": "above the bracket median",
-     "mana_at_turn_five": "below the bracket median",
+     "mana_at_turn_five": "above the bracket median",
      "missed_land_drop_by_five": "below the bracket median",
      "missed_land_drop_rate": "below the bracket median",
      "mulligan_rate": "below the bracket median",
@@ -4699,8 +4718,8 @@
     "group": {
      "answer_cards": "above the bracket median",
      "dti_score": "below the bracket median",
-     "kill_by_turn_6": "below the bracket median",
-     "kill_by_turn_8": "below the bracket median",
+     "kill_by_turn_6": "above the bracket median",
+     "kill_by_turn_8": "above the bracket median",
      "mana_at_turn_five": "above the bracket median",
      "missed_land_drop_by_five": "above the bracket median",
      "missed_land_drop_rate": "above the bracket median",
@@ -5414,9 +5433,9 @@
  "fleet_bands": {
   "answer_cards": {
    "max": 21,
-   "median": 16,
+   "median": 16.0,
    "min": 13,
-   "n": 7
+   "n": 8
   },
   "dti_score": {
    "max": 46,
@@ -5426,21 +5445,21 @@
   },
   "kill_by_turn_6": {
    "max": 0.266,
-   "median": 0.143,
+   "median": 0.0955,
    "min": 0.0,
-   "n": 7
+   "n": 8
   },
   "kill_by_turn_8": {
    "max": 0.961,
-   "median": 0.642,
+   "median": 0.58,
    "min": 0.055,
-   "n": 7
+   "n": 8
   },
   "mana_at_turn_five": {
    "max": 6.269,
-   "median": 5.743,
-   "min": 4.696,
-   "n": 7
+   "median": 5.447,
+   "min": 4.684,
+   "n": 8
   },
   "missed_land_drop_by_five": {
    "max": 0.5255,
@@ -5450,21 +5469,21 @@
   },
   "missed_land_drop_rate": {
    "max": 0.2578,
-   "median": 0.2186,
+   "median": 0.2096,
    "min": 0.1134,
-   "n": 7
+   "n": 8
   },
   "mulligan_rate": {
    "max": 0.254,
-   "median": 0.213,
+   "median": 0.211,
    "min": 0.159,
-   "n": 7
+   "n": 8
   },
   "never_kills_rate": {
    "max": 0.49,
-   "median": 0.104,
+   "median": 0.0825,
    "min": 0.004,
-   "n": 7
+   "n": 8
   },
   "stall_two_in_a_row": {
    "max": 0.2298,
@@ -5526,9 +5545,9 @@
    "bands": {
     "answer_cards": {
      "max": 21,
-     "median": 16,
+     "median": 16.0,
      "min": 13,
-     "n": 5
+     "n": 6
     },
     "dti_score": {
      "max": 44,
@@ -5538,21 +5557,21 @@
     },
     "kill_by_turn_6": {
      "max": 0.266,
-     "median": 0.172,
-     "min": 0.048,
-     "n": 5
+     "median": 0.1575,
+     "min": 0.024,
+     "n": 6
     },
     "kill_by_turn_8": {
      "max": 0.961,
-     "median": 0.758,
+     "median": 0.7,
      "min": 0.474,
-     "n": 5
+     "n": 6
     },
     "mana_at_turn_five": {
      "max": 6.269,
-     "median": 5.746,
-     "min": 4.696,
-     "n": 5
+     "median": 5.4485,
+     "min": 4.684,
+     "n": 6
     },
     "missed_land_drop_by_five": {
      "max": 0.4866,
@@ -5562,21 +5581,21 @@
     },
     "missed_land_drop_rate": {
      "max": 0.2374,
-     "median": 0.2186,
+     "median": 0.2096,
      "min": 0.1134,
-     "n": 5
+     "n": 6
     },
     "mulligan_rate": {
      "max": 0.228,
-     "median": 0.213,
+     "median": 0.211,
      "min": 0.178,
-     "n": 5
+     "n": 6
     },
     "never_kills_rate": {
      "max": 0.168,
-     "median": 0.038,
+     "median": 0.0495,
      "min": 0.004,
-     "n": 5
+     "n": 6
     },
     "stall_two_in_a_row": {
      "max": 0.2298,
@@ -5589,10 +5608,11 @@
     "edgar-vampires",
     "gishath",
     "goblin-storm",
+    "meren-recursion",
     "sharknado",
     "ur-dragon"
    ],
-   "n": 5
+   "n": 6
   },
   "B4": {
    "bands": {

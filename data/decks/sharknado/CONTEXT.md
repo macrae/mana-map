@@ -282,6 +282,7 @@ One line each for the older games: 001 (2026-10-06, no result): Sol Ring fast st
 ## Studies
 
 <!-- ctx:gen studies -->
+- **056 approve** (pilot, strategist, deck-doctor) — is jaws-v1 good to go as the next version? the pilot: good to go, propose it · on `jaws-v1` · 2026-11-30 · “hell yes!!!! bro, sharknado and edgar are good to go, mfer!!! propose those too... we about to pimp out these decks sonn”
 - **055 no-change** (pilot, strategist, deck-doctor) — monologue tax in Shabraz!?!??! · on `jaws-v1` · 2026-11-29 · goldfish saw 1/1 named cards · “cool, no change.”
 - **054 no-change** (pilot, strategist, deck-doctor) — ok alhammerret's archive in sharknado.. doubles life, doubles card draw, which also doubles life.. .this one feels NASTY!!!! · on `jaws-v1` · 2026-11-29 · goldfish saw 1/1 named cards · “cool, no change.”
 - **053 no-change** (pilot, strategist, deck-doctor) — ok... chandra's ignition in sharknado!??!? · on `jaws-v1` · 2026-11-29 · goldfish saw 1/1 named cards · “no change on sharknado”
@@ -289,8 +290,7 @@ One line each for the older games: 001 (2026-10-06, no result): Sol Ring fast st
 - **051 no-change** (pilot, strategist, deck-doctor) — how about Mikaeus, the Lunarch for Shabraz... bring him in with some +1/+1 counters 4 or 5 easily with treasure's going... and then remove t · on `jaws-v1` · 2026-11-29 · goldfish saw 1/1 named cards · “no change on sharknado”
 - **050 no-change** (pilot, strategist) — nimble obstructionist a 3 drop bird crearture, flash and flying... cycling... counter target activated or triggered ability... it's protecti · on `jaws-v1` · 2026-11-28 · goldfish saw 1/1 named cards · “hold it, next card coming”
 - **049 no-change** (pilot, deck-doctor) — ominous seas in sharnado.. a 2 drop enchantment, draw 8 cards to put 8 foreshadow counters on it, remove 8 counters and create an 8/8 blue k · on `jaws-v1` · 2026-11-28 · goldfish saw 1/1 named cards · “hold both, next card coming”
-- **048 approve** (pilot, deck-doctor) — ocelet pride for sharknado.. double the blood and treasure tokens :) · on `jaws-v1` · 2026-11-27 · goldfish saw 1/1 named cards · “stage it for Azorius Signet, next card coming”
-- … 47 earlier: `manamap pilot study sharknado list`
+- … 48 earlier: `manamap pilot study sharknado list`
 <!-- /ctx:gen studies -->
 
 ## Change history

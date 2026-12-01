@@ -4,16 +4,8 @@
     "Meren of Clan Nel Toth"
   ],
   "lifecycle": null,
-  "stage": "bench",
-  "gates": {
-    "to": "sleeved",
-    "met": 2,
-    "of": 4,
-    "blocking": [
-      "full sim batch",
-      "mulligan + tutor guidance"
-    ]
-  },
+  "stage": "sleeved",
+  "gates": null,
   "colour_identity": [
     "B",
     "G"
@@ -29,7 +21,9 @@
       "mana",
       "benchmark"
     ],
-    "invalid": [],
+    "invalid": [
+      "CONTEXT.md"
+    ],
     "verified": true,
     "missing": [
       "frame",
@@ -1440,6 +1434,72 @@
   ],
   "studies": [
     {
+      "id": "032",
+      "question": "what about Unmarked Grave for two?",
+      "branch": null,
+      "file": "032-what-about-unmarked-grave-for-two.json",
+      "decision": "no-change",
+      "decided_by": [
+        "pilot"
+      ],
+      "pilot_words": "leave it out, no change",
+      "decided_at": "2026-11-30",
+      "opened": "2026-11-30",
+      "swap": {
+        "out": null,
+        "in": "Unmarked Grave"
+      },
+      "goldfish_saw": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "031",
+      "question": "brooo, I just came up on a Yawgmoth's Will!!!! Meren could use a card like that, yeah!??!?!?",
+      "branch": null,
+      "file": "031-brooo-i-just-came-up-on-a-yawgmoth-s-will-meren.json",
+      "decision": "no-change",
+      "decided_by": [
+        "pilot",
+        "strategist",
+        "deck-doctor"
+      ],
+      "pilot_words": "no change, keep it for another deck",
+      "decided_at": "2026-11-30",
+      "opened": "2026-11-30",
+      "swap": {
+        "out": null,
+        "in": "Yawgmoth's Will"
+      },
+      "goldfish_saw": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "030",
+      "question": "a basic Forest in for a Swamp (or for Mana Confluence / Exotic Orchard), so Misty Rainforest and Wooded Foothills have a basic to fetch; the pilot asked whether off-colour fetches should be basics instead",
+      "branch": null,
+      "file": "030-a-basic-forest-in-for-a-swamp-or-for-mana-conflu.json",
+      "decision": "no-change",
+      "decided_by": [
+        "pilot",
+        "strategist"
+      ],
+      "pilot_words": "ok, so keep it as is then?",
+      "decided_at": "2026-11-30",
+      "opened": "2026-11-30",
+      "swap": {
+        "out": "Swamp",
+        "in": "Forest"
+      },
+      "goldfish_saw": [
+        6,
+        6
+      ]
+    },
+    {
       "id": "029",
       "question": "castle locthwain in meren!?!?",
       "branch": null,
@@ -2203,7 +2263,13 @@
       }
     ]
   },
-  "paper": null,
+  "paper": {
+    "version": 34,
+    "sha": "e82152da73d4",
+    "decklist_sha256": "f99f35ec233004630fe412b8da36eb32d701a821a0e8ab5282e2081f59a1916b",
+    "built_at": "2026-11-30",
+    "note": ""
+  },
   "record": {
     "games": 0,
     "win": 0,
@@ -2669,12 +2735,10 @@
     ]
   },
   "next": [
+    "1 artifact(s) fail their own gate (CONTEXT.md) — `deck-status meren-recursion` names them; fix before anything else reads them",
     "measured under an older simulator: goldfish, mana, benchmark — the figures were right when taken; `manamap pilot regen --slug meren-recursion` re-reads them when you want, never on its own",
-    "not marked as built in paper — if it is sleeved, `deck-version meren-recursion paper --note \"…\"` locks the list you hold (then drift is computed on every swap); if it is not, it is a build plan and the play suggestions below do not apply yet",
-    "DeckCheck copy is V1, the list is V34 — `manamap pilot deck-export meren-recursion --format moxfield`, paste it on DeckCheck, then `manamap pilot deck-link meren-recursion deckcheck <url>`",
+    "DeckCheck copy is V1, sleeved is V34 — `manamap pilot deck-export meren-recursion --format moxfield`, paste it on DeckCheck, then `manamap pilot deck-link meren-recursion deckcheck <url>`",
     "nothing in the captain's log — play it, then `deck-notes meren-recursion add \"…\" --result win|loss --opponents N`",
-    "branch `budget-v1`: 25 unproven add(s) under the current harness — `manamap pilot forge-cast-check meren-recursion --branch budget-v1 --adds --write` — the Forge probe for cards the goldfish cannot see",
-    "branch `drain-density-v1`: 45 unproven add(s) under the current harness — `manamap pilot forge-cast-check meren-recursion --branch drain-density-v1 --adds --write` — the Forge probe for cards the goldfish cannot see",
     "diagnosis.json describes an older list — `/diagnose-deck meren-recursion`",
     "open questions routed: goldfish ×2, resolve-stack ×1"
   ],

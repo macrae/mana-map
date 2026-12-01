@@ -139,10 +139,15 @@ Three games are logged, all before v1.2.0. The Record block has the count. The p
 ## Studies
 
 <!-- ctx:gen studies -->
-- **004 no-change** (pilot, deck-doctor) — wayward swordtooth ... allows us to play an additional land card · on `chimil-v1` · 2026-11-27 · goldfish saw 1/1 named cards · “no on swordtooth, next card coming -- done with gishath for now.”
-- **003 no-change** (pilot, deck-doctor) — jeska's will is interesting.. gishath is about ramping fast, it fits the theme · on `chimil-v1` · 2026-11-27 · goldfish saw 1/1 named cards · “no on jeska's will”
-- **002 no-change** (pilot, strategist) — open Teferi's Protection study -- the Game Changer slot Worldly Tutor freed, for the wipe protection Gishath wants · on `chimil-v1` · 2026-11-27 · goldfish saw 0/1 named cards · “hold teferi's protection”
-- **001 approve** (pilot, deck-doctor) — Chimil, the Inner Sun is a 6 drop legendsry artifact that dicsovers 5 ever end step and spells I control can't be countered... dragons or di · 2026-11-27 · goldfish saw 1/1 named cards · “stage Chimil for Worldly Tutor and open Teferi's Protection study”
+- **019 no-change** (pilot, strategist) — Runic Armasaur (2/5, the best blocker, draws when opponents activate abilities) for something else · on `chimil-v1` · 2026-11-30 · goldfish saw 1/1 named cards · “no, we aren't losing onslaught”
+- **016 no-change** (pilot, strategist) — re-visit that early game... I want to get that early game back up, how do we do it without losing the power... we just want to not have an e · on `chimil-v1` · 2026-11-30 · “no change”
+- **005 approve** (pilot, strategist, deck-doctor) — push the boundaries of this as an optimized bracket 3, 3 game changers, possibly some infinite combos, possibly some fun interesting unexpec · on `chimil-v1` · 2026-11-30 · “that's great! gishath is proposed!!!! this is banger bro, banger!”
+- **018 no-change** (pilot, strategist) — run a study on Belligerent Yearling in for Three Visits · on `chimil-v1` · 2026-11-29 · goldfish saw 2/2 named cards · “no change on yearling”
+- **017 decline** (pilot) — Nightshade Dryad for Three Visits (early game, study 016) · on `chimil-v1` · 2026-11-29 · goldfish saw 2/2 named cards · “no. what about dinos? we need dinos, this is a dino typal... don't bring me a druid lol”
+- **015 approve** (pilot, data-analyst, strategist) — Aura Shards for Arcane Signet (the third Game Changer slot; Garruk's Uprising is a keep) · on `chimil-v1` · 2026-11-29 · goldfish saw 1/2 named cards · “aura shards is goated, let's do it! (cut: Arcane Signet)”
+- **014 approve** (pilot, data-analyst) — Forest for Rockfall Vale (mana pass: red is the short colour) · on `chimil-v1` · 2026-11-29 · goldfish saw 2/2 named cards · “yes and yes!!!”
+- **013 approve** (pilot, data-analyst) — Forest for Rootbound Crag (mana pass: red is the short colour) · on `chimil-v1` · 2026-11-29 · goldfish saw 2/2 named cards · “yes and yes!!!”
+- … 11 earlier: `manamap pilot study gishath list`
 <!-- /ctx:gen studies -->
 
 ## Change history
