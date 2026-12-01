@@ -22,7 +22,8 @@
     ],
     "older_model": [],
     "invalid": [
-      "tutors"
+      "tutors",
+      "CONTEXT.md"
     ],
     "verified": true,
     "missing": [
@@ -3160,7 +3161,7 @@
   ],
   "handbook": {
     "list_sha": "af955bed48de",
-    "list_version": null,
+    "list_version": 13,
     "prose": {
       "written_for": "f7e21dc6a8bb",
       "current": false,
@@ -3240,7 +3241,11 @@
           "names_gone": [
             {
               "card": "Horn of Greed",
-              "left_at": 3
+              "left_at": 13
+            },
+            {
+              "card": "Kami of the Crescent Moon",
+              "left_at": 13
             }
           ]
         },
@@ -3609,12 +3614,12 @@
     ]
   },
   "paper": {
-    "version": 12,
-    "sha": "25ff51074a7e",
-    "decklist_sha256": "f7e21dc6a8bba6f179946d50e25c03ae6c360fecb19ec13d141103e85228ccad",
-    "built_at": "2026-09-20",
-    "note": "Gleaming Splendor, Greater Auramancy and the tenth Island sleeved 2026-09-20",
-    "release": "v1.4.0"
+    "version": 13,
+    "sha": "8637e0900daa",
+    "decklist_sha256": "af955bed48de85e0ef83e88b102edba4eb6ee759eca13a1cf47c9b9cac13c37a",
+    "built_at": "2026-12-01",
+    "note": "the pilot, 2026-12-01: 'edgar and heliod are officially sleeved up' (proxies for six cards)",
+    "release": "v2.0.0"
   },
   "record": {
     "games": 3,
@@ -4140,7 +4145,7 @@
     "stale": true,
     "ran_on_decklist_sha256": "214af3084f809e6691c0492fbca4014063c50e75d34dcee46d165c71c4b43175",
     "ran_on_version": 10,
-    "current_version": null,
+    "current_version": 13,
     "runs_on_current_list": 0,
     "games": 40,
     "wins": 10,
@@ -4293,9 +4298,9 @@
     ]
   },
   "next": [
-    "1 artifact(s) fail their own gate (tutors) — `deck-status heliod` names them; fix before anything else reads them",
+    "2 artifact(s) fail their own gate (tutors, CONTEXT.md) — `deck-status heliod` names them; fix before anything else reads them",
     "stale: frame, engine, prose — regenerate against the current list (`/publish-deck` sequences it)",
-    "decklist.txt differs from every committed version — commit it so the log can stamp games against a version (`deck-version` will then show it)",
+    "DeckCheck copy is V12, sleeved is V13 — `manamap pilot deck-export heliod --format moxfield`, paste it on DeckCheck, then `manamap pilot deck-link heliod deckcheck <url>`",
     "DTI (2026-10-18) describes an older list — scan on DeckCheck, then `manamap pilot deckcheck heliod --write`",
     "1 logged game(s) not yet debriefed (003) — `/debrief heliod`",
     "diagnosis.json describes an older list — `/diagnose-deck heliod`",
