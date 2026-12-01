@@ -1,0 +1,255 @@
+{
+ "emergency": [
+  {
+   "condition": "wipe",
+   "condition_text": "a sweeper is coming or is on the stack, and Meren and the board are committed",
+   "indications": [
+    "A seat passes its own turn with four or more mana untapped and cards in hand while your board is the widest at the table.",
+    "Your side holds Meren, an outlet and three or more creatures, and no seat has spent removal on you for two turns.",
+    "A seat tutors at the end of your turn after you have returned a creature with Meren.",
+    "The sweeper on the stack says exile, -X/-X, sacrifice, or \"can't be regenerated\". Those four beat at least one of your shields."
+   ],
+   "immediate": [
+    "Read the sweeper and say which kind it is: destroy, damage, -X/-X, exile or sacrifice.",
+    "If it destroys or deals damage: cast Heroic Intervention ({1}{G}). Without it, and if the text does not say \"can't be regenerated\", cast Golgari Charm ({B}{G}) on the regenerate mode. The board stays; stop here.",
+    "If you cannot stop it and a free outlet is on the battlefield: sacrifice every creature except Meren in response. Count your life first if Dark Prophecy is out (one life per death). Sacrifice Zulaport Cutthroat last so every earlier death drains.",
+    "If Meren would die to a destroy or damage sweeper and Heroic Intervention is gone: cast Tamiyo's Safekeeping ({G}) on her. Otherwise let her go to the command zone. Your experience counters stay with you.",
+    "If Meren survived: at your next end step she returns the creature that rebuilds. Grave Titan at six experience; below that, a body maker such as Woe Strider, Wriggling Grub or Ophiomancer."
+   ],
+   "subsequent": [
+    "Recast Meren first in your next main phase. She costs {2} more for each earlier cast from the command zone.",
+    "Rebuild to two pieces, not five: one free outlet and one fodder source (Bitterblossom, Bitterbloom Bearer, Jadar, Ophiomancer, Reassembling Skeleton).",
+    "Keep the second fatty in the yard. Meren and Cauldron of Essence put it on the battlefield when you need it.",
+    "Hold {1}{G} for Heroic Intervention through every opponent's turn once the rebuild is on the table.",
+    "If the table is wider than you after the wipe, cast The Meathook Massacre yourself: your deaths drain, theirs gain you life."
+   ],
+   "notes": "Heroic Intervention and Golgari Charm stop destroy and damage only. Against -X/-X, exile or a sacrifice effect, the sacrifice in response is the whole procedure. Cauldron of Essence, The Meathook Massacre, Grave Pact and Dark Prophecy are not creatures and outlive a creature wipe; each of them pays on the deaths you trigger in response. Meren's own death gives no counter: her text reads \"another creature\". No game is logged on this deck, so this page comes from the card text and the strategic frame (strategy:aristocrats.wipe-insurance), not a table.",
+   "grounded_in": []
+  },
+  {
+   "condition": "removal",
+   "condition_text": "Meren, or a noncreature engine piece, is targeted",
+   "indications": [
+    "Meren has returned a creature to the battlefield at two end steps in a row.",
+    "Grave Pact, Cauldron of Essence or Bitterblossom has been on the table for a full round.",
+    "A seat holds open mana in white, black or green after you cast Meren.",
+    "A seat with an artifact or enchantment answer passes with it untapped while your altars are out."
+   ],
+   "immediate": [
+    "If the spell targets Meren: cast Tamiyo's Safekeeping ({G}) on her. Hexproof makes the spell lose its target. With Safekeeping gone, cast Heroic Intervention ({1}{G}).",
+    "If it targets another creature you cannot shield: sacrifice that creature to a free outlet in response. The death is an experience counter, and a Kokusho sacrificed this way drains each opponent for 5.",
+    "If it targets Grave Pact, Cauldron of Essence, an altar or Bitterblossom: cast Heroic Intervention or Tamiyo's Safekeeping on it. Both cover any permanent you control.",
+    "If Meren leaves the battlefield: put her in the command zone. Your experience counters stay with you."
+   ],
+   "subsequent": [
+    "Recast Meren in a main phase where you can still hold {G} for Tamiyo's Safekeeping, or with a free outlet already on the table.",
+    "Until she is back, return creatures with Cauldron of Essence ({1}{B}{G}, sorcery speed), Animate Dead or Reanimate.",
+    "With Six on the battlefield, recast a destroyed Grave Pact, altar or Bitterblossom from the yard on your turn by discarding a land.",
+    "With Nyx Weaver on the battlefield, pay {1}{B}{G} and exile it to return the destroyed card to your hand."
+   ],
+   "notes": "Deadly Rollick is free only while you control a commander. Once Meren is gone it costs {3}{B}. Malakir Rebirth ({B}, two life) saves a creature other than Meren from a destroy: it dies, which is a counter, and returns tapped. Experience counters belong to you, not to Meren, so recasting her loses none. No game is logged on this deck.",
+   "grounded_in": []
+  },
+  {
+   "condition": "combo",
+   "condition_text": "a seat is assembling a game-ending combination",
+   "indications": [
+    "A seat tutors twice in one turn, or tutors at your end step.",
+    "A seat untaps with a known combo creature or artifact on the battlefield and mana open.",
+    "It is turn four or five and your hand holds no instant answer. The goldfish has interaction castable in 14% of games by turn four and 28% by turn five.",
+    "A seat stops attacking and starts holding cards."
+   ],
+   "immediate": [
+    "Through that seat's turn, keep Assassin's Trophy ({B}{G}) or Cankerbloom ({1} and a sacrifice) castable, and aim it at the piece that is on the battlefield when the combo is announced.",
+    "If the piece is a creature and Meren is on the battlefield: cast Deadly Rollick for free and exile it.",
+    "If the creature has one toughness: sacrifice a body to Blasting Station for 1 damage, or pay 1 life and sacrifice to Yawgmoth for a -1/-1 counter. Both are instant speed.",
+    "If you hold no answer: cast Demonic Tutor on your turn for Assassin's Trophy and pass with {B}{G} open.",
+    "If no answer can be found in time: race. Entomb Archon of Cruelty and Reanimate it, targeting the combo seat. That seat sacrifices, discards a card and loses 3."
+   ],
+   "subsequent": [
+    "Once the piece is gone, hold the answer slot open again: return Cankerbloom with Meren at two experience.",
+    "Keep the combo seat as Archon of Cruelty's target on every attack.",
+    "Grave Pact's edicts let the seat choose. They do not remove a named combo creature unless it is that seat's only creature."
+   ],
+   "notes": "Nothing in this list counters a spell. Your answers work only against a piece that is on the battlefield, so the window is before the combo is cast, or against a piece that has to stay on the battlefield to loop. No game is logged on this deck.",
+   "grounded_in": []
+  },
+  {
+   "condition": "mana-drought",
+   "condition_text": "you are stuck on lands or short of black",
+   "indications": [
+    "You missed the land drop on turn three (the goldfish hits it 91% of the time) or turn four (79%).",
+    "You hold black-heavy cards and have one black source. Black is 73% of the deck's pips.",
+    "Meren is not cast by your turn five. The goldfish casts her by turn four in 78% of games and by turn six in 91%.",
+    "Your hand holds two or more cards costing five or more."
+   ],
+   "immediate": [
+    "Cast Sol Ring and Llanowar Elves before any other spell.",
+    "Cast Satyr Wayfinder if you can. It puts a land from the top four into your hand.",
+    "Cast Meren as soon as you have four mana with {B}{G}. Every later creature you sacrifice is then a counter.",
+    "Use the outlets as mana: Phyrexian Tower (sacrifice a creature for {B}{B}), Ashnod's Altar ({C}{C}), Phyrexian Altar (one mana of any colour). Feed them tokens, not cards.",
+    "Sacrifice Sakura-Tribe Elder for a basic Swamp, after Meren is on the battlefield if she is castable this turn."
+   ],
+   "subsequent": [
+    "Crack fetches for a typed dual while one is in the library: Overgrown Tomb, Underground Mortuary or Festering Thicket make both colours. Misty Rainforest and Wooded Foothills find nothing else in this list.",
+    "Do not discard lands to Six's retrace while short of lands.",
+    "Put fatties in the yard with Fauna Shaman or Formidable Speaker rather than holding them to cast.",
+    "Hold Castle Locthwain's draw for a turn with two or fewer cards in hand; it costs life equal to your hand."
+   ],
+   "notes": "Black is 32 land sources against the 36 a 90% on-curve rate asks for (mana_analysis), so a hand with one black source stays short. Cabal Coffers makes no coloured mana on the turn it lands without other Swamps. No game is logged on this deck.",
+   "grounded_in": []
+  },
+  {
+   "condition": "stalled",
+   "condition_text": "the yard is shut off, or Meren has fewer than three experience at your turn six",
+   "indications": [
+    "A graveyard-hate permanent is on the table: Rest in Peace, Leyline of the Void or Grafdigger's Cage.",
+    "A seat has Bojuka Bog, a Scavenging Ooze or another instant-speed graveyard exile and mana open.",
+    "Experience is below three at your turn six. The goldfish averages 3.71 at turn six and 6.22 at turn seven.",
+    "You have a free outlet and no fodder engine, or a fodder engine and no free outlet. The goldfish draws both together by turn six in 48% of games."
+   ],
+   "immediate": [
+    "If a graveyard-hate permanent is out: answer it before you cast any recursion. Cankerbloom ({1}, sacrifice) destroys an artifact or enchantment; Assassin's Trophy takes any permanent; Golgari Charm destroys an enchantment.",
+    "If you hold no answer to it: tutor. Demonic Tutor finds Assassin's Trophy. Formidable Speaker and Fauna Shaman find Cankerbloom.",
+    "If a seat exiles your graveyard at instant speed: in response, exile Nyx Weaver ({1}{B}{G}) or channel Takenuma ({3}{B}) to take the fatty you would return next to your hand.",
+    "If the yard is open and the engine is half-built: tutor the missing half. A free outlet (Viscera Seer, Phyrexian Altar, Ashnod's Altar) when fodder is out; Bitterblossom or Ophiomancer when an outlet is out.",
+    "If the yard is open and experience is still low: switch to the aimed line. Entomb or Buried Alive a fatty, then Reanimate, Animate Dead or Cauldron of Essence. It needs no experience."
+   ],
+   "subsequent": [
+    "Under a hate piece you cannot answer, attack with what is on the battlefield. You are the beatdown now, not the inevitability seat.",
+    "Cast Hangarback Walker for {0}. It dies on entering with no outlet, and Meren returns it at any experience.",
+    "Cast Winding Constrictor and Toph before more fodder. Each makes every death or land worth more experience.",
+    "Spend Karn's Bastion's proliferate ({4}, tap) on any turn with four spare mana."
+   ],
+   "notes": "Filling the yard adds targets, not returns: Meren returns one card per end step whatever the yard holds. Speed comes from experience and from the aimed loader plus a reanimation spell. Meren's end-step trigger targets a card, so an instant exile of that card in response wastes the trigger; against an open Bog or Ooze, choose a target you can afford to lose. No game is logged on this deck, and the goldfish reads none of the self-mill, retrace or copy cards as anything but bodies.",
+   "grounded_in": []
+  },
+  {
+   "condition": "politics",
+   "condition_text": "you have become the table's problem",
+   "indications": [
+    "Kokusho has drained the table twice, or Grave Pact has taken a creature from every seat.",
+    "Two seats attack you in the same round.",
+    "A seat names Meren or the graveyard aloud.",
+    "Meren has returned a six-drop to the battlefield at an end step."
+   ],
+   "immediate": [
+    "Hold {1}{G} for Heroic Intervention or {G} for Tamiyo's Safekeeping through every opponent's turn.",
+    "Point your next targeted removal (Noxious Gearhulk, Cavalier of Night, Hapatra, Assassin's Trophy) at the creature threatening the leading seat, and say so aloud.",
+    "Put fodder, not fatties, on the battlefield. Keep the next fatty in the yard until you pivot.",
+    "Attack only the seat that attacked you last turn."
+   ],
+   "subsequent": [
+    "Pivot on a concrete event: experience covers a six-drop in the yard (Kokusho, Grave Titan, Massacre Wurm, Noxious Gearhulk), a free outlet is out, and a shield is in hand. From that turn, return a fatty every end step.",
+    "Before the pivot, cast Grave Pact only on a turn you can also sacrifice."
+   ],
+   "notes": "Kokusho, Zulaport Cutthroat, Cauldron of Essence and Jarad drain every opponent at once, so each drain turns three seats on you, not one. The strategic frame's role for this deck is the patient seat that looks defensive until the pivot. No game is logged on this deck.",
+   "grounded_in": []
+  },
+  {
+   "condition": "raced",
+   "condition_text": "a seat is faster and its board will kill you before the engine pays",
+   "indications": [
+    "A seat's board can take you to zero in two attacks.",
+    "You are at 25 life or less by your turn five.",
+    "Bitterblossom, Bitterbloom Bearer and Dark Prophecy are all charging you life each turn.",
+    "Their attackers are 2/2 or smaller and many."
+   ],
+   "immediate": [
+    "Stop paying life you choose to pay: no Reanimate on a big target, no Vampiric Tutor, no Castle Locthwain draw, no Fell Stinger draw on yourself.",
+    "Sweep their side: Massacre Wurm (by Meren, Animate Dead or Cauldron of Essence, not Reanimate), Hapatra on the largest attacker, or The Meathook Massacre with X at their attackers' toughness.",
+    "Block with fodder, then sacrifice the blocker to a free outlet before damage. The attacker deals no damage unless it has trample, and the death is a counter.",
+    "Sacrifice Kokusho. You gain the life each opponent loses, up to 15 at a four-player table."
+   ],
+   "subsequent": [
+    "Put Ophiomancer's Snake and Grave Titan's deathtouch on defence.",
+    "Aim Archon of Cruelty at the racing seat on every entry and attack: it sacrifices, loses 3, and you gain 3.",
+    "With Grave Pact out, each chump block is an edict on every seat."
+   ],
+   "notes": "Bitterblossom and Bitterbloom Bearer charge one life every upkeep and have no off switch. Zulaport Cutthroat and Cauldron of Essence give one life back per death of yours. No game is logged on this deck.",
+   "grounded_in": []
+  }
+ ],
+ "normal": {
+  "preflight": {
+   "keep": [
+    "Three or four lands with a black source, or two lands with Sol Ring or Llanowar Elves.",
+    "A play on turn two.",
+    "One engine piece: a free outlet, a fodder source, or a loader (Entomb, Buried Alive, Fauna Shaman, Formidable Speaker).",
+    "Entomb or Buried Alive with Reanimate or Animate Dead and two lands. Keep this hand on sight."
+   ],
+   "ship": [
+    "No black source.",
+    "One land without Sol Ring or Llanowar Elves.",
+    "Six or seven lands.",
+    "Two or more cards costing six or more and no loader to put them in the yard."
+   ],
+   "note": "The goldfish keeps the first seven in 81% of games and casts Meren by turn six in 91%. Ship for mana and for a first play, never for a named fatty: Meren is in the command zone and the loaders find the fatty."
+  },
+  "startup": {
+   "steps": [
+    "Turn one: a land, then Llanowar Elves or Sol Ring. Cast Entomb at the end step of the player before you if it is in hand.",
+    "Turn two: a two-mana body that does something (Fauna Shaman, Satyr Wayfinder, Stitcher's Supplier, Bitterbloom Bearer) or Bitterblossom. With a fatty in the yard, Reanimate or Animate Dead it now.",
+    "Turn three: a free outlet or a fodder source, whichever half you are missing. Cast Twilight Diviner or Unshakable Tail if both halves are out.",
+    "Turn four: Meren. Do not sacrifice for value before she is on the battlefield unless the death pays on its own (Sakura-Tribe Elder, Hangarback Walker)."
+   ]
+  },
+  "assembly": {
+   "steps": [
+    "Meren on the battlefield. Deaths before her give no experience.",
+    "A free outlet: Viscera Seer, Woe Strider, Ashnod's Altar, Phyrexian Altar, Altar of Dementia, High Market, Phyrexian Tower, Blasting Station or Yawgmoth.",
+    "A fodder source: Bitterblossom, Bitterbloom Bearer, Jadar, Ophiomancer, Scute Swarm, Reassembling Skeleton, or the self-dying bodies Hangarback Walker, Fell Stinger and Wriggling Grub.",
+    "An experience multiplier: Winding Constrictor, then Toph. Karn's Bastion once mana is spare.",
+    "Twilight Diviner before the return you want copied.",
+    "The payoffs last: Grave Pact, Zulaport Cutthroat, Cauldron of Essence, Dark Prophecy, Skullclamp. Each pays per death, so it pays most once deaths come every turn."
+   ]
+  },
+  "cruise": {
+   "steps": [
+    "Upkeep: take the Bitterblossom, Bitterbloom Bearer and Ophiomancer tokens. Nyx Weaver mills two. On Unshakable Tail's surveil, put creature cards in the yard.",
+    "Main one: play a land (Toph gives a counter, Scute Swarm an Insect). Cast Twilight Diviner before any return this turn.",
+    "Main one: activate Cauldron of Essence ({1}{B}{G}, sorcery speed). Target a creature card already in the yard, then sacrifice a different creature. The sacrificed creature cannot be the target (needs a stack scenario).",
+    "Combat: attack with the fatty you will sacrifice this turn.",
+    "Main two: sacrifice the fatty whose death or re-entry pays (Kokusho, Massacre Wurm, Noxious Gearhulk, Cavalier of Night). Sacrifice fodder to Ghoulcaller Gisa, Jarad or Blasting Station. Count life first with Dark Prophecy out.",
+    "Before passing: count experience. Choose the end-step target with mana value at or under the count. If none qualifies, choose the card you want in hand.",
+    "End step: Meren returns it untapped (needs a stack scenario; stack 001 is resolving). Twilight Diviner copies it if it has not copied this turn.",
+    "Opponents' turns: hold Heroic Intervention, Tamiyo's Safekeeping, Golgari Charm or Cankerbloom mana. Cast Vampiric Tutor at the end step of the player before you, so the surveil or mill in your upkeep can bin the card."
+   ]
+  },
+  "closing": {
+   "steps": [
+    "Count the drain per death of yours: 1 from each opponent for each of Zulaport Cutthroat, Cauldron of Essence and The Meathook Massacre on the battlefield. Kokusho's death is 5 from each.",
+    "Count your fodder against the life left. Every body plus a free outlet is that many deaths this turn.",
+    "Count Jarad: each sacrifice drains each opponent by the sacrificed creature's power ({1}{B}{G} each).",
+    "Treat the three-card lines as unproven: Reassembling Skeleton with Phyrexian Altar and Pawn of Ulamog; Ozox with Ashnod's Altar and Phyrexian Altar. Play them only after counting the mana of each loop on the table (needs a stack scenario).",
+    "If lethal needs Meren's end-step return, it is not lethal this turn. An instant graveyard exile on that card wastes the trigger. Finish on main-phase deaths, or wait a turn with a shield held."
+   ]
+  }
+ },
+ "handling": {
+  "optics": [
+   "Early, the table sees small bodies and a commander that does nothing until creatures die. Meren reads as defensive until the counters arrive.",
+   "Bitterblossom, Grave Pact and Kokusho are the cards that make you visible. Each one changes how the table reads you.",
+   "A full graveyard is your hand. A seat with Bojuka Bog or a Scavenging Ooze will aim at it.",
+   "No game is logged on this deck. This section is the strategic frame's read, not a table's."
+  ],
+  "reveal": [
+   "Cast Entomb and Vampiric Tutor at the end step of the player before you.",
+   "Cast Grave Pact on a turn you can sacrifice with it.",
+   "Hold Heroic Intervention for a sweeper. Spend Tamiyo's Safekeeping on single removal.",
+   "Hold Deadly Rollick while Meren is out: it is free, and the target is the commander or combo piece that ends the game.",
+   "Keep the second fatty in the yard, not on the battlefield."
+  ],
+  "alliances": [
+   "Offer removal on the shared problem: Noxious Gearhulk, Cavalier of Night and Hapatra are each removal again every time Meren returns them.",
+   "Make no deal with the seat that holds graveyard hate. That is the seat you race.",
+   "Grave Pact and the drains hit every opponent. A deal made before they land does not survive them, so make none you will have to break."
+  ],
+  "targets": [
+   "First: the seat with graveyard hate or a lock. Under it, you are the beatdown.",
+   "Next: the combo seat. Archon of Cruelty's trigger and Deadly Rollick go there.",
+   "Blasting Station: a one-toughness utility creature, or a player within reach.",
+   "The drains do not choose. Use Archon of Cruelty and Blasting Station to finish one seat."
+  ]
+ }
+}

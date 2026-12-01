@@ -8,7 +8,19 @@
     "clustering": "average-linkage agglomerative on cosine distance, 2 levels",
     "cards": 97,
     "unresolved": [],
-    "note": "Positions are LOCAL to this deck and are not atlas positions — the deck is re-laid-out from its own cards, which is the whole point. Anything that draws this must say so."
+    "note": "Positions are LOCAL to this deck and are not atlas positions — the deck is re-laid-out from its own cards, which is the whole point. Anything that draws this must say so.",
+    "named_by": "deck-cartographer",
+    "cartographer_notes": [
+      "No region carries a verified_count above zero: no rules-verified line touches any card here, so no city is marked as the engine on the record.",
+      "city-0-hood-2 is a mixed bag: Grave Titan and Noxious Gearhulk are reanimation targets that belong in spirit with city-1-hood-2 (Archon, Kokusho, Cavalier), while Six and Nyx Weaver are yard-fillers and Skullclamp is a draw engine. The label names the one thing they share, big value per body; the split looks embedding-driven rather than functional.",
+      "city-1-hood-2 contains Bitterbloom Bearer, a two-drop token maker that is not a reanimation target; it is the odd member of WHAT YOU BRING BACK.",
+      "city-0-hood-1 mixes true outlets (Viscera Seer, Yawgmoth, Jarad, Gisa, Fiend Artisan) with Winding Constrictor, Reassembling Skeleton, Scavenging Ooze and the two black MDFC rituals; the outlets dominate the label.",
+      "city-2's three neighbourhoods split lands by entry condition only loosely (Overgrown Tomb and a basic Swamp sit in SLOW DUALS; Phyrexian Tower and Takenuma sit with the painlands). The city name is solid; the hood splits are close to arbitrary.",
+      "city-3 joins fetches and rainbow lands with Sol Ring and the three altars. High Market (a land sac outlet) and Phyrexian Altar are the bridge; the city is honestly 'mana', split by source.",
+      "city-4, city-5 and city-6 each have a single neighbourhood identical to the city, so those neighbourhoods are left unnamed (the renderer's fallback stands).",
+      "city-6 (Buried Alive, Entomb, Demonic, Vampiric) sits apart from city-4 even though Fauna Shaman and Formidable Speaker also tutor; the creature tutors cluster with green bodies, the spells cluster alone. That split reads clean.",
+      "No strategic_frame.json exists for this deck; names were read against CONTEXT.md (V34) instead."
+    ]
   },
   "cards": [
     {
@@ -1295,7 +1307,7 @@
     {
       "id": "city-0",
       "level": 0,
-      "label": null,
+      "label": "THE GRINDER",
       "fallback": "Bodies",
       "cx": 0.52547,
       "cy": 0.17552,
@@ -1326,13 +1338,14 @@
         "Woe Strider",
         "Yawgmoth, Thran Physician"
       ],
-      "verified_count": 0
+      "verified_count": 0,
+      "gloss": "Where creatures go in: outlets, clamps and reanimation that turn a body into a death, then into a body again."
     },
     {
       "id": "city-0-hood-0",
       "level": 1,
       "parent": "city-0",
-      "label": null,
+      "label": "DIES WITH BENEFITS",
       "fallback": "Interaction",
       "cx": 0.71694,
       "cy": 0.15642,
@@ -1347,13 +1360,14 @@
         "Unshakable Tail",
         "Woe Strider"
       ],
-      "verified_count": 0
+      "verified_count": 0,
+      "gloss": "Fodder that pays you for dying or comes straight back, plus the two spells that bring the big ones back."
     },
     {
       "id": "city-0-hood-1",
       "level": 1,
       "parent": "city-0",
-      "label": null,
+      "label": "THE OUTLETS",
       "fallback": "Bodies",
       "cx": 0.34294,
       "cy": 0.20701,
@@ -1371,13 +1385,14 @@
         "Winding Constrictor",
         "Yawgmoth, Thran Physician"
       ],
-      "verified_count": 0
+      "verified_count": 0,
+      "gloss": "Free sacrifice on a body, and the pieces that make each sacrifice count twice."
     },
     {
       "id": "city-0-hood-2",
       "level": 1,
       "parent": "city-0",
-      "label": null,
+      "label": "BIG VALUE BODIES",
       "fallback": "Card Flow",
       "cx": 0.62069,
       "cy": 0.13681,
@@ -1389,12 +1404,13 @@
         "Six",
         "Skullclamp"
       ],
-      "verified_count": 0
+      "verified_count": 0,
+      "gloss": null
     },
     {
       "id": "city-1",
       "level": 0,
-      "label": null,
+      "label": "THE PAYOUT",
       "fallback": "Value",
       "cx": 0.29278,
       "cy": -0.46678,
@@ -1421,13 +1437,14 @@
         "Wriggling Grub",
         "Zulaport Cutthroat"
       ],
-      "verified_count": 0
+      "verified_count": 0,
+      "gloss": "Meren and everything that profits when a creature dies: drains, draws, edicts and fresh fodder."
     },
     {
       "id": "city-1-hood-0",
       "level": 1,
       "parent": "city-1",
-      "label": null,
+      "label": "FODDER FACTORIES",
       "fallback": "Value",
       "cx": 0.3433,
       "cy": -0.37468,
@@ -1445,13 +1462,14 @@
         "Wriggling Grub",
         "Zulaport Cutthroat"
       ],
-      "verified_count": 0
+      "verified_count": 0,
+      "gloss": "Cheap creatures that leave tokens or a filled yard behind, so Meren's counters climb on their own."
     },
     {
       "id": "city-1-hood-1",
       "level": 1,
       "parent": "city-1",
-      "label": null,
+      "label": "DEATH ENCHANTMENTS",
       "fallback": "Finishers",
       "cx": 0.13003,
       "cy": -0.50746,
@@ -1463,13 +1481,14 @@
         "Grave Pact",
         "The Meathook Massacre"
       ],
-      "verified_count": 0
+      "verified_count": 0,
+      "gloss": "Noncreature engines that turn every death into a drain, a card or an edict."
     },
     {
       "id": "city-1-hood-2",
       "level": 1,
       "parent": "city-1",
-      "label": null,
+      "label": "WHAT YOU BRING BACK",
       "fallback": "Bodies II",
       "cx": 0.35726,
       "cy": -0.6692,
@@ -1480,12 +1499,13 @@
         "Cavalier of Night",
         "Kokusho, the Evening Star"
       ],
-      "verified_count": 0
+      "verified_count": 0,
+      "gloss": "The fat you bin on purpose and return early for less than it costs."
     },
     {
       "id": "city-2",
       "level": 0,
-      "label": null,
+      "label": "THE GOLGARI GROUND",
       "fallback": "Mana",
       "cx": -0.42002,
       "cy": 0.05792,
@@ -1511,13 +1531,14 @@
         "Wastewood Verge",
         "Woodland Cemetery"
       ],
-      "verified_count": 0
+      "verified_count": 0,
+      "gloss": "The two-colour mana base: every land here makes black, green, or a bonus on top."
     },
     {
       "id": "city-2-hood-0",
       "level": 1,
       "parent": "city-2",
-      "label": null,
+      "label": "SLOW DUALS",
       "fallback": "Mana IIII",
       "cx": -0.40589,
       "cy": 0.02222,
@@ -1529,13 +1550,14 @@
         "Swamp",
         "Underground Mortuary"
       ],
-      "verified_count": 0
+      "verified_count": 0,
+      "gloss": null
     },
     {
       "id": "city-2-hood-1",
       "level": 1,
       "parent": "city-2",
-      "label": null,
+      "label": "PAINLANDS AND PERKS",
       "fallback": "Mana II",
       "cx": -0.38416,
       "cy": -0.00058,
@@ -1550,13 +1572,14 @@
         "Twilight Mire",
         "Wastewood Verge"
       ],
-      "verified_count": 0
+      "verified_count": 0,
+      "gloss": null
     },
     {
       "id": "city-2-hood-2",
       "level": 1,
       "parent": "city-2",
-      "label": null,
+      "label": "CONDITIONAL DUALS",
       "fallback": "Mana III",
       "cx": -0.47959,
       "cy": 0.16566,
@@ -1569,12 +1592,13 @@
         "Undergrowth Stadium",
         "Woodland Cemetery"
       ],
-      "verified_count": 0
+      "verified_count": 0,
+      "gloss": null
     },
     {
       "id": "city-3",
       "level": 0,
-      "label": null,
+      "label": "MANA FROM ANYWHERE",
       "fallback": "Ramp",
       "cx": -0.58527,
       "cy": -0.04767,
@@ -1598,13 +1622,14 @@
         "Verdant Catacombs",
         "Wooded Foothills"
       ],
-      "verified_count": 0
+      "verified_count": 0,
+      "gloss": "Fetches, rainbow lands and altars: mana that thins the deck, fixes anything, or comes from a dying creature."
     },
     {
       "id": "city-3-hood-0",
       "level": 1,
       "parent": "city-3",
-      "label": null,
+      "label": "THE FETCHES",
       "fallback": "Mana",
       "cx": -0.63758,
       "cy": -0.0738,
@@ -1621,13 +1646,14 @@
         "Verdant Catacombs",
         "Wooded Foothills"
       ],
-      "verified_count": 0
+      "verified_count": 0,
+      "gloss": null
     },
     {
       "id": "city-3-hood-1",
       "level": 1,
       "parent": "city-3",
-      "label": null,
+      "label": "ANY COLOUR",
       "fallback": "Ramp",
       "cx": -0.71545,
       "cy": 0.12341,
@@ -1638,13 +1664,14 @@
         "Mana Confluence",
         "Phyrexian Altar"
       ],
-      "verified_count": 0
+      "verified_count": 0,
+      "gloss": null
     },
     {
       "id": "city-3-hood-2",
       "level": 1,
       "parent": "city-3",
-      "label": null,
+      "label": "THE ALTARS",
       "fallback": "Ramp II",
       "cx": -0.23735,
       "cy": -0.1887,
@@ -1654,12 +1681,13 @@
         "Ashnod's Altar",
         "Sol Ring"
       ],
-      "verified_count": 0
+      "verified_count": 0,
+      "gloss": "Rocks that turn a sacrifice into mana or a mill."
     },
     {
       "id": "city-4",
       "level": 0,
-      "label": null,
+      "label": "THE GREEN SETUP",
       "fallback": "Tutors",
       "cx": -0.21912,
       "cy": 0.58971,
@@ -1674,7 +1702,8 @@
         "Sylvan Library",
         "Toph, Earthbending Master"
       ],
-      "verified_count": 0
+      "verified_count": 0,
+      "gloss": "Your first three turns: ramp, find the right creature, and start filling the graveyard."
     },
     {
       "id": "city-4-hood-0",
@@ -1700,7 +1729,7 @@
     {
       "id": "city-5",
       "level": 0,
-      "label": null,
+      "label": "THE ANSWERS",
       "fallback": "Interaction",
       "cx": 0.3974,
       "cy": 0.55593,
@@ -1712,7 +1741,8 @@
         "Heroic Intervention",
         "Tamiyo's Safekeeping"
       ],
-      "verified_count": 0
+      "verified_count": 0,
+      "gloss": "Held up for the threat you cannot grind past, or to keep your board alive through a wipe."
     },
     {
       "id": "city-5-hood-0",
@@ -1735,7 +1765,7 @@
     {
       "id": "city-6",
       "level": 0,
-      "label": null,
+      "label": "STRAIGHT TO IT",
       "fallback": "Tutors II",
       "cx": -0.19273,
       "cy": -0.66607,
@@ -1746,7 +1776,8 @@
         "Entomb",
         "Vampiric Tutor"
       ],
-      "verified_count": 0
+      "verified_count": 0,
+      "gloss": "Fetch the exact card, to hand or straight into the graveyard where Meren wants it."
     },
     {
       "id": "city-6-hood-0",

@@ -2164,10 +2164,18 @@
       "format": "commander",
       "deck_name": "Meren Recursion",
       "commander": "Meren of Clan Nel Toth",
-      "verified": 0,
+      "verified": 1,
       "decisions": 0,
-      "stack_files": [],
-      "stack_cards": {},
+      "stack_files": [
+        "001-meren-end-step-kokusho.json"
+      ],
+      "stack_cards": {
+        "001-meren-end-step-kokusho.json": [
+          "Meren of Clan Nel Toth",
+          "Ashnod's Altar",
+          "Kokusho, the Evening Star"
+        ]
+      },
       "published": true,
       "status": null,
       "sim_runs": [],
@@ -2175,12 +2183,12 @@
       "prescriptions": [],
       "decision_files": [],
       "has": {
-        "engine": false,
+        "engine": true,
         "diagnosis": true,
         "deck_recon": true,
         "deck_map": true,
         "build_plan": true,
-        "manual_prose": false,
+        "manual_prose": true,
         "pending": false,
         "log_annotations": false,
         "deck_versions": true,
@@ -2190,8 +2198,8 @@
         "combos": true,
         "bracket_report": true,
         "deckcheck": false,
-        "rating": false,
-        "poh_procedures": false,
+        "rating": true,
+        "poh_procedures": true,
         "log": false,
         "context": true
       },

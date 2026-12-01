@@ -1,0 +1,187 @@
+{
+  "slug": "meren-recursion",
+  "assessment": "Seven cards search this library, and they split three ways. Entomb and Buried Alive put creatures in the yard. Demonic Tutor and Vampiric Tutor find any card. Fauna Shaman, Formidable Speaker and Fiend Artisan are creatures that find creatures. Count all seven before you pick a fetch, because a tutor here usually loads the yard as well as finds a card.\n\nThe default errand is the experience engine: a free sacrifice outlet and a body every turn, together. On your own draws you have a free outlet by turn six in 75.0% of games and a repeatable fodder engine in 65.0%, but the pair only 47.5%. Fetch the missing half before you fetch a fatty. Meren's counters are deaths, and every turn without both pieces is a turn her end step hands a card to your hand instead of the battlefield.\n\nThe second errand is the early fatty. A yard loader AND cheap reanimation by turn six reads 23.3% unassisted and 36.8% when the goldfish lets a cast tutor fill one hole. That model only counts Demonic and Vampiric; the three creature tutors and the two loaders are not counted as wildcards, so the true reach is higher than the figure, by an amount nothing measures. Each assisted figure is its own counterfactual. Never add two of them.\n\nThree rules hold for every wish. Bin the fatty, do not draw it: a discard or a loader that puts Archon of Cruelty in the yard is worth more than Archon in hand. Archon is a Reanimate and Animate Dead target, never a Meren target, because she returns it free only at eight counters. Kokusho, Grave Titan, Massacre Wurm and Noxious Gearhulk come back free at six, which the goldfish's mean experience reaches around turn seven (6.218). And the yard is the plan's weak point: when a seat shows Rest in Peace or Leyline of the Void, the wish goes on the answer before anything else.\n\nNo line in this deck has a checker-passed stack yet. The Spellbook three-card lines through Pawn of Ulamog and the altars are readings, not facts, and no target below rests on one.",
+  "tutors": [
+    {
+      "card": "Demonic Tutor",
+      "targets": [
+        {
+          "scenario": "Turn three. Bitterblossom is on the battlefield with a Faerie token, Meren is in the command zone for next turn, and no free sacrifice outlet is in hand or in play. You have three lands.",
+          "fetch": "Viscera Seer",
+          "why": "Two mana for the tutor and one for the Seer: the engine is whole this turn. A free outlet beside a body every upkeep is the pair the goldfish finds by turn six in only 47.5% of games, against 75.0% for the outlet alone and 65.0% for the fodder alone. Meren lands next turn onto a board that already makes a death a turn, so her counters start on her first end step. The scry on each sacrifice is a bonus, not the reason.",
+          "citations": [
+            {
+              "rule": "strategy:deckbuilding.redundancy-vs-tutors",
+              "quote": "stack the classes you want every game (ramp, draw, removal, enablers), tutor only the irreplaceable"
+            }
+          ]
+        },
+        {
+          "scenario": "Turn four. Archon of Cruelty went to the yard off Fauna Shaman last turn. Meren has two experience counters and nothing in hand returns a creature from the graveyard.",
+          "fetch": "Reanimate",
+          "why": "Three mana total for an eight-drop on turn four. Reanimate costs eight life for Archon, and the enter trigger gives three back while one opponent sacrifices a creature, discards and loses three. Meren cannot return Archon to the battlefield until eight counters, so a spell is how it lands this early. Cheap reanimation by turn six reads 34.5% on your own draws."
+        },
+        {
+          "scenario": "Another seat resolves Rest in Peace. Your yard holds Kokusho and Grave Titan, Meren is on the battlefield, and it is your main phase with two mana spare after the tutor.",
+          "fetch": "Assassin's Trophy",
+          "why": "With Rest in Peace out, Meren's end-step return finds nothing, Reanimate has no target and every death exiles instead of feeding the yard. The deck answers an enchantment with Assassin's Trophy, Golgari Charm and Cankerbloom. Trophy needs no body on the battlefield and destroys any permanent an opponent controls, at instant speed, so it is the safe pick when you are not sure what hate comes next."
+        },
+        {
+          "scenario": "Turn seven or later. Meren has six or more counters, a free outlet and a fodder maker are on the battlefield, and each opponent has two or three small creatures.",
+          "fetch": "The Meathook Massacre",
+          "why": "The closing fetch. Cast it for X equal to their biggest toughness, and keep X at three or less while Meren (a 3/4) is out. Your own fodder dies too, and that is the point: each of your deaths is an experience counter and drains each opponent for one, and their deaths gain you a life each. Then every sacrifice after it keeps draining. It is an enchantment, so it outlives the next wipe. The goldfish does not read its drain, so no figure prices this fetch."
+        }
+      ]
+    },
+    {
+      "card": "Vampiric Tutor",
+      "targets": [
+        {
+          "scenario": "End step of the player before you. Unshakable Tail or Nyx Weaver is on your battlefield, Meren has six counters, and the yard holds no six-drop.",
+          "fetch": "Kokusho, the Evening Star",
+          "why": "Put Kokusho on top, then let your upkeep bin it before your draw: Tail's surveil 1 lets you choose it, and Nyx Weaver's mill 2 takes the top two. The upkeep comes before the draw step, so the tutor turns into an Entomb. Meren returns Kokusho to the battlefield at your end step, and from then on each sacrifice of it drains each opponent for five. Nyx Weaver also mills the card under it. Plan for that.",
+          "citations": [
+            {
+              "rule": "503.1a",
+              "quote": "Any abilities that triggered during the untap step and any abilities that triggered at the beginning of the upkeep are put onto the stack before the active player gets priority"
+            },
+            {
+              "rule": "701.25a",
+              "quote": "To “surveil N” means to look at the top N cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order."
+            }
+          ]
+        },
+        {
+          "scenario": "Turn three, end step of the player before you. Entomb put Archon of Cruelty in your yard on turn two. Your hand has no reanimation spell, and you have {B} open.",
+          "fetch": "Reanimate",
+          "why": "You draw Reanimate, then cast it with one mana: Archon on turn four, for two life to the tutor and eight to Reanimate. Count your life first. Ten life in one turn is a real price if Bitterblossom or Bitterbloom Bearer is also charging you. Skip this wish if your life is below twenty."
+        },
+        {
+          "scenario": "Turn six. A free outlet, Bitterbloom Bearer and Ophiomancer are on the battlefield. Two opponents each have one large creature, and neither is answered.",
+          "fetch": "Grave Pact",
+          "why": "With an outlet and a body every upkeep, Grave Pact makes each of your deaths an edict for every other player. Sacrifice a token and each other seat sacrifices a creature, so their one large creature goes first. Grave Pact on your own draws by turn six reads 13.2%. It is a single card, and no other card here makes each of your deaths cost every seat a creature; Cavalier of Night's kill is once, on entering. That makes it the right use of a tutor."
+        }
+      ]
+    },
+    {
+      "card": "Entomb",
+      "targets": [
+        {
+          "scenario": "Opening hand with Entomb, Reanimate and two lands. Turn one, or turn two with {B} spare.",
+          "fetch": "Archon of Cruelty",
+          "why": "The explosive start the deck is built for: Entomb then Reanimate, two mana for an eight-drop. Archon's enter and attack triggers each make an opponent sacrifice a creature, discard and lose three while you draw and gain three. Reanimate costs eight life for it. Meren never returns Archon free before eight counters, so a loader into a spell is how it plays early. Yard loader AND cheap reanimation by turn six reads 23.3% unassisted. This hand is that line, so keep it."
+        },
+        {
+          "scenario": "Meren is on the battlefield with six counters. Your hand has no reanimation spell and the yard holds nothing larger than a three-drop. It is the end step of the player before you.",
+          "fetch": "Kokusho, the Evening Star",
+          "why": "Entomb at instant speed before your turn, and Meren returns Kokusho to the battlefield at your next end step. Then the loop is the pilot's line: attack, sacrifice it after combat for a five-point drain on each opponent, and Meren brings it back untapped. Cast Entomb before your end step begins. Meren's trigger picks its target when it goes on the stack, and a card that is not in the yard yet cannot be chosen.",
+          "citations": [
+            {
+              "rule": "603.3d",
+              "quote": "The remainder of the process for putting a triggered ability on the stack is identical to the process for casting a spell listed in rules 601.2c–d."
+            }
+          ]
+        },
+        {
+          "scenario": "Six is on the battlefield, it is your turn, and you have a land in hand and four mana. A free outlet and a fodder engine are out.",
+          "fetch": "Grave Pact",
+          "why": "Easy to miss: Entomb can find any card, and Six lets you cast nonland permanent cards from your yard on your turn by discarding a land. So with Six out, Entomb tutors any permanent. Bin Grave Pact, discard the land, pay {1}{B}{B}{B}, and every death of yours is an edict. Six and Satyr Wayfinder give you the lands to discard."
+        }
+      ]
+    },
+    {
+      "card": "Buried Alive",
+      "targets": [
+        {
+          "scenario": "Turn three. Reanimate or Animate Dead is in hand, Meren is due next turn, and the yard is empty of creatures.",
+          "fetch": "Archon of Cruelty",
+          "why": "Bin three: Archon of Cruelty for the spell in hand, plus Kokusho, the Evening Star and Grave Titan for Meren once her counters reach six. That puts a reanimation target in the yard now and two free Meren returns behind it, so your first three end steps already have choices. Archon also sets Hapatra's X to eight if she comes later. Fiend Artisan and Jarad grow by one for each creature card binned."
+        },
+        {
+          "scenario": "Meren is on the battlefield with two counters. No reanimation spell is in hand, Hapatra is not, and an opponent has a large creature you cannot answer.",
+          "fetch": "Hapatra, the Desert Fang",
+          "why": "Bin Hapatra, Archon of Cruelty and Noxious Gearhulk. Hapatra costs five and Meren has two counters, so her end-step return goes to your hand. Cast her next turn: X is the biggest mana value in your yard, so Archon makes it eight -1/-1 counters on one creature of each opponent. That gets past indestructible and leaves your own board alone. Gearhulk is the next return once the counters allow."
+        },
+        {
+          "scenario": "Turn four or five. Meren is on the battlefield with three counters and a free outlet, and you want cards and bodies more than a fatty.",
+          "fetch": "Formidable Speaker",
+          "why": "Bin Formidable Speaker, Fell Stinger and Stitcher's Supplier, all mana value three or less. Meren returns one each end step straight to the battlefield, and each one pays when it enters. Speaker discards a card and tutors a creature. Stinger exploits for two cards. Supplier mills three, and mills three more when you sacrifice it. This is the pilot's point that much of Meren's value is in two-, three- and four-drops."
+        }
+      ]
+    },
+    {
+      "card": "Fauna Shaman",
+      "targets": [
+        {
+          "scenario": "Turn three. Fauna Shaman untapped from turn two, a free outlet on the battlefield, no fodder maker, and Archon of Cruelty in hand.",
+          "fetch": "Ophiomancer",
+          "why": "Discard Archon, which is the Reanimate target and better in the yard than in hand, and fetch the fodder half of the engine. Ophiomancer makes a deathtouch Snake at the beginning of EACH upkeep when you control none. Sacrifice the Snake on an opponent's turn and you get another in the next upkeep, so it can feed the outlet more than once a round. The goldfish does not count Fauna Shaman as a tutor, so none of its assisted figures include this."
+        },
+        {
+          "scenario": "Another seat has Rest in Peace or Leyline of the Void on the battlefield. Fauna Shaman is untapped and you hold a creature card you can spare.",
+          "fetch": "Cankerbloom",
+          "why": "Fauna Shaman finds creatures, and Cankerbloom is a creature that destroys an enchantment or an artifact for {1} and a sacrifice, at instant speed. It answers the hate on the same turn, its sacrifice is a death for Meren, and she can return it for two to answer the next one. The discard does not go to the yard while Rest in Peace is out, so discard your least useful creature."
+        },
+        {
+          "scenario": "Meren has six or more counters and Kokusho or Grave Titan is in your hand. Twilight Diviner is not on the battlefield.",
+          "fetch": "Twilight Diviner",
+          "why": "Discard the six-drop and fetch the Diviner. Cast it before your end step. Meren returns the fatty free and the Diviner makes a token copy, because it entered from a graveyard. Both copies fire their enter trigger. Grave Titan's copy makes two more Zombies, and a copied Kokusho is a legend, so you keep one and the other dies for a five-point drain. The Kokusho legend-rule line is a reading. No stack checks it yet."
+        }
+      ]
+    },
+    {
+      "card": "Formidable Speaker",
+      "targets": [
+        {
+          "scenario": "Turn three or four, cast from hand. Meren is on the battlefield or due next turn, and Kokusho, the Evening Star is in hand.",
+          "fetch": "Winding Constrictor",
+          "why": "Discard Kokusho so it waits in the yard, and fetch the experience multiplier: with Constrictor out, each experience event gives one more counter. That brings the six-counter free return of Kokusho forward. The pilot's goal is a fatty by turn six, and the goldfish's mean experience without help is 3.714 at turn six. An experience multiplier by turn six reads 53.4% on your own draws."
+        },
+        {
+          "scenario": "An opponent has a creature you need gone. Speaker's trigger is on the stack, you will have five mana after it resolves, and you have a creature card or a land you can discard.",
+          "fetch": "Cavalier of Night",
+          "why": "Nested tutoring, as the pilot asked for it. Cast Cavalier and sacrifice Speaker to its enter trigger to destroy their creature. When Cavalier dies later, it returns a creature card of mana value three or less from your yard to the battlefield, and Speaker is three. Speaker comes back, discards and tutors again. Both deaths are experience counters for Meren."
+        },
+        {
+          "scenario": "Turn seven or later, Meren returned Speaker at the end step. A free outlet and Grave Titan are on the battlefield, and the opponents are each at fifteen or less.",
+          "fetch": "Jarad, Golgari Lich Lord",
+          "why": "The closing fetch. Jarad's {1}{B}{G} sacrifice makes each opponent lose life equal to the sacrificed creature's power, and a Grave Titan is six to every seat at once. The Titan's death is an experience counter, and Meren can return it at the end step for six. Jarad's drain is not read by the goldfish, so no figure prices this."
+        }
+      ]
+    },
+    {
+      "card": "Fiend Artisan",
+      "targets": [
+        {
+          "scenario": "Turn three, your main phase. Fiend Artisan and a token are on the battlefield, no free outlet is in play, and you have two mana.",
+          "fetch": "Viscera Seer",
+          "why": "X = 1: pay {1}{B/G}, tap, sacrifice the token, and the Seer enters. The free outlet is now on the battlefield and the token's death is an experience counter if Meren is out. It is sorcery speed only, so plan it in your main phase. The goldfish does not count an activated tutor, so this half of the engine is reached more often than its 47.5% engine figure says.",
+          "citations": [
+            {
+              "rule": "602.5d",
+              "quote": "Activated abilities that read “Activate only as a sorcery” mean the player must follow the timing rules for casting a sorcery spell"
+            }
+          ]
+        },
+        {
+          "scenario": "Turn five, four mana and a spare body. Archon of Cruelty or Kokusho is in hand, and no loader is.",
+          "fetch": "Formidable Speaker",
+          "why": "X = 3. One sacrifice puts Speaker onto the battlefield, and its trigger discards the fatty into the yard and tutors another creature to hand. That is two searches and a loader off one activation. Speaker came from the library, not the yard, so Twilight Diviner does not copy it and Grist does not flip."
+        },
+        {
+          "scenario": "Turn eight or later, Cabal Coffers online. Each opponent has several creatures with two toughness or less, and you have a spare body to sacrifice.",
+          "fetch": "Massacre Wurm",
+          "why": "X = 6, seven mana. The Wurm enters, their creatures get -2/-2, and each one that dies costs its controller two life. Your board takes nothing. Fiend Artisan grows with every creature card in your yard, so it is a threat in its own right by then. When the Wurm later dies, Meren returns it to do it again at six counters."
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    "No stack in stacks/ carries a checker verdict: 001 (the end-step Kokusho loop) is a scenario only. Every line here is argued from oracle text, the engine reading and the Context, and none rests on a verified stack.",
+    "The Twilight Diviner + Kokusho legend-rule double drain (Fauna Shaman target 3) is a candidate line in strategic_frame.json with status 'needs a stack scenario'.",
+    "The assisted goldfish figures count only Demonic Tutor and Vampiric Tutor as wildcards. Fauna Shaman, Formidable Speaker and Fiend Artisan are activated or enter tutors, and Entomb and Buried Alive go to the yard, so none of them is in any assisted figure. Their reach is unmeasured.",
+    "The goldfish does not read Kokusho's, Jarad's, The Meathook Massacre's or Zulaport Cutthroat's drain (meta.drain_not_modelled), nor self-mill, surveil or Six's retrace. The closing fetches carry no goldfish figure for that reason.",
+    "No games are logged on this deck (deck-notes: no entries). No target here is grounded in a game the pilot played; the first logged nights should test the default fetches."
+  ],
+  "decklist_sha256_prefix": "f99f35ec2330"
+}

@@ -1,0 +1,543 @@
+{
+ "slug": "meren-recursion",
+ "tier": "★",
+ "label": "This rating is ★ coaching: a labelled judgment over ◆ measured inputs. It ranks within a bracket of 6 decks and claims no significance.",
+ "bracket": {
+  "key": 3,
+  "source": "floor",
+  "floor": 3,
+  "floor_name": "Upgraded",
+  "within_target": true
+ },
+ "components": [
+  {
+   "name": "speed",
+   "weight": 0.12,
+   "weight_validity": 1.0,
+   "weight_effective": 0.1846,
+   "sub_score": 55.56,
+   "sub_ci": [
+    50.63,
+    60.56
+   ],
+   "placement": 20.0,
+   "anchor": 100.0,
+   "method": "0.556·placement + 0.444·anchor (λ at n=6): placement of kill_by_turn_8 within bracket 3 (n=6); anchor kill_by_turn_8 / 0.5 for a bracket-3 clock (config.BRACKETS expected turns); Beta posterior from the benchmark's n",
+   "inputs": [
+    {
+     "figure": "kill_by_turn_8",
+     "value": 0.518,
+     "ci95": [
+      0.5082,
+      0.5278
+     ],
+     "n": 10000,
+     "source": "benchmark.json#metrics.speed.kill_by_turn_8",
+     "decklist_sha256": "f99f35ec233004630fe412b8da36eb32d701a821a0e8ab5282e2081f59a1916b"
+    }
+   ],
+   "citations": [
+    {
+     "kind": "strategy",
+     "ref": "strategy:deckbuilding.power-level",
+     "quote": "the sharpest line between them is expected game length"
+    }
+   ]
+  },
+  {
+   "name": "mana",
+   "weight": 0.08,
+   "weight_validity": 1.0,
+   "weight_effective": 0.1231,
+   "sub_score": 77.78,
+   "sub_ci": [
+    72.77,
+    82.85
+   ],
+   "placement": 60.0,
+   "anchor": 100.0,
+   "method": "0.556·placement + 0.444·anchor (λ at n=6): placement of missed_land_drop_rate (lower is better) within bracket 3; anchor band_score(turn-3 land-drop rate, low 0.74) from the audit's consistency axis",
+   "inputs": [
+    {
+     "figure": "missed_land_drop_rate",
+     "value": 0.2006,
+     "ci95": [
+      0.1929,
+      0.2086
+     ],
+     "n": 10000,
+     "source": "benchmark.json#metrics.mana_screw.missed_land_drop_rate",
+     "decklist_sha256": "f99f35ec233004630fe412b8da36eb32d701a821a0e8ab5282e2081f59a1916b"
+    },
+    {
+     "figure": "audit.consistency",
+     "value": 0.909,
+     "ci95": null,
+     "n": null,
+     "source": "deck-audit#consistency (goldfish land_drop_hit_rate_by_turn['3'])",
+     "decklist_sha256": "f99f35ec233004630fe412b8da36eb32d701a821a0e8ab5282e2081f59a1916b"
+    }
+   ],
+   "citations": [
+    {
+     "kind": "strategy",
+     "ref": "strategy:deckbuilding.mana-base",
+     "quote": "had 26% miss the turn-3 land drop with no mana source at all"
+    }
+   ]
+  },
+  {
+   "name": "resilience",
+   "weight": 0.12,
+   "weight_validity": 1.0,
+   "weight_effective": 0.1846,
+   "sub_score": 88.89,
+   "sub_ci": [
+    83.93,
+    93.91
+   ],
+   "placement": 80.0,
+   "anchor": 100.0,
+   "method": "0.556·placement + 0.444·anchor (λ at n=6): placement of answer_cards within bracket 3; anchor = mean of band_score(answer_cards, 15, 20) and classes_answered/5·100 — CAPACITY, not performance",
+   "inputs": [
+    {
+     "figure": "answer_cards",
+     "value": 19,
+     "ci95": null,
+     "n": null,
+     "source": "benchmark.json#metrics.response.answer_cards",
+     "decklist_sha256": "f99f35ec233004630fe412b8da36eb32d701a821a0e8ab5282e2081f59a1916b"
+    },
+    {
+     "figure": "audit.interaction-breadth",
+     "value": 5,
+     "ci95": null,
+     "n": null,
+     "source": "deck-audit#interaction-breadth (classes answered of 5)",
+     "decklist_sha256": "f99f35ec233004630fe412b8da36eb32d701a821a0e8ab5282e2081f59a1916b"
+    }
+   ],
+   "citations": [
+    {
+     "kind": "strategy",
+     "ref": "strategy:deckbuilding.interaction-suite",
+     "quote": "interactive suite"
+    }
+   ]
+  },
+  {
+   "name": "construction",
+   "weight": 0.13,
+   "weight_validity": 1.0,
+   "weight_effective": 0.2,
+   "sub_score": 54.29,
+   "sub_ci": [
+    54.29,
+    54.29
+   ],
+   "placement": null,
+   "anchor": 54.29,
+   "method": "anchor only: mean band_score over the audit axes with a cited band (mana-base, ramp, card-advantage, interaction, sweepers, protection, threat-density). Counts, no interval; an authored target is not a sample, so no placement",
+   "inputs": [
+    {
+     "figure": "audit.mana-base",
+     "value": 35,
+     "ci95": null,
+     "n": null,
+     "source": "deck-audit#mana-base (verdict under)",
+     "decklist_sha256": "f99f35ec233004630fe412b8da36eb32d701a821a0e8ab5282e2081f59a1916b"
+    },
+    {
+     "figure": "audit.ramp",
+     "value": 8,
+     "ci95": null,
+     "n": null,
+     "source": "deck-audit#ramp (verdict under)",
+     "decklist_sha256": "f99f35ec233004630fe412b8da36eb32d701a821a0e8ab5282e2081f59a1916b"
+    },
+    {
+     "figure": "audit.card-advantage",
+     "value": 3,
+     "ci95": null,
+     "n": null,
+     "source": "deck-audit#card-advantage (verdict under)",
+     "decklist_sha256": "f99f35ec233004630fe412b8da36eb32d701a821a0e8ab5282e2081f59a1916b"
+    },
+    {
+     "figure": "audit.interaction",
+     "value": 16,
+     "ci95": null,
+     "n": null,
+     "source": "deck-audit#interaction (verdict at)",
+     "decklist_sha256": "f99f35ec233004630fe412b8da36eb32d701a821a0e8ab5282e2081f59a1916b"
+    },
+    {
+     "figure": "audit.sweepers",
+     "value": 2,
+     "ci95": null,
+     "n": null,
+     "source": "deck-audit#sweepers (verdict at)",
+     "decklist_sha256": "f99f35ec233004630fe412b8da36eb32d701a821a0e8ab5282e2081f59a1916b"
+    },
+    {
+     "figure": "audit.protection",
+     "value": 2,
+     "ci95": null,
+     "n": null,
+     "source": "deck-audit#protection (verdict under)",
+     "decklist_sha256": "f99f35ec233004630fe412b8da36eb32d701a821a0e8ab5282e2081f59a1916b"
+    },
+    {
+     "figure": "audit.threat-density",
+     "value": 6,
+     "ci95": null,
+     "n": null,
+     "source": "deck-audit#threat-density (verdict at)",
+     "decklist_sha256": "f99f35ec233004630fe412b8da36eb32d701a821a0e8ab5282e2081f59a1916b"
+    }
+   ],
+   "citations": [
+    {
+     "kind": "strategy",
+     "ref": "strategy:deckbuilding.ratios",
+     "quote": "36–38 lands, 10–12 ramp, 10 card draw, 10–12 targeted removal, 3–4 board wipes"
+    },
+    {
+     "kind": "strategy",
+     "ref": "strategy:deckbuilding.ratios",
+     "quote": "36–38 lands, 10–12 ramp, 10 card draw, 10–12 targeted removal, 3–4 board wipes"
+    },
+    {
+     "kind": "strategy",
+     "ref": "strategy:deckbuilding.ratios",
+     "quote": "36–38 lands, 10–12 ramp, 10 card draw, 10–12 targeted removal, 3–4 board wipes"
+    },
+    {
+     "kind": "strategy",
+     "ref": "strategy:deckbuilding.interaction-suite",
+     "quote": "Walser's baseline is \"at least 8-10 removal spells\" inside a \"15- to 20-card interactive suite\""
+    },
+    {
+     "kind": "strategy",
+     "ref": "strategy:deckbuilding.interaction-suite",
+     "quote": "wipes \"one or two max\" (Zupke caps at 3)"
+    },
+    {
+     "kind": "strategy",
+     "ref": "strategy:deckbuilding.threat-density",
+     "quote": "3-5 finishers, \"at least 3 finishers in your deck\", 5-7 protection slots, 20-25 flexible strategy cards"
+    },
+    {
+     "kind": "strategy",
+     "ref": "strategy:deckbuilding.threat-density",
+     "quote": "Countable floor, Zupke's structure: 3-5 finishers, \"at least 3 finishers in your deck\""
+    }
+   ]
+  }
+ ],
+ "withheld": [
+  {
+   "component": "dti",
+   "reason": "no DeckCheck reading (deckcheck.json)"
+  },
+  {
+   "component": "table_record",
+   "reason": "0 game(s) logged; 5 needed"
+  },
+  {
+   "component": "pilot_feel",
+   "reason": "0 surveyed game(s); 3 needed"
+  },
+  {
+   "component": "forge",
+   "reason": "no Forge run on the current list"
+  }
+ ],
+ "limits": [
+  "A rating is ★ coaching over ◆ inputs; the score never gates. The floor (bracket_report.json) is the only bracket gate.",
+  "calibrate.py refuses a verdict below 10 decks with 20 games each; no figure here is checked against outcomes yet (`rating --calibrate` reports the refusal with today's n).",
+  "Goldfish kill is one column, never the rule: the benchmark is an unopposed ceiling with no blockers and no removal, and a combo or control deck reads slow for not attacking; a win the goldfish cannot see (`alt_win_cards`) multiplies speed's weight by 0.5.",
+  "Forge is not a power read until the harness work is done (the pilot's rule, 2026-10-18): its component ships at weight 0.00 and is shown only for a run on the current list.",
+  "DeckCheck's Threat Index is a component at prior weight 0.15 (2026-10-19): one LLM's dated read of card quality, withheld when it describes another list; its interval is a declared prior sd of 4.0 on the anchor until three decks carry two readings on one list; its score places within the bracket, its twelve rubric grades anchor.",
+  "Diagnostic engine figures are read against each deck's own declaration and are never ranked across decks; they are evidence for the argument, not a component.",
+  "The weights are a Dirichlet prior (κ = 20.0) and the inputs are drawn from their posteriors: `score` is the median of 2000 seeded draws, `score_ci` its 90% interval, and every sd in `uncertainty` is declared, not estimated.",
+  "A placement within a group of n is a (n−1)-point scale and earns the share λ = (n−1)/(n−1+4) of its component, the rest going to the cited anchor; at n=3 that is one third.",
+  "A divergent `concordance` — the deck's instruments rank it far apart — prints the grade as a range, never a letter, and the judgment must address every outlier instrument.",
+  "rank over n=6 decks; no significance claim"
+ ],
+ "context": {
+  "dti": null,
+  "floor_vs_target": "floor 3, target None"
+ },
+ "decklist_sha256": "f99f35ec233004630fe412b8da36eb32d701a821a0e8ab5282e2081f59a1916b",
+ "fleet_sha": "15f646ab7b8f",
+ "model_version": "fd483871b754",
+ "spec_version": 2,
+ "open_questions": [
+  {
+   "question": "Does the end-step return close games at the table, or only grind? No games are logged; the speed and construction readings cannot be reconciled with the engine until some are.",
+   "settled_by": "rate"
+  },
+  {
+   "question": "Does the audit's card-advantage count undersell a deck that draws through mill and investigate?",
+   "settled_by": "diagnose"
+  }
+ ],
+ "iterations": 1,
+ "verifier": {
+  "verdict": "pass",
+  "findings": [
+   {
+    "where": "judgment.sub_score",
+    "status": "supported",
+    "note": "68 equals code_score 68.0: neutral, no gap claimed. No cited unmeasured fact is asked to carry a lift; argument's reason (never played, no logs/DeckCheck/Forge) argues against going higher, and the speed (rank 5) and construction (rank 6) worse-side outliers are not enough record to go lower."
+   },
+   {
+    "where": "judgment.argument",
+    "status": "supported",
+    "note": "Outlier handling: speed worse side is explained by cited engine fact (ev:TURN_PHASE has 0 producers, Meren's end-step return in no computed line); construction undercount by mill/investigate is plainly stated as unsized, number left at code score; mana/resilience better side stated as capacity not played games. The closing 'pulling both ways' cancel is unsized in prose (leave_one_out: speed +2.8, construction +3.5, mana -1.2, resilience -4.6 on the composite), a minor weakness but the number sits at code_score so it does not carry a gap. Diagnosis claim 'softest declared line is a fatty by turn six' verified in diagnosis.json."
+   },
+   {
+    "where": "judgment.citations[4]",
+    "status": "supported",
+    "note": "strategy:deckbuilding.power-level: 'strong synergy and one-big-turn kills off accrued resources' is the verbatim Bracket 3 description (modulo a line break), used for what the deck is built for; not lifted against its meaning."
+   },
+   {
+    "where": "judgment.citations[5]",
+    "status": "supported",
+    "note": "stack:001 passes validate-stack; title quote matches and the scenario is the Altar/Kokusho/Meren end-step loop as claimed."
+   },
+   {
+    "where": "judgment.citations[6]",
+    "status": "supported",
+    "note": "engine thesis verbatim; engine note confirms the end-step return is in no computed line."
+   },
+   {
+    "where": "judgment.citations[7]",
+    "status": "supported",
+    "note": "CONTEXT.md line 17 verbatim."
+   },
+   {
+    "where": "components",
+    "status": "supported",
+    "note": "Re-run rating --json: components, withheld, code_score, score_point, bracket, limits, uncertainty, sensitivity all identical to rating.json. validate-rating OK."
+   }
+  ],
+  "iterations": 1
+ },
+ "code_score": 68.0,
+ "score_point": 68.0,
+ "score": 67.9,
+ "score_ci": [
+  61.8,
+  74.8
+ ],
+ "grade": "B",
+ "grade_range": [
+  "C",
+  "B"
+ ],
+ "grade_display": "C–B",
+ "grade_probabilities": {
+  "A": 0.004,
+  "B": 0.759,
+  "C": 0.237,
+  "D": 0.0,
+  "F": 0.0
+ },
+ "uncertainty": {
+  "method": "Monte Carlo over a Dirichlet weight prior and the inputs' posteriors, joint within the group",
+  "k": 2000,
+  "seed": 20261019,
+  "kappa": 20.0,
+  "level": 0.9,
+  "judgment_sd": 5.0,
+  "placement_bin": "uniform over ±50/(n−1) percentile points",
+  "dti_prior_read_sd": 4.0,
+  "priors": "every sd here is declared, not estimated (docs/known-issues.md §27)"
+ },
+ "sensitivity": {
+  "leave_one_out": {
+   "speed": {
+    "score": 70.8,
+    "grade": "B"
+   },
+   "mana": {
+    "score": 66.7,
+    "grade": "B"
+   },
+   "resilience": {
+    "score": 63.3,
+    "grade": "C"
+   },
+   "construction": {
+    "score": 71.5,
+    "grade": "B"
+   },
+   "judgment": {
+    "score": 68.0,
+    "grade": "B"
+   }
+  },
+  "flips": [
+   {
+    "component": "resilience",
+    "share_now": 0.185,
+    "share_at_flip": 0.067,
+    "boundary": 65,
+    "grade_at_flip": "C",
+    "direction": "lower"
+   },
+   {
+    "component": "construction",
+    "share_now": 0.2,
+    "share_at_flip": 0.376,
+    "boundary": 65,
+    "grade_at_flip": "C",
+    "direction": "raise"
+   },
+   {
+    "component": "speed",
+    "share_now": 0.185,
+    "share_at_flip": 0.382,
+    "boundary": 65,
+    "grade_at_flip": "C",
+    "direction": "raise"
+   }
+  ]
+ },
+ "concordance": {
+  "level": "divergent",
+  "instruments": {
+   "construction": 6.0,
+   "judgment": 3.0,
+   "mana": 3.0,
+   "resilience": 2.0,
+   "speed": 5.0
+  },
+  "of": 6,
+  "spread": 0.8,
+  "outliers": [
+   {
+    "instrument": "mana",
+    "rank": 3.0,
+    "side": "better"
+   },
+   {
+    "instrument": "resilience",
+    "rank": 2.0,
+    "side": "better"
+   },
+   {
+    "instrument": "construction",
+    "rank": 6.0,
+    "side": "worse"
+   },
+   {
+    "instrument": "speed",
+    "rank": 5.0,
+    "side": "worse"
+   }
+  ],
+  "group": {
+   "kendall_w": 0.178,
+   "p": 0.6597,
+   "p_method": "permutation, 5000 draws, seed 20261019",
+   "m": 4,
+   "n": 6
+  }
+ },
+ "resolution": "the 90% interval spans 1 grade boundary (65); concordance divergent",
+ "judgment": {
+  "sub_score": 68,
+  "argument": "The measured components are blind to what this deck does. No games are logged, no survey, no DeckCheck reading, no Forge run on this list, so everything rests on the goldfish and the audit. The goldfish has no blockers and no removal, and it never sees Meren's end step: the engine reading says her return lives in no computed line. A value engine that brings the yard back each turn reads slow on kill_by_turn_8, and that is the speed outlier (worse side). The deck is built for the Upgraded clock, \"strong synergy and one-big-turn kills off accrued resources\", but nothing measured proves the engine closes, and the pilot's own goal, a fatty by turn six, is the softest line in the diagnosis. So I do not lift it for speed. Construction is the other low outlier: protection and card advantage read under their bands. The audit counts draw spells and this deck draws through mill and investigate, so the count undersells it, but the record does not show by how much; I leave construction where the code puts it. Mana and resilience rank better: steady land drops and an answer suite covering every class. Both are capacity, not played games. The end-step loop with Kokusho has a passing stack, but the engine already carries that. With the outliers pulling both ways and nothing unmeasured to break the tie, this sits at the code score and no higher, since it has never been played.",
+  "citations": [
+   {
+    "kind": "skeleton",
+    "ref": "skeleton:speed",
+    "quote": "kill_by_turn_8"
+   },
+   {
+    "kind": "skeleton",
+    "ref": "skeleton:resilience",
+    "quote": "answer_cards"
+   },
+   {
+    "kind": "skeleton",
+    "ref": "skeleton:construction",
+    "quote": "audit.protection"
+   },
+   {
+    "kind": "skeleton",
+    "ref": "skeleton:mana",
+    "quote": "missed_land_drop_rate"
+   },
+   {
+    "kind": "strategy",
+    "ref": "strategy:deckbuilding.power-level",
+    "quote": "strong synergy and one-big-turn kills off accrued resources"
+   },
+   {
+    "kind": "stack",
+    "ref": "stack:001",
+    "quote": "sacrifice Kokusho, drain, and Meren brings it back"
+   },
+   {
+    "kind": "engine",
+    "ref": "engine:thesis",
+    "quote": "The graveyard is the hand and every death is reach"
+   },
+   {
+    "kind": "context",
+    "ref": "context:summary",
+    "quote": "The plan is to fill the yard on purpose and empty it fast."
+   }
+  ],
+  "against": {
+   "decklist_sha256": "f99f35ec233004630fe412b8da36eb32d701a821a0e8ab5282e2081f59a1916b",
+   "spec_sha": "fd483871b754"
+  },
+  "weight": 0.2,
+  "weight_effective": 0.3077,
+  "sub_ci": [
+   59.89,
+   76.13
+  ]
+ },
+ "rank": {
+  "position": 2,
+  "of": 6,
+  "group": [
+   "sharknado",
+   "meren-recursion",
+   "gishath",
+   "edgar-vampires",
+   "ur-dragon",
+   "goblin-storm"
+  ],
+  "acceptability": {
+   "1": 0.306,
+   "2": 0.232,
+   "3": 0.228,
+   "4": 0.159,
+   "5": 0.073,
+   "6": 0.003
+  },
+  "basis": {
+   "edgar-vampires": "rating.json judgment",
+   "gishath": "rating.json judgment",
+   "goblin-storm": "skeleton",
+   "meren-recursion": "this document",
+   "sharknado": "rating.json judgment",
+   "ur-dragon": "rating.json judgment"
+  },
+  "scores": {
+   "sharknado": 69.7,
+   "meren-recursion": 67.9,
+   "gishath": 66.1,
+   "edgar-vampires": 63.8,
+   "ur-dragon": 63.7,
+   "goblin-storm": 53.7
+  }
+ }
+}

@@ -13,53 +13,20 @@
   "size": 100,
   "lands": 35,
   "status": {
-    "complete": 12,
+    "complete": 16,
     "of": 19,
     "stale": [],
-    "older_model": [
-      "goldfish",
-      "mana",
-      "benchmark"
-    ],
+    "older_model": [],
     "invalid": [
+      "engine",
       "CONTEXT.md"
     ],
     "verified": true,
     "missing": [
-      "frame",
-      "engine",
-      "stacks",
-      "tutors",
-      "prose",
       "log",
       "sim"
     ],
     "todo": [
-      {
-        "stage": "frame",
-        "what": "the strategist's read — `research-strategy` consult",
-        "how": "/research-strategy — MODE consult, on meren-recursion"
-      },
-      {
-        "stage": "engine",
-        "what": "how it RUNS — computed, then `/engine-reading`",
-        "how": "manamap pilot engine-graph meren-recursion --write, then /engine-reading meren-recursion"
-      },
-      {
-        "stage": "stacks",
-        "what": "checker-passed lines: the only fact tier",
-        "how": "/resolve-stack — one board, one rules domain, cited"
-      },
-      {
-        "stage": "tutors",
-        "what": "the tutor guide — `tutor-guide`",
-        "how": "/write-manual — the tutor guide is one of pilot-notes' artifacts"
-      },
-      {
-        "stage": "prose",
-        "what": "the pilot's notes — `write-manual`",
-        "how": "/write-manual meren-recursion"
-      },
       {
         "stage": "log",
         "what": "the captain's log — `deck-notes add`; debriefed by the `debrief` agent",
@@ -2135,13 +2102,417 @@
   "handbook": {
     "list_sha": "f99f35ec2330",
     "list_version": 34,
-    "prose": null,
-    "procedures": null,
-    "tutors": null,
+    "prose": {
+      "written_for": "f99f35ec2330",
+      "current": true,
+      "version": 34
+    },
+    "procedures": {
+      "written_for": null,
+      "current": null,
+      "version": null
+    },
+    "tutors": {
+      "written_for": "f99f35ec2330",
+      "current": true,
+      "version": 34
+    },
     "read": null
   },
   "lead": "This is an optimized bracket 3 Golgari reanimator with Meren of Clan Nel Toth as the engine.",
-  "diagnostic": null,
+  "diagnostic": {
+    "harness": {
+      "version": 2,
+      "iterations": 10000,
+      "seed": 20260826,
+      "max_turn": 10
+    },
+    "engine": {
+      "available": true,
+      "required": [
+        "A FREE SACRIFICE OUTLET drawn — no mana per use; every experience counter is a death, and the deck has no other way to make one on demand",
+        "A REPEATABLE FODDER ENGINE drawn — a body every turn (or a body that returns itself); what the outlet eats while Meren is out"
+      ],
+      "routes": [
+        "THE EXPERIENCE ENGINE drawn — a free outlet AND a repeatable fodder engine; the pair that puts a counter on Meren every turn",
+        "THE EARLY FATTY LINE drawn — a yard loader AND cheap reanimation; the turn-three-to-five fatty that does not use experience"
+      ],
+      "online_by_turn": {
+        "1": {
+          "rate": 0.2132,
+          "ci95": [
+            0.2053,
+            0.2213
+          ],
+          "n": 10000
+        },
+        "2": {
+          "rate": 0.3522,
+          "ci95": [
+            0.3429,
+            0.3616
+          ],
+          "n": 10000
+        },
+        "3": {
+          "rate": 0.4261,
+          "ci95": [
+            0.4164,
+            0.4358
+          ],
+          "n": 10000
+        },
+        "4": {
+          "rate": 0.4828,
+          "ci95": [
+            0.473,
+            0.4926
+          ],
+          "n": 10000
+        },
+        "5": {
+          "rate": 0.5387,
+          "ci95": [
+            0.5289,
+            0.5485
+          ],
+          "n": 10000
+        },
+        "6": {
+          "rate": 0.5995,
+          "ci95": [
+            0.5899,
+            0.6091
+          ],
+          "n": 10000
+        },
+        "7": {
+          "rate": 0.6546,
+          "ci95": [
+            0.6452,
+            0.6639
+          ],
+          "n": 10000
+        },
+        "8": {
+          "rate": 0.7078,
+          "ci95": [
+            0.6988,
+            0.7166
+          ],
+          "n": 10000
+        },
+        "9": {
+          "rate": 0.7526,
+          "ci95": [
+            0.744,
+            0.761
+          ],
+          "n": 10000
+        },
+        "10": {
+          "rate": 0.7926,
+          "ci95": [
+            0.7845,
+            0.8004
+          ],
+          "n": 10000
+        }
+      },
+      "any_route_by_turn": {
+        "1": {
+          "rate": 0.2874,
+          "ci95": [
+            0.2786,
+            0.2964
+          ],
+          "n": 10000
+        },
+        "2": {
+          "rate": 0.4259,
+          "ci95": [
+            0.4162,
+            0.4356
+          ],
+          "n": 10000
+        },
+        "3": {
+          "rate": 0.5111,
+          "ci95": [
+            0.5013,
+            0.5209
+          ],
+          "n": 10000
+        },
+        "4": {
+          "rate": 0.5758,
+          "ci95": [
+            0.5661,
+            0.5855
+          ],
+          "n": 10000
+        },
+        "5": {
+          "rate": 0.6391,
+          "ci95": [
+            0.6296,
+            0.6485
+          ],
+          "n": 10000
+        },
+        "6": {
+          "rate": 0.7033,
+          "ci95": [
+            0.6943,
+            0.7122
+          ],
+          "n": 10000
+        },
+        "7": {
+          "rate": 0.7574,
+          "ci95": [
+            0.7489,
+            0.7657
+          ],
+          "n": 10000
+        },
+        "8": {
+          "rate": 0.8065,
+          "ci95": [
+            0.7986,
+            0.8141
+          ],
+          "n": 10000
+        },
+        "9": {
+          "rate": 0.8458,
+          "ci95": [
+            0.8386,
+            0.8527
+          ],
+          "n": 10000
+        },
+        "10": {
+          "rate": 0.875,
+          "ci95": [
+            0.8684,
+            0.8813
+          ],
+          "n": 10000
+        }
+      },
+      "bottleneck": {
+        "label": "A REPEATABLE FODDER ENGINE drawn — a body every turn (or a body that returns itself); what the outlet eats while Meren is out",
+        "by_turn_three": {
+          "rate": 0.5996,
+          "ci95": [
+            0.59,
+            0.6092
+          ],
+          "n": 10000
+        }
+      },
+      "basis": "counted over per-iteration assembly, so the correlations between components that share cards are preserved"
+    },
+    "stall": {
+      "by_turn": {
+        "1": {
+          "rate": 0.5796,
+          "ci95": [
+            0.5699,
+            0.5892
+          ],
+          "n": 10000
+        },
+        "2": {
+          "rate": 0.1497,
+          "ci95": [
+            0.1428,
+            0.1568
+          ],
+          "n": 10000
+        },
+        "3": {
+          "rate": 0.0404,
+          "ci95": [
+            0.0367,
+            0.0444
+          ],
+          "n": 10000
+        },
+        "4": {
+          "rate": 0.0143,
+          "ci95": [
+            0.0122,
+            0.0168
+          ],
+          "n": 10000
+        },
+        "5": {
+          "rate": 0.03,
+          "ci95": [
+            0.0268,
+            0.0335
+          ],
+          "n": 10000
+        },
+        "6": {
+          "rate": 0.0416,
+          "ci95": [
+            0.0379,
+            0.0457
+          ],
+          "n": 10000
+        },
+        "7": {
+          "rate": 0.0567,
+          "ci95": [
+            0.0523,
+            0.0614
+          ],
+          "n": 10000
+        },
+        "8": {
+          "rate": 0.0679,
+          "ci95": [
+            0.0631,
+            0.073
+          ],
+          "n": 10000
+        },
+        "9": {
+          "rate": 0.0716,
+          "ci95": [
+            0.0667,
+            0.0768
+          ],
+          "n": 10000
+        },
+        "10": {
+          "rate": 0.0708,
+          "ci95": [
+            0.0659,
+            0.076
+          ],
+          "n": 10000
+        }
+      },
+      "two_in_a_row": {
+        "rate": 0.1137,
+        "ci95": [
+          0.1076,
+          0.1201
+        ],
+        "n": 10000
+      },
+      "fleet": "worse than any tracked deck",
+      "from_turn": 2,
+      "cause": {
+        "stall_turns": 5430,
+        "hand_empty": 1751,
+        "mana_short": 3679
+      },
+      "late": {
+        "from_turn": 7,
+        "stall_turns": 2670,
+        "hand_empty": 1609,
+        "mana_short": 1061,
+        "stall_rate": {
+          "rate": 0.0668,
+          "ci95": [
+            0.0643,
+            0.0692
+          ],
+          "n": 40000
+        },
+        "vs_floor": {
+          "from_turn": 4,
+          "floor_rate": 0.0143,
+          "diff": 0.0525,
+          "ci95": [
+            0.049,
+            0.0557
+          ],
+          "excludes_zero": true
+        },
+        "hand_size": {
+          "7": {
+            "rate": 4.1169,
+            "ci95": [
+              4.0617,
+              4.1721
+            ],
+            "sd": 2.8139,
+            "n": 10000
+          },
+          "8": {
+            "rate": 4.1687,
+            "ci95": [
+              4.0989,
+              4.2385
+            ],
+            "sd": 3.5608,
+            "n": 10000
+          },
+          "9": {
+            "rate": 4.4157,
+            "ci95": [
+              4.3267,
+              4.5047
+            ],
+            "sd": 4.5411,
+            "n": 10000
+          },
+          "10": {
+            "rate": 4.9294,
+            "ci95": [
+              4.8133,
+              5.0455
+            ],
+            "sd": 5.9217,
+            "n": 10000
+          }
+        },
+        "basis": "`stall_rate`'s denominator is turn-OPPORTUNITIES (games x turns in the window), not games, so it is not comparable to `by_turn`, whose denominator is games. `vs_floor` compares it to the single turn with the fewest stalls before the window — the turn is reported, not assumed. `hand_size` is the hand at the END of the turn, after the model has cast everything it could afford, so it is a FLOOR on what a pilot holding cards back would have."
+      },
+      "basis": "a turn on which no card in hand was castable with the mana that turn produced — not a turn on which nothing was cast"
+    },
+    "mana": {
+      "missed_land_drop_by_five": {
+        "rate": 0.4205,
+        "ci95": [
+          0.4109,
+          0.4302
+        ],
+        "n": 10000
+      },
+      "missed_land_drop_rate": 0.2781,
+      "mulliganed": {
+        "rate": 0.1903,
+        "ci95": [
+          0.1827,
+          0.1981
+        ],
+        "n": 10000
+      },
+      "mean_mana_by_turn": {
+        "1": 1.0,
+        "2": 2.191,
+        "3": 3.151,
+        "4": 3.985,
+        "5": 4.683,
+        "6": 5.342,
+        "7": 5.936,
+        "8": 6.538,
+        "9": 7.138,
+        "10": 7.761
+      },
+      "fleet": "below the fleet median",
+      "correlated": "missed-drop-by-five, the all-turn drop rate and the mulligan rate move together across the fleet (r = +0.96 to +0.99): they are one measurement seen three ways, all driven by land count. Read them as one signal.",
+      "mana_stdev_turn_five": 1.0282
+    },
+    "decklist_sha256": "f99f35ec233004630fe412b8da36eb32d701a821a0e8ab5282e2081f59a1916b"
+  },
   "bracket": {
     "floor": 3,
     "floor_name": "Upgraded",
@@ -2644,12 +3015,54 @@
       }
     }
   },
-  "engine_health": null,
-  "engine": null,
+  "engine_health": {
+    "word": "HEALTHY",
+    "rate": 0.5387,
+    "ci95": [
+      0.5289,
+      0.5485
+    ],
+    "n": 10000,
+    "turn": 5,
+    "bands": [
+      [
+        0.6,
+        "EXCEPTIONAL"
+      ],
+      [
+        0.4,
+        "HEALTHY"
+      ],
+      [
+        0.2,
+        "BRITTLE"
+      ],
+      [
+        0.0,
+        "WEAK"
+      ]
+    ],
+    "why": "the engine is online by turn 5 in 54% of 10,000 seeded games",
+    "basis": "diagnostic.json"
+  },
+  "engine": {
+    "v": 2,
+    "thesis": "The graveyard is the hand and every death is reach: bin and mill creature cards faster than the board dies, sacrifice the body whose death pays, and Meren hands the best card in the pile back each end step, free once the experience count covers its cost.",
+    "critic": "pass",
+    "reading_stale": false,
+    "lines": 40,
+    "verified_lines": 0,
+    "components": 5,
+    "spof": [],
+    "readers": {
+      "forge": 96,
+      "goldfish": 1
+    }
+  },
   "diagnosis": {
-    "verdict": "The deck functions: the turn-3 land drop lands 0.91 of the time, Meren is cast by turn six in 92.5% of goldfish games (median turn 4), and interaction is deep (18 copies, all five classes). What binds is engine speed: experience averages 2.433 at turn 6 and 4.266 at turn 7, so the fatties come back to hand rather than to the battlefield until roughly turn 8, and after the V29 and V30 cuts the early reanimator bridge rests on two cheap spells. Draw is the short axis behind it: one steady source (Sylvan Library), the rest on death, on mill or one-shot. No games are logged, and no swap weighed here (Haywire Mite and Eternal Witness included) is a clear upgrade, so the prescription is NO CHANGE until the first games say which exposure is real.",
+    "verdict": "The deck functions and its engine turns over. Turn-3 land drop 0.909, Meren cast by turn six 0.914, free outlet assembled 0.872, fodder 0.800. The softest declared line is the pilot's own goal, a fatty by turn six. The early-fatty line (a loader AND cheap reanimation) reads 0.233 by turn six unassisted and 0.368 when the goldfish lets a cast tutor fill a hole, and that tutor model credits only Demonic and Vampiric, so 0.368 is itself a floor. Mean experience reaches six only at turn seven (6.218). The one add screened against the gap (Persist, for Altar of Dementia and, per the skeptic's re-run, for Malakir Rebirth) trades away experience. No games are logged, and the pilot asks for clear upgrades only, so the prescription is NO CHANGE.",
     "skeptic": "pass",
-    "stale": true
+    "stale": false
   },
   "audit": {
     "archetype": null,
@@ -2670,18 +3083,78 @@
   },
   "open_questions": [
     {
+      "from": "engine",
+      "question": "Teach the filter grammar 'entered from your graveyard or cast from your graveyard' (Grist; Twilight Diviner's copy trigger). The 13 unproven RECURSION producers should become proven, and Diviner should consume RECURSION rather than every ETB.",
+      "settled_by": "parser"
+    },
+    {
+      "from": "engine",
+      "question": "ChangeZone with Destination$ Graveyard (Entomb, Buried Alive) and Dig rest-to-graveyard (Satyr Wayfinder) should fill the GRAVEYARD stock rather than TUTOR or DRAW into HAND. Sacrifice and discard COSTS should fill it too (Fauna Shaman, every outlet).",
+      "settled_by": "parser"
+    },
+    {
+      "from": "engine",
+      "question": "Map effect:ChangeZone (Sylvan Library), trigger:ChangesZoneAll (Unshakable Tail's investigate), effect:Earthbend (Toph), effect:Attach (Animate Dead), effect:Regenerate (Golgari Charm), effect:ChangeZoneAll (Bojuka Bog). Stop reading Scavenging Ooze's graveyard exile as RECURSION.",
+      "settled_by": "parser"
+    },
+    {
+      "from": "engine",
+      "question": "Model Meren's experience gate in the record (mana value at or under counters goes to the battlefield, else to hand), so a line through her says which returns are free.",
+      "settled_by": "parser"
+    },
+    {
+      "from": "engine",
+      "question": "Label the BODIES hop: every creature 'supplies' BODIES as itself, so an X > BODIES hop reads as a flow of bodies when it only means 'the consumer can be sacrificed'. Separate death-makes-a-body (Hangarback, Grub, Pawn, Ozox, Cavalier) from the body-is-the-payoff. Give Meren's TURN_PHASE return, and experience as a stock with a gate, a place in the lines.",
+      "settled_by": "parser"
+    },
+    {
+      "from": "engine",
+      "question": "Stack the end-step loop: an outlet sacrifices Kokusho (or Fell Stinger) in the main phase, Meren gets the counter, and her end-step trigger returns it at enough experience with its enter trigger refiring. No stack exists for this deck.",
+      "settled_by": "resolve-stack"
+    },
+    {
+      "from": "engine",
+      "question": "Stack the Pact line: Grave Pact plus an outlet plus a drain payoff, each of our deaths an edict and a drain.",
+      "settled_by": "resolve-stack"
+    },
+    {
+      "from": "engine",
+      "question": "Stack Gisa's line: sacrifice a returned fatty to Ghoulcaller Gisa, then feed the Zombies to an outlet with a death payoff out.",
+      "settled_by": "resolve-stack"
+    },
+    {
+      "from": "engine",
+      "question": "engine-facts carries 5 candidate combo lines (the Context names Ozox with the altars, and Pawn of Ulamog with Yawgmoth plus Zulaport, with Reassembling Skeleton plus Phyrexian Altar, and with Ozox plus Phyrexian Altar). No computed line is a loop, and none has a stack.",
+      "settled_by": "resolve-stack"
+    },
+    {
+      "from": "engine",
+      "question": "The pilot's axis is a RATE: creature cards entering the yard per turn against deaths per turn. Does the goldfish declare and report a yard-fill figure beside the death count (and read Entomb, Buried Alive and Satyr Wayfinder as fills), so a swap on this axis is measured on the axis?",
+      "settled_by": "goldfish"
+    },
+    {
+      "from": "engine",
+      "question": "Free returns are gated by experience, which only deaths, Toph's landfall and Winding Constrictor raise. Filling the yard adds targets, not reach. Is the binding constraint the yard or the counters? That is, does 'fill faster than they die' pay off without a matching death rate?",
+      "settled_by": "research-strategy"
+    },
+    {
       "from": "diagnosis",
-      "question": "Do the five contained three-card lines work as Spellbook lists them (Yawgmoth + Zulaport Cutthroat + Pawn of Ulamog; Reassembling Skeleton + Phyrexian Altar + Pawn of Ulamog; Ozox + Ashnod's Altar + Phyrexian Altar; Ozox + Phyrexian Altar + Pawn of Ulamog; Yawgmoth + Pawn of Ulamog + Cauldron of Essence)? Each needs a stack scenario.",
+      "question": "Do Reassembling Skeleton + Phyrexian Altar + Pawn of Ulamog, and Yawgmoth + Zulaport Cutthroat + Pawn of Ulamog, loop as Spellbook says, with no commander assumed?",
       "settled_by": "resolve-stack"
     },
     {
       "from": "diagnosis",
-      "question": "Re-author goldfish_targets.json for the end-step plan (Meren's experience, cheap reanimation drawn, a fatty in the yard), retiring the Starscape Cleric and single-target-drain groups.",
+      "question": "Does Winding Constrictor make Persist's -1/-1 counter two counters?",
+      "settled_by": "resolve-stack"
+    },
+    {
+      "from": "diagnosis",
+      "question": "How often does a binned fatty sit in the yard on turns five and six with no reanimation spell to return it?",
       "settled_by": "goldfish"
     },
     {
       "from": "diagnosis",
-      "question": "Model the six drain cards the goldfish reports as not modelled (Cauldron of Essence, Gray Merchant, Jarad, Kokusho, The Meathook Massacre, Zulaport Cutthroat).",
+      "question": "Do Victimize or Dread Return (flashback: sacrifice three creatures) read better than Persist against the same cut? Neither has been screened.",
       "settled_by": "goldfish"
     }
   ],
@@ -2735,12 +3208,10 @@
     ]
   },
   "next": [
-    "1 artifact(s) fail their own gate (CONTEXT.md) — `deck-status meren-recursion` names them; fix before anything else reads them",
-    "measured under an older simulator: goldfish, mana, benchmark — the figures were right when taken; `manamap pilot regen --slug meren-recursion` re-reads them when you want, never on its own",
+    "2 artifact(s) fail their own gate (engine, CONTEXT.md) — `deck-status meren-recursion` names them; fix before anything else reads them",
     "DeckCheck copy is V1, sleeved is V34 — `manamap pilot deck-export meren-recursion --format moxfield`, paste it on DeckCheck, then `manamap pilot deck-link meren-recursion deckcheck <url>`",
     "nothing in the captain's log — play it, then `deck-notes meren-recursion add \"…\" --result win|loss --opponents N`",
-    "diagnosis.json describes an older list — `/diagnose-deck meren-recursion`",
-    "open questions routed: goldfish ×2, resolve-stack ×1"
+    "open questions routed: goldfish ×3, parser ×5, research-strategy ×1, resolve-stack ×6"
   ],
   "_note": "Written by `deck-info --write`. The version block is deliberately absent: it is a git walk, and a committed copy is one commit behind forever. The deck page reads versions.json instead."
 }

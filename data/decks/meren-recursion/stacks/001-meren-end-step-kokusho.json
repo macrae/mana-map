@@ -1,0 +1,495 @@
+{
+ "id": "001",
+ "slug": "meren-end-step-kokusho",
+ "deck": "meren-recursion",
+ "title": "The end-step loop: sacrifice Kokusho, drain, and Meren brings it back",
+ "rules_version": "2026-06-19",
+ "scenario": {
+  "board": {
+   "you": [
+    "Meren of Clan Nel Toth (3/4; you have 5 experience counters)",
+    "Ashnod's Altar",
+    "Kokusho, the Evening Star (5/5 flying) — already sacrificed to pay the cost of Ashnod's Altar's ability now on the stack",
+    "lands"
+   ],
+   "opponents": [
+    {
+     "life": 40,
+     "board": []
+    },
+    {
+     "life": 40,
+     "board": []
+    },
+    {
+     "life": 40,
+     "board": []
+    }
+   ]
+  },
+  "hand": [],
+  "graveyard": [],
+  "mana_available": "{0} (all lands tapped; the altar's {C}{C} is the only mana this ability makes)",
+  "stack": [
+   {
+    "pos": 0,
+    "object": "Ashnod's Altar's ability, Kokusho sacrificed as its cost",
+    "controller": "you",
+    "note": "your precombat main phase; your life is 30. Ashnod's Altar is a mana ability: 'Sacrifice a creature: Add {C}{C}.' Kokusho was sacrificed as the cost; Meren's and Kokusho's death triggers are waiting to be put on the stack."
+   }
+  ],
+  "extras": {
+   "note_for_the_resolver": "One rules domain: dies-triggers and Meren's end-step return. Oracle: Meren — 'Whenever another creature you control dies, you get an experience counter. At the beginning of your end step, choose target creature card in your graveyard. If that card's mana value is less than or equal to the number of experience counters you have, return it to the battlefield. Otherwise, put it into your hand.' Kokusho (mana value 6) — 'Flying. When Kokusho dies, each opponent loses 5 life. You gain life equal to the life lost this way.' Assume no opponent responds and nothing else happens this turn; no other creature card is in your graveyard.",
+   "life_totals": "you 30; each of three opponents 40"
+  },
+  "question": "Resolve the altar's ability and both death triggers, then the turn's end step. Where does Kokusho end up at the end of the turn (battlefield or hand), how many experience counters do you have, and what are all four life totals?"
+ },
+ "resolution": {
+  "steps": [
+   {
+    "n": 1,
+    "action": "Ashnod's Altar's ability (cost: sacrifice Kokusho, already paid) is a mana ability; it does not use the stack and resolves immediately on activation.",
+    "effect": "Scenario-format note: the scenario lists this ability at stack pos 0, but a mana ability is never on the stack. It has no target and adds mana, so it is a mana ability; it resolves at once and you get {C}{C} in your mana pool. Kokusho was sacrificed as the cost, so it went from the battlefield to your graveyard: it 'died'. The stack is now empty. Board: Meren (your only creature), Ashnod's Altar, lands. Graveyard: Kokusho.",
+    "citations": [
+     {
+      "rule": "605.1a",
+      "quote": "it doesn’t require a target (see rule 115.6), it could add mana to a player’s mana pool when it resolves, and it’s not a loyalty ability"
+     },
+     {
+      "rule": "605.3b",
+      "quote": "An activated mana ability doesn’t go on the stack, so it can’t be targeted, countered, or otherwise responded to. Rather, it resolves immediately after it is activated."
+     },
+     {
+      "rule": "701.21a",
+      "quote": "To sacrifice a permanent, its controller moves it from the battlefield directly to its owner’s graveyard."
+     },
+     {
+      "rule": "700.4",
+      "quote": "The term dies means “is put into a graveyard from the battlefield.”"
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "action": "Kokusho dying triggers two abilities: Meren's 'Whenever another creature you control dies' and Kokusho's own 'When Kokusho dies'.",
+    "effect": "Both are leaves-the-battlefield triggers, so they look back in time: Kokusho's own trigger fires even though Kokusho is no longer on the battlefield. Neither does anything yet.",
+    "citations": [
+     {
+      "rule": "603.2",
+      "quote": "Whenever a game event or game state matches a triggered ability’s trigger event, that ability automatically triggers. The ability doesn’t do anything at this point."
+     },
+     {
+      "rule": "603.6c",
+      "quote": "Leaves-the-battlefield abilities trigger when a permanent moves from the battlefield to another zone"
+     },
+     {
+      "rule": "603.10a",
+      "quote": "Some zone-change triggers look back in time. These are leaves-the-battlefield abilities"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "action": "You would receive priority again after the mana ability; state-based actions are checked (none apply), then both triggers go on the stack.",
+    "effect": "You control both triggers and may order them as you choose. Order does not change the result. Say you put Meren's trigger on first and Kokusho's on top. Stack (bottom to top): Meren experience trigger, Kokusho drain trigger.",
+    "citations": [
+     {
+      "rule": "405.6c",
+      "quote": "If a player had priority before a mana ability was activated, that player gets priority after it resolves."
+     },
+     {
+      "rule": "704.3",
+      "quote": "Whenever a player would get priority (see rule 117, “Timing and Priority”), the game checks for any of the listed conditions for state-based actions, then performs all applicable state-based actions simultaneously as a single event."
+     },
+     {
+      "rule": "603.3",
+      "quote": "Once an ability has triggered, its controller puts it on the stack as an object that’s not a card the next time a player would receive priority."
+     },
+     {
+      "rule": "603.3b",
+      "quote": "each player, in APNAP order, puts each triggered ability they control with a trigger condition that isn’t another ability triggering on the stack in any order they choose"
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "action": "All players pass; Kokusho's trigger resolves: 'each opponent loses 5 life. You gain life equal to the life lost this way.'",
+    "effect": "In this Commander free-for-all, every player competes as an individual, so all three other players are your opponents. Each loses 5: 40 -> 35, 40 -> 35, 40 -> 35. That is 5 per seat, 15 across the pod. You gain the total lost, 15: 30 -> 45. The amount is fixed when the effect is applied.",
+    "citations": [
+     {
+      "rule": "117.4",
+      "quote": "If all players pass in succession (that is, if all players pass without taking any actions in between passing), the spell or ability on top of the stack resolves"
+     },
+     {
+      "rule": "806.1",
+      "quote": "In Free-for-All multiplayer games, a group of players compete as individuals against each other."
+     },
+     {
+      "rule": "608.2c",
+      "quote": "The controller of the spell or ability follows its instructions in the order written."
+     },
+     {
+      "rule": "119.3",
+      "quote": "If an effect causes a player to gain life or lose life, that player’s life total is adjusted accordingly."
+     },
+     {
+      "rule": "608.2h",
+      "quote": "If an effect requires information from the game (such as the number of creatures on the battlefield), the answer is determined only once, when the effect is applied."
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "action": "SBA check before priority (no player is at 0 or less; none apply). All pass; Meren's trigger resolves.",
+    "effect": "You get an experience counter: 5 -> 6. Experience counters sit on the player, and all of them are interchangeable (the official Meren ruling agrees: every experience counter counts, however you got it).",
+    "citations": [
+     {
+      "rule": "117.3b",
+      "quote": "The active player receives priority after a spell or ability (other than a mana ability) resolves."
+     },
+     {
+      "rule": "704.3",
+      "quote": "If any state-based actions are performed as a result of a check, the check is repeated; otherwise all triggered abilities that are waiting to be put on the stack are put on the stack, then the check is repeated."
+     },
+     {
+      "rule": "122.1",
+      "quote": "A counter is a marker placed on an object or player that modifies its characteristics and/or interacts with a rule, ability, or effect."
+     },
+     {
+      "rule": "122.1",
+      "quote": "Counters with the same name or description are interchangeable."
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "action": "The stack is empty. The unspent {C}{C} from the altar empties from your pool when the main phase ends. You have no other use for it (hand empty, no other activations stated).",
+    "effect": "The mana is lost. Nothing else happens in the main phase, combat or the second main phase, per the scenario's assumption.",
+    "citations": [
+     {
+      "rule": "106.4",
+      "quote": "Each player’s mana pool empties at the end of each step and phase, and the player is said to lose this mana."
+     },
+     {
+      "rule": "117.4",
+      "quote": "if the stack is empty, the phase or step ends"
+     },
+     {
+      "rule": "500.1",
+      "quote": "A turn consists of five phases, in this order: beginning, precombat main, combat, postcombat main, and ending."
+     }
+    ]
+   },
+   {
+    "n": 7,
+    "action": "Your end step begins and Meren's 'At the beginning of your end step' ability triggers. It goes on the stack before you get priority. You target Kokusho, the only creature card in your graveyard.",
+    "effect": "The target is chosen as the trigger is put on the stack. The Kokusho card in your graveyard is a new object: it is a legal 'creature card in your graveyard'.",
+    "citations": [
+     {
+      "rule": "603.2b",
+      "quote": "When a phase or step begins, all abilities that trigger “at the beginning of” that phase or step trigger."
+     },
+     {
+      "rule": "500.6",
+      "quote": "They are put on the stack the next time a player would receive priority."
+     },
+     {
+      "rule": "513.1",
+      "quote": "The end step has no turn-based actions. Once it begins, the active player gets priority."
+     },
+     {
+      "rule": "115.1",
+      "quote": "These targets are declared as part of the process of putting the spell or ability on the stack."
+     },
+     {
+      "rule": "400.7",
+      "quote": "An object that moves from one zone to another becomes a new object with no memory of, or relation to, its previous existence."
+     }
+    ]
+   },
+   {
+    "n": 8,
+    "action": "All pass; Meren's end-step trigger resolves. Kokusho is still in the graveyard, so the target is legal. The experience count is read now: 6. Kokusho's mana value is 6 ({4}{B}{B}).",
+    "effect": "6 <= 6, so Kokusho returns to the battlefield. Putting it into your hand is not an option: the official Meren ruling says you cannot pick hand when the mana value is at or below your experience count. Kokusho enters under your control as a new object. Without step 5's counter (5 experience), it would have gone to your hand. So the order inside this turn matters: Meren's dies trigger must resolve before the end step, and it does here.",
+    "citations": [
+     {
+      "rule": "608.2b",
+      "quote": "If the spell or ability specifies targets, it checks whether the targets are still legal. A target that’s no longer in the zone it was in when it was targeted is illegal."
+     },
+     {
+      "rule": "608.2h",
+      "quote": "the answer is determined only once, when the effect is applied"
+     },
+     {
+      "rule": "202.3",
+      "quote": "The mana value of an object is a number equal to the total amount of mana in its mana cost, regardless of color."
+     },
+     {
+      "rule": "110.2",
+      "quote": "A permanent’s controller is, by default, the player under whose control it entered the battlefield."
+     }
+    ]
+   },
+   {
+    "n": 9,
+    "action": "The stack is empty; all pass and the end step ends. Cleanup: your hand is 0 cards, so you discard nothing. No SBAs and no triggers, so nobody gets priority and the turn ends.",
+    "effect": "Final state is set.",
+    "citations": [
+     {
+      "rule": "117.4",
+      "quote": "if the stack is empty, the phase or step ends"
+     },
+     {
+      "rule": "514.1",
+      "quote": "First, if the active player’s hand contains more cards than their maximum hand size (normally seven), they discard enough cards to reduce their hand size to that number."
+     },
+     {
+      "rule": "704.3",
+      "quote": "if no state-based actions are performed as the result of the step’s first check and no triggered abilities are waiting to be put on the stack, then no player gets priority and the step ends"
+     }
+    ]
+   }
+  ],
+  "final_state": {
+   "summary": "Kokusho ends the turn ON THE BATTLEFIELD. Meren's dies trigger brought you to 6 experience counters before the end step, and Kokusho's mana value is 6. Life: you 45; each opponent 35 (5 per seat, 15 across the pod). The altar's {C}{C} was lost unspent. The loop is re-armed: next turn the same sacrifice drains 5 per seat again, and from then on experience stays at or above Kokusho's mana value.",
+   "you": {
+    "life": 45,
+    "experience_counters": 6,
+    "battlefield": [
+     "Meren of Clan Nel Toth",
+     "Ashnod's Altar",
+     "Kokusho, the Evening Star",
+     "lands"
+    ],
+    "graveyard": [],
+    "hand": [],
+    "mana_pool": "empty"
+   },
+   "opponents": [
+    {
+     "seat": "opponent_1",
+     "life": 35
+    },
+    {
+     "seat": "opponent_2",
+     "life": 35
+    },
+    {
+     "seat": "opponent_3",
+     "life": 35
+    }
+   ]
+  }
+ },
+ "checker": {
+  "verdict": "pass",
+  "findings": [
+   {
+    "step": 1,
+    "rule": "605.1a",
+    "status": "supported",
+    "note": "Altar's 'Sacrifice a creature: Add {C}{C}' (cards.json oracle) has no target, adds mana, not loyalty: a mana ability. Quote verbatim."
+   },
+   {
+    "step": 1,
+    "rule": "605.3b",
+    "status": "supported",
+    "note": "Correctly overrides the scenario's 'stack pos 0' wording: a mana ability never uses the stack and resolves on activation."
+   },
+   {
+    "step": 1,
+    "rule": "701.21a",
+    "status": "supported",
+    "note": ""
+   },
+   {
+    "step": 1,
+    "rule": "700.4",
+    "status": "supported",
+    "note": "Sacrifice moves battlefield->graveyard, so Kokusho 'died'."
+   },
+   {
+    "step": 2,
+    "rule": "603.2",
+    "status": "supported",
+    "note": ""
+   },
+   {
+    "step": 2,
+    "rule": "603.6c",
+    "status": "supported",
+    "note": "Both 'dies' triggers are leaves-the-battlefield abilities ('put into a graveyard from the battlefield')."
+   },
+   {
+    "step": 2,
+    "rule": "603.10a",
+    "status": "supported",
+    "note": "Look-back establishes Kokusho's own trigger and Meren's 'another creature you control' reading Kokusho as it last existed."
+   },
+   {
+    "step": 3,
+    "rule": "405.6c",
+    "status": "supported",
+    "note": "Player had priority in their main phase when activating; gets it after. Supports the 'would receive priority' point at which triggers go on the stack."
+   },
+   {
+    "step": 3,
+    "rule": "704.3",
+    "status": "supported",
+    "note": ""
+   },
+   {
+    "step": 3,
+    "rule": "603.3",
+    "status": "supported",
+    "note": ""
+   },
+   {
+    "step": 3,
+    "rule": "603.3b",
+    "status": "supported",
+    "note": "Both triggers are controlled by the active player; any order. Order is irrelevant to the outcome, as stated."
+   },
+   {
+    "step": 4,
+    "rule": "117.4",
+    "status": "supported",
+    "note": ""
+   },
+   {
+    "step": 4,
+    "rule": "806.1",
+    "status": "supported",
+    "note": "Quote verbatim and complete. Round-2 fix for the 102.3 finding: a Commander pod is a Free-for-All in which each player competes as an individual against each other player, which establishes that all three other players are opponents. The step 4 effect now says so plainly. Per seat 5 (40->35 x3), pod 15, you 30->45: unchanged and correct."
+   },
+   {
+    "step": 4,
+    "rule": "608.2c",
+    "status": "supported",
+    "note": "'Each opponent loses 5 life' is done before 'You gain life equal to the life lost this way', so the gain is the 15 actually lost."
+   },
+   {
+    "step": 4,
+    "rule": "119.3",
+    "status": "supported",
+    "note": "Per-seat 5 (40->35 each) and pod total 15 stated separately, matching scenario-facts drain_arithmetic (3 opponents, 120 opposing life). You 30->45 correct."
+   },
+   {
+    "step": 4,
+    "rule": "608.2h",
+    "status": "supported",
+    "note": "Acceptable support for the amount being fixed when applied; 608.2c carries most of the weight here."
+   },
+   {
+    "step": 5,
+    "rule": "117.3b",
+    "status": "supported",
+    "note": ""
+   },
+   {
+    "step": 5,
+    "rule": "704.3",
+    "status": "supported",
+    "note": ""
+   },
+   {
+    "step": 5,
+    "rule": "122.1",
+    "status": "supported",
+    "note": "Both 122.1 quotes verbatim. Interchangeability agrees with Meren ruling (2015-11-04): 'All experience counters are identical, no matter how you got them.' 5->6 correct."
+   },
+   {
+    "step": 6,
+    "rule": "106.4",
+    "status": "supported",
+    "note": "Unspent {C}{C} lost at end of the phase; correct."
+   },
+   {
+    "step": 6,
+    "rule": "117.4",
+    "status": "supported",
+    "note": ""
+   },
+   {
+    "step": 6,
+    "rule": "500.1",
+    "status": "supported",
+    "note": ""
+   },
+   {
+    "step": 7,
+    "rule": "603.2b",
+    "status": "supported",
+    "note": ""
+   },
+   {
+    "step": 7,
+    "rule": "500.6",
+    "status": "supported",
+    "note": ""
+   },
+   {
+    "step": 7,
+    "rule": "513.1",
+    "status": "supported",
+    "note": "With 500.6/117.3a, the trigger is put on the stack before the active player receives priority in the end step."
+   },
+   {
+    "step": 7,
+    "rule": "115.1",
+    "status": "supported",
+    "note": ""
+   },
+   {
+    "step": 7,
+    "rule": "400.7",
+    "status": "supported",
+    "note": "Graveyard Kokusho is a new object and a legal 'creature card in your graveyard'."
+   },
+   {
+    "step": 8,
+    "rule": "608.2b",
+    "status": "supported",
+    "note": "Target still in the graveyard: legal."
+   },
+   {
+    "step": 8,
+    "rule": "608.2h",
+    "status": "supported",
+    "note": "Experience count (6) read at resolution."
+   },
+   {
+    "step": 8,
+    "rule": "202.3",
+    "status": "supported",
+    "note": "cards.json: Kokusho {4}{B}{B}, mana value 6. 6<=6 -> battlefield. Consistent with Meren ruling (2015-11-04): 'You can't choose to put the creature card into your hand if its mana value is less than or equal to the number of experience counters you have as the ability resolves.'"
+   },
+   {
+    "step": 8,
+    "rule": "110.2",
+    "status": "supported",
+    "note": ""
+   },
+   {
+    "step": 9,
+    "rule": "117.4",
+    "status": "supported",
+    "note": ""
+   },
+   {
+    "step": 9,
+    "rule": "514.1",
+    "status": "supported",
+    "note": ""
+   },
+   {
+    "step": 9,
+    "rule": "704.3",
+    "status": "supported",
+    "note": "Cleanup: no SBAs, no triggers, so no priority and the step ends. 514.2 (damage removal / end of 'this turn' effects) is not narrated, but nothing on this board is affected, so no finding."
+   }
+  ],
+  "iterations": 2,
+  "summary": "Round 2: step 4's citation changed from 102.3 to 806.1, quoted verbatim, and the effect was reworded to match. That clears the only round-1 finding. The other eight steps were checked against round 1: every citation list is unchanged, the step 4 numbers are unchanged, and final_state is unchanged (Kokusho on the battlefield, 6 experience, you 45, each opponent 35 = 5 per seat / 15 across the pod). validate-stack passes. No missing-step findings. Rulings: Ashnod's Altar and Kokusho have none; none of Meren's six (2015-11-04) is contradicted. No comparable siblings."
+ }
+}

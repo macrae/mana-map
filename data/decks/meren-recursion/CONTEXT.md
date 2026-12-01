@@ -4,7 +4,7 @@
 
 <!-- ctx:gen summary -->
 - **Commander:** [Meren of Clan Nel Toth](https://manamap.seanmacrae.com/viz/index.html?cards=Meren+of+Clan+Nel+Toth)
-- **Version:** V34 · **status:** on the bench (bench)
+- **Version:** V34 · **status:** sleeved since 2026-11-30
 - **Colours:** BG · **lands:** 35 · **bracket floor:** 3 (Upgraded)
 - **Combos:** 5 known lines (5 infinite, 0 two-card) · 258 one card short
 - **Links:** [deck page](https://manamap.seanmacrae.com/viz/deck.html?deck=meren-recursion) · [on the map](https://manamap.seanmacrae.com/viz/index.html?deck=meren-recursion)
@@ -172,6 +172,7 @@ Thirty-five lands, four of them plain Swamps. Mostly untapped duals and fetches 
 
 <!-- ctx:gen numbers -->
 - **Recon (other people's lists, dated):** 10 finding(s) as of 2026-11-23
+- **Proven lines:** 1 of 1 stack scenario(s) checker-passed (✓)
 - **The goldfish — one instrument.** It reads 89 of 97 distinct cards (1 DARK, 7 invisible); no blockers, no removal, no opponents. Its figures below are inputs to a study, never the call.
 Goldfish, 10,000 seeded games, measured on V34, 2026-11-29. Each group below is the share of games that have DRAWN it by turn six. No blockers and no removal: read board quality with care.
 
@@ -191,6 +192,9 @@ Goldfish, 10,000 seeded games, measured on V34, 2026-11-29. Each group below is 
 - REMOVAL drawn — a spell or a returning body that answers a permanent: **79%**
 - A SACRIFICE TAX drawn — Grave Pact, which turns our deaths into the table's: **13%**
 - share of opening sevens the model would keep: **81%**
+- Engine online by turn 5: **54%** (95% CI 53%–55%) — healthy
+- A win route assembled by turn 6: **70%** (95% CI 69%–71%)
+- A win route assembled by turn 8: **81%** (95% CI 80%–81%)
 - Colour on curve (lands + rocks): B 90%, G 93%
 <!-- /ctx:gen numbers -->
 

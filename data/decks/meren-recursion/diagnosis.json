@@ -1,511 +1,547 @@
 {
-  "slug": "meren-recursion",
-  "as_of_decklist_sha256": "c9e7d41682c64e3c2192a3542a2acae94987d70b7d473f3dac429eadc27d0e0c",
-  "archetype": "Golgari sacrifice-and-recursion value deck with a reanimator opening: tokens and cheap ETB bodies die to free outlets, Meren returns one creature per end step, and fatties that pay on entering and dying are the payoffs. The audit established no archetype frame (base targets apply), and the goldfish_targets.json declaration still describes the September drain plan (Starscape Cleric, single-target drain), so its 0% rows are not a reading of this deck.",
-  "verdict": "The deck functions: the turn-3 land drop lands 0.91 of the time, Meren is cast by turn six in 92.5% of goldfish games (median turn 4), and interaction is deep (18 copies, all five classes). What binds is engine speed: experience averages 2.433 at turn 6 and 4.266 at turn 7, so the fatties come back to hand rather than to the battlefield until roughly turn 8, and after the V29 and V30 cuts the early reanimator bridge rests on two cheap spells. Draw is the short axis behind it: one steady source (Sylvan Library), the rest on death, on mill or one-shot. No games are logged, and no swap weighed here (Haywire Mite and Eternal Witness included) is a clear upgrade, so the prescription is NO CHANGE until the first games say which exposure is real.",
-  "axes": [
+ "slug": "meren-recursion",
+ "as_of_decklist_sha256": "f99f35ec233004630fe412b8da36eb32d701a821a0e8ab5282e2081f59a1916b",
+ "archetype": "Golgari graveyard-value engine: Meren's experience-gated end-step return over a self-milled yard, fed by a free-outlet aristocrats shell. strategic_frame.json agrees; deck-audit established no archetype, so base targets apply.",
+ "verdict": "The deck functions and its engine turns over. Turn-3 land drop 0.909, Meren cast by turn six 0.914, free outlet assembled 0.872, fodder 0.800. The softest declared line is the pilot's own goal, a fatty by turn six. The early-fatty line (a loader AND cheap reanimation) reads 0.233 by turn six unassisted and 0.368 when the goldfish lets a cast tutor fill a hole, and that tutor model credits only Demonic and Vampiric, so 0.368 is itself a floor. Mean experience reaches six only at turn seven (6.218). The one add screened against the gap (Persist, for Altar of Dementia and, per the skeptic's re-run, for Malakir Rebirth) trades away experience. No games are logged, and the pilot asks for clear upgrades only, so the prescription is NO CHANGE.",
+ "axes": [
+  {
+   "axis": "mana-base",
+   "verdict": "adequate",
+   "measured": {
+    "value": 35
+   },
+   "reading": "One under the strategy band and exactly the pilot's floor; Agadeem's Awakening and Malakir Rebirth are two more land drops on their back faces. The turn-3 land drop at 0.909 says the count is not losing games.",
+   "citations": [
     {
-      "axis": "mana-base",
-      "verdict": "adequate",
-      "measured": {
-        "value": 35
-      },
-      "reading": "35 land copies is one under the strategy band and exactly the pilot's floor of 35; Agadeem's Awakening and Malakir Rebirth are two more land drops on their back faces. The turn-3 land drop at 0.91 says the count is not what loses games.",
-      "citations": [
-        {
-          "rule": "strategy:deckbuilding.ratios",
-          "quote": "36–38 lands, 10–12 ramp, 10 card draw, 10–12 targeted removal, 3–4 board wipes"
-        }
-      ]
-    },
-    {
-      "axis": "mana-sources",
-      "verdict": "strength",
-      "measured": {
-        "value": 42
-      },
-      "reading": "42 against the 37 the formula asks for: seven persistent producers on top of 35 lands, so Meren on turn 4 is reliable.",
-      "citations": [
-        {
-          "rule": "strategy:deckbuilding.mana-base",
-          "quote": "lands = 31 + colours in the commander's identity + the commander's mana value, counting 0-mana rocks as lands"
-        }
-      ]
-    },
-    {
-      "axis": "taplands",
-      "verdict": "adequate",
-      "measured": {
-        "value": 4
-      },
-      "reading": "4 unconditional taplands, well inside the slow-deck allowance; five more are conditional or shock-style.",
-      "citations": [
-        {
-          "rule": "strategy:deckbuilding.mana-base",
-          "quote": "around eight taplands is comfortable in a slow deck, near zero in an aggressive one"
-        }
-      ]
-    },
-    {
-      "axis": "colour-sources",
-      "verdict": "adequate",
-      "measured": {
-        "value": -1
-      },
-      "reading": "Black is one source short (35 of 36) while green is four over (26 of 22); mana_analysis puts black on curve at 0.895 with rocks and dorks. Real but small: swapping Karn's Bastion for a Swamp would close it, and Urborg already turns Bastion, High Market and Phyrexian Tower into black sources when it is out, so the gain is modest and not recommended.",
-      "citations": [
-        {
-          "rule": "strategy:deckbuilding.mana-base.color-sources",
-          "quote": "his 99-card column assumes 40 lands, on the play, casting on curve, \"consistently\" ≈ 90%"
-        }
-      ]
-    },
-    {
-      "axis": "ramp",
-      "verdict": "adequate",
-      "measured": {
-        "value": 9
-      },
-      "reading": "9 counted, and two of them (Agadeem's Awakening, Malakir Rebirth) are spell-lands rather than accelerants. The pilot cut ramp in V21 on purpose; mean available mana is 4.089 on turn 4 and Meren's median cast turn is 4, so ramp is not binding.",
-      "citations": [
-        {
-          "rule": "strategy:deckbuilding.ratios",
-          "quote": "36–38 lands, 10–12 ramp, 10 card draw, 10–12 targeted removal, 3–4 board wipes"
-        }
-      ]
-    },
-    {
-      "axis": "card-advantage",
-      "verdict": "weakness",
-      "measured": {
-        "value": 2
-      },
-      "reading": "2 by the taxonomy against 10, and the probe cards change the shape more than the size: Sylvan Library is the one steady source; Dark Prophecy, Skullclamp, Yawgmoth and Archon of Cruelty draw on deaths or on Archon's entering and attacking; Unshakable Tail draws only when a creature card is milled, at {2} a Clue; Festering Thicket and Nurturing Peatland are one-shot. Study 009 called draw the short axis and nothing since has changed that; it is short, but it sits behind engine speed, which is what the deck's slow turns show.",
-      "citations": [
-        {
-          "rule": "strategy:deckbuilding.ratios",
-          "quote": "36–38 lands, 10–12 ramp, 10 card draw, 10–12 targeted removal, 3–4 board wipes"
-        },
-        {
-          "rule": "strategy:card-advantage.plan-draw",
-          "quote": "steady draw live in the enabler-less keep"
-        }
-      ]
-    },
-    {
-      "axis": "interaction",
-      "verdict": "strength",
-      "measured": {
-        "value": 18
-      },
-      "reading": "18 copies, and the suite is mostly re-buyable bodies (Hapatra, Cavalier of Night, Noxious Gearhulk, Archon, Massacre Wurm, Cankerbloom) that Meren fires again.",
-      "citations": [
-        {
-          "rule": "strategy:deckbuilding.interaction-suite",
-          "quote": "Walser's baseline is \"at least 8-10 removal spells\" inside a \"15- to 20-card interactive suite\""
-        }
-      ]
-    },
-    {
-      "axis": "sweepers",
-      "verdict": "adequate",
-      "measured": {
-        "value": 2
-      },
-      "reading": "Golgari Charm's -1/-1 and The Meathook Massacre; Massacre Wurm's -2/-2 to opponents' creatures is a third, one-sided, which Meren can re-fire. Hapatra is not a sweep: she puts counters on up to one creature per opponent.",
-      "citations": [
-        {
-          "rule": "strategy:deckbuilding.interaction-suite",
-          "quote": "wipes \"one or two max\" (Zupke caps at 3)"
-        }
-      ]
-    },
-    {
-      "axis": "protection",
-      "verdict": "adequate",
-      "measured": {
-        "value": 2
-      },
-      "reading": "2 counted (Heroic Intervention, Tamiyo's Safekeeping), inside the generic 2-4 band; Golgari Charm (regenerate) and Malakir Rebirth also cover destroy and damage, not exile. Meren is this engine's hub, a four-drop recast at six, so the insurance section's hub branch applies, not its cheap-value-commander branch; whether that buys more slots turns on what this table removes, and with no games logged that is unknown.",
-      "citations": [
-        {
-          "rule": "strategy:deckbuilding.interaction-suite",
-          "quote": "Commander Deck Maker: 2-4 protection generic, 4-6 combo, 6-8 Voltron"
-        },
-        {
-          "rule": "strategy:multiplayer.commander-insurance",
-          "quote": "His decision test: how critical is the commander to the plan, and what removal this table actually runs."
-        }
-      ]
-    },
-    {
-      "axis": "threat-density",
-      "verdict": "strength",
-      "measured": {
-        "value": 9
-      },
-      "reading": "9 counted finishers against a floor of 3, plus five three-card lines (none verified). The deck does not lack a way to win.",
-      "citations": [
-        {
-          "rule": "strategy:deckbuilding.threat-density",
-          "quote": "Countable floor, Zupke's structure: 3-5 finishers, \"at least 3 finishers in your deck\""
-        }
-      ]
-    },
-    {
-      "axis": "creatures",
-      "verdict": "adequate",
-      "measured": {
-        "value": 41
-      },
-      "reading": "41 creatures, above the recon aggregate's ~37: the body count the end-step loop wants.",
-      "citations": [
-        {
-          "rule": "strategy:deckbuilding.archetype-selection",
-          "quote": "aggro 26-32 creatures / 5-6 removal / 34-36 lands, control 12-15 removal / 5-7 wipes / 37-39 lands, combo 4-8 tutors and 4-6 protection, Voltron 12-16 equipment and auras"
-        }
-      ]
-    },
-    {
-      "axis": "interaction-breadth",
-      "verdict": "strength",
-      "measured": {
-        "value": 5
-      },
-      "reading": "All five classes answered. Graveyard hate has four instant-speed answers (Assassin's Trophy, Boseiju, Cankerbloom, Golgari Charm for enchantments): four copies in 99, so the class is covered but a given hand often holds none.",
-      "citations": [
-        {
-          "rule": "strategy:deckbuilding.interaction-suite",
-          "quote": "cover the classes — creature, artifact, enchantment, graveyard, land — before doubling any"
-        }
-      ]
-    },
-    {
-      "axis": "consistency",
-      "verdict": "strength",
-      "measured": {
-        "value": 0.91
-      },
-      "reading": "0.91 hit the turn-3 land drop and the model keeps 0.805 of first sevens.",
-      "citations": [
-        {
-          "rule": "strategy:deckbuilding.mana-base",
-          "quote": "had 26% miss the turn-3 land drop with no mana source at all"
-        }
-      ]
-    },
-    {
-      "axis": "curve",
-      "verdict": "adequate",
-      "measured": {
-        "value": 2
-      },
-      "reading": "Modal mana value 2, with 19 two-drops and 17 three-drops: the cheap bodies Meren returns to the battlefield first.",
-      "citations": [
-        {
-          "rule": "strategy:deckbuilding.curve",
-          "quote": "puts the modal mana value at 2, with 15.7 two-drops and 15.4 three-drops in the average deck and only ~1.5 cards at mana value 8+"
-        }
-      ]
-    },
-    {
-      "axis": "power",
-      "verdict": "adequate",
-      "measured": {
-        "value": 3
-      },
-      "reading": "Bracket floor 3 on two Game Changers (Demonic Tutor, Tergrid); a third slot is open and every candidate offered this month was declined.",
-      "citations": [
-        {
-          "rule": "strategy:deckbuilding.power-level",
-          "quote": "Contents give a floor, never a verdict."
-        }
-      ]
-    },
-    {
-      "axis": "tutors",
-      "verdict": "adequate",
-      "measured": {
-        "value": 8
-      },
-      "reading": "8 tutors, five of them on bodies or to the graveyard; the nested tutoring the pilot asked for is there.",
-      "citations": [
-        {
-          "rule": "strategy:deckbuilding.archetype-selection",
-          "quote": "aggro 26-32 creatures / 5-6 removal / 34-36 lands, control 12-15 removal / 5-7 wipes / 37-39 lands, combo 4-8 tutors and 4-6 protection, Voltron 12-16 equipment and auras"
-        }
-      ]
+     "rule": "strategy:deckbuilding.ratios",
+     "quote": "36–38 lands, 10–12 ramp, 10 card draw, 10–12 targeted removal, 3–4 board wipes"
     }
-  ],
-  "engine": {
-    "declared": "Tokens and cheap ETB bodies die to free outlets for experience; Meren returns one creature per end step (to the battlefield once its mana value is at or under the count, to hand otherwise); loaders and reanimation spells land a fatty before the counters catch up.",
-    "components": [
-      {
-        "role": "outlet",
-        "have": [
-          "Viscera Seer",
-          "Woe Strider",
-          "Ashnod's Altar",
-          "Phyrexian Altar",
-          "Altar of Dementia",
-          "Yawgmoth, Thran Physician",
-          "Blasting Station",
-          "High Market",
-          "Phyrexian Tower",
-          "Ghoulcaller Gisa",
-          "Fiend Artisan",
-          "Jarad, Golgari Lich Lord",
-          "Cauldron of Essence"
-        ],
-        "count": 13,
-        "thinnest": false,
-        "reading": "Six free, unlimited outlets (Seer, Strider, both altars, Altar of Dementia, Yawgmoth), three tap outlets and four that cost mana and pay. Q050's 'outlets are thin' was written against the stale 4-card target group; by oracle text the outlet supply is deep."
-      },
-      {
-        "role": "fodder",
-        "have": [
-          "Bitterblossom",
-          "Jadar, Ghoulcaller of Nephalia",
-          "Ophiomancer",
-          "Scute Swarm",
-          "Reassembling Skeleton",
-          "Ozox, the Clattering King",
-          "Pawn of Ulamog"
-        ],
-        "count": 7,
-        "thinnest": false,
-        "reading": "Seven repeatable fodder sources, plus one-shot bodies (Woe Strider's Goat, Grave Titan's Zombies, Gisa's Zombies, Grist's Insects). Mean sacrifices are 1.343 by turn 6 in the goldfish, so fodder arrives but deaths are still slow early."
-      },
-      {
-        "role": "ignition",
-        "have": [
-          "Entomb",
-          "Buried Alive",
-          "Vile Entomber",
-          "Fauna Shaman",
-          "Formidable Speaker",
-          "Satyr Wayfinder",
-          "Six",
-          "Nyx Weaver",
-          "Stitcher's Supplier",
-          "Twilight Diviner",
-          "Unshakable Tail",
-          "Altar of Dementia",
-          "Underground Mortuary"
-        ],
-        "count": 13,
-        "thinnest": false,
-        "reading": "Loaders and millers are deep after V26; the yard fills faster than it empties."
-      },
-      {
-        "role": "piece",
-        "have": [
-          "Reanimate",
-          "Animate Dead"
-        ],
-        "count": 2,
-        "thinnest": true,
-        "reading": "Cheap reanimation that can land a binned fatty on turn 2-3. Cauldron of Essence (cast turn 3, first activation turn 4), Agadeem's Awakening (X-scaled) and Sheoldred are later lanes. The goldfish reads a 6+ drop out by turn 6 in 13.3% of games today; studies 008 and 009 recorded the V29 and V30 cuts each lowering it. A trade the pilot made knowingly for grind value."
-      },
-      {
-        "role": "payoff",
-        "have": [
-          "Archon of Cruelty",
-          "Kokusho, the Evening Star",
-          "Massacre Wurm",
-          "Gray Merchant of Asphodel",
-          "Cavalier of Night",
-          "Hapatra, the Desert Fang",
-          "Noxious Gearhulk",
-          "Sheoldred, Whispering One",
-          "Grave Titan",
-          "Zulaport Cutthroat",
-          "Grave Pact",
-          "The Meathook Massacre",
-          "Dark Prophecy",
-          "Skullclamp"
-        ],
-        "count": 14,
-        "thinnest": false,
-        "reading": "Nine fatties that pay on entering, dying or each upkeep, and five death payoffs. Six drain cards are not modelled by the goldfish, so its turn-9 median kill does not read this side."
-      },
-      {
-        "role": "piece",
-        "have": [
-          "Winding Constrictor",
-          "Toph, Earthbending Master",
-          "Yawgmoth, Thran Physician",
-          "Cankerbloom",
-          "Karn's Bastion"
-        ],
-        "count": 5,
-        "thinnest": false,
-        "reading": "Experience accelerants: only Winding Constrictor multiplies; Toph, Yawgmoth, Cankerbloom and Karn's Bastion add counters. The goldfish's mean experience is 2.433 at turn 6 and 6.628 at turn 8, and it is a slight floor, since Cankerbloom's proliferate is not paid in the model. Before turn 8 Meren is mostly a regrowth engine."
-      },
-      {
-        "role": "protection",
-        "have": [
-          "Heroic Intervention",
-          "Tamiyo's Safekeeping",
-          "Golgari Charm",
-          "Malakir Rebirth // Malakir Mire"
-        ],
-        "count": 4,
-        "thinnest": false,
-        "reading": "Four pieces cover Meren against destroy; two (Heroic Intervention, Tamiyo's Safekeeping) cover targeted exile. No card in the 99 answers a counterspell since Veil of Summer left in V23."
-      }
-    ],
-    "single_points_of_failure": [
-      {
-        "component": "the graveyard",
-        "why": "Meren, Cauldron, Reanimate, Animate Dead, Six's retrace, Jarad, Fiend Artisan and Hapatra's X all read our yard. Permanent hate is reduced, not answered: four instant-speed answers (Assassin's Trophy, Boseiju, Cankerbloom, Golgari Charm for enchantments) are four copies in 99, roughly 41% to hold one among 12 cards by turn 6 before tutors. One-shot exile (Bojuka Bog, Tormod's Crypt) is answered only by the self-returners (Reassembling Skeleton, Unshakable Tail with a Clue out, Jarad) and to-hand salvage (Takenuma's channel, Nyx Weaver). Jarvis's exposure (1) is real on both counts.",
-        "closers": [
-          "Assassin's Trophy",
-          "Boseiju, Who Endures",
-          "Cankerbloom",
-          "Golgari Charm",
-          "Takenuma, Abandoned Mire",
-          "Nyx Weaver"
-        ]
-      },
-      {
-        "component": "Meren on the battlefield at end step",
-        "why": "The one-per-turn return is the engine's clock, so Meren is the hub. Her counters survive her death (they are the player's), so removal costs a recast at six and a tempo turn, not the pool. The insurance section says a hub justifies constant protection; the deck runs none (no Greaves or Boots) and holds two hexproof instants. Whether that is short is the section's own table test, unread until games are logged.",
-        "closers": [
-          "Heroic Intervention",
-          "Tamiyo's Safekeeping",
-          "Golgari Charm",
-          "Malakir Rebirth // Malakir Mire",
-          "Cauldron of Essence",
-          "Sheoldred, Whispering One"
-        ],
-        "citations": [
-          {
-            "rule": "strategy:multiplayer.commander-insurance",
-            "quote": "the engine's hub justifies constant protection down plus a held response on the pivot turn"
-          },
-          {
-            "rule": "strategy:multiplayer.commander-insurance",
-            "quote": "against light-interaction pods, skip the insurance, pay the tax, rebuild"
-          }
-        ]
-      }
-    ]
+   ]
   },
-  "lean_into": [
+  {
+   "axis": "mana-sources",
+   "verdict": "strength",
+   "measured": {
+    "value": 41
+   },
+   "reading": "41 against the 37 the formula asks for, so Meren on turn four is reliable (goldfish median cast turn 4, cast by turn six 0.914).",
+   "citations": [
     {
-      "what": "Sacrifice the cheap ETB bodies early, not the fatties.",
-      "why": "With 2.433 experience at turn 6 and 4.266 at turn 7, Meren returns two- and three-drops to the battlefield (Cankerbloom, Satyr Wayfinder, Stitcher's Supplier, Formidable Speaker, Twilight Diviner, Unshakable Tail) long before a six-drop. Early, a fatty in the yard is a card to hand; a three-drop is a free re-fire.",
-      "evidence": {
-        "goldfish": "commander_recursion.mean_experience_by_turn T6 2.433, T7 4.266, T8 6.628; mean_returned_to_battlefield 4.054, mean_returned_to_hand 1.048 (10,000 games, V30)"
-      }
-    },
-    {
-      "what": "The interaction suite is a strength; leave it alone.",
-      "why": "18 copies over five classes, most of them bodies Meren fires again. No axis argues for more removal or less.",
-      "evidence": {
-        "audit": "interaction 18, interaction-breadth 5, sweepers 2"
-      },
-      "citations": [
-        {
-          "rule": "strategy:deckbuilding.interaction-suite",
-          "quote": "Walser's baseline is \"at least 8-10 removal spells\" inside a \"15- to 20-card interactive suite\""
-        }
-      ]
-    },
-    {
-      "what": "Keep Sylvan Library live in the slow hand; it is the one steady draw.",
-      "why": "The draw is not all death-dependent, but it is mostly on-plan. Steady: Sylvan Library. On deaths or on Archon's triggers: Dark Prophecy, Skullclamp, Yawgmoth, Archon of Cruelty. On mill: Unshakable Tail's Clues, at {2} each. One-shot: Festering Thicket, Nurturing Peatland. Meren's to-hand returns refill on-plan too. Jarvis's exposure (5) holds: when the engine stalls, the hand refills from one card.",
-      "evidence": {
-        "audit_probe": "card-advantage possible_uncounted: Archon of Cruelty, Festering Thicket, Nurturing Peatland, Unshakable Tail, Yawgmoth"
-      },
-      "citations": [
-        {
-          "rule": "strategy:card-advantage.plan-draw",
-          "quote": "The trade is correlation: steady draw diversifies, on-plan draw fails with the plan and refills with it."
-        }
-      ]
+     "rule": "strategy:deckbuilding.mana-base",
+     "quote": "lands = 31 + colours in the commander's identity + the commander's mana value, counting 0-mana rocks as lands"
     }
-  ],
-  "cut_candidates": [
+   ]
+  },
+  {
+   "axis": "taplands",
+   "verdict": "adequate",
+   "measured": {
+    "value": 4
+   },
+   "reading": "Four unconditional taplands, inside the slow-deck allowance; six more are conditional or shocks.",
+   "citations": [
     {
-      "card": "Woe Strider",
-      "why": "If a clear add arrives, this is the slot. It is one of six free unlimited outlets (Viscera Seer, Woe Strider, Ashnod's Altar, Phyrexian Altar, Altar of Dementia, Yawgmoth), and its ETB makes one Goat.",
-      "cost_of_cutting": "One fodder body per return, a scry outlet, and an escape that recurs it without Meren. It sits in three declared target groups (A FREE SACRIFICE OUTLET, RECURRING FODDER, THE CORE TRIO), whose assembly rates fall without it. In `try` against Eternal Witness the goldfish reads experience @T7 4.28 -> 4.22 [-0.08, -0.06] and board power @T6 8.91 -> 8.79 [-0.13, -0.11]: small, but it sees what Strider does.",
-      "orphans_stack": [],
-      "difficulty": "contested",
-      "citations": [
-        {
-          "rule": "strategy:conversion.quiet-contributors",
-          "quote": "before cutting, name the channel the card feeds and the figure that would fall without it"
-        }
-      ]
-    },
-    {
-      "card": "Ozox, the Clattering King",
-      "why": "Three mana of fodder that returns to hand, not to the battlefield. Each cast is two deaths (Ozox, then a Jumblebones) and a card back, more than Reassembling Skeleton's one death per {1}{B}, but slower to redeploy under Meren.",
-      "cost_of_cutting": "Two of the five contained three-card lines (Ozox + Ashnod's Altar + Phyrexian Altar; Ozox + Phyrexian Altar + Pawn of Ulamog), and the pilot asked to lean into the combos. Reassembling Skeleton + Phyrexian Altar + Pawn of Ulamog remains the same shape. No line has a stack scenario.",
-      "orphans_stack": [],
-      "difficulty": "painful",
-      "citations": [
-        {
-          "rule": "strategy:conversion.quiet-contributors",
-          "quote": "before cutting, name the channel the card feeds and the figure that would fall without it"
-        }
-      ]
+     "rule": "strategy:deckbuilding.mana-base",
+     "quote": "around eight taplands is comfortable in a slow deck, near zero in an aggressive one"
     }
-  ],
-  "add_candidates": [],
-  "open_questions": [
+   ]
+  },
+  {
+   "axis": "colour-sources",
+   "verdict": "adequate",
+   "measured": {
+    "value": -1
+   },
+   "reading": "Black is one source short (35 of 36) and green two over (24 of 22). Studies 028 and 030 weighed the fixes and the pilot kept the base; a real gap, but small.",
+   "citations": [
     {
-      "question": "Do the five contained three-card lines work as Spellbook lists them (Yawgmoth + Zulaport Cutthroat + Pawn of Ulamog; Reassembling Skeleton + Phyrexian Altar + Pawn of Ulamog; Ozox + Ashnod's Altar + Phyrexian Altar; Ozox + Phyrexian Altar + Pawn of Ulamog; Yawgmoth + Pawn of Ulamog + Cauldron of Essence)? Each needs a stack scenario.",
-      "settled_by": "resolve-stack",
-      "why_it_matters": "They are the fastest wins on the list and the reason Ozox is a painful cut; none is verified."
-    },
-    {
-      "question": "Re-author goldfish_targets.json for the end-step plan (Meren's experience, cheap reanimation drawn, a fatty in the yard), retiring the Starscape Cleric and single-target-drain groups.",
-      "settled_by": "goldfish",
-      "why_it_matters": "The audit's engine block measures a plan the deck abandoned; until it is rewritten its thinnest component reads 0% for cards the deck chose not to run."
-    },
-    {
-      "question": "Model the six drain cards the goldfish reports as not modelled (Cauldron of Essence, Gray Merchant, Jarad, Kokusho, The Meathook Massacre, Zulaport Cutthroat).",
-      "settled_by": "goldfish",
-      "why_it_matters": "Jarvis's exposure (4), the turn-9 median kill, is read off a model blind to six of the nine finishers, so it cannot say whether the clock is slow."
+     "rule": "strategy:deckbuilding.mana-base.color-sources",
+     "quote": "his 99-card column assumes 40 lands, on the play, casting on curve, \"consistently\" ≈ 90%"
     }
-  ],
-  "gaps": [
-    "No games are logged. Every exposure here is from card text and the goldfish; none has met a table.",
-    "Exposure (3), self life loss, is unmeasured. mana_analysis counts 8 life of one-time land costs and 3 per tap cycle from recurring lands; on top are Bitterblossom, Dark Prophecy, Reanimate, Yawgmoth, Sylvan Library and Malakir Rebirth. Eleven cards gain life (Zulaport, Cauldron, Meathook, Gray Merchant, Kokusho, Archon, Cavalier, Noxious Gearhulk, High Market, Scavenging Ooze, Tamiyo's Safekeeping). No artifact tracks our life total, so whether it costs games is for the log; the pilot's own note already says count life before a Dark Prophecy turn.",
-    "Exposure (6), piloting load, has no measure: one return a turn to choose, Twilight Diviner sequencing, Six's retrace, five unverified three-card lines and Dark Prophecy's life count. The first logged games are the only evidence.",
-    "Recon gaps, ranked by the inclusion rates recon records (2026-11-23), absent from the 99: Spore Frog 82% (cut V23 for the sacrifice-engine balance; a combat Fog loop), Eternal Witness 80% (cut V8), Victimize 71% (cut V29), Plaguecrafter 66% (an ETB edict loop), Accursed Marauder 61% (an ETB edict body; flagged, not pitched: its edict is symmetric, each player sacrifices a nontoken creature, and the pilot declined Braids as symmetric), Haywire Mite 58% (cut V17). Eternal Witness is a strong one: a three-drop Meren re-buys that regrows any of the nine instants and sorceries (eleven with the two spell-lands), which Meren and Six cannot reach. Not prescribed: `try` reads it for Woe Strider as slightly worse on what the goldfish sees (killed by T10 -0.7 pts [-0.9, -0.5], experience @T7 -0.07), and the spell re-buy has no measurement. Close, not clear.",
-    "No Forge run and no forge-cast-check on any card; the AI's handling of Meren's end-step choice is unaudited.",
-    "Haywire Mite, weighed and not prescribed. For it: recon's standout loopable artifact/enchantment answer, a fifth instant-speed answer to permanent graveyard hate, and `try --out \"Woe Strider\" --in \"Haywire Mite\"` (both seen, trust high) reads better on the binding axis: experience @T7 4.28 -> 4.40 [+0.10, +0.13], a 6+ drop out by T6 13.3% -> 13.7% [+0.2, +0.5]. Against: it is worse on damage @T10 (-0.1 [-0.1, -0.0]) and stall (+0.7 pts [+0.5, +0.9]); the gains are a cheap body the goldfish sacrifices, which Woe Strider's Goat and Skeleton already supply; and against Rest in Peace or Leyline of the Void it answers once but does not loop, since its sacrifice resolves while that hate still exiles it; it answers Tormod's Crypt only before Crypt is activated. Against Grafdigger's Cage, a noncreature artifact, it does loop: Mite exiles Cage, goes to a yard Meren can reach, and returns at end step for one experience counter. Cankerbloom (study 007, the pilot's pick) already fills the repeatable artifact/enchantment slot, and the pilot cut Mite at V17 for Constrictor and Toph. The Cage loop is real but narrow, one hate piece of four. The call stands on the rest of the case: a modest, mixed one-instrument read on a 0.12-counter margin, overlap with Cankerbloom, and the pilot's V17 cut. That is not a clear upgrade under the pilot's rule. If a logged game is lost to an artifact or enchantment graveyard hater, Mite for Woe Strider is the first swap to reopen."
-  ],
-  "skeptic": {
-    "verdict": "pass",
-    "iteration": 3,
-    "findings": [
-      {
-        "where": "gaps[5]",
-        "status": "supported",
-        "note": "Round-2 finding fixed. The Grafdigger's Cage sentence now matches oracle text (cards.csv): Cage is a noncreature artifact, so it is a legal target for Mite ('Exile target noncreature artifact or noncreature enchantment'). Mite is sacrificed as the cost, Cage is exiled, and at end step Meren returns Mite (MV 1). The RIP/Leyline 'answers once, does not loop' half and the Tormod's Crypt half are unchanged and still correct. I re-ran `try --out \"Woe Strider\" --in \"Haywire Mite\"` and every quoted figure reproduces exactly: exp @T7 4.28->4.40 [+0.10,+0.13], 6+ by T6 13.3->13.7% [+0.2,+0.5], damage @T10 -0.1 [-0.1,-0.0], stall +0.7 [+0.5,+0.9], trust high. NO CHANGE now rests on that mixed read, the Cankerbloom overlap (Cankerbloom count 1 in decklist), the V17 cut and the clear-upgrades-only rule. The sentence 'one hate piece of four' scopes the Cage loop honestly, and the reopen trigger is concrete."
-      },
-      {
-        "where": "gaps[3]",
-        "status": "supported",
-        "note": "Round-2 finding fixed. Haywire Mite carries 58% (deck_recon.json line 69) and Accursed Marauder 61% is inserted in rank order (recon line 15). I checked the whole ranked band: every named card greps 0 in decklist.txt. The other recon cards at 58% or more (Sakura-Tribe Elder 89%, Viscera Seer 74%, Reanimate 59%) are in the 99, so none is missing. Forest 99% is a basic and not a card gap. The Marauder flag ('each player sacrifices a nontoken creature', the pilot declined Braids as symmetric) matches its oracle and recon's pilot_history (line 16). A nit, not a finding: Plaguecrafter's edict is just as symmetric ('each player sacrifices a creature or planeswalker') and its entry does not say so. Nothing pitches it, so no claim is wrong. The Eternal Witness try figures re-run exactly: killed by T10 -0.7 [-0.9,-0.5], exp @T7 -0.07."
-      },
-      {
-        "where": "axes",
-        "status": "supported",
-        "note": "I re-ran deck-audit (fresh, --out to scratchpad). All 16 measured.value figures match today's audit, and card-advantage is still the single weakness at 2, engaging the probe list. as_of_decklist_sha256 equals the current decklist sha (c9e7d416...). The other round-2 supported findings (verdict, axes[5], axes[7], lean_into[0,2], engine SPOFs and components[5], open_questions) show no regression on spot-check."
-      },
-      {
-        "where": "cut_candidates",
-        "status": "supported",
-        "note": "No regression. The Woe Strider cost_of_cutting figures reproduce under a re-run of try against Eternal Witness: exp @T7 4.28->4.22 [-0.08,-0.06], board power @T6 8.91->8.79 [-0.13,-0.11]. Ozox is still 'painful' and is priced on the two unverified three-card lines, which the open questions mark as needing stack scenarios. validate-diagnosis passes."
-      }
-    ],
-    "iterations": 3
+   ]
+  },
+  {
+   "axis": "ramp",
+   "verdict": "adequate",
+   "measured": {
+    "value": 8
+   },
+   "reading": "Under the generic band by design: the pilot cut mana ramp in V21 because experience is this deck's ramp. Mean available mana reads 3.979 on turn four in the goldfish, enough for Meren on time.",
+   "citations": [
+    {
+     "rule": "strategy:deckbuilding.ratios",
+     "quote": "36–38 lands, 10–12 ramp, 10 card draw, 10–12 targeted removal, 3–4 board wipes"
+    }
+   ]
+  },
+  {
+   "axis": "card-advantage",
+   "verdict": "adequate",
+   "measured": {
+    "value": 3
+   },
+   "reading": "The 3 is a floor. Oracle text shows draw on seven more cards the taxonomy did not count: Archon of Cruelty, Castle Locthwain, Festering Thicket, Nurturing Peatland, Unshakable Tail, Yawgmoth and the untagged Sylvan Library, and most of it is on-plan (on deaths and on mill), with Meren's end-step return as card advantage on top.",
+   "citations": [
+    {
+     "rule": "strategy:card-advantage.plan-draw",
+     "quote": "On-plan draw pays only when the\ndeck does what it does"
+    }
+   ]
+  },
+  {
+   "axis": "interaction",
+   "verdict": "strength",
+   "measured": {
+    "value": 16
+   },
+   "reading": "16 copies against a floor of 8, and most of it lives on bodies Meren re-buys (Hapatra, Cavalier of Night, Noxious Gearhulk, Archon, Massacre Wurm, Cankerbloom).",
+   "citations": [
+    {
+     "rule": "strategy:deckbuilding.interaction-suite",
+     "quote": "Walser's baseline is \"at least 8-10 removal spells\" inside a \"15- to 20-card interactive suite\""
+    }
+   ]
+  },
+  {
+   "axis": "sweepers",
+   "verdict": "adequate",
+   "measured": {
+    "value": 2
+   },
+   "reading": "Golgari Charm and The Meathook Massacre, and Massacre Wurm is a one-sided third. Both counted sweepers feed Meren off our own dead.",
+   "citations": [
+    {
+     "rule": "strategy:deckbuilding.interaction-suite",
+     "quote": "wipes \"one or two max\" (Zupke caps at 3)"
+    }
+   ]
+  },
+  {
+   "axis": "protection",
+   "verdict": "adequate",
+   "measured": {
+    "value": 2
+   },
+   "reading": "Two counted, and that is inside the generic 2-4 band for a non-combo deck. Golgari Charm's regenerate and Malakir Rebirth also answer destroy. The audit's Yawgmoth probe does not add to it: his protection from Humans covers only himself. Removal on Meren costs commander tax and a turn of tempo, never the engine, because she returns to the command zone from exile, hand or library alike and her experience counters stay with you. Unproven at a table.",
+   "citations": [
+    {
+     "rule": "strategy:deckbuilding.interaction-suite",
+     "quote": "Commander Deck Maker: 2-4 protection generic, 4-6 combo, 6-8 Voltron"
+    }
+   ]
+  },
+  {
+   "axis": "threat-density",
+   "verdict": "strength",
+   "measured": {
+    "value": 6
+   },
+   "reading": "Six counted finishers, plus Grave Titan, Jarad and Blasting Station off-tag. Closing is not the gap.",
+   "citations": [
+    {
+     "rule": "strategy:deckbuilding.threat-density",
+     "quote": "Countable floor, Zupke's structure: 3-5 finishers, \"at least 3 finishers in your deck\""
+    }
+   ]
+  },
+  {
+   "axis": "creatures",
+   "verdict": "adequate",
+   "measured": {
+    "value": 40
+   },
+   "reading": "40 creatures: the body count the experience engine and the end-step loop want.",
+   "citations": [
+    {
+     "rule": "strategy:deckbuilding.archetype-selection",
+     "quote": "aggro 26-32 creatures / 5-6 removal / 34-36 lands, control 12-15 removal / 5-7 wipes / 37-39 lands, combo 4-8 tutors and 4-6 protection, Voltron 12-16 equipment and auras"
+    }
+   ]
+  },
+  {
+   "axis": "interaction-breadth",
+   "verdict": "adequate",
+   "measured": {
+    "value": 5
+   },
+   "reading": "All five classes are answered. Graveyard has a single counted answer (Scavenging Ooze, with Bojuka Bog beside it), which is thin for a deck whose own yard is its known failure mode. Rest in Peace and Leyline have to go through Assassin's Trophy, Golgari Charm or Cankerbloom.",
+   "citations": [
+    {
+     "rule": "strategy:deckbuilding.interaction-suite",
+     "quote": "cover the classes — creature, artifact, enchantment, graveyard, land — before doubling any"
+    }
+   ]
+  },
+  {
+   "axis": "consistency",
+   "verdict": "strength",
+   "measured": {
+    "value": 0.909
+   },
+   "reading": "The turn-3 land drop lands 0.909 of the time and the model keeps 0.812 of first sevens. The deck functions.",
+   "citations": [
+    {
+     "rule": "strategy:deckbuilding.mana-base",
+     "quote": "had 26% miss the turn-3 land drop with no mana source at all"
+    }
+   ]
+  },
+  {
+   "axis": "curve",
+   "verdict": "adequate",
+   "measured": {
+    "value": 2
+   },
+   "reading": "Modal mana value 2, with 21 two-drops and 18 three-drops: the cheap bodies Meren returns to the battlefield first.",
+   "citations": [
+    {
+     "rule": "strategy:deckbuilding.curve",
+     "quote": "puts the modal mana value at 2, with 15.7 two-drops and 15.4 three-drops in the average deck and only ~1.5 cards at mana value 8+"
+    }
+   ]
+  },
+  {
+   "axis": "power",
+   "verdict": "adequate",
+   "measured": {
+    "value": 3
+   },
+   "reading": "Bracket floor 3 on two Game Changers (Demonic Tutor, Vampiric Tutor), with a third slot open.",
+   "citations": [
+    {
+     "rule": "strategy:deckbuilding.power-level",
+     "quote": "Contents give a floor, never a verdict."
+    }
+   ]
+  },
+  {
+   "axis": "tutors",
+   "verdict": "strength",
+   "measured": {
+    "value": 8
+   },
+   "reading": "Eight, five of them loaders or creature tutors, so a tutor here usually fills the yard as well as finding a card.",
+   "citations": [
+    {
+     "rule": "strategy:deckbuilding.redundancy-vs-tutors",
+     "quote": "stack the classes you want every game (ramp, draw, removal, enablers), tutor only the irreplaceable"
+    }
+   ]
   }
+ ],
+ "engine": {
+  "declared": "Free outlets eat repeatable fodder for experience, loaders and millers stock the yard, and Meren (backed by Reanimate, Animate Dead and Cauldron for the early fatty) returns one creature per end step.",
+  "components": [
+   {
+    "role": "outlet",
+    "have": [
+     "Viscera Seer",
+     "Woe Strider",
+     "Ashnod's Altar",
+     "Phyrexian Altar",
+     "Altar of Dementia",
+     "Blasting Station",
+     "High Market",
+     "Phyrexian Tower",
+     "Yawgmoth, Thran Physician"
+    ],
+    "count": 9,
+    "thinnest": false,
+    "measured_rate": 0.872,
+    "reading": "0.75 by turn six on its own; the deck's best-assembled piece."
+   },
+   {
+    "role": "fodder",
+    "have": [
+     "Bitterblossom",
+     "Jadar, Ghoulcaller of Nephalia",
+     "Ophiomancer",
+     "Scute Swarm",
+     "Reassembling Skeleton",
+     "Pawn of Ulamog",
+     "Grist, Voracious Larva // Grist, the Plague Swarm"
+    ],
+    "count": 7,
+    "thinnest": false,
+    "measured_rate": 0.8,
+    "reading": "0.65 by turn six. Paired with an outlet (THE EXPERIENCE ENGINE) it reads 0.695 overall and 0.475 by turn six. Bitterbloom Bearer, Hangarback Walker, Wriggling Grub and Ozox, the Clattering King also make or are recurring bodies but are not in the declared group, so the pair rate is a floor."
+   },
+   {
+    "role": "piece",
+    "have": [
+     "Winding Constrictor",
+     "Toph, Earthbending Master",
+     "Karn's Bastion",
+     "Cankerbloom",
+     "Yawgmoth, Thran Physician"
+    ],
+    "count": 5,
+    "thinnest": false,
+    "measured_rate": 0.691,
+    "reading": "The experience multiplier, 0.534 by turn six."
+   },
+   {
+    "role": "piece",
+    "have": [
+     "Entomb",
+     "Buried Alive",
+     "Fauna Shaman",
+     "Formidable Speaker",
+     "Satyr Wayfinder",
+     "Stitcher's Supplier",
+     "Nyx Weaver",
+     "Six"
+    ],
+    "count": 8,
+    "thinnest": false,
+    "measured_rate": 0.837,
+    "reading": "The yard loader, 0.701 by turn six. Filling the yard is not short."
+   },
+   {
+    "role": "ignition",
+    "have": [
+     "Reanimate",
+     "Animate Dead",
+     "Cauldron of Essence"
+    ],
+    "count": 3,
+    "thinnest": false,
+    "measured_rate": 0.49,
+    "reading": "Cheap reanimation: 0.345 by turn six on its own, 0.499 tutor-assisted. Paired with a loader (THE EARLY FATTY LINE) it reads 0.233 by turn six, 0.368 assisted. The assisted model counts only Demonic and Vampiric Tutor, so the deck's reach is higher by an amount nothing measures. This is the component the pilot's turn-five-to-six fatty rests on."
+   },
+   {
+    "role": "payoff",
+    "have": [
+     "Zulaport Cutthroat",
+     "The Meathook Massacre",
+     "Kokusho, the Evening Star"
+    ],
+    "count": 3,
+    "thinnest": false,
+    "measured_rate": 0.567,
+    "reading": "The table-wide death drain. It is thin by the group, but Jarad, Cauldron's static drain and Blasting Station close too, so conversion is not short."
+   },
+   {
+    "role": "mana",
+    "have": [
+     "Sol Ring",
+     "Llanowar Elves",
+     "Sakura-Tribe Elder"
+    ],
+    "count": 3,
+    "thinnest": false,
+    "measured_rate": 0.506,
+    "reading": "Thin on purpose: the pilot made experience the ramp in V21, and Meren is still cast by turn six 0.914."
+   },
+   {
+    "role": "piece",
+    "have": [
+     "Grave Pact"
+    ],
+    "count": 1,
+    "thinnest": true,
+    "measured_rate": 0.213,
+    "reading": "The audit's thinnest group: one card, 7.1% of an opener. It is a bonus edict leg, not the engine, so its thinness costs a ceiling, not a game plan."
+   }
+  ],
+  "single_points_of_failure": [
+   {
+    "component": "CHEAP REANIMATION (Reanimate, Animate Dead, Cauldron of Essence)",
+    "why": "A turn-six fatty does not come from experience (mean 3.714 at turn six, 6.218 at turn seven), so it needs Reanimate, Animate Dead or Cauldron of Essence, directly or through a tutor (0.345 by turn six alone, 0.499 tutor-assisted). The audit names eight closers for this group, and none is in the V34 99. Four put a creature onto the battlefield: Victimize (cut for Cauldron in V29), Dread Return, Whip of Erebos, and Sheoldred, Whispering One (cut in V33). Two return a card to hand: Eternal Witness and Bala Ged Recovery (study 026: no change). Two return lands: Life from the Loam (study 027: no change) and Aftermath Analyst. Persist and Dance of the Dead are two-mana reanimation the audit does not list. With eight tutors the gap is narrower than three copies suggests, so this is a soft point, not a hard failure.",
+    "closers": [
+     "Victimize",
+     "Dread Return",
+     "Whip of Erebos",
+     "Persist",
+     "Dance of the Dead"
+    ],
+    "citations": [
+     {
+      "rule": "strategy:deckbuilding.redundancy-vs-tutors",
+      "quote": "A tutor is \"essentially an additional\ncopy of any card in our deck\" (Commander Mechanic): k tutors plus the card act\nlike k+1 copies of *every* card."
+     }
+    ]
+   }
+  ]
+ },
+ "lean_into": [
+  {
+   "what": "The end-step loop: sacrifice a fatty whose death pays, and Meren returns it at the end step.",
+   "why": "It is the one line in this deck with a checker-passed stack, and it is the pilot's named plan.",
+   "evidence": {
+    "stack": "001-meren-end-step-kokusho (checker: pass)"
+   },
+   "citations": [
+    {
+     "rule": "strategy:conversion.availability",
+     "quote": "your commander \"is the key to your greatest advantage engine as it is the most reliably repeatable card in the 100 cards\""
+    }
+   ]
+  },
+  {
+   "what": "Tutors aimed at the missing half of the experience engine before a fatty.",
+   "why": "An outlet alone reads 0.75 and fodder alone 0.65 by turn six, but the pair only 0.475. tutor_guide.json already makes that the default errand.",
+   "evidence": {
+    "audit": "THE EXPERIENCE ENGINE by_turn_6_rate 0.475"
+   },
+   "citations": [
+    {
+     "rule": "strategy:deckbuilding.redundancy-vs-tutors",
+     "quote": "stack the classes you want every game (ramp, draw, removal, enablers), tutor only the irreplaceable"
+    }
+   ]
+  }
+ ],
+ "cut_candidates": [
+  {
+   "card": "Altar of Dementia",
+   "why": "If a clear add arrives, this is the softest slot. It is the ninth free outlet in the deck's best-assembled component (0.872).",
+   "cost_of_cutting": "An outlet that mills ourselves by the sacrificed body's power, which is yard fill the goldfish does not read. In `try` for Persist, the goldfish reads experience @T7 6.17 -> 5.73 [-0.49, -0.38] and tokens converted by T8 1.68 -> 1.49 [-0.23, -0.16].",
+   "orphans_stack": [],
+   "difficulty": "contested",
+   "citations": [
+    {
+     "rule": "strategy:conversion.quiet-contributors",
+     "quote": "before cutting, name the channel the card feeds and the figure that would fall without it"
+    }
+   ]
+  },
+  {
+   "card": "Malakir Rebirth // Malakir Mire",
+   "why": "A modest MDFC: a tapped black land or a one-shot save.",
+   "cost_of_cutting": "A black source in a deck already one short (B -1 -> -2 by `try`'s colour check), an effective 36th land drop, and an instant-speed death-and-return against destroy.",
+   "orphans_stack": [],
+   "difficulty": "contested",
+   "citations": [
+    {
+     "rule": "strategy:conversion.quiet-contributors",
+     "quote": "before cutting, name the channel the card feeds and the figure that would fall without it"
+    }
+   ]
+  },
+  {
+   "card": "Deadly Rollick",
+   "why": "Interaction is 16 copies against a floor of 8, and most of it re-buys off Meren.",
+   "cost_of_cutting": "Of the deck's creature answers, Rollick is the one that exiles a creature; the others destroy, sacrifice or shrink. It is also free with Meren out, and it answers indestructible and recursive threats at instant speed. The goldfish cannot see it.",
+   "orphans_stack": [],
+   "difficulty": "painful",
+   "citations": [
+    {
+     "rule": "strategy:conversion.quiet-contributors",
+     "quote": "before cutting, name the channel the card feeds and the figure that would fall without it"
+    }
+   ]
+  }
+ ],
+ "add_candidates": [
+  {
+   "card": "Persist",
+   "closes": "CHEAP REANIMATION",
+   "source": "pool",
+   "why": "A two-mana reanimation spell for Archon, Grave Titan, Massacre Wurm, Noxious Gearhulk and Cavalier (not Kokusho, which is legendary). It would be a fourth card in the cheap-reanimation component. The pilot ran it from V5 and CUT it in V21 for the sacrifice package. What has changed since: V29 swapped Victimize for Cauldron of Essence, which kept the group at four, and V30 cut Necromancy, so cheap reanimation went from four cards to three, and the pilot's V31 goal is a fatty by turn six. NOT a clear upgrade: `try` against Altar of Dementia reads a trade, a 6+ drop out by T6 14.2% -> 16.1% [+1.6, +2.2] against experience 5+ by T6 27.5% -> 24.8% [-3.0, -2.3]. The skeptic's re-run against Malakir Rebirth also trades. Hold it until games show a fatty stranded in the yard.",
+   "evidence": {
+    "combo_lines_opened": []
+   },
+   "natural_cut": "Altar of Dementia",
+   "bracket_delta": {
+    "before": 3,
+    "after": 3
+   },
+   "citations": [
+    {
+     "rule": "strategy:deckbuilding.redundancy-vs-tutors",
+     "quote": "A tutor is \"essentially an additional\ncopy of any card in our deck\" (Commander Mechanic): k tutors plus the card act\nlike k+1 copies of *every* card."
+    }
+   ]
+  }
+ ],
+ "open_questions": [
+  {
+   "question": "Do Reassembling Skeleton + Phyrexian Altar + Pawn of Ulamog, and Yawgmoth + Zulaport Cutthroat + Pawn of Ulamog, loop as Spellbook says, with no commander assumed?",
+   "settled_by": "resolve-stack",
+   "why_it_matters": "These would be the deck's combo finishers; none has a passing stack, so none is asserted."
+  },
+  {
+   "question": "Does Winding Constrictor make Persist's -1/-1 counter two counters?",
+   "settled_by": "resolve-stack",
+   "why_it_matters": "It sizes the Persist add: Archon 6/6 to 4/4 is fine, and a small body could die."
+  },
+  {
+   "question": "How often does a binned fatty sit in the yard on turns five and six with no reanimation spell to return it?",
+   "settled_by": "goldfish",
+   "why_it_matters": "This decides whether the 3-card cheap-reanimation component is the real limit. The goldfish does not read self-mill or retrace, so the yard side of THE EARLY FATTY LINE is undercounted."
+  },
+  {
+   "question": "Do Victimize or Dread Return (flashback: sacrifice three creatures) read better than Persist against the same cut? Neither has been screened.",
+   "settled_by": "goldfish",
+   "why_it_matters": "Only one add has been screened against the cheap-reanimation gap; the no-change call should not rest on a single screen."
+  }
+ ],
+ "gaps": [
+  "No games are logged on V34 or any earlier version, so no axis here has met a table; the protection and graveyard-hate exposures in particular wait on the first games.",
+  "deck_recon.json is dated 2026-11-23 and was used as context only (protection light across the aggregate, Victimize 71% and Reanimate 59%); no add rests on it.",
+  "The goldfish cannot see Deadly Rollick or Dance of the Dead, so no instrument prices those; no Forge run exists on V34, and engine.json lists 17 AI:RemoveDeck cards, so any run would be a floor.",
+  "Card-advantage's real size depends on Unshakable Tail's investigate trigger, which engine.json records as unmapped; no figure counts the Clues."
+ ],
+ "skeptic": {
+  "verdict": "pass",
+  "findings": [
+   {
+    "where": "add_candidates[0]",
+    "status": "supported",
+    "note": "Round-2 miscount fixed. The entry now reads 'V29 swapped Victimize for Cauldron of Essence, which kept the group at four, and V30 cut Necromancy, so cheap reanimation went from four cards to three'. That matches the V28 list I rebuilt from versions.json (Reanimate, Animate Dead, Victimize, Necromancy), the V29 swap of Victimize for Cauldron, and the V30 cut of Necromancy. The V5/V21 Persist history, the study 010 goal and the try figures (re-run in round 1) are unchanged and still hold."
+   },
+   {
+    "where": "engine.single_points_of_failure[0]",
+    "status": "supported",
+    "note": "The round-1 miscount is fixed. The audit's eight by_role closers are split correctly (4 to the battlefield, 2 to hand, 2 lands). The decklist confirms none is in V34. The history matches versions.json: Victimize out in V29, Sheoldred, Whispering One out in V33, Dread Return out in V12 (the entry does not claim otherwise). Studies 026 and 027 both have the call no-change. The new quote from strategy:deckbuilding.redundancy-vs-tutors is verbatim, and the reading now honours its tutor clause. 'Soft point' is the right weight next to 0.345/0.499 and 0.233/0.368."
+   },
+   {
+    "where": "engine.components[4]",
+    "status": "supported",
+    "note": "The claim that the assisted model credits only Demonic and Vampiric Tutor is correct. goldfish_metrics' own definition counts a CAST tutor that fetches to hand or top, and excludes activated, ETB and death-triggered tutors and land fetches. Of the 8 tutors, Entomb and Buried Alive go to the yard, Fauna Shaman and Fiend Artisan are activated, Formidable Speaker is ETB and Sakura-Tribe Elder fetches a land. That leaves Demonic and Vampiric, so calling 0.368 a floor is fair."
+   },
+   {
+    "where": "axes[8]",
+    "status": "supported",
+    "note": "The verdict is now 'adequate' and cites 'Commander Deck Maker: 2-4 protection generic, 4-6 combo, 6-8 Voltron', which is verbatim from strategy:deckbuilding.interaction-suite and fits the whole section. The Yawgmoth probe is answered correctly: oracle 'Protection from Humans' covers only himself. The command-zone reading matches CR 903.9a/903.9b, and the brief states that experience counters survive her removal."
+   },
+   {
+    "where": "engine.single_points_of_failure",
+    "status": "supported",
+    "note": "The Meren entry is removed. lean_into[0] still cites strategy:conversion.availability, and there it is used for what the section actually says (the commander as the most repeatable engine)."
+   },
+   {
+    "where": "verdict",
+    "status": "supported",
+    "note": "'Every add screened' is withdrawn. The verdict now names the single screen plus my Malakir re-run, and shows 0.233 unassisted next to 0.368 assisted (floor). The new open_questions[3] makes the no-change call wait on screening Victimize and Dread Return. All quoted figures match goldfish_metrics and deck-audit (sha f99f35ec, current)."
+   },
+   {
+    "where": "engine.components[1]",
+    "status": "supported",
+    "note": "Fell Stinger is out (it is an exploit creature and eats a body). Ozox, the Clattering King is in. Bitterbloom Bearer, Hangarback Walker, Wriggling Grub and Ozox are all in decklist.txt, and their oracle text makes or recurs bodies."
+   },
+   {
+    "where": "decklist membership (whole artifact)",
+    "status": "supported",
+    "note": "I scanned every corpus card name in the artifact against decklist.txt. The names not in the deck are Persist, Dance of the Dead, Victimize, Dread Return, Whip of Erebos, Sheoldred, Whispering One, Eternal Witness, Life from the Loam, Aftermath Analyst, Necromancy and Rest in Peace. Each is presented as a candidate, a closer the audit lists, history, or an opponent's card, never as in the list. Every card named as in the 99 is in it."
+   },
+   {
+    "where": "axes[0..15].measured",
+    "status": "supported",
+    "note": "The values are unchanged from round 1 and still equal today's deck-audit. Freshness is current for goldfish_metrics, mana_analysis and bracket_report."
+   },
+   {
+    "where": "cut_candidates[0..2]",
+    "status": "supported",
+    "note": "Unchanged since round 1, and each still holds. Altar of Dementia's self-mill is unread (model-coverage: sacrifice and target only) and its try deltas reproduce. Malakir Rebirth's B -1 -> -2 reproduces and the deck stays at 35 counted lands. Deadly Rollick is the only creature answer that exiles, and it is invisible to the goldfish. None is in stack 001."
+   },
+   {
+    "where": "whole artifact (round 3)",
+    "status": "supported",
+    "note": "Nothing else moved. validate-diagnosis passes. The 16 axis values (35, 41, 4, -1, 8, 3, 16, 2, 2, 6, 40, 5, 0.909, 2, 3, 8) and verdicts are as in round 2. There is one single point of failure, the same three cuts, four open questions, and the fodder, cheap-reanimation and protection readings match round 2 word for word."
+   }
+  ],
+  "iterations": 3
+ }
 }
