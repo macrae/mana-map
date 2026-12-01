@@ -153,6 +153,12 @@ def prompt(slug: str, card: dict) -> str:
     image must carry NO text or frame: the renderer draws both, so a typo fix never costs a
     regeneration."""
     sc = style_card(slug, card.get("num"))
+    if not sc and sandbox.path(slug, f"art/{card.get('num')}/style-card.md").exists():
+        # A style card whose section B cannot be found would otherwise send the bare art
+        # direction and the generator paints the house default (2026-12-01: a "## B."
+        # heading glued onto a table row cost a paid round of the wrong card).
+        raise ValueError(f"#{card.get('num')}: art/{card.get('num')}/style-card.md has no "
+                         "'## B.' section on its own line -- nothing to send; fix the style card")
     parts = [style(slug),
              f"Card: {card['name']} — {card['type_line']}.",
              sc or f"Scene: {card['art_direction']}",

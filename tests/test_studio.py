@@ -308,6 +308,17 @@ def test_only_the_style_cards_own_description_reaches_the_prompt(private):
     assert "no text" in p
 
 
+def test_a_style_card_whose_section_b_is_lost_refuses_instead_of_sending_nothing(private):
+    """2026-12-01: a '## B.' heading glued onto the end of a table row made style_card() find
+    no section B, and the prompt silently fell back to the bare art direction: a paid round
+    painted the house default. A style card that exists but has no B must refuse."""
+    card = _set_with_card(private)
+    sc = private / "demo" / "art" / "5" / "style-card.md"
+    sc.write_text(STYLE_CARD.replace("\n## B.", " ## B.", 1))
+    with pytest.raises(ValueError, match="no '## B.' section"):
+        art.prompt("demo", card)
+
+
 def test_references_are_base_images_then_the_tied_people_and_never_outside_the_set(private):
     card = _set_with_card(private, tie="Sean and Levi")
     root = private / "demo"
