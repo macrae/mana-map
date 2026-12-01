@@ -1,302 +1,273 @@
 {
   "slug": "heliod",
-  "decklist_sha256": "f7e21dc6a8bba6f179946d50e25c03ae6c360fecb19ec13d141103e85228ccad",
+  "decklist_sha256": "af955bed48de85e0ef83e88b102edba4eb6ee759eca13a1cf47c9b9cac13c37a",
   "emergency": [
     {
-      "condition": "wipe",
-      "condition_text": "A sweeper is on the stack, or an opponent holds four untapped mana in their own main phase, and Heliod is on the battlefield.",
+      "condition": "removal",
+      "condition_text": "A spell or ability is about to take Heliod off the battlefield, or just has, and the discount and the flash grant go with him.",
       "indications": [
-        "Heliod is on the battlefield and Supreme Verdict or Day of Judgment is in your own hand.",
-        "An opponent has four or more untapped mana in their precombat main phase and has cast nothing.",
-        "Greater Auramancy is on the battlefield, so Heliod has shroud and neither Karametra's Blessing nor Guardian of Faith can be aimed at him.",
-        "The sweeper exiles rather than destroys. Ten of Heliod's fifty battlefield exits across 120 Forge games went to exile, which indestructible does not answer.",
-        "Your board is Heliod plus one blocker and the rest of your permanents are enchantments and artifacts."
+        "An opponent casts a targeted spell or ability and Heliod is a legal target.",
+        "An opponent casts a spell that makes each player sacrifice a creature, and Heliod is your only creature.",
+        "You have just countered a spell an opponent cared about and Heliod is unprotected. In log 003 the removal came on the very next play.",
+        "A counter war is on the stack and you are about to cast targeted removal of your own. In log 001 your Swords to Plowshares was redirected onto Heliod.",
+        "Greater Auramancy is on the battlefield. Heliod is an enchantment on both faces, so he has shroud: their targeted removal cannot reach him, and neither can your Karametra's Blessing, Guardian of Faith or Clever Concealment.",
+        "Heliod is in the command zone and your hand holds two or more spells with a generic cost."
       ],
       "immediate": [
-        "Count what the wrath takes. If it takes Drift of Phantasms and nothing else, pass and let it resolve.",
-        "Cast Teferi's Protection for {2}{W} when the sweeper exiles, or when it takes more than creatures. It does not target, so Greater Auramancy does not stop it, and every permanent you control phases out.",
-        "Destroy your own Greater Auramancy when Teferi's Protection is not in hand. Disenchant costs {1}{W}; Cathar Commando flashes in for {1}{W} and sacrifices for {1}. Auramancy grants shroud to other enchantments and not to itself, so both can target it.",
-        "Cast Karametra's Blessing for {W} on Heliod once Auramancy is off the battlefield. He is an enchantment creature on both faces, so he gains hexproof and indestructible until end of turn.",
-        "Cast Guardian of Faith for {1}{W}{W} instead when the sweeper only destroys and you need two creatures back. It has flash and phases out other target creatures you control."
+        "Counter the removal if you hold a counter that hits it: Dovin's Veto ({W}{U}, cannot be countered) or Force of Negation (free on an opponent's turn by exiling a blue card) for a noncreature spell; Counterspell, Arcane Denial, Archmage's Charm or Pact of Negation for anything else.",
+        "Pay {U/P} with {U} or 2 life and point Spellskite at it. Spellskite changes the spell's target, so it works while Greater Auramancy gives Heliod shroud.",
+        "Cast Dawn's Truce for {1}{W}. Heliod gains hexproof, so the opponent's spell loses its target. Truce does not target, so it works through Greater Auramancy.",
+        "Cast Karametra's Blessing for {W} on Heliod when Auramancy is not on the battlefield. He is an enchantment creature, so he gains hexproof and indestructible until end of turn.",
+        "Let him go to the command zone when none of the four is in hand. Do not trade a second card into a spell you cannot stop."
       ],
       "subsequent": [
-        "Rebuild the enchantments before the creatures. Rhystic Study, Smothering Tithe, Gleaming Splendor, Howling Mine and Propaganda all survive a creature wrath.",
-        "Cast your own Supreme Verdict before you recast Heliod, never after. Log 002 is the game where that order was reversed.",
-        "Recast Greater Auramancy for {1}{W} ahead of Heliod when the table's removal is targeted, and hold it in hand while a second sweeper is unaccounted for and Karametra's Blessing is your answer.",
-        "Recast Heliod for {2}{W}{W} plus the commander tax and return one of the ten non-God enchantments from your graveyard with the enters trigger.",
-        "Rebuild to two permanents, not five, and keep casting at instant speed off Leyline of Anticipation while Heliod is away."
+        "Recast Heliod at the tax on your next turn when your hand holds generic-cost spells. Do not abandon the commander line after one removal; that was the error in log 003.",
+        "Return Rhystic Study, Smothering Tithe or Greater Auramancy with his enters trigger, in that order of need: Auramancy first if the table has shown targeted removal twice.",
+        "Cast Leyline of Anticipation while Heliod is away. It is the flash grant that does not need him.",
+        "Keep digging for Approach of the Second Sun at full price while you wait. Log 003 won this way with Heliod gone.",
+        "Before your next counter on a table favourite, put Auramancy or a held Dawn's Truce behind Heliod first."
       ],
-      "notes": "Greater Auramancy is the exception that bites on this page. It grants shroud to other enchantments you control, Heliod is an enchantment creature on both faces, and shroud stops your own targeting as well as theirs — so the deck's two answers to a wrath on the commander, Karametra's Blessing and Guardian of Faith, are both illegal targets while Auramancy is out. The way back is that Auramancy does not grant itself shroud: Disenchant, Cathar Commando and Loran of the Third Path can each destroy your own. There are no Auras in the 99, so Auramancy's second line does nothing here.",
+      "notes": "Greater Auramancy is the exception that bites. It stops every targeted answer an opponent has to Heliod, and it also stops three of yours: Karametra's Blessing, Guardian of Faith and Clever Concealment all target. With Auramancy out, the removal that still reaches Heliod is the kind that does not target: a sacrifice effect or a sweeper. Against a sacrifice effect, have a second creature on the battlefield; flash in Faerie Mastermind or Guardian of Faith in response, and give the sacrifice that creature or Spellskite.",
+      "grounded_in": [
+        "log:001",
+        "log:003"
+      ]
+    },
+    {
+      "condition": "wipe",
+      "condition_text": "A sweeper is on the stack, or you are about to cast your own, and Heliod or a Crawler is on the battlefield.",
+      "indications": [
+        "Supreme Verdict or Austere Command is in your own hand and Heliod is on the battlefield or about to be.",
+        "An opponent casts Supreme Verdict. It cannot be countered, so your counters are dead cards against it.",
+        "The sweeper exiles rather than destroys. Indestructible from Dawn's Truce does not stop exile; phasing does.",
+        "Your engine is Rhystic Study, Smothering Tithe, Howling Mine, Font of Mythos, Dictate of Kruphix, Propaganda and Ghostly Prison. A creature wipe takes none of them.",
+        "An opponent has four or more mana open in their own main phase and has cast nothing."
+      ],
+      "immediate": [
+        "If the wipe is yours, cast it before Heliod, never after. In log 002 Supreme Verdict killed your own commander.",
+        "Counter a wipe that can be countered: Counterspell, Dovin's Veto, Force of Negation, Pact of Negation or Archmage's Charm.",
+        "Cast Dawn's Truce for {1}{W} with the gift promised when the sweeper destroys. Every permanent you control becomes indestructible, Heliod included, through Greater Auramancy.",
+        "Flash in Guardian of Faith for {1}{W}{W} to phase out Heliod and your other creatures when the sweeper exiles and Auramancy is off the battlefield.",
+        "Cast Clever Concealment for {2}{W}{W} (convoke helps pay) to phase out Heliod and your enchantment engines when Austere Command takes enchantments, and Auramancy is off the battlefield."
+      ],
+      "subsequent": [
+        "Recast Heliod when the board is one you want to keep. His enters trigger returns one non-God enchantment from your graveyard.",
+        "Rebuild the taxers before Smothering Tithe: Propaganda and Ghostly Prison first, then Tithe.",
+        "Redeploy one Crawler, not both. Psychosis Crawler is the cut vertex of the drain line; one removal spell ends it.",
+        "Hold the second sweeper until another seat's board is the reason to cast it."
+      ],
+      "notes": "Read the sweeper's modes before you answer it. A creature wipe leaves Rhystic Study, Smothering Tithe, Propaganda and Ghostly Prison standing; a wipe that names enchantments, such as Austere Command in that mode, takes Heliod and the engine together. If it destroys, Dawn's Truce with the gift covers both. Concealment and Guardian of Faith both target, so they fail through your own Greater Auramancy.",
       "grounded_in": [
         "log:002"
       ]
     },
     {
-      "condition": "removal",
-      "condition_text": "Heliod is the target, or the spell you just cast is being answered.",
-      "indications": [
-        "A removal spell is on the stack with Heliod as its target. Targeted removal is 22 of his 43 attributed exits across 120 Forge games, against 16 opposing wraths and 5 of your own.",
-        "Greater Auramancy is not on the battlefield and Heliod has been out a full turn.",
-        "The stack is two objects deep and both of them are yours to lose.",
-        "One opponent has held two or more untapped mana across a full turn cycle and cast nothing.",
-        "Rhystic Study, Smothering Tithe or Gleaming Splendor is the target and Heliod is not."
-      ],
-      "immediate": [
-        "Say the untapped mana at every seat out loud before you respond.",
-        "Counter it with Fierce Guardianship for no mana while you control a commander. It counters target noncreature spell, which covers every instant and sorcery aimed at Heliod — including the Swords to Plowshares Alex redirected onto him in log 001.",
-        "Cast Karametra's Blessing for {W} on Heliod when the counter is not in hand and Greater Auramancy is not on the battlefield.",
-        "Cast Guardian of Faith for {1}{W}{W} instead when the removal exiles. Phasing answers an exile; the Blessing's indestructible does not.",
-        "Let Heliod go when you hold none of those, and keep the counter for a spell that wins the game or kills you."
-      ],
-      "subsequent": [
-        "Cast Greater Auramancy for {1}{W} at the first window. Ten of the eleven enchantments in the 99 gain shroud, Heliod included, and a spell cannot be redirected onto a shrouded permanent.",
-        "Stop countering after the second exchange in a war you did not start.",
-        "Recast Heliod for {2}{W}{W} plus the tax and take an enchantment out of the graveyard with the enters trigger.",
-        "Cast the rest of the turn without him. Leyline of Anticipation grants the flash; nothing in the 99 replaces the discount."
-      ],
-      "notes": "V12 traded the deck's only Equipment for Greater Auramancy and the protection is differently shaped rather than simply larger. Auramancy covers ten enchantments and the commander at once and needs no equip step, but it has to be on the battlefield before the removal is cast, it does not protect itself, and it takes Karametra's Blessing and Guardian of Faith off Heliod while it is out. Forge has never exercised the response half: across 120 games on the v1.2.1 list, Teferi's Protection was cast 0 times, Guardian of Faith 0 times with 6 discards, and Karametra's Blessing 9 times with 2 resolving on Heliod. The 99 now holds no Equipment and no haste at all, so Kwain, Itinerant Meddler and Loran of the Third Path each wait a turn before they can tap.",
-      "grounded_in": [
-        "log:001"
-      ]
-    },
-    {
       "condition": "combo",
-      "condition_text": "An opponent is assembling a line that ends the game and you are not close to a second Approach.",
+      "condition_text": "An opponent is assembling, tutoring for, or has cast a piece of a one- or two-card win.",
       "indications": [
-        "One seat tutors and the card it found does not go to the battlefield.",
-        "The table is attacking you and leaving the seat with the engine alone.",
-        "You hold a counter and cannot pay for it. Interaction sits in hand 0.929 of the time at turn six and is castable 0.627.",
-        "The line runs through a graveyard or a land.",
-        "A seat casts one permanent and the other two seats stop attacking it."
+        "An opponent tutors and puts the card on top or in hand.",
+        "An opponent's commander is a one-card engine you have seen win before. In log 002 Oliver's one-card line won while the table attacked you.",
+        "Your symmetric draw has given that seat three or more extra cards this round.",
+        "The seat holds mana open past what its board needs."
       ],
       "immediate": [
-        "Stop saving mana for your own turn. Untap and hold {U}{U} through the combo seat's whole turn.",
-        "Counter the first piece, not the payoff. Swan Song costs {U} and counters an enchantment, instant or sorcery; An Offer You Can't Refuse costs {U} and counters a noncreature spell.",
-        "Use Fierce Guardianship for no mana when the piece is a noncreature spell and Heliod is on the battlefield.",
-        "Overload Cyclonic Rift for {6}{U} when the pieces are already on the battlefield and return every nonland permanent you do not control.",
-        "Name the seat and the card to both other players when you cannot stop it yourself."
+        "Cast Teferi, Time Raveler when you can. His static holds every opponent to sorcery speed, so an instant-speed win or protection spell becomes a main-phase play you see coming.",
+        "Hold a counter for the piece, not for the tutor. Dovin's Veto cannot be countered back; Force of Negation is free on their turn.",
+        "Cast Silence for {W} in their upkeep or before they move to their main phase when you hold no counter. They cast nothing that turn.",
+        "Remove a resolved piece: Swords to Plowshares or Path to Exile for a creature, Loran of the Third Path for an artifact or enchantment, Otawara, Soaring City or Teferi's -3 to bounce one.",
+        "Stop casting each-player draws: no Vision Skeins, Fascination or Prosperity for the table. Point Stroke of Genius, Blue Sun's Zenith and Mathemagics at yourself."
       ],
       "subsequent": [
-        "Destroy the resolved artifact or enchantment. Disenchant, Cathar Commando and Loran of the Third Path destroy one each; Cyclonic Rift and Otawara, Soaring City bounce one instead.",
-        "Concede the pieces you cannot reach and race. Artifacts, creatures and enchantments are the classes this deck answers.",
-        "Go back to holding one counter a turn cycle once the piece is answered.",
-        "Cast the first Approach of the Second Sun at the next window instead of adding a fourth gift piece."
+        "Become the beatdown against this seat. Fire the first Approach of the Second Sun now, unprotected. If it is countered you lose one card and the seat has spent an answer.",
+        "Re-count the second Approach's cost each turn: {max(6-N,0)}{W} under the Warped Eclipse, N the cards opponents have drawn this turn (stack 007).",
+        "Keep Forced Fruition in hand while this seat is in the game. Each of its spells would draw that player seven.",
+        "Pay Pact of Negation's {3}{U}{U} at your next upkeep. Heliod's discount does not reduce it; it is not a spell. Cast Pact only when five mana, two of it blue, will be untapped at that upkeep."
       ],
-      "notes": "A counter you win is not a game you win. In log 001 the pilot countered at the right moments, lost the one exchange that mattered and lost the game; in log 002 Oliver assembled a one-card Cranko line while the table beat on the pilot. Against a one- or two-card combo seat the plan is to be first, and the stage that ends the game here holds a single card.",
+      "notes": "Pact of Negation is the exception that bites. It is free on the stack and costs {3}{U}{U} at your next upkeep, a trigger the discount does not touch. Cast it to stop a combo with four lands and you lose the game at your upkeep. The exception to the exception: if the same turn you cast the winning Approach, the upkeep never comes.",
       "grounded_in": [
-        "log:001",
         "log:002"
       ]
     },
     {
       "condition": "mana-drought",
-      "condition_text": "You have missed a land drop and the cast you need is {6}{W} on two separate turns.",
+      "condition_text": "You are short of lands or colours, or an opponent's mass land destruction is on the stack.",
       "indications": [
-        "Turn six arrives and you are on five lands. The goldfish hits its land drop 0.875 at turn three, 0.727 at turn four and 0.536 at turn six.",
-        "benchmark.json puts the missed-land-drop rate at 0.254 with its worst turn at six.",
-        "Mean available mana crosses seven between turn seven (6.411) and turn eight (7.062), with the commander's discount switched off in the model.",
-        "A colour is missing rather than a land: 24 white and 27 blue sources against a Karsten target of 36 each, and 20 white to 23 blue among the lands.",
-        "Interaction is in hand and is not castable. Those two rates are 0.929 and 0.627 at turn six."
+        "You are on two lands on turn four. The goldfish hits the fourth land drop in 78% of games, so one in five games starts here.",
+        "No white source for Heliod's {2}{W}{W}. White is the binding colour: on curve in 74% of games against blue's 87%.",
+        "An opponent casts a spell that destroys every land.",
+        "Smothering Tithe or Gleaming Splendor is in your hand."
       ],
       "immediate": [
-        "Play the untapped land. Irrigated Farmland and Temple of Enlightenment enter tapped; hold them for a turn you are not casting.",
-        "Crack Flooded Strand for the colour you are short of, not for the land you would rather own.",
-        "Cast a rock ahead of a gift piece. Sol Ring, Arcane Signet, Azorius Signet, Talisman of Progress, Thought Vessel, Mind Stone and Decanter of Endless Water are the seven.",
-        "Resolve Smothering Tithe for {3}{W}. Every opponent draw is a Treasure unless that seat pays {2}, and Treasure is the only mana in this deck that banks across turns.",
-        "Stop holding a counter you cannot cast and spend the mana on the gift."
+        "If mass land destruction is on the stack and Smothering Tithe is in hand, let it resolve. Cast Tithe on your next turn while the table redraws for lands. That is the pilot's rule 1 after log 003.",
+        "Counter the land destruction when Tithe is not in hand and your counter costs two or less.",
+        "Cast the rocks first: Sol Ring, Arcane Signet, Azorius Signet, Talisman of Progress, Fellwar Stone. Each is a generic cost Heliod's discount reduces.",
+        "Pay the {U/P} in Heliod's transform with 2 life, and the {U/P} on Spellskite the same way, when blue is short.",
+        "Tap Mana Confluence or City of Brass for the colour you lack; each costs 1 life."
       ],
       "subsequent": [
-        "Cast Gleaming Splendor for {1}{W} behind a draw-step gift. One Treasure per opponent per turn cycle costs you nothing after the {1}{W}.",
-        "Pay the Phyrexian half of the flip with two life when blue is short. The flip is {3}{U/P}.",
-        "Sacrifice Mind Stone for {1} and a card once seven mana is on the table and the colourless is spare.",
-        "Tap Mikokoro, Center of the Sea for {C} rather than paying its {2} to draw, until the land drops are landing again.",
-        "Count to seven twice before you cast the first Approach. The bill is {6}{W} on two separate turns."
+        "Flip Heliod before you spend mana elsewhere. Under the Warped Eclipse every opponent draw cuts the next spell's generic cost by {1}.",
+        "Activate Gleaming Splendor ({2}{W}) in an opponent's turn after a draw step in which they drew exactly one card. Target that opponent and yourself: their card is their second this turn, and you get a Treasure.",
+        "Hold Pact of Negation. Its upkeep cost is five mana and a drought cannot pay it."
       ],
-      "notes": "No logged game is filed under mana-drought; both losses are filed elsewhere, so this page is not grounded in a game. It rests on benchmark.json, goldfish_metrics.json and mana_analysis.json, all three of them measured on this list. Add the pilot's own correction from log 002 before you decide you cannot afford the cast: \"with the treasure and the discount it is two or three, not seven.\" Count the Treasure on the table and the cards your opponents have drawn this turn, then read the price.",
-      "grounded_in": []
+      "notes": "The discount reduces generic costs on spells only. It does not touch Heliod's own {3}{U/P} transform, Gleaming Splendor's activation, Faerie Mastermind's activation or Pact of Negation's upkeep. In a drought, count those at full price.",
+      "grounded_in": [
+        "log:003"
+      ]
     },
     {
       "condition": "stalled",
-      "condition_text": "The table is drawing, you are alive, and Approach of the Second Sun is not in hand.",
+      "condition_text": "The game is long, nobody is winning, and you have not found or cast Approach of the Second Sun.",
       "indications": [
-        "Turn eight or later and Approach of the Second Sun has not been cast once.",
-        "Long-Term Plans or Mystical Tutor has been in your hand for two turns.",
-        "The gift is online and nothing converts it: no Rhystic Study, no Smothering Tithe, no Gleaming Splendor, no Consecrated Sphinx.",
-        "Win-condition access assembles 0.494 and 0.364 by turn six, while the table draw engine assembles 0.921 at a mean turn of 2.434.",
-        "You are holding cards you are not spending while two opponents build boards you cannot block."
+        "Turn eight and the first Approach has not been cast. The goldfish casts it by turn eight in 53% of unopposed games.",
+        "Long-Term Plans, Mystical Tutor, Personal Tutor or Solve the Equation is in hand and unused.",
+        "The first Approach resolved and sits seventh from the top.",
+        "Your library is under twenty cards and the table is still drawing off Font of Mythos or Howling Mine.",
+        "Heliod is in the command zone and you have not recast him."
       ],
       "immediate": [
-        "Cast Long-Term Plans for {2}{U} the turn you draw it and put Approach of the Second Sun third from the top.",
-        "Cast Mystical Tutor for {U} at the end step before your turn when Long-Term Plans is not in hand, and put Approach on top.",
-        "Transmute Drift of Phantasms for {1}{U}{U} and fetch Long-Term Plans. Transmute finds mana value three, and Enlightened Tutor finds artifacts and enchantments, so neither reaches a seven-mana sorcery.",
-        "Cast the first Approach the turn you can pay {6}{W}. It gains 7 life and goes seventh from the top.",
-        "Count your draws per turn cycle from that moment. Seven of them returns the card without a second tutor."
+        "Cast the tutor now. Long-Term Plans puts Approach third from the top; Mystical or Personal Tutor at an opponent's end step puts it on top for your draw. In log 002 you held Long-Term Plans and the window closed.",
+        "If the first Approach is seventh from the top, reach it: Scroll Rack swaps your hand for the top cards, Sensei's Divining Top sets the top three, Dig Through Time sees seven.",
+        "Recast Heliod at the tax when he is in the command zone. In log 003 you never did and held a hand of discount cards uncast.",
+        "Count your library before any each-player draw. Cast no Fascination, Prosperity or Mathemagics that would leave you under ten cards."
       ],
       "subsequent": [
-        "Convert the gift before you add to it. Rhystic Study, Mystic Remora, Smothering Tithe, Consecrated Sphinx, Faerie Mastermind, Gleaming Splendor and Teferi's Ageless Insight are the seven that make a symmetric draw one-sided.",
-        "Stop deploying gift pieces once two are on the battlefield.",
-        "Cast Prosperity or Skyscribing only with a converter already down.",
-        "Flip Heliod for {3}{U/P} so the second cast can happen on an opponent's turn."
+        "Cast the first Approach as bait at the first opening. It gains you 7 life and costs only the card if it is countered.",
+        "Set up Triskaidekaphile: at the last end step before your turn, size Stroke of Genius so your hand is exactly thirteen at your upkeep.",
+        "Play Mystic Sanctuary untapped when a countered Approach is in your graveyard and you control three other Islands. It puts Approach on top. This route has no stack scenario yet.",
+        "Hold Remand and Venser, Shaper Savant for an opponent's spell, not your own Approach. The self-recast line has no stack scenario yet."
       ],
-      "notes": "In log 002 the pilot held Long-Term Plans because he read Approach as a seven-drop, waited, and the window closed. The Forge record on the v1.2.1 list says the same thing from the other side: 39 Approach casts across 120 games, 12 games reached a second cast, and the record attributes 12 of its 20 wins to the effect of the card. No opponent countered an Approach across all 39 casts. The deck's record at the table is 0 wins and 2 losses over two logged games, and the goldfish reaches turn ten without a kill in 0.865 of 10,000 games — which is why this page's procedure is a tutor and not a board.",
+      "notes": "Approach goes seventh from the top, and Font of Mythos gives you three cards every draw step, so your third draw step under Font draws it with no tutor. Every other draw you take in between moves it closer. Watch the library: the deck that draws the table also draws itself out.",
       "grounded_in": [
-        "log:002"
+        "log:002",
+        "log:003"
       ]
     },
     {
       "condition": "politics",
-      "condition_text": "Two seats are attacking you and the third is being left alone.",
+      "condition_text": "The table has decided you are the threat, or you are about to give it a reason to.",
       "indications": [
-        "Smothering Tithe has resolved and you control no creatures.",
-        "Two opponents attack you on consecutive turns and neither attacks the other.",
-        "You have countered two spells from the same seat.",
-        "You have asked for Rhystic Study's {1} three times in one turn cycle.",
-        "You flipped Heliod and cast nothing afterwards."
+        "Smothering Tithe is on the battlefield and your board has no taxer and no blocker. In log 002 it made you the target at once.",
+        "You are about to counter a spell the table wants to resolve.",
+        "Your hand is past ten cards under The Second Doctor, Folio of Fancies or Triskaidekaphile.",
+        "Two or more opponents attack you in the same round."
       ],
       "immediate": [
-        "Name the seat with the fastest board out loud, and name what it is doing.",
-        "Take The Second Doctor's end-step trigger. Each opponent who draws cannot attack you or your permanents during their next turn.",
-        "Activate Kwain, Itinerant Meddler or Temple Bell before you pass. A card and a life to each seat costs you nothing you were spending.",
-        "Deploy Propaganda for {2}{U} or Ghostly Prison for {2}{W}. Each attacker costs that seat {2}.",
-        "Stop countering spells that do not win the game or kill you."
+        "Put Propaganda or Ghostly Prison down before Smothering Tithe. Without one, hold Tithe in hand.",
+        "Put protection behind Heliod before you counter a table favourite: Greater Auramancy on the battlefield, or Dawn's Truce held with {1}{W} open. That is the pilot's rule 3 after log 003.",
+        "Let a spell resolve that hurts another seat more than you. Save the counter for your answers to Approach.",
+        "Give the gift when you cast Dawn's Truce, and draw for the table with The Second Doctor at your end step. Each opponent who takes the card cannot attack you next turn."
       ],
       "subsequent": [
-        "Hold Smothering Tithe until you control a blocker, or until a wrath has already happened.",
-        "Lead with Gleaming Splendor instead when both are castable. It costs {1}{W} against the Tithe's {3}{W}, it takes nothing from anybody, and it makes Treasure off cards the table was drawing already.",
-        "Let the taxers deter. Propaganda, Ghostly Prison and Archangel of Tithes charge per attacker and show no card from your hand.",
-        "Name the seat you want to stop attacking you when you tap Loran of the Third Path, and give them the card.",
-        "Point the table at the combo seat every turn until somebody attacks it."
+        "Name the seat ahead of you out loud when you are not the threat.",
+        "Target the seat that is attacking someone other than you with Gleaming Splendor's draw.",
+        "Keep instant-speed mana open on every opponent's turn so the counter is respected without being cast."
       ],
-      "notes": "The gift reads as generosity for exactly as long as nothing you control looks like a clock. Nine of the ten gift permanents hand the whole table cards, and across 120 Forge games this seat's combat damage to players had a mean of 3.28 and a median of 0.5, while the most commander damage it ever dealt in one game was 8 and it was never lethal. The table's read that you are harmless is correct until the second Approach. In log 002 the Tithe landed on an empty board and made the pilot the target on the spot.",
+      "notes": "The gift reads as generosity until the hoard shows. Smothering Tithe with a Treasure pile, a resolved Forced Fruition and a hand of fifteen are the three tells that end it. Spend them late.",
       "grounded_in": [
-        "log:002"
+        "log:002",
+        "log:003"
       ]
     },
     {
       "condition": "raced",
-      "condition_text": "A flying board is attacking and you cannot block it.",
+      "condition_text": "An opponent's clock will kill you before the second Approach is castable.",
       "indications": [
-        "One opponent's board is fliers and your blockers are on the ground.",
-        "You are below 25 life on turn eight.",
-        "Kefnet the Mindful is on the battlefield and your hand is under seven cards, so he cannot block.",
-        "Across 120 Forge games this seat took a mean of 37.92 combat damage with a median of 30.5.",
-        "heliod was eliminated in 74 of those 120 games, 61 of them to damage: giada-angels 43, abaddon 11, baylen-tokens 7."
+        "You will take lethal within two of their turns and no taxer is down.",
+        "The goldfish puts the median Approach win on turn nine, unopposed. A table that kills by turn seven is ahead of it.",
+        "The attacking seat has fliers or evasive creatures and you have no blocker.",
+        "Your draw engines are feeding the attacker's hand."
       ],
       "immediate": [
-        "Count the damage on the board against your life total and decide whether you have one more turn or two.",
-        "Cast the sweeper when the threat is creatures. Supreme Verdict costs {1}{W}{W}{U} and cannot be countered; Day of Judgment costs {2}{W}{W} and can.",
-        "Deploy Propaganda for {2}{U} or Ghostly Prison for {2}{W} when the sweeper is not in hand. Each charges that seat {2} for each creature attacking you.",
-        "Cast Secure the Wastes for {X}{W} at the end step before the attack. It is an instant and every token blocks once.",
-        "Channel Eiganjo, Seat of the Empire for {2}{W} and deal 4 damage to an attacking creature. The cost drops {1} for each legendary creature you control."
+        "Cast Propaganda or Ghostly Prison this turn. Each blanks every seat's attack on you at once.",
+        "Wipe the attacker's board: Supreme Verdict, Austere Command on creatures, or Winds of Abandon overloaded for {4}{W}{W}.",
+        "Cast the first Approach of the Second Sun now for its 7 life when it is in hand.",
+        "Flash in Guardian of Faith as a blocker, and channel Eiganjo, Seat of the Empire for {2}{W} on an attacker for 4 damage.",
+        "Commit to Approach all-in once you have one turn left: spend everything on tutors and Dig Through Time. Log 003 was won this way under a clock."
       ],
       "subsequent": [
-        "Rebuild the fort rather than a board. Propaganda, Ghostly Prison and Archangel of Tithes assemble 0.509, and 0.370 by turn six, so deploy the first one you draw.",
-        "Block with Drift of Phantasms and Archangel of Tithes. Both fly; Kefnet blocks only while you hold seven cards.",
-        "Buy the turn with The Second Doctor's end-step trigger rather than with a card out of hand.",
-        "Cast the first Approach for the 7 life when life is the resource you are short of."
+        "Cast The Second Doctor and keep it on the battlefield. Every opponent who takes its end-step card cannot attack you next turn.",
+        "Remove the evasive threat with Swords to Plowshares or Path to Exile before you cast another draw spell.",
+        "Stop casting each-player draws until the attacker is answered."
       ],
-      "notes": "No logged game is filed under raced, so this page is not grounded in a game. It rests on the 120-game Forge run against giada-angels, baylen-tokens and abaddon (record b0f44e4a), whose heliod seat is the v1.2.1 list — two versions back, and none of V12's three cards was in it. Read those figures as the shape of the loss and not as a rate for this list.",
-      "grounded_in": []
+      "notes": "Approach's first cast is a fort payment. In a race, the 7 life buys a turn; spend it before you are dead, not after.",
+      "grounded_in": [
+        "log:003"
+      ]
     }
   ],
   "normal": {
     "preflight": {
       "keep": [
-        "Two to four lands with a white source and a blue source among them.",
-        "One gift piece castable by turn three: Howling Mine at {2}, Kami of the Crescent Moon at {U}{U}, Dictate of Kruphix at {1}{U}{U}, Temple Bell at {3}, Kwain, Itinerant Meddler at {W}{U} or Horn of Greed at {3}.",
-        "Something to cast before turn four that is not Approach of the Second Sun.",
-        "No more than two cards costing five or more."
+        "Two to four lands with at least one white source.",
+        "One table-draw or billing piece: Rhystic Study, Smothering Tithe, Howling Mine, Font of Mythos, Dictate of Kruphix, Gleaming Splendor or Faerie Mastermind.",
+        "One counter or one protection piece for Heliod.",
+        "Leyline of Anticipation in the opening seven: begin the game with it on the battlefield."
       ],
       "ship": [
-        "One land, whatever else is in it.",
-        "Six or more lands with no gift piece and no converter.",
-        "A hand of counters with no gift piece.",
-        "Two lands that both enter tapped.",
-        "A hand whose cheapest spell is Heliod.",
-        "A hand whose white spells are Gleaming Splendor and Greater Auramancy. Both cost {1}{W} and both do nothing on an empty board."
+        "Zero or one land, or six or more.",
+        "No white source and no rock that makes white.",
+        "A hand of draw spells with no land past two and no rock."
       ],
-      "note": "Keep for the gift and the mana, not for Heliod. There is no pressure to rush the commander out in this build — the pilot's own line in log 002 — and the goldfish casts him at a median turn of 4 and 0.886 of the time by turn six without a hand being kept for him. Leyline of Anticipation in the opener starts on the battlefield and does not count against the second keep criterion: it grants the flash half of the back face and nothing else."
+      "note": "The goldfish keeps 77% of first sevens and averages 0.28 mulligans. Keep to the engine class, not to Approach: four tutors, Scroll Rack and Dig Through Time find it later."
     },
     "startup": {
       "steps": [
-        "Play a land every turn. The deck hits its turn-three drop 0.875 of the time and its turn-six drop 0.536.",
-        "Cast Mystic Remora on turn one or two when you have {U}. Pay the cumulative upkeep while it draws more than one card a cycle and let it go when it does not.",
-        "Cast the gift piece ahead of the rock on turn two or three. Howling Mine at {2}, Kami of the Crescent Moon at {U}{U} and Dictate of Kruphix at {1}{U}{U} need nothing else on the battlefield.",
-        "Hold Gleaming Splendor until a draw-step gift is down, then cast it for {1}{W}. Its trigger reads an opponent's SECOND card each turn and a natural draw step is one card, so on a bare board it makes nothing. Howling Mine, Font of Mythos, Kami of the Crescent Moon and Dictate of Kruphix each give every opponent a second card on that opponent's own turn; behind any one of them Splendor is one Treasure per opponent per turn cycle.",
-        "Cast Enlightened Tutor for {W} on turn one or two and fetch the gift rather than the converter. It finds Howling Mine, Font of Mythos, Temple Bell, Horn of Greed or Dictate of Kruphix, and the reveal tells the table nothing this early.",
-        "Hold Smothering Tithe until you control a blocker or until a wrath has already happened.",
-        "Pass with mana open rather than casting Heliod on turn four to be casting something."
+        "Turn one or two: land, then Sol Ring, Arcane Signet, Azorius Signet, Talisman of Progress or Fellwar Stone.",
+        "Turn two or three: Propaganda or Ghostly Prison before any biller.",
+        "Turn three: Rhystic Study. Hold Smothering Tithe until a taxer is down.",
+        "Hold one counter's mana open from turn two onward on every opponent's turn."
       ]
     },
     "assembly": {
       "steps": [
-        "Gift first. One of the eleven pieces resolves at a mean turn of 2.434 and the group assembles 0.921. Nothing later in the deck fires until one of them is on the battlefield.",
-        "Converter second. Rhystic Study, Mystic Remora, Smothering Tithe, Consecrated Sphinx, Faerie Mastermind, Gleaming Splendor and Teferi's Ageless Insight turn a symmetric draw one-sided. Gleaming Splendor and Faerie Mastermind read the opponent's second card, so they go behind a draw-step gift and not in front of one.",
-        "Greater Auramancy third, for {1}{W}, and ahead of Heliod. It gives shroud to the other ten enchantments you control and Heliod is one of them, but it has to be on the battlefield before the removal is cast. The price is that Karametra's Blessing and Guardian of Faith can no longer target him; keep Disenchant or Cathar Commando as the way to undo it.",
-        "Heliod fourth, and only behind a counter or behind Auramancy. He costs {2}{W}{W} and 22 of his 43 attributed exits across 120 games were targeted removal.",
-        "Flip him fifth for {3}{U/P}, paying the Phyrexian half with two life when blue is short. The flip is sorcery speed and it is the last sorcery-speed decision you make.",
-        "Fort sixth. Deploy the first of Propaganda, Ghostly Prison or Archangel of Tithes you draw; the group assembles 0.509 and 0.370 by turn six.",
-        "Tutor last, and cast the tutor the turn you can see {6}{W} on the next one. Long-Term Plans puts Approach of the Second Sun third from the top; Mystical Tutor puts it on top."
+        "If you hold a sweeper and the board needs one, cast it before Heliod.",
+        "Cast Heliod for {2}{W}{W} on turn four or five. The goldfish's median is turn four.",
+        "Flip him for {3}{U/P} on your next main phase. It is sorcery speed and the discount does not reduce it.",
+        "Cast Long-Term Plans for Approach of the Second Sun the turn you draw it.",
+        "Cast Howling Mine, Font of Mythos or Dictate of Kruphix the turn before you flip Heliod, so the first flipped turn has opponents' draws to discount."
       ]
     },
     "cruise": {
       "steps": [
-        "Untap with mana open. With the back face on the battlefield you may cast every spell in the deck as though it had flash.",
-        "Activate Temple Bell, Mikokoro, Center of the Sea, Kwain, Itinerant Meddler or Loran of the Third Path on your own turn before you cast anything. Those four and The Second Doctor's end step are the five pieces that feed the discount on your own turn.",
-        "Count the cards each opponent draws in their draw step. That count is the discount on the next spell you cast during that turn.",
-        "Spend Gleaming Splendor's {2}{W} on an opponent's turn and after their draw step, targeting yourself and that opponent. You draw, and their card is their second of the turn. On your own turn it is their first and the second-card triggers stay off. The activation is an ability, so the back face never discounts it.",
-        "Cast the generic-cost artifacts at an opponent's end step. Isochron Scepter and Mind Stone cost {2} and are free behind two opponent draws; Horn of Greed costs {3} and is free behind three.",
-        "Cast Isochron Scepter only with an instant of mana value two or less in hand — the imprint happens as it enters — then activate it for {2} each turn.",
-        "Ask for Rhystic Study's {1} and Mystic Remora's {4} every single time.",
-        "Take The Second Doctor's trigger at your end step and hand out the cards.",
-        "Pass with {U}{U} rather than casting a gift piece you do not need."
+        "Cast everything at opponents' end steps under the flash grant.",
+        "Count N, the cards opponents have drawn this turn, before each spell. Every spell costs {N} less generic.",
+        "Spend the discount on X: Stroke of Genius, Blue Sun's Zenith, Mathemagics, or Walking Ballista as a finisher.",
+        "Cast the first Approach of the Second Sun as soon as it is castable.",
+        "Count your library at every one of your upkeeps."
       ]
     },
     "closing": {
       "steps": [
-        "Cast the first Approach of the Second Sun for {6}{W} on the turn you can pay it. It gains you 7 life and puts the card seventh from the top of your library.",
-        "Count the draws you take per turn cycle from that moment. Seven returns the card to hand without a tutor.",
-        "Cast Mystical Tutor for {U} or Long-Term Plans for {2}{U} when seven draws is more than two turns away.",
-        "Hold the second cast for the turn your opponents have drawn the most, and take it at an end step with Heliod flipped. Each card they have drawn that turn takes {1} off the {6}.",
-        "Count the untapped blue at every other seat before you cast it. That stack is the window they get, and a countered Approach goes to your graveyard instead of back into your library.",
-        "Hold one answer for the answer. Dovin's Veto cannot be countered, Fierce Guardianship is free while Heliod is on the battlefield, and Swan Song counters an instant or sorcery for {U}.",
-        "Cast it anyway when you will not be alive on your next turn."
+        "Count the open blue mana at the table and the counters you hold.",
+        "Cast Teferi, Time Raveler on your turn, or hold Silence for {W}.",
+        "At the end step of the opponent before you, cast Silence, then the second Approach for {max(6-N,0)}{W} (stack 007).",
+        "Hold Dovin's Veto or Force of Negation for the answer to Approach when you have neither Teferi nor Silence.",
+        "If the second Approach is countered and Mystic Sanctuary is in hand, play it untapped to put Approach back on top. This route has no stack scenario yet."
       ]
     }
   },
   "handling": {
     "optics": [
-      "Nine of the ten gift permanents hand the whole table cards and nothing you control looks like a clock: across 120 Forge games this seat's combat damage to players had a mean of 3.28 and a median of 0.5, and the most commander damage it dealt in any one game was 8.",
-      "Lead with Gleaming Splendor over Smothering Tithe when both are castable. Splendor costs {1}{W}, charges nobody anything and banks Treasure off cards the table was drawing already; the Tithe costs {3}{W} and takes {2} from every opponent for every card.",
-      "Deploy Smothering Tithe behind a blocker or after a wrath, never onto an empty board. It made the pilot the table's target the moment it landed in log 002.",
-      "Cast Greater Auramancy on a turn you also cast something. An enchantment that protects enchantments, played alone, tells the table you expect to be attacked.",
-      "Cast Enlightened Tutor on turn one or two. The reveal says nothing then and says the whole plan on turn seven.",
-      "Flip Heliod on a turn you also cast something. A flipped commander with no follow-up announces that the discount exists."
+      "Present as group hug: each draw you give is a card in someone's hand, and the table reads it as generosity until a hoard shows.",
+      "Do not cast Smothering Tithe into an empty board (log 002).",
+      "Keep your hand count honest when asked. A hand of twenty is visible and the table counts it."
     ],
     "reveal": [
-      "Say the 7 life on the first Approach and move on. Do not name the card.",
-      "Ask for Rhystic Study's {1} every time. That question is how three seats learn to respect your open mana without you showing a card.",
-      "Cast Mystical Tutor at an end step rather than on your own main phase. The card lands on top either way.",
-      "Say \"shroud\" as soon as somebody targets one of your enchantments with Greater Auramancy out, and let them take the spell back before it resolves.",
-      "Do not show a held counter to deter an attack. Propaganda and Ghostly Prison do that job for one card and charge {2} per attacker.",
-      "Say the discount out loud when you take it, and say the number of cards it came from. The arithmetic is checkable and arguing it later costs more."
+      "Cast the first Approach of the Second Sun openly. It tells the table the clock, and it costs you one card if they spend an answer on it.",
+      "Do not reveal Silence, Teferi or held counters before the second cast.",
+      "Mystical Tutor and Personal Tutor reveal Approach. Cast them at the end step before your turn so the window to respond is one turn short."
     ],
     "alliances": [
-      "Point at the seat with the fliers and keep pointing. That seat caused 43 of the 61 damage eliminations this deck suffered across 120 Forge games.",
-      "Let another player's board be the reason a wrath gets cast. Your engine is enchantments and artifacts and a creature wrath leaves most of it standing.",
-      "Name the seat you want to stop attacking you when you tap Loran of the Third Path, and give them the card.",
-      "Do not counter a spell aimed at somebody else unless it wins the game or kills you.",
-      "Counter the combo seat's first piece rather than the aggro seat's third creature."
+      "Draw for the seat that is attacking someone else, and gift Dawn's Truce to it.",
+      "Offer The Second Doctor's card to every seat; the deal is a turn of no attacks on you.",
+      "Keep deals small and for one turn. Never promise not to counter."
     ],
     "targets": [
-      "Kill the flier that connected, not the largest creature. Swords to Plowshares and Path to Exile cost {W} each.",
-      "Answer the permanent that stops your draw before the one that is biggest.",
-      "Destroy your own Greater Auramancy with Disenchant or Cathar Commando when you need Karametra's Blessing on Heliod. Auramancy grants shroud to other enchantments and not to itself, and while it is out Otawara, Soaring City cannot bounce your own enchantments either.",
-      "Destroy a resolved artifact or enchantment with Disenchant, Cathar Commando or Loran of the Third Path; those three destroy one each. Cyclonic Rift and Otawara, Soaring City bounce one instead.",
-      "Save the overloaded Cyclonic Rift at {6}{U} for a board you cannot block or a lock built out of permanents.",
-      "Aim Braingeyser and Stroke of Genius at yourself. Cast Prosperity or Skyscribing only with a converter already on the battlefield.",
-      "Leave the seat that has not attacked you alone."
+      "A combo seat is your first target. Hold the counter and Teferi for it.",
+      "A seat with fliers and no attack tax is your second; land Propaganda or Ghostly Prison.",
+      "Point X draws at yourself when a combo seat is in the game, at an opponent when Scrawling Crawler is down and that opponent is low on life.",
+      "Spend Swords to Plowshares and Path to Exile on threats to you, never inside a counter war (log 001)."
     ]
   },
-  "decklist_sha256_prefix": "f7e21dc6a8bb"
+  "decklist_sha256_prefix": "af955bed48de"
 }

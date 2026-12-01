@@ -14,16 +14,14 @@
   "size": 100,
   "lands": 35,
   "status": {
-    "complete": 16,
+    "complete": 18,
     "of": 19,
-    "stale": [
-      "frame",
-      "prose"
-    ],
+    "stale": [],
     "older_model": [],
     "invalid": [
-      "tutors",
-      "CONTEXT.md"
+      "log",
+      "log_annotations.json",
+      "rating.json"
     ],
     "verified": true,
     "missing": [],
@@ -10720,14 +10718,14 @@
     "list_sha": "950e63a1ae0f",
     "list_version": 8,
     "prose": {
-      "written_for": "1df3a33540a6",
-      "current": false,
-      "version": 7
+      "written_for": "950e63a1ae0f",
+      "current": true,
+      "version": 8
     },
     "procedures": {
-      "written_for": "1df3a33540a6",
-      "current": false,
-      "version": 7
+      "written_for": "950e63a1ae0f",
+      "current": true,
+      "version": 8
     },
     "tutors": {
       "written_for": null,
@@ -11603,9 +11601,9 @@
   },
   "engine": {
     "v": 2,
-    "thesis": "Edgar turns every Vampire cast into a 1/1 from the command zone, free outlets turn those bodies into deaths, death drains bill the table on each one and four gain-to-loss converters bill it again on every gain (three by the amount, Marauding Blight-Priest by the event) - and with the two-card infinite cut for bracket 3, the game ends by accumulation, its one verified finisher a Bloodletter attack (stack 003: seven Sanctum Seeker triggers, each doubled, fourteen a seat).",
+    "thesis": "Every Vampire cast is a free 1/1 from the command zone, and every 1/1 is a death waiting for an outlet. Every death of ours bills the table through the death drains, with Teysa doubling them. With one of four converters out, it bills the table again on the gain. A converter is drawn by turn three 0.32 of the time, and the whole line is live by then 0.10 of the time (L16), so this is the half to tutor for. When Pitiless Plunderer, Ashnod's Altar and Oathsworn Vampire meet a per-death drain, the bill stops being finite (stack 015), and the record cannot draw that loop.",
     "critic": "pass",
-    "reading_stale": true,
+    "reading_stale": false,
     "lines": 40,
     "verified_lines": 3,
     "components": 7,
@@ -11624,14 +11622,13 @@
     "stale": true
   },
   "audit": {
-    "archetype": "combo",
+    "archetype": null,
     "under": [
       "mana-base",
       "colour-sources",
       "ramp",
       "card-advantage",
-      "interaction-breadth",
-      "tutors"
+      "interaction-breadth"
     ],
     "over": [],
     "stale": []
@@ -11650,38 +11647,33 @@
   "open_questions": [
     {
       "from": "engine",
-      "question": "On a v3.0.0 board on YOUR turn - Bloodletter of Aclazotz, Vito, Thorn of the Dusk Rose, Marauding Blight-Priest and Cruel Celebrant on the battlefield, Viscera Seer sacrifices an eminence token: how much life does each opponent lose in total, and does Bloodletter double Vito's and Blight-Priest's triggered losses as well as Celebrant's?",
+      "question": "On the current 99: Edgar Markov in the command zone, Anointed Procession and Elspeth, Storm Slayer on the battlefield. Cast Tithe Drinker. How many 1/1 Vampire tokens does the one eminence trigger create? Then attack with them and Sanctum Seeker: what does each opponent lose?",
       "settled_by": "resolve-stack"
     },
     {
       "from": "engine",
-      "question": "Crossway Troublemakers with five attacking Vampires connecting, Vito and Marauding Blight-Priest on the battlefield: is the simultaneous lifelink damage one life-gain event or one per source, and so how many Vito and Blight-Priest triggers result?",
+      "question": "Your turn, on the current 99: Bloodletter of Aclazotz, Teysa Karlov, Cruel Celebrant, Marauding Blight-Priest and Vito on the battlefield, Ashnod's Altar sacrifices an Edgar token. Per opponent, what is the total loss, and does Bloodletter double Blight-Priest's and Vito's triggered losses as well as Celebrant's? (Stack 014 without Bloodletter is 8 a seat.)",
       "settled_by": "resolve-stack"
     },
     {
       "from": "engine",
-      "question": "On a v3.0.0 board - Edgar in the command zone, Anointed Procession and Elspeth, Storm Slayer on the battlefield - cast Tithe Drinker: how many 1/1 Vampire tokens does the single eminence trigger create? (The 002/010 shape, re-run on cards still in the 99.)",
+      "question": "Teysa Karlov on the battlefield (tokens have lifelink), five Edgar tokens deal combat damage at once, with Marauding Blight-Priest and Vito out: is that one life-gain event or five, and so how many Blight-Priest triggers and what does Vito aim?",
       "settled_by": "resolve-stack"
     },
     {
       "from": "engine",
-      "question": "Kalitas, Traitor of Ghet and Anowon, the Ruin Sage on your board: at your upkeep, does an opponent's sacrificed nontoken non-Vampire become your Zombie, and on the following upkeep is that Zombie a legal (and the only forced) choice for your own Anowon sacrifice, firing death drains?",
+      "question": "Stack 015's loop with Blood Artist or Cruel Celebrant in Zulaport's seat, and with the turn's only gain coming from an earlier source such as Elas il-Kor's ETB: does the recast permission hold for every cycle, and does the loop still close?",
       "settled_by": "resolve-stack"
     },
     {
       "from": "engine",
-      "question": "Without the two-card infinite, what share of goldfish games end on drain versus combat damage, and at what median turn - read on the v3.0.0 sha with the death and drain channels on?",
+      "question": "Does the goldfish (model_combos is declared) see the Plunderer + Altar + Oathsworn + drain loop, and Oathsworn's graveyard recast at all? If not, declare the loop as a component in goldfish_targets.json so a branch that cuts a piece reads the loss.",
       "settled_by": "goldfish"
     },
     {
       "from": "engine",
-      "question": "For a bracket-3 aristocrats-drain deck with no infinite, which finisher shape does the strategy corpus prefer: a turn-doubler (Bloodletter) on an attack, or gain-to-loss converters riding lifelink - and how many of each should a 99 carry?",
-      "settled_by": "research-strategy"
-    },
-    {
-      "from": "engine",
-      "question": "On a v3.0.0 board - Edgar Markov in the command zone, Sanctum Seeker and Bloodletter of Aclazotz on the battlefield, {B}{B} available - cast Tithe Drinker, pass to combat and attack with every Vampire: how many tokens does eminence make, how many Sanctum Seeker triggers fire, and what does each opponent lose?",
-      "settled_by": "resolve-stack"
+      "question": "Teach the registry: (a) a conditional MayPlay-from-graveyard static (Oathsworn Vampire) as a LIFE_GAIN-gated CAST/ETB producer; (b) mass −X/−X (Toxic Deluge, The Meathook Massacre's ETB) as a DIES producer; (c) Teysa Karlov's granted lifelink as a LIFE_GAIN producer on token combat damage; (d) a card's separate triggers should not fuse into one ETB › LIFE_LOSS hop (Elas il-Kor, Anje). Also map effect:Connive, effect:Phases, effect:Protection, effect:SetState and replacement:BeginTurn.",
+      "settled_by": "parser"
     },
     {
       "from": "diagnosis",
@@ -11997,14 +11989,12 @@
     ]
   },
   "next": [
-    "2 artifact(s) fail their own gate (tutors, CONTEXT.md) — `deck-status edgar-vampires` names them; fix before anything else reads them",
-    "stale: frame, prose — regenerate against the current list (`/publish-deck` sequences it)",
+    "3 artifact(s) fail their own gate (log, log_annotations.json, rating.json) — `deck-status edgar-vampires` names them; fix before anything else reads them",
     "DeckCheck copy is V6, sleeved is V8 — `manamap pilot deck-export edgar-vampires --format moxfield`, paste it on DeckCheck, then `manamap pilot deck-link edgar-vampires deckcheck <url>`",
     "DTI (2026-11-11) describes an older list — scan on DeckCheck, then `manamap pilot deckcheck edgar-vampires --write`",
     "1 logged game(s) not yet debriefed (007) — `/debrief edgar-vampires`",
     "diagnosis.json describes an older list — `/diagnose-deck edgar-vampires`",
-    "engine.json's reading was written for another list — `/engine-reading edgar-vampires` rewrites it over the computed graph",
-    "open questions routed: diagnose ×11, goldfish ×4, research-strategy ×8, resolve-stack ×8"
+    "open questions routed: diagnose ×11, goldfish ×4, parser ×1, research-strategy ×7, resolve-stack ×7"
   ],
   "_note": "Written by `deck-info --write`. The version block is deliberately absent: it is a git walk, and a committed copy is one commit behind forever. The deck page reads versions.json instead."
 }

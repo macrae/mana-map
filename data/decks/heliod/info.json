@@ -13,16 +13,13 @@
   "size": 100,
   "lands": 35,
   "status": {
-    "complete": 15,
+    "complete": 18,
     "of": 19,
-    "stale": [
-      "frame",
-      "prose"
-    ],
+    "stale": [],
     "older_model": [],
     "invalid": [
-      "tutors",
-      "CONTEXT.md"
+      "CONTEXT.md",
+      "rating.json"
     ],
     "verified": true,
     "missing": [
@@ -3162,14 +3159,14 @@
     "list_sha": "af955bed48de",
     "list_version": 13,
     "prose": {
-      "written_for": "f7e21dc6a8bb",
-      "current": false,
-      "version": 12
+      "written_for": "af955bed48de",
+      "current": true,
+      "version": 13
     },
     "procedures": {
-      "written_for": "f7e21dc6a8bb",
-      "current": false,
-      "version": 12
+      "written_for": "af955bed48de",
+      "current": true,
+      "version": 13
     },
     "tutors": {
       "written_for": null,
@@ -4009,9 +4006,9 @@
   },
   "engine": {
     "v": 2,
-    "thesis": "Heliod manufactures a resource nobody at the table prices -- cards in opponents' hands -- and six permanents read it (Consecrated Sphinx and Faerie Mastermind for cards, Gleaming Splendor and Smothering Tithe for Treasure, Scrawling Crawler for life loss, Heliod's back face as a cost discount); but the only win the deck is BUILT around is one seven-mana sorcery cast twice -- the output stage kills rarely -- and the goldfish that finds no kill by turn ten in 89.4% of games runs with five of those six readers DARK and the sixth given no cost channel.",
+    "thesis": "Every card an opponent draws this turn makes every spell I cast that turn a mana cheaper, once Heliod is flipped. So I make the whole table draw, take Treasure and triggers off it, and spend the discount to dig to Approach of the Second Sun and cast it a second time, at an opponent's end step if I can, before they can answer it. The record cannot draw that line: Heliod's discount and the second cast are both outside the event registry.",
     "critic": "pass",
-    "reading_stale": true,
+    "reading_stale": false,
     "lines": 4,
     "verified_lines": 0,
     "components": 3,
@@ -4029,12 +4026,11 @@
     "stale": true
   },
   "audit": {
-    "archetype": "control",
+    "archetype": "combo",
     "under": [
       "mana-base",
       "colour-sources",
       "ramp",
-      "sweepers",
       "interaction-breadth"
     ],
     "over": [],
@@ -4048,43 +4044,33 @@
   "open_questions": [
     {
       "from": "engine",
-      "question": "While Greater Auramancy is on the battlefield, Heliod has shroud from \"other enchantments you control have shroud\". Can Karametra's Blessing or Guardian of Faith's enters-trigger still be aimed at him, and if not, what is left to save him from Day of Judgment, Supreme Verdict or an opponent's wrath?",
+      "question": "Is Approach countered by Remand (or bounced from the stack by Venser) still 'cast' for its condition, so that the next cast from hand wins? Does Heliod's discount bring that recast within one turn's mana?",
       "settled_by": "resolve-stack"
     },
     {
       "from": "engine",
-      "question": "Does Gleaming Splendor's trigger fire once per opponent per turn (three times a turn with three opponents), and if you activate its own \"{2}{W}: Two target players each draw a card\" targeting an opponent who has already drawn once this turn, does that card count as their second and trigger it?",
+      "question": "Stack 002's board holds Ancient Tomb, and Swan Song is in hand; neither is in the 99. Its conclusion (a second Approach off Mystical Tutor wins) is about timing, but should it be re-lifted onto the v2.0.0 board so the deck's tutor-to-second-cast route has support from the current list? Stack 007 needs nothing: its board (Heliod, the Warped Eclipse, Teferi at 4 loyalty, eight lands) is all in the 99, it already prices the discounted second cast at {max(6-N,0)}{W}, and the departed names in its prose are opponents' cards.",
       "settled_by": "resolve-stack"
     },
     {
       "from": "engine",
-      "question": "Does Heliod, the Warped Eclipse's cost reduction let you choose a larger X on Braingeyser, Stroke of Genius, Prosperity, Skyscribing, Mathemagics, Secure the Wastes, Walking Ballista or Hangarback Walker -- and is X chosen before or after the reduction applies?",
+      "question": "Bard, King of Dale + Gleaming Splendor + Smothering Tithe (Spellbook: near-infinite Treasure and draws), and Teferi, Time Raveler + Displacer Kitten + Sol Ring (study 009): do the loops close on this board, and what ends them into Approach twice?",
       "settled_by": "resolve-stack"
     },
     {
       "from": "engine",
-      "question": "Can the second Approach of the Second Sun be cast at an opponent's end step under Heliod's back-face flash grant or Leyline of Anticipation, and is Fierce Guardianship's alternative cost live in that window when Heliod himself is the commander on the battlefield?",
-      "settled_by": "resolve-stack"
+      "question": "Teach the registry that Faerie Mastermind's and Gleaming Splendor's 'an opponent draws their second card each turn' triggers consume DRAW. Should Heliod's 'costs {1} less for each card your opponents have drawn this turn' become a DRAW consumer producing a cost-reduction event, so a line can reach Approach?",
+      "settled_by": "parser"
     },
     {
       "from": "engine",
-      "question": "If model_treasures and model_discard are switched on for heliod, what do Gleaming Splendor, Smothering Tithe, Consecrated Sphinx, Faerie Mastermind, Rhystic Study and both Crawlers add to mana, draw and damage -- and how much of that rests on the authored TITHE_PAY_RATE (0.5) rather than on a measured rate?",
+      "question": "Map the eight unmapped Forge names: CastWithFlash (Heliod, Leyline), SetState (Heliod's transform), Phases (Concealment, Guardian of Faith), ChangeTargets (Spellskite), GainControl (Archmage's Charm), ChangeZoneAll (Scroll Rack, Soul-Guide Lantern), RearrangeTopOfLibrary (Sensei's Divining Top) and ChangeZone, with its destination (hand-from-stack for Remand and Venser, library position for Approach, shuffle-back for Blue Sun's Zenith). Also: should one card's ETB and activated ability be kept from splicing into one line, as Soul-Guide Lantern's do in L03/L04?",
+      "settled_by": "parser"
+    },
+    {
+      "from": "engine",
+      "question": "Should goldfish_targets carry a component for 'Approach cast twice', including the bounced-from-stack recast, rather than counting a hand that holds Approach or a tutor? The current declaration measures access, not the second cast.",
       "settled_by": "goldfish"
-    },
-    {
-      "from": "engine",
-      "question": "No declared target measures the deck's actual win: Approach of the Second Sun in hand AND seven mana available on two separate turns. Can the harness express a mana condition or a repeat cast, or must the gap be recorded?",
-      "settled_by": "goldfish"
-    },
-    {
-      "from": "engine",
-      "question": "Stack 002's scenario board lists Ancient Tomb, which is not in the current 99 (or in any list since v1.0.0). Does the resolution still hold on the V12 mana base, where {6}{W} has to come from 33 lands with no fast mana beyond Sol Ring?",
-      "settled_by": "resolve-stack"
-    },
-    {
-      "from": "engine",
-      "question": "In a four-player pod, how many tutor and protection slots is a single 'you win the game' card worth -- and given a 0-2 logged record and a goldfish that finds no kill by turn ten in 89.4% of games, should this deck hold a second, board-based route to a win at all?",
-      "settled_by": "research-strategy"
     },
     {
       "from": "diagnosis",
@@ -4297,14 +4283,12 @@
     ]
   },
   "next": [
-    "2 artifact(s) fail their own gate (tutors, CONTEXT.md) — `deck-status heliod` names them; fix before anything else reads them",
-    "stale: frame, prose — regenerate against the current list (`/publish-deck` sequences it)",
+    "2 artifact(s) fail their own gate (CONTEXT.md, rating.json) — `deck-status heliod` names them; fix before anything else reads them",
     "DeckCheck copy is V12, sleeved is V13 — `manamap pilot deck-export heliod --format moxfield`, paste it on DeckCheck, then `manamap pilot deck-link heliod deckcheck <url>`",
     "DTI (2026-10-18) describes an older list — scan on DeckCheck, then `manamap pilot deckcheck heliod --write`",
     "1 logged game(s) not yet debriefed (003) — `/debrief heliod`",
     "diagnosis.json describes an older list — `/diagnose-deck heliod`",
-    "engine.json's reading was written for another list — `/engine-reading heliod` rewrites it over the computed graph",
-    "open questions routed: diagnose ×2, goldfish ×4, research-strategy ×3, resolve-stack ×9"
+    "open questions routed: diagnose ×2, goldfish ×3, parser ×2, research-strategy ×2, resolve-stack ×7"
   ],
   "_note": "Written by `deck-info --write`. The version block is deliberately absent: it is a git walk, and a committed copy is one commit behind forever. The deck page reads versions.json instead."
 }

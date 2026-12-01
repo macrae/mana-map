@@ -8,7 +8,19 @@
     "clustering": "average-linkage agglomerative on cosine distance, 2 levels",
     "cards": 98,
     "unresolved": [],
-    "note": "Positions are LOCAL to this deck and are not atlas positions — the deck is re-laid-out from its own cards, which is the whole point. Anything that draws this must say so."
+    "note": "Positions are LOCAL to this deck and are not atlas positions — the deck is re-laid-out from its own cards, which is the whole point. Anything that draws this must say so.",
+    "named_by": "deck-cartographer",
+    "cartographer_notes": [
+      "The map's decklist_sha256 prefix (950e63a1ae0f) matches strategic_frame.json, so these names are read against the v3.1.0 list the frame describes. The map is laid out in CardBERT space (meta.space), not the ability space the charter names; the clusters lean on theme and type as a result, which explains the lands splitting by colour.",
+      "No city is 'the combo'. Stack 015's four-piece loop is spread over four neighbourhoods: Ashnod's Altar in city-0-hood-1, Oathsworn Vampire in city-2-hood-0, Pitiless Plunderer in city-2-hood-1, Zulaport Cutthroat in city-4-hood-1. The verified_count marks (city-2: 4, city-4: 4, city-0: 1, city-6: 1) are those pieces plus Bloodletter, Edgar Markov, Cruel Celebrant, Marauding Blight-Priest, Sanctum Seeker and Teysa Karlov.",
+      "The four life-gain converters the frame names are split: Vito in city-4-hood-0 (among outlets, by name and colour), Enduring Tenacity and Marauding Blight-Priest in city-4-hood-1, Sanguine Bond in city-1-hood-0. A reader looking for 'the converters' needs the glosses, not one region.",
+      "city-1 is the tutors bolted onto the non-creature engines; the hood-0/hood-1 split is clean. Anointed Procession (a token doubler) sits in city-1-hood-0 while the other doubler, Elspeth, sits in city-6, and Teysa (the death doubler) is in city-6 too: by job Procession belongs with DOUBLE IT, DRAW IT.",
+      "city-6 has one neighbourhood with exactly the city's eight cards, so city-6-hood-0 is left unnamed. Five members fit the name (Elspeth, Teysa, Belladonna Took, Caretaker's Talent, Liliana); Giver of Runes, Minas Tirith and Orzhov Signet are passengers here by white colour, not job.",
+      "city-0 mixes two jobs: fixing lands (hood-0) and four colourless artifacts (hood-1). Arcane Signet sits with the rainbow lands (any colour, one tap) while Orzhov Signet sits in city-6: the two Signets are split by colour identity, not by job.",
+      "city-3's neighbourhoods split on colour, not on how the land enters: hood-0 is the white-black side plus the black utility lands (Castle Locthwain, Takenuma, Phyrexian Tower — the last a sacrifice outlet the tags do not mark), hood-1 is the typed lands fetches can find (shocks, Savai Triome, Smoldering Marsh, Swamp), hood-2 is the red side (Battlefield Forge is the one white-red member).",
+      "city-5-hood-1 is a two-card neighbourhood, Clever Concealment and Lethal Scheme. Neither is an outlier: both are convoke instants and the split from city-5-hood-0 is real. Selfless Spirit (wipe protection) lives in city-2-hood-2 among the arrival payoffs, by creature type, not with the other protection.",
+      "city-2-hood-2 is named for five of its seven cards (Elas il-Kor, Elenda, Welcoming Vampire, Wispdrinker Vampire, Malakir Bloodwitch pay on a body arriving or dying); Charismatic Conqueror pays on an opponent's arrival and Selfless Spirit is the odd member."
+    ]
   },
   "cards": [
     {
@@ -1299,7 +1311,7 @@
     {
       "id": "city-0",
       "level": 0,
-      "label": null,
+      "label": "FIXING AND FAST MANA",
       "fallback": "Ramp",
       "cx": 0.50499,
       "cy": -0.27115,
@@ -1321,13 +1333,14 @@
         "Verdant Catacombs",
         "Wooded Foothills"
       ],
-      "verified_count": 1
+      "verified_count": 1,
+      "gloss": "Three colours on curve and a turn ahead: lands that make any colour, plus artifacts that make mana or cash in bodies."
     },
     {
       "id": "city-0-hood-0",
       "level": 1,
       "parent": "city-0",
-      "label": null,
+      "label": "ANY COLOUR YOU NEED",
       "fallback": "Mana",
       "cx": 0.62211,
       "cy": -0.14395,
@@ -1345,13 +1358,14 @@
         "Verdant Catacombs",
         "Wooded Foothills"
       ],
-      "verified_count": 0
+      "verified_count": 0,
+      "gloss": null
     },
     {
       "id": "city-0-hood-1",
       "level": 1,
       "parent": "city-0",
-      "label": null,
+      "label": "TWO ROCKS, TWO CONVERTERS",
       "fallback": "Payoffs",
       "cx": 0.1829,
       "cy": -0.62095,
@@ -1362,12 +1376,13 @@
         "Sol Ring",
         "Urza's Incubator"
       ],
-      "verified_count": 1
+      "verified_count": 1,
+      "gloss": "Sol Ring and the Incubator speed the curve; Ashnod's Altar and Skullclamp turn a spare 1/1 into mana or cards."
     },
     {
       "id": "city-1",
       "level": 0,
-      "label": null,
+      "label": "THE QUIET ENGINES",
       "fallback": "Tutors",
       "cx": 0.02015,
       "cy": 0.10607,
@@ -1384,13 +1399,14 @@
         "Trouble in Pairs",
         "Vampiric Tutor"
       ],
-      "verified_count": 0
+      "verified_count": 0,
+      "gloss": "The engines that are not Vampires, and the tutors that fetch whichever one the game is missing."
     },
     {
       "id": "city-1-hood-0",
       "level": 1,
       "parent": "city-1",
-      "label": null,
+      "label": "OUTLASTS THE WIPE",
       "fallback": "Finishers",
       "cx": 0.08815,
       "cy": 0.27118,
@@ -1404,13 +1420,14 @@
         "The Meathook Massacre",
         "Trouble in Pairs"
       ],
-      "verified_count": 0
+      "verified_count": 0,
+      "gloss": "Enchantments that drain, draw or double from outside combat, and a Bloodghast that walks back after the sweeper."
     },
     {
       "id": "city-1-hood-1",
       "level": 1,
       "parent": "city-1",
-      "label": null,
+      "label": "FIND THE MISSING PIECE",
       "fallback": "Tutors",
       "cx": -0.13851,
       "cy": -0.27919,
@@ -1420,12 +1437,13 @@
         "Diabolic Intent",
         "Vampiric Tutor"
       ],
-      "verified_count": 0
+      "verified_count": 0,
+      "gloss": null
     },
     {
       "id": "city-2",
       "level": 0,
-      "label": null,
+      "label": "BODIES THAT PAY",
       "fallback": "Bodies",
       "cx": -0.47967,
       "cy": -0.05553,
@@ -1450,13 +1468,14 @@
         "Welcoming Vampire",
         "Wispdrinker Vampire"
       ],
-      "verified_count": 4
+      "verified_count": 4,
+      "gloss": "The creatures the eminence's 1/1s are for: each arrival, death or upkeep hands you a card, life or drain."
     },
     {
       "id": "city-2-hood-0",
       "level": 1,
       "parent": "city-2",
-      "label": null,
+      "label": "THE TOP END",
       "fallback": "Interaction",
       "cx": -0.59124,
       "cy": 0.04714,
@@ -1470,13 +1489,14 @@
         "Oathsworn Vampire",
         "Vish Kal, Blood Arbiter"
       ],
-      "verified_count": 2
+      "verified_count": 2,
+      "gloss": "The heavy threats: a drain doubler, a lord, a lock, outlets that grow; Oathsworn Vampire is the cheap odd member."
     },
     {
       "id": "city-2-hood-1",
       "level": 1,
       "parent": "city-2",
-      "label": null,
+      "label": "EVERY-TURN INCOME",
       "fallback": "Bodies II",
       "cx": -0.14006,
       "cy": -0.27128,
@@ -1487,13 +1507,14 @@
         "Tithe Drinker",
         "Twilight Prophet"
       ],
-      "verified_count": 2
+      "verified_count": 2,
+      "gloss": "Something every turn without asking: tokens per Vampire cast, treasure per death, extort per spell, a drain each upkeep."
     },
     {
       "id": "city-2-hood-2",
       "level": 1,
       "parent": "city-2",
-      "label": null,
+      "label": "PAID ON ARRIVAL",
       "fallback": "Insurance",
       "cx": -0.56216,
       "cy": -0.0349,
@@ -1507,12 +1528,13 @@
         "Welcoming Vampire",
         "Wispdrinker Vampire"
       ],
-      "verified_count": 0
+      "verified_count": 0,
+      "gloss": null
     },
     {
       "id": "city-3",
       "level": 0,
-      "label": null,
+      "label": "THE COLOUR LANDS",
       "fallback": "Mana",
       "cx": 0.4873,
       "cy": 0.21558,
@@ -1541,13 +1563,14 @@
         "Takenuma, Abandoned Mire",
         "Vault of Champions"
       ],
-      "verified_count": 0
+      "verified_count": 0,
+      "gloss": "The dual lands that hold three colours together; what the fetches in the fixing city go and find."
     },
     {
       "id": "city-3-hood-0",
       "level": 1,
       "parent": "city-3",
-      "label": null,
+      "label": "THE ORZHOV SIDE",
       "fallback": "Mana II",
       "cx": 0.3938,
       "cy": 0.16173,
@@ -1564,13 +1587,14 @@
         "Takenuma, Abandoned Mire",
         "Vault of Champions"
       ],
-      "verified_count": 0
+      "verified_count": 0,
+      "gloss": null
     },
     {
       "id": "city-3-hood-1",
       "level": 1,
       "parent": "city-3",
-      "label": null,
+      "label": "WHAT FETCHES FIND",
       "fallback": "Mana III",
       "cx": 0.58583,
       "cy": 0.32126,
@@ -1583,13 +1607,14 @@
         "Smoldering Marsh",
         "Swamp"
       ],
-      "verified_count": 0
+      "verified_count": 0,
+      "gloss": null
     },
     {
       "id": "city-3-hood-2",
       "level": 1,
       "parent": "city-3",
-      "label": null,
+      "label": "THE RED SIDE",
       "fallback": "Mana IIII",
       "cx": 0.54462,
       "cy": 0.19965,
@@ -1602,12 +1627,13 @@
         "Luxury Suite",
         "Sulfurous Springs"
       ],
-      "verified_count": 0
+      "verified_count": 0,
+      "gloss": null
     },
     {
       "id": "city-4",
       "level": 0,
-      "label": null,
+      "label": "THE DRAIN",
       "fallback": "Finishers",
       "cx": -0.39501,
       "cy": 0.42294,
@@ -1630,13 +1656,14 @@
         "Vraan, Executioner Thane",
         "Zulaport Cutthroat"
       ],
-      "verified_count": 4
+      "verified_count": 4,
+      "gloss": "Where the deck kills: outlets turn bodies into deaths, payoffs turn deaths and life gain into each-opponent loss."
     },
     {
       "id": "city-4-hood-0",
       "level": 1,
       "parent": "city-4",
-      "label": null,
+      "label": "THE SACRIFICE OUTLETS",
       "fallback": "Ramp",
       "cx": -0.43297,
       "cy": 0.34913,
@@ -1649,13 +1676,14 @@
         "Viscera Seer",
         "Vito, Thorn of the Dusk Rose"
       ],
-      "verified_count": 0
+      "verified_count": 0,
+      "gloss": "Free and paid ways to make your own creatures die on demand; Vito is the life converter parked here."
     },
     {
       "id": "city-4-hood-1",
       "level": 1,
       "parent": "city-4",
-      "label": null,
+      "label": "EVERY DEATH, EVERY LIFE",
       "fallback": "Bodies",
       "cx": -0.37224,
       "cy": 0.46722,
@@ -1672,12 +1700,13 @@
         "Vraan, Executioner Thane",
         "Zulaport Cutthroat"
       ],
-      "verified_count": 4
+      "verified_count": 4,
+      "gloss": "The payoffs on a death or a life gained; Champion of Dusk draws and Sanctum Seeker drains on attack instead."
     },
     {
       "id": "city-5",
       "level": 0,
-      "label": null,
+      "label": "THE ANSWERS",
       "fallback": "Interaction",
       "cx": -0.25346,
       "cy": -0.54691,
@@ -1693,13 +1722,14 @@
         "Toxic Deluge",
         "Vanishing Verse"
       ],
-      "verified_count": 0
+      "verified_count": 0,
+      "gloss": "Spells that remove the blocker or the threat, or carry your board through the sweeper aimed at it."
     },
     {
       "id": "city-5-hood-0",
       "level": 1,
       "parent": "city-5",
-      "label": null,
+      "label": "REMOVAL AND ESCAPES",
       "fallback": "Interaction II",
       "cx": -0.31528,
       "cy": -0.43983,
@@ -1713,13 +1743,14 @@
         "Toxic Deluge",
         "Vanishing Verse"
       ],
-      "verified_count": 0
+      "verified_count": 0,
+      "gloss": null
     },
     {
       "id": "city-5-hood-1",
       "level": 1,
       "parent": "city-5",
-      "label": null,
+      "label": "CONVOKED WITH TOKENS",
       "fallback": "Insurance II",
       "cx": -0.03707,
       "cy": -0.92167,
@@ -1728,12 +1759,13 @@
         "Clever Concealment",
         "Lethal Scheme"
       ],
-      "verified_count": 0
+      "verified_count": 0,
+      "gloss": "Answers paid for by tapping the swarm, so the turn you hold them up costs no mana."
     },
     {
       "id": "city-6",
       "level": 0,
-      "label": null,
+      "label": "DOUBLE IT, DRAW IT",
       "fallback": "Card Flow",
       "cx": -0.15772,
       "cy": -0.32271,
@@ -1748,7 +1780,8 @@
         "Orzhov Signet",
         "Teysa Karlov"
       ],
-      "verified_count": 1
+      "verified_count": 1,
+      "gloss": "The force multipliers: double the tokens or the death triggers, and draw off what the swarm makes and loses."
     },
     {
       "id": "city-6-hood-0",

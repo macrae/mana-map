@@ -1,47 +1,57 @@
 {
   "slug": "edgar-vampires",
-  "model_version": "ac1f8a6f777f",
-  "assessment": "Three wishes. Three cards in the 99 search the library for something other than a land, enumerated by oracle text: Vampiric Tutor ({B}, instant, any card, on top, you lose 2), Demonic Tutor ({1}{B}, sorcery, any card, to hand) and Diabolic Intent ({1}{B}, sorcery, any card, to hand, sacrifice a creature as an additional cost). The five fetch lands search for lands, and Path to Exile hands its search to the creature's controller.\n\nWhat they are for now. v3.0.0 has no two-card line to fetch (deck-facts: 0 contained combo lines). The game ends by accumulation: bodies, a free outlet, death drains that also gain, and a converter (Vito, Thorn of the Dusk Rose; Sanguine Bond; Enduring Tenacity; Marauding Blight-Priest) that bills the gain. The tutors fill whichever piece the board lacks, or find the one verified finisher, Bloodletter of Aclazotz under Sanctum Seeker (stack 003: 14 a seat from seven attackers).\n\nWhere not to point them. Drawn in more than 60% of games unassisted (goldfish, seed 42, 10,000 games, decklist 1df3a335): a castable Vampire 86.4%, ramp 77.2%, a draw engine 75.9%, a free outlet 71.6%, a death drain 62.9%, protection 62.5%, a converter 61.8%. Below that: a token multiplier 36.5%, the noncreature answer 21.5% (Anguished Unmaking alone; 59.9% assisted, the widest assisted gap here), Bloodletter with Sanctum Seeker 4.4% (26.7% assisted). The assisted column credits all three tutors together, so no figure here is one tutor's own.\n\nWhich converter. Many small gains (Cruel Celebrant, Blood Artist, Wispdrinker Vampire, extort): Marauding Blight-Priest, 1 from every seat per gain. One large gain (Vish Kal's or Kalitas's lifelink, Vito's own lifelink activation, Anje's 2): Vito, Sanguine Bond or Tenacity, which aim that much at one seat. Creature removal shown: Bond, never a creature. Enchantment removal shown: Vito or Blight-Priest.\n\nTiming. Vampiric puts the card on top: cast it at the end step of the player to your right, and only when you can cast the card the turn it arrives. Demonic and Intent put it in hand in your main phase; Demonic plus a three-mana converter is five, plus Bloodletter six. Mean available mana reads 5.15 on turn five, 5.853 on six, 6.54 on seven. Intent is also a death: its cost fires every death drain before the search resolves.\n\nThe life. Vampiric costs 2, Unmaking 3, Midnight Reaper 1 a card, the painlands every turn. Stop paying the turn a pinger or a drain seat has you in range.",
+  "model_version": "112c3a86ce7c",
+  "assessment": "Three tutors. Three cards in the 99 search the library for something other than a land, enumerated by oracle text: Vampiric Tutor ({B}, instant, any card, on top, you lose 2), Demonic Tutor ({1}{B}, sorcery, any card, to hand) and Diabolic Intent ({1}{B}, sorcery, any card, to hand, sacrifice a creature as an additional cost). The five fetch lands search for lands only.\n\nWhat they are for on v3.1.0. Every death of yours drains the table, and Teysa Karlov makes each death trigger twice. Stack 014: with Teysa, Zulaport Cutthroat, Cruel Celebrant and Marauding Blight-Priest out, one sacrificed token costs each opponent 8, and five deaths kill a 40-life pod. Teysa is the pivot: fetch her when the drains and an outlet are already down. The other two jobs are the second bill (a converter, once the death half is online; engine reading L16) and the one unbounded line, stack 015: Pitiless Plunderer, Ashnod's Altar and Oathsworn Vampire with Zulaport Cutthroat, 2 a seat per cycle, mana-positive. All four pieces are optional and none is a two-card infinite; the pilot's line is 'Infinite combos are OK, just no two-card infinites' (log 007).\n\nWhere not to point them. Goldfish draw rates (seed 42, 10,000 games, this list; draws only, not casts): a castable Vampire 93.9%, a death drain 83.7%, a draw engine 82.0%, a free outlet 72.0%, removal 78.2%, protection 71.7%, a converter 64.2% (82.8% with a tutor). Thin: Bloodletter of Aclazotz with a drain source 20.3% (58.2% with a tutor) and Plunderer, Altar and Oathsworn together 1.1% (11.5% with a tutor). The assisted column credits all three tutors as one wildcard, so no figure is one tutor's own. Tutor the piece you hold one of, not the class you hold seven of.\n\nTiming. Vampiric puts the card on top: cast it at the end step of the player to your right, and only for a card you can cast next turn. Demonic and Intent arrive in your main phase: count the fetched card's cost with the tutor's two. Mean available mana reads 4.729 on turn five, 5.374 on six, 5.994 on seven. Intent's sacrifice is a death: every drain you have fires, doubled under Teysa, before the search resolves.\n\nLife. Vampiric costs 2, Anguished Unmaking 3, Toxic Deluge X, the painlands and Mana Confluence every tap. Stop paying the turn a pinger or a drain seat has you in range.",
   "tutors": [
     {
       "card": "Vampiric Tutor",
-      "notes": "{B}, instant, any card, on top, 2 life; it reveals nothing. Cast it at the end step of the player to your right so the card is your next draw. Count the mana for the fetched card before you cast it. Master of Dark Rites pays {B}{B}{B} toward a Vampire, Cleric or Demon spell off a sacrificed creature: Bloodletter, Vito, Blight-Priest and Kalitas qualify; Sanguine Bond (an enchantment) and Enduring Tenacity (a Snake Glimmer) do not.",
+      "notes": "{B}, instant, any card, on top, 2 life. Cast it at the end step of the player to your right so the card is your next draw, and count the mana for it before you cast. Master of Dark Rites pays {B}{B}{B} toward a Vampire, Cleric or Demon spell off a sacrificed creature: Bloodletter, Vito, Blight-Priest, Oathsworn and Kalitas qualify; Teysa Karlov (Human Advisor) and Pitiless Plunderer (Human Pirate) do not.",
       "targets": [
         {
           "scenario": "End step of the player to your right, turn seven. Your board: Sanctum Seeker, Edgar Markov (cast on turn six), Master of Dark Rites and five eminence tokens, all untapping next turn. Opponents at 26, 19 and 14; none has shown an instant-speed creature answer this game. Six lands, one untapped now.",
           "fetch": "Bloodletter of Aclazotz",
-          "why": "The closing fetch. Stack 003 is the deck's one verified kill: on your turn each Sanctum Seeker trigger costs each opponent 2, not 1, and your gain is not doubled. Next turn, precombat, Master of Dark Rites sacrifices a token for {B}{B}{B} and one land finishes Bloodletter's {1}{B}{B}{B}. Bloodletter has no haste and need not attack: the doubling reads whose turn it is. Attack with Seeker, Edgar and the four remaining tokens: six triggers, 12 a seat before blockers. 14 goes to 2, 19 to 7, 26 to 14, and combat follows with Edgar's counter on every attacker. The stack proves the per-trigger arithmetic, not this board's outcome.\n\nRates: Bloodletter with Seeker is drawn in 4.4% of games, 1.6% by turn six, mean turn 6.906; 26.7% with a tutor. Bloodletter is the route's single point of failure, so if a seat has shown instant-speed removal, fetch it the turn Edgar is on the battlefield and Flawless Maneuver is free.",
+          "why": "The closing fetch. Stack 003: on your turn each Sanctum Seeker trigger costs each opponent 2, not 1. Next turn, precombat, Master of Dark Rites sacrifices a token for {B}{B}{B} and one land finishes Bloodletter's {1}{B}{B}{B}. Bloodletter need not attack: the doubling reads whose turn it is. Attack with Seeker, Edgar and the four remaining tokens: six Vampire attack triggers, 12 a seat before blockers. 14 goes to 2, 19 to 7, 26 to 14, and Edgar's counter on every attacker carries the combat. The stack proves the per-trigger arithmetic, not this board's outcome.\n\nBloodletter with a drain source is drawn in 20.3% of games, 10.6% by turn six; 58.2% and 34.6% with a tutor. Bloodletter is one card deep: if a seat has shown instant-speed removal, keep a protection spell up the turn you cast it.",
           "citations": [
             {
               "rule": "614.1a",
               "quote": "Effects that use the word “instead” are replacement effects."
-            },
-            {
-              "rule": "603.2c",
-              "quote": "An ability triggers only once each time its trigger event occurs. However, it can trigger repeatedly if one event contains multiple occurrences."
             }
           ]
         },
         {
-          "scenario": "End step of the player to your right, turn five. Your board: Edgar Markov, Vito, Thorn of the Dusk Rose, Cruel Celebrant, Sanctum Seeker and four tokens; no free outlet. The seat to your left plays white control, has swept once this game, and passed this turn with five open. Five lands, one untapped now.",
-          "fetch": "Teferi's Protection",
-          "why": "The behind fetch. With no outlet the wipe is not your drain, it is your board. Flawless Maneuver and Akroma's Will make creatures indestructible but do not beat an exile or -X/-X sweeper; Teferi's Protection is the one of the four held protection spells that does, and it phases out Vito with the rest. Draw it and hold {2}{W} through the left seat's turn. Stated assumption: five open after an earlier sweep is another sweep. If they cast nothing, you spent a tutor on insurance, which is the trade.\n\nProtection is drawn in 62.5% of games, 45.3% by turn six, so it is not a thin component: fetch it only when the threat is named.",
+          "scenario": "End step of the player to your right, turn six. Your board: Pitiless Plunderer, Ashnod's Altar, Zulaport Cutthroat and three eminence tokens; Edgar Markov in the command zone. Oathsworn Vampire is in your library. Opponents at 31, 28 and 24; the seat to your left has two open and no counterspell shown. Six lands, one untapped now.",
+          "fetch": "Oathsworn Vampire",
+          "why": "The loop's last piece, and the cheapest one to fetch at instant speed. Next turn: draw it, cast it for {1}{B}, and eminence makes a token. Sacrifice Oathsworn to the Altar: {C}{C}, Plunderer's Treasure, and Zulaport drains 1 a seat and gains you 1. That gain turns on Oathsworn's graveyard cast, and you are now in stack 015's position: {C}{C} in pool, Oathsworn in the yard, both triggers resolving. From there each cycle nets {C}{C}{C} and one Treasure, mints one Edgar token and drains 2 a seat; twenty cycles kill a 40-life pod. Oathsworn entering tapped does not matter, because the Altar's cost has no {T}.\n\nThe goldfish draws Plunderer, Altar and Oathsworn together in 1.1% of games, 11.5% with a tutor, and it cannot see the loop run (Oathsworn's recursion is DARK). Every cycle needs a Treasure for {B}; if a seat can destroy artifacts at instant speed, the Treasures are the soft point. Only the Zulaport version is proven.",
           "citations": [
             {
-              "rule": "strategy:multiplayer.pivot-window",
-              "quote": "assume every held answer appears the moment you present lethal, and count the table's open mana before committing"
+              "rule": "605.1a",
+              "quote": "An activated ability is a mana ability if it meets all of the following criteria: it doesn’t require a target (see rule 115.6), it could add mana to a player’s mana pool when it resolves, and it’s not a loyalty ability."
+            },
+            {
+              "rule": "strategy:deckbuilding.redundancy-vs-tutors",
+              "quote": "tutor only the irreplaceable"
             }
           ]
         },
         {
-          "scenario": "End step of the player to your right, turn six. The seat to your left resolved an enchantment god that pings each opponent whenever a creature enters under its control (the log 005 shape); its devotion is too low for it to be a creature. You are at 17 with Cruel Celebrant, Vraan and three tokens. Five lands, one untapped now.",
-          "fetch": "Anguished Unmaking",
-          "why": "The answer fetch. Anguished Unmaking is the deck's one exile for a noncreature permanent: drawn in 21.5% of games, 13.7% by turn six, 59.9% with a tutor, the widest assisted gap in the artifact. It is an instant: draw it and cast it on your turn for {1}{W}{B}, or hold it for their next entry burst. 2 life for the tutor and 3 for the Unmaking puts you at 12; that is acceptable only because the pinger leaves. Olivia's Wrath would shrink their tokens and leave the enchantment."
+          "scenario": "End step of the player to your right, turn six. Your board: Teysa Karlov, Zulaport Cutthroat, Cruel Celebrant and five eminence tokens; no free outlet. The seat to your left plays white control, swept once on turn four, and passed this turn with seven lands open. Opponents at 33, 30 and 27. Five lands, one untapped now.",
+          "fetch": "Viscera Seer",
+          "why": "The behind fetch, and the one that turns their wipe into your burst. Cast Seer for {B} next turn and keep the rest of your mana up. When the sweeper is cast, sacrifice the tokens in response: Teysa makes Zulaport and Celebrant each trigger twice per death, 4 a seat each. Five tokens are 20 a seat, and Seer's own cast minted a sixth: 24. 33, 30 and 27 go to 9, 6 and 3 before the sweeper resolves, you gain 24, and Seer scries six times toward the rebuild. Stated assumption: seven open after an earlier sweep is another sweep. If none comes, you hold a free outlet for every later turn, which this deck draws 72.0% of the time anyway.\n\nThe per-death arithmetic is stack 014 without Blight-Priest's half. Teferi's Protection is the other answer to the same board: it saves the board instead of cashing it, and costs {2}{W} on their turn.",
+          "citations": [
+            {
+              "rule": "603.2d",
+              "quote": "An ability may state that a triggered ability triggers additional times. In this case, rather than simply determining that such an ability has triggered, determine how many times it should trigger, then that ability triggers that many times."
+            },
+            {
+              "rule": "strategy:aristocrats.wipe-insurance",
+              "quote": "a wrath on the stack is answered by sacrificing the whole board in response"
+            }
+          ]
         },
         {
-          "scenario": "End step of the player to your right, turn eight. Twilight Prophet has been on your battlefield since turn five and you control eleven permanents, so you have the city's blessing. Vito, Thorn of the Dusk Rose is out. Opponents at 18, 15 and 11. Seven lands, one untapped now.",
-          "fetch": "Vish Kal, Blood Arbiter",
-          "why": "The fetch nobody sees. In your upkeep Prophet reveals the top card, puts it in your hand, and each opponent loses its mana value while you gain that much. Vish Kal is mana value 7, the highest in the 99: 7 off every seat, and Vito aims your 7 gained at the seat at 11, which is now at 4, so it dies in your upkeep. Then Vish Kal is in hand, and you still take your draw step.\n\nThis is an oracle-text reading. The goldfish lists Twilight Prophet under drain_not_modelled and no stack walks the line. Whether Bloodletter doubles Prophet's loss in your upkeep is the same open question as the converters."
+          "scenario": "End step of the player to your right, turn six. The seat to your left resolved a multicoloured enchantment that pings each opponent whenever a creature enters under its control (the log 005 shape). You are at 17 with Cruel Celebrant, Wispdrinker Vampire and three tokens. Five lands, one untapped now.",
+          "fetch": "Anguished Unmaking",
+          "why": "The answer fetch. Enumerated, the 99's answers to a noncreature permanent are Anguished Unmaking (any nonland permanent, exile) and Vanishing Verse (monocoloured only); Swords to Plowshares, Crackling Doom and Lethal Scheme hit creatures or planeswalkers. A multicoloured enchantment leaves Unmaking alone. It is an instant: draw it, then cast it for {1}{W}{B} on your turn or hold it for their next entry burst. The tutor's 2 and the Unmaking's 3 put you at 12; that is acceptable only because the pinger leaves. If the enchantment is monocoloured, fetch Vanishing Verse instead and keep the 3 life."
         }
       ]
     },
@@ -50,9 +60,28 @@
       "notes": "{1}{B}, sorcery, any card, to hand. The card arrives in your main phase, so this is the same-turn tutor: count the fetched card's cost with it.",
       "targets": [
         {
+          "scenario": "Your turn seven, precombat. Board: Zulaport Cutthroat, Cruel Celebrant, Marauding Blight-Priest, Ashnod's Altar and five eminence tokens. Teysa Karlov is in your library. Opponents at 40, 36 and 31; the seat to your left has two open and has shown Swords to Plowshares this game. Six lands.",
+          "fetch": "Teysa Karlov",
+          "why": "The pivot, and the closing fetch. This board is stack 014's: with Teysa out, one sacrificed token costs each opponent 8 (four drains, four Blight-Priest triggers) and gains you 4; five deaths take a 40-life seat to 0. Demonic (2) plus Teysa (4) is your six lands. Then sacrifice the five tokens to the Altar one after another without passing priority. The Altar is a mana ability and does not use the stack, so every death trigger is put on the stack together, already doubled, the next time a player would receive priority. Killing Teysa in response then changes nothing; killing Blight-Priest cuts its half, to 4 a seat per death, 20 for the five. The Altar's ten colourless is spare: cast a Vampire for another token and another 8.\n\nStated assumption: the open Swords goes at Teysa before you sacrifice. If it does, each token still costs 4 a seat without Teysa (two drains, two Blight-Priest triggers), 20 for the five. Count the table's open mana first.",
+          "citations": [
+            {
+              "rule": "603.2d",
+              "quote": "An ability may state that a triggered ability triggers additional times. In this case, rather than simply determining that such an ability has triggered, determine how many times it should trigger, then that ability triggers that many times."
+            },
+            {
+              "rule": "605.1a",
+              "quote": "An activated ability is a mana ability if it meets all of the following criteria: it doesn’t require a target (see rule 115.6), it could add mana to a player’s mana pool when it resolves, and it’s not a loyalty ability."
+            },
+            {
+              "rule": "603.3",
+              "quote": "Once an ability has triggered, its controller puts it on the stack as an object that’s not a card the next time a player would receive priority."
+            }
+          ]
+        },
+        {
           "scenario": "Your turn five, precombat. Board: Cruel Celebrant, Viscera Seer, Wispdrinker Vampire and three eminence tokens; Edgar in the command zone. No converter in hand or play. Five lands and Arcane Signet: six mana. Opponents at 34, 31 and 29; nobody has shown enchantment removal.",
           "fetch": "Marauding Blight-Priest",
-          "why": "The default fetch: the board has outlet and drain and lacks a converter. It makes many small gains, so Blight-Priest, 1 from every seat per gain, beats Vito's 1 at one seat. Demonic (2) plus Blight-Priest (3) is five of your six. Blight-Priest is a Vampire, so eminence mints a token; the trigger resolves before the spell, so Wispdrinker's drain on that token is not converted. From then on every token you sacrifice to Seer costs each seat 2: Celebrant's 1, and Blight-Priest's 1 on Celebrant's gain. Every later eminence token is 2 a seat through Wispdrinker the same way. That per-gain count is an oracle reading; no stack has run it.\n\nRates: a converter is drawn in 61.8% of games unassisted, 81.0% with a tutor; 44.5% and 63.6% by turn six.",
+          "why": "The default fetch: the death half is online and the second bill is missing (engine reading L16: a converter by turn three 0.32, the whole line 0.10). Your gains are many and small, so Blight-Priest, 1 from every seat per gain, beats Vito's or Sanguine Bond's 1 at one seat. Demonic (2) plus Blight-Priest (3) is five of your six. Blight-Priest is a Vampire, so eminence mints a token; that trigger resolves before the spell, so Wispdrinker's drain on that token is not converted. From then on every token you sacrifice to Seer costs each seat 2: Celebrant's 1, and Blight-Priest's 1 on Celebrant's gain. Stack 014 proves Blight-Priest triggers once per gain and that Teysa does not double it.\n\nRates: a converter is drawn in 64.2% of games, 82.8% with a tutor; 45.4% and 64.4% by turn six. Fetch it with the drains out, not before.",
           "citations": [
             {
               "rule": "strategy:deckbuilding.redundancy-vs-tutors",
@@ -61,32 +90,13 @@
           ]
         },
         {
-          "scenario": "Your turn six, precombat. The seat to your right has six non-Vampire creatures, two of them 4/4s. You have Kalitas, Traitor of Ghet, Edgar Markov and three tokens: five Vampires. You are at 19. Six lands and Talisman of Indulgence: seven mana.",
-          "fetch": "Olivia's Wrath",
-          "why": "The behind fetch. Demonic (2) plus the Wrath (5) is seven. Each non-Vampire gets -5/-5; your five Vampires are untouched. With Kalitas out each of their nontoken creatures is exiled instead of dying and you get a 2/2 Zombie. The Wrath's -X/-X affects the creatures it saw on resolution, so the Zombies that arrive after it live.\n\nThe cost: their creatures are exiled, not killed, so Blood Artist and Vein Ripper would not fire on them, and the Zombies are non-Vampires your own Anowon will ask for. Without Kalitas the Wrath is still one-sided, and their deaths fire every death drain you have out.",
+          "scenario": "Your turn six, precombat. The seat to your right (Magda-style: Treasures, then dragons) has three 6/6 flyers and is at 38. You are at 20. Your board: Zulaport Cutthroat, Cruel Celebrant and four eminence tokens; no protection in hand. Six lands.",
+          "fetch": "Toxic Deluge",
+          "why": "The behind fetch. Demonic (2) plus Deluge (3) is five of six. Pay 6 life: every creature gets -6/-6. Your six creatures die beside their dragons, and Zulaport and Celebrant both see every death of yours, their own included, because leaves-the-battlefield triggers look back. That is 12 a seat and 12 gained against the 6 you paid, and the table you face afterwards has no fliers. Your rebuild is Edgar's eminence, which never left the command zone.\n\nStated assumption: the flyers are the clock and nothing smaller kills them. This is an oracle reading; no stack resolves it, and the engine record reads Deluge as PUMP (engine reading, unseen). If Teysa is out, keep her line instead: the same deaths are worth twice as much from an outlet.",
           "citations": [
             {
-              "rule": "614.1a",
-              "quote": "Effects that use the word “instead” are replacement effects."
-            },
-            {
-              "rule": "611.2c",
-              "quote": "the set of objects it affects is determined when that continuous effect begins. After that point, the set won’t change."
-            }
-          ]
-        },
-        {
-          "scenario": "Your turn eight, precombat. Sanctum Seeker, Edgar Markov, Vito, Thorn of the Dusk Rose and five tokens on board, all able to attack. Opponents at 16, 12 and 9. Eight lands.",
-          "fetch": "Bloodletter of Aclazotz",
-          "why": "The closing fetch. Demonic (2) plus Bloodletter (4) is six of eight. Attack with Seeker, Edgar and the five tokens: seven triggers, each 2 a seat under Bloodletter, 14 off each (stack 003's arithmetic). The 12 and the 9 die before blockers; the 16 goes to 2. Each trigger also gains you 1, and Vito aims each 1 at the seat you name: aim at the 16. Seven undoubled 1s finish it before blockers. The text says Bloodletter doubles those too; no stack has run a converter under it, so do not need it.\n\nAssume every held answer appears the turn you present this; with two open on any seat, hold Flawless Maneuver too.",
-          "citations": [
-            {
-              "rule": "strategy:multiplayer.pivot-window",
-              "quote": "assume every held answer appears the moment you present lethal, and count the table's open mana before committing"
-            },
-            {
-              "rule": "603.2c",
-              "quote": "An ability triggers only once each time its trigger event occurs. However, it can trigger repeatedly if one event contains multiple occurrences."
+              "rule": "603.10a",
+              "quote": "Some zone-change triggers look back in time. These are leaves-the-battlefield abilities"
             }
           ]
         }
@@ -94,54 +104,42 @@
     },
     {
       "card": "Diabolic Intent",
-      "notes": "{1}{B} plus a creature. The sacrifice is a cost, so the death happens as you cast it: every death drain and death draw fires before the search resolves. To hand, sorcery speed.",
+      "notes": "{1}{B}, sorcery, sacrifice a creature as an additional cost, any card to hand. The sacrifice is paid while you cast it, so every death trigger it causes goes on the stack above Intent and resolves first: the drains, Teysa's doubling, Plunderer's Treasure and the life gain that opens Oathsworn's graveyard cast all land before the card arrives. Sacrifice a token unless the body itself is the point.",
       "targets": [
         {
-          "scenario": "Your turn five, precombat. Board: Bloodghast, Grim Haruspex, Cruel Celebrant and two tokens; no free outlet. A land in hand, not yet played. Five lands.",
-          "fetch": "Viscera Seer",
-          "why": "The default fetch, and the sacrifice nobody plans. Sacrifice Bloodghast as Intent's cost: Celebrant drains 1 from each seat and gains 1, and Haruspex draws because Bloodghast is a nontoken creature. Fetch Viscera Seer, play the land, and Bloodghast returns. Cast Seer for {B}: it is a Vampire, so eminence mints a token. Three mana bought a card, a drain, the outlet, a token, and Bloodghast is back to do it again.\n\nA free outlet is drawn in 71.6% of games, so this is not a thin component. The fetch earns its place because it is one mana and turns on everything already on the board.",
+          "scenario": "Your turn seven, precombat. Board: Ashnod's Altar, Zulaport Cutthroat, Oathsworn Vampire (cast last turn) and two eminence tokens; Edgar in the command zone. Pitiless Plunderer is in your library. You have not gained life this turn. Opponents at 35, 31 and 28. Six lands.",
+          "fetch": "Pitiless Plunderer",
+          "why": "The one nobody sees: Intent's cost puts Oathsworn where the loop wants it. Sacrifice Oathsworn to cast Intent. Zulaport's trigger resolves first: 1 a seat, and you have gained life this turn. Fetch Plunderer and cast it: Intent (2) plus Plunderer (4) is your six lands. Now sacrifice a token to the Altar: {C}{C}, a Treasure, Zulaport's drain. Cast Oathsworn from the graveyard with {C} and the Treasure's {B}; eminence makes a token. Sacrifice Oathsworn and the token, and from here the board is stack 015's: each cycle nets {C}{C}{C} and a Treasure and drains 2 a seat. The two drains before it leave 33, 29 and 26, so seventeen cycles at most.\n\nA token in Oathsworn's place works the same if Oathsworn is already in the yard. Only the Zulaport version is proven; Blood Artist, Celebrant, Bastion, Elas il-Kor or Meathook in Zulaport's seat is engine-reading open question 4.",
           "citations": [
             {
-              "rule": "701.21a",
-              "quote": "To sacrifice a permanent, its controller moves it from the battlefield directly to its owner’s graveyard."
+              "rule": "601.2h",
+              "quote": "The player pays the total cost."
             },
             {
-              "rule": "700.4",
-              "quote": "The term dies means “is put into a graveyard from the battlefield.”"
+              "rule": "603.3",
+              "quote": "Once an ability has triggered, its controller puts it on the stack as an object that’s not a card the next time a player would receive priority."
             }
           ]
         },
         {
-          "scenario": "Your turn seven. A sweeper last turn left you with Yahenni (kept indestructible) and two tokens made since. Your hand is two lands. Eight mana.",
-          "fetch": "Liliana, Dreadhorde General",
-          "why": "The behind fetch. The empty hand is the logged failure (001, 002, 003, 006). Sacrifice a token as the cost. Liliana costs six: two plus six is all eight. She draws on every creature of yours that dies, tokens included, which Midnight Reaper and Grim Haruspex do not. +1 for a Zombie now. When the next sweeper comes, sacrifice to Yahenni in response, and each body is a card. Keep one outlet and one draw body back for the rebuild.\n\nA draw engine is drawn in 75.9% of games; the fetch is right here because the board has no card flow at all, not because the component is thin.",
-          "citations": [
-            {
-              "rule": "strategy:aristocrats.wipe-insurance",
-              "quote": "Hold the second outlet and one draw body back for the rebuild"
-            }
-          ]
+          "scenario": "Your turn five, precombat. Board: Blood Artist, Cruel Celebrant, Tithe Drinker and four eminence tokens; no outlet in hand or play. Five lands. Opponents at 36, 33 and 30; nobody has shown artifact removal.",
+          "fetch": "Ashnod's Altar",
+          "why": "The default fetch: bodies and drains, no outlet. Sacrifice a token to cast Intent; Celebrant drains 1 a seat and Blood Artist 1 at the seat you aim. Intent (2) plus Altar (3) is your five lands. From then every token is {C}{C}, 1 a seat and 1 aimed, and the mana casts more Vampires for more tokens. That is log 008's closing line: 'Ashnod's Altar came down', its mana cast Crossway Troublemakers and then Edgar, and the pod's leader died 'mostly to Blood Artist'. The debrief read the Altar over.\n\nRates: a free outlet is drawn in 72.0% of games, 85.4% with a tutor; 52.9% and 68.5% by turn six. Choose the Altar over Viscera Seer when the turn wants mana, and over Phyrexian Tower when it wants more than one sacrifice."
         },
         {
-          "scenario": "Your turn nine. Vish Kal, Blood Arbiter is on your battlefield with four +1/+1 counters (9/9, flying, lifelink); Edgar Markov and three tokens beside it. No converter. Opponents at 22, 18 and 12; none has an untapped flyer. A seat has destroyed two of your creatures this game; nobody has removed an enchantment. Seven lands.",
-          "fetch": "Sanguine Bond",
-          "why": "The closing fetch. Sacrifice a token as the cost; Intent (2) plus Bond (5) is seven. Sacrifice the two remaining tokens to Vish Kal: two more counters, 11/11. Attack with Vish Kal and Edgar; Edgar's trigger makes it 12/12. Twelve lifelink damage to the seat at 22 is 12 gained, and Bond aims 12 at the seat at 12. Bond, not Vito: the table has shown creature removal, and Bond is never a creature.\n\nAn oracle reading, no stack. Removal on Vish Kal in response to the sacrifices loses the counters; hold Flawless Maneuver, free with Edgar out.",
-          "citations": [
-            {
-              "rule": "108.4",
-              "quote": "A card doesn’t have a controller unless that card represents a permanent or spell"
-            }
-          ]
+          "scenario": "Your turn six, precombat. Board: Crossway Troublemakers, Edgar Markov (cast on turn five) and five eminence tokens; no drain or converter out. The seat to your left is at 22 with two untapped 2/2s; the others are at 30 and 27. Six lands.",
+          "fetch": "Vito, Thorn of the Dusk Rose",
+          "why": "The combat converter. Crossway gives attacking Vampires lifelink, so a swing is a gain, and Vito turns that gain into loss at a seat you choose. Sacrifice a token to Intent, fetch Vito, cast him: two plus three is five of six; eminence makes a token back. Attack with Edgar and the five tokens: Edgar's trigger puts a counter on each Vampire, so 2/2 tokens and a 5/5 first strike Edgar. Lifelink gains on damage to a blocker too, so blocked or not the swing gains 15, and Vito aims 15 at the seat at 22: it goes to 7 before you count what got through.\n\nThis is an oracle reading. The engine record reads Crossway's lifelink as PUMP, and whether simultaneous lifelink damage is one gain or one per source is open question 3; Vito's total is the same either way, only his targets split. Without Edgar out, take Blight-Priest's line instead."
         }
       ]
     }
   ],
   "gaps": [
-    "Stack 003 is the one presentable checker-passed stack on v3.0.0. Every converter line here (Blight-Priest per gain event, Vito under Bloodletter, Bond off Vish Kal's lifelink, Twilight Prophet's reveal drain) is an oracle-text reading, status needs a stack scenario; engine.json's first two open questions already route the converter-under-Bloodletter and lifelink-event-count cases to resolve-stack.",
-    "Kalitas with Olivia's Wrath rests on 614.1a and 611.2c and the cards' text; no stack walks it. engine.json's Kalitas plus Anowon question is the nearest open item.",
-    "The goldfish's assisted column credits all three tutors as one wildcard filling one missing group. It does not model the 2 life, the sacrifice, the lost draw or the choice between two missing groups, so no assisted figure is one tutor's own.",
-    "Twilight Prophet's upkeep drain and Sanctum Seeker's attack drain are both outside the goldfish (meta: drain_not_modelled, combat_effects_not_modelled), so the Vampiric reveal line and both Bloodletter closes are unmeasured beyond the draw rates quoted.",
-    "Nothing measures fetch-versus-hold or how often a converter resolves with protection up. Every timing call here is coaching on top of measured draw rates.",
-    "No graveyard or land answer is in the 99 to fetch; Kalitas's exile replacement on their nontoken creatures is the nearest thing to graveyard denial."
+    "Stacks 003, 014 and 015 are the three presentable checker-passed stacks that kill on this list. Teysa's close (014), the loop closes (015) and Bloodletter's alpha (003) rest on them; Vito under Crossway lifelink, Toxic Deluge as a burst, and the Teysa-plus-Seer response to a sweeper beyond 014's arithmetic are oracle readings, status needs a stack scenario.",
+    "Engine-reading open question 2 (does Bloodletter double Blight-Priest's and Vito's losses), 3 (is simultaneous lifelink one gain event or many) and 4 (the 015 loop with a per-death drain other than Zulaport) bound three of the fetches above. None is settled.",
+    "The goldfish's assisted column credits all three tutors as one wildcard filling one missing group. It does not model the 2 life, Intent's sacrifice, the lost draw or a choice between two missing groups. Its loop group (Plunderer + Altar + Oathsworn, labelled 'stack 013' in goldfish_targets.json, a stale label: 015 is the current-list proof) is a draw rate only; Oathsworn's recursion is DARK, so no goldfish figure reads the loop run.",
+    "Forge's AI never casts any of the three tutors (strategic_frame distribution notes), so no Forge figure says anything about tutoring.",
+    "Teysa Karlov has no draw-rate group of her own; she sits in the swarm-lifelink group (54.5%, 77.2% with a tutor), which also holds Crossway and Elas. Her draw rate as the death doubler is unmeasured.",
+    "Nothing measures fetch-versus-hold or how often a fetched piece resolves through open mana. Every timing call here is coaching on top of measured draw rates and the log."
   ]
 }

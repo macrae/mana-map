@@ -8,7 +8,18 @@
     "clustering": "average-linkage agglomerative on cosine distance, 2 levels",
     "cards": 88,
     "unresolved": [],
-    "note": "Positions are LOCAL to this deck and are not atlas positions — the deck is re-laid-out from its own cards, which is the whole point. Anything that draws this must say so."
+    "note": "Positions are LOCAL to this deck and are not atlas positions — the deck is re-laid-out from its own cards, which is the whole point. Anything that draws this must say so.",
+    "named_by": "deck-cartographer",
+    "cartographer_notes": [
+      "Three verified cards, one per city, map the engine on the record: Teferi, Time Raveler (city-1, the window lock), Mystical Tutor (city-3, the find), Approach of the Second Sun (city-4, the win).",
+      "Approach of the Second Sun clusters with the white removal and protection spells (city-4), not with the dig or the engine. That is a type/colour neighbourhood in CardBERT, not a statement about its job; the gloss says the win card sits there rather than naming the city for it.",
+      "Lands split across two cities: the any-colour and utility lands (Command Tower, City of Brass, Mana Confluence, Exotic Orchard, Flooded Strand, Mikokoro) sit with the rocks in city-0; the Azorius duals form city-2. The split reads clean (fixing vs two-colour).",
+      "city-0-hood-1 vs hood-2 is soft: Sol Ring and Arcane Signet sit with the fixing lands, while Azorius Signet and Talisman sit with Smothering Tithe and Gleaming Splendor. Named for the dominant member of each; the line between them looks near-arbitrary.",
+      "city-0-hood-0 carries Walking Ballista and Soul-Guide Lantern, which are not draw-step cards; they ride in with the artifact engines. Ballista is the odd member (an X-cost body the discount pays for).",
+      "city-1-hood-2 is five counterspells labelled 'Finishers' by the fallback (Pact of Negation's wincon:alt tag); they are window guards, not finishers.",
+      "city-3-hood-1 (Arcane Denial, Remand, Vision Skeins) is three cards: each gives cards back (to opponents, to you, or the spell itself), which under the Warped Eclipse is fuel. Remand is the self-recast tool the frame names for Approach.",
+      "city-5 has one neighbourhood equal to the city; it is left unnamed. Teferi's Ageless Insight and Leyline of Anticipation are not fort cards; they are engine backups (doubled draws, flash without Heliod) clustered by card type (enchantment)."
+    ]
   },
   "cards": [
     {
@@ -1092,7 +1103,7 @@
     {
       "id": "city-0",
       "level": 0,
-      "label": null,
+      "label": "THE MACHINE ROOM",
       "fallback": "Mana",
       "cx": 0.22616,
       "cy": 0.43046,
@@ -1120,13 +1131,14 @@
         "Talisman of Progress",
         "Walking Ballista"
       ],
-      "verified_count": 0
+      "verified_count": 0,
+      "gloss": "The artifacts and any-colour lands that make your mana and run every draw step, yours and the table's."
     },
     {
       "id": "city-0-hood-0",
       "level": 1,
       "parent": "city-0",
-      "label": null,
+      "label": "DRAW-STEP MACHINES",
       "fallback": "Card Flow",
       "cx": -0.28957,
       "cy": 0.47919,
@@ -1141,13 +1153,14 @@
         "Soul-Guide Lantern",
         "Walking Ballista"
       ],
-      "verified_count": 0
+      "verified_count": 0,
+      "gloss": "Make the table draw, punish it for drawing, or stack the top of your own library."
     },
     {
       "id": "city-0-hood-1",
       "level": 1,
       "parent": "city-0",
-      "label": null,
+      "label": "ANY COLOUR, FAST",
       "fallback": "Mana",
       "cx": 0.60364,
       "cy": 0.41629,
@@ -1163,13 +1176,14 @@
         "Mikokoro, Center of the Sea",
         "Sol Ring"
       ],
-      "verified_count": 0
+      "verified_count": 0,
+      "gloss": null
     },
     {
       "id": "city-0-hood-2",
       "level": 1,
       "parent": "city-0",
-      "label": null,
+      "label": "THE ACCELERANTS",
       "fallback": "Ramp",
       "cx": 0.40828,
       "cy": 0.3649,
@@ -1180,12 +1194,13 @@
         "Smothering Tithe",
         "Talisman of Progress"
       ],
-      "verified_count": 0
+      "verified_count": 0,
+      "gloss": null
     },
     {
       "id": "city-1",
       "level": 0,
-      "label": null,
+      "label": "THE TABLE ENGINE",
       "fallback": "Bodies",
       "cx": -0.47634,
       "cy": -0.14804,
@@ -1212,13 +1227,14 @@
         "Triskaidekaphile",
         "Venser, Shaper Savant"
       ],
-      "verified_count": 1
+      "verified_count": 1,
+      "gloss": "Where the deck's mass sits: feed the table cards, cash them as Heliod's discount, keep the window shut."
     },
     {
       "id": "city-1-hood-0",
       "level": 1,
       "parent": "city-1",
-      "label": null,
+      "label": "THE HUG",
       "fallback": "Value",
       "cx": -0.21206,
       "cy": -0.07581,
@@ -1231,13 +1247,14 @@
         "Rhystic Study",
         "Venser, Shaper Savant"
       ],
-      "verified_count": 0
+      "verified_count": 0,
+      "gloss": "Every opponent's extra draw is a mana off your next spell."
     },
     {
       "id": "city-1-hood-1",
       "level": 1,
       "parent": "city-1",
-      "label": null,
+      "label": "THE FLASH BODIES",
       "fallback": "Bodies",
       "cx": -0.46794,
       "cy": -0.22618,
@@ -1253,13 +1270,14 @@
         "The Second Doctor",
         "Triskaidekaphile"
       ],
-      "verified_count": 1
+      "verified_count": 1,
+      "gloss": "The commander and the creatures around him; the sorcery-speed lock that guards the win lives here."
     },
     {
       "id": "city-1-hood-2",
       "level": 1,
       "parent": "city-1",
-      "label": null,
+      "label": "THE STACK GUARDS",
       "fallback": "Finishers",
       "cx": -0.80859,
       "cy": -0.09406,
@@ -1271,12 +1289,13 @@
         "Force of Negation",
         "Pact of Negation"
       ],
-      "verified_count": 0
+      "verified_count": 0,
+      "gloss": "Held up for the one window that matters: the second Approach on the stack."
     },
     {
       "id": "city-2",
       "level": 0,
-      "label": null,
+      "label": "THE GROUND FLOOR",
       "fallback": "Mana II",
       "cx": 0.68907,
       "cy": -0.11055,
@@ -1300,13 +1319,14 @@
         "Skycloud Expanse",
         "Temple of Enlightenment"
       ],
-      "verified_count": 0
+      "verified_count": 0,
+      "gloss": "The two-colour lands; they pay the curve and rarely do anything else."
     },
     {
       "id": "city-2-hood-0",
       "level": 1,
       "parent": "city-2",
-      "label": null,
+      "label": "LANDS WITH A JOB",
       "fallback": "Mana II",
       "cx": 0.62857,
       "cy": 0.02467,
@@ -1319,13 +1339,14 @@
         "Skycloud Expanse",
         "Temple of Enlightenment"
       ],
-      "verified_count": 0
+      "verified_count": 0,
+      "gloss": null
     },
     {
       "id": "city-2-hood-1",
       "level": 1,
       "parent": "city-2",
-      "label": null,
+      "label": "PLAINS AND ISLANDS",
       "fallback": "Mana III",
       "cx": 0.75676,
       "cy": -0.25823,
@@ -1338,13 +1359,14 @@
         "Plains",
         "Prairie Stream"
       ],
-      "verified_count": 0
+      "verified_count": 0,
+      "gloss": "Basics and basic-typed duals; the ones the Sanctuary counts."
     },
     {
       "id": "city-2-hood-2",
       "level": 1,
       "parent": "city-2",
-      "label": null,
+      "label": "UNTAPPED, IF…",
       "fallback": "Mana IIII",
       "cx": 0.68044,
       "cy": -0.09561,
@@ -1356,12 +1378,13 @@
         "Sea of Clouds",
         "Seachrome Coast"
       ],
-      "verified_count": 0
+      "verified_count": 0,
+      "gloss": null
     },
     {
       "id": "city-3",
       "level": 0,
-      "label": null,
+      "label": "THE DIG",
       "fallback": "Card Flow",
       "cx": -0.23244,
       "cy": -0.52846,
@@ -1382,13 +1405,14 @@
         "Vision Skeins",
         "Windfall"
       ],
-      "verified_count": 1
+      "verified_count": 1,
+      "gloss": "Goes and gets the win card, or draws deep enough to hit it; the X spells get cheaper under the discount."
     },
     {
       "id": "city-3-hood-0",
       "level": 1,
       "parent": "city-3",
-      "label": null,
+      "label": "TUTORS AND TORRENTS",
       "fallback": "Tutors",
       "cx": -0.15304,
       "cy": -0.4986,
@@ -1406,13 +1430,14 @@
         "Stroke of Genius",
         "Windfall"
       ],
-      "verified_count": 1
+      "verified_count": 1,
+      "gloss": null
     },
     {
       "id": "city-3-hood-1",
       "level": 1,
       "parent": "city-3",
-      "label": null,
+      "label": "THE GIVE-BACKS",
       "fallback": "Card Flow II",
       "cx": -0.52356,
       "cy": -0.63798,
@@ -1422,12 +1447,13 @@
         "Remand",
         "Vision Skeins"
       ],
-      "verified_count": 0
+      "verified_count": 0,
+      "gloss": "Cheap instants that hand out cards or hand your own spell back to recast."
     },
     {
       "id": "city-4",
       "level": 0,
-      "label": null,
+      "label": "CLEAR THE WAY",
       "fallback": "Interaction",
       "cx": -0.4566,
       "cy": 0.59566,
@@ -1445,13 +1471,14 @@
         "Swords to Plowshares",
         "Winds of Abandon"
       ],
-      "verified_count": 1
+      "verified_count": 1,
+      "gloss": "Answers the board so the clock can run; the win card itself sits among them."
     },
     {
       "id": "city-4-hood-0",
       "level": 1,
       "parent": "city-4",
-      "label": null,
+      "label": "HARD ANSWERS",
       "fallback": "Interaction",
       "cx": -0.45032,
       "cy": 0.63434,
@@ -1466,13 +1493,14 @@
         "Supreme Verdict",
         "Swords to Plowshares"
       ],
-      "verified_count": 1
+      "verified_count": 1,
+      "gloss": null
     },
     {
       "id": "city-4-hood-1",
       "level": 1,
       "parent": "city-4",
-      "label": null,
+      "label": "MAKE IT ONE-SIDED",
       "fallback": "Insurance II",
       "cx": -0.47336,
       "cy": 0.49253,
@@ -1482,12 +1510,13 @@
         "Dawn's Truce",
         "Winds of Abandon"
       ],
-      "verified_count": 0
+      "verified_count": 0,
+      "gloss": "Your board survives the wipe, or the wipe only hits theirs."
     },
     {
       "id": "city-5",
       "level": 0,
-      "label": null,
+      "label": "THE FORT",
       "fallback": "Insurance",
       "cx": 0.26798,
       "cy": -0.67068,
@@ -1499,7 +1528,8 @@
         "Propaganda",
         "Teferi's Ageless Insight"
       ],
-      "verified_count": 0
+      "verified_count": 0,
+      "gloss": "Enchantments that tax attackers, protect your enchantments, and back up the flash and draw engines if Heliod falls."
     },
     {
       "id": "city-5-hood-0",
