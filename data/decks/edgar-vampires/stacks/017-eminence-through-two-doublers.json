@@ -1,0 +1,516 @@
+{
+ "id": "017",
+ "slug": "eminence-through-two-doublers",
+ "deck": "edgar-vampires",
+ "title": "One eminence trigger through Anointed Procession and Elspeth, Storm Slayer: how many tokens, drains, cards and counters from casting Tithe Drinker?",
+ "rules_version": "June 19, 2026",
+ "scenario": {
+  "board": {
+   "you": [
+    "Anointed Procession",
+    "Elspeth, Storm Slayer (5 loyalty)",
+    "Wispdrinker Vampire",
+    "Belladonna Took",
+    "Swamp x2",
+    "Plains x1"
+   ],
+   "opponents": [
+    {
+     "life": 40,
+     "board": []
+    },
+    {
+     "life": 40,
+     "board": []
+    },
+    {
+     "life": 40,
+     "board": []
+    }
+   ]
+  },
+  "hand": [],
+  "mana_available": "{B} — one Swamp untapped; Tithe Drinker's {W}{B} was paid with the Plains and the other Swamp",
+  "stack": [
+   {
+    "pos": 0,
+    "object": "Tithe Drinker",
+    "controller": "you",
+    "note": "a Vampire spell, cast from hand in your main phase; Edgar Markov is in the command zone"
+   },
+   {
+    "pos": 1,
+    "object": "Edgar Markov eminence triggered ability",
+    "controller": "you",
+    "note": "triggered on casting Tithe Drinker; resolves first"
+   }
+  ],
+  "extras": {
+   "note_for_the_resolver": "Edgar Markov (command zone): 'Eminence — Whenever you cast another Vampire spell, if Edgar is in the command zone or on the battlefield, create a 1/1 black Vampire creature token.' Anointed Procession: 'If an effect would create one or more tokens under your control, it creates twice that many of those tokens instead.' Elspeth, Storm Slayer: 'If one or more tokens would be created under your control, twice that many of those tokens are created instead.' Wispdrinker Vampire: 'Whenever another creature you control with power 2 or less enters, each opponent loses 1 life and you gain 1 life.' Belladonna Took: 'Whenever a token you control enters, you gain 1 life if this is the first time this ability has resolved this turn. If it's the second time, draw a card. If it's the third time, put a +1/+1 counter on each creature you control.' Tithe Drinker is a 2/1. No other Belladonna trigger has resolved this turn.",
+   "assumptions": "Three opponents at 40; no extort paid."
+  },
+  "question": "Resolve the eminence trigger, then Tithe Drinker. (a) How many Vampire tokens does the one trigger create through both replacement effects, and in what order do they apply? (b) How many Wispdrinker triggers (tokens and Tithe Drinker), and what does each opponent lose? (c) How many Belladonna triggers, and what does each resolution give (life, a card, counters — and which creatures get the counters)? Cite the rules for applying multiple replacement effects and for simultaneous entry triggers."
+ },
+ "resolution": {
+  "steps": [
+   {
+    "n": 1,
+    "action": "Before anything resolves: Tithe Drinker's own extort did not trigger when it was cast. Extort is an ability of a creature, and a creature's abilities function only on the battlefield; while Tithe Drinker is a spell on the stack its extort does nothing. No other permanent on your board has extort, so the eminence trigger is the only triggered ability above the spell (consistent with the scenario's 'no extort paid').",
+    "effect": "Stack, top to bottom: Edgar's eminence trigger, then Tithe Drinker. No extort trigger.",
+    "citations": [
+     {
+      "rule": "113.6",
+      "quote": "Abilities of all other objects usually function only while that object is on the battlefield."
+     },
+     {
+      "rule": "702.101a",
+      "quote": "Extort is a triggered ability. “Extort” means “Whenever you cast a spell, you may pay {W/B}."
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "action": "All players pass priority. The top object, Edgar Markov's eminence trigger, resolves first. The eminence trigger has an intervening 'if' clause ('if Edgar is in the command zone or on the battlefield'), so it checks that condition again as it resolves. Edgar is still in the command zone. Eminence says which zones it works from, so it works from the command zone.",
+    "effect": "The condition is true. The ability tells you to create one 1/1 black Vampire creature token.",
+    "citations": [
+     {
+      "rule": "405.5",
+      "quote": "When all players pass in succession, the top (last-added) spell or ability on the stack resolves."
+     },
+     {
+      "rule": "113.6b",
+      "quote": "An ability that states which zones it functions in functions only from those zones."
+     },
+     {
+      "rule": "603.4",
+      "quote": "If the ability triggers, it checks the stated condition again as it resolves. If the condition isn’t true at that time, the ability is removed from the stack and does nothing."
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "action": "(a) Two replacement effects want to change this one token-creation event: Anointed Procession ('creates twice that many of those tokens instead') and Elspeth, Storm Slayer ('twice that many of those tokens are created instead'). Both use 'instead', so both are replacement effects, and both apply to an effect that creates tokens. You are the affected player, so you pick which one applies first. You may pick either.",
+    "effect": "You choose the order. Here the choice makes no difference, because both effects double the count.",
+    "citations": [
+     {
+      "rule": "614.1a",
+      "quote": "Effects that use the word “instead” are replacement effects."
+     },
+     {
+      "rule": "614.16",
+      "quote": "These replacement effects apply if the effect of a resolving spell or ability creates a token or puts a counter on a permanent, and they also apply if another replacement or prevention effect does so"
+     },
+     {
+      "rule": "616.1",
+      "quote": "If two or more replacement and/or prevention effects are attempting to modify the way an event affects an object or player, the affected object’s controller (or its owner if it has no controller) or the affected player chooses one to apply"
+     },
+     {
+      "rule": "616.1e",
+      "quote": "Any of the applicable replacement and/or prevention effects may be chosen."
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "action": "(a) Say Anointed Procession goes first: 1 token becomes 2. The process then repeats, and Elspeth still applies to the changed event: 2 becomes 4. Each effect gets only one chance to apply. With Elspeth first, it is 1 to 2 to 4 again. Gatherer's ruling for two Anointed Processions (four times the tokens) gives the same multiplication. The 4 tokens are created with the effect's characteristics, so each is a 1/1 black Vampire.",
+    "effect": "The one eminence trigger creates FOUR 1/1 black Vampire creature tokens, in either order. They all enter the battlefield at the same time, as one event.",
+    "citations": [
+     {
+      "rule": "616.1f",
+      "quote": "Once the chosen effect has been applied, this process is repeated (taking into account only replacement or prevention effects that would now be applicable) until there are no more left to apply."
+     },
+     {
+      "rule": "614.5",
+      "quote": "A replacement effect doesn’t invoke itself repeatedly; it gets only one opportunity to affect an event or any modified events that may replace that event."
+     },
+     {
+      "rule": "701.7a",
+      "quote": "To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield."
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "action": "(b)/(c) Four tokens entering at once is one event that contains four entries. Every permanent on the battlefield is checked for enters triggers. Wispdrinker Vampire ('another creature you control with power 2 or less enters') triggers once for each 1/1 token: 4 triggers. Belladonna Took ('a token you control enters') triggers once for each token: 4 triggers.",
+    "effect": "8 triggers are waiting: 4 from Wispdrinker and 4 from Belladonna.",
+    "citations": [
+     {
+      "rule": "603.6a",
+      "quote": "Each time an event puts one or more permanents onto the battlefield, all permanents on the battlefield (including the newcomers) are checked for any enters-the-battlefield triggers that match the event."
+     },
+     {
+      "rule": "603.2c",
+      "quote": "An ability triggers only once each time its trigger event occurs. However, it can trigger repeatedly if one event contains multiple occurrences."
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "action": "After the eminence trigger has resolved, and before anyone gets priority, the game checks state-based actions. There are none: no creature has 0 toughness and no player is at 0 life. You control all 8 triggers, so you put them on the stack in any order you choose. They sit above Tithe Drinker.",
+    "effect": "Stack: 8 triggers in your chosen order, with Tithe Drinker still at the bottom. All 8 resolve before Tithe Drinker does. The order between Wispdrinker and Belladonna triggers does not change any total (see step 9).",
+    "citations": [
+     {
+      "rule": "117.3b",
+      "quote": "The active player receives priority after a spell or ability (other than a mana ability) resolves."
+     },
+     {
+      "rule": "704.3",
+      "quote": "Whenever a player would get priority (see rule 117, “Timing and Priority”), the game checks for any of the listed conditions for state-based actions, then performs all applicable state-based actions simultaneously as a single event."
+     },
+     {
+      "rule": "603.3b",
+      "quote": "puts each triggered ability they control with a trigger condition that isn’t another ability triggering on the stack in any order they choose."
+     }
+    ]
+   },
+   {
+    "n": 7,
+    "action": "(b) The four Wispdrinker triggers resolve one at a time, with a priority pass between each. Each one: every opponent loses 1 life and you gain 1 life.",
+    "effect": "Each opponent goes 40 -> 36 (4 life per seat; 12 across the pod). You gain 4.",
+    "citations": [
+     {
+      "rule": "119.3",
+      "quote": "If an effect causes a player to gain life or lose life, that player’s life total is adjusted accordingly."
+     },
+     {
+      "rule": "405.5",
+      "quote": "When all players pass in succession, the top (last-added) spell or ability on the stack resolves."
+     }
+    ]
+   },
+   {
+    "n": 8,
+    "action": "(c) The four Belladonna Took triggers resolve one at a time. Each one does something different depending on how many times the ability has already resolved this turn, and no Belladonna trigger has resolved yet this turn. 1st resolution: gain 1 life. 2nd: draw a card. 3rd: put a +1/+1 counter on each creature you control. 4th: nothing; the Gatherer ruling says the ability has no effect after its third resolution in a turn.",
+    "effect": "You gain 1 life and draw 1 card (into a hand that was empty). Then each creature you control gets one +1/+1 counter. Those are 6 creatures: Wispdrinker Vampire (becomes 3/5), Belladonna Took (3/3) and the four Vampire tokens (2/2 each). Tithe Drinker gets NO counter. 'Each creature you control' names no zone, so it means creature permanents on the battlefield, and Tithe Drinker is still a spell on the stack. Elspeth is a planeswalker, not a creature. The 4th trigger does nothing.",
+    "citations": [
+     {
+      "rule": "121.1",
+      "quote": "It may also be done as part of a cost or effect of a spell or ability."
+     },
+     {
+      "rule": "122.1a",
+      "quote": "A +X/+Y counter on a creature or on a creature card in a zone other than the battlefield, where X and Y are numbers, adds X to that object’s power and Y to that object’s toughness."
+     },
+     {
+      "rule": "119.3",
+      "quote": "If an effect causes a player to gain life or lose life, that player’s life total is adjusted accordingly."
+     },
+     {
+      "rule": "109.2",
+      "quote": "If a spell or ability uses a description of an object that includes a card type or subtype, but doesn’t refer to a specific zone or include the word “card,” “spell,” “source,” or “scheme,” it means a permanent of that card type or subtype on the battlefield."
+     }
+    ]
+   },
+   {
+    "n": 9,
+    "action": "Order independence: each Wispdrinker trigger checked the token's power when the token entered, when it was 1. The power condition is part of the trigger event, not an intervening 'if' clause (Wispdrinker's text has no 'if' after its trigger condition), so it is not checked again on resolution. Once triggered, the ability resolves no matter what happens after. So you can resolve Belladonna's third trigger (the counters) before some Wispdrinker triggers, and none of them is lost. The Gatherer ruling on Wispdrinker says the same: it checks power only as the creature enters.",
+    "effect": "All 4 Wispdrinker drains happen whichever order you chose.",
+    "citations": [
+     {
+      "rule": "603.2",
+      "quote": "Whenever a game event or game state matches a triggered ability’s trigger event, that ability automatically triggers. The ability doesn’t do anything at this point."
+     },
+     {
+      "rule": "603.3",
+      "quote": "It remains on the stack until it’s countered, it resolves, a rule causes it to be removed from the stack, or an effect moves it elsewhere."
+     },
+     {
+      "rule": "603.4",
+      "quote": "this rule only applies to an “if” that immediately follows a trigger condition."
+     }
+    ]
+   },
+   {
+    "n": 10,
+    "action": "State-based actions are checked again. There are none: every creature has toughness 2 or more and every player has 1 or more life. All players pass, and Tithe Drinker, a permanent spell with no targets, resolves and enters the battlefield under your control as a 2/1. It does not get the earlier +1/+1 counter, because it was not a permanent on the battlefield when that counter was placed.",
+    "effect": "Tithe Drinker is on the battlefield as a 2/1 Vampire.",
+    "citations": [
+     {
+      "rule": "608.3a",
+      "quote": "If the object that’s resolving has no targets, it becomes a permanent and enters the battlefield under the control of the spell’s controller."
+     },
+     {
+      "rule": "109.2",
+      "quote": "If a spell or ability uses a description of an object that includes a card type or subtype, but doesn’t refer to a specific zone or include the word “card,” “spell,” “source,” or “scheme,” it means a permanent of that card type or subtype on the battlefield."
+     }
+    ]
+   },
+   {
+    "n": 11,
+    "action": "(b) Tithe Drinker is another creature you control, and it enters with power 2, so Wispdrinker Vampire triggers once more. Tithe Drinker is not a token, so Belladonna Took does not trigger. The trigger goes on the stack and resolves.",
+    "effect": "The fifth Wispdrinker trigger: each opponent 36 -> 35, and you gain 1 more life.",
+    "citations": [
+     {
+      "rule": "603.6a",
+      "quote": "Enters-the-battlefield abilities trigger when a permanent enters the battlefield."
+     },
+     {
+      "rule": "603.3",
+      "quote": "Once an ability has triggered, its controller puts it on the stack as an object that’s not a card the next time a player would receive priority."
+     },
+     {
+      "rule": "119.3",
+      "quote": "If an effect causes a player to gain life or lose life, that player’s life total is adjusted accordingly."
+     }
+    ]
+   },
+   {
+    "n": 12,
+    "action": "The stack is empty. State-based actions are checked and none apply. You receive priority in your main phase with {B} available (one untapped Swamp).",
+    "effect": "Resolution complete.",
+    "citations": [
+     {
+      "rule": "117.3b",
+      "quote": "The active player receives priority after a spell or ability (other than a mana ability) resolves."
+     },
+     {
+      "rule": "704.3",
+      "quote": "Once no more state-based actions have been performed as the result of a check and no triggered abilities are waiting to be put on the stack, the appropriate player gets priority."
+     }
+    ]
+   }
+  ],
+  "final_state": {
+   "summary": "(a) The one eminence trigger creates 4 Vampire tokens (1 -> 2 -> 4). You choose the order of the two replacement effects, and either order gives 4. (b) Wispdrinker triggers 5 times: 4 for the tokens and 1 for Tithe Drinker. Each opponent loses 5 (40 -> 35), the pod loses 15 in total, and you gain 5. (c) Belladonna triggers 4 times: +1 life, then 1 card, then a +1/+1 counter on each of your 6 creatures (Wispdrinker, Belladonna, the four tokens; Tithe Drinker is still on the stack and gets none), then nothing. Net for you: +6 life (your starting life is not given in the scenario) and +1 card.",
+   "you": {
+    "life_change": "+6 (5 Wispdrinker + 1 Belladonna); starting total not specified",
+    "hand": "1 card (drawn by Belladonna's second resolution)",
+    "battlefield": [
+     "Anointed Procession",
+     "Elspeth, Storm Slayer (5 loyalty)",
+     "Wispdrinker Vampire 3/5 (one +1/+1 counter)",
+     "Belladonna Took 3/3 (one +1/+1 counter)",
+     "Vampire token 2/2 x4 (one +1/+1 counter each)",
+     "Tithe Drinker 2/1 (no counter)",
+     "Swamp x2 (one untapped)",
+     "Plains x1"
+    ],
+    "mana_available": "{B} (one Swamp untapped)",
+    "command_zone": [
+     "Edgar Markov"
+    ]
+   },
+   "opponents": [
+    {
+     "seat": "opponent_1",
+     "life": 35,
+     "board": []
+    },
+    {
+     "seat": "opponent_2",
+     "life": 35,
+     "board": []
+    },
+    {
+     "seat": "opponent_3",
+     "life": 35,
+     "board": []
+    }
+   ]
+  }
+ },
+ "checker": {
+  "verdict": "pass",
+  "findings": [
+   {
+    "step": 1,
+    "rule": "113.6",
+    "status": "supported",
+    "note": "Full rule: abilities of non-instant/sorcery objects usually function only on the battlefield, so Tithe Drinker's extort cannot trigger on its own cast. Enumerated the board (Anointed Procession, Elspeth, Wispdrinker, Belladonna, three basics): no other extort or cast trigger, so the {B} now left open creates no extort opportunity."
+   },
+   {
+    "step": 1,
+    "rule": "702.101a",
+    "status": "supported",
+    "note": "Extort is a 'whenever you cast a spell' triggered ability; read with 113.6 the claim holds."
+   },
+   {
+    "step": 2,
+    "rule": "405.5",
+    "status": "supported",
+    "note": ""
+   },
+   {
+    "step": 2,
+    "rule": "113.6b",
+    "status": "supported",
+    "note": "Eminence names the command zone and the battlefield."
+   },
+   {
+    "step": 2,
+    "rule": "603.4",
+    "status": "supported",
+    "note": "Intervening 'if' clause is checked again on resolution; Edgar is still in the command zone."
+   },
+   {
+    "step": 3,
+    "rule": "614.1a",
+    "status": "supported",
+    "note": "Both cards' oracle text in cards.json uses 'instead'."
+   },
+   {
+    "step": 3,
+    "rule": "614.16",
+    "status": "supported",
+    "note": "Token-creation replacements also apply to an event another replacement has modified, so the second doubler applies after the first."
+   },
+   {
+    "step": 3,
+    "rule": "616.1",
+    "status": "supported",
+    "note": "The player creating the tokens is the affected player and chooses the order."
+   },
+   {
+    "step": 3,
+    "rule": "616.1e",
+    "status": "supported",
+    "note": "Neither doubler falls under 616.1a-d, so either may be chosen first."
+   },
+   {
+    "step": 4,
+    "rule": "616.1f",
+    "status": "supported",
+    "note": ""
+   },
+   {
+    "step": 4,
+    "rule": "614.5",
+    "status": "supported",
+    "note": "The rule's example (two damage doublers, 2 -> 8) has the same structure as 1 -> 4. Agrees with Anointed Procession's 2017-04-18 ruling: 'If you control two Anointed Processions, then the number of tokens created is four times the original number.'"
+   },
+   {
+    "step": 4,
+    "rule": "701.7a",
+    "status": "supported",
+    "note": "Agrees with Anointed Procession's 2017-04-18 ruling that the tokens enter at the same time with the same characteristics."
+   },
+   {
+    "step": 5,
+    "rule": "603.6a",
+    "status": "supported",
+    "note": ""
+   },
+   {
+    "step": 5,
+    "rule": "603.2c",
+    "status": "supported",
+    "note": "One event with four occurrences: 4 Wispdrinker triggers (1/1 tokens, power 2 or less) and 4 Belladonna triggers."
+   },
+   {
+    "step": 6,
+    "rule": "117.3b",
+    "status": "supported",
+    "note": ""
+   },
+   {
+    "step": 6,
+    "rule": "704.3",
+    "status": "supported",
+    "note": "The full rule puts waiting triggers on the stack after the SBA check."
+   },
+   {
+    "step": 6,
+    "rule": "603.3b",
+    "status": "supported",
+    "note": ""
+   },
+   {
+    "step": 7,
+    "rule": "119.3",
+    "status": "supported",
+    "note": "Per-seat (4) and pod (12) figures are stated separately and are correct for 3 opponents."
+   },
+   {
+    "step": 7,
+    "rule": "405.5",
+    "status": "supported",
+    "note": ""
+   },
+   {
+    "step": 8,
+    "rule": "121.1",
+    "status": "supported",
+    "note": "A draw may be part of an effect."
+   },
+   {
+    "step": 8,
+    "rule": "122.1a",
+    "status": "supported",
+    "note": "Supports the P/T arithmetic: Wispdrinker 2/4 -> 3/5, Belladonna 2/2 -> 3/3, tokens 1/1 -> 2/2 (base stats checked in cards.json). The 4th resolution doing nothing agrees with Belladonna Took's 2026-06-29 ruling: 'Belladonna Took's ability has no effect each time beyond the third it resolves in a turn.'"
+   },
+   {
+    "step": 8,
+    "rule": "119.3",
+    "status": "supported",
+    "note": ""
+   },
+   {
+    "step": 8,
+    "rule": "109.2",
+    "status": "supported",
+    "note": "Round-1 finding resolved. 'Each creature you control' names no zone, so it means creature permanents on the battlefield and excludes Tithe Drinker on the stack."
+   },
+   {
+    "step": 9,
+    "rule": "603.2",
+    "status": "supported",
+    "note": "Agrees with Wispdrinker Vampire's 2024-02-02 ruling: power is checked 'only at the moment it enters the battlefield'."
+   },
+   {
+    "step": 9,
+    "rule": "603.3",
+    "status": "supported",
+    "note": "Read together with 603.4 in this step."
+   },
+   {
+    "step": 9,
+    "rule": "603.4",
+    "status": "supported",
+    "note": "Round-1 note addressed. The quoted fragment is verbatim from 603.4's closing parenthetical. Wispdrinker's power condition is part of its trigger event, not an intervening 'if', so it is not checked again and no rule removes the trigger."
+   },
+   {
+    "step": 10,
+    "rule": "608.3a",
+    "status": "supported",
+    "note": ""
+   },
+   {
+    "step": 10,
+    "rule": "109.2",
+    "status": "supported",
+    "note": "Tithe Drinker was not a creature permanent when the counters were placed."
+   },
+   {
+    "step": 11,
+    "rule": "603.6a",
+    "status": "supported",
+    "note": "Tithe Drinker is a 2/1 (cards.json): another creature with power 2 or less. It is not a token, so Belladonna does not trigger."
+   },
+   {
+    "step": 11,
+    "rule": "603.3",
+    "status": "supported",
+    "note": ""
+   },
+   {
+    "step": 11,
+    "rule": "119.3",
+    "status": "supported",
+    "note": "40 - 4 - 1 = 35 per seat; the pod total of 15 is stated separately in final_state."
+   },
+   {
+    "step": 12,
+    "rule": "117.3b",
+    "status": "supported",
+    "note": ""
+   },
+   {
+    "step": 12,
+    "rule": "704.3",
+    "status": "supported",
+    "note": "{B} from one untapped Swamp is consistent with the scenario's corrected mana_available (Plains + Swamp paid {W}{B})."
+   }
+  ],
+  "iterations": 2
+ }
+}

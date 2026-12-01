@@ -1,0 +1,495 @@
+{
+ "id": "009",
+ "slug": "venser-returns-own-approach",
+ "deck": "heliod",
+ "title": "Venser returns your own Approach of the Second Sun from the stack: is the recast from hand a win?",
+ "rules_version": "June 19, 2026",
+ "scenario": {
+  "board": {
+   "you": [
+    "Heliod, the Warped Eclipse",
+    "Island x6",
+    "Plains x4"
+   ],
+   "opponents": [
+    {
+     "life": 40,
+     "board": [],
+     "note": "each has drawn two cards this turn"
+    },
+    {
+     "life": 40,
+     "board": []
+    },
+    {
+     "life": 40,
+     "board": []
+    }
+   ]
+  },
+  "hand": [
+   "Venser, Shaper Savant"
+  ],
+  "mana_available": "{U}{U}{U}{U}{W}{W}{W} — four Islands and three Plains left after Approach ({W}) and Venser ({U}{U}), both with the six-card discount",
+  "stack": [
+   {
+    "pos": 0,
+    "object": "Approach of the Second Sun",
+    "controller": "you",
+    "note": "your first Approach this game, cast from hand at the first opponent's end step"
+   },
+   {
+    "pos": 1,
+    "object": "Venser, Shaper Savant",
+    "controller": "you",
+    "note": "cast with flash in response, {2}{U}{U} reduced by 6 to {U}{U}"
+   }
+  ],
+  "extras": {
+   "note_for_the_resolver": "Heliod's back face reads: 'You may cast spells as though they had flash. Spells you cast cost {1} less to cast for each card your opponents have drawn this turn.' Venser reads: 'Flash. When Venser enters, return target spell or permanent to its owner's hand.' No opponent responds.",
+   "assumptions": "Three opponents at 40; six cards drawn by opponents this turn."
+  },
+  "question": "Venser resolves and its enters trigger targets your own Approach of the Second Sun on the stack. (a) What happens to Approach, and is it still a spell that was cast this game? (b) You then cast Approach from hand again in the same end step: what does it cost, and does it win on resolution? Cite the rules for leaving the stack and for 'cast'."
+ },
+ "resolution": {
+  "steps": [
+   {
+    "n": 1,
+    "action": "State on entry: Approach of the Second Sun (pos 0) was cast from hand for {W} at the first opponent's end step; Venser, Shaper Savant (pos 1) was cast in response for {U}{U}. Both were cast at instant speed through Heliod, the Warped Eclipse's 'You may cast spells as though they had flash'.",
+    "effect": "Each spell became cast when its casting process completed, so the game event 'you cast a spell named Approach of the Second Sun' has already occurred, before anything is returned. Heliod's static ability is what permits a sorcery (Approach) and Venser to be cast in an opponent's end step; Venser also has flash of its own (redundant).",
+    "citations": [
+     {
+      "rule": "601.2i",
+      "quote": "then the spell becomes cast"
+     },
+     {
+      "rule": "601.3",
+      "quote": "A player can begin to cast a spell only if a rule or effect allows that player to cast it"
+     },
+     {
+      "rule": "702.8a",
+      "quote": "“Flash” means “You may play this card any time you could cast an instant.”"
+     },
+     {
+      "rule": "702.8b",
+      "quote": "Multiple instances of flash on the same object are redundant."
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "action": "Cost check for both casts under Heliod's reduction (six cards drawn by opponents this turn).",
+    "effect": "Approach {6}{W} minus {6} = {W}; Venser {2}{U}{U} minus {2} (the reduction cannot go below the generic component) = {U}{U}. The reduction touches only generic mana. Per the 2023-04-14 official ruling on Heliod (input, not citation), it does not change mana value.",
+    "citations": [
+     {
+      "rule": "601.2f",
+      "quote": "minus all cost reductions"
+     },
+     {
+      "rule": "118.7a",
+      "quote": "Effects that reduce a cost by an amount of generic mana affect only the generic mana component of that cost. They can’t affect the colored or colorless mana components of that cost."
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "action": "All players pass priority in succession (no opponent responds). Venser, the top object, resolves.",
+    "effect": "Venser has no targets as a spell, so it becomes a permanent and enters the battlefield under your control. Approach remains on the stack beneath it.",
+    "citations": [
+     {
+      "rule": "405.5",
+      "quote": "When all players pass in succession, the top (last-added) spell or ability on the stack resolves."
+     },
+     {
+      "rule": "608.3a",
+      "quote": "If the object that’s resolving has no targets, it becomes a permanent and enters the battlefield under the control of the spell’s controller."
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "action": "Venser has entered and its enters trigger is waiting. Before anyone receives priority, the game checks state-based actions first: none apply (Venser is the only Venser; no creature has lethal damage or 0 toughness).",
+    "effect": "No state-based action is performed. Then the waiting trigger is put on the stack (next step), the check repeats and again finds nothing, and only then does a player receive priority.",
+    "citations": [
+     {
+      "rule": "117.5",
+      "quote": "Each time a player would get priority, the game first performs all applicable state-based actions as a single event"
+     },
+     {
+      "rule": "704.3",
+      "quote": "otherwise all triggered abilities that are waiting to be put on the stack are put on the stack, then the check is repeated"
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "action": "Venser's enters trigger ('When Venser enters, return target spell or permanent to its owner's hand') triggers and is put on the stack the next time a player would receive priority; you choose your own Approach of the Second Sun (a spell on the stack) as its target.",
+    "effect": "Stack, bottom to top: Approach of the Second Sun, Venser's triggered ability (targeting Approach). After resolution the active player (the first opponent, whose end step it is) receives priority.",
+    "citations": [
+     {
+      "rule": "603.6a",
+      "quote": "Enters-the-battlefield abilities trigger when a permanent enters the battlefield."
+     },
+     {
+      "rule": "113.3c",
+      "quote": "the ability is put on the stack the next time a player would receive priority"
+     },
+     {
+      "rule": "115.1",
+      "quote": "These targets are declared as part of the process of putting the spell or ability on the stack."
+     },
+     {
+      "rule": "117.3b",
+      "quote": "The active player receives priority after a spell or ability (other than a mana ability) resolves."
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "action": "All players pass; Venser's trigger resolves. Its target (Approach) is still on the stack and still a spell, so it is legal.",
+    "effect": "Approach of the Second Sun is returned from the stack to your hand. It leaves the stack without resolving and is NOT countered (it goes to hand, not graveyard, and no 'counter' instruction was performed) — the official Venser ruling (2017-03-14/2021-03-19) agrees: 'The spell isn't countered; it just no longer exists.' Its 'win or put seventh from the top and gain 7 life' text never happens, so you gain no 7 life and the card is not put into the library. (a) answered: Approach is in your hand as a card.",
+    "citations": [
+     {
+      "rule": "608.2b",
+      "quote": "If the spell or ability specifies targets, it checks whether the targets are still legal."
+     },
+     {
+      "rule": "112.1",
+      "quote": "A spell remains on the stack as a spell until it resolves (see rule 608, “Resolving Spells and Abilities”), is countered (see rule 701.6), or otherwise leaves the stack."
+     },
+     {
+      "rule": "601.2a",
+      "quote": "The spell remains on the stack until it resolves, it’s countered, or a rule or effect moves it elsewhere."
+     },
+     {
+      "rule": "701.6a",
+      "quote": "A countered spell is put into its owner’s graveyard."
+     },
+     {
+      "rule": "608.2n",
+      "quote": "As the final part of an ability’s resolution, the ability is removed from the stack and ceases to exist."
+     }
+    ]
+   },
+   {
+    "n": 7,
+    "action": "Is the first Approach still 'a spell that was cast this game'?",
+    "effect": "Yes. Casting is a completed event (601.2i) that occurred in step 1; leaving the stack afterwards does not undo it. The card in hand is a new object with no relation to the spell, so when it is cast again it will be a DIFFERENT spell — 'another spell named Approach of the Second Sun' relative to the earlier one. The official Approach rulings (2017-04-18) state both halves: a card that changes zones is a new object, so recasting the same card is 'another spell'; and the second Approach checks only whether the first was cast, not whether it resolved.",
+    "citations": [
+     {
+      "rule": "601.2i",
+      "quote": "then the spell becomes cast"
+     },
+     {
+      "rule": "400.7",
+      "quote": "An object that moves from one zone to another becomes a new object with no memory of, or relation to, its previous existence."
+     }
+    ]
+   },
+   {
+    "n": 8,
+    "action": "After Venser's trigger resolves, the active player (the first opponent, whose end step it is) receives priority first. That opponent passes, and priority moves around the table in turn order to you.",
+    "effect": "The stack is empty and you hold priority in the same end step. Because a player passed before you acted, the stack being empty does not end the step: the step ends only if all players pass in succession with nothing on the stack.",
+    "citations": [
+     {
+      "rule": "117.3b",
+      "quote": "The active player receives priority after a spell or ability (other than a mana ability) resolves."
+     },
+     {
+      "rule": "117.3d",
+      "quote": "If a player has priority and chooses not to take any actions, that player passes."
+     },
+     {
+      "rule": "117.3d",
+      "quote": "Then the next player in turn order receives priority."
+     }
+    ]
+   },
+   {
+    "n": 9,
+    "action": "With priority back in the same end step (stack empty), you cast Approach of the Second Sun from your hand again, using Heliod's flash permission.",
+    "effect": "Opponents have still drawn six cards this turn, so the total cost is again {6}{W} minus {6} = {W}. Mana: per the scenario, {U}{U}{U}{U}{W}{W}{W} remain after Approach ({W}) and Venser ({U}{U}): four Islands and three Plains, matching the board of Island x6 and Plains x4. {W} is easily paid, leaving {U}{U}{U}{U}{W}{W}. The card moves from hand to the stack and becomes cast from your hand.",
+    "citations": [
+     {
+      "rule": "601.2",
+      "quote": "To cast a spell is to take it from where it is (usually the hand), put it on the stack, and pay its costs"
+     },
+     {
+      "rule": "601.2f",
+      "quote": "minus all cost reductions"
+     },
+     {
+      "rule": "118.7a",
+      "quote": "Effects that reduce a cost by an amount of generic mana affect only the generic mana component of that cost."
+     },
+     {
+      "rule": "601.2h",
+      "quote": "The player pays the total cost."
+     },
+     {
+      "rule": "601.2i",
+      "quote": "then the spell becomes cast"
+     }
+    ]
+   },
+   {
+    "n": 10,
+    "action": "All players pass (no opponent responds); the second Approach resolves and you follow its instructions in order.",
+    "effect": "Condition check: this spell was cast from your hand (step 9) AND you have cast another spell named Approach of the Second Sun this game (the first cast, step 1 — a different object per 400.7). Both are true, so 'you win the game'. The game ends.",
+    "citations": [
+     {
+      "rule": "117.4",
+      "quote": "If all players pass in succession (that is, if all players pass without taking any actions in between passing), the spell or ability on top of the stack resolves"
+     },
+     {
+      "rule": "608.2c",
+      "quote": "The controller of the spell or ability follows its instructions in the order written."
+     },
+     {
+      "rule": "104.2b",
+      "quote": "An effect may state that a player wins the game."
+     },
+     {
+      "rule": "104.1",
+      "quote": "A game ends immediately when a player wins"
+     }
+    ]
+   }
+  ],
+  "final_state": {
+   "summary": "(a) Venser's trigger returns your Approach of the Second Sun from the stack to your hand; it never resolves, is not countered, gains no life and is not put into the library — but it WAS cast this game, and that cast stands. (b) Recast from hand in the same end step it costs {W} (six-card Heliod discount, generic only); on resolution it was cast from hand and another spell named Approach was cast earlier this game, so you win the game. Net cost of the line: {W} + {U}{U} + {W} = four mana and Venser, at instant speed in an opponent's end step.",
+   "you": {
+    "result": "wins the game",
+    "battlefield": [
+     "Heliod, the Warped Eclipse",
+     "Venser, Shaper Savant",
+     "Island x6",
+     "Plains x4"
+    ],
+    "hand": [],
+    "mana_left": "{U}{U}{U}{U}{W}{W}"
+   },
+   "opponents": [
+    {
+     "seat": "opponent_1",
+     "life": 40,
+     "result": "loses (game over)"
+    },
+    {
+     "seat": "opponent_2",
+     "life": 40,
+     "result": "loses (game over)"
+    },
+    {
+     "seat": "opponent_3",
+     "life": 40,
+     "result": "loses (game over)"
+    }
+   ]
+  }
+ },
+ "checker": {
+  "verdict": "pass",
+  "findings": [
+   {
+    "step": 1,
+    "rule": "601.2i",
+    "status": "supported",
+    "note": "The spell 'becomes cast' when 601.2a-h complete; the first Approach's cast is a completed event."
+   },
+   {
+    "step": 1,
+    "rule": "601.3",
+    "status": "supported",
+    "note": "General permission rule. Heliod's 'as though they had flash' is what overrides 307.1's sorcery timing; 307.1 would be the more precise anchor, but the claim holds."
+   },
+   {
+    "step": 1,
+    "rule": "702.8a",
+    "status": "supported",
+    "note": ""
+   },
+   {
+    "step": 1,
+    "rule": "702.8b",
+    "status": "supported",
+    "note": "Venser's own flash plus Heliod's grant are redundant."
+   },
+   {
+    "step": 2,
+    "rule": "601.2f",
+    "status": "supported",
+    "note": ""
+   },
+   {
+    "step": 2,
+    "rule": "118.7a",
+    "status": "supported",
+    "note": "Approach {6}{W}-6 = {W}; Venser {2}{U}{U} reduced only in its generic component = {U}{U}. Agrees with Heliod ruling 2023-04-14: 'It reduces only the generic mana component of that cost.'"
+   },
+   {
+    "step": 3,
+    "rule": "405.5",
+    "status": "supported",
+    "note": ""
+   },
+   {
+    "step": 3,
+    "rule": "608.3a",
+    "status": "supported",
+    "note": "Venser as a creature spell has no targets; it becomes a permanent."
+   },
+   {
+    "step": 4,
+    "rule": "117.5",
+    "status": "supported",
+    "note": "Round-1 finding fixed: SBAs are performed first, before a player would get priority, and the ordering is now correct."
+   },
+   {
+    "step": 4,
+    "rule": "704.3",
+    "status": "supported",
+    "note": "The quote is verbatim. The order (SBAs first, then waiting triggers go on the stack, then a repeat check, then priority) matches the full rule."
+   },
+   {
+    "step": 5,
+    "rule": "603.6a",
+    "status": "supported",
+    "note": ""
+   },
+   {
+    "step": 5,
+    "rule": "113.3c",
+    "status": "supported",
+    "note": ""
+   },
+   {
+    "step": 5,
+    "rule": "115.1",
+    "status": "supported",
+    "note": "603.3d is more specific for a trigger's target, but 115.1 establishes the claim."
+   },
+   {
+    "step": 5,
+    "rule": "117.3b",
+    "status": "supported",
+    "note": ""
+   },
+   {
+    "step": 6,
+    "rule": "608.2b",
+    "status": "supported",
+    "note": "Approach is still on the stack, so the target is legal."
+   },
+   {
+    "step": 6,
+    "rule": "112.1",
+    "status": "supported",
+    "note": "'or otherwise leaves the stack' covers the bounce."
+   },
+   {
+    "step": 6,
+    "rule": "601.2a",
+    "status": "supported",
+    "note": ""
+   },
+   {
+    "step": 6,
+    "rule": "701.6a",
+    "status": "supported",
+    "note": "Agrees with the Venser ruling (2017-03-14 / 2021-03-19): 'The spell isn't countered; it just no longer exists.'"
+   },
+   {
+    "step": 6,
+    "rule": "608.2n",
+    "status": "supported",
+    "note": ""
+   },
+   {
+    "step": 7,
+    "rule": "601.2i",
+    "status": "supported",
+    "note": "Agrees with the Approach ruling (2017-04-18): 'it checks only whether the first one was cast, not whether the first one resolved.'"
+   },
+   {
+    "step": 7,
+    "rule": "400.7",
+    "status": "supported",
+    "note": "Agrees with the Approach ruling (2017-04-18): 'casting the same Approach of the Second Sun card ... is “another spell”'."
+   },
+   {
+    "step": 8,
+    "rule": "117.3b",
+    "status": "supported",
+    "note": "Round-1 finding fixed: the active player (opponent 1) gets priority first."
+   },
+   {
+    "step": 8,
+    "rule": "117.3d",
+    "status": "supported",
+    "note": "Both quotes are verbatim. Priority passes in turn order to you, and the step correctly says that an empty stack ends the step only on all players passing in succession (117.4 / 405.5)."
+   },
+   {
+    "step": 9,
+    "rule": "601.2",
+    "status": "supported",
+    "note": ""
+   },
+   {
+    "step": 9,
+    "rule": "601.2f",
+    "status": "supported",
+    "note": "Six cards are still drawn this turn, so the total cost is {W}."
+   },
+   {
+    "step": 9,
+    "rule": "118.7a",
+    "status": "supported",
+    "note": ""
+   },
+   {
+    "step": 9,
+    "rule": "601.2h",
+    "status": "supported",
+    "note": "Round-1 finding fixed: the step now states {U}x4{W}x3 available, matching scenario.mana_available and the board (Island x6, Plains x4 minus {W} and {U}{U}). Paying {W} leaves {U}{U}{U}{U}{W}{W}, which matches final_state.mana_left."
+   },
+   {
+    "step": 9,
+    "rule": "601.2i",
+    "status": "supported",
+    "note": "The second Approach is cast from hand."
+   },
+   {
+    "step": 10,
+    "rule": "117.4",
+    "status": "supported",
+    "note": ""
+   },
+   {
+    "step": 10,
+    "rule": "608.2c",
+    "status": "supported",
+    "note": ""
+   },
+   {
+    "step": 10,
+    "rule": "104.2b",
+    "status": "supported",
+    "note": ""
+   },
+   {
+    "step": 10,
+    "rule": "104.1",
+    "status": "supported",
+    "note": "Round-1 minor fixed: 'The game ends.'"
+   },
+   {
+    "step": 10,
+    "rule": "601.2i",
+    "status": "supported",
+    "note": "Round-2 finding fixed: step 10 now reads 'cast from your hand (step 9)', which points at the recast, where step 9's 601.2i ('then the spell becomes cast') establishes it. I re-read the full artifact against the round-2 text. Steps 1-9, every citation, scenario.mana_available and final_state are unchanged, and no other step reference is stale."
+   }
+  ],
+  "iterations": 3
+ }
+}

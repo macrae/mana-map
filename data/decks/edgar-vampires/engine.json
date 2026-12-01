@@ -25182,7 +25182,8 @@
    },
    "availability_by_turn_three": 1.0,
    "verified_by": [
-    "003"
+    "003",
+    "017"
    ],
    "stamp": "✓",
    "id": "L01"
@@ -25302,73 +25303,6 @@
   },
   {
    "events": [
-    "ATTACK",
-    "LIFE_LOSS"
-   ],
-   "terminal": "LIFE_LOSS",
-   "from": "ignition",
-   "to": "wincon",
-   "via": [
-    "Sanctum Seeker"
-   ],
-   "carries": "ATTACK › LIFE_LOSS",
-   "hops": [
-    {
-     "cards": [
-      "Bloodline Keeper // Lord of Lineage",
-      "Bloodtithe Harvester",
-      "Champion of Dusk",
-      "Charismatic Conqueror",
-      "Edgar, Ancient Bloodlord",
-      "Kalitas, Traitor of Ghet",
-      "Tithe Drinker",
-      "Vish Kal, Blood Arbiter",
-      "Edgar Markov"
-     ],
-     "tokens": [],
-     "stocks": [],
-     "n": 9,
-     "by_turn_three": 1.0
-    },
-    {
-     "cards": [
-      "Sanctum Seeker"
-     ],
-     "tokens": [],
-     "stocks": [],
-     "n": 1,
-     "by_turn_three": 0.091
-    }
-   ],
-   "starts": 9,
-   "cards": [
-    "Bloodline Keeper // Lord of Lineage",
-    "Bloodtithe Harvester",
-    "Champion of Dusk",
-    "Charismatic Conqueror",
-    "Edgar Markov",
-    "Edgar, Ancient Bloodlord",
-    "Kalitas, Traitor of Ghet",
-    "Sanctum Seeker",
-    "Tithe Drinker",
-    "Vish Kal, Blood Arbiter"
-   ],
-   "bottleneck": {
-    "position": 1,
-    "n": 1,
-    "cards": [
-     "Sanctum Seeker"
-    ]
-   },
-   "availability_by_turn_three": 0.0909,
-   "verified_by": [
-    "003"
-   ],
-   "stamp": "✓",
-   "id": "L03"
-  },
-  {
-   "events": [
     "DIES",
     "LIFE_LOSS"
    ],
@@ -25445,9 +25379,11 @@
     ]
    },
    "availability_by_turn_three": 0.2995,
-   "verified_by": [],
-   "stamp": "◆",
-   "id": "L04"
+   "verified_by": [
+    "019"
+   ],
+   "stamp": "✓",
+   "id": "L03"
   },
   {
    "events": [
@@ -25565,9 +25501,300 @@
     ]
    },
    "availability_by_turn_three": 0.2995,
-   "verified_by": [],
-   "stamp": "◆",
+   "verified_by": [
+    "019"
+   ],
+   "stamp": "✓",
+   "id": "L04"
+  },
+  {
+   "events": [
+    "ETB",
+    "LIFE_LOSS"
+   ],
+   "terminal": "LIFE_LOSS",
+   "from": "ignition",
+   "to": "wincon",
+   "via": [
+    "Anje, Maid of Dishonor",
+    "Elas il-Kor, Sadistic Pilgrim",
+    "Wispdrinker Vampire"
+   ],
+   "carries": "ETB › LIFE_LOSS",
+   "hops": [
+    {
+     "cards": [
+      "Bloodline Keeper // Lord of Lineage",
+      "Bloodtithe Harvester",
+      "Champion of Dusk",
+      "Charismatic Conqueror",
+      "Edgar, Ancient Bloodlord",
+      "Elspeth, Storm Slayer",
+      "Kalitas, Traitor of Ghet",
+      "Selfless Spirit",
+      "Tithe Drinker",
+      "Vish Kal, Blood Arbiter",
+      "Edgar Markov"
+     ],
+     "tokens": [],
+     "stocks": [],
+     "n": 11,
+     "by_turn_three": 1.0
+    },
+    {
+     "cards": [
+      "Anje, Maid of Dishonor",
+      "Elas il-Kor, Sadistic Pilgrim",
+      "Wispdrinker Vampire"
+     ],
+     "tokens": [],
+     "stocks": [],
+     "n": 3,
+     "by_turn_three": 0.251
+    }
+   ],
+   "starts": 11,
+   "cards": [
+    "Anje, Maid of Dishonor",
+    "Bloodline Keeper // Lord of Lineage",
+    "Bloodtithe Harvester",
+    "Champion of Dusk",
+    "Charismatic Conqueror",
+    "Edgar Markov",
+    "Edgar, Ancient Bloodlord",
+    "Elas il-Kor, Sadistic Pilgrim",
+    "Elspeth, Storm Slayer",
+    "Kalitas, Traitor of Ghet",
+    "Selfless Spirit",
+    "Tithe Drinker",
+    "Vish Kal, Blood Arbiter",
+    "Wispdrinker Vampire"
+   ],
+   "bottleneck": {
+    "position": 1,
+    "n": 3,
+    "cards": [
+     "Anje, Maid of Dishonor",
+     "Elas il-Kor, Sadistic Pilgrim",
+     "Wispdrinker Vampire"
+    ]
+   },
+   "availability_by_turn_three": 0.251,
+   "verified_by": [
+    "017"
+   ],
+   "stamp": "✓",
    "id": "L05"
+  },
+  {
+   "events": [
+    "DIES",
+    "BODIES",
+    "DIES",
+    "LIFE_LOSS"
+   ],
+   "terminal": "LIFE_LOSS",
+   "from": "ignition",
+   "to": "wincon",
+   "via": [],
+   "carries": "DIES › BODIES › DIES › LIFE_LOSS",
+   "hops": [
+    {
+     "cards": [
+      "Bloodtithe Harvester",
+      "Crackling Doom",
+      "Edgar, Ancient Bloodlord",
+      "Elspeth, Storm Slayer",
+      "Kalitas, Traitor of Ghet",
+      "Lethal Scheme",
+      "Selfless Spirit",
+      "Vish Kal, Blood Arbiter"
+     ],
+     "tokens": [],
+     "stocks": [],
+     "n": 8,
+     "by_turn_three": 0.547
+    },
+    {
+     "cards": [
+      "Bastion of Remembrance",
+      "Blood Artist",
+      "Crossway Troublemakers",
+      "Cruel Celebrant",
+      "Elas il-Kor, Sadistic Pilgrim",
+      "Elenda, the Dusk Rose",
+      "Enduring Tenacity",
+      "Erebos, Bleak-Hearted",
+      "Liliana, Dreadhorde General",
+      "Morbid Opportunist",
+      "Pitiless Plunderer",
+      "Vraan, Executioner Thane",
+      "Zulaport Cutthroat"
+     ],
+     "tokens": [],
+     "stocks": [],
+     "n": 13,
+     "by_turn_three": 0.734
+    },
+    {
+     "cards": [],
+     "tokens": [],
+     "stocks": [
+      "BODIES"
+     ],
+     "n": 0,
+     "by_turn_three": 1.0
+    },
+    {
+     "cards": [
+      "Anje, Maid of Dishonor",
+      "Ashnod's Altar",
+      "Erebos, Bleak-Hearted",
+      "Kalitas, Traitor of Ghet",
+      "Master of Dark Rites",
+      "Phyrexian Tower",
+      "Viscera Seer",
+      "Vish Kal, Blood Arbiter"
+     ],
+     "tokens": [],
+     "stocks": [],
+     "n": 8,
+     "by_turn_three": 0.547
+    },
+    {
+     "cards": [
+      "Bastion of Remembrance",
+      "Blood Artist",
+      "Cruel Celebrant",
+      "Elas il-Kor, Sadistic Pilgrim",
+      "Enduring Tenacity",
+      "The Meathook Massacre",
+      "Vraan, Executioner Thane",
+      "Zulaport Cutthroat"
+     ],
+     "tokens": [],
+     "stocks": [],
+     "n": 8,
+     "by_turn_three": 0.547
+    }
+   ],
+   "starts": 8,
+   "cards": [
+    "Anje, Maid of Dishonor",
+    "Ashnod's Altar",
+    "Bastion of Remembrance",
+    "Blood Artist",
+    "Bloodtithe Harvester",
+    "Crackling Doom",
+    "Crossway Troublemakers",
+    "Cruel Celebrant",
+    "Edgar, Ancient Bloodlord",
+    "Elas il-Kor, Sadistic Pilgrim",
+    "Elenda, the Dusk Rose",
+    "Elspeth, Storm Slayer",
+    "Enduring Tenacity",
+    "Erebos, Bleak-Hearted",
+    "Kalitas, Traitor of Ghet",
+    "Lethal Scheme",
+    "Liliana, Dreadhorde General",
+    "Master of Dark Rites",
+    "Morbid Opportunist",
+    "Phyrexian Tower",
+    "Pitiless Plunderer",
+    "Selfless Spirit",
+    "The Meathook Massacre",
+    "Viscera Seer",
+    "Vish Kal, Blood Arbiter",
+    "Vraan, Executioner Thane",
+    "Zulaport Cutthroat"
+   ],
+   "bottleneck": {
+    "position": 0,
+    "n": 8,
+    "cards": [
+     "Bloodtithe Harvester",
+     "Crackling Doom",
+     "Edgar, Ancient Bloodlord",
+     "Elspeth, Storm Slayer",
+     "Kalitas, Traitor of Ghet",
+     "Lethal Scheme",
+     "Selfless Spirit",
+     "Vish Kal, Blood Arbiter"
+    ]
+   },
+   "availability_by_turn_three": 0.1203,
+   "verified_by": [
+    "019"
+   ],
+   "stamp": "✓",
+   "id": "L06"
+  },
+  {
+   "events": [
+    "ATTACK",
+    "LIFE_LOSS"
+   ],
+   "terminal": "LIFE_LOSS",
+   "from": "ignition",
+   "to": "wincon",
+   "via": [
+    "Sanctum Seeker"
+   ],
+   "carries": "ATTACK › LIFE_LOSS",
+   "hops": [
+    {
+     "cards": [
+      "Bloodline Keeper // Lord of Lineage",
+      "Bloodtithe Harvester",
+      "Champion of Dusk",
+      "Charismatic Conqueror",
+      "Edgar, Ancient Bloodlord",
+      "Kalitas, Traitor of Ghet",
+      "Tithe Drinker",
+      "Vish Kal, Blood Arbiter",
+      "Edgar Markov"
+     ],
+     "tokens": [],
+     "stocks": [],
+     "n": 9,
+     "by_turn_three": 1.0
+    },
+    {
+     "cards": [
+      "Sanctum Seeker"
+     ],
+     "tokens": [],
+     "stocks": [],
+     "n": 1,
+     "by_turn_three": 0.091
+    }
+   ],
+   "starts": 9,
+   "cards": [
+    "Bloodline Keeper // Lord of Lineage",
+    "Bloodtithe Harvester",
+    "Champion of Dusk",
+    "Charismatic Conqueror",
+    "Edgar Markov",
+    "Edgar, Ancient Bloodlord",
+    "Kalitas, Traitor of Ghet",
+    "Sanctum Seeker",
+    "Tithe Drinker",
+    "Vish Kal, Blood Arbiter"
+   ],
+   "bottleneck": {
+    "position": 1,
+    "n": 1,
+    "cards": [
+     "Sanctum Seeker"
+    ]
+   },
+   "availability_by_turn_three": 0.0909,
+   "verified_by": [
+    "003"
+   ],
+   "stamp": "✓",
+   "id": "L07"
   },
   {
    "events": [
@@ -25719,84 +25946,7 @@
    "availability_by_turn_three": 0.2847,
    "verified_by": [],
    "stamp": "◆",
-   "id": "L06"
-  },
-  {
-   "events": [
-    "ETB",
-    "LIFE_LOSS"
-   ],
-   "terminal": "LIFE_LOSS",
-   "from": "ignition",
-   "to": "wincon",
-   "via": [
-    "Anje, Maid of Dishonor",
-    "Elas il-Kor, Sadistic Pilgrim",
-    "Wispdrinker Vampire"
-   ],
-   "carries": "ETB › LIFE_LOSS",
-   "hops": [
-    {
-     "cards": [
-      "Bloodline Keeper // Lord of Lineage",
-      "Bloodtithe Harvester",
-      "Champion of Dusk",
-      "Charismatic Conqueror",
-      "Edgar, Ancient Bloodlord",
-      "Elspeth, Storm Slayer",
-      "Kalitas, Traitor of Ghet",
-      "Selfless Spirit",
-      "Tithe Drinker",
-      "Vish Kal, Blood Arbiter",
-      "Edgar Markov"
-     ],
-     "tokens": [],
-     "stocks": [],
-     "n": 11,
-     "by_turn_three": 1.0
-    },
-    {
-     "cards": [
-      "Anje, Maid of Dishonor",
-      "Elas il-Kor, Sadistic Pilgrim",
-      "Wispdrinker Vampire"
-     ],
-     "tokens": [],
-     "stocks": [],
-     "n": 3,
-     "by_turn_three": 0.251
-    }
-   ],
-   "starts": 11,
-   "cards": [
-    "Anje, Maid of Dishonor",
-    "Bloodline Keeper // Lord of Lineage",
-    "Bloodtithe Harvester",
-    "Champion of Dusk",
-    "Charismatic Conqueror",
-    "Edgar Markov",
-    "Edgar, Ancient Bloodlord",
-    "Elas il-Kor, Sadistic Pilgrim",
-    "Elspeth, Storm Slayer",
-    "Kalitas, Traitor of Ghet",
-    "Selfless Spirit",
-    "Tithe Drinker",
-    "Vish Kal, Blood Arbiter",
-    "Wispdrinker Vampire"
-   ],
-   "bottleneck": {
-    "position": 1,
-    "n": 3,
-    "cards": [
-     "Anje, Maid of Dishonor",
-     "Elas il-Kor, Sadistic Pilgrim",
-     "Wispdrinker Vampire"
-    ]
-   },
-   "availability_by_turn_three": 0.251,
-   "verified_by": [],
-   "stamp": "◆",
-   "id": "L07"
+   "id": "L08"
   },
   {
    "events": [
@@ -25913,7 +26063,7 @@
    "availability_by_turn_three": 0.2387,
    "verified_by": [],
    "stamp": "◆",
-   "id": "L08"
+   "id": "L09"
   },
   {
    "events": [
@@ -25996,7 +26146,7 @@
    "availability_by_turn_three": 0.1374,
    "verified_by": [],
    "stamp": "◆",
-   "id": "L09"
+   "id": "L10"
   },
   {
    "events": [
@@ -26117,7 +26267,7 @@
    "availability_by_turn_three": 0.1374,
    "verified_by": [],
    "stamp": "◆",
-   "id": "L10"
+   "id": "L11"
   },
   {
    "events": [
@@ -26274,147 +26424,6 @@
     ]
    },
    "availability_by_turn_three": 0.1306,
-   "verified_by": [],
-   "stamp": "◆",
-   "id": "L11"
-  },
-  {
-   "events": [
-    "DIES",
-    "BODIES",
-    "DIES",
-    "LIFE_LOSS"
-   ],
-   "terminal": "LIFE_LOSS",
-   "from": "ignition",
-   "to": "wincon",
-   "via": [],
-   "carries": "DIES › BODIES › DIES › LIFE_LOSS",
-   "hops": [
-    {
-     "cards": [
-      "Bloodtithe Harvester",
-      "Crackling Doom",
-      "Edgar, Ancient Bloodlord",
-      "Elspeth, Storm Slayer",
-      "Kalitas, Traitor of Ghet",
-      "Lethal Scheme",
-      "Selfless Spirit",
-      "Vish Kal, Blood Arbiter"
-     ],
-     "tokens": [],
-     "stocks": [],
-     "n": 8,
-     "by_turn_three": 0.547
-    },
-    {
-     "cards": [
-      "Bastion of Remembrance",
-      "Blood Artist",
-      "Crossway Troublemakers",
-      "Cruel Celebrant",
-      "Elas il-Kor, Sadistic Pilgrim",
-      "Elenda, the Dusk Rose",
-      "Enduring Tenacity",
-      "Erebos, Bleak-Hearted",
-      "Liliana, Dreadhorde General",
-      "Morbid Opportunist",
-      "Pitiless Plunderer",
-      "Vraan, Executioner Thane",
-      "Zulaport Cutthroat"
-     ],
-     "tokens": [],
-     "stocks": [],
-     "n": 13,
-     "by_turn_three": 0.734
-    },
-    {
-     "cards": [],
-     "tokens": [],
-     "stocks": [
-      "BODIES"
-     ],
-     "n": 0,
-     "by_turn_three": 1.0
-    },
-    {
-     "cards": [
-      "Anje, Maid of Dishonor",
-      "Ashnod's Altar",
-      "Erebos, Bleak-Hearted",
-      "Kalitas, Traitor of Ghet",
-      "Master of Dark Rites",
-      "Phyrexian Tower",
-      "Viscera Seer",
-      "Vish Kal, Blood Arbiter"
-     ],
-     "tokens": [],
-     "stocks": [],
-     "n": 8,
-     "by_turn_three": 0.547
-    },
-    {
-     "cards": [
-      "Bastion of Remembrance",
-      "Blood Artist",
-      "Cruel Celebrant",
-      "Elas il-Kor, Sadistic Pilgrim",
-      "Enduring Tenacity",
-      "The Meathook Massacre",
-      "Vraan, Executioner Thane",
-      "Zulaport Cutthroat"
-     ],
-     "tokens": [],
-     "stocks": [],
-     "n": 8,
-     "by_turn_three": 0.547
-    }
-   ],
-   "starts": 8,
-   "cards": [
-    "Anje, Maid of Dishonor",
-    "Ashnod's Altar",
-    "Bastion of Remembrance",
-    "Blood Artist",
-    "Bloodtithe Harvester",
-    "Crackling Doom",
-    "Crossway Troublemakers",
-    "Cruel Celebrant",
-    "Edgar, Ancient Bloodlord",
-    "Elas il-Kor, Sadistic Pilgrim",
-    "Elenda, the Dusk Rose",
-    "Elspeth, Storm Slayer",
-    "Enduring Tenacity",
-    "Erebos, Bleak-Hearted",
-    "Kalitas, Traitor of Ghet",
-    "Lethal Scheme",
-    "Liliana, Dreadhorde General",
-    "Master of Dark Rites",
-    "Morbid Opportunist",
-    "Phyrexian Tower",
-    "Pitiless Plunderer",
-    "Selfless Spirit",
-    "The Meathook Massacre",
-    "Viscera Seer",
-    "Vish Kal, Blood Arbiter",
-    "Vraan, Executioner Thane",
-    "Zulaport Cutthroat"
-   ],
-   "bottleneck": {
-    "position": 0,
-    "n": 8,
-    "cards": [
-     "Bloodtithe Harvester",
-     "Crackling Doom",
-     "Edgar, Ancient Bloodlord",
-     "Elspeth, Storm Slayer",
-     "Kalitas, Traitor of Ghet",
-     "Lethal Scheme",
-     "Selfless Spirit",
-     "Vish Kal, Blood Arbiter"
-    ]
-   },
-   "availability_by_turn_three": 0.1203,
    "verified_by": [],
    "stamp": "◆",
    "id": "L12"
@@ -29900,9 +29909,9 @@
    "event": "CAST",
    "severs": [
     "L02",
-    "L06",
     "L08",
-    "L11",
+    "L09",
+    "L12",
     "L17",
     "L18",
     "L20",
@@ -29980,6 +29989,33 @@
     "Ashnod's Altar",
     "Oathsworn Vampire",
     "Pitiless Plunderer",
+    "Zulaport Cutthroat"
+   ],
+   "016": [
+    "Pitiless Plunderer",
+    "Skullclamp",
+    "Teysa Karlov",
+    "Zulaport Cutthroat"
+   ],
+   "017": [
+    "Anointed Procession",
+    "Belladonna Took",
+    "Elspeth, Storm Slayer",
+    "Tithe Drinker",
+    "Wispdrinker Vampire"
+   ],
+   "018": [
+    "Ashnod's Altar",
+    "Bloodletter of Aclazotz",
+    "Cruel Celebrant",
+    "Marauding Blight-Priest",
+    "Teysa Karlov",
+    "Vito, Thorn of the Dusk Rose"
+   ],
+   "019": [
+    "Blood Artist",
+    "Kalitas, Traitor of Ghet",
+    "Toxic Deluge",
     "Zulaport Cutthroat"
    ]
   },

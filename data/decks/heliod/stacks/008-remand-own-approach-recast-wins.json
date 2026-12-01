@@ -1,0 +1,493 @@
+{
+ "id": "008",
+ "slug": "remand-own-approach-recast-wins",
+ "deck": "heliod",
+ "title": "Remand your own first Approach of the Second Sun, then recast it from hand: does the second cast win?",
+ "rules_version": "June 19, 2026",
+ "scenario": {
+  "board": {
+   "you": [
+    "Heliod, the Warped Eclipse",
+    "Island x6",
+    "Plains x4",
+    "Sol Ring"
+   ],
+   "opponents": [
+    {
+     "life": 40,
+     "board": [],
+     "note": "each has drawn two cards this turn (it is the first opponent's end step after Vision Skeins)"
+    },
+    {
+     "life": 40,
+     "board": []
+    },
+    {
+     "life": 40,
+     "board": []
+    }
+   ]
+  },
+  "hand": [
+   "Remand"
+  ],
+  "mana_available": "{U}{U}{U}{U}{U}{U}{W}{W}{W}{W}{C}{C} available before the cast; Approach ({6}{W}) was cast reduced by 6 (opponents drew six cards this turn) to {W}",
+  "stack": [
+   {
+    "pos": 0,
+    "object": "Approach of the Second Sun",
+    "controller": "you",
+    "note": "cast from your hand during the first opponent's end step via Heliod's flash grant; this is the FIRST Approach you have cast this game; paid {W}"
+   }
+  ],
+  "extras": {
+   "note_for_the_resolver": "Heliod's back face reads: 'You may cast spells as though they had flash. Spells you cast cost {1} less to cast for each card your opponents have drawn this turn.' Remand reads: 'Counter target spell. If that spell is countered this way, put it into its owner's hand instead of into that player's graveyard. Draw a card.' Approach reads: 'If this spell was cast from your hand and you've cast another spell named Approach of the Second Sun this game, you win the game. Otherwise, put Approach of the Second Sun into its owner's library seventh from the top and you gain 7 life.' No opponent responds.",
+   "assumptions": "Three opponents at 40. Opponents have drawn six cards this turn in total, so each spell you cast this turn costs {6} less (generic only)."
+  },
+  "question": "You hold priority with your own Approach on the stack and cast Remand targeting it. After Remand resolves, Approach is back in your hand; you then cast Approach again from hand in the same end step. (a) Does the countered first Approach count as 'another spell named Approach of the Second Sun' that you have cast this game? (b) What does each cast cost after Heliod's reduction, and is the total within the mana available? (c) When the second Approach resolves, do you win? Cite the rule that says when a spell has been cast and the rule for cost reduction."
+ },
+ "resolution": {
+  "steps": [
+   {
+    "n": 1,
+    "action": "State of play: during the first opponent's end step you have cast Approach of the Second Sun (first Approach of the game) from your hand, using Heliod, the Warped Eclipse's grant to cast it as though it had flash. Its total cost was determined with Heliod's reduction of {6} (opponents have drawn six cards this turn) and paid; it is now a cast spell on the stack and you hold priority.",
+    "effect": "Approach (oracle mana cost {6}{W}) was cast for {W}: Heliod's reduction removes only the generic {6}. Casting is complete at 601.2i, so this Approach has now been CAST this game regardless of what happens to it later. Mana remaining from the listed sources: {U}x6, {W}x3, {C}{C} (Sol Ring).",
+    "citations": [
+     {
+      "rule": "702.8a",
+      "quote": "“Flash” means “You may play this card any time you could cast an instant.”"
+     },
+     {
+      "rule": "601.2f",
+      "quote": "The total cost is the mana cost or alternative cost (as determined in rule 601.2b), plus all additional costs and cost increases, and minus all cost reductions."
+     },
+     {
+      "rule": "118.7a",
+      "quote": "Effects that reduce a cost by an amount of generic mana affect only the generic mana component of that cost. They can’t affect the colored or colorless mana components of that cost."
+     },
+     {
+      "rule": "601.2i",
+      "quote": "Once the steps described in 601.2a–h are completed, effects that modify the characteristics of the spell as it’s cast are applied, then the spell becomes cast."
+     },
+     {
+      "rule": "117.3c",
+      "quote": "If a player has priority when they cast a spell, activate an ability, or take a special action, that player receives priority afterward."
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "action": "Holding priority, you cast Remand ({1}{U}) targeting your own Approach on the stack.",
+    "effect": "Heliod's reduction (still 6, since no opponent has drawn since) reduces Remand's generic {1} to nothing; the coloured {U} is untouched, so Remand costs {U}. Remaining: {U}x5, {W}x3, {C}{C}. Remand targets Approach (target chosen at 601.2c) and goes on top of the stack; you receive priority again.",
+    "citations": [
+     {
+      "rule": "117.1a",
+      "quote": "A player may cast an instant spell any time they have priority. A player may cast a noninstant spell during their main phase any time they have priority and the stack is empty."
+     },
+     {
+      "rule": "601.2c",
+      "quote": "The player announces their choice of an appropriate object or player for each target the spell requires. A spell may require some targets only if an alternative or additional cost (such as a kicker cost) or a particular mode was chosen for it; otherwise, the spell is cast as though it did not require those targets. Similarly, a spell may require alternative targets only if an alternative or additional cost was chosen for it. If the spell has a variable number of targets, the player announces how many targets they will choose before they announce those targets. In some cases, the number of targets will be defined by the spell’s text. Once the number of targets the spell has is determined, that number doesn’t change, even if the information used to determine the number of targets does. The same target can’t be chosen multiple times for any one instance of the word “target” on the spell. However, if the spell uses the word “target” in multiple places, the same object or player can be chosen once for each instance of the word “target” (as long as it fits the targeting criteria). If any effects say that an object or player must be chosen as a target, the player chooses targets so that they obey the maximum possible number of such effects without violating any rules or effects that say that an object or player can’t be chosen as a target. The chosen objects and/or players each become a target of that spell. (Any abilities that trigger when those objects and/or players become the target of a spell trigger at this point; they’ll wait to be put on the stack until the spell has finished being cast.)\nExample: If a spell says “Tap two target creatures,” then the same creature can’t be chosen twice; the spell requires two different legal targets. A spell that says “Destroy target artifact and target land,” however, can target the same artifact land twice because it uses the word “target” in multiple places."
+     },
+     {
+      "rule": "601.2f",
+      "quote": "If the mana component of the total cost is reduced to nothing by cost reduction effects, it is considered to be {0}. It can’t be reduced to less than {0}. Once the total cost is determined, any effects that directly affect the total cost are applied. Then the resulting total cost becomes “locked in.” If effects would change the total cost after this time, they have no effect."
+     },
+     {
+      "rule": "118.7a",
+      "quote": "They can’t affect the colored or colorless mana components of that cost."
+     },
+     {
+      "rule": "601.2a",
+      "quote": "It becomes the topmost object on the stack. It has all the characteristics of the card (or the copy of a card) associated with it, and that player becomes its controller. Any continuous effects that modify the characteristics of the spell as you start casting it begin as it is put on the stack (see rule 611.2f). Any one-shot effects that cause the spell to gain abilities as you cast it apply as it is put on the stack (see rule 610.5). The spell remains on the stack until it resolves, it’s countered, or a rule or effect moves it elsewhere."
+     },
+     {
+      "rule": "117.3c",
+      "quote": "that player receives priority afterward."
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "action": "All players pass priority in succession (per the scenario, no opponent responds). Remand, the top object, resolves.",
+    "effect": "Remand's target (Approach) is still on the stack, so it is legal and Remand resolves.",
+    "citations": [
+     {
+      "rule": "117.4",
+      "quote": "If all players pass in succession (that is, if all players pass without taking any actions in between passing), the spell or ability on top of the stack resolves"
+     },
+     {
+      "rule": "405.5",
+      "quote": "When all players pass in succession, the top (last-added) spell or ability on the stack resolves. If the stack is empty when all players pass, the current step or phase ends and the next begins."
+     },
+     {
+      "rule": "608.2b",
+      "quote": "If the spell or ability specifies targets, it checks whether the targets are still legal. A target that’s no longer in the zone it was in when it was targeted is illegal. Other changes to the game state may cause a target to no longer be legal; for example, its characteristics may have changed or an effect may have changed the text of the spell. If the source of an ability has left the zone it was in, its last known information is used during this process. If all its targets, for every instance of the word “target,” are now illegal, the spell or ability doesn’t resolve. It’s removed from the stack and, if it’s a spell, put into its owner’s graveyard. Otherwise, the spell or ability will resolve normally. Illegal targets, if any, won’t be affected by parts of a resolving spell’s effect for which they’re illegal. Other parts of the effect for which those targets are not illegal may still affect them. If the spell or ability creates any continuous effects that affect game rules (see rule 613.11), those effects don’t apply to illegal targets. If part of the effect requires information about an illegal target, it fails to determine any such information. Any part of the effect that requires that information won’t happen.\nExample: Sorin’s Thirst is a black instant that reads, “Sorin’s Thirst deals 2 damage to target creature and you gain 2 life.” If the creature isn’t a legal target during the resolution of Sorin’s Thirst (say, if the creature has gained protection from black or left the battlefield), then Sorin’s Thirst doesn’t resolve. Its controller doesn’t gain any life.\nExample: Plague Spores reads, “Destroy target nonblack creature and target land. They can’t be regenerated.” Suppose the same creature land is chosen both as the nonblack creature and as the land, and the color of the creature land is changed to black before Plague Spores resolves. Plague Spores still resolves because the black creature land is still a legal target for the “target land” part of the spell. The “destroy target nonblack creature” part of the spell won’t affect that permanent, but the “destroy target land” part of the spell will still destroy it. It can’t be regenerated."
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "action": "Remand's effect: counter Approach, and put it into your hand instead of your graveyard; then you draw a card; then Remand goes to your graveyard.",
+    "effect": "The first Approach is countered: it does not resolve and none of its effects occur (no 7 life, no placement seventh from the top). Remand's 'instead' replaces the graveyard destination, so the Approach card goes to your hand. You draw one card; that is YOUR draw, not an opponent's, so Heliod's count stays at six. Remand is put into your graveyard as the last part of its resolution.",
+    "citations": [
+     {
+      "rule": "701.6a",
+      "quote": "To counter a spell or ability means to cancel it, removing it from the stack. It doesn’t resolve and none of its effects occur. A countered spell is put into its owner’s graveyard."
+     },
+     {
+      "rule": "614.1a",
+      "quote": "Effects that use the word “instead” are replacement effects. Most replacement effects use the word “instead” to indicate what events will be replaced with other events."
+     },
+     {
+      "rule": "608.2c",
+      "quote": "The controller of the spell or ability follows its instructions in the order written. However, replacement effects may modify these actions. In some cases, later text on the card may modify the meaning of earlier text (for example, “Destroy target creature. It can’t be regenerated” or “Counter target spell. If that spell is countered this way, put it on top of its owner’s library instead of into its owner’s graveyard.”) Don’t just apply effects step by step without thinking in these cases—read the whole text and apply the rules of English to the text."
+     },
+     {
+      "rule": "121.1",
+      "quote": "It may also be done as part of a cost or effect of a spell or ability."
+     },
+     {
+      "rule": "608.2n",
+      "quote": "As the final part of an instant or sorcery spell’s resolution, the spell is put into its owner’s graveyard. As the final part of an ability’s resolution, the ability is removed from the stack and ceases to exist."
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "action": "(a) Does the countered first Approach count as 'another spell named Approach of the Second Sun' you have cast this game?",
+    "effect": "Yes. A spell is cast when 601.2i completes, which happened in step 1; being countered later removes it from the stack without resolving but does not undo the casting. The card that returned to your hand is a new object, so when it is cast again it is a different spell from the first Approach: the first is 'another spell named Approach of the Second Sun' relative to the second. The official ruling (2017-04-18) agrees: the second Approach 'checks only whether the first one was cast, not whether the first one resolved', and a card that changes zones is a new object, so recasting the same card counts.",
+    "citations": [
+     {
+      "rule": "601.2i",
+      "quote": "then the spell becomes cast. Any abilities that trigger when a spell is cast or put onto the stack trigger at this time. If the spell’s controller had priority before casting it, they get priority."
+     },
+     {
+      "rule": "400.7",
+      "quote": "An object that moves from one zone to another becomes a new object with no memory of, or relation to, its previous existence. This rule has the following exceptions."
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "action": "Still in the first opponent's end step, with the stack now empty: after Remand resolves, priority goes to the active player (the first opponent), not to you. The first opponent passes (the scenario says no opponent acts), and priority passes in turn order until it reaches you; any opponent seated between them and you also passes. You must act before every player has passed in succession on an empty stack, or the end step ends. You take your priority and cast Approach of the Second Sun again from your hand (Heliod's flash grant).",
+    "effect": "(b) Cost: {6}{W} minus Heliod's {6} = {W}. Totals this sequence: Approach #1 {W} + Remand {U} + Approach #2 {W} = {U}{W}{W}, three of the twelve mana available ({U}x6, {W}x4, {C}{C}). After paying, {U}x5, {W}x2, {C}{C} remain unspent. The cast completes, so this Approach was cast from your hand.",
+    "citations": [
+     {
+      "rule": "117.3b",
+      "quote": "The active player receives priority after a spell or ability (other than a mana ability) resolves."
+     },
+     {
+      "rule": "117.3d",
+      "quote": "Then the next player in turn order receives priority."
+     },
+     {
+      "rule": "405.5",
+      "quote": "If the stack is empty when all players pass, the current step or phase ends and the next begins."
+     },
+     {
+      "rule": "702.8a",
+      "quote": "“Flash” means “You may play this card any time you could cast an instant.”"
+     },
+     {
+      "rule": "117.1a",
+      "quote": "A player may cast an instant spell any time they have priority. A player may cast a noninstant spell during their main phase any time they have priority and the stack is empty."
+     },
+     {
+      "rule": "601.2f",
+      "quote": "minus all cost reductions. If multiple cost reductions apply, the player may apply them in any order. If the mana component of the total cost is reduced to nothing by cost reduction effects, it is considered to be {0}. It can’t be reduced to less than {0}. Once the total cost is determined, any effects that directly affect the total cost are applied. Then the resulting total cost becomes “locked in.” If effects would change the total cost after this time, they have no effect."
+     },
+     {
+      "rule": "118.7a",
+      "quote": "Effects that reduce a cost by an amount of generic mana affect only the generic mana component of that cost. They can’t affect the colored or colorless mana components of that cost."
+     },
+     {
+      "rule": "601.2g",
+      "quote": "Mana abilities must be activated before costs are paid."
+     },
+     {
+      "rule": "601.2h",
+      "quote": "The player pays the total cost. First, they pay all costs that don’t involve random elements or moving objects from the library to a public zone, in any order. Then they pay all remaining costs in any order. Partial payments are not allowed. Unpayable costs can’t be paid.\nExample: You cast Altar’s Reap, which costs {1}{B} and has an additional cost of sacrificing a creature. You sacrifice Thunderscape Familiar, whose effect makes your black spells cost {1} less to cast. Because a spell’s total cost is “locked in” before payments are actually made, you pay {B}, not {1}{B}, even though you’re sacrificing the Familiar."
+     },
+     {
+      "rule": "601.2i",
+      "quote": "then the spell becomes cast. Any abilities that trigger when a spell is cast or put onto the stack trigger at this time. If the spell’s controller had priority before casting it, they get priority."
+     }
+    ]
+   },
+   {
+    "n": 7,
+    "action": "All players pass priority in succession; the second Approach resolves.",
+    "effect": "(c) The resolving Approach checks its condition: it was cast from your hand (step 6) AND you have cast another spell named Approach of the Second Sun this game (the first one, step 1/5). Both are true, so you win the game; the 'Otherwise' clause does not apply. The game ends immediately. (Per the 2017-07-14 ruling, the win happens only on resolution, so the opponents' last window is this priority round; the scenario states no one responds.)",
+    "citations": [
+     {
+      "rule": "117.4",
+      "quote": "If all players pass in succession (that is, if all players pass without taking any actions in between passing), the spell or ability on top of the stack resolves"
+     },
+     {
+      "rule": "608.2c",
+      "quote": "The controller of the spell or ability follows its instructions in the order written. However, replacement effects may modify these actions. In some cases, later text on the card may modify the meaning of earlier text (for example, “Destroy target creature. It can’t be regenerated” or “Counter target spell. If that spell is countered this way, put it on top of its owner’s library instead of into its owner’s graveyard.”) Don’t just apply effects step by step without thinking in these cases—read the whole text and apply the rules of English to the text."
+     },
+     {
+      "rule": "104.2b",
+      "quote": "An effect may state that a player wins the game."
+     },
+     {
+      "rule": "104.1",
+      "quote": "A game ends immediately when a player wins, when the game is a draw, or when the game is restarted."
+     }
+    ]
+   }
+  ],
+  "final_state": {
+   "summary": "You win the game during the first opponent's end step. The first Approach was CAST (601.2i) though countered by your own Remand; the recast card is a new object (400.7) cast from hand, so it finds 'another' Approach cast this game and wins on resolution. Costs under Heliod's 6-generic reduction: Approach {W}, Remand {U}, Approach {W} = {U}{W}{W} of 12 available.",
+   "you": {
+    "result": "wins the game",
+    "mana_spent": "{W}{U}{W}",
+    "mana_unspent": "{U}x5, {W}x2, {C}{C}",
+    "hand_after": "one card drawn off Remand (unknown)",
+    "graveyard_adds": [
+     "Remand"
+    ],
+    "board": [
+     "Heliod, the Warped Eclipse",
+     "Island x6",
+     "Plains x4",
+     "Sol Ring"
+    ]
+   },
+   "opponents": [
+    {
+     "seat": "opponent_1",
+     "life": 40,
+     "result": "loses (game ends)"
+    },
+    {
+     "seat": "opponent_2",
+     "life": 40,
+     "result": "loses (game ends)"
+    },
+    {
+     "seat": "opponent_3",
+     "life": 40,
+     "result": "loses (game ends)"
+    }
+   ]
+  }
+ },
+ "checker": {
+  "verdict": "pass",
+  "findings": [
+   {
+    "step": 1,
+    "rule": "702.8a",
+    "status": "supported",
+    "note": "Defines flash; Heliod's 'as though they had flash' borrows exactly this timing permission. Heliod ruling 2023-04-14 confirms the grant applies to casting spells."
+   },
+   {
+    "step": 1,
+    "rule": "601.2f",
+    "status": "supported",
+    "note": "Round 2: total cost = mana cost minus reductions ({6}{W} - 6 = {W}). The stale {5}{W}{W} sentence has been deleted, and step 1 now matches the corrected mana_available."
+   },
+   {
+    "step": 1,
+    "rule": "118.7a",
+    "status": "supported",
+    "note": "Generic-only reduction. Agrees with the Heliod ruling (2023-04-14): 'It reduces only the generic mana component of that cost.'"
+   },
+   {
+    "step": 1,
+    "rule": "601.2i",
+    "status": "supported",
+    "note": "The spell becomes cast when 601.2a-h complete."
+   },
+   {
+    "step": 1,
+    "rule": "117.3c",
+    "status": "supported",
+    "note": ""
+   },
+   {
+    "step": 2,
+    "rule": "117.1a",
+    "status": "supported",
+    "note": "Remand is an instant; you hold priority."
+   },
+   {
+    "step": 2,
+    "rule": "601.2c",
+    "status": "supported",
+    "note": ""
+   },
+   {
+    "step": 2,
+    "rule": "601.2f",
+    "status": "supported",
+    "note": "Excess reduction cannot take the cost below {0} and cannot touch {U}; Remand costs {U}."
+   },
+   {
+    "step": 2,
+    "rule": "118.7a",
+    "status": "supported",
+    "note": ""
+   },
+   {
+    "step": 2,
+    "rule": "601.2a",
+    "status": "supported",
+    "note": "Remand becomes the topmost object."
+   },
+   {
+    "step": 2,
+    "rule": "117.3c",
+    "status": "supported",
+    "note": ""
+   },
+   {
+    "step": 3,
+    "rule": "117.4",
+    "status": "supported",
+    "note": ""
+   },
+   {
+    "step": 3,
+    "rule": "405.5",
+    "status": "supported",
+    "note": ""
+   },
+   {
+    "step": 3,
+    "rule": "608.2b",
+    "status": "supported",
+    "note": "Approach is still on the stack, so the target is legal."
+   },
+   {
+    "step": 4,
+    "rule": "701.6a",
+    "status": "supported",
+    "note": "The countered spell does not resolve and none of its effects occur, so there is no 7 life and no library placement. Its graveyard destination is replaced (614.1a)."
+   },
+   {
+    "step": 4,
+    "rule": "614.1a",
+    "status": "supported",
+    "note": "Remand's 'instead' is a replacement effect that sends the card to hand."
+   },
+   {
+    "step": 4,
+    "rule": "608.2c",
+    "status": "supported",
+    "note": "The rule's own example is Remand-shaped ('countered this way ... instead of into its owner's graveyard')."
+   },
+   {
+    "step": 4,
+    "rule": "121.1",
+    "status": "supported",
+    "note": "A draw as part of an effect. It is the controller's draw, so Heliod's count of opponents' draws is unchanged."
+   },
+   {
+    "step": 4,
+    "rule": "608.2n",
+    "status": "supported",
+    "note": ""
+   },
+   {
+    "step": 5,
+    "rule": "601.2i",
+    "status": "supported",
+    "note": "Casting is complete at 601.2i, and a later counter does not undo it. Matches the Approach ruling (2017-04-18): 'it checks only whether the first one was cast, not whether the first one resolved. If your first Approach of the Second Sun was countered, you'll still win the game as your second one resolves.'"
+   },
+   {
+    "step": 5,
+    "rule": "400.7",
+    "status": "supported",
+    "note": "The card returned to hand is a new object, so the recast is 'another spell'. Matches ruling 2017-04-18 ('A card that changes zones is considered a new object ...'). None of the 400.7 exceptions applies."
+   },
+   {
+    "step": 6,
+    "rule": "117.3b",
+    "status": "supported",
+    "note": "Round 2: after Remand resolves, priority goes to the active player (the first opponent)."
+   },
+   {
+    "step": 6,
+    "rule": "117.3d",
+    "status": "supported",
+    "note": "Opponents pass in turn order until priority reaches you."
+   },
+   {
+    "step": 6,
+    "rule": "405.5",
+    "status": "supported",
+    "note": "You must act before all players pass on an empty stack, or the end step ends. The step states this correctly."
+   },
+   {
+    "step": 6,
+    "rule": "702.8a",
+    "status": "supported",
+    "note": "A sorcery-speed card cast in the end step through Heliod's grant."
+   },
+   {
+    "step": 6,
+    "rule": "117.1a",
+    "status": "supported",
+    "note": "Read together with 702.8a: priority is the precondition, and flash timing overrides the main-phase/empty-stack limit."
+   },
+   {
+    "step": 6,
+    "rule": "601.2f",
+    "status": "supported",
+    "note": "{6}{W} - 6 = {W}. Approach #1 {W} + Remand {U} + Approach #2 {W} = {U}{W}{W} of 12 available, leaving {U}x5, {W}x2, {C}{C}. Arithmetic checked."
+   },
+   {
+    "step": 6,
+    "rule": "118.7a",
+    "status": "supported",
+    "note": ""
+   },
+   {
+    "step": 6,
+    "rule": "601.2g",
+    "status": "supported",
+    "note": ""
+   },
+   {
+    "step": 6,
+    "rule": "601.2h",
+    "status": "supported",
+    "note": ""
+   },
+   {
+    "step": 6,
+    "rule": "601.2i",
+    "status": "supported",
+    "note": "Cast from hand, which the second Approach requires (ruling 2017-04-18: 'must be cast from your hand, but first may have been cast from anywhere')."
+   },
+   {
+    "step": 7,
+    "rule": "117.4",
+    "status": "supported",
+    "note": "Ruling 2017-07-14 ('no effect until it's resolving') is handled correctly."
+   },
+   {
+    "step": 7,
+    "rule": "608.2c",
+    "status": "supported",
+    "note": ""
+   },
+   {
+    "step": 7,
+    "rule": "104.2b",
+    "status": "supported",
+    "note": ""
+   },
+   {
+    "step": 7,
+    "rule": "104.1",
+    "status": "supported",
+    "note": ""
+   }
+  ],
+  "iterations": 2
+ }
+}

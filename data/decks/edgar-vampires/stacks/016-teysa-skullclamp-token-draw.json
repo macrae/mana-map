@@ -1,0 +1,501 @@
+{
+ "id": "016",
+ "slug": "teysa-skullclamp-token-draw",
+ "deck": "edgar-vampires",
+ "title": "Teysa + Skullclamp on an Edgar token: how many cards, Treasures and drains does one equipped 1/1's death make?",
+ "rules_version": "June 19, 2026",
+ "scenario": {
+  "board": {
+   "you": [
+    "Teysa Karlov",
+    "Skullclamp",
+    "Pitiless Plunderer",
+    "Zulaport Cutthroat",
+    "Vampire token (1/1) x4",
+    "Swamp x3"
+   ],
+   "opponents": [
+    {
+     "life": 40,
+     "board": []
+    },
+    {
+     "life": 40,
+     "board": []
+    },
+    {
+     "life": 40,
+     "board": []
+    }
+   ]
+  },
+  "hand": [],
+  "mana_available": "{B}{B} — two untapped Swamps; the third Swamp paid the first equip",
+  "stack": [
+   {
+    "pos": 0,
+    "object": "Skullclamp equip ability (Equip {1})",
+    "controller": "you",
+    "note": "targeting a 1/1 Vampire token; paid with one Swamp"
+   }
+  ],
+  "extras": {
+   "note_for_the_resolver": "Teysa Karlov reads: 'If a creature dying causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time. Creature tokens you control have vigilance and lifelink.' Skullclamp: 'Equipped creature gets +1/-1. Whenever equipped creature dies, draw two cards. Equip {1}.' Pitiless Plunderer: 'Whenever another creature you control dies, create a Treasure token.' Zulaport Cutthroat: 'Whenever this creature or another creature you control dies, each opponent loses 1 life and you gain 1 life.' Your main phase; no opponent responds.",
+   "assumptions": "Three opponents at 40. Library has 50 cards."
+  },
+  "question": "The equip resolves and the token becomes 2/0. (a) How does it die, and which triggers does its death cause, with Teysa's additional triggers? (b) Per token: cards drawn, Treasures made, life each opponent loses and life you gain. (c) Can the Treasures pay the next equip, so the remaining three tokens can be clamped with no further land mana? Cite the state-based action and Teysa's rule."
+ },
+ "resolution": {
+  "steps": [
+   {
+    "n": 1,
+    "action": "Starting position. Skullclamp's equip ability is on the stack (pos 0), targeting Vampire token A. It was paid with one Swamp, so two Swamps are untapped and {B}{B} is available. Equip is an activated ability that can only be activated at sorcery speed. It was legal because it is your main phase and the stack was empty.",
+    "effect": "Stack: [equip -> token A]. Board: Teysa Karlov, Pitiless Plunderer, Zulaport Cutthroat, four 1/1 Vampire tokens (A-D), Skullclamp unattached, Swamps (1 tapped, 2 untapped). Hand empty, library 50. Opponents 40/40/40.",
+    "citations": [
+     {
+      "rule": "702.6a",
+      "quote": "“Equip [cost]” means “[Cost]: Attach this permanent to target creature you control. Activate only as a sorcery.”"
+     },
+     {
+      "rule": "602.5d",
+      "quote": "Activated abilities that read “Activate only as a sorcery” mean the player must follow the timing rules for casting a sorcery spell"
+     },
+     {
+      "rule": "117.1a",
+      "quote": "A player may cast a noninstant spell during their main phase any time they have priority and the stack is empty."
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "action": "All players pass. The equip ability resolves and Skullclamp becomes attached to token A. Skullclamp's static '+1/-1' modifies power and toughness in layer 7c, so token A becomes 2/0.",
+    "effect": "Token A is a 2/0 equipped with Skullclamp. The stack is empty.",
+    "citations": [
+     {
+      "rule": "117.4",
+      "quote": "If all players pass in succession (that is, if all players pass without taking any actions in between passing), the spell or ability on top of the stack resolves"
+     },
+     {
+      "rule": "613.4c",
+      "quote": "Layer 7c: Effects and counters that modify power and/or toughness (but don’t set power and/or toughness to a specific number or value) are applied."
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "action": "(a) HOW IT DIES. After resolution the active player would receive priority, so the game checks state-based actions first. Token A has toughness 0 and is put into its owner's graveyard. This is not destruction and not a sacrifice. Moving from the battlefield to a graveyard is 'dies'.",
+    "effect": "Token A dies. Its death has already triggered abilities. Skullclamp is now attached to a permanent that no longer exists on the battlefield; step 5 covers the repeated SBA check that unattaches it.",
+    "citations": [
+     {
+      "rule": "117.3b",
+      "quote": "The active player receives priority after a spell or ability (other than a mana ability) resolves."
+     },
+     {
+      "rule": "704.3",
+      "quote": "Whenever a player would get priority (see rule 117, “Timing and Priority”), the game checks for any of the listed conditions for state-based actions, then performs all applicable state-based actions simultaneously as a single event."
+     },
+     {
+      "rule": "704.5f",
+      "quote": "If a creature has toughness 0 or less, it’s put into its owner’s graveyard. Regeneration can’t replace this event."
+     },
+     {
+      "rule": "700.4",
+      "quote": "The term dies means “is put into a graveyard from the battlefield.”"
+     },
+     {
+      "rule": "111.7",
+      "quote": "(Note that if a token changes zones, applicable triggered abilities will trigger before the token ceases to exist.)"
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "action": "(a) WHICH TRIGGERS. Three abilities have trigger events matching token A's death. (1) Skullclamp: 'Whenever equipped creature dies, draw two cards.' This is a leaves-the-battlefield trigger, so it looks back in time and sees token A as it was while equipped. (2) Pitiless Plunderer: 'Whenever another creature you control dies, create a Treasure token.' (3) Zulaport Cutthroat: 'Whenever this creature or another creature you control dies, each opponent loses 1 life and you gain 1 life.' TEYSA: each of these is a triggered ability of a permanent you control, and a creature dying caused it to trigger, so each triggers an additional time. That makes 2 Skullclamp, 2 Plunderer and 2 Zulaport triggers, six in all. Teysa's official rulings agree: Teysa causes an ability to trigger twice and does not copy it.",
+    "effect": "Six triggered abilities are waiting: Skullclamp x2, Plunderer x2, Zulaport x2.",
+    "citations": [
+     {
+      "rule": "603.2",
+      "quote": "Whenever a game event or game state matches a triggered ability’s trigger event, that ability automatically triggers."
+     },
+     {
+      "rule": "603.6c",
+      "quote": "Leaves-the-battlefield abilities trigger when a permanent moves from the battlefield to another zone"
+     },
+     {
+      "rule": "603.10a",
+      "quote": "Some zone-change triggers look back in time. These are leaves-the-battlefield abilities"
+     },
+     {
+      "rule": "603.10",
+      "quote": "the game “looks back in time” to determine if those abilities trigger, using the existence of those abilities and the appearance of objects immediately prior to the event."
+     },
+     {
+      "rule": "603.2d",
+      "quote": "An ability may state that a triggered ability triggers additional times. In this case, rather than simply determining that such an ability has triggered, determine how many times it should trigger, then that ability triggers that many times."
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "action": "SBAs were performed, so the check is repeated. In that repeated check, two state-based actions happen together: token A ceases to exist, and Skullclamp, which equips a permanent that no longer exists, becomes unattached but stays on the battlefield. You then put all six triggers on the stack in any order you choose, since you are the only player with triggers. Since no new SBAs or triggers arise, you receive priority.",
+    "effect": "The stack holds six triggers in your chosen order. Token A no longer exists, and Skullclamp is unattached on the battlefield.",
+    "citations": [
+     {
+      "rule": "704.3",
+      "quote": "If any state-based actions are performed as a result of a check, the check is repeated"
+     },
+     {
+      "rule": "301.5c",
+      "quote": "An Equipment that equips an illegal or nonexistent permanent becomes unattached from that permanent but remains on the battlefield. (This is a state-based action. See rule 704.)"
+     },
+     {
+      "rule": "704.5d",
+      "quote": "If a token is in a zone other than the battlefield, it ceases to exist."
+     },
+     {
+      "rule": "603.3b",
+      "quote": "First, each player, in APNAP order, puts each triggered ability they control with a trigger condition that isn’t another ability triggering on the stack in any order they choose."
+     },
+     {
+      "rule": "603.3",
+      "quote": "Once an ability has triggered, its controller puts it on the stack as an object that’s not a card the next time a player would receive priority."
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "action": "All players pass after each trigger, so the six triggers resolve one at a time, top-down. The order does not change the totals. Each Skullclamp trigger draws two cards, one at a time. Each Plunderer trigger creates a Treasure. Each Zulaport trigger makes each opponent lose 1 life and you gain 1 life.",
+    "effect": "(b) PER TOKEN: you draw 4 cards (library 50 -> 46) and make 2 Treasures. EACH opponent loses 2 life (40 -> 38 each; 6 across the pod of three), and you gain 2 life. Teysa's lifelink grant adds nothing here, because no damage is dealt.",
+    "citations": [
+     {
+      "rule": "608.1",
+      "quote": "Each time all players pass in succession, the spell or ability on top of the stack resolves."
+     },
+     {
+      "rule": "121.2",
+      "quote": "Cards may only be drawn one at a time. If a player is instructed to draw multiple cards, that player performs that many individual card draws."
+     },
+     {
+      "rule": "111.10a",
+      "quote": "A Treasure token is a colorless Treasure artifact token with “{T}, Sacrifice this token: Add one mana of any color.”"
+     },
+     {
+      "rule": "119.3",
+      "quote": "If an effect causes a player to gain life or lose life, that player’s life total is adjusted accordingly."
+     },
+     {
+      "rule": "702.15b",
+      "quote": "Damage dealt by a source with lifelink causes that source’s controller, or its owner if it has no controller, to gain that much life"
+     }
+    ]
+   },
+   {
+    "n": 7,
+    "action": "(c) PAYING THE NEXT EQUIP. With the stack empty in your main phase, activate Equip {1} targeting token B. Equip is sorcery-speed, so it must wait until all six triggers have resolved. During activation, tap and sacrifice one Treasure for one mana of any colour. That is a mana ability: no target, it adds mana, not loyalty. It does not use the stack. {1} is generic, so any type of mana pays it. Sacrificing the Treasure is not a creature dying, so it triggers nothing on this board.",
+    "effect": "Equip -> token B is on the stack, paid by a Treasure. Treasures: 2 - 1 = 1. Both Swamps are still untapped.",
+    "citations": [
+     {
+      "rule": "601.2g",
+      "quote": "If the total cost includes a mana payment, the player then has a chance to activate mana abilities (see rule 605, “Mana Abilities”)."
+     },
+     {
+      "rule": "602.2b",
+      "quote": "The remainder of the process for activating an ability is identical to the process for casting a spell listed in rules 601.2b–i."
+     },
+     {
+      "rule": "605.1a",
+      "quote": "An activated ability is a mana ability if it meets all of the following criteria: it doesn’t require a target (see rule 115.6), it could add mana to a player’s mana pool when it resolves, and it’s not a loyalty ability."
+     },
+     {
+      "rule": "605.3b",
+      "quote": "An activated mana ability doesn’t go on the stack, so it can’t be targeted, countered, or otherwise responded to."
+     },
+     {
+      "rule": "107.4b",
+      "quote": "Generic mana in costs can be paid with any type of mana."
+     },
+     {
+      "rule": "701.21a",
+      "quote": "To sacrifice a permanent, its controller moves it from the battlefield directly to its owner’s graveyard."
+     }
+    ]
+   },
+   {
+    "n": 8,
+    "action": "Steps 2-7 repeat for tokens B, C and D: equip resolves, the token is 2/0, SBA 704.5f puts it in the graveyard, Teysa doubles all three death triggers, and they resolve. Each equip is paid with one Treasure from the previous death. Each death makes two Treasures and each equip spends one, so the Treasure count goes 2 -> (1+2)=3 -> (2+2)=4 -> (3+2)=5. No further land mana is needed.",
+    "effect": "After all four tokens: 16 cards drawn (library 50 -> 34, hand 16). Treasures made: 8, spent: 3, left: 5. Each opponent loses 8 (40 -> 32 each; 24 across the pod). You gain 8. Skullclamp is unattached on the battlefield, and you have two untapped Swamps.",
+    "citations": [
+     {
+      "rule": "702.6a",
+      "quote": "Equip is an activated ability of Equipment cards."
+     },
+     {
+      "rule": "704.5f",
+      "quote": "If a creature has toughness 0 or less, it’s put into its owner’s graveyard."
+     },
+     {
+      "rule": "603.2d",
+      "quote": "determine how many times it should trigger, then that ability triggers that many times."
+     },
+     {
+      "rule": "107.4b",
+      "quote": "Generic mana in costs can be paid with any type of mana."
+     }
+    ]
+   }
+  ],
+  "final_state": {
+   "summary": "(a) Clamped, the 1/1 token becomes 2/0. When the equip resolves, the state-based action in 704.5f puts it into the graveyard (it dies per 700.4; this is neither destruction nor a sacrifice). Its death triggers Skullclamp (draw two), Pitiless Plunderer (a Treasure) and Zulaport Cutthroat (drain 1). Under Teysa (603.2d) each triggers one additional time: six triggers in all. (b) Per token: 4 cards, 2 Treasures, 2 life lost by EACH opponent (6 across the pod) and 2 life gained by you. (c) YES. Equip {1} is generic, so a Treasure's mana pays it (107.4b). Each death makes 2 Treasures and each equip costs 1, so tokens B-D are clamped with Treasures alone, once each set of triggers has resolved (equip is sorcery-speed). All four tokens give 16 cards, 8 Treasures (5 left), 8 life lost per opponent (24 across the pod) and +8 life. The two remaining Swamps are untouched. No official ruling exists for Skullclamp. Teysa's rulings say she causes an ability to trigger twice and does not copy it, which agrees with 603.2d.",
+   "you": {
+    "battlefield": [
+     "Teysa Karlov",
+     "Pitiless Plunderer",
+     "Zulaport Cutthroat",
+     "Skullclamp (unattached)",
+     "Treasure x5",
+     "Swamp x3 (1 tapped, 2 untapped)"
+    ],
+    "hand_size": 16,
+    "library": 34,
+    "life_change": "+8",
+    "mana_available": "{B}{B} from two Swamps + 5 Treasures"
+   },
+   "opponents": [
+    {
+     "seat": "opponent_1",
+     "life": 32
+    },
+    {
+     "seat": "opponent_2",
+     "life": 32
+    },
+    {
+     "seat": "opponent_3",
+     "life": 32
+    }
+   ]
+  }
+ },
+ "checker": {
+  "verdict": "pass",
+  "findings": [
+   {
+    "step": 1,
+    "rule": "702.6a",
+    "status": "supported",
+    "note": ""
+   },
+   {
+    "step": 1,
+    "rule": "602.5d",
+    "status": "supported",
+    "note": ""
+   },
+   {
+    "step": 1,
+    "rule": "117.1a",
+    "status": "supported",
+    "note": "Applies via 602.5d (sorcery timing)."
+   },
+   {
+    "step": 1,
+    "rule": "702.6a",
+    "status": "supported",
+    "note": "Round 2: the scenario's mana_available now reads '{B}{B}', with two Swamps untapped after the third paid the first equip. That matches the stack note and step 1's board, so the round-1 inconsistency is resolved."
+   },
+   {
+    "step": 2,
+    "rule": "117.4",
+    "status": "supported",
+    "note": ""
+   },
+   {
+    "step": 2,
+    "rule": "613.4c",
+    "status": "supported",
+    "note": "Skullclamp's +1/-1 is a P/T modification that does not set a value, so it is layer 7c. 1/1 -> 2/0 is correct."
+   },
+   {
+    "step": 3,
+    "rule": "117.3b",
+    "status": "supported",
+    "note": ""
+   },
+   {
+    "step": 3,
+    "rule": "704.3",
+    "status": "supported",
+    "note": "Quote verbatim. Step 3's effect no longer claims Skullclamp unattaches at this first check."
+   },
+   {
+    "step": 3,
+    "rule": "704.5f",
+    "status": "supported",
+    "note": ""
+   },
+   {
+    "step": 3,
+    "rule": "700.4",
+    "status": "supported",
+    "note": ""
+   },
+   {
+    "step": 3,
+    "rule": "111.7",
+    "status": "supported",
+    "note": ""
+   },
+   {
+    "step": 4,
+    "rule": "603.2",
+    "status": "supported",
+    "note": ""
+   },
+   {
+    "step": 4,
+    "rule": "603.6c",
+    "status": "supported",
+    "note": "Skullclamp's 'whenever equipped creature dies' is a leaves-the-battlefield trigger ('not limited to' the listed wordings)."
+   },
+   {
+    "step": 4,
+    "rule": "603.10a",
+    "status": "supported",
+    "note": ""
+   },
+   {
+    "step": 4,
+    "rule": "603.10",
+    "status": "supported",
+    "note": "Look-back sees the token as equipped immediately before the event, so Skullclamp triggers."
+   },
+   {
+    "step": 4,
+    "rule": "603.2d",
+    "status": "supported",
+    "note": "Teysa's oracle (checked in cards.json) is the source of 'triggers an additional time', and 603.2d is the procedure. 2+2+2=6 is correct. Round 2: the Equipment overstatement about the ruling is removed. The step now quotes only the 'does not copy' ruling dated 2019-01-25, which agrees with the step. No ruling contradicts it."
+   },
+   {
+    "step": 5,
+    "rule": "704.3",
+    "status": "supported",
+    "note": "Verbatim. SBAs were performed at step 3's check (704.5f), so the check repeats. That repeat is where 704.5d and 301.5c apply."
+   },
+   {
+    "step": 5,
+    "rule": "301.5c",
+    "status": "supported",
+    "note": "Round 2 fix, verified. This is the correct rule for an Equipment attached to a NONEXISTENT permanent, and it is an SBA. It now happens at the repeated check, together with 704.5d. Step 3's effect now defers to step 5. The quote is verbatim."
+   },
+   {
+    "step": 5,
+    "rule": "704.5d",
+    "status": "supported",
+    "note": ""
+   },
+   {
+    "step": 5,
+    "rule": "603.3b",
+    "status": "supported",
+    "note": ""
+   },
+   {
+    "step": 5,
+    "rule": "603.3",
+    "status": "supported",
+    "note": ""
+   },
+   {
+    "step": 6,
+    "rule": "608.1",
+    "status": "supported",
+    "note": ""
+   },
+   {
+    "step": 6,
+    "rule": "121.2",
+    "status": "supported",
+    "note": ""
+   },
+   {
+    "step": 6,
+    "rule": "111.10a",
+    "status": "supported",
+    "note": ""
+   },
+   {
+    "step": 6,
+    "rule": "119.3",
+    "status": "supported",
+    "note": "Per-seat 2 and pod 6 are stated separately and correctly (3 opponents)."
+   },
+   {
+    "step": 6,
+    "rule": "702.15b",
+    "status": "supported",
+    "note": "Used correctly for a negative: lifelink needs damage, and there is none."
+   },
+   {
+    "step": 7,
+    "rule": "601.2g",
+    "status": "supported",
+    "note": ""
+   },
+   {
+    "step": 7,
+    "rule": "602.2b",
+    "status": "supported",
+    "note": ""
+   },
+   {
+    "step": 7,
+    "rule": "605.1a",
+    "status": "supported",
+    "note": ""
+   },
+   {
+    "step": 7,
+    "rule": "605.3b",
+    "status": "supported",
+    "note": ""
+   },
+   {
+    "step": 7,
+    "rule": "107.4b",
+    "status": "supported",
+    "note": ""
+   },
+   {
+    "step": 7,
+    "rule": "701.21a",
+    "status": "supported",
+    "note": "The Treasure goes to the graveyard but is not a creature. Plunderer, Zulaport and Teysa all require a creature dying, per their oracle text in cards.json, so nothing triggers."
+   },
+   {
+    "step": 8,
+    "rule": "702.6a",
+    "status": "supported",
+    "note": ""
+   },
+   {
+    "step": 8,
+    "rule": "704.5f",
+    "status": "supported",
+    "note": ""
+   },
+   {
+    "step": 8,
+    "rule": "603.2d",
+    "status": "supported",
+    "note": ""
+   },
+   {
+    "step": 8,
+    "rule": "107.4b",
+    "status": "supported",
+    "note": "Arithmetic checked. Treasures 2 -> 1+2=3 -> 2+2=4 -> 3+2=5 (8 made, 3 spent). 16 cards (library 50 -> 34, hand 16). 8 lost per opponent (40 -> 32), 24 across the pod. You gain 8. All correct."
+   }
+  ],
+  "iterations": 2
+ }
+}

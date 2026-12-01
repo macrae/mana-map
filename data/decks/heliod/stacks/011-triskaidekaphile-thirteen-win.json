@@ -1,0 +1,358 @@
+{
+ "id": "011",
+ "slug": "triskaidekaphile-thirteen-win",
+ "deck": "heliod",
+ "title": "Triskaidekaphile: draw to exactly thirteen at the last opponent's end step — do you win at your upkeep?",
+ "rules_version": "June 19, 2026",
+ "scenario": {
+  "board": {
+   "you": [
+    "Heliod, the Warped Eclipse",
+    "Triskaidekaphile",
+    "Island x6 (tapped)",
+    "Plains x2 (tapped)"
+   ],
+   "opponents": [
+    {
+     "life": 40,
+     "board": [],
+     "note": "the last opponent before your turn; it is their end step"
+    },
+    {
+     "life": 40,
+     "board": []
+    },
+    {
+     "life": 40,
+     "board": []
+    }
+   ]
+  },
+  "hand": [],
+  "mana_available": "{0} — all eight lands tapped to pay {3}{U} twice",
+  "stack": [
+   {
+    "pos": 0,
+    "object": "Triskaidekaphile activated ability ({3}{U}: Draw a card)",
+    "controller": "you",
+    "note": "the second activation at the last opponent's end step, flash not needed (it is an ability); hand is twelve cards, this draw makes thirteen"
+   }
+  ],
+  "extras": {
+   "note_for_the_resolver": "Heliod's back face reads: 'You may cast spells as though they had flash. Spells you cast cost {1} less to cast for each card your opponents have drawn this turn.' Triskaidekaphile reads: 'You have no maximum hand size. At the beginning of your upkeep, if you have exactly thirteen cards in your hand, you win the game. {3}{U}: Draw a card.' Opponents have drawn no cards this turn.",
+   "assumptions": "Your hand held eleven cards (not named; they do not matter); the first activation resolved (twelve), the second is on the stack. Nobody discards you."
+  },
+  "question": "You reach exactly thirteen cards at the last opponent's end step. (a) Does the cleanup step of that opponent's turn force you to discard? (b) Your turn begins: do you draw before the upkeep trigger checks, and does the intervening-if clause check on trigger and on resolution? (c) Do you win? Cite the turn-structure and intervening-if rules."
+ },
+ "resolution": {
+  "steps": [
+   {
+    "n": 1,
+    "action": "All players pass priority with the second Triskaidekaphile activation ({3}{U}: Draw a card) as the only object on the stack during the last opponent's end step.",
+    "effect": "The activated ability resolves. Activating it needed no flash: Heliod's flash grant applies only to casting spells (the official ruling says so), and an activated ability with no timing restriction can be activated any time you have priority. In the end step the active player (the opponent) gets priority first; you receive it when they pass, and you activated then.",
+    "citations": [
+     {
+      "rule": "117.1b",
+      "quote": "A player may activate an activated ability any time they have priority."
+     },
+     {
+      "rule": "513.1",
+      "quote": "The end step has no turn-based actions. Once it begins, the active player gets priority."
+     },
+     {
+      "rule": "117.3d",
+      "quote": "If a player has priority and chooses not to take any actions, that player passes."
+     },
+     {
+      "rule": "117.3d",
+      "quote": "Then the next player in turn order receives priority."
+     },
+     {
+      "rule": "117.4",
+      "quote": "If all players pass in succession (that is, if all players pass without taking any actions in between passing), the spell or ability on top of the stack resolves"
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "action": "Triskaidekaphile's ability resolves: you draw a card.",
+    "effect": "You put the top card of your library into your hand: twelve cards becomes exactly thirteen. Heliod's cost reduction is not involved (it counts cards OPPONENTS draw and reduces only spells you cast).",
+    "citations": [
+     {
+      "rule": "121.1",
+      "quote": "A player draws a card by putting the top card of their library into their hand."
+     },
+     {
+      "rule": "121.1",
+      "quote": "It may also be done as part of a cost or effect of a spell or ability."
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "action": "The stack is empty; all players pass again.",
+    "effect": "The end step ends and the opponent's cleanup step begins.",
+    "citations": [
+     {
+      "rule": "405.5",
+      "quote": "If the stack is empty when all players pass, the current step or phase ends and the next begins."
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "action": "(a) The opponent's cleanup step: the hand-size discard.",
+    "effect": "No discard for you, for two independent reasons. First, the cleanup discard is a turn-based action performed only by the ACTIVE player, and it is the opponent's turn, so your thirteen cards are never checked against a maximum. Second, even on your own turn Triskaidekaphile's static 'You have no maximum hand size' removes the limit that the discard reduces to. Normally no one gets priority in cleanup, so nothing further happens and the opponent's turn ends.",
+    "citations": [
+     {
+      "rule": "514.1",
+      "quote": "First, if the active player’s hand contains more cards than their maximum hand size (normally seven), they discard enough cards to reduce their hand size to that number."
+     },
+     {
+      "rule": "402.2",
+      "quote": "A player may have any number of cards in their hand, but as part of their cleanup step, the player must discard excess cards down to the maximum hand size."
+     },
+     {
+      "rule": "514.3",
+      "quote": "Normally, no player receives priority during the cleanup step, so no spells can be cast and no abilities can be activated."
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "action": "(b) Your turn begins: the beginning phase runs untap, then upkeep, then draw.",
+    "effect": "Untap step: your eight lands untap as a turn-based action; no one gets priority, so nothing can change your hand. You still hold exactly thirteen cards. The draw step comes AFTER the upkeep, so the turn's draw cannot add a fourteenth card before the upkeep trigger checks.",
+    "citations": [
+     {
+      "rule": "501.1",
+      "quote": "The beginning phase consists of three steps, in this order: untap, upkeep, and draw."
+     },
+     {
+      "rule": "502.3",
+      "quote": "Then they untap them all simultaneously. This turn-based action doesn’t use the stack."
+     },
+     {
+      "rule": "502.4",
+      "quote": "No player receives priority during the untap step, so no spells can be cast or resolve and no abilities can be activated or resolve."
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "action": "Your upkeep begins: Triskaidekaphile's 'At the beginning of your upkeep, if you have exactly thirteen cards in your hand, you win the game' checks its intervening-if condition at the trigger event.",
+    "effect": "You have exactly thirteen cards, so the ability triggers (the official ruling agrees: it triggers only if you have exactly thirteen as your upkeep starts). It is put on the stack before you receive priority. It is the only trigger, so there is no APNAP ordering to do.",
+    "citations": [
+     {
+      "rule": "603.4",
+      "quote": "When the trigger event occurs, the ability checks whether the stated condition is true. The ability triggers only if it is; otherwise it does nothing."
+     },
+     {
+      "rule": "503.1a",
+      "quote": "any abilities that triggered at the beginning of the upkeep are put onto the stack before the active player gets priority"
+     },
+     {
+      "rule": "603.3",
+      "quote": "Once an ability has triggered, its controller puts it on the stack as an object that’s not a card the next time a player would receive priority."
+     }
+    ]
+   },
+   {
+    "n": 7,
+    "action": "Priority round in your upkeep with the win trigger on the stack.",
+    "effect": "You receive priority with eight untapped lands. Do NOT activate Triskaidekaphile again: a fourteenth card would make the resolution check fail. Pass. The opponents' boards are empty and the scenario assumes nobody makes you discard, so all players pass and the trigger resolves.",
+    "citations": [
+     {
+      "rule": "117.3a",
+      "quote": "The active player receives priority at the beginning of most steps and phases, after any turn-based actions (such as drawing a card during the draw step; see rule 703) have been dealt with and abilities that trigger at the beginning of that phase or step have been put on the stack."
+     },
+     {
+      "rule": "117.4",
+      "quote": "If all players pass in succession (that is, if all players pass without taking any actions in between passing), the spell or ability on top of the stack resolves"
+     }
+    ]
+   },
+   {
+    "n": 8,
+    "action": "(b, continued) The trigger resolves: the intervening-if condition is checked a second time.",
+    "effect": "You still hold exactly thirteen cards, so the condition holds on resolution as well and the effect happens. Had your hand changed in response (a discard, a bounce, a draw), the ability would be removed from the stack and do nothing.",
+    "citations": [
+     {
+      "rule": "603.4",
+      "quote": "If the ability triggers, it checks the stated condition again as it resolves. If the condition isn’t true at that time, the ability is removed from the stack and does nothing."
+     }
+    ]
+   },
+   {
+    "n": 9,
+    "action": "(c) 'You win the game' takes effect.",
+    "effect": "You win, and the game ends at once, during your upkeep, before your draw step. All three opponents at 40 life are irrelevant; no damage is needed.",
+    "citations": [
+     {
+      "rule": "104.2b",
+      "quote": "An effect may state that a player wins the game."
+     },
+     {
+      "rule": "104.1",
+      "quote": "A game ends immediately when a player wins"
+     }
+    ]
+   }
+  ],
+  "final_state": {
+   "summary": "(a) No: the cleanup discard is made only by the active player (the opponent), and Triskaidekaphile also gives you no maximum hand size. (b) No: upkeep comes before the draw step, so you hold exactly thirteen when the upkeep starts. The intervening-if is checked when the ability triggers and again when it resolves, and thirteen holds both times. Do not draw in response. (c) Yes: you win in your upkeep. Assumes no opponent interaction (their boards are empty; the scenario says nobody makes you discard). Under the optional limited range of influence variant (104.3h), the win instead makes your opponents within range lose. Standard Commander does not use that option.",
+   "you": {
+    "hand": 13,
+    "board": [
+     "Heliod, the Warped Eclipse",
+     "Triskaidekaphile",
+     "Island x6 (untapped in your upkeep)",
+     "Plains x2 (untapped in your upkeep)"
+    ],
+    "result": "wins the game during upkeep"
+   },
+   "opponents": [
+    {
+     "seat": "opponent_1",
+     "life": 40,
+     "result": "game over (you win)"
+    },
+    {
+     "seat": "opponent_2",
+     "life": 40,
+     "result": "game over (you win)"
+    },
+    {
+     "seat": "opponent_3",
+     "life": 40,
+     "result": "game over (you win)"
+    }
+   ]
+  }
+ },
+ "checker": {
+  "verdict": "pass",
+  "findings": [
+   {
+    "step": 1,
+    "rule": "117.1b",
+    "status": "supported",
+    "note": "Round 2: added, and quoted verbatim. Establishes that an activated ability may be activated any time its controller has priority, so no flash is needed. Consistent with Heliod's ruling (2023-04-14) that the flash grant 'applies only to casting spells'."
+   },
+   {
+    "step": 1,
+    "rule": "513.1",
+    "status": "supported",
+    "note": "The end step has no turn-based actions, and the ACTIVE player (the opponent) gets priority first. The revised effect now states this correctly."
+   },
+   {
+    "step": 1,
+    "rule": "117.3d",
+    "status": "supported",
+    "note": "Round 2: added. Both fragments are verbatim. The active player passes, so the next player in turn order receives priority. This is how 'you', the non-active player, get priority to activate."
+   },
+   {
+    "step": 1,
+    "rule": "117.4",
+    "status": "supported",
+    "note": "All players pass in succession, so the activation resolves."
+   },
+   {
+    "step": 2,
+    "rule": "121.1",
+    "status": "supported",
+    "note": "Both quoted fragments are from 121.1: a draw puts the top card into the hand, and it can be part of an ability's effect. 12 -> 13 matches the scenario's assumptions (11 + first activation + second activation). The Heliod cost-reduction aside matches oracle text in cards.json ('Spells you cast cost {1} less ... for each card your opponents have drawn this turn')."
+   },
+   {
+    "step": 3,
+    "rule": "405.5",
+    "status": "supported",
+    "note": "Empty stack plus all players passing ends the step; the end step is followed by cleanup."
+   },
+   {
+    "step": 4,
+    "rule": "514.1",
+    "status": "supported",
+    "note": "The full text limits the discard to the active player's hand ('if the active player's hand contains more cards ...'), so the non-active player is never checked. This is the load-bearing reason, and it is correct."
+   },
+   {
+    "step": 4,
+    "rule": "402.2",
+    "status": "supported",
+    "note": "'as part of THEIR cleanup step' backs the active-player-only reading. The second reason (no maximum hand size) comes from Triskaidekaphile's oracle text, confirmed in cards.json. 402.2 is not quoted out of context."
+   },
+   {
+    "step": 4,
+    "rule": "514.3",
+    "status": "supported",
+    "note": "The quote stops before 'subject to the following exception' (514.3a). The exception does not apply here: no SBA applies and nothing triggers in cleanup, and the step's 'Normally' hedges it. Supported."
+   },
+   {
+    "step": 5,
+    "rule": "501.1",
+    "status": "supported",
+    "note": "Untap, upkeep, draw, in that order. The draw step comes after upkeep."
+   },
+   {
+    "step": 5,
+    "rule": "502.3",
+    "status": "supported",
+    "note": "The quote is a fragment of 502.3 (the active player untaps their permanents simultaneously, without the stack). The claim matches."
+   },
+   {
+    "step": 5,
+    "rule": "502.4",
+    "status": "supported",
+    "note": "No priority during untap, so the hand cannot change."
+   },
+   {
+    "step": 6,
+    "rule": "603.4",
+    "status": "supported",
+    "note": "The full rule (with the Felidar Sovereign example, which has the same structure) establishes the check at the trigger event. Consistent with the Triskaidekaphile ruling (2021-09-24): 'will trigger only if you have exactly thirteen cards in your hand as your upkeep starts.'"
+   },
+   {
+    "step": 6,
+    "rule": "503.1a",
+    "status": "supported",
+    "note": "Beginning-of-upkeep triggers go on the stack before the active player gets priority. The quote's lower-case 'any' is a trivial capitalisation difference from the rule's 'Any'."
+   },
+   {
+    "step": 6,
+    "rule": "603.3",
+    "status": "supported",
+    "note": "The trigger goes on the stack the next time a player would receive priority."
+   },
+   {
+    "step": 7,
+    "rule": "117.3a",
+    "status": "supported",
+    "note": "The active player gets priority at the start of upkeep after beginning-of-step triggers are stacked. The advice not to draw a fourteenth card in response follows correctly from 603.4's resolution check."
+   },
+   {
+    "step": 7,
+    "rule": "117.4",
+    "status": "supported",
+    "note": "All players pass, so the trigger resolves."
+   },
+   {
+    "step": 8,
+    "rule": "603.4",
+    "status": "supported",
+    "note": "Re-check on resolution. If the condition is false, the ability is removed and does nothing. The rule text says exactly this."
+   },
+   {
+    "step": 9,
+    "rule": "104.2b",
+    "status": "supported",
+    "note": "An effect may state that a player wins."
+   },
+   {
+    "step": 9,
+    "rule": "104.1",
+    "status": "supported",
+    "note": "The game ends immediately when a player wins. The final_state's aside on 104.3h (limited range of influence) matches that rule's text and is correctly scoped as an optional variant."
+   }
+  ],
+  "iterations": 2
+ }
+}

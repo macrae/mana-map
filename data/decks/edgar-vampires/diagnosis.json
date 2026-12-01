@@ -1,16 +1,30 @@
 {
   "slug": "edgar-vampires",
-  "as_of_decklist_sha256": "7be137d0bfeb6a5ccc7337486ef4da50a312380c0eaf5f34b7325f0c4d37ffc6",
-  "archetype": "Mardu Vampire midrange with an aristocrat engine: eminence mints bodies, six free outlets turn them into counters, drains and mana, and big lifelink flyers close. The frame calls it lords-and-payoffs; the list agrees, but still carries flat static pumps the pilot has ruled out.",
-  "verdict": "It develops: a castable Vampire is drawn in 95.3% of goldfish games and the turn-3 land drop lands at 0.917. On standard-v3 this list read 48/155 (0.31), 40/176 (0.227) and 48/171 (0.281) across one 200-game run and the two arms of the 2026-10-03 A/A, pooled 136/502 = 0.271; the table's 0.233 null is plain-harness and is not compared. What limits it is input AND refuel, and neither is ranked above the other: ramp is 8 against 10 and black 32 against 36, the pilot reports running out of both cards and mana at T7/T8, and no Forge arm has isolated either.",
+  "as_of_decklist_sha256": "950e63a1ae0f35f953af09b6c4b1ab7059a24824194880516eec9758c4cb5f75",
+  "archetype": "Mardu aristocrats-drain at bracket 3: cheap Vampires and eminence tokens are fodder, and outlets, death drains and life-gain converters turn them into damage (log 007: 'Vampires are the FUEL, not the engine'). deck-audit set no archetype, so base targets apply. The frame fits the cards. The goldfish's kill is still mostly combat: by turn 10, 0.741 of games end on combat and 0.099 on non-combat damage alone, against one 40-life seat with no blockers. So the deck is a drain-and-swing hybrid, not a pure drain deck. Game 008, its one logged win, was won the same way.",
+  "verdict": "v3.1.0 functions. The turn-3 land drop lands at 0.889, a castable Vampire is drawn in 0.939 of games, and interaction (10), sweepers (2), protection (6) and threat-density (20) are all at target. The log's recurring failure was an empty hand after a wipe: 001, 002 and 006 are filed `wipe`, 003 is filed `stalled`, and the 'ran out of steam' language appears in 001, 002, 003 and 006. Every one of those games was on an earlier list, and v3.1.0 has no logged games yet, so whether that failure is fixed is a question for the table, not the audit. Of the five axes the audit marks under, card-advantage is a taxonomy undercount, and mana-base and ramp are the pilot's deliberate 35-land trade. Colour-sources is marginal: on-curve odds are B 0.882 and R 0.881 against a ~0.90 budget, and red is a five-card splash. Interaction-breadth has no graveyard answer, but no logged game was lost to one. No axis supports a clear, obvious upgrade, so the call is NO CHANGE until v3.1.0 has been played.",
   "axes": [
+    {
+      "axis": "consistency",
+      "verdict": "strength",
+      "measured": {
+        "value": 0.889
+      },
+      "reading": "The turn-3 land drop is not the problem. 0.779 of first sevens are kept, and kept hands can act by turn 3 in 0.946 of games.",
+      "citations": [
+        {
+          "rule": "strategy:deckbuilding.mana-base",
+          "quote": "had 26% miss the turn-3 land drop with no mana source at all"
+        }
+      ]
+    },
     {
       "axis": "mana-base",
       "verdict": "adequate",
       "measured": {
-        "value": 36
+        "value": 35
       },
-      "reading": "In band. The land count is not the mana problem; colour is.",
+      "reading": "One under the 36–38 band and exactly at the pilot's own floor of 35. On a modal-2 curve that is a trade, not a defect. The pilot sets lands at 35–36, so a 36th land would cost a spell slot.",
       "citations": [
         {
           "rule": "strategy:deckbuilding.ratios",
@@ -22,25 +36,37 @@
       "axis": "mana-sources",
       "verdict": "adequate",
       "measured": {
-        "value": 43
+        "value": 41
       },
-      "reading": "Over the Burgess floor of 40 with seven persistent producers. Total mana is fine."
+      "reading": "One over the Burgess 40, counting six persistent producers. Ashnod's Altar and Pitiless Plunderer are in that six, and both need bodies to die.",
+      "citations": [
+        {
+          "rule": "strategy:deckbuilding.mana-base",
+          "quote": "lands = 31 + colours in the commander's identity + the commander's mana value, counting 0-mana rocks as lands"
+        }
+      ]
     },
     {
       "axis": "taplands",
-      "verdict": "adequate",
+      "verdict": "strength",
       "measured": {
-        "value": 3
+        "value": 1
       },
-      "reading": "Three always-tapped lands, plus twelve conditional or shock lands the audit counts apart. Minas Tirith is one of the twelve: it enters untapped with a legendary creature."
+      "reading": "Savai Triome is the one land that always enters tapped. Thirteen more are conditional or shocks. The tempo tax is low for a deck that wants to cast a Vampire every turn.",
+      "citations": [
+        {
+          "rule": "strategy:deckbuilding.mana-base",
+          "quote": "around eight taplands is comfortable in a slow deck, near zero in an aggressive one"
+        }
+      ]
     },
     {
       "axis": "colour-sources",
-      "verdict": "weakness",
+      "verdict": "adequate",
       "measured": {
-        "value": -4
+        "value": -2
       },
-      "reading": "Black is 32 against 36 while carrying 54 of 84 pips (64.3%) on 42.4% of the sources; on-curve black is 0.855 with rocks against 0.927 for white. Bloodletter is BBB and fourteen more nonland cards are BB (thirteen by printed cost, plus Bloodline Keeper's {2}{B}{B} front face). White sits 2 over, so the fix is a land swap, not more lands.",
+      "reading": "Black is 34 against 36 and red is 20 against 22, but read as a budget the shortfall is small. With rocks, the on-curve odds are B 0.882 and R 0.881 (mana_analysis), about two points under Karsten's ~90%. mana-fit labels red a SPLASH: 5 single-pip cards, 5.2% of pips. Replacing a land cannot close the black side: Badlands for a Swamp moves red to -1 and leaves black at -2 (try's check).",
       "citations": [
         {
           "rule": "strategy:deckbuilding.mana-base.color-sources",
@@ -50,33 +76,25 @@
     },
     {
       "axis": "ramp",
-      "verdict": "weakness",
+      "verdict": "adequate",
       "measured": {
         "value": 8
       },
-      "reading": "Eight against a template of ten; under target, but not shown to bind. Edgar's median goldfish cast turn is 6 on a six-drop (0.597 by T6), which is on curve, and the one mana-only swap screened, Legion Lieutenant for Talisman of Hierarchy, reads damage @T10 −0.281 [−0.311, −0.252].",
+      "reading": "Two under the 10–12 band, and that was deliberate: the pilot cut Rakdos Signet and Talisman of Indulgence to bring the land count back to 35. Edgar's eminence works from the command zone, so a late Edgar (cast by turn 6 in 0.6 of goldfish games) slows the attack trigger, not the token engine.",
       "citations": [
         {
           "rule": "strategy:deckbuilding.ratios",
           "quote": "36–38 lands, 10–12 ramp, 10 card draw, 10–12 targeted removal, 3–4 board wipes"
-        },
-        {
-          "rule": "strategy:conversion.raising-the-ceiling",
-          "quote": "for a 6 mana commander, investing in cards and ramp is the only thing that lets us cast our commander at all"
-        },
-        {
-          "rule": "strategy:conversion.raising-the-ceiling",
-          "quote": "hold the 99 fixed and ask what the deck does with two more mana, or one fewer missed land drop"
         }
       ]
     },
     {
       "axis": "card-advantage",
-      "verdict": "weakness",
+      "verdict": "adequate",
       "measured": {
         "value": 7
       },
-      "reading": "Seven on tags, but the audit's probe lists nine more cards that draw, and three of the tagged seven draw on token deaths: Skullclamp (Forge: cast 43, activated 56), Liliana and Crossway Troublemakers, plus Midgar's Reactor Raid. By the cited section's own definition there is one steady source, Castle Locthwain: Night's Whisper, Silent Clearing and Savai Triome's cycling are one-shots, and Minas Tirith draws only after two creatures attack. The gap is a repeatable steady source.",
+      "reading": "The 7 is a taxonomy floor. Reading the oracle text, five more nonland cards draw: Belladonna Took, Black Market Connections, Champion of Dusk, Trouble in Pairs and Twilight Prophet. Castle Locthwain and Minas Tirith draw repeatably as lands. That makes at least 12 nonland draw cards, against a target of 10. Anje, Bloodtithe Harvester and Lethal Scheme only rummage and are not counted. Whether this refills after a wipe is the log's open question, and no game has tested it on this list.",
       "citations": [
         {
           "rule": "strategy:deckbuilding.ratios",
@@ -84,7 +102,7 @@
         },
         {
           "rule": "strategy:card-advantage.plan-draw",
-          "quote": "A typal or aristocrat midrange that empties its hand by turn 7 wants the slots split, not stacked"
+          "quote": "and shape decides turn eight. Steady draw — Phyrexian Arena, Black Market"
         }
       ]
     },
@@ -92,17 +110,23 @@
       "axis": "interaction",
       "verdict": "adequate",
       "measured": {
-        "value": 11
+        "value": 10
       },
-      "reading": "Eleven is a tag count; read card by card it is nine. Altar of Dementia only mills, and Voldaren Epicure only pings players. Nine still clears the floor of 8."
+      "reading": "Ten copies inside a 17-card interactive suite, which meets Walser's floor. Interaction is held at turn 6 in 0.863 of goldfish games, and is both held and affordable in 0.27 of all games. Of the games that hold an answer, 32.0% can pay for it (try's 'interaction affordable @T6'). The goldfish spends everything it can, so this is a floor, but it is the same gap log 002 named: 'my mana was spent casting vampires'.",
+      "citations": [
+        {
+          "rule": "strategy:deckbuilding.interaction-suite",
+          "quote": "Walser's baseline is \"at least 8-10 removal spells\" inside a \"15- to 20-card interactive suite\""
+        }
+      ]
     },
     {
       "axis": "sweepers",
-      "verdict": "weakness",
+      "verdict": "adequate",
       "measured": {
-        "value": 0
+        "value": 2
       },
-      "reading": "Zero as tagged, but Winds of Abandon overloaded is a one-sided exile wipe at six mana. The true count is one, and it is expensive.",
+      "reading": "Toxic Deluge and The Meathook Massacre are both symmetric. The drain payoffs turn the deck's own losses into damage, and Meathook stays on the battlefield as a converter afterwards.",
       "citations": [
         {
           "rule": "strategy:deckbuilding.interaction-suite",
@@ -114,9 +138,9 @@
       "axis": "protection",
       "verdict": "adequate",
       "measured": {
-        "value": 7
+        "value": 6
       },
-      "reading": "At the top of the band. In Forge, Teferi's Protection was held castable on 131 turns and cast 13 times. That is a piloting finding, not a list finding.",
+      "reading": "At target. v3.1 cut the protection that waited on Edgar (Deflecting Swat, Flawless Maneuver). Selfless Spirit and Giver of Runes work from the battlefield, and Clever Concealment has convoke. That suite is meant to answer log 002's held-protection problem, which the pilot put down to mana: 'there was never open mana to hold up'. Teferi's Protection still costs 3 and is unchanged. No game on v3.1.0 has tested any of it.",
       "citations": [
         {
           "rule": "strategy:deckbuilding.threat-density",
@@ -128,13 +152,13 @@
       "axis": "threat-density",
       "verdict": "adequate",
       "measured": {
-        "value": 10
+        "value": 20
       },
-      "reading": "Ten tagged finishers clear the floor of 3, but the tag counts Akroma's Will, Boros Charm and Vampire Socialite. The count clears the floor; whether it converts is a separate question: biggest hit is mean 9.17, median 6 in the latest 200-game Forge run.",
+      "reading": "Twenty win-con copies against a floor of 3. Boros Charm and Crackling Doom are counted here, but they are burn riders. Density is not the question here. Conversion at a real table is unmeasured, because the goldfish's median kill on turn 8 is into an empty board with no blockers.",
       "citations": [
         {
           "rule": "strategy:deckbuilding.threat-density",
-          "quote": "Value is not a win."
+          "quote": "Countable floor, Zupke's structure: 3-5 finishers, \"at least 3 finishers in your deck\""
         }
       ]
     },
@@ -142,9 +166,15 @@
       "axis": "creatures",
       "verdict": "adequate",
       "measured": {
-        "value": 37
+        "value": 38
       },
-      "reading": "37 creatures feed eminence and the outlets. They are also 37 bodies under every wipe, which is why the log files 'wipe' as the cause three times."
+      "reading": "This many creatures is what makes the deck creature-heavy under a wipe (log 006). The free outlets and death-draw cards are how it gets paid for that.",
+      "citations": [
+        {
+          "rule": "strategy:deckbuilding.archetype-selection",
+          "quote": "aggro 26-32 creatures / 5-6 removal / 34-36 lands, control 12-15 removal / 5-7 wipes / 37-39 lands, combo 4-8 tutors and 4-6 protection, Voltron 12-16 equipment and auras"
+        }
+      ]
     },
     {
       "axis": "interaction-breadth",
@@ -152,25 +182,11 @@
       "measured": {
         "value": 3
       },
-      "reading": "No card in the 99 exiles from a graveyard, and lands are reached only by Liliana's −9. The pod has graveyard decks (Ryan in entry 006, jarad-graveyard at standard-v3), so graveyard is the class worth closing.",
+      "reading": "I read every nonland and land entry. None of them exiles or hoses a graveyard, and only Liliana's −9 ultimate touches lands; Vanishing Verse cannot target a colourless land. The land class barely matters at a bracket-3 table. The graveyard class is a real gap: the pods include recursion (Ryan in 006, Stuart's Rotcleaver zombies in 008), but no logged loss came from a graveyard.",
       "citations": [
         {
           "rule": "strategy:deckbuilding.interaction-suite",
           "quote": "cover the classes — creature, artifact, enchantment, graveyard, land — before doubling any"
-        }
-      ]
-    },
-    {
-      "axis": "consistency",
-      "verdict": "strength",
-      "measured": {
-        "value": 0.917
-      },
-      "reading": "The deck functions. The log agrees: entry 005 'never missed a land drop'.",
-      "citations": [
-        {
-          "rule": "strategy:deckbuilding.mana-base",
-          "quote": "had 26% miss the turn-3 land drop with no mana source at all"
         }
       ]
     },
@@ -178,471 +194,395 @@
       "axis": "curve",
       "verdict": "adequate",
       "measured": {
-        "value": 3
+        "value": 2
       },
-      "reading": "Modal 3, with 19 three-drops and nothing at 8+. The curve is not what stalls the deck."
+      "reading": "20 two-drops, 13 three-drops and nothing at 8 or more. That is the curve an eminence deck wants.",
+      "citations": [
+        {
+          "rule": "strategy:deckbuilding.curve",
+          "quote": "puts the modal mana value at 2, with 15.7 two-drops and 15.4 three-drops in the average deck and only ~1.5 cards at mana value 8+"
+        }
+      ]
     },
     {
       "axis": "power",
       "verdict": "adequate",
       "measured": {
-        "value": 4
+        "value": 3
       },
-      "reading": "Bracket floor 4: Ancient Tomb, Teferi's Protection, Vampiric Tutor, plus two contained infinites. The pilot accepted bracket 4 on 2026-10-01."
+      "reading": "Bracket floor 3, from three Game Changers (Demonic Tutor, Vampiric Tutor, Teferi's Protection), with no two-card infinite in the list (deck-facts). This is the bracket the pilot asked for.",
+      "citations": [
+        {
+          "rule": "strategy:deckbuilding.power-level",
+          "quote": "Contents give a floor, never a verdict."
+        }
+      ]
     },
     {
       "axis": "tutors",
       "verdict": "adequate",
       "measured": {
-        "value": 1
+        "value": 3
       },
-      "reading": "One tutor. The engine is a class of cards rather than one card, so redundancy does the tutor's job."
+      "reading": "Demonic Tutor, Vampiric Tutor and Diabolic Intent. Their assisted rates show what they buy: the drain doubler line goes from 0.203 to 0.582, and the loop from 0.011 to 0.115.",
+      "citations": [
+        {
+          "rule": "strategy:deckbuilding.redundancy-vs-tutors",
+          "quote": "5 copies is 31% of openers, 7 is 41% (WitchPHD's 7-of, the singleton 4-of, 41.1%), 10 is 54%"
+        }
+      ]
     }
   ],
   "engine": {
-    "declared": "Edgar mints a Vampire per Vampire cast; free outlets turn bodies into counters, drains and mana; lifelink flyers close, with Bloodletter doubling drain and Conqueror as an accepted, unsought loop.",
+    "declared": "Cast cheap Vampires for eminence tokens, then convert the bodies through free outlets, death drains and life-gain converters, with Bloodletter doubling the loss on our turn and a four-piece Plunderer/Altar/Oathsworn loop (stack 015) as the unbounded line when the pieces line up.",
     "components": [
       {
         "role": "ignition",
         "have": [
-          "Indulgent Aristocrat",
-          "Knight of the Ebon Legion",
-          "Master of Dark Rites",
-          "Vampire Cutthroat",
-          "Vampire of the Dire Moon",
-          "Voldaren Epicure",
           "Blood Artist",
+          "Bloodghast",
+          "Bloodtithe Harvester",
           "Charismatic Conqueror",
-          "Cordial Vampire",
           "Cruel Celebrant",
-          "Gifted Aetherborn",
-          "Legion Lieutenant",
-          "Vampire Socialite"
+          "Edgar, Ancient Bloodlord",
+          "Master of Dark Rites",
+          "Oathsworn Vampire",
+          "Tithe Drinker",
+          "Viscera Seer",
+          "Vraan, Executioner Thane"
         ],
-        "count": 13,
+        "count": 11,
         "thinnest": false,
-        "measured_rate": 0.953,
-        "reading": "Not the problem at 0.953. Cutting Legion Lieutenant leaves twelve."
+        "measured_rate": 0.939,
+        "reading": "A castable Vampire is drawn in 0.939 of games. The engine starts reliably."
       },
       {
         "role": "outlet",
         "have": [
-          "Altar of Dementia",
           "Ashnod's Altar",
-          "Bloodflow Connoisseur",
+          "Phyrexian Tower",
+          "Skullclamp",
           "Viscera Seer",
-          "Vish Kal, Blood Arbiter",
-          "Yahenni, Undying Partisan"
+          "Vish Kal, Blood Arbiter"
         ],
-        "count": 6,
+        "count": 5,
         "thinnest": false,
-        "measured_rate": 0.725,
-        "reading": "Healthy. Forge activated Vish Kal 336 times and Bloodflow Connoisseur 221, both under a patched AI. Cutting Altar of Dementia leaves five."
+        "measured_rate": 0.72,
+        "reading": "A free outlet is drawn in 0.72 of games. This is the piece that turns a wipe into cards and drain."
       },
       {
         "role": "payoff",
         "have": [
+          "Bastion of Remembrance",
           "Blood Artist",
-          "Cruel Celebrant"
+          "Cruel Celebrant",
+          "Elas il-Kor, Sadistic Pilgrim",
+          "The Meathook Massacre",
+          "Vraan, Executioner Thane",
+          "Zulaport Cutthroat"
         ],
-        "count": 2,
+        "count": 7,
         "thinnest": false,
-        "measured_rate": 0.371,
-        "reading": "Thin at two. Thickening it is not shown to be the lever, and not shown not to be: drain-v1 raised drain +4.07 [0.45, 7.69] while cutting Conqueror, entry-v1 added entry payoffs rather than death payoffs, and the champion's own life removed read 74.39, 48.77 and 59.53 across samples, a spread the branch totals sit inside."
+        "measured_rate": 0.837,
+        "reading": "A death drain is drawn in 0.837 of games. Bastion and Meathook are enchantments, so they survive a creature wipe and still pay for the creatures it kills."
+      },
+      {
+        "role": "payoff",
+        "have": [
+          "Enduring Tenacity",
+          "Marauding Blight-Priest",
+          "Sanguine Bond",
+          "Vito, Thorn of the Dusk Rose"
+        ],
+        "count": 4,
+        "thinnest": false,
+        "measured_rate": 0.642,
+        "reading": "A life-gain-to-loss converter is drawn in 0.642 of games. Lifelink tokens, Elas and Belladonna feed it."
+      },
+      {
+        "role": "payoff",
+        "have": [
+          "Malakir Bloodwitch",
+          "Sanctum Seeker",
+          "Wispdrinker Vampire"
+        ],
+        "count": 3,
+        "thinnest": false,
+        "measured_rate": 0.54,
+        "reading": "This is the pilot's 'tax the front end' line, assembled in 0.54 of games. Studies 009, 010, 012, 013, 015 and 022 weighed thickening it and the pilot chose draw instead. It stays at three by his choice."
       },
       {
         "role": "piece",
         "have": [
-          "Bloodthirsty Conqueror"
+          "Crossway Troublemakers",
+          "Elas il-Kor, Sadistic Pilgrim",
+          "Teysa Karlov"
         ],
-        "count": 1,
-        "thinnest": true,
-        "measured_rate": 0.074,
-        "reading": "One card, 7.1% of openers. The loop is present but nothing is built to find it, by the pilot's choice."
+        "count": 3,
+        "thinnest": false,
+        "measured_rate": 0.545,
+        "reading": "Swarm lifelink is assembled in 0.545 of games. Crossway was the hinge of the game-008 win."
       },
       {
         "role": "piece",
+        "have": [
+          "Anointed Procession",
+          "Black Market Connections",
+          "Bloodline Keeper // Lord of Lineage",
+          "Elspeth, Storm Slayer"
+        ],
+        "count": 4,
+        "thinnest": false,
+        "measured_rate": 0.621,
+        "reading": "A token multiplier or extra token maker is drawn in 0.621 of games."
+      },
+      {
+        "role": "piece",
+        "have": [
+          "Edgar, Ancient Bloodlord",
+          "Elenda, the Dusk Rose",
+          "Kalitas, Traitor of Ghet",
+          "Vish Kal, Blood Arbiter"
+        ],
+        "count": 4,
+        "thinnest": false,
+        "measured_rate": 0.647,
+        "reading": "A consolidator is drawn in 0.647 of games. Kalitas exiles opponents' nontoken creatures that would die, so with Kalitas out, Blood Artist, Morbid Opportunist, Elenda and Meathook's life-gain half do not trigger on those creatures."
+      },
+      {
+        "role": "piece",
+        "have": [
+          "Black Market Connections",
+          "Caretaker's Talent",
+          "Champion of Dusk",
+          "Liliana, Dreadhorde General",
+          "Morbid Opportunist",
+          "Skullclamp",
+          "Welcoming Vampire",
+          "Trouble in Pairs",
+          "Belladonna Took"
+        ],
+        "count": 9,
+        "thinnest": false,
+        "measured_rate": 0.82,
+        "reading": "A draw engine is drawn in 0.82 of games. The pilot's required axis is built thick on this list."
+      },
+      {
+        "role": "mana",
+        "have": [
+          "Arcane Signet",
+          "Orzhov Signet",
+          "Sol Ring",
+          "Urza's Incubator"
+        ],
+        "count": 4,
+        "thinnest": false,
+        "measured_rate": 0.626,
+        "reading": "A rock is drawn in 0.626 of games. That is low on purpose: the pilot traded rocks for lands."
+      },
+      {
+        "role": "protection",
+        "have": [
+          "Boros Charm",
+          "Clever Concealment",
+          "Giver of Runes",
+          "Selfless Spirit",
+          "Teferi's Protection"
+        ],
+        "count": 5,
+        "thinnest": false,
+        "measured_rate": 0.717,
+        "reading": "Protection is held in 0.717 of games."
+      },
+      {
+        "role": "piece",
+        "have": [
+          "Anguished Unmaking",
+          "Crackling Doom",
+          "Lethal Scheme",
+          "Swords to Plowshares",
+          "Toxic Deluge",
+          "Vanishing Verse"
+        ],
+        "count": 6,
+        "thinnest": false,
+        "measured_rate": 0.782,
+        "reading": "Removal is drawn in 0.782 of games. Drawn is not cast: at turn 6, 32.0% of the games holding an answer can afford it (0.27 of all games)."
+      },
+      {
+        "role": "payoff",
         "have": [
           "Bloodletter of Aclazotz"
         ],
         "count": 1,
         "thinnest": true,
-        "measured_rate": 0.039,
-        "reading": "The drain doubler of stacks 003 and 007. One card, 7.1% of openers, assembled with a drain source in 0.039 of games."
+        "measured_rate": 0.203,
+        "reading": "Bloodletter doubles opponents' life loss on our turn. Together with a drain source it is assembled in 0.203 of games (0.106 by turn 6). This is a ceiling on the burst turn, not the plan."
+      },
+      {
+        "role": "piece",
+        "have": [
+          "Pitiless Plunderer",
+          "Ashnod's Altar",
+          "Oathsworn Vampire"
+        ],
+        "count": 1,
+        "thinnest": true,
+        "measured_rate": 0.011,
+        "reading": "Three single cards, assembled in 0.011 of games (0.115 with tutors). Stack 015 proves the line works, and the Context correctly calls it 'not the plan'."
       }
     ],
     "single_points_of_failure": [
       {
-        "component": "Bloodthirsty Conqueror (stacks 004, 006)",
-        "why": "A one-card component; the pilot keeps the loop but declines to build toward it, and Exquisite Blood stays out.",
+        "component": "THE DRAIN DOUBLER: Bloodletter of Aclazotz",
+        "why": "It is one card, 0.071 of opening sevens, and assembled with a source in 0.203 of games. I enumerated the doublers in the 65 nonland cards: Bloodletter is the one that doubles life loss itself. Teysa doubles death triggers, and Anointed Procession and Elspeth double tokens. So losing Bloodletter costs the burst, not the kill. The kill still runs through 10 drain sources.",
         "closers": [],
-        "citations": []
+        "citations": [
+          {
+            "rule": "strategy:deckbuilding.redundancy-vs-tutors",
+            "quote": "5 copies is 31% of openers, 7 is 41% (WitchPHD's 7-of, the singleton 4-of, 41.1%), 10 is 54%"
+          }
+        ]
       },
       {
-        "component": "Bloodletter of Aclazotz (stacks 003, 007)",
-        "why": "A one-card component in the attack-drain kill. Vampiric Tutor, the 99's one tutor, can find it; nothing else is redundant with it in this list.",
-        "closers": [
-          "Vampiric Tutor"
-        ],
-        "citations": []
+        "component": "THE LOOP: Pitiless Plunderer + Ashnod's Altar + Oathsworn Vampire (stack 015)",
+        "why": "It is three singletons and assembles in 0.011 of games. That is a property of a four-card line in singleton, and the deck does not depend on it. Building it out would push the list toward the combo deck the pilot turned down.",
+        "closers": [],
+        "citations": [
+          {
+            "rule": "strategy:aristocrats",
+            "quote": "An aristocrats turn needs three things — fodder, an outlet, a payoff — and the"
+          }
+        ]
       }
     ]
   },
   "lean_into": [
     {
-      "what": "Vish Kal and the free-outlet engine",
-      "why": "Vish Kal has 60 of our 81 ability kills in the latest 200-game run, against 7 for Liliana. Those figures measure a patched evaluator: he activated 0 times in 220 games before the PumpAi patch. draw-v1 cut him with Altar of Dementia, Bloodflow Connoisseur and The Haunt of Hightower, so its biggest-hit drop is not his alone; medians were equal at 6.",
+      "what": "The game-008 shape: fodder into converters. Ashnod's Altar mana, Crossway Troublemakers on the swing, Blood Artist to finish.",
+      "why": "This is the deck's one logged win, and the pilot's own read of it: 'cheap vampires are fodder, and the converters turn them into value.' The goldfish converts 0.508 of its tokens by turn 8.",
       "evidence": {
-        "forge_kills_by_ability": {
-          "Vish Kal, Blood Arbiter": 60,
-          "Liliana, Dreadhorde General": 7,
-          "total_all_cards": 81,
-          "n_games": 200
-        },
-        "draw_v1_biggest_hit": {
-          "delta_mean": -2.5218,
-          "ci95": [
-            -4.1535,
-            -0.8901
-          ],
-          "median_champion": 6,
-          "median_branch": 6,
-          "max_champion": 105,
-          "max_branch": 22,
-          "note": "one exploratory row of fourteen. The 2026-10-03 A/A (experiments/working-vs-working-x-sythis-enchantress-jarad-graveyard-abaddon-n200-278c65d6-s180184729-podExperimental-ov8c347642-tl9473cf35-aa-k4) read biggest-hit means 7.42 and 7.12 on this list against 9.17 in the 200-game run, so one unchanged list spans about 2 points and −2.52 sits at that scale."
-        },
-        "pre_patch_activations": "0 in 220 games (pilot_feedback.md 2026-10-02)"
+        "log_entries": [
+          "008"
+        ],
+        "goldfish": "fodder.converted_share_by_turn['8'] = 0.508"
       },
       "citations": [
         {
           "rule": "strategy:aristocrats",
-          "quote": "Price outlets by activation first."
+          "quote": "An aristocrats turn needs three things — fodder, an outlet, a payoff — and the"
         }
       ]
     },
     {
-      "what": "Lifelink bodies as the gain half",
-      "why": "In the 200-game run, lifelink supplied a median of 3 life a game against 0 for triggers (means 15.95 against 8.77). The distribution is skewed (life gained median 7, max 269), but the order holds on medians as well as means.",
+      "what": "Meet the wipe with an outlet and death draw on the battlefield, and hold the creature converters until after it: Blood Artist and Vish Kal (the pilot's own lesson in 006).",
+      "why": "Wipes are the recurring cause in the log (001, 002, 006 are filed `wipe`). The list now has free outlets (Viscera Seer, Ashnod's Altar, Phyrexian Tower, Vish Kal) and death draw (Liliana, Erebos, Morbid Opportunist, Crossway Troublemakers, Skullclamp), so a wipe on the stack can be paid for in cards. Bastion, Meathook and Sanguine Bond are enchantment converters that do not die with the board.",
       "evidence": {
-        "life_gained": {
-          "mean": 26.79,
-          "median": 7.0,
-          "max": 269,
-          "n": 200
+        "log_entries": [
+          "001",
+          "002",
+          "006"
+        ]
+      },
+      "citations": [
+        {
+          "rule": "strategy:aristocrats.wipe-insurance",
+          "quote": "triggered draw keeps a sacrifice deck from \"running out of gas\" after a wipe."
         },
-        "lifelink": {
-          "mean": 15.95,
-          "median": 3.0,
-          "max": 207,
-          "n": 200
-        },
-        "trigger": {
-          "mean": 8.77,
-          "median": 0.0,
-          "max": 253,
-          "n": 200
-        }
-      }
-    }
-  ],
-  "cut_candidates": [
-    {
-      "card": "Stromkirk Captain",
-      "why": "A flat static +1/+1 on the team, the shape the pilot ruled out. Its other half is the one static team first-strike grant in the 99; Boros Charm and Akroma's Will give double strike for a turn. Its slot buys Black Market Connections.",
-      "cost_of_cutting": "Team first strike, which the goldfish cannot price because it has no blockers. The pump alone screens damage @T10 −0.513 [−0.541, −0.485] (swapped for Smothering Tithe, which the goldfish cannot see). Paired with Black Market Connections the screen is +0.108 [+0.093, +0.123], so the first strike is the real loss.",
-      "orphans_stack": [],
-      "difficulty": "painful",
-      "citations": [
         {
-          "rule": "strategy:deckbuilding.typal-density.lord-exposure",
-          "quote": "every lord past the creature floor is +1 on every body and one more body under the wrath"
+          "rule": "strategy:conversion.durability",
+          "quote": "kills the fodder, so a death-drain deck's conversion rate collapses at the exact"
         }
       ]
     },
     {
-      "card": "Legion Lieutenant",
-      "why": "A flat static lord and nothing else; the pilot named it the first cut on the next pass (pilot_feedback 2026-10-01). No add here claims its slot: the two fills screened did not earn it.",
-      "cost_of_cutting": "A two-drop eminence trigger and +1/+1 on every Vampire. For Talisman of Hierarchy it screens damage @T10 −0.281 [−0.311, −0.252]; for Phyrexian Arena −0.414 [−0.439, −0.390], with Arena invisible to the goldfish. The goldfish still values the pump; the pilot's rule overrides it, and the slot stays open rather than filled to hit a count.",
-      "orphans_stack": [],
-      "difficulty": "contested",
-      "citations": [
-        {
-          "rule": "strategy:deckbuilding.typal-density.lord-exposure",
-          "quote": "every lord past the creature floor is +1 on every body and one more body under the wrath"
-        }
-      ]
-    },
-    {
-      "card": "Patchwork Banner",
-      "why": "A flat anthem on a three-mana rock. Rakdos Signet does the mana job for two.",
-      "cost_of_cutting": "One any-colour source; white drops from +2 to +1. The goldfish prices it as a gain anyway: damage @T10 +0.236 [+0.208, +0.265] with Rakdos Signet in.",
-      "orphans_stack": [],
-      "difficulty": "easy"
-    },
-    {
-      "card": "Plains",
-      "why": "White is 2 over target while black is 4 short.",
-      "cost_of_cutting": "One untapped white basic; it appears in stack 011's scenario.",
-      "orphans_stack": [
-        "011"
-      ],
-      "difficulty": "easy"
-    },
-    {
-      "card": "Sundown Pass",
-      "why": "A conditional R/W tapland with no black, in the colour that is most short.",
-      "cost_of_cutting": "One white source; Badlands keeps the red. Screened alone, no row resolves.",
-      "orphans_stack": [],
-      "difficulty": "easy"
-    },
-    {
-      "card": "Spectator Seating",
-      "why": "An R/W land with no black. Verdant Catacombs fetches Swamp, Blood Crypt, Godless Shrine or Savai Triome, so it reaches black as well as both of these colours.",
-      "cost_of_cutting": "An untapped R/W land in multiplayer. The fetch costs 1 life and needs one of those targets left in the library.",
-      "orphans_stack": [],
-      "difficulty": "easy"
-    },
-    {
-      "card": "Altar of Dementia",
-      "why": "A free outlet whose only effect is milling; the audit counts it as interaction, but read card by card it answers no permanent. Lion Sash closes the uncovered graveyard class.",
-      "cost_of_cutting": "One of six free outlets (Forge: cast 28, activated 24). The screen trades: damage @T10 +0.366 [+0.333, +0.400], but extra cards by T8 −0.033 [−0.043, −0.022].",
-      "orphans_stack": [],
-      "difficulty": "contested"
-    }
-  ],
-  "add_candidates": [
-    {
-      "card": "Black Market Connections",
-      "closes": "ramp",
-      "source": "recon",
-      "why": "Each first main phase it makes a Treasure, draws a card or makes a 3/2 changeling, for life. That is ramp, fixing and a steady draw source in one card, the slot the deck's on-plan draw leaves open. Cast-check PLAYED; it was in treasury-v1, which was interrupted with no verdict.",
-      "natural_cut": "Stromkirk Captain",
-      "bracket_delta": {
-        "before": 4,
-        "after": 4
-      },
+      "what": "Aim Blood Artist; let Zulaport, Cruel Celebrant, Bastion and Elas race.",
+      "why": "Blood Artist is the targeted drain and the pod knows it ('remove Blood Artist early', 008). The each-opponent drains carry the race.",
       "evidence": {
-        "recon_support": "deck_recon finding 8: Black Market Connections 145/484 Lifedrain lists",
-        "try_screen": "Stromkirk Captain -> Black Market Connections: damage @T10 +0.108 [+0.093, +0.123]"
+        "log_entries": [
+          "008"
+        ]
       },
       "citations": [
         {
-          "rule": "strategy:card-advantage.plan-draw",
-          "quote": "Steady draw — Phyrexian Arena, Black Market Connections — pays a card a turn whatever the board does, best cast early."
-        }
-      ]
-    },
-    {
-      "card": "Rakdos Signet",
-      "closes": "ramp",
-      "source": "pool",
-      "why": "A two-mana rock making {B} or {R}, replacing a three-mana rock that is also a flat anthem the pilot has ruled out. The goldfish prefers it on seven of ten rows; the screen moves the anthem and the mana together, so it is not a mana-only measurement.",
-      "natural_cut": "Patchwork Banner",
-      "bracket_delta": {
-        "before": 4,
-        "after": 4
-      },
-      "evidence": {
-        "try_screen": "damage @T10 +0.236 [+0.208, +0.265]; board power @T6 +0.290 [+0.265, +0.315]",
-        "provenance": "edhrec_cards.json (fetch-edhrec); not in pool.txt. `pool` here means the format-legal corpus in identity."
-      },
-      "citations": [
-        {
-          "rule": "strategy:conversion.raising-the-ceiling",
-          "quote": "for a 6 mana commander, investing in cards and ramp is the only thing that lets us cast our commander at all"
-        }
-      ]
-    },
-    {
-      "card": "Polluted Delta",
-      "closes": "colour-sources",
-      "source": "pool",
-      "why": "Fetches Swamp, Blood Crypt, Godless Shrine or Savai Triome. A black source for a white basic.",
-      "natural_cut": "Plains",
-      "bracket_delta": {
-        "before": 4,
-        "after": 4
-      },
-      "evidence": {
-        "provenance": "card-search --deck edgar-vampires --type Land --oracle 'search your library for an? .*Swamp.* card'; not in pool.txt or any deck artifact."
-      }
-    },
-    {
-      "card": "Badlands",
-      "closes": "colour-sources",
-      "source": "pool",
-      "why": "An untapped B/R dual for an R/W tapland: black +1, red unchanged.",
-      "natural_cut": "Sundown Pass",
-      "bracket_delta": {
-        "before": 4,
-        "after": 4
-      },
-      "evidence": {
-        "provenance": "edhrec_cards.json (fetch-edhrec); not in pool.txt. `pool` here means the format-legal corpus in identity."
-      }
-    },
-    {
-      "card": "Verdant Catacombs",
-      "closes": "colour-sources",
-      "source": "pool",
-      "why": "Fetches Swamp, Blood Crypt, Godless Shrine or Savai Triome. With Delta and Badlands, the land screen moves black −4 -> −1 and red −2 -> −1.",
-      "natural_cut": "Spectator Seating",
-      "bracket_delta": {
-        "before": 4,
-        "after": 4
-      },
-      "evidence": {
-        "provenance": "card-search --deck edgar-vampires --type Land --oracle 'search your library for an? .*Swamp.* card'; not in pool.txt or any deck artifact."
-      }
-    },
-    {
-      "card": "Lion Sash",
-      "closes": "interaction-breadth",
-      "source": "pool",
-      "why": "{W}: exile a card from a graveyard, repeatably, and it grows. It closes the graveyard class the audit reads as uncovered; the pod has graveyard decks (log 006, jarad-graveyard at standard-v3).",
-      "natural_cut": "Altar of Dementia",
-      "bracket_delta": {
-        "before": 4,
-        "after": 4
-      },
-      "citations": [
-        {
-          "rule": "strategy:deckbuilding.interaction-suite",
-          "quote": "cover the classes — creature, artifact, enchantment, graveyard, land — before doubling any"
-        }
-      ],
-      "evidence": {
-        "provenance": "card-search --deck edgar-vampires --type Artifact --oracle 'exile (target|a) card from a graveyard'; not in pool.txt or any deck artifact."
-      }
-    },
-    {
-      "card": "Olivia's Wrath",
-      "closes": "sweepers",
-      "source": "recon",
-      "why": "Each non-Vampire creature gets −X/−X, X the Vampires you control. Five mana against Winds of Abandon's six-mana overload. Mondrak is the one non-Vampire creature in the 99. Not one-sided against Oliver's Vito vampires (log 005). Invisible to the goldfish and not cast-checked.",
-      "bracket_delta": {
-        "before": 4,
-        "after": 4
-      },
-      "evidence": {
-        "recon_support": "deck_recon finding 9: 273/484 Lifedrain lists"
-      },
-      "citations": [
-        {
-          "rule": "strategy:deckbuilding.interaction-suite",
-          "quote": "wipes \"one or two max\" (Zupke caps at 3)"
+          "rule": "strategy:aristocrats.drain-scope",
+          "quote": "decks. Rule: each-opponent for the race, targeted for the kill."
         }
       ]
     }
   ],
+  "cut_candidates": [],
+  "add_candidates": [],
   "open_questions": [
     {
-      "question": "With a free outlet and Liliana or Crossway Troublemakers on board, does sacrificing in response to a wrath turn the board into cards, and does Crossway's trigger see Vampires that die alongside it?",
+      "question": "Does v3.1.0's draw split refill the hand after a wipe? Steady draw: Black Market Connections, Trouble in Pairs, Castle Locthwain, plus Caretaker's Talent off eminence tokens. On-death draw: Liliana, Erebos, Morbid Opportunist, Crossway, Skullclamp. Is that the right split for a deck whose hand ran empty in games 001, 002, 003 and 006?",
+      "settled_by": "research-strategy",
+      "why_it_matters": "It is the log's recurring failure (001, 002, 003, 006). No game has been logged on this list, and the goldfish has no wipes, so its 4.29 cards in hand at turn 8 (try's baseline) says nothing about a post-wipe hand."
+    },
+    {
+      "question": "With Kalitas on the battlefield, Toxic Deluge or Meathook resolves and Kalitas dies at the same moment as opponents' nontoken creatures. Are those creatures exiled for Zombies, which turns off Blood Artist and Meathook's life gain, or do they die and trigger?",
       "settled_by": "resolve-stack",
-      "why_it_matters": "If yes, the deck already holds the wipe insurance that Species Specialist would add, and the log's empty hands after wipes are a sequencing finding, not a list finding."
+      "why_it_matters": "This decides whether to cast the deck's own sweeper with Kalitas out, the exact spot where the pilot said drain should be the engine."
     },
     {
-      "question": "Does the AI cast Olivia's Wrath, and is it worth a slot against a pod with a Vampire deck in it?",
+      "question": "Is a graveyard answer worth a land slot in this pod, for example Bojuka Bog for a second Swamp, which enters tapped and would leave one basic?",
       "settled_by": "research-strategy",
-      "why_it_matters": "It is the only add here the goldfish cannot see, and it has no natural cut yet."
+      "why_it_matters": "interaction-breadth reads no graveyard answer in the 99. The pod runs recursion (006, 008) but no logged loss came from it, so the case is not yet clear."
     },
     {
-      "question": "What fills Legion Lieutenant's slot: a steady draw source such as Phyrexian Arena (invisible to the goldfish, not cast-checked), or a card that closes black sources?",
-      "settled_by": "research-strategy",
-      "why_it_matters": "Talisman of Hierarchy screened worse in that slot, and the pilot's no-filler rule refuses a card picked to hit the ramp count."
+      "question": "Interaction is held in 0.863 of games by turn 6, but only 32.0% of those games can afford it (0.27 of all games). How much of that gap comes from the model spending everything it can, and how much from the mana? A hold-two-up pilot policy would separate the two.",
+      "settled_by": "goldfish",
+      "why_it_matters": "Log 002 named the same gap as structural ('there was never open mana to hold up'). If it is the mana, ramp is the binding axis. If it is the policy, the fix is in how the deck is piloted."
     }
   ],
   "gaps": [
-    "Death-triggered draw is still unmodelled by the goldfish: meta.card_advantage lists Skullclamp, Liliana, Crossway Troublemakers, Midgar and six more in draw_not_modelled. Every extra-cards row above is a floor.",
-    "The two Forge arms touching death draw do not isolate it. drain-v1 added one death-draw card (Species Specialist) plus Twilight Prophet, Bastion of Remembrance, Malakir Bloodwitch, Toxic Deluge and Vein Ripper, and cut Bloodthirsty Conqueror, Cordial Vampire, Blade of the Bloodchief, Bloodflow Connoisseur, Legion Lieutenant and Stromkirk Captain: empty-hand turns +0.05 [−0.18, +0.28], extra draw −0.062 [−0.19, +0.06]. draw-v1 added four draw cards (Dark Prophecy, Morbid Opportunist, Midnight Reaper, Ajani) but cut three death-makers (Vish Kal, Altar of Dementia, Bloodflow Connoisseur) and The Haunt: empty-hand turns −0.057 [−0.30, +0.19], extra draw +0.066 [−0.06, +0.19]. The A/A arms read 0.73 and 0.67 empty-hand turns on one list, so both nulls sit inside that noise and neither excludes a large effect.",
-    "Forge and the log disagree on refuel. The champion ends a median of 0 own turns empty-handed (mean 0.72, ci95 [0.55, 0.90], 200 games) and draws 1.41–1.46 extra cards per own turn. Four of six log entries report running out of cards, three after a wipe (001, 002, 006). Forge's AI holds cards, so its empty-hand count is a floor.",
-    "The pilot's sentence (pilot_feedback 2026-10-01) names both halves: 'the bottleneck is card draw... T7/T8 I have a card and am behind in mana'. Neither half is tested by an isolating Forge arm: treasury-v1, the input test, was killed at 120/200 with no verdict.",
-    "The six-swap package (without Talisman of Hierarchy) screens damage @T10 +0.830 [+0.677, +0.983], board power @T6 +0.642 [+0.544, +0.740] and killed by T6 +0.011 [+0.005, +0.017], with colour W +2 -> 0, B −4 -> −1, R −2 -> −1. Adding Talisman for Legion Lieutenant lowered the damage figure to +0.589. The goldfish has no blockers, so it cannot price Stromkirk Captain's first strike.",
-    "Olivia's Wrath carries no natural_cut; sizing it needs a second pass.",
-    "Reflecting Pool reads as producing nothing in mana_analysis, so the black shortfall is slightly overstated.",
-    "The audit's interaction (11) and sweepers (0) differ from the card-by-card reading (9 and 1). Reported, not changed.",
-    "Recon is as_of 2026-09-30; Black Market Connections and Olivia's Wrath lean on it.",
-    "Forge rate comparison: standard-v3's 0.233 null counts plain-harness runs only; the three samples cited are under card-script overrides (-ov8c347642), so no null is compared until one is measured under overrides."
+    "No game is logged on v3.1.0 (sha 950e63a1). The seven game entries span four earlier lists (tally: 88bffd9b x3, 7ce22fd6 x2, 7be137d0 x1, 1df3a335 x1). Every log-derived claim here is about the deck's history, not about this list. The table settles it.",
+    "CONTEXT.md, 'Where it hurts', says wipes 'ended games 001, 002, 003 and 006'. log_causes.json files 003 as `stalled` ('Edgar was the only vampire cast all game'), not `wipe`. The Context sentence should read 001, 002 and 006 (006 has no result filed). Routed to the context-keeper; I did not edit it.",
+    "goldfish_targets.json labels the loop target 'THE LOOP (stack 013)', but its components are Oathsworn Vampire, Ashnod's Altar and Pitiless Plunderer, which is stack 015 (stack 013 is the Reassembling Skeleton line). The label is stale.",
+    "deck-audit's card-advantage probe does not list Twilight Prophet, either as counted or as possible_uncounted, although its blessing ability puts a card into hand each upkeep. The goldfish separately lists it as drain_not_modelled.",
+    "NO CHANGE is the call, so there is no cut or add, and no painful cut. One swap was considered and withdrawn after the skeptic: Badlands for a Swamp. It does not close colour-sources: try reads R -2 -> -1, and B stays at -2. It costs tempo: Smoldering Marsh needs two basics, and try reads 'interaction affordable @T6' 32.0% -> 30.4% [-2.9, -0.1], which does not survive Holm but points against the swap. The goldfish's limit on ranking lands does not apply here, because the two lands make different colours. The swap would also take a third basic in two passes, and Badlands is unpriced. Under the pilot's clear-upgrades-only rule, a modest swap with a cost row is not pitched.",
+    "There is no Forge run on v3.1.0. Recon (as_of 2026-11-20) was read for context only: consensus lists run five or six rocks against this deck's three (Sol Ring, Arcane Signet, Orzhov Signet), and that is the pilot's deliberate trade. No add rests on recon.",
+    "The 008 debrief leaves the 'drain vampire' unidentified, so I did not credit any card with it."
   ],
   "skeptic": {
-    "verdict": "fail",
-    "iterations": 3,
+    "verdict": "pass",
     "findings": [
       {
         "where": "verdict",
-        "status": "contradicts-artifact",
-        "note": "Round-2 finding (null) fixed: the 0.233 null is dropped and gaps[9] quotes `pods standard-v3 --calibration` correctly ('PLAIN HARNESS ONLY'). The figures are right: 48/155, 40/176 and 48/171, so 136/502 = 0.271, and the A/A list sha is 7be137d0, which is current. But the pool mixes two instruments, which is the same objection the verdict raises against the null. The A/A record's `profiles` is [\"Default\", \"Experimental\", \"Experimental\", \"Experimental\"]. Its id carries no -me/-ai tag. The 200-game run's `profiles` is [\"mm-edgar-vampires\", ...], under the per-deck AI profile -aif7c3b6a8. That profile is what made the AI activate the outlets. Both share ov8c347642 and tl9473cf35, and my round-2 note said 'same harness'. That note was wrong on the AI profile, and the doctor followed it. Fix: report the A/A arms (Default profile) apart from the run, or pool same-instrument samples only. The champion's mm-profile runs on disk are n84 (23/63), n116 (26/81) and n200 (48/155). Round-2 finding (ranking) fixed: 'input AND refuel, neither ranked', with both halves of the pilot's sentence in gaps[3]."
+        "status": "supported",
+        "note": "Round-1 contradicts-artifact answered. The 'no spell slot and no tempo' sentence is gone. The verdict now calls colour-sources marginal (B 0.882, R 0.881 on-curve with rocks, from mana_analysis) and makes the call NO CHANGE under the pilot's clear-upgrades-only rule. That is consistent with an empty cut and add list. validate-diagnosis: OK, 0 cut / 0 add, 1 weak axis."
       },
       {
         "where": "axes[4]",
-        "status": "contradicts-artifact",
-        "note": "Round-2 finding partly fixed: 'the axis that binds' is gone, the false Banner claim is gone, and Edgar's median cast turn of 6 and 0.597 by T6 match goldfish_metrics.metrics. But the evidence is mislabelled. 'The one mana-only swap screened, Legion Lieutenant for Talisman of Hierarchy' is not mana-only: it cuts a two-drop Vampire, which is a body and an eminence trigger. The goldfish does not read static lords at all. In goldfish_turn.py, team_anthem is fed only by team_counters_etb and team_counters_scale_type. Legion Lieutenant -> Vampire Interloper screens damage @T10 +0.022 [+0.016, +0.029] and board @T6 +0.021, so dropping the lord costs nothing in the model. The -0.281 is a body lost, not mana failing to pay. Conversely, Patchwork Banner -> Mind Stone screens +0.063 [+0.045, +0.081], so Banner's anthem is invisible too, and Banner -> Rakdos Signet (+0.236, better on 7 of 10 rows including extra cards +0.044) IS the mana-only screen in the model. That swap is cheaper and coloured, and it reads better. The section cited here (strategy:conversion.raising-the-ceiling) asks to 'hold the 99 fixed and ask what the deck does with two more mana'. Neither screen does that. 'Under target, not shown to bind' can stand, but cite the right screen and label the Talisman one as body-for-rock."
-      },
-      {
-        "where": "cut_candidates[1]",
-        "status": "contradicts-artifact",
-        "note": "The claim 'The goldfish still values the pump; the pilot's rule overrides it' is false on the model. The static '+1/+1 to other Vampires' is not read (see axes[4]): Legion Lieutenant -> Vampire Interloper screens +0.022 [+0.016, +0.029], better. What the goldfish values in this slot is a cheap Vampire cast, not the pump. That matters for open_questions[2], whose two candidate fills (Phyrexian Arena, a black-source card) are both non-Vampires. The screens agree: Arena -0.414 and Talisman -0.281 reproduce exactly, and a two-drop Vampire is neutral to positive. The pilot's no-flat-anthem rule and the measurement point the same way: replace the lord with a Vampire that multiplies or draws. Difficulty 'contested' is fair. Leaving the slot open rather than filling it is correct under the no-filler rule."
-      },
-      {
-        "where": "cut_candidates[0].cost_of_cutting",
-        "status": "contradicts-artifact",
-        "note": "The claim 'The pump alone screens damage @T10 -0.513 (swapped for Smothering Tithe)' is mislabelled. Tithe is invisible, so that figure is the loss of a three-drop Vampire's body and eminence trigger. The pump is unread: Stromkirk Captain -> Vampire Interloper screens +0.070 [+0.054, +0.085]. The conclusion stands: the BMC pair reads +0.108 [+0.093, +0.123], reproduced, and team first strike is the unpriced cost. Re-label the -0.513 as body plus eminence. Difficulty 'painful' and the first-strike enumeration still hold."
-      },
-      {
-        "where": "add_candidates[1].why",
-        "status": "contradicts-artifact",
-        "note": "The claim 'the screen moves the anthem and the mana together, so it is not a mana-only measurement' is false for the goldfish, which does not read Patchwork Banner's static anthem. Banner -> Mind Stone is +0.063 [+0.045, +0.081], not a loss. In the model the Signet screen is a pure mana-efficiency and colour swap. The figures reproduce: +0.236 [+0.208, +0.265], board +0.290, better on 7 of 10 rows, W +2 -> +1. Provenance (edhrec_cards.json, absent from pool.txt) checks out."
-      },
-      {
-        "where": "lean_into[0].evidence.draw_v1_biggest_hit.note",
-        "status": "mis-cited",
-        "note": "Round-2 finding fixed in substance: the A/A now exists in the artifact, by its full id, with figures that reproduce (biggest_hit means 7.42 and 7.12; empty_own_turns 0.73 [0.57, 0.90] and 0.67 [0.50, 0.83]). But '7.42 and 7.12 on this list against 9.17 in the 200-game run' compares the Default-profile A/A with the mm-edgar-vampires run, so the ~2-point spread mixes profile and noise. The conclusion survives on the right source: the champion's three mm-profile records read biggest_hit 9.74 (n84), 7.43 (n116) and 9.17 (n200), a 2.31 spread on one instrument, so -2.52 does sit at that scale. Cite those. The rest checks out: Vish Kal 60 of 81, Liliana 7, draw-v1 delta -2.5218 [-4.1535, -0.8901], medians 6 and 6, max 105 and 22."
-      },
-      {
-        "where": "cut_candidates[5],add_candidates[2],add_candidates[4]",
-        "status": "miscounted",
-        "note": "The claim that each fetch finds 'Swamp, Blood Crypt, Godless Shrine or Savai Triome' omits Smoldering Marsh (Land — Swamp Mountain) from that set. Enumerating cards.json gives five Swamp-typed lands: Blood Crypt, Godless Shrine, Savai Triome, Smoldering Marsh and Swamp. The list understates the fetches' reach, so the conclusion is unaffected; the enumeration should be complete. The oracle checks out: Polluted Delta fetches 'Island or Swamp' and Verdant Catacombs 'Swamp or Forest'. Provenance reproduces: the card-search command returns both as the top two by EDHREC rank."
-      },
-      {
-        "where": "gaps[4]",
         "status": "supported",
-        "note": "Round-2 add_candidates[2] (Talisman) resolved: dropped, with the slot left open and an open question. The six-swap package re-run today reproduces exactly: damage @T10 +0.830 [+0.677, +0.983], board @T6 +0.642 [+0.544, +0.740], killed by T6 +0.011 [+0.005, +0.017], W +2 -> +0, B -4 -> -1, R -2 -> -1, keep list clear (1 protected)."
+        "note": "Round-1 over-claim answered. The verdict is now 'adequate'. The reading treats Karsten as a budget (the section's own words) and cites mana-fit's SPLASH label for red (5 cards, 5.2% of pips; I re-ran mana-fit and it matches). It states that a land swap cannot close black. Figures re-checked: B 34/36, R 20/22, value -2, try's 'R -2 -> -1, SHORT after: B -2, R -1'."
       },
       {
-        "where": "axes[5]",
+        "where": "add_candidates / cut_candidates",
         "status": "supported",
-        "note": "Round-2 miscount fixed. deck-audit's measured cards are Caretaker's Talent, Crossway, High-Society Hunter, Liliana, Night's Whisper, Skullclamp and Welcoming Vampire. Its possible_uncounted lists nine. Read card by card: Bloodtracker and Champion of Dusk are one-shots, Preacher is attack-gated, Epicure makes Blood, and Night's Whisper, Silent Clearing and the Triome's cycling are one-shots. Castle Locthwain is the one steady source by strategy:card-advantage.plan-draw's definition. The superlative survives enumeration."
+        "note": "Both round-1 findings answered by withdrawing the swap. gaps[4] records why, and every point is accurate: it does not close the axis; the interaction-affordable @T6 row reads 32.0% -> 30.4% [-2.9, -0.1], not Holm-significant (I reproduced it with try); the land-ranking blind spot does not apply to lands of different colours; a third basic would go in two passes (V7 had 4 Swamps, now 3); and Badlands is unpriced."
       },
       {
-        "where": "engine.components[2]",
+        "where": "axes[7]",
         "status": "supported",
-        "note": "Round-2 over-claim fixed: 'not shown to be the lever, and not shown not to be'. drain-v1 net_change forge.drain_dealt delta 4.07 [0.4501, 7.6899] reproduces, and entry-v1 is correctly called entry payoffs. The champion's life-removed spread is quoted as CLAUDE.md records it. Size 2 and rate 0.371 match deck-audit."
+        "note": "Round-1 miscount answered. It now states both denominators: 0.27 of all games is held and affordable (goldfish_metrics interaction_castable_by_turn['6']), and 32.0% of the games that hold an answer can pay (try, conditional per net_change.METRICS). The same wording is carried into open_questions[3]. A minor point that does not change any conclusion: engine.components[11]'s reading attaches the interaction-wide 32.0%/0.27 to the 6-card removal component, whose drawn rate is 0.782."
       },
       {
-        "where": "gaps[1]",
+        "where": "axes[9]",
         "status": "supported",
-        "note": "Both diffs re-derived against the current decklist. drain-v1 is +Bastion, +Malakir Bloodwitch, +Species Specialist, +Toxic Deluge, +Twilight Prophet, +Vein Ripper, and -Blade, -Bloodflow, -Conqueror, -Cordial, -Legion Lieutenant, -Stromkirk. draw-v1 is +Ajani Unrelenting, +Dark Prophecy, +Midnight Reaper, +Morbid Opportunist, and -Altar of Dementia, -Bloodflow, -The Haunt, -Vish Kal. The endpoints match net_change.json: drain-v1 empty_hand +0.05 [-0.1837, 0.2837], extra_draw -0.062; draw-v1 -0.0567 [-0.3019, 0.1885], +0.0663. The A/A's empty-hand arms are the Default-profile instrument. The champion's own mm-profile records read 0.60, 0.63 and 0.72, a similar scale, so 'neither excludes a large effect' holds."
+        "note": "Round-1 over-claim answered. The reading now says the suite is 'meant to answer' log 002. It attributes the commander-gated holdouts correctly (Deflecting Swat and Flawless Maneuver, both cut), quotes the pilot's mana reason verbatim from log 002, says Teferi's Protection is unchanged, and says no v3.1.0 game has tested any of it."
       },
       {
-        "where": "add_candidates[1..5].evidence.provenance",
+        "where": "axes[10]",
         "status": "supported",
-        "note": "Round-2 provenance finding fixed. Rakdos Signet and Badlands are in edhrec_cards.json. Polluted Delta and Verdant Catacombs come back from the stated card-search, and Lion Sash comes back from its stated card-search. None is in pool.txt, and the relabel says so. All are legal and inside Mardu identity."
+        "note": "Round-1 over-claim answered. The verdict drops from 'strength' to 'adequate', matching the audit's 'at' (value 20, floor 3). The reading now says the goldfish's turn-8 median kill is into an empty board with no blockers, so real-table conversion is unmeasured."
       },
       {
-        "where": "axes[0..3],axes[6..15]",
+        "where": "axes (unchanged entries), engine, lean_into, open_questions, gaps",
         "status": "supported",
-        "note": "Re-ran deck-audit at sha 7be137d0. Every measured value matches: 36, 43, 3, -4, 11, 0, 7, 10, 37, 3, 0.917, 3, 4, 1. The colour-sources reading is unchanged from the round-2 supported text."
-      },
-      {
-        "where": "engine.single_points_of_failure",
-        "status": "supported",
-        "note": "Unchanged from round 2: Conqueror (stacks 004, 006) and Bloodletter (003, 007) are named combo halves at 7.1%, matching deck-audit, and they are not called defects."
-      },
-      {
-        "where": "hard_constraints",
-        "status": "supported",
-        "note": "Vish Kal is in no cut, and `try` reports 'keep list: clear (1 protected)'. No add is a flat anthem: Lion Sash grows only itself, and BMC, Signet, three lands and Olivia's Wrath pump nothing. No filler: Talisman is gone and Legion Lieutenant's slot is left open with an open question, not filled to hit a count. Olivia's Wrath carries no natural cut, which the gaps disclose. See cut_candidates[1] for what the measurement says that slot wants."
+        "note": "Spot-checked the pieces that passed in round 1. They are unchanged in substance. Axis verdicts are now 2 strength (consistency, taplands), 13 adequate and 1 weakness (interaction-breadth, kept open via open_questions[2] with no logged loss, consistent with NO CHANGE). I searched for any leftover 'no tempo', 'answers the', 'closes' or Badlands-as-pitch text and found none. The protected cards (Vish Kal, Elspeth, Crossway Troublemakers, Tithe Drinker, Master of Dark Rites) are untouched."
       }
-    ]
+    ],
+    "iterations": 2
   }
 }

@@ -1,32 +1,24 @@
 {
   "slug": "heliod",
-  "as_of_decklist_sha256": "f1d4a650b93f72edef1822f8f47c66bf0fb7d8cd5ce870647cb6b425aea98e61",
-  "archetype": "Azorius flash control whose commander is a converter, not a threat: the table is gifted cards, Heliod, the Warped Eclipse turns those draws into a per-spell discount that lives on the opponents' turns, and the game is won by the second cast of Approach of the Second Sun. deck-audit reads `control` from strategic_frame.json and the slot budget agrees (interaction 14 of 12-15, protection 5 of 5-7, ramp 12 of 10-12, card-advantage 16 of >=10); the conversion is a one-finisher combo deck's, and every count below is read against that.",
-  "verdict": "The deck wins by casting Approach of the Second Sun twice and by almost nothing else: over the 99 decided games of run b0f44e4a, 12 of 12 games that reached a second cast won against 8 of 87 that did not (1 of 10 on a single cast, 7 of 77 on none) — a ratio close to DEFINITIONAL, since Approach wins on resolution and across 39 casts the logs show no counterspell ever aimed at one. WHAT THE FORGE RECORD DOES NOT ESTABLISH IS WHY THE DECK GETS THERE, and both of this document's earlier attempts to say are withdrawn. The commander does not predict winning (resolving 13/68 = 0.191 against 7/52 = 0.135, Newcombe ci95 [-0.1849, +0.0838]; flipping 6/35 against 14/85, ci95 [-0.1748, +0.1230]), and neither does mana once the confound is controlled properly: the land gap between Approach-cast and no-Approach games disappears on the seat's OWN turns (0.8178 against 0.7849, ci95 [-0.0960, +0.0301]) and among the 46 games heliod was not eliminated in (lands ci95 [-2.5120, +0.6152]), because elimination differs 0.33 against 0.70 between those arms. Lands do not separate the 12 two-cast games from the 15 one-cast games at all. SO THE PRESCRIPTION RESTS ON THE DETERMINISTIC SHORTFALL AND NOT ON A CROSS-TAB: 33 lands against the control band of 37-39, 25 white and 26 blue sources against Karsten's 36, benchmark.json's missed-land-drop rate of 0.2568 worst at turn six, and a finisher costing seven mana twice. Mana-base binds on the audit's own figures; win-condition access is second and its final step is unexplained; protection is adequate and is bought below against a measured exit table.",
+  "as_of_decklist_sha256": "af955bed48de85e0ef83e88b102edba4eb6ee759eca13a1cf47c9b9cac13c37a",
+  "archetype": "A blue-white Approach of the Second Sun deck fed by symmetric draw, with Heliod's discount as an accelerant rather than a requirement. The frame calls it combo; the goldfish agrees on where the kills come from: Approach is 0.486 of games by turn 10, out of a 0.644 total kill rate.",
+  "verdict": "v2.0.0 functions. Lands, draw, interaction and protection all read at or above target, and the table-draw engine lands in 0.906 of games. What limits it is conversion: win-condition access reaches 0.57 by turn six, but Approach is first cast by turn six in only 0.227 of games, and the median goldfish win is turn 9. Every structural fix tried here reads as a trade, not an upgrade. The only candidate is Tundra for an Island, which weakly dominates the Island and is worth about one white source. Otherwise the right call is no change until v2.0.0 has been played.",
   "axes": [
     {
       "axis": "mana-base",
-      "verdict": "liability",
+      "verdict": "adequate",
       "measured": {
-        "value": 33
+        "value": 35
       },
-      "reading": "THE BINDING AXIS, on deterministic grounds. Four under the control band for a deck whose only win route costs seven mana twice, with benchmark.json's missed_land_drop_rate at 0.2568 worst at turn six. Games that cast Approach did hold more lands (9.63 against 8.06) and the association is REPORTED, NOT READ AS CAUSE: it does not survive on the seat's own turns (ci95 [-0.0960, +0.0301]) or among survivors (ci95 [-2.5120, +0.6152]), which is the same control that demoted the commander split. Consistency 0.868 is the turn-THREE drop and says nothing about turn seven.",
+      "reading": "One under the 36-38 band, and at the pilot's 35-36 floor. A 36th land (Tundra for Stroke of Genius) reads as a goldfish trade: missed drop by T5 -3.0 pts [-3.4, -2.6], but killed by T10 -0.7 pts [-1.1, -0.3]. Study 004 already declined it for the same cost.",
       "citations": [
         {
           "rule": "strategy:deckbuilding.ratios",
           "quote": "36–38 lands, 10–12 ramp, 10 card draw, 10–12 targeted removal, 3–4 board wipes"
         },
         {
-          "rule": "strategy:deckbuilding.mana-base",
-          "quote": "Budget mana *sources*, not lands."
-        },
-        {
           "rule": "strategy:deckbuilding.archetype-selection",
           "quote": "aggro 26-32 creatures / 5-6 removal / 34-36 lands, control 12-15 removal / 5-7 wipes / 37-39 lands, combo 4-8 tutors and 4-6 protection, Voltron 12-16 equipment and auras"
-        },
-        {
-          "rule": "strategy:deckbuilding.mana-base",
-          "quote": "had 26% miss the turn-3 land drop with no mana source at all"
         }
       ]
     },
@@ -36,11 +28,15 @@
       "measured": {
         "value": 41
       },
-      "reading": "Lands plus persistent producers meet the Burgess figure of 37. The audit's persistent_producers list of eight includes Smothering Tithe, which carries ramp:rock in card_roles.json and is an enchantment that makes Treasure; mana_analysis.sources.producers lists seven actual rocks. The 41 is the audit's figure and stands, but seven is the number of rocks.",
+      "reading": "Over the Burgess figure of 37. That is 35 lands and six persistent producers, five of which are true rocks; Smothering Tithe is the sixth.",
       "citations": [
         {
           "rule": "strategy:deckbuilding.mana-base",
           "quote": "lands = 31 + colours in the commander's identity + the commander's mana value, counting 0-mana rocks as lands"
+        },
+        {
+          "rule": "strategy:deckbuilding.mana-base",
+          "quote": "Budget mana *sources*, not lands."
         }
       ]
     },
@@ -48,9 +44,9 @@
       "axis": "taplands",
       "verdict": "strength",
       "measured": {
-        "value": 2
+        "value": 3
       },
-      "reading": "Two unconditional taplands (Irrigated Farmland, Temple of Enlightenment) and five conditional-or-shock; a slow flash deck has room for more, which is why the two land adds below are untapped duals rather than more basics.",
+      "reading": "Three lands always enter tapped (Irrigated Farmland, Port Town, Temple of Enlightenment), well under the slow-deck allowance. Seven more are conditional.",
       "citations": [
         {
           "rule": "strategy:deckbuilding.mana-base",
@@ -60,12 +56,24 @@
     },
     {
       "axis": "colour-sources",
-      "verdict": "weakness",
+      "verdict": "adequate",
       "measured": {
-        "value": -11
+        "value": -10
       },
-      "reading": "U 26 and W 25 against a Karsten target of 36 each; mana-analysis puts on-curve castability from lands alone at W 0.61 and U 0.639, and lands_only_ungated at W 0.58 / U 0.61. Approach is {6}{W} and the deck is 11 white sources short; both land adds below produce both colours.",
+      "reading": "The -10 is measured against a flat 36 per colour, which mana_analysis itself calls a yardstick for a 35-land deck. Priced card by card on Karsten's table, the real shortfall is small. White: Guardian of Faith at {1}{W}{W} needs 29 sources and white has 26, so short 3; Heliod at {2}{W}{W} needs 26, which is met. Blue: Archmage's Charm at {U}{U}{U} needs 37 and blue has 33, so short 4. With rocks, white is on curve 0.742 of the time and blue 0.869. A Plains for an Island would spend a blue source, and blue carries the heavier pip load (0.653 of pips).",
       "citations": [
+        {
+          "rule": "strategy:deckbuilding.mana-base.color-sources",
+          "quote": "Double pip: 33 for {C}{C}, 29 for 1{C}{C}, 26 for 2{C}{C}"
+        },
+        {
+          "rule": "strategy:deckbuilding.mana-base.color-sources",
+          "quote": "Triple pip: 37 for {C}{C}{C}, 33 for 1{C}{C}{C}"
+        },
+        {
+          "rule": "strategy:deckbuilding.mana-base.color-sources",
+          "quote": "Read them as a budget, not a table"
+        },
         {
           "rule": "strategy:deckbuilding.mana-base.color-sources",
           "quote": "his 99-card column assumes 40 lands, on the play, casting on curve, \"consistently\" ≈ 90%"
@@ -76,9 +84,9 @@
       "axis": "ramp",
       "verdict": "adequate",
       "measured": {
-        "value": 12
+        "value": 8
       },
-      "reading": "At the top of the band. The audit counts Heliod himself and An Offer You Can't Refuse here. goldfish_targets.json's flip group names six rocks; Mind Stone's '{T}: Add {C}' pays the {3} of {3}{U/P} identically and is omitted from that any_of — engine.json's proposed_goldfish_edits already flags it, so six is the file's choice and seven is the deck's.",
+      "reading": "Two under the 10-12 band. That band does not price Heliod's discount, and he is flipped by turn six in 0.87 of goldfish games. The adequate verdict rests on the flip rate, not on `try`. The one rock screen run (Mind Stone for Sensei's Divining Top: killed by T10 -4.3 pts [-4.7, -3.9], extra cards by T8 -0.70 [-0.79, -0.61]) cuts a dig card, so it cannot separate adding a rock from losing Top.",
       "citations": [
         {
           "rule": "strategy:deckbuilding.ratios",
@@ -92,44 +100,36 @@
       "measured": {
         "value": 16
       },
-      "reading": "Six over the floor and the Forge run agrees the engine turns: heliod fired 41.93 triggers a game (ci95 [34.38, 49.49]). Card flow is not the problem and no add below buys more of it.",
+      "reading": "Sixteen counted. The audit lists thirteen more as possibly uncounted, among them Stroke of Genius, Blue Sun's Zenith, Mathemagics and Sensei's Divining Top. Dig Through Time is in neither list, because card_roles.json has no entry for it. Draw is not this deck's problem.",
       "citations": [
         {
-          "rule": "strategy:deckbuilding.threat-density",
-          "quote": "Value is not a win."
+          "rule": "strategy:deckbuilding.ratios",
+          "quote": "36–38 lands, 10–12 ramp, 10 card draw, 10–12 targeted removal, 3–4 board wipes"
         }
       ]
     },
     {
       "axis": "interaction",
-      "verdict": "adequate",
+      "verdict": "strength",
       "measured": {
-        "value": 14
+        "value": 13
       },
-      "reading": "Inside Walser's band, with eight counterspells; Forge's interaction_cast was 0.79 a game (ci95 [0.58, 1.01]). The suite is wide enough; what it cannot do is protect the commander from a wrath, which is a different budget.",
+      "reading": "Thirteen counted inside a 20-copy interactive suite. That is the top of Walser's 15-20 range. Free or cheap interaction is held in 0.912 of games.",
       "citations": [
         {
           "rule": "strategy:deckbuilding.interaction-suite",
-          "quote": "Answers to answers are a separate budget"
+          "quote": "Walser's baseline is \"at least 8-10 removal spells\" inside a \"15- to 20-card interactive suite\""
         }
       ]
     },
     {
       "axis": "sweepers",
-      "verdict": "weakness",
+      "verdict": "adequate",
       "measured": {
         "value": 2
       },
-      "reading": "Two against the control band of 5-7, which comes from strategy:deckbuilding.archetype-selection's override. The section the audit quotes for this axis, strategy:deckbuilding.interaction-suite, argues the other way — 'wipes \"one or two max\" (Zupke caps at 3)' and 'date any wipe count you inherit' — so this is a 'weakness' only against the archetype band and the corpus does not speak with one voice. The deck's own two sweepers account for 5 of Heliod's 50 battlefield exits (Supreme Verdict 3, Day of Judgment 2; only this seat runs either card in the pod, so attribution is certain once the spell is named) against 56 own-wrath resolutions — a small minority, and log 002's self-wrath is a piloting note rather than a structural cost.",
+      "reading": "Supreme Verdict and Austere Command. Winds of Abandon's overload is a third, one-sided wipe that the tag does not count. The pilot's 002 rule (wipe first, then resolve Heliod) governs how they are used.",
       "citations": [
-        {
-          "rule": "strategy:deckbuilding.archetype-selection",
-          "quote": "aggro 26-32 creatures / 5-6 removal / 34-36 lands, control 12-15 removal / 5-7 wipes / 37-39 lands, combo 4-8 tutors and 4-6 protection, Voltron 12-16 equipment and auras"
-        },
-        {
-          "rule": "strategy:deckbuilding.archetype-selection",
-          "quote": "Bend those there, not here."
-        },
         {
           "rule": "strategy:deckbuilding.interaction-suite",
           "quote": "wipes \"one or two max\" (Zupke caps at 3)"
@@ -142,29 +142,29 @@
       "measured": {
         "value": 5
       },
-      "reading": "AT by count, and the round-1 claim that 'two of its five do not protect Heliod at all' is WITHDRAWN: Lightning Greaves' shroud stops targeted removal, the largest attributed cause of Heliod leaving the battlefield. Re-derived from the 120 stored logs by attributing each exit to the NEXT `Resolve Stack:` line (Forge logs the Zone Change immediately before the causing spell resolves), his 50 exits are 22 targeted (Generous Gift 8, Stroke of Midnight 7, Swords to Plowshares 3, Aura Mutation 2, Chaos Mutation 2), 16 opposing wraths (Farewell 5, Wrath of God 4, Cleansing Nova 3, Hour of Reckoning 2, Austere Command 2), 5 own wraths and 7 unattributed — 43 attributed, cross-checking against the zone split of 40 Graveyard and 10 Exile. Hexproof/shroud answers 22 of 43; indestructible answers the 33 destroys and misses all 10 exiles. Only Kefnet protects nothing but himself. The axis is adequate and the adds buy coverage of an exit table, not of a measured loss mechanism.",
+      "reading": "Five counted, and Spellskite makes six. Heliod is an enchantment creature, so Greater Auramancy gives him shroud and Karametra's Blessing gives him hexproof and indestructible. Both answer the 001 failure shape, where Swords to Plowshares was redirected onto Heliod. Game 003 was won without him, because the Approach line is not commander-gated.",
       "citations": [
         {
-          "rule": "strategy:multiplayer.commander-insurance",
-          "quote": "constant protection (boots-style equipment and enchantments — always on, cheap to re-arm, useless against wraths)"
+          "rule": "strategy:deckbuilding.threat-density",
+          "quote": "3-5 finishers, \"at least 3 finishers in your deck\", 5-7 protection slots, 20-25 flexible strategy cards"
+        },
+        {
+          "rule": "strategy:deckbuilding.archetype-selection",
+          "quote": "aggro 26-32 creatures / 5-6 removal / 34-36 lands, control 12-15 removal / 5-7 wipes / 37-39 lands, combo 4-8 tutors and 4-6 protection, Voltron 12-16 equipment and auras"
         }
       ]
     },
     {
       "axis": "threat-density",
-      "verdict": "weakness",
+      "verdict": "adequate",
       "measured": {
-        "value": 3
+        "value": 5
       },
-      "reading": "Three on paper; one converts. Decided games: 12 of 12 with a second Approach cast won (Wilson [0.757, 1.000]), 1 of 10 with one cast, 7 of 77 with none — though the 12/12 is close to definitional, since Approach wins on resolution and no counterspell in the logs was ever aimed at one of its 39 casts; its real content is that this pod never answered it. Psychosis Crawler was cast 0 times in 120 games and 0 in 40. This is the ceiling build the corpus names, and the pilot's constraint against two-card infinites is why the prescription buys ACCESS rather than a second finisher.",
+      "reading": "The count of five includes Pact of Negation, which the taxonomy tags wincon:alt; its oracle text makes you lose, not win. The real finishers are Approach, Psychosis Crawler, Scrawling Crawler and Triskaidekaphile, plus Walking Ballista and the X-draw spells. Study 011 has already approved cutting Scrawling Crawler for Live Long and Prosper once the card reaches the corpus, which leaves three. That clears the floor, but Approach carries 0.486 of the 0.644 kill rate by turn 10, so the second kill closes rarely in the goldfish.",
       "citations": [
         {
           "rule": "strategy:deckbuilding.threat-density",
-          "quote": "a four-player seat wins ~25% of games by default, so conversion is where decks differ"
-        },
-        {
-          "rule": "strategy:deckbuilding.threat-density",
-          "quote": "the ceiling build runs one spectacular finisher and loses when it's answered"
+          "quote": "Countable floor, Zupke's structure: 3-5 finishers, \"at least 3 finishers in your deck\""
         },
         {
           "rule": "strategy:deckbuilding.threat-density",
@@ -176,23 +176,23 @@
       "axis": "creatures",
       "verdict": "adequate",
       "measured": {
-        "value": 16
+        "value": 14
       },
-      "reading": "Informational. Sixteen bodies for a control list, and the Forge table killed it by damage 61 times in 74 eliminations — giada-angels 43 of them — so the bodies are blockers first.",
+      "reading": "Informational. Few of the fourteen are bodies that hold a board, which matters only for the stale blocker target below.",
       "citations": [
         {
           "rule": "strategy:deckbuilding.archetype-selection",
-          "quote": "control 12-15 removal / 5-7 wipes / 37-39 lands"
+          "quote": "aggro 26-32 creatures / 5-6 removal / 34-36 lands, control 12-15 removal / 5-7 wipes / 37-39 lands, combo 4-8 tutors and 4-6 protection, Voltron 12-16 equipment and auras"
         }
       ]
     },
     {
       "axis": "interaction-breadth",
-      "verdict": "weakness",
+      "verdict": "adequate",
       "measured": {
-        "value": 3
+        "value": 4
       },
-      "reading": "Graveyard and land unanswered, and reading all 85 entries does not rescue it: only Dig Through Time, Force of Negation and Heliod's front face mention a graveyard, none as an answer, and no card in the 99 targets a land. The standard-v3 pod seats jarad-graveyard. Note the axis is a count of CLASSES, so it cannot distinguish one graveyard answer from two.",
+      "reading": "The only uncovered class is land. The pilot's bracket-3 rule rules out mass land denial, and no spot land answer is worth a slot here. The seven counterspell-tagged cards cover what the heuristic excludes.",
       "citations": [
         {
           "rule": "strategy:deckbuilding.interaction-suite",
@@ -204,9 +204,9 @@
       "axis": "consistency",
       "verdict": "strength",
       "measured": {
-        "value": 0.868
+        "value": 0.896
       },
-      "reading": "Well over the 0.74 floor with 73.7% of opening sevens kept, and it measures the turn-THREE land drop only. The deck's problem is turn seven twice: benchmark.json's worst missed-drop turn is 6. Read this axis as 'the deck functions early', not as 'mana is fine'.",
+      "reading": "The turn-3 land drop lands at 0.896 against a 0.74 floor. Later drops fall off (0.778 at turn 4, 0.606 at turn 6), but extra lands read as a trade, per mana-base.",
       "citations": [
         {
           "rule": "strategy:deckbuilding.mana-base",
@@ -220,7 +220,7 @@
       "measured": {
         "value": 2
       },
-      "reading": "Modal two with 22 two-drops and 18 three-drops over 67 nonland entries and one card at 8+. A flash deck's curve; nothing to move.",
+      "reading": "The modal mana value is 2, with 21 two-drops and 15 three-drops: a low curve under a 7-mana finisher that is cast twice.",
       "citations": [
         {
           "rule": "strategy:deckbuilding.curve",
@@ -232,9 +232,9 @@
       "axis": "power",
       "verdict": "adequate",
       "measured": {
-        "value": 4
+        "value": 3
       },
-      "reading": "Floor 4 on eight Game Changers and one bracket-3 line (Approach + Mystical Tutor, stack 002 passes). All nine adds below recompute to floor 4; none is a Game Changer, so none touches the floor the existing eight already force.",
+      "reading": "The bracket floor is 3. The three Game Changers are Mystical Tutor, Rhystic Study and Smothering Tithe. Recon (as_of 2026-11-21) calls only Tithe the bracket-3 keep (46.8%); Rhystic Study (16.3%) and Mystical Tutor (8.6%) are minority keeps. This is reported, not scored.",
       "citations": [
         {
           "rule": "strategy:deckbuilding.power-level",
@@ -248,222 +248,171 @@
       "measured": {
         "value": 4
       },
-      "reading": "Four, of which two can find a sorcery (Mystical Tutor to the top, Long-Term Plans third from the top) and Drift of Phantasms' transmute reaches mana value 3. None puts Approach into HAND; the gap between finding and casting is mana in the same window, not a draw step — Temple Bell, Mikokoro, Kwain, Mind Stone and Kefnet all draw at instant speed the same turn, five cards in the 99. That is why Solve the Equation is ranked above Personal Tutor below.",
+      "reading": "Four tutors (Long-Term Plans, Mystical Tutor, Personal Tutor, Solve the Equation), plus Scroll Rack and Dig Through Time digging. Every one of them can find Approach. Win-condition access assembles in 0.834 of games.",
       "citations": [
         {
-          "rule": "strategy:deckbuilding.redundancy-vs-tutors",
-          "quote": "tutor only the irreplaceable"
+          "rule": "strategy:deckbuilding.archetype-selection",
+          "quote": "aggro 26-32 creatures / 5-6 removal / 34-36 lands, control 12-15 removal / 5-7 wipes / 37-39 lands, combo 4-8 tutors and 4-6 protection, Voltron 12-16 equipment and auras"
         }
       ]
     }
   ],
   "engine": {
-    "declared": "Gift the table cards, flip Heliod so their draws discount your spells on their turns, hold counters, and cast Approach of the Second Sun twice. The record supports the last clause and not the flip: 10 of the 12 games that cast Approach twice never flipped him. goldfish_targets.json declares eleven groups, none of which measures the actual win — Approach in hand plus seven mana on two separate turns.",
+    "declared": "Make the table draw, bill it through Rhystic Study, Tithe and the Crawlers, let a flipped Heliod discount the next spell, and cast Approach of the Second Sun twice.",
     "components": [
       {
         "role": "ignition",
         "have": [
           "Howling Mine",
           "Font of Mythos",
-          "Kami of the Crescent Moon",
           "Dictate of Kruphix",
-          "Temple Bell",
           "Mikokoro, Center of the Sea",
-          "Kwain, Itinerant Meddler",
           "Loran of the Third Path",
           "Scrawling Crawler",
           "The Second Doctor",
-          "Horn of Greed"
+          "Forced Fruition"
         ],
-        "count": 11,
+        "count": 8,
         "thinnest": false,
-        "measured_rate": 0.921,
-        "reading": "The gift: 0.921 assembled, 0.822 by turn six, mean turn 2.499, 0.574 in an opener. Deepest group in the file and the one a slot comes out of most cheaply — the audit prices ten cards at 0.537."
+        "measured_rate": 0.906,
+        "reading": "Table draw is online in 0.906 of games, at a mean turn of 3.219. Only the held-interaction group (0.912) reads higher. Scrawling Crawler is one of the eight, and study 011 approves cutting it, so the group will fall to seven."
+      },
+      {
+        "role": "payoff",
+        "have": [
+          "Faerie Mastermind",
+          "Gleaming Splendor",
+          "Rhystic Study",
+          "Smothering Tithe",
+          "Teferi's Ageless Insight",
+          "Bard, King of Dale"
+        ],
+        "count": 6,
+        "thinnest": false,
+        "measured_rate": 0.774,
+        "reading": "Heliod plus an asymmetric engine assembles in 0.774 of games. The 0.555 by turn six is gated on the commander."
       },
       {
         "role": "mana",
         "have": [
           "Arcane Signet",
           "Azorius Signet",
-          "Decanter of Endless Water",
           "Sol Ring",
           "Talisman of Progress",
-          "Thought Vessel"
+          "Fellwar Stone"
         ],
-        "count": 6,
+        "count": 5,
         "thinnest": false,
-        "measured_rate": 0.741,
-        "reading": "Heliod plus the mana to flip him: goldfish 0.741 by turn ten; Forge resolved him in 68 of 120 games and transformed in 35 (0.292). The round-1 reading called that gap 'the deck's real problem' and it is WITHDRAWN — neither resolving (13/68 against 7/52, ci95 [-0.1849, +0.0838]) nor flipping (6/35 against 14/85, ci95 [-0.1748, +0.1230]) is associated with winning, and the resolving split runs slightly the other way from what a hub story predicts. The six named rocks omit Mind Stone, which pays the {3} identically."
-      },
-      {
-        "role": "payoff",
-        "have": [
-          "Psychosis Crawler",
-          "Scrawling Crawler"
-        ],
-        "count": 2,
-        "thinnest": true,
-        "measured_rate": 0.36,
-        "reading": "The declared thinnest group, 0.36 assembled and 0.137 in an opener, and the one whose thinness costs least: on the v1.2.1 standard run no elimination was attributed to our seat by life loss (per the previous diagnosis), and Psychosis Crawler has no cast line in 160 Forge games."
-      },
-      {
-        "role": "payoff",
-        "have": [
-          "Howling Mine",
-          "Font of Mythos",
-          "Kami of the Crescent Moon",
-          "Dictate of Kruphix",
-          "Temple Bell",
-          "Mikokoro, Center of the Sea",
-          "Kwain, Itinerant Meddler",
-          "Loran of the Third Path",
-          "The Second Doctor",
-          "Horn of Greed",
-          "Psychosis Crawler",
-          "Scrawling Crawler"
-        ],
-        "count": 2,
-        "thinnest": true,
-        "measured_rate": 0.32,
-        "reading": "Gift plus drain, both drawn: 0.32, gated by the two-card drain half. Not prescribed against — the drain is not how this deck wins."
+        "measured_rate": 0.791,
+        "reading": "The target ANDs a rock with Heliod, but heliod_window has him flipped by turn six in 0.87 of games without needing one. The rock group's thinness comes from how the target is written; the deck has the mana."
       },
       {
         "role": "piece",
-        "have": [
-          "Rhystic Study",
-          "Mystic Remora",
-          "Smothering Tithe",
-          "Consecrated Sphinx",
-          "Teferi's Ageless Insight",
-          "Alhammarret's Archive",
-          "Faerie Mastermind"
-        ],
-        "count": 7,
-        "thinnest": false,
-        "measured_rate": 0.787,
-        "reading": "The asymmetry layer with Heliod down: 0.787, 0.583 by turn six. The right kind of card and enough of them."
-      },
-      {
-        "role": "protection",
-        "have": [
-          "Fierce Guardianship",
-          "Force of Negation",
-          "Swan Song",
-          "An Offer You Can't Refuse",
-          "Counterspell",
-          "Dovin's Veto",
-          "Arcane Denial",
-          "Archmage's Charm"
-        ],
-        "count": 8,
-        "thinnest": false,
-        "measured_rate": 0.839,
-        "reading": "Counters held: 0.839, 0.705 by turn six, mean turn 3.022. A counter answers a wrath on the way in and a Swords in a stack war only if it wins the war; log 001 is the game where it did not."
-      },
-      {
-        "role": "payoff",
-        "have": [
-          "Secure the Wastes",
-          "Walking Ballista",
-          "Hangarback Walker",
-          "Stroke of Genius",
-          "Braingeyser",
-          "Prosperity",
-          "Skyscribing",
-          "Mathemagics"
-        ],
-        "count": 8,
-        "thinnest": false,
-        "measured_rate": 0.792,
-        "reading": "An X-spell drawn: 0.792. Whether X is chosen before or after Heliod's reduction applies is an open stack question, and so is the line that matters more — an X-draw aimed at opponents on their end step as the discount for Approach itself."
-      },
-      {
-        "role": "payoff",
         "have": [
           "Approach of the Second Sun",
           "Mystical Tutor",
-          "Long-Term Plans"
+          "Long-Term Plans",
+          "Solve the Equation",
+          "Personal Tutor"
         ],
-        "count": 3,
+        "count": 5,
+        "thinnest": false,
+        "measured_rate": 0.834,
+        "reading": "Access reaches 0.834 overall but 0.57 by turn six, and Approach is first cast by turn six in only 0.227 of games. The gap between holding it and casting it is where the deck is slow."
+      },
+      {
+        "role": "payoff",
+        "have": [
+          "Psychosis Crawler",
+          "Scrawling Crawler"
+        ],
+        "count": 2,
         "thinnest": false,
         "measured_rate": 0.495,
-        "reading": "Win-condition access: 0.495 assembled, 0.358 by turn six, 0.199 in an opener — and the component that decides the game. 27 of 120 games cast Approach once, 12 twice, and all 12 won. What separates 12 from 15 is NOT measurable here: lands (9.58 vs 9.67), global turn (41.17 vs 43.20) and tutor casts (0.75 vs 0.80) all span zero on n=12 against n=15."
+        "reading": "One of the two Crawlers is drawn in 0.495 of games, and both a Crawler and a table-draw engine in 0.457. Study 011's approved swap (Scrawling Crawler out for Live Long and Prosper, waiting on the corpus) leaves this a one-card group. The drain kill is already a secondary line, and it gets thinner. The goldfish under-reads opponents' draws."
+      },
+      {
+        "role": "piece",
+        "have": [
+          "Walking Ballista",
+          "Stroke of Genius",
+          "Prosperity",
+          "Mathemagics",
+          "Blue Sun's Zenith",
+          "Folio of Fancies"
+        ],
+        "count": 6,
+        "thinnest": false,
+        "measured_rate": 0.804,
+        "reading": "An X-spell mana sink is drawn in 0.804 of games. That is the discount's outlet, and it is healthy."
       },
       {
         "role": "protection",
         "have": [
+          "Greater Auramancy",
           "Guardian of Faith",
           "Karametra's Blessing",
-          "Lightning Greaves",
-          "Teferi's Protection",
-          "Leyline of Anticipation"
+          "Leyline of Anticipation",
+          "Clever Concealment",
+          "Dawn's Truce",
+          "Spellskite"
         ],
-        "count": 5,
+        "count": 7,
         "thinnest": false,
-        "measured_rate": 0.683,
-        "reading": "Heliod protected or a flash grant without him: 0.683, 0.531 by turn six. Leyline protects nothing and duplicates only the flash half of the converter; Greaves' shroud is one of the deck's own open rules questions; Forge never cast Guardian of Faith or Teferi's Protection, so the run cannot speak to this group."
+        "measured_rate": 0.892,
+        "reading": "Heliod is protected, or flash comes without him, in 0.892 of games."
       },
       {
-        "role": "piece",
+        "role": "protection",
         "have": [
-          "Kefnet the Mindful",
-          "Drift of Phantasms",
-          "Consecrated Sphinx",
-          "Faerie Mastermind",
-          "Archangel of Tithes"
+          "Force of Negation",
+          "Counterspell",
+          "Dovin's Veto",
+          "Arcane Denial",
+          "Archmage's Charm",
+          "Pact of Negation",
+          "Remand",
+          "Silence"
         ],
-        "count": 5,
+        "count": 8,
         "thinnest": false,
-        "measured_rate": 0.68,
-        "reading": "A body that blocks a flier: 0.68, and 43 of 61 damage eliminations came from giada-angels. Kefnet blocks only at seven cards in hand; the other four block unconditionally."
+        "measured_rate": 0.912,
+        "reading": "Free or cheap interaction is held in 0.912 of games. Silence and Dovin's Veto protect Approach itself."
       },
       {
-        "role": "piece",
+        "role": "protection",
         "have": [
           "Propaganda",
-          "Ghostly Prison",
-          "Archangel of Tithes"
+          "Ghostly Prison"
         ],
-        "count": 3,
+        "count": 2,
         "thinnest": false,
-        "measured_rate": 0.496,
-        "reading": "A taxer down: 0.496, 0.357 by turn six, 0.199 in an opener. Thin, and the least reliable defensive group; not prescribed against here because the Forge run could not detect the fort moving anything (eliminations 74 of 120 in both v1.0.0 and v1.2.1 runs)."
+        "measured_rate": 0.522,
+        "reading": "A taxer is down in 0.522 of games. The fort is two pieces by the pilot's choice (study 006 traded Sphere of Safety for Triskaidekaphile)."
+      },
+      {
+        "role": "piece",
+        "have": [
+          "Faerie Mastermind"
+        ],
+        "count": 1,
+        "thinnest": true,
+        "measured_rate": 0.308,
+        "reading": "This is the audit's thinnest group, and it is mis-scoped. The target was written for a list with Kefnet and quotes a Forge run against an older list. Of the 99, Bard, King of Dale has reach and can block a flier. Clever Impersonator can copy one. The Second Doctor and the two taxers stop attacks rather than block them."
       }
     ],
     "single_points_of_failure": [
       {
-        "component": "Approach of the Second Sun",
-        "why": "The deck's one declared finisher and the only measured win route: 12 of 12 decided games reaching a second cast won, against 8 of 87 that did not. Three cards find it and a named card is 7.1% of an opening seven.",
+        "component": "A body that can block the seat that kills us (Faerie Mastermind alone)",
+        "why": "This is not a real single point. A one-card group is 7.1% of an opener by construction, but the target omits Bard, King of Dale (reach, 3/5) and Clever Impersonator. Fix the target before reading the 0.308 rate as a deck defect.",
         "closers": [
-          "Solve the Equation",
-          "Personal Tutor"
+          "Bard, King of Dale",
+          "Clever Impersonator"
         ],
         "citations": [
           {
             "rule": "strategy:deckbuilding.redundancy-vs-tutors",
-            "quote": "a named card is 7.1% of your opening seven, 10.1% by ten cards seen"
-          },
-          {
-            "rule": "strategy:deckbuilding.threat-density",
-            "quote": "the ceiling build runs one spectacular finisher and loses when it's answered"
-          }
-        ]
-      },
-      {
-        "component": "The mana to cast a seven-drop twice",
-        "why": "Deterministic, not inferred: 33 lands against a 37-39 band, 25 white and 26 blue sources against Karsten's 36 with on-curve castability from lands alone at W 0.61 / U 0.639, and a missed-land-drop rate of 0.2568 worst at turn six — for a deck whose only win route costs {6}{W} twice. The Forge land association between Approach-cast and no-Approach games does not survive its controls and is not relied on here.",
-        "closers": [
-          "Tundra",
-          "Sea of Clouds"
-        ],
-        "citations": [
-          {
-            "rule": "strategy:deckbuilding.mana-base",
-            "quote": "Budget mana *sources*, not lands."
-          },
-          {
-            "rule": "strategy:deckbuilding.mana-base.color-sources",
-            "quote": "his 99-card column assumes 40 lands, on the play, casting on curve, \"consistently\" ≈ 90%"
+            "quote": "5 copies is 31% of openers, 7 is 41% (WitchPHD's 7-of, the singleton 4-of, 41.1%), 10 is 54%"
           }
         ]
       }
@@ -471,196 +420,78 @@
   },
   "lean_into": [
     {
-      "what": "Buy lands and win-condition access before anything else.",
-      "why": "The audit's deterministic figures carry this without a cross-tab: 33 lands against a 37-39 control band, U 26 and W 25 against a Karsten target of 36 each, on-curve castability from lands alone at W 0.61 and U 0.639, and benchmark.json's missed_land_drop_rate 0.2568 worst at turn six — against a finisher that must be cast twice at {6}{W}. The Forge land split (9.63 against 8.06) is consistent with this and is NOT evidence for it: it fails on own turns and among survivors.",
+      "what": "Approach is the deck. Play to cast it twice, not to resolve Heliod first.",
+      "why": "Two checker-passed stacks prove the second cast: 002 off Mystical Tutor, and 007 at instant speed under Teferi, Time Raveler. Approach accounts for 0.486 of the 0.644 goldfish kill rate. Game 003 won on it after Heliod was removed.",
       "evidence": {
-        "lands": 33,
-        "target_band": [
-          37,
-          39
+        "stacks": [
+          "002",
+          "007"
         ],
-        "sources": {
-          "U": 26,
-          "W": 25
+        "kill_source_by_turn_10": {
+          "approach": 0.486,
+          "total": 0.644
         },
-        "target_per_colour": 36,
-        "missed_land_drop_rate": 0.2568,
-        "forge_land_split_withdrawn": {
-          "lands_own_turn_ci95": [
-            -0.096,
-            0.0301
-          ],
-          "survivors_lands_ci95": [
-            -2.512,
-            0.6152
-          ]
-        }
-      },
-      "citations": [
-        {
-          "rule": "strategy:deckbuilding.mana-base",
-          "quote": "Budget mana *sources*, not lands."
-        },
-        {
-          "rule": "strategy:deckbuilding.mana-base.color-sources",
-          "quote": "his 99-card column assumes 40 lands, on the play, casting on curve, \"consistently\" ≈ 90%"
-        }
-      ]
-    },
-    {
-      "what": "Second place is bought; first place is the second Approach cast and nothing else.",
-      "why": "Decided games: 12 of 12 with a second cast won, 1 of 10 with one cast, 7 of 77 with none. The 12/12 is near-definitional — Approach wins on resolution and the pod never countered one across 39 casts — so read it as 'nothing at this table answers the card', not as a discovered association. Placement over 94 ranked games was 11 first, 35 second, 26 third, 22 fourth, mean 2.628, eliminated at mean global turn 38.05 in games averaging 41.3: the survival half is paid for.",
-      "evidence": {
-        "decided_split": {
-          "two_casts": [
-            12,
-            12
-          ],
-          "one_cast": [
-            1,
-            10
-          ],
-          "none": [
-            7,
-            77
-          ]
-        },
-        "approach_casts": 39,
-        "counters_aimed_at_approach": 0,
-        "placement": {
-          "1": 11,
-          "2": 35,
-          "3": 26,
-          "4": 22
-        }
-      },
-      "citations": [
-        {
-          "rule": "strategy:deckbuilding.threat-density",
-          "quote": "the ceiling build runs one spectacular finisher and loses when it's answered"
-        }
-      ]
-    },
-    {
-      "what": "Keep the asymmetry layer exactly as it is.",
-      "why": "Rhystic Study, Mystic Remora, Smothering Tithe, Consecrated Sphinx, Teferi's Ageless Insight, Alhammarret's Archive and Faerie Mastermind assemble 0.787 and take from all three seats; heliod fired 41.93 triggers a game (ci95 [34.38, 49.49]) against giada-angels' 25.62 [20.77, 30.48], no interval overlap.",
-      "evidence": {
-        "assembled_rate": 0.787,
-        "triggers_mean": 41.93,
-        "triggers_ci95": [
-          34.38,
-          49.49
+        "log_entries": [
+          "003"
         ]
       },
       "citations": [
         {
-          "rule": "strategy:multiplayer.asymmetry",
-          "quote": "Your cards should do something to all three seats or win the game; anything else is someone else's job."
+          "rule": "strategy:deckbuilding.threat-density",
+          "quote": "Value is not a win."
+        }
+      ]
+    },
+    {
+      "what": "Keep the draw package intact. Neither draw-for-mana screen bought speed.",
+      "why": "The goldfish reads both screens as trades, and both lose kill speed. Stroke of Genius for Tundra improves missed drop by T5 by -3.0 pts [-3.4, -2.6], but costs killed by T10 -0.7 pts [-1.1, -0.3] and extra cards by T8 -0.29 [-0.39, -0.19]. Sensei's Divining Top for Mind Stone costs killed by T10 -4.3 pts [-4.7, -3.9]. The draw is what carries the deck from access to cast.",
+      "evidence": {
+        "try": [
+          "heliod --out 'Stroke of Genius' --in Tundra",
+          "heliod --out \"Sensei's Divining Top\" --in 'Mind Stone'"
+        ],
+        "games": 10000,
+        "read": "trade, both"
+      },
+      "citations": [
+        {
+          "rule": "strategy:deckbuilding.threat-density",
+          "quote": "the enabler slots fail first"
+        }
+      ]
+    },
+    {
+      "what": "The protection suite now answers the 001 failure shape. Deploy it before provoking the table, per the pilot's rule after game 003.",
+      "why": "In 001, Swords to Plowshares was redirected onto Heliod. Greater Auramancy gives Heliod shroud, because he is an enchantment, and Spellskite can take the redirect. Entries 001, 002 and 003 each lost Heliod, so this is a recurring finding. The pilot's own read is that the gap is piloting tempo, not the list.",
+      "evidence": {
+        "log_entries": [
+          "001",
+          "002",
+          "003"
+        ]
+      },
+      "citations": [
+        {
+          "rule": "strategy:deckbuilding.threat-density",
+          "quote": "3-5 finishers, \"at least 3 finishers in your deck\", 5-7 protection slots, 20-25 flexible strategy cards"
         }
       ]
     }
   ],
   "cut_candidates": [
     {
-      "card": "Font of Mythos",
-      "why": "Reading all eleven gift pieces, Font is the largest constant per-draw-step contributor (+2 to every player); Howling Mine, Kami of the Crescent Moon and Dictate of Kruphix give +1, Temple Bell / Mikokoro / Kwain / Loran are activations, Horn of Greed is land-gated, Scrawling Crawler fires on your upkeep and The Second Doctor on your end step. It hands three opponents six cards a round for {4} with no body, and the audit prices the gift group at 0.574 in an opener with eleven cards against 0.537 with ten.",
-      "cost_of_cutting": "The largest constant input to the number Heliod's discount reads on an opponent's turn, and the gift group's opener rate drops 0.574 to 0.537. The discount is not modelled anywhere, so this cost has no measured size — and the record shows the flip reached the battlefield in 35 of 120 games and was not associated with winning.",
-      "orphans_stack": [],
-      "difficulty": "contested",
-      "citations": [
-        {
-          "rule": "strategy:deckbuilding.redundancy-vs-tutors",
-          "quote": "5 copies is 31% of openers, 7 is 41% (WitchPHD's 7-of, the singleton 4-of, 41.1%), 10 is 54%"
-        },
-        {
-          "rule": "strategy:deckbuilding.cutting",
-          "quote": "cut duplicated function before any uncovered class, and cut the ceiling card before the median one"
-        }
-      ]
-    },
-    {
-      "card": "Mathemagics",
-      "why": "Of the five X-draws (Stroke of Genius, Braingeyser, Prosperity, Skyscribing, Mathemagics) the two symmetric ones make all three opponents draw and the three single-target ones do not. Mathemagics is single-target and pays X twice on top of {U}{U}: at X=2 that is six mana for four cards to one player, where Prosperity at X=2 is three mana for two cards to each of four players. For the job an X-draw does here — opponents drawing on their turn so Approach is cheap — it is the worst rate in the group. The taxonomy has no role for it.",
-      "cost_of_cutting": "The highest ceiling in the deck at large X (2^X outruns every other X-draw at the same X) and the X-spell group goes 8 to 7, where 0.792 was measured with it in. If the X-before-or-after-discount stack question resolves in the deck's favour the cut gets worse.",
-      "orphans_stack": [],
-      "difficulty": "contested",
-      "citations": [
-        {
-          "rule": "strategy:deckbuilding.cutting",
-          "quote": "cut duplicated function before any uncovered class, and cut the ceiling card before the median one"
-        }
-      ]
-    },
-    {
-      "card": "Reliquary Tower",
-      "why": "A colourless land in a deck 10 blue and 11 white sources short, on the axis this diagnosis now calls binding. Its text is the fourth copy of an effect three other permanents carry — Decanter of Endless Water, The Second Doctor and Thought Vessel are the rest of the 'no maximum hand size' set in the 99.",
-      "cost_of_cutting": "The only one of the four that survives a Farewell or Austere Command naming both creatures and artifacts (The Second Doctor is a creature and survives an artifacts-only mode; the other two do not survive either). Cut it only for another land — land count is the binding axis and must not fall.",
-      "orphans_stack": [],
+      "card": "Island",
+      "why": "This is the natural slot for Tundra. Ten Islands sit against four Plains, so one Island becomes a land that makes both colours.",
+      "cost_of_cutting": "Nothing in colour: Tundra is a Plains Island, so it still satisfies Mystic Sanctuary, Port Town, Glacial Fortress and Floodfarm Verge. Prairie Stream counts basic lands, so the deck goes from 14 basics to 13, which is still far past its two. Stacks 002 and 007 name Islands among their lands, and a Tundra pays the same {U}.",
+      "orphans_stack": [
+        "002",
+        "007"
+      ],
       "difficulty": "easy",
       "citations": [
         {
-          "rule": "strategy:deckbuilding.mana-base",
-          "quote": "a utility land that can't produce the colour you need is not a source"
-        }
-      ]
-    },
-    {
-      "card": "Braingeyser",
-      "why": "A sorcery-speed single-target X-draw in a deck that wants opponents drawing on their own turns; Stroke of Genius is the same effect at instant speed and does not need Heliod's flash grant, which reached the battlefield in 35 of 120 games.",
-      "cost_of_cutting": "The X-spell group goes 8 to 7 and the fuel stage loses one of its two big self-draws. Under a flipped Heliod the instant/sorcery distinction disappears, so this cut is right only while the flip rate stays near 0.292.",
-      "orphans_stack": [],
-      "difficulty": "contested",
-      "citations": [
-        {
-          "rule": "strategy:deckbuilding.cutting",
-          "quote": "cut duplicated function before any uncovered class, and cut the ceiling card before the median one"
-        }
-      ]
-    },
-    {
-      "card": "Lightning Greaves",
-      "why": "Only as a like-for-like swap for Swiftfoot Boots. Shroud stops opponents targeting Heliod AND stops the deck's own Karametra's Blessing and Guardian of Faith from targeting him (an open stack question, not asserted); hexproof stops only the opponents. The exit table makes this the right class of card and the wrong printing.",
-      "cost_of_cutting": "Forge cast it in 29 distinct games with 41 activations, but the logs show only 5 of those activations attaching to Heliod (4 to the front face, 1 to the back) — as commander insurance the AI used it five times in 120 games. It is still the deck's only Equipment and the only equip-{0} in the 99; Swiftfoot Boots costs {1} to move, which is the whole price of the swap.",
-      "orphans_stack": [],
-      "difficulty": "easy",
-      "citations": [
-        {
-          "rule": "strategy:multiplayer.commander-insurance",
-          "quote": "constant protection (boots-style equipment and enchantments — always on, cheap to re-arm, useless against wraths)"
-        }
-      ]
-    },
-    {
-      "card": "Day of Judgment",
-      "why": "Only as a like-for-like swap for Time Wipe, and on a much weaker ground than round 1 claimed: the deck's own sweepers account for 5 of Heliod's 50 battlefield exits (Supreme Verdict 3, Day of Judgment 2), so 'it kills our own commander' is a piloting note (log 002), not a measured structural cost. Time Wipe is preferred for bouncing a creature first, a real mode against an indestructible or enchanted threat.",
-      "cost_of_cutting": "The cheaper of the two wraths at {2}{W}{W} against Time Wipe's {2}{W}{W}{U} — one more pip in the colour the deck is 10 sources short of, on the axis this diagnosis calls binding. Day of Judgment is strictly better when Heliod is not on the battlefield, which is 52 of 120 games.",
-      "orphans_stack": [],
-      "difficulty": "contested",
-      "citations": [
-        {
-          "rule": "strategy:deckbuilding.archetype-selection",
-          "quote": "aggro 26-32 creatures / 5-6 removal / 34-36 lands, control 12-15 removal / 5-7 wipes / 37-39 lands, combo 4-8 tutors and 4-6 protection, Voltron 12-16 equipment and auras"
-        },
-        {
-          "rule": "strategy:deckbuilding.interaction-suite",
-          "quote": "wipes \"one or two max\" (Zupke caps at 3)"
-        }
-      ]
-    },
-    {
-      "card": "Kefnet the Mindful",
-      "why": "Counted in two things he does not reliably do: the protection axis (his indestructible is his own) and the flier-blocker group (he blocks only at seven cards in hand). Of the five protection-tagged cards he is the one that protects nothing but himself.",
-      "cost_of_cutting": "PAINFUL, and the price is higher than round 1 stated. On the 120-game run Kefnet was cast 39 times and activated 29 — the most-cast creature in the deck, ahead of Drift of Phantasms 35, Archangel of Tithes 28 and Consecrated Sphinx 25. He is a flying indestructible body that survives the deck's own wraths and a {3}{U} draw sink that is on-theme beside four no-maximum-hand-size effects. The flier group goes 5 to 4 and protection drops to 4, under its floor, unless a protection card replaces him.",
-      "orphans_stack": [],
-      "difficulty": "painful",
-      "citations": [
-        {
-          "rule": "strategy:multiplayer.commander-insurance",
-          "quote": "the engine's hub justifies constant protection down plus a held response on the pivot turn"
-        },
-        {
-          "rule": "strategy:deckbuilding.cutting",
-          "quote": "cut duplicated function before any uncovered class, and cut the ceiling card before the median one"
+          "rule": "strategy:deckbuilding.mana-base.color-sources",
+          "quote": "his 99-card column assumes 40 lands, on the play, casting on curve, \"consistently\" ≈ 90%"
         }
       ]
     }
@@ -668,359 +499,137 @@
   "add_candidates": [
     {
       "card": "Tundra",
-      "closes": "colour-sources (U 26 and W 25 against 36 each)",
+      "closes": "colour-sources",
       "source": "pool",
-      "why": "An untapped Plains Island: both short colours gain an unconditional source, Flooded Strand fetches it, and it satisfies Glacial Fortress ('a Plains or an Island') on entry. Lands 33 to 34 on the axis this diagnosis calls binding. It does NOT satisfy Prairie Stream, which asks for two or more BASIC lands and Tundra is not basic — the round-1 entry claimed it did and that claim is withdrawn.",
+      "why": "It is an untapped Plains Island in place of a basic Island. It narrows colour-sources and does not close it: `try` prints W -10 -> -9, still short. On the per-card reading, Guardian of Faith's white gap goes from 3 to 2. The goldfish returns no call on all 17 rows, and it cannot rank lands, so the case is the mana arithmetic alone. Study 004 priced one more white land source at about +3 pts on W>=2 by turn 4 (61.1 -> 64.3, at 19 white land sources; the deck now has 22, so the step is somewhat smaller). Study 004 listed untapped Tundra and option F (Island -> WU dual). The pilot's call took Port Town, City of Brass and Exotic Orchard for three Islands instead, and did not decline Tundra by name. Tundra is the next step on the same axis, without the shuffle that ruled out the fetches. It is small, it weakly dominates an Island, and it is the pilot's call.",
       "evidence": {
         "combo_lines_opened": [],
-        "sources_before": {
-          "U": 26,
-          "W": 25
-        },
-        "lands_before": 33
+        "try_check": "colour sources vs target: W -10 -> -9; SHORT after: W -9, U -3",
+        "goldfish_read": "no call on all 17 rows (killed by T10 -1.0 pts [-2.2, +0.3])",
+        "study_004": "F Island->WU dual: W>=2 by T4 61.1 -> 64.3"
       },
-      "natural_cut": "Font of Mythos",
+      "natural_cut": "Island",
       "bracket_delta": {
-        "before": 4,
-        "after": 4
+        "before": 3,
+        "after": 3
       },
       "citations": [
         {
           "rule": "strategy:deckbuilding.mana-base.color-sources",
           "quote": "his 99-card column assumes 40 lands, on the play, casting on curve, \"consistently\" ≈ 90%"
         },
-        {
-          "rule": "strategy:deckbuilding.ratios",
-          "quote": "36–38 lands, 10–12 ramp, 10 card draw, 10–12 targeted removal, 3–4 board wipes"
-        }
-      ]
-    },
-    {
-      "card": "Sea of Clouds",
-      "closes": "colour-sources (U 26 and W 25 against 36 each)",
-      "source": "pool",
-      "why": "'This land enters tapped unless you have two or more opponents' — always untapped in a four-player pod; card_roles.json files it land:tapped, which is the taxonomy reading the sentence rather than the format. Both short colours gain a source and lands go 33 to 34.",
-      "evidence": {
-        "combo_lines_opened": [],
-        "sources_before": {
-          "U": 26,
-          "W": 25
-        },
-        "lands_before": 33
-      },
-      "natural_cut": "Mathemagics",
-      "bracket_delta": {
-        "before": 4,
-        "after": 4
-      },
-      "citations": [
         {
           "rule": "strategy:deckbuilding.mana-base",
-          "quote": "a utility land that can't produce the colour you need is not a source"
-        },
-        {
-          "rule": "strategy:deckbuilding.mana-base.color-sources",
-          "quote": "his 99-card column assumes 40 lands, on the play, casting on curve, \"consistently\" ≈ 90%"
-        }
-      ]
-    },
-    {
-      "card": "Solve the Equation",
-      "closes": "Win condition access (Approach, or a tutor that can actually find a sorcery)",
-      "source": "pool",
-      "why": "{2}{U}: search for an instant or sorcery and put it into your HAND. Approach wins only if cast from hand, and the deck's existing tutors put it on top — which is castable the same turn only if one of Temple Bell, Mikokoro, Kwain, Mind Stone or Kefnet is online to draw it, and costs their mana in the same window. A tutor to hand removes that condition outright. Mana value 3, so Drift of Phantasms' transmute reaches it. The group goes 3 to 4.",
-      "evidence": {
-        "combo_lines_opened": [
-          {
-            "cards": [
-              "Solve the Equation",
-              "Approach of the Second Sun"
-            ],
-            "status": "needs a stack scenario"
-          }
-        ],
-        "component_size_before": 3,
-        "measured_rate_before": 0.495,
-        "decided_win_rate_two_casts": [
-          12,
-          12
-        ]
-      },
-      "natural_cut": "Braingeyser",
-      "bracket_delta": {
-        "before": 4,
-        "after": 4
-      },
-      "citations": [
-        {
-          "rule": "strategy:deckbuilding.redundancy-vs-tutors",
-          "quote": "5 copies is 31% of openers, 7 is 41% (WitchPHD's 7-of, the singleton 4-of, 41.1%), 10 is 54%"
-        },
-        {
-          "rule": "strategy:deckbuilding.redundancy-vs-tutors",
-          "quote": "tutor only the irreplaceable"
-        }
-      ]
-    },
-    {
-      "card": "Personal Tutor",
-      "closes": "Win condition access (Approach, or a tutor that can actually find a sorcery)",
-      "source": "pool",
-      "why": "{U}, sorcery on top — a one-mana fifth card in the group that decides first place, and not a Game Changer. Ranked below Solve the Equation because it lands on top rather than in hand and so needs a draw in the same window.",
-      "evidence": {
-        "combo_lines_opened": [],
-        "component_size_before": 3,
-        "measured_rate_before": 0.495
-      },
-      "bracket_delta": {
-        "before": 4,
-        "after": 4
-      },
-      "citations": [
-        {
-          "rule": "strategy:deckbuilding.redundancy-vs-tutors",
-          "quote": "5 copies is 31% of openers, 7 is 41% (WitchPHD's 7-of, the singleton 4-of, 41.1%), 10 is 54%"
-        }
-      ]
-    },
-    {
-      "card": "Swiftfoot Boots",
-      "closes": "protection",
-      "source": "pool",
-      "why": "Hexproof rather than shroud: opponents cannot target Heliod and the deck still can, so Karametra's Blessing and Guardian of Faith stay live on him. Targeted removal is the single largest attributed cause of his 50 battlefield exits — 22 of 43 attributed (Generous Gift 8, Stroke of Midnight 7, Swords to Plowshares 3, Aura Mutation 2, Chaos Mutation 2) — and log 001's redirected Swords is exactly that event. {2} generic, so free on an opponent's turn under the flip. Two qualifications: it must be attached to do anything (Forge attached the Greaves to Heliod 5 times in 120 games), and hexproof does not help against a targeted spell cast before it is equipped.",
-      "evidence": {
-        "combo_lines_opened": [],
-        "heliod_exits_total": 50,
-        "attributed": 43,
-        "targeted_exits": 22,
-        "greaves_attachments_to_heliod": 5
-      },
-      "natural_cut": "Lightning Greaves",
-      "bracket_delta": {
-        "before": 4,
-        "after": 4
-      },
-      "citations": [
-        {
-          "rule": "strategy:multiplayer.commander-insurance",
-          "quote": "constant protection (boots-style equipment and enchantments — always on, cheap to re-arm, useless against wraths)"
-        }
-      ]
-    },
-    {
-      "card": "Mithril Coat",
-      "closes": "protection",
-      "source": "pool",
-      "why": "{3} generic and FLASH, attaching itself on entry to a legendary creature: it lands in response to the removal rather than before it, which is the held-response half of the insurance the corpus asks for. Indestructible answers the 33 destroy exits of the 43 attributed and misses all 10 exiles (Farewell 5, Swords to Plowshares 3, Chaos Mutation 2). Note the cost the round-1 entry omitted: after a command-zone recast the Coat re-arms for equip {3}, which is not cheap re-arming.",
-      "evidence": {
-        "combo_lines_opened": [],
-        "attributed": 43,
-        "destroy_exits_covered": 33,
-        "exile_exits_missed": 10
-      },
-      "natural_cut": "Kefnet the Mindful",
-      "bracket_delta": {
-        "before": 4,
-        "after": 4
-      },
-      "citations": [
-        {
-          "rule": "strategy:multiplayer.commander-insurance",
-          "quote": "the engine's hub justifies constant protection down plus a held response on the pivot turn"
-        },
-        {
-          "rule": "strategy:pivot-point",
-          "quote": "hold the protection spell for the turn you commit, not after"
-        }
-      ]
-    },
-    {
-      "card": "Time Wipe",
-      "closes": "sweepers",
-      "source": "pool",
-      "why": "'Return a creature you control to its owner's hand, then destroy all creatures' — a wrath with a rebuy mode against an indestructible or enchanted threat, and it spares whichever creature matters. Sweepers 2 to 3 against the archetype band of 5-7. Ranked low because the section the audit cites for this axis argues two is already the ceiling, and because its extra blue pip taxes the binding axis.",
-      "evidence": {
-        "combo_lines_opened": [],
-        "own_sweeper_exits_of_50": 5
-      },
-      "natural_cut": "Day of Judgment",
-      "bracket_delta": {
-        "before": 4,
-        "after": 4
-      },
-      "citations": [
-        {
-          "rule": "strategy:deckbuilding.archetype-selection",
-          "quote": "aggro 26-32 creatures / 5-6 removal / 34-36 lands, control 12-15 removal / 5-7 wipes / 37-39 lands, combo 4-8 tutors and 4-6 protection, Voltron 12-16 equipment and auras"
-        },
-        {
-          "rule": "strategy:deckbuilding.interaction-suite",
-          "quote": "wipes \"one or two max\" (Zupke caps at 3)"
-        }
-      ]
-    },
-    {
-      "card": "Soul-Guide Lantern",
-      "closes": "interaction-breadth",
-      "source": "pool",
-      "why": "{1} generic: exiles a card on entry, sacrifices to exile every opponent's graveyard, or cycles for {1}. It takes interaction-breadth 3 to 4 on the graveyard class — the standard-v3 pod seats jarad-graveyard — and it carries hate:graveyard, so it also moves the interaction axis 14 to 15, which a sweeper does not. THE TRADE, STATED RATHER THAN HIDDEN: Farewell ({4}{W}{W}, modal, 'exile all graveyards') buys the same breadth class and was ranked here in round 1. The Lantern is chosen over it on three grounds the deck's own evidence supplies — it is a one-mana generic-cost artifact, which is the class lean_into[0] says the discount makes free and the class the pilot asked for by name; it answers a graveyard without also wiping the deck's own board; and interaction-breadth counts CLASSES, so buying both moves the measure by nothing and the second copy would have to be justified on depth, which against one graveyard seat it cannot be. Farewell remains the better card in the abstract and the worse fit here.",
-      "evidence": {
-        "combo_lines_opened": [],
-        "breadth_before": 3,
-        "uncovered_before": [
-          "graveyard",
-          "land"
-        ]
-      },
-      "bracket_delta": {
-        "before": 4,
-        "after": 4
-      },
-      "citations": [
-        {
-          "rule": "strategy:deckbuilding.interaction-suite",
-          "quote": "cover the classes — creature, artifact, enchantment, graveyard, land — before doubling any"
-        }
-      ]
-    },
-    {
-      "card": "Flawless Maneuver",
-      "closes": "protection",
-      "source": "pool",
-      "why": "Free with a commander on the battlefield: 'Creatures you control gain indestructible until end of turn', castable with every land tapped for Approach. It is the held response for the pivot turn and costs no mana in the window that matters. Ranked last of the protection three because it answers the destroy half only and needs Heliod already on the battlefield to be free.",
-      "evidence": {
-        "combo_lines_opened": []
-      },
-      "bracket_delta": {
-        "before": 4,
-        "after": 4
-      },
-      "citations": [
-        {
-          "rule": "strategy:pivot-point",
-          "quote": "hold the protection spell for the turn you commit, not after"
-        },
-        {
-          "rule": "strategy:multiplayer.commander-insurance",
-          "quote": "the engine's hub justifies constant protection down plus a held response on the pivot turn"
+          "quote": "Budget mana *sources*, not lands."
         }
       ]
     }
   ],
   "open_questions": [
     {
-      "question": "What separates the 12 games that cast Approach of the Second Sun twice from the 15 that cast it once? Lands (9.58 vs 9.67, ci95 [-2.054, +2.221]), lands per own turn (ci95 [-0.0744, +0.1539]), global turn (41.17 vs 43.20) and tutor casts (0.75 vs 0.80) all span zero at n=12 against n=15, so the step that actually wins the game is unexplained and the verdict says so rather than asserting a chain through it.",
+      "question": "Does Faerie Mastermind + Smothering Tithe + Clever Impersonator loop (Spellbook: near-infinite mana and draw for all players), and does it stay inside the pilot's bracket-3 posture?",
+      "settled_by": "resolve-stack",
+      "why_it_matters": "Study 008 staged Clever Impersonator for a future line. Until a stack passes the checker, this line is a candidate (needs a stack scenario) and nothing should be sized off it."
+    },
+    {
+      "question": "Does Teferi, Time Raveler + Displacer Kitten + Sol Ring produce infinite draw here, and does it find Approach without decking us?",
+      "settled_by": "resolve-stack",
+      "why_it_matters": "Study 009 brought Kitten in on the Approach axis. The line needs a stack scenario, and recon names decking yourself as a known failure mode for this archetype."
+    },
+    {
+      "question": "Re-declare the blocker target in goldfish_targets.json for v2.0.0, with Bard, King of Dale and Clever Impersonator in, and the Kefnet and old-run language out.",
       "settled_by": "goldfish",
-      "why_it_matters": "12 of 12 decided games reaching a second cast won and 8 of 87 otherwise. Every add in this document that is not a land is sized off the assumption that ACCESS is the missing step; if the real gate is mana in one window, or the seven-card gap between the first cast and the shuffle, the tutors buy less than claimed."
+      "why_it_matters": "The audit names it the thinnest component (one card, 0.308), and a stale target will keep pointing every future reader at a defect the list does not have."
     },
     {
-      "question": "With Heliod, the Warped Eclipse on the battlefield, cast Prosperity or Skyscribing for X on an opponent's end step and then Approach of the Second Sun in the same window: what does Approach cost under 'Spells you cast cost {1} less to cast for each card your opponents have drawn this turn', and does the 'cast from your hand' win condition survive a flash cast?",
-      "settled_by": "resolve-stack",
-      "why_it_matters": "This is the pilot's 'two or three, not seven' from log 002 and the reason the two symmetric X-draws are kept while Mathemagics and Braingeyser are cut. It is also the one line that would make the flip worth protecting, which the win-rate split currently does not."
-    },
-    {
-      "question": "While Lightning Greaves is attached to Heliod, can Karametra's Blessing or Guardian of Faith's enters trigger target him, and can the Greaves be moved off at instant speed?",
-      "settled_by": "resolve-stack",
-      "why_it_matters": "The Greaves-for-Boots swap is priced on the answer being 'no'. If shroud does not bind the pilot's own spells the way this document reads it, Greaves keeps its slot on equip {0}."
-    },
-    {
-      "question": "Time Wipe with Heliod, the Warped Eclipse transformed on the battlefield: which face returns to hand, is the transformation lost, and can the returned card be recast the same turn under Leyline of Anticipation?",
-      "settled_by": "resolve-stack",
-      "why_it_matters": "Time Wipe's rebuy mode is the whole of its case over Day of Judgment, and its extra blue pip taxes the axis this diagnosis calls binding."
-    },
-    {
-      "question": "Re-declare goldfish_targets.json: add Mind Stone to the flip group's any_of (it pays the {3} of {3}{U/P} identically and is omitted), add Solve the Equation and Personal Tutor to win-condition access, and add a target that measures Approach in hand WITH seven mana available rather than Approach merely drawn.",
+      "question": "Re-declare 'Heliod plus the mana to flip him' without the rock component, since heliod_window flips him by turn six in 0.87 of games.",
       "settled_by": "goldfish",
-      "why_it_matters": "The 0.495 win-access figure measures drawing one of three cards and the record says the binding constraint is mana in the window. engine.json's proposed_goldfish_edits already flags the Mind Stone omission; no declared target measures the deck's actual win."
+      "why_it_matters": "As written, the rock group reads as the thinnest component of the commander line and invites a ramp add. `try` reads a ramp add as worse."
     },
     {
-      "question": "How many land slots should a deck whose only win route costs seven mana twice run, and what do strong Approach of the Second Sun lists actually play as a land count and a tutor package?",
-      "settled_by": "research-strategy",
-      "why_it_matters": "The 37-39 band is the generic control override from strategy:deckbuilding.archetype-selection and strategy.md has no section on alternate win conditions. The prescription raises lands 33 to 35 by construction-count reasoning, not from a measured figure for this shape of deck, and no deck_recon.json exists."
+      "question": "With Heliod flipped and treasure up, what does the second Approach actually cost? This is the open question from log 002; stack 002 resolves it at full price.",
+      "settled_by": "resolve-stack",
+      "why_it_matters": "The access-to-cast gap (0.57 vs 0.227 by turn six) is the binding step. Whether the table's draws close it in one window is a rules question the goldfish only approximates."
     }
   ],
   "gaps": [
-    "TWO VERDICTS HAVE NOW BEEN WITHDRAWN FROM THIS DOCUMENT, AND THE SECOND WITHDRAWAL IS THIS REVISION'S MAIN CONTENT. Round 1 said protection binds; that rested on a cast count, the pilot's want and one log game on a five-versions-old list. Round 2 replaced it with a causal mana claim resting on lands per GLOBAL turn (0.2279 against 0.1976, ci95 [-0.0489, -0.0117]) — and that denominator is the confound rather than a control for it, because global_turn keeps counting after this seat is eliminated and elimination differs 0.33 against 0.70 between the arms (the global-to-own-turn ratio is 4.10 in eliminated games against 3.68 in survived ones). On the seat's OWN turns the rate is 0.8178 against 0.7849, ci95 [-0.0960, +0.0301]; among the 46 games heliod survived, lands read 10.06 against 9.11, ci95 [-2.5120, +0.6152], and every other arm collapses too. That is the same test that correctly demoted the commander split in round 2, applied to round 2's own pair. The mana-base prescription stands on the audit's deterministic figures; the causal claim does not and is gone.",
-    "THE ROUND-2 COMMANDER CROSS-TABS WERE WRONG AND ARE CORRECTED HERE. They read 19/67 against 18/52 and 9/35 against 28/84, carrying 37 wins across 119 games when the seat won 20 of 99 decided. The cause was reading the winner from the LOG's 'has won' line, which names a last seat standing in the 20 clock-outs the record deliberately leaves without a winner. From records games[].winner: resolving 13/68 = 0.191 against 7/52 = 0.135, Newcombe diff -0.0566, ci95 [-0.1849, +0.0838]; flipping 6/35 = 0.171 against 14/85 = 0.165, diff -0.0067, ci95 [-0.1748, +0.1230]. Both span zero, so the conclusion holds, but the resolving split is directionally INVERTED from what was published — resolving the commander is associated with winning slightly more, not less — and engine.json (critic pass) already carried 6/35 against 14/85. Take the winner from the record, never from the log.",
-    "NO FORGE RUN EXISTS ON v1.3.0. Every table figure here is from run b0f44e4a (v1.2.1, 120 games, standard pod, 2026-09-09) or 4b0e1964 (v1.2.1, 40 games, standard-v3); the current list differs by three cards (Isochron Scepter, Horn of Greed, Mind Stone in; Mikaeus, the Lunarch, Forced Fruition, Angelic Wall out) and none has a Forge line. A v1.3.0 run against standard-v3 at 120+ games is the next measurement and no settled_by value routes a simulate.",
-    "FORGE CANNOT MEASURE THE RESPONSE SIDE OF PROTECTION, which is why the axis reads adequate rather than vindicated or condemned. The threat side it measures well: 50 Heliod exits in 120 games, removed in 37 of the 68 games he resolved in, attributed 22 targeted / 16 opposing wraths / 5 own / 7 unattributed. The response side it does not measure at all: Guardian of Faith 0 casts (6 discards), Teferi's Protection 0 casts, Karametra's Blessing 9 casts of which 2 resolved on Heliod, Lightning Greaves 41 activations of which 5 attached to Heliod. Cast and activation counts in engine_casts.by_card are EVENTS, not games — three figures in the round-1 document mis-stated them as games — though 'cast in 29 games' for the Greaves is true as written, since those 29 casts fall in 29 distinct games.",
-    "THE EXIT TABLE CHANGED BETWEEN ROUND 2 AND ROUND 3 AND THIS IS THE SETTLED VERSION. Round 2 published 22 targeted / 12 opposing wraths / 2 own / 14 unattributed, from a window search spanning -14 to +9 lines around each Zone Change, which mis-attributes when two spells resolve close together. Attributing instead to the NEXT `Resolve Stack:` line — Forge logs the destroyed permanent's Zone Change immediately BEFORE the causing spell resolves — gives 22 / 16 / 5 / 7, i.e. 43 attributed, and it cross-checks against the record's zone split of 40 Graveyard and 10 Exile (the 10 exiles being Farewell 5, Swords to Plowshares 3, Chaos Mutation 2). The own-wrath count is 5 (Supreme Verdict 3, Day of Judgment 2); only this seat runs either card in the pod. Every 'of 36 attributed' figure in round 2 was therefore a denominator too small.",
-    "THE DISCOUNT IS NOT MODELLED ANYWHERE. model-coverage lists Heliod's only channel as bodies; every goldfish mana figure is a floor and no artifact on disk has resolved a single discounted cast. The X-draw-into-Approach question is the highest-leverage unknown left, and it is the one line that would restore the commander to the centre of this deck's plan.",
-    "NO candidate_pool.json AND NO deck_recon.json. Every add was found with card-search over cards.csv (identity WU, deck's 99 excluded) and checked Commander-legal; considering.json on disk is from the Aetherflux Reservoir era and names cards answering a kill the deck no longer runs. It was read and not used.",
-    "MYSTIC GATE WAS DROPPED FOR A WRONG REASON IN ROUND 1 AND IS NOT RESTORED HERE. The stated ground — that mana-analysis would file it under sources.gated beside Skycloud Expanse — is false: manabase.gated_colour_source('Mystic Gate') returns False and land_colors reads it as {U, W}. The real reason to prefer Tundra and Sea of Clouds is that both make a coloured mana off the tap alone, while Mystic Gate's coloured mode needs a {W/U} from somewhere else first; whether a filter land is the right fifth source is a live question this document does not settle.",
-    "THE LAND HALF OF interaction-breadth IS LEFT OPEN. Field of Ruin, Ghost Quarter and Strip Mine are in the pool and would raise the land count too, but the breadth heuristic reads only role-tagged interactive cards and none carries one, so an add naming that axis would fail the validator while doing the thing. Nothing in the two logged games or the pod runs names a land as the threat.",
-    "SIX CARDS NEVER CAST IN 120 FORGE GAMES: Azorius Signet, Guardian of Faith, Long-Term Plans, Psychosis Crawler, Skyscribing and Teferi's Protection. None is cut on that evidence — a card the AI declines is not a card that does not help."
+    "v2.0.0 has not been played. All three log entries were on older lists (001 on V5, 002 on V10, 003 on v1.4.0), so no table evidence speaks to this list.",
+    "The only Forge run is on an older list. No Forge figure is quoted here.",
+    "No painful cut is recommended. The pilot's standing rule is 'only clear, obvious upgrades', every structural alternative tried here read as a goldfish trade, and the list was rebuilt card by card across eleven studies a week ago.",
+    "Pact of Negation carries wincon:alt in card_roles.json, which is a taxonomy error. It inflates threat-density by one.",
+    "Live Long and Prosper (study 011) is not in the corpus, and the card itself is not counted. Its approved cut is Scrawling Crawler, the pilot's word being 'stage it for Scrawling Crawler'. The readings above flag where that changes a count: ignition goes from 8 to 7, the Crawler payoff from 2 to 1, and the real finishers from four to three. No figure here is re-measured for it.",
+    "Log 002's question, whether the hand-size punisher axis earns its slots, is settled by history: v1.1.0 cut the three punishers. Both Crawlers remain as converters.",
+    "Recon (as_of 2026-11-21) reports Words of Wisdom at 54.4% of bracket-3 Heliod lists. It is evidence about other decks, and no slot here was found that it clearly beats."
   ],
   "skeptic": {
     "verdict": "pass",
     "findings": [
       {
-        "where": "verdict, axes[0], gaps[0], lean_into[0]",
+        "where": "axes[*].measured",
         "status": "supported",
-        "severity": "-",
-        "note": "ROUND-2 FINDING [0] IS WITHDRAWN, NOT SOFTENED, AND THE WITHDRAWAL IS CORRECT. The verdict now says the Forge record does not establish why the deck gets to a second Approach cast, and rests mana-base on the audit's deterministic figures alone: 33 lands against the 37-39 control band, 25 W and 26 U against Karsten's 36, benchmark.json missed_land_drop_rate 0.2568 worst at turn six, and a finisher costing {6}{W} twice. My controls are reproduced exactly and in the right direction: lands per own turn ci95 [-0.0960, +0.0301] and survivors-only lands ci95 [-2.5120, +0.6152] (both my intervals with the doctor's cast-minus-none sign convention), elimination 0.33 against 0.70, global-to-own-turn ratio 4.10 against 3.68. lean_into[0] now carries the split under the key `forge_land_split_withdrawn` and says in terms that it is 'consistent with this and is NOT evidence for it'. The prescription is unchanged and is now carried by evidence that supports it."
+        "note": "Round 2. validate-diagnosis OK. Every one of the 16 measured.value still matches the deck-audit I re-ran on decklist af955bed… (35, 41, 3, -10, 8, 16, 13, 2, 5, 5, 14, 4, 0.896, 2, 3, 4), and all freshness flags are current. The goldfish and mana figures I checked in round 1 are unchanged."
       },
       {
-        "where": "gaps[1], verdict",
+        "where": "axes[3]",
         "status": "supported",
-        "severity": "-",
-        "note": "THE CORRECTED CROSS-TABS ARE RIGHT AND THE STATED ROOT CAUSE REPRODUCES EXACTLY. From records games[].winner over all 120: resolving 13/68 = 0.191 against 7/52 = 0.135, Newcombe diff -0.0566, ci95 [-0.1849, +0.0838]; flipping 6/35 = 0.171 against 14/85 = 0.165, diff -0.0067, ci95 [-0.1748, +0.1230]. Both match engine.json's critic-passed table. I then tested the diagnosed cause rather than taking it: reading the winner from the log's 'Ai(N)-mm-heliod has won' line gives 37 wins instead of 20, because it names a last seat standing in 17 of the 20 clock-outs, and computing the cross-tabs that way with the single true draw dropped returns 19/67 against 18/52 and 9/35 against 28/84 — the published round-2 figures, digit for digit, denominators included. The lesson 'take the winner from the record, never from the log' is the right one and is now written into the artifact. (My round-2 note that the 84 should be 85 is explained by the same dropped draw, and gaps[1] says so.)"
+        "note": "Answers round-1 finding 2. The axis is now 'adequate', and the -10 is called a yardstick, which matches mana_analysis.notes. The per-card Karsten arithmetic checks against strategy:deckbuilding.mana-base.color-sources: Guardian of Faith at 1WW needs 29 (W has 26, short 3); Heliod at 2WW needs 26 (met); Archmage's Charm at UUU needs 37 (U has 33, short 4). Blue's 0.653 pip share matches mana_analysis.shares."
       },
       {
-        "where": "axes[8], gaps[4]",
+        "where": "axes[4]",
         "status": "supported",
-        "severity": "-",
-        "note": "The exit table is corrected to my derivation and the method is now stated: 22 targeted (Generous Gift 8, Stroke of Midnight 7, Swords to Plowshares 3, Aura Mutation 2, Chaos Mutation 2), 16 opposing wraths (Farewell 5, Wrath of God 4, Cleansing Nova 3, Hour of Reckoning 2, Austere Command 2), 5 own, 7 unattributed — 43 attributed, cross-checked against the record's 40 Graveyard and 10 Exile. gaps[4] names the round-2 window search as the defect and keeps the superseded 22/12/2/14 as labelled history, which is the right way to carry it. Hexproof/shroud answers 22 of 43 and indestructible the 33 destroys, both as I re-derived them."
+        "note": "Answers round-1 finding 3. The verdict now rests on heliod_window.flipped_by_turn.6 = 0.87, and the Mind Stone for Top screen is reported alone, with the confound stated. I re-ran it: killed by T10 -4.3 [-4.7, -3.9], extra cards by T8 -0.70 [-0.79, -0.61]. Both reproduce."
       },
       {
-        "where": "axes[7], cut_candidates[5], add_candidates[6]",
+        "where": "axes[5]",
         "status": "supported",
-        "severity": "-",
-        "note": "The own-wrath count is corrected to 5 (Supreme Verdict 3, Day of Judgment 2) in all three places I named: the sweepers axis, the Day of Judgment cut's `why`, and Time Wipe's evidence key own_sweeper_exits_of_50. axes[7] adds the reason attribution is certain — only this seat runs either card in the pod, which I verified against data/opponents/*/decklist.txt — and prices it against the 56 own-wrath resolutions I measured. The conclusion is unchanged and correctly scoped: a small minority, and log 002's self-wrath is a piloting note."
+        "note": "Answers round-1 finding 4. The named members (Stroke of Genius, Blue Sun's Zenith, Mathemagics, Sensei's Divining Top) are all on the audit's possible_uncounted list. The reading now says Dig Through Time is on neither list because card_roles.json has no entry for it, and I confirmed that in round 1."
       },
       {
-        "where": "add_candidates[4], add_candidates[5]",
+        "where": "axes[14]",
         "status": "supported",
-        "severity": "-",
-        "note": "Denominators corrected to 43 throughout and both qualifications added to the Boots entry (it must be attached — Forge attached the Greaves to Heliod 5 times in 120 games — and hexproof does not answer a targeted spell cast before it is equipped). The Coat entry now reads 'the 33 destroy exits of the 43 attributed and misses all 10 exiles (Farewell 5, Swords to Plowshares 3, Chaos Mutation 2)', which is exactly the zone split, and the internally inconsistent exile_exits_not_covered key is gone from the evidence block, replaced by exile_exits_missed 10. The only surviving occurrence of the retracted key in the file is inside the quoted round-2 skeptic block."
+        "note": "Answers round-1 finding 5. The recon figures now match deck_recon.json word for word in substance: Smothering Tithe 46.8% is the keep, and Rhystic Study 16.3% and Mystical Tutor 8.6% are minority keeps."
       },
       {
-        "where": "verdict, open_questions[0]",
+        "where": "engine.components[1]",
         "status": "supported",
-        "severity": "-",
-        "note": "ROUND-2 FINDING [6] IS WITHDRAWN. The verdict no longer claims mana gates the second cast; it says 'lands do not separate the 12 two-cast games from the 15 one-cast games at all' and hands the step to open_questions[0], which now carries its own intervals. Reproduced: lands 9.58 against 9.67 ci95 [-2.054, +2.221], lands per own turn ci95 [-0.0744, +0.1539], global turn 41.17 against 43.20, tutor casts 0.75 against 0.80 (Mystical Tutor, Long-Term Plans and Enlightened Tutor). why_it_matters states the consequence honestly — every non-land add is sized off the assumption that ACCESS is the missing step, and that assumption is the open question."
+        "note": "Answers round-1 finding 7. The reading now gives 0.555, which equals goldfish_metrics targets[4].by_turn_6_rate. All 10 components' sizes and rates still match the audit."
       },
       {
-        "where": "axes[9], lean_into[1]",
+        "where": "axes[9], engine.components[0], engine.components[4], gaps[4]",
         "status": "supported",
-        "severity": "-",
-        "note": "The 12/12 now carries its near-definitional clause in all three places it appears. Verified: 39 Approach casts and 39 resolutions across the 120 games, with no counterspell aimed at any of them in the logs, so evidence.counters_aimed_at_approach 0 is measured rather than assumed, and 'read it as nothing at this table answers the card' is the correct reading. The decided split 12/12, 1/10, 7/77 and Wilson [0.757, 1.000] reproduce exactly."
+        "note": "Answers round-1 finding 9. Study 011's approved swap (call 'approve', pilot: 'stage it for Scrawling Crawler') is now flagged everywhere it changes a count: ignition 8 -> 7, the Crawler payoff 2 -> 1, real finishers 4 -> 3. Each is stated as not re-measured, which is honest because Live Long and Prosper is not in the corpus."
       },
       {
-        "where": "cut_candidates[4]",
+        "where": "lean_into[1]",
         "status": "supported",
-        "severity": "-",
-        "note": "The difficulty/prose contradiction is resolved to 'easy' and the 'PAINFUL relative to its reputation' phrase is gone. The entry now reads 'cast it in 29 distinct games with 41 activations' — which I verified is true as written, Greaves being cast once in each of 29 games — with the 5 attachments to Heliod named, and prices the swap at Swiftfoot Boots' equip {1}. gaps[3] states the EVENTS-not-games rule and records the 29-games exception rather than over-applying it."
+        "note": "Answers round-1 finding 11. Both screens are now reported as trades, with N = 10,000 and intervals that reproduce on re-run: Stroke for Tundra, missed drop -3.0 [-3.4, -2.6], killed by T10 -0.7 [-1.1, -0.3], extra cards -0.29 [-0.39, -0.19]; Top for Mind Stone, -4.3 [-4.7, -3.9]. The claim is narrowed to 'neither bought speed', and that holds."
       },
       {
-        "where": "axes[*].measured, add_candidates[*], cut_candidates[*].orphans_stack",
+        "where": "add_candidates[0]",
         "status": "supported",
-        "severity": "-",
-        "note": "NOTHING I MARKED SUPPORTED WAS ALTERED. Re-ran deck-audit today: all 16 measured values still match, the audit's decklist sha equals the diagnosis's, and goldfish_metrics.json and mana_analysis.json both read current. Recomputed every add with the audit's own counters: Time Wipe sweepers 2->3; Swiftfoot Boots, Mithril Coat, Flawless Maneuver protection 5->6; Solve the Equation and Personal Tutor tutors 4->5; Soul-Guide Lantern interaction-breadth 3->4 and interaction 14->15; Tundra and Sea of Clouds move no role axis and close colour-sources from mana_analysis. All nine bracket_delta recompute 4->4. All seven orphans_stack are empty and passing stack 002 names none of the seven cuts. The cut list still carries one painful entry (Kefnet) and every settled_by is in the closed set."
+        "note": "Answers round-1 finding 13. The why now says Tundra narrows the axis and does not close it, with try's 'SHORT after: W -9, U -3'. The mana-fit claim is gone. The goldfish no-call is stated with its interval (-1.0 [-2.2, +0.3]) and with the caveat that it cannot rank lands. Study 004 is engaged: Tundra and option F were on the menu, and the call took Port Town, City of Brass and Exotic Orchard without declining Tundra by name. The figure checks against the analyst's table: option F, W>=2 by T4, 61.1 -> 64.3. Lands-only W is 22 today, so the caveat that the step is smaller is right. Tundra is in colour identity (U, W) and Commander-legal, and it weakly dominates a basic Island. That fits 'only clear, obvious upgrades', and the gain is sized honestly at about one white source. The 'closes' field still says colour-sources, but the prose scopes it correctly."
       },
       {
-        "where": "gaps[2], gaps[3], gaps[5]-[9], engine, lean_into[2]",
+        "where": "cut_candidates[0]",
         "status": "supported",
-        "severity": "-",
-        "note": "Unchanged and still correct. gaps[2] states the missing v1.3.0 Forge run accurately — both records carry the v1.2.1 seat sha 214af308, none of the three swapped cards has a by_card line, and no settled_by routes a simulate. gaps[3]'s response-side figures re-verify (Guardian of Faith 0 casts / 6 discards, Teferi's Protection 0, Karametra's Blessing 9 casts of which 2 resolved on Heliod, Greaves 41 activations of which 5 on Heliod, 50 exits in 120 games, removed in 37 of the 68 games he resolved in). lean_into[2]'s asymmetry figures hold (0.787; triggers 41.93 [34.38, 49.49] against giada-angels 25.62 [20.77, 30.48]). axes[10] and the engine's flier group read the elimination table correctly: eliminated_by sums to 61, which is exactly eliminated_how.damage, so 'giada-angels 43 of them' is right."
+        "note": "Unchanged from round 1 and still sound: 10 Islands to 4 Plains, 14 basics to 13, and the Island checks still work for Tundra. orphans_stack 002/007 is priced, and nine Islands remain against the scenarios' 'Island x5'. Advisory only, not grounds to fail: the cost still does not mention exposure to nonbasic-land hate, or which pinned Island printing goes."
       },
       {
-        "where": "gaps[0] (the parse repair, re-verified)",
+        "where": "gaps[2]",
         "status": "supported",
-        "severity": "-",
-        "note": "Re-verified in this round because everything else rests on it. The heliod seat index rotates one position per 30-game part file (Ai(1), Ai(4), Ai(3), Ai(2)); a parser hardcoded to Ai(1) sees part-00 only, which holds exactly 15 games with a commander resolve, as claimed. The corrected parse reproduces the record on every testable count: 91 cast events, 44 flip activations, 68 games with a resolve, 35 with a transform, 50 battlefield exits, 40 Graveyard and 10 Exile. Record-to-log alignment holds at 120 of 120 on `round`, with winner disagreements confined to the 20 clock-outs — which is the very artefact that produced the round-2 error and is now documented in gaps[1]."
+        "note": "Recommending no painful cut is justified. The pilot's standing rule is only clear, obvious upgrades. v2.0.0 is unplayed (logs 001-003 are on earlier shas). Studies 001-011 rebuilt the list between 2026-11-21 and 11-27, and every structural screen re-run reads as a trade. Advisory: gaps[6] (Words of Wisdom) could cite study 003's 'no-change' call to ground its sentence."
+      },
+      {
+        "where": "lean_into[0], lean_into[2], engine.single_points_of_failure[0], open_questions",
+        "status": "supported",
+        "note": "Unchanged, and re-checked against the same evidence as round 1. Stacks 002 and 007 have checker verdict pass. The log 001/002/003 texts support the readings. The Faerie Mastermind single point is correctly called a stale target, and Bard, King of Dale is a 3/5 with reach. Both Spellbook lines are still held as 'needs a stack scenario'."
+      },
+      {
+        "where": "axes[0], axes[1], axes[2], axes[6], axes[7], axes[8], axes[10]-axes[13], axes[15] citations",
+        "status": "supported",
+        "note": "Readings and quotes are unchanged from round 1, where I fetched every cited strategy section and found each quote verbatim and used inside its section's context."
       }
     ],
-    "iterations": 3
+    "iterations": 2
   }
 }

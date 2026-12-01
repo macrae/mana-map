@@ -1,0 +1,453 @@
+{
+ "id": "010",
+ "slug": "teferi-kitten-sol-ring-loop",
+ "deck": "heliod",
+ "title": "Teferi, Time Raveler + Displacer Kitten + Sol Ring: does the loop close, and what does each pass net?",
+ "rules_version": "June 19, 2026",
+ "scenario": {
+  "board": {
+   "you": [
+    "Heliod, the Radiant Dawn",
+    "Teferi, Time Raveler (4 loyalty, no ability activated this turn)",
+    "Displacer Kitten",
+    "Sol Ring (tapped; its {C}{C} is in your mana pool)",
+    "Island x4",
+    "Plains x3"
+   ],
+   "opponents": [
+    {
+     "life": 40,
+     "board": []
+    },
+    {
+     "life": 40,
+     "board": []
+    },
+    {
+     "life": 40,
+     "board": []
+    }
+   ]
+  },
+  "hand": [],
+  "mana_available": "{C}{C} in your pool from Sol Ring; four Islands and three Plains untapped",
+  "stack": [
+   {
+    "pos": 0,
+    "object": "Teferi, Time Raveler loyalty ability (−3)",
+    "controller": "you",
+    "note": "activated at sorcery speed with an empty stack, targeting Sol Ring; Teferi goes to 1 loyalty"
+   }
+  ],
+  "extras": {
+   "note_for_the_resolver": "It is your precombat main phase and the stack is empty. Teferi's −3: 'Return up to one target artifact, creature, or enchantment to its owner's hand. Draw a card.' Displacer Kitten: 'Whenever you cast a noncreature spell, exile up to one target nonland permanent you control, then return that card to the battlefield under its owner's control.' Heliod is face up as the Radiant Dawn (no discount yet). Library has 60 cards.",
+   "assumptions": "No opponent responds; loyalty abilities are activated only at sorcery speed with an empty stack."
+  },
+  "question": "Activate Teferi's −3 targeting Sol Ring (draw a card), recast Sol Ring for {1}, let Kitten's trigger exile and return Teferi, then tap the new Sol Ring for {C}{C}. (a) Is the returned Teferi a new object that may activate a loyalty ability again this turn, and with how much loyalty? (b) What is the net mana and cards per pass, and what is the timing restriction between passes? (c) What ends the loop (the library, the draw being mandatory)? Cite the rules for new objects and loyalty-ability timing."
+ },
+ "resolution": {
+  "steps": [
+   {
+    "n": 1,
+    "action": "Priority round on Teferi's −3 (pos 0, targeting Sol Ring). Sol Ring's {C}{C} is already in the pool; the loyalty cost (−3) was paid on activation, so Teferi sits at 1 loyalty. All players pass (assumption: no responses; Teferi's static also limits opponents to sorcery-speed spells, so they could not cast a spell now in any case).",
+    "effect": "The −3 resolves: the top object on the stack resolves when all players pass in succession.",
+    "citations": [
+     {
+      "rule": "405.5",
+      "quote": "When all players pass in succession, the top (last-added) spell or ability on the stack resolves."
+     },
+     {
+      "rule": "606.4",
+      "quote": "The cost to activate a loyalty ability of a permanent is to put on or remove from that permanent a certain number of loyalty counters"
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "action": "Teferi's −3 resolves: target check, then 'Return up to one target artifact... to its owner's hand. Draw a card.' in order.",
+    "effect": "Sol Ring is still a legal target, so it returns to your hand and you draw a card (library 60 -> 59, hand 2: Sol Ring + the drawn card). The draw is mandatory — it is part of the resolving ability's instructions; 'up to one target' only makes the bounce optional (the official ruling on Teferi agrees you may choose no target and simply draw). Sol Ring leaving the battlefield does not remove the {C}{C} already in your pool; mana stays until the phase ends.",
+    "citations": [
+     {
+      "rule": "608.2b",
+      "quote": "If the spell or ability specifies targets, it checks whether the targets are still legal."
+     },
+     {
+      "rule": "608.2c",
+      "quote": "The controller of the spell or ability follows its instructions in the order written."
+     },
+     {
+      "rule": "121.1",
+      "quote": "A player draws a card by putting the top card of their library into their hand."
+     },
+     {
+      "rule": "106.4",
+      "quote": "it can stay in the player’s mana pool as unspent mana. Each player’s mana pool empties at the end of each step and phase"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "action": "SBA check and priority back to you. Stack is empty, it is your precombat main phase.",
+    "effect": "No state-based action applies (Teferi at 1 loyalty survives). You receive priority with an empty stack in your main phase — the window in which a noncreature, non-instant spell like Sol Ring may be cast.",
+    "citations": [
+     {
+      "rule": "117.3b",
+      "quote": "The active player receives priority after a spell or ability (other than a mana ability) resolves."
+     },
+     {
+      "rule": "704.3",
+      "quote": "Whenever a player would get priority (see rule 117, “Timing and Priority”), the game checks for any of the listed conditions for state-based actions"
+     },
+     {
+      "rule": "117.1a",
+      "quote": "A player may cast a noninstant spell during their main phase any time they have priority and the stack is empty."
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "action": "Cast Sol Ring from hand, paying {1} with one {C} from the pool.",
+    "effect": "Sol Ring goes on the stack; total cost {1} (Heliod, the Radiant Dawn has no cost-reduction ability — that is the Warped Eclipse face). Pool {C}{C} -> {C}. When the spell becomes cast, Displacer Kitten's 'whenever you cast a noncreature spell' ability triggers.",
+    "citations": [
+     {
+      "rule": "601.2f",
+      "quote": "The player determines the total cost of the spell. Usually this is just the mana cost."
+     },
+     {
+      "rule": "601.2h",
+      "quote": "The player pays the total cost."
+     },
+     {
+      "rule": "601.2i",
+      "quote": "Any abilities that trigger when a spell is cast or put onto the stack trigger at this time."
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "action": "Kitten's trigger is put on the stack above Sol Ring; target chosen: Teferi, Time Raveler (a nonland permanent you control).",
+    "effect": "Stack (bottom to top): Sol Ring, Kitten trigger -> Teferi. The trigger is topmost and resolves first.",
+    "citations": [
+     {
+      "rule": "603.3",
+      "quote": "Once an ability has triggered, its controller puts it on the stack as an object that’s not a card the next time a player would receive priority."
+     },
+     {
+      "rule": "603.3",
+      "quote": "The ability becomes the topmost object on the stack."
+     },
+     {
+      "rule": "115.1d",
+      "quote": "The target(s) are chosen as the ability is put on the stack"
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "action": "All pass; Kitten's trigger resolves: exile Teferi, then return that card to the battlefield under its owner's control.",
+    "effect": "(a) The returned Teferi is a NEW object with no relation to the one that activated −3 this turn. Its 1 remaining loyalty counter ceased to exist on exile; it enters with its printed loyalty, 4. The official Displacer Kitten ruling states the same (new object, counters cease to exist). Because the once-per-turn loyalty limit is per permanent, and no loyalty ability of THIS permanent has been activated this turn, it may activate a loyalty ability again this turn.",
+    "citations": [
+     {
+      "rule": "400.7",
+      "quote": "An object that moves from one zone to another becomes a new object with no memory of, or relation to, its previous existence."
+     },
+     {
+      "rule": "122.2",
+      "quote": "Counters on an object are not retained if that object moves from one zone to another. The counters are not “removed”; they simply cease to exist."
+     },
+     {
+      "rule": "306.5b",
+      "quote": "This permanent enters with a number of loyalty counters on it equal to its printed loyalty number."
+     },
+     {
+      "rule": "606.3",
+      "quote": "but only if no player has previously activated a loyalty ability of that permanent that turn."
+     }
+    ]
+   },
+   {
+    "n": 7,
+    "action": "Priority, all pass; Sol Ring resolves and enters the battlefield.",
+    "effect": "Sol Ring (itself a new object) is on the battlefield untapped. It is not a creature, so the summoning-sickness rule does not stop its {T} ability.",
+    "citations": [
+     {
+      "rule": "405.5",
+      "quote": "When all players pass in succession, the top (last-added) spell or ability on the stack resolves."
+     },
+     {
+      "rule": "302.6",
+      "quote": "A creature’s activated ability with the tap symbol or the untap symbol in its activation cost can’t be activated unless the creature has been under its controller’s control continuously since their most recent turn began."
+     }
+    ]
+   },
+   {
+    "n": 8,
+    "action": "Tap Sol Ring for {C}{C}.",
+    "effect": "A mana ability: no stack, resolves immediately. Pool {C} -> {C}{C}{C}. End of pass 1: net +1 colourless mana in pool (paid 1, made 2) and +1 card in hand; Teferi is a fresh 4-loyalty object, Sol Ring back in hand after the next −3.",
+    "citations": [
+     {
+      "rule": "605.1a",
+      "quote": "An activated ability is a mana ability if it meets all of the following criteria: it doesn’t require a target"
+     },
+     {
+      "rule": "605.3b",
+      "quote": "An activated mana ability doesn’t go on the stack, so it can’t be targeted, countered, or otherwise responded to. Rather, it resolves immediately after it is activated."
+     }
+    ]
+   },
+   {
+    "n": 9,
+    "action": "(b) Timing between passes: the next −3 requires an empty stack in your main phase with priority; the mana must be spent before the main phase ends.",
+    "effect": "Each pass can begin only after Sol Ring has resolved and the stack is empty (step 7). The new Teferi has 4 counters, enough to pay −3. All passes must happen in one main phase (precombat, or continue in postcombat) because the pool empties at the end of each phase; the accumulated {C} is lost unless spent there. Per pass: −3 (Teferi 4 -> 1), +1 card, −{1} to recast Sol Ring, +{C}{C} on tapping it = net +{C} and +1 card, Teferi reset to 4.",
+    "citations": [
+     {
+      "rule": "606.3",
+      "quote": "A player may activate a loyalty ability of a permanent they control any time they have priority and the stack is empty during a main phase of their turn"
+     },
+     {
+      "rule": "606.6",
+      "quote": "A loyalty ability with a negative loyalty cost, taking into account any additional costs, can’t be activated unless the permanent has at least that many loyalty counters on it."
+     },
+     {
+      "rule": "106.4",
+      "quote": "Each player’s mana pool empties at the end of each step and phase, and the player is said to lose this mana."
+     }
+    ]
+   },
+   {
+    "n": 10,
+    "action": "(c) What ends the loop: the library. Each −3 draws a card even with no target chosen; the loop is optional and may be shortcut to a stated number of iterations.",
+    "effect": "Library 60 at the start; the pass in step 2 draws the first card. 60 complete passes (counting step 2's) empty the library: pool {C} x 62 (2 + 60), 60 cards drawn. Activating −3 a 61st time would attempt a draw from an empty library and you lose at the next SBA check. The loop is NOT mandatory — each activation and each cast is your choice — so you stop by simply not activating; the final fresh Teferi (4 loyalty, unactivated) may instead use +1, which draws nothing. Drawn noncreature spells also trigger Kitten (extra flickers) but are outside this scenario.",
+    "citations": [
+     {
+      "rule": "121.4",
+      "quote": "A player who attempts to draw a card from a library with no cards in it loses the game the next time a player would receive priority."
+     },
+     {
+      "rule": "704.5b",
+      "quote": "If a player attempted to draw a card from a library with no cards in it since the last time state-based actions were checked, that player loses the game."
+     },
+     {
+      "rule": "732.2a",
+      "quote": "This sequence may be a non-repetitive series of choices, a loop that repeats a specified number of times"
+     }
+    ]
+   }
+  ],
+  "final_state": {
+   "summary": "The loop closes. (a) The flickered Teferi is a new object (400.7) entering with printed loyalty 4 (306.5b) and may activate a loyalty ability again this turn (606.3 is per permanent). (b) Each pass nets +1 colourless mana and +1 card; the only timing gate is that each −3 needs an empty stack in your main phase, and all the mana must be spent in that phase. (c) It is a voluntary loop bounded by the library: at most 60 passes (62 {C} floating, 60 cards drawn); a 61st −3 would decking-lose. Colourless mana only, and it drains no opponent — it is a draw/mana engine, not a win by itself.",
+   "you": {
+    "after_one_pass": {
+     "mana_pool": "{C}{C}{C}",
+     "hand": "1 card drawn (Sol Ring on battlefield untapped->tapped)",
+     "library": 59,
+     "teferi_loyalty": 4,
+     "teferi_loyalty_activated_this_turn": false
+    },
+    "after_max_60_passes": {
+     "mana_pool": "62 colourless",
+     "cards_drawn": 60,
+     "library": 0,
+     "teferi_loyalty": 4,
+     "note": "do not activate −3 again; +1 is safe"
+    },
+    "untouched": "Heliod, the Radiant Dawn; Displacer Kitten; Island x4 and Plains x3 untapped"
+   },
+   "opponents": [
+    {
+     "seat": "opponent_1",
+     "life": 40
+    },
+    {
+     "seat": "opponent_2",
+     "life": 40
+    },
+    {
+     "seat": "opponent_3",
+     "life": 40
+    }
+   ]
+  }
+ },
+ "checker": {
+  "verdict": "pass",
+  "findings": [
+   {
+    "step": 1,
+    "rule": "405.5",
+    "status": "supported",
+    "note": "All players pass with a non-empty stack; the −3 is the top object and resolves."
+   },
+   {
+    "step": 1,
+    "rule": "606.4",
+    "status": "supported",
+    "note": "Removing three loyalty counters is the activation cost, so Teferi is already at 1 when the ability is on the stack. The claim that Teferi's static stops opponents from responding with spells matches the oracle text in cards.json ('Each opponent can cast spells only any time they could cast a sorcery'). Abilities are covered by the scenario's no-response assumption."
+   },
+   {
+    "step": 2,
+    "rule": "608.2b",
+    "status": "supported",
+    "note": "Sol Ring is still on the battlefield, so the target is legal. Consistent with the Teferi ruling (2024-01-12): 'You may activate Teferi's last ability without choosing any target. You'll just draw a card. However, if you do choose a target and the target permanent is an illegal target by the time Teferi's last ability tries to resolve, the ability doesn't resolve. You don't draw a card.' The step says the draw is mandatory, which holds only while the chosen target stays legal or no target is chosen. That is true on this board, where no opponent responds."
+   },
+   {
+    "step": 2,
+    "rule": "608.2c",
+    "status": "supported",
+    "note": "Bounce, then draw, in the order written."
+   },
+   {
+    "step": 2,
+    "rule": "121.1",
+    "status": "supported",
+    "note": "A draw as part of an ability's effect. Library 60 -> 59."
+   },
+   {
+    "step": 2,
+    "rule": "106.4",
+    "status": "supported",
+    "note": "Unspent mana stays in the pool until the step or phase ends, so it is not tied to its source leaving the battlefield."
+   },
+   {
+    "step": 3,
+    "rule": "117.3b",
+    "status": "supported",
+    "note": ""
+   },
+   {
+    "step": 3,
+    "rule": "704.3",
+    "status": "supported",
+    "note": "SBA check before priority. Teferi at 1 loyalty means 704.5i does not apply."
+   },
+   {
+    "step": 3,
+    "rule": "117.1a",
+    "status": "supported",
+    "note": "A noninstant spell can be cast in the main phase with an empty stack."
+   },
+   {
+    "step": 4,
+    "rule": "601.2f",
+    "status": "supported",
+    "note": "The total cost is the mana cost {1}. cards.json confirms that the Radiant Dawn face has no cost reduction; the reduction is on the Warped Eclipse back face."
+   },
+   {
+    "step": 4,
+    "rule": "601.2h",
+    "status": "supported",
+    "note": "Generic {1} paid with floating {C}."
+   },
+   {
+    "step": 4,
+    "rule": "601.2i",
+    "status": "supported",
+    "note": "Kitten's cast trigger triggers when the spell becomes cast. Sol Ring is a noncreature spell (Artifact)."
+   },
+   {
+    "step": 5,
+    "rule": "603.3",
+    "status": "supported",
+    "note": "Both quotes are from 603.3. The trigger goes on the stack the next time a player would receive priority and becomes the topmost object, above Sol Ring."
+   },
+   {
+    "step": 5,
+    "rule": "115.1d",
+    "status": "supported",
+    "note": "The target is chosen as the trigger goes on the stack. Teferi is a nonland permanent you control."
+   },
+   {
+    "step": 6,
+    "rule": "400.7",
+    "status": "supported",
+    "note": "The exiled-and-returned Teferi is a new object. Agrees with the Displacer Kitten ruling (2022-06-10): 'When the card returns to the battlefield, it will be a new object with no connection to the card that was exiled... Any counters on the exiled permanent will cease to exist.'"
+   },
+   {
+    "step": 6,
+    "rule": "122.2",
+    "status": "supported",
+    "note": "The single remaining loyalty counter ceases to exist when Teferi changes zones."
+   },
+   {
+    "step": 6,
+    "rule": "306.5b",
+    "status": "supported",
+    "note": "Teferi enters with his printed loyalty, which is 4 per cards.json."
+   },
+   {
+    "step": 6,
+    "rule": "606.3",
+    "status": "supported",
+    "note": "The once-per-turn limit counts activations 'of that permanent'. Read with 400.7, the new Teferi has had no activation this turn."
+   },
+   {
+    "step": 7,
+    "rule": "405.5",
+    "status": "supported",
+    "note": "Sol Ring is now the top object and resolves."
+   },
+   {
+    "step": 7,
+    "rule": "302.6",
+    "status": "supported",
+    "note": "The rule's scope is 'A creature's activated ability', so a noncreature artifact's {T} ability is not restricted. It is used correctly, as the rule's scope."
+   },
+   {
+    "step": 8,
+    "rule": "605.1a",
+    "status": "supported",
+    "note": "The full rule's three criteria (no target, could add mana, not a loyalty ability) are all met by Sol Ring's {T}: Add {C}{C}."
+   },
+   {
+    "step": 8,
+    "rule": "605.3b",
+    "status": "supported",
+    "note": "The pool arithmetic is correct: {C}{C} - {1} + {C}{C} = {C}{C}{C}."
+   },
+   {
+    "step": 9,
+    "rule": "606.3",
+    "status": "supported",
+    "note": "The loyalty-ability timing gate is a main phase, priority and an empty stack. Wording flag, not a rules error: 'All passes must happen in one main phase (precombat, or continue in postcombat)' contradicts itself. No rule confines the passes to one phase (606.3 says 'a main phase'). Only the floating mana is confined to one phase (106.4), and the loop can restart postcombat with a land paying {1}. Suggest rephrasing to 'the floating mana must be spent within the phase it was made'."
+   },
+   {
+    "step": 9,
+    "rule": "606.6",
+    "status": "supported",
+    "note": "A 4-loyalty fresh Teferi can pay −3."
+   },
+   {
+    "step": 9,
+    "rule": "106.4",
+    "status": "supported",
+    "note": "Mana is lost at the end of the phase."
+   },
+   {
+    "step": 10,
+    "rule": "121.4",
+    "status": "supported",
+    "note": "A 61st −3, with or without a target, attempts a draw from an empty library."
+   },
+   {
+    "step": 10,
+    "rule": "704.5b",
+    "status": "supported",
+    "note": "Arithmetic checked: 60 draws empty a 60-card library, and the pool is 2 + 60×(+1) = 62 {C}. The 60th pass ends with library 0 and no failed draw, so it is safe."
+   },
+   {
+    "step": 10,
+    "rule": "732.2a",
+    "status": "supported",
+    "note": "A loop repeated a specified number of times is a legal shortcut. The drawn cards do not condition the next action in the stated sequence, so it is not a conditional shortcut. The step correctly notes that drawn noncreature spells would add Kitten triggers outside the scenario."
+   }
+  ],
+  "summary_notes": [
+   "Sibling comparability: the resolution quotes no figure from stacks 002, 007, 008, 009 or 011. scenario-facts marks all of them not like-for-like, and none is cited, so there is no finding.",
+   "Per-seat versus pod: no drain is claimed. Opponents stay at 40 each, and the final state says the loop drains no opponent.",
+   "Missing-step audit: cast trigger (601.2i/603.3), target legality (608.2b), the SBA check (704.3, once at step 3) and priority after resolution (117.3b) are covered. The later 'all pass' steps rely implicitly on the same SBA and priority sequence. No SBA would apply at those points (Teferi is at 1 or 4 loyalty, and there are no creature damage or legend duplicates), so no finding. No replacement effect other than 306.5b's enters-with-loyalty applies, and it is cited.",
+   "Rulings: rulings.cards covers all four cards. Teferi (2024-01-12) and Displacer Kitten (2022-06-10) agree with steps 2 and 6, and none contradicts a step. Sol Ring has no official rulings.",
+   "Oracle text: cards.json matches every card text the resolution uses (Teferi loyalty 4 and his −3 wording, Kitten's trigger, Sol Ring {1} for {C}{C}, and the cost reduction only on Heliod's back face)."
+  ],
+  "iterations": 1
+ }
+}

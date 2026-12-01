@@ -1,0 +1,509 @@
+{
+ "id": "018",
+ "slug": "bloodletter-sacrifice-turn",
+ "deck": "edgar-vampires",
+ "title": "Bloodletter on a sacrifice turn: Teysa, Cruel Celebrant, Marauding Blight-Priest and Vito out, one token to Ashnod's Altar — the loss per opponent",
+ "rules_version": "June 19, 2026",
+ "scenario": {
+  "board": {
+   "you": [
+    "Bloodletter of Aclazotz",
+    "Teysa Karlov",
+    "Cruel Celebrant",
+    "Marauding Blight-Priest",
+    "Vito, Thorn of the Dusk Rose",
+    "Ashnod's Altar",
+    "Vampire token (1/1) — already sacrificed to pay the cost of Ashnod's Altar's mana ability"
+   ],
+   "opponents": [
+    {
+     "life": 40,
+     "board": []
+    },
+    {
+     "life": 40,
+     "board": []
+    },
+    {
+     "life": 40,
+     "board": []
+    }
+   ]
+  },
+  "hand": [],
+  "mana_available": "{C}{C} in your pool from Ashnod's Altar",
+  "stack": [
+   {
+    "pos": 0,
+    "object": "Cruel Celebrant triggered ability",
+    "controller": "you",
+    "note": "a Vampire token you control died"
+   },
+   {
+    "pos": 1,
+    "object": "Cruel Celebrant triggered ability (Teysa Karlov's additional trigger)",
+    "controller": "you",
+    "note": "same death"
+   }
+  ],
+  "extras": {
+   "note_for_the_resolver": "Teysa Karlov reads: 'If a creature dying causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time. Creature tokens you control have vigilance and lifelink.' Bloodletter of Aclazotz: 'If an opponent would lose life during your turn, they lose twice that much life instead.' Cruel Celebrant: 'Whenever this creature or another creature or planeswalker you control dies, each opponent loses 1 life and you gain 1 life.' Marauding Blight-Priest: 'Whenever you gain life, each opponent loses 1 life.' Vito: 'Whenever you gain life, target opponent loses that much life.' Your main phase; no opponent responds.",
+   "assumptions": "Three opponents at 40 (A, B, C). Vito's target each time is opponent A unless the order changes the answer."
+  },
+  "question": "Resolve both Celebrant triggers and every trigger they cause. (a) What does Bloodletter double — Celebrant's loss, Blight-Priest's, Vito's? Is your life gain changed? (b) How many Blight-Priest and Vito triggers result, and does anything loop? (c) Final life of A, B and C from this one death. Cite the replacement-effect rules and the rule for life-gain triggers."
+ },
+ "resolution": {
+  "steps": [
+   {
+    "n": 1,
+    "action": "Board check before anything resolves. The Vampire token was sacrificed to pay for Ashnod's Altar's mana ability. Sacrificing moves it to the graveyard, so it 'died'. As a token in a zone other than the battlefield, it ceased to exist. Your creatures on the battlefield are Bloodletter, Teysa, Cruel Celebrant, Blight-Priest and Vito. You control no creature tokens, so Teysa's token lifelink does nothing in this resolution. {C}{C} sits unspent in your pool and plays no part.",
+    "effect": "One creature died. Cruel Celebrant triggered for it, and Teysa made it trigger an additional time. That gives the two Celebrant triggers on the stack (pos 1 on top, pos 0 below).",
+    "citations": [
+     {
+      "rule": "701.21a",
+      "quote": "To sacrifice a permanent, its controller moves it from the battlefield directly to its owner’s graveyard."
+     },
+     {
+      "rule": "700.4",
+      "quote": "The term dies means “is put into a graveyard from the battlefield.”"
+     },
+     {
+      "rule": "704.5d",
+      "quote": "If a token is in a zone other than the battlefield, it ceases to exist."
+     },
+     {
+      "rule": "603.2d",
+      "quote": "rather than simply determining that such an ability has triggered, determine how many times it should trigger, then that ability triggers that many times."
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "action": "All players pass. The top Celebrant trigger (pos 1, Teysa's additional instance) resolves. Each opponent would lose 1 life and you would gain 1.",
+    "effect": "The trigger begins resolving. The pos 0 Celebrant trigger is still waiting below it.",
+    "citations": [
+     {
+      "rule": "405.5",
+      "quote": "When all players pass in succession, the top (last-added) spell or ability on the stack resolves."
+     },
+     {
+      "rule": "117.4",
+      "quote": "the spell or ability on top of the stack resolves"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "action": "Bloodletter applies to each opponent's 1-life loss. Its text 'they lose twice that much life instead' makes it a replacement effect. It applies once per event and modifies only an opponent's life loss.",
+    "effect": "A, B and C each lose 2 instead of 1 (A 40->38, B 40->38, C 40->38). Your gain of 1 is NOT doubled, because Bloodletter only modifies an opponent losing life (the official ruling agrees that Bloodletter doesn't change what you gain).",
+    "citations": [
+     {
+      "rule": "614.1a",
+      "quote": "Effects that use the word “instead” are replacement effects."
+     },
+     {
+      "rule": "614.6",
+      "quote": "If an event is replaced, it never happens. A modified event occurs instead, which may in turn trigger abilities."
+     },
+     {
+      "rule": "614.5",
+      "quote": "A replacement effect doesn’t invoke itself repeatedly; it gets only one opportunity to affect an event or any modified events that may replace that event."
+     },
+     {
+      "rule": "119.3",
+      "quote": "If an effect causes a player to gain life or lose life, that player’s life total is adjusted accordingly."
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "action": "Your gain of 1 life is one life-gain event. It triggers Marauding Blight-Priest once and Vito once. Teysa does NOT add a trigger for either one: their trigger event is you gaining life, not a creature dying, and Teysa's text covers only abilities triggered by 'a creature dying'.",
+    "effect": "Exactly one Blight-Priest trigger and one Vito trigger are waiting.",
+    "citations": [
+     {
+      "rule": "119.9",
+      "quote": "Some triggered abilities are written, “Whenever [a player] gains life, . . . .” Such abilities are treated as though they are written, “Whenever a source causes [a player] to gain life, . . . .”"
+     },
+     {
+      "rule": "603.2c",
+      "quote": "An ability triggers only once each time its trigger event occurs."
+     },
+     {
+      "rule": "603.2",
+      "quote": "Whenever a game event or game state matches a triggered ability’s trigger event, that ability automatically triggers."
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "action": "Before anyone gets priority, the game checks state-based actions. No player is at 0 or less life. Then you put the Blight-Priest and Vito triggers on the stack in an order you choose, and choose Vito's target (opponent A) as it goes on. Both go on top of the remaining Celebrant trigger. The order changes nothing in the totals.",
+    "effect": "Stack, top to bottom: Vito (target A) and Blight-Priest in your chosen order, then the pos 0 Celebrant trigger.",
+    "citations": [
+     {
+      "rule": "704.3",
+      "quote": "Whenever a player would get priority (see rule 117, “Timing and Priority”), the game checks for any of the listed conditions for state-based actions"
+     },
+     {
+      "rule": "704.5a",
+      "quote": "If a player has 0 or less life, that player loses the game."
+     },
+     {
+      "rule": "603.3b",
+      "quote": "each player, in APNAP order, puts each triggered ability they control with a trigger condition that isn’t another ability triggering on the stack in any order they choose."
+     },
+     {
+      "rule": "115.1",
+      "quote": "These targets are declared as part of the process of putting the spell or ability on the stack."
+     },
+     {
+      "rule": "603.3",
+      "quote": "The ability becomes the topmost object on the stack."
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "action": "All pass. Vito's trigger resolves. Vito's oracle text ('target opponent loses that much life') sets the loss at the amount you gained, which is 1. The target, opponent A, is still a legal target. Bloodletter replaces A's 1-life loss with 2.",
+    "effect": "A loses 2 (38->36). Neither Vito nor Bloodletter makes you gain life, so nothing new triggers.",
+    "citations": [
+     {
+      "rule": "608.2b",
+      "quote": "If the spell or ability specifies targets, it checks whether the targets are still legal."
+     },
+     {
+      "rule": "614.1a",
+      "quote": "Effects that use the word “instead” are replacement effects."
+     },
+     {
+      "rule": "405.5",
+      "quote": "When all players pass in succession, the top (last-added) spell or ability on the stack resolves."
+     }
+    ]
+   },
+   {
+    "n": 7,
+    "action": "All pass. Blight-Priest's trigger resolves: each opponent would lose 1, and Bloodletter doubles each loss.",
+    "effect": "A 36->34, B 38->36, C 38->36. Nothing you control triggers on an opponent losing life, so nothing new triggers and NO LOOP forms.",
+    "citations": [
+     {
+      "rule": "614.6",
+      "quote": "If an event is replaced, it never happens. A modified event occurs instead, which may in turn trigger abilities."
+     },
+     {
+      "rule": "117.4",
+      "quote": "the spell or ability on top of the stack resolves"
+     },
+     {
+      "rule": "704.5a",
+      "quote": "If a player has 0 or less life, that player loses the game."
+     }
+    ]
+   },
+   {
+    "n": 8,
+    "action": "All pass. The original Celebrant trigger (pos 0) resolves, and it plays out exactly like steps 2-3.",
+    "effect": "Each opponent loses 2 instead of 1 (A 34->32, B 36->34, C 36->34). You gain 1 (not doubled).",
+    "citations": [
+     {
+      "rule": "405.5",
+      "quote": "When all players pass in succession, the top (last-added) spell or ability on the stack resolves."
+     },
+     {
+      "rule": "614.1a",
+      "quote": "Effects that use the word “instead” are replacement effects."
+     },
+     {
+      "rule": "614.5",
+      "quote": "A replacement effect doesn’t invoke itself repeatedly; it gets only one opportunity to affect an event or any modified events that may replace that event."
+     }
+    ]
+   },
+   {
+    "n": 9,
+    "action": "The second 1-life gain triggers Blight-Priest once and Vito once (Teysa does not apply, as in step 4). State-based actions are checked and no one is at 0. You put both triggers on the stack, with Vito targeting A.",
+    "effect": "Stack: Vito (A) and Blight-Priest.",
+    "citations": [
+     {
+      "rule": "119.9",
+      "quote": "Some triggered abilities are written, “Whenever [a player] gains life, . . . .” Such abilities are treated as though they are written, “Whenever a source causes [a player] to gain life, . . . .”"
+     },
+     {
+      "rule": "603.2c",
+      "quote": "An ability triggers only once each time its trigger event occurs."
+     },
+     {
+      "rule": "603.3b",
+      "quote": "each player, in APNAP order, puts each triggered ability they control with a trigger condition that isn’t another ability triggering on the stack in any order they choose."
+     },
+     {
+      "rule": "704.3",
+      "quote": "Whenever a player would get priority (see rule 117, “Timing and Priority”), the game checks for any of the listed conditions for state-based actions"
+     }
+    ]
+   },
+   {
+    "n": 10,
+    "action": "All pass, and Vito's trigger resolves. Then all pass again and Blight-Priest's trigger resolves. Bloodletter doubles every opponent's loss.",
+    "effect": "Vito: A 32->30. Blight-Priest: A 30->28, B 34->32, C 34->32. The stack is empty and nothing has triggered. You get priority with the stack empty, and {C}{C} is still in your pool.",
+    "citations": [
+     {
+      "rule": "117.4",
+      "quote": "If all players pass in succession (that is, if all players pass without taking any actions in between passing), the spell or ability on top of the stack resolves"
+     },
+     {
+      "rule": "117.3b",
+      "quote": "The active player receives priority after a spell or ability (other than a mana ability) resolves."
+     },
+     {
+      "rule": "614.6",
+      "quote": "If an event is replaced, it never happens. A modified event occurs instead, which may in turn trigger abilities."
+     }
+    ]
+   }
+  ],
+  "final_state": {
+   "summary": "(a) Bloodletter doubles EVERY opponent loss on your turn: Celebrant's 1 -> 2 per opponent, Blight-Priest's 1 -> 2 per opponent, and Vito's 1 -> 2 to its target. Your life gain is unchanged: 1 per Celebrant trigger, +2 in total. (b) Each Celebrant trigger gains you 1 life once, which makes 2 Blight-Priest triggers and 2 Vito triggers in total. Teysa does not double them, because they trigger on gaining life, not on a creature dying. Nothing loops, because no permanent turns an opponent's life loss into life gain for you. (c) A 40 -> 28 (-12: 4 Celebrant, 4 Blight-Priest, 4 Vito). B 40 -> 32 (-8). C 40 -> 32 (-8). That is 28 across the pod from one token death (Celebrant 12, Blight-Priest 12, Vito 4). If you split Vito's two triggers across opponents, the per-seat figures change but the pod total stays 28.",
+   "you": {
+    "life_change": "+2 (starting total not specified)",
+    "battlefield": [
+     "Bloodletter of Aclazotz",
+     "Teysa Karlov",
+     "Cruel Celebrant",
+     "Marauding Blight-Priest",
+     "Vito, Thorn of the Dusk Rose",
+     "Ashnod's Altar"
+    ],
+    "graveyard_note": "Vampire token ceased to exist",
+    "mana_available": "{C}{C}",
+    "hand": []
+   },
+   "opponents": [
+    {
+     "seat": "opponent_1 (A)",
+     "life": 28,
+     "board": []
+    },
+    {
+     "seat": "opponent_2 (B)",
+     "life": 32,
+     "board": []
+    },
+    {
+     "seat": "opponent_3 (C)",
+     "life": 32,
+     "board": []
+    }
+   ]
+  }
+ },
+ "checker": {
+  "verdict": "pass",
+  "findings": [
+   {
+    "step": 1,
+    "rule": "701.21a",
+    "status": "supported",
+    "note": "Sacrifice moves the token battlefield -> graveyard."
+   },
+   {
+    "step": 1,
+    "rule": "700.4",
+    "status": "supported",
+    "note": "Battlefield -> graveyard is 'dies', so Cruel Celebrant triggers."
+   },
+   {
+    "step": 1,
+    "rule": "704.5d",
+    "status": "supported",
+    "note": "The token ceases to exist at the next SBA check. That leaves Teysa's token-lifelink clause with no object, which is correct."
+   },
+   {
+    "step": 1,
+    "rule": "603.2d",
+    "status": "supported",
+    "note": "Teysa's 'triggers an additional time' gives two Celebrant instances. This matches the Teysa ruling (2019-01-25) that she affects triggers 'when that creature dies'."
+   },
+   {
+    "step": 2,
+    "rule": "405.5",
+    "status": "supported",
+    "note": ""
+   },
+   {
+    "step": 2,
+    "rule": "117.4",
+    "status": "supported",
+    "note": ""
+   },
+   {
+    "step": 3,
+    "rule": "614.1a",
+    "status": "supported",
+    "note": "Bloodletter's 'instead' makes it a replacement effect."
+   },
+   {
+    "step": 3,
+    "rule": "614.6",
+    "status": "supported",
+    "note": ""
+   },
+   {
+    "step": 3,
+    "rule": "614.5",
+    "status": "supported",
+    "note": "One Bloodletter means one doubling per loss event. The claim does not need more than that."
+   },
+   {
+    "step": 3,
+    "rule": "119.3",
+    "status": "supported",
+    "note": "Your gain of 1 is not modified. This is consistent with the Bloodletter ruling (2023-11-10), which by analogy says you 'still gain only 1 life'."
+   },
+   {
+    "step": 4,
+    "rule": "119.9",
+    "status": "supported",
+    "note": "One gain event gives one Blight-Priest trigger and one Vito trigger. This matches the Blight-Priest ruling (2024-11-08): 'triggers just once for each life-gaining event'."
+   },
+   {
+    "step": 4,
+    "rule": "603.2c",
+    "status": "supported",
+    "note": "Teysa's exclusion is correct: the trigger event is a life gain, not a death. This matches the Teysa ruling (2019-01-25) that 'An ability that triggers on an event that causes a creature to die doesn't trigger twice'."
+   },
+   {
+    "step": 4,
+    "rule": "603.2",
+    "status": "supported",
+    "note": ""
+   },
+   {
+    "step": 5,
+    "rule": "704.3",
+    "status": "supported",
+    "note": "SBA check, then waiting triggers go on the stack, then priority. The sequence is stated correctly."
+   },
+   {
+    "step": 5,
+    "rule": "704.5a",
+    "status": "supported",
+    "note": "No one is at 0 or less."
+   },
+   {
+    "step": 5,
+    "rule": "603.3b",
+    "status": "supported",
+    "note": "Controller orders their own simultaneous triggers."
+   },
+   {
+    "step": 5,
+    "rule": "115.1",
+    "status": "supported",
+    "note": "Vito's target is chosen as the trigger is put on the stack."
+   },
+   {
+    "step": 5,
+    "rule": "603.3",
+    "status": "supported",
+    "note": ""
+   },
+   {
+    "step": 6,
+    "rule": "608.2b",
+    "status": "supported",
+    "note": "Opponent A is still a legal target. Round 2: the amount (1) now rests on Vito's oracle text, which is correct; 608.2h has been dropped."
+   },
+   {
+    "step": 6,
+    "rule": "614.1a",
+    "status": "supported",
+    "note": "Bloodletter doubles Vito's 1 to 2. The Vito ruling (2020-06-23) confirms Vito deals no damage, so lifelink gives no gain and nothing new triggers."
+   },
+   {
+    "step": 6,
+    "rule": "405.5",
+    "status": "supported",
+    "note": ""
+   },
+   {
+    "step": 7,
+    "rule": "614.6",
+    "status": "supported",
+    "note": "The modified loss 'may in turn trigger abilities'. Enumerated over the board (Bloodletter, Teysa, Celebrant, Blight-Priest, Vito, Ashnod's Altar): nothing triggers on an opponent losing life, so there is no loop. This is consistent with the Vito ruling (2020-06-23), which says a loop needs an Exquisite Blood-style piece."
+   },
+   {
+    "step": 7,
+    "rule": "117.4",
+    "status": "supported",
+    "note": ""
+   },
+   {
+    "step": 7,
+    "rule": "704.5a",
+    "status": "supported",
+    "note": "Cited without being narrated as an SBA check. No one is near 0, so it is harmless."
+   },
+   {
+    "step": 8,
+    "rule": "405.5",
+    "status": "supported",
+    "note": ""
+   },
+   {
+    "step": 8,
+    "rule": "614.1a",
+    "status": "supported",
+    "note": ""
+   },
+   {
+    "step": 8,
+    "rule": "614.5",
+    "status": "supported",
+    "note": ""
+   },
+   {
+    "step": 9,
+    "rule": "119.9",
+    "status": "supported",
+    "note": ""
+   },
+   {
+    "step": 9,
+    "rule": "603.2c",
+    "status": "supported",
+    "note": ""
+   },
+   {
+    "step": 9,
+    "rule": "603.3b",
+    "status": "supported",
+    "note": ""
+   },
+   {
+    "step": 9,
+    "rule": "704.3",
+    "status": "supported",
+    "note": ""
+   },
+   {
+    "step": 10,
+    "rule": "117.4",
+    "status": "supported",
+    "note": ""
+   },
+   {
+    "step": 10,
+    "rule": "117.3b",
+    "status": "supported",
+    "note": ""
+   },
+   {
+    "step": 10,
+    "rule": "614.6",
+    "status": "supported",
+    "note": "Per-seat figures check out: A 28, B 32, C 32. Round 2: the pod total now reads 28 (Celebrant 12 + Blight-Priest 12 + Vito 4) in both summary sentences, which matches the per-seat sum and scenario-facts drain_arithmetic (3 opponents)."
+   }
+  ],
+  "iterations": 2
+ }
+}
