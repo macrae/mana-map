@@ -270,5 +270,110 @@
     "v": 1,
     "built_at": "2026-12-01T11:37:14-08:00",
     "facts": 15
-  }
+  },
+  "superseded_facts": [
+    {
+      "id": "S-df38bccb-01",
+      "kind": "record",
+      "text": "8 game(s): 1W 5L; how they ended: wipe 3, combo 1, raced 1, stalled 1, won 1; not yet debriefed: 007",
+      "tier": "data",
+      "source": "log.jsonl + log_causes.json",
+      "as_of": "2026-11-12",
+      "n": 8,
+      "figure": {
+        "win": 1,
+        "loss": 5
+      },
+      "superseded_on": "2026-12-01",
+      "superseded_by_list": "950e63a1ae0f35f953af09b6c4b1ab7059a24824194880516eec9758c4cb5f75"
+    },
+    {
+      "id": "S-df38bccb-05",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: Welcoming Vampire (0.93), Caretaker's Talent (0.91), Phyrexian Arena (0.90)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "Trouble in Pairs",
+      "neighbours": [
+        {
+          "name": "Welcoming Vampire",
+          "score": 0.9297
+        },
+        {
+          "name": "Caretaker's Talent",
+          "score": 0.9076
+        },
+        {
+          "name": "Phyrexian Arena",
+          "score": 0.897
+        }
+      ],
+      "superseded_on": "2026-12-01",
+      "superseded_by_list": "950e63a1ae0f35f953af09b6c4b1ab7059a24824194880516eec9758c4cb5f75"
+    },
+    {
+      "id": "S-df38bccb-08",
+      "kind": "goldfish_profile",
+      "text": "goldfish, 1 of 1 named card(s) read: 7 rows better, 7 worse, 4 no call over 10000 paired games. No blockers, no removal, no opponents: the rows are one input, never the call.",
+      "tier": "data",
+      "source": "branches/threat-v1/net_change.json",
+      "instrument": "goldfish",
+      "current": true,
+      "coverage_share": 1.0,
+      "n": 10000,
+      "superseded_on": "2026-12-01",
+      "superseded_by_list": "950e63a1ae0f35f953af09b6c4b1ab7059a24824194880516eec9758c4cb5f75"
+    },
+    {
+      "id": "S-df38bccb-09",
+      "kind": "goldfish_row",
+      "text": "damage @T10: 44.71 -> 38.01, a change of -6.70 (-15%) [-7.5887, -5.8175] — worse",
+      "tier": "data",
+      "source": "branches/threat-v1/net_change.json#damage @T10",
+      "instrument": "goldfish",
+      "figure": -6.7031,
+      "ci95": [
+        -7.5887,
+        -5.8175
+      ],
+      "measure": "damage @T10",
+      "verdict": "worse",
+      "superseded_on": "2026-12-01",
+      "superseded_by_list": "950e63a1ae0f35f953af09b6c4b1ab7059a24824194880516eec9758c4cb5f75"
+    },
+    {
+      "id": "S-df38bccb-11",
+      "kind": "goldfish_row",
+      "text": "board power @T6: 11.70 -> 9.99, a change of -1.72 (-15%) [-1.8985, -1.5385] — worse",
+      "tier": "data",
+      "source": "branches/threat-v1/net_change.json#board power @T6",
+      "instrument": "goldfish",
+      "figure": -1.7185,
+      "ci95": [
+        -1.8985,
+        -1.5385
+      ],
+      "measure": "board power @T6",
+      "verdict": "worse",
+      "superseded_on": "2026-12-01",
+      "superseded_by_list": "950e63a1ae0f35f953af09b6c4b1ab7059a24824194880516eec9758c4cb5f75"
+    },
+    {
+      "id": "S-df38bccb-12",
+      "kind": "goldfish_row",
+      "text": "extra cards by T8: 2.94 -> 2.59, a change of -0.35 (-12%) [-0.43, -0.2736] — worse",
+      "tier": "data",
+      "source": "branches/threat-v1/net_change.json#extra cards by T8",
+      "instrument": "goldfish",
+      "figure": -0.3518,
+      "ci95": [
+        -0.43,
+        -0.2736
+      ],
+      "measure": "extra cards by T8",
+      "verdict": "worse",
+      "superseded_on": "2026-12-01",
+      "superseded_by_list": "950e63a1ae0f35f953af09b6c4b1ab7059a24824194880516eec9758c4cb5f75"
+    }
+  ]
 }

@@ -265,7 +265,41 @@ def _branch_exists(slug, branch):
 # ── the authored half ─────────────────────────────────────────────────────────
 
 AUTHORED = ("question", "cards", "swap", "contributions", "call", "opened", "decided_at",
-            "backfilled", "slug_name")
+            "backfilled", "slug_name", "superseded_facts")
+
+
+def cited_fact_ids(doc):
+    """Every fact id an answer or the reading cites."""
+    ids = set(FACT_ID_RE.findall(str((doc.get("call") or {}).get("reading") or "")))
+    for c in doc.get("contributions") or []:
+        ids |= set((c.get("cites") or {}).get("facts") or [])
+    return ids
+
+
+def carry_superseded(previous, fresh):
+    """A recompute re-hashes every fact id on the list it reads, so the facts the agents
+    cited would vanish and their answers dangle (edgar study 022, 2026-12-01: `propose`
+    advised `facts --write --force` after the swap was staged, and seven citations broke).
+    Keep every cited fact the fresh skeleton lost under `superseded_facts`, stamped with
+    the day and the list that replaced it. Returns the ids carried."""
+    fresh_ids = {f["id"] for f in fresh.get("facts") or []}
+    old = {f["id"]: f for f in (previous.get("superseded_facts") or []) + (previous.get("facts") or [])
+           if isinstance(f, dict) and f.get("id")}
+    keep, carried = [], []
+    for fid in sorted(cited_fact_ids(previous)):
+        if fid in fresh_ids or fid not in old:
+            continue
+        f = dict(old[fid])
+        if "superseded_on" not in f:
+            f["superseded_on"] = _today()
+            f["superseded_by_list"] = fresh.get("decklist_sha256")
+            carried.append(fid)
+        keep.append(f)
+    if keep:
+        fresh["superseded_facts"] = keep
+    else:
+        fresh.pop("superseded_facts", None)
+    return carried
 
 
 def with_authored(doc, previous):
@@ -495,6 +529,9 @@ def main(args):
             if is_frozen(doc) and not getattr(args, "force", False):
                 raise SystemExit(f"study {ref} is decided ({doc.get('decided_at')}) and its facts are the record "
                                  f"the call rested on — `--force` to recompute them anyway")
+            kept = carry_superseded(doc, fresh)
+            if kept:
+                print(f"  kept {len(kept)} cited fact(s) the recompute superseded: {', '.join(kept)}")
             print(f"  wrote {write(slug, fresh)}")
         return
 

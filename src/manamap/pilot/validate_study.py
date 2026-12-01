@@ -78,6 +78,20 @@ def validate(doc, slug=None, strict=False):
             if f["id"] in facts:
                 errors.append(f"fact id {f['id']} appears twice")
             facts[f["id"]] = f
+    # THE FACTS A RECOMPUTE SUPERSEDED (2026-12-01): `study facts --write --force` re-hashes every
+    # id on the moved list, so the facts the agents cited are kept beside the fresh ones under
+    # `superseded_facts` -- the record the answers rested on. A citation may resolve to either;
+    # the goldfish's coverage rules read only the current facts.
+    cited_pool = dict(facts)
+    for i, f in enumerate(doc.get("superseded_facts") or []):
+        if not isinstance(f, dict) or not st.FACT_ID_RE.fullmatch(str(f.get("id") or "")):
+            errors.append(f"superseded_facts[{i}] has no fact id of the form S-<sha8>-NN")
+            continue
+        if not f.get("text"):
+            errors.append(f"superseded_facts[{i}]: no 'text'")
+        if f["id"] in cited_pool:
+            errors.append(f"fact id {f['id']} is both current and superseded")
+        cited_pool[f["id"]] = f
 
     # the call
     call = doc.get("call") or {}
@@ -112,13 +126,15 @@ def validate(doc, slug=None, strict=False):
     reading = str(call.get("reading") or "")
     if reading:
         cited = set(st.FACT_ID_RE.findall(reading))
-        missing = sorted(c for c in cited if c not in facts)
+        missing = sorted(c for c in cited if c not in cited_pool)
         if missing:
             errors.append(f"call.reading cites {missing} — not a fact of this study")
         allowed = set()
         for c in cited:
-            if c in facts:
-                allowed |= numbers_in({k: v for k, v in facts[c].items() if k not in ("id", "kind", "source", "stamp")})
+            if c in cited_pool:
+                allowed |= numbers_in({k: v for k, v in cited_pool[c].items()
+                                       if k not in ("id", "kind", "source", "stamp", "superseded_on",
+                                                    "superseded_by_list")})
         # the ids themselves carry digits (`S-1a9fa010-08`); scan the prose without them
         for m in _NUM.finditer(st.FACT_ID_RE.sub(" ", reading)):
             v = round(float(m.group(1)), 4)
@@ -135,7 +151,7 @@ def validate(doc, slug=None, strict=False):
             errors.append(f"{where}: empty text")
         cites = c.get("cites") or {}
         for fid in cites.get("facts") or []:
-            if fid not in facts:
+            if fid not in cited_pool:
                 errors.append(f"{where} cites fact {fid} — not a fact of this study")
         for s_ in cites.get("strategy") or []:
             if not STRATEGY_ID_RE.match(s_):

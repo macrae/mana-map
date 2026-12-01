@@ -327,3 +327,37 @@ def test_a_scoped_restamp_never_writes_the_fleet_file(deck, monkeypatch):
     monkeypatch.setattr("manamap.pilot.deck_manifest.write_manifest", lambda *a, **k: None)
     restamp.run(quiet=True, slug="x")
     assert wrote == []
+
+
+def test_a_forced_recompute_keeps_the_facts_the_answers_cited(deck):
+    """edgar study 022 (2026-12-01): approved, installed, THEN the swap was staged; `propose`
+    refused the moved list and advised `facts --write --force`, which re-hashed every id on
+    the new list and stranded seven citations. A recompute keeps each cited fact it loses under
+    `superseded_facts`, and the gate resolves a citation to either. Proved by re-introducing
+    the bug: drop `carry_superseded` from the facts write and this reds."""
+    doc = _study(deck)
+    fid = doc["facts"][0]["id"]
+    doc["contributions"].append({"agent": "deck-doctor", "text": f"per {fid}, yes",
+                                 "cites": {"facts": [fid], "strategy": [], "rules": []}})
+    st.set_call(doc, "approve", ["pilot", "deck-doctor"], "yes, put it in")
+    st.write("x", doc)
+    st.install("x", doc["id"])
+    b = deck / "branches" / "b1"                        # the swap was staged after the call
+    (b / "decklist.txt").write_text((b / "decklist.txt").read_text() + "1 Silence\n")
+    cards = json.loads((b / "cards.json").read_text())
+    cards["decklist_sha256"] = "d" * 64
+    (b / "cards.json").write_text(json.dumps(cards))
+    args = type("A", (), {"slug": "x", "action": "facts", "ref": doc["id"], "write": True, "force": True,
+                          "as_json": False})()
+    st.main(args)
+    after = st.read("x", doc["id"])
+    assert fid not in {f["id"] for f in after["facts"]}, "the recompute re-hashed the ids (the premise)"
+    kept = {f["id"]: f for f in after.get("superseded_facts") or []}
+    assert fid in kept and kept[fid]["superseded_on"], "the cited fact is kept, dated"
+    errors, _ = vs.validate(after, "x")
+    assert not [e for e in errors if "not a fact of this study" in e], errors
+    # a second recompute keeps it once, never re-stamped
+    st.main(args)
+    again = st.read("x", doc["id"])
+    assert [f["id"] for f in again["superseded_facts"]] == [fid]
+    assert again["superseded_facts"][0]["superseded_on"] == kept[fid]["superseded_on"]
