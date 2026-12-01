@@ -16,11 +16,7 @@
     "complete": 18,
     "of": 19,
     "stale": [],
-    "older_model": [
-      "goldfish",
-      "mana",
-      "benchmark"
-    ],
+    "older_model": [],
     "invalid": [],
     "verified": true,
     "missing": [
@@ -40,25 +36,24 @@
       "name": "b3-v1",
       "opened": "2026-11-12",
       "why": "HELIOD TO BRACKET 3 (the pilot, 2026-11-12): v1.4.0 read B4 only for eight Game Changers; keep Rhystic Study, Smothering Tithe, Mystical Tutor. A group-hug deck with a light pillow fort and kills that overlap, so drawing into one draws into the next. As of 2026-11-13 the branch is twenty-eight out, twenty-eight in against the sleeved v1.4.0. THE CORE METRIC is Heliod's generic discount: cards opponents draw this turn. Every-player X draws (Prosperity, Fascination, Folio of Fancies, Vision Skeins) beat targeted ones; Mathemagics is exponential; Forced Fruition makes every opponent spell a seven-card draw. KILLS: Approach of the Second Sun (Mystical Tutor, Personal Tutor, Solve the Equation, Long-Term Plans, Dig Through Time on the top seven, Top, Scroll Rack; Mystic Sanctuary rebuys a countered copy; Teferi, Silence, Pact of Negation protect the win; stack 007); the Crawlers (Scrawling: each opponent draw costs a life; Psychosis: each of your draws costs every opponent a life) with Teferi's Ageless Insight and Bard, King of Dale doubling your draws; two three-card infinites on Smothering Tithe (Bard + Gleaming Splendor; Faerie Mastermind + Mirrormade); Walking Ballista as the mana sink. FORT: Ghostly Prison, Propaganda, Sphere of Safety, The Second Doctor. ANSWERS: Supreme Verdict, Austere Command, Winds of Abandon, Soul-Guide Lantern. MANA: thirty-five lands, blue-weighted (Sea of Clouds, Floodfarm Verge, Islands for Plains and Reliquary Tower). Pilot's rules: no mill or Laboratory Maniac win line; Dig Through Time and Walking Ballista stay; no two-card infinites (Isochron Scepter + Dramatic Reversal stays out).",
-      "state": "PROPOSED · STALE",
-      "state_why": "the list has changed since it was proposed — re-run `net-change` and propose again, or `unstage` back to what was accepted",
+      "state": "PROPOSED",
+      "state_why": "accepted as v2.0.0 — `deck-branch heliod merge b3-v1 --write` on the pilot's word",
       "base_moved": null,
       "proposal": {
-        "at": "2026-11-23",
+        "at": "2026-11-30",
         "as_version": "v2.0.0",
         "why": "the pilot, 2026-11-23: 'do steps 1 — 3 please' — Heliod down to bracket three as an Approach deck with game-winning discounts: Approach found and cast twice (Venser, Remand), Heliod's flash window forcing big table draws into huge discounts, Triskaidekaphile and Walking Ballista as further kills, the Tithe infinites as a bonus; the land pass (study 004) last; studies 001-006 all decided; net-change killed by T10 +13.2 pts [+11.9, +14.5]",
         "base_version": 12,
-        "decklist_sha256": "31a9248dfb79e06ef365accf82815a01fa1d23c33d9531552c8f171c26cfaaef",
+        "decklist_sha256": "af955bed48de85e0ef83e88b102edba4eb6ee759eca13a1cf47c9b9cac13c37a",
         "accepted_on": {
-          "study": "004",
-          "question": "The land pass on b3-v1: Island to Prismatic Vista, Island to Plains, or a 36th land for Stroke of Genius?",
+          "study": "010",
+          "question": "if we kept Loran then she becomes reuabel artifact/enchantment removal with displacer kitten :)",
           "decision": "approve",
           "decided_by": [
-            "pilot",
-            "goldfish"
+            "pilot"
           ],
-          "pilot_words": "run b3-v1's land pass / sure [three Islands for Port Town, City of Brass and Exotic Orchard]",
-          "decklist_sha256": "7f98f26217b5cfca571700026b38171569f34f5498228aa10c9c9786ac4647ab",
+          "pilot_words": "Loran back in, kitten for An Offer, next card coming",
+          "decklist_sha256": "535dd52b1ce105d0b89f000e287513c05a6bb99741022cfebd75de908e2efd3b",
           "instrument": {
             "state": "profile only",
             "objective": null,
@@ -67,13 +62,47 @@
             "harness": {
               "cast_proofs": null,
               "iterations": 10000,
-              "model_version": "459f6eb75186",
+              "model_version": "112c3a86ce7c",
               "seed": 20260826
             },
-            "decklist_sha256": "31a9248dfb79e06ef365accf82815a01fa1d23c33d9531552c8f171c26cfaaef",
+            "decklist_sha256": "af955bed48de85e0ef83e88b102edba4eb6ee759eca13a1cf47c9b9cac13c37a",
             "current": true
           }
-        }
+        },
+        "history": [
+          {
+            "at": "2026-11-23",
+            "as_version": "v2.0.0",
+            "why": "the pilot, 2026-11-23: 'do steps 1 — 3 please' — Heliod down to bracket three as an Approach deck with game-winning discounts: Approach found and cast twice (Venser, Remand), Heliod's flash window forcing big table draws into huge discounts, Triskaidekaphile and Walking Ballista as further kills, the Tithe infinites as a bonus; the land pass (study 004) last; studies 001-006 all decided; net-change killed by T10 +13.2 pts [+11.9, +14.5]",
+            "base_version": 12,
+            "decklist_sha256": "31a9248dfb79e06ef365accf82815a01fa1d23c33d9531552c8f171c26cfaaef",
+            "accepted_on": {
+              "study": "004",
+              "question": "The land pass on b3-v1: Island to Prismatic Vista, Island to Plains, or a 36th land for Stroke of Genius?",
+              "decision": "approve",
+              "decided_by": [
+                "pilot",
+                "goldfish"
+              ],
+              "pilot_words": "run b3-v1's land pass / sure [three Islands for Port Town, City of Brass and Exotic Orchard]",
+              "decklist_sha256": "7f98f26217b5cfca571700026b38171569f34f5498228aa10c9c9786ac4647ab",
+              "instrument": {
+                "state": "profile only",
+                "objective": null,
+                "grade": null,
+                "reading": null,
+                "harness": {
+                  "cast_proofs": null,
+                  "iterations": 10000,
+                  "model_version": "459f6eb75186",
+                  "seed": 20260826
+                },
+                "decklist_sha256": "31a9248dfb79e06ef365accf82815a01fa1d23c33d9531552c8f171c26cfaaef",
+                "current": true
+              }
+            }
+          }
+        ]
       },
       "base_version": 12,
       "size": 100,
@@ -3997,7 +4026,7 @@
   },
   "experiments": null,
   "decisions": {
-    "count": 8,
+    "count": 9,
     "awaiting_outcome": [
       {
         "id": "001",
@@ -4103,9 +4132,8 @@
     ]
   },
   "next": [
-    "measured under an older simulator: goldfish, mana, benchmark — the figures were right when taken; `manamap pilot regen --slug heliod` re-reads them when you want, never on its own",
     "1 logged game(s) not yet debriefed (003) — `/debrief heliod`",
-    "`b3-v1` was proposed as v2.0.0 and the list has changed since — recompute its study's facts (`study heliod facts <NNN> --write --force`), read them, and propose again with `--study`, or `deck-branch heliod withdraw b3-v1`",
+    "`b3-v1` is PROPOSED as v2.0.0 — when the list is in the sleeves, `manamap pilot deck-branch heliod merge b3-v1 --write`",
     "diagnosis.json describes an older list — `/diagnose-deck heliod`",
     "open questions routed: diagnose ×2, goldfish ×4, research-strategy ×3, resolve-stack ×9"
   ],
