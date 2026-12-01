@@ -487,6 +487,16 @@ def test_the_paste_back_keeps_every_protected_pixel_whatever_the_model_did(priva
         polish.polish("demo", card, go=True, post=lambda *a, **k: Resp(), key="t")   # never paid twice
 
 
+def test_qa_rules_fit_treats_no_rules_text_as_absent_not_zero():
+    """A basic land has no rules text, so the frame records fs=None; QA failed Bodega Bay
+    Marsh on it ("rules text shrank to Noneem"). Absent is not zero; a real shrink still fails."""
+    from manamap.studio import polish
+    assert polish.rules_fit_fails({"fs": None}) == []
+    assert polish.rules_fit_fails({}) == []
+    assert polish.rules_fit_fails({"fs": 0.9}) == []
+    assert polish.rules_fit_fails({"fs": 0.5}) != []
+
+
 def test_the_print_file_carries_an_eighth_inch_of_black_bleed(private):
     from PIL import Image
 

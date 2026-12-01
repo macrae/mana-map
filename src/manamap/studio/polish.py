@@ -390,6 +390,16 @@ def touchup_main(args) -> int:
 
 # --- 9. QA and the print render ---------------------------------------------------------
 
+def rules_fit_fails(regions: dict) -> list[str]:
+    """The rules-text fit check. `fs` is the font size the frame shrank the rules to; it is
+    ABSENT (None) when the card has no rules text to fit -- a basic land's text box holds only
+    its mana symbol -- and absent is not zero, so there is nothing to fail."""
+    fs = regions.get("fs")
+    if fs is not None and fs < MIN_FS:
+        return [f"rules text shrank to {fs}em (< {MIN_FS})"]
+    return []
+
+
 def qa(slug: str, card: dict) -> list[str]:
     """[] when the card is ready for Sean's final sign-off; else every reason it is not."""
     from PIL import Image, ImageChops
@@ -406,8 +416,7 @@ def qa(slug: str, card: dict) -> list[str]:
         return fails + ["not framed with the current art"]
     if regions.get("art") != pick:
         fails.append("the frame was rendered with a different pick")
-    if (regions.get("fs") or 0) < MIN_FS:
-        fails.append(f"rules text shrank to {regions.get('fs')}em (< {MIN_FS})")
+    fails += rules_fit_fails(regions)
     rec = latest(slug, card)
     if not rec:
         return fails + ["not polished (or polished from an older frame)"]
