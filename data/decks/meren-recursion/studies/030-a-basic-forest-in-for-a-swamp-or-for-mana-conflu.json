@@ -1,0 +1,543 @@
+{
+  "id": "030",
+  "slug": "meren-recursion",
+  "branch": null,
+  "question": "a basic Forest in for a Swamp (or for Mana Confluence / Exotic Orchard), so Misty Rainforest and Wooded Foothills have a basic to fetch; the pilot asked whether off-colour fetches should be basics instead",
+  "opened": "2026-11-30",
+  "decided_at": "2026-11-30",
+  "cards": [
+    "Swamp",
+    "Forest",
+    "Misty Rainforest",
+    "Wooded Foothills",
+    "Bloodstained Mire",
+    "Polluted Delta"
+  ],
+  "swap": {
+    "out": "Swamp",
+    "in": "Forest"
+  },
+  "contributions": [
+    {
+      "agent": "strategist",
+      "model": "sonnet",
+      "text": "Answer: yes, one basic Forest is worth having, and it should replace Exotic Orchard. This is argument, not measurement, and the stakes are small.\n\n- **Evidence (study 030 facts):** the list has 3 basic Swamps plus 1 Swamp (ECL) and no basic Forest (S-bea20c09-15). The recon puts basic Forests in 99% of aggregate Upgraded lists. Misty Rainforest and Wooded Foothills find only Overgrown Tomb, Underground Mortuary and Festering Thicket (S-…-18, -22).\n- **Evidence:** Verdant Catacombs and Sakura-Tribe Elder can also use a basic Forest. With none, Elder can only fetch a Swamp, so green fixing from it is capped at the 3 duals (Elder's reach is from the decklist and card text).\n- **Whiff risk, argument:** both fetches whiff only after all three typed duals are drawn, fetched or exiled. That is real but rare, and the pilot already accepted these fetches for landfall and Sylvan Library. A basic Forest also survives nonbasic hate (Blood Moon-style, Wasteland, Field of Ruin) and becomes a Swamp under Urborg.\n- **Which slot, argument:**\n  - Keep the Swamps. Cabal Coffers counts them, and Urborg only makes lands Swamps once it is out (S-…-05).\n  - Keep Mana Confluence. It is a true B/G dual, though it costs 1 life per tap.\n  - Exotic Orchard is the weakest slot. It makes only colours an opponent's land can make, and it is a dead land if the table's lands don't produce B or G. strategy:deckbuilding.mana-base says \"a utility land that can't produce the colour you need is not a source\". Orchard gives a reliable source only if opponents happen to have B/G, which is unknown here.\n  - Orchard → Forest keeps the land count at 35, and green is the secondary colour, so it loses little.\n- **Limits:** the goldfish cannot rank two lands that make the same colours (CLAUDE.md gotcha), so there is no number to quote. `manamap pilot mana-analysis meren-recursion` is the only evidence that could settle it. strategy:deckbuilding.mana-base.color-sources gives only a source-budget frame and does not address basics versus fetches. strategy:sixty-card.taplands is not relevant here.\n- **Caveat:** if the pilot's usual tables are known to run B/G or many colours, Orchard is a decent source and \"no change\" is just as defensible. Given his \"only clear upgrades\" rule, this is a mild swap, not an obvious one.\n\nopen: does `mana-analysis` show Orchard's real B/G production against the standard-v3 pod? That would turn the Orchard call from argument into evidence.\n\nRecommendation: swap Exotic Orchard for a basic Forest, keeping 35 lands (no change is a close second).\n\nran:\n.venv/bin/manamap pilot study meren-recursion show 030 --facts\n.venv/bin/manamap pilot query-strategy \"basic land count fetchland thinning colour sources two colour deck\" --json\n.venv/bin/manamap pilot query-strategy \"fixing consistency mana base colour requirements\" --json\n.venv/bin/manamap pilot context meren-recursion --slice summary cards\ngrep of data/decks/meren-recursion/decklist.txt",
+      "cites": {
+        "facts": [
+          "S-bea20c09-15"
+        ],
+        "strategy": [
+          "strategy:deckbuilding.mana-base",
+          "strategy:deckbuilding.mana-base.color-sources",
+          "strategy:sixty-card.taplands"
+        ],
+        "rules": []
+      },
+      "added_at": "2026-11-30T16:40:25-08:00",
+      "from": "data/decks/meren-recursion/.agent-out/strategist-study030.md"
+    }
+  ],
+  "call": {
+    "decision": "no-change",
+    "decided_by": [
+      "pilot",
+      "strategist"
+    ],
+    "pilot_words": "ok, so keep it as is then?",
+    "reading": "Keep the four off-colour fetches and the land base as it is. Each fetch finds a Swamp or a Swamp Forest dual, doubles landfall and shuffles for Sylvan Library. A basic Forest for Exotic Orchard was argued as mild by the strategist, but black is the short colour and Orchard counts toward it, so the trade is not a clear upgrade.",
+    "at": "2026-11-30"
+  },
+  "slug_name": "a-basic-forest-in-for-a-swamp-or-for-mana-conflu",
+  "facts": [
+    {
+      "id": "S-bea20c09-01",
+      "kind": "record",
+      "text": "no games logged",
+      "tier": "data",
+      "source": "log.jsonl"
+    },
+    {
+      "id": "S-bea20c09-02",
+      "kind": "recon",
+      "text": "recon as of 2026-11-23: The aggregate bracket-3 list (EDHREC 'Upgraded', 2,710 decks) is a creature-dense sacrifice/reanimator deck: about 37 creatures and 35 lands. Its staples are cheap bodies whose value repeats on every Meren return. Those are ramp bodies (Sakura-Tribe Elder 89%)",
+      "tier": "coach",
+      "source": "deck_recon.json",
+      "as_of": "2026-11-23"
+    },
+    {
+      "id": "S-bea20c09-03",
+      "kind": "oracle",
+      "text": "Basic Land — Swamp — ({T}: Add {B}.)",
+      "tier": "data",
+      "source": "cards.json",
+      "card": "Swamp"
+    },
+    {
+      "id": "S-bea20c09-04",
+      "kind": "context",
+      "text": "CONTEXT plays: Sakura-Tribe Elder fetches lands, and the basic Swamps are there for it.",
+      "tier": "coach",
+      "source": "CONTEXT.md#plays",
+      "card": "Swamp"
+    },
+    {
+      "id": "S-bea20c09-05",
+      "kind": "context",
+      "text": "CONTEXT plays: Cabal Coffers makes a lot of black mana off the Swamp count, and Urborg, Tomb of Yawgmoth makes every land a Swamp.",
+      "tier": "coach",
+      "source": "CONTEXT.md#plays",
+      "card": "Swamp"
+    },
+    {
+      "id": "S-bea20c09-06",
+      "kind": "context",
+      "text": "CONTEXT pilot: Graveyard hate and a lack of Meren protection were the exposures, so Golgari Charm and Tamiyo's Safekeeping came in for Toxic Deluge and Final Parting, and a Forest became a Swamp.",
+      "tier": "coach",
+      "source": "CONTEXT.md#pilot",
+      "card": "Swamp"
+    },
+    {
+      "id": "S-bea20c09-07",
+      "kind": "context",
+      "text": "CONTEXT cards: It is a black source that almost always enters untapped, with four Swamps, the Swamp-typed duals, Urborg and seven fetches to make it so.",
+      "tier": "coach",
+      "source": "CONTEXT.md#cards",
+      "card": "Swamp"
+    },
+    {
+      "id": "S-bea20c09-08",
+      "kind": "context",
+      "text": "CONTEXT cards: Thirty-five lands, four of them plain Swamps.",
+      "tier": "coach",
+      "source": "CONTEXT.md#cards",
+      "card": "Swamp"
+    },
+    {
+      "id": "S-bea20c09-09",
+      "kind": "price",
+      "text": "$0.15 NM ((TLA) 284) as of 2026-11-14",
+      "tier": "data",
+      "source": "prices.json",
+      "card": "Swamp",
+      "as_of": "2026-11-14",
+      "figure": 0.15
+    },
+    {
+      "id": "S-bea20c09-10",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: Wastewood Verge (0.98), Tainted Wood (0.98), Twilight Mire (0.97)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "Swamp",
+      "neighbours": [
+        {
+          "name": "Wastewood Verge",
+          "score": 0.979
+        },
+        {
+          "name": "Tainted Wood",
+          "score": 0.9776
+        },
+        {
+          "name": "Twilight Mire",
+          "score": 0.9724
+        }
+      ]
+    },
+    {
+      "id": "S-bea20c09-11",
+      "kind": "coverage",
+      "text": "goldfish: seen",
+      "tier": "data",
+      "source": "model_coverage.card_state",
+      "card": "Swamp",
+      "state": "seen",
+      "channels": [
+        "mana"
+      ]
+    },
+    {
+      "id": "S-bea20c09-12",
+      "kind": "oracle",
+      "text": "Basic Land — Forest — ({T}: Add {G}.)",
+      "tier": "data",
+      "source": "cards.csv",
+      "card": "Forest"
+    },
+    {
+      "id": "S-bea20c09-13",
+      "kind": "context",
+      "text": "CONTEXT pilot: Graveyard hate and a lack of Meren protection were the exposures, so Golgari Charm and Tamiyo's Safekeeping came in for Toxic Deluge and Final Parting, and a Forest became a Swamp.",
+      "tier": "coach",
+      "source": "CONTEXT.md#pilot",
+      "card": "Forest"
+    },
+    {
+      "id": "S-bea20c09-14",
+      "kind": "context",
+      "text": "CONTEXT cards: Agadeem's Awakening // Agadeem, the Undercrypt, Bloodstained Mire, Blooming Marsh, Bojuka Bog, Cabal Coffers, Castle Locthwain, Command Tower, Deathcap Glade, Exotic Orchard, Fabled Passage, Festering Thicket, High Ma…",
+      "tier": "coach",
+      "source": "CONTEXT.md#cards",
+      "card": "Forest"
+    },
+    {
+      "id": "S-bea20c09-15",
+      "kind": "recon",
+      "text": "recon (2026-11-23): Typical Upgraded mana differs from this list in two places. It runs basic Forests (listed at 99%; this 99 has none) and a 2-mana rock (Arcane Signet 53%). Golgari Rot Farm (40%) is common.",
+      "tier": "coach",
+      "source": "deck_recon.json",
+      "card": "Forest",
+      "as_of": "2026-11-23",
+      "confidence": "one source"
+    },
+    {
+      "id": "S-bea20c09-16",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: Swamp (0.99), Wastewood Verge (0.97), Twilight Mire (0.97)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "Forest",
+      "neighbours": [
+        {
+          "name": "Swamp",
+          "score": 0.9904
+        },
+        {
+          "name": "Wastewood Verge",
+          "score": 0.9747
+        },
+        {
+          "name": "Twilight Mire",
+          "score": 0.9725
+        }
+      ]
+    },
+    {
+      "id": "S-bea20c09-17",
+      "kind": "coverage",
+      "text": "goldfish: seen",
+      "tier": "data",
+      "source": "model_coverage.card_state",
+      "card": "Forest",
+      "state": "seen",
+      "channels": [
+        "mana"
+      ]
+    },
+    {
+      "id": "S-bea20c09-18",
+      "kind": "oracle",
+      "text": "Land — {T}, Pay 1 life, Sacrifice this land: Search your library for a Forest or Island card, put it onto the battlefield, then shuffle.",
+      "tier": "data",
+      "source": "cards.json",
+      "card": "Misty Rainforest"
+    },
+    {
+      "id": "S-bea20c09-19",
+      "kind": "context",
+      "text": "CONTEXT cards: Agadeem's Awakening // Agadeem, the Undercrypt, Bloodstained Mire, Blooming Marsh, Bojuka Bog, Cabal Coffers, Castle Locthwain, Command Tower, Deathcap Glade, Exotic Orchard, Fabled Passage, Festering Thicket, High Ma…",
+      "tier": "coach",
+      "source": "CONTEXT.md#cards",
+      "card": "Misty Rainforest"
+    },
+    {
+      "id": "S-bea20c09-20",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: Verdant Catacombs (1.00), Wooded Foothills (1.00), Polluted Delta (1.00)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "Misty Rainforest",
+      "neighbours": [
+        {
+          "name": "Verdant Catacombs",
+          "score": 0.9986
+        },
+        {
+          "name": "Wooded Foothills",
+          "score": 0.9984
+        },
+        {
+          "name": "Polluted Delta",
+          "score": 0.9977
+        }
+      ]
+    },
+    {
+      "id": "S-bea20c09-21",
+      "kind": "coverage",
+      "text": "goldfish: seen",
+      "tier": "data",
+      "source": "model_coverage.card_state",
+      "card": "Misty Rainforest",
+      "state": "seen",
+      "channels": [
+        "mana"
+      ]
+    },
+    {
+      "id": "S-bea20c09-22",
+      "kind": "oracle",
+      "text": "Land — {T}, Pay 1 life, Sacrifice this land: Search your library for a Mountain or Forest card, put it onto the battlefield, then shuffle.",
+      "tier": "data",
+      "source": "cards.json",
+      "card": "Wooded Foothills"
+    },
+    {
+      "id": "S-bea20c09-23",
+      "kind": "context",
+      "text": "CONTEXT cards: Agadeem's Awakening // Agadeem, the Undercrypt, Bloodstained Mire, Blooming Marsh, Bojuka Bog, Cabal Coffers, Castle Locthwain, Command Tower, Deathcap Glade, Exotic Orchard, Fabled Passage, Festering Thicket, High Ma…",
+      "tier": "coach",
+      "source": "CONTEXT.md#cards",
+      "card": "Wooded Foothills"
+    },
+    {
+      "id": "S-bea20c09-24",
+      "kind": "price",
+      "text": "$16.85 NM ((MH3) 236) as of 2026-11-14",
+      "tier": "data",
+      "source": "prices.json",
+      "card": "Wooded Foothills",
+      "as_of": "2026-11-14",
+      "figure": 16.85
+    },
+    {
+      "id": "S-bea20c09-25",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: Misty Rainforest (1.00), Bloodstained Mire (1.00), Verdant Catacombs (1.00)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "Wooded Foothills",
+      "neighbours": [
+        {
+          "name": "Misty Rainforest",
+          "score": 0.9984
+        },
+        {
+          "name": "Bloodstained Mire",
+          "score": 0.9984
+        },
+        {
+          "name": "Verdant Catacombs",
+          "score": 0.9977
+        }
+      ]
+    },
+    {
+      "id": "S-bea20c09-26",
+      "kind": "coverage",
+      "text": "goldfish: seen",
+      "tier": "data",
+      "source": "model_coverage.card_state",
+      "card": "Wooded Foothills",
+      "state": "seen",
+      "channels": [
+        "mana"
+      ]
+    },
+    {
+      "id": "S-bea20c09-27",
+      "kind": "oracle",
+      "text": "Land — {T}, Pay 1 life, Sacrifice this land: Search your library for a Swamp or Mountain card, put it onto the battlefield, then shuffle.",
+      "tier": "data",
+      "source": "cards.json",
+      "card": "Bloodstained Mire"
+    },
+    {
+      "id": "S-bea20c09-28",
+      "kind": "context",
+      "text": "CONTEXT cards: Agadeem's Awakening // Agadeem, the Undercrypt, Bloodstained Mire, Blooming Marsh, Bojuka Bog, Cabal Coffers, Castle Locthwain, Command Tower, Deathcap Glade, Exotic Orchard, Fabled Passage, Festering Thicket, High Ma…",
+      "tier": "coach",
+      "source": "CONTEXT.md#cards",
+      "card": "Bloodstained Mire"
+    },
+    {
+      "id": "S-bea20c09-29",
+      "kind": "price",
+      "text": "$18.78 NM ((KTK) 230) as of 2026-11-14",
+      "tier": "data",
+      "source": "prices.json",
+      "card": "Bloodstained Mire",
+      "as_of": "2026-11-14",
+      "figure": 18.78
+    },
+    {
+      "id": "S-bea20c09-30",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: Marsh Flats (1.00), Verdant Catacombs (1.00), Wooded Foothills (1.00)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "Bloodstained Mire",
+      "neighbours": [
+        {
+          "name": "Marsh Flats",
+          "score": 0.9989
+        },
+        {
+          "name": "Verdant Catacombs",
+          "score": 0.9985
+        },
+        {
+          "name": "Wooded Foothills",
+          "score": 0.9984
+        }
+      ]
+    },
+    {
+      "id": "S-bea20c09-31",
+      "kind": "coverage",
+      "text": "goldfish: seen",
+      "tier": "data",
+      "source": "model_coverage.card_state",
+      "card": "Bloodstained Mire",
+      "state": "seen",
+      "channels": [
+        "mana"
+      ]
+    },
+    {
+      "id": "S-bea20c09-32",
+      "kind": "oracle",
+      "text": "Land — {T}, Pay 1 life, Sacrifice this land: Search your library for an Island or Swamp card, put it onto the battlefield, then shuffle.",
+      "tier": "data",
+      "source": "cards.json",
+      "card": "Polluted Delta"
+    },
+    {
+      "id": "S-bea20c09-33",
+      "kind": "context",
+      "text": "CONTEXT cards: Agadeem's Awakening // Agadeem, the Undercrypt, Bloodstained Mire, Blooming Marsh, Bojuka Bog, Cabal Coffers, Castle Locthwain, Command Tower, Deathcap Glade, Exotic Orchard, Fabled Passage, Festering Thicket, High Ma…",
+      "tier": "coach",
+      "source": "CONTEXT.md#cards",
+      "card": "Polluted Delta"
+    },
+    {
+      "id": "S-bea20c09-34",
+      "kind": "price",
+      "text": "$20.30 NM ((KTK) 239) as of 2026-11-14",
+      "tier": "data",
+      "source": "prices.json",
+      "card": "Polluted Delta",
+      "as_of": "2026-11-14",
+      "figure": 20.3
+    },
+    {
+      "id": "S-bea20c09-35",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: Marsh Flats (1.00), Verdant Catacombs (1.00), Bloodstained Mire (1.00)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "Polluted Delta",
+      "neighbours": [
+        {
+          "name": "Marsh Flats",
+          "score": 0.9991
+        },
+        {
+          "name": "Verdant Catacombs",
+          "score": 0.9991
+        },
+        {
+          "name": "Bloodstained Mire",
+          "score": 0.9982
+        }
+      ]
+    },
+    {
+      "id": "S-bea20c09-36",
+      "kind": "coverage",
+      "text": "goldfish: seen",
+      "tier": "data",
+      "source": "model_coverage.card_state",
+      "card": "Polluted Delta",
+      "state": "seen",
+      "channels": [
+        "mana"
+      ]
+    }
+  ],
+  "goldfish_coverage": {
+    "named": 6,
+    "seen": [
+      "Swamp",
+      "Forest",
+      "Misty Rainforest",
+      "Wooded Foothills",
+      "Bloodstained Mire",
+      "Polluted Delta"
+    ],
+    "partial": [],
+    "dark": [],
+    "invisible": [],
+    "unknown": [],
+    "share": 1.0
+  },
+  "absent": [
+    {
+      "card": "Swamp",
+      "source": "log.jsonl",
+      "why": "no games logged"
+    },
+    {
+      "card": "Swamp",
+      "source": "engine.json",
+      "why": "no engine model"
+    },
+    {
+      "card": "Forest",
+      "source": "log.jsonl",
+      "why": "no games logged"
+    },
+    {
+      "card": "Forest",
+      "source": "engine.json",
+      "why": "no engine model"
+    },
+    {
+      "card": "Misty Rainforest",
+      "source": "log.jsonl",
+      "why": "no games logged"
+    },
+    {
+      "card": "Misty Rainforest",
+      "source": "engine.json",
+      "why": "no engine model"
+    },
+    {
+      "card": "Wooded Foothills",
+      "source": "log.jsonl",
+      "why": "no games logged"
+    },
+    {
+      "card": "Wooded Foothills",
+      "source": "engine.json",
+      "why": "no engine model"
+    },
+    {
+      "card": "Bloodstained Mire",
+      "source": "log.jsonl",
+      "why": "no games logged"
+    },
+    {
+      "card": "Bloodstained Mire",
+      "source": "engine.json",
+      "why": "no engine model"
+    },
+    {
+      "card": "Polluted Delta",
+      "source": "log.jsonl",
+      "why": "no games logged"
+    },
+    {
+      "card": "Polluted Delta",
+      "source": "engine.json",
+      "why": "no engine model"
+    }
+  ],
+  "decklist_sha256": "f99f35ec233004630fe412b8da36eb32d701a821a0e8ab5282e2081f59a1916b",
+  "base_decklist_sha256": null,
+  "_meta": {
+    "v": 1,
+    "built_at": "2026-11-30T16:41:34-08:00",
+    "facts": 36
+  }
+}
