@@ -1,29 +1,42 @@
 {
   "slug": "heliod",
-  "decklist_sha256": "f7e21dc6a8bba6f179946d50e25c03ae6c360fecb19ec13d141103e85228ccad",
+  "decklist_sha256": "af955bed48de85e0ef83e88b102edba4eb6ee759eca13a1cf47c9b9cac13c37a",
   "model_version": "112c3a86ce7c",
   "lands": {
-    "total": 33,
-    "entries": 18,
+    "total": 35,
+    "entries": 23,
     "life": {
-      "recurring_per_tap_cycle": 2,
+      "recurring_per_tap_cycle": 3,
       "one_time_on_entry": 3
     },
-    "enters_tapped": 7,
-    "enters_tapped_always": 2,
+    "enters_tapped": 10,
+    "enters_tapped_always": 3,
     "classes": {
-      "basic": 17,
+      "basic": 14,
       "fetch": 1,
-      "fixing": 2,
-      "tapped": 7,
-      "untapped-dual": 4,
-      "utility": 7
+      "fixing": 4,
+      "tapped": 10,
+      "untapped-dual": 7,
+      "utility": 8
     },
     "list": [
       {
         "name": "Adarkar Wastes",
         "copies": 1,
         "classes": [
+          "untapped-dual",
+          "utility"
+        ],
+        "produces": [
+          "U",
+          "W"
+        ]
+      },
+      {
+        "name": "City of Brass",
+        "copies": 1,
+        "classes": [
+          "fixing",
           "untapped-dual",
           "utility"
         ],
@@ -66,11 +79,34 @@
         ]
       },
       {
+        "name": "Exotic Orchard",
+        "copies": 1,
+        "classes": [
+          "fixing",
+          "untapped-dual"
+        ],
+        "produces": [
+          "U",
+          "W"
+        ]
+      },
+      {
         "name": "Flooded Strand",
         "copies": 1,
         "classes": [
           "fetch",
           "utility"
+        ],
+        "produces": [
+          "U",
+          "W"
+        ]
+      },
+      {
+        "name": "Floodfarm Verge",
+        "copies": 1,
+        "classes": [
+          "untapped-dual"
         ],
         "produces": [
           "U",
@@ -143,6 +179,16 @@
         "produces": []
       },
       {
+        "name": "Mystic Sanctuary",
+        "copies": 1,
+        "classes": [
+          "tapped"
+        ],
+        "produces": [
+          "U"
+        ]
+      },
+      {
         "name": "Otawara, Soaring City",
         "copies": 1,
         "classes": [
@@ -154,11 +200,22 @@
       },
       {
         "name": "Plains",
-        "copies": 7,
+        "copies": 4,
         "classes": [
           "basic"
         ],
         "produces": [
+          "W"
+        ]
+      },
+      {
+        "name": "Port Town",
+        "copies": 1,
+        "classes": [
+          "tapped"
+        ],
+        "produces": [
+          "U",
           "W"
         ]
       },
@@ -174,10 +231,15 @@
         ]
       },
       {
-        "name": "Reliquary Tower",
+        "name": "Sea of Clouds",
         "copies": 1,
-        "classes": [],
-        "produces": []
+        "classes": [
+          "tapped"
+        ],
+        "produces": [
+          "U",
+          "W"
+        ]
       },
       {
         "name": "Seachrome Coast",
@@ -216,8 +278,8 @@
   },
   "sources": {
     "lands": {
-      "W": 20,
-      "U": 23,
+      "W": 22,
+      "U": 29,
       "B": 0,
       "R": 0,
       "G": 0
@@ -230,8 +292,8 @@
       "G": 0
     },
     "total": {
-      "W": 24,
-      "U": 27,
+      "W": 26,
+      "U": 33,
       "B": 0,
       "R": 0,
       "G": 0
@@ -263,19 +325,13 @@
         ]
       },
       {
-        "name": "Decanter of Endless Water",
+        "name": "Fellwar Stone",
         "kind": "ramp:rock",
-        "cmc": 3.0,
+        "cmc": 2.0,
         "produces": [
           "U",
           "W"
         ]
-      },
-      {
-        "name": "Mind Stone",
-        "kind": "ramp:rock",
-        "cmc": 2.0,
-        "produces": []
       },
       {
         "name": "Sol Ring",
@@ -291,39 +347,33 @@
           "U",
           "W"
         ]
-      },
-      {
-        "name": "Thought Vessel",
-        "kind": "ramp:rock",
-        "cmc": 2.0,
-        "produces": []
       }
     ]
   },
   "pips": {
     "U": {
-      "total_pips": 44.0,
+      "total_pips": 49.0,
       "max_pips": 3,
-      "cards": 31,
+      "cards": 34,
       "earliest_turn": 1,
       "effective_pips": 2
     },
     "W": {
-      "total_pips": 28.0,
-      "max_pips": 3,
-      "cards": 22,
+      "total_pips": 26.0,
+      "max_pips": 2,
+      "cards": 21,
       "earliest_turn": 1,
       "effective_pips": 2
     }
   },
   "shares": {
     "U": {
-      "pip_share": 0.611,
-      "source_share": 0.535
+      "pip_share": 0.653,
+      "source_share": 0.569
     },
     "W": {
-      "pip_share": 0.389,
-      "source_share": 0.465
+      "pip_share": 0.347,
+      "source_share": 0.431
     }
   },
   "source_targets": {
@@ -332,46 +382,46 @@
   },
   "on_curve_probability": {
     "lands_only": {
-      "W": 0.58,
-      "U": 0.667
+      "W": 0.639,
+      "U": 0.804
     },
     "with_rocks_and_dorks": {
-      "W": 0.694,
-      "U": 0.764
+      "W": 0.742,
+      "U": 0.869
     },
     "lands_only_ungated": {
-      "W": 0.548,
-      "U": 0.639
+      "W": 0.61,
+      "U": 0.785
     }
   },
   "ramp": {
-    "ramp:cost-reduction": 3,
-    "ramp:rock": 7
+    "ramp:cost-reduction": 1,
+    "ramp:rock": 5
   },
   "goldfish": {
     "land_drop_hit_rate_by_turn": {
       "1": 0.998,
-      "10": 0.692,
-      "2": 0.991,
-      "3": 0.866,
-      "4": 0.722,
-      "5": 0.599,
-      "6": 0.533,
-      "7": 0.548,
-      "8": 0.592,
-      "9": 0.645
+      "10": 0.73,
+      "2": 0.994,
+      "3": 0.896,
+      "4": 0.778,
+      "5": 0.68,
+      "6": 0.606,
+      "7": 0.621,
+      "8": 0.661,
+      "9": 0.695
     },
     "mean_available_mana_by_turn": {
       "1": 0.998,
-      "10": 8.764,
-      "2": 2.133,
-      "3": 3.28,
-      "4": 4.168,
-      "5": 4.833,
-      "6": 5.477,
-      "7": 6.178,
-      "8": 6.94,
-      "9": 7.785
+      "10": 8.96,
+      "2": 2.138,
+      "3": 3.272,
+      "4": 4.162,
+      "5": 4.889,
+      "6": 5.576,
+      "7": 6.308,
+      "8": 7.104,
+      "9": 7.969
     }
   },
   "assumptions": [
@@ -381,7 +431,7 @@
     "Rocks and dorks are counted as sources from the turn they can tap, with no survival discount on creatures."
   ],
   "notes": [
-    "U: 23 land sources against the 36 a 90% on-curve rate would take — the target is a yardstick, not a possibility, in a 33-land deck; rocks and dorks lift the count to 27.",
-    "W: 20 land sources against the 36 a 90% on-curve rate would take — the target is a yardstick, not a possibility, in a 33-land deck; rocks and dorks lift the count to 24."
+    "U: 29 land sources against the 36 a 90% on-curve rate would take — the target is a yardstick, not a possibility, in a 35-land deck; rocks and dorks lift the count to 33.",
+    "W: 22 land sources against the 36 a 90% on-curve rate would take — the target is a yardstick, not a possibility, in a 35-land deck; rocks and dorks lift the count to 26."
   ]
 }

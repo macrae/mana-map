@@ -307,7 +307,7 @@
     {
      "as_of": "2026-10-18",
      "bracket": 4,
-     "current_list": true,
+     "current_list": false,
      "decklist_sha256": "f7e21dc6a8bba6f179946d50e25c03ae6c360fecb19ec13d141103e85228ccad",
      "score": 46
     }
@@ -402,11 +402,11 @@
    {
     "dti_bracket": 4,
     "dti_score": 46,
-    "floor": 4,
+    "floor": 3,
     "reading_as_of": "2026-10-18",
-    "relation": "equal",
+    "relation": "dti_higher",
     "slug": "heliod",
-    "stale_list": false,
+    "stale_list": true,
     "target": 4
    },
    {
@@ -491,15 +491,15 @@
    },
    "heliod": {
     "1": 0.0,
-    "10": 0.51,
+    "10": 0.644,
     "2": 0.0,
     "3": 0.0,
-    "4": 0.0,
-    "5": 0.001,
-    "6": 0.01,
-    "7": 0.041,
-    "8": 0.139,
-    "9": 0.307
+    "4": 0.001,
+    "5": 0.005,
+    "6": 0.035,
+    "7": 0.114,
+    "8": 0.275,
+    "9": 0.475
    },
    "keen-engineering": {
     "1": 0.0,
@@ -613,15 +613,15 @@
    },
    "heliod": {
     "1": 0.998,
-    "10": 0.692,
-    "2": 0.991,
-    "3": 0.866,
-    "4": 0.722,
-    "5": 0.599,
-    "6": 0.533,
-    "7": 0.548,
-    "8": 0.592,
-    "9": 0.645
+    "10": 0.73,
+    "2": 0.994,
+    "3": 0.896,
+    "4": 0.778,
+    "5": 0.68,
+    "6": 0.606,
+    "7": 0.621,
+    "8": 0.661,
+    "9": 0.695
    },
    "keen-engineering": {
     "1": 1.0,
@@ -735,15 +735,15 @@
    },
    "heliod": {
     "1": 0.998,
-    "10": 8.764,
-    "2": 2.133,
-    "3": 3.28,
-    "4": 4.168,
-    "5": 4.833,
-    "6": 5.477,
-    "7": 6.178,
-    "8": 6.94,
-    "9": 7.785
+    "10": 8.96,
+    "2": 2.138,
+    "3": 3.272,
+    "4": 4.162,
+    "5": 4.889,
+    "6": 5.576,
+    "7": 6.308,
+    "8": 7.104,
+    "9": 7.969
    },
    "keen-engineering": {
     "1": 1.0,
@@ -833,9 +833,9 @@
     "total_cents": 68114
    },
    {
-    "as_of": "2026-10-09",
+    "as_of": "2026-12-01",
     "slug": "heliod",
-    "total_cents": 78159
+    "total_cents": 73376
    },
    {
     "as_of": "2026-10-09",
@@ -2381,72 +2381,72 @@
    "benchmark": {
     "answer_cards": {
      "basis": "CAPACITY counted from card_roles.json, not a measured response",
-     "decklist_sha256": "f7e21dc6a8bba6f179946d50e25c03ae6c360fecb19ec13d141103e85228ccad",
+     "decklist_sha256": "af955bed48de85e0ef83e88b102edba4eb6ee759eca13a1cf47c9b9cac13c37a",
      "source": "benchmark.json#metrics.response.answer_cards",
      "stale": false,
-     "value": 21
+     "value": 20
     },
     "classes_covered": {
      "basis": "of 15 answer classes; CAPACITY",
-     "decklist_sha256": "f7e21dc6a8bba6f179946d50e25c03ae6c360fecb19ec13d141103e85228ccad",
+     "decklist_sha256": "af955bed48de85e0ef83e88b102edba4eb6ee759eca13a1cf47c9b9cac13c37a",
      "source": "benchmark.json#metrics.response.classes_covered",
      "stale": false,
-     "value": 7
+     "value": 8
     },
     "harness_version": 1,
     "kill_by_turn_10": {
      "basis": "Wilson 95% from k = rate·n at n = 10000",
      "ci95": [
-      0.5002,
-      0.5198
+      0.6346,
+      0.6533
      ],
-     "decklist_sha256": "f7e21dc6a8bba6f179946d50e25c03ae6c360fecb19ec13d141103e85228ccad",
+     "decklist_sha256": "af955bed48de85e0ef83e88b102edba4eb6ee759eca13a1cf47c9b9cac13c37a",
      "n": 10000,
      "source": "benchmark.json#metrics.speed.kill_by_turn_10",
      "stale": false,
-     "value": 0.51
+     "value": 0.644
     },
     "kill_by_turn_6": {
      "basis": "Wilson 95% from k = rate·n at n = 10000",
      "ci95": [
-      0.0082,
-      0.0121
+      0.0316,
+      0.0388
      ],
-     "decklist_sha256": "f7e21dc6a8bba6f179946d50e25c03ae6c360fecb19ec13d141103e85228ccad",
+     "decklist_sha256": "af955bed48de85e0ef83e88b102edba4eb6ee759eca13a1cf47c9b9cac13c37a",
      "n": 10000,
      "source": "benchmark.json#metrics.speed.kill_by_turn_6",
      "stale": false,
-     "value": 0.01
+     "value": 0.035
     },
     "kill_by_turn_8": {
      "basis": "Wilson 95% from k = rate·n at n = 10000",
      "ci95": [
-      0.1324,
-      0.1459
+      0.2663,
+      0.2838
      ],
-     "decklist_sha256": "f7e21dc6a8bba6f179946d50e25c03ae6c360fecb19ec13d141103e85228ccad",
+     "decklist_sha256": "af955bed48de85e0ef83e88b102edba4eb6ee759eca13a1cf47c9b9cac13c37a",
      "n": 10000,
      "source": "benchmark.json#metrics.speed.kill_by_turn_8",
      "stale": false,
-     "value": 0.139
+     "value": 0.275
     },
     "mana_at_turn_five": {
      "basis": "a mean; no interval is stored",
-     "decklist_sha256": "f7e21dc6a8bba6f179946d50e25c03ae6c360fecb19ec13d141103e85228ccad",
+     "decklist_sha256": "af955bed48de85e0ef83e88b102edba4eb6ee759eca13a1cf47c9b9cac13c37a",
      "n": 10000,
      "source": "benchmark.json#metrics.mana_screw.mana_at_turn_five",
      "stale": false,
-     "value": 4.833
+     "value": 4.889
     },
     "mana_stdev_turn_five": {
-     "decklist_sha256": "f7e21dc6a8bba6f179946d50e25c03ae6c360fecb19ec13d141103e85228ccad",
+     "decklist_sha256": "af955bed48de85e0ef83e88b102edba4eb6ee759eca13a1cf47c9b9cac13c37a",
      "n": 10000,
      "source": "benchmark.json#metrics.consistency.mana_stdev_turn_five",
      "stale": false,
-     "value": 1.1578
+     "value": 1.0681
     },
     "median_kill_turn": {
-     "decklist_sha256": "f7e21dc6a8bba6f179946d50e25c03ae6c360fecb19ec13d141103e85228ccad",
+     "decklist_sha256": "af955bed48de85e0ef83e88b102edba4eb6ee759eca13a1cf47c9b9cac13c37a",
      "n": 10000,
      "source": "benchmark.json#metrics.speed.median_kill_turn",
      "stale": false,
@@ -2455,83 +2455,83 @@
     "missed_land_drop_rate": {
      "basis": "a per-turn rate over turns 2-6; Wilson from k = rate·n at n = 10000 is an approximation",
      "ci95": [
-      0.2493,
-      0.2665
+      0.2013,
+      0.2173
      ],
-     "decklist_sha256": "f7e21dc6a8bba6f179946d50e25c03ae6c360fecb19ec13d141103e85228ccad",
+     "decklist_sha256": "af955bed48de85e0ef83e88b102edba4eb6ee759eca13a1cf47c9b9cac13c37a",
      "n": 10000,
      "source": "benchmark.json#metrics.mana_screw.missed_land_drop_rate",
      "stale": false,
-     "value": 0.2578
+     "value": 0.2092
     },
     "mulligan_rate": {
      "basis": "Wilson 95% from k = rate·n at n = 10000",
      "ci95": [
-      0.2456,
-      0.2626
+      0.2189,
+      0.2353
      ],
-     "decklist_sha256": "f7e21dc6a8bba6f179946d50e25c03ae6c360fecb19ec13d141103e85228ccad",
+     "decklist_sha256": "af955bed48de85e0ef83e88b102edba4eb6ee759eca13a1cf47c9b9cac13c37a",
      "n": 10000,
      "source": "benchmark.json#metrics.mana_screw.mulligan_rate",
      "stale": false,
-     "value": 0.254
+     "value": 0.227
     },
     "never_kills_rate": {
      "basis": "Wilson 95% from k = rate·n at n = 10000",
      "ci95": [
-      0.4802,
-      0.4998
+      0.3467,
+      0.3654
      ],
-     "decklist_sha256": "f7e21dc6a8bba6f179946d50e25c03ae6c360fecb19ec13d141103e85228ccad",
+     "decklist_sha256": "af955bed48de85e0ef83e88b102edba4eb6ee759eca13a1cf47c9b9cac13c37a",
      "n": 10000,
      "source": "benchmark.json#metrics.speed.never_kills_rate",
      "stale": false,
-     "value": 0.49
+     "value": 0.356
     }
    },
    "bracket": {
     "dti_bracket": 4,
-    "floor": 4,
-    "floor_name": "Optimized",
+    "floor": 3,
+    "floor_name": "Upgraded",
     "group": "B4",
     "group_basis": "target",
     "target": 4
    },
-   "decklist_sha256": "f7e21dc6a8bba6f179946d50e25c03ae6c360fecb19ec13d141103e85228ccad",
+   "decklist_sha256": "af955bed48de85e0ef83e88b102edba4eb6ee759eca13a1cf47c9b9cac13c37a",
    "diagnostic": {
     "harness_version": 2,
     "missed_land_drop_by_five": {
      "ci95": [
-      0.5157,
-      0.5353
+      0.4391,
+      0.4586
      ],
-     "decklist_sha256": "f7e21dc6a8bba6f179946d50e25c03ae6c360fecb19ec13d141103e85228ccad",
+     "decklist_sha256": "af955bed48de85e0ef83e88b102edba4eb6ee759eca13a1cf47c9b9cac13c37a",
      "n": 10000,
      "source": "diagnostic.json#mana.missed_land_drop_by_five",
      "stale": false,
-     "value": 0.5255
+     "value": 0.4488
     },
     "mulliganed": {
      "ci95": [
-      0.2484,
-      0.2656
+      0.2227,
+      0.2393
      ],
-     "decklist_sha256": "f7e21dc6a8bba6f179946d50e25c03ae6c360fecb19ec13d141103e85228ccad",
+     "decklist_sha256": "af955bed48de85e0ef83e88b102edba4eb6ee759eca13a1cf47c9b9cac13c37a",
      "n": 10000,
      "source": "diagnostic.json#mana.mulliganed",
      "stale": false,
-     "value": 0.2569
+     "value": 0.2309
     },
     "stall_two_in_a_row": {
      "ci95": [
-      0.0108,
-      0.0152
+      0.0187,
+      0.0244
      ],
-     "decklist_sha256": "f7e21dc6a8bba6f179946d50e25c03ae6c360fecb19ec13d141103e85228ccad",
+     "decklist_sha256": "af955bed48de85e0ef83e88b102edba4eb6ee759eca13a1cf47c9b9cac13c37a",
      "n": 10000,
      "source": "diagnostic.json#stall.two_in_a_row",
      "stale": false,
-     "value": 0.0128
+     "value": 0.0214
     }
    },
    "dti": {
@@ -2552,11 +2552,11 @@
     },
     "bracket": 4,
     "floor_vs_dti": {
-     "floor": 4,
-     "floor_decklist_sha256": "f7e21dc6a8bba6f179946d50e25c03ae6c360fecb19ec13d141103e85228ccad",
-     "floor_name": "Optimized",
+     "floor": 3,
+     "floor_decklist_sha256": "af955bed48de85e0ef83e88b102edba4eb6ee759eca13a1cf47c9b9cac13c37a",
+     "floor_name": "Upgraded",
      "reading_as_of": "2026-10-18",
-     "relation": "equal",
+     "relation": "dti_higher",
      "their_bracket": 4
     },
     "max_score": 96,
@@ -2586,16 +2586,16 @@
      "decklist_sha256": "f7e21dc6a8bba6f179946d50e25c03ae6c360fecb19ec13d141103e85228ccad",
      "n": 1,
      "source": "deckcheck.json#readings[-1].score",
-     "stale": false,
+     "stale": true,
      "value": 46
     },
-    "stale_list": false
+    "stale_list": true
    },
    "format": null,
    "lifecycle": null,
    "member": true,
    "own_goldfish": {
-    "commander_cast_by_turn_6_rate": 0.883,
+    "commander_cast_by_turn_6_rate": 0.919,
     "comparable": false,
     "declared_flags": {
      "model_approach": true,
@@ -2636,16 +2636,16 @@
     }
    },
    "price": {
-    "as_of": "2026-10-09",
+    "as_of": "2026-12-01",
     "missing": 0,
     "source": "manapool",
     "total_cents": {
-     "as_of": "2026-10-09",
+     "as_of": "2026-12-01",
      "basis": "manapool; dated",
-     "decklist_sha256": "f7e21dc6a8bba6f179946d50e25c03ae6c360fecb19ec13d141103e85228ccad",
+     "decklist_sha256": "af955bed48de85e0ef83e88b102edba4eb6ee759eca13a1cf47c9b9cac13c37a",
      "source": "prices.json#total_cents",
      "stale": false,
-     "value": 78159
+     "value": 73376
     }
    },
    "rating": null,
@@ -5498,25 +5498,25 @@
    "n": 8
   },
   "missed_land_drop_by_five": {
-   "max": 0.5255,
-   "median": 0.4437,
+   "max": 0.4866,
+   "median": 0.4346,
    "min": 0.3112,
    "n": 8
   },
   "missed_land_drop_rate": {
-   "max": 0.2578,
-   "median": 0.2096,
+   "max": 0.2374,
+   "median": 0.2049,
    "min": 0.1134,
    "n": 8
   },
   "mulligan_rate": {
-   "max": 0.254,
+   "max": 0.228,
    "median": 0.211,
    "min": 0.159,
    "n": 8
   },
   "never_kills_rate": {
-   "max": 0.49,
+   "max": 0.404,
    "median": 0.0825,
    "min": 0.004,
    "n": 8
@@ -5524,7 +5524,7 @@
   "stall_two_in_a_row": {
    "max": 0.2298,
    "median": 0.1208,
-   "min": 0.0128,
+   "min": 0.0214,
    "n": 8
   }
  },
@@ -5771,7 +5771,7 @@
    "gishath": "d58a86fb118247cd6bde75b3694d2f449127ad54e57db553f60b4598cb1d77cb",
    "goblin-storm": "f9e829330210bc77d9ffc7e68d3cdaed7902c024e461e154093ce8fc6d2bcf4d",
    "hapatra": "824c1eebd641e9f210336fc33660ce5665b45905437071e12036849a443f1e2e",
-   "heliod": "f7e21dc6a8bba6f179946d50e25c03ae6c360fecb19ec13d141103e85228ccad",
+   "heliod": "af955bed48de85e0ef83e88b102edba4eb6ee759eca13a1cf47c9b9cac13c37a",
    "ingris-infect": "8fee61eb5aa66f25c6daff09a15d10c45d81add6340af7b3b021386145611f10",
    "keen-engineering": "63568a51718f441ab13d92eec6e8b4143b298b85dbd60a10f6bfe98fef8fe576",
    "meren-recursion": "f99f35ec233004630fe412b8da36eb32d701a821a0e8ab5282e2081f59a1916b",
