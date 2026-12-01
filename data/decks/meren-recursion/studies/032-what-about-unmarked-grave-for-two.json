@@ -1,0 +1,132 @@
+{
+  "id": "032",
+  "slug": "meren-recursion",
+  "branch": null,
+  "question": "what about Unmarked Grave for two?",
+  "opened": "2026-11-30",
+  "decided_at": "2026-11-30",
+  "cards": [
+    "Unmarked Grave"
+  ],
+  "swap": {
+    "out": null,
+    "in": "Unmarked Grave"
+  },
+  "contributions": [],
+  "call": {
+    "decision": "no-change",
+    "decided_by": [
+      "pilot"
+    ],
+    "pilot_words": "leave it out, no change",
+    "reading": "Unmarked Grave was cut for Cankerbloom and Twilight Diviner because the millers, Entomb and Buried Alive load the yard already; that still holds, so it stays out.",
+    "at": "2026-11-30"
+  },
+  "slug_name": "what-about-unmarked-grave-for-two",
+  "facts": [
+    {
+      "id": "S-402d7d13-01",
+      "kind": "record",
+      "text": "no games logged",
+      "tier": "data",
+      "source": "log.jsonl"
+    },
+    {
+      "id": "S-402d7d13-02",
+      "kind": "recon",
+      "text": "recon as of 2026-11-23: The aggregate bracket-3 list (EDHREC 'Upgraded', 2,710 decks) is a creature-dense sacrifice/reanimator deck: about 37 creatures and 35 lands. Its staples are cheap bodies whose value repeats on every Meren return. Those are ramp bodies (Sakura-Tribe Elder 89%)",
+      "tier": "coach",
+      "source": "deck_recon.json",
+      "as_of": "2026-11-23"
+    },
+    {
+      "id": "S-402d7d13-03",
+      "kind": "oracle",
+      "text": "Sorcery · {1}{B} — Search your library for a nonlegendary card, put that card into your graveyard, then shuffle.",
+      "tier": "data",
+      "source": "cards.csv",
+      "card": "Unmarked Grave"
+    },
+    {
+      "id": "S-402d7d13-04",
+      "kind": "context",
+      "text": "CONTEXT pilot: Twilight Diviner and Cankerbloom in; Skyfisher Spider and Unmarked Grave out.",
+      "tier": "coach",
+      "source": "CONTEXT.md#pilot",
+      "card": "Unmarked Grave"
+    },
+    {
+      "id": "S-402d7d13-05",
+      "kind": "context",
+      "text": "CONTEXT pilot: Unmarked Grave went with the Spider: the millers, Entomb and Buried Alive load the yard already.",
+      "tier": "coach",
+      "source": "CONTEXT.md#pilot",
+      "card": "Unmarked Grave"
+    },
+    {
+      "id": "S-402d7d13-06",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: Buried Alive (0.99), Entomb (0.99), Demonic Tutor (0.99)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "Unmarked Grave",
+      "neighbours": [
+        {
+          "name": "Buried Alive",
+          "score": 0.9881
+        },
+        {
+          "name": "Entomb",
+          "score": 0.9878
+        },
+        {
+          "name": "Demonic Tutor",
+          "score": 0.9854
+        }
+      ]
+    },
+    {
+      "id": "S-402d7d13-07",
+      "kind": "coverage",
+      "text": "goldfish: seen",
+      "tier": "data",
+      "source": "model_coverage.card_state",
+      "card": "Unmarked Grave",
+      "state": "seen",
+      "channels": [
+        "recursion",
+        "tutor"
+      ]
+    }
+  ],
+  "goldfish_coverage": {
+    "named": 1,
+    "seen": [
+      "Unmarked Grave"
+    ],
+    "partial": [],
+    "dark": [],
+    "invisible": [],
+    "unknown": [],
+    "share": 1.0
+  },
+  "absent": [
+    {
+      "card": "Unmarked Grave",
+      "source": "log.jsonl",
+      "why": "no games logged"
+    },
+    {
+      "card": "Unmarked Grave",
+      "source": "engine.json",
+      "why": "no engine model"
+    }
+  ],
+  "decklist_sha256": "f99f35ec233004630fe412b8da36eb32d701a821a0e8ab5282e2081f59a1916b",
+  "base_decklist_sha256": null,
+  "_meta": {
+    "v": 1,
+    "built_at": "2026-11-30T18:23:12-08:00",
+    "facts": 7
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "id": "031",
+  "slug": "meren-recursion",
+  "branch": null,
+  "question": "brooo, I just came up on a Yawgmoth's Will!!!! Meren could use a card like that, yeah!??!?!?",
+  "opened": "2026-11-30",
+  "decided_at": "2026-11-30",
+  "cards": [
+    "Yawgmoth's Will"
+  ],
+  "swap": {
+    "out": null,
+    "in": "Yawgmoth's Will"
+  },
+  "contributions": [
+    {
+      "agent": "strategist",
+      "model": "sonnet",
+      "text": "Yawgmoth's Will is not a clear upgrade for this list, so I'd recommend no change. This is argument, not evidence: no games are logged and the goldfish can't see the card (S-c0837cb5-01, S-c0837cb5-05).\n\n- **It's a one-shot refuel, not an engine.** Meren (end step) and Cauldron of Essence (once a turn) already return a creature every turn. The Will adds one turn of \"cast everything in the yard.\" That is the storm \"ceiling, not median\" shape (strategy:critical-mass.storm-math), and the pilot wants fast, consistent bodies early. The Will also costs {2}{B} before it casts anything.\n- **It needs mana the deck doesn't reliably have.** The list has no Dark Ritual, which I confirmed in the decklist. The mana sources are Sol Ring, Llanowar Elves, Cabal Coffers, Urborg, and the two altars. Each altar only turns a creature into mana by sacrificing it, and the Will exiles that creature. The strategy text names mana, cost reduction and velocity as the real ceiling-raisers (strategy:conversion.raising-the-ceiling). Without free mana, the Will turn mostly recasts what a 5-7 mana turn would cast anyway.\n- **The exile clause fights the deck's own loop.** Anything sacrificed or dying after the Will resolves is exiled. Meren can't return it at the end step, Cauldron can't, Jarad stops growing, and the Skeleton/Ophiomancer loops stop. Meren's experience counters and the death triggers still fire, because the creature still dies. Playing creatures out of the yard does still trigger Twilight Diviner and Grist (their text says \"cast from\" the yard, per the context). The cost is that the Will turn is a one-way spend of the yard. The pilot's V24 note shows he already counts graveyard hate and exile as a risk to this deck.\n- **Tutors make it findable, but that's a cost.** Demonic Tutor and Vampiric Tutor can fetch it. They are the deck's two Game Changers, and a tutor spent on the Will isn't spent on a fatty or a combo piece. Argument, and I can't price it.\n- **Bracket feel is fine.** It is not on the Game Changer list and it isn't a two-card infinite, so it stays B3-legal. There is no bracket argument against it.\n- **I can't test it.** The goldfish has no channel for the Will, and `try` would only show \"invisible\" (S-c0837cb5-05). The lightest real test is a stack scenario. Set up a yard with 3-4 fatties, the altars and Meren on board, and see whether the Will turn beats a normal end-step return. Until that is built it stays \"needs a stack scenario.\"\n\nopen: is there a Will line that wins or draws a lot, such as altar mana from cast creatures plus Zulaport and Jarad drains? Worth a `/research-strategy` topic on one-shot graveyard refuel versus engine recursion.\n\nVerdict: not worth a slot. The upside is modest and the exile clause cuts against the deck's core loop.\n\nran:\n- `.venv/bin/manamap pilot study meren-recursion show 031 --facts`\n- `cat data/decks/meren-recursion/decklist.txt`\n- `.venv/bin/manamap pilot context meren-recursion --slice summary plays pilot`\n- `.venv/bin/manamap pilot query-strategy \"graveyard recursion one-shot refuel vs engine; storm turn finisher\" --json`\n- `.venv/bin/manamap pilot query-strategy \"exile replacement graveyard hate own recursion engine sacrifice loops\" --json`\n- a grep over the saved context output",
+      "cites": {
+        "facts": [
+          "S-c0837cb5-01",
+          "S-c0837cb5-05"
+        ],
+        "strategy": [
+          "strategy:conversion.raising-the-ceiling",
+          "strategy:critical-mass.storm-math"
+        ],
+        "rules": []
+      },
+      "added_at": "2026-11-30T18:19:44-08:00",
+      "from": "data/decks/meren-recursion/.agent-out/strategist-study031.md"
+    },
+    {
+      "agent": "deck-doctor",
+      "text": "My recommendation is no change. Yawgmoth's Will isn't a clear upgrade here, and the pilot's \"only clear, obvious upgrades\" rule says to leave the slot alone.\n- **It works against the engine.** For the rest of the turn, every card that would go to the graveyard is exiled instead. A creature exiled that way never \"dies\", so none of these trigger that turn: Meren's experience, Grave Pact, Zulaport Cutthroat, Dark Prophecy, Hangarback Walker, Wriggling Grub, and Reassembling Skeleton's later return. Every creature you sacrifice or mill is also gone for good, so Meren can never return it. Entomb and Buried Alive send their targets to exile instead of the yard.\n- **The upside is small.** Mostly it lets you recast Reanimate or Animate Dead, a spent tutor, or a fetch land. Meren already brings back the creatures every turn.\n- **What we don't know.** The goldfish can't see the card at all (study 031 fact -05), so it has no figure to give. No games are logged.\n- **It is not a Game Changer.** `data/card_flags.json` doesn't list it, so it doesn't use up the open third slot.\n\nIf the pilot wants it anyway, here are three cuts. All come from the areas with the most spare copies; none are protected or lands.\n1. **Deadly Rollick.** Removal is the thickest engine part: 9 cards, 91.1%, and interaction is 16 against a target of 8 or more. Cost: the free instant exile you can cast while Meren is out.\n2. **Altar of Dementia.** The free sacrifice outlets are 9 cards at 87.2%. Cost: the one outlet that mills, which is yard fill the pilot asked for in V26.\n3. **Assassin's Trophy.** Cost: the instant that destroys any permanent. Interaction-breadth sits exactly at its target of 5 classes, so this cut risks dropping below it.\n\nDon't cut Dark Prophecy for it. Card-advantage is already under target (3 against 10 or more).\n\nI wrote no file, because no prescription id was opened for this question.\n\nCommands I ran:\n- `.venv/bin/manamap pilot study meren-recursion show 031 --facts`\n- `.venv/bin/manamap pilot context meren-recursion --slice summary cards pilot history`\n- `.venv/bin/manamap pilot deck-audit meren-recursion`\n- I also read the decklist, `cards.json` and `data/card_flags.json`.",
+      "cites": {
+        "facts": [],
+        "strategy": [],
+        "rules": []
+      },
+      "added_at": "2026-11-30T18:20:00-08:00",
+      "from": "data/decks/meren-recursion/.agent-out/deck-doctor-study031.md"
+    }
+  ],
+  "call": {
+    "decision": "no-change",
+    "decided_by": [
+      "pilot",
+      "strategist",
+      "deck-doctor"
+    ],
+    "pilot_words": "no change, keep it for another deck",
+    "reading": "Yawgmoth's Will exiles every card bound for the graveyard on the turn it resolves, so creatures sacrificed that turn never die: Meren, Grave Pact and the drains go quiet and Meren can never return them. The deck already recurs a creature every turn; the Will's one-shot refuel is not a clear upgrade here.",
+    "at": "2026-11-30"
+  },
+  "slug_name": "brooo-i-just-came-up-on-a-yawgmoth-s-will-meren",
+  "facts": [
+    {
+      "id": "S-c0837cb5-01",
+      "kind": "record",
+      "text": "no games logged",
+      "tier": "data",
+      "source": "log.jsonl"
+    },
+    {
+      "id": "S-c0837cb5-02",
+      "kind": "recon",
+      "text": "recon as of 2026-11-23: The aggregate bracket-3 list (EDHREC 'Upgraded', 2,710 decks) is a creature-dense sacrifice/reanimator deck: about 37 creatures and 35 lands. Its staples are cheap bodies whose value repeats on every Meren return. Those are ramp bodies (Sakura-Tribe Elder 89%)",
+      "tier": "coach",
+      "source": "deck_recon.json",
+      "as_of": "2026-11-23"
+    },
+    {
+      "id": "S-c0837cb5-03",
+      "kind": "oracle",
+      "text": "Sorcery · {2}{B} — Until end of turn, you may play lands and cast spells from your graveyard. If a card would be put into your graveyard from anywhere this turn, exile that card instead.",
+      "tier": "data",
+      "source": "cards.csv",
+      "card": "Yawgmoth's Will"
+    },
+    {
+      "id": "S-c0837cb5-04",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: Deadly Rollick (0.85), Winding Constrictor (0.82), Urborg, Tomb of Yawgmoth (0.81)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "Yawgmoth's Will",
+      "neighbours": [
+        {
+          "name": "Deadly Rollick",
+          "score": 0.8482
+        },
+        {
+          "name": "Winding Constrictor",
+          "score": 0.8216
+        },
+        {
+          "name": "Urborg, Tomb of Yawgmoth",
+          "score": 0.8083
+        }
+      ]
+    },
+    {
+      "id": "S-c0837cb5-05",
+      "kind": "coverage",
+      "text": "goldfish: invisible — no channel reads it",
+      "tier": "data",
+      "source": "model_coverage.card_state",
+      "card": "Yawgmoth's Will",
+      "state": "invisible",
+      "channels": []
+    }
+  ],
+  "goldfish_coverage": {
+    "named": 1,
+    "seen": [],
+    "partial": [],
+    "dark": [],
+    "invisible": [
+      "Yawgmoth's Will"
+    ],
+    "unknown": [],
+    "share": 0.0
+  },
+  "absent": [
+    {
+      "card": "Yawgmoth's Will",
+      "source": "log.jsonl",
+      "why": "no games logged"
+    },
+    {
+      "card": "Yawgmoth's Will",
+      "source": "engine.json",
+      "why": "no engine model"
+    }
+  ],
+  "decklist_sha256": "f99f35ec233004630fe412b8da36eb32d701a821a0e8ab5282e2081f59a1916b",
+  "base_decklist_sha256": null,
+  "_meta": {
+    "v": 1,
+    "built_at": "2026-11-30T18:21:10-08:00",
+    "facts": 5
+  }
+}
