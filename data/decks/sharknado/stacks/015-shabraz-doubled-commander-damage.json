@@ -1,0 +1,324 @@
+{
+ "id": "015",
+ "slug": "shabraz-doubled-commander-damage",
+ "deck": "sharknado",
+ "title": "Shabraz connects under Gratuitous Violence and Fiery Emancipation: how much commander damage?",
+ "rules_version": "June 19, 2026",
+ "scenario": {
+  "board": {
+   "you": [
+    "Shabraz, the Skyshark (3/3 with five +1/+1 counters, so 8/8, attacking an opponent)",
+    "Gratuitous Violence",
+    "Fiery Emancipation",
+    "Island x4",
+    "Mountain x3"
+   ],
+   "opponents": [
+    {
+     "life": 40,
+     "board": [],
+     "note": "the defending player; has taken 0 commander damage from Shabraz this game; no blockers"
+    },
+    {
+     "life": 40,
+     "board": []
+    },
+    {
+     "life": 40,
+     "board": []
+    }
+   ]
+  },
+  "hand": [],
+  "mana_available": "{0} — all lands tapped",
+  "stack": [
+   {
+    "pos": 0,
+    "object": "Combat damage step: Shabraz, the Skyshark assigns 8 combat damage to the defending player",
+    "controller": "you",
+    "note": "no first strike; Shabraz is your commander"
+   }
+  ],
+  "extras": {
+   "note_for_the_resolver": "Gratuitous Violence: 'If a creature you control would deal damage to a permanent or player, it deals double that damage instead.' Fiery Emancipation: 'If a source you control would deal damage to a permanent or player, it deals triple that damage to that permanent or player instead.' Shabraz, the Skyshark is a commander (partner with Brallin, Skyshark Rider). Combat damage isn't on the stack; the stack entry here marks the damage event for the question.",
+   "assumptions": "Three opponents at 40. No opponent has a damage-prevention effect."
+  },
+  "question": "(a) With both replacement effects applying to the same damage event, who chooses the order, and how much damage does the defending player take? (b) How much of that damage counts as combat damage dealt by a commander for the 21-commander-damage rule — the assigned 8 or the modified amount? (c) Is that lethal by commander damage alone? Cite the rule for ordering multiple replacement effects and the commander-damage rule."
+ },
+ "resolution": {
+  "steps": [
+   {
+    "n": 1,
+    "action": "Combat damage step, first turn-based action: Shabraz (8/8, unblocked, no first strike) assigns its combat damage to the defending player.",
+    "effect": "Shabraz assigns 8 — its power, unmodified. Neither enchantment changes the assignment; they modify the damage as it is dealt (Fiery Emancipation's 2020-06-23 ruling on trample agrees: unmodified damage is assigned, then multiplied). Combat damage does not use the stack; the scenario's stack entry only marks this event.",
+    "citations": [
+     {
+      "rule": "510.1",
+      "quote": "First, the active player announces how each attacking creature assigns its combat damage"
+     },
+     {
+      "rule": "510.1a",
+      "quote": "Each attacking creature and each blocking creature assigns combat damage equal to its power."
+     },
+     {
+      "rule": "510.1",
+      "quote": "This turn-based action doesn’t use the stack."
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "action": "Identify the replacement effects that apply to the damage event.",
+    "effect": "Both apply. Gratuitous Violence reads 'If a creature you control would deal damage to a permanent or player, it deals double that damage instead'. Shabraz is a creature you control. Fiery Emancipation reads 'If a source you control would deal damage to a permanent or player, it deals triple that damage to that permanent or player instead'. Shabraz is a source you control. Both use 'instead', so both are replacement effects that modify the damage as it is dealt.",
+    "citations": [
+     {
+      "rule": "614.1a",
+      "quote": "Effects that use the word “instead” are replacement effects."
+     },
+     {
+      "rule": "701.10g",
+      "quote": "To double an amount of damage a source would deal, that source instead deals twice that much damage. This is a replacement effect."
+     },
+     {
+      "rule": "120.4b",
+      "quote": "Second, damage is dealt, as modified by replacement and prevention effects that interact with damage."
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "action": "(a) Who orders the two replacement effects: the AFFECTED player, meaning the defending player, not Shabraz's controller.",
+    "effect": "Two replacement effects are trying to modify how the damage event affects the defending player, so the defending player chooses which applies first. Neither is a self-replacement, control-changing, copy or back-face effect (616.1a-d), so either may be chosen. Fiery Emancipation's 2023-09-01 ruling says the same thing: the player being dealt the damage chooses the order. The choice cannot change the result, because multiplication is commutative. Gratuitous Violence then Fiery Emancipation: 8 -> 16 -> 48. Fiery Emancipation then Gratuitous Violence: 8 -> 24 -> 48. Each effect applies only once.",
+    "citations": [
+     {
+      "rule": "616.1",
+      "quote": "If two or more replacement and/or prevention effects are attempting to modify the way an event affects an object or player, the affected object’s controller (or its owner if it has no controller) or the affected player chooses one to apply"
+     },
+     {
+      "rule": "616.1e",
+      "quote": "Any of the applicable replacement and/or prevention effects may be chosen."
+     },
+     {
+      "rule": "616.1f",
+      "quote": "Once the chosen effect has been applied, this process is repeated (taking into account only replacement or prevention effects that would now be applicable) until there are no more left to apply."
+     },
+     {
+      "rule": "614.5",
+      "quote": "A replacement effect doesn’t invoke itself repeatedly; it gets only one opportunity to affect an event or any modified events that may replace that event."
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "action": "Combat damage is dealt: Shabraz deals 48 combat damage to the defending player.",
+    "effect": "The damage that is DEALT is the modified amount, 48. It is still combat damage dealt by Shabraz. The defending player loses 48 life: 40 -> -8. The other two opponents are not affected and stay at 40 each.",
+    "citations": [
+     {
+      "rule": "510.2",
+      "quote": "Second, all combat damage that’s been assigned is dealt simultaneously."
+     },
+     {
+      "rule": "120.4b",
+      "quote": "Second, damage is dealt, as modified by replacement and prevention effects that interact with damage."
+     },
+     {
+      "rule": "120.3a",
+      "quote": "Damage dealt to a player by a source without infect causes that player to lose that much life."
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "action": "(b) The commander-damage tally records the 48, not the 8 that was assigned.",
+    "effect": "The commander rule counts combat damage DEALT to a player by the same commander. The amount dealt is the amount after both replacements (step 4). So 48 is recorded against Shabraz for the defending player (0 -> 48). Shabraz has a partner, Brallin, and each partner's damage is tallied separately. Here all 48 counts for Shabraz alone.",
+    "citations": [
+     {
+      "rule": "903.10a",
+      "quote": "A player who’s been dealt 21 or more combat damage by the same commander over the course of the game loses the game."
+     },
+     {
+      "rule": "702.124d",
+      "quote": "When determining whether a player has been dealt 21 or more combat damage by the same commander, consider damage from each of your two commanders separately (see rule 903.10a)."
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "action": "State-based actions are checked before the active player gets priority in the combat damage step.",
+    "effect": "(c) Yes, it is lethal by commander damage alone: 48 >= 21. The defending player also meets the life-total condition (-8 <= 0). Both state-based actions are performed simultaneously as a single event, so the player loses the game once, for both reasons. The commander-damage loss alone would be enough even if their life total were higher than 48. No triggers are waiting, and the active player gets priority with {0} available and an empty hand.",
+    "citations": [
+     {
+      "rule": "704.3",
+      "quote": "Whenever a player would get priority (see rule 117, “Timing and Priority”), the game checks for any of the listed conditions for state-based actions, then performs all applicable state-based actions simultaneously as a single event."
+     },
+     {
+      "rule": "704.6c",
+      "quote": "In a Commander game, a player who’s been dealt 21 or more combat damage by the same commander over the course of the game loses the game."
+     },
+     {
+      "rule": "704.5a",
+      "quote": "If a player has 0 or less life, that player loses the game."
+     },
+     {
+      "rule": "510.3",
+      "quote": "Third, the active player gets priority."
+     }
+    ]
+   }
+  ],
+  "final_state": {
+   "summary": "Shabraz assigns 8. The defending player orders the two replacements, and either order gives 8 x 2 x 3 = 48 combat damage dealt. All 48 counts as commander damage from Shabraz, the modified amount and not the assigned 8. 48 >= 21, so state-based actions make the defending player lose by commander damage alone; their life total is also -8. Any Shabraz connection of 4 or more power under both enchantments is lethal by commander damage (4 x 6 = 24 >= 21). The other two seats are untouched.",
+   "you": {
+    "board": [
+     "Shabraz, the Skyshark (8/8, five +1/+1 counters, attacked)",
+     "Gratuitous Violence",
+     "Fiery Emancipation",
+     "Island x4 (tapped)",
+     "Mountain x3 (tapped)"
+    ],
+    "hand": [],
+    "mana_available": "{0}"
+   },
+   "opponents": [
+    {
+     "seat": "opponent_1",
+     "role": "defending player",
+     "life": -8,
+     "commander_damage_from_shabraz": 48,
+     "status": "lost the game (704.6c and 704.5a, one simultaneous SBA event)"
+    },
+    {
+     "seat": "opponent_2",
+     "life": 40,
+     "commander_damage_from_shabraz": 0
+    },
+    {
+     "seat": "opponent_3",
+     "life": 40,
+     "commander_damage_from_shabraz": 0
+    }
+   ]
+  }
+ },
+ "checker": {
+  "verdict": "pass",
+  "findings": [
+   {
+    "step": 1,
+    "rule": "510.1",
+    "status": "supported",
+    "note": "Full text: active player announces assignment; the turn-based action doesn't use the stack. Both quotes are from it and in context."
+   },
+   {
+    "step": 1,
+    "rule": "510.1a",
+    "status": "supported",
+    "note": "Assignment equals power (8), unmodified. That the recipient is the defending player comes from 510.1b (an unblocked creature assigns to the player it attacks). 510.1b is not cited, but the recipient is given by the scenario, so this is not a defect. Agrees with Fiery Emancipation's 2020-06-23 rulings that unmodified damage is assigned or divided, then tripled."
+   },
+   {
+    "step": 2,
+    "rule": "614.1a",
+    "status": "supported",
+    "note": "Both oracle texts (verified against cards.json) use 'instead'. Gratuitous Violence: 'it deals double that damage instead'. Fiery Emancipation: 'it deals triple that damage to that permanent or player instead'."
+   },
+   {
+    "step": 2,
+    "rule": "701.10g",
+    "status": "supported",
+    "note": "Doubling damage is a replacement effect; this covers Gratuitous Violence. The tripling is covered by 614.1a."
+   },
+   {
+    "step": 2,
+    "rule": "120.4b",
+    "status": "supported",
+    "note": "Damage is dealt as modified by replacement effects. The rest of the rule (triggers on damage) has no trigger here: Shabraz triggers on draw, and nothing on the board triggers on damage."
+   },
+   {
+    "step": 3,
+    "rule": "616.1",
+    "status": "supported",
+    "note": "The affected player (defending player) chooses. Matches Fiery Emancipation's ruling, verbatim: 2023-09-01 'If multiple replacement or prevention effects try to modify damage that would be dealt to a player or permanent, the player or the controller of the permanent chooses the order in which they apply.'"
+   },
+   {
+    "step": 3,
+    "rule": "616.1e",
+    "status": "supported",
+    "note": "Neither effect falls under 616.1a-d, so either may be chosen."
+   },
+   {
+    "step": 3,
+    "rule": "616.1f",
+    "status": "supported",
+    "note": "Repeated until none remain. Either order gives 8x2x3 = 48 (commutative)."
+   },
+   {
+    "step": 3,
+    "rule": "614.5",
+    "status": "supported",
+    "note": "Each effect gets one opportunity. The rule's own example (two doublers turn 2 into 8) is the same shape."
+   },
+   {
+    "step": 4,
+    "rule": "510.2",
+    "status": "supported",
+    "note": "Assigned combat damage is dealt simultaneously. Read with 120.4b, the 48 is the combat damage event as modified, still dealt by Shabraz (701.10g: 'that source instead deals'). 120.2a could also have been cited for the combat character of the damage."
+   },
+   {
+    "step": 4,
+    "rule": "120.4b",
+    "status": "supported",
+    "note": "The amount dealt is the modified 48."
+   },
+   {
+    "step": 4,
+    "rule": "120.3a",
+    "status": "supported",
+    "note": "No infect. 48 damage = 48 life lost, so 40 -> -8. The other two seats are untouched (per seat, not a pod total; scenario-facts shows 3 x 40)."
+   },
+   {
+    "step": 5,
+    "rule": "903.10a",
+    "status": "supported",
+    "note": "The rule counts combat damage DEALT, which is 48 by 120.4b."
+   },
+   {
+    "step": 5,
+    "rule": "702.124d",
+    "status": "supported",
+    "note": "decklist.txt lists Shabraz and Brallin under Commander:, so the two-commanders-tallied-separately rule applies. All 48 is Shabraz's."
+   },
+   {
+    "step": 6,
+    "rule": "704.3",
+    "status": "supported",
+    "note": "SBAs are checked as a single simultaneous event before priority. No triggers are waiting: Shabraz's trigger is on draw, Brallin is not on the board, and nothing triggers on damage."
+   },
+   {
+    "step": 6,
+    "rule": "704.6c",
+    "status": "supported",
+    "note": "48 >= 21 by the same commander."
+   },
+   {
+    "step": 6,
+    "rule": "704.5a",
+    "status": "supported",
+    "note": "-8 <= 0."
+   },
+   {
+    "step": 6,
+    "rule": "510.3",
+    "status": "supported",
+    "note": "After SBAs, the active player gets priority. The player's departure (800.4a) is non-SBA and has no objects to remove (empty board), so its omission changes nothing."
+   }
+  ],
+  "audit_notes": {
+   "rulings": "Present for all three cards (Gratuitous Violence: no official rulings). No step contradicts a ruling. Two Fiery Emancipation rulings (2020-06-23 trample/divide, 2023-09-01 ordering) agree with steps 1 and 3.",
+   "siblings": "No sibling figure is quoted. scenario-facts marks 015 as not like-for-like with 001, 004-012 and 014, and 002, 003 and 013 have the same body count but no shared bodies. Nothing to reconcile.",
+   "arithmetic": "8 assigned -> 48 dealt to ONE seat (the defending player), not a pod figure. The final_state threshold claim (power 4 -> 24 >= 21; power 3 -> 18 < 21) is correct for a seat with 0 prior commander damage from Shabraz.",
+   "missing_steps": "None found. The scenario opens at the combat damage step, so earlier combat steps are not in scope. There is no first strike (510.4 does not apply). No prevention. No damage-triggered abilities.",
+   "oracle": "All three card texts in the resolution match cards.json. Shabraz has no native trample, which is irrelevant because it is unblocked."
+  },
+  "iterations": 1
+ }
+}
