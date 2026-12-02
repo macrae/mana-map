@@ -15,16 +15,14 @@
   "size": 100,
   "lands": 37,
   "status": {
-    "complete": 16,
+    "complete": 17,
     "of": 19,
     "stale": [
       "frame",
       "prose"
     ],
     "older_model": [],
-    "invalid": [
-      "engine"
-    ],
+    "invalid": [],
     "verified": true,
     "missing": [],
     "todo": []
@@ -11328,9 +11326,9 @@
   },
   "engine": {
     "v": 2,
-    "thesis": "Every card you draw is a +1/+1 counter on a commander that flies; the deck draws until Shabraz is big enough, then he connects once for 21 commander damage against one seat. Double strike, a draw between the strikes, or Gratuitous Violence plus Fiery Emancipation shrinks what 'big enough' means. Brallin is the discard half of the same wheel, a side road and not the plan.",
-    "critic": "pass",
-    "reading_stale": true,
+    "thesis": "Every card you draw is a +1/+1 counter on a flying commander, and Fiery Emancipation turns each point of his power into three: the deck draws until Shabraz has 7 power (4 with double strike), then he connects once for 21 commander damage against one seat. Krang makes every draw count twice on the way. Jaws with the Treasure and Blood package, and Brallin's wheel pings, are the same tripled damage spread across the table: side roads, not the plan.",
+    "critic": null,
+    "reading_stale": false,
     "lines": 40,
     "verified_lines": 3,
     "components": 8,
@@ -11360,37 +11358,42 @@
   "open_questions": [
     {
       "from": "engine",
-      "question": "Wheel of Fortune with Teferi's Ageless Insight (or Bard, King of Dale) out: how many counters does Shabraz get, and how many with Lae'zel as well? The record's two DRAW modifiers are in no passing stack.",
+      "question": "Stack 009's board plus Krang: Wheel of Fortune under Consecrated Sphinx with Krang out. Sphinx triggers twice per opponent draw and Shabraz twice per card. How many counters, and at which Sphinx trigger must you decline ('may') before you would deck? Also: one draw with Krang and Teferi's Ageless Insight (or Bard) out, two counters per card doubled again?",
       "settled_by": "resolve-stack"
     },
     {
       "from": "engine",
-      "question": "With double strike on Shabraz and Enduring Curiosity (or Mask of Memory) out, does the card drawn off first-strike combat damage put its counter on before regular damage, as Kitsa's loot does in 006?",
+      "question": "A current-list stack for the pilot's sentence: Shabraz at 7/7 under Fiery Emancipation alone (21 commander damage, 015's rule without Gratuitous Violence on the board). And Shabraz 3/3 with Lizard Blades and Enduring Curiosity under Fiery: does the first-strike draw resolve before regular damage for 9 + 12 = 21?",
       "settled_by": "resolve-stack"
     },
     {
       "from": "engine",
-      "question": "Does Torbran's +2 on Brallin's combat damage, and Gratuitous Violence on it, count in full as commander damage? Stacks 007, 009 and 010 resolve only his noncombat pings.",
+      "question": "Jaws under Fiery Emancipation: a Treasure you sacrifice, and a Map (Get Lost) or Treasure (Generous Plunderer) an OPPONENT sacrifices. Is each 3 damage to each opponent? And does a Blood cracked with Brallin and Shabraz out pay all three?",
       "settled_by": "resolve-stack"
     },
     {
       "from": "engine",
-      "question": "ev:COMBAT_DAMAGE reads THIN at 0.00 while 21 class producers feed it, a commander among them. In _components (engine_graph.py ~409-441), count class producers toward redundancy, thin and activation, or at least exempt a component whose class producers include a command-zone creature. Also, let a DAMAGE replacement (Gratuitous Violence, Fiery Emancipation; Torbran only for red sources) and a granted Double Strike keyword (Akroma's Will) register as modifiers of COMBAT_DAMAGE.",
+      "question": "Stack 009's board plus Library of Leng: confirm no cleanup discard (no maximum hand size), so Brallin's table kill is off and the wheel's 49 cards stay in hand. Also: one Brallin ping under Fiery Emancipation alone (007's board held Torbran and Gratuitous Violence).",
+      "settled_by": "resolve-stack"
+    },
+    {
+      "from": "engine",
+      "question": "Count token-sourced producers (line 414) and class producers (409-411) toward redundancy, thin and activation: ev:DIES and ev:COMBAT_DAMAGE read THIN at 0 while fed by proven edges. Let a DAMAGE replacement (Fiery Emancipation) and a granted Double Strike (Akroma's Will) register as COMBAT_DAMAGE modifiers. Read Krang's static as a trigger doubler on draw-caused triggers, not a DRAW scaler.",
       "settled_by": "parser"
     },
     {
       "from": "engine",
-      "question": "Chaos Warp is read as DRAW→target, but its reveal is not a draw. Mask of Memory's 'may draw two cards, then discard' is read as DISCARD only. Brotherhood Regalia's static:CantBlockBy (the unblockable route to 21 power) is unmapped.",
+      "question": "Misreads to teach: DRAW on Chaos Warp, Ragavan and Inti (reveal / exile-and-play); cost discards not produced as DISCARD (Big Score, Blood, cycling) while Otawara's is; Mask of Memory's draw two; Conspiracy Theorist's discard trigger; Monument's once-a-turn modes; Unsettled Mariner's on-target trigger read as COUNTERSPELL; Delayed Blast Fireball's damage aimed at you; effect:Recruit.",
       "settled_by": "parser"
     },
     {
       "from": "engine",
-      "question": "goldfish_targets still declares 'Krang drawn' and 'Jaws drawn', both 0 cards in this 99. 'Brallin's late road — a red amplifier' groups Gratuitous Violence and Fiery Emancipation with Torbran, but stack 015 makes those two enchantments the multipliers on Shabraz's commander damage. Retire the two empty groups, and move the two enchantments into the commander-damage enabler group (or a new 'Shabraz's hit multiplied' group).",
+      "question": "goldfish_targets has a one-card 'Krang drawn' group, but Bard, King of Dale and Teferi's Ageless Insight, the record's other two DRAW modifiers, are in no group. Fold the three into one 'a draw multiplier drawn' group, or add the two beside Krang?",
       "settled_by": "goldfish"
     },
     {
       "from": "engine",
-      "question": "The frame's Treasure gap: the record's TREASURE producers are Smothering Tithe and one Prismari Command mode. Is a second standing Treasure source worth a slot over the leftover red (Torbran), given Torbran adds nothing to Shabraz?",
+      "question": "Fiery Emancipation alone sets the kill size, and it is a one-card group (engine-facts). Without it Shabraz needs 21 power, or 10 with double strike and a draw between strikes. Is a way to find or rebuy it worth a slot, or is the 10/21 bar the accepted floor?",
       "settled_by": "research-strategy"
     },
     {
@@ -11733,14 +11736,12 @@
     ]
   },
   "next": [
-    "1 artifact(s) fail their own gate (engine) — `deck-status sharknado` names them; fix before anything else reads them",
     "stale: frame, prose — regenerate against the current list (`/publish-deck` sequences it)",
-    "DeckCheck copy is V14, sleeved is V15 — `manamap pilot deck-export sharknado --format moxfield`, paste it on DeckCheck, then `manamap pilot deck-link sharknado deckcheck <url>`",
     "DTI (2026-12-01) describes an older list — scan on DeckCheck, then `manamap pilot deckcheck sharknado --write`",
     "study 030 is open: Flare of Duplication (copy target instant or sorcery; free by sacrific — `manamap pilot study sharknado call 030 …`, then `install`",
     "study 006 is open: Audit: things seem sideways. The strategy, in the pilot's words: land  — `manamap pilot study sharknado call 006 …`, then `install`",
-    "engine.json's reading was written for another list — `/engine-reading sharknado` rewrites it over the computed graph",
-    "open questions routed: diagnose ×9, goldfish ×7, parser ×2, research-strategy ×5, resolve-stack ×5",
+    "engine.json's critic verdict is None — `/engine-reading sharknado`",
+    "open questions routed: diagnose ×9, goldfish ×7, parser ×2, research-strategy ×5, resolve-stack ×6",
     "merge 012 (voltron-v1) has 1 run(s) of the merged list at olivers-table — `decisions sharknado outcome` records predicted vs realised"
   ],
   "_note": "Written by `deck-info --write`. The version block is deliberately absent: it is a git walk, and a committed copy is one commit behind forever. The deck page reads versions.json instead."
