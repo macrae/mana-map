@@ -233,9 +233,12 @@
     },
     "deck-engine": {
       "agent": "deck-engineer+engine-critic",
-      "agent_prompt_sha256": "e956f3d9f77e6019908388fba61be3d57330e3574ef881385b7a27191053110a",
+      "agent_prompt_sha256": "22f58a40ad54dbaaedbf06b23b3315311159b10a0fc06343523390033e8e6457",
       "artifact": "data/decks/sharknado/engine.json",
-      "artifact_sha256": "f8252ca7d7109aecd9b7c3e31735ad11c0f8d933b9a8db581b8113fbf9c9eb95",
+      "artifact_keys": [
+        "reading"
+      ],
+      "artifact_sha256": "eb2d21d0f5d89568524b8c090e636858c40994c41ea37797cff706fe14b56d17",
       "card_refs": [
         "Adarkar Wastes",
         "Akroma's Will",
@@ -337,23 +340,122 @@
         "Windfall",
         "Winds of Change"
       ],
+      "card_refs_by_key": {
+        "reading": [
+          "Adarkar Wastes",
+          "Akroma's Will",
+          "Arcane Signet",
+          "Archmage Emeritus",
+          "Arid Mesa",
+          "Azorius Signet",
+          "Bard, King of Dale",
+          "Battlefield Forge",
+          "Blade Historian",
+          "Boros Signet",
+          "Brainstorm",
+          "Brallin, Skyshark Rider",
+          "Brotherhood Regalia",
+          "Chaos Warp",
+          "City of Brass",
+          "Clifftop Retreat",
+          "Collective Defiance",
+          "Command Tower",
+          "Consecrated Sphinx",
+          "Deflecting Swat",
+          "Echo of Eons",
+          "Enduring Curiosity",
+          "Esper Sentinel",
+          "Exotic Orchard",
+          "Faerie Mastermind",
+          "Fellwar Stone",
+          "Ferrous Lake",
+          "Fiery Emancipation",
+          "Fiery Islet",
+          "Fireshrieker",
+          "Flawless Maneuver",
+          "Flooded Strand",
+          "Frostboil Snarl",
+          "Gemstone Caverns",
+          "Get Lost",
+          "Grand Abolisher",
+          "Gratuitous Violence",
+          "Hallowed Fountain",
+          "Hengegate Pathway // Mistgate Pathway",
+          "Inspiring Vantage",
+          "Island",
+          "Izzet Signet",
+          "Jace's Archivist",
+          "Kitsa, Otterball Elite",
+          "Lae'zel, Vlaakith's Champion",
+          "Lizard Blades",
+          "Loran's Escape",
+          "Magus of the Wheel",
+          "Mana Confluence",
+          "Mask of Memory",
+          "Mind Stone",
+          "Mountain",
+          "Needleverge Pathway // Pillarverge Pathway",
+          "Negate",
+          "Otawara, Soaring City",
+          "Polluted Delta",
+          "Prismari Command",
+          "Raugrin Triome",
+          "Reforge the Soul",
+          "Rhystic Study",
+          "Riverglide Pathway // Lavaglide Pathway",
+          "Riverpyre Verge",
+          "Rugged Prairie",
+          "Sacred Foundry",
+          "Scalding Tarn",
+          "Sea of Clouds",
+          "Shabraz, the Skyshark",
+          "Shang-Chi and the Ten Rings",
+          "Shark Typhoon",
+          "Shelter",
+          "Shivan Reef",
+          "Slip Out the Back",
+          "Smothering Tithe",
+          "Sokka, Lateral Strategist",
+          "Sol Ring",
+          "Spire of Industry",
+          "Spirebluff Canal",
+          "Steam Vents",
+          "Stormcarved Coast",
+          "Stubborn Denial",
+          "Sulfur Falls",
+          "Sunbillow Verge",
+          "Swiftfoot Boots",
+          "Swords to Plowshares",
+          "Talisman of Conviction",
+          "Talisman of Creativity",
+          "Talisman of Progress",
+          "Teferi's Ageless Insight",
+          "Teferi, Master of Time",
+          "Thundering Falls",
+          "Time Reversal",
+          "Torbran, Thane of Red Fell",
+          "Training Center",
+          "Valeria Richards, Precocious",
+          "Wheel of Fortune",
+          "Will of the Jeskai",
+          "Willie Lumpkin, Postman",
+          "Windfall",
+          "Winds of Change"
+        ]
+      },
       "card_refs_version": 2,
       "extra": {
         "cards_semantic": "6f37535b293e57ee4b8357eb3ce82781e31a1b0480c1a61c7efbdd5686159abb"
       },
-      "fingerprint": "04ca55771de65979404ceb8458ff47791bee51868deb059171467befb3e93a25",
+      "fingerprint": "ab35ea14b9c33d1c02fc1faa1298ead192e49fe2cba4149f4c967e223a1356a4",
       "inputs": [
         {
-          "path": "data/combo_details.json",
-          "sha256": "b8cf72e47b2bcc618cd50fcb21b5e71d6a2d06c666c959e83d4492b7a9b2abdd"
-        },
-        {
-          "path": "data/decks/sharknado/deck_map.json",
-          "sha256": "698d1f90076584513e19dbb6133d2689ba41e959bf898b876b2f793fdc606c04"
+          "path": "data/decks/sharknado/engine.json!reading",
+          "sha256": "349f766315b762bbb2154cf3731d2ddb21d75c60ed421a9ea3a8bcadaa2c4d67"
         },
         {
           "path": "data/decks/sharknado/goldfish_targets.json",
-          "sha256": "0fc6b140c5e62b23f2fb57b830fb289d295ce2b3028a2470c682db39091f95f5"
+          "sha256": "4e4de82f4232b6cc335e939231e7c589605128b05579d2a9d2d959f8b0258df4"
         },
         {
           "path": "data/decks/sharknado/stacks/001-windfall-brallin-base-line.json",
@@ -412,8 +514,12 @@
           "sha256": "fa0be94c5f0c6fb3024c7a93c0aeb0b9c27377e94ce4588e3ae6b1c49248a47c"
         },
         {
+          "path": "data/decks/sharknado/stacks/015-shabraz-doubled-commander-damage.json",
+          "sha256": "cc31ed6c00d6b61b1a78dc6501ab237ee717a0dceb6b487fe9f49c3e875fb20f"
+        },
+        {
           "path": "data/decks/sharknado/strategic_frame.json",
-          "sha256": "88bd7ab8aed23b9da545287756bbc9f78d736985bbabf6e1cfabcd13900cf0fb"
+          "sha256": "06c601d0bdbbaaa7712967d431efc8f11b6208351366e22921728e27b78b8393"
         }
       ]
     },
@@ -574,7 +680,7 @@
     },
     "pilot-notes": {
       "agent": "pilot-notes",
-      "agent_prompt_sha256": "79517ca85959e354df4e34116c457266d2f75f300d8f286af87ba58b89b56f14",
+      "agent_prompt_sha256": "2d94bdd971d9058013e74454e0d894a9b8340a4c7c8829c8bcb5cbaa5bdbf2a7",
       "artifact": "data/decks/sharknado/manual_prose.json",
       "artifact_keys": [
         "combo_lines",
@@ -583,7 +689,7 @@
         "mulligan",
         "threat_assessment"
       ],
-      "artifact_sha256": "61b88673a51294e55ff50734e87cc5bc1688a0d0d33c21674b8d07c57ce3d81b",
+      "artifact_sha256": "96f2db7303a56b2c09132396a045dffcdfb33820155715d8e34825e91d779ab3",
       "card_refs": [
         "Akroma's Will",
         "Arcane Signet",
@@ -609,6 +715,7 @@
         "Get Lost",
         "Grand Abolisher",
         "Gratuitous Violence",
+        "Jace's Archivist",
         "Lae'zel, Vlaakith's Champion",
         "Lizard Blades",
         "Loran's Escape",
@@ -669,6 +776,7 @@
           "Consecrated Sphinx",
           "Esper Sentinel",
           "Faerie Mastermind",
+          "Fiery Emancipation",
           "Fireshrieker",
           "Gratuitous Violence",
           "Lae'zel, Vlaakith's Champion",
@@ -687,38 +795,34 @@
           "Windfall"
         ],
         "matchups": [
-          "Akroma's Will",
+          "Brallin, Skyshark Rider",
           "Brotherhood Regalia",
           "Chaos Warp",
           "Collective Defiance",
           "Flawless Maneuver",
           "Get Lost",
           "Grand Abolisher",
+          "Jace's Archivist",
           "Negate",
           "Otawara, Soaring City",
           "Prismari Command",
-          "Rhystic Study",
           "Shabraz, the Skyshark",
+          "Smothering Tithe",
           "Sol Ring",
           "Swords to Plowshares"
         ],
         "mulligan": [
           "Arcane Signet",
           "Blade Historian",
-          "Brainstorm",
-          "Esper Sentinel",
-          "Faerie Mastermind",
           "Fellwar Stone",
           "Fiery Emancipation",
           "Fireshrieker",
           "Gemstone Caverns",
           "Gratuitous Violence",
           "Mind Stone",
-          "Rhystic Study",
           "Shabraz, the Skyshark",
           "Smothering Tithe",
           "Sol Ring",
-          "Swiftfoot Boots",
           "Torbran, Thane of Red Fell"
         ],
         "threat_assessment": [
@@ -727,21 +831,19 @@
           "Chaos Warp",
           "Consecrated Sphinx",
           "Deflecting Swat",
-          "Esper Sentinel",
+          "Fiery Emancipation",
           "Fireshrieker",
           "Flawless Maneuver",
-          "Get Lost",
           "Grand Abolisher",
+          "Gratuitous Violence",
           "Lae'zel, Vlaakith's Champion",
           "Lizard Blades",
           "Loran's Escape",
           "Negate",
           "Otawara, Soaring City",
-          "Rhystic Study",
           "Shabraz, the Skyshark",
           "Shelter",
           "Slip Out the Back",
-          "Smothering Tithe",
           "Stubborn Denial",
           "Swiftfoot Boots",
           "Swords to Plowshares",
@@ -754,15 +856,15 @@
         "cards_semantic": "6f37535b293e57ee4b8357eb3ce82781e31a1b0480c1a61c7efbdd5686159abb",
         "strategy_doc_sha256": "c4740d48200cf638f96b6b1516b4cf1b340ed24035bbbbebbfe7004d544699d0"
       },
-      "fingerprint": "004d9db66f4dba6bfe1eea482901e29f78741179382cf75d8934ab021a17bda2",
+      "fingerprint": "3c867560f7de59d3ebebeaa91b2b28bd7c603a363569ce8b1a55064242828ead",
       "inputs": [
         {
           "path": "data/decks/sharknado/engine.json",
-          "sha256": "162217976fa3b71b5f4c20e2ee97c197b3d787909e3f82745ce2dae19e7e81a3"
+          "sha256": "a42a1b04eaf8f1d5bda4a3d700dfb86a820da88c3d37f138d396590b27d9191a"
         },
         {
           "path": "data/decks/sharknado/goldfish_metrics.json!meta.decklist_sha256,meta.model_version,meta.model_assumptions",
-          "sha256": "11f0c6403101dfc21d46e7ba2c08cf72e8229d07bfa92d6860bd7e636f63b302"
+          "sha256": "48da09ca4f925a3bdc46f99f41406e5eed9b48aa517bd9a379e33f28ace846e6"
         },
         {
           "path": "data/decks/sharknado/stacks/001-windfall-brallin-base-line.json",
@@ -821,16 +923,20 @@
           "sha256": "fa0be94c5f0c6fb3024c7a93c0aeb0b9c27377e94ce4588e3ae6b1c49248a47c"
         },
         {
+          "path": "data/decks/sharknado/stacks/015-shabraz-doubled-commander-damage.json",
+          "sha256": "cc31ed6c00d6b61b1a78dc6501ab237ee717a0dceb6b487fe9f49c3e875fb20f"
+        },
+        {
           "path": "data/decks/sharknado/strategic_frame.json",
-          "sha256": "88bd7ab8aed23b9da545287756bbc9f78d736985bbabf6e1cfabcd13900cf0fb"
+          "sha256": "06c601d0bdbbaaa7712967d431efc8f11b6208351366e22921728e27b78b8393"
         }
       ],
       "key_fingerprints": {
-        "combo_lines": "35474184e7b0186ce7627d39e1df7cd03ed2d2a7794192d3ee5b0162de9c9e7c",
-        "how_it_wins": "103ecdd78c5e1cfea13840994a45df2ebafd4cd069e12380c75ed55982fc44a8",
-        "matchups": "443dbf68b7483eeedf29477ee1c77eaf340e9ed15c1bbd3dae6f3ee27d6ea224",
-        "mulligan": "798867c2314e64e53a11a974427e36a61198159634b8a545c655319237a8a2b8",
-        "threat_assessment": "fb287a99dbd5016b96b592eaacc89085dcfed4e60f1ac151b0f275e629209a0e"
+        "combo_lines": "c16ed0677b6e8ab99255b20101018a2637a75a95615087f0d55c183fb3288880",
+        "how_it_wins": "191e5ba01dfb2cad6bb59eecbab67556cc88bc221121e2b802509ea5176cc94c",
+        "matchups": "e75b9e9f6e30b6c1c91446ed8a62e5052555a10213ebb5ee20dbc95841224b8f",
+        "mulligan": "a6abb65a3adc1901430279fd81dc699a03445e0715f1336754d54527451c9754",
+        "threat_assessment": "92a970aa2e56fc6012d5347658882d7ba17f676f762108bcc655333571a2986e"
       }
     },
     "poh-procedures": {

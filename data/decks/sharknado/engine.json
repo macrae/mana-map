@@ -16154,280 +16154,284 @@
   }
  },
  "reading": {
-  "written_for": null,
-  "stale": true,
+  "written_for": "55ebf09cf33fe6ea4303b8f4d0fec52a3237bb8b3e7cf90901f1ad3df5539969",
+  "stale": false,
   "names_departed": [],
-  "thesis": "Land Shabraz, keep him alive the turn he lands, and turn every card the deck draws into a +1/+1 counter on a flyer. Draw doublers and Lae'zel multiply the counters, and double strike cashes him in for 21 commander damage (stack 006); a damage doubler should do the same, but no stack has resolved it (open_questions[0]). Brallin is the second road, not the engine.",
+  "thesis": "Every card you draw is a +1/+1 counter on a commander that flies; the deck draws until Shabraz is big enough, then he connects once for 21 commander damage against one seat. Double strike, a draw between the strikes, or Gratuitous Violence plus Fiery Emancipation shrinks what 'big enough' means. Brallin is the discard half of the same wheel, a side road and not the plan.",
   "lines": [
    {
     "line": "L01",
-    "name": "ignition → wincon",
-    "note": "Shabraz 10/10 with Fireshrieker; Kitsa's loot between the strikes makes it 10 + 11 = 21 commander damage",
-    "v1_via": [
-     "Shabraz, the Skyshark",
-     "Fireshrieker",
-     "Kitsa, Otterball Elite"
-    ],
-    "v1_verified_by": "006"
+    "name": "THE SHARK EATS THE DRAW",
+    "note": "The deck in one hop. The record counts 20 draw producers starting it (P3 0.881), and that includes Chaos Warp, whose DRAW is a misread of its reveal (see override). 19 of the starts actually draw, and the 0.881 is the record's figure with the misread card in it. Stamped by stacks 006 and 009. The thin hop is the converter: two cards, Shabraz and Shang-Chi. One of them is the commander, so the record gives that hop 1.0 by turn three. That figure is command-zone availability, not survival: the record has no rate for whether he lives to swing. Bard and Teferi's Ageless Insight are the record's DRAW modifiers: each draw becomes two counters. No passing stack holds either one yet (open_questions[0]). Stack 009: one Wheel of Fortune under Consecrated Sphinx takes Shabraz from 3/3 to 52/52. Stack 008: Windfall under Lae'zel gives two counters a draw, 17/17. The terminal hop is Shabraz's own swing: the graph holds an implicit `ends` edge from Shabraz to TERMINAL on COMBAT_DAMAGE (proven). Stack 006 (double strike plus Kitsa's loot between strikes, 10 + 11 = 21) and stack 015 are what close it."
    },
    {
-    "line": "L01",
-    "name": "fuel → conversion",
-    "note": "21 opponent draws become 42 Sphinx draws; Shabraz 3/3 -> 52/52",
-    "v1_via": [
-     "Wheel of Fortune",
-     "Consecrated Sphinx",
-     "Shabraz, the Skyshark"
-    ],
-    "v1_verified_by": "009"
+    "line": "ev:COMBAT_DAMAGE",
+    "name": "THE SWING, AND WHAT THE RECORD COUNTS OF IT",
+    "note": "ev:COMBAT_DAMAGE is the component for the two cards that CONSUME combat damage: Enduring Curiosity and Mask of Memory. It is not the kill edge. The kill is L01's terminal hop, Shabraz's `ends` edge to TERMINAL. The component reads THIN at 0 producers / 0.00 because the 21 creatures that feed it do so by CLASS edges (any creature deals combat damage). _components keeps class producers out of the producer count, out of redundancy, out of thin and out of the activation odds, and reports them only as class_producers: 21. Shabraz is one of the 21. The kill itself, stack 015: an 8/8 Shabraz under Gratuitous Violence and Fiery Emancipation deals 8 x 2 x 3 = 48, and all 48 is commander damage. Any connection of 4 or more power is lethal under both (4 x 6 = 24). The record's modifiers on this event are the three double-strike sources (Blade Historian, Fireshrieker, Lizard Blades), and 006 shows that route at 10/10. Akroma's Will's double strike is read on its node but is not among them. The two red enchantments are scalers of DAMAGE only, so the graph under-draws the 015 kill. Torbran is not on this road: Shabraz is white-blue, and Torbran adds only to red sources."
    },
    {
-    "line": "L08",
-    "name": "conversion → wincon",
-    "note": "the cleanup discard of the Sphinx flood fires Brallin 42 times: the table kill",
-    "v1_via": [
-     "Consecrated Sphinx",
-     "Brallin, Skyshark Rider",
-     "Wheel of Fortune"
-    ],
-    "v1_verified_by": "009"
+    "line": "L12",
+    "name": "THE HIT THAT FEEDS THE SECOND HIT",
+    "note": "COMBAT_DAMAGE > DRAW > COMBAT_DAMAGE through Enduring Curiosity (6 starts, P3 0.04, no stack). Read with double strike: if the first-strike damage draws a card, the counter lands before regular damage, the same mechanism as Kitsa's loot in 006. The P3 is low because of the middle hop: the record's bottleneck is Enduring Curiosity, a single card at 0.091 by turn three, against starts at 0.444 and the converter at 1.0 (0.444 x 0.091 x 1.0 = 0.04). Who starts the line barely matters; one copy of Curiosity caps it. The starts are the six creatures in the ignition stage. Mask of Memory draws two and discards one by oracle, but the record reads only its DISCARD (see unseen): in L22/L29 the draw hop is Enduring Curiosity, and Mask appears only as COMBAT_DAMAGE > GRAVEYARD. Mask's discard pays Brallin (L10). This needs a stack before a pilot counts on the +1."
    },
    {
-    "line": "L01",
-    "name": "fuel → conversion",
-    "note": "Windfall for seven under Lae'zel: two counters per draw, Shabraz 17/17",
-    "v1_via": [
-     "Windfall",
-     "Lae'zel, Vlaakith's Champion",
-     "Shabraz, the Skyshark"
-    ],
-    "v1_verified_by": "008"
+    "line": "L03",
+    "name": "THE WHEEL'S OTHER HALF",
+    "note": "DISCARD > DAMAGE through Brallin (10 starts, P3 0.63), stamped by 007 and 009. L02 is the same shape ending in his swing. Brallin is the record's only single point of failure: the sole DISCARD consumer, severing 18 of the 29 lines. That matters less than it reads, because every line he severs is the side road. The draw half of the same wheel still pays Shabraz. The table kill is stack 009: the cleanup discard after a Sphinx-fed Wheel fires Brallin 42 times. Stack 010: Kitsa copying a wheel takes 10 from each seat. Stack 007: one ping under Torbran, Gratuitous Violence and Fiery Emancipation is at least 8 per opponent. Torbran, the leftover red, earns his slot only on this line."
    }
   ],
-  "stage_overrides": [],
+  "stage_overrides": [
+   {
+    "card": "Shabraz, the Skyshark",
+    "stage": "wincon",
+    "why": "The record's why is \"grows itself off ['DRAW', 'MANA'] and cashes it in combat\", filed as conversion with output beside it. Cashing it in combat IS the kill: 21 commander damage to one seat (passing stacks 006 and 015). The record's only wincon is Brallin, the side road."
+   },
+   {
+    "card": "Brallin, Skyshark Rider",
+    "stage": "output",
+    "why": "The record's lone wincon by rule (a terminal fed by 12 discard producers). In this list he is a fallback body and a ping side road (strategic frame), and his kill (stack 009) needs a Sphinx wheel first."
+   },
+   {
+    "card": "Akroma's Will",
+    "stage": "output",
+    "why": "Placed as protection by its second mode (the record's why: 'protects: Lifelink, Indestructible, Protection from each color'). The node also reads the Flying/Vigilance/Double Strike mode. With a commander out you choose both, and here the double strike is the reason to hold it: it is one of the ways Shabraz's swing becomes 21. This is a call, not a fact: no passing stack holds the card."
+   },
+   {
+    "card": "Swords to Plowshares",
+    "stage": "protection",
+    "why": "Placed as output because REMOVAL reaches a terminal. It is one of the deck's few answers (the frame's second gap). Its job is to clear the seat that kills you or the blocker in Shabraz's way, not to deal damage."
+   },
+   {
+    "card": "Get Lost",
+    "stage": "protection",
+    "why": "Same reasoning as Swords: an answer placed as output by the REMOVAL rule."
+   },
+   {
+    "card": "Chaos Warp",
+    "stage": "protection",
+    "why": "The parser read DRAW→target and filed it as ignition. The card shuffles a permanent away and reveals a card; it draws nothing. It is an answer."
+   },
+   {
+    "card": "Deflecting Swat",
+    "stage": "protection",
+    "why": "Filed as conversion off its COST_REDUCTION static, and its effect (ChangeTargets) is unmapped. It is a free redirect with a commander out, covering Shabraz on the turn he swings."
+   },
+   {
+    "card": "Slip Out the Back",
+    "stage": "protection",
+    "why": "Unplaced, because effect:Phases is unmapped. It phases Shabraz out in response to removal, and the counter it adds is a side effect."
+   },
+   {
+    "card": "Shelter",
+    "stage": "protection",
+    "why": "Filed as ignition on its cantrip because effect:Protection is unmapped. It is protection that replaces itself."
+   },
+   {
+    "card": "Mind Stone",
+    "stage": "mana",
+    "why": "Filed as ignition on its sacrifice-draw. It is a rock that ramps toward turn-four Shabraz, and late it is worth one counter."
+   }
+  ],
+  "unseen": [
+   {
+    "card": "Shabraz, the Skyshark",
+    "what": "ev:COMBAT_DAMAGE reads THIN, 0 producers, 0.00/0.00, but the edges exist. Every creature, Shabraz included, has an implicit COMBAT_DAMAGE production with class `feeds` edges into Enduring Curiosity (proven) and Mask of Memory (unproven), and Shabraz has an `ends` edge to TERMINAL. engine_graph._components files class edges under `class` (class_producers: 21) and builds producers, redundancy, thin and activation from non-class edges only. THIN here is a counting rule, not a hole in the deck. The two consumers are fed whenever any creature connects."
+   },
+   {
+    "card": "Mask of Memory",
+    "what": "Oracle: on combat damage to a player, you may draw two cards, then discard one. The node reads only the DISCARD, so Mask is not among ev:DRAW's 28 producers and its two draws never reach Shabraz in the graph. In this deck it is two counters and one Brallin trigger per connection, one of the combat-draw pieces for L12's question."
+   },
+   {
+    "card": "Chaos Warp",
+    "what": "Read as DRAW→target. The reveal is not a draw. It inflates L01's start count by one (20 recorded, 19 that draw) and hides an answer as ignition. See override."
+   },
+   {
+    "card": "Gratuitous Violence",
+    "what": "Recorded as a DAMAGE scaler and never as a modifier of COMBAT_DAMAGE, so the graph cannot show the 015 kill (x2 on Shabraz's commander damage). Fiery Emancipation is read the same way (x3). With both out, a 4-power Shabraz is lethal."
+   },
+   {
+    "card": "Brotherhood Regalia",
+    "what": "static:CantBlockBy is unmapped. The 'can't be blocked' grant is how 21 power without double strike reaches a seat, and the record reads only its pump."
+   },
+   {
+    "card": "Akroma's Will",
+    "what": "Both modes are read on the node: PUMP with Flying/Vigilance/Double Strike and PUMP with Lifelink/Indestructible/Protection from each color. The protection mode placed it. Two things are missing. loose:Charm leaves out the commander-gated 'choose both'. And the Double Strike keyword is not registered as a COMBAT_DAMAGE modifier, as Fireshrieker, Lizard Blades and Blade Historian are, so its job on the kill does not show in the graph."
+   },
+   {
+    "card": "Deflecting Swat",
+    "what": "effect:ChangeTargets is unmapped: the redirect is not read. Protection, not a line."
+   },
+   {
+    "card": "Slip Out the Back",
+    "what": "effect:Phases is unmapped, so the card is unplaced. Protection, not a line."
+   },
+   {
+    "card": "Shelter",
+    "what": "effect:Protection is unmapped. Protection, not a line."
+   },
+   {
+    "card": "Teferi, Master of Time",
+    "what": "Only the loot is read. Phasing and the ultimate (effect:AddTurn) are unmapped, and so is CastWithFlash, which matters most: activating on each opponent's turn means one loot per turn cycle per seat, each a counter on Shabraz and a Brallin trigger. The record sees one loot."
+   },
+   {
+    "card": "Echo of Eons",
+    "what": "effect:ChangeZoneAll is unmapped: the hand is shuffled away, not discarded. The record correctly gives it no DISCARD, so it feeds Shabraz and never Brallin. The same holds for Time Reversal and Winds of Change, which also have loose:RepeatEach unmapped."
+   },
+   {
+    "card": "Collective Defiance",
+    "what": "Charm modes are read as a union. Its draw mode is one player's wheel, it targets, and it pays only the cards that player draws. Prismari Command and Will of the Jeskai are read the same way. Will of the Jeskai's wheel lets each opponent choose (it draws five), and Prismari Command's TREASURE is a mode, not an engine."
+   },
+   {
+    "card": "Willie Lumpkin, Postman",
+    "what": "static:CantBlockBy and a loose Effect are unmapped. The draw on his own combat damage is read."
+   },
+   {
+    "card": "Brainstorm",
+    "what": "effect:ChangeZone (put two back) is unmapped. The draw-three is read, which is all Shabraz cares about."
+   },
+   {
+    "card": "Kitsa, Otterball Elite",
+    "what": "Her CAST/COPY production is unproven in the record (ev:CAST unproven_producers). Stack 010 proves the copy on a wheel, which is the case that matters."
+   },
+   {
+    "card": "Magus of the Wheel",
+    "what": "One of 12 AI:RemoveDeck cards, along with Windfall, Winds of Change, Jace's Archivist and the Signets: Forge's AI never casts them. The graph is unaffected, but any Forge run plays a deck missing four wheels."
+   }
+  ],
   "open_questions": [
    {
-    "question": "Does Shabraz's combat damage under Gratuitous Violence (doubled) or Fiery Emancipation (tripled), and Brallin's combat damage with Torbran's +2, count in full as commander damage, and what size of double-striking Shabraz is lethal by commander damage under each?",
+    "question": "Wheel of Fortune with Teferi's Ageless Insight (or Bard, King of Dale) out: how many counters does Shabraz get, and how many with Lae'zel as well? The record's two DRAW modifiers are in no passing stack.",
     "settled_by": "resolve-stack",
-    "why_it_matters": "The output stage's job toward the PRIMARY wincon rests on oracle text alone. Every passing amplifier stack (007, 011, 013) is about Brallin's or Needlehead's pings, not Shabraz in combat. The same question covers Torbran on Brallin's combat damage, which the wincon stage names as part of the second road; 005, 007 and 009 resolve only his noncombat pings."
+    "line": "L01"
    },
    {
-    "question": "With Teferi's Ageless Insight (or Bard) out, how many counters does Shabraz get from one Wheel of Fortune, and with Lae'zel as well?",
+    "question": "With double strike on Shabraz and Enduring Curiosity (or Mask of Memory) out, does the card drawn off first-strike combat damage put its counter on before regular damage, as Kitsa's loot does in 006?",
     "settled_by": "resolve-stack",
-    "why_it_matters": "The conversion stage's two draw doublers are the core of the Shabraz-first rebuild, and no passing stack includes either one. The primary line (conversion -> wincon) is unverified."
+    "line": "L12"
    },
    {
-    "question": "Does a draw on first-strike damage (Enduring Curiosity, Mask of Memory) add its counter to Shabraz before regular combat damage, the way Kitsa's activated loot does in stack 006? (Sokka draws on attack and Willie only on his own damage, so neither is in question.)",
+    "question": "Does Torbran's +2 on Brallin's combat damage, and Gratuitous Violence on it, count in full as commander damage? Stacks 007, 009 and 010 resolve only his noncombat pings.",
     "settled_by": "resolve-stack",
-    "why_it_matters": "If so, every combat draw is a +1 or +2 on the second hit, and the double-strike kill needs a smaller Shabraz."
+    "line": "L02"
    },
    {
-    "question": "How often is Shabraz on the battlefield and protected by turn five, and how often does he survive to attack the turn after he lands?",
-    "settled_by": "goldfish",
-    "why_it_matters": "Ignition is one card and the brief has no measured rate for it. Every priced group is a proxy, and the goldfish has no removal, so survival is not something it can read."
+    "question": "ev:COMBAT_DAMAGE reads THIN at 0.00 while 21 class producers feed it, a commander among them. In _components (engine_graph.py ~409-441), count class producers toward redundancy, thin and activation, or at least exempt a component whose class producers include a command-zone creature. Also, let a DAMAGE replacement (Gratuitous Violence, Fiery Emancipation; Torbran only for red sources) and a granted Double Strike keyword (Akroma's Will) register as modifiers of COMBAT_DAMAGE.",
+    "settled_by": "parser",
+    "line": "ev:COMBAT_DAMAGE"
    },
    {
-    "question": "Is Brallin worth casting in the Shabraz-first list, or is he now a second commander you hold back, given that the discard engine (Glint-Horn, Psychosis Crawler, Needlehead, Rielle, loots) was cut?",
-    "settled_by": "research-strategy",
-    "why_it_matters": "The verified table kill (stack 009) still needs Brallin. The model files him as the second road, and whether that is real depends on how often he is cast."
+    "question": "Chaos Warp is read as DRAW→target, but its reveal is not a draw. Mask of Memory's 'may draw two cards, then discard' is read as DISCARD only. Brotherhood Regalia's static:CantBlockBy (the unblockable route to 21 power) is unmapped.",
+    "settled_by": "parser"
+   },
+   {
+    "question": "goldfish_targets still declares 'Krang drawn' and 'Jaws drawn', both 0 cards in this 99. 'Brallin's late road — a red amplifier' groups Gratuitous Violence and Fiery Emancipation with Torbran, but stack 015 makes those two enchantments the multipliers on Shabraz's commander damage. Retire the two empty groups, and move the two enchantments into the commander-damage enabler group (or a new 'Shabraz's hit multiplied' group).",
+    "settled_by": "goldfish"
+   },
+   {
+    "question": "The frame's Treasure gap: the record's TREASURE producers are Smothering Tithe and one Prismari Command mode. Is a second standing Treasure source worth a slot over the leftover red (Torbran), given Torbran adds nothing to Shabraz?",
+    "settled_by": "research-strategy"
    }
+  ],
+  "decided_by": [
+   "deck-engineer"
   ],
   "critic": {
    "verdict": "pass",
+   "iterations": 2,
    "findings": [
     {
-     "where": "thesis",
-     "claim": "double strike cashes him in for 21 commander damage (stack 006); a damage doubler should do the same, but no stack has resolved it (open_questions[0])",
      "status": "supported",
-     "note": "Round-2 blocking finding resolved. The 21 now rests on stack 006 (double strike plus a Kitsa loot between strikes, a passing stack). The damage-doubler route is explicitly hedged and points to open_questions[0]. 'Draw doublers ... multiply the counters' has no stack behind it, but it is a direct oracle reading: Teferi's Ageless Insight and Bard replace one draw with two, and Shabraz triggers per card drawn. open_questions[1] asks only about the size of the effect. Not an over-claim."
+     "where": "reading.lines[1] (ev:COMBAT_DAMAGE) + reading.unseen[Shabraz]",
+     "claim": "THIN at 0 producers / 0.00 because _components keeps class producers out of producers, redundancy, thin and activation; class_producers 21; the kill is Shabraz's ends edge to TERMINAL (proven)",
+     "evidence": "engine_graph.py:409-411 (class edges -> c['class']) and :441 (thin = len(producers) <= ENGINE_THIN_GROUP). ev:COMBAT_DAMAGE: producers [], class_producers 21. graph.edges: {kind:'ends', from:'Shabraz, the Skyshark', to:'TERMINAL', event:'COMBAT_DAMAGE', proven:true, implicit:true}. Class feeds into Enduring Curiosity are proven:true and into Mask of Memory proven:false, as stated. Round-1 finding resolved. Nit: the 21 includes token:u_x_x_shark_flying, so '21 creatures' are 20 cards and one token."
     },
     {
-     "where": "stages[6].what_it_does",
-     "claim": "It needs 40 discards, so at least 20 opponent draws. Only the five draw-seven wheels guarantee that: Wheel of Fortune, Reforge the Soul, Magus of the Wheel, Echo of Eons, Time Reversal ... Windfall on 009's board (opponent hands 4/3/2) gives 12, not a kill",
      "status": "supported",
-     "note": "Round-2 blocking finding ('any wheel' scope) resolved. Re-derived: stack 009 starts with your hand empty. After a wheel, hand = 7 + 2N, where N is the number of opponent draws. Cleanup discards 2N, and Brallin deals 1 to EACH opponent per discard (cards.json oracle), so 2N >= 40 needs N >= 20. Three opponents drawing seven gives N = 21. The cards.json oracle confirms all five named wheels make each player draw seven. On 009's board Windfall uses the greatest number discarded, which is 4, so N = 12 (correct). Winds of Change and Jace's Archivist depend on hand sizes (correct). Will of the Jeskai is optional, and it draws only five (at most 15 opponent draws), so it cannot reach 20 even if every opponent accepts. The prose's 'lets opponents decline' is true but is the weaker of the two reasons. Collective Defiance targets one player (correct). 'No hand-size effect, and the 99 has none': I searched cards.json for 'maximum hand size' and got zero hits. This is mechanically checkable: a kill-threshold claim like 'needs N discards' could be recomputed from the cited stack's opponent life totals and per-discard damage."
+     "where": "reading.open_questions[3]",
+     "claim": "count class producers toward redundancy/thin/activation, or exempt a component whose class producers include a command-zone creature; let DAMAGE replacements and a granted Double Strike register as COMBAT_DAMAGE modifiers",
+     "evidence": "Retargeted at the actual counting rule. graph.scales: Gratuitous Violence and Fiery Emancipation have event DAMAGE only. Akroma's Will's Double Strike is on its node and absent from ev:COMBAT_DAMAGE.modifiers. Round-1 finding resolved."
     },
     {
-     "where": "stages[6].what_it_does",
-     "claim": "whether Torbran's +2 on his combat damage counts as commander damage is unresolved (open_questions[0])",
      "status": "supported",
-     "note": "Round-2 non-blocking finding resolved: it is now hedged and routed to open_questions[0], whose why_it_matters names the same question. stages[4] says only that Torbran raises Brallin's combat damage. That is true by oracle (Brallin is red), and it does not claim the extra damage counts as commander damage."
+     "where": "reading.lines[2] (L12) P3",
+     "claim": "0.444 x 0.091 x 1.0 = 0.04; bottleneck Enduring Curiosity; starts are the six ignition-stage creatures",
+     "evidence": "L12.hops by_turn_three [0.444, 0.091, 1.0]; L12.bottleneck {position 1, n 1, cards [Enduring Curiosity]}; availability 0.0404. Round-1 finding resolved."
     },
     {
-     "where": "stages[1].what_it_does",
-     "claim": "Brallin's partner trigger fetches Shabraz from the library only when Brallin enters; it is not standing recovery.",
-     "status": "supported",
-     "note": "Round-2 non-blocking finding resolved. The cards.json oracle reads: 'When this creature enters, target player may put Shabraz into their hand from their library, then shuffle.' The prose no longer implies recovery."
+     "status": "over-claimed",
+     "where": "reading.lines[2] (L12)",
+     "claim": "'Who starts the line barely matters; one copy of Curiosity caps it.'",
+     "evidence": "The cap is right: the result is at most 0.091. But raising the starts hop from 0.444 to 1.0 would move P3 from 0.04 to 0.09, more than double. 'Caps it' is accurate; 'barely matters' is not. Wording only, non-blocking."
     },
     {
-     "where": "stages[5].what_it_does",
-     "claim": "Grand Abolisher stops opponents casting any spell, and activating artifact, creature or enchantment abilities, on your turn ... It does not stop land or planeswalker abilities",
      "status": "supported",
-     "note": "Round-2 non-blocking finding resolved. This matches the cards.json oracle exactly."
+     "where": "reading.lines[2] (L12) + reading.unseen[Mask of Memory] + open_questions[4]",
+     "claim": "the record reads only Mask's DISCARD; in L22/L29 the draw hop is Enduring Curiosity and Mask appears only as COMBAT_DAMAGE > GRAVEYARD; Mask's discard pays Brallin (L10)",
+     "evidence": "graph.nodes['Mask of Memory'] trigger produces [DISCARD] only. Mask is not in ev:DRAW's 28 producers. L22 and L29 hops: Mask -> stocks [GRAVEYARD] -> Enduring Curiosity. L10: Mask -> Brallin. Mask's coverage is partial:false, so this gap appears only because the reading names it. Round-1 mis-cite and blind spot resolved."
     },
     {
-     "where": "lines[0]",
-     "claim": "Shabraz 10/10 with Fireshrieker; Kitsa's loot between the strikes makes it 10 + 11 = 21",
      "status": "supported",
-     "note": "Stack 006 passes. Unchanged since round 1, where it was supported."
+     "where": "reading.unseen[Akroma's Will] + stage_overrides[2]",
+     "claim": "both modes read; protection mode placed it; missing are 'choose both' (loose:Charm) and Double Strike as a COMBAT_DAMAGE modifier; the output call is labelled a call",
+     "evidence": "The node holds PUMP [Flying, Vigilance, Double Strike] and PUMP [Lifelink, Indestructible, Protection from each color]; coverage.loose ['Charm']. placed why: 'protects: Lifelink, Indestructible, Protection from each color', quoted exactly. No stack stamps the card, and the override says so. Round-1 finding resolved."
     },
     {
-     "where": "lines[1]",
-     "claim": "21 opponent draws become 42 Sphinx draws; Shabraz 3/3 -> 52/52",
      "status": "supported",
-     "note": "Stack 009 passes. Its board has Shabraz with no counters, Sphinx, and an empty hand with Wheel of Fortune on the stack, which is the stated flow."
+     "where": "reading.lines[0] (L01)",
+     "claim": "the record counts 20 starts (P3 0.881) including Chaos Warp; 19 actually draw",
+     "evidence": "L01.hops[0] has n 20 and includes Chaos Warp. Chaos Warp's node: DRAW with actor target, off text that draws nothing. The other 19 (Brainstorm, Collective Defiance, Echo of Eons, Faerie Mastermind, Jace's Archivist, Kitsa, Magus, Mind Stone, Prismari Command, Reforge the Soul, Shelter, Sokka, Teferi MoT, Time Reversal, Wheel of Fortune, Will of the Jeskai, Willie Lumpkin, Windfall, Winds of Change) each draw by oracle. Round-1 finding resolved."
     },
     {
-     "where": "lines[2]",
-     "claim": "the cleanup discard of the Sphinx flood fires Brallin 42 times: the table kill",
      "status": "supported",
-     "note": "Stack 009 passes. The scenario's question (b) is exactly the cleanup discard and Brallin's damage to each opponent. Brallin is on the board."
+     "where": "reading.lines[0] (L01)",
+     "claim": "the converter hop's 1.0 by turn three is command-zone availability, not survival",
+     "evidence": "L01.hops[1].by_turn_three 1.0. No rate for survival exists in the record. Round-1 over-claim resolved."
     },
     {
-     "where": "lines[3]",
-     "claim": "Windfall for seven under Lae'zel: two counters per draw, Shabraz 17/17",
      "status": "supported",
-     "note": "Stack 008 passes. Unchanged."
+     "where": "reading.stage_overrides[0] (Shabraz)",
+     "claim": "quotes placed.why \"grows itself off ['DRAW', 'MANA'] and cashes it in combat\", conversion with output also; promoted to wincon on stacks 006 and 015",
+     "evidence": "placed['Shabraz, the Skyshark'] matches the quote exactly. 006 (10 + 11 = 21) and 015 (48) are checker-passed. The record's only wincon stage member is Brallin. Round-1 mis-cite resolved."
     },
     {
-     "where": "lines[4]",
-     "claim": "one Brallin ping under all three: at least 8 per opponent; the opponent orders the replacements",
      "status": "supported",
-     "note": "Stack 007 passes. Unchanged."
+     "where": "reading.notes (2026-12-01 round 2)",
+     "claim": "v1_stages, unmatched_v1_lines and v1_map_disagreements are migration history; stack 015 supersedes their 'no passing stack' claim; their open_questions pointers index the old list; their Brallin/Akroma's Will/protection placements are superseded by stage_overrides",
+     "evidence": "engine_graph.py:937-969 writes these keys as the migration record ('nothing authored is dropped'). The dated note names every round-1 contradiction specifically. The text itself is not patched, which is correct for a carried archive. Round-1 findings resolved by labelling."
     },
     {
-     "where": "lines[5].note",
-     "claim": "no passing stack with a doubler in it; oracle text only",
      "status": "supported",
-     "note": "Re-enumerated stacks 001-014: neither Teferi's Ageless Insight nor Bard appears on any scenario board."
+     "where": "reading.thesis",
+     "claim": "draw -> +1/+1 counter on a flying commander -> 21 commander damage to one seat; Brallin a side road",
+     "evidence": "ev:DRAW: 28 producers, Shabraz a consumer (DRAW -> COUNTER_ADD P1P1 + LIFE_GAIN; Flying). ev:DISCARD: 12 producers, sole consumer Brallin. Passing stacks 006 and 015. Unchanged since round 1."
     },
     {
-     "where": "lines[6].note",
-     "claim": "unverified: whether Shabraz's doubled or tripled combat damage counts in full as commander damage ... (open_questions[0])",
      "status": "supported",
-     "note": "Round-1 unverified-line finding fixed and still fixed. The note now opens with 'unverified', and the CR 903.10a reading is phrased as 'likely'."
+     "where": "reading.lines[0,1,3] figures",
+     "claim": "009 52/52, 008 17/17, 006 10 + 11, 015 8 x 2 x 3 = 48 and 4 x 6 = 24, L03 10 starts / P3 0.63 / 18 of 29 severed, 009 42 triggers, 010 10 per seat, 007 at least 8",
+     "evidence": "Re-read against stack final_states, L03, and spof (one entry, Brallin, 18 severed ids). All unchanged and correct."
     },
     {
-     "where": "lines[7].note",
-     "claim": "no passing stack has Boots on the battlefield (stacks 004/005 hold it in hand as wheel discard fodder)",
      "status": "supported",
-     "note": "Re-enumerated: Swiftfoot Boots is on no stack's scenario.board. The round-1 mis-citation stays fixed here and in stages[5]."
+     "where": "reading.unseen (coverage)",
+     "claim": "every coverage.partial card and unmapped_forge_names entry addressed",
+     "evidence": "All 14 partial cards and all 8 unmapped names are still present. The Magus entry names only the Signets besides the four wheels among the 12 ai_remove_deck cards; the 12 also include four lands. Minor, carried."
     },
     {
-     "where": "stages[0].what_it_does",
-     "claim": "57.4% / 67.0% / 91.2% / mean turn 2.531; R31 U30 W22 vs R48 U36 W22; 13 tapped lands",
      "status": "supported",
-     "note": "Re-derived today from deck-audit engine.targets[4] (0.574, 0.67, 0.912, 2.531) and deck-facts."
-    },
-    {
-     "where": "stages[1].what_it_does",
-     "claim": "protection proxy 8 cards, 45.6% / 54.7% / 86.9%",
-     "status": "supported",
-     "note": "deck-audit engine.targets[5]: 0.456, 0.547, 0.869, mean_turn 3.087. These also match stages[5]."
-    },
-    {
-     "where": "stages[2].what_it_does",
-     "claim": "standing-draw group 49.8% / 85.0%; ten-card wheel group 53.7% / 86.2%; combat draws are three different triggers",
-     "status": "supported",
-     "note": "deck-audit targets[7] (0.498, 0.85) and targets[0] (0.537, 0.862). The round-1 Sokka/Willie/stack-006 over-claim and the Will of the Jeskai contradiction are both fixed and match cards.json oracle. Length is 1,638 of the 1,800-character cap: still coherent, but any further addition here should replace text rather than append."
-    },
-    {
-     "where": "stages[3].what_it_does",
-     "claim": "Lae'zel 7.1% / 22.2%; no tutor names them; Shang-Chi draws five at its tenth counter",
-     "status": "supported",
-     "note": "deck-audit targets[3]: 0.071, 0.222. Searching cards.json for 'search your library' finds only the four fetchlands, so no tutor exists. Shang-Chi's oracle matches."
-    },
-    {
-     "where": "stages[3].evidence[2].note",
-     "claim": "5 + 2 + 9 + 1 = the city's 17",
-     "status": "supported",
-     "note": "Round-1 miscount fixed."
-    },
-    {
-     "where": "stages[4].what_it_does",
-     "claim": "amplifier group 19.9% / 25.1% / 53.6%; Torbran raises red sources only; Shabraz is W/U",
-     "status": "supported",
-     "note": "deck-audit targets[8] matches. cards.json lists Shabraz as [W,U] and Brallin as [R]."
-    },
-    {
-     "where": "stages[6].what_it_does",
-     "claim": "(length)",
-     "status": "supported",
-     "note": "1,608 characters, the second-longest stage after fuel. It carries two roads: the double-strike kill and Brallin's cleanup kill with its wheel enumeration. Readable as written. If a later round adds to Brallin's road, that half should move to an open question rather than grow here."
-    },
-    {
-     "where": "stages[1].single_point_of_failure",
-     "claim": "Shabraz, the Skyshark",
-     "status": "supported",
-     "note": "Genuinely one card, and Brallin's partner fetch is correctly called not recovery. No other stage names a SPOF. deck-audit's two singleton SPOFs (Shark Typhoon and Lae'zel, from the one-card target groups targets[2] and [3]) are reframed in proposed_goldfish_edits[2] and [3] as artifacts of target-group granularity, which is correct."
-    },
-    {
-     "where": "map_disagreements",
-     "claim": "five disagreements",
-     "status": "supported",
-     "note": "Unchanged since round 1, where each was checked against deck_map.json. Each names what the map files by versus what the engine files by."
-    },
-    {
-     "where": "open_questions[0].why_it_matters",
-     "claim": "Every passing amplifier stack (007, 011, 013) is about Brallin's or Needlehead's pings",
-     "status": "supported",
-     "note": "All three stacks pass. Needlehead is cut from the 99, and the note only describes what those stacks resolved, which is accurate."
+     "where": "reading.written_for / stale / names_departed",
+     "claim": "current for 55ebf09c, nothing departed",
+     "evidence": "written_for == decklist_sha256. validate-engine: 'reading current'."
     }
    ],
-   "iterations": 3
+   "blind_spots": [
+    "Three of 29 lines are stamped. Stack 015 and any doubler-fed wheel cannot stamp a line: Gratuitous Violence and Fiery Emancipation scale DAMAGE, not COMBAT_DAMAGE, so no line shape holds them with Shabraz until the parser change in open_questions[3] lands.",
+    "Mask of Memory's dropped draw clause is invisible to coverage (partial:false, nothing unmapped). The reading now names it, but validate-engine has no way to require that. A coverage check comparing oracle verbs with produced events would catch this class of gap.",
+    "No stack in the current 99 resolves Shabraz landing and surviving, Bard or Teferi's Ageless Insight, or a first-strike draw trigger. These stay oracle-only and are routed to open_questions[0] and [1]."
+   ]
   },
-  "decided_by": [
-   "deck-engineer",
-   "engine-critic"
-  ],
   "stamped": [],
-  "notes": null,
-  "unmatched_v1_lines": [
-   {
-    "from": "output",
-    "to": "wincon",
-    "via": [
-     "Torbran, Thane of Red Fell",
-     "Gratuitous Violence",
-     "Fiery Emancipation",
-     "Brallin, Skyshark Rider"
-    ],
-    "verified_by": "007",
-    "note": "one Brallin ping under all three: at least 8 per opponent; the opponent orders the replacements"
-   },
-   {
-    "from": "conversion",
-    "to": "wincon",
-    "via": [
-     "Teferi's Ageless Insight",
-     "Bard, King of Dale",
-     "Fireshrieker"
-    ],
-    "verified_by": null,
-    "note": "the deck's primary route (draw doubler -> big Shabraz -> double strike) has no passing stack with a doubler in it; oracle text only"
-   },
-   {
-    "from": "output",
-    "to": "wincon",
-    "via": [
-     "Gratuitous Violence",
-     "Fiery Emancipation",
-     "Lizard Blades"
-    ],
-    "verified_by": null,
-    "note": "unverified: whether Shabraz's doubled or tripled combat damage counts in full as commander damage (CR 903.10a likely supports it, since a replacement does not change the source); no passing stack resolves it (open_questions[0])"
-   },
-   {
-    "from": "protection",
-    "to": "ignition",
-    "via": [
-     "Swiftfoot Boots",
-     "Shabraz, the Skyshark"
-    ],
-    "verified_by": null,
-    "note": "unverified: hexproof and haste the turn he lands; no passing stack has Boots on the battlefield (stacks 004/005 hold it in hand as wheel discard fodder)"
-   }
-  ],
+  "notes": "Stacks leaned on: 006, 007, 008, 009, 010, 015, whose boards are in the current 99. Stacks 001-005 and 011-014 do not count for this list: they name departed cards (Library of Leng, Artist's Talent, Spider-Man and others) or Razorkin Needlehead, which is not in the 99. 2026-12-01 (round 2): the v1_stages, unmatched_v1_lines and v1_map_disagreements keys are the migration record of the older reading and are kept as history, not as the current call. Where they disagree with this reading, this reading stands. Stack 015 (checker pass) supersedes their claim that no passing stack resolves Shabraz's commander damage under Gratuitous Violence or Fiery Emancipation: 48 commander damage from an 8/8. Their open_questions[n] pointers index the old question list, not this one. Their placements of Brallin and Akroma's Will (wincon) and their protection stage (which lacks Swords to Plowshares, Get Lost and Chaos Warp) are superseded by stage_overrides here.",
   "v1_stages": [
    {
     "stage": "mana",
@@ -16573,6 +16577,52 @@
      "Akroma's Will",
      "Brallin, Skyshark Rider"
     ]
+   }
+  ],
+  "unmatched_v1_lines": [
+   {
+    "from": "output",
+    "to": "wincon",
+    "via": [
+     "Torbran, Thane of Red Fell",
+     "Gratuitous Violence",
+     "Fiery Emancipation",
+     "Brallin, Skyshark Rider"
+    ],
+    "verified_by": "007",
+    "note": "one Brallin ping under all three: at least 8 per opponent; the opponent orders the replacements"
+   },
+   {
+    "from": "conversion",
+    "to": "wincon",
+    "via": [
+     "Teferi's Ageless Insight",
+     "Bard, King of Dale",
+     "Fireshrieker"
+    ],
+    "verified_by": null,
+    "note": "the deck's primary route (draw doubler -> big Shabraz -> double strike) has no passing stack with a doubler in it; oracle text only"
+   },
+   {
+    "from": "output",
+    "to": "wincon",
+    "via": [
+     "Gratuitous Violence",
+     "Fiery Emancipation",
+     "Lizard Blades"
+    ],
+    "verified_by": null,
+    "note": "unverified: whether Shabraz's doubled or tripled combat damage counts in full as commander damage (CR 903.10a likely supports it, since a replacement does not change the source); no passing stack resolves it (open_questions[0])"
+   },
+   {
+    "from": "protection",
+    "to": "ignition",
+    "via": [
+     "Swiftfoot Boots",
+     "Shabraz, the Skyshark"
+    ],
+    "verified_by": null,
+    "note": "unverified: hexproof and haste the turn he lands; no passing stack has Boots on the battlefield (stacks 004/005 hold it in hand as wheel discard fodder)"
    }
   ],
   "v1_map_disagreements": [
