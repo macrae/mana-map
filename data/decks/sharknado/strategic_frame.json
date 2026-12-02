@@ -1,247 +1,180 @@
 {
  "slug": "sharknado",
- "decklist_sha256_prefix": "8df06ee13607",
- "version": "v2.2.0",
- "archetype": "Jeskai partner modal voltron with a wheel-burn second road. Two command-zone payoffs tax every card that moves: Shabraz gets a counter and you gain 1 life per draw, Brallin gets a counter and deals 1 to each opponent per discard. Either one closes with 21 commander damage, whichever the board favours. The held wheel is the one-turn finisher that grows both. Since v2.2.0 it also punishes the table's half of the wheel: Razorkin Needlehead turns each opponent's seven draws into seven pings, 21 per seat under Torbran.",
+ "decklist_sha256_prefix": "55ebf09cf33f",
+ "version": "v3.0.0",
+ "archetype": "Jeskai partner commander-damage voltron built around a single commander. Shabraz, the Skyshark is the deck: every card you draw puts a +1/+1 counter on a flyer and gains you 1 life, and double strike, unblockability or a wheel turn that body into 21 commander damage against one seat at a time. A card-draw engine (standing draw, nine wheels, two draw doublers) is the fuel. Humans that draw are the bodies Shabraz can give flying, as attackers and blockers. Smothering Tithe is the only real Treasure engine. Brallin is a four-mana fallback body and a discard side road, not a second plan. The pilot's sentence (2026-11-25) is the brief: 'land the shark, make it big through card draw, give humans flying, make treasure, wheel and do big damage with a flying shark, take a person or two out with commander damage.' The sleeved list delivers the draw, wheel, protection and commander-damage parts of that sentence. It does not deliver the Treasure part, and it still carries the red multipliers from the older ping plan.",
  "schools": [
-  "strategy:whos-the-beatdown",
-  "strategy:multiplayer.pivot-window",
-  "strategy:multiplayer.commander-insurance",
   "strategy:conversion.availability",
+  "strategy:multiplayer.commander-insurance",
   "strategy:multiplayer.asymmetry",
-  "strategy:conversion.yield",
-  "strategy:conversion.passive-tax",
-  "strategy:deckbuilding.threat-density",
-  "strategy:mulligans.engine-hands",
+  "strategy:conversion.combat-channel",
+  "strategy:whos-the-beatdown",
+  "strategy:whos-the-beatdown.metagame-clock",
+  "strategy:multiplayer.pivot-window",
   "strategy:multiplayer.threat-deflection",
-  "strategy:critical-mass.storm-math"
+  "strategy:threat-assessment.answer-economy",
+  "strategy:mulligans.engine-hands",
+  "strategy:card-advantage.plan-draw",
+  "strategy:deckbuilding.interaction-suite",
+  "strategy:multiplayer.zonal-commander"
  ],
  "role_assignment": {
-  "default_role": "You are the developing engine, not the early beatdown. Both payoffs live in the command zone, which strategy:conversion.availability ranks as the place a payoff cannot be kept off the table, only taxed. So the opening turns go to mana, one commander and standing draw (Rhystic Study, Mystic Remora, Faerie Mastermind, Smothering Tithe), keeping the pod's pace slow until the pivot, as strategy:multiplayer.pod-management prescribes for engine decks. Ghostly Pilferer has left. Razorkin Needlehead is the new table-draw piece, and it is a tell: a 2/2 that dies to anything and pings each opponent on their own draw step. Cast it on the wheel turn, or the turn before with protection up, not as an early drop (strategy:multiplayer.threat-deflection: time your tells for the turn they win). Your role depends on the seat (strategy:whos-the-beatdown). Against a counterspell draw deck you do not own the long game, so you are that seat's beatdown. Against creature boards your inevitability is the scaling commander (strategy:whos-the-beatdown.metagame-clock: 'an engine that scales').",
-  "pivot_trigger": "Go for the kill on the turn all of these hold. (1) A commander has resolved and survived a turn cycle, OR Needlehead plus Torbran are on the battlefield (the wheel kill needs no commander). (2) A finisher is in hand with mana for it: a wheel (Wheel of Fortune {2}{R}, Reforge the Soul, Windfall, Jace's Archivist on board), or a double-strike grant (Shu Yun, Embercleave, Blade Historian, Akroma's Will; Boros Charm has left). (3) Protection is up: Flawless Maneuver or Deflecting Swat free with a commander out, or Grand Abolisher, which shuts the table out of the turn you go. (4) You have counted the table's open mana (strategy:multiplayer.pivot-window: 'assume every held answer appears the moment you present lethal'). The go decision is arithmetic before the first spell (strategy:critical-mass.storm-math). Under Torbran, Wheel of Fortune with Needlehead deals 21 to each opponent from the opponents' seven draws alone (verified stack 011). Brallin adds 3 per card YOU discard. From 40, 21 + 3 x H kills when H >= 7 cards discarded, so a six-card hand leaves each seat at 1. Count the hand, not the hoped-for draws. That total is oracle arithmetic, not a verified line (candidate 1).",
+  "default_role": "Your role is set per seat, not per game (strategy:whos-the-beatdown). Shabraz is 'an engine that scales', which strategy:whos-the-beatdown.metagame-clock lists as a source of inevitability, so against slower seats (009's Golems and zombies) you are the long-game deck. Against the A table you are not. Those decks aim to win around turn four, and the goldfish's median kill is turn 7 (10,000 games, no blockers or removal, so this is a ceiling). Against a seat whose clock is faster than yours, your job is control until Shabraz lands, and that seat's threat is the one you answer. Game 008 lost to Krenko while Swords to Plowshares sat in hand, and against combo strategy:threat-assessment.answer-economy says 'the last profitable moment is now'. Opening turns: land drops, a rock, a cheap Human that draws (Esper Sentinel, Willie Lumpkin, Sokka, Shang-Chi) and standing draw (Rhystic Study, Faerie Mastermind, Smothering Tithe). Shabraz on turn four or five: the goldfish casts him by turn 6 in 96.2% of games, mean turn 4.467. Brallin is the body you cast when Shabraz's five mana is not there (009) and is otherwise left in the command zone. strategy:multiplayer.zonal-commander says to cast a commander only when the body closes or protects. Spend Treasure on Humans as soon as Shabraz is out, because each one is a flying blocker for {W/U} (009's lesson: you died at 1 with Treasure unspent).",
+  "pivot_trigger": "Go when all of these hold (strategy:multiplayer.pivot-window). (1) Shabraz has survived a turn cycle, or he is covered right now. Swiftfoot Boots, Loran's Escape and Slip Out the Back are cheap. Flawless Maneuver and Deflecting Swat are free with a commander out. Akroma's Will can take both modes with a commander out. Grand Abolisher shuts the table out of your turn. (2) The swing is lethal on one seat: 21 commander damage. With double strike from Fireshrieker, Lizard Blades, Blade Historian or Akroma's Will, that is 11 power, or 10 plus one draw between the strikes (verified stack 006: Kitsa's loot after first-strike damage makes 10 + 11 = 21). Without double strike it is 21 power, made unblockable by Brotherhood Regalia or flying past the board. (3) If Shabraz is short, the wheel goes first in the precombat main phase. Each wheel draw is a counter (stack 008: Windfall under Lae'zel gave seven draws and 14 counters, 17/17). Under Consecrated Sphinx one Wheel of Fortune drew 49 and made him 52/52 (stack 009). (4) Count the table's open mana and assume every held answer appears (strategy:multiplayer.pivot-window). A wheel refills three opponents, so cast it on the turn it kills, or under Sphinx or Smothering Tithe, which turn their draws into your cards or Treasure. Then aim the swing at the seat that beats you, not at the one that is merely big. In 009, 18 flying damage went into Steven's dragons and the seat that killed you was untouched.",
   "strategy_ref": "strategy:multiplayer.pivot-window"
  },
  "engines": [
   {
    "piece": "Shabraz, the Skyshark",
-   "engine": "Draw tax: +1/+1 counter and 1 life per card drawn, and the flying road to commander damage. Teferi's Ageless Insight and Bard, King of Dale double every draw that is not the first draw-step draw (oracle text). Lae'zel adds a counter per placement, and Consecrated Sphinx draws two per opponent draw. Shark Typhoon's cycling adds an instant-speed draw. {W/U}: target Human gains flying, and Razorkin Needlehead is a Human Assassin (oracle text), so you can give it evasion.",
-   "evidence": "oracle text; verified stacks 001, 008, 009 (stack 009: Wheel of Fortune under Sphinx, 49 cards, Shabraz 52/52)",
+   "engine": "The whole deck. Every card drawn is a +1/+1 counter on a flyer and 1 life. {W/U}: target Human gains flying until end of turn. He sits in the command zone, which strategy:conversion.availability ranks as the place a payoff 'cannot be kept off the table, only taxed'. That makes the recast tax the real risk (strategy:multiplayer.commander-insurance). Goldfish: cast by turn 6 in 96.2%, 10.35 mean counters by turn 6, commander-damage lethal median turn 6.0 into an empty board. engine.json names him the single ignition card.",
+   "evidence": "oracle text; verified stacks 006, 008, 009, 010 (all four boards are in the current 99); goldfish_metrics.json (commander.cast_by_turn_6_rate 0.962, discard.mean_commander_counters_by_turn[6] 10.354, commander_lethal.median_turn 6.0)",
    "strategy_ref": "strategy:conversion.availability"
   },
   {
-   "piece": "Brallin, Skyshark Rider",
-   "engine": "Discard tax: +1/+1 counter and 1 damage to EACH opponent per discard. That each-opponent scope is what strategy:conversion.yield prices at three times a targeted converter. Amplified by Torbran, Gratuitous Violence, Fiery Emancipation and Artist's Talent; Glint-Horn Buccaneer and Magmakin Artillerist add a second per-discard ping. {R}: target Shark gains trample, which now has Shark Typhoon's tokens and Marauding Mako to aim at.",
-   "evidence": "oracle text; verified stacks 001, 003 (a cycling cost discard triggers him), 004, 005, 007, 008, 009, 010",
-   "strategy_ref": "strategy:conversion.yield"
-  },
-  {
-   "piece": "Razorkin Needlehead (+ Torbran, Thane of Red Fell)",
-   "engine": "NEW in v2.2.0. Punishes the opponents' draws: 1 damage to an opponent for each card they draw. That is the half of a symmetrical wheel Brallin cannot reach. Each player-wide wheel (Wheel of Fortune, Reforge the Soul; Windfall and Jace's Archivist scale to the biggest discard) becomes per-seat damage. Under Torbran each ping is 3, so seven draws are 21 per opponent. Between wheels it is a passive each-opponent tax on their draw steps (1 per seat per round, 3 under Torbran), and Faerie Mastermind's {3}{U} and Prismari Command's draw mode feed it too. It is a creature, so it falls outside the non-creature shape strategy:conversion.passive-tax measured. A 2/2 body for {R}{R} is fragile, and the table can see the threat.",
-   "evidence": "oracle text; verified stack 011 (checker verdict pass, after the second iteration): 21 triggers, 3 damage each, every opponent 40 -> 19 (CR 121.2, 603.2c, 614.5)",
-   "strategy_ref": "strategy:conversion.passive-tax"
-  },
-  {
-   "piece": "Shark Typhoon",
-   "engine": "NEW in v2.2.0. Instant-speed cycling for {X}{1}{U} is one discard and one draw. The discard pays Brallin (a counter and a ping per opponent) and Marauding Mako (a counter). The draw pays Shabraz (a counter and a life). It also leaves an X/X flying Shark that Brallin can give trample. Cast as an enchantment it makes a Shark for each noncreature spell. Cycling is not casting, so it does not trigger Shu Yun or prowess. You can fire it in response to removal or at an opponent's end step, so it rebuilds a threat outside sorcery-speed sweeper windows.",
-   "evidence": "oracle text; verified stack 012 (checker verdict pass, two iterations): cycling for X=4 pays Brallin, Marauding Mako and Shabraz and leaves a flying Shark. The 4/4 token size is a scenario input taken from the card's ruling on X, not something the CR establishes.",
-   "strategy_ref": "strategy:resource-hedging.wrath-math"
-  },
-  {
-   "piece": "Wheel of Fortune + Consecrated Sphinx",
-   "engine": "The one passing-stack table kill. Sphinx turns a symmetrical wheel into an asymmetric draw flood (21 Sphinx triggers). Shabraz grows past lethal size, and the cleanup discard fires Brallin until all three opponents are at 0. Sphinx converts the table's draws into yours, the 'engine that out-draws three players' that strategy:card-advantage names as the format's defining advantage. Needlehead is a second answer to the same symmetry problem, and the two stack: with both on board, each opponent draw is 2 cards for you AND a ping.",
-   "evidence": "verified stack 009 (all load-bearing cards in the 99)",
-   "strategy_ref": "strategy:card-advantage"
-  },
-  {
-   "piece": "Kitsa, Otterball Elite",
-   "engine": "Repeatable loot that pays both commanders at once. At power 3+ she copies a wheel, so one cast gives two discards-and-draws, and under Needlehead fourteen opponent draws per seat.",
-   "evidence": "verified stacks 007 (loot fires Brallin) and 010 (copies Wheel of Fortune: 10 discards, 14 draws, 10 per seat)",
+   "piece": "Draw doublers and counter amplifier: Teferi's Ageless Insight, Bard, King of Dale, Lae'zel, Vlaakith's Champion",
+   "engine": "Multiply the conversion. Teferi's Ageless Insight and Bard replace every draw except the first one in each of your draw steps with two draws. Lae'zel adds one counter to each placement. Stack 008 verifies Lae'zel: Windfall for seven made 14 counters on Shabraz and 10 on Brallin. No passing stack has Teferi's Ageless Insight or Bard on the board. The doubled wheel is oracle arithmetic, and engine.json's open_questions[1] routes it to resolve-stack. Bard also doubles tokens, so Shark Typhoon's Shark and Smothering Tithe's Treasure come in pairs (oracle).",
+   "evidence": "verified stack 008 (Lae'zel); oracle text (Teferi's Ageless Insight, Bard); engine.json reading.open_questions[1]",
    "strategy_ref": "strategy:card-advantage.plan-draw"
   },
   {
-   "piece": "Lae'zel, Vlaakith's Champion",
-   "engine": "Counter doubler on both commanders: each trigger's one counter becomes two.",
-   "evidence": "verified stack 008 (Windfall: Brallin 13/13, Shabraz 17/17, 5 per seat)",
-   "strategy_ref": "strategy:conversion.raising-the-ceiling"
+   "piece": "Wheels: Wheel of Fortune, Windfall, Reforge the Soul, Time Reversal, Echo of Eons, Winds of Change, Will of the Jeskai, Magus of the Wheel, Jace's Archivist",
+   "engine": "The burst that grows Shabraz by seven or more in one turn, so it is the finisher, not the opener (the pilot after 002: 'wheels finish, they do not start'). deck-facts counts 9 draw:wheel cards. Goldfish: a wheel drawn by turn 6 in 86.2%, a finisher wheel cast by turn 6 in 58.8%. A symmetrical wheel hands each opponent a new hand, and the only cards in the 99 that charge for that are Consecrated Sphinx (stack 009: 21 opponent draws became 42 for you) and Smothering Tithe (oracle text: a Treasure per opponent draw unless they pay {2}). Kitsa copies a wheel for {2} (stack 010: two wheels, 14 draws, 14 counters on Shabraz). The pilot says there are 'too many wheels, not enough permanent spells'. Nine wheels is near strategy:deckbuilding.redundancy-vs-tutors' 10-copy row, more than a finisher class needs.",
+   "evidence": "verified stacks 009, 010; deck-facts roles.histogram draw:wheel 9; goldfish targets ('A WHEEL drawn' by_turn_6_rate 0.862) and discard.finisher_wheel_rate_by_turn[6] 0.588",
+   "strategy_ref": "strategy:multiplayer.asymmetry"
   },
   {
-   "piece": "Torbran, Thane of Red Fell / Gratuitous Violence / Fiery Emancipation",
-   "engine": "Damage replacements on Brallin's pings, Needlehead's pings and, by oracle text, commander combat damage from a red source. Gratuitous Violence applies only to creatures, and both Brallin and Needlehead are creatures. The damaged opponent orders the replacements, so build for the smaller result.",
-   "evidence": "verified stacks 005 (seven pings of 3: 21 per seat; its Spider-Man is no longer in the 99), 007 (one ping under all three: at least 8 per opponent); verified stack 011 (Needlehead under Torbran)",
-   "strategy_ref": "strategy:conversion.yield"
-  },
-  {
-   "piece": "Artist's Talent + Magmakin Artillerist",
-   "engine": "Level 3 adds 2 to each noncombat damage event, and Needlehead's pings are noncombat. Magmakin is a second per-discard collector.",
-   "evidence": "verified stack 004 (Windfall: 30 per seat, 40 to 10)",
-   "strategy_ref": "strategy:conversion.yield"
-  },
-  {
-   "piece": "Shu Yun / Embercleave / Blade Historian / Akroma's Will",
-   "engine": "Double-strike grants that turn a grown commander into 21 in one combat: the voltron conversion step. Boros Charm left in v2.2.0, so four grants remain, all oracle-only.",
-   "evidence": "oracle text only. Stack 006 resolved the 10 + 11 = 21 shape with Fireshrieker, which is cut. No passing stack resolves combat with any grant in the current 99.",
+   "piece": "Commander-damage enablers: Fireshrieker, Lizard Blades, Blade Historian, Akroma's Will, Brotherhood Regalia",
+   "engine": "Turn a big Shabraz into 21 against one seat. The four double-strike grants halve the power he needs. Regalia makes him unblockable with ward {2}, and its equip cost is {1} on a legendary creature (oracle). Stack 006 verifies the Fireshrieker kill. Combat pays strategy:conversion.combat-channel's three taxes: one seat per swing, and the attack opens you to the other two. That is why the pilot's plan says 'a person or two', not the table. Goldfish: an enabler drawn by turn 6 in 73.2%.",
+   "evidence": "verified stack 006; oracle text; goldfish targets ('A commander-damage enabler drawn' by_turn_6_rate 0.732)",
    "strategy_ref": "strategy:conversion.combat-channel"
   },
   {
-   "piece": "Lightning Greaves / Robe of Stars / Flawless Maneuver / Deflecting Swat / Loran's Escape / March of Swirling Mist / Grand Abolisher",
-   "engine": "Commander insurance, in Cullen's taxonomy as relayed in strategy:multiplayer.commander-insurance: constant cover (Greaves, Robe) plus held single-use instants, two of them free with a commander out. Boros Charm's indestructible mode left with it. Deck-facts reads protection:self at 8.",
-   "evidence": "oracle text; deck-facts roles. No passing stack resolves any of these protecting a commander.",
+   "piece": "Humans that draw: Esper Sentinel, Willie Lumpkin, Sokka, Shang-Chi and the Ten Rings, Valeria Richards, Archmage Emeritus (plus Grand Abolisher, Blade Historian, Magus of the Wheel, Bard)",
+   "engine": "The pilot's 'give humans flying' axis. Shabraz's {W/U} grant turns any of the ten Humans in the 99 into an evasive attacker or a flying blocker. Six of them draw, which feeds Shabraz. Six cost three or less (Esper Sentinel, Willie Lumpkin, Grand Abolisher, Sokka, Shang-Chi, Magus of the Wheel). Goldfish: a Human costing three or less drawn by turn 6 in 76.5%, mean bodies on board 1.608 at turn 6. strategy:deckbuilding.typal-density's point that keyword grants make a board connect applies here, but the grant is one activation per Human per turn, so it is mana-bounded.",
+   "evidence": "oracle text (type lines enumerated from cards.json: 10 Humans in the 99, plus Brallin in the command zone); goldfish targets ('A Human on curve drawn' 0.765), mean_bodies_by_turn[6] 1.608",
+   "strategy_ref": "strategy:deckbuilding.typal-density"
+  },
+  {
+   "piece": "Table-draw taxes: Smothering Tithe, Rhystic Study, Esper Sentinel, Faerie Mastermind, Consecrated Sphinx",
+   "engine": "Make the table pay for its draws and its spells. These cards turn a symmetrical wheel or ordinary table play into cards or Treasure for you. Tithe is the only repeatable Treasure maker in the 99. Prismari Command's Treasure is one mode of a one-shot. Game 009 showed the shape: Jace's Archivist under Tithe made 14 Treasure, and Shabraz came down and swung that turn. Goldfish: the treasure engine is online by turn 6 in 6.1% of games, mean hoard 0.297 at turn 6. An artifact token maker is drawn by turn 6 in 39.2%. This is the measured gap against the pilot's 'make treasure'.",
+   "evidence": "oracle text; captain's log 009; goldfish treasure.engine_online_rate_by_turn[6] 0.061, mean_treasures_in_hoard_by_turn[6] 0.297, targets ('An artifact token maker drawn' 0.392)",
+   "strategy_ref": "strategy:multiplayer.asymmetry"
+  },
+  {
+   "piece": "Brallin, Skyshark Rider (+ Torbran, Gratuitous Violence, Fiery Emancipation)",
+   "engine": "The side road. Each discard puts a counter on Brallin and deals 1 damage to each opponent, the each-opponent scope strategy:conversion.yield prices at three times a targeted converter. engine.json flags him as the single consumer of DISCARD. Verified on current boards: one ping under all three amplifiers is at least 8 per seat, with the opponent ordering the replacements (stack 007). The cleanup discard after a Sphinx wheel fires him 42 times and kills the table (stack 009). Torbran cannot touch Shabraz, who is white-blue. Gratuitous Violence and Fiery Emancipation apply to any creature you control, so they would double or triple Shabraz's combat damage. Whether that counts in full as commander damage has no passing stack (engine.json open_questions[0]). The pilot calls Torbran 'weak in this deck now'. Goldfish: partner cast by turn 6 in 16.0%, never cast in 34.8% (policy 'brallin-comes-late').",
+   "evidence": "oracle text; verified stacks 007, 009; engine.json spof (Brallin single_consumer DISCARD); goldfish partner.cast_by_turn_6_rate 0.16, never_both_online_rate 0.348",
+   "strategy_ref": "strategy:multiplayer.zonal-commander"
+  },
+  {
+   "piece": "Protection: Swiftfoot Boots, Shelter, Slip Out the Back, Loran's Escape, Flawless Maneuver, Deflecting Swat, Akroma's Will, Brotherhood Regalia, Grand Abolisher",
+   "engine": "Insurance on the one card the plan runs through. This is the engine-hub case in strategy:multiplayer.commander-insurance: 'constant protection down plus a held response on the pivot turn'. deck-facts: protection:self 7, protection:granted 3, protection:redirect 1. That is at or above the 6-8 Voltron band in strategy:deckbuilding.interaction-suite. Goldfish: protection drawn by turn 6 in 90.3%. Two of the pieces are free with a commander out (Flawless Maneuver, Deflecting Swat). No passing stack has any protection piece on the board (engine.json unmatched_v1_lines: Boots unverified), and the goldfish does not model protection, so 90.3% is a draw rate, not a survival rate.",
+   "evidence": "oracle text; deck-facts roles.histogram; goldfish targets ('Shabraz protected' 0.903); engine.json reading.unmatched_v1_lines",
    "strategy_ref": "strategy:multiplayer.commander-insurance"
   }
  ],
  "candidate_missing_lines": [
   {
-   "title": "Wheel of Fortune with Brallin, Needlehead and Torbran: 21 from the opponents' draws plus 3 per card you discard, a table kill from 40 at seven discards",
-   "cards": [
-    "Brallin, Skyshark Rider",
-    "Razorkin Needlehead",
-    "Torbran, Thane of Red Fell",
-    "Wheel of Fortune"
-   ],
-   "why_plausible": "Verified stack 011 gives 21 per seat from Needlehead. Stack 005 gives 3 per Brallin ping under Torbran. All triggers wait until the wheel finishes and go on the stack together. By arithmetic, 21 + 3 x 7 = 42 >= 40, and 21 + 3 x 6 = 39 leaves each seat at 1. This is the deck's cheapest no-combat table kill, and the exact hand-size threshold is the pivot number. Arithmetic from oracle text, not a fact.",
-   "status": "needs a stack scenario"
-  },
-  {
-   "title": "Needlehead under Gratuitous Violence and Torbran: at least 4 per opponent draw, 28 per seat from one Wheel of Fortune",
-   "cards": [
-    "Razorkin Needlehead",
-    "Gratuitous Violence",
-    "Torbran, Thane of Red Fell",
-    "Wheel of Fortune"
-   ],
-   "why_plausible": "Needlehead is a creature, so Gratuitous Violence applies. Stack 007 shows the opponent orders the replacements; the floor is 1 x 2 + 2 = 4. Seven draws make 28 per seat, before Brallin. Fiery Emancipation in place of either piece also needs its own ordering.",
-   "status": "needs a stack scenario"
-  },
-  {
-   "title": "Kitsa copies Wheel of Fortune under Needlehead and Torbran: fourteen opponent draws per seat, 42 per opponent",
-   "cards": [
-    "Kitsa, Otterball Elite",
-    "Razorkin Needlehead",
-    "Torbran, Thane of Red Fell",
-    "Wheel of Fortune"
-   ],
-   "why_plausible": "Stack 010 verifies Kitsa's copy is two full wheels, and verified stack 011 gives 3 per opponent draw. 2 x 7 x 3 = 42 per seat kills from 40 with no commander out. The copy resolves first, so the original's discard is of the copy's seven fresh cards.",
-   "status": "needs a stack scenario"
-  },
-  {
-   "title": "Jace's Archivist with Needlehead: a repeatable wheel that pings each seat for the biggest hand discarded, every turn",
-   "cards": [
-    "Jace's Archivist",
-    "Razorkin Needlehead",
-    "Brallin, Skyshark Rider"
-   ],
-   "why_plausible": "Oracle: {U},{T}: each player discards their hand, then draws equal to the greatest number discarded. Every opponent draws that many, so Needlehead pings each for the table's largest hand, and Brallin pays for your discards. Mana-bounded, once a turn. No stack has Archivist on a board.",
-   "status": "needs a stack scenario"
-  },
-  {
-   "title": "Faerie Mastermind's {3}{U}, 'each player draws a card', under Needlehead, Sphinx and Tithe",
-   "cards": [
-    "Faerie Mastermind",
-    "Razorkin Needlehead",
-    "Consecrated Sphinx",
-    "Smothering Tithe"
-   ],
-   "why_plausible": "Oracle: one activation makes each opponent draw once. Needlehead deals 1 each (3 under Torbran), Sphinx offers six cards, Tithe offers three Treasure, and Shabraz gets a counter for your own draw. It is an instant-speed table-draw button that feeds every opponent-draw payoff the deck now has.",
-   "status": "needs a stack scenario"
-  },
-  {
-   "title": "Shu Yun's double strike on a 10/10 Shabraz with a Kitsa loot between strikes: 10 + 11 = 21",
+   "title": "Wheel of Fortune under Teferi's Ageless Insight (or Bard): fourteen draws, fourteen counters on Shabraz, twenty-eight with Lae'zel",
    "cards": [
     "Shabraz, the Skyshark",
-    "Shu Yun, the Silent Tempest",
-    "Kitsa, Otterball Elite"
-   ],
-   "why_plausible": "Stack 006 resolved exactly this shape, but its double strike came from Fireshrieker, which is cut. Shu Yun's oracle grants double strike on any noncreature cast for {R/W}{R/W}. The deck's stated win condition still has no passing stack on the current 99.",
-   "status": "needs a stack scenario"
-  },
-  {
-   "title": "Brallin with Embercleave under Torbran: does each strike get +2, and is it all commander damage",
-   "cards": [
-    "Brallin, Skyshark Rider",
-    "Embercleave",
-    "Torbran, Thane of Red Fell"
-   ],
-   "why_plausible": "Torbran's oracle covers any red source you control dealing damage to an opponent, combat included. Embercleave grants double strike and trample. Stack 005 scoped combat out. This is Brallin's whole road to 21.",
-   "status": "needs a stack scenario"
-  },
-  {
-   "title": "One wheel with Brallin and Glint-Horn Buccaneer under Gratuitous Violence and Torbran: the each-opponent ping kill without combat",
-   "cards": [
-    "Brallin, Skyshark Rider",
-    "Glint-Horn Buccaneer",
-    "Gratuitous Violence",
-    "Torbran, Thane of Red Fell",
-    "Wheel of Fortune"
-   ],
-   "why_plausible": "Both are creatures that deal the ping themselves, so Gratuitous Violence applies. The floor is 4 per ping, so seven discards make 28 per seat from Brallin and 56 with Glint-Horn. No stack has Glint-Horn on a board. Arithmetic, not a fact.",
-   "status": "needs a stack scenario"
-  },
-  {
-   "title": "Bard, King of Dale and Teferi's Ageless Insight together under a wheel: two draws or four per draw",
-   "cards": [
-    "Shabraz, the Skyshark",
-    "Bard, King of Dale",
     "Teferi's Ageless Insight",
-    "Windfall"
+    "Wheel of Fortune",
+    "Lae'zel, Vlaakith's Champion"
    ],
-   "why_plausible": "These are two copies of the same draw replacement. Whether the second applies to the first's replacement draws decides whether a seven-card wheel pays Shabraz 14 or 28 counters.",
+   "why_plausible": "Oracle: Teferi's Ageless Insight replaces each draw that is not the first draw-step draw with two. Shabraz triggers per card drawn. Stack 008 verifies Lae'zel's +1 per placement. This is the deck's primary line, and engine.json says no passing stack includes either doubler (open_questions[1]). Whether Teferi's Ageless Insight and Bard together compound needs CR 616 ordering on each draw.",
    "status": "needs a stack scenario"
   },
   {
-   "title": "Shabraz's one-turn 21: a precombat wheel under Knowledge Is Power, then a double-strike swing",
+   "title": "Shabraz under Gratuitous Violence (or Fiery Emancipation) with double strike: does doubled combat damage count in full as commander damage?",
    "cards": [
     "Shabraz, the Skyshark",
-    "Knowledge Is Power",
-    "Windfall",
-    "Blade Historian"
+    "Gratuitous Violence",
+    "Fiery Emancipation",
+    "Fireshrieker"
    ],
-   "why_plausible": "Stack 001 leaves Shabraz 10/10 after Windfall. Knowledge Is Power adds +X/+X for cards drawn this turn (at least +7), so Shabraz is 17/17 by oracle arithmetic, and Blade Historian's double strike makes 34 at one seat.",
+   "why_plausible": "Oracle: both enchantments modify damage dealt by a creature you control, and Shabraz is a creature. If the full amount counts toward the 21, a 6/6 with double strike under Gratuitous Violence makes 24, and the red multipliers become on-plan for the pilot's 'big damage with a flying shark' rather than leftovers of the ping plan. engine.json open_questions[0] routes this exact question. It decides whether these two cards stay.",
    "status": "needs a stack scenario"
   },
   {
-   "title": "Akroma's Will, both modes with a commander out: evasion, double strike and protection on the swing in one card",
-   "cards": [
-    "Shabraz, the Skyshark",
-    "Akroma's Will"
-   ],
-   "why_plausible": "Oracle: if you control a commander as you cast it, you may choose both modes. That gives flying, vigilance, double strike, lifelink, indestructible and protection from each colour. With Boros Charm gone, this is the deck's only grant that also protects the swing (strategy:multiplayer.pivot-window).",
-   "status": "needs a stack scenario"
-  },
-  {
-   "title": "Smothering Tithe under a symmetrical wheel: the Treasure that pays for the second action the same turn",
+   "title": "Smothering Tithe and Bard under a wheel: up to forty-two Treasure",
    "cards": [
     "Smothering Tithe",
-    "Wheel of Fortune",
-    "Brallin, Skyshark Rider"
+    "Bard, King of Dale",
+    "Wheel of Fortune"
    ],
-   "why_plausible": "Oracle: each opponent draw offers {2} or a Treasure, and seven draws per seat is a price no opponent pays in full. The goldfish barely reads Treasure here (treasure engine_online by turn 6: 0.7%). With Needlehead out, the same draws are also damage.",
+   "why_plausible": "Oracle: each opponent draw triggers Tithe (that player may pay {2}), and Bard doubles tokens created under your control. 21 opponent draws give up to 21 triggers, which is 42 Treasure if nobody pays. Game 009 got 14 Treasure from Tithe plus Jace's Archivist. This is the sleeved list's only scalable 'make treasure' line, and it depends on what opponents have left to pay with.",
    "status": "needs a stack scenario"
   },
   {
-   "title": "Spellbook one-card-short (an ADD, not in the 99): Curiosity on Glint-Horn Buccaneer",
+   "title": "Will of the Jeskai with a commander out after Wheel of Fortune: wheel for five and flash back the Wheel",
    "cards": [
-    "Glint-Horn Buccaneer",
-    "Curiosity"
+    "Will of the Jeskai",
+    "Wheel of Fortune",
+    "Shabraz, the Skyshark"
    ],
-   "why_plausible": "combo_details.json lists [Glint-Horn Buccaneer, Curiosity], producing near-infinite damage, bracket 3. The same file lists [Brallin, Skyshark Rider, Curiosity] as a two-card loop, but Brallin has no discard outlet of his own, so that record needs a refutation stack before anyone believes it. Needlehead's 26 by_card records with all but one piece in the deck are poison and infect conversions (Tainted Strike, Phyresis and similar) or Peer into the Abyss. None suits this deck. Recorded for the watch list only; no add is recommended.",
+   "why_plausible": "Oracle: with a commander you may choose both modes. 'Each player may discard their hand and draw five' and 'each instant and sorcery card in your graveyard gains flashback until end of turn', at its mana cost. Wheel of Fortune in the graveyard then becomes a second {2}{R} wheel. Mode order, and whether the five-card draw is optional for each opponent, decides the count. Echo of Eons has its own flashback {2}{U}.",
+   "status": "needs a stack scenario"
+  },
+  {
+   "title": "Enduring Curiosity or Mask of Memory draws in the first-strike damage step: Shabraz grows before regular damage",
+   "cards": [
+    "Shabraz, the Skyshark",
+    "Enduring Curiosity",
+    "Mask of Memory",
+    "Fireshrieker"
+   ],
+   "why_plausible": "Stack 006 verifies that a draw between strikes adds to the second hit (Kitsa's loot). Enduring Curiosity and Mask of Memory trigger on combat damage to a player. If first-strike damage triggers them, each is +1 (Mask: +2) on the second hit, which lowers the double-strike threshold. Routed from engine.json open_questions[2].",
+   "status": "needs a stack scenario"
+  },
+  {
+   "title": "Shark Typhoon cycled at instant speed on the current board (Shabraz, Brallin, Bard): a card, a discard, and two flying Sharks",
+   "cards": [
+    "Shark Typhoon",
+    "Shabraz, the Skyshark",
+    "Brallin, Skyshark Rider",
+    "Bard, King of Dale"
+   ],
+   "why_plausible": "Stack 012 verified cycling for X=4 paying Brallin and Shabraz, but its board held Marauding Mako, which left the deck at v3.0.0, so it is not cited as a fact for this list. Bard's token doubling is oracle text. The line needs re-proving on a V14 board.",
    "status": "needs a stack scenario"
   }
  ],
  "matchup_frames": {
-  "vs_sweeper_control": "You are the beatdown on that seat: the control deck owns the long game, and 'whoever loses the long game must be the beatdown' (strategy:whos-the-beatdown). Deploy in waves (strategy:resource-hedging.wrath-math). Lead with one commander and hold the second as the rebuild. Shark Typhoon's instant-speed cycling now rebuilds a flying threat at their end step, outside the sorcery-speed sweeper window. Flawless Maneuver answers only a destroy wipe. Against exile and bounce, answer with a held counter (Negate, Stubborn Denial, Izzet Charm) or March of Swirling Mist. Needlehead changes the wheel calculation against a counterspell draw deck. Without it, a symmetrical wheel refills their hand and feeds their inevitability, so wheel only under Sphinx, Needlehead or Grand Abolisher on the pivot turn (strategy:multiplayer.pivot-window). With Needlehead plus Torbran, the seven cards cost them 21 life.",
-  "vs_stax": "You are the beatdown, racing the lock (strategy:threat-assessment.resource-denial). Taxes hit this deck's velocity directly, because Shu Yun, Jeskai Ascendancy, Artist's Talent and Shark Typhoon's enchantment mode all want many noncreature spells a turn, so recount the hand under the tax. Needlehead at {R}{R} and Wheel of Fortune at {2}{R} are the cheapest kill package the deck has: five mana plus Torbran's four. Outs: Chaos Warp and Get Lost, plus Prismari Command for an artifact. Name the piece that beats you, not the scariest one. Lightning Greaves at equip 0 stays live under an equip tax.",
-  "vs_aggro": "Commander damage kills one seat at a time, and an attack opens you to the two seats you did not choose (strategy:conversion.combat-channel). Shabraz's 1 life per draw is a racing resource (strategy:combat-math.racing: spend the minimum that wins your race). Bard has reach and vigilance. Akroma's Will's second mode is lifelink and indestructible, and Incendiary Command's sweep mode clears small creatures. Shark Typhoon's flash-speed Shark is a flying blocker. Needlehead has first strike only on your turn, so it is not a blocker. Brallin's each-opponent pings damage the aggro seat without turning sideways.",
-  "vs_combo": "Held answers rot against combo: 'the last profitable moment is now' (strategy:threat-assessment.answer-economy). Negate, Stubborn Denial and Izzet Charm counter the noncreature half of most combos. Grand Abolisher protects only your own turn, so it is a kill-turn piece, not a combo hoser. Needlehead taxes draw-heavy combo pilots, but 1 per card is not a lock. Your clock is not fast enough to ignore them: goldfish median kill turn 7, kill by turn 6 in 32.5%, with no opposition. Hold one counter rather than tap out for a value engine."
+  "vs_sweeper_control": "You have the engine that scales, so the control seat's clock is not your problem. Their sweepers are (strategy:whos-the-beatdown.metagame-clock). Shabraz is the whole board. strategy:resource-hedging.wrath-math says assume the wrath and deploy in waves: lead with Shabraz plus one protection piece, and hold the Humans and Brallin as the rebuild. Flawless Maneuver and Akroma's Will's second mode answer a destroy wipe. Slip Out the Back, cast in response, phases him out of any wipe (oracle: a phased-out permanent is treated as though it does not exist). Against exile, Loran's Escape and Shelter cover targeted removal only. Shark Typhoon's cycling leaves a flying Shark at instant speed, outside the sweeper window. Against a counterspell seat, wheel only on the kill turn, because a symmetrical wheel refills their answers (strategy:multiplayer.asymmetry). Grand Abolisher clears your turn.",
+  "vs_stax": "Under a tax or lock you rarely own the long game, so you are the beatdown and race the lock's completion (strategy:threat-assessment.resource-denial). Taxes hit Valeria's and Archmage Emeritus' many-spells-a-turn draw, and Shabraz's five mana. Recount the hand under the tax. Your outs to a lock piece are Chaos Warp, Get Lost (creature, enchantment, planeswalker), Prismari Command (artifact), Otawara (bounce) and Negate or Stubborn Denial on the way in. Name the piece that beats you, not the scariest one. Pilot's rule: no mass land denial in bracket 3 (strategy:deckbuilding.power-level.barometers), so you play against stax, never as it.",
+  "vs_aggro": "Commander damage kills one seat at a time, and an attack opens you to the two seats you did not choose (strategy:conversion.combat-channel). Count both clocks and spend only what wins your race (strategy:combat-math.racing). Shabraz's 1 life per draw is racing currency, and Akroma's Will's second mode adds lifelink and indestructible. The Human axis is the defence. A Human plus {W/U} is a flying blocker, and Bard has reach. Game 009: a land-heavy keep with no creature drew every attack, and unspent Treasure left you dead at 1 life. Keep a hand that has a play by turn three, and spend the Treasure on bodies. Remove an opposing Blood Artist early (009).",
+  "vs_combo": "Held answers rot against combo: 'the last profitable moment is now' (strategy:threat-assessment.answer-economy). When the table names the threat and only you hold the answer, answer it before you land Shabraz (game 008: Krenko, 30-plus damage, with Swords to Plowshares in hand). At Oliver's table the named threats are Krenko and Purphoros (data/opponents/*/NOTES.md, via CONTEXT.md). The suite is thin for this matchup. Negate and Stubborn Denial counter only noncreature spells, so nothing in the 99 counters a creature combo piece. That leaves Swords, Get Lost, Chaos Warp and Collective Defiance's 4-damage mode as creature answers, and Grand Abolisher protects only your own turn. DeckCheck grades this list's I2 benchmark (Interaction group) F on 2026-12-01."
  },
- "distribution_notes": "From deck-facts (sha 8df06ee13607, which matches goldfish_metrics and mana_analysis): 100 copies, 36 lands (34 entries), 64 nonland. Curve 1:8, 2:20, 3:18, 4:8, 5:5, 6:5. Boros Charm and Ghostly Pilferer (both 2) left; Needlehead (2) and Shark Typhoon (6, usually cycled) came in. MANA: the land pass swapped Cascade Bluffs and Talon Gates for Thundering Falls and Sundown Pass. Red land sources still read 30 against a target of 36 (34 with rocks), with 40 red pips over 26 cards. Needlehead's {R}{R} adds one pip, beside Torbran {1}{R}{R}{R}, Gratuitous Violence {2}{R}{R}{R} and Fiery Emancipation {3}{R}{R}{R}. Karsten's table in strategy:deckbuilding.mana-base.color-sources asks 33 / 30 / 28 sources for those three costs, so Torbran on curve is still short. On-curve probability, lands only: R 82.2%, U 90.7%, W 88.1%; with rocks: R 88.2%, U 95.1%, W 90.7%. Land drops hit 80.3% on turn 4 and 70.9% on turn 5. The 16-of-36 tapland figure overstates the cost. Only 4 lands always enter tapped (mana_analysis), which matches Karsten's 'about four' pure-tapland cap in the same section. Spectator Seating and Training Center are untapped in any pod, and Sundown Pass is untapped once you control two other lands (oracle text). WHEELS: Wheel of Fortune, Reforge the Soul and Windfall, Jace's Archivist (repeatable) and Incendiary Command's mode all make opponents draw, so every one feeds Needlehead, Sphinx and Tithe. A wheel is drawn by turn 6 in 73.1% (goldfish target) and cast by turn 6 in 47.3%. The job is still holding a wheel for the right turn, not finding one (strategy:deckbuilding.redundancy-vs-tutors). Mulligan to enabler classes, not to wheels (strategy:mulligans.engine-hands): the commanders are never the constraint. PROTECTION: protection:self is 8 (Boros Charm's indestructible mode is gone), plus Deflecting Swat's redirect and Grand Abolisher. That is still at or above the 6-8 'Voltron' band in strategy:deckbuilding.interaction-suite, and protection is drawn by turn 6 in 80.1%. REMOVAL is unchanged and below that section's 8-10 floor: Swords, Get Lost, Chaos Warp, removal modes in Collective Defiance, Incendiary Command, Izzet Charm and Prismari Command, plus three counters. Interaction is castable by turn 6 in 39.4%. GOLDFISH (10,000 games, seed 42): Shabraz cast by turn 6 in 88.3% (mean turn 4.909); both commanders online by turn 6 in 87.8%. Kill median turn 7, mean 6.942, by turn 6 in 32.5%. The branch's paired net-change read kill_by_6 0.314 -> 0.334 at seed 20260826 (decisions 017). These are ceilings: the goldfish has no removal, measures damage against ONE seat, and does not model the modal voltron plan, the equipment, Shark Typhoon's draw (draw_not_modelled) or interaction. Per the pilot's frame (judgment over goldfish), none of these numbers is the verdict.",
- "overall_assessment": "Sharknado is playing an engine game that ends in a voltron turn or a burn turn, and v2.2.0 makes the burn turn a real second plan rather than a softener. In strategy:conversion.availability's terms the deck is unusually well placed: both payoffs sit in the command zone. The question is never whether a payoff shows up, only whether one survives and whether you can convert the hand on the turn you choose. That makes it a commander-insurance deck first (strategy:multiplayer.commander-insurance), and the partner pair turns the recast tax into a second, independent threat. The two plans are layered, not separate (strategy:deckbuilding.threat-density): every wheel and loot feeds both commanders. Shabraz's single-seat combat pays strategy:conversion.combat-channel's three taxes; Brallin's each-opponent scope is the yield strategy:multiplayer.asymmetry and strategy:conversion.yield favour against 120 combined life. The new piece fixes the wheel's oldest flaw. A symmetrical wheel gives the table seven cards, and until now only Consecrated Sphinx (stack 009) turned that gift into your advantage. Razorkin Needlehead is a second, cheaper fix: the opponents' seven draws become 21 damage each under Torbran (verified stack 011). With Brallin's 3 per discard that is a table kill from 40 at seven discards, and it needs no combat and no commander damage. It is the passive each-opponent shape strategy:conversion.passive-tax describes, with that section's warning attached: taxing the whole table makes you everyone's problem, and a 2/2 is the easiest piece in the deck to kill. So treat Needlehead and Torbran as tells, and time them for the turn they win (strategy:multiplayer.threat-deflection). Shark Typhoon is the quiet half of the change: an instant-speed discard-plus-draw that pays both commanders and Mako and leaves a flier, so it answers a sweeper rather than feeding one (strategy:resource-hedging.wrath-math). Three things still hold the deck back. Mana: red reads 30 land sources for three triple-red amplifiers and a {R}{R} Needlehead. Proof: no passing stack resolves the double-strike road with a grant in the 99. Removal: the count is still below the interaction-suite floor. This frame is coaching (★). It verifies no line, and nothing in it upgrades a candidate to fact.",
+ "distribution_notes": "From deck-facts (sha 55ebf09cf33f, which matches goldfish_metrics, engine.json and deckcheck.json). 100 copies: 38 land copies (37 entries), 62 nonland. Curve 1:8, 2:20, 3:14, 4:11, 5:4, 6:5. Ramp is 10 rocks (Sol Ring, Mind Stone, Arcane Signet, three Signets, Fellwar Stone, three Talismans) plus Smothering Tithe. The goldfish draws ramp by turn 6 in 91.4% and casts Shabraz by turn 6 in 96.2%. MANA: land sources R 31 / U 30 / W 22, 13 lands that can enter tapped. Karsten's table in strategy:deckbuilding.mana-base.color-sources asks for 33 red sources for Torbran's {1}{R}{R}{R}, 30 for Gratuitous Violence ({2}{R}{R}{R}) and 28 for Fiery Emancipation ({3}{R}{R}{R}). Torbran is short, and colour on curve reads R 73% against W 96% and U 91% (CONTEXT Numbers). Red is the colour the strategy now needs least, so the shortfall falls on the old ping plan's cards. ROLE COUNTS (deck-facts histogram; enumerated where named): draw:engine 13, draw:burst 14, draw:wheel 9; protection self 7, granted 3, redirect 1; 10 Humans in the 99. Treasure makers: Smothering Tithe, plus Prismari Command as a mode. Hard creature answers: Swords to Plowshares, Get Lost, Chaos Warp, plus damage modes on Collective Defiance and Prismari Command. Counters: Negate and Stubborn Denial, both noncreature-only. That is under strategy:deckbuilding.interaction-suite's 8-10 removal floor. Goldfish: interaction castable by turn 6 in 43.8% (drawn 77.1%). Protection sits at or above that section's 6-8 Voltron band. GOLDFISH (10,000 games, seed 42, sha 55ebf09cf33f; no blockers, no removal, no opponents, so read these as a ceiling): kill median turn 7, mean 6.955, by turn 6 in 26.6%. Commander-damage lethal median turn 6.0. Mean extra cards drawn by turn 6: 9.98. Opening seven kept 82.2%, the pilot's keep rule passed 79.7%, can act by turn 3 97.0%. The goldfish reads 89 of 99 distinct cards (2 DARK, 8 invisible), and it does not model protection or the equipment. RECORD: 9 logged games, 0 won and 6 lost, with the other 3 unresolved. Two games are on this list: 008 (loss to Krenko combo, a piloting error by the pilot's word) and 009 (raced, died at 1, 6 commander damage through). DeckCheck 2026-12-01: 33/96, bracket 3, equal to our floor. Benchmarks: A1, R2, S1 graded A; I2 graded F; the rest B. This is the first reading of this sha (n=1).",
+ "overall_assessment": "Sharknado V14 is a one-commander voltron engine. Every card drawn pays one flyer, and the game ends when that flyer hits one seat for 21. strategy:conversion.availability explains why it works: the payoff sits in the command zone, so the question is never whether Shabraz shows up (96.2% cast by turn 6 in the goldfish) but whether he survives and when you convert. That makes it a commander-insurance deck (strategy:multiplayer.commander-insurance), and the nine protection pieces are spent correctly on it. The verified core is real and all on current boards. Double strike plus a draw between strikes kills (stack 006). Lae'zel doubles a wheel's counters (008). A Sphinx wheel makes Shabraz 52/52 and lets Brallin's cleanup kill the table (009). Kitsa turns one wheel into two (010). Three things separate the list from the pilot's own sentence. (1) Treasure: 'make treasure' is the pilot's stated axis, and one repeatable maker (Smothering Tithe) delivers it, online by turn 6 in 6.1% of goldfish games. jaws-v1 exists to close that gap, and it is out of scope here. (2) Speed and answers at the A table. Those seats aim to win around turn four, against a goldfish median of turn 7 that is itself a ceiling. Your role against them is control until Shabraz lands (strategy:whos-the-beatdown), and the answers are thin: three hard creature answers, two noncreature-only counters, DeckCheck interaction benchmark I2 F. Both games on this list were lost to something faster. (3) Leftovers. Torbran adds nothing to a white-blue Shabraz. Gratuitous Violence and Fiery Emancipation are on-plan only if amplified commander damage counts in full, and no stack has resolved that (candidate 2). Nine wheels against the pilot's 'too many wheels, not enough permanent spells' is a density note, not a defect: the wheel is the turn that makes Shabraz lethal. But a symmetrical refill needs Sphinx or Tithe to tilt it (strategy:multiplayer.asymmetry), and only two cards in the 99 do that. This frame is coaching (★). It verifies no line, and every candidate above stays a candidate until resolve-stack proves it.",
  "gaps": [
-  "A Voltron pillar (proposed slug 'voltron'): commander-damage kills as a plan. It would cover 21 per seat against 40 life, kill order across three seats, evasion versus double strike as the scarcer piece, equipment versus intrinsic growth, and the trap where Lightning Greaves' shroud blocks your own equip. Carried; still missing.",
-  "Wheels as an archetype, now sharper: symmetrical refill and how to make it asymmetric. That means opponent-draw punishers (Needlehead), draw-stealers (Sphinx), taxes (Smothering Tithe) and discard payoffs, plus when to wheel versus loot and the social cost the pilot named in log 002. No section covers wheels or opponent-draw punishers; the queries returned only plan-draw and passive-tax. Carried and widened.",
-  "Creature-based punishers: strategy:conversion.passive-tax's measured shape is explicitly NON-creature. Nothing prices a fragile creature punisher (Needlehead) against an enchantment one, or says when to deploy it, early for the tax or late as a kill-turn piece.",
-  "Partner and two-commander play: which commander to deploy first, baiting removal with one, two independent taxes, and the modal win-condition choice at the pivot. strategy:multiplayer.commander-insurance assumes one commander. Carried; still missing.",
-  "Replacement-effect stacking for damage and draw doublers (Torbran, Gratuitous Violence, Fiery Emancipation, Artist's Talent; Bard and Teferi's Ageless Insight): the affected player orders damage replacements, so a build should price the smaller result. Carried; still missing.",
-  "Self-discard as a resource: how many outlets a discard-payoff deck needs, instant-speed cycling (Shark Typhoon) versus sorcery-speed wheels, discarding lands versus spells. Carried; still missing.",
-  "Removal counts for a voltron or engine deck that leans on protection: whether a deck above the protection band can run below Walser's 8-10 removal floor. strategy:deckbuilding.interaction-suite gives both numbers but not the trade between them. Carried."
- ]
+  "A Voltron / commander-damage pillar (carried, still missing). It would cover 21 per seat from 40 life, kill order across three seats, double strike versus evasion as the scarcer piece, equipment versus intrinsic growth, and whether amplified damage counts toward the 21. The doc's nearest sections are strategy:conversion.combat-channel and strategy:multiplayer.commander-insurance. Queries for 'voltron commander damage' returned neither a voltron section nor anything scoring above 0.32.",
+  "Wheels as an archetype (carried). Symmetrical refill and how to make it asymmetric (draw-stealers, draw taxes, Treasure taxes), wheel count versus permanent density (the pilot's 'too many wheels, not enough permanent spells'), and the social cost. Queries for 'wheel symmetrical draw opponents' hit only generic sections.",
+  "Treasure as a resource in a non-artifact deck. When to spend Treasure on bodies versus bank it for a big turn (game 009's lesson), and how many repeatable makers a deck needs for 'make treasure' to be a plan. The 'treasure artifacts mana' query returned only mana-base sections.",
+  "Partner play where one partner is a fallback (carried). strategy:multiplayer.zonal-commander covers a commander you need not cast, but not choosing which partner to deploy first or a partner kept as a blocker.",
+  "Fast bracket-3 tables (turn-four clocks). How an engine deck that kills around turn 7 shifts role and answer budget against a table built to win around turn four. strategy:whos-the-beatdown gives the frame but no Commander-specific guidance on this speed mismatch.",
+  "Keyword grants on small creatures as defence. A flying-grant activation on a Human as a blocker, priced against holding the mana. strategy:deckbuilding.typal-density covers grants only as offence.",
+  "Removal count versus protection count for a Voltron deck (carried). strategy:deckbuilding.interaction-suite gives both bands but not the trade between them. This list sits above one band and below the other."
+ ],
+ "stack_citation_scope": {
+  "cited_board_in_current_99": [
+   "006",
+   "007",
+   "008",
+   "009",
+   "010"
+  ],
+  "note_008_010": "Silence (008) and Boros Charm (010) appear only as discarded hand cards counted for the discard. They are not on the battlefield and do not affect the result.",
+  "excluded_departed_cards": {
+   "001": "Rielle, the Everwise; Library of Leng; Sticky Fingers",
+   "002": "Library of Leng; Sticky Fingers",
+   "003": "Library of Leng; Sticky Fingers",
+   "004": "Artist's Talent; Magmakin Artillerist; Sticky Fingers; Lightning Greaves",
+   "005": "Spider-Man, New Champion; Lightning Greaves; Faithless Looting",
+   "011": "Razorkin Needlehead",
+   "012": "Marauding Mako; Sundown Pass",
+   "013": "Razorkin Needlehead",
+   "014": "Razorkin Needlehead"
+  }
+ }
 }

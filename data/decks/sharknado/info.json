@@ -15,19 +15,15 @@
   "size": 100,
   "lands": 38,
   "status": {
-    "complete": 18,
+    "complete": 19,
     "of": 19,
-    "stale": [
-      "frame"
-    ],
+    "stale": [],
     "older_model": [
       "goldfish",
       "mana",
       "benchmark"
     ],
-    "invalid": [
-      "CONTEXT.md"
-    ],
+    "invalid": [],
     "verified": true,
     "missing": [],
     "todo": []
@@ -11367,8 +11363,6 @@
     ]
   },
   "next": [
-    "1 artifact(s) fail their own gate (CONTEXT.md) — `deck-status sharknado` names them; fix before anything else reads them",
-    "stale: frame — regenerate against the current list (`/publish-deck` sequences it)",
     "measured under an older simulator: goldfish, mana, benchmark — the figures were right when taken; `manamap pilot regen --slug sharknado` re-reads them when you want, never on its own",
     "`jaws-v1` is PROPOSED as v3.1.0 — when the list is in the sleeves, `manamap pilot deck-branch sharknado merge jaws-v1 --write`",
     "study 030 is open: Flare of Duplication (copy target instant or sorcery; free by sacrific — `manamap pilot study sharknado call 030 …`, then `install`",
