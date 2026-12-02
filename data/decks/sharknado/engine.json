@@ -18808,6 +18808,10 @@
    "015": [
     "Fiery Emancipation",
     "Shabraz, the Skyshark"
+   ],
+   "016": [
+    "Fiery Emancipation",
+    "Shabraz, the Skyshark"
    ]
   },
   "goldfish_flags": {
@@ -18823,7 +18827,7 @@
   "written_for": "48a37719c5fd1e02c13be00a71183225a81619a19ae9620f8159f9de32199820",
   "stale": false,
   "names_departed": [],
-  "thesis": "Every card you draw is a +1/+1 counter on a flying commander, and Fiery Emancipation turns each point of his power into three: the deck draws until Shabraz has 7 power (4 with double strike), then he connects once for 21 commander damage against one seat. Krang makes every draw count twice on the way. Jaws with the Treasure and Blood package, and Brallin's wheel pings, are the same tripled damage spread across the table: side roads, not the plan.",
+  "thesis": "Every card you draw is a +1/+1 counter on a flying commander, and the deck draws until Shabraz is big enough to connect once for 21 commander damage against one seat. With Fiery Emancipation out, 'big enough' is 7 power, or 4 with double strike: the pilot's triple multiplier, but one card, drawn by turn six in about 21% of games (deck-audit 0.209). Without it the bar is 21 power, or 10 with double strike and a draw between the strikes. Krang makes every draw count twice on the way. Jaws with the Treasure and Blood package, and Brallin's wheel pings, are the same damage spread across the table: side roads, not the plan.",
   "lines": [
    {
     "line": "L01",
@@ -18833,7 +18837,7 @@
    {
     "line": "ev:COMBAT_DAMAGE",
     "name": "THE TRIPLED SWING",
-    "note": "The pilot's triple multiplier. Stack 015's rule: a damage replacement changes the damage DEALT, and the modified amount is what CR 903.10a tallies as commander damage (015 recorded 48 from an 8/8). 015's board also held Gratuitous Violence, which is now cut, so it is cited for the rule, not as a current line. On this list, Fiery Emancipation alone makes a 7-power Shabraz 21 in one hit. With double strike (Lizard Blades, Blade Historian, or Akroma's Will's first mode) it takes 4 power: 12 + 12 = 24. By oracle, a bare 3/3 with double strike and Enduring Curiosity out deals 9, draws, and then deals 4 x 3 = 12, exactly 21 (006's between-strikes mechanism, open_questions[1]). Without Fiery the bar is 21 power, or 10 with double strike plus a draw between strikes (006). The component is the two cards that CONSUME combat damage, Enduring Curiosity and Mask of Memory. It is not the kill edge, which is Shabraz's implicit `ends` edge to TERMINAL (proven). It reads THIN at 0 producers / 0.00 because engine_graph._components (lines 409-411) files class edges under `class` (class_producers: 29 here) and builds producers, redundancy, thin (line 441) and activation from non-class edges only. THIN is a counting rule, not a hole. The record's modifiers here are Blade Historian and Lizard Blades. Fiery Emancipation scales DAMAGE only, so the graph cannot draw the kill, and Akroma's Will's double strike is not registered. Fiery is one card: engine-facts names it among four one-card target groups (with Jaws, Krang and Library of Leng)."
+    "note": "The pilot's triple multiplier. Stack 015's rule: a damage replacement changes the damage DEALT, and the modified amount is what CR 903.10a tallies as commander damage (015 recorded 48 from an 8/8). 015's board also held Gratuitous Violence, which is now cut, so it is cited for the rule, not as a current line. On this list, Fiery Emancipation alone makes a 7-power Shabraz 21 in one hit. Stack 016 (checker pass, board wholly in this 99) resolves exactly that: 7/7 under Fiery alone is 21 commander damage, and 6 x 3 = 18 falls short. With double strike (Lizard Blades, Blade Historian, or Akroma's Will's first mode) it takes 4 power: 12 + 12 = 24. By oracle, a bare 3/3 with double strike and Enduring Curiosity out deals 9, draws, and then deals 4 x 3 = 12, exactly 21 (006's between-strikes mechanism, open_questions[1]). Without Fiery the bar is 21 power, or 10 with double strike plus a draw between strikes (006). The component is the two cards that CONSUME combat damage, Enduring Curiosity and Mask of Memory. It is not the kill edge, which is Shabraz's implicit `ends` edge to TERMINAL (proven). It reads THIN at 0 producers / 0.00 because engine_graph._components (lines 409-411) files class edges under `class` (class_producers: 29 here) and builds producers, redundancy, thin (line 441) and activation from non-class edges only. THIN is a counting rule, not a hole. The record's modifiers here are Blade Historian and Lizard Blades. Fiery Emancipation scales DAMAGE only, so the graph cannot draw the kill, and Akroma's Will's double strike is not registered. Fiery is one card: engine-facts names it among four one-card target groups (with Jaws, Krang and Library of Leng), and deck-audit prices that group at 0.209 by turn six, mean turn 7.04. Most games are played at the 21 / 10-plus-a-draw bar."
    },
    {
     "line": "L26",
@@ -18971,7 +18975,7 @@
    },
    {
     "card": "Big Score",
-    "what": "Its discard is an additional COST, and costs are not read as DISCARD production. Blood tokens, Raugrin Triome's cycling and Shark Typhoon's cycling are missed the same way, though Otawara's channel discard is counted. Stack 003 (board in the 99) proves a cost discard triggers Brallin, and the same holds for Monument, Inti and Conspiracy Theorist by oracle. Shark Typhoon's cycling also draws, so it is a Shabraz counter at instant speed that the graph shows only as a Shark token."
+    "what": "Its discard is an additional COST, and a card's own cost is not read as DISCARD production: Big Score, Raugrin Triome's cycling and Shark Typhoon's cycling have no DISCARD edges and are absent from ev:DISCARD. Otawara's channel discard is counted. Blood is different: the Blood token has proven DISCARD edges to Brallin, Monument and Inti (unproven to Conspiracy Theorist), DRAW edges to Shabraz, Krang, Shang-Chi and Irencrag, and a DIES edge to Jaws. It is left out only of the producer count, because _components drops token-sourced edges (line 414). Stack 003 (board in the 99) proves a cost discard triggers Brallin, and the same holds for Monument, Inti and Conspiracy Theorist by oracle. Shark Typhoon's cycling also draws, so it is a Shabraz counter at instant speed that the graph shows only as a Shark token."
    },
    {
     "card": "Conspiracy Theorist",
@@ -19010,12 +19014,20 @@
     "what": "Only the loot is read. Phasing, the ultimate (effect:AddTurn) and static:CastWithFlash are unmapped. Flash-speed activation means one loot per turn cycle per seat: each is a counter on Shabraz (two under Krang) and a discard for Brallin. The record sees one."
    },
    {
+    "card": "Inti, Seneschal of the Sun",
+    "what": "Partial (loose:Effect, loose:ImmediateTrigger). The attack trigger is read as COUNTER_ADD and PUMP, but its 'may discard a card; when you do' is not produced as DISCARD. By oracle, each attack is a discard (Brallin, Monument, Theorist, and Inti's own exile), plus a +1/+1 counter and trample on the attacker. On Shabraz that is one more power, 3 more damage under Fiery. Its discard trigger's 'exile the top card, you may play it' is read as DRAW (see Ragavan), which is how Inti sits in L05/L06/L20's draw hops."
+   },
+   {
     "card": "Collective Defiance",
     "what": "Charm modes are read as a union. Its draw mode is one targeted player's wheel. Prismari Command and Will of the Jeskai are read the same way, and Will of the Jeskai's wheel lets each opponent choose."
    },
    {
     "card": "Generous Plunderer",
     "what": "loose:ImmediateTrigger is unmapped: the opponent's tapped Treasure. When they crack it, Jaws pings each opponent."
+   },
+   {
+    "card": "Mana Drain",
+    "what": "Partial: loose:DelayedTrigger is unmapped, so the colourless mana equal to the countered spell's mana value, added at your next main phase, is not read. Its COUNTERSPELL edge to Unsettled Mariner is unproven and a misread (see Mariner). In play it is a counter that pays for next turn's Shabraz, wheel or protection."
    },
    {
     "card": "Deflecting Swat",
@@ -19073,7 +19085,7 @@
     "line": "ev:COMBAT_DAMAGE"
    },
    {
-    "question": "Misreads to teach: DRAW on Chaos Warp, Ragavan and Inti (reveal / exile-and-play); cost discards not produced as DISCARD (Big Score, Blood, cycling) while Otawara's is; Mask of Memory's draw two; Conspiracy Theorist's discard trigger; Monument's once-a-turn modes; Unsettled Mariner's on-target trigger read as COUNTERSPELL; Delayed Blast Fireball's damage aimed at you; effect:Recruit.",
+    "question": "Misreads to teach: DRAW on Chaos Warp, Ragavan and Inti (reveal / exile-and-play); cost discards not produced as DISCARD (Big Score, cycling) while Otawara's is; Mask of Memory's draw two; Conspiracy Theorist's discard trigger; Monument's once-a-turn modes; Unsettled Mariner's on-target trigger read as COUNTERSPELL; Delayed Blast Fireball's damage aimed at you; effect:Recruit.",
     "settled_by": "parser"
    },
    {
@@ -19088,9 +19100,44 @@
   "decided_by": [
    "deck-engineer"
   ],
-  "critic": null,
+  "critic": {
+   "verdict": "pass",
+   "iterations": 3,
+   "findings": [
+    {
+     "status": "supported",
+     "where": "reading.lines[1] (ev:COMBAT_DAMAGE) + reading.notes",
+     "claim": "'Stack 016 (checker pass, board wholly in this 99) resolves exactly that: 7/7 under Fiery alone is 21 commander damage, and 6 x 3 = 18 falls short' / notes: 'in this 99, checker-passed: 016'",
+     "evidence": "stacks/016: checker.verdict 'pass' with no non-supported findings. The scenario board is Shabraz 7/7, Fiery Emancipation, Island x2 and Mountain x1, all within decklist.txt (2 Island, 1 Mountain), and final_state.you.board now reads 'Island x2 (tapped)'. The final_state summary gives 21 commander damage and says 6 x 3 = 18 falls short. stamps.stacks.016 = [Fiery Emancipation, Shabraz]. 016 stamps no line, because Fiery scales DAMAGE, not COMBAT_DAMAGE, and the reading cites it as a board, not as a line stamp. Round-3 mis-cite resolved."
+    },
+    {
+     "status": "supported",
+     "where": "engine.json (computed half)",
+     "claim": "validate-engine clean",
+     "evidence": "`manamap pilot validate-engine sharknado`: 'OK ... v2, 8 components, 3/40 lines stack-stamped, 0 single points of failure; reading current'. written_for == decklist_sha256. The line stamps are unchanged: L01 [006, 009], and L02 and L03 [007, 009]."
+    },
+    {
+     "status": "supported",
+     "where": "reading.open_questions[5]",
+     "claim": "cost discards not produced as DISCARD: Big Score and cycling, with Blood no longer listed",
+     "evidence": "'Blood' is absent from the question. Big Score, Raugrin Triome and Shark Typhoon have no DISCARD edges, and the Blood token's DISCARD edge to Brallin is proven and is described correctly in unseen[Big Score]."
+    },
+    {
+     "status": "supported",
+     "where": "reading (structure)",
+     "claim": "no other change",
+     "evidence": "Counts are unchanged at 4 lines, 20 overrides, 26 unseen and 8 open questions. The thesis and the L01, L26 and L03 notes match round 2 on spot-read. This was not checked by byte diff, since the reading is uncommitted between rounds."
+    }
+   ],
+   "blind_spots": [
+    "Stamps from 006 (on L01) and 007 (on L02/L03) still count although their boards lost Fireshrieker, Torbran and Gratuitous Violence. The reading says so in prose, but the ✓ stands. Candidate validate-engine check: downgrade a stamp whose stack board has a departed card.",
+    "Stamp extraction is inconsistent: 002 and 003 omit board cards (Brallin, Library of Leng) that 009's stamp includes.",
+    "The deck's main kill (016, Fiery on Shabraz) is now checker-passed yet stamps no line, because the graph files Fiery under DAMAGE, not COMBAT_DAMAGE (open_questions[4]).",
+    "Without a committed reading between critic rounds, 'only these edits' can be checked only by spot-reading."
+   ]
+  },
   "stamped": [],
-  "notes": "Stacks leaned on, by board. In this 99: 001, 002, 003, 009 and 010. The hands of 001, 002, 003 and 010 hold departed cards (Reforge the Soul, Rielle, Sticky Fingers, Treasure Map, Negate, Boros Charm) as discard fodder; the counts do not depend on which cards they are. Rule only: 006 (Fireshrieker on the board, cut; the loot-between-strikes rule holds for Lizard Blades and Blade Historian) and 015 (Gratuitous Violence on the board, cut; the commander-damage-counts-the-modified-amount rule holds for Fiery Emancipation alone). Not counting: 004 (Artist's Talent, Magmakin), 005 (Torbran, Spider-Man), 007 (Torbran, Gratuitous Violence), 008 (Lae'zel), 011, 013 and 014 (Razorkin Needlehead, plus Torbran or Gratuitous Violence), and 012 (Marauding Mako). The record still stamps L01 with 006 and L02/L03 with 007, so 009 is the only current-board stamp on all three. 2026-12-01 (v3.1.0): v1_stages, unmatched_v1_lines and v1_map_disagreements are the migration record of the hand-placed model and describe v3.0.0 and earlier. Their Gratuitous Violence, Torbran, Fireshrieker, Brotherhood Regalia, Lae'zel and nine-wheel claims are superseded by the cut. Where they disagree with this reading, this reading stands.",
+  "notes": "Stacks leaned on, by board. In this 99: 001, 002, 003, 009 and 010. The hands of 001, 002, 003 and 010 hold departed cards (Reforge the Soul, Rielle, Sticky Fingers, Treasure Map, Negate, Boros Charm) as discard fodder; the counts do not depend on which cards they are. Also in this 99, checker-passed: 016 (Shabraz 7/7 under Fiery Emancipation alone, 21 commander damage). Rule only: 006 (Fireshrieker on the board, cut; the loot-between-strikes rule holds for Lizard Blades and Blade Historian) and 015 (Gratuitous Violence on the board, cut; the commander-damage-counts-the-modified-amount rule holds for Fiery Emancipation alone). Not counting: 004 (Artist's Talent, Magmakin), 005 (Torbran, Spider-Man), 007 (Torbran, Gratuitous Violence), 008 (Lae'zel), 011, 013 and 014 (Razorkin Needlehead, plus Torbran or Gratuitous Violence), and 012 (Marauding Mako). The record still stamps L01 with 006 and L02/L03 with 007, so 009 is the only current-board stamp on all three. 2026-12-01 (v3.1.0): v1_stages, unmatched_v1_lines and v1_map_disagreements are the migration record of the hand-placed model and describe v3.0.0 and earlier. Their Gratuitous Violence, Torbran, Fireshrieker, Brotherhood Regalia, Lae'zel and nine-wheel claims are superseded by the cut. Where they disagree with this reading, this reading stands.",
   "v1_stages": [
    {
     "stage": "mana",

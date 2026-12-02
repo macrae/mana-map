@@ -5,27 +5,147 @@
       "condition_text": "a removal spell or ability is pointed at Shabraz, and his tax is about to go up by two",
       "indications": [
         "A seat passes with {W}, {B} or {1}{U} open the turn after Shabraz lands.",
-        "Shabraz is on the battlefield with no Swiftfoot Boots on him and no {U} or {W} open.",
-        "Shabraz carries counters. The table reads counters as the kill.",
+        "Shabraz is on the battlefield with no Swiftfoot Boots on him, no Unsettled Mariner beside him, and no {U} or {W} open.",
+        "Fiery Emancipation is on the battlefield. Shabraz at 7 power is now lethal to one seat (stack 016), and the table reads him as the kill.",
         "The table has already answered a commander once. In 001 Brallin was removed twice and the tax stacked (log:001).",
         "In 007 Shabraz was taken out and the game stalled until he came back (log:007)."
       ],
       "immediate": [
         "Read the removal: does it target, is it a spell or an ability, and does it destroy, deal damage, exile, bounce or make you sacrifice.",
-        "If it targets Shabraz, answer it in this order: Deflecting Swat for free (you control a commander) onto one of their permanents; Slip Out the Back ({U}), which phases him out with a +1/+1 counter; Loran's Escape ({W}); Shelter ({1}{W}) naming the spell's colour, which also draws a card.",
-        "If it is a noncreature spell and step 2 did not stop it, counter it: Stubborn Denial ({U}, a hard counter while Shabraz has 4 or more power) or Negate ({1}{U}).",
+        "If it is a spell and you hold {U}{U}, counter it: Counterspell, or Mana Drain, which pays you its mana value at your next main phase. With {2}{U}{U}, Venser returns the spell to its owner's hand.",
+        "If it targets Shabraz and you did not counter it: Deflecting Swat for free onto one of their permanents; Slip Out the Back ({U}), which phases him out with a +1/+1 counter; Loran's Escape ({W}); Shelter ({1}{W}) naming the spell's colour, which also draws a card. If Unsettled Mariner is out, the opponent pays {1} first or the spell is countered.",
         "If it destroys or deals damage, cast Flawless Maneuver for free. If it exiles or tucks, channel Otawara, Soaring City on Shabraz ({3}{U}, {1} less per legendary creature you control): he returns to your hand and costs 5 from there.",
         "If nothing stops it, put Shabraz in the command zone and say the new tax aloud: 7, then 9. Brallin's is 6, then 8."
       ],
       "subsequent": [
-        "Hold every draw spell and draw-seven until Shabraz is back. A card drawn with him in the command zone puts no counter anywhere.",
-        "Recast him on the first turn you can pay the tax plus one shield: 7 mana with Swiftfoot Boots already out to equip for {1}, or 7 plus {U} for Slip Out the Back.",
-        "If the tax is 9 and you cannot pay it plus a shield within two turns, cast Brallin (4, or his own tax) as the threat. Loot with Kitsa and Teferi, Master of Time's +1 to grow him and ping the table, as you did to stay alive in 007 (log:007).",
+        "Hold every wheel until Shabraz is back. A card drawn with him in the command zone puts no counter anywhere.",
+        "Recast him on the first turn you can pay the tax plus one shield: 7 mana with Swiftfoot Boots already out to equip for {1}, or 7 plus {U} for Slip Out the Back, or 7 plus {U}{U} for a counter.",
+        "If you countered with Mana Drain, spend its colourless mana at your next main phase on Shabraz's tax.",
+        "If the tax is 9 and you cannot pay it plus a shield within two turns, cast Brallin (4, or his own tax) as the threat and the blocker. Loot with Kitsa and Teferi, Master of Time's +1 to grow him and ping the table, as you did in 007 and 009 (log:007, log:009).",
         "Keep Flawless Maneuver and Deflecting Swat in hand. Both are free while you control either commander; with both in the command zone they cost full price."
       ],
-      "notes": "If an opponent shuffles Shabraz into your library (Chaos Warp, a tuck) and Brallin is castable this turn or next, let Shabraz go to the library instead of the command zone: Brallin's partner trigger puts him into your hand, and from your hand he costs 5 with no tax. Swiftfoot Boots gives hexproof, not shroud, so your own Shelter, Slip Out the Back and equips still target him. Hexproof does nothing against an edict; Slip Out the Back does, because a phased-out Shabraz is not there to sacrifice. Game 001 was on v1.2.0 and 007 on v2.3.0 (log:001, log:007).",
+      "notes": "If an opponent shuffles Shabraz into your library (Chaos Warp, a tuck) and Brallin is castable this turn or next, let Shabraz go to the library instead of the command zone: Brallin's partner trigger puts him into your hand, and from your hand he costs 5 with no tax. Swiftfoot Boots gives hexproof, not shroud, so your own Shelter, Slip Out the Back, Lizard Blades and equips still target him. Hexproof and Unsettled Mariner do nothing against an edict; Slip Out the Back does, because a phased-out Shabraz is not there to sacrifice. Games 001 and 007 were on v1.2.0 and v2.3.0; the counters on this page arrived in v3.1.0 and have not yet been cast at a table (log:001, log:007).",
       "grounded_in": [
         "log:001",
+        "log:007",
+        "log:009"
+      ]
+    },
+    {
+      "condition": "combo",
+      "condition_text": "another seat is assembling a loop or a one-turn kill, Oliver's Krenko or Ryan's infinite, and the answer is in your hand",
+      "indications": [
+        "Oliver casts Krenko, Mob Boss. From his next untap each tap makes Goblins equal to the Goblins he controls; in 008 he was left alone for a turn and dealt you 30-plus in one turn (log:008).",
+        "The table asks you to kill a permanent, and nobody else has the colour or the mana open to answer it.",
+        "A seat tutors twice in one turn, or plays a piece and holds its mana up.",
+        "A seat that checks at bracket 4 sits across from your bracket 3 list. Games 002 and 006 ended on Ryan's deck going infinite, the second around turn 8 or 9 (log:002, log:006).",
+        "A seat's life total, token count or land count jumps on a turn it attacks nobody.",
+        "You are one card short of your own kill. In 006 every multiplier was on the board and the last piece never came (log:006)."
+      ],
+      "immediate": [
+        "Name the piece the loop needs. That piece is the target. Oliver's Krenko is the target the turn he is cast.",
+        "If the piece is a spell on the stack, counter it: Counterspell ({U}{U}), Mana Drain ({U}{U}), or Venser ({2}{U}{U}) returning it to hand.",
+        "If it has resolved, answer it now, before Shabraz or any spell of your own. Krenko: Swords to Plowshares ({W}), Get Lost ({1}{W}), Banishing Light ({2}{W}, your turn), Chaos Warp ({2}{R}), or Collective Defiance's 4 damage ({1}{R}{R}, your turn). Other pieces: Banishing Light or Chaos Warp on any nonland permanent, Prismari Command on an artifact, Otawara's channel to bounce it.",
+        "If nothing answers it, count your own kill this turn. If it is there, take it now; if it is short, attack the combo seat."
+      ],
+      "subsequent": [
+        "From the turn a seat shows its first piece, keep {U}{U} open before you tap out for Equipment or a creature. Cast Shabraz a turn later if that is the price.",
+        "Once Krenko has been answered, keep {U}{U} or {W} open through Oliver's turns. He comes back from the command zone at 6 mana, and the window is again the turn he is cast.",
+        "Spend spare mana on that seat's turn digging for the answer: Shark Typhoon's cycling, Teferi, Master of Time's +1, Kitsa's loot, Brainstorm.",
+        "Cast Grand Abolisher the turn before your kill turn. On your turn no opponent casts a spell or activates an artifact, creature or enchantment ability.",
+        "Against a seat whose graveyard is its engine, do not cast Wheel of Fortune, Windfall, Will of the Jeskai's first mode, Magus of the Wheel's ability, Jace's Archivist's ability or Collective Defiance's wheel mode on it. Each puts a full hand in its graveyard."
+      ],
+      "notes": "The 99 holds no graveyard removal. Teferi, Master of Time's -3 does not answer Krenko: he phases in at Oliver's untap and taps that turn (CR 702.26c). Otawara's channel, Venser and Chaos Warp on a commander buy one turn: the owner puts it in the command zone (CR 903.9b) and recasts it. Delayed Blast Fireball's 2 does not kill a 3/3 Krenko; foretold, its 5 does. Game 008 was on v3.0.0, which had nothing that stopped a creature spell; Counterspell, Mana Drain and Venser are the v3.1.0 change aimed at it (log:008).",
+      "grounded_in": [
+        "log:008",
+        "log:002",
+        "log:006"
+      ]
+    },
+    {
+      "condition": "raced",
+      "condition_text": "a seat will kill you before Shabraz connects, and the board cannot block it",
+      "indications": [
+        "No creature on your side by turn three. In 009 the land-heavy keep had no board until about turn four, and every seat attacked you (log:009).",
+        "A seat warps or casts large hasty creatures every turn. Alex's warp deck outpaced the list in 004 (log:004).",
+        "Tom resolves Purphoros, God of the Forge: every creature entering under his control is 2 damage to you. In 005 'Purphoros really won the second game' (log:005).",
+        "Stuart's Blood Artist or Zulaport Cutthroat is on the battlefield. In 009 every zombie death drained you, and the last point was a sacrifice on his end step (log:009).",
+        "You hold Treasure and Humans in hand, and one attack takes a third or more of your life (log:009)."
+      ],
+      "immediate": [
+        "Count both clocks aloud: how many of their turns kill you, and how many of yours kill them.",
+        "If theirs is shorter, answer the engine, not the bodies. Purphoros: Counterspell or Mana Drain as it is cast, then Banishing Light, Chaos Warp or Otawara's channel; nothing that destroys. Blood Artist: Delayed Blast Fireball, Prismari Command's 2 damage, Irencrag Pyromancer or Swords to Plowshares. Alex's Sundial of the Infinite: Banishing Light on your turn, or Prismari Command, Chaos Warp or Otawara in his main phase after he spends the warp mana.",
+        "Spend Treasure on Humans in hand now. Each is a blocker; Shabraz gives one flying for {W/U}. In 009 the Treasure was held and you fell to 1 (log:009).",
+        "Against a board of small creatures, cast Delayed Blast Fireball: 2 to each opponent and each creature they control, 5 if foretold, and triple each under Fiery Emancipation.",
+        "In their beginning of combat, cycle Shark Typhoon with every land you held open: a flying X/X Shark that blocks this turn, and a counter on Shabraz."
+      ],
+      "subsequent": [
+        "Point every point of commander damage at the seat that kills you first, not the seat that looks big. In 009 Shabraz hit Steven for 18 and Stuart won (log:009).",
+        "Keep Brallin home on the turn you cannot afford to lose a blocker. Swinging him at Steven in 009 cost the body you needed on the swing back (log:009).",
+        "Gain life by drawing: each card is 1 life with Shabraz out, 2 with Krang out.",
+        "Cast Akroma's Will on their attack with the second mode: lifelink, indestructible and protection from each colour on every creature you control. Cast it on your swing with both modes.",
+        "Leave Bard, King of Dale, Longshot and Ocelot Pride untapped on their turn. Reach and first strike block flyers and small attackers."
+      ],
+      "notes": "Under Fiery Emancipation every point a source you control deals to you is tripled: Adarkar Wastes, Battlefield Forge, Shivan Reef, City of Brass, Talisman of Conviction and Talisman of Creativity cost 3 life a coloured tap. Mana Confluence, Spire of Industry and Fiery Islet make you pay life, which is not damage and is not tripled. In a race, tap those first. Purphoros is indestructible, so Get Lost and every damage mode do nothing to him (CR 702.12b). Games 003, 004 and 005 predate v3.0.0; 009 was on v3.0.0 (log:003, log:004, log:005, log:009).",
+      "grounded_in": [
+        "log:009",
+        "log:004",
+        "log:005",
+        "log:003"
+      ]
+    },
+    {
+      "condition": "wipe",
+      "condition_text": "a sweeper is coming or has landed, and Shabraz is on the board",
+      "indications": [
+        "A white or black seat passes with four or more mana open and a board smaller than yours.",
+        "Shabraz has counters and two or more Humans, Jaws or Ragavan are beside him.",
+        "A seat with a sweeper in its colours has drawn a fresh hand from your wheel.",
+        "The pod has already wiped once this game. In 006 the deck survived several wraths (log:006)."
+      ],
+      "immediate": [
+        "If the sweeper is a spell, counter it: Counterspell or Mana Drain ({U}{U}), or Venser ({2}{U}{U}) returning it to hand.",
+        "Read the sweeper: destroy, damage, exile, bounce, -X/-X or sacrifice.",
+        "Cast Slip Out the Back ({U}) on Shabraz. It answers all six kinds; his Equipment phases out with him and he returns at your untap with a +1/+1 counter.",
+        "Without Slip Out the Back: against destroy, cast Flawless Maneuver for free. Against damage, cast Akroma's Will ({3}{W}) with both modes. Against exile or -X/-X, channel Otawara on Shabraz and recast him from hand for 5.",
+        "Let the rest go. Say the new tax aloud for any commander that leaves."
+      ],
+      "subsequent": [
+        "Recast Shabraz alone. Hold the Humans until the sweeper seat has passed a turn.",
+        "Re-equip on Shabraz: Swiftfoot Boots {1}, then Lizard Blades' reconfigure {2} on the turn you attack.",
+        "At the end of the turn before yours, cycle Shark Typhoon with every land left open: a flying X/X Shark and a counter on Shabraz.",
+        "Before your next creature, count the sweeper seat's open mana again."
+      ],
+      "notes": "The steps change order from removal: on a sweeper the counter comes first, because Slip Out the Back saves Shabraz and loses the rest. Shelter's protection from a colour and Akroma's Will's protection stop damage from a coloured source and nothing that destroys or exiles 'all'; indestructible stops destroy. Swiftfoot Boots, Unsettled Mariner and Deflecting Swat stop no sweeper that does not target. Grand Abolisher stops spells only on your turn. Game 006 was on v2.2.0 (log:006).",
+      "grounded_in": [
+        "log:006"
+      ]
+    },
+    {
+      "condition": "mana-drought",
+      "condition_text": "the mana has stopped short of five, or white or blue is missing for Shabraz",
+      "indications": [
+        "Three lands on turn four with no rock and no Treasure.",
+        "Four mana and no white source or no blue source: Shabraz ({3}{W}{U}) sits in the command zone. 19 lands make white.",
+        "Fiery Emancipation ({3}{R}{R}{R}) in hand with fewer than three red sources.",
+        "Game 003 was 'mana starved one round' (log:003). In 009 you missed a land drop and Shabraz's five was not there (log:009)."
+      ],
+      "immediate": [
+        "If you hold no land, dig before the land drop: Brainstorm ({U}), Kitsa's loot, cycling Shark Typhoon for X=0 ({1}{U}), cycling Raugrin Triome ({3}), or sacrificing Fiery Islet ({1}). Keep lands, put back spells.",
+        "Play the land that casts something this turn. Training Center and Sea of Clouds enter untapped with two or more opponents. Crack a fetch for the colour you are missing.",
+        "Cast the cheapest mana first: Sol Ring, then the rock that makes the missing colour. White: Talisman of Conviction. Blue: Izzet Signet or Talisman of Creativity. Either: Arcane Signet or Fellwar Stone. A Treasure maker on two: Generous Plunderer.",
+        "If Shabraz's five is still not there, cast Brallin for four. He blocks and the discard cards in hand still work through him (log:009)."
+      ],
+      "subsequent": [
+        "Cast Smothering Tithe before the next wheel: every card an opponent draws and does not pay {2} for is a Treasure. In 009 Jace's Archivist under Tithe made 14 and paid for Shabraz that turn (log:009).",
+        "Cast Big Score when you have a card to discard: two cards and two Treasure, and the discard pays Brallin.",
+        "Cast Prismari Command at the end of the turn before yours, choosing a Treasure for you and the draw-two on you.",
+        "Spend Treasure on Shabraz and his shield before you spend it on cards."
+      ],
+      "notes": "Fellwar Stone and Exotic Orchard make only colours an opponent's lands make; at a mono-red table they do not make white or blue. Izzet Signet and Ferrous Lake each need {1} to filter. Game 003 was on v2.0.0 and 007 on v2.3.0 with two taxes and 'nine CMC total'; 009 on v3.0.0 is where Brallin-first got around it (log:003, log:007, log:009).",
+      "grounded_in": [
+        "log:009",
+        "log:003",
         "log:007"
       ]
     },
@@ -34,277 +154,162 @@
       "condition_text": "Shabraz is gone or was never cast, the cards keep coming, and nothing is growing",
       "indications": [
         "Shabraz is in the command zone at tax 7 or more and your hand holds draw spells. In 007 losing him 'killed my momentum' (log:007).",
-        "You have cast both commanders and neither carries Boots or a counter held up. The pilot's word after 007: 'spent too much time dicking around with both and wheels' (log:007).",
-        "You have cast a draw-seven with Shabraz off the battlefield.",
         "Turn five with lands and rocks out and no commander cast. In 004 both commanders were held for a wheel that never came (log:004).",
-        "Treasure piles up and the hand is empty. 006 ended with 36 Treasure and no cards (log:006)."
+        "You are casting small creatures while Shabraz sits in the command zone. In 005 that was the game (log:005).",
+        "Treasure piles up and the hand is empty. 006 ended with 36 Treasure and no cards (log:006).",
+        "You have cast a wheel with Shabraz off the battlefield."
       ],
       "immediate": [
-        "Stop casting draw spells until Shabraz is on the battlefield. Brainstorm, Shelter and the draw-sevens wait in hand.",
+        "Stop casting draw spells until Shabraz is on the battlefield. Brainstorm, Shelter, Big Score and the wheels wait in hand.",
         "Cast Shabraz this turn if you can pay the tax. Put the shield down with him: equip Swiftfoot Boots for {1}, or hold {U} for Slip Out the Back.",
-        "If you cannot reach the tax this turn, spend the turn on mana: a rock, Smothering Tithe, Prismari Command's Treasure mode at the end of the turn before yours.",
-        "On the turn after Shabraz survives a rotation, cast the draw-seven. Seven cards is seven counters and seven life; in 007 two wheels after his return saved the life total and put him close to 21 on Stuart (log:007)."
+        "If you cannot reach the tax this turn, spend the turn on mana: a rock, Smothering Tithe, Generous Plunderer, Prismari Command's Treasure mode at the end of the turn before yours.",
+        "On the turn after Shabraz survives a rotation, cast the wheel. Seven cards is seven counters and seven life, fourteen of each with Krang out."
       ],
       "subsequent": [
-        "Leave Brallin in the command zone unless Torbran, Gratuitous Violence or Fiery Emancipation is on the battlefield or a Shark needs trample. The pilot's direction after 007: one commander, Brallin for red and late trample (log:007).",
-        "Put one draw engine beside Shabraz before the second creature: Valeria Richards, Archmage Emeritus, Rhystic Study or Teferi, Master of Time.",
+        "Put one multiplier beside Shabraz before the second creature: Krang (two counters a card), Teferi's Ageless Insight or Bard, King of Dale (two cards a draw after your first draw-step draw).",
+        "Put one draw engine beside him: Rhystic Study, Faerie Mastermind, Teferi, Master of Time or Consecrated Sphinx.",
         "With spare mana and no play, cycle Shark Typhoon at the end of the turn before yours, crack Fiery Islet or cycle Raugrin Triome. Each draw is a counter on Shabraz.",
-        "Equip Fireshrieker or Lizard Blades on Shabraz before you add a third creature to the board."
+        "If 006's board comes back, Shabraz out and the hand empty, spend the Treasure on Jace's Archivist's activation or Will of the Jeskai: a wheel on the battlefield beats a wheel in the library (log:006)."
       ],
-      "notes": "Stalled here means the plan has stopped, not that the deck is short of cards. On this list a draw without Shabraz is the stall. Games 004 and 006 are logged as raced and combo and 007 as stalled; all three predate v3.0.0, and 004 and 006 describe the wheel-and-burn list the rebuild replaced (log:004, log:006, log:007).",
+      "notes": "Stalled here means the plan has stopped, not that the deck is short of cards. On this list a draw without Shabraz is the stall. Games 004, 005, 006 and 007 all predate v3.0.0 and describe the wheel-and-burn lists; v3.1.0 runs five wheels where they ran nine or more, so do not wait for one (log:004, log:005, log:006, log:007).",
       "grounded_in": [
         "log:007",
-        "log:004",
-        "log:006"
-      ]
-    },
-    {
-      "condition": "wipe",
-      "condition_text": "a sweeper is coming or has landed, and Shabraz is on the board",
-      "indications": [
-        "A white or black seat passes with four or more mana open and a board smaller than yours.",
-        "Shabraz has counters and two or more of your Humans are beside him.",
-        "A seat with a sweeper in its colours has drawn a fresh seven from your draw-seven.",
-        "The pod has already wiped once this game. In 006 the deck survived several wraths and wipes (log:006)."
-      ],
-      "immediate": [
-        "Read the sweeper: destroy, damage, exile, bounce, -X/-X or sacrifice.",
-        "If it is a spell, counter it: Stubborn Denial ({U}, hard while Shabraz has 4 or more power) or Negate ({1}{U}).",
-        "Cast Slip Out the Back ({U}) on Shabraz. It answers all six kinds in step 1; his Equipment phases out with him and he returns at your untap with a +1/+1 counter.",
-        "Without Slip Out the Back: against destroy, cast Flawless Maneuver for free. Against damage from a coloured source, cast Akroma's Will ({3}{W}) with both modes: indestructible and protection from each colour. Against exile or -X/-X, channel Otawara on Shabraz and recast him from hand for 5.",
-        "Let the rest go. Say the new tax aloud for any commander that leaves."
-      ],
-      "subsequent": [
-        "Recast Shabraz alone. Hold the Humans until the sweeper seat has passed a turn.",
-        "Re-equip on Shabraz in this order: Swiftfoot Boots {1}, Brotherhood Regalia {1}, then Fireshrieker {2}.",
-        "At the end of the turn before yours, cycle Shark Typhoon with every land left open for a flying X/X Shark and a counter on Shabraz.",
-        "Before your next creature, count the sweeper seat's open mana again."
-      ],
-      "notes": "Shelter's protection from a colour stops a coloured damage sweeper and nothing that destroys or exiles 'all'. Swiftfoot Boots' hexproof stops no sweeper. Grand Abolisher stops spells only on your turn, so it never stops a sweeper cast on theirs. Game 006 survived on v2.2.0 with phase-out cards that list carried; v3.0.0's phase-out is Slip Out the Back (log:006).",
-      "grounded_in": [
-        "log:006"
-      ]
-    },
-    {
-      "condition": "raced",
-      "condition_text": "a seat will kill you before Shabraz reaches 21, and you cannot block it",
-      "indications": [
-        "A seat warps or casts large hasty creatures every turn. Alex's warp deck outpaced the list in 004 (log:004).",
-        "A seat's permanent drains the whole table as its creatures enter. Goblin Storm did that in 005 before the commanders arrived (log:005).",
-        "Tom resolves Purphoros, God of the Forge: every creature entering under his control is 2 damage to you. In 005 'Purphoros really won the second game' (log:005).",
-        "Turn five with no commander on the battlefield. Game 003: 'slow to get cards out' (log:003).",
-        "You are casting small creatures while Shabraz sits in the command zone (log:005).",
-        "One attack takes a third or more of your life."
-      ],
-      "immediate": [
-        "Count both clocks aloud: how many of their turns kill you, and how many of yours kill them.",
-        "If theirs is shorter, answer the engine, not the bodies. Tom's Purphoros: Chaos Warp or Otawara's channel, nothing that destroys. Tannuk or a drain creature: Swords to Plowshares, Get Lost or Chaos Warp. Alex's turn-ending artifact: Chaos Warp, Prismari Command or Otawara in his main phase, after he spends the warp mana. A drain enchantment: Get Lost or Chaos Warp.",
-        "Cast Shabraz this turn if he is castable, ahead of any other creature.",
-        "If Willie Lumpkin connects with the racing seat, offer that player the card: if they draw it, they cannot attack you or your permanents on their next turn.",
-        "In their beginning of combat, cycle Shark Typhoon with every land you held open: a flying X/X Shark that blocks this turn, and a counter on Shabraz."
-      ],
-      "subsequent": [
-        "Point every point of commander damage at the racing seat until it is gone.",
-        "Gain life by drawing: each card is a life with Shabraz out. A draw-seven is seven; in 007 two wheels saved the life total (log:007).",
-        "Cast Akroma's Will on your swing with both modes: flying, double strike, lifelink and indestructible on every creature you control.",
-        "Leave Bard, King of Dale untapped on their turn: reach and vigilance make him a blocker for flyers after he attacks.",
-        "Brotherhood Regalia on Shabraz makes him unblockable; go over the board, not through it."
-      ],
-      "notes": "Nothing in the 99 counters a creature spell; Negate and Stubborn Denial hit noncreature spells only. Grand Abolisher does nothing on Alex's turn, where his turn-ending artifact is activated. Hold Chaos Warp at Alex's table. Games 003, 004 and 005 predate v3.0.0 and the cards they name are gone (log:003, log:004, log:005, log:007). Purphoros is indestructible, so Get Lost, Prismari Command's destroy and every damage mode do nothing to him (CR 702.12b). Swords to Plowshares reaches him only while Tom's devotion to red is five or more and he is a creature. Chaos Warp and Otawara send him to the command zone if Tom chooses (CR 903.9b); he comes back at 6, so the answer buys turns.",
-      "grounded_in": [
-        "log:003",
         "log:004",
         "log:005",
-        "log:007"
-      ]
-    },
-    {
-      "condition": "combo",
-      "condition_text": "another seat is assembling a loop or a one-turn kill, Ryan's Teval or Oliver's Krenko, and your answers are a handful of instants",
-      "indications": [
-        "A seat tutors twice in one turn, or plays a piece and holds its mana up.",
-        "Oliver casts Krenko, Mob Boss. From his next untap each tap makes Goblins equal to the Goblins he controls; in 008 he was left alone for a turn and Oliver dealt you 30-plus in one turn (log:008).",
-        "The table asks you to kill a permanent, and nobody else has the colour or the mana open to answer it.",
-        "A seat whose deck checks at bracket 4 sits across from your bracket 3 list. Games 002 and 006 both ended on Ryan's Teval going infinite, the second around turn 8 or 9 (log:002, log:006).",
-        "A sacrifice outlet and a recursion piece sit on one board, or a seat's graveyard is its engine.",
-        "A seat's life total, token count or land count jumps on a turn it attacks nobody.",
-        "You are one card short of your own kill. In 006 every multiplier was on the board and the last piece never came (log:006)."
-      ],
-      "immediate": [
-        "Name the piece on the battlefield the loop needs. That piece is the target. Oliver's Krenko is the target the turn he lands.",
-        "If the table names the piece and you hold its answer, cast the answer now, before Shabraz or any spell of your own. In 008 you held Swords to Plowshares and a second two-mana removal spell, cast Shabraz, passed another turn with mana open, and took 30-plus (log:008).",
-        "Answer it before its controller untaps. Krenko: Swords to Plowshares ({W}), Get Lost ({1}{W}) or Chaos Warp ({2}{R}) on Oliver's turn once he resolves, or Collective Defiance's 4 damage ({1}{R}{R}) on your own turn. Other pieces: Get Lost on an enchantment, Prismari Command on an artifact, Chaos Warp on any permanent, Otawara's channel to bounce it.",
-        "If the last piece is a noncreature spell from hand, hold {U} for Stubborn Denial or {1}{U} for Negate through that seat's turn and counter it. If the loop runs from a graveyard, cast Echo of Eons or Time Reversal.",
-        "If nothing answers it, count your own kill this turn. If it is there, take it now; if it is short, swing at the combo seat."
-      ],
-      "subsequent": [
-        "From the turn a seat shows its first piece, keep {W} and {1}{U} open before you tap out for Equipment or a creature.",
-        "Once Krenko has been answered, keep {W} open through Oliver's turns. He comes back from the command zone at 6 mana, and the window is again the turn he lands.",
-        "Spend spare mana on that seat's turn digging for the answer: Shark Typhoon's cycling, Faerie Mastermind's {3}{U} (it hands every seat a card), Teferi's +1.",
-        "Cast Grand Abolisher the turn before your kill turn. On your turn no opponent casts a spell or activates an artifact, creature or enchantment ability.",
-        "Do not cast Wheel of Fortune, Windfall, Reforge the Soul, Magus of the Wheel's ability, Jace's Archivist's ability or Collective Defiance's first mode against a graveyard deck. Each puts a full hand in its graveyard."
-      ],
-      "notes": "Echo of Eons and Time Reversal are the two cards in the 99 that empty an opponent's graveyard, and both refill the combo seat's hand to seven. Cast one only when the graveyard is the engine. Both grounding games predate v3.0.0: 002 was on v1.3.0 and 006 on v2.2.0 (log:002, log:006). Teferi, Master of Time's -3 does not answer Krenko: he phases in at Oliver's untap and taps that turn (CR 702.26c). Otawara's channel buys one turn: Oliver puts him in the command zone (CR 903.9b) or recasts him from hand. Game 008 was on v3.0.0 (log:008).",
-      "grounded_in": [
-        "log:002",
-        "log:006",
-        "log:008"
-      ]
-    },
-    {
-      "condition": "mana-drought",
-      "condition_text": "the mana has stopped short of five, or white or blue is missing for Shabraz",
-      "indications": [
-        "Three lands on turn four with no rock.",
-        "Four mana and no white or no blue source: Shabraz ({3}{W}{U}) sits in the command zone.",
-        "Torbran ({1}{R}{R}{R}), Gratuitous Violence ({2}{R}{R}{R}) or Fiery Emancipation ({3}{R}{R}{R}) in hand with fewer than three red sources.",
-        "Game 003 was 'mana starved one round' (log:003). In 007 the pilot named the cost: 'two commanders, two taxes, 9 CMC total' (log:007)."
-      ],
-      "immediate": [
-        "If you hold no land, dig before the land drop: Brainstorm ({U}), Kitsa's loot, cycling Shark Typhoon for X=0 ({1}{U}), cycling Raugrin Triome ({3}), or sacrificing Mind Stone or Fiery Islet ({1}). Keep lands, put back spells.",
-        "Play the land that casts something this turn. Training Center and Sea of Clouds enter untapped with two or more opponents. Crack a fetch for the colour you are missing.",
-        "Cast the cheapest rock before any other spell: Sol Ring first, then the rock that makes the missing colour. White or blue: Azorius Signet or Talisman of Progress. White: Boros Signet or Talisman of Conviction. Blue: Izzet Signet or Talisman of Creativity. Either: Arcane Signet.",
-        "Spend the mana on Shabraz alone. Brallin and the three-red cards wait until Shabraz is out."
-      ],
-      "subsequent": [
-        "Cast Smothering Tithe before the next draw-seven: every card an opponent draws and does not pay {2} for is a Treasure.",
-        "Cast Prismari Command at the end of the turn before yours choosing a Treasure for you and the draw-two on you.",
-        "Put Valeria Richards down before the rocks still in hand: each noncreature spell costs {1} less.",
-        "Spend Treasure on Shabraz and his shield before you spend it on cards."
-      ],
-      "notes": "Gemstone Caverns makes coloured mana only if it starts on the battlefield, and it starts there only if you are not the starting player; in 004 the pilot went first and it made colourless all game (log:004). Game 003 was on v2.0.0 and 007 on v2.3.0; v3.0.0 added Boros Signet, Fellwar Stone and Talisman of Conviction (log:003, log:007).",
-      "grounded_in": [
-        "log:003",
-        "log:007",
-        "log:004"
+        "log:006"
       ]
     },
     {
       "condition": "politics",
-      "condition_text": "the table has turned on the draw-sevens or the taxes, and you have become the problem",
+      "condition_text": "the table has turned on the wheels, the taxes or last game's win, and you have become the problem",
       "indications": [
-        "A seat complains when you cast a draw-seven. In 001 'people either loved it or hated it' (log:001).",
-        "You have cast two draw-sevens before Shabraz is big. In 002 the pilot named repeated discards as the thing the table did not enjoy (log:002).",
+        "A seat complains when you cast a wheel. In 001 'people either loved it or hated it' (log:001).",
+        "You have cast two wheels before Shabraz is big. In 002 the pilot named repeated discards as the thing the table did not enjoy (log:002).",
+        "You won the last game. In 009 'having taken the last win did not help' and every seat attacked you (log:009).",
         "Opponents pay {2} for every Smothering Tithe trigger and {1} for every Rhystic Study trigger.",
         "Removal comes at Shabraz before your board is the largest one."
       ],
       "immediate": [
-        "Stop casting symmetrical draw-sevens for card flow. Draw one-sided instead: Brainstorm, Shelter, Kitsa's loot, Teferi, Master of Time's +1, Shark Typhoon's cycling, Prismari Command's draw-two on you.",
-        "Save the next draw-seven for the turn it puts Shabraz within one swing of 21 on a seat (log:002).",
+        "Stop casting symmetrical wheels for card flow. Draw one-sided instead: Brainstorm, Shelter, Big Score, Kitsa's loot, Teferi, Master of Time's +1, Shark Typhoon's cycling.",
+        "Save the next wheel for the turn it puts Shabraz over the bar on one seat: 7 power under Fiery Emancipation, 21 without (log:002).",
         "Spend your next removal spell on the seat that is ahead, and say so at the table.",
-        "Hold Willie Lumpkin's truce for the seat most likely to attack you: when he connects, offer that seat the card."
+        "Put a blocker on the board this turn. A Human with Shabraz's flying grant on hold costs an attacker more than an empty board does (log:009)."
       ],
       "subsequent": [
-        "When one seat holds zero or one card, do not cast Wheel of Fortune or Windfall; it refills that seat to seven.",
-        "Cast Consecrated Sphinx on the turn before the draw-seven, not earlier. It is stack 009's board, and the table aims the next removal at it.",
-        "Offer an answer to another seat's problem in exchange for a turn without removal aimed at Shabraz. Swords to Plowshares and Get Lost are the cards to offer.",
-        "Activate Faerie Mastermind's {3}{U} only when your draw is worth more to you than one card to every opponent: with Smothering Tithe or Consecrated Sphinx out."
+        "When one seat holds zero or one card, do not cast Wheel of Fortune or Windfall; it refills that seat.",
+        "Give Generous Plunderer's upkeep Treasure to the seat you want on side.",
+        "Offer an answer to another seat's problem in exchange for a turn without removal aimed at Shabraz. Swords to Plowshares, Get Lost and Banishing Light are the cards to offer.",
+        "Activate Faerie Mastermind's {3}{U} only with Smothering Tithe, Consecrated Sphinx or Krang out, when one card to every opponent pays you more than it pays them."
       ],
-      "notes": "Echo of Eons, Time Reversal and Winds of Change shuffle instead of discarding, which reads gentler at a table that hates losing its hand; Winds of Change at {R} is the cheapest of the three. Both grounding games were on the wheel-and-burn lists (log:001, log:002).",
+      "notes": "Will of the Jeskai's wheel lets each player choose whether to discard, which reads gentler at a table that hates losing its hand. Willie Lumpkin's truce is a political card: the seat that takes his card cannot attack you on its next turn. Games 001 and 002 were on the wheel-and-burn lists (log:001, log:002, log:009).",
       "grounded_in": [
         "log:001",
-        "log:002"
+        "log:002",
+        "log:009"
       ]
     }
   ],
   "normal": {
     "preflight": {
       "keep": [
-        "Three to five lands, or two lands and Sol Ring or a two-mana rock: Arcane Signet, Azorius Signet, Boros Signet, Izzet Signet, Talisman of Conviction, Talisman of Creativity, Talisman of Progress, Mind Stone, Fellwar Stone.",
-        "A white source and a blue source, or a rock that makes the missing one, so Shabraz is castable on turn four or five. Red is not needed for him.",
-        "A play for turn two or three: a rock, Swiftfoot Boots, Kitsa, Willie Lumpkin, Faerie Mastermind, Sokka, Shang-Chi, Lae'zel or Rhystic Study.",
-        "A land-and-ramp hand with no payoff is a keep: Shabraz and the cantrips dig to the payoff (Q012, log:004).",
-        "A protection piece in hand (Swiftfoot Boots, Slip Out the Back, Shelter, Loran's Escape) is worth a land in a close call (log:001).",
-        "At Oliver's table, where the clock is about turn four, a hand with Swords to Plowshares, Get Lost or Chaos Warp and the colour to cast it is worth a land in a close call (log:008)."
+        "Three to five lands, or two lands and Sol Ring or a two-mana rock: Arcane Signet, Izzet Signet, Fellwar Stone, Talisman of Conviction, Talisman of Creativity.",
+        "A white source and a blue source, or a rock that makes the missing one, so Shabraz is castable on turn four or five. With red and four mana, Brallin is the fallback (log:009).",
+        "A creature castable by turn three: Ragavan, Ocelot Pride, Generous Plunderer, Inti, Conspiracy Theorist, Kitsa, Willie Lumpkin, Unsettled Mariner, The Queen of Dale, Grand Abolisher, Faerie Mastermind, Sokka or Shang-Chi (log:009).",
+        "A protection piece in hand (Swiftfoot Boots, Slip Out the Back, Shelter, Loran's Escape, Counterspell, Mana Drain) is worth a land in a close call (log:001).",
+        "At Oliver's table, where the clock is about turn four, a hand with Counterspell, Mana Drain, Swords to Plowshares or Get Lost and the colour to cast it is worth a land in a close call (log:008)."
       ],
       "ship": [
         "Zero or one land.",
         "No white source and no blue source, and no rock that makes either: Shabraz is not castable.",
-        "Two or more draw-sevens with nothing to cast before turn four. That was the hand the pilot doubted in 002 (log:002).",
-        "A hand of cards that need Shabraz first (Fireshrieker, Lizard Blades, Blade Historian, Akroma's Will, Gratuitous Violence, Fiery Emancipation, draw-sevens) with no early plays."
+        "Two or more wheels with nothing to cast before turn four. That was the hand the pilot doubted in 002 (log:002).",
+        "Four or more lands and no creature castable by turn three, when the mulligan is free. In 009 that keep drew every seat's attacks (log:009).",
+        "A hand of cards that need Shabraz first (Lizard Blades, Blade Historian, Akroma's Will, Fiery Emancipation, wheels) with no early plays."
       ],
-      "note": "In a multiplayer game the first mulligan does not cost a card. Gemstone Caverns goes onto the battlefield before turn one only if you are not the starting player; in 004 the pilot went first and it made only colourless (log:004). When it does go down, exile a draw-seven or a payoff, never a rock or a land."
+      "note": "In a multiplayer game the first mulligan does not cost a card. The goldfish's keep rule passes 88.6% of hands on this list; it sees no opponents, so read that as how often the hand casts things, not how often it survives."
     },
     "startup": {
       "steps": [
-        "Turn one: land, then Sol Ring if you have it, otherwise Esper Sentinel.",
-        "Turn two: a two-mana rock. With no rock, Swiftfoot Boots, Kitsa or Willie Lumpkin; hold Faerie Mastermind and flash it in at the end of an opponent's turn.",
-        "Turn three: Rhystic Study, Shang-Chi, Sokka, Lae'zel or a second rock. With Sol Ring on turn one, Shabraz.",
-        "Put Swiftfoot Boots on the battlefield before Shabraz, so the turn he lands costs 5 plus {1}.",
-        "Cast no draw-seven before Shabraz is on the battlefield. Without him it grows nothing.",
-        "If an opponent opened on Sol Ring, cast Prismari Command on it the first turn you have {1}{U}{R}: destroy the artifact and make yourself a Treasure. Chaos Warp also removes it; spend Chaos Warp on Sol Ring only when Tom is not at the table.",
-        "Spend Swords to Plowshares or Get Lost in the first three turns only on a combo piece, Krenko, Tannuk, or a creature that kills Shabraz on sight. Hold Chaos Warp at Tom's table for Purphoros."
+        "Turn one: land, then Sol Ring if you have it, otherwise Ragavan or Ocelot Pride.",
+        "Turn two: a two-mana rock, or a Human that makes Treasure or draws: Generous Plunderer, Kitsa, Willie Lumpkin, Unsettled Mariner, The Queen of Dale. Hold Faerie Mastermind and flash it in at the end of an opponent's turn.",
+        "Turn three: Rhystic Study, Shang-Chi, Sokka, Swiftfoot Boots or a second rock. With Sol Ring on turn one, Shabraz.",
+        "If an opponent opened on Sol Ring at Oliver's or Tom's table, destroy it the first turn you can: Prismari Command ({1}{U}{R}, destroy the artifact and make yourself a Treasure) (log:008).",
+        "From the turn Oliver or Tom can cast their commander, hold {U}{U} on their turn when you can afford it. Counterspell or Mana Drain on Krenko or Purphoros is cheaper than any answer after it resolves.",
+        "Spend Swords to Plowshares, Get Lost and Banishing Light in the first three turns only on Krenko, Purphoros, Blood Artist, a combo piece, or a creature that kills Shabraz on sight.",
+        "Cast no wheel before Shabraz is on the battlefield. Without him it grows nothing."
       ]
     },
     "assembly": {
       "steps": [
-        "Shabraz on curve: turn four with a rock, turn five without. Never hold him for a draw-seven (log:004). Hold him one turn when Krenko or Purphoros is unanswered and you hold the answer: cast the answer first (log:008).",
-        "Shield him the turn he lands: equip Swiftfoot Boots for {1}, or hold {U} for Slip Out the Back, {W} for Loran's Escape or {1}{W} for Shelter. Flawless Maneuver and Deflecting Swat are free from here on. With neither Boots nor a spare mana, cast him anyway (Q013).",
-        "A draw engine that fires every turn: Valeria Richards, Archmage Emeritus, Rhystic Study, Esper Sentinel or Teferi, Master of Time.",
-        "A multiplier: Teferi's Ageless Insight or Bard, King of Dale doubles every draw after your first draw-step draw; Lae'zel adds one counter to every placement. Stack 008: Windfall for seven under Lae'zel leaves Shabraz 17/17.",
-        "Double strike on Shabraz: Fireshrieker (equip {2}) or Lizard Blades (reconfigure {2}). Brotherhood Regalia ({1}) makes him unblockable.",
-        "The draw-seven on the turn Shabraz is shielded and swings. Under Consecrated Sphinx it is 42 more draws (stack 009). With Kitsa at power 3 or more, copy it for {2} (stack 010).",
-        "Brallin last: when Torbran, Gratuitous Violence or Fiery Emancipation is on the battlefield, when a Shark needs trample, or when Shabraz's tax is 9 (log:001, log:007)."
+        "Answer the threat the table names before Shabraz. If you hold its answer, cast it first and Shabraz the turn after; Mana Drain's refund pays for him (log:008).",
+        "Shabraz on curve: turn four with a rock, turn five without. Never hold him for a wheel (log:004). Short of five with red open: Brallin for four (log:009).",
+        "Shield him the turn he lands: equip Swiftfoot Boots for {1}, or hold {U} for Slip Out the Back, {W} for Loran's Escape, {1}{W} for Shelter, or {U}{U} for a counter. Flawless Maneuver and Deflecting Swat are free from here on.",
+        "A draw engine that fires every turn: Rhystic Study, Faerie Mastermind, Teferi, Master of Time, The Queen of Dale or Consecrated Sphinx.",
+        "A multiplier: Krang gives Shabraz two counters a card; Teferi's Ageless Insight or Bard, King of Dale doubles every draw after your first draw-step draw.",
+        "Double strike for the swing: Lizard Blades (reconfigure {2}) or Blade Historian.",
+        "Fiery Emancipation on the turn Shabraz has 7 power and connects, precombat, so the table gets no turn to answer it.",
+        "The wheel on the turn Shabraz is shielded and swings. Under Consecrated Sphinx one Wheel of Fortune makes him 52/52 (stack 009). With Kitsa at power 3 or more, copy it for {2} (stack 010)."
       ]
     },
     "cruise": {
       "steps": [
         "Untap. Count each opponent's open mana and colours before you cast anything.",
-        "Check the kill-on-sight list: Oliver's Krenko, Tom's Purphoros. If one is on the battlefield and you hold its answer, cast the answer before anything else this turn.",
-        "First main phase: cast the cheap draw. The first noncreature spell draws off Valeria; each instant or sorcery draws off Archmage Emeritus. Each card is a counter and a life.",
-        "Equip at sorcery speed: Swiftfoot Boots first, then Fireshrieker or Lizard Blades, then Brotherhood Regalia.",
-        "Pay {W/U} to give a Human flying. Attack with Sokka beside another creature to draw before damage.",
-        "Pass with a shield: Flawless Maneuver or Deflecting Swat in hand, or {U} for Slip Out the Back or Stubborn Denial, or {W} for Loran's Escape or Swords to Plowshares.",
-        "On opponents' turns spend what you held: Teferi, Master of Time's +1, Shark Typhoon's cycling at the end of the turn before yours, Fiery Islet's draw or Raugrin Triome's cycling."
+        "Check the kill-on-sight list: Oliver's Krenko, Tom's Purphoros, Stuart's Blood Artist. If one is on the battlefield and you hold its answer, cast the answer first.",
+        "First main phase: cast the cheap draw. Each card is a counter and 1 life, two of each with Krang out.",
+        "Equip at sorcery speed: Swiftfoot Boots first, then Lizard Blades on the turn you swing.",
+        "Spend spare Treasure on Humans when an opponent's board is wider than yours. Pay {W/U} for flying on the attack or on the block (log:009).",
+        "Attack with Sokka beside another creature to draw before damage. Ragavan and Jaws attack the seat with no blockers.",
+        "Pass with a shield: Flawless Maneuver or Deflecting Swat in hand, or {U}{U} for a counter, or {U} for Slip Out the Back, or {W} for Loran's Escape or Swords to Plowshares.",
+        "On opponents' turns spend what you held: Teferi, Master of Time's +1, Kitsa's loot, Shark Typhoon's cycling at the end of the turn before yours, Fiery Islet's draw or Raugrin Triome's cycling."
       ]
     },
     "closing": {
       "steps": [
-        "Count commander damage at one seat: 21 from Shabraz. Brallin's counts on its own; the two do not add.",
-        "Count Shabraz's power after this turn's draws. With double strike, 11 power is 22. With Kitsa untapped to loot between the strikes, 10 is enough (stack 006).",
-        "Add the damage multipliers: with Gratuitous Violence a double-striking Shabraz needs 6 power, with Fiery Emancipation 4. Torbran adds nothing to Shabraz; he is not red. No stack has yet resolved the multiplied damage as commander damage (Engineering, open question).",
+        "Count commander damage at one seat, Shabraz's alone, including what he has already dealt that seat. Brallin's counts on its own; the two do not add.",
+        "Find the bar. Under Fiery Emancipation, 7 power is 21 in one hit (stack 016), and 4 power with double strike is 12 + 12 (by oracle; no stack yet). Without it, 21 power, or 11 with double strike, or 10 with Kitsa looting between the strikes (stack 006's rule).",
+        "Count the defending seat's flyers and reach. If one can block, give Shabraz trample: Brallin's {R}, or Inti's attack trigger with a discard, which adds a counter too.",
+        "Add the damage that is not commander damage to that seat's life: Jaws 1 per artifact sacrificed, Longshot 2 per noncreature spell, Brallin 1 per discard, Irencrag Pyromancer 3, Delayed Blast Fireball 2 or 5. Each is triple under Fiery Emancipation.",
         "Put Grand Abolisher on the battlefield the turn before. On the kill turn no opponent casts a spell or activates an artifact, creature or enchantment ability.",
-        "Sequence the turn: draw in the first main phase, equip, Blade Historian before combat, then attack. Akroma's Will is an instant: cast it after blockers with both modes.",
-        "With Consecrated Sphinx, Shabraz and Brallin out, cast Wheel of Fortune precombat. Stack 009: Shabraz ends 52/52 and the cleanup discard fires Brallin 42 times at every seat. Decline Sphinx triggers before your library runs out.",
+        "Sequence the turn: draw in the first main phase, cast Fiery Emancipation, reconfigure Lizard Blades or cast Blade Historian, then attack. Akroma's Will is an instant: cast it after blockers with both modes.",
+        "With Consecrated Sphinx, Shabraz and Brallin out and no Library of Leng, cast Wheel of Fortune precombat. Stack 009: Shabraz ends 52/52 and the cleanup discard fires Brallin 42 times at every seat. Decline Sphinx triggers before your library runs out.",
         "Wait a turn if a blue seat has mana open and you have neither Grand Abolisher out nor a counter in hand, or if the count is short and nothing in hand adds the last point."
       ]
     }
   },
   "handling": {
     "optics": [
-      "Until Shabraz has counters, the table sees a draw deck with two 3/3s and ranks you low.",
-      "Shabraz with Swiftfoot Boots and a pile of counters reads as the threat. Expect the table's sweepers and edicts: hexproof does not stop them.",
+      "Until Shabraz has counters, the table sees a draw deck with a 3/3 flyer and ranks you low.",
+      "Fiery Emancipation beside Shabraz reads as the kill, at any size from 7 power. Expect the next removal at one of the two.",
       "Smothering Tithe and Rhystic Study tax every seat. Once a seat pays for both, it is treating you as the threat.",
-      "Consecrated Sphinx beside Shabraz is the stack 009 board. Expect it to draw the next removal spell.",
-      "The first symmetrical draw-seven changes the table's read. It split the table in 001 (log:001).",
-      "At a table that steps up to bracket 4 you are the slow deck, not the threat (log:002, log:006).",
-      "At Oliver's table the opposing bracket-3 decks aim to win around turn four. You are not the fastest seat there (log:008)."
+      "Consecrated Sphinx beside Shabraz is stack 009's board. Expect it to draw the next removal spell.",
+      "The first symmetrical wheel changes the table's read. It split the table in 001 (log:001).",
+      "A board with no creatures by turn four draws every seat's attacks, and a win the game before makes it worse (log:009).",
+      "At Oliver's table the bracket-3 decks aim to win around turn four. You are not the fastest seat there (log:008)."
     ],
     "reveal": [
+      "Hold Fiery Emancipation for the turn Shabraz has 7 power and a clear swing. A six-mana enchantment on the battlefield a turn early is a removal target.",
       "Hold Akroma's Will for the attack. Blade Historian goes down the turn of the swing, not earlier.",
-      "Hold Brallin in the command zone. He comes out when Torbran, Gratuitous Violence or Fiery Emancipation is down, or when a Shark needs trample.",
-      "Hold Shark Typhoon as a cycle, not a cast. A six-mana enchantment is a removal target; a cycle at the end of the turn before yours is a Shark nobody saw coming.",
-      "Put Gratuitous Violence and Fiery Emancipation down on the turn the attack follows.",
-      "Equip Fireshrieker or reconfigure Lizard Blades on the turn you swing, not the turn you cast them.",
+      "Hold Shark Typhoon as a cycle, not a cast. A cycle at the end of the turn before yours is a Shark nobody saw coming.",
+      "Hold Counterspell and Mana Drain for the named threat, the sweeper or the removal on Shabraz. A counter spent on a value spell is gone when Krenko is cast.",
+      "Reconfigure Lizard Blades on the turn you swing, not the turn you cast it.",
       "Pass with zero mana open when Flawless Maneuver or Deflecting Swat is the shield. Both are free while you control a commander."
     ],
     "alliances": [
-      "Offer removal, not draw-sevens. Swords to Plowshares or Get Lost on another seat's problem buys a rotation.",
-      "When the whole table names a threat and only you can answer it, answer it this turn. Do not hold the removal for a deal or for your own threat (log:008).",
-      "Destroy a turn-one Sol Ring at Tom's or Oliver's table when you can. Expect complaints; do it anyway.",
+      "Offer removal, not wheels. Swords to Plowshares, Get Lost or Banishing Light on another seat's problem buys a rotation.",
+      "When the whole table names a threat and you hold its answer, answer it this turn. Do not hold the removal for a deal or for your own threat (log:008).",
+      "Destroy a turn-one Sol Ring at Tom's or Oliver's table when you can. Expect complaints; do it anyway (log:008).",
       "Willie Lumpkin's card is a truce: the seat that takes it cannot attack you on its next turn. Offer it to the seat you most need to stop.",
-      "When a seat asks you to stop wheeling, agree and draw one-sided instead, and keep the one draw-seven you need for the kill (log:002).",
+      "When a seat asks you to stop wheeling, agree and draw one-sided, and keep the one wheel you need for the kill (log:002).",
       "Break a deal only on the turn commander damage kills."
     ],
     "targets": [
-      "Kill on sight: Oliver's Krenko, Mob Boss and Tom's Purphoros, God of the Forge. Your removal goes at them before commander damage goes anywhere (log:005, log:008).",
-      "Commander damage goes at one seat until it dies.",
-      "First, the seat with no flyer or reach to block Shabraz, or any seat once Brotherhood Regalia is on him.",
-      "Next, the combo seat. Games 002 and 006 ended on one (log:002, log:006).",
-      "The fast seat before the control seat when its board races you: Tannuk in 004, Goblin Storm in 005 (log:004, log:005).",
-      "In 007 Shabraz came close to 21 on Stuart's zombie board; a token deck has ground blockers and no answer to a flyer (log:007).",
+      "Kill on sight: Oliver's Krenko, Mob Boss, Tom's Purphoros, God of the Forge, and Stuart's Blood Artist. Your answers go at them before commander damage goes anywhere (log:005, log:008, log:009).",
+      "Commander damage goes at one seat until it dies, and that seat is the one that kills you first, not the one that looks big (log:009).",
+      "First, the seat with no flyer or reach to block Shabraz.",
+      "Next, the combo seat. Games 002, 006 and 008 ended on one (log:002, log:006, log:008).",
+      "Keep Brallin home when he is the blocker you need on the swing back (log:009).",
       "Never swing into the seat holding open blue mana when you have neither Grand Abolisher out nor a counter in hand."
     ]
   },
-  "decklist_sha256_prefix": "55ebf09cf33f"
+  "decklist_sha256_prefix": "48a37719c5fd",
+  "decklist_sha256": "48a37719c5fd1e02c13be00a71183225a81619a19ae9620f8159f9de32199820"
 }

@@ -1,0 +1,297 @@
+{
+ "id": "016",
+ "slug": "shabraz-tripled-commander-damage",
+ "deck": "sharknado",
+ "title": "Shabraz connects under Fiery Emancipation alone: is a 7-power Shabraz lethal by commander damage?",
+ "rules_version": "June 19, 2026",
+ "scenario": {
+  "board": {
+   "you": [
+    "Shabraz, the Skyshark (3/3 with four +1/+1 counters, so 7/7, attacking an opponent)",
+    "Fiery Emancipation",
+    "Island x2",
+    "Mountain x1"
+   ],
+   "opponents": [
+    {
+     "life": 40,
+     "board": [],
+     "note": "the defending player; has taken 0 commander damage from Shabraz this game; no blockers"
+    },
+    {
+     "life": 40,
+     "board": []
+    },
+    {
+     "life": 40,
+     "board": []
+    }
+   ]
+  },
+  "hand": [],
+  "mana_available": "{0} — all lands tapped",
+  "stack": [
+   {
+    "pos": 0,
+    "object": "Combat damage step: Shabraz, the Skyshark assigns 7 combat damage to the defending player",
+    "controller": "you",
+    "note": "no first strike; Shabraz is your commander (partnered with Brallin, Skyshark Rider)"
+   }
+  ],
+  "extras": {
+   "note_for_the_resolver": "Fiery Emancipation: 'If a source you control would deal damage to a permanent or player, it deals triple that damage to that permanent or player instead.' This is the sleeved v3.1.0 list; Gratuitous Violence is no longer in it. Combat damage isn't on the stack; the stack entry marks the damage event.",
+   "assumptions": "Three opponents at 40. No prevention effects."
+  },
+  "question": "(a) How much damage does the defending player take from Shabraz's 7 assigned combat damage? (b) Does all of it count as combat damage dealt by a commander for the 21-commander-damage rule? (c) Is the player out by commander damage alone, and what is the smallest Shabraz power that is lethal this way? Cite the replacement and commander-damage rules."
+ },
+ "resolution": {
+  "steps": [
+   {
+    "n": 1,
+    "action": "Combat damage step, first turn-based action: Shabraz (7/7: base 3/3 plus four +1/+1 counters, unblocked, no first strike) assigns its combat damage to the defending player.",
+    "effect": "Shabraz assigns 7, which is its power, unmodified. Fiery Emancipation does not change the assignment. It modifies the damage as it is dealt. Its 2020-06-23 ruling on trample agrees: you assign the unmodified damage and it is tripled when dealt. Combat damage does not use the stack, so the scenario's stack entry only marks this event.",
+    "citations": [
+     {
+      "rule": "510.1",
+      "quote": "First, the active player announces how each attacking creature assigns its combat damage"
+     },
+     {
+      "rule": "510.1a",
+      "quote": "Each attacking creature and each blocking creature assigns combat damage equal to its power."
+     },
+     {
+      "rule": "510.1",
+      "quote": "This turn-based action doesn’t use the stack."
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "action": "Identify the replacement effect that applies to the damage event.",
+    "effect": "Fiery Emancipation reads: 'If a source you control would deal damage to a permanent or player, it deals triple that damage to that permanent or player instead.' Shabraz is a source you control, and the text uses 'instead', so this is a replacement effect. It is the only effect modifying this damage: Gratuitous Violence is not in the v3.1.0 list and not on this board, and there are no prevention effects. The ordering rule 616.1 is therefore not needed, because there is no second effect to order. The replaced event never happens. The modified event, Shabraz dealing triple the damage, happens instead. CR 701.11 'Triple' exists, but it covers only a creature's power and/or toughness (701.11a-c). Unlike doubling, which has a damage rule in 701.10g, tripling has no damage counterpart. So the x3 rests on Fiery Emancipation's oracle text applied as a replacement effect (614.1a, 614.6, 614.5), not on 701.11.",
+    "citations": [
+     {
+      "rule": "614.1a",
+      "quote": "Effects that use the word “instead” are replacement effects."
+     },
+     {
+      "rule": "614.6",
+      "quote": "If an event is replaced, it never happens. A modified event occurs instead"
+     },
+     {
+      "rule": "614.5",
+      "quote": "A replacement effect doesn’t invoke itself repeatedly; it gets only one opportunity to affect an event or any modified events that may replace that event."
+     },
+     {
+      "rule": "701.11a",
+      "quote": "Tripling a creature’s power and/or toughness creates a continuous effect."
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "action": "(a) Combat damage is dealt: Shabraz deals 21 combat damage to the defending player.",
+    "effect": "The damage DEALT is the modified amount: 7 x 3 = 21. It is still combat damage, dealt by Shabraz during the combat damage step. The defending player loses 21 life, going from 40 to 19. The other two opponents are not affected and stay at 40 each.",
+    "citations": [
+     {
+      "rule": "510.2",
+      "quote": "Second, all combat damage that’s been assigned is dealt simultaneously."
+     },
+     {
+      "rule": "120.4b",
+      "quote": "Second, damage is dealt, as modified by replacement and prevention effects that interact with damage."
+     },
+     {
+      "rule": "120.2a",
+      "quote": "Damage may be dealt as a result of combat."
+     },
+     {
+      "rule": "120.3a",
+      "quote": "Damage dealt to a player by a source without infect causes that player to lose that much life."
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "action": "(b) The commander-damage tally records the 21 that was dealt, not the 7 that was assigned.",
+    "effect": "The commander rule counts combat damage DEALT to a player by the same commander. The amount dealt is the post-replacement 21 from step 3, so all 21 is recorded against Shabraz for the defending player (0 -> 21). Shabraz partners with Brallin, and each partner's damage is tallied separately. All 21 counts toward Shabraz alone, and Brallin's tally is irrelevant here.",
+    "citations": [
+     {
+      "rule": "903.10a",
+      "quote": "A player who’s been dealt 21 or more combat damage by the same commander over the course of the game loses the game."
+     },
+     {
+      "rule": "702.124d",
+      "quote": "When determining whether a player has been dealt 21 or more combat damage by the same commander, consider damage from each of your two commanders separately (see rule 903.10a)."
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "action": "State-based actions are checked before the active player gets priority in the combat damage step.",
+    "effect": "(c) Yes. It is lethal by commander damage alone, exactly at the threshold: 21 >= 21. The defending player loses the game even though their life total is 19, which is above 0, so 704.5a does not apply. The smallest lethal power is 7. Under Fiery Emancipation alone the damage dealt is 3 x power, and 3 x 7 = 21 >= 21, while 3 x 6 = 18 < 21. So a 6-power Shabraz falls 3 short from 0 prior commander damage, and 7 is the minimum in a single connection. No triggers are waiting. The active player then gets priority with {0} available and an empty hand.",
+    "citations": [
+     {
+      "rule": "704.3",
+      "quote": "Whenever a player would get priority (see rule 117, “Timing and Priority”), the game checks for any of the listed conditions for state-based actions, then performs all applicable state-based actions simultaneously as a single event."
+     },
+     {
+      "rule": "704.6c",
+      "quote": "In a Commander game, a player who’s been dealt 21 or more combat damage by the same commander over the course of the game loses the game."
+     },
+     {
+      "rule": "704.5a",
+      "quote": "If a player has 0 or less life, that player loses the game."
+     },
+     {
+      "rule": "510.3",
+      "quote": "Third, the active player gets priority."
+     }
+    ]
+   }
+  ],
+  "final_state": {
+   "summary": "Shabraz assigns 7. Fiery Emancipation, the only replacement effect present, triples it as it is dealt, so Shabraz deals 21 combat damage. All 21 is commander damage from Shabraz: the modified amount, not the assigned 7. 21 >= 21, so state-based actions make the defending player lose by commander damage alone, while their life total is 19. Under Fiery Emancipation alone, starting from 0 prior Shabraz damage, 7 power is the minimum lethal connection (7 x 3 = 21; 6 x 3 = 18 falls short). The other two seats are untouched at 40.",
+   "you": {
+    "board": [
+     "Shabraz, the Skyshark (7/7, four +1/+1 counters, attacked)",
+     "Fiery Emancipation",
+     "Island x2 (tapped)",
+     "Mountain x1 (tapped)"
+    ],
+    "hand": [],
+    "mana_available": "{0}"
+   },
+   "opponents": [
+    {
+     "seat": "opponent_1",
+     "role": "defending player",
+     "life": 19,
+     "commander_damage_from_shabraz": 21,
+     "status": "lost the game (704.6c, commander damage; life total 19 > 0)"
+    },
+    {
+     "seat": "opponent_2",
+     "life": 40,
+     "commander_damage_from_shabraz": 0
+    },
+    {
+     "seat": "opponent_3",
+     "life": 40,
+     "commander_damage_from_shabraz": 0
+    }
+   ]
+  }
+ },
+ "checker": {
+  "verdict": "pass",
+  "findings": [
+   {
+    "step": 1,
+    "rule": "510.1",
+    "status": "supported",
+    "note": "Full text: the active player announces the assignment, and the turn-based action doesn't use the stack. Both quotes are in context."
+   },
+   {
+    "step": 1,
+    "rule": "510.1a",
+    "status": "supported",
+    "note": "7 assigned, equal to power. Shabraz is a 3/3 base per cards.json, plus four counters. Agrees with Fiery Emancipation's 2020-06-23 rulings: unmodified damage is assigned, then tripled. The recipient being the defending player is 510.1b, which is not cited; the scenario supplies it."
+   },
+   {
+    "step": 2,
+    "rule": "614.1a",
+    "status": "supported",
+    "note": "The Fiery Emancipation oracle text matches cards.json and uses 'instead'."
+   },
+   {
+    "step": 2,
+    "rule": "614.6",
+    "status": "supported",
+    "note": "The replaced event never happens; the modified event (triple damage) happens instead. Together with the oracle text, this correctly grounds x3."
+   },
+   {
+    "step": 2,
+    "rule": "614.5",
+    "status": "supported",
+    "note": "One application only, so 21 and not 63 or a loop."
+   },
+   {
+    "step": 2,
+    "rule": "701.11a",
+    "status": "supported",
+    "note": "Round 2. The quote is verbatim. 701.11 (Triple) has subrules a-c only (lookup-rule 701.11d returns nothing), and all three cover power/toughness. So 'tripling has no damage counterpart to 701.10g' is accurate. The x3 now correctly rests on the oracle text under 614.1a/614.6/614.5, not on 701.11."
+   },
+   {
+    "step": 3,
+    "rule": "510.2",
+    "status": "supported",
+    "note": "Assigned combat damage is dealt simultaneously."
+   },
+   {
+    "step": 3,
+    "rule": "120.4b",
+    "status": "supported",
+    "note": "The amount dealt is the modified 21."
+   },
+   {
+    "step": 3,
+    "rule": "120.2a",
+    "status": "supported",
+    "note": "It is cited for the combat character of the damage, and that holds. The rule's second sentence ('deals combat damage equal to its power') is the baseline that 120.4b/614 then modify, so the 21 does not contradict it in context."
+   },
+   {
+    "step": 3,
+    "rule": "120.3a",
+    "status": "supported",
+    "note": "40 -> 19, a per-seat figure. The other two seats stay at 40, and no pod total is claimed."
+   },
+   {
+    "step": 4,
+    "rule": "903.10a",
+    "status": "supported",
+    "note": "Counts combat damage DEALT: 21."
+   },
+   {
+    "step": 4,
+    "rule": "702.124d",
+    "status": "supported",
+    "note": "decklist.txt lists Shabraz and Brallin under Commander:, so each commander's damage is tallied separately."
+   },
+   {
+    "step": 5,
+    "rule": "704.3",
+    "status": "supported",
+    "note": "One simultaneous SBA check before priority. No damage or other triggers are waiting: Shabraz triggers on draw."
+   },
+   {
+    "step": 5,
+    "rule": "704.6c",
+    "status": "supported",
+    "note": "21 >= 21. The threshold is inclusive ('21 or more')."
+   },
+   {
+    "step": 5,
+    "rule": "704.5a",
+    "status": "supported",
+    "note": "It is cited to show it does NOT apply (19 > 0), and it establishes that correctly."
+   },
+   {
+    "step": 5,
+    "rule": "510.3",
+    "status": "supported",
+    "note": "Active player gets priority after SBAs. The defending player leaving (800.4a) moves no objects, since their board is empty."
+   }
+  ],
+  "audit_notes": {
+   "minimum_power": "Verified: under Fiery Emancipation alone, starting from 0 prior Shabraz damage, 3 x 7 = 21 >= 21 and 3 x 6 = 18 < 21, so 7 is the minimum for one connection. That figure is correctly scoped to a single connection from zero.",
+   "membership": "scenario-facts 016 lists Fiery Emancipation and Shabraz in the deck, with NOT_IN_THE_DECK empty. Gratuitous Violence's absence from v3.1.0 is confirmed: it is not in decklist.txt.",
+   "siblings": "scenario-facts marks 015 as the same body count with identical bodies, but 015 also has Gratuitous Violence on board, so it is not like-for-like (x6 vs x3). 016 quotes no figure from 015 or any other sibling, so there is nothing to flag.",
+   "rulings": "Rulings exist for Fiery Emancipation (3) and Shabraz (2). No step contradicts one.",
+   "missing_steps": "None. The scenario opens at combat damage. There is no first strike, prevention or damage trigger.",
+   "round_2": "Only step 2 was reworded. The round-1 finding (701.11 misstated) is resolved. Steps 1 and 3-5 and final_state re-read: figures unchanged (7 -> 21, 40 -> 19, minimum power 7). validate-stack OK.",
+   "round_4_fresh_check": "Fresh check on the corrected scenario. validate-stack: OK. scenario-facts --stack 016: Fiery Emancipation and Shabraz are in the deck, NOT_IN_THE_DECK is empty, lands are Island x2 and Mountain x1, and the opponents are 40/40/40. The scenario board and final_state.you.board now agree (Island x2, Mountain x1, tapped). All 17 citation quotes were re-checked programmatically and appear verbatim in the full lookup-rule text. Figures re-read: 7 -> 21 dealt to one seat, 40 -> 19, 21 >= 21 is lethal by commander damage, minimum power 7 (6 x 3 = 18). Rulings: none contradicted. No missing steps. The lands are tapped and play no part in the question."
+  },
+  "iterations": 1
+ }
+}

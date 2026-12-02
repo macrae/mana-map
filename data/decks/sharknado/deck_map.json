@@ -8,7 +8,16 @@
     "clustering": "average-linkage agglomerative on cosine distance, 2 levels",
     "cards": 99,
     "unresolved": [],
-    "note": "Positions are LOCAL to this deck and are not atlas positions — the deck is re-laid-out from its own cards, which is the whole point. Anything that draws this must say so."
+    "note": "Positions are LOCAL to this deck and are not atlas positions — the deck is re-laid-out from its own cards, which is the whole point. Anything that draws this must say so.",
+    "named_by": "deck-cartographer",
+    "cartographer_notes": [
+      "city-6 has a single neighbourhood identical to the city (5 of 5 cards); left unnamed because no narrower name exists. The city itself is two jobs: three pieces of equipment (Swiftfoot Boots, Lizard Blades, Mask of Memory) and two discard engines (Library of Leng, Monument to Endurance) that belong with the discard theme more than with the equipment; the clustering grouped them by being colourless artifacts.",
+      "city-0 is the deck's most mixed city: wheels and red removal sorceries beside the multipliers (Fiery Emancipation, Blade Historian, Teferi's Ageless Insight). The hood split reads as permanents vs one-shot spells more than as a difference in job; Chaos Warp and Delayed Blast Fireball are removal, and only sit with the wheels by card type.",
+      "city-2 (30 cards) is where the deck's mass sits, and it is mana: the split by colour pair is clean (hood-0 is blue-red and blue-white duals, hood-3 is all red-white, hood-1 is the typed lands and basics the fetches find, with Temple of Epiphany the one untyped member). city-1-hood-1 is the four fetches plus Sol Ring; Sol Ring is the odd member, there only because it is colourless.",
+      "city-3-hood-1 carries Ocelot Pride, a lifelink body among white protection and removal spells; it looks like a card the clustering placed by colour, not by job. Brainstorm in city-3-hood-0 is likewise card selection among counters.",
+      "city-5 holds the commander. city-5-hood-1 (Shabraz, Consecrated Sphinx, Faerie Mastermind) is a tight, honest three-card cluster: opponents' draws are your draws, which is the deck's engine; city-5-hood-0 mixes tax pieces (Rhystic Study, Unsettled Mariner) with flash interaction (Venser, Banishing Light) and Shark Typhoon, so its name is descriptive rather than a single job.",
+      "city-4 is not purely Humans: Jaws, Krang, Kitsa and Ragavan are not Humans, so the name says crew, not tribe."
+    ]
   },
   "cards": [
     {
@@ -1287,7 +1296,7 @@
     {
       "id": "city-0",
       "level": 0,
-      "label": null,
+      "label": "THE BIG TURN",
       "fallback": "Card Flow",
       "cx": 0.10093,
       "cy": 0.27345,
@@ -1310,13 +1319,14 @@
         "Will of the Jeskai",
         "Windfall"
       ],
-      "verified_count": 3
+      "verified_count": 3,
+      "gloss": "Wheels refill seven, doublers and the tripler multiply them; this is where one turn becomes counters, damage and lethal."
     },
     {
       "id": "city-0-hood-0",
       "level": 1,
       "parent": "city-0",
-      "label": null,
+      "label": "THE AMPLIFIERS",
       "fallback": "Bodies",
       "cx": 0.11126,
       "cy": 0.21909,
@@ -1332,13 +1342,14 @@
         "Teferi's Ageless Insight",
         "Teferi, Master of Time"
       ],
-      "verified_count": 1
+      "verified_count": 1,
+      "gloss": "Permanents that make every draw, discard or attack count twice or three times."
     },
     {
       "id": "city-0-hood-1",
       "level": 1,
       "parent": "city-0",
-      "label": null,
+      "label": "WHEELS AND BURN",
       "fallback": "Card Flow",
       "cx": 0.08765,
       "cy": 0.34333,
@@ -1352,12 +1363,13 @@
         "Will of the Jeskai",
         "Windfall"
       ],
-      "verified_count": 2
+      "verified_count": 2,
+      "gloss": "The one-shot sorceries: seven fresh cards, or red damage aimed where it is needed."
     },
     {
       "id": "city-1",
       "level": 0,
-      "label": null,
+      "label": "THE HEAD START",
       "fallback": "Ramp",
       "cx": -0.5046,
       "cy": 0.27871,
@@ -1378,13 +1390,14 @@
         "Sol Ring",
         "Spire of Industry"
       ],
-      "verified_count": 4
+      "verified_count": 4,
+      "gloss": "Fast rocks, Treasure and any-colour lands that put the shark down early and pay for the second spell."
     },
     {
       "id": "city-1-hood-0",
       "level": 1,
       "parent": "city-1",
-      "label": null,
+      "label": "ANY COLOUR, ANY TIME",
       "fallback": "Ramp",
       "cx": -0.4467,
       "cy": 0.36122,
@@ -1400,13 +1413,14 @@
         "Smothering Tithe",
         "Spire of Industry"
       ],
-      "verified_count": 3
+      "verified_count": 3,
+      "gloss": null
     },
     {
       "id": "city-1-hood-1",
       "level": 1,
       "parent": "city-1",
-      "label": null,
+      "label": "THE FETCHES",
       "fallback": "Mana III",
       "cx": -0.60881,
       "cy": 0.13019,
@@ -1418,12 +1432,13 @@
         "Scalding Tarn",
         "Sol Ring"
       ],
-      "verified_count": 1
+      "verified_count": 1,
+      "gloss": null
     },
     {
       "id": "city-2",
       "level": 0,
-      "label": null,
+      "label": "JESKAI GROUND",
       "fallback": "Mana",
       "cx": -0.46117,
       "cy": -0.16911,
@@ -1460,13 +1475,14 @@
         "Thundering Falls",
         "Training Center"
       ],
-      "verified_count": 7
+      "verified_count": 7,
+      "gloss": "Three colours on curve: the duals and two-mana rocks that keep double pips castable from turn two."
     },
     {
       "id": "city-2-hood-0",
       "level": 1,
       "parent": "city-2",
-      "label": null,
+      "label": "BLUE-RED DUALS",
       "fallback": "Mana",
       "cx": -0.45266,
       "cy": -0.1801,
@@ -1487,13 +1503,14 @@
         "Sulfur Falls",
         "Training Center"
       ],
-      "verified_count": 3
+      "verified_count": 3,
+      "gloss": null
     },
     {
       "id": "city-2-hood-1",
       "level": 1,
       "parent": "city-2",
-      "label": null,
+      "label": "FETCH TARGETS",
       "fallback": "Mana II",
       "cx": -0.49964,
       "cy": -0.33331,
@@ -1508,13 +1525,14 @@
         "Temple of Epiphany",
         "Thundering Falls"
       ],
-      "verified_count": 4
+      "verified_count": 4,
+      "gloss": "Typed lands and basics the fetches can actually find."
     },
     {
       "id": "city-2-hood-2",
       "level": 1,
       "parent": "city-2",
-      "label": null,
+      "label": "TWO-MANA ROCKS",
       "fallback": "Ramp II",
       "cx": -0.26537,
       "cy": 0.09165,
@@ -1524,13 +1542,14 @@
         "Talisman of Conviction",
         "Talisman of Creativity"
       ],
-      "verified_count": 0
+      "verified_count": 0,
+      "gloss": null
     },
     {
       "id": "city-2-hood-3",
       "level": 1,
       "parent": "city-2",
-      "label": null,
+      "label": "RED-WHITE DUALS",
       "fallback": "Mana IIII",
       "cx": -0.54092,
       "cy": -0.03207,
@@ -1542,12 +1561,13 @@
         "Needleverge Pathway // Pillarverge Pathway",
         "Rugged Prairie"
       ],
-      "verified_count": 0
+      "verified_count": 0,
+      "gloss": null
     },
     {
       "id": "city-3",
       "level": 0,
-      "label": null,
+      "label": "THE INSURANCE",
       "fallback": "Insurance",
       "cx": 0.63848,
       "cy": -0.05654,
@@ -1566,13 +1586,14 @@
         "Slip Out the Back",
         "Swords to Plowshares"
       ],
-      "verified_count": 1
+      "verified_count": 1,
+      "gloss": "Held up, not cast: counters, hexproof and exile that keep your one commander alive and swinging."
     },
     {
       "id": "city-3-hood-0",
       "level": 1,
       "parent": "city-3",
-      "label": null,
+      "label": "STACK FIGHTS",
       "fallback": "Insurance",
       "cx": 0.63803,
       "cy": -0.18822,
@@ -1586,13 +1607,14 @@
         "Shelter",
         "Slip Out the Back"
       ],
-      "verified_count": 0
+      "verified_count": 0,
+      "gloss": "Instants that win the exchange on the stack: counter it, redirect it, or phase out of it."
     },
     {
       "id": "city-3-hood-1",
       "level": 1,
       "parent": "city-3",
-      "label": null,
+      "label": "THE WHITE ANSWERS",
       "fallback": "Finishers",
       "cx": 0.6391,
       "cy": 0.12782,
@@ -1604,12 +1626,13 @@
         "Ocelot Pride",
         "Swords to Plowshares"
       ],
-      "verified_count": 1
+      "verified_count": 1,
+      "gloss": null
     },
     {
       "id": "city-4",
       "level": 0,
-      "label": null,
+      "label": "THE CREW",
       "fallback": "Bodies",
       "cx": 0.54766,
       "cy": -0.0382,
@@ -1629,13 +1652,14 @@
         "The Queen of Dale",
         "Willie Lumpkin, Postman"
       ],
-      "verified_count": 2
+      "verified_count": 2,
+      "gloss": "Bodies, mostly Humans, that draw and discard alongside the shark and take his flying grant into the air."
     },
     {
       "id": "city-4-hood-0",
       "level": 1,
       "parent": "city-4",
-      "label": null,
+      "label": "EXTRA DRAWS",
       "fallback": "Payoffs",
       "cx": 0.54724,
       "cy": -0.08046,
@@ -1649,13 +1673,14 @@
         "The Queen of Dale",
         "Willie Lumpkin, Postman"
       ],
-      "verified_count": 0
+      "verified_count": 0,
+      "gloss": "Every one turns combat or a second draw into more cards, and more counters on the shark."
     },
     {
       "id": "city-4-hood-1",
       "level": 1,
       "parent": "city-4",
-      "label": null,
+      "label": "TREASURE AND CHIP DAMAGE",
       "fallback": "Value",
       "cx": 0.54814,
       "cy": 0.0111,
@@ -1668,12 +1693,13 @@
         "Longshot, Rebel Bowman",
         "Ragavan, Nimble Pilferer"
       ],
-      "verified_count": 2
+      "verified_count": 2,
+      "gloss": "Treasure, Blood and discards turned into damage to each opponent on the side."
     },
     {
       "id": "city-5",
       "level": 0,
-      "label": null,
+      "label": "FEEDING THE SHARK",
       "fallback": "Interaction",
       "cx": 0.3618,
       "cy": -0.62866,
@@ -1689,13 +1715,14 @@
         "Unsettled Mariner",
         "Venser, Shaper Savant"
       ],
-      "verified_count": 3
+      "verified_count": 3,
+      "gloss": "The commander and the engines that draw on everyone's turn; every card is a counter and a life."
     },
     {
       "id": "city-5-hood-0",
       "level": 1,
       "parent": "city-5",
-      "label": null,
+      "label": "TOLLS AND FLASH",
       "fallback": "Interaction",
       "cx": 0.32033,
       "cy": -0.63822,
@@ -1708,13 +1735,14 @@
         "Unsettled Mariner",
         "Venser, Shaper Savant"
       ],
-      "verified_count": 1
+      "verified_count": 1,
+      "gloss": null
     },
     {
       "id": "city-5-hood-1",
       "level": 1,
       "parent": "city-5",
-      "label": null,
+      "label": "OTHER PEOPLE'S DRAWS",
       "fallback": "Card Flow III",
       "cx": 0.44473,
       "cy": -0.60956,
@@ -1724,12 +1752,13 @@
         "Faerie Mastermind",
         "Shabraz, the Skyshark"
       ],
-      "verified_count": 2
+      "verified_count": 2,
+      "gloss": "The shark and the two cards that draw when opponents do."
     },
     {
       "id": "city-6",
       "level": 0,
-      "label": null,
+      "label": "THE KIT",
       "fallback": "Finishers",
       "cx": 0.24943,
       "cy": 0.72585,
@@ -1741,7 +1770,8 @@
         "Monument to Endurance",
         "Swiftfoot Boots"
       ],
-      "verified_count": 2
+      "verified_count": 2,
+      "gloss": "Artifacts the shark wears or leans on: double strike, haste, hexproof, and discard turned into cards and Treasure."
     },
     {
       "id": "city-6-hood-0",

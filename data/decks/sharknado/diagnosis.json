@@ -1,0 +1,442 @@
+{
+  "slug": "sharknado",
+  "as_of_decklist_sha256": "48a37719c5fd1e02c13be00a71183225a81619a19ae9620f8159f9de32199820",
+  "archetype": "Shabraz-first draw-growth voltron (frame: voltron). The frame agrees: the kill is Shabraz on commander damage, grown by card draw, with Humans as flying support and Treasure/Blood feeding Jaws. Brallin is a fallback body, not a second plan.",
+  "verdict": "The deck functions and its engine turns over: turn-3 land drop 0.919, a wheel assembled 0.923, a standing draw engine 0.943, protection 0.989. What limits it is the clock, not a missing axis: even into an empty board the goldfish's median commander-lethal turn is 7 (0.305 by turn 6), against an A table the pilot reports winning around turn four, and the log's six decided games are all losses (raced 3, combo 3). v3.1.0 answered that with counters and instant-speed answers rather than speed, which is the right role; it is one day old and unplayed, so the right change today is none.",
+  "axes": [
+    {
+      "axis": "mana-base",
+      "verdict": "adequate",
+      "measured": {
+        "value": 37
+      },
+      "reading": "37 land copies, inside 36-38 and above the pilot's 35 floor. Nothing to do.",
+      "citations": [
+        {
+          "rule": "strategy:deckbuilding.ratios",
+          "quote": "36–38 lands, 10–12 ramp, 10 card draw, 10–12 targeted removal, 3–4 board wipes"
+        }
+      ]
+    },
+    {
+      "axis": "mana-sources",
+      "verdict": "strength",
+      "measured": {
+        "value": 44
+      },
+      "reading": "44 against a Burgess target of 39, with seven persistent producers (six rocks and Smothering Tithe, as the audit counts them); Shabraz is cast by turn 6 in 0.941 of goldfish games (mean turn 4.64)."
+    },
+    {
+      "axis": "taplands",
+      "verdict": "adequate",
+      "measured": {
+        "value": 4
+      },
+      "reading": "Four unconditional taplands (Frostboil Snarl, Raugrin Triome, Temple of Epiphany, Thundering Falls) plus ten conditional/shock lands; under the cap of eight."
+    },
+    {
+      "axis": "colour-sources",
+      "verdict": "adequate",
+      "measured": {
+        "value": -2
+      },
+      "reading": "Blue is 34 against a 36 target (red 36/36, white 22/22). The blue cards that matter at the A table are Counterspell and Mana Drain at {U}{U}, and Karsten's table asks 33 sources for that; 34 clears it, so the shortfall falls on the sizing rule, not on casting the counters on turn two.",
+      "citations": [
+        {
+          "rule": "strategy:deckbuilding.mana-base.color-sources",
+          "quote": "Double pip: 33 for {C}{C}, 29 for 1{C}{C}, 26 for 2{C}{C}"
+        }
+      ]
+    },
+    {
+      "axis": "ramp",
+      "verdict": "adequate",
+      "measured": {
+        "value": 13
+      },
+      "reading": "Over by one only because six of the thirteen are Treasure makers (Big Score, Generous Plunderer, Monument to Endurance, Prismari Command, Ragavan, Smothering Tithe), which are the pilot's 'make treasure' pillar and Jaws's fuel. The six rocks and Longshot's cost reduction are the ramp proper; do not trim here."
+    },
+    {
+      "axis": "card-advantage",
+      "verdict": "strength",
+      "measured": {
+        "value": 25
+      },
+      "reading": "25 copies against a floor of 10, and seven more the audit flags as possibly uncounted. Draw is the growth engine and it is not short."
+    },
+    {
+      "axis": "interaction",
+      "verdict": "adequate",
+      "measured": {
+        "value": 10
+      },
+      "reading": "Ten answers, two of them creature-capable counters (Counterspell, Mana Drain) that v3.0.0 lacked. Chaos Warp is not in the audit's list (no role in card_roles.json) and is an eleventh, catch-all answer.",
+      "citations": [
+        {
+          "rule": "strategy:deckbuilding.interaction-suite",
+          "quote": "Walser's baseline is \"at least 8-10 removal spells\" inside a \"15- to 20-card interactive suite\""
+        }
+      ]
+    },
+    {
+      "axis": "sweepers",
+      "verdict": "adequate",
+      "measured": {
+        "value": 0
+      },
+      "reading": "The 0 is a taxonomy floor: Delayed Blast Fireball deals 2 (5 from exile) to each opponent and each creature they control, a one-sided sweeper the role file does not tag as one. Of the 99, it is the single card that hits every opposing creature; Akroma's Will and Flawless Maneuver are team-wide on your own side.",
+      "citations": [
+        {
+          "rule": "strategy:deckbuilding.interaction-suite",
+          "quote": "wipes \"one or two max\" (Zupke caps at 3)"
+        }
+      ]
+    },
+    {
+      "axis": "protection",
+      "verdict": "strength",
+      "measured": {
+        "value": 8
+      },
+      "reading": "Eight by the axis, nine in the declared shield group with Grand Abolisher and Unsettled Mariner; a shield is assembled in 0.989 of goldfish games and drawn by turn 6 in 0.874. Recon puts the consensus shape at two Boots plus two to four free spells, and this list is above it.",
+      "citations": [
+        {
+          "rule": "strategy:deckbuilding.threat-density",
+          "quote": "3-5 finishers, \"at least 3 finishers in your deck\", 5-7 protection slots, 20-25 flexible strategy cards"
+        }
+      ]
+    },
+    {
+      "axis": "threat-density",
+      "verdict": "adequate",
+      "measured": {
+        "value": 5
+      },
+      "reading": "Five tagged finishers, but the kill is Shabraz himself; the cards that make one Shabraz hit lethal are the double-strike trio (Akroma's Will, Blade Historian, Lizard Blades), Inti's trample and Fiery Emancipation. Count is fine; speed is the issue (see engine)."
+    },
+    {
+      "axis": "creatures",
+      "verdict": "adequate",
+      "measured": {
+        "value": 27
+      },
+      "reading": "27 creature copies, ten of them cheap Humans Shabraz can give flying. Game 009's lesson (cast them as blockers) has the bodies to act on."
+    },
+    {
+      "axis": "interaction-breadth",
+      "verdict": "weakness",
+      "measured": {
+        "value": 3
+      },
+      "reading": "Land is covered and the audit misses it: Chaos Warp and Venser both target any permanent. Graveyard is genuinely uncovered (no card in the 99 exiles a graveyard), with Teval and Wilhelt at the table; but the seat notes name Teval's loop's cheapest answer as the Phyrexian Altar, an artifact this list answers with Prismari Command, Chaos Warp, Venser and Banishing Light. A real hole, not the binding one.",
+      "citations": [
+        {
+          "rule": "strategy:deckbuilding.interaction-suite",
+          "quote": "cover the classes — creature, artifact, enchantment, graveyard, land — before doubling any"
+        }
+      ]
+    },
+    {
+      "axis": "consistency",
+      "verdict": "strength",
+      "measured": {
+        "value": 0.919
+      },
+      "reading": "0.919 hit the turn-3 land drop against a 0.74 floor; the model keeps 0.811 of first sevens."
+    },
+    {
+      "axis": "curve",
+      "verdict": "adequate",
+      "measured": {
+        "value": 2
+      },
+      "reading": "Modal mana value 2, with 21 two-drops and 16 three-drops and nothing at 7 or more; the curve is not what makes the deck slow."
+    },
+    {
+      "axis": "power",
+      "verdict": "adequate",
+      "measured": {
+        "value": 3
+      },
+      "reading": "Bracket floor 3 from three Game Changers (Consecrated Sphinx, Rhystic Study, Smothering Tithe), the B3 cap; any add that is a Game Changer needs one of those out."
+    },
+    {
+      "axis": "tutors",
+      "verdict": "adequate",
+      "measured": {
+        "value": 0
+      },
+      "reading": "Zero tutors, so the four singleton engine pieces are found by draw volume alone; each is 7.1% of an opener.",
+      "citations": [
+        {
+          "rule": "strategy:deckbuilding.redundancy-vs-tutors",
+          "quote": "a named card is 7.1% of your opening seven"
+        }
+      ]
+    }
+  ],
+  "engine": {
+    "declared": "Land Shabraz behind a shield, grow him a counter per card drawn (wheels and standing draw, doubled by Krang/Bard/Teferi's Ageless Insight), and close with one evasive commander-damage hit made lethal by double strike or Fiery Emancipation, while Humans fly and Treasure feeds Jaws.",
+    "components": [
+      {
+        "role": "protection",
+        "have": [
+          "Akroma's Will",
+          "Deflecting Swat",
+          "Flawless Maneuver",
+          "Grand Abolisher",
+          "Loran's Escape",
+          "Shelter",
+          "Slip Out the Back",
+          "Swiftfoot Boots",
+          "Unsettled Mariner"
+        ],
+        "count": 9,
+        "thinnest": false,
+        "measured_rate": 0.989,
+        "reading": "Nine cards, 0.874 drawn by turn 6."
+      },
+      {
+        "role": "piece",
+        "have": [
+          "Collective Defiance",
+          "Jace's Archivist",
+          "Magus of the Wheel",
+          "Wheel of Fortune",
+          "Windfall",
+          "Will of the Jeskai"
+        ],
+        "count": 6,
+        "thinnest": false,
+        "measured_rate": 0.923,
+        "reading": "Six wheels after four left; 0.693 by turn 6, which is the pilot's 'fewer wheels, more permanents' trade priced at about a third of games without one by turn 6."
+      },
+      {
+        "role": "piece",
+        "have": [
+          "Consecrated Sphinx",
+          "Enduring Curiosity",
+          "Faerie Mastermind",
+          "Kitsa, Otterball Elite",
+          "Mask of Memory",
+          "Rhystic Study",
+          "Shark Typhoon",
+          "Teferi, Master of Time"
+        ],
+        "count": 8,
+        "thinnest": false,
+        "measured_rate": 0.943,
+        "reading": "Standing draw between wheels; 0.79 by turn 6."
+      },
+      {
+        "role": "fodder",
+        "have": [
+          "Big Score",
+          "Jaws, Relentless Predator",
+          "Monument to Endurance",
+          "Prismari Command",
+          "Ragavan, Nimble Pilferer",
+          "Smothering Tithe",
+          "Generous Plunderer",
+          "Ocelot Pride"
+        ],
+        "count": 8,
+        "thinnest": false,
+        "measured_rate": 0.981,
+        "reading": "0.831 by turn 6, but Ocelot Pride makes Cat creature tokens, not artifacts, so the group is seven real artifact makers and the rate is slightly high."
+      },
+      {
+        "role": "payoff",
+        "have": [
+          "Akroma's Will",
+          "Blade Historian",
+          "Inti, Seneschal of the Sun",
+          "Lizard Blades"
+        ],
+        "count": 4,
+        "thinnest": false,
+        "measured_rate": 0.923,
+        "reading": "The commander-damage enablers: 0.599 by turn 6, mean turn 4.76. This is the median route to 21, and it is four cards."
+      },
+      {
+        "role": "mana",
+        "have": [
+          "Arcane Signet",
+          "Izzet Signet",
+          "Smothering Tithe",
+          "Sol Ring",
+          "Talisman of Creativity",
+          "Fellwar Stone",
+          "Talisman of Conviction"
+        ],
+        "count": 7,
+        "thinnest": false,
+        "measured_rate": 0.974,
+        "reading": "0.783 by turn 6; Shabraz lands on turn 4 or 5 in most games."
+      },
+      {
+        "role": "piece",
+        "have": [
+          "Krang, the All-Powerful"
+        ],
+        "count": 1,
+        "thinnest": true,
+        "measured_rate": 0.625,
+        "reading": "0.2 by turn 6, mean turn 7.068. 'Find him fast' meets zero tutors, so draw volume is the whole search."
+      },
+      {
+        "role": "payoff",
+        "have": [
+          "Jaws, Relentless Predator"
+        ],
+        "count": 1,
+        "thinnest": true,
+        "measured_rate": 0.635,
+        "reading": "0.208 by turn 6. The Treasure package around him is deep; he is not."
+      },
+      {
+        "role": "payoff",
+        "have": [
+          "Fiery Emancipation"
+        ],
+        "count": 1,
+        "thinnest": true,
+        "measured_rate": 0.641,
+        "reading": "0.209 by turn 6, mean turn 7.037, and six mana with {R}{R}{R}. The one-hit 21 (stack 016) is a turn-7-plus ceiling, not the median kill."
+      },
+      {
+        "role": "piece",
+        "have": [
+          "Library of Leng"
+        ],
+        "count": 1,
+        "thinnest": true,
+        "measured_rate": 0.636,
+        "reading": "0.207 by turn 6; its no-maximum-hand-size clause is the recon's consensus need (Reliquary Tower 71% of solo Shabraz lists), so its thinness is a real cost on big-draw turns."
+      }
+    ],
+    "single_points_of_failure": [
+      {
+        "component": "Fiery Emancipation (the one damage multiplier)",
+        "why": "Enumerated over the 99's oracle text: it is the single card that multiplies damage; the double-strike cards double hits, not damage. It is drawn by turn 6 in 0.209 of games, so the one-hit kill rests on a 1-of. The median route is the four commander-damage enablers (0.599 by turn 6), which is where the kill actually comes from most games.",
+        "closers": [
+          "Akroma's Will",
+          "Blade Historian",
+          "Lizard Blades",
+          "Inti, Seneschal of the Sun"
+        ],
+        "citations": [
+          {
+            "rule": "strategy:deckbuilding.threat-density",
+            "quote": "Separate ceiling from median: the ceiling build runs one spectacular finisher and loses when it's answered; the median runs three cheap ones and closes from any board."
+          }
+        ]
+      },
+      {
+        "component": "Krang, the All-Powerful",
+        "why": "The pilot's 'find him fast' doubler is a 1-of with zero tutors: 0.2 by turn 6. Bard and Teferi's Ageless Insight double draws already, so Krang's absence slows growth rather than stopping it.",
+        "closers": [
+          "Bard, King of Dale",
+          "Teferi's Ageless Insight"
+        ],
+        "citations": [
+          {
+            "rule": "strategy:deckbuilding.redundancy-vs-tutors",
+            "quote": "a named card is 7.1% of your opening seven"
+          }
+        ]
+      }
+    ]
+  },
+  "lean_into": [
+    {
+      "what": "Play the answer-first role at the A table: hold Counterspell/Mana Drain/Swords for the engine the table names, then land the shark.",
+      "why": "The deck cannot race a turn-four table: its goldfish median commander-lethal turn is 7 into no blockers. The log's six decided losses split raced 3 and combo 3 (002 Teval, 006 Teval, 008 Krenko), and 008 was a held-removal piloting error. v3.1.0 added exactly the creature-capable counters those games lacked.",
+      "evidence": {
+        "log_entries": [
+          "002",
+          "006",
+          "008",
+          "009"
+        ],
+        "goldfish": "commander_lethal median turn 7; 0.305 by turn 6; kill_by_turn T5 0.018, T6 0.222 (10,000 games, no blockers, no removal)",
+        "held_interaction_floor": "interaction castable after full-speed development: T4 0.272 (a floor; the model never holds mana)"
+      },
+      "citations": [
+        {
+          "rule": "strategy:whos-the-beatdown.metagame-clock",
+          "quote": "engines are the default winning plan and aggro must instead compress the game before the table's late game arrives"
+        },
+        {
+          "rule": "strategy:deckbuilding.interaction-suite",
+          "quote": "Depth is a meta call: copy the answer your table beats you with."
+        }
+      ]
+    },
+    {
+      "what": "The shield on landing.",
+      "why": "The shield group is 9 cards, 0.989 assembled and 0.874 by turn 6, and Shabraz is the plan; game 007 stalled when Shabraz was removed.",
+      "evidence": {
+        "log_entries": [
+          "007"
+        ]
+      },
+      "citations": [
+        {
+          "rule": "strategy:deckbuilding.threat-density",
+          "quote": "3-5 finishers, \"at least 3 finishers in your deck\", 5-7 protection slots, 20-25 flexible strategy cards"
+        }
+      ]
+    },
+    {
+      "what": "Cheap Humans as early flying blockers.",
+      "why": "Ten Humans at three mana or less, 0.882 by turn 6; game 009 was lost at one life holding Treasure and uncast Humans. The bodies are there; the log says cast them.",
+      "evidence": {
+        "log_entries": [
+          "009"
+        ]
+      }
+    }
+  ],
+  "cut_candidates": [
+    {
+      "card": "Ocelot Pride",
+      "why": "A Cat, not a Human, so Shabraz cannot give it flying, and its tokens are ground 1/1s; the targets file also counts it as an artifact-token maker, which it is not. It is the weakest fit to the pilot's sentence if a slot is ever needed.",
+      "cost_of_cutting": "One of two one-mana creatures (with Ragavan): a turn-one lifelink blocker against the aggro seats, and a Cat a turn whenever Shabraz gained life, doubled by Bard. Game 009's lesson was early blockers.",
+      "orphans_stack": [],
+      "difficulty": "contested"
+    },
+    {
+      "card": "Generous Plunderer",
+      "why": "Every upkeep Treasure gives a target opponent a tapped Treasure too; at a table with Magda (a Treasure deck) and Krenko that is ramp for the seat you need to slow.",
+      "cost_of_cutting": "A two-mana Human and a Treasure every upkeep for Jaws; Jaws also pings when the opponent's Treasure is sacrificed, and Plunderer's attack hits for the artifacts they hold. The artifact group drops to six real makers.",
+      "orphans_stack": [],
+      "difficulty": "contested"
+    }
+  ],
+  "add_candidates": [],
+  "open_questions": [
+    {
+      "question": "Under Fiery Emancipation, does a double-striking Shabraz with only one +1/+1 counter (4 power) deal 21 or more commander damage to one player in one combat (12 first-strike + 12 regular)?",
+      "settled_by": "resolve-stack",
+      "why_it_matters": "Stack 016 proves the 7-power, single-strike case. If the double-strike case holds, Fiery Emancipation plus any of the double-strike trio is lethal on a much smaller Shabraz, which moves the one-hit kill earlier than the 7-power reading. Needs a stack scenario."
+    },
+    {
+      "question": "goldfish_targets.json files Ocelot Pride in 'An artifact token maker drawn'; it makes Cat creature tokens. Re-measure the group with it removed.",
+      "settled_by": "goldfish",
+      "why_it_matters": "The 0.981 assembled / 0.831 by turn 6 figure is read as Jaws's fuel supply; it should count only noncreature-artifact makers."
+    },
+    {
+      "question": "Blue sits 2 under its Karsten target with red and white exactly at theirs, and mana-fit says no land is safe to cut on colour grounds. Does a tri-colour or fetch replacement for a two-colour R/W land raise blue on-curve without dropping red or white?",
+      "settled_by": "goldfish",
+      "why_it_matters": "Colour on curve reads W 91% / U 88% / R 91%; blue carries 23 cards including the UU counters. Small, and only worth a land swap if it is a clear gain."
+    }
+  ],
+  "gaps": [
+    "The A-table clock ('wins around turn four') is the pilot's report and the opponents' NOTES.md, not a measured figure; the goldfish has no opponents, and the last Forge run (6/40, ci95 7%-29%) is on V9, an older list. Whether v3.1.0 survives to its turn-7 median at that table can only be settled by games.",
+    "No game has been logged on v3.1.0 (0W 6L over the decided games, all on earlier lists). Every reading of the new cards (Jaws, Krang, the counters, Fiery Emancipation as sole multiplier) is a ceiling until the log has entries.",
+    "No add is proposed. The pilot's standing rule is clear, obvious upgrades only, and the list is one day old and unplayed; none of the under-target axes binds (colour-sources clears the UU counters, sweepers and breadth are partly taxonomy misses). When a v3.1.0 game names an unanswered threat, the recon's gap list (Path to Exile, Arcane Denial, Dovin's Veto) is where to look first.",
+    "No painful cut is listed on purpose: none is recommended before v3.1.0 is played. The two contested entries are where to look first if a game names a slot.",
+    "The goldfish reads 87 of 99 distinct cards (2 DARK, 10 invisible) and does not model blockers, removal or the protection's effect on survival; protection rates are draw rates, not survival rates."
+  ]
+}
