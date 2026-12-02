@@ -1,10 +1,10 @@
 # Shabraz, the Skyshark + Brallin, Skyshark Rider — Deck Context
 
-<!-- ctx:written-for version=v3.0.0 sha=55ebf09cf33f at=2026-11-25 -->
+<!-- ctx:written-for version=v3.1.0 sha=48a37719c5fd at=2026-12-01 -->
 
 <!-- ctx:gen summary -->
 - **Commander:** [Shabraz, the Skyshark](https://manamap.seanmacrae.com/viz/index.html?cards=Shabraz%2C+the+Skyshark) + [Brallin, Skyshark Rider](https://manamap.seanmacrae.com/viz/index.html?cards=Brallin%2C+Skyshark+Rider)
-- **Version:** VNone + uncommitted edits · **status:** sleeved since 2026-11-10
+- **Version:** v3.1.0 (V15) · **status:** sleeved since 2026-12-01
 - **Colours:** WUR · **lands:** 37 · **bracket floor:** 3 (Upgraded) · **DTI:** 33/96 → B3 (deckcheck.co, 2026-12-01, 6 readings) — older list
 - **Combos:** 0 known lines (0 infinite, 0 two-card) · 45 one card short
 - **Links:** [deck page](https://manamap.seanmacrae.com/viz/deck.html?deck=sharknado) · [on the map](https://manamap.seanmacrae.com/viz/index.html?deck=sharknado)
@@ -14,41 +14,41 @@
 
 This is the Sharknado, a Shabraz-first deck and, in Sean's words, "a bit of a theme/gaga deck". [Shabraz, the Skyshark](https://manamap.seanmacrae.com/viz/index.html?cards=Shabraz%2C+the+Skyshark) and [Brallin, Skyshark Rider](https://manamap.seanmacrae.com/viz/index.html?cards=Brallin%2C+Skyshark+Rider) are the partner commanders, in white, blue and red, but almost every line goes through Shabraz. He flies, and every card drawn is a +1/+1 counter on him and a life for you.
 
-Sean restated the strategy on 2026-11-25, in his own words: "land the shark, make it big through card draw, give humans flying (evasive attackers/blockers), make treasure, wheel and do big damage with a flying shark, take a person or two out with commander damage." Everything below is read against that sentence.
+Sean's strategy, 2026-11-25, in his own words: "land the shark, make it big through card draw, give humans flying (evasive attackers/blockers), make treasure, wheel and do big damage with a flying shark, take a person or two out with commander damage." Everything below is read against that sentence.
 
-The sleeved list is v3.0.0 (V14). It does most of that: it draws, protects the shark, and wheels. It is thin on the Treasure and the "artifacts to sac" half, and it still carries the red damage multipliers from an older plan. The list in development, jaws-v1, is the attempt to close that gap. It is described under Change history, because most of its cards are not in the 99 yet.
+The sleeved list is v3.1.0, the jaws-v1 branch merged on 2026-12-02 ("shabraz is sleeved up.. merge the branch to master, bump the version"). It is the list built for that sentence. [Jaws, Relentless Predator](https://manamap.seanmacrae.com/viz/index.html?cards=Jaws%2C+Relentless+Predator), [Ragavan, Nimble Pilferer](https://manamap.seanmacrae.com/viz/index.html?cards=Ragavan%2C+Nimble+Pilferer), [Generous Plunderer](https://manamap.seanmacrae.com/viz/index.html?cards=Generous+Plunderer), [Big Score](https://manamap.seanmacrae.com/viz/index.html?cards=Big+Score) and [Monument to Endurance](https://manamap.seanmacrae.com/viz/index.html?cards=Monument+to+Endurance) make the Treasure and Blood to sacrifice. A crop of cheap Humans draw, discard and fly. [Counterspell](https://manamap.seanmacrae.com/viz/index.html?cards=Counterspell) and [Mana Drain](https://manamap.seanmacrae.com/viz/index.html?cards=Mana+Drain) finally answer a creature spell. [Krang, the All-Powerful](https://manamap.seanmacrae.com/viz/index.html?cards=Krang%2C+the+All-Powerful) doubles the draw triggers.
 
-Sean's own verdict on how it plays, after game 009: it "did its thing, was a real threat" and Shabraz "worked the table". The target is the A table: optimized bracket 3, fast and unforgiving, with Purphoros pingers, Krenko and Tiny Bones. The seat notes live in `data/opponents/*/NOTES.md`.
+The finish changed too. Sean today: "the double multiplier is gone, we now have a triple multiplier". [Fiery Emancipation](https://manamap.seanmacrae.com/viz/index.html?cards=Fiery+Emancipation) stays and the other multiplier is out, so a 7-power Shabraz is 21 commander damage in one hit. Stack 015's rules say the modified amount counts as commander damage. That is one flying hit on one player, and it is how the shark takes "a person or two" out.
+
+Sean's verdict on the earlier v3.0.0 after game 009: it "did its thing, was a real threat" and Shabraz "worked the table". The target is the A table: optimized bracket 3, fast and unforgiving, with Purphoros pingers, Krenko and Tiny Bones. The seat notes live in `data/opponents/*/NOTES.md`. No game has been logged on v3.1.0 yet.
 
 ## How it plays
 
 **The plan, in Sean's order.** Land the shark. Make it big through card draw. Give Humans flying so they attack and block in the air. Make Treasure. Wheel, and hit hard with a flying Shabraz. Take a player or two out with commander damage. [Shabraz, the Skyshark](https://manamap.seanmacrae.com/viz/index.html?cards=Shabraz%2C+the+Skyshark) wins by himself on commander damage. [Brallin, Skyshark Rider](https://manamap.seanmacrae.com/viz/index.html?cards=Brallin%2C+Skyshark+Rider) stays in the command zone until the board wants him.
 
-**Land the shark and keep him alive.** The plan is one five-drop that dies to everything, so the shield is part of the plan. [Swiftfoot Boots](https://manamap.seanmacrae.com/viz/index.html?cards=Swiftfoot+Boots) gives hexproof and haste. [Shelter](https://manamap.seanmacrae.com/viz/index.html?cards=Shelter) gives protection from a colour and draws. [Slip Out the Back](https://manamap.seanmacrae.com/viz/index.html?cards=Slip+Out+the+Back) adds a counter and phases him out. [Loran's Escape](https://manamap.seanmacrae.com/viz/index.html?cards=Loran%27s+Escape) gives hexproof and indestructible. [Flawless Maneuver](https://manamap.seanmacrae.com/viz/index.html?cards=Flawless+Maneuver) and [Deflecting Swat](https://manamap.seanmacrae.com/viz/index.html?cards=Deflecting+Swat) are free with a commander out. [Grand Abolisher](https://manamap.seanmacrae.com/viz/index.html?cards=Grand+Abolisher) stops the table casting on your turn. [Otawara, Soaring City](https://manamap.seanmacrae.com/viz/index.html?cards=Otawara%2C+Soaring+City) can bounce a threat.
+**Land the shark and keep him alive.** One five-drop that dies to everything, so the shield is part of the plan. [Swiftfoot Boots](https://manamap.seanmacrae.com/viz/index.html?cards=Swiftfoot+Boots) gives hexproof and haste. [Shelter](https://manamap.seanmacrae.com/viz/index.html?cards=Shelter) gives protection from a colour and draws. [Slip Out the Back](https://manamap.seanmacrae.com/viz/index.html?cards=Slip+Out+the+Back) adds a counter and phases him out. [Loran's Escape](https://manamap.seanmacrae.com/viz/index.html?cards=Loran%27s+Escape) gives hexproof and indestructible. [Flawless Maneuver](https://manamap.seanmacrae.com/viz/index.html?cards=Flawless+Maneuver) and [Deflecting Swat](https://manamap.seanmacrae.com/viz/index.html?cards=Deflecting+Swat) are free with a commander out. [Grand Abolisher](https://manamap.seanmacrae.com/viz/index.html?cards=Grand+Abolisher) stops the table casting on your turn. [Unsettled Mariner](https://manamap.seanmacrae.com/viz/index.html?cards=Unsettled+Mariner) makes the table pay one more to target anything of yours. [Otawara, Soaring City](https://manamap.seanmacrae.com/viz/index.html?cards=Otawara%2C+Soaring+City) and [Venser, Shaper Savant](https://manamap.seanmacrae.com/viz/index.html?cards=Venser%2C+Shaper+Savant) can bounce a threat, and Venser can bounce a spell aimed at the shark.
 
-**Make him big through card draw.** [Valeria Richards, Precocious](https://manamap.seanmacrae.com/viz/index.html?cards=Valeria+Richards%2C+Precocious) makes noncreature spells cost one less and draws on the first one each turn. [Archmage Emeritus](https://manamap.seanmacrae.com/viz/index.html?cards=Archmage+Emeritus) draws on every instant and sorcery. [Brainstorm](https://manamap.seanmacrae.com/viz/index.html?cards=Brainstorm) and [Shelter](https://manamap.seanmacrae.com/viz/index.html?cards=Shelter) are a card each for one mana. [Rhystic Study](https://manamap.seanmacrae.com/viz/index.html?cards=Rhystic+Study) and [Faerie Mastermind](https://manamap.seanmacrae.com/viz/index.html?cards=Faerie+Mastermind) draw off what the table does, and [Consecrated Sphinx](https://manamap.seanmacrae.com/viz/index.html?cards=Consecrated+Sphinx) draws two every time an opponent draws. [Teferi, Master of Time](https://manamap.seanmacrae.com/viz/index.html?cards=Teferi%2C+Master+of+Time) draws on anyone's turn and [Kitsa, Otterball Elite](https://manamap.seanmacrae.com/viz/index.html?cards=Kitsa%2C+Otterball+Elite) loots. [Shark Typhoon](https://manamap.seanmacrae.com/viz/index.html?cards=Shark+Typhoon) is the namesake: it cycles at instant speed for a card, or leaves a flying Shark.
+**Make him big through card draw.** [Brainstorm](https://manamap.seanmacrae.com/viz/index.html?cards=Brainstorm) and [Shelter](https://manamap.seanmacrae.com/viz/index.html?cards=Shelter) are a card each for one mana. [Big Score](https://manamap.seanmacrae.com/viz/index.html?cards=Big+Score) is two cards and two Treasure for a discard. [Rhystic Study](https://manamap.seanmacrae.com/viz/index.html?cards=Rhystic+Study) and [Faerie Mastermind](https://manamap.seanmacrae.com/viz/index.html?cards=Faerie+Mastermind) draw off what the table does, and [Consecrated Sphinx](https://manamap.seanmacrae.com/viz/index.html?cards=Consecrated+Sphinx) draws two every time an opponent draws. [Teferi, Master of Time](https://manamap.seanmacrae.com/viz/index.html?cards=Teferi%2C+Master+of+Time) draws on anyone's turn and [Kitsa, Otterball Elite](https://manamap.seanmacrae.com/viz/index.html?cards=Kitsa%2C+Otterball+Elite) loots. [Shark Typhoon](https://manamap.seanmacrae.com/viz/index.html?cards=Shark+Typhoon) is the namesake: it cycles at instant speed for a card, or leaves a flying Shark. [The Queen of Dale](https://manamap.seanmacrae.com/viz/index.html?cards=The+Queen+of+Dale) loots every time the table casts its first noncreature spell and leaves a Human behind when the discard is a spell. [Enduring Curiosity](https://manamap.seanmacrae.com/viz/index.html?cards=Enduring+Curiosity) draws for every creature that connects, and [Mask of Memory](https://manamap.seanmacrae.com/viz/index.html?cards=Mask+of+Memory) draws on a hit.
 
-**Double the draws.** [Teferi's Ageless Insight](https://manamap.seanmacrae.com/viz/index.html?cards=Teferi%27s+Ageless+Insight) and [Bard, King of Dale](https://manamap.seanmacrae.com/viz/index.html?cards=Bard%2C+King+of+Dale) each double what you draw, and Bard doubles tokens too. Sean calls Teferi's Ageless Insight "doing WORK!!!! for shabraz". [Lae'zel, Vlaakith's Champion](https://manamap.seanmacrae.com/viz/index.html?cards=Lae%27zel%2C+Vlaakith%27s+Champion) adds one more counter to every counter put on Shabraz.
+**Double the draws.** [Teferi's Ageless Insight](https://manamap.seanmacrae.com/viz/index.html?cards=Teferi%27s+Ageless+Insight) and [Bard, King of Dale](https://manamap.seanmacrae.com/viz/index.html?cards=Bard%2C+King+of+Dale) each double what you draw, and Bard doubles tokens too. Sean calls Teferi's Ageless Insight "doing WORK!!!! for shabraz". [Krang, the All-Powerful](https://manamap.seanmacrae.com/viz/index.html?cards=Krang%2C+the+All-Powerful) is new: it makes every draw-caused trigger fire a second time, so Shabraz, [Shang-Chi and the Ten Rings](https://manamap.seanmacrae.com/viz/index.html?cards=Shang-Chi+and+the+Ten+Rings) and [Irencrag Pyromancer](https://manamap.seanmacrae.com/viz/index.html?cards=Irencrag+Pyromancer) get more from every card. Sean's note on Krang is "find him fast", and the wheels are how the deck digs for him.
 
-**Humans that draw and fly.** Shabraz can give a Human flying for a single white or blue mana, so a cheap Human that draws is both an engine and an evasive attacker or blocker. [Willie Lumpkin, Postman](https://manamap.seanmacrae.com/viz/index.html?cards=Willie+Lumpkin%2C+Postman) cannot be blocked and draws when he connects. [Sokka, Lateral Strategist](https://manamap.seanmacrae.com/viz/index.html?cards=Sokka%2C+Lateral+Strategist) draws when he attacks with company. [Shang-Chi and the Ten Rings](https://manamap.seanmacrae.com/viz/index.html?cards=Shang-Chi+and+the+Ten+Rings) grows on every card you draw. [Esper Sentinel](https://manamap.seanmacrae.com/viz/index.html?cards=Esper+Sentinel) draws when the table casts its first noncreature spell. [Enduring Curiosity](https://manamap.seanmacrae.com/viz/index.html?cards=Enduring+Curiosity) draws for every creature that connects, flies in with flash, and comes back as an enchantment. [Mask of Memory](https://manamap.seanmacrae.com/viz/index.html?cards=Mask+of+Memory) draws on a hit. Sean is having "way more fun with the draw/discard human side of things, and Shabraz can give them flying".
+**Humans that draw and fly.** Shabraz can give a Human flying for a single white or blue mana, so a cheap Human that draws is both an engine and an evasive attacker or blocker. [Willie Lumpkin, Postman](https://manamap.seanmacrae.com/viz/index.html?cards=Willie+Lumpkin%2C+Postman) cannot be blocked and draws when he connects. [Sokka, Lateral Strategist](https://manamap.seanmacrae.com/viz/index.html?cards=Sokka%2C+Lateral+Strategist) draws when he attacks with company. [Shang-Chi and the Ten Rings](https://manamap.seanmacrae.com/viz/index.html?cards=Shang-Chi+and+the+Ten+Rings) grows on every card you draw. [Conspiracy Theorist](https://manamap.seanmacrae.com/viz/index.html?cards=Conspiracy+Theorist) loots when it attacks and lets you recast what you discard. [Inti, Seneschal of the Sun](https://manamap.seanmacrae.com/viz/index.html?cards=Inti%2C+Seneschal+of+the+Sun) turns a discard into a counter and trample on an attacker, and a free card off the top. [Irencrag Pyromancer](https://manamap.seanmacrae.com/viz/index.html?cards=Irencrag+Pyromancer) shoots three at anything when you draw your second card in a turn. [Longshot, Rebel Bowman](https://manamap.seanmacrae.com/viz/index.html?cards=Longshot%2C+Rebel+Bowman) makes noncreature spells cheaper, pings the table for each one and blocks fliers. Sean is having "way more fun with the draw/discard human side of things, and Shabraz can give them flying".
 
-**Make Treasure.** This is the thin part of the sleeved list. [Smothering Tithe](https://manamap.seanmacrae.com/viz/index.html?cards=Smothering+Tithe) makes a Treasure when the table draws, and Bard doubles it. [Rhystic Study](https://manamap.seanmacrae.com/viz/index.html?cards=Rhystic+Study), [Esper Sentinel](https://manamap.seanmacrae.com/viz/index.html?cards=Esper+Sentinel) and [Faerie Mastermind](https://manamap.seanmacrae.com/viz/index.html?cards=Faerie+Mastermind) punish the table's draws too. Beyond that the 99 has little that makes Treasure or any artifact to sacrifice. Sean wants "blood or treasure... just artifacts to sac". The Numbers section's artifact-token row is the measure of that gap.
+**Make Treasure and artifacts to sacrifice.** This was the thin half of v3.0.0 and it is the point of v3.1.0. Sean wants "blood or treasure... just artifacts to sac". [Smothering Tithe](https://manamap.seanmacrae.com/viz/index.html?cards=Smothering+Tithe) makes a Treasure when the table draws, and Bard doubles it. [Generous Plunderer](https://manamap.seanmacrae.com/viz/index.html?cards=Generous+Plunderer) makes one every upkeep and hits for the artifacts you hold. [Ragavan, Nimble Pilferer](https://manamap.seanmacrae.com/viz/index.html?cards=Ragavan%2C+Nimble+Pilferer) makes one on every hit. [Monument to Endurance](https://manamap.seanmacrae.com/viz/index.html?cards=Monument+to+Endurance) makes one, draws or drains for each discard. [Big Score](https://manamap.seanmacrae.com/viz/index.html?cards=Big+Score) makes two. [Jaws, Relentless Predator](https://manamap.seanmacrae.com/viz/index.html?cards=Jaws%2C+Relentless+Predator) turns it into damage: every Blood or Treasure sacrificed pings the table, and when he connects he makes Blood to rummage with. The Numbers section's artifact-token row and the Jaws row say how often they show up.
 
-**Wheel and hit hard.** Wheels are how the shark gets big in one turn. [Wheel of Fortune](https://manamap.seanmacrae.com/viz/index.html?cards=Wheel+of+Fortune), [Windfall](https://manamap.seanmacrae.com/viz/index.html?cards=Windfall), [Time Reversal](https://manamap.seanmacrae.com/viz/index.html?cards=Time+Reversal), [Echo of Eons](https://manamap.seanmacrae.com/viz/index.html?cards=Echo+of+Eons), [Reforge the Soul](https://manamap.seanmacrae.com/viz/index.html?cards=Reforge+the+Soul) and [Winds of Change](https://manamap.seanmacrae.com/viz/index.html?cards=Winds+of+Change) are the one-shot wheels. [Will of the Jeskai](https://manamap.seanmacrae.com/viz/index.html?cards=Will+of+the+Jeskai) is a wheel that also grants flashback to your instants and sorceries, with a commander out. [Magus of the Wheel](https://manamap.seanmacrae.com/viz/index.html?cards=Magus+of+the+Wheel) and [Jace's Archivist](https://manamap.seanmacrae.com/viz/index.html?cards=Jace%27s+Archivist) are wheels on a body. Cast one under [Consecrated Sphinx](https://manamap.seanmacrae.com/viz/index.html?cards=Consecrated+Sphinx) and the table draws as well. Stack 009 proved that line on an earlier list, and the Sphinx and Wheel of Fortune are both still here. Sean's caution is "too many wheels, not enough permanent spells": a wheel is a spell, and the deck wants more things that stay on the table. [Windfall](https://manamap.seanmacrae.com/viz/index.html?cards=Windfall) he calls "an amazing card in this deck".
+**Wheel and hit hard.** Wheels are how the shark gets big in one turn. [Wheel of Fortune](https://manamap.seanmacrae.com/viz/index.html?cards=Wheel+of+Fortune) and [Windfall](https://manamap.seanmacrae.com/viz/index.html?cards=Windfall) are the one-shot wheels. [Will of the Jeskai](https://manamap.seanmacrae.com/viz/index.html?cards=Will+of+the+Jeskai) is a wheel that also grants flashback to your instants and sorceries, with a commander out. [Magus of the Wheel](https://manamap.seanmacrae.com/viz/index.html?cards=Magus+of+the+Wheel) and [Jace's Archivist](https://manamap.seanmacrae.com/viz/index.html?cards=Jace%27s+Archivist) are wheels on a body. [Library of Leng](https://manamap.seanmacrae.com/viz/index.html?cards=Library+of+Leng) lets a discard go on top of the library and keeps your hand size, so a wheel need not cost you. Cast one under [Consecrated Sphinx](https://manamap.seanmacrae.com/viz/index.html?cards=Consecrated+Sphinx) and the table draws as well; stack 009 proved that line on an earlier list. Sean's caution was "too many wheels, not enough permanent spells". The four one-shot wheels that left in this change were the answer to it. [Windfall](https://manamap.seanmacrae.com/viz/index.html?cards=Windfall) he calls "an amazing card in this deck".
 
-**Make him evasive and finish.** [Fireshrieker](https://manamap.seanmacrae.com/viz/index.html?cards=Fireshrieker) and [Lizard Blades](https://manamap.seanmacrae.com/viz/index.html?cards=Lizard+Blades) give double strike, and [Blade Historian](https://manamap.seanmacrae.com/viz/index.html?cards=Blade+Historian) gives it to every attacker. [Akroma's Will](https://manamap.seanmacrae.com/viz/index.html?cards=Akroma%27s+Will) gives the team flying and double strike. [Brotherhood Regalia](https://manamap.seanmacrae.com/viz/index.html?cards=Brotherhood+Regalia) makes him unblockable with ward. A flying, double-striking Shabraz with a pile of counters takes a player out in a swing or two.
+**Make him evasive and finish.** [Lizard Blades](https://manamap.seanmacrae.com/viz/index.html?cards=Lizard+Blades) gives double strike and [Blade Historian](https://manamap.seanmacrae.com/viz/index.html?cards=Blade+Historian) gives it to every attacker. [Akroma's Will](https://manamap.seanmacrae.com/viz/index.html?cards=Akroma%27s+Will) gives the team flying and double strike. [Fiery Emancipation](https://manamap.seanmacrae.com/viz/index.html?cards=Fiery+Emancipation) triples every point of damage, so a flying Shabraz with a pile of counters takes a player out in one swing. [Inti, Seneschal of the Sun](https://manamap.seanmacrae.com/viz/index.html?cards=Inti%2C+Seneschal+of+the+Sun) can add the last counter and trample. [Delayed Blast Fireball](https://manamap.seanmacrae.com/viz/index.html?cards=Delayed+Blast+Fireball) is the table-wide damage and sweep: cast it from exile and it hits every opponent for the big number.
 
-**Brallin, a side road.** He is cast once Shabraz is safe, or as the fallback when Shabraz is not castable: he costs one less and blocks. His discard pings are an old plan and a side road, not the strategy. [Torbran, Thane of Red Fell](https://manamap.seanmacrae.com/viz/index.html?cards=Torbran%2C+Thane+of+Red+Fell), [Gratuitous Violence](https://manamap.seanmacrae.com/viz/index.html?cards=Gratuitous+Violence) and [Fiery Emancipation](https://manamap.seanmacrae.com/viz/index.html?cards=Fiery+Emancipation) are the red damage multipliers from that plan. Sean now calls Torbran "weak in this deck now". Shabraz is not red, so Torbran adds nothing to his commander damage. The two enchantments do help when Shabraz connects, but they are late finishers. They stay in the 99 until a swap says otherwise.
+**Brallin, a side road.** He is cast once Shabraz is safe, or as the fallback when Shabraz is not castable: he costs one less and blocks. His discard pings are an old plan, not the strategy. The red multipliers that served it are mostly gone.
+
+**Answer the threat the table names.** From game 008. When the table names the threat and only you can answer it, answer it that turn, before landing the shark. [Swords to Plowshares](https://manamap.seanmacrae.com/viz/index.html?cards=Swords+to+Plowshares), [Get Lost](https://manamap.seanmacrae.com/viz/index.html?cards=Get+Lost), [Chaos Warp](https://manamap.seanmacrae.com/viz/index.html?cards=Chaos+Warp) and [Banishing Light](https://manamap.seanmacrae.com/viz/index.html?cards=Banishing+Light) clear a creature or a permanent. [Counterspell](https://manamap.seanmacrae.com/viz/index.html?cards=Counterspell) and [Mana Drain](https://manamap.seanmacrae.com/viz/index.html?cards=Mana+Drain) counter the creature spell on the way in, which v3.0.0 could not do. [Venser, Shaper Savant](https://manamap.seanmacrae.com/viz/index.html?cards=Venser%2C+Shaper+Savant) bounces a spell or a permanent at instant speed. [Delayed Blast Fireball](https://manamap.seanmacrae.com/viz/index.html?cards=Delayed+Blast+Fireball) sweeps small boards. [Prismari Command](https://manamap.seanmacrae.com/viz/index.html?cards=Prismari+Command) is two damage, a draw-and-discard, a Treasure or an artifact kill.
 
 **Spend the Treasure.** Game 009's lesson. A Human in hand is a flying blocker the moment Shabraz is out and there is mana to spare, so cast it rather than hold the Treasure.
 
 **The mulligan.** A hand with no play by the third turn goes back. Game 009's land-heavy keep had no creature and no blocker, and the whole table attacked.
 
-**Answer the threat the table names.** From game 008. When the table names the threat and only you can answer it, answer it that turn, before landing the shark. [Swords to Plowshares](https://manamap.seanmacrae.com/viz/index.html?cards=Swords+to+Plowshares), [Get Lost](https://manamap.seanmacrae.com/viz/index.html?cards=Get+Lost) and [Chaos Warp](https://manamap.seanmacrae.com/viz/index.html?cards=Chaos+Warp) clear a creature or any permanent. [Negate](https://manamap.seanmacrae.com/viz/index.html?cards=Negate) and [Stubborn Denial](https://manamap.seanmacrae.com/viz/index.html?cards=Stubborn+Denial) counter noncreature spells only. [Prismari Command](https://manamap.seanmacrae.com/viz/index.html?cards=Prismari+Command) is two damage, a draw-and-discard, or an artifact kill. Nothing in the 99 counters a creature spell, which is the gap the A table exposes.
-
 **What the goldfish can say.** It has no blockers and no removal, and it does not model the modal plan, protection or the equipment. Read the Numbers section as a ceiling.
-
-
 
 ## Cards by role
 
@@ -64,15 +64,15 @@ Sean's own verdict on how it plays, after game 009: it "did its thing, was a rea
 - [Flawless Maneuver](https://manamap.seanmacrae.com/viz/index.html?cards=Flawless+Maneuver)
 - [Deflecting Swat](https://manamap.seanmacrae.com/viz/index.html?cards=Deflecting+Swat)
 - [Grand Abolisher](https://manamap.seanmacrae.com/viz/index.html?cards=Grand+Abolisher)
+- [Unsettled Mariner](https://manamap.seanmacrae.com/viz/index.html?cards=Unsettled+Mariner)
 - [Otawara, Soaring City](https://manamap.seanmacrae.com/viz/index.html?cards=Otawara%2C+Soaring+City)
+- [Venser, Shaper Savant](https://manamap.seanmacrae.com/viz/index.html?cards=Venser%2C+Shaper+Savant)
 - [Akroma's Will](https://manamap.seanmacrae.com/viz/index.html?cards=Akroma%27s+Will)
-- [Brotherhood Regalia](https://manamap.seanmacrae.com/viz/index.html?cards=Brotherhood+Regalia)
 
 ### make it big through card draw
-- [Valeria Richards, Precocious](https://manamap.seanmacrae.com/viz/index.html?cards=Valeria+Richards%2C+Precocious)
-- [Archmage Emeritus](https://manamap.seanmacrae.com/viz/index.html?cards=Archmage+Emeritus)
 - [Brainstorm](https://manamap.seanmacrae.com/viz/index.html?cards=Brainstorm)
 - [Shelter](https://manamap.seanmacrae.com/viz/index.html?cards=Shelter)
+- [Big Score](https://manamap.seanmacrae.com/viz/index.html?cards=Big+Score)
 - [Rhystic Study](https://manamap.seanmacrae.com/viz/index.html?cards=Rhystic+Study)
 - [Faerie Mastermind](https://manamap.seanmacrae.com/viz/index.html?cards=Faerie+Mastermind)
 - [Consecrated Sphinx](https://manamap.seanmacrae.com/viz/index.html?cards=Consecrated+Sphinx)
@@ -80,92 +80,110 @@ Sean's own verdict on how it plays, after game 009: it "did its thing, was a rea
 - [Kitsa, Otterball Elite](https://manamap.seanmacrae.com/viz/index.html?cards=Kitsa%2C+Otterball+Elite)
 - [Mask of Memory](https://manamap.seanmacrae.com/viz/index.html?cards=Mask+of+Memory)
 - [Enduring Curiosity](https://manamap.seanmacrae.com/viz/index.html?cards=Enduring+Curiosity)
-- [Esper Sentinel](https://manamap.seanmacrae.com/viz/index.html?cards=Esper+Sentinel)
 - [Shark Typhoon](https://manamap.seanmacrae.com/viz/index.html?cards=Shark+Typhoon)
+- [The Queen of Dale](https://manamap.seanmacrae.com/viz/index.html?cards=The+Queen+of+Dale)
+- [Monument to Endurance](https://manamap.seanmacrae.com/viz/index.html?cards=Monument+to+Endurance)
 
-### double the draws and the counters
+### double the draws and the triggers
 - [Teferi's Ageless Insight](https://manamap.seanmacrae.com/viz/index.html?cards=Teferi%27s+Ageless+Insight)
 - [Bard, King of Dale](https://manamap.seanmacrae.com/viz/index.html?cards=Bard%2C+King+of+Dale)
-- [Lae'zel, Vlaakith's Champion](https://manamap.seanmacrae.com/viz/index.html?cards=Lae%27zel%2C+Vlaakith%27s+Champion)
+- [Krang, the All-Powerful](https://manamap.seanmacrae.com/viz/index.html?cards=Krang%2C+the+All-Powerful)
 
-### Humans that draw and fly
+### Humans that draw, discard and fly
 - [Willie Lumpkin, Postman](https://manamap.seanmacrae.com/viz/index.html?cards=Willie+Lumpkin%2C+Postman)
 - [Sokka, Lateral Strategist](https://manamap.seanmacrae.com/viz/index.html?cards=Sokka%2C+Lateral+Strategist)
 - [Shang-Chi and the Ten Rings](https://manamap.seanmacrae.com/viz/index.html?cards=Shang-Chi+and+the+Ten+Rings)
-- [Esper Sentinel](https://manamap.seanmacrae.com/viz/index.html?cards=Esper+Sentinel)
-- [Valeria Richards, Precocious](https://manamap.seanmacrae.com/viz/index.html?cards=Valeria+Richards%2C+Precocious)
-- [Archmage Emeritus](https://manamap.seanmacrae.com/viz/index.html?cards=Archmage+Emeritus)
+- [Conspiracy Theorist](https://manamap.seanmacrae.com/viz/index.html?cards=Conspiracy+Theorist)
+- [Inti, Seneschal of the Sun](https://manamap.seanmacrae.com/viz/index.html?cards=Inti%2C+Seneschal+of+the+Sun)
+- [Irencrag Pyromancer](https://manamap.seanmacrae.com/viz/index.html?cards=Irencrag+Pyromancer)
+- [Longshot, Rebel Bowman](https://manamap.seanmacrae.com/viz/index.html?cards=Longshot%2C+Rebel+Bowman)
+- [The Queen of Dale](https://manamap.seanmacrae.com/viz/index.html?cards=The+Queen+of+Dale)
+- [Generous Plunderer](https://manamap.seanmacrae.com/viz/index.html?cards=Generous+Plunderer)
+- [Unsettled Mariner](https://manamap.seanmacrae.com/viz/index.html?cards=Unsettled+Mariner)
 - [Grand Abolisher](https://manamap.seanmacrae.com/viz/index.html?cards=Grand+Abolisher)
 - [Blade Historian](https://manamap.seanmacrae.com/viz/index.html?cards=Blade+Historian)
 - [Bard, King of Dale](https://manamap.seanmacrae.com/viz/index.html?cards=Bard%2C+King+of+Dale)
+- [Venser, Shaper Savant](https://manamap.seanmacrae.com/viz/index.html?cards=Venser%2C+Shaper+Savant)
+- [Magus of the Wheel](https://manamap.seanmacrae.com/viz/index.html?cards=Magus+of+the+Wheel)
 
-### make Treasure (thin in this list)
+### make Treasure and artifacts to sacrifice
 - [Smothering Tithe](https://manamap.seanmacrae.com/viz/index.html?cards=Smothering+Tithe)
+- [Generous Plunderer](https://manamap.seanmacrae.com/viz/index.html?cards=Generous+Plunderer)
+- [Ragavan, Nimble Pilferer](https://manamap.seanmacrae.com/viz/index.html?cards=Ragavan%2C+Nimble+Pilferer)
+- [Monument to Endurance](https://manamap.seanmacrae.com/viz/index.html?cards=Monument+to+Endurance)
+- [Big Score](https://manamap.seanmacrae.com/viz/index.html?cards=Big+Score)
+- [Prismari Command](https://manamap.seanmacrae.com/viz/index.html?cards=Prismari+Command)
 - [Bard, King of Dale](https://manamap.seanmacrae.com/viz/index.html?cards=Bard%2C+King+of+Dale)
+
+### turn the artifacts and the discards into damage
+- [Jaws, Relentless Predator](https://manamap.seanmacrae.com/viz/index.html?cards=Jaws%2C+Relentless+Predator)
+- [Generous Plunderer](https://manamap.seanmacrae.com/viz/index.html?cards=Generous+Plunderer)
+- [Monument to Endurance](https://manamap.seanmacrae.com/viz/index.html?cards=Monument+to+Endurance)
+- [Longshot, Rebel Bowman](https://manamap.seanmacrae.com/viz/index.html?cards=Longshot%2C+Rebel+Bowman)
+- [Irencrag Pyromancer](https://manamap.seanmacrae.com/viz/index.html?cards=Irencrag+Pyromancer)
+- [Inti, Seneschal of the Sun](https://manamap.seanmacrae.com/viz/index.html?cards=Inti%2C+Seneschal+of+the+Sun)
+- [Delayed Blast Fireball](https://manamap.seanmacrae.com/viz/index.html?cards=Delayed+Blast+Fireball)
 
 ### wheel the table
 - [Wheel of Fortune](https://manamap.seanmacrae.com/viz/index.html?cards=Wheel+of+Fortune)
 - [Windfall](https://manamap.seanmacrae.com/viz/index.html?cards=Windfall)
-- [Time Reversal](https://manamap.seanmacrae.com/viz/index.html?cards=Time+Reversal)
-- [Echo of Eons](https://manamap.seanmacrae.com/viz/index.html?cards=Echo+of+Eons)
-- [Reforge the Soul](https://manamap.seanmacrae.com/viz/index.html?cards=Reforge+the+Soul)
-- [Winds of Change](https://manamap.seanmacrae.com/viz/index.html?cards=Winds+of+Change)
 - [Will of the Jeskai](https://manamap.seanmacrae.com/viz/index.html?cards=Will+of+the+Jeskai)
 - [Magus of the Wheel](https://manamap.seanmacrae.com/viz/index.html?cards=Magus+of+the+Wheel)
 - [Jace's Archivist](https://manamap.seanmacrae.com/viz/index.html?cards=Jace%27s+Archivist)
 - [Collective Defiance](https://manamap.seanmacrae.com/viz/index.html?cards=Collective+Defiance)
 - [Prismari Command](https://manamap.seanmacrae.com/viz/index.html?cards=Prismari+Command)
+- [Library of Leng](https://manamap.seanmacrae.com/viz/index.html?cards=Library+of+Leng)
 
 ### big damage in the air, commander damage to close
-- [Fireshrieker](https://manamap.seanmacrae.com/viz/index.html?cards=Fireshrieker)
+- [Fiery Emancipation](https://manamap.seanmacrae.com/viz/index.html?cards=Fiery+Emancipation)
 - [Lizard Blades](https://manamap.seanmacrae.com/viz/index.html?cards=Lizard+Blades)
 - [Blade Historian](https://manamap.seanmacrae.com/viz/index.html?cards=Blade+Historian)
 - [Akroma's Will](https://manamap.seanmacrae.com/viz/index.html?cards=Akroma%27s+Will)
-- [Brotherhood Regalia](https://manamap.seanmacrae.com/viz/index.html?cards=Brotherhood+Regalia)
-- [Lae'zel, Vlaakith's Champion](https://manamap.seanmacrae.com/viz/index.html?cards=Lae%27zel%2C+Vlaakith%27s+Champion)
+- [Inti, Seneschal of the Sun](https://manamap.seanmacrae.com/viz/index.html?cards=Inti%2C+Seneschal+of+the+Sun)
 - [Shark Typhoon](https://manamap.seanmacrae.com/viz/index.html?cards=Shark+Typhoon)
-
-### the old ping plan and Brallin's side road
-- [Torbran, Thane of Red Fell](https://manamap.seanmacrae.com/viz/index.html?cards=Torbran%2C+Thane+of+Red+Fell)
-- [Gratuitous Violence](https://manamap.seanmacrae.com/viz/index.html?cards=Gratuitous+Violence)
-- [Fiery Emancipation](https://manamap.seanmacrae.com/viz/index.html?cards=Fiery+Emancipation)
-- [Collective Defiance](https://manamap.seanmacrae.com/viz/index.html?cards=Collective+Defiance)
-- [Brallin, Skyshark Rider](https://manamap.seanmacrae.com/viz/index.html?cards=Brallin%2C+Skyshark+Rider)
+- [Delayed Blast Fireball](https://manamap.seanmacrae.com/viz/index.html?cards=Delayed+Blast+Fireball)
 
 ### make the table pay for its draws
 - [Smothering Tithe](https://manamap.seanmacrae.com/viz/index.html?cards=Smothering+Tithe)
 - [Rhystic Study](https://manamap.seanmacrae.com/viz/index.html?cards=Rhystic+Study)
 - [Consecrated Sphinx](https://manamap.seanmacrae.com/viz/index.html?cards=Consecrated+Sphinx)
-- [Esper Sentinel](https://manamap.seanmacrae.com/viz/index.html?cards=Esper+Sentinel)
 - [Faerie Mastermind](https://manamap.seanmacrae.com/viz/index.html?cards=Faerie+Mastermind)
+
+### bodies that hold the ground
+- [Ocelot Pride](https://manamap.seanmacrae.com/viz/index.html?cards=Ocelot+Pride)
+- [Longshot, Rebel Bowman](https://manamap.seanmacrae.com/viz/index.html?cards=Longshot%2C+Rebel+Bowman)
+- [Bard, King of Dale](https://manamap.seanmacrae.com/viz/index.html?cards=Bard%2C+King+of+Dale)
+- [Unsettled Mariner](https://manamap.seanmacrae.com/viz/index.html?cards=Unsettled+Mariner)
+- [Enduring Curiosity](https://manamap.seanmacrae.com/viz/index.html?cards=Enduring+Curiosity)
+- [Ragavan, Nimble Pilferer](https://manamap.seanmacrae.com/viz/index.html?cards=Ragavan%2C+Nimble+Pilferer)
 
 ### clear the way and answer the table
 - [Swords to Plowshares](https://manamap.seanmacrae.com/viz/index.html?cards=Swords+to+Plowshares)
 - [Get Lost](https://manamap.seanmacrae.com/viz/index.html?cards=Get+Lost)
 - [Chaos Warp](https://manamap.seanmacrae.com/viz/index.html?cards=Chaos+Warp)
-- [Negate](https://manamap.seanmacrae.com/viz/index.html?cards=Negate)
-- [Stubborn Denial](https://manamap.seanmacrae.com/viz/index.html?cards=Stubborn+Denial)
+- [Banishing Light](https://manamap.seanmacrae.com/viz/index.html?cards=Banishing+Light)
+- [Counterspell](https://manamap.seanmacrae.com/viz/index.html?cards=Counterspell)
+- [Mana Drain](https://manamap.seanmacrae.com/viz/index.html?cards=Mana+Drain)
+- [Venser, Shaper Savant](https://manamap.seanmacrae.com/viz/index.html?cards=Venser%2C+Shaper+Savant)
 - [Prismari Command](https://manamap.seanmacrae.com/viz/index.html?cards=Prismari+Command)
+- [Collective Defiance](https://manamap.seanmacrae.com/viz/index.html?cards=Collective+Defiance)
 - [Deflecting Swat](https://manamap.seanmacrae.com/viz/index.html?cards=Deflecting+Swat)
 - [Otawara, Soaring City](https://manamap.seanmacrae.com/viz/index.html?cards=Otawara%2C+Soaring+City)
 
 ### rocks that get the shark out on time
 - [Sol Ring](https://manamap.seanmacrae.com/viz/index.html?cards=Sol+Ring)
-- [Mind Stone](https://manamap.seanmacrae.com/viz/index.html?cards=Mind+Stone)
 - [Arcane Signet](https://manamap.seanmacrae.com/viz/index.html?cards=Arcane+Signet)
-- [Azorius Signet](https://manamap.seanmacrae.com/viz/index.html?cards=Azorius+Signet)
-- [Boros Signet](https://manamap.seanmacrae.com/viz/index.html?cards=Boros+Signet)
 - [Izzet Signet](https://manamap.seanmacrae.com/viz/index.html?cards=Izzet+Signet)
 - [Fellwar Stone](https://manamap.seanmacrae.com/viz/index.html?cards=Fellwar+Stone)
 - [Talisman of Conviction](https://manamap.seanmacrae.com/viz/index.html?cards=Talisman+of+Conviction)
 - [Talisman of Creativity](https://manamap.seanmacrae.com/viz/index.html?cards=Talisman+of+Creativity)
-- [Talisman of Progress](https://manamap.seanmacrae.com/viz/index.html?cards=Talisman+of+Progress)
 
 ### lands
-Three colours from fetches, shocks, pathways, a Triome and the untapped duals. [Gemstone Caverns](https://manamap.seanmacrae.com/viz/index.html?cards=Gemstone+Caverns) can start on the battlefield, and [Otawara, Soaring City](https://manamap.seanmacrae.com/viz/index.html?cards=Otawara%2C+Soaring+City) doubles as a bounce spell. Fiery Islet and Raugrin Triome cantrip.
+Three colours from fetches, shocks, pathways, a Triome and the untapped duals. [Otawara, Soaring City](https://manamap.seanmacrae.com/viz/index.html?cards=Otawara%2C+Soaring+City) doubles as a bounce spell. Fiery Islet, Raugrin Triome, Temple of Epiphany and Thundering Falls cantrip or scry. [Cascade Bluffs](https://manamap.seanmacrae.com/viz/index.html?cards=Cascade+Bluffs) and [Spire of Industry](https://manamap.seanmacrae.com/viz/index.html?cards=Spire+of+Industry) are the new filters.
 - [Adarkar Wastes](https://manamap.seanmacrae.com/viz/index.html?cards=Adarkar+Wastes)
 - [Arid Mesa](https://manamap.seanmacrae.com/viz/index.html?cards=Arid+Mesa)
 - [Battlefield Forge](https://manamap.seanmacrae.com/viz/index.html?cards=Battlefield+Forge)
+- [Cascade Bluffs](https://manamap.seanmacrae.com/viz/index.html?cards=Cascade+Bluffs)
 - [City of Brass](https://manamap.seanmacrae.com/viz/index.html?cards=City+of+Brass)
 - [Clifftop Retreat](https://manamap.seanmacrae.com/viz/index.html?cards=Clifftop+Retreat)
 - [Command Tower](https://manamap.seanmacrae.com/viz/index.html?cards=Command+Tower)
@@ -174,9 +192,7 @@ Three colours from fetches, shocks, pathways, a Triome and the untapped duals. [
 - [Fiery Islet](https://manamap.seanmacrae.com/viz/index.html?cards=Fiery+Islet)
 - [Flooded Strand](https://manamap.seanmacrae.com/viz/index.html?cards=Flooded+Strand)
 - [Frostboil Snarl](https://manamap.seanmacrae.com/viz/index.html?cards=Frostboil+Snarl)
-- [Gemstone Caverns](https://manamap.seanmacrae.com/viz/index.html?cards=Gemstone+Caverns)
 - [Hallowed Fountain](https://manamap.seanmacrae.com/viz/index.html?cards=Hallowed+Fountain)
-- [Hengegate Pathway // Mistgate Pathway](https://manamap.seanmacrae.com/viz/index.html?cards=Hengegate+Pathway+%2F%2F+Mistgate+Pathway)
 - [Inspiring Vantage](https://manamap.seanmacrae.com/viz/index.html?cards=Inspiring+Vantage)
 - [Island](https://manamap.seanmacrae.com/viz/index.html?cards=Island)
 - [Mana Confluence](https://manamap.seanmacrae.com/viz/index.html?cards=Mana+Confluence)
@@ -196,7 +212,7 @@ Three colours from fetches, shocks, pathways, a Triome and the untapped duals. [
 - [Steam Vents](https://manamap.seanmacrae.com/viz/index.html?cards=Steam+Vents)
 - [Stormcarved Coast](https://manamap.seanmacrae.com/viz/index.html?cards=Stormcarved+Coast)
 - [Sulfur Falls](https://manamap.seanmacrae.com/viz/index.html?cards=Sulfur+Falls)
-- [Sunbillow Verge](https://manamap.seanmacrae.com/viz/index.html?cards=Sunbillow+Verge)
+- [Temple of Epiphany](https://manamap.seanmacrae.com/viz/index.html?cards=Temple+of+Epiphany)
 - [Thundering Falls](https://manamap.seanmacrae.com/viz/index.html?cards=Thundering+Falls)
 - [Training Center](https://manamap.seanmacrae.com/viz/index.html?cards=Training+Center)
 
@@ -206,7 +222,7 @@ Three colours from fetches, shocks, pathways, a Triome and the untapped duals. [
 - **Recon (other people's lists, dated):** 9 finding(s) as of 2026-11-20
 - **Proven lines:** 15 of 15 stack scenario(s) checker-passed (✓)
 - **The goldfish — one instrument.** It reads 87 of 99 distinct cards (2 DARK, 10 invisible); no blockers, no removal, no opponents. Its figures below are inputs to a study, never the call.
-Goldfish, 10,000 seeded games, measured on the working list (uncommitted). Each group below is the share of games that have DRAWN it by turn six. No blockers and no removal: read board quality with care.
+Goldfish, 10,000 seeded games, measured on v3.1.0 (V15), 2026-12-01. Each group below is the share of games that have DRAWN it by turn six. No blockers and no removal: read board quality with care.
 
 - share of seeded games where the commander was CAST by turn six: **94%**
 - MEDIAN turn the goldfish kills on, not the mean: **turn 7**
@@ -229,7 +245,7 @@ Goldfish, 10,000 seeded games, measured on the working list (uncommitted). Each 
 - Forge (an optional probe, not a gate): last run 2026-10-25, 6/40 won (15% (95% CI 7%–29%)) on V9 — on an older list
 <!-- /ctx:gen numbers -->
 
-The goldfish block above was measured on v3.0.0 (V14), so it describes the sleeved list. The Krang and Jaws rows read empty because neither is in V14: they belong to jaws-v1. The Brallin row is labelled the old ping plan. The goldfish has no blockers, no removal and no opponents, and it cannot see protection or the equipment, so it is a ceiling. What is missing: a reading of how often Shabraz survives landing at the A table, and how many Humans carry counters in the air.
+The goldfish block above is re-rendered for v3.1.0 when this draft is installed. The Krang and Jaws rows only mean something on this list; on v3.0.0 they read empty. The Brallin row is the old ping plan. The goldfish has no blockers, no removal and no opponents, and it cannot see protection or the equipment, so it is a ceiling. What is missing: a reading of how often Shabraz survives landing at the A table, and how many Humans carry counters in the air. Also missing: a reading of one 21-point hit under the tripler.
 
 ## Pilot notes
 
@@ -242,13 +258,14 @@ The goldfish block above was measured on v3.0.0 (V14), so it describes the sleev
 
 **What he says about the list itself.**
 - "Nothing is untouchable... I just want the absolute best possible deck that will win at a highly competitive table, so it needs to be precision tuned."
-- There is no keep list. The file was deleted on 2026-11-25: "there is no keep list right now, it's all open!!!!" The old rules (keep Kitsa and Torbran, never cut a draw-seven) are gone.
+- There is no keep list. The file was deleted on 2026-11-25: "there is no keep list right now, it's all open!!!!"
 - "Too many wheels, not enough permanent spells."
 - "I am having way more fun with the draw/discard human side of things, and Shabraz can give them flying."
-- Torbran is "weak in this deck now". The red multipliers "aren't in our strategy as much anymore". They are the old ping plan.
+- Torbran was "weak in this deck now" and the red multipliers "aren't in our strategy as much anymore". Torbran and Gratuitous Violence are out in v3.1.0.
+- 2026-12-01: "the double multiplier is gone, we now have a triple multiplier." Fiery Emancipation is the one multiplier left.
 - Sharknado is "a bit of a theme/gaga deck", so Jaws is liked for the look as well as the job.
 
-**What he emphatically kept on 2026-11-25.** These are calls on particular swaps, not a keep list. Anything can still be argued.
+**What he emphatically kept on 2026-11-25.** These are calls on particular swaps, not a keep list.
 - [Teferi's Ageless Insight](https://manamap.seanmacrae.com/viz/index.html?cards=Teferi%27s+Ageless+Insight), over Council's Judgment (study 020): "doing WORK!!!! for shabraz!!!"
 - [Windfall](https://manamap.seanmacrae.com/viz/index.html?cards=Windfall), over Violent Eruption (study 021): "an amazing card in this deck".
 - [Will of the Jeskai](https://manamap.seanmacrae.com/viz/index.html?cards=Will+of+the+Jeskai): a wheel that grants flashback.
@@ -256,29 +273,18 @@ The goldfish block above was measured on v3.0.0 (V14), so it describes the sleev
 - [Shark Typhoon](https://manamap.seanmacrae.com/viz/index.html?cards=Shark+Typhoon), the namesake.
 - [Sokka, Lateral Strategist](https://manamap.seanmacrae.com/viz/index.html?cards=Sokka%2C+Lateral+Strategist), over Killmonger (study 022): "sokka is probably better than killmonger".
 - [Grand Abolisher](https://manamap.seanmacrae.com/viz/index.html?cards=Grand+Abolisher).
-- Inti, Seneschal of the Sun, which is on jaws-v1.
-
-**007 (2026-11-05, v2.3.0).** "it still feels clunky and slow as hell! and it's brittle... the card draw and discard is laborious.. and all the stack triggers is fine.. but it just feels convoluted a bit lol." The engine worked and was not fun. That is why v3.0.0 went to one axis.
+- [Inti, Seneschal of the Sun](https://manamap.seanmacrae.com/viz/index.html?cards=Inti%2C+Seneschal+of+the+Sun), now in the 99.
 
 **008 (2026-11-10, Oliver's house, v3.0.0, a loss to Oliver's Krenko).** The table was Tom on Purphoros, Oliver on Balin and Krenko, Ryan on Tiny Bones: bracket 3, optimized, and fast. Sean held removal, cast Shabraz instead, and Krenko went off. His verdict: "100% piloting error", no deck change.
 - The rule: when the whole table names the threat and only you can answer it, answer it. Kill Purphoros and Krenko on sight.
-- Deny the Sol Ring opener when you can.
-- What the game taught about Oliver's deck lives in `data/opponents/krenko-tokens/NOTES.md`.
+- Deny the Sol Ring opener when you can. Oliver's deck is in `data/opponents/krenko-tokens/NOTES.md`.
 
-**009 (2026-11-12, Steven's house, v3.0.0, a loss).** The table was Steven's mono-red Magda, David's slow Golem deck and Stuart's Rotcleaver zombies with [Blood Artist](https://manamap.seanmacrae.com/viz/index.html?cards=Blood+Artist)-style drain. Sean mulliganed once, then kept a land-heavy hand with no creatures and no blockers. Everyone attacked him. Brallin came down as the fallback blocker.
+**009 (2026-11-12, Steven's house, v3.0.0, a loss).** The table was Steven's mono-red Magda, David's slow Golem deck and Stuart's Rotcleaver zombies with Blood Artist-style drain. Sean mulliganed once, then kept a land-heavy hand with no creatures and no blockers. Everyone attacked him. Brallin came down as the fallback blocker.
 - The key turn: [Smothering Tithe](https://manamap.seanmacrae.com/viz/index.html?cards=Smothering+Tithe) was out, Sean wheeled with [Jace's Archivist](https://manamap.seanmacrae.com/viz/index.html?cards=Jace%27s+Archivist), Tithe paid out a huge pile of Treasure, [Faerie Mastermind](https://manamap.seanmacrae.com/viz/index.html?cards=Faerie+Mastermind) kept the table drawing, Shabraz landed and grew. He swung into Steven's dragons and got commander damage through.
 - The mistake he named: holding the Treasure instead of casting the Humans in hand. They would have been flying blockers. He died at one life, a turn before a [Wheel of Fortune](https://manamap.seanmacrae.com/viz/index.html?cards=Wheel+of+Fortune) that was meant to turn it around.
 - Lessons that stay: spend the Treasure, and mulligan a hand with no play by the third turn.
 
-**What the games say together.**
-- Commanders first, wheels second (001, 002). Wheels finish, they do not start.
-- Slow to start (001, 002, 003, 005, 007). A land-heavy keep with no wheel and no payoff found nothing (004).
-- Discard is a cost (005, 006, 007).
-- Opponents outrun it: Alex's warp deck (004), the Goblin Storm deck (005), Teval (006), and the fast A table (008).
-- Holding removal while the table begs for it (008). Piloting, not the list.
-- Shabraz works the table (009).
-
-One line each for the older games: 001 (2026-10-06, no result): Sol Ring fast start, no removal, "fun, needs some finesse". 002 (2026-10-20, a loss): "too many wheels in the wheel deck". 003 (2026-10-25, no result): "slooooowwwww". 004 (2026-10-27, a loss, raced): the engine ran, no wheel came. 005 (2026-10-29, a loss): the Goblin Storm deck won. 006 (2026-11-03, a loss): Teval went infinite with no wheel in the digging. Games 001 to 007 were on lists before v3.0.0, and cards they name, such as Embercleave, Marauding Mako and Rielle, have left.
+The games together: commanders first, wheels finish and do not start; slow starts (001 to 007); opponents outrun it (004, 005, 006, 008); Shabraz works the table (009). One line each for the older games: 001 (2026-10-06, no result): Sol Ring fast start, no removal, "fun, needs some finesse". 002 (2026-10-20, a loss): "too many wheels in the wheel deck". 003 (2026-10-25, no result): "slooooowwwww". 004 (2026-10-27, a loss, raced): the engine ran, no wheel came. 005 (2026-10-29, a loss): the Goblin Storm deck won. 006 (2026-11-03, a loss): Teval went infinite with no wheel in the digging. Games 001 to 007 were on lists before v3.0.0, and games 008 and 009 on v3.0.0. Cards they name, such as Embercleave, Marauding Mako, Rielle, Torbran and Esper Sentinel, have left.
 
 ## Studies
 
@@ -295,7 +301,10 @@ One line each for the older games: 001 (2026-10-06, no result): Sol Ring fast st
 <!-- /ctx:gen studies -->
 
 ## Change history
+
 <!-- ctx:gen history -->
+- **v3.1.0 · V15** (2026-12-01) — in: Banishing Light, Big Score, Cascade Bluffs, Conspiracy Theorist, Counterspell, Delayed Blast Fireball, Generous Plunderer, Inti, Seneschal of the Sun …; out: Archmage Emeritus, Azorius Signet, Boros Signet, Brotherhood Regalia, Echo of Eons, Esper Sentinel, Fireshrieker, Gemstone Caverns …. _jaws-v1 merged: Jaws and the Treasure/Blood package, Krang, the A-table answers, Fiery Emancipation as the triple multiplier (study 056)_
+  - merge `jaws-v1`
 - **v3.0.0 · V14** (2026-11-10) — in: Archmage Emeritus, Boros Signet, Brainstorm, Echo of Eons, Enduring Curiosity, Esper Sentinel, Fellwar Stone, Fireshrieker …; out: Borrowed Knowledge, Cathartic Reunion, Faithless Looting, Fateful Showdown, Gleaming Splendor, Glint-Horn Buccaneer, Heartwarming Redemption, Idyllic Tutor …. _shabraz-v1 merged: Shabraz-first — card draw grows the flying shark, protection on landing, double strike to close_
   - merge `shabraz-v1` — sleeved 2026-11-10: 12 cards from the pilot's bulk, 9 printed proxies (Archmage Emeritus, Boros Signet, Brainstorm, Esper Sentinel, Shang-Chi, Slip Out the Back
   - played 2: 0W 2L
@@ -315,23 +324,17 @@ One line each for the older games: 001 (2026-10-06, no result): Sol Ring fast st
 - **v1.3.0 · V8** (2026-10-19) — in: Alhammarret's Archive, Big Score, Boros Charm, Campfire, Collective Defiance, Command Beacon, Fateful Showdown, Fevered Visions …; out: Adarkar Wastes, Calciform Pools, Containment Construct, Currency Converter, Drake Haven, Exotic Orchard, Improbable Alliance, Mana Geyser …. _torbran-v1 merged 2026-10-19: Torbran, three wheels that do something else (Collective Defiance, Fateful Showdown, Incendiary Command), Spider-Man, Lae'zel, Alhammarret's Archive, the answers (Silence_
   - merge `torbran-v1`: objective kill_by_6 read **met** — played on printed proxies from 2026-10-19; the unowned cards are on the order list (the pilot's call)
   - played 1: 0W 1L
-- **v1.2.0 · V7** (2026-10-06) — in: Faerie Mastermind, Jeska's Will, Mana Geyser, Razorkin Needlehead, Scrawling Crawler, Teferi's Protection; out: Enduring Curiosity, Generous Plunderer, Kefnet the Mindful, Silent Hallcreeper, Treasure Map, Waterbender Ascension. _merged and sleeved 2026-10-06_
-  - merge `momentum-v1`: objective forge.win_rate read **not resolvable** — Sleeved in paper 2026-10-06 by the pilot: Mana Geyser in hand; the other five ordered (ManaPool, 2026-10-06) and played as proxies until they arrive.
-  - played 1: 0W 0L
-- … 6 earlier version(s): `manamap pilot deck-version sharknado list`
+- … 7 earlier version(s): `manamap pilot deck-version sharknado list`
 <!-- /ctx:gen history -->
 
-**In development: jaws-v1 (opened 2026-11-14, studies 001 to 024).** The sleeved list stays v3.0.0 until Sean says otherwise. The branch is the list built for his restated strategy, and it changes the deck in four ways.
-- **Artifacts to sacrifice.** Jaws, Relentless Predator comes in for Fiery Emancipation: he pings the table whenever a Blood or Treasure token is sacrificed, and Sean likes him as the namesake shark. Big Score takes Torbran's slot for instant draw and Treasure. Ragavan, Nimble Pilferer replaces Magus of the Wheel for a cheap body that makes Treasure. Monument to Endurance replaces Esper Sentinel for a draw, a Treasure or a drain on each discard.
-- **More Humans and permanents, fewer wheels.** The Queen of Dale replaces Prince Imrahil, Conspiracy Theorist and Irencrag Pyromancer join, Longshot, Rebel Bowman and Inti, Seneschal of the Sun come in, and Unsettled Mariner takes a Human-and-Shark body. Time Reversal, Reforge the Soul, Winds of Change and Echo of Eons leave, the "too many wheels" answer.
-- **An answer for the A table.** Counterspell and Mana Drain replace Negate and Stubborn Denial so creature spells can be countered. Venser, Shaper Savant, Banishing Light and Delayed Blast Fireball cover Purphoros, Krenko and go-wide boards. Voracious Greatshark and Kozilek's Return came and went along the way.
-- **Doubling the draws.** Krang, the All-Powerful replaces Archmage Emeritus so every draw-caused trigger fires twice. Library of Leng lets a wheel discard go on top while the hand is kept.
+**v3.1.0, jaws-v1 (merged 2026-12-02, studies 001 to 057, sleeved).** Sean: "shabraz is sleeved up.. merge the branch to master, bump the version." Study 056 had already called it good to go. The list now fits his restated strategy in four ways.
+- **Artifacts to sacrifice.** Jaws, Ragavan, Generous Plunderer, Big Score and Monument to Endurance come in. Gratuitous Violence, Torbran and Time Reversal go for them.
+- **More Humans and permanents, fewer wheels.** The Queen of Dale, Conspiracy Theorist, Irencrag Pyromancer, Longshot, Inti, Unsettled Mariner and Ocelot Pride come in. Echo of Eons, Reforge the Soul, Winds of Change and Time Reversal leave, the "too many wheels" answer. Valeria Richards, Archmage Emeritus, Esper Sentinel and Lae'zel leave with them.
+- **An answer for the A table.** Counterspell and Mana Drain replace Negate and Stubborn Denial so creature spells can be countered. Venser, Banishing Light and Delayed Blast Fireball cover Purphoros, Krenko and go-wide boards.
+- **Doubling the draws.** Krang replaces Archmage Emeritus so every draw-caused trigger fires twice. Library of Leng lets a wheel discard go on top while the hand is kept.
+- **The mana.** Mind Stone, Azorius Signet, Boros Signet and Talisman of Progress leave, Fireshrieker and Brotherhood Regalia leave, and the lands change: Gemstone Caverns, Hengegate Pathway and Sunbillow Verge out, Cascade Bluffs and Temple of Epiphany in.
 
-Sean declined Tataru Taru and Path to Exile there, and said no change for Leitmotif Composer, Pip-Boy 3000, Thraben Inspector, Killmonger and the Enlightened Tutor idea. Study 006 is still open: the audit that asked which cards serve the strategy and which serve the old ping plan.
-
-**v3.0.0, shabraz-v1 (merged 2026-11-10, sleeved the same day).** Sean's direction from 2026-11-06, after game 007. One axis: card draw grows the flying shark, he is protected the moment he lands, then made big and evasive. In came the cheap draw and the Humans (Valeria Richards, Archmage Emeritus, Willie Lumpkin, Sokka, Shang-Chi, Esper Sentinel, Enduring Curiosity, Mask of Memory, Brainstorm, Echo of Eons, Time Reversal, Winds of Change), the protection (Swiftfoot Boots, Shelter, Slip Out the Back), the double strike (Fireshrieker, Lizard Blades) and more rocks (Boros Signet, Fellwar Stone, Talisman of Conviction), plus a second Island.
-
-Out went the wheel-and-burn engine and its helpers: Glint-Horn Buccaneer, Psychosis Crawler, Razorkin Needlehead, Marauding Mako, Rielle, Incendiary Command and Fateful Showdown, with the middling steady draw (Mind Spring, Rush of Knowledge, Prosperity, Borrowed Knowledge, Shattered Perception, Tolarian Winds, Heartwarming Redemption, Cathartic Reunion, Faithless Looting) and the Treasure side (Gleaming Splendor, Xorn, Zirda, Mirrormade). Lightning Greaves, Idyllic Tutor and Thought Vessel left too. The branch carries no objective and no cast proofs, so it rests on Sean's word and a reading of the oracle text. The pre-merge reading of Archmage Emeritus for Idyllic Tutor is Q044 below.
+Sean declined a long run of candidates on the branch; the studies list has them. Study 006, the audit of cards serving the old ping plan, is largely answered by the merge. v3.0.0 (shabraz-v1, 2026-11-10) went 0 and 2 in two games, both losses to fast tables, with Shabraz working the table in game 009.
 
 ## Open questions
 
@@ -359,22 +362,17 @@ Out went the wheel-and-burn engine and its helpers: Glint-Horn Buccaneer, Psycho
 - 19 dropped or killed: `manamap pilot queue list --deck sharknado --all`
 <!-- /ctx:gen queue -->
 
-Most of the numbered questions above were asked about older lists. Where they name Torbran, the red multipliers, the discard ping or a keep list, read them as history. These are things to test, not swaps.
+Most of the numbered questions above were asked about older lists. Where they name Torbran, Gratuitous Violence, the red multipliers, the discard ping, a keep list or a card now cut, read them as history. These are things to test, not swaps.
 
-**For the games on v3.0.0.**
+**For the first games on v3.1.0.**
+- Treasure and Jaws: does the list make enough Treasure and Blood to sacrifice that Jaws pings the table, or is Jaws a four-drop that sits in hand? The Numbers section's artifact-token and Jaws rows say how often they are drawn; the games say whether it was enough.
+- Krang: when Krang lands, do Shabraz and the draw Humans fire twice, and how fast do the wheels find him?
+- Creature spells at the A table: claim, Counterspell or Mana Drain answers Krenko or a Purphoros engine the turn it lands, where v3.0.0 could only answer it after it resolved. Expected: fewer games lost to one resolved engine. Needs games at the A table to see it.
+- The one-hit kill: claim, with Fiery Emancipation out and a large flying Shabraz, one connect takes a player out, so the finish is a single protected swing and not a race. Expected: games end on commander damage within a turn or two of the first big attack. The goldfish has no blockers, so this is a game question.
 - Protection on landing: when Shabraz lands, is a shield in hand, what was aimed at him, and did he survive?
-- Humans: do the cheap Humans carry counters in the air, and which ones draw?
-- Treasure: does the sleeved list make enough Treasure and artifacts to sacrifice to matter, or is that the half only jaws-v1 fills? The Numbers section's artifact-token row says how often one is drawn; the games say whether it was enough.
-- Permanents over wheels: when a game is lost with wheels in hand and little on the table, does Sean wish for a permanent instead? That tests his "too many wheels, not enough permanent spells".
-- Brallin: does casting him only as the fallback blocker keep the front door from being brittle?
-
-**Offered for the A table.**
-- Can the 99 answer a creature spell? Claim: with no counter for a creature spell, Krenko or a Purphoros engine that lands is answered only after it resolves. Expected: the jaws-v1 counters and Venser answer it the turn it lands. Needs games at the A table to see it.
-- Do the red multipliers earn a slot? Claim: Gratuitous Violence and Fiery Emancipation do little when Shabraz is the winner and Brallin is a side road. Expected: games that end on commander damage never need them. Sean has not called this; study 006 holds the audit.
-
-**From games 009 and earlier.**
-- Early blockers: does a hand with no creature by the third turn get mulliganed more often, or does the list want one more cheap body?
-- Wheel under the Sphinx: does Wheel of Fortune with Consecrated Sphinx out end a real game the way stack 009 does?
+- Permanents over wheels: with four wheels gone, when a game is lost, does Sean still wish for a permanent instead, or for one more wheel?
+- Early blockers: does a hand with no creature by the third turn get mulliganed, or do the cheap Humans and Ocelot Pride cover it?
+- Does one Fiery Emancipation, as the only multiplier, show up in time? It is a three-red-pip enchantment on a list whose red is cut from a thinner mana base.
 
 ## Context changelog
 
@@ -398,3 +396,4 @@ Most of the numbered questions above were asked about older lists. Where they na
 - 2026-11-11 · Keeper · pilot log 008: loss to Oliver's Krenko, piloting error, no deck changes; kill Krenko on sight
 - 2026-11-13 · Keeper · pilot log 009: loss at Steven's on v3.0.0; Shabraz worked the table; spend treasure on Humans as flying blockers
 - 2026-11-25 · Keeper · strategy rewrite: the pilot's 2026-11-25 vision (land the shark, draw to grow, flying Humans, Treasure, wheels, commander damage); no keep list; the red multipliers are the old ping plan; jaws-v1 described as the list in development
+- 2026-12-01 · Keeper · deck change: jaws-v1 merged as v3.1.0

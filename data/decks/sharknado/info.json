@@ -19,11 +19,12 @@
     "of": 19,
     "stale": [
       "frame",
-      "engine",
       "prose"
     ],
     "older_model": [],
-    "invalid": [],
+    "invalid": [
+      "engine"
+    ],
     "verified": true,
     "missing": [],
     "todo": []
@@ -10372,7 +10373,7 @@
   ],
   "handbook": {
     "list_sha": "48a37719c5fd",
-    "list_version": null,
+    "list_version": 15,
     "prose": {
       "written_for": "55ebf09cf33f",
       "current": false,
@@ -10400,7 +10401,12 @@
             "009"
           ],
           "on_current_list": false,
-          "names_gone": []
+          "names_gone": [
+            {
+              "card": "Esper Sentinel",
+              "left_at": 15
+            }
+          ]
         },
         {
           "games": [
@@ -10875,12 +10881,12 @@
     "top": []
   },
   "paper": {
-    "version": 14,
-    "sha": "772502a440bb",
-    "decklist_sha256": "55ebf09cf33fe6ea4303b8f4d0fec52a3237bb8b3e7cf90901f1ad3df5539969",
-    "built_at": "2026-11-10",
-    "note": "sleeved 2026-11-10: 12 cards from bulk, 9 printed proxies (to order), 2 Islands",
-    "release": "v3.0.0"
+    "version": 15,
+    "sha": "dd72e76a75a4",
+    "decklist_sha256": "48a37719c5fd1e02c13be00a71183225a81619a19ae9620f8159f9de32199820",
+    "built_at": "2026-12-01",
+    "note": "the pilot, 2026-12-02: 'shabraz is sleeved up' (proxies for 13 cards)",
+    "release": "v3.1.0"
   },
   "record": {
     "games": 9,
@@ -11324,13 +11330,11 @@
     "v": 2,
     "thesis": "Every card you draw is a +1/+1 counter on a commander that flies; the deck draws until Shabraz is big enough, then he connects once for 21 commander damage against one seat. Double strike, a draw between the strikes, or Gratuitous Violence plus Fiery Emancipation shrinks what 'big enough' means. Brallin is the discard half of the same wheel, a side road and not the plan.",
     "critic": "pass",
-    "reading_stale": false,
-    "lines": 29,
+    "reading_stale": true,
+    "lines": 40,
     "verified_lines": 3,
-    "components": 4,
-    "spof": [
-      "Brallin, Skyshark Rider"
-    ],
+    "components": 8,
+    "spof": [],
     "readers": {
       "forge": 99
     }
@@ -11502,7 +11506,7 @@
     "stale": true,
     "ran_on_decklist_sha256": "c9186bd9130848f6ed3457bf6b276929172070a203b661d4612771eb097e13e3",
     "ran_on_version": 9,
-    "current_version": null,
+    "current_version": 15,
     "runs_on_current_list": 0,
     "games": 40,
     "wins": 6,
@@ -11729,11 +11733,13 @@
     ]
   },
   "next": [
-    "stale: frame, engine, prose — regenerate against the current list (`/publish-deck` sequences it)",
-    "decklist.txt differs from every committed version — commit it so the log can stamp games against a version (`deck-version` will then show it)",
+    "1 artifact(s) fail their own gate (engine) — `deck-status sharknado` names them; fix before anything else reads them",
+    "stale: frame, prose — regenerate against the current list (`/publish-deck` sequences it)",
+    "DeckCheck copy is V14, sleeved is V15 — `manamap pilot deck-export sharknado --format moxfield`, paste it on DeckCheck, then `manamap pilot deck-link sharknado deckcheck <url>`",
     "DTI (2026-12-01) describes an older list — scan on DeckCheck, then `manamap pilot deckcheck sharknado --write`",
     "study 030 is open: Flare of Duplication (copy target instant or sorcery; free by sacrific — `manamap pilot study sharknado call 030 …`, then `install`",
     "study 006 is open: Audit: things seem sideways. The strategy, in the pilot's words: land  — `manamap pilot study sharknado call 006 …`, then `install`",
+    "engine.json's reading was written for another list — `/engine-reading sharknado` rewrites it over the computed graph",
     "open questions routed: diagnose ×9, goldfish ×7, parser ×2, research-strategy ×5, resolve-stack ×5",
     "merge 012 (voltron-v1) has 1 run(s) of the merged list at olivers-table — `decisions sharknado outcome` records predicted vs realised"
   ],
