@@ -14,11 +14,11 @@
    "name": "speed",
    "weight": 0.12,
    "weight_validity": 1.0,
-   "weight_effective": 0.1558,
+   "weight_effective": 0.1304,
    "sub_score": 70.0,
    "sub_ci": [
-    65.46,
-    74.49
+    65.5,
+    74.54
    ],
    "placement": 50.0,
    "anchor": 100.0,
@@ -48,11 +48,11 @@
    "name": "mana",
    "weight": 0.08,
    "weight_validity": 1.0,
-   "weight_effective": 0.1039,
+   "weight_effective": 0.087,
    "sub_score": 60.0,
    "sub_ci": [
-    55.46,
-    64.55
+    55.5,
+    64.5
    ],
    "placement": 33.33,
    "anchor": 100.0,
@@ -90,11 +90,11 @@
    "name": "resilience",
    "weight": 0.12,
    "weight_validity": 1.0,
-   "weight_effective": 0.1558,
+   "weight_effective": 0.1304,
    "sub_score": 62.0,
    "sub_ci": [
-    57.63,
-    66.5
+    57.53,
+    66.46
    ],
    "placement": 50.0,
    "anchor": 80.0,
@@ -129,7 +129,7 @@
    "name": "construction",
    "weight": 0.13,
    "weight_validity": 1.0,
-   "weight_effective": 0.1688,
+   "weight_effective": 0.1413,
    "sub_score": 74.29,
    "sub_ci": [
     74.29,
@@ -235,14 +235,53 @@
    ]
   },
   {
+   "name": "dti",
+   "weight": 0.15,
+   "weight_validity": 1.0,
+   "weight_effective": 0.163,
+   "sub_score": 83.33,
+   "sub_ci": [
+    78.0,
+    85.37
+   ],
+   "placement": 100.0,
+   "anchor": 58.33,
+   "method": "0.600·placement + 0.400·anchor (λ at n=7): placement of DeckCheck's score (of 96) within bracket 3; anchor = the mean of its twelve rubric grades (S 100, A 75, B 50, C 25, F 0); draw Normal(anchor, DTI_PRIOR_READ_SD = 4.0, a declared prior (one reading on this list)); an LLM's dated read of card quality, never ours",
+   "inputs": [
+    {
+     "figure": "dti.score",
+     "value": 40,
+     "ci95": null,
+     "n": 5,
+     "source": "deckcheck.json#readings[-1].score",
+     "decklist_sha256": "950e63a1ae0f35f953af09b6c4b1ab7059a24824194880516eec9758c4cb5f75"
+    },
+    {
+     "figure": "dti.rubric_mean",
+     "value": 58.33,
+     "ci95": null,
+     "n": 1,
+     "source": "deckcheck.json#readings[-1].benchmarks",
+     "decklist_sha256": "950e63a1ae0f35f953af09b6c4b1ab7059a24824194880516eec9758c4cb5f75"
+    }
+   ],
+   "citations": [
+    {
+     "kind": "skeleton",
+     "ref": "skeleton:dti",
+     "quote": "DeckCheck Threat Index"
+    }
+   ]
+  },
+  {
    "name": "table_record",
    "weight": 0.12,
    "weight_validity": 1.0,
-   "weight_effective": 0.1558,
+   "weight_effective": 0.1304,
    "sub_score": 37.46,
    "sub_ci": [
-    28.7,
-    57.58
+    28.38,
+    58.55
    ],
    "placement": 33.33,
    "anchor": 40.56,
@@ -271,10 +310,6 @@
  ],
  "withheld": [
   {
-   "component": "dti",
-   "reason": "the DeckCheck reading describes another list — `deckcheck edgar-vampires --write` after a rescan"
-  },
-  {
    "component": "pilot_feel",
    "reason": "0 surveyed game(s); 3 needed"
   },
@@ -297,16 +332,16 @@
  ],
  "context": {
   "dti": {
-   "score": 44,
+   "score": 40,
    "max_score": 96,
    "bracket": 3,
-   "as_of": "2026-11-11",
-   "stale_list": true
+   "as_of": "2026-12-01",
+   "stale_list": false
   },
   "floor_vs_target": "floor 3, target 3"
  },
  "decklist_sha256": "950e63a1ae0f35f953af09b6c4b1ab7059a24824194880516eec9758c4cb5f75",
- "fleet_sha": "d1b7a69b69f6",
+ "fleet_sha": "2f8f474fcb7f",
  "model_version": "fd483871b754",
  "spec_version": 2,
  "open_questions": [
@@ -366,24 +401,24 @@
   ],
   "iterations": 2
  },
- "code_score": 61.0,
- "score_point": 61.3,
- "score": 62.1,
+ "code_score": 65.7,
+ "score_point": 64.9,
+ "score": 65.5,
  "score_ci": [
-  56.3,
-  67.1
+  59.4,
+  70.5
  ],
- "grade": "C",
+ "grade": "B",
  "grade_range": [
   "C",
   "B"
  ],
- "grade_display": "C",
+ "grade_display": "B",
  "grade_probabilities": {
   "A": 0.0,
-  "B": 0.185,
-  "C": 0.814,
-  "D": 0.002,
+  "B": 0.569,
+  "C": 0.431,
+  "D": 0.0,
   "F": 0.0
  },
  "uncertainty": {
@@ -400,70 +435,138 @@
  "sensitivity": {
   "leave_one_out": {
    "speed": {
-    "score": 59.7,
+    "score": 64.1,
     "grade": "C"
    },
    "mana": {
-    "score": 61.4,
-    "grade": "C"
+    "score": 65.3,
+    "grade": "B"
    },
    "resilience": {
-    "score": 61.2,
-    "grade": "C"
+    "score": 65.3,
+    "grade": "B"
    },
    "construction": {
-    "score": 58.6,
+    "score": 63.3,
+    "grade": "C"
+   },
+   "dti": {
+    "score": 61.3,
     "grade": "C"
    },
    "table_record": {
-    "score": 65.7,
+    "score": 69.0,
     "grade": "B"
    },
    "judgment": {
-    "score": 61.0,
-    "grade": "C"
+    "score": 65.7,
+    "grade": "B"
    }
   },
   "flips": [
    {
     "component": "table_record",
-    "share_now": 0.156,
-    "share_at_flip": 0.024,
+    "share_now": 0.13,
+    "share_at_flip": 0.127,
     "boundary": 65,
     "grade_at_flip": "B",
     "direction": "lower"
    },
    {
+    "component": "dti",
+    "share_now": 0.163,
+    "share_at_flip": 0.168,
+    "boundary": 65,
+    "grade_at_flip": "B",
+    "direction": "raise"
+   },
+   {
     "component": "construction",
-    "share_now": 0.169,
-    "share_at_flip": 0.406,
+    "share_now": 0.141,
+    "share_at_flip": 0.152,
     "boundary": 65,
     "grade_at_flip": "B",
     "direction": "raise"
    },
    {
     "component": "speed",
-    "share_now": 0.156,
-    "share_at_flip": 0.515,
+    "share_now": 0.13,
+    "share_at_flip": 0.15,
     "boundary": 65,
     "grade_at_flip": "B",
     "direction": "raise"
+   },
+   {
+    "component": "mana",
+    "share_now": 0.087,
+    "share_at_flip": 0.065,
+    "boundary": 65,
+    "grade_at_flip": "B",
+    "direction": "lower"
+   },
+   {
+    "component": "judgment",
+    "share_now": 0.217,
+    "share_at_flip": 0.186,
+    "boundary": 65,
+    "grade_at_flip": "B",
+    "direction": "lower"
+   },
+   {
+    "component": "resilience",
+    "share_now": 0.13,
+    "share_at_flip": 0.095,
+    "boundary": 65,
+    "grade_at_flip": "B",
+    "direction": "lower"
    }
   ]
  },
  "concordance": {
-  "level": "concordant",
+  "level": "mixed",
   "instruments": {
    "construction": 3.0,
-   "judgment": 6.0,
+   "dti": 1.0,
+   "judgment": 5.0,
    "mana": 5.0,
    "resilience": 4.0,
    "speed": 4.0,
    "table_record": 3.0
   },
   "of": 7,
-  "spread": 0.333,
-  "outliers": [],
+  "spread": 0.667,
+  "outliers": [
+   {
+    "instrument": "construction",
+    "rank": 3.0,
+    "side": "better"
+   },
+   {
+    "instrument": "dti",
+    "rank": 1.0,
+    "side": "better"
+   },
+   {
+    "instrument": "table_record",
+    "rank": 3.0,
+    "side": "better"
+   },
+   {
+    "instrument": "mana",
+    "rank": 5.0,
+    "side": "worse"
+   },
+   {
+    "instrument": "resilience",
+    "rank": 4.0,
+    "side": "worse"
+   },
+   {
+    "instrument": "speed",
+    "rank": 4.0,
+    "side": "worse"
+   }
+  ],
   "group": {
    "kendall_w": 0.133,
    "p": 0.8272,
@@ -472,7 +575,7 @@
    "n": 7
   }
  },
- "resolution": "the 90% interval spans 1 grade boundary (65); concordance concordant",
+ "resolution": "the 90% interval spans 1 grade boundary (65); concordance mixed",
  "judgment": {
   "sub_score": 62,
   "argument": "The measured components miss that this list has never been played. The record is 1 wins in 6 games, all on older lists, so it grades the deck before the refactor. The Threat Index describes another list, there is no survey and no Forge run on this one. The goldfish clock (0.563 by turn eight) cannot see blockers or removal. Construction already scores the draw, sweeper and protection counts, so I do not credit those again. What the counts do not carry is whether the engine closes. The proved lines show it can: Skullclamp draw behind Teysa, one eminence trigger doubled through both doublers, and Kalitas on the pilot's own wipe. The thesis prices a Bloodletter turn at 28 across a 40-life pod (stack 018). The pilot's own words, blood drain, life gain, action at a distance, ferocious, are met on paper. But a proof shows a line is legal, not how often it happens, and the engine's own odds are poor: a converter is drawn by turn three 0.32 of the time, and the whole line is live then 0.10 of the time. None of it has met a table on this list, and the log's old complaint (ran out of steam on card draw) is untested against it. So I sit a point above the measured composite for the unmeasured engine, and no higher.",
@@ -533,32 +636,32 @@
    "spec_sha": "fd483871b754"
   },
   "weight": 0.2,
-  "weight_effective": 0.2597,
+  "weight_effective": 0.2174,
   "sub_ci": [
-   54.0,
-   69.83
+   53.6,
+   70.27
   ]
  },
  "rank": {
-  "position": 6,
+  "position": 2,
   "of": 7,
   "group": [
    "heliod",
+   "edgar-vampires",
    "meren-recursion",
-   "sharknado",
    "ur-dragon",
    "gishath",
-   "edgar-vampires",
+   "sharknado",
    "goblin-storm"
   ],
   "acceptability": {
-   "1": 0.002,
-   "2": 0.029,
-   "3": 0.105,
-   "4": 0.241,
-   "5": 0.285,
-   "6": 0.274,
-   "7": 0.063
+   "1": 0.122,
+   "2": 0.272,
+   "3": 0.168,
+   "4": 0.202,
+   "5": 0.183,
+   "6": 0.049,
+   "7": 0.006
   },
   "basis": {
    "edgar-vampires": "this document",
@@ -570,13 +673,13 @@
    "ur-dragon": "rating.json judgment"
   },
   "scores": {
-   "heliod": 70.6,
-   "meren-recursion": 67.4,
-   "sharknado": 67.4,
-   "ur-dragon": 63.1,
-   "gishath": 62.4,
-   "edgar-vampires": 62.1,
-   "goblin-storm": 54.8
+   "heliod": 69.8,
+   "edgar-vampires": 65.5,
+   "meren-recursion": 64.6,
+   "ur-dragon": 64.0,
+   "gishath": 63.5,
+   "sharknado": 56.9,
+   "goblin-storm": 54.6
   }
  }
 }

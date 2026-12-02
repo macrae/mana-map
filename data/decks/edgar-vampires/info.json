@@ -18,7 +18,9 @@
     "of": 19,
     "stale": [],
     "older_model": [],
-    "invalid": [],
+    "invalid": [
+      "CONTEXT.md"
+    ],
     "verified": true,
     "missing": [],
     "todo": []
@@ -11163,40 +11165,40 @@
     "within_target": true
   },
   "deckcheck": {
-    "score": 44,
+    "score": 40,
     "max_score": 96,
     "bracket": 3,
-    "as_of": "2026-11-11",
-    "source_updated_at": "2026-11-05T20:36:21.124616+00:00",
+    "as_of": "2026-12-01",
+    "source_updated_at": "2026-12-02T00:46:19.645687+00:00",
     "url": "https://deckcheck.co/app/decklist/qb9leISdSZX6",
-    "stale_list": true,
-    "readings_n": 4,
+    "stale_list": false,
+    "readings_n": 5,
     "omni": {
       "benchmarks": {
         "A1": "A",
-        "A2": "S",
-        "I1": "B",
+        "A2": "A",
+        "I1": "C",
         "I2": "B",
         "P1": "A",
         "P2": "B",
         "P3": "B",
-        "R1": "A",
+        "R1": "B",
         "R2": "A",
-        "S1": "B",
-        "S2": "A",
-        "S3": "S"
+        "S1": "A",
+        "S2": "B",
+        "S3": "B"
       },
-      "decklist_sha256": "1df3a33540a6148a34c9476182cba433c2574ae4f8895c42471b5008d5c4df82",
+      "decklist_sha256": "950e63a1ae0f35f953af09b6c4b1ab7059a24824194880516eec9758c4cb5f75",
       "median_bracket": 3,
-      "median_score": 44,
+      "median_score": 40,
       "n": 1,
       "rule": "median_low per benchmark, score and bracket over readings of this exact list — DeckCheck's Omni-Score rule applied to OUR readings; their formula is unpublished and this is not their figure"
     },
     "floor_vs_dti": {
       "floor": 3,
-      "floor_decklist_sha256": "1df3a33540a6148a34c9476182cba433c2574ae4f8895c42471b5008d5c4df82",
+      "floor_decklist_sha256": "950e63a1ae0f35f953af09b6c4b1ab7059a24824194880516eec9758c4cb5f75",
       "floor_name": "Upgraded",
-      "reading_as_of": "2026-11-11",
+      "reading_as_of": "2026-12-01",
       "relation": "equal",
       "their_bracket": 3
     },
@@ -12086,7 +12088,7 @@
     ]
   },
   "next": [
-    "DTI (2026-11-11) describes an older list — scan on DeckCheck, then `manamap pilot deckcheck edgar-vampires --write`",
+    "1 artifact(s) fail their own gate (CONTEXT.md) — `deck-status edgar-vampires` names them; fix before anything else reads them",
     "1 logged game(s) not yet debriefed (007) — `/debrief edgar-vampires`",
     "open questions routed: diagnose ×11, goldfish ×5, parser ×1, research-strategy ×7, resolve-stack ×7"
   ],

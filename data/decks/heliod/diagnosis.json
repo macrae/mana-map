@@ -275,7 +275,7 @@
         "count": 8,
         "thinnest": false,
         "measured_rate": 0.906,
-        "reading": "Table draw is online in 0.906 of games, at a mean turn of 3.219. Only the held-interaction group (0.912) reads higher. Scrawling Crawler is one of the eight, and study 011 approves cutting it, so the group will fall to seven."
+        "reading": "Table draw is online in 0.906 of games, at a mean turn of 3.219. Two groups read higher: protection (0.915) and held interaction (0.912). Scrawling Crawler is one of the eight, and study 011 approves cutting it, so the group will fall to seven."
       },
       {
         "role": "payoff",
@@ -355,12 +355,13 @@
           "Leyline of Anticipation",
           "Clever Concealment",
           "Dawn's Truce",
-          "Spellskite"
+          "Spellskite",
+          "Teferi, Time Raveler"
         ],
-        "count": 7,
+        "count": 8,
         "thinnest": false,
-        "measured_rate": 0.892,
-        "reading": "Heliod is protected, or flash comes without him, in 0.892 of games."
+        "measured_rate": 0.915,
+        "reading": "Heliod is protected, or flash comes without him, in 0.915 of games (0.736 by turn six). Teferi, Time Raveler is now in the group. His +1 grants sorcery-speed flash, and stacks 007 and 010 are checker-passed."
       },
       {
         "role": "protection",
@@ -584,7 +585,7 @@
       {
         "where": "axes[*].measured",
         "status": "supported",
-        "note": "Round 3. validate-diagnosis OK. I spot-checked that every round-2 fix persists: axes[3] adequate with the per-card reading, axes[14] recon minority keeps, engine.components[1] 0.555, add_candidates[0] 'narrows … does not close', lean_into[1] trades, and gaps[4] with study 011. All 16 axis verdicts and measured values are unchanged, and they match deck-audit on decklist af955bed… as in rounds 1 and 2."
+        "note": "Round 4. validate-diagnosis OK. I re-ran deck-audit on decklist af955bed…, and goldfish_metrics.json is current for that sha after the re-run. All 16 axis values and verdicts are unchanged, and they match the audit. The goldfish figures quoted elsewhere hold after the re-run: approach 0.486 of kill 0.644 by T10, first cast by T6 0.227, median win turn 9, flipped by T6 0.87, land drops 0.896, 0.778 and 0.606. All ten other engine components still equal the audit's sizes and rates (0.906, 0.774, 0.791, 0.834, 0.495, 0.804, 0.912, 0.522, 0.308; 0.555 by T6)."
       },
       {
         "where": "axes[3]",
@@ -652,11 +653,21 @@
         "note": "Round 3. I read stacks 008 and 009, both checker verdict pass with no unsupported findings. 008 final_state: Approach {W}, Remand {U}, Approach {W} = '{U}{W}{W} of 12 available', win in the first opponent's end step. 009 final_state: 'Net cost of the line: {W} + {U}{U} + {W} = four mana and Venser, at instant speed in an opponent's end step', a win. Both cite 118.7a: a generic reduction touches only generic mana. The doctor's figures match exactly. 'The cost rises by one generic for each opponent draw short of six' is arithmetic on the same 601.2f and 118.7a the stacks quote ({6}{W} minus k). The answer keeps the honest limit: whether six draws arrive in one window is still the 0.57 vs 0.227 access-to-cast gap, a table question. Remand, Venser, Vision Skeins and Sol Ring are in the 99."
       },
       {
+        "where": "engine.components[6]",
+        "status": "supported",
+        "note": "Round 4. The audit target 'Heliod protected, or a flash grant that does not need him' now has one component of 8 cards: the previous seven plus Teferi, Time Raveler. Its measured values are assembled_rate 0.915 and by_turn_6_rate 0.736, and goldfish_metrics targets agree (0.915, 0.736, mean turn 3.294). The diagnosis's count 8, rate 0.915 and 0.736 by turn six match. Teferi's oracle +1 reads 'you may cast sorcery spells as though they had flash', so 'sorcery-speed flash' is loose wording for a flash grant on sorceries, and Approach is a sorcery. Stacks 007 and 010 are both checker verdict pass with Teferi on board. 007 is the relevant one (Approach at instant speed under Teferi). 010 is the draw loop and proves nothing about protection; citing it is harmless but adds nothing."
+      },
+      {
+        "where": "engine.components[0]",
+        "status": "supported",
+        "note": "Round 4. 'Two groups read higher: protection (0.915) and held interaction (0.912)' is right. Enumerating every audit target's assembled_rate against table draw's 0.906, only 0.915 (protection) and 0.912 (interaction) exceed it."
+      },
+      {
         "where": "axes[0], axes[1], axes[2], axes[6], axes[7], axes[8], axes[10]-axes[13], axes[15] citations",
         "status": "supported",
         "note": "Readings and quotes are unchanged from round 1, where I fetched every cited strategy section and found each quote verbatim and used inside its section's context."
       }
     ],
-    "iterations": 3
+    "iterations": 4
   }
 }

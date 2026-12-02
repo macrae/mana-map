@@ -14,10 +14,10 @@
    "name": "speed",
    "weight": 0.12,
    "weight_validity": 1.0,
-   "weight_effective": 0.1558,
+   "weight_effective": 0.1304,
    "sub_score": 100.0,
    "sub_ci": [
-    95.43,
+    95.45,
     100.0
    ],
    "placement": 100.0,
@@ -48,10 +48,10 @@
    "name": "mana",
    "weight": 0.08,
    "weight_validity": 1.0,
-   "weight_effective": 0.1039,
+   "weight_effective": 0.087,
    "sub_score": 100.0,
    "sub_ci": [
-    95.42,
+    95.46,
     100.0
    ],
    "placement": 100.0,
@@ -90,11 +90,11 @@
    "name": "resilience",
    "weight": 0.12,
    "weight_validity": 1.0,
-   "weight_effective": 0.1558,
+   "weight_effective": 0.1304,
    "sub_score": 47.0,
    "sub_ci": [
-    42.47,
-    51.51
+    42.43,
+    51.48
    ],
    "placement": 25.0,
    "anchor": 80.0,
@@ -129,7 +129,7 @@
    "name": "construction",
    "weight": 0.13,
    "weight_validity": 1.0,
-   "weight_effective": 0.1688,
+   "weight_effective": 0.1413,
    "sub_score": 75.0,
    "sub_ci": [
     75.0,
@@ -235,14 +235,53 @@
    ]
   },
   {
+   "name": "dti",
+   "weight": 0.15,
+   "weight_validity": 1.0,
+   "weight_effective": 0.163,
+   "sub_score": 20.83,
+   "sub_ci": [
+    18.61,
+    25.99
+   ],
+   "placement": 0.0,
+   "anchor": 52.08,
+   "method": "0.600·placement + 0.400·anchor (λ at n=7): placement of DeckCheck's score (of 96) within bracket 3; anchor = the mean of its twelve rubric grades (S 100, A 75, B 50, C 25, F 0); draw Normal(anchor, DTI_PRIOR_READ_SD = 4.0, a declared prior (one reading on this list)); an LLM's dated read of card quality, never ours",
+   "inputs": [
+    {
+     "figure": "dti.score",
+     "value": 33,
+     "ci95": null,
+     "n": 6,
+     "source": "deckcheck.json#readings[-1].score",
+     "decklist_sha256": "55ebf09cf33fe6ea4303b8f4d0fec52a3237bb8b3e7cf90901f1ad3df5539969"
+    },
+    {
+     "figure": "dti.rubric_mean",
+     "value": 52.08,
+     "ci95": null,
+     "n": 1,
+     "source": "deckcheck.json#readings[-1].benchmarks",
+     "decklist_sha256": "55ebf09cf33fe6ea4303b8f4d0fec52a3237bb8b3e7cf90901f1ad3df5539969"
+    }
+   ],
+   "citations": [
+    {
+     "kind": "skeleton",
+     "ref": "skeleton:dti",
+     "quote": "DeckCheck Threat Index"
+    }
+   ]
+  },
+  {
    "name": "table_record",
    "weight": 0.12,
    "weight_validity": 1.0,
-   "weight_effective": 0.1558,
+   "weight_effective": 0.1304,
    "sub_score": 13.18,
    "sub_ci": [
-    14.08,
-    35.19
+    13.97,
+    35.14
    ],
    "placement": 0.0,
    "anchor": 23.06,
@@ -271,10 +310,6 @@
  ],
  "withheld": [
   {
-   "component": "dti",
-   "reason": "the DeckCheck reading describes another list — `deckcheck sharknado --write` after a rescan"
-  },
-  {
    "component": "pilot_feel",
    "reason": "0 surveyed game(s); 3 needed"
   },
@@ -297,16 +332,16 @@
  ],
  "context": {
   "dti": {
-   "score": 39,
+   "score": 33,
    "max_score": 96,
    "bracket": 3,
-   "as_of": "2026-10-28",
-   "stale_list": true
+   "as_of": "2026-12-01",
+   "stale_list": false
   },
   "floor_vs_target": "floor 3, target 3"
  },
  "decklist_sha256": "55ebf09cf33fe6ea4303b8f4d0fec52a3237bb8b3e7cf90901f1ad3df5539969",
- "fleet_sha": "d1b7a69b69f6",
+ "fleet_sha": "2f8f474fcb7f",
  "model_version": "fd483871b754",
  "spec_version": 2,
  "open_questions": [
@@ -319,56 +354,61 @@
    "settled_by": "diagnose"
   }
  ],
- "iterations": 3,
+ "iterations": 2,
  "verifier": {
   "verdict": "pass",
   "findings": [
    {
-    "where": "scorecard",
-    "status": "supported",
-    "note": "validate-rating OK; re-run scorecard identical to rating.json on components, withheld, code_score, score_point, bracket, limits, uncertainty, sensitivity."
-   },
-   {
     "where": "judgment.sub_score",
     "status": "supported",
-    "note": "69 equals code_score 69.0: no gap is claimed, so nothing needs a figure. The argument says outright that neither the speed oversell nor the table_record undersell is sized by the record, and claims no cancel."
+    "note": "56 vs code_score 55.7: no gap claimed; nothing cited argues one."
    },
    {
     "where": "judgment.argument",
     "status": "supported",
-    "note": "All four outliers addressed: mana (explicitly not claimed to oversell; logs 003 and 007 read correctly as a superseded list and a commander-tax complaint), speed (turn-four clock from log 008, a cited unmeasured fact, flagged as one night's table; B-team 6-7 clock in the same note is not hidden but the claim is not used to move the number), resilience (16 cards / 3 of 5 classes / 0 sweepers match the inputs, not overruled), table_record (0/5, only game 008 is on v3.0.0, sha matches, not lifted)."
+    "note": "Counts now match log.jsonl: six decided games, all losses (002,004,005,006,008,009); two on the current sha 55ebf09c (008, 009). Every outlier (construction, mana, speed, dti, resilience, table_record) is addressed by a stated limit or a plain non-explanation, no cancel claimed, no restated figure."
    },
    {
-    "where": "judgment.citations",
+    "where": "judgment.citations[3]",
     "status": "supported",
-    "note": "Log 008 '100% piloting error' and the turn-four sentence are verbatim and in context (game 3, removal held, Krenko). Log 003 'got mana starved one round' and log 007 'clunky and slow as hell' are verbatim and correctly characterized. Skeleton quotes match the components."
+    "note": "'0 wins in 6 games' matches the table_record component."
+   },
+   {
+    "where": "judgment.citations[5..8]",
+    "status": "supported",
+    "note": "log:008 and log:009 quotes are verbatim and read in context (009: mulligan, missed land drop, died at 1 life, pilot happy with the deck)."
+   },
+   {
+    "where": "components, withheld, code_score, score_point, bracket, limits, uncertainty, sensitivity",
+    "status": "supported",
+    "note": "Re-run identical on all compared keys; validate-rating passes."
    },
    {
     "where": "open_questions",
     "status": "supported",
-    "note": "Neither is answered by the skeleton or artifacts: Shabraz survival on v3.0.0 needs more games (rate), and whether a turn-four table punishes the sweeper gap is a diagnose question."
+    "note": "Answerable by rate and diagnose; not answered by the artifacts."
    }
   ],
-  "iterations": 3
+  "iterations": 2
  },
- "code_score": 64.9,
- "score_point": 65.9,
- "score": 67.4,
+ "code_score": 55.7,
+ "score_point": 55.8,
+ "score": 56.9,
  "score_ci": [
-  56.0,
-  77.5
+  45.8,
+  67.7
  ],
- "grade": "B",
+ "grade": "C",
  "grade_range": [
-  "C",
+  "D",
   "B"
  ],
- "grade_display": "C–B",
+ "grade_display": "D–B",
  "grade_probabilities": {
-  "A": 0.012,
-  "B": 0.628,
-  "C": 0.353,
-  "D": 0.007,
+  "A": 0.0,
+  "B": 0.116,
+  "C": 0.734,
+  "D": 0.15,
   "F": 0.0
  },
  "uncertainty": {
@@ -385,78 +425,82 @@
  "sensitivity": {
   "leave_one_out": {
    "speed": {
-    "score": 59.6,
-    "grade": "C"
+    "score": 49.1,
+    "grade": "D"
    },
    "mana": {
-    "score": 62.0,
+    "score": 51.5,
     "grade": "C"
    },
    "resilience": {
-    "score": 69.4,
-    "grade": "B"
+    "score": 57.1,
+    "grade": "C"
    },
    "construction": {
-    "score": 64.1,
+    "score": 52.6,
+    "grade": "C"
+   },
+   "dti": {
+    "score": 62.6,
     "grade": "C"
    },
    "table_record": {
-    "score": 75.7,
-    "grade": "B"
+    "score": 62.1,
+    "grade": "C"
    },
    "judgment": {
-    "score": 64.9,
+    "score": 55.7,
     "grade": "C"
    }
   },
   "flips": [
    {
+    "component": "speed",
+    "share_now": 0.13,
+    "share_at_flip": 0.017,
+    "boundary": 50,
+    "grade_at_flip": "D",
+    "direction": "lower"
+   },
+   {
     "component": "table_record",
-    "share_now": 0.156,
-    "share_at_flip": 0.171,
-    "boundary": 65,
-    "grade_at_flip": "C",
+    "share_now": 0.13,
+    "share_at_flip": 0.248,
+    "boundary": 50,
+    "grade_at_flip": "D",
     "direction": "raise"
    },
    {
-    "component": "speed",
-    "share_now": 0.156,
-    "share_at_flip": 0.133,
-    "boundary": 65,
-    "grade_at_flip": "C",
-    "direction": "lower"
+    "component": "dti",
+    "share_now": 0.163,
+    "share_at_flip": 0.301,
+    "boundary": 50,
+    "grade_at_flip": "D",
+    "direction": "raise"
    },
    {
     "component": "mana",
-    "share_now": 0.104,
-    "share_at_flip": 0.079,
+    "share_now": 0.087,
+    "share_at_flip": 0.278,
     "boundary": 65,
-    "grade_at_flip": "C",
-    "direction": "lower"
-   },
-   {
-    "component": "resilience",
-    "share_now": 0.156,
-    "share_at_flip": 0.198,
-    "boundary": 65,
-    "grade_at_flip": "C",
+    "grade_at_flip": "B",
     "direction": "raise"
    },
    {
     "component": "construction",
-    "share_now": 0.169,
-    "share_at_flip": 0.083,
+    "share_now": 0.141,
+    "share_at_flip": 0.554,
     "boundary": 65,
-    "grade_at_flip": "C",
-    "direction": "lower"
+    "grade_at_flip": "B",
+    "direction": "raise"
    },
    {
-    "component": "judgment",
-    "share_now": 0.26,
-    "share_at_flip": 0.033,
-    "boundary": 65,
-    "grade_at_flip": "C",
-    "direction": "lower"
+    "component": "resilience",
+    "share_now": 0.13,
+    "share_at_flip": 0.702,
+    "boundary": 50,
+    "grade_at_flip": "D",
+    "direction": "raise"
    }
   ]
  },
@@ -464,7 +508,8 @@
   "level": "divergent",
   "instruments": {
    "construction": 2.0,
-   "judgment": 3.0,
+   "dti": 6.0,
+   "judgment": 6.0,
    "mana": 1.0,
    "resilience": 6.0,
    "speed": 1.0,
@@ -474,6 +519,11 @@
   "spread": 0.833,
   "outliers": [
    {
+    "instrument": "construction",
+    "rank": 2.0,
+    "side": "better"
+   },
+   {
     "instrument": "mana",
     "rank": 1.0,
     "side": "better"
@@ -482,6 +532,11 @@
     "instrument": "speed",
     "rank": 1.0,
     "side": "better"
+   },
+   {
+    "instrument": "dti",
+    "rank": 6.0,
+    "side": "worse"
    },
    {
     "instrument": "resilience",
@@ -502,10 +557,10 @@
    "n": 7
   }
  },
- "resolution": "the 90% interval spans 1 grade boundary (65); concordance divergent",
+ "resolution": "the 90% interval spans 2 grade boundaries (65, 50); concordance divergent",
  "judgment": {
-  "sub_score": 69,
-  "argument": "The measured components miss two things. First, speed and mana are the better-side outliers, but kill_by_turn_8 of 0.958 is an unopposed goldfish with no blockers and no removal. The pilot's note on the latest pod says its opponents aim to win around turn four. That is one night's table, so I rank no table across the fleet, but against a turn-four pod an eight-turn kill is a ceiling I cannot spend, so speed oversells. Mana is different: its inputs do not depend on the opponents' clock. The pilot's notes say \"got mana starved one round\" on an earlier list and \"clunky and slow as hell\" on the next, but the first is one round on a superseded list and the second is about two commanders' tax and a laborious loot, not land drops. I do not claim mana oversells. Second, table_record reads 0 wins in 5 games, mostly earlier lists. The one v3.0.0 game was lost to what the pilot calls 100% piloting error, so I do not lift on it. Resilience counts 16 answer cards but 3 of 5 classes and 0 sweepers, and I do not overrule it. The record does not size either gap, and the sensitivity figures show they are not symmetric, so I claim no cancel and sit at the code score of 69. Why not higher: no game shows Shabraz landing, living and winning. Why not lower: the one real v3.0.0 loss had the answers in hand.",
+  "sub_score": 56,
+  "argument": "The measured components split this deck wide, and the record explains only some of it. Speed reads best: kill_by_turn_8 is an unopposed goldfish with no blockers and no removal, and log 008 says opponents aim to win around turn four, so it is a ceiling I cannot spend. Mana reads best too. The log's mana complaints on superseded lists are not evidence, but game 009 is on the current list: a mulligan, a missed land drop, and no creature until about turn four. That is one game, and its keep was land-heavy with no early creatures, so it points at early plays, not land count; I do not say mana oversells. Construction is counts against a cited band: interaction under and 0 sweepers. It measures capacity, so I do not lift on it. DeckCheck's Threat Index, 33 of 96, is one LLM read of card quality; no game confirms or refutes it, so it stays at the measured score. Resilience counts 16 answer cards but 3 of 5 classes; I do not overrule it. Table record is 0 wins in 6 games. Two are on the current list: 008, a piloting error by the pilot's word, and 009, a loss at 1 life one turn before a Wheel comeback, with the pilot happy with the deck. Neither sinks nor lifts it. I claim no cancel between high and low instruments, and sit at the code score: no unmeasured fact moves it either way.",
   "citations": [
    {
     "kind": "skeleton",
@@ -514,8 +569,18 @@
    },
    {
     "kind": "skeleton",
+    "ref": "skeleton:construction",
+    "quote": "anchor only"
+   },
+   {
+    "kind": "skeleton",
+    "ref": "skeleton:dti",
+    "quote": "DeckCheck Threat Index"
+   },
+   {
+    "kind": "skeleton",
     "ref": "skeleton:table_record",
-    "quote": "0 wins in 5 games"
+    "quote": "0 wins in 6 games"
    },
    {
     "kind": "skeleton",
@@ -534,13 +599,13 @@
    },
    {
     "kind": "log",
-    "ref": "log:003",
-    "quote": "got mana starved one round"
+    "ref": "log:009",
+    "quote": "Mulliganed once."
    },
    {
     "kind": "log",
-    "ref": "log:007",
-    "quote": "clunky and slow as hell"
+    "ref": "log:009",
+    "quote": "He is happy with how the deck worked and how it piloted."
    }
   ],
   "against": {
@@ -548,32 +613,32 @@
    "spec_sha": "fd483871b754"
   },
   "weight": 0.2,
-  "weight_effective": 0.2597,
+  "weight_effective": 0.2174,
   "sub_ci": [
-   60.65,
-   76.99
+   48.18,
+   64.18
   ]
  },
  "rank": {
-  "position": 3,
+  "position": 6,
   "of": 7,
   "group": [
    "heliod",
+   "edgar-vampires",
    "meren-recursion",
-   "sharknado",
    "ur-dragon",
    "gishath",
-   "edgar-vampires",
+   "sharknado",
    "goblin-storm"
   ],
   "acceptability": {
-   "1": 0.312,
-   "2": 0.152,
-   "3": 0.184,
-   "4": 0.119,
-   "5": 0.112,
-   "6": 0.096,
-   "7": 0.024
+   "1": 0.029,
+   "2": 0.022,
+   "3": 0.043,
+   "4": 0.064,
+   "5": 0.083,
+   "6": 0.444,
+   "7": 0.317
   },
   "basis": {
    "edgar-vampires": "rating.json judgment",
@@ -585,13 +650,13 @@
    "ur-dragon": "rating.json judgment"
   },
   "scores": {
-   "heliod": 70.6,
-   "meren-recursion": 67.4,
-   "sharknado": 67.4,
-   "ur-dragon": 63.1,
-   "gishath": 62.4,
-   "edgar-vampires": 62.1,
-   "goblin-storm": 54.8
+   "heliod": 69.8,
+   "edgar-vampires": 65.5,
+   "meren-recursion": 64.6,
+   "ur-dragon": 64.0,
+   "gishath": 63.5,
+   "sharknado": 56.9,
+   "goblin-storm": 54.6
   }
  }
 }

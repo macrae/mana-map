@@ -93,7 +93,7 @@ Goldfish, 10,000 seeded games, measured on v2.0.0 (V13), 2026-12-01. Each group 
 - Free or cheap interaction held: **74%**
 - An X-spell finisher drawn (the mana sink the discount pays for): **61%**
 - Win condition access (Approach, or a tutor that can actually find a sorcery): **57%**
-- Heliod protected, or a flash grant that does not need him: **69%**
+- Heliod protected, or a flash grant that does not need him: **74%**
 - A body that can block the SEAT THAT KILLS US (giada-angels took 39 of heliod's 53 damage eliminations in run 996adb84; Kefnet needs seven cards in hand to block): **15%**
 - A taxer down (attackers pay, flying or not): **28%**
 - share of opening sevens the model would keep: **77%**

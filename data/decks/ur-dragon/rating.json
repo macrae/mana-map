@@ -17,8 +17,8 @@
    "weight_effective": 0.1304,
    "sub_score": 80.0,
    "sub_ci": [
-    75.56,
-    84.58
+    75.52,
+    84.54
    ],
    "placement": 66.67,
    "anchor": 100.0,
@@ -51,8 +51,8 @@
    "weight_effective": 0.087,
    "sub_score": 45.0,
    "sub_ci": [
-    40.46,
-    49.46
+    40.43,
+    49.53
    ],
    "placement": 8.33,
    "anchor": 100.0,
@@ -93,7 +93,7 @@
    "weight_effective": 0.1304,
    "sub_score": 92.0,
    "sub_ci": [
-    87.39,
+    87.5,
     92.0
    ],
    "placement": 100.0,
@@ -239,14 +239,14 @@
    "weight": 0.15,
    "weight_validity": 1.0,
    "weight_effective": 0.163,
-   "sub_score": 27.78,
+   "sub_score": 35.0,
    "sub_ci": [
-    25.3,
-    33.57
+    29.8,
+    40.46
    ],
-   "placement": 0.0,
+   "placement": 16.67,
    "anchor": 62.5,
-   "method": "0.556·placement + 0.444·anchor (λ at n=6): placement of DeckCheck's score (of 96) within bracket 3; anchor = the mean of its twelve rubric grades (S 100, A 75, B 50, C 25, F 0); draw Normal(anchor, DTI_PRIOR_READ_SD = 4.0, a declared prior (one reading on this list)); an LLM's dated read of card quality, never ours",
+   "method": "0.600·placement + 0.400·anchor (λ at n=7): placement of DeckCheck's score (of 96) within bracket 3; anchor = the mean of its twelve rubric grades (S 100, A 75, B 50, C 25, F 0); draw Normal(anchor, DTI_PRIOR_READ_SD = 4.0, a declared prior (one reading on this list)); an LLM's dated read of card quality, never ours",
    "inputs": [
     {
      "figure": "dti.score",
@@ -280,8 +280,8 @@
    "weight_effective": 0.1304,
    "sub_score": 81.5,
    "sub_ci": [
-    66.52,
-    95.56
+    65.59,
+    95.97
    ],
    "placement": 100.0,
    "anchor": 67.62,
@@ -341,7 +341,7 @@
   "floor_vs_target": "floor 3, target 3"
  },
  "decklist_sha256": "99419d5b9145729b8c8fc3fd58c8e7bc5de71e6ba5af37ba4436c0ab84525170",
- "fleet_sha": "d1b7a69b69f6",
+ "fleet_sha": "2f8f474fcb7f",
  "model_version": "fd483871b754",
  "spec_version": 2,
  "open_questions": [
@@ -350,7 +350,7 @@
    "settled_by": "goldfish"
   },
   {
-   "question": "Does the response suite change real games, given that no logged game on this list shows it working?",
+   "question": "Does the response suite change real games on this list, given that the one game showing removal at work was on an older list?",
    "settled_by": "diagnose"
   },
   {
@@ -358,39 +358,44 @@
    "settled_by": "resolve-stack"
   }
  ],
- "iterations": 1,
+ "iterations": 3,
  "verifier": {
   "verdict": "pass",
   "findings": [
    {
     "where": "judgment.sub_score",
     "status": "supported",
-    "note": "63 equals code_score 63.2; no gap claimed; game 007 is already inside table_record."
+    "note": "65 is code_score 64.6 rounded, the neutral point, so no gap is claimed. The argument's 'sit at the code score, rounded to the whole number' matches the number. Round-1 inconsistency (63 vs 64.6) is resolved."
    },
    {
     "where": "judgment.argument",
     "status": "supported",
-    "note": "Both concordance outliers (resilience, speed) are answered; the earlier-list claim for the losses checks against the log shas."
+    "note": "236 words. The dti outlier gets a plain 'the record does not explain the gap' statement, which is allowed at code_score. All six outliers (resilience, speed, table_record, construction, dti, mana) are addressed. 'The one logged game showing removal at work, game 004': I enumerated all seven logs. Only 004 shows the deck's own removal at work (Terror of the Peaks used as spot removal, on an earlier list). 006 and 003 are about opposing removal or lessons, 007 turned on politics. The claim holds."
    },
    {
     "where": "judgment.citations",
     "status": "supported",
-    "note": "The decorative strategy citation is gone; log:007, log:004 and skeleton:table_record are verbatim and read correctly."
+    "note": "Five citations: skeleton:dti 'DeckCheck Threat Index' and 'twelve rubric grades' (all twelve grades A or B, verified); log 007 'I think I won on turn six or seven' (sha matches current list); log 004 'a political loss, not a deck loss' (backfilled stamp, earlier list, as stated); table_record '3 wins in 7 games' (n=7)."
    },
    {
-    "where": "rank",
+    "where": "open_questions",
     "status": "supported",
-    "note": "validate-rating now passes, so the group rank is current."
+    "note": "Three questions with settled_by goldfish, diagnose and resolve-stack; none is answered by the skeleton or existing artifacts (007's Whelp arithmetic is flagged unresolved in the debrief)."
+   },
+   {
+    "where": "components",
+    "status": "supported",
+    "note": "validate-rating passes (score 64.0, 4 of 7, B3). A fresh rating --json matches the saved file on components, withheld, limits, code_score, score_point and the other non-simulated keys. No DIFF."
    }
   ],
-  "iterations": 1
+  "iterations": 3
  },
- "code_score": 63.1,
- "score_point": 63.1,
- "score": 63.1,
+ "code_score": 64.6,
+ "score_point": 64.7,
+ "score": 64.0,
  "score_ci": [
-  54.9,
-  71.5
+  56.6,
+  71.6
  ],
  "grade": "C",
  "grade_range": [
@@ -399,10 +404,10 @@
  ],
  "grade_display": "C–B",
  "grade_probabilities": {
-  "A": 0.0,
-  "B": 0.347,
-  "C": 0.649,
-  "D": 0.004,
+  "A": 0.001,
+  "B": 0.421,
+  "C": 0.578,
+  "D": 0.001,
   "F": 0.0
  },
  "uncertainty": {
@@ -419,31 +424,31 @@
  "sensitivity": {
   "leave_one_out": {
    "speed": {
-    "score": 60.5,
+    "score": 62.4,
     "grade": "C"
    },
    "mana": {
-    "score": 64.8,
-    "grade": "C"
+    "score": 66.6,
+    "grade": "B"
    },
    "resilience": {
-    "score": 58.7,
+    "score": 60.6,
     "grade": "C"
    },
    "construction": {
-    "score": 64.3,
-    "grade": "C"
+    "score": 66.2,
+    "grade": "B"
    },
    "dti": {
-    "score": 70.0,
+    "score": 70.5,
     "grade": "B"
    },
    "table_record": {
-    "score": 60.3,
+    "score": 62.2,
     "grade": "C"
    },
    "judgment": {
-    "score": 63.1,
+    "score": 64.6,
     "grade": "C"
    }
   },
@@ -451,7 +456,7 @@
    {
     "component": "dti",
     "share_now": 0.163,
-    "share_at_flip": 0.117,
+    "share_at_flip": 0.154,
     "boundary": 65,
     "grade_at_flip": "B",
     "direction": "lower"
@@ -459,23 +464,7 @@
    {
     "component": "resilience",
     "share_now": 0.13,
-    "share_at_flip": 0.188,
-    "boundary": 65,
-    "grade_at_flip": "B",
-    "direction": "raise"
-   },
-   {
-    "component": "table_record",
-    "share_now": 0.13,
-    "share_at_flip": 0.221,
-    "boundary": 65,
-    "grade_at_flip": "B",
-    "direction": "raise"
-   },
-   {
-    "component": "speed",
-    "share_now": 0.13,
-    "share_at_flip": 0.229,
+    "share_at_flip": 0.14,
     "boundary": 65,
     "grade_at_flip": "B",
     "direction": "raise"
@@ -483,10 +472,34 @@
    {
     "component": "mana",
     "share_now": 0.087,
-    "share_at_flip": 0.747,
-    "boundary": 50,
-    "grade_at_flip": "D",
+    "share_at_flip": 0.072,
+    "boundary": 65,
+    "grade_at_flip": "B",
+    "direction": "lower"
+   },
+   {
+    "component": "table_record",
+    "share_now": 0.13,
+    "share_at_flip": 0.147,
+    "boundary": 65,
+    "grade_at_flip": "B",
     "direction": "raise"
+   },
+   {
+    "component": "speed",
+    "share_now": 0.13,
+    "share_at_flip": 0.148,
+    "boundary": 65,
+    "grade_at_flip": "B",
+    "direction": "raise"
+   },
+   {
+    "component": "construction",
+    "share_now": 0.141,
+    "share_at_flip": 0.111,
+    "boundary": 65,
+    "grade_at_flip": "B",
+    "direction": "lower"
    }
   ]
  },
@@ -494,7 +507,8 @@
   "level": "divergent",
   "instruments": {
    "construction": 6.0,
-   "judgment": 5.0,
+   "dti": 5.0,
+   "judgment": 4.0,
    "mana": 6.5,
    "resilience": 1.0,
    "speed": 3.0,
@@ -509,6 +523,11 @@
     "side": "better"
    },
    {
+    "instrument": "speed",
+    "rank": 3.0,
+    "side": "better"
+   },
+   {
     "instrument": "table_record",
     "rank": 1.0,
     "side": "better"
@@ -516,6 +535,11 @@
    {
     "instrument": "construction",
     "rank": 6.0,
+    "side": "worse"
+   },
+   {
+    "instrument": "dti",
+    "rank": 5.0,
     "side": "worse"
    },
    {
@@ -534,9 +558,19 @@
  },
  "resolution": "the 90% interval spans 1 grade boundary (65); concordance divergent",
  "judgment": {
-  "sub_score": 63,
-  "argument": "The measured components cannot see blockers or removal: the goldfish has neither, there is no pilot survey, and no Forge run describes this list. The instruments split on this deck, so both outliers get an answer. Resilience, ranked best: it counts answer cards and classes answered, which is capacity, and no logged game shows the suite working; game 007 turned on politics, not on an instant-speed answer. The record does not explain that reading, so I do not move for it. Speed, ranked better: the goldfish clock is an unopposed ceiling. Game 007 is the one game on this list and the pilot calls it a win on \"turn six or seven\", but that game is already inside table_record, so counting it again would double count. The pilot's own Whelp arithmetic in that game is flagged unverified in the debrief and I give it no weight. The older losses were on earlier lists and the pilot reads game 004 as \"a political loss, not a deck loss\"; that says something about table optics, not about the 99 as it stands. Mana and construction sit worst, and nothing unmeasured argues either way. One strong game on this list is not enough to lift the number; I sit at the code score, because the record adds nothing the components have not already carried.",
+  "sub_score": 65,
+  "argument": "The measured components cannot see blockers or removal: the goldfish has neither, there is no pilot survey, and no Forge run describes this list. The instruments split on this deck, so every outlier gets an answer. DeckCheck's Threat Index (dti), ranked worse: its score is low, yet none of its twelve rubric grades is below B, so it is one dated LLM read of card quality, not a weakness the games show. I do not lift or cut for it; the record does not explain the gap. Resilience, ranked best: it counts answer cards and classes answered, which is capacity, and the one logged game showing removal at work, game 004, was on an older list; game 007, on this list, turned on politics. Speed, also better: the goldfish clock is an unopposed ceiling. Table_record, ranked best: three wins in seven games, but the older games were on earlier lists and the pilot reads game 004 as \"a political loss, not a deck loss\". Game 007 is the one game on this list; the pilot thinks he won on \"turn six or seven\", and it is already inside table_record, so counting it again would double count. Mana and construction, ranked worse: nothing unmeasured argues either way. The better and worse sides pull against each other and no cited fact sizes one over the other, so I sit at the code score, rounded to the whole number.",
   "citations": [
+   {
+    "kind": "skeleton",
+    "ref": "skeleton:dti",
+    "quote": "DeckCheck Threat Index"
+   },
+   {
+    "kind": "skeleton",
+    "ref": "skeleton:dti",
+    "quote": "twelve rubric grades"
+   },
    {
     "kind": "log",
     "ref": "log:007",
@@ -560,8 +594,8 @@
   "weight": 0.2,
   "weight_effective": 0.2174,
   "sub_ci": [
-   54.71,
-   71.34
+   57.15,
+   73.26
   ]
  },
  "rank": {
@@ -569,21 +603,21 @@
   "of": 7,
   "group": [
    "heliod",
+   "edgar-vampires",
    "meren-recursion",
-   "sharknado",
    "ur-dragon",
    "gishath",
-   "edgar-vampires",
+   "sharknado",
    "goblin-storm"
   ],
   "acceptability": {
-   "1": 0.046,
-   "2": 0.092,
-   "3": 0.197,
-   "4": 0.165,
-   "5": 0.175,
-   "6": 0.188,
-   "7": 0.136
+   "1": 0.081,
+   "2": 0.183,
+   "3": 0.188,
+   "4": 0.202,
+   "5": 0.188,
+   "6": 0.095,
+   "7": 0.065
   },
   "basis": {
    "edgar-vampires": "rating.json judgment",
@@ -595,13 +629,13 @@
    "ur-dragon": "this document"
   },
   "scores": {
-   "heliod": 70.6,
-   "meren-recursion": 67.4,
-   "sharknado": 67.4,
-   "ur-dragon": 63.1,
-   "gishath": 62.4,
-   "edgar-vampires": 62.1,
-   "goblin-storm": 54.8
+   "heliod": 69.8,
+   "edgar-vampires": 65.5,
+   "meren-recursion": 64.6,
+   "ur-dragon": 64.0,
+   "gishath": 63.5,
+   "sharknado": 56.9,
+   "goblin-storm": 54.6
   }
  }
 }
