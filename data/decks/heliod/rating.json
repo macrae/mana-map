@@ -14,11 +14,11 @@
    "name": "speed",
    "weight": 0.12,
    "weight_validity": 0.5,
-   "weight_effective": 0.1538,
+   "weight_effective": 0.1017,
    "sub_score": 22.0,
    "sub_ci": [
-    21.55,
-    26.52
+    21.52,
+    26.38
    ],
    "placement": 0.0,
    "anchor": 55.0,
@@ -48,11 +48,11 @@
    "name": "mana",
    "weight": 0.08,
    "weight_validity": 1.0,
-   "weight_effective": 0.2051,
+   "weight_effective": 0.1356,
    "sub_score": 70.0,
    "sub_ci": [
-    65.5,
-    74.56
+    65.52,
+    74.53
    ],
    "placement": 50.0,
    "anchor": 100.0,
@@ -90,11 +90,11 @@
    "name": "resilience",
    "weight": 0.12,
    "weight_validity": 1.0,
-   "weight_effective": 0.3077,
+   "weight_effective": 0.2034,
    "sub_score": 86.0,
    "sub_ci": [
-    81.5,
-    90.47
+    81.54,
+    90.5
    ],
    "placement": 83.33,
    "anchor": 90.0,
@@ -129,7 +129,7 @@
    "name": "construction",
    "weight": 0.13,
    "weight_validity": 1.0,
-   "weight_effective": 0.3333,
+   "weight_effective": 0.2203,
    "sub_score": 78.57,
    "sub_ci": [
     78.57,
@@ -251,10 +251,6 @@
   {
    "component": "forge",
    "reason": "no Forge run on the current list (latest run describes an older list)"
-  },
-  {
-   "component": "judgment",
-   "reason": "no deck-rater pass yet"
   }
  ],
  "limits": [
@@ -284,15 +280,58 @@
  "fleet_sha": "d1b7a69b69f6",
  "model_version": "fd483871b754",
  "spec_version": 2,
- "open_questions": [],
- "iterations": 0,
- "verifier": null,
+ "open_questions": [
+  {
+   "question": "Does the discount turn and the second Approach cast come together in real games on v2.0.0, and which of the four proved routes does the table let us reach?",
+   "settled_by": "diagnose"
+  },
+  {
+   "question": "Is Approach access enough once the free counters are gone: how often does the deck find the first copy by turn eight with the new tutors and Scroll Rack?",
+   "settled_by": "goldfish"
+  },
+  {
+   "question": "The DeckCheck reading describes an older list; a rescan on v2.0.0 would restore the dti instrument.",
+   "settled_by": "diagnose"
+  }
+ ],
+ "iterations": 2,
+ "verifier": {
+  "verdict": "pass",
+  "findings": [
+   {
+    "where": "components",
+    "status": "supported",
+    "note": "validate-rating passes; re-run identical on components, withheld, code_score 70.4, score_point, bracket, limits, uncertainty, sensitivity, score, rank, concordance."
+   },
+   {
+    "where": "judgment.sub_score",
+    "status": "supported",
+    "note": "70 is code_score rounded; claims no gap, so no unmeasured fact is needed."
+   },
+   {
+    "where": "judgment.argument",
+    "status": "supported",
+    "note": "Every outlier addressed: speed (already half-weighted, stacks not re-counted), construction/resilience (record does not explain; sits at code score), mana (nothing unmeasured). No offset claimed without sizes; the earlier double counts are removed."
+   },
+   {
+    "where": "judgment.citations[8]",
+    "status": "supported",
+    "note": "context:pilot 'gaps in the piloting, not the list' is verbatim ('The pilot calls these gaps in the piloting, not the list') and used as the context means it. Earlier citations unchanged and verified in round 1."
+   },
+   {
+    "where": "open_questions[0]",
+    "status": "supported",
+    "note": "settled_by now diagnose, inside the charter set. Caveat for the orchestrator: a 'real games' question is only fully settled by play; diagnose is the nearest allowed route."
+   }
+  ],
+  "iterations": 2
+ },
  "code_score": 70.4,
- "score_point": 70.4,
- "score": 70.9,
+ "score_point": 70.3,
+ "score": 70.6,
  "score_ci": [
-  59.0,
-  78.6
+  62.3,
+  76.7
  ],
  "grade": "B",
  "grade_range": [
@@ -301,10 +340,10 @@
  ],
  "grade_display": "C–B",
  "grade_probabilities": {
-  "A": 0.027,
-  "B": 0.783,
-  "C": 0.18,
-  "D": 0.009,
+  "A": 0.006,
+  "B": 0.876,
+  "C": 0.117,
+  "D": 0.0,
   "F": 0.0
  },
  "uncertainty": {
@@ -321,38 +360,42 @@
  "sensitivity": {
   "leave_one_out": {
    "speed": {
-    "score": 79.2,
+    "score": 75.7,
     "grade": "B"
    },
    "mana": {
-    "score": 70.5,
+    "score": 70.3,
     "grade": "B"
    },
    "resilience": {
-    "score": 63.5,
-    "grade": "C"
+    "score": 66.2,
+    "grade": "B"
    },
    "construction": {
-    "score": 66.3,
+    "score": 67.9,
+    "grade": "B"
+   },
+   "judgment": {
+    "score": 70.4,
     "grade": "B"
    }
   },
   "flips": [
    {
     "component": "speed",
-    "share_now": 0.154,
-    "share_at_flip": 0.248,
+    "share_now": 0.102,
+    "share_at_flip": 0.2,
     "boundary": 65,
     "grade_at_flip": "C",
     "direction": "raise"
    },
    {
     "component": "resilience",
-    "share_now": 0.308,
-    "share_at_flip": 0.068,
-    "boundary": 65,
-    "grade_at_flip": "C",
-    "direction": "lower"
+    "share_now": 0.203,
+    "share_at_flip": 0.696,
+    "boundary": 80,
+    "grade_at_flip": "A",
+    "direction": "raise"
    }
   ]
  },
@@ -360,6 +403,7 @@
   "level": "divergent",
   "instruments": {
    "construction": 1.0,
+   "judgment": 2.0,
    "mana": 4.0,
    "resilience": 2.0,
    "speed": 7.0
@@ -397,7 +441,67 @@
   }
  },
  "resolution": "the 90% interval spans 1 grade boundary (65); concordance divergent",
- "judgment": null,
+ "judgment": {
+  "sub_score": 70,
+  "argument": "The measured components cannot see how this deck wins, but they already price that blindness. Speed reads a combat clock (kill_by_turn_8 of 0.275) and ranks Heliod last of seven, yet the win is Approach of the Second Sun cast twice, which the goldfish cannot play against opponents' draws and counters. Speed's weight is already halved for exactly that, and the kills the Remand, Venser and Triskaidekaphile stacks prove sit inside the same blindness, so adding them here would double count. Construction (first) and resilience (second) rank it high on capacity: answer_cards and the audit axes count answers, not whether Heliod survives. The log shows a commander-removal problem, but the pilot calls it \"gaps in the piloting, not the list\", so I do not read it as capacity oversold, and the lost free counters are already in the answer count. The record explains neither outlier, so on construction and resilience I sit at the code score. Mana ranks fourth and the record offers nothing unmeasured to move it either. The log is one win and two losses, all on older lists, and v2.0.0 has not been played. I have no cited, unmeasured fact that moves this deck off the measured components, so my number is the code score rounded.",
+  "citations": [
+   {
+    "kind": "skeleton",
+    "ref": "skeleton:speed",
+    "quote": "kill_by_turn_8"
+   },
+   {
+    "kind": "skeleton",
+    "ref": "skeleton:resilience",
+    "quote": "answer_cards"
+   },
+   {
+    "kind": "stack",
+    "ref": "stack:008",
+    "quote": "Remand your own first Approach of the Second Sun, then recast it from hand: does the second cast win?"
+   },
+   {
+    "kind": "stack",
+    "ref": "stack:009",
+    "quote": "Venser returns your own Approach of the Second Sun from the stack: is the recast from hand a win?"
+   },
+   {
+    "kind": "stack",
+    "ref": "stack:011",
+    "quote": "Triskaidekaphile: draw to exactly thirteen at the last opponent's end step — do you win at your upkeep?"
+   },
+   {
+    "kind": "context",
+    "ref": "context:pilot",
+    "quote": "1 won, 2 lost"
+   },
+   {
+    "kind": "context",
+    "ref": "context:pilot",
+    "quote": "v2.0.0 has not been played."
+   },
+   {
+    "kind": "context",
+    "ref": "context:questions",
+    "quote": "Is Approach access enough?"
+   },
+   {
+    "kind": "context",
+    "ref": "context:pilot",
+    "quote": "gaps in the piloting, not the list"
+   }
+  ],
+  "against": {
+   "decklist_sha256": "af955bed48de85e0ef83e88b102edba4eb6ee759eca13a1cf47c9b9cac13c37a",
+   "spec_sha": "fd483871b754"
+  },
+  "weight": 0.2,
+  "weight_effective": 0.339,
+  "sub_ci": [
+   61.6,
+   78.12
+  ]
+ },
  "rank": {
   "position": 1,
   "of": 7,
@@ -406,21 +510,21 @@
    "meren-recursion",
    "sharknado",
    "ur-dragon",
-   "edgar-vampires",
    "gishath",
+   "edgar-vampires",
    "goblin-storm"
   ],
   "acceptability": {
-   "1": 0.52,
-   "2": 0.166,
-   "3": 0.104,
-   "4": 0.068,
-   "5": 0.053,
-   "6": 0.066,
-   "7": 0.022
+   "1": 0.498,
+   "2": 0.235,
+   "3": 0.12,
+   "4": 0.063,
+   "5": 0.037,
+   "6": 0.043,
+   "7": 0.003
   },
   "basis": {
-   "edgar-vampires": "skeleton",
+   "edgar-vampires": "rating.json judgment",
    "gishath": "rating.json judgment",
    "goblin-storm": "skeleton",
    "heliod": "this document",
@@ -429,13 +533,13 @@
    "ur-dragon": "rating.json judgment"
   },
   "scores": {
-   "heliod": 70.9,
-   "meren-recursion": 67.5,
-   "sharknado": 67.0,
+   "heliod": 70.6,
+   "meren-recursion": 67.4,
+   "sharknado": 67.4,
    "ur-dragon": 63.1,
-   "edgar-vampires": 62.5,
    "gishath": 62.4,
-   "goblin-storm": 54.4
+   "edgar-vampires": 62.1,
+   "goblin-storm": 54.8
   }
  }
 }

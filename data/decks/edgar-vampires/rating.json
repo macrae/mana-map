@@ -14,11 +14,11 @@
    "name": "speed",
    "weight": 0.12,
    "weight_validity": 1.0,
-   "weight_effective": 0.2105,
+   "weight_effective": 0.1558,
    "sub_score": 70.0,
    "sub_ci": [
-    65.51,
-    74.48
+    65.46,
+    74.49
    ],
    "placement": 50.0,
    "anchor": 100.0,
@@ -48,10 +48,10 @@
    "name": "mana",
    "weight": 0.08,
    "weight_validity": 1.0,
-   "weight_effective": 0.1404,
+   "weight_effective": 0.1039,
    "sub_score": 60.0,
    "sub_ci": [
-    55.57,
+    55.46,
     64.55
    ],
    "placement": 33.33,
@@ -90,11 +90,11 @@
    "name": "resilience",
    "weight": 0.12,
    "weight_validity": 1.0,
-   "weight_effective": 0.2105,
+   "weight_effective": 0.1558,
    "sub_score": 62.0,
    "sub_ci": [
-    57.5,
-    66.51
+    57.63,
+    66.5
    ],
    "placement": 50.0,
    "anchor": 80.0,
@@ -129,7 +129,7 @@
    "name": "construction",
    "weight": 0.13,
    "weight_validity": 1.0,
-   "weight_effective": 0.2281,
+   "weight_effective": 0.1688,
    "sub_score": 74.29,
    "sub_ci": [
     74.29,
@@ -238,11 +238,11 @@
    "name": "table_record",
    "weight": 0.12,
    "weight_validity": 1.0,
-   "weight_effective": 0.2105,
+   "weight_effective": 0.1558,
    "sub_score": 37.46,
    "sub_ci": [
-    29.45,
-    59.33
+    28.7,
+    57.58
    ],
    "placement": 33.33,
    "anchor": 40.56,
@@ -281,10 +281,6 @@
   {
    "component": "forge",
    "reason": "no Forge run on the current list (latest run describes an older list)"
-  },
-  {
-   "component": "judgment",
-   "reason": "judgment written against 1df3a33540a6"
   }
  ],
  "limits": [
@@ -313,15 +309,69 @@
  "fleet_sha": "d1b7a69b69f6",
  "model_version": "fd483871b754",
  "spec_version": 2,
- "open_questions": [],
- "iterations": 0,
- "verifier": null,
+ "open_questions": [
+  {
+   "question": "Rescan DeckCheck on v3.1.0 so the Threat Index describes the sleeved list.",
+   "settled_by": "rate"
+  },
+  {
+   "question": "Do the death draw and wipe suite fix the empty hand at a real table? Needs games on v3.1.0 and the survey.",
+   "settled_by": "diagnose"
+  }
+ ],
+ "iterations": 2,
+ "verifier": {
+  "verdict": "pass",
+  "findings": [
+   {
+    "where": "components",
+    "status": "supported",
+    "note": "Re-run of rating --json: components, withheld, code_score 61.0, score_point, bracket, limits, uncertainty, sensitivity identical; validate-rating passes."
+   },
+   {
+    "where": "judgment.citations[6]",
+    "status": "supported",
+    "note": "stack:016, 017, 019 titles match and all three pass their checker."
+   },
+   {
+    "where": "judgment.citations[9]",
+    "status": "supported",
+    "note": "context:summary carries the four words verbatim."
+   },
+   {
+    "where": "judgment.citations[2]",
+    "status": "supported",
+    "note": "log:003 quote verbatim and read correctly."
+   },
+   {
+    "where": "judgment.citations[3]",
+    "status": "supported",
+    "note": "engine:thesis 28 / 0.32 / 0.10 quotes verbatim; stack 018 passes."
+   },
+   {
+    "where": "judgment.argument",
+    "status": "supported",
+    "note": "The double count is dropped (construction credited to itself); the argument states that a proof shows legality not frequency, cites the 0.10 live figure against itself, and names the old complaint as untested."
+   },
+   {
+    "where": "judgment.sub_score",
+    "status": "supported",
+    "note": "62 is +1 over code_score 61.0 on a concordant deck with no outliers, inside the judgment sd of 5, and the stated reason (proved lines unmeasured by components) is cited and sized modestly. Not a claim the figures contradict."
+   },
+   {
+    "where": "open_questions",
+    "status": "supported",
+    "note": "Both are unanswered by the artifacts (DTI stale, no games on v3.1.0, no survey)."
+   }
+  ],
+  "iterations": 2
+ },
  "code_score": 61.0,
- "score_point": 61.0,
- "score": 62.5,
+ "score_point": 61.3,
+ "score": 62.1,
  "score_ci": [
-  54.8,
-  68.0
+  56.3,
+  67.1
  ],
  "grade": "C",
  "grade_range": [
@@ -331,9 +381,9 @@
  "grade_display": "C",
  "grade_probabilities": {
   "A": 0.0,
-  "B": 0.237,
-  "C": 0.754,
-  "D": 0.009,
+  "B": 0.185,
+  "C": 0.814,
+  "D": 0.002,
   "F": 0.0
  },
  "uncertainty": {
@@ -350,47 +400,51 @@
  "sensitivity": {
   "leave_one_out": {
    "speed": {
-    "score": 58.7,
+    "score": 59.7,
     "grade": "C"
    },
    "mana": {
-    "score": 61.2,
+    "score": 61.4,
     "grade": "C"
    },
    "resilience": {
-    "score": 60.8,
+    "score": 61.2,
     "grade": "C"
    },
    "construction": {
-    "score": 57.1,
+    "score": 58.6,
     "grade": "C"
    },
    "table_record": {
-    "score": 67.3,
+    "score": 65.7,
     "grade": "B"
+   },
+   "judgment": {
+    "score": 61.0,
+    "grade": "C"
    }
   },
   "flips": [
    {
     "component": "table_record",
-    "share_now": 0.211,
-    "share_at_flip": 0.078,
+    "share_now": 0.156,
+    "share_at_flip": 0.024,
     "boundary": 65,
     "grade_at_flip": "B",
     "direction": "lower"
    },
    {
     "component": "construction",
-    "share_now": 0.228,
-    "share_at_flip": 0.459,
+    "share_now": 0.169,
+    "share_at_flip": 0.406,
     "boundary": 65,
     "grade_at_flip": "B",
     "direction": "raise"
    },
    {
     "component": "speed",
-    "share_now": 0.211,
-    "share_at_flip": 0.559,
+    "share_now": 0.156,
+    "share_at_flip": 0.515,
     "boundary": 65,
     "grade_at_flip": "B",
     "direction": "raise"
@@ -401,6 +455,7 @@
   "level": "concordant",
   "instruments": {
    "construction": 3.0,
+   "judgment": 6.0,
    "mana": 5.0,
    "resilience": 4.0,
    "speed": 4.0,
@@ -418,45 +473,110 @@
   }
  },
  "resolution": "the 90% interval spans 1 grade boundary (65); concordance concordant",
- "judgment": null,
+ "judgment": {
+  "sub_score": 62,
+  "argument": "The measured components miss that this list has never been played. The record is 1 wins in 6 games, all on older lists, so it grades the deck before the refactor. The Threat Index describes another list, there is no survey and no Forge run on this one. The goldfish clock (0.563 by turn eight) cannot see blockers or removal. Construction already scores the draw, sweeper and protection counts, so I do not credit those again. What the counts do not carry is whether the engine closes. The proved lines show it can: Skullclamp draw behind Teysa, one eminence trigger doubled through both doublers, and Kalitas on the pilot's own wipe. The thesis prices a Bloodletter turn at 28 across a 40-life pod (stack 018). The pilot's own words, blood drain, life gain, action at a distance, ferocious, are met on paper. But a proof shows a line is legal, not how often it happens, and the engine's own odds are poor: a converter is drawn by turn three 0.32 of the time, and the whole line is live then 0.10 of the time. None of it has met a table on this list, and the log's old complaint (ran out of steam on card draw) is untested against it. So I sit a point above the measured composite for the unmeasured engine, and no higher.",
+  "citations": [
+   {
+    "kind": "skeleton",
+    "ref": "skeleton:speed",
+    "quote": "kill_by_turn_8"
+   },
+   {
+    "kind": "skeleton",
+    "ref": "skeleton:table_record",
+    "quote": "1 wins in 6 games"
+   },
+   {
+    "kind": "log",
+    "ref": "log:003",
+    "quote": "I ran out of steam on card draw"
+   },
+   {
+    "kind": "engine",
+    "ref": "engine:thesis",
+    "quote": "one token is 28 across a 40-life pod (stack 018)"
+   },
+   {
+    "kind": "engine",
+    "ref": "engine:thesis",
+    "quote": "A converter is drawn by turn three 0.32 of the time, and the whole line is live by then 0.10 of the time"
+   },
+   {
+    "kind": "strategy",
+    "ref": "strategy:deckbuilding.threat-density",
+    "quote": "conversion is where decks differ"
+   },
+   {
+    "kind": "stack",
+    "ref": "stack:016",
+    "quote": "Teysa + Skullclamp on an Edgar token"
+   },
+   {
+    "kind": "stack",
+    "ref": "stack:017",
+    "quote": "One eminence trigger through Anointed Procession and Elspeth, Storm Slayer"
+   },
+   {
+    "kind": "stack",
+    "ref": "stack:019",
+    "quote": "Kalitas on your own Toxic Deluge"
+   },
+   {
+    "kind": "context",
+    "ref": "context:summary",
+    "quote": "blood drain, life gain, action at a distance, ferocious"
+   }
+  ],
+  "against": {
+   "decklist_sha256": "950e63a1ae0f35f953af09b6c4b1ab7059a24824194880516eec9758c4cb5f75",
+   "spec_sha": "fd483871b754"
+  },
+  "weight": 0.2,
+  "weight_effective": 0.2597,
+  "sub_ci": [
+   54.0,
+   69.83
+  ]
+ },
  "rank": {
-  "position": 5,
+  "position": 6,
   "of": 7,
   "group": [
    "heliod",
    "meren-recursion",
    "sharknado",
    "ur-dragon",
-   "edgar-vampires",
    "gishath",
+   "edgar-vampires",
    "goblin-storm"
   ],
   "acceptability": {
-   "1": 0.003,
-   "2": 0.045,
-   "3": 0.133,
-   "4": 0.249,
-   "5": 0.249,
-   "6": 0.24,
-   "7": 0.08
+   "1": 0.002,
+   "2": 0.029,
+   "3": 0.105,
+   "4": 0.241,
+   "5": 0.285,
+   "6": 0.274,
+   "7": 0.063
   },
   "basis": {
    "edgar-vampires": "this document",
    "gishath": "rating.json judgment",
    "goblin-storm": "skeleton",
-   "heliod": "skeleton",
+   "heliod": "rating.json judgment",
    "meren-recursion": "rating.json judgment",
    "sharknado": "rating.json judgment",
    "ur-dragon": "rating.json judgment"
   },
   "scores": {
-   "heliod": 70.9,
-   "meren-recursion": 67.5,
-   "sharknado": 67.0,
+   "heliod": 70.6,
+   "meren-recursion": 67.4,
+   "sharknado": 67.4,
    "ur-dragon": 63.1,
-   "edgar-vampires": 62.5,
    "gishath": 62.4,
-   "goblin-storm": 54.4
+   "edgar-vampires": 62.1,
+   "goblin-storm": 54.8
   }
  }
 }

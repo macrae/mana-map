@@ -55,6 +55,10 @@ says so, in `stage_overrides` with a why, or in `open_questions`.
    r = json.loads((deck_dir('<slug>') / '.agent-out' / 'deck-engineer.json').read_text())
    r.setdefault('written_for', doc['decklist_sha256']); r['stale'] = r['written_for'] != doc['decklist_sha256']
    r.setdefault('critic', doc['reading'].get('critic') if doc.get('reading') else None)
+   # the v1 migration record (v1_stages et al.) is not the engineer's to rewrite: old debriefs
+   # name v1 stages, and validate-debrief reads them from here (2026-12-01, edgar lost them)
+   for k, v in (doc.get('reading') or {}).items():
+       if k.startswith('v1_') or k == 'unmatched_v1_lines': r.setdefault(k, v)
    doc['reading'] = r; p.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + '\n')"
    ```
 
