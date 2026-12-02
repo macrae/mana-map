@@ -2,7 +2,7 @@
   "slug": "sharknado",
   "as_of_decklist_sha256": "48a37719c5fd1e02c13be00a71183225a81619a19ae9620f8159f9de32199820",
   "archetype": "Shabraz-first draw-growth voltron (frame: voltron). The frame agrees: the kill is Shabraz on commander damage, grown by card draw, with Humans as flying support and Treasure/Blood feeding Jaws. Brallin is a fallback body, not a second plan.",
-  "verdict": "The deck functions and its engine turns over: turn-3 land drop 0.919, a wheel assembled 0.923, a standing draw engine 0.943, protection 0.989. What limits it is the clock, not a missing axis: even into an empty board the goldfish's median commander-lethal turn is 7 (0.305 by turn 6), against an A table the pilot reports winning around turn four, and the log's six decided games are all losses (raced 3, combo 3). v3.1.0 answered that with counters and instant-speed answers rather than speed, which is the right role; it is one day old and unplayed, so the right change today is none.",
+  "verdict": "The deck functions and its engine turns over: turn-3 land drop 0.919, a wheel assembled 0.923, a standing draw engine 0.943, protection 0.989. What limits it is the clock, not a missing axis: even into an empty board the goldfish's median commander-lethal turn is 7 (0.305 by turn 6), against an A table the pilot reports winning around turn four, and the log holds six losses (raced 3, combo 3) against one game, 001, noted as a win without a recorded result. v3.1.0 answered that with counters and instant-speed answers rather than speed, which is the right role; it is one day old and unplayed, so the right change today is none.",
   "axes": [
     {
       "axis": "mana-base",
@@ -36,11 +36,11 @@
     },
     {
       "axis": "colour-sources",
-      "verdict": "adequate",
+      "verdict": "weakness",
       "measured": {
         "value": -2
       },
-      "reading": "Blue is 34 against a 36 target (red 36/36, white 22/22). The blue cards that matter at the A table are Counterspell and Mana Drain at {U}{U}, and Karsten's table asks 33 sources for that; 34 clears it, so the shortfall falls on the sizing rule, not on casting the counters on turn two.",
+      "reading": "Blue is 34 against a 36 target (red 36/36, white 22/22), and the 34 counts rocks and Smothering Tithe. On lands alone blue is 30 (deck-facts), three short of the 33 that Karsten's table asks for a turn-two {U}{U} Counterspell or Mana Drain; the rocks only help from turn three. A real but small gap, and the one axis that touches the A-table counters.",
       "citations": [
         {
           "rule": "strategy:deckbuilding.mana-base.color-sources",
@@ -120,7 +120,7 @@
       "measured": {
         "value": 27
       },
-      "reading": "27 creature copies, ten of them cheap Humans Shabraz can give flying. Game 009's lesson (cast them as blockers) has the bodies to act on."
+      "reading": "27 creature copies, 11 of them Humans at three mana or less that Shabraz can give flying (the audit's Human group lists 10 and omits Generous Plunderer, a Human Rogue). Game 009's lesson (cast them as blockers) has the bodies to act on."
     },
     {
       "axis": "interaction-breadth",
@@ -243,7 +243,7 @@
         "count": 8,
         "thinnest": false,
         "measured_rate": 0.981,
-        "reading": "0.831 by turn 6, but Ocelot Pride makes Cat creature tokens, not artifacts, so the group is seven real artifact makers and the rate is slightly high."
+        "reading": "0.831 by turn 6. Seven of the eight make Treasure or Blood themselves; Ocelot Pride is a multiplier that needs one of them: with the city's blessing it copies each token that entered this turn, Treasure and Blood included (study 048), and Bard doubles the copies."
       },
       {
         "role": "payoff",
@@ -390,7 +390,7 @@
     },
     {
       "what": "Cheap Humans as early flying blockers.",
-      "why": "Ten Humans at three mana or less, 0.882 by turn 6; game 009 was lost at one life holding Treasure and uncast Humans. The bodies are there; the log says cast them.",
+      "why": "11 Humans at three mana or less (the declared group's 10 plus Generous Plunderer), the group drawn by turn 6 in 0.882; game 009 was lost at one life holding Treasure and uncast Humans. The bodies are there; the log says cast them.",
       "evidence": {
         "log_entries": [
           "009"
@@ -398,22 +398,7 @@
       }
     }
   ],
-  "cut_candidates": [
-    {
-      "card": "Ocelot Pride",
-      "why": "A Cat, not a Human, so Shabraz cannot give it flying, and its tokens are ground 1/1s; the targets file also counts it as an artifact-token maker, which it is not. It is the weakest fit to the pilot's sentence if a slot is ever needed.",
-      "cost_of_cutting": "One of two one-mana creatures (with Ragavan): a turn-one lifelink blocker against the aggro seats, and a Cat a turn whenever Shabraz gained life, doubled by Bard. Game 009's lesson was early blockers.",
-      "orphans_stack": [],
-      "difficulty": "contested"
-    },
-    {
-      "card": "Generous Plunderer",
-      "why": "Every upkeep Treasure gives a target opponent a tapped Treasure too; at a table with Magda (a Treasure deck) and Krenko that is ramp for the seat you need to slow.",
-      "cost_of_cutting": "A two-mana Human and a Treasure every upkeep for Jaws; Jaws also pings when the opponent's Treasure is sacrificed, and Plunderer's attack hits for the artifacts they hold. The artifact group drops to six real makers.",
-      "orphans_stack": [],
-      "difficulty": "contested"
-    }
-  ],
+  "cut_candidates": [],
   "add_candidates": [],
   "open_questions": [
     {
@@ -422,21 +407,154 @@
       "why_it_matters": "Stack 016 proves the 7-power, single-strike case. If the double-strike case holds, Fiery Emancipation plus any of the double-strike trio is lethal on a much smaller Shabraz, which moves the one-hit kill earlier than the 7-power reading. Needs a stack scenario."
     },
     {
-      "question": "goldfish_targets.json files Ocelot Pride in 'An artifact token maker drawn'; it makes Cat creature tokens. Re-measure the group with it removed.",
+      "question": "Blue is 30 on lands alone, three under the 33 a turn-two {U}{U} counter wants, and mana-fit says no land is safe to cut on colour grounds. Does a tri-colour or fetch replacement for a two-colour R/W land raise blue on curve without dropping red or white?",
       "settled_by": "goldfish",
-      "why_it_matters": "The 0.981 assembled / 0.831 by turn 6 figure is read as Jaws's fuel supply; it should count only noncreature-artifact makers."
-    },
-    {
-      "question": "Blue sits 2 under its Karsten target with red and white exactly at theirs, and mana-fit says no land is safe to cut on colour grounds. Does a tri-colour or fetch replacement for a two-colour R/W land raise blue on-curve without dropping red or white?",
-      "settled_by": "goldfish",
-      "why_it_matters": "Colour on curve reads W 91% / U 88% / R 91%; blue carries 23 cards including the UU counters. Small, and only worth a land swap if it is a clear gain."
+      "why_it_matters": "Colour on curve reads W 91% / U 88% / R 91%; blue carries 23 cards including the UU counters. Small, and only worth a land swap if it is a clear gain; it bears on the turn-two counter the A table may demand."
     }
   ],
   "gaps": [
     "The A-table clock ('wins around turn four') is the pilot's report and the opponents' NOTES.md, not a measured figure; the goldfish has no opponents, and the last Forge run (6/40, ci95 7%-29%) is on V9, an older list. Whether v3.1.0 survives to its turn-7 median at that table can only be settled by games.",
     "No game has been logged on v3.1.0 (0W 6L over the decided games, all on earlier lists). Every reading of the new cards (Jaws, Krang, the counters, Fiery Emancipation as sole multiplier) is a ceiling until the log has entries.",
-    "No add is proposed. The pilot's standing rule is clear, obvious upgrades only, and the list is one day old and unplayed; none of the under-target axes binds (colour-sources clears the UU counters, sweepers and breadth are partly taxonomy misses). When a v3.1.0 game names an unanswered threat, the recon's gap list (Path to Exile, Arcane Denial, Dovin's Veto) is where to look first.",
-    "No painful cut is listed on purpose: none is recommended before v3.1.0 is played. The two contested entries are where to look first if a game names a slot.",
+    "No add is proposed. The pilot's standing rule is clear, obvious upgrades only, and the list is one day old and unplayed; none of the under-target axes binds (blue is three lands short for a turn-two counter but fine from turn three with rocks; sweepers and breadth are partly taxonomy misses). When a v3.1.0 game names an unanswered threat, the recon's gap list (Path to Exile, Arcane Denial, Dovin's Veto) is where to look first.",
+    "No cut is listed. Round 1's two contested entries were withdrawn: Ocelot Pride copies the turn's Treasure and Blood with the city's blessing (study 048, the pilot's 'double the blood and treasure tokens'), and Generous Plunderer's opponent Treasure is optional and goes to an opponent the pilot chooses (study 047), so neither cut's reason survived its oracle text. No slot is recommended before v3.1.0 is played.",
     "The goldfish reads 87 of 99 distinct cards (2 DARK, 10 invisible) and does not model blockers, removal or the protection's effect on survival; protection rates are draw rates, not survival rates."
-  ]
+  ],
+  "skeptic": {
+    "verdict": "pass",
+    "round": 2,
+    "as_of_decklist_sha256": "48a37719c5fd1e02c13be00a71183225a81619a19ae9620f8159f9de32199820",
+    "findings": [
+      {
+        "where": "axes[0]",
+        "status": "supported",
+        "note": "37 land copies matches deck-audit (36 entries). The Command Zone quote is verbatim, and the reading ('inside 36-38, nothing to do') does not treat the template as a rule, which is consistent with the section calling templates a starting point."
+      },
+      {
+        "where": "axes[1]",
+        "status": "supported",
+        "note": "44 against Burgess 39 matches. Seven persistent producers = six rocks + Tithe, per the audit's cards list. Commander cast by turn 6 is 0.941 with mean 4.64, per goldfish_metrics (10,000 games, seed 42, sha current)."
+      },
+      {
+        "where": "axes[2]",
+        "status": "supported",
+        "note": "Four unconditional taplands and ten conditional, names match deck-audit, cap of 8."
+      },
+      {
+        "where": "axes[4]",
+        "status": "supported",
+        "note": "13 matches. Six Treasure makers + six rocks + Longshot = 13, checked against the audit card list."
+      },
+      {
+        "where": "axes[5]",
+        "status": "supported",
+        "note": "25 matches, and the seven possible_uncounted names match the audit's list."
+      },
+      {
+        "where": "axes[6]",
+        "status": "supported",
+        "note": "10 matches. Chaos Warp is absent from the axis list but present in the engine's 'real answer' group, and the oracle text confirms it as a catch-all. The Walser quote is verbatim and used for the count it gives."
+      },
+      {
+        "where": "axes[7]",
+        "status": "supported",
+        "note": "Enumerated the 99's oracle text for 'each creature'/'all creatures': only Delayed Blast Fireball matches, and it hits only opponents' creatures. Akroma's Will and Flawless Maneuver only affect your own team. The 'single card' superlative holds."
+      },
+      {
+        "where": "axes[8]",
+        "status": "supported",
+        "note": "Axis 8 (including Teferi, Master of Time); the shield group of 9 adds Grand Abolisher and Unsettled Mariner and drops Teferi. 0.989 / 0.874 match. The recon's 'two boots plus two to four free spells' is verbatim in deck_recon.json."
+      },
+      {
+        "where": "axes[11]",
+        "status": "supported",
+        "note": "Venser ('target spell or permanent') and Chaos Warp ('target permanent') do answer lands. Enumerated 'graveyard' in oracle text: only Conspiracy Theorist (your own discards), Library of Leng, Thundering Falls' surveil and Will of the Jeskai. None exiles a graveyard. Teval NOTES.md: the Altar 'is the cheapest piece to answer'. Prismari Command, Chaos Warp, Venser and Banishing Light all reach an artifact."
+      },
+      {
+        "where": "axes[12]",
+        "status": "supported",
+        "note": "0.919 and keep 0.811 match goldfish_metrics."
+      },
+      {
+        "where": "axes[13]",
+        "status": "supported",
+        "note": "deck-facts curve {1:8, 2:21, 3:16, 4:11, 5:3, 6:4}: modal 2, nothing at 7+."
+      },
+      {
+        "where": "axes[14]",
+        "status": "supported",
+        "note": "bracket-check: floor 3, three Game Changers (Sphinx, Rhystic, Tithe)."
+      },
+      {
+        "where": "axes[15]",
+        "status": "supported",
+        "note": "0 tutors. 7.1% is verbatim in redundancy-vs-tutors and correctly applied to a singleton."
+      },
+      {
+        "where": "engine.single_points_of_failure[0]",
+        "status": "supported",
+        "note": "Enumerated damage multipliers in oracle text: Fiery Emancipation (triple) is the only one, since Bard doubles tokens and draws, not damage. Stack 016 passes the checker (validate-stack OK) and stack 015 names Gratuitous Violence, which is outside the 99, so treating Fiery as the sole multiplier is correct. The 'ceiling vs median' quote is verbatim, and its use matches the threat-density section's point."
+      },
+      {
+        "where": "engine.single_points_of_failure[1]",
+        "status": "supported",
+        "note": "Krang 0.2 by T6, mean 7.068 per the audit. Bard and Teferi's Ageless Insight do replace draws with two (except the first in the draw step), which is a fair partial closer for growth."
+      },
+      {
+        "where": "lean_into[0]",
+        "status": "supported",
+        "note": "Log 008 summary confirms the held-Swords Krenko piloting error. The metagame-clock and 'Depth is a meta call' quotes are verbatim, and in context they support taking the reactive role against a faster table. The goldfish figures (median 7, 0.305, T5 0.018, T6 0.222, interaction castable T4 0.272) match goldfish_metrics at N=10,000. N is stated; the intervals (about ±0.01 at this N) are not, but none of the readings is that close."
+      },
+      {
+        "where": "open_questions[0]",
+        "status": "supported",
+        "note": "Correctly left as 'needs a stack' (settled_by resolve-stack) and not stated as fact. The arithmetic premise holds: Shabraz is a 3/3 base (stack 016 checker note), so one counter gives 4 power."
+      },
+      {
+        "where": "gaps[0]",
+        "status": "supported",
+        "note": "simulate --list: 6/40, win 0.15, ci95 [0.071, 0.291], V9, flagged NOT the current list. Matches, with N and interval stated. Two 3-player V9 runs (19/40, 13/40) are not mentioned, but the 4-player table is the one the gap is about."
+      },
+      {
+        "where": "engine.components[3]",
+        "status": "supported",
+        "note": "Round-1 contradicts-artifact is answered. The reading now calls Ocelot Pride a multiplier that needs another maker, and that matches its oracle text (it copies tokens that entered this turn once you have the city's blessing) and goldfish_targets' study-048 note. The rates (0.981 / 0.831) still match deck-audit."
+      },
+      {
+        "where": "cut_candidates",
+        "status": "supported",
+        "note": "Round-1 cut_candidates[0] (contradicts-artifact) and [1] (over-claimed) are answered by withdrawing both. gaps[3] gives the reasons from the oracle text and from studies 048 and 047. The cut list is now empty, which is consistent with the no-change call. An empty cut list beside an empty add list is not a dodge."
+      },
+      {
+        "where": "open_questions",
+        "status": "supported",
+        "note": "Round-1 open_questions[1] (a false premise) is removed. The remaining blue question now uses the land-only figure (30 vs 33). Its 'U 88%' is the with-rocks on-curve figure from mana_analysis.on_curve_probability; the lands-only figure is 0.822. The text does not claim it is lands-only, so this is not a defect."
+      },
+      {
+        "where": "axes[3]",
+        "status": "supported",
+        "note": "Round-1 contradicts-artifact is answered. 30 blue land sources is confirmed in deck-facts mana.land_sources.U and in the mana_analysis notes. 33 for {C}{C} is verbatim in deckbuilding.mana-base.color-sources and is now applied to lands for a turn-two cast, as that section's 40-land column assumes. The verdict moved to 'weakness', which is consistent with gaps[2]'s 'short for a turn-two counter, fine from turn three with rocks'."
+      },
+      {
+        "where": "axes[10]",
+        "status": "supported",
+        "note": "Round-1 miscount is fixed: 11 Humans at MV 3 or less, matching my enumeration of cards.json. The reading correctly names Generous Plunderer as the one the audit group omits."
+      },
+      {
+        "where": "lean_into[2]",
+        "status": "supported",
+        "note": "The miscount is fixed: '11 ... (the declared group's 10 plus Generous Plunderer)', and 0.882 is correctly attributed to the 10-card group."
+      },
+      {
+        "where": "verdict",
+        "status": "supported",
+        "note": "Round-1 over-claim is answered. The verdict now says six losses (raced 3, combo 3) and names 001 as noted as a win without a recorded result, matching log_causes.json. gaps[1]'s '0W 6L over the decided games' is now accurate, because 001 has no result field."
+      },
+      {
+        "where": "add_candidates",
+        "status": "supported",
+        "note": "No add and no change on a one-day-old, unplayed v3.1.0, under the pilot's clear-upgrades-only rule. Both under-target axes are explained, and the blue gap is small and routed to an open question rather than a swap. validate-diagnosis passes (16 axes, 2 weak, 0 cut, 0 add) at sha 48a37719, which matches decklist.txt."
+      }
+    ],
+    "iterations": 2
+  }
 }

@@ -19,9 +19,7 @@
     "of": 19,
     "stale": [],
     "older_model": [],
-    "invalid": [
-      "CONTEXT.md"
-    ],
+    "invalid": [],
     "verified": true,
     "missing": [],
     "todo": []
@@ -11385,8 +11383,8 @@
     }
   },
   "diagnosis": {
-    "verdict": "The deck functions and its engine turns over: turn-3 land drop 0.919, a wheel assembled 0.923, a standing draw engine 0.943, protection 0.989. What limits it is the clock, not a missing axis: even into an empty board the goldfish's median commander-lethal turn is 7 (0.305 by turn 6), against an A table the pilot reports winning around turn four, and the log's six decided games are all losses (raced 3, combo 3). v3.1.0 answered that with counters and instant-speed answers rather than speed, which is the right role; it is one day old and unplayed, so the right change today is none.",
-    "skeptic": null,
+    "verdict": "The deck functions and its engine turns over: turn-3 land drop 0.919, a wheel assembled 0.923, a standing draw engine 0.943, protection 0.989. What limits it is the clock, not a missing axis: even into an empty board the goldfish's median commander-lethal turn is 7 (0.305 by turn 6), against an A table the pilot reports winning around turn four, and the log holds six losses (raced 3, combo 3) against one game, 001, noted as a win without a recorded result. v3.1.0 answered that with counters and instant-speed answers rather than speed, which is the right role; it is one day old and unplayed, so the right change today is none.",
+    "skeptic": "pass",
     "stale": false
   },
   "audit": {
@@ -11454,12 +11452,7 @@
     },
     {
       "from": "diagnosis",
-      "question": "goldfish_targets.json files Ocelot Pride in 'An artifact token maker drawn'; it makes Cat creature tokens. Re-measure the group with it removed.",
-      "settled_by": "goldfish"
-    },
-    {
-      "from": "diagnosis",
-      "question": "Blue sits 2 under its Karsten target with red and white exactly at theirs, and mana-fit says no land is safe to cut on colour grounds. Does a tri-colour or fetch replacement for a two-colour R/W land raise blue on-curve without dropping red or white?",
+      "question": "Blue is 30 on lands alone, three under the 33 a turn-two {U}{U} counter wants, and mana-fit says no land is safe to cut on colour grounds. Does a tri-colour or fetch replacement for a two-colour R/W land raise blue on curve without dropping red or white?",
       "settled_by": "goldfish"
     },
     {
@@ -11802,10 +11795,9 @@
     ]
   },
   "next": [
-    "1 artifact(s) fail their own gate (CONTEXT.md) — `deck-status sharknado` names them; fix before anything else reads them",
     "study 030 is open: Flare of Duplication (copy target instant or sorcery; free by sacrific — `manamap pilot study sharknado call 030 …`, then `install`",
     "study 006 is open: Audit: things seem sideways. The strategy, in the pilot's words: land  — `manamap pilot study sharknado call 006 …`, then `install`",
-    "open questions routed: diagnose ×9, goldfish ×9, parser ×2, research-strategy ×5, resolve-stack ×7",
+    "open questions routed: diagnose ×9, goldfish ×8, parser ×2, research-strategy ×5, resolve-stack ×7",
     "merge 012 (voltron-v1) has 1 run(s) of the merged list at olivers-table — `decisions sharknado outcome` records predicted vs realised"
   ],
   "_note": "Written by `deck-info --write`. The version block is deliberately absent: it is a git walk, and a committed copy is one commit behind forever. The deck page reads versions.json instead."

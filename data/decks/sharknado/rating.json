@@ -26,14 +26,14 @@
    "inputs": [
     {
      "figure": "kill_by_turn_8",
-     "value": 0.961,
+     "value": 0.943,
      "ci95": [
-      0.957,
-      0.9646
+      0.9383,
+      0.9474
      ],
      "n": 10000,
      "source": "benchmark.json#metrics.speed.kill_by_turn_8",
-     "decklist_sha256": "55ebf09cf33fe6ea4303b8f4d0fec52a3237bb8b3e7cf90901f1ad3df5539969"
+     "decklist_sha256": "48a37719c5fd1e02c13be00a71183225a81619a19ae9620f8159f9de32199820"
     }
    ],
    "citations": [
@@ -60,22 +60,22 @@
    "inputs": [
     {
      "figure": "missed_land_drop_rate",
-     "value": 0.1134,
+     "value": 0.1318,
      "ci95": [
-      0.1073,
-      0.1198
+      0.1253,
+      0.1386
      ],
      "n": 10000,
      "source": "benchmark.json#metrics.mana_screw.missed_land_drop_rate",
-     "decklist_sha256": "55ebf09cf33fe6ea4303b8f4d0fec52a3237bb8b3e7cf90901f1ad3df5539969"
+     "decklist_sha256": "48a37719c5fd1e02c13be00a71183225a81619a19ae9620f8159f9de32199820"
     },
     {
      "figure": "audit.consistency",
-     "value": 0.932,
+     "value": 0.919,
      "ci95": null,
      "n": null,
      "source": "deck-audit#consistency (goldfish land_drop_hit_rate_by_turn['3'])",
-     "decklist_sha256": "55ebf09cf33fe6ea4303b8f4d0fec52a3237bb8b3e7cf90901f1ad3df5539969"
+     "decklist_sha256": "48a37719c5fd1e02c13be00a71183225a81619a19ae9620f8159f9de32199820"
     }
    ],
    "citations": [
@@ -91,22 +91,22 @@
    "weight": 0.12,
    "weight_validity": 1.0,
    "weight_effective": 0.1304,
-   "sub_score": 47.0,
+   "sub_score": 67.0,
    "sub_ci": [
-    42.43,
-    51.48
+    62.42,
+    71.48
    ],
-   "placement": 25.0,
+   "placement": 58.33,
    "anchor": 80.0,
    "method": "0.600·placement + 0.400·anchor (λ at n=7): placement of answer_cards within bracket 3; anchor = mean of band_score(answer_cards, 15, 20) and classes_answered/5·100 — CAPACITY, not performance",
    "inputs": [
     {
      "figure": "answer_cards",
-     "value": 16,
+     "value": 19,
      "ci95": null,
      "n": null,
      "source": "benchmark.json#metrics.response.answer_cards",
-     "decklist_sha256": "55ebf09cf33fe6ea4303b8f4d0fec52a3237bb8b3e7cf90901f1ad3df5539969"
+     "decklist_sha256": "48a37719c5fd1e02c13be00a71183225a81619a19ae9620f8159f9de32199820"
     },
     {
      "figure": "audit.interaction-breadth",
@@ -114,7 +114,7 @@
      "ci95": null,
      "n": null,
      "source": "deck-audit#interaction-breadth (classes answered of 5)",
-     "decklist_sha256": "55ebf09cf33fe6ea4303b8f4d0fec52a3237bb8b3e7cf90901f1ad3df5539969"
+     "decklist_sha256": "48a37719c5fd1e02c13be00a71183225a81619a19ae9620f8159f9de32199820"
     }
    ],
    "citations": [
@@ -130,22 +130,22 @@
    "weight": 0.13,
    "weight_validity": 1.0,
    "weight_effective": 0.1413,
-   "sub_score": 75.0,
+   "sub_score": 85.71,
    "sub_ci": [
-    75.0,
-    75.0
+    85.71,
+    85.71
    ],
    "placement": null,
-   "anchor": 75.0,
+   "anchor": 85.71,
    "method": "anchor only: mean band_score over the audit axes with a cited band (mana-base, ramp, card-advantage, interaction, sweepers, protection, threat-density). Counts, no interval; an authored target is not a sample, so no placement",
    "inputs": [
     {
      "figure": "audit.mana-base",
-     "value": 38,
+     "value": 37,
      "ci95": null,
      "n": null,
      "source": "deck-audit#mana-base (verdict at)",
-     "decklist_sha256": "55ebf09cf33fe6ea4303b8f4d0fec52a3237bb8b3e7cf90901f1ad3df5539969"
+     "decklist_sha256": "48a37719c5fd1e02c13be00a71183225a81619a19ae9620f8159f9de32199820"
     },
     {
      "figure": "audit.ramp",
@@ -153,23 +153,23 @@
      "ci95": null,
      "n": null,
      "source": "deck-audit#ramp (verdict over)",
-     "decklist_sha256": "55ebf09cf33fe6ea4303b8f4d0fec52a3237bb8b3e7cf90901f1ad3df5539969"
+     "decklist_sha256": "48a37719c5fd1e02c13be00a71183225a81619a19ae9620f8159f9de32199820"
     },
     {
      "figure": "audit.card-advantage",
-     "value": 26,
+     "value": 25,
      "ci95": null,
      "n": null,
      "source": "deck-audit#card-advantage (verdict at)",
-     "decklist_sha256": "55ebf09cf33fe6ea4303b8f4d0fec52a3237bb8b3e7cf90901f1ad3df5539969"
+     "decklist_sha256": "48a37719c5fd1e02c13be00a71183225a81619a19ae9620f8159f9de32199820"
     },
     {
      "figure": "audit.interaction",
-     "value": 6,
+     "value": 10,
      "ci95": null,
      "n": null,
-     "source": "deck-audit#interaction (verdict under)",
-     "decklist_sha256": "55ebf09cf33fe6ea4303b8f4d0fec52a3237bb8b3e7cf90901f1ad3df5539969"
+     "source": "deck-audit#interaction (verdict at)",
+     "decklist_sha256": "48a37719c5fd1e02c13be00a71183225a81619a19ae9620f8159f9de32199820"
     },
     {
      "figure": "audit.sweepers",
@@ -177,23 +177,23 @@
      "ci95": null,
      "n": null,
      "source": "deck-audit#sweepers (verdict under)",
-     "decklist_sha256": "55ebf09cf33fe6ea4303b8f4d0fec52a3237bb8b3e7cf90901f1ad3df5539969"
+     "decklist_sha256": "48a37719c5fd1e02c13be00a71183225a81619a19ae9620f8159f9de32199820"
     },
     {
      "figure": "audit.protection",
-     "value": 9,
+     "value": 8,
      "ci95": null,
      "n": null,
-     "source": "deck-audit#protection (verdict over)",
-     "decklist_sha256": "55ebf09cf33fe6ea4303b8f4d0fec52a3237bb8b3e7cf90901f1ad3df5539969"
+     "source": "deck-audit#protection (verdict at)",
+     "decklist_sha256": "48a37719c5fd1e02c13be00a71183225a81619a19ae9620f8159f9de32199820"
     },
     {
      "figure": "audit.threat-density",
-     "value": 7,
+     "value": 5,
      "ci95": null,
      "n": null,
      "source": "deck-audit#threat-density (verdict at)",
-     "decklist_sha256": "55ebf09cf33fe6ea4303b8f4d0fec52a3237bb8b3e7cf90901f1ad3df5539969"
+     "decklist_sha256": "48a37719c5fd1e02c13be00a71183225a81619a19ae9620f8159f9de32199820"
     }
    ],
    "citations": [
@@ -252,9 +252,9 @@
      "figure": "dti.score",
      "value": 33,
      "ci95": null,
-     "n": 6,
+     "n": 7,
      "source": "deckcheck.json#readings[-1].score",
-     "decklist_sha256": "55ebf09cf33fe6ea4303b8f4d0fec52a3237bb8b3e7cf90901f1ad3df5539969"
+     "decklist_sha256": "48a37719c5fd1e02c13be00a71183225a81619a19ae9620f8159f9de32199820"
     },
     {
      "figure": "dti.rubric_mean",
@@ -262,7 +262,7 @@
      "ci95": null,
      "n": 1,
      "source": "deckcheck.json#readings[-1].benchmarks",
-     "decklist_sha256": "55ebf09cf33fe6ea4303b8f4d0fec52a3237bb8b3e7cf90901f1ad3df5539969"
+     "decklist_sha256": "48a37719c5fd1e02c13be00a71183225a81619a19ae9620f8159f9de32199820"
     }
    ],
    "citations": [
@@ -340,18 +340,18 @@
   },
   "floor_vs_target": "floor 3, target 3"
  },
- "decklist_sha256": "55ebf09cf33fe6ea4303b8f4d0fec52a3237bb8b3e7cf90901f1ad3df5539969",
- "fleet_sha": "2f8f474fcb7f",
+ "decklist_sha256": "48a37719c5fd1e02c13be00a71183225a81619a19ae9620f8159f9de32199820",
+ "fleet_sha": "461d5cba69fe",
  "model_version": "fd483871b754",
  "spec_version": 2,
  "open_questions": [
   {
-   "question": "Does Shabraz land and survive often enough on v3.0.0? Track it across more games before any tuning review, as the pilot asked.",
+   "question": "Does v3.1.0's counters and instant-speed answers change the table record once it has logged games? None are logged on this list.",
    "settled_by": "rate"
   },
   {
-   "question": "Resilience counts 3 of 5 answer classes with no sweepers; does a turn-four table punish that gap beyond what the pilot's lines explain?",
-   "settled_by": "diagnose"
+   "question": "Why does DeckCheck rank the card quality low when the engine and its kill line are checked? One reading on this list.",
+   "settled_by": "research-strategy"
   }
  ],
  "iterations": 2,
@@ -361,54 +361,54 @@
    {
     "where": "judgment.sub_score",
     "status": "supported",
-    "note": "56 vs code_score 55.7: no gap claimed; nothing cited argues one."
+    "note": "61 equals code_score 61.0: no gap claimed. The argument says it cannot size the up-pair (checked Shabraz line, untested answers) or the down-pair (no win logged, clock-bound) and so leaves the number alone."
    },
    {
     "where": "judgment.argument",
     "status": "supported",
-    "note": "Counts now match log.jsonl: six decided games, all losses (002,004,005,006,008,009); two on the current sha 55ebf09c (008, 009). Every outlier (construction, mana, speed, dti, resilience, table_record) is addressed by a stated limit or a plain non-explanation, no cancel claimed, no restated figure."
+    "note": "All six outliers addressed: speed/mana/construction as capacity reads, dti as one dated read the log cannot settle, resilience and table_record named with their limits; no cancel claimed and no figure restated as a reason. 'Diagnosis names the clock, not a missing axis' matches diagnosis.json ('What limits it is the clock, not a missing axis'). '0 wins in 6 games, all on earlier lists' matches log.jsonl (six losses; none on v3.1.0)."
    },
    {
     "where": "judgment.citations[3]",
     "status": "supported",
-    "note": "'0 wins in 6 games' matches the table_record component."
+    "note": "stack:016 passes validate-stack; 7-power Shabraz under Fiery Emancipation (in the 99) is 21 commander damage."
    },
    {
-    "where": "judgment.citations[5..8]",
+    "where": "judgment.citations[4]",
     "status": "supported",
-    "note": "log:008 and log:009 quotes are verbatim and read in context (009: mulligan, missed land drop, died at 1 life, pilot happy with the deck)."
+    "note": "'Contents give a floor, never a verdict.' is verbatim in strategy:deckbuilding.power-level and is the section's own closing point; used for what it says."
    },
    {
     "where": "components, withheld, code_score, score_point, bracket, limits, uncertainty, sensitivity",
     "status": "supported",
-    "note": "Re-run identical on all compared keys; validate-rating passes."
+    "note": "Re-run identical on all compared keys; validate-rating passes (score 62.3)."
    },
    {
     "where": "open_questions",
     "status": "supported",
-    "note": "Answerable by rate and diagnose; not answered by the artifacts."
+    "note": "Answerable by their settled_by and not by the artifacts."
    }
   ],
   "iterations": 2
  },
- "code_score": 55.7,
- "score_point": 55.8,
- "score": 56.9,
+ "code_score": 61.0,
+ "score_point": 61.0,
+ "score": 62.3,
  "score_ci": [
-  45.8,
-  67.7
+  50.4,
+  73.0
  ],
  "grade": "C",
  "grade_range": [
-  "D",
+  "C",
   "B"
  ],
- "grade_display": "D–B",
+ "grade_display": "C–B",
  "grade_probabilities": {
-  "A": 0.0,
-  "B": 0.116,
-  "C": 0.734,
-  "D": 0.15,
+  "A": 0.001,
+  "B": 0.341,
+  "C": 0.613,
+  "D": 0.045,
   "F": 0.0
  },
  "uncertainty": {
@@ -425,63 +425,63 @@
  "sensitivity": {
   "leave_one_out": {
    "speed": {
-    "score": 49.1,
-    "grade": "D"
+    "score": 55.1,
+    "grade": "C"
    },
    "mana": {
-    "score": 51.5,
+    "score": 57.2,
     "grade": "C"
    },
    "resilience": {
-    "score": 57.1,
+    "score": 60.1,
     "grade": "C"
    },
    "construction": {
-    "score": 52.6,
+    "score": 56.9,
     "grade": "C"
    },
    "dti": {
-    "score": 62.6,
-    "grade": "C"
+    "score": 68.8,
+    "grade": "B"
    },
    "table_record": {
-    "score": 62.1,
-    "grade": "C"
+    "score": 68.1,
+    "grade": "B"
    },
    "judgment": {
-    "score": 55.7,
+    "score": 61.0,
     "grade": "C"
    }
   },
   "flips": [
    {
-    "component": "speed",
-    "share_now": 0.13,
-    "share_at_flip": 0.017,
-    "boundary": 50,
-    "grade_at_flip": "D",
-    "direction": "lower"
-   },
-   {
     "component": "table_record",
     "share_now": 0.13,
-    "share_at_flip": 0.248,
-    "boundary": 50,
-    "grade_at_flip": "D",
-    "direction": "raise"
+    "share_at_flip": 0.057,
+    "boundary": 65,
+    "grade_at_flip": "B",
+    "direction": "lower"
    },
    {
     "component": "dti",
     "share_now": 0.163,
-    "share_at_flip": 0.301,
-    "boundary": 50,
-    "grade_at_flip": "D",
+    "share_at_flip": 0.079,
+    "boundary": 65,
+    "grade_at_flip": "B",
+    "direction": "lower"
+   },
+   {
+    "component": "speed",
+    "share_now": 0.13,
+    "share_at_flip": 0.22,
+    "boundary": 65,
+    "grade_at_flip": "B",
     "direction": "raise"
    },
    {
     "component": "mana",
     "share_now": 0.087,
-    "share_at_flip": 0.278,
+    "share_at_flip": 0.181,
     "boundary": 65,
     "grade_at_flip": "B",
     "direction": "raise"
@@ -489,7 +489,7 @@
    {
     "component": "construction",
     "share_now": 0.141,
-    "share_at_flip": 0.554,
+    "share_at_flip": 0.281,
     "boundary": 65,
     "grade_at_flip": "B",
     "direction": "raise"
@@ -497,9 +497,9 @@
    {
     "component": "resilience",
     "share_now": 0.13,
-    "share_at_flip": 0.702,
-    "boundary": 50,
-    "grade_at_flip": "D",
+    "share_at_flip": 0.712,
+    "boundary": 65,
+    "grade_at_flip": "B",
     "direction": "raise"
    }
   ]
@@ -507,11 +507,11 @@
  "concordance": {
   "level": "divergent",
   "instruments": {
-   "construction": 2.0,
+   "construction": 1.0,
    "dti": 6.0,
-   "judgment": 6.0,
+   "judgment": 5.0,
    "mana": 1.0,
-   "resilience": 6.0,
+   "resilience": 4.0,
    "speed": 1.0,
    "table_record": 4.0
   },
@@ -520,7 +520,7 @@
   "outliers": [
    {
     "instrument": "construction",
-    "rank": 2.0,
+    "rank": 1.0,
     "side": "better"
    },
    {
@@ -540,7 +540,7 @@
    },
    {
     "instrument": "resilience",
-    "rank": 6.0,
+    "rank": 4.0,
     "side": "worse"
    },
    {
@@ -550,27 +550,22 @@
    }
   ],
   "group": {
-   "kendall_w": 0.133,
-   "p": 0.8272,
+   "kendall_w": 0.243,
+   "p": 0.4789,
    "p_method": "permutation, 5000 draws, seed 20261019",
    "m": 4,
    "n": 7
   }
  },
- "resolution": "the 90% interval spans 2 grade boundaries (65, 50); concordance divergent",
+ "resolution": "the 90% interval spans 1 grade boundary (65); concordance divergent",
  "judgment": {
-  "sub_score": 56,
-  "argument": "The measured components split this deck wide, and the record explains only some of it. Speed reads best: kill_by_turn_8 is an unopposed goldfish with no blockers and no removal, and log 008 says opponents aim to win around turn four, so it is a ceiling I cannot spend. Mana reads best too. The log's mana complaints on superseded lists are not evidence, but game 009 is on the current list: a mulligan, a missed land drop, and no creature until about turn four. That is one game, and its keep was land-heavy with no early creatures, so it points at early plays, not land count; I do not say mana oversells. Construction is counts against a cited band: interaction under and 0 sweepers. It measures capacity, so I do not lift on it. DeckCheck's Threat Index, 33 of 96, is one LLM read of card quality; no game confirms or refutes it, so it stays at the measured score. Resilience counts 16 answer cards but 3 of 5 classes; I do not overrule it. Table record is 0 wins in 6 games. Two are on the current list: 008, a piloting error by the pilot's word, and 009, a loss at 1 life one turn before a Wheel comeback, with the pilot happy with the deck. Neither sinks nor lifts it. I claim no cancel between high and low instruments, and sit at the code score: no unmeasured fact moves it either way.",
+  "sub_score": 61,
+  "argument": "The instruments split hard on this deck, and the record does not explain the split, so I sit at the code score. Speed, mana and construction rank it first: the goldfish reads kill_by_turn_8 and a clean land drop, and the audit counts its capacity. Dti ranks it sixth, resilience and table_record fourth. Table_record is 0 wins in 6 games, all on earlier lists; none are on v3.1.0, so it says little about this list. DeckCheck's Threat Index is one dated read of card quality, and the log gives me no fact that settles it against the goldfish. Resilience counts capacity, and v3.1.0 added counters and instant-speed answers that no game has tested. Two unmeasured facts point up. The finisher is real: a 7-power Shabraz under Fiery Emancipation alone is exactly lethal by commander damage. The new answers are unplayed. Two point the other way: no win is logged on any list, and the diagnosis names the clock, not a missing axis, as the bound. I cannot size either pair from the record, so neither moves the number. The strategy section says contents give \"a floor, never a verdict\", which is why the figure stays at the measured components until games on this list say otherwise.",
   "citations": [
    {
     "kind": "skeleton",
-    "ref": "skeleton:speed",
-    "quote": "kill_by_turn_8"
-   },
-   {
-    "kind": "skeleton",
-    "ref": "skeleton:construction",
-    "quote": "anchor only"
+    "ref": "skeleton:table_record",
+    "quote": "0 wins in 6 games"
    },
    {
     "kind": "skeleton",
@@ -579,66 +574,51 @@
    },
    {
     "kind": "skeleton",
-    "ref": "skeleton:table_record",
-    "quote": "0 wins in 6 games"
+    "ref": "skeleton:speed",
+    "quote": "kill_by_turn_8"
    },
    {
-    "kind": "skeleton",
-    "ref": "skeleton:resilience",
-    "quote": "interactive suite"
+    "kind": "stack",
+    "ref": "stack:016",
+    "quote": "Shabraz connects under Fiery Emancipation alone"
    },
    {
-    "kind": "log",
-    "ref": "log:008",
-    "quote": "100% piloting error"
-   },
-   {
-    "kind": "log",
-    "ref": "log:008",
-    "quote": "Opponents' bracket 3 decks are highly optimized and aim to win around turn four."
-   },
-   {
-    "kind": "log",
-    "ref": "log:009",
-    "quote": "Mulliganed once."
-   },
-   {
-    "kind": "log",
-    "ref": "log:009",
-    "quote": "He is happy with how the deck worked and how it piloted."
+    "kind": "strategy",
+    "ref": "strategy:deckbuilding.power-level",
+    "quote": "Contents give a floor, never a verdict."
    }
   ],
   "against": {
-   "decklist_sha256": "55ebf09cf33fe6ea4303b8f4d0fec52a3237bb8b3e7cf90901f1ad3df5539969",
+   "decklist_sha256": "48a37719c5fd1e02c13be00a71183225a81619a19ae9620f8159f9de32199820",
    "spec_sha": "fd483871b754"
   },
   "weight": 0.2,
   "weight_effective": 0.2174,
   "sub_ci": [
-   48.18,
-   64.18
+   53.18,
+   69.18
   ]
  },
  "rank": {
-  "position": 6,
+  "position": 5,
   "of": 7,
   "group": [
    "heliod",
    "edgar-vampires",
-   "meren-recursion",
    "ur-dragon",
-   "gishath",
+   "meren-recursion",
    "sharknado",
+   "gishath",
    "goblin-storm"
   ],
   "acceptability": {
-   "1": 0.029,
-   "2": 0.022,
-   "3": 0.043,
-   "4": 0.064,
-   "5": 0.083,
-   "6": 0.444,
-   "7": 0.317
+   "1": 0.13,
+   "2": 0.116,
+   "3": 0.125,
+   "4": 0.154,
+   "5": 0.204,
+   "6": 0.159,
+   "7": 0.113
   },
   "basis": {
    "edgar-vampires": "rating.json judgment",
@@ -651,11 +631,11 @@
   },
   "scores": {
    "heliod": 69.8,
-   "edgar-vampires": 65.5,
-   "meren-recursion": 64.6,
+   "edgar-vampires": 64.2,
    "ur-dragon": 64.0,
-   "gishath": 63.5,
-   "sharknado": 56.9,
+   "meren-recursion": 63.9,
+   "sharknado": 62.3,
+   "gishath": 58.0,
    "goblin-storm": 54.6
   }
  }

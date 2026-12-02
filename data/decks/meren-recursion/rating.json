@@ -91,12 +91,12 @@
    "weight": 0.12,
    "weight_validity": 1.0,
    "weight_effective": 0.15,
-   "sub_score": 80.0,
+   "sub_score": 75.0,
    "sub_ci": [
-    75.55,
-    84.41
+    70.55,
+    79.41
    ],
-   "placement": 66.67,
+   "placement": 58.33,
    "anchor": 100.0,
    "method": "0.600·placement + 0.400·anchor (λ at n=7): placement of answer_cards within bracket 3; anchor = mean of band_score(answer_cards, 15, 20) and classes_answered/5·100 — CAPACITY, not performance",
    "inputs": [
@@ -311,7 +311,7 @@
   "floor_vs_target": "floor 3, target None"
  },
  "decklist_sha256": "f99f35ec233004630fe412b8da36eb32d701a821a0e8ab5282e2081f59a1916b",
- "fleet_sha": "2f8f474fcb7f",
+ "fleet_sha": "461d5cba69fe",
  "model_version": "fd483871b754",
  "spec_version": 2,
  "open_questions": [
@@ -366,12 +366,12 @@
   ],
   "iterations": 1
  },
- "code_score": 63.8,
- "score_point": 64.8,
- "score": 64.6,
+ "code_score": 62.8,
+ "score_point": 64.1,
+ "score": 63.9,
  "score_ci": [
-  59.8,
-  69.7
+  59.4,
+  68.7
  ],
  "grade": "C",
  "grade_range": [
@@ -381,8 +381,8 @@
  "grade_display": "C",
  "grade_probabilities": {
   "A": 0.0,
-  "B": 0.442,
-  "C": 0.558,
+  "B": 0.351,
+  "C": 0.648,
   "D": 0.0,
   "F": 0.0
  },
@@ -400,11 +400,11 @@
  "sensitivity": {
   "leave_one_out": {
    "speed": {
-    "score": 65.7,
-    "grade": "B"
+    "score": 64.8,
+    "grade": "C"
    },
    "mana": {
-    "score": 63.1,
+    "score": 62.3,
     "grade": "C"
    },
    "resilience": {
@@ -412,31 +412,23 @@
     "grade": "C"
    },
    "construction": {
-    "score": 66.9,
+    "score": 66.0,
     "grade": "B"
    },
    "dti": {
-    "score": 67.5,
+    "score": 66.6,
     "grade": "B"
    },
    "judgment": {
-    "score": 63.8,
+    "score": 62.8,
     "grade": "C"
    }
   },
   "flips": [
    {
-    "component": "resilience",
-    "share_now": 0.15,
-    "share_at_flip": 0.16,
-    "boundary": 65,
-    "grade_at_flip": "B",
-    "direction": "raise"
-   },
-   {
     "component": "mana",
     "share_now": 0.1,
-    "share_at_flip": 0.111,
+    "share_at_flip": 0.152,
     "boundary": 65,
     "grade_at_flip": "B",
     "direction": "raise"
@@ -444,23 +436,23 @@
    {
     "component": "dti",
     "share_now": 0.187,
-    "share_at_flip": 0.175,
+    "share_at_flip": 0.117,
     "boundary": 65,
     "grade_at_flip": "B",
     "direction": "lower"
+   },
+   {
+    "component": "resilience",
+    "share_now": 0.15,
+    "share_at_flip": 0.222,
+    "boundary": 65,
+    "grade_at_flip": "B",
+    "direction": "raise"
    },
    {
     "component": "construction",
     "share_now": 0.163,
-    "share_at_flip": 0.148,
-    "boundary": 65,
-    "grade_at_flip": "B",
-    "direction": "lower"
-   },
-   {
-    "component": "speed",
-    "share_now": 0.15,
-    "share_at_flip": 0.119,
+    "share_at_flip": 0.083,
     "boundary": 65,
     "grade_at_flip": "B",
     "direction": "lower"
@@ -468,7 +460,7 @@
    {
     "component": "judgment",
     "share_now": 0.25,
-    "share_at_flip": 0.292,
+    "share_at_flip": 0.427,
     "boundary": 65,
     "grade_at_flip": "B",
     "direction": "raise"
@@ -480,7 +472,7 @@
   "instruments": {
    "construction": 7.0,
    "dti": 3.0,
-   "judgment": 3.0,
+   "judgment": 2.0,
    "mana": 3.0,
    "resilience": 3.0,
    "speed": 5.0
@@ -500,8 +492,8 @@
    }
   ],
   "group": {
-   "kendall_w": 0.133,
-   "p": 0.8272,
+   "kendall_w": 0.243,
+   "p": 0.4789,
    "p_method": "permutation, 5000 draws, seed 20261019",
    "m": 4,
    "n": 7
@@ -565,25 +557,25 @@
   ]
  },
  "rank": {
-  "position": 3,
+  "position": 4,
   "of": 7,
   "group": [
    "heliod",
    "edgar-vampires",
-   "meren-recursion",
    "ur-dragon",
-   "gishath",
+   "meren-recursion",
    "sharknado",
+   "gishath",
    "goblin-storm"
   ],
   "acceptability": {
-   "1": 0.04,
-   "2": 0.175,
-   "3": 0.304,
-   "4": 0.227,
-   "5": 0.178,
-   "6": 0.07,
-   "7": 0.006
+   "1": 0.025,
+   "2": 0.159,
+   "3": 0.345,
+   "4": 0.245,
+   "5": 0.139,
+   "6": 0.077,
+   "7": 0.009
   },
   "basis": {
    "edgar-vampires": "rating.json judgment",
@@ -596,11 +588,11 @@
   },
   "scores": {
    "heliod": 69.8,
-   "edgar-vampires": 65.5,
-   "meren-recursion": 64.6,
+   "edgar-vampires": 64.2,
    "ur-dragon": 64.0,
-   "gishath": 63.5,
-   "sharknado": 56.9,
+   "meren-recursion": 63.9,
+   "sharknado": 62.3,
+   "gishath": 58.0,
    "goblin-storm": 54.6
   }
  }

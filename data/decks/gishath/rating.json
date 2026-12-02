@@ -91,12 +91,12 @@
    "weight": 0.12,
    "weight_validity": 1.0,
    "weight_effective": 0.15,
-   "sub_score": 51.0,
+   "sub_score": 46.0,
    "sub_ci": [
-    46.45,
-    55.42
+    41.45,
+    50.42
    ],
-   "placement": 25.0,
+   "placement": 16.67,
    "anchor": 90.0,
    "method": "0.600·placement + 0.400·anchor (λ at n=7): placement of answer_cards within bracket 3; anchor = mean of band_score(answer_cards, 15, 20) and classes_answered/5·100 — CAPACITY, not performance",
    "inputs": [
@@ -311,7 +311,7 @@
   "floor_vs_target": "floor 3, target 3"
  },
  "decklist_sha256": "d58a86fb118247cd6bde75b3694d2f449127ad54e57db553f60b4598cb1d77cb",
- "fleet_sha": "2f8f474fcb7f",
+ "fleet_sha": "461d5cba69fe",
  "model_version": "fd483871b754",
  "spec_version": 2,
  "open_questions": [
@@ -320,57 +320,48 @@
    "settled_by": "diagnose"
   },
   {
-   "question": "Re-scan DeckCheck on v1.2.0 so the dti component can be scored.",
-   "settled_by": "rate"
-  },
-  {
    "question": "Which engine lines on the current 99 can be proven, since the passing stacks name cards the list cut?",
    "settled_by": "resolve-stack"
   }
  ],
- "iterations": 2,
+ "iterations": 1,
  "verifier": {
   "verdict": "pass",
   "findings": [
    {
-    "where": "judgment.argument",
-    "status": "supported",
-    "note": "Round-1 sweeper miscount fixed: the argument now says the audit's sweepers axis reads zero while decklist line 11 carries Blasphemous Act with passing stack 004, leaves that axis out and raises it as a question. The 'zero sweepers on our side' premise is gone."
-   },
-   {
-    "where": "judgment.argument",
-    "status": "supported",
-    "note": "Round-1 log 003 misattribution fixed: the argument now attributes only the slow start, Molten Echoes and the piloting error to the pilot, and includes 'it went off' and 'swing for 14'. All verified verbatim or faithfully paraphrased in log 003 (seven or eight more dinosaurs; 'all a piloting error on my end'). It concedes the game was on an earlier list."
-   },
-   {
     "where": "judgment.sub_score",
     "status": "supported",
-    "note": "76 against code_score 75.5 is a rounding of the stated 'stays on the code score'; argument names no unmeasured fact, so no gap is claimed. Leave-one-out shows the effect is under 0.1 points."
+    "note": "58 equals code_score 58.4 rounded; leaves the composite where the measured components put it, which is what the charter requires when no cited unmeasured fact is sized."
+   },
+   {
+    "where": "judgment.argument",
+    "status": "supported",
+    "note": "All four outliers are addressed: speed (goldfish clock, nothing added), dti (dated read, context only), mana (pilot's slow-start quote agrees, no fix credited since log predates swaps), resilience (sweeper zero may be a tag miss but cannot be sized, left as measured). Log 003 is described accurately as a loss on an earlier list put down to piloting. No superlatives."
    },
    {
     "where": "judgment.citations",
     "status": "supported",
-    "note": "log:003 quotes (slow start, Molten Echoes, 'the deck is great. It went off.', 'swing for 14'), engine thesis and stack:004 title quote are all verbatim and used within their meaning. Molten Echoes is -1 in v1.2.0 and mana creatures (Atzocan Seer, Faeburrow Elder, Ixalli's Lorekeeper) are +1, so the 'swaps go at that seam' claim holds."
+    "note": "Remaining quotes verified verbatim last round (log:003 slow start, Molten Echoes, swing for 14; engine thesis; stack 004 passes). The 'it went off' citation is dropped."
    },
    {
     "where": "components",
     "status": "supported",
-    "note": "Re-run rating --json is identical on components, withheld, code_score, score_point, bracket, limits, uncertainty, sensitivity. validate-rating passes. Concordance is concordant, no outliers."
+    "note": "components, withheld, code_score, score_point, bracket, limits, uncertainty, sensitivity identical on re-run; validate-rating OK (score 58.0)."
    },
    {
     "where": "open_questions",
     "status": "supported",
-    "note": "Q1 (sweepers tag miss, settled_by diagnose) is now premised on a true fact and is not answered by the artifacts; Q2 and Q3 unchanged and still hold."
+    "note": "Both still unanswered by artifacts; settled_by diagnose / resolve-stack."
    }
   ],
-  "iterations": 2
+  "iterations": 1
  },
- "code_score": 59.4,
- "score_point": 63.5,
- "score": 63.5,
+ "code_score": 58.4,
+ "score_point": 58.3,
+ "score": 58.0,
  "score_ci": [
-  56.8,
-  70.7
+  52.3,
+  65.5
  ],
  "grade": "C",
  "grade_range": [
@@ -380,9 +371,9 @@
  "grade_display": "C–B",
  "grade_probabilities": {
   "A": 0.0,
-  "B": 0.364,
-  "C": 0.635,
-  "D": 0.0,
+  "B": 0.059,
+  "C": 0.928,
+  "D": 0.013,
   "F": 0.0
  },
  "uncertainty": {
@@ -399,27 +390,27 @@
  "sensitivity": {
   "leave_one_out": {
    "speed": {
-    "score": 58.9,
+    "score": 52.7,
     "grade": "C"
    },
    "mana": {
-    "score": 65.6,
-    "grade": "B"
+    "score": 59.8,
+    "grade": "C"
    },
    "resilience": {
-    "score": 65.7,
-    "grade": "B"
+    "score": 60.5,
+    "grade": "C"
    },
    "construction": {
-    "score": 63.4,
+    "score": 57.1,
     "grade": "C"
    },
    "dti": {
-    "score": 67.8,
-    "grade": "B"
+    "score": 61.4,
+    "grade": "C"
    },
    "judgment": {
-    "score": 59.4,
+    "score": 58.4,
     "grade": "C"
    }
   },
@@ -427,7 +418,7 @@
    {
     "component": "speed",
     "share_now": 0.15,
-    "share_at_flip": 0.197,
+    "share_at_flip": 0.33,
     "boundary": 65,
     "grade_at_flip": "B",
     "direction": "raise"
@@ -435,34 +426,26 @@
    {
     "component": "dti",
     "share_now": 0.187,
-    "share_at_flip": 0.123,
-    "boundary": 65,
-    "grade_at_flip": "B",
-    "direction": "lower"
+    "share_at_flip": 0.694,
+    "boundary": 50,
+    "grade_at_flip": "D",
+    "direction": "raise"
    },
    {
     "component": "mana",
     "share_now": 0.1,
-    "share_at_flip": 0.029,
-    "boundary": 65,
-    "grade_at_flip": "B",
-    "direction": "lower"
-   },
-   {
-    "component": "judgment",
-    "share_now": 0.25,
-    "share_at_flip": 0.338,
-    "boundary": 65,
-    "grade_at_flip": "B",
+    "share_at_flip": 0.661,
+    "boundary": 50,
+    "grade_at_flip": "D",
     "direction": "raise"
    },
    {
     "component": "resilience",
     "share_now": 0.15,
-    "share_at_flip": 0.051,
-    "boundary": 65,
-    "grade_at_flip": "B",
-    "direction": "lower"
+    "share_at_flip": 0.723,
+    "boundary": 50,
+    "grade_at_flip": "D",
+    "direction": "raise"
    }
   ]
  },
@@ -471,23 +454,38 @@
   "instruments": {
    "construction": 5.0,
    "dti": 4.0,
-   "judgment": 1.0,
+   "judgment": 6.0,
    "mana": 6.5,
-   "resilience": 5.0,
+   "resilience": 6.0,
    "speed": 2.0
   },
   "of": 7,
   "spread": 0.75,
   "outliers": [
    {
+    "instrument": "dti",
+    "rank": 4.0,
+    "side": "better"
+   },
+   {
+    "instrument": "speed",
+    "rank": 2.0,
+    "side": "better"
+   },
+   {
     "instrument": "mana",
     "rank": 6.5,
+    "side": "worse"
+   },
+   {
+    "instrument": "resilience",
+    "rank": 6.0,
     "side": "worse"
    }
   ],
   "group": {
-   "kendall_w": 0.133,
-   "p": 0.8272,
+   "kendall_w": 0.243,
+   "p": 0.4789,
    "p_method": "permutation, 5000 draws, seed 20261019",
    "m": 4,
    "n": 7
@@ -495,8 +493,8 @@
  },
  "resolution": "the 90% interval spans 1 grade boundary (65); concordance divergent",
  "judgment": {
-  "sub_score": 76,
-  "argument": "The measured components stand on the goldfish and the audit, and the goldfish sees no blockers and no removal. The withheld pieces are DeckCheck (it describes another list), the table record, the pilot's survey, and Forge, so this reads the deck from its engine and the one logged game. The engine is coherent: ramp, one hit land, then the reveal puts Dinosaurs onto the battlefield in batches that pay in cards and bodies, ending in a trampling alpha. The logged game shows it working. The pilot says the deck went off, that he swung for 14 and brought out seven or eight more Dinosaurs at a time, and that he lost on his own piloting, not on the deck. It also shows the seam: Gishath always starts off slow, with nothing to cast on the early turns. The mana-creature swaps go at that seam and Molten Echoes, which he said does not work with Gishath, is out. That game was played on an earlier list, so it does not prove the fix. Speed and mana already score the result, so I add nothing for them. The audit's sweepers axis reads zero, but the list carries Blasphemous Act and a passing stack is built on it, so I leave that axis out of my reading and raise it as a question. I have no unmeasured fact with a size that moves the number, so it stays on the code score.",
+  "sub_score": 58,
+  "argument": "The goldfish and the audit see no blockers and no removal, and the table record and the pilot's survey are withheld, so I read the deck from its engine and the one logged game. The engine is coherent: ramp, then the reveal puts Dinosaurs onto the battlefield in batches that pay in cards and bodies. But the logged game was a loss on an earlier list, the pilot put it on his own piloting, and his swing for 14 is what speed already scores. Four instruments sit apart from the rest. Speed (kill_by_turn_8) ranks high; it is a goldfish clock with no opponents, so I add nothing. DeckCheck's Threat Index also reads better than the others; it is one dated read of card quality, context only. Mana ranks near the bottom, and the pilot's own words agree: Gishath always starts off slow. The mana-creature swaps aim at that seam, but the logged game predates them, so I credit no fix. Resilience ranks sixth of seven on answer_cards: 16 cards covering four of five classes, with sweepers at zero on the audit. Blasphemous Act is in the list, so that zero may be a tag miss, but I cannot size the correction, so I leave resilience as measured. I have no cited, unmeasured fact large enough to move the number, so it sits at the code score.",
   "citations": [
    {
     "kind": "skeleton",
@@ -519,11 +517,6 @@
     "quote": "I don't know if Molten Echoes needs to be in there"
    },
    {
-    "kind": "log",
-    "ref": "log:003",
-    "quote": "I think the deck is great. It went off."
-   },
-   {
     "kind": "stack",
     "ref": "stack:004",
     "quote": "Wrathful Raptors + Blasphemous Act + Temple Altisaur"
@@ -532,6 +525,21 @@
     "kind": "log",
     "ref": "log:003",
     "quote": "allowing me to swing for 14"
+   },
+   {
+    "kind": "skeleton",
+    "ref": "skeleton:resilience",
+    "quote": "answer_cards"
+   },
+   {
+    "kind": "skeleton",
+    "ref": "skeleton:dti",
+    "quote": "DeckCheck Threat Index"
+   },
+   {
+    "kind": "skeleton",
+    "ref": "skeleton:mana",
+    "quote": "missed_land_drop_rate"
    }
   ],
   "against": {
@@ -541,30 +549,30 @@
   "weight": 0.2,
   "weight_effective": 0.25,
   "sub_ci": [
-   67.63,
-   84.24
+   49.63,
+   66.29
   ]
  },
  "rank": {
-  "position": 5,
+  "position": 6,
   "of": 7,
   "group": [
    "heliod",
    "edgar-vampires",
-   "meren-recursion",
    "ur-dragon",
-   "gishath",
+   "meren-recursion",
    "sharknado",
+   "gishath",
    "goblin-storm"
   ],
   "acceptability": {
-   "1": 0.106,
-   "2": 0.129,
-   "3": 0.174,
-   "4": 0.198,
-   "5": 0.27,
-   "6": 0.097,
-   "7": 0.026
+   "1": 0.005,
+   "2": 0.023,
+   "3": 0.046,
+   "4": 0.08,
+   "5": 0.213,
+   "6": 0.423,
+   "7": 0.21
   },
   "basis": {
    "edgar-vampires": "rating.json judgment",
@@ -577,11 +585,11 @@
   },
   "scores": {
    "heliod": 69.8,
-   "edgar-vampires": 65.5,
-   "meren-recursion": 64.6,
+   "edgar-vampires": 64.2,
    "ur-dragon": 64.0,
-   "gishath": 63.5,
-   "sharknado": 56.9,
+   "meren-recursion": 63.9,
+   "sharknado": 62.3,
+   "gishath": 58.0,
    "goblin-storm": 54.6
   }
  }
