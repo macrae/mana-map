@@ -1,30 +1,44 @@
 {
   "meta": {
     "card_advantage": {
-      "cards_that_draw": 21,
-      "modelled": 21,
+      "cards_that_draw": 22,
+      "draw_not_modelled": [
+        "Jaws, Relentless Predator",
+        "The Queen of Dale"
+      ],
+      "modelled": 20,
       "why": "ETB, spell, upkeep, arrival and death-triggered draw are modelled (death draw only on the deaths the sacrifice and death channels produce); activated, X-based and attack-triggered draw are not, and the cards are named in `draw_not_modelled`. Read the two numbers together: a deck whose count is twelve and whose modelled figure is one has almost no UNCONDITIONAL card advantage, which is a finding about the deck."
     },
+    "combat_effects_not_modelled": [
+      "Generous Plunderer",
+      "Jaws, Relentless Predator"
+    ],
     "commander": "Shabraz, the Skyshark",
     "commander_cmc": 5,
     "deck": "sharknado",
-    "decklist_sha256": "55ebf09cf33fe6ea4303b8f4d0fec52a3237bb8b3e7cf90901f1ad3df5539969",
+    "decklist_sha256": "48a37719c5fd1e02c13be00a71183225a81619a19ae9620f8159f9de32199820",
+    "drain_not_modelled": [
+      "Monument to Endurance"
+    ],
     "interaction_suite_counted": [
       "Akroma's Will",
-      "Brotherhood Regalia",
+      "Banishing Light",
       "Collective Defiance",
+      "Counterspell",
       "Deflecting Swat",
+      "Delayed Blast Fireball",
       "Flawless Maneuver",
       "Get Lost",
+      "Irencrag Pyromancer",
       "Loran's Escape",
-      "Negate",
+      "Mana Drain",
       "Prismari Command",
       "Shelter",
       "Slip Out the Back",
-      "Stubborn Denial",
       "Swiftfoot Boots",
       "Swords to Plowshares",
       "Teferi, Master of Time",
+      "Venser, Shaper Savant",
       "Willie Lumpkin, Postman"
     ],
     "iterations": 10000,
@@ -101,8 +115,10 @@
       "sha": "6f38a6bdc9e4"
     },
     "seed": 42,
-    "targets_sha256": "4e4de82f4232b6cc335e939231e7c589605128b05579d2a9d2d959f8b0258df4",
+    "targets_sha256": "cd84dff3c04707888713283d1dc6dd2d6ae0dca462882112ce20b6591c72f7be",
     "treasure_sources_not_modelled": [
+      "Big Score",
+      "Monument to Endurance",
       "Prismari Command"
     ]
   },
@@ -110,80 +126,80 @@
     "clock": {
       "basis": "shares of ALL games, summing to the kill rate by turn 10. A life kill is 'combat' when the attacks dealt at least as much as everything else by the kill turn, else 'noncombat'; combo, approach, trisk and poison are their own clocks. Combat here is into an empty board.",
       "kill_source_by_turn_10": {
-        "combat": 0.996
+        "combat": 0.994
       },
       "mean_life_gained_by_turn": {
         "1": 0.0,
-        "10": 56.788,
-        "2": 0.0,
-        "3": 0.033,
-        "4": 0.593,
-        "5": 3.917,
-        "6": 9.764,
-        "7": 17.795,
-        "8": 28.699,
-        "9": 42.395
+        "10": 51.9,
+        "2": 0.03,
+        "3": 0.101,
+        "4": 0.63,
+        "5": 2.966,
+        "6": 7.667,
+        "7": 14.128,
+        "8": 23.23,
+        "9": 35.822
       },
       "mean_noncombat_life_by_turn": {
         "1": 0.0,
-        "10": 20.071,
+        "10": 19.645,
         "2": 0.0,
-        "3": 0.0,
-        "4": 0.015,
-        "5": 0.132,
-        "6": 0.377,
-        "7": 1.189,
-        "8": 3.68,
-        "9": 9.435
+        "3": 0.004,
+        "4": 0.049,
+        "5": 0.235,
+        "6": 0.718,
+        "7": 1.819,
+        "8": 4.278,
+        "9": 9.586
       }
     },
     "combat": {
       "kill_by_poison_rate": 0.0,
       "kill_by_turn_rate": {
         "1": 0.0,
-        "10": 0.996,
+        "10": 0.994,
         "2": 0.0,
         "3": 0.0,
         "4": 0.0,
-        "5": 0.022,
-        "6": 0.266,
-        "7": 0.796,
-        "8": 0.961,
-        "9": 0.989
+        "5": 0.018,
+        "6": 0.222,
+        "7": 0.723,
+        "8": 0.943,
+        "9": 0.984
       },
       "kill_turn_histogram": {
-        "10": 73,
-        "5": 217,
-        "6": 2439,
-        "7": 5303,
-        "8": 1649,
-        "9": 277
+        "10": 105,
+        "5": 182,
+        "6": 2041,
+        "7": 5010,
+        "8": 2194,
+        "9": 408
       },
       "mean_board_power_by_turn": {
-        "1": 0.032,
-        "10": 108.747,
-        "2": 0.202,
-        "3": 1.134,
-        "4": 3.767,
-        "5": 9.094,
-        "6": 17.367,
-        "7": 29.723,
-        "8": 48.551,
-        "9": 75.534
+        "1": 0.143,
+        "10": 95.485,
+        "2": 0.716,
+        "3": 2.07,
+        "4": 4.635,
+        "5": 9.404,
+        "6": 16.737,
+        "7": 27.082,
+        "8": 42.068,
+        "9": 64.216
       },
       "mean_damage_by_turn": {
         "1": 0.0,
-        "10": 310.385,
-        "2": 0.035,
-        "3": 0.268,
-        "4": 1.818,
-        "5": 8.684,
-        "6": 22.154,
-        "7": 46.995,
-        "8": 94.733,
-        "9": 180.108
+        "10": 219.391,
+        "2": 0.148,
+        "3": 0.836,
+        "4": 2.702,
+        "5": 7.853,
+        "6": 18.163,
+        "7": 34.54,
+        "8": 63.653,
+        "9": 118.268
       },
-      "mean_kill_turn": 6.955,
+      "mean_kill_turn": 7.093,
       "mean_poison_by_turn": {
         "1": 0.0,
         "10": 0.0,
@@ -197,173 +213,173 @@
         "9": 0.0
       },
       "median_kill_turn": 7,
-      "no_kill_by_max_turn_rate": 0.004
+      "no_kill_by_max_turn_rate": 0.006
     },
     "commander": {
-      "cast_by_turn_6_rate": 0.962,
+      "cast_by_turn_6_rate": 0.941,
       "cast_turn_histogram": {
-        "10": 22,
-        "3": 801,
-        "4": 5164,
-        "5": 3171,
-        "6": 481,
-        "7": 227,
-        "8": 87,
-        "9": 34,
-        "not_by_max_turn": 13
+        "10": 29,
+        "3": 855,
+        "4": 3999,
+        "5": 3876,
+        "6": 683,
+        "7": 343,
+        "8": 128,
+        "9": 56,
+        "not_by_max_turn": 31
       },
-      "mean_cast_turn": 4.467,
-      "median_cast_turn": 4
+      "mean_cast_turn": 4.64,
+      "median_cast_turn": 5
     },
     "commander_lethal": {
       "games_by_turn": {
         "1": 0.0,
-        "10": 0.995,
+        "10": 0.989,
         "2": 0.0,
         "3": 0.0,
         "4": 0.001,
-        "5": 0.07,
-        "6": 0.507,
-        "7": 0.888,
-        "8": 0.969,
-        "9": 0.989
+        "5": 0.043,
+        "6": 0.305,
+        "7": 0.737,
+        "8": 0.924,
+        "9": 0.974
       },
-      "median_turn": 6.0
+      "median_turn": 7.0
     },
     "discard": {
       "finisher_wheel_rate_by_turn": {
         "1": 0.0,
-        "10": 0.945,
+        "10": 0.789,
         "2": 0.0,
-        "3": 0.003,
-        "4": 0.05,
-        "5": 0.309,
-        "6": 0.588,
-        "7": 0.749,
-        "8": 0.843,
-        "9": 0.908
+        "3": 0.0,
+        "4": 0.028,
+        "5": 0.169,
+        "6": 0.386,
+        "7": 0.534,
+        "8": 0.644,
+        "9": 0.727
       },
       "first_right_card_turn": {
-        "mean": 5.014,
-        "median": 5.0,
-        "n": 9828
+        "mean": 4.984,
+        "median": 5,
+        "n": 9713
       },
       "mean_cards_discarded_by_turn": {
         "1": 0.0,
-        "10": 26.671,
-        "2": 0.008,
-        "3": 0.1,
-        "4": 0.446,
-        "5": 1.851,
-        "6": 4.077,
-        "7": 7.199,
-        "8": 11.888,
-        "9": 18.486
+        "10": 23.096,
+        "2": 0.002,
+        "3": 0.096,
+        "4": 0.524,
+        "5": 1.76,
+        "6": 3.947,
+        "7": 6.695,
+        "8": 10.534,
+        "9": 15.927
       },
       "mean_commander_counters_by_turn": {
         "1": 0.0,
-        "10": 76.618,
+        "10": 56.136,
         "2": 0.0,
-        "3": 0.033,
-        "4": 0.602,
-        "5": 4.043,
-        "6": 10.354,
-        "7": 19.651,
-        "8": 33.616,
-        "9": 53.238
+        "3": 0.013,
+        "4": 0.447,
+        "5": 2.66,
+        "6": 7.209,
+        "7": 13.678,
+        "8": 23.25,
+        "9": 37.257
       },
       "mean_cumulative_event_damage_by_turn": {
         "1": 0.0,
-        "10": 18.975,
+        "10": 15.64,
         "2": 0.0,
-        "3": 0.0,
-        "4": 0.001,
-        "5": 0.013,
-        "6": 0.121,
-        "7": 0.794,
-        "8": 3.096,
-        "9": 8.61
+        "3": 0.004,
+        "4": 0.032,
+        "5": 0.097,
+        "6": 0.376,
+        "7": 1.201,
+        "8": 3.171,
+        "9": 7.547
       },
       "mean_dead_wheels_in_hand_by_turn": {
-        "1": 0.74,
+        "1": 0.451,
         "10": 0.001,
-        "2": 0.804,
-        "3": 0.67,
-        "4": 0.3,
-        "5": 0.073,
-        "6": 0.035,
-        "7": 0.015,
-        "8": 0.006,
+        "2": 0.481,
+        "3": 0.365,
+        "4": 0.178,
+        "5": 0.048,
+        "6": 0.021,
+        "7": 0.009,
+        "8": 0.005,
         "9": 0.003
       },
       "mean_event_damage_by_turn": {
         "1": 0.0,
-        "10": 10.366,
+        "10": 8.093,
         "2": 0.0,
-        "3": 0.0,
-        "4": 0.001,
-        "5": 0.012,
-        "6": 0.108,
-        "7": 0.673,
-        "8": 2.302,
-        "9": 5.513
+        "3": 0.004,
+        "4": 0.028,
+        "5": 0.065,
+        "6": 0.279,
+        "7": 0.825,
+        "8": 1.97,
+        "9": 4.377
       },
       "mean_first_wheel_turn": {
-        "mean": 6.348,
-        "n": 9447
+        "mean": 6.845,
+        "n": 7888
       },
       "mean_opponent_cards_given_by_turn": {
         "1": 0.0,
-        "10": 18.843,
+        "10": 10.822,
         "2": 0.0,
-        "3": 0.011,
-        "4": 0.24,
-        "5": 1.77,
-        "6": 4.085,
-        "7": 6.708,
-        "8": 10.007,
-        "9": 14.116
+        "3": 0.0,
+        "4": 0.126,
+        "5": 0.783,
+        "6": 2.093,
+        "7": 3.497,
+        "8": 5.254,
+        "9": 7.593
       },
       "mean_total_damage_by_turn": {
         "1": 0.0,
-        "10": 320.75,
-        "2": 0.035,
-        "3": 0.268,
-        "4": 1.819,
-        "5": 8.697,
-        "6": 22.262,
-        "7": 47.669,
-        "8": 97.035,
-        "9": 185.621
+        "10": 227.484,
+        "2": 0.148,
+        "3": 0.84,
+        "4": 2.73,
+        "5": 7.918,
+        "6": 18.442,
+        "7": 35.365,
+        "8": 65.623,
+        "9": 122.644
       },
       "mean_wheels_cast_by_turn": {
         "1": 0.0,
-        "10": 3.426,
+        "10": 1.95,
         "2": 0.0,
-        "3": 0.003,
-        "4": 0.053,
-        "5": 0.359,
-        "6": 0.804,
-        "7": 1.289,
-        "8": 1.879,
-        "9": 2.603
+        "3": 0.0,
+        "4": 0.028,
+        "5": 0.181,
+        "6": 0.456,
+        "7": 0.738,
+        "8": 1.065,
+        "9": 1.459
       },
       "time_to_first_counter": {
-        "mean": 0.924,
-        "median": 1,
-        "n": 14173
+        "mean": 0.965,
+        "median": 1.0,
+        "n": 14560
       },
       "wheel_cast_rate_by_turn": {
         "1": 0.0,
-        "10": 0.945,
+        "10": 0.789,
         "2": 0.0,
-        "3": 0.003,
-        "4": 0.05,
-        "5": 0.309,
-        "6": 0.588,
-        "7": 0.749,
-        "8": 0.843,
-        "9": 0.908
+        "3": 0.0,
+        "4": 0.028,
+        "5": 0.169,
+        "6": 0.386,
+        "7": 0.534,
+        "8": 0.644,
+        "9": 0.727
       },
       "wheel_with_payoff_rate": 1.0
     },
@@ -395,259 +411,268 @@
       "share_of_games_draining_by_turn_10": 0.0
     },
     "interaction_castable_by_turn": {
-      "1": 0.241,
-      "10": 0.539,
-      "2": 0.142,
-      "3": 0.283,
-      "4": 0.314,
-      "5": 0.371,
-      "6": 0.438,
-      "7": 0.487,
-      "8": 0.535,
-      "9": 0.56
+      "1": 0.161,
+      "10": 0.752,
+      "2": 0.125,
+      "3": 0.225,
+      "4": 0.272,
+      "5": 0.355,
+      "6": 0.466,
+      "7": 0.544,
+      "8": 0.62,
+      "9": 0.69
     },
     "interaction_in_hand_by_turn": {
-      "1": 0.772,
-      "10": 0.702,
-      "2": 0.792,
-      "3": 0.79,
-      "4": 0.799,
-      "5": 0.767,
-      "6": 0.737,
-      "7": 0.741,
-      "8": 0.764,
-      "9": 0.764
+      "1": 0.827,
+      "10": 0.873,
+      "2": 0.839,
+      "3": 0.839,
+      "4": 0.848,
+      "5": 0.832,
+      "6": 0.798,
+      "7": 0.801,
+      "8": 0.823,
+      "9": 0.852
     },
     "iterations": 10000,
     "land_drop_hit_rate_by_turn": {
       "1": 0.999,
       "10": 0.916,
       "2": 0.998,
-      "3": 0.932,
-      "4": 0.855,
-      "5": 0.797,
-      "6": 0.851,
-      "7": 0.908,
-      "8": 0.931,
-      "9": 0.937
+      "3": 0.919,
+      "4": 0.84,
+      "5": 0.781,
+      "6": 0.803,
+      "7": 0.85,
+      "8": 0.88,
+      "9": 0.901
     },
     "mean_available_mana_by_turn": {
       "1": 0.999,
-      "10": 13.008,
-      "2": 2.153,
-      "3": 3.686,
-      "4": 4.838,
-      "5": 5.746,
-      "6": 6.821,
-      "7": 8.144,
-      "8": 9.62,
-      "9": 11.231
+      "10": 11.314,
+      "2": 2.149,
+      "3": 3.46,
+      "4": 4.434,
+      "5": 5.293,
+      "6": 6.222,
+      "7": 7.335,
+      "8": 8.523,
+      "9": 9.838
     },
     "mean_bodies_by_turn": {
-      "1": 0.032,
-      "10": 6.361,
-      "2": 0.156,
-      "3": 0.518,
-      "4": 0.726,
-      "5": 1.052,
-      "6": 1.608,
-      "7": 2.371,
-      "8": 3.406,
-      "9": 4.762
+      "1": 0.071,
+      "10": 12.033,
+      "2": 0.417,
+      "3": 1.036,
+      "4": 1.499,
+      "5": 2.131,
+      "6": 3.173,
+      "7": 4.562,
+      "8": 6.342,
+      "9": 8.743
     },
     "mean_extra_cards_drawn_by_turn": {
-      "1": 0.175,
-      "10": 53.453,
-      "2": 0.306,
-      "3": 0.742,
-      "4": 1.635,
-      "5": 4.72,
-      "6": 9.98,
-      "7": 17.295,
-      "8": 27.456,
-      "9": 40.293
+      "1": 0.15,
+      "10": 44.959,
+      "2": 0.277,
+      "3": 0.69,
+      "4": 1.615,
+      "5": 3.813,
+      "6": 7.868,
+      "7": 13.427,
+      "8": 21.287,
+      "9": 31.997
     },
     "mean_hand_size_by_turn": {
-      "1": 6.878,
-      "10": 5.095,
-      "2": 6.113,
-      "3": 5.385,
-      "4": 5.258,
-      "5": 5.21,
-      "6": 5.179,
-      "7": 5.33,
-      "8": 5.546,
-      "9": 5.597
+      "1": 6.745,
+      "10": 10.655,
+      "2": 5.946,
+      "3": 5.247,
+      "4": 5.074,
+      "5": 5.032,
+      "6": 5.103,
+      "7": 5.626,
+      "8": 6.814,
+      "9": 8.812
     },
     "opening_hand": {
       "first_seven_land_histogram": {
-        "0": 291,
-        "1": 1367,
-        "2": 2755,
-        "3": 2960,
-        "4": 1849,
-        "5": 656,
-        "6": 112,
-        "7": 10
+        "0": 311,
+        "1": 1470,
+        "2": 2832,
+        "3": 2992,
+        "4": 1703,
+        "5": 581,
+        "6": 104,
+        "7": 7
       },
-      "keep_can_act_by_t3_rate": 0.97,
-      "keep_first_seven_rate": 0.822,
+      "keep_can_act_by_t3_rate": 0.973,
+      "keep_first_seven_rate": 0.811,
       "kept_hand_land_histogram": {
         "0": 10,
-        "1": 57,
-        "2": 3295,
-        "3": 3606,
-        "4": 2266,
-        "5": 766
+        "1": 63,
+        "2": 3470,
+        "3": 3656,
+        "4": 2113,
+        "5": 688
       },
-      "mean_mulligans": 0.211,
-      "pilot_keep_rule_pass_rate": 0.797
+      "mean_mulligans": 0.228,
+      "pilot_keep_rule_pass_rate": 0.886
     },
     "partner": {
       "both_online_by_turn": {
         "1": 0.0,
-        "10": 0.652,
+        "10": 0.666,
         "2": 0.0,
         "3": 0.0,
-        "4": 0.009,
-        "5": 0.058,
-        "6": 0.16,
-        "7": 0.284,
-        "8": 0.404,
-        "9": 0.515
+        "4": 0.007,
+        "5": 0.057,
+        "6": 0.184,
+        "7": 0.335,
+        "8": 0.463,
+        "9": 0.569
       },
-      "both_online_by_turn_6_rate": 0.16,
-      "cast_by_turn_6_rate": 0.16,
-      "mean_both_online_turn": 7.805,
-      "mean_cast_turn": 7.805,
-      "median_both_online_turn": 8,
-      "never_both_online_rate": 0.348
+      "both_online_by_turn_6_rate": 0.184,
+      "cast_by_turn_6_rate": 0.184,
+      "mean_both_online_turn": 7.574,
+      "mean_cast_turn": 7.574,
+      "median_both_online_turn": 7,
+      "never_both_online_rate": 0.334
     },
     "targets": [
       {
-        "assembled_rate": 0.979,
-        "assembled_rate_assisted": 0.979,
-        "by_turn_6_rate": 0.862,
-        "by_turn_6_rate_assisted": 0.862,
+        "assembled_rate": 0.923,
+        "assembled_rate_assisted": 0.923,
+        "by_turn_6_rate": 0.693,
+        "by_turn_6_rate_assisted": 0.693,
         "label": "A WHEEL drawn — the finisher that grows Shabraz seven cards at a time",
-        "mean_turn": 2.748,
-        "mean_turn_assisted": 2.748
+        "mean_turn": 3.902,
+        "mean_turn_assisted": 3.902
       },
       {
-        "assembled_rate": 0.997,
-        "assembled_rate_assisted": 0.997,
-        "by_turn_6_rate": 0.903,
-        "by_turn_6_rate_assisted": 0.903,
+        "assembled_rate": 0.989,
+        "assembled_rate_assisted": 0.989,
+        "by_turn_6_rate": 0.874,
+        "by_turn_6_rate_assisted": 0.874,
         "label": "Shabraz protected — protection drawn for the one card the plan runs through",
-        "mean_turn": 2.831,
-        "mean_turn_assisted": 2.831
+        "mean_turn": 2.933,
+        "mean_turn_assisted": 2.933
       },
       {
-        "assembled_rate": 0.988,
-        "assembled_rate_assisted": 0.988,
-        "by_turn_6_rate": 0.903,
-        "by_turn_6_rate_assisted": 0.903,
+        "assembled_rate": 0.943,
+        "assembled_rate_assisted": 0.943,
+        "by_turn_6_rate": 0.79,
+        "by_turn_6_rate_assisted": 0.79,
         "label": "A standing draw engine drawn — the steady growth between wheels",
-        "mean_turn": 2.548,
-        "mean_turn_assisted": 2.548
+        "mean_turn": 3.188,
+        "mean_turn_assisted": 3.188
       },
       {
-        "assembled_rate": 0.847,
-        "assembled_rate_assisted": 0.847,
-        "by_turn_6_rate": 0.392,
-        "by_turn_6_rate_assisted": 0.392,
+        "assembled_rate": 0.981,
+        "assembled_rate_assisted": 0.981,
+        "by_turn_6_rate": 0.831,
+        "by_turn_6_rate_assisted": 0.831,
         "label": "An artifact token maker drawn — the Treasure and Blood Jaws sacrifices into the table",
-        "mean_turn": 6.095,
-        "mean_turn_assisted": 6.095
+        "mean_turn": 3.22,
+        "mean_turn_assisted": 3.22
       },
       {
-        "assembled_rate": 0.0,
-        "assembled_rate_assisted": 0.0,
-        "by_turn_6_rate": 0.0,
-        "by_turn_6_rate_assisted": 0.0,
+        "assembled_rate": 0.625,
+        "assembled_rate_assisted": 0.625,
+        "by_turn_6_rate": 0.2,
+        "by_turn_6_rate_assisted": 0.2,
         "label": "Krang drawn — the doubler the wheels dig for (the pilot: find him fast)",
-        "mean_turn": null,
-        "mean_turn_assisted": null
+        "mean_turn": 7.068,
+        "mean_turn_assisted": 7.068
       },
       {
-        "assembled_rate": 0.0,
-        "assembled_rate_assisted": 0.0,
-        "by_turn_6_rate": 0.0,
-        "by_turn_6_rate_assisted": 0.0,
+        "assembled_rate": 0.635,
+        "assembled_rate_assisted": 0.635,
+        "by_turn_6_rate": 0.208,
+        "by_turn_6_rate_assisted": 0.208,
         "label": "Jaws drawn — every noncreature artifact sacrificed pings each opponent",
-        "mean_turn": null,
-        "mean_turn_assisted": null
+        "mean_turn": 7.036,
+        "mean_turn_assisted": 7.036
       },
       {
-        "assembled_rate": 0.969,
-        "assembled_rate_assisted": 0.969,
-        "by_turn_6_rate": 0.765,
-        "by_turn_6_rate_assisted": 0.765,
+        "assembled_rate": 0.984,
+        "assembled_rate_assisted": 0.984,
+        "by_turn_6_rate": 0.882,
+        "by_turn_6_rate_assisted": 0.882,
         "label": "A Human on curve drawn (three mana or less) — the flying attackers and blockers Shabraz makes",
-        "mean_turn": 3.829,
-        "mean_turn_assisted": 3.829
+        "mean_turn": 2.713,
+        "mean_turn_assisted": 2.713
       },
       {
-        "assembled_rate": 0.978,
-        "assembled_rate_assisted": 0.978,
-        "by_turn_6_rate": 0.732,
-        "by_turn_6_rate_assisted": 0.732,
+        "assembled_rate": 0.923,
+        "assembled_rate_assisted": 0.923,
+        "by_turn_6_rate": 0.599,
+        "by_turn_6_rate_assisted": 0.599,
         "label": "A commander-damage enabler drawn — double strike or evasion on Shabraz, 21 to take a player out",
-        "mean_turn": 4.185,
-        "mean_turn_assisted": 4.185
+        "mean_turn": 4.76,
+        "mean_turn_assisted": 4.76
       },
       {
-        "assembled_rate": 0.997,
-        "assembled_rate_assisted": 0.997,
-        "by_turn_6_rate": 0.914,
-        "by_turn_6_rate_assisted": 0.914,
+        "assembled_rate": 0.974,
+        "assembled_rate_assisted": 0.974,
+        "by_turn_6_rate": 0.783,
+        "by_turn_6_rate_assisted": 0.783,
         "label": "Ramp drawn — Shabraz on turn four or five",
-        "mean_turn": 2.53,
-        "mean_turn_assisted": 2.53
+        "mean_turn": 3.55,
+        "mean_turn_assisted": 3.55
       },
       {
-        "assembled_rate": 0.983,
-        "assembled_rate_assisted": 0.983,
-        "by_turn_6_rate": 0.771,
-        "by_turn_6_rate_assisted": 0.771,
+        "assembled_rate": 0.992,
+        "assembled_rate_assisted": 0.992,
+        "by_turn_6_rate": 0.897,
+        "by_turn_6_rate_assisted": 0.897,
         "label": "A real answer drawn — a counter, a removal spell or a sweeper",
-        "mean_turn": 3.85,
-        "mean_turn_assisted": 3.85
+        "mean_turn": 2.692,
+        "mean_turn_assisted": 2.692
       },
       {
-        "assembled_rate": 0.933,
-        "assembled_rate_assisted": 0.933,
-        "by_turn_6_rate": 0.544,
-        "by_turn_6_rate_assisted": 0.544,
-        "label": "Brallin's late road — a red amplifier drawn (the old ping plan, on the cut list; kept measured while proven stacks name it)",
-        "mean_turn": 5.312,
-        "mean_turn_assisted": 5.312
+        "assembled_rate": 0.641,
+        "assembled_rate_assisted": 0.641,
+        "by_turn_6_rate": 0.209,
+        "by_turn_6_rate_assisted": 0.209,
+        "label": "A triple-damage amplifier drawn — Fiery Emancipation: a 7-power Shabraz is 21 commander damage in one hit (stack 015's rules, one multiplier)",
+        "mean_turn": 7.037,
+        "mean_turn_assisted": 7.037
+      },
+      {
+        "assembled_rate": 0.636,
+        "assembled_rate_assisted": 0.636,
+        "by_turn_6_rate": 0.207,
+        "by_turn_6_rate_assisted": 0.207,
+        "label": "Library of Leng drawn — every wheel discard can go back on top, Brallin still pings on each (stacks 002, 003)",
+        "mean_turn": 7.019,
+        "mean_turn_assisted": 7.019
       }
     ],
     "treasure": {
       "engine_online_rate_by_turn": {
         "1": 0.0,
-        "10": 0.217,
+        "10": 0.469,
         "2": 0.0,
-        "3": 0.001,
-        "4": 0.017,
-        "5": 0.042,
-        "6": 0.061,
-        "7": 0.09,
-        "8": 0.127,
-        "9": 0.169
+        "3": 0.033,
+        "4": 0.083,
+        "5": 0.134,
+        "6": 0.173,
+        "7": 0.231,
+        "8": 0.297,
+        "9": 0.378
       },
       "mean_treasures_in_hoard_by_turn": {
         "1": 0.0,
-        "10": 3.449,
-        "2": 0.001,
-        "3": 0.04,
-        "4": 0.077,
-        "5": 0.141,
-        "6": 0.297,
-        "7": 0.547,
-        "8": 1.04,
-        "9": 1.934
+        "10": 7.291,
+        "2": 0.047,
+        "3": 0.149,
+        "4": 0.277,
+        "5": 0.431,
+        "6": 0.684,
+        "7": 1.133,
+        "8": 1.991,
+        "9": 3.456
       }
     }
   }

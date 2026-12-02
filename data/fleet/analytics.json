@@ -397,7 +397,7 @@
     {
      "as_of": "2026-12-01",
      "bracket": 3,
-     "current_list": true,
+     "current_list": false,
      "decklist_sha256": "55ebf09cf33fe6ea4303b8f4d0fec52a3237bb8b3e7cf90901f1ad3df5539969",
      "score": 33
     }
@@ -480,7 +480,7 @@
     "reading_as_of": "2026-12-01",
     "relation": "equal",
     "slug": "sharknado",
-    "stale_list": false,
+    "stale_list": true,
     "target": 3
    },
    {
@@ -581,15 +581,15 @@
    },
    "sharknado": {
     "1": 0.0,
-    "10": 0.996,
+    "10": 0.994,
     "2": 0.0,
     "3": 0.0,
     "4": 0.0,
-    "5": 0.022,
-    "6": 0.266,
-    "7": 0.796,
-    "8": 0.961,
-    "9": 0.989
+    "5": 0.018,
+    "6": 0.222,
+    "7": 0.723,
+    "8": 0.943,
+    "9": 0.984
    },
    "ur-dragon": {
     "1": 0.0,
@@ -705,13 +705,13 @@
     "1": 0.999,
     "10": 0.916,
     "2": 0.998,
-    "3": 0.932,
-    "4": 0.855,
-    "5": 0.797,
-    "6": 0.851,
-    "7": 0.908,
-    "8": 0.931,
-    "9": 0.937
+    "3": 0.919,
+    "4": 0.84,
+    "5": 0.781,
+    "6": 0.803,
+    "7": 0.85,
+    "8": 0.88,
+    "9": 0.901
    },
    "ur-dragon": {
     "1": 0.999,
@@ -825,15 +825,15 @@
    },
    "sharknado": {
     "1": 0.999,
-    "10": 13.008,
-    "2": 2.153,
-    "3": 3.686,
-    "4": 4.838,
-    "5": 5.746,
-    "6": 6.821,
-    "7": 8.144,
-    "8": 9.62,
-    "9": 11.231
+    "10": 11.314,
+    "2": 2.149,
+    "3": 3.46,
+    "4": 4.434,
+    "5": 5.293,
+    "6": 6.222,
+    "7": 7.335,
+    "8": 8.523,
+    "9": 9.838
    },
    "ur-dragon": {
     "1": 0.999,
@@ -912,9 +912,9 @@
     "total_cents": 25159
    },
    {
-    "as_of": "2026-11-10",
+    "as_of": "2026-12-01",
     "slug": "sharknado",
-    "total_cents": 106122
+    "total_cents": 107476
    },
    {
     "as_of": "2026-11-03",
@@ -1217,7 +1217,7 @@
    },
    "placements": {
     "fleet": {
-     "answer_cards": "above the fleet median",
+     "answer_cards": "below the fleet median",
      "dti_score": "above the fleet median",
      "kill_by_turn_6": "above the fleet median",
      "kill_by_turn_8": "above the fleet median",
@@ -3502,7 +3502,7 @@
      "stall_two_in_a_row": "below the fleet median"
     },
     "group": {
-     "answer_cards": "above the bracket median",
+     "answer_cards": "below the bracket median",
      "dti_score": "below the bracket median",
      "kill_by_turn_6": "below the bracket median",
      "kill_by_turn_8": "below the bracket median",
@@ -3742,72 +3742,72 @@
    "benchmark": {
     "answer_cards": {
      "basis": "CAPACITY counted from card_roles.json, not a measured response",
-     "decklist_sha256": "55ebf09cf33fe6ea4303b8f4d0fec52a3237bb8b3e7cf90901f1ad3df5539969",
+     "decklist_sha256": "48a37719c5fd1e02c13be00a71183225a81619a19ae9620f8159f9de32199820",
      "source": "benchmark.json#metrics.response.answer_cards",
      "stale": false,
-     "value": 16
+     "value": 19
     },
     "classes_covered": {
      "basis": "of 15 answer classes; CAPACITY",
-     "decklist_sha256": "55ebf09cf33fe6ea4303b8f4d0fec52a3237bb8b3e7cf90901f1ad3df5539969",
+     "decklist_sha256": "48a37719c5fd1e02c13be00a71183225a81619a19ae9620f8159f9de32199820",
      "source": "benchmark.json#metrics.response.classes_covered",
      "stale": false,
-     "value": 7
+     "value": 8
     },
     "harness_version": 1,
     "kill_by_turn_10": {
      "basis": "Wilson 95% from k = rate·n at n = 10000",
      "ci95": [
-      0.9946,
-      0.9971
+      0.9923,
+      0.9953
      ],
-     "decklist_sha256": "55ebf09cf33fe6ea4303b8f4d0fec52a3237bb8b3e7cf90901f1ad3df5539969",
+     "decklist_sha256": "48a37719c5fd1e02c13be00a71183225a81619a19ae9620f8159f9de32199820",
      "n": 10000,
      "source": "benchmark.json#metrics.speed.kill_by_turn_10",
      "stale": false,
-     "value": 0.996
+     "value": 0.994
     },
     "kill_by_turn_6": {
      "basis": "Wilson 95% from k = rate·n at n = 10000",
      "ci95": [
-      0.2574,
-      0.2747
+      0.214,
+      0.2303
      ],
-     "decklist_sha256": "55ebf09cf33fe6ea4303b8f4d0fec52a3237bb8b3e7cf90901f1ad3df5539969",
+     "decklist_sha256": "48a37719c5fd1e02c13be00a71183225a81619a19ae9620f8159f9de32199820",
      "n": 10000,
      "source": "benchmark.json#metrics.speed.kill_by_turn_6",
      "stale": false,
-     "value": 0.266
+     "value": 0.222
     },
     "kill_by_turn_8": {
      "basis": "Wilson 95% from k = rate·n at n = 10000",
      "ci95": [
-      0.957,
-      0.9646
+      0.9383,
+      0.9474
      ],
-     "decklist_sha256": "55ebf09cf33fe6ea4303b8f4d0fec52a3237bb8b3e7cf90901f1ad3df5539969",
+     "decklist_sha256": "48a37719c5fd1e02c13be00a71183225a81619a19ae9620f8159f9de32199820",
      "n": 10000,
      "source": "benchmark.json#metrics.speed.kill_by_turn_8",
      "stale": false,
-     "value": 0.961
+     "value": 0.943
     },
     "mana_at_turn_five": {
      "basis": "a mean; no interval is stored",
-     "decklist_sha256": "55ebf09cf33fe6ea4303b8f4d0fec52a3237bb8b3e7cf90901f1ad3df5539969",
+     "decklist_sha256": "48a37719c5fd1e02c13be00a71183225a81619a19ae9620f8159f9de32199820",
      "n": 10000,
      "source": "benchmark.json#metrics.mana_screw.mana_at_turn_five",
      "stale": false,
-     "value": 5.746
+     "value": 5.293
     },
     "mana_stdev_turn_five": {
-     "decklist_sha256": "55ebf09cf33fe6ea4303b8f4d0fec52a3237bb8b3e7cf90901f1ad3df5539969",
+     "decklist_sha256": "48a37719c5fd1e02c13be00a71183225a81619a19ae9620f8159f9de32199820",
      "n": 10000,
      "source": "benchmark.json#metrics.consistency.mana_stdev_turn_five",
      "stale": false,
-     "value": 1.1407
+     "value": 1.0815
     },
     "median_kill_turn": {
-     "decklist_sha256": "55ebf09cf33fe6ea4303b8f4d0fec52a3237bb8b3e7cf90901f1ad3df5539969",
+     "decklist_sha256": "48a37719c5fd1e02c13be00a71183225a81619a19ae9620f8159f9de32199820",
      "n": 10000,
      "source": "benchmark.json#metrics.speed.median_kill_turn",
      "stale": false,
@@ -3816,38 +3816,38 @@
     "missed_land_drop_rate": {
      "basis": "a per-turn rate over turns 2-6; Wilson from k = rate·n at n = 10000 is an approximation",
      "ci95": [
-      0.1073,
-      0.1198
+      0.1253,
+      0.1386
      ],
-     "decklist_sha256": "55ebf09cf33fe6ea4303b8f4d0fec52a3237bb8b3e7cf90901f1ad3df5539969",
+     "decklist_sha256": "48a37719c5fd1e02c13be00a71183225a81619a19ae9620f8159f9de32199820",
      "n": 10000,
      "source": "benchmark.json#metrics.mana_screw.missed_land_drop_rate",
      "stale": false,
-     "value": 0.1134
+     "value": 0.1318
     },
     "mulligan_rate": {
      "basis": "Wilson 95% from k = rate·n at n = 10000",
      "ci95": [
-      0.1706,
-      0.1856
+      0.1814,
+      0.1968
      ],
-     "decklist_sha256": "55ebf09cf33fe6ea4303b8f4d0fec52a3237bb8b3e7cf90901f1ad3df5539969",
+     "decklist_sha256": "48a37719c5fd1e02c13be00a71183225a81619a19ae9620f8159f9de32199820",
      "n": 10000,
      "source": "benchmark.json#metrics.mana_screw.mulligan_rate",
      "stale": false,
-     "value": 0.178
+     "value": 0.189
     },
     "never_kills_rate": {
      "basis": "Wilson 95% from k = rate·n at n = 10000",
      "ci95": [
-      0.0029,
-      0.0054
+      0.0047,
+      0.0077
      ],
-     "decklist_sha256": "55ebf09cf33fe6ea4303b8f4d0fec52a3237bb8b3e7cf90901f1ad3df5539969",
+     "decklist_sha256": "48a37719c5fd1e02c13be00a71183225a81619a19ae9620f8159f9de32199820",
      "n": 10000,
      "source": "benchmark.json#metrics.speed.never_kills_rate",
      "stale": false,
-     "value": 0.004
+     "value": 0.006
     }
    },
    "bracket": {
@@ -3858,41 +3858,41 @@
     "group_basis": "target",
     "target": 3
    },
-   "decklist_sha256": "55ebf09cf33fe6ea4303b8f4d0fec52a3237bb8b3e7cf90901f1ad3df5539969",
+   "decklist_sha256": "48a37719c5fd1e02c13be00a71183225a81619a19ae9620f8159f9de32199820",
    "diagnostic": {
     "harness_version": 2,
     "missed_land_drop_by_five": {
      "ci95": [
-      0.3022,
-      0.3203
+      0.3159,
+      0.3342
      ],
-     "decklist_sha256": "55ebf09cf33fe6ea4303b8f4d0fec52a3237bb8b3e7cf90901f1ad3df5539969",
+     "decklist_sha256": "48a37719c5fd1e02c13be00a71183225a81619a19ae9620f8159f9de32199820",
      "n": 10000,
      "source": "diagnostic.json#mana.missed_land_drop_by_five",
      "stale": false,
-     "value": 0.3112
+     "value": 0.325
     },
     "mulliganed": {
      "ci95": [
-      0.1752,
-      0.1904
+      0.1889,
+      0.2045
      ],
-     "decklist_sha256": "55ebf09cf33fe6ea4303b8f4d0fec52a3237bb8b3e7cf90901f1ad3df5539969",
+     "decklist_sha256": "48a37719c5fd1e02c13be00a71183225a81619a19ae9620f8159f9de32199820",
      "n": 10000,
      "source": "diagnostic.json#mana.mulliganed",
      "stale": false,
-     "value": 0.1827
+     "value": 0.1966
     },
     "stall_two_in_a_row": {
      "ci95": [
-      0.0951,
-      0.1069
+      0.0671,
+      0.0772
      ],
-     "decklist_sha256": "55ebf09cf33fe6ea4303b8f4d0fec52a3237bb8b3e7cf90901f1ad3df5539969",
+     "decklist_sha256": "48a37719c5fd1e02c13be00a71183225a81619a19ae9620f8159f9de32199820",
      "n": 10000,
      "source": "diagnostic.json#stall.two_in_a_row",
      "stale": false,
-     "value": 0.1008
+     "value": 0.072
     }
    },
    "dti": {
@@ -3914,7 +3914,7 @@
     "bracket": 3,
     "floor_vs_dti": {
      "floor": 3,
-     "floor_decklist_sha256": "55ebf09cf33fe6ea4303b8f4d0fec52a3237bb8b3e7cf90901f1ad3df5539969",
+     "floor_decklist_sha256": "48a37719c5fd1e02c13be00a71183225a81619a19ae9620f8159f9de32199820",
      "floor_name": "Upgraded",
      "reading_as_of": "2026-12-01",
      "relation": "equal",
@@ -3947,16 +3947,16 @@
      "decklist_sha256": "55ebf09cf33fe6ea4303b8f4d0fec52a3237bb8b3e7cf90901f1ad3df5539969",
      "n": 6,
      "source": "deckcheck.json#readings[-1].score",
-     "stale": false,
+     "stale": true,
      "value": 33
     },
-    "stale_list": false
+    "stale_list": true
    },
    "format": null,
    "lifecycle": null,
    "member": true,
    "own_goldfish": {
-    "commander_cast_by_turn_6_rate": 0.962,
+    "commander_cast_by_turn_6_rate": 0.941,
     "comparable": false,
     "declared_flags": {
      "model_combat": true,
@@ -3971,7 +3971,7 @@
    },
    "placements": {
     "fleet": {
-     "answer_cards": "below the fleet median",
+     "answer_cards": "above the fleet median",
      "dti_score": "below the fleet median",
      "kill_by_turn_6": "above the fleet median",
      "kill_by_turn_8": "above the fleet median",
@@ -3996,16 +3996,16 @@
     }
    },
    "price": {
-    "as_of": "2026-11-10",
+    "as_of": "2026-12-01",
     "missing": 0,
     "source": "manapool",
     "total_cents": {
-     "as_of": "2026-11-10",
+     "as_of": "2026-12-01",
      "basis": "manapool; dated",
-     "decklist_sha256": "55ebf09cf33fe6ea4303b8f4d0fec52a3237bb8b3e7cf90901f1ad3df5539969",
+     "decklist_sha256": "48a37719c5fd1e02c13be00a71183225a81619a19ae9620f8159f9de32199820",
      "source": "prices.json#total_cents",
      "stale": false,
-     "value": 106122
+     "value": 107476
     }
    },
    "rating": null,
@@ -5578,7 +5578,7 @@
  "fleet_bands": {
   "answer_cards": {
    "max": 21,
-   "median": 16.5,
+   "median": 18.0,
    "min": 13,
    "n": 8
   },
@@ -5589,33 +5589,33 @@
    "n": 8
   },
   "kill_by_turn_6": {
-   "max": 0.266,
+   "max": 0.222,
    "median": 0.074,
    "min": 0.0,
    "n": 8
   },
   "kill_by_turn_8": {
-   "max": 0.961,
+   "max": 0.943,
    "median": 0.5405,
    "min": 0.055,
    "n": 8
   },
   "mana_at_turn_five": {
    "max": 6.269,
-   "median": 5.316,
+   "median": 5.091,
    "min": 4.684,
    "n": 8
   },
   "missed_land_drop_by_five": {
    "max": 0.4866,
    "median": 0.4346,
-   "min": 0.3112,
+   "min": 0.325,
    "n": 8
   },
   "missed_land_drop_rate": {
    "max": 0.2374,
    "median": 0.2049,
-   "min": 0.1134,
+   "min": 0.1318,
    "n": 8
   },
   "mulligan_rate": {
@@ -5627,7 +5627,7 @@
   "never_kills_rate": {
    "max": 0.404,
    "median": 0.1105,
-   "min": 0.004,
+   "min": 0.006,
    "n": 8
   },
   "stall_two_in_a_row": {
@@ -5690,7 +5690,7 @@
    "bands": {
     "answer_cards": {
      "max": 21,
-     "median": 17,
+     "median": 19,
      "min": 13,
      "n": 7
     },
@@ -5701,13 +5701,13 @@
      "n": 7
     },
     "kill_by_turn_6": {
-     "max": 0.266,
+     "max": 0.222,
      "median": 0.1,
      "min": 0.024,
      "n": 7
     },
     "kill_by_turn_8": {
-     "max": 0.961,
+     "max": 0.943,
      "median": 0.563,
      "min": 0.275,
      "n": 7
@@ -5721,25 +5721,25 @@
     "missed_land_drop_by_five": {
      "max": 0.4866,
      "median": 0.4488,
-     "min": 0.3112,
+     "min": 0.325,
      "n": 7
     },
     "missed_land_drop_rate": {
      "max": 0.2374,
      "median": 0.2092,
-     "min": 0.1134,
+     "min": 0.1318,
      "n": 7
     },
     "mulligan_rate": {
      "max": 0.228,
      "median": 0.213,
-     "min": 0.178,
+     "min": 0.188,
      "n": 7
     },
     "never_kills_rate": {
      "max": 0.356,
      "median": 0.061,
-     "min": 0.004,
+     "min": 0.006,
      "n": 7
     },
     "stall_two_in_a_row": {
@@ -5837,7 +5837,7 @@
    "keen-engineering": "63568a51718f441ab13d92eec6e8b4143b298b85dbd60a10f6bfe98fef8fe576",
    "meren-recursion": "f99f35ec233004630fe412b8da36eb32d701a821a0e8ab5282e2081f59a1916b",
    "radagast": "231d89abca22a6a3b6d9f98414f36a325342344ffecef6dfa1df1e3b49c612d2",
-   "sharknado": "55ebf09cf33fe6ea4303b8f4d0fec52a3237bb8b3e7cf90901f1ad3df5539969",
+   "sharknado": "48a37719c5fd1e02c13be00a71183225a81619a19ae9620f8159f9de32199820",
    "sisay": "a4bcbd509313b155837b838367691f794ef8f03f6640e22cc71a7e1164e62f4d",
    "teach-black": "b4fc7288ab4970dd930bbb60894e75a90a66f4c253a216bd37f09a15d95ae756",
    "teach-blue": "78bc1c29dfd5ad497334ce0c4201115caa11549095d03f7ab39cb59496650299",

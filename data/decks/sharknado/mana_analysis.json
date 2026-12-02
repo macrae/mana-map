@@ -1,23 +1,23 @@
 {
   "slug": "sharknado",
-  "decklist_sha256": "55ebf09cf33fe6ea4303b8f4d0fec52a3237bb8b3e7cf90901f1ad3df5539969",
+  "decklist_sha256": "48a37719c5fd1e02c13be00a71183225a81619a19ae9620f8159f9de32199820",
   "model_version": "112c3a86ce7c",
   "lands": {
-    "total": 38,
-    "entries": 37,
+    "total": 37,
+    "entries": 36,
     "life": {
       "recurring_per_tap_cycle": 7,
       "one_time_on_entry": 10
     },
-    "enters_tapped": 13,
-    "enters_tapped_always": 3,
+    "enters_tapped": 14,
+    "enters_tapped_always": 4,
     "classes": {
       "basic": 3,
       "fetch": 4,
-      "fixing": 6,
-      "mdfc": 3,
-      "tapped": 13,
-      "untapped-dual": 17,
+      "fixing": 5,
+      "mdfc": 2,
+      "tapped": 14,
+      "untapped-dual": 15,
       "utility": 13
     },
     "list": [
@@ -56,6 +56,17 @@
         "produces": [
           "R",
           "W"
+        ]
+      },
+      {
+        "name": "Cascade Bluffs",
+        "copies": 1,
+        "classes": [
+          "untapped-dual"
+        ],
+        "produces": [
+          "R",
+          "U"
         ]
       },
       {
@@ -157,35 +168,10 @@
         ]
       },
       {
-        "name": "Gemstone Caverns",
-        "copies": 1,
-        "classes": [
-          "fixing",
-          "untapped-dual"
-        ],
-        "produces": [
-          "R",
-          "U",
-          "W"
-        ]
-      },
-      {
         "name": "Hallowed Fountain",
         "copies": 1,
         "classes": [
           "tapped"
-        ],
-        "produces": [
-          "U",
-          "W"
-        ]
-      },
-      {
-        "name": "Hengegate Pathway // Mistgate Pathway",
-        "copies": 1,
-        "classes": [
-          "mdfc",
-          "untapped-dual"
         ],
         "produces": [
           "U",
@@ -425,14 +411,14 @@
         ]
       },
       {
-        "name": "Sunbillow Verge",
+        "name": "Temple of Epiphany",
         "copies": 1,
         "classes": [
-          "untapped-dual"
+          "tapped"
         ],
         "produces": [
           "R",
-          "W"
+          "U"
         ]
       },
       {
@@ -461,24 +447,24 @@
   },
   "sources": {
     "lands": {
-      "W": 22,
+      "W": 19,
       "U": 30,
       "B": 0,
       "R": 31,
       "G": 0
     },
     "nonland": {
-      "W": 6,
-      "U": 6,
+      "W": 3,
+      "U": 4,
       "B": 0,
-      "R": 6,
+      "R": 5,
       "G": 0
     },
     "total": {
-      "W": 28,
-      "U": 36,
+      "W": 22,
+      "U": 34,
       "B": 0,
-      "R": 37,
+      "R": 36,
       "G": 0
     },
     "gated": {
@@ -500,24 +486,6 @@
         ]
       },
       {
-        "name": "Azorius Signet",
-        "kind": "ramp:rock",
-        "cmc": 2.0,
-        "produces": [
-          "U",
-          "W"
-        ]
-      },
-      {
-        "name": "Boros Signet",
-        "kind": "ramp:rock",
-        "cmc": 2.0,
-        "produces": [
-          "R",
-          "W"
-        ]
-      },
-      {
         "name": "Fellwar Stone",
         "kind": "ramp:rock",
         "cmc": 2.0,
@@ -535,12 +503,6 @@
           "R",
           "U"
         ]
-      },
-      {
-        "name": "Mind Stone",
-        "kind": "ramp:rock",
-        "cmc": 2.0,
-        "produces": []
       },
       {
         "name": "Sol Ring",
@@ -565,105 +527,96 @@
           "R",
           "U"
         ]
-      },
-      {
-        "name": "Talisman of Progress",
-        "kind": "ramp:rock",
-        "cmc": 2.0,
-        "produces": [
-          "U",
-          "W"
-        ]
       }
     ]
   },
   "pips": {
     "R": {
-      "total_pips": 24.0,
+      "total_pips": 26.0,
       "max_pips": 3,
-      "cards": 15,
+      "cards": 20,
       "earliest_turn": 1,
-      "effective_pips": 3
+      "effective_pips": 2
     },
     "U": {
-      "total_pips": 32.0,
+      "total_pips": 31.0,
       "max_pips": 2,
-      "cards": 24,
+      "cards": 23,
       "earliest_turn": 1,
       "effective_pips": 2
     },
     "W": {
-      "total_pips": 18.0,
+      "total_pips": 20.0,
       "max_pips": 2,
-      "cards": 16,
+      "cards": 18,
       "earliest_turn": 1,
       "effective_pips": 1
     }
   },
   "shares": {
     "R": {
-      "pip_share": 0.324,
-      "source_share": 0.373
+      "pip_share": 0.338,
+      "source_share": 0.388
     },
     "U": {
-      "pip_share": 0.432,
-      "source_share": 0.361
+      "pip_share": 0.403,
+      "source_share": 0.375
     },
     "W": {
-      "pip_share": 0.243,
-      "source_share": 0.265
+      "pip_share": 0.26,
+      "source_share": 0.237
     }
   },
   "source_targets": {
-    "R": 48,
+    "R": 36,
     "U": 36,
     "W": 22
   },
   "on_curve_probability": {
     "lands_only": {
-      "W": 0.907,
+      "W": 0.866,
       "U": 0.822,
-      "R": 0.579
+      "R": 0.839
     },
     "with_rocks_and_dorks": {
-      "W": 0.957,
-      "U": 0.906,
-      "R": 0.727
+      "W": 0.907,
+      "U": 0.882,
+      "R": 0.906
     },
     "lands_only_ungated": {
-      "W": 0.907,
+      "W": 0.866,
       "U": 0.804,
-      "R": 0.551
+      "R": 0.822
     }
   },
   "ramp": {
     "ramp:cost-reduction": 1,
-    "ramp:rock": 10
+    "ramp:rock": 6
   },
   "goldfish": {
     "land_drop_hit_rate_by_turn": {
       "1": 0.999,
       "10": 0.916,
       "2": 0.998,
-      "3": 0.932,
-      "4": 0.855,
-      "5": 0.797,
-      "6": 0.851,
-      "7": 0.908,
-      "8": 0.931,
-      "9": 0.937
+      "3": 0.919,
+      "4": 0.84,
+      "5": 0.781,
+      "6": 0.803,
+      "7": 0.85,
+      "8": 0.88,
+      "9": 0.901
     },
     "mean_available_mana_by_turn": {
       "1": 0.999,
-      "10": 13.008,
-      "2": 2.153,
-      "3": 3.686,
-      "4": 4.838,
-      "5": 5.746,
-      "6": 6.821,
-      "7": 8.144,
-      "8": 9.62,
-      "9": 11.231
+      "10": 11.314,
+      "2": 2.149,
+      "3": 3.46,
+      "4": 4.434,
+      "5": 5.293,
+      "6": 6.222,
+      "7": 7.335,
+      "8": 8.523,
+      "9": 9.838
     }
   },
   "assumptions": [
@@ -673,8 +626,9 @@
     "Rocks and dorks are counted as sources from the turn they can tap, with no survival discount on creatures."
   ],
   "notes": [
-    "R: 31 land sources against the 48 a 90% on-curve rate would take — the target is a yardstick, not a possibility, in a 38-land deck; rocks and dorks lift the count to 37.",
-    "U: 30 land sources against the 36 a 90% on-curve rate would take — the target is a yardstick, not a possibility, in a 38-land deck; rocks and dorks lift the count to 36.",
-    "13 of 38 lands enter tapped (34%) — over the one-in-three budget the deck builder allows itself."
+    "R: 31 land sources against the 36 a 90% on-curve rate would take — the target is a yardstick, not a possibility, in a 37-land deck; rocks and dorks lift the count to 36.",
+    "U: 30 land sources against the 36 a 90% on-curve rate would take — the target is a yardstick, not a possibility, in a 37-land deck; rocks and dorks lift the count to 34.",
+    "W: 19 land sources against the 22 a 90% on-curve rate would take — the target is a yardstick, not a possibility, in a 37-land deck; rocks and dorks lift the count to 22.",
+    "14 of 37 lands enter tapped (38%) — over the one-in-three budget the deck builder allows itself."
   ]
 }

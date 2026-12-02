@@ -4,9 +4,9 @@
 
 <!-- ctx:gen summary -->
 - **Commander:** [Shabraz, the Skyshark](https://manamap.seanmacrae.com/viz/index.html?cards=Shabraz%2C+the+Skyshark) + [Brallin, Skyshark Rider](https://manamap.seanmacrae.com/viz/index.html?cards=Brallin%2C+Skyshark+Rider)
-- **Version:** v3.0.0 (V14) · **status:** sleeved since 2026-11-10
-- **Colours:** WUR · **lands:** 38 · **bracket floor:** 3 (Upgraded) · **DTI:** 33/96 → B3 (deckcheck.co, 2026-12-01, 6 readings)
-- **Combos:** 0 known lines (0 infinite, 0 two-card) · 44 one card short
+- **Version:** VNone + uncommitted edits · **status:** sleeved since 2026-11-10
+- **Colours:** WUR · **lands:** 37 · **bracket floor:** 3 (Upgraded) · **DTI:** 33/96 → B3 (deckcheck.co, 2026-12-01, 6 readings) — older list
+- **Combos:** 0 known lines (0 infinite, 0 two-card) · 45 one card short
 - **Links:** [deck page](https://manamap.seanmacrae.com/viz/deck.html?deck=sharknado) · [on the map](https://manamap.seanmacrae.com/viz/index.html?deck=sharknado)
 <!-- /ctx:gen summary -->
 
@@ -202,29 +202,30 @@ Three colours from fetches, shocks, pathways, a Triome and the untapped duals. [
 
 ## Numbers
 <!-- ctx:gen numbers -->
-- **DeckCheck (external, dated):** 33/96 → bracket 3, as of 2026-12-01
+- **DeckCheck (external, dated):** 33/96 → bracket 3, as of 2026-12-01 — an older list
 - **Recon (other people's lists, dated):** 9 finding(s) as of 2026-11-20
 - **Proven lines:** 15 of 15 stack scenario(s) checker-passed (✓)
-- **The goldfish — one instrument.** It reads 89 of 99 distinct cards (2 DARK, 8 invisible); no blockers, no removal, no opponents. Its figures below are inputs to a study, never the call.
-Goldfish, 10,000 seeded games, measured on v3.0.0 (V14), 2026-11-10. Each group below is the share of games that have DRAWN it by turn six. No blockers and no removal: read board quality with care.
+- **The goldfish — one instrument.** It reads 87 of 99 distinct cards (2 DARK, 10 invisible); no blockers, no removal, no opponents. Its figures below are inputs to a study, never the call.
+Goldfish, 10,000 seeded games, measured on the working list (uncommitted). Each group below is the share of games that have DRAWN it by turn six. No blockers and no removal: read board quality with care.
 
-- share of seeded games where the commander was CAST by turn six: **96%**
+- share of seeded games where the commander was CAST by turn six: **94%**
 - MEDIAN turn the goldfish kills on, not the mean: **turn 7**
-- mean turn the commander is first cast: **turn 4.467**
-- A WHEEL drawn — the finisher that grows Shabraz seven cards at a time: **86%**
-- Shabraz protected — protection drawn for the one card the plan runs through: **90%**
-- A standing draw engine drawn — the steady growth between wheels: **90%**
-- An artifact token maker drawn — the Treasure and Blood Jaws sacrifices into the table: **39%**
-- Krang drawn — the doubler the wheels dig for (the pilot: find him fast): **0%**
-- Jaws drawn — every noncreature artifact sacrificed pings each opponent: **0%**
-- A Human on curve drawn (three mana or less) — the flying attackers and blockers Shabraz makes: **76%**
-- A commander-damage enabler drawn — double strike or evasion on Shabraz, 21 to take a player out: **73%**
-- Ramp drawn — Shabraz on turn four or five: **91%**
-- A real answer drawn — a counter, a removal spell or a sweeper: **77%**
-- Brallin's late road — a red amplifier drawn (the old ping plan, on the cut list; kept measured while proven stacks name it): **54%**
-- share of opening sevens the model would keep: **82%**
-- Engine online by turn 5: **80%** (95% CI 79%–80%) — exceptional
-- Colour on curve (lands + rocks): W 96%, U 91%, R 73%
+- mean turn the commander is first cast: **turn 4.64**
+- A WHEEL drawn — the finisher that grows Shabraz seven cards at a time: **69%**
+- Shabraz protected — protection drawn for the one card the plan runs through: **87%**
+- A standing draw engine drawn — the steady growth between wheels: **79%**
+- An artifact token maker drawn — the Treasure and Blood Jaws sacrifices into the table: **83%**
+- Krang drawn — the doubler the wheels dig for (the pilot: find him fast): **20%**
+- Jaws drawn — every noncreature artifact sacrificed pings each opponent: **21%**
+- A Human on curve drawn (three mana or less) — the flying attackers and blockers Shabraz makes: **88%**
+- A commander-damage enabler drawn — double strike or evasion on Shabraz, 21 to take a player out: **60%**
+- Ramp drawn — Shabraz on turn four or five: **78%**
+- A real answer drawn — a counter, a removal spell or a sweeper: **90%**
+- A triple-damage amplifier drawn — Fiery Emancipation: a 7-power Shabraz is 21 commander damage in one hit (stack 015's rules, one multiplier): **21%**
+- Library of Leng drawn — every wheel discard can go back on top, Brallin still pings on each (stacks 002, 003): **21%**
+- share of opening sevens the model would keep: **81%**
+- Engine online by turn 5: **62%** (95% CI 61%–63%) — exceptional
+- Colour on curve (lands + rocks): W 91%, U 88%, R 91%
 - Forge (an optional probe, not a gate): last run 2026-10-25, 6/40 won (15% (95% CI 7%–29%)) on V9 — on an older list
 <!-- /ctx:gen numbers -->
 
