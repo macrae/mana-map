@@ -5,7 +5,7 @@
 <!-- ctx:gen summary -->
 - **Commander:** [Shabraz, the Skyshark](https://manamap.seanmacrae.com/viz/index.html?cards=Shabraz%2C+the+Skyshark) + [Brallin, Skyshark Rider](https://manamap.seanmacrae.com/viz/index.html?cards=Brallin%2C+Skyshark+Rider)
 - **Version:** v3.0.0 (V14) · **status:** sleeved since 2026-11-10
-- **Colours:** WUR · **lands:** 38 · **bracket floor:** 3 (Upgraded) · **DTI:** 39/96 → B3 (deckcheck.co, 2026-10-28, 5 readings) — older list
+- **Colours:** WUR · **lands:** 38 · **bracket floor:** 3 (Upgraded) · **DTI:** 33/96 → B3 (deckcheck.co, 2026-12-01, 6 readings)
 - **Combos:** 0 known lines (0 infinite, 0 two-card) · 44 one card short
 - **Links:** [deck page](https://manamap.seanmacrae.com/viz/deck.html?deck=sharknado) · [on the map](https://manamap.seanmacrae.com/viz/index.html?deck=sharknado)
 <!-- /ctx:gen summary -->
@@ -202,7 +202,7 @@ Three colours from fetches, shocks, pathways, a Triome and the untapped duals. [
 
 ## Numbers
 <!-- ctx:gen numbers -->
-- **DeckCheck (external, dated):** 39/96 → bracket 3, as of 2026-10-28 — an older list
+- **DeckCheck (external, dated):** 33/96 → bracket 3, as of 2026-12-01
 - **Recon (other people's lists, dated):** 9 finding(s) as of 2026-11-20
 - **Proven lines:** 14 of 14 stack scenario(s) checker-passed (✓)
 - **The goldfish — one instrument.** It reads 89 of 99 distinct cards (2 DARK, 8 invisible); no blockers, no removal, no opponents. Its figures below are inputs to a study, never the call.

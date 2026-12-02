@@ -5,7 +5,7 @@
 <!-- ctx:gen summary -->
 - **Commander:** [Edgar Markov](https://manamap.seanmacrae.com/viz/index.html?cards=Edgar+Markov)
 - **Version:** v3.1.0 (V8) · **status:** sleeved since 2026-12-01
-- **Colours:** WBR · **lands:** 35 · **bracket floor:** 3 (Upgraded) · **DTI:** 44/96 → B3 (deckcheck.co, 2026-11-11, 4 readings) — older list
+- **Colours:** WBR · **lands:** 35 · **bracket floor:** 3 (Upgraded) · **DTI:** 40/96 → B3 (deckcheck.co, 2026-12-01, 5 readings)
 - **Combos:** 2 known lines (2 infinite, 0 two-card) · 155 one card short
 - **Links:** [deck page](https://manamap.seanmacrae.com/viz/deck.html?deck=edgar-vampires) · [on the map](https://manamap.seanmacrae.com/viz/index.html?deck=edgar-vampires)
 <!-- /ctx:gen summary -->
@@ -120,7 +120,7 @@ Mostly dual and tri colour so all three colours are ready. Fetches, shocks, pain
 ## Numbers
 
 <!-- ctx:gen numbers -->
-- **DeckCheck (external, dated):** 44/96 → bracket 3, as of 2026-11-11 — an older list
+- **DeckCheck (external, dated):** 40/96 → bracket 3, as of 2026-12-01
 - **Recon (other people's lists, dated):** 10 finding(s) as of 2026-11-20
 - **Proven lines:** 19 of 19 stack scenario(s) checker-passed (✓)
 - **The goldfish — one instrument.** It reads 87 of 98 distinct cards (4 DARK, 7 invisible); no blockers, no removal, no opponents. Its figures below are inputs to a study, never the call.

@@ -4,8 +4,8 @@
 
 <!-- ctx:gen summary -->
 - **Commander:** [Meren of Clan Nel Toth](https://manamap.seanmacrae.com/viz/index.html?cards=Meren+of+Clan+Nel+Toth)
-- **Version:** V34 · **status:** sleeved since 2026-11-30
-- **Colours:** BG · **lands:** 35 · **bracket floor:** 3 (Upgraded)
+- **Version:** v1.0.0 (V34) · **status:** sleeved since 2026-11-30
+- **Colours:** BG · **lands:** 35 · **bracket floor:** 3 (Upgraded) · **DTI:** 38/96 → B3 (deckcheck.co, 2026-12-01, 1 reading)
 - **Combos:** 5 known lines (5 infinite, 0 two-card) · 258 one card short
 - **Links:** [deck page](https://manamap.seanmacrae.com/viz/deck.html?deck=meren-recursion) · [on the map](https://manamap.seanmacrae.com/viz/index.html?deck=meren-recursion)
 <!-- /ctx:gen summary -->
@@ -171,10 +171,11 @@ Thirty-five lands, four of them plain Swamps. Mostly untapped duals and fetches 
 ## Numbers
 
 <!-- ctx:gen numbers -->
+- **DeckCheck (external, dated):** 38/96 → bracket 3, as of 2026-12-01
 - **Recon (other people's lists, dated):** 10 finding(s) as of 2026-11-23
 - **Proven lines:** 1 of 1 stack scenario(s) checker-passed (✓)
 - **The goldfish — one instrument.** It reads 89 of 97 distinct cards (1 DARK, 7 invisible); no blockers, no removal, no opponents. Its figures below are inputs to a study, never the call.
-Goldfish, 10,000 seeded games, measured on V34, 2026-11-29. Each group below is the share of games that have DRAWN it by turn six. No blockers and no removal: read board quality with care.
+Goldfish, 10,000 seeded games, measured on v1.0.0 (V34), 2026-11-29. Each group below is the share of games that have DRAWN it by turn six. No blockers and no removal: read board quality with care.
 
 - share of seeded games where the commander was CAST by turn six: **91%**
 - MEDIAN turn the goldfish kills on, not the mean: **turn 8**
@@ -257,7 +258,7 @@ Earlier calls still standing: the pilot turned down Ancient Tomb (another Game C
 ## Change history
 
 <!-- ctx:gen history -->
-- **V34** (2026-11-29) — in: Castle Locthwain; out: Boseiju, Who Endures
+- **v1.0.0 · V34** (2026-11-29) — in: Castle Locthwain; out: Boseiju, Who Endures. _the pilot, 2026-12-01: 'Meren needs a v1.0.0 version too... it's sleeved and ready to play'_
 - **V33** (2026-11-24) — in: Bitterbloom Bearer; out: Sheoldred, Whispering One
 - **V32** (2026-11-23) — in: Vampiric Tutor; out: Vile Entomber
 - **V31** (2026-11-23) — in: Fell Stinger, Hangarback Walker, Wriggling Grub; out: Birds of Paradise, Gray Merchant of Asphodel, Tergrid, God of Fright // Tergrid's Lantern

@@ -5,7 +5,7 @@
 <!-- ctx:gen summary -->
 - **Commander:** [Heliod, the Radiant Dawn // Heliod, the Warped Eclipse](https://manamap.seanmacrae.com/viz/index.html?cards=Heliod%2C+the+Radiant+Dawn+%2F%2F+Heliod%2C+the+Warped+Eclipse)
 - **Version:** v2.0.0 (V13) · **status:** sleeved since 2026-12-01
-- **Colours:** WU · **lands:** 35 · **bracket floor:** 3 (Upgraded) · **DTI:** 46/96 → B4 (deckcheck.co, 2026-10-18, 1 reading) — older list
+- **Colours:** WU · **lands:** 35 · **bracket floor:** 3 (Upgraded) · **DTI:** 39/96 → B3 (deckcheck.co, 2026-12-01, 2 readings)
 - **Combos:** 14 known lines (4 infinite, 0 two-card) · 100 one card short
 - **Links:** [deck page](https://manamap.seanmacrae.com/viz/deck.html?deck=heliod) · [on the map](https://manamap.seanmacrae.com/viz/index.html?deck=heliod)
 <!-- /ctx:gen summary -->
@@ -76,7 +76,7 @@ The soft spot is still the commander. Lose Heliod and the discount is gone, whic
 ## Numbers
 
 <!-- ctx:gen numbers -->
-- **DeckCheck (external, dated):** 46/96 → bracket 4, as of 2026-10-18 — an older list
+- **DeckCheck (external, dated):** 39/96 → bracket 3, as of 2026-12-01
 - **Recon (other people's lists, dated):** 8 finding(s) as of 2026-11-21
 - **Proven lines:** 6 of 6 stack scenario(s) checker-passed (✓)
 - **The goldfish — one instrument.** It reads 70 of 88 distinct cards (1 DARK, 17 invisible); no blockers, no removal, no opponents. Its figures below are inputs to a study, never the call.
