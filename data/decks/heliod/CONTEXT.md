@@ -1,6 +1,6 @@
 # Heliod, the Radiant Dawn // Heliod, the Warped Eclipse — Deck Context
 
-<!-- ctx:written-for version=v2.0.0 sha=af955bed48de at=2026-12-01 -->
+<!-- ctx:written-for version=v2.0.0 sha=af955bed48de at=2026-12-03 -->
 
 <!-- ctx:gen summary -->
 - **Commander:** [Heliod, the Radiant Dawn // Heliod, the Warped Eclipse](https://manamap.seanmacrae.com/viz/index.html?cards=Heliod%2C+the+Radiant+Dawn+%2F%2F+Heliod%2C+the+Warped+Eclipse)
@@ -104,12 +104,12 @@ Goldfish, 10,000 seeded games, measured on v2.0.0 (V13), 2026-12-01. Each group 
 ## Pilot notes
 
 <!-- ctx:gen record -->
-- **3 game(s):** 1 won, 2 lost · 2026-08-28 to 2026-11-03
-- **How games ended:** combo 1, removal 1, won 1
-- **Not yet read:** 003
+- **4 game(s):** 2 won, 2 lost · 2026-08-28 to 2026-12-02
+- **How games ended:** won 2, combo 1, removal 1
+- **Not yet read:** 003, 004
 <!-- /ctx:gen record -->
 
-Three games on record, all on older lists: two losses, then a win. They are in the pilot's words in the log. v2.0.0 has not been played.
+Games on record: two losses and a win on older lists, then 004, the first night on v2.0.0 (a win). They are in the pilot's words in the log.
 
 - **001 (Alex's, 2026-08-28):** the deck did its job and still lost the commander in a stack war. Alex redirected [Swords to Plowshares](https://manamap.seanmacrae.com/viz/index.html?cards=Swords+to+Plowshares) onto Heliod. [Psychosis Crawler](https://manamap.seanmacrae.com/viz/index.html?cards=Psychosis+Crawler) sat stranded. The pilot's read: too many axes, protection first.
 - **002 (Oliver's, 2026-09-08):** three sequencing errors, listed under How it plays. Oliver's one-card line won while the table beat on the pilot.
@@ -126,6 +126,12 @@ Three rules from the pilot after 003:
 3. Protection must be on Heliod before the pilot counters a table-favourite spell. A counterspell on a table favourite is a provocation.
 
 Recurring pattern: tempo and optics, and what to do after the commander is removed. The pilot calls these gaps in the piloting, not the list.
+
+- **004 (Oliver's, 2026-12-02, a win on v2.0.0, the first game on the new list):** a four-player pod; Oliver on cascade, Alex on his +1/+1 counters deck, Ryan on Zedruu (no seats on file for any of them). The pilot kept one land, a Talisman and [Smothering Tithe](https://manamap.seanmacrae.com/viz/index.html?cards=Smothering+Tithe), betting Tithe would pay for the missing mana in treasure. The start was slow. He held a couple of counterspells and used one to stop a spell before Oliver's cascade got going. Then Tithe landed, and he cast Heliod and flipped him the same turn for the first time. The flip meant Heliod's discount was live on Oliver's next turn, when Oliver drew about eight cards, and the pilot wished he had more in hand to spend it. He cast [Approach of the Second Sun](https://manamap.seanmacrae.com/viz/index.html?cards=Approach+of+the+Second+Sun) for one mana. When Ryan went after Heliod, [Dawn's Truce](https://manamap.seanmacrae.com/viz/index.html?cards=Dawn%27s+Truce) (one mana, the gift accepted) made his creatures hexproof and indestructible, and [Austere Command](https://manamap.seanmacrae.com/viz/index.html?cards=Austere+Command) for two, both creature modes, wiped the table without touching his own. In the end step he cast [Personal Tutor](https://manamap.seanmacrae.com/viz/index.html?cards=Personal+Tutor) (a flipped Heliod lets him cast sorceries at instant speed), put Approach on top and drew it. The table's draws had fed Tithe, so the treasure paid for the second Approach. [Sensei's Divining Top](https://manamap.seanmacrae.com/viz/index.html?cards=Sensei%27s+Divining+Top) helped. The pilot: "This is exactly how I want the deck to play." And of the flipped Heliod: "The momentum on that is killer." On the win being flat: it is no more of a bad win than any other, and the table has seen it enough to know it is coming. Tonight's blowout came from the cards in his hand.
+
+What 004 shows. The discount turn from How it plays happened for real: flip Heliod the turn the table draws a lot. Heliod's own answers carried the night (the counters, then Dawn's Truce into Austere Command to protect the commander and still wipe). Recasting Approach was never at risk, since he could have tutored it on top before Heliod died.
+
+The pilot's deck read after 004, in his words: he has "over-optimized Heliod around the Approach line." It is a win condition in the deck, but he built too much around it and the deck should do other things on the way there. He also wants good X spells, which he has always thought would fit. And "Heliod now feels nice."
 
 **The pilot's direction, 2026-11-12 and 13.** "A group hug deck / slight pillow fort with 2 clear wincons that overlap and synergize so we can always draw into one." Approach is the critical line, and [Dig Through Time](https://manamap.seanmacrae.com/viz/index.html?cards=Dig+Through+Time) is a key piece of it. The core metric is Heliod's generic discount. Milling is not a win line. [Walking Ballista](https://manamap.seanmacrae.com/viz/index.html?cards=Walking+Ballista) stays as a near-free finisher after a big forced draw. Two-card infinites stay out; three-card infinites are fine. Lands stay at thirty-five.
 
@@ -150,6 +156,7 @@ Recurring pattern: tempo and optics, and what to do after the commander is remov
 <!-- ctx:gen history -->
 - **v2.0.0 · V13** (2026-12-01) — in: Austere Command, Bard, King of Dale, Blue Sun's Zenith, City of Brass, Clever Concealment, Clever Impersonator, Dawn's Truce, Displacer Kitten …; out: An Offer You Can't Refuse, Archangel of Tithes, Braingeyser, Cathar Commando, Consecrated Sphinx, Cyclonic Rift, Day of Judgment, Decanter of Endless Water …. _b3-v1 merged: the bracket-3 Approach rebuild (studies 001-010)_
   - merge `b3-v1`
+  - played 1: 1W 0L
 - **v1.4.0 · V12** (2026-09-20) — in: Gleaming Splendor, Greater Auramancy; out: Alhammarret's Archive, Lightning Greaves
   - merge `splendor-v2`: objective interaction_6 read **not met** — The pilot has made the swaps in paper and directed the merge.
   - played 1: 1W 0L
@@ -167,7 +174,7 @@ Recurring pattern: tempo and optics, and what to do after the commander is remov
 
 The big turns: v1.0.0 was the pilot's own sleeved list. v1.1.0 and v1.2.0 added protection and a way to hold off fliers. v1.3.0 and v1.4.0 added artifacts, treasure and shroud.
 
-**v2.0.0 (2026-12-01) is the rebuild.** Branch b3-v1 merged on the pilot's word: "edgar and heliod are officially sleeved up." It cut the eight-Game-Changer pile that read bracket 4 but kept Rhystic Study, Smothering Tithe and Mystical Tutor. What went out: the permanent-based draw and tax pieces (Mystic Remora, Consecrated Sphinx, Kami of the Crescent Moon, Temple Bell, Kwain), the free counters (Fierce Guardianship, Swan Song, An Offer You Can't Refuse), the mana rocks and medallions, and the body-and-protection package (Archangel of Tithes, Hangarback Walker, Cathar Commando, Kefnet, Teferi's Protection). Enlightened Tutor and Cyclonic Rift left with the Game Changers. What came in: draws that feed the discount, more ways to find Approach, a lighter fort, answers, and the blue-weighted land pass. Nothing in it has been played.
+**v2.0.0 (2026-12-01) is the rebuild.** Branch b3-v1 merged on the pilot's word: "edgar and heliod are officially sleeved up." It cut the eight-Game-Changer pile that read bracket 4 but kept Rhystic Study, Smothering Tithe and Mystical Tutor. What went out: the permanent-based draw and tax pieces (Mystic Remora, Consecrated Sphinx, Kami of the Crescent Moon, Temple Bell, Kwain), the free counters (Fierce Guardianship, Swan Song, An Offer You Can't Refuse), the mana rocks and medallions, and the body-and-protection package (Archangel of Tithes, Hangarback Walker, Cathar Commando, Kefnet, Teferi's Protection). Enlightened Tutor and Cyclonic Rift left with the Game Changers. What came in: draws that feed the discount, more ways to find Approach, a lighter fort, answers, and the blue-weighted land pass. Its first game was 004, a win (see Pilot notes).
 
 ## Open questions
 
@@ -175,7 +182,7 @@ The big turns: v1.0.0 was the pilot's own sleeved list. v1.1.0 and v1.2.0 added 
 - Nothing queued for this deck yet. After a game, `/incubate` turns what you noticed into testable claims.
 <!-- /ctx:gen queue -->
 
-- Does the discount turn come together in real games? The line is [Vision Skeins](https://manamap.seanmacrae.com/viz/index.html?cards=Vision+Skeins) into [Prosperity](https://manamap.seanmacrae.com/viz/index.html?cards=Prosperity) into [Mathemagics](https://manamap.seanmacrae.com/viz/index.html?cards=Mathemagics). Expected effect: Heliod's discount lets the table's own draws pay for the next spell the same turn. Judge it at the table; the goldfish does not read opponents' draws well.
+- Does the discount turn come together in real games? The line is [Vision Skeins](https://manamap.seanmacrae.com/viz/index.html?cards=Vision+Skeins) into [Prosperity](https://manamap.seanmacrae.com/viz/index.html?cards=Prosperity) into [Mathemagics](https://manamap.seanmacrae.com/viz/index.html?cards=Mathemagics). Expected effect: Heliod's discount lets the table's own draws pay for the next spell the same turn. Game 004 saw it: the pilot flipped Heliod the turn Oliver drew about eight, and wished for more cards in hand to cast off it. Judge it at the table; the goldfish does not read opponents' draws well.
 - Does the deck deck itself in a long game? A big forced draw hurts us too. Expected effect: we win, or stop drawing, before our own library runs short. Watch the library count in every long game.
 - Does the pillow fort keep the table off Heliod? [Ghostly Prison](https://manamap.seanmacrae.com/viz/index.html?cards=Ghostly+Prison) and [Propaganda](https://manamap.seanmacrae.com/viz/index.html?cards=Propaganda) are the whole fort now, with [The Second Doctor](https://manamap.seanmacrae.com/viz/index.html?cards=The+Second+Doctor) beside them. The free counters and the bodies are gone. Expected effect: fewer attacks reach us and the commander survives to flip. Game 003 shows the table answers the commander, not just attackers.
 - Without Cathar Commando-style bodies and the free counters, is the commander protected enough? Protection is [Guardian of Faith](https://manamap.seanmacrae.com/viz/index.html?cards=Guardian+of+Faith), [Greater Auramancy](https://manamap.seanmacrae.com/viz/index.html?cards=Greater+Auramancy), [Spellskite](https://manamap.seanmacrae.com/viz/index.html?cards=Spellskite) and [Karametra's Blessing](https://manamap.seanmacrae.com/viz/index.html?cards=Karametra%27s+Blessing). Expected effect: Heliod survives one removal more often than in game 003, where it was removed before any protection was equipped.
@@ -183,6 +190,9 @@ The big turns: v1.0.0 was the pilot's own sleeved list. v1.1.0 and v1.2.0 added 
 - Letting a mass land-destruction spell resolve with [Smothering Tithe](https://manamap.seanmacrae.com/viz/index.html?cards=Smothering+Tithe) in hand: is that better than countering it? Expected effect: it keeps the counter and avoids provoking the table. Judged at the table, not the goldfish.
 - Is Approach access enough? The Numbers section has win condition access as its thinnest line, and the list now has four tutor effects plus Scroll Rack. Stacks 008 and 009 settle what happens once Approach is cast, because a counter or a bounce no longer stops the win, but finding the first copy is still the gap. Re-read it once the goldfish has run on v2.0.0.
 - Which of the four proved lines does the table let us reach? Stacks 008, 009 and 011 each need Heliod flipped or a full hand, and stack 010 needs Teferi and Kitten together. Expected effect: at a real table the Remand and Venser recast and the thirteen-card upkeep give extra kills when Approach is countered or the commander is hurt. Judge it at the table and log which route came up.
+- Is the deck too built around Approach? The pilot's read after 004 is that it is, and the deck should do other things on the way there. Testable claim: if two or three non-Approach plays are added to a flipped-Heliod turn (cards that spend the discount), then a turn like Oliver's eight-card draw turns into board or cards, not just a bigger Approach. Needs a study before any swap; the pilot has not named cards.
+- Are there good X spells the deck wants? It already runs [Blue Sun's Zenith](https://manamap.seanmacrae.com/viz/index.html?cards=Blue+Sun%27s+Zenith), [Fascination](https://manamap.seanmacrae.com/viz/index.html?cards=Fascination), [Mathemagics](https://manamap.seanmacrae.com/viz/index.html?cards=Mathemagics), [Prosperity](https://manamap.seanmacrae.com/viz/index.html?cards=Prosperity), [Stroke of Genius](https://manamap.seanmacrae.com/viz/index.html?cards=Stroke+of+Genius) and [Walking Ballista](https://manamap.seanmacrae.com/viz/index.html?cards=Walking+Ballista). Testable claim: an X spell whose X is paid by Heliod's discount and the table's treasure beats a fixed-cost slot on a flipped turn. The pilot has not said whether he wants more of them or better ones; ask him.
+- Is a one-land keep on [Smothering Tithe](https://manamap.seanmacrae.com/viz/index.html?cards=Smothering+Tithe) plus a Talisman a good keep? It worked in 004 and was slow. Testable claim: with one land, a rock and Tithe, the keep reaches four mana by turn four less often than a mulligan to seven would. The Numbers section does not carry that line; it would need a dedicated opening-hand reading, which is missing.
 - Which seat kills us most? Forge's only run is on an older list. Missing: a Forge run on v2.0.0.
 - Live Long and Prosper is approved (study 011) and waits on the corpus. Expected effect: extra life and no maximum hand size on a seven-drop the discount makes cheap.
 
@@ -194,3 +204,4 @@ The big turns: v1.0.0 was the pilot's own sleeved list. v1.1.0 and v1.2.0 added 
 - 2026-11-13 · Keeper · pilot direction 2026-11-12/13: two overlapping kills, the discount as the core metric, no mill line; b3-v1 open
 - 2026-12-01 · Keeper · deck change: b3-v1 merged as v2.0.0
 - 2026-12-01 · Keeper · stacks 008-011: the proven win lines
+- 2026-12-03 · Keeper · pilot log 004: v2.0.0 first game, Approach win at Oliver's
