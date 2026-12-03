@@ -1,0 +1,666 @@
+{
+  "id": "012",
+  "slug": "heliod",
+  "branch": null,
+  "question": "Heliod shouldn't only do the Approach thing — what other engines fit: symmetric 'all players draw' cards that feed Smothering Tithe and the flipped discount, paid off by X spells sized by the discount (Mathemagics + Psychosis Crawler, Walking Ballista) — fun, forced massive card draw, make them pay. Research only; more games before any change.",
+  "opened": "2026-12-03",
+  "decided_at": null,
+  "cards": [
+    "Walking Ballista",
+    "Mathemagics",
+    "Psychosis Crawler",
+    "Smothering Tithe"
+  ],
+  "swap": null,
+  "contributions": [],
+  "call": {
+    "decision": "open",
+    "decided_by": [],
+    "pilot_words": "",
+    "reading": ""
+  },
+  "slug_name": "heliod-shouldn-t-only-do-the-approach-thing-what",
+  "facts": [
+    {
+      "id": "S-36053ae3-01",
+      "kind": "record",
+      "text": "4 game(s): 2W 2L; how they ended: won 2, combo 1, removal 1; not yet debriefed: 003, 004",
+      "tier": "data",
+      "source": "log.jsonl + log_causes.json",
+      "as_of": "2026-12-02",
+      "n": 4,
+      "figure": {
+        "win": 2,
+        "loss": 2
+      }
+    },
+    {
+      "id": "S-36053ae3-02",
+      "kind": "deckcheck",
+      "text": "DeckCheck bracket 3 score 39/96 as of 2026-12-01",
+      "tier": "data",
+      "source": "deckcheck.json",
+      "as_of": "2026-12-01",
+      "figure": 39
+    },
+    {
+      "id": "S-36053ae3-03",
+      "kind": "recon",
+      "text": "recon as of 2026-11-21: Heliod, the Radiant Dawn lists (6,607 on EDHREC; 590 self-tagged bracket 3) are wheel decks first: Windfall 78.8%, Day's Undoing 62.5%, Echo of Eons 33.6% and Jace's Archivist 35.8% at bracket 3, backed by cheap symmetric draw (Cut a Deal 59.7%, Howling Mine 5",
+      "tier": "coach",
+      "source": "deck_recon.json",
+      "as_of": "2026-11-21"
+    },
+    {
+      "id": "S-36053ae3-04",
+      "kind": "oracle",
+      "text": "Artifact Creature — Construct · {X}{X} — This creature enters with X +1/+1 counters on it. | {4}: Put a +1/+1 counter on this creature. | Remove a +1/+1 counter from this creature: It deals 1 damage to any target.",
+      "tier": "data",
+      "source": "cards.json",
+      "card": "Walking Ballista"
+    },
+    {
+      "id": "S-36053ae3-05",
+      "kind": "engine_stage",
+      "text": "engine stage output: Output",
+      "tier": "data",
+      "source": "engine.json",
+      "card": "Walking Ballista",
+      "stage": "output",
+      "as_of": "af955bed48de"
+    },
+    {
+      "id": "S-36053ae3-06",
+      "kind": "engine_events",
+      "text": "consumes nothing; produces COUNTER_ADD, DAMAGE (read by forge)",
+      "tier": "data",
+      "source": "engine.json",
+      "card": "Walking Ballista",
+      "consumes": [],
+      "produces": [
+        "COUNTER_ADD",
+        "DAMAGE"
+      ],
+      "reader": "forge",
+      "as_of": "af955bed48de"
+    },
+    {
+      "id": "S-36053ae3-07",
+      "kind": "context",
+      "text": "CONTEXT pilot: Walking Ballista stays as a near-free finisher after a big forced draw.",
+      "tier": "coach",
+      "source": "CONTEXT.md#pilot",
+      "card": "Walking Ballista"
+    },
+    {
+      "id": "S-36053ae3-08",
+      "kind": "context",
+      "text": "CONTEXT cards: Displacer Kitten, Walking Ballista",
+      "tier": "coach",
+      "source": "CONTEXT.md#cards",
+      "card": "Walking Ballista"
+    },
+    {
+      "id": "S-36053ae3-09",
+      "kind": "recon",
+      "text": "recon (2026-11-21): Two-card infinites: none in the branch, by two independent checks, and three popular consensus cards would create one. The bench's Spellbook snapshot (114,443 variants, 2026-10-10) finds zero two-card infinites in the branch and two three-c",
+      "tier": "coach",
+      "source": "deck_recon.json",
+      "card": "Walking Ballista",
+      "as_of": "2026-11-21",
+      "confidence": "widely agreed"
+    },
+    {
+      "id": "S-36053ae3-10",
+      "kind": "recon",
+      "text": "recon (2026-11-21): Group-hug payoffs and fort: the branch matches the consensus on the punishers and the fort and is alone on the doublers. Psychosis Crawler 62.0%, Scrawling Crawler 58.5%, Faerie Mastermind 43.7%, Smothering Tithe 46.8%, Dictate of Kruphix 3",
+      "tier": "coach",
+      "source": "deck_recon.json",
+      "card": "Walking Ballista",
+      "as_of": "2026-11-21",
+      "confidence": "widely agreed"
+    },
+    {
+      "id": "S-36053ae3-11",
+      "kind": "decision",
+      "text": "decision 008 propose `b3-v1` (2026-11-23): the pilot, 2026-11-23: 'do steps 1 — 3 please' — Heliod down to bracket three as an Approach deck with game-winning discounts: Approach found and cast twice (Ve",
+      "tier": "coach",
+      "source": "decisions.jsonl",
+      "card": "Walking Ballista",
+      "as_of": "2026-11-23"
+    },
+    {
+      "id": "S-36053ae3-12",
+      "kind": "decision",
+      "text": "decision 009 amend `b3-v1` (2026-11-30): the pilot, 2026-11-23: 'do steps 1 — 3 please' — Heliod down to bracket three as an Approach deck with game-winning discounts: Approach found and cast twice (Ve",
+      "tier": "coach",
+      "source": "decisions.jsonl",
+      "card": "Walking Ballista",
+      "as_of": "2026-11-30"
+    },
+    {
+      "id": "S-36053ae3-13",
+      "kind": "price",
+      "text": "$5.68 NM ((2XM) 306) as of 2026-12-01",
+      "tier": "data",
+      "source": "prices.json",
+      "card": "Walking Ballista",
+      "as_of": "2026-12-01",
+      "figure": 5.68
+    },
+    {
+      "id": "S-36053ae3-14",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: Dig Through Time (0.80), Scroll Rack (0.79), Leyline of Anticipation (0.76)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "Walking Ballista",
+      "neighbours": [
+        {
+          "name": "Dig Through Time",
+          "score": 0.8007
+        },
+        {
+          "name": "Scroll Rack",
+          "score": 0.7887
+        },
+        {
+          "name": "Leyline of Anticipation",
+          "score": 0.7625
+        }
+      ]
+    },
+    {
+      "id": "S-36053ae3-15",
+      "kind": "coverage",
+      "text": "goldfish: dark (channels off: recursion)",
+      "tier": "data",
+      "source": "model_coverage.card_state",
+      "card": "Walking Ballista",
+      "state": "dark",
+      "channels": [
+        "bodies",
+        "flash_window",
+        "target"
+      ]
+    },
+    {
+      "id": "S-36053ae3-16",
+      "kind": "oracle",
+      "text": "Sorcery · {X}{X}{U}{U} — Target player draws 2ˣ cards. (2⁰ = 1, 2¹ = 2, 2² = 4, 2³ = 8, 2⁴ = 16, 2⁵ = 32, and so on.)",
+      "tier": "data",
+      "source": "cards.json",
+      "card": "Mathemagics"
+    },
+    {
+      "id": "S-36053ae3-17",
+      "kind": "engine_stage",
+      "text": "engine stage ignition: Ignition",
+      "tier": "data",
+      "source": "engine.json",
+      "card": "Mathemagics",
+      "stage": "ignition",
+      "as_of": "af955bed48de"
+    },
+    {
+      "id": "S-36053ae3-18",
+      "kind": "engine_events",
+      "text": "consumes nothing; produces DRAW (read by forge)",
+      "tier": "data",
+      "source": "engine.json",
+      "card": "Mathemagics",
+      "consumes": [],
+      "produces": [
+        "DRAW"
+      ],
+      "reader": "forge",
+      "as_of": "af955bed48de"
+    },
+    {
+      "id": "S-36053ae3-19",
+      "kind": "engine_feeds",
+      "text": "feeds on CAST: Displacer Kitten",
+      "tier": "data",
+      "source": "engine.json",
+      "card": "Mathemagics",
+      "event": "CAST",
+      "cards": [
+        "Displacer Kitten"
+      ]
+    },
+    {
+      "id": "S-36053ae3-20",
+      "kind": "engine_feeds",
+      "text": "feeds on DRAW: Psychosis Crawler",
+      "tier": "data",
+      "source": "engine.json",
+      "card": "Mathemagics",
+      "event": "DRAW",
+      "cards": [
+        "Psychosis Crawler"
+      ]
+    },
+    {
+      "id": "S-36053ae3-21",
+      "kind": "context",
+      "text": "CONTEXT cards: Approach of the Second Sun, Long-Term Plans, Mystical Tutor, Personal Tutor, Solve the Equation, Scroll Rack, Sensei's Divining Top, Dig Through Time, Mystic Sanctuary, Stroke of Genius, Blue Sun's Zenith, Mathemagics",
+      "tier": "coach",
+      "source": "CONTEXT.md#cards",
+      "card": "Mathemagics"
+    },
+    {
+      "id": "S-36053ae3-22",
+      "kind": "recon",
+      "text": "recon (2026-11-21): The forced-draw kill's arithmetic, derived here from oracle text (no fetched source states it; status 'needs a stack scenario' for the doubling interaction). Psychosis Crawler drains each opponent 1 per card YOU draw, so three opponents at ",
+      "tier": "coach",
+      "source": "deck_recon.json",
+      "card": "Mathemagics",
+      "as_of": "2026-11-21",
+      "confidence": "one source"
+    },
+    {
+      "id": "S-36053ae3-23",
+      "kind": "price",
+      "text": "$2.35 NM ((SOS) 58) as of 2026-12-01",
+      "tier": "data",
+      "source": "prices.json",
+      "card": "Mathemagics",
+      "as_of": "2026-12-01",
+      "figure": 2.35
+    },
+    {
+      "id": "S-36053ae3-24",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: Stroke of Genius (0.96), Blue Sun's Zenith (0.93), Prosperity (0.91)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "Mathemagics",
+      "neighbours": [
+        {
+          "name": "Stroke of Genius",
+          "score": 0.9627
+        },
+        {
+          "name": "Blue Sun's Zenith",
+          "score": 0.9349
+        },
+        {
+          "name": "Prosperity",
+          "score": 0.9106
+        }
+      ]
+    },
+    {
+      "id": "S-36053ae3-25",
+      "kind": "coverage",
+      "text": "goldfish: seen",
+      "tier": "data",
+      "source": "model_coverage.card_state",
+      "card": "Mathemagics",
+      "state": "seen",
+      "channels": [
+        "flash_window",
+        "target"
+      ]
+    },
+    {
+      "id": "S-36053ae3-26",
+      "kind": "oracle",
+      "text": "Artifact Creature — Phyrexian Horror · {5} — Psychosis Crawler's power and toughness are each equal to the number of cards in your hand. | Whenever you draw a card, each opponent loses 1 life.",
+      "tier": "data",
+      "source": "cards.json",
+      "card": "Psychosis Crawler"
+    },
+    {
+      "id": "S-36053ae3-27",
+      "kind": "log",
+      "text": "log 001 (2026-08-28, loss): “Psychosis Crawler was on the battlefield with the pieces to grow it and I never got there.”",
+      "tier": "coach",
+      "source": "log.jsonl#001",
+      "card": "Psychosis Crawler",
+      "as_of": "2026-08-28",
+      "game": "001"
+    },
+    {
+      "id": "S-36053ae3-28",
+      "kind": "card_read",
+      "text": "log 001: read under — \"Psychosis Crawler was on the battlefield with the pieces to grow it and I never got there.\"",
+      "tier": "coach",
+      "source": "log_annotations.json#001",
+      "card": "Psychosis Crawler",
+      "read": "under",
+      "game": "001"
+    },
+    {
+      "id": "S-36053ae3-29",
+      "kind": "engine_stage",
+      "text": "engine stage wincon: Win condition",
+      "tier": "data",
+      "source": "engine.json",
+      "card": "Psychosis Crawler",
+      "stage": "wincon",
+      "as_of": "af955bed48de"
+    },
+    {
+      "id": "S-36053ae3-30",
+      "kind": "engine_events",
+      "text": "consumes DRAW; produces LIFE_LOSS (read by forge)",
+      "tier": "data",
+      "source": "engine.json",
+      "card": "Psychosis Crawler",
+      "consumes": [
+        "DRAW"
+      ],
+      "produces": [
+        "LIFE_LOSS"
+      ],
+      "reader": "forge",
+      "as_of": "af955bed48de"
+    },
+    {
+      "id": "S-36053ae3-31",
+      "kind": "engine_fed_by",
+      "text": "fed by on DRAW: Arcane Denial, Archmage's Charm, Blue Sun's Zenith, Dictate of Kruphix, Dig Through Time, Faerie Mastermind, Fascination, Folio of Fancies … (28)",
+      "tier": "data",
+      "source": "engine.json",
+      "card": "Psychosis Crawler",
+      "event": "DRAW",
+      "cards": [
+        "Arcane Denial",
+        "Archmage's Charm",
+        "Blue Sun's Zenith",
+        "Dictate of Kruphix",
+        "Dig Through Time",
+        "Faerie Mastermind",
+        "Fascination",
+        "Folio of Fancies",
+        "Font of Mythos",
+        "Forced Fruition",
+        "Gleaming Splendor",
+        "Howling Mine",
+        "Loran of the Third Path",
+        "Mathemagics",
+        "Mikokoro, Center of the Sea",
+        "Prosperity",
+        "Remand",
+        "Rhystic Study",
+        "Scrawling Crawler",
+        "Scroll Rack",
+        "Sensei's Divining Top",
+        "Soul-Guide Lantern",
+        "Stroke of Genius",
+        "Teferi, Time Raveler",
+        "The Second Doctor",
+        "Triskaidekaphile",
+        "Vision Skeins",
+        "Windfall"
+      ]
+    },
+    {
+      "id": "S-36053ae3-32",
+      "kind": "context",
+      "text": "CONTEXT plays: Scrawling Crawler and Psychosis Crawler drain the table as everyone draws.",
+      "tier": "coach",
+      "source": "CONTEXT.md#plays",
+      "card": "Psychosis Crawler"
+    },
+    {
+      "id": "S-36053ae3-33",
+      "kind": "context",
+      "text": "CONTEXT pilot: Psychosis Crawler sat stranded.",
+      "tier": "coach",
+      "source": "CONTEXT.md#pilot",
+      "card": "Psychosis Crawler"
+    },
+    {
+      "id": "S-36053ae3-34",
+      "kind": "context",
+      "text": "CONTEXT cards: Rhystic Study, Smothering Tithe, Faerie Mastermind, Gleaming Splendor, Scrawling Crawler, Psychosis Crawler, Forced Fruition",
+      "tier": "coach",
+      "source": "CONTEXT.md#cards",
+      "card": "Psychosis Crawler"
+    },
+    {
+      "id": "S-36053ae3-35",
+      "kind": "price",
+      "text": "$1.27 NM ((MKC) 234) as of 2026-12-01",
+      "tier": "data",
+      "source": "prices.json",
+      "card": "Psychosis Crawler",
+      "as_of": "2026-12-01",
+      "figure": 1.27
+    },
+    {
+      "id": "S-36053ae3-36",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: Scrawling Crawler (0.95), Rhystic Study (0.91), Faerie Mastermind (0.91)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "Psychosis Crawler",
+      "neighbours": [
+        {
+          "name": "Scrawling Crawler",
+          "score": 0.9508
+        },
+        {
+          "name": "Rhystic Study",
+          "score": 0.908
+        },
+        {
+          "name": "Faerie Mastermind",
+          "score": 0.9061
+        }
+      ]
+    },
+    {
+      "id": "S-36053ae3-37",
+      "kind": "coverage",
+      "text": "goldfish: seen",
+      "tier": "data",
+      "source": "model_coverage.card_state",
+      "card": "Psychosis Crawler",
+      "state": "seen",
+      "channels": [
+        "bodies",
+        "combat",
+        "discard",
+        "target"
+      ]
+    },
+    {
+      "id": "S-36053ae3-38",
+      "kind": "oracle",
+      "text": "Enchantment · {3}{W} — Whenever an opponent draws a card, that player may pay {2}. If the player doesn't, you create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+      "tier": "data",
+      "source": "cards.json",
+      "card": "Smothering Tithe"
+    },
+    {
+      "id": "S-36053ae3-39",
+      "kind": "log",
+      "text": "log 004 (2026-12-02, win): “Opening hand: only one land, plus a mana rock (a Talisman) and Smothering Tithe.”",
+      "tier": "coach",
+      "source": "log.jsonl#004",
+      "card": "Smothering Tithe",
+      "as_of": "2026-12-02",
+      "game": "004"
+    },
+    {
+      "id": "S-36053ae3-40",
+      "kind": "log",
+      "text": "log 003 (2026-11-03, win): “Smothering Tithe was in hand — letting Armageddon resolve and casting Tithe while the table rebuilt would have left Sean alone with mana.”",
+      "tier": "coach",
+      "source": "log.jsonl#003",
+      "card": "Smothering Tithe",
+      "as_of": "2026-11-03",
+      "game": "003"
+    },
+    {
+      "id": "S-36053ae3-41",
+      "kind": "log",
+      "text": "log 002 (2026-09-08, loss): “Kept about three lands, Smothering Tithe, a creature and Long-Term Plans.”",
+      "tier": "coach",
+      "source": "log.jsonl#002",
+      "card": "Smothering Tithe",
+      "as_of": "2026-09-08",
+      "game": "002"
+    },
+    {
+      "id": "S-36053ae3-42",
+      "kind": "card_read",
+      "text": "log 002: read as-expected — did its job — \"netting about three treasure a cycle\" with Kami of the Crescent Moon — but the note's finding is deployment, not the card: \"Tithe made me the target immediately and I had no creatures o",
+      "tier": "coach",
+      "source": "log_annotations.json#002",
+      "card": "Smothering Tithe",
+      "read": "as-expected",
+      "game": "002"
+    },
+    {
+      "id": "S-36053ae3-43",
+      "kind": "engine_stage",
+      "text": "engine stage fuel: Fuel",
+      "tier": "data",
+      "source": "engine.json",
+      "card": "Smothering Tithe",
+      "stage": "fuel",
+      "as_of": "af955bed48de"
+    },
+    {
+      "id": "S-36053ae3-44",
+      "kind": "engine_events",
+      "text": "consumes DRAW; produces ETB, TOKEN, TREASURE (read by forge)",
+      "tier": "data",
+      "source": "engine.json",
+      "card": "Smothering Tithe",
+      "consumes": [
+        "DRAW"
+      ],
+      "produces": [
+        "ETB",
+        "TOKEN",
+        "TREASURE"
+      ],
+      "reader": "forge",
+      "as_of": "af955bed48de"
+    },
+    {
+      "id": "S-36053ae3-45",
+      "kind": "context",
+      "text": "CONTEXT plays: **Bill the table for it.** Rhystic Study, Smothering Tithe, Faerie Mastermind and Gleaming Splendor turn opponents' draws into cards and treasure for us.",
+      "tier": "coach",
+      "source": "CONTEXT.md#plays",
+      "card": "Smothering Tithe"
+    },
+    {
+      "id": "S-36053ae3-46",
+      "kind": "context",
+      "text": "CONTEXT plays: Do not play Smothering Tithe into an empty board, because it makes you the target.",
+      "tier": "coach",
+      "source": "CONTEXT.md#plays",
+      "card": "Smothering Tithe"
+    },
+    {
+      "id": "S-36053ae3-47",
+      "kind": "context",
+      "text": "CONTEXT pilot: Smothering Tithe was in hand, so letting it resolve might have been stronger.",
+      "tier": "coach",
+      "source": "CONTEXT.md#pilot",
+      "card": "Smothering Tithe"
+    },
+    {
+      "id": "S-36053ae3-48",
+      "kind": "context",
+      "text": "CONTEXT pilot: The pilot kept one land, a Talisman and Smothering Tithe, betting Tithe would pay for the missing mana in treasure.",
+      "tier": "coach",
+      "source": "CONTEXT.md#pilot",
+      "card": "Smothering Tithe"
+    },
+    {
+      "id": "S-36053ae3-49",
+      "kind": "context",
+      "text": "CONTEXT cards: Rhystic Study, Smothering Tithe, Faerie Mastermind, Gleaming Splendor, Scrawling Crawler, Psychosis Crawler, Forced Fruition",
+      "tier": "coach",
+      "source": "CONTEXT.md#cards",
+      "card": "Smothering Tithe"
+    },
+    {
+      "id": "S-36053ae3-50",
+      "kind": "recon",
+      "text": "recon (2026-11-21): Game Changers: the branch's three (Mystical Tutor, Rhystic Study, Smothering Tithe) are exactly the three the commander's bracket-3 players keep, in the consensus's order (Tithe 46.8%, Rhystic 16.3%, Mystical 8.6%). Farewell was ADDED to th",
+      "tier": "coach",
+      "source": "deck_recon.json",
+      "card": "Smothering Tithe",
+      "as_of": "2026-11-21",
+      "confidence": "widely agreed"
+    },
+    {
+      "id": "S-36053ae3-51",
+      "kind": "price",
+      "text": "$57.32 NM ((CMM) 57) as of 2026-12-01",
+      "tier": "data",
+      "source": "prices.json",
+      "card": "Smothering Tithe",
+      "as_of": "2026-12-01",
+      "figure": 57.32
+    },
+    {
+      "id": "S-36053ae3-52",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: Gleaming Splendor (0.93), Arcane Signet (0.88), Azorius Signet (0.88)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "Smothering Tithe",
+      "neighbours": [
+        {
+          "name": "Gleaming Splendor",
+          "score": 0.9345
+        },
+        {
+          "name": "Arcane Signet",
+          "score": 0.8807
+        },
+        {
+          "name": "Azorius Signet",
+          "score": 0.8773
+        }
+      ]
+    },
+    {
+      "id": "S-36053ae3-53",
+      "kind": "coverage",
+      "text": "goldfish: seen",
+      "tier": "data",
+      "source": "model_coverage.card_state",
+      "card": "Smothering Tithe",
+      "state": "seen",
+      "channels": [
+        "bodies",
+        "target",
+        "treasure"
+      ]
+    }
+  ],
+  "goldfish_coverage": {
+    "named": 4,
+    "seen": [
+      "Mathemagics",
+      "Psychosis Crawler",
+      "Smothering Tithe"
+    ],
+    "partial": [],
+    "dark": [
+      "Walking Ballista"
+    ],
+    "invisible": [],
+    "unknown": [],
+    "share": 0.75
+  },
+  "absent": [],
+  "decklist_sha256": "af955bed48de85e0ef83e88b102edba4eb6ee759eca13a1cf47c9b9cac13c37a",
+  "base_decklist_sha256": null,
+  "_meta": {
+    "v": 1,
+    "built_at": "2026-12-03T00:42:01-08:00",
+    "facts": 53
+  }
+}
