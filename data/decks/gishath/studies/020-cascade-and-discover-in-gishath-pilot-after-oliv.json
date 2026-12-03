@@ -1,0 +1,194 @@
+{
+  "id": "020",
+  "slug": "gishath",
+  "branch": "chimil-v1",
+  "question": "cascade and discover in Gishath — pilot after Oliver's Gruul cascade deck (2026-12-02): 'cascade triggers would be really good in Gishath… 100% look at it. Gishath reveals dinosaurs, they come in, they cascade or discover, more dinosaurs come in.' Research only.",
+  "opened": "2026-12-03",
+  "decided_at": null,
+  "cards": [],
+  "swap": null,
+  "contributions": [
+    {
+      "agent": "card-scout",
+      "model": "sonnet",
+      "text": "Ranked by whether they fire off Gishath's reveal. None is a Game Changer, and the goldfish models none. (b) Fire from the battlefield: Dinosaur Egg (evolve; dies -> discover X = toughness); Caparocti Sunborn (attacks, tap two -> discover 3). (c) Engines: Curator of Sun's Creation (whenever you discover, discover again for the same value, once a turn; doubles Chimil); Flamekin Herald (commander spells you cast have cascade). (a) Cast triggers only: Annoyed Altisaur (cascade Dinosaur, the only one in GRW), Bloodbraid Elf, Bloodbraid Challenger (escape recast). There is no GRW enabler granting cascade/discover to revealed creatures; Maelstrom Nexus, Imoti and Averna are off-colour; Geological Appraiser is cast-only.",
+      "cites": {
+        "facts": [],
+        "strategy": [],
+        "rules": []
+      },
+      "added_at": "2026-12-03T13:13:52-08:00"
+    },
+    {
+      "agent": "strategist",
+      "model": "sonnet",
+      "text": "Cascade is a garnish in Gishath. ETB/attack discover, and granted discover like Chimil's end-step discover 5, are the only engine-capable versions. Cascade and on-cast discover never fire off Gishath's reveal (a put, not a cast). But Chimil's discover IS a cast, so a cascade creature it hits does cascade. Density: no number exists; payoff count isn't the lever (strategy:conversion.payoff-density). Count units x P(payoff available) x yield: reveal arrivals are many ETBs per swing, so a few ETB-discover pieces plus Chimil make the reveal pay twice. Cost: cascade wants a low curve and continual casting, while Gishath is ramp-then-swing with a heavy top end (strategy:deckbuilding.curve, strategy:critical-mass); discover 3/5 is less exposed. Evidence (goldfish, chimil-v1, one instrument): damage@T10 +25.39 [19.8, 30.9], extra cards by T8 +1.53, board power@T6 -0.81. No primer treats cascade as core. Open: a /research-strategy topic on how many ETB-discover payoffs a reveal deck needs.",
+      "cites": {
+        "facts": [],
+        "strategy": [
+          "strategy:conversion.payoff-density",
+          "strategy:critical-mass",
+          "strategy:deckbuilding.curve"
+        ],
+        "rules": []
+      },
+      "added_at": "2026-12-03T13:14:38-08:00"
+    }
+  ],
+  "call": {
+    "decision": "open",
+    "decided_by": [],
+    "pilot_words": "",
+    "reading": ""
+  },
+  "slug_name": "cascade-and-discover-in-gishath-pilot-after-oliv",
+  "facts": [
+    {
+      "id": "S-3daa44e6-01",
+      "kind": "record",
+      "text": "3 game(s): 1W 2L; how they ended: politics 2, won 1; not yet debriefed: 003",
+      "tier": "data",
+      "source": "log.jsonl + log_causes.json",
+      "as_of": "2026-10-29",
+      "n": 3,
+      "figure": {
+        "win": 1,
+        "loss": 2
+      }
+    },
+    {
+      "id": "S-3daa44e6-02",
+      "kind": "deckcheck",
+      "text": "DeckCheck bracket 3 score 36/96 as of 2026-11-06",
+      "tier": "data",
+      "source": "deckcheck.json",
+      "as_of": "2026-11-06",
+      "figure": 36
+    },
+    {
+      "id": "S-3daa44e6-03",
+      "kind": "decision",
+      "text": "decision 007 propose (2026-11-30)",
+      "tier": "coach",
+      "source": "decisions.jsonl",
+      "as_of": "2026-11-30"
+    },
+    {
+      "id": "S-3daa44e6-04",
+      "kind": "goldfish_profile",
+      "text": "goldfish, 0 of 0 named card(s) read: 2 rows better, 5 worse, 5 no call over 10000 paired games. No blockers, no removal, no opponents: the rows are one input, never the call.",
+      "tier": "data",
+      "source": "branches/chimil-v1/net_change.json",
+      "instrument": "goldfish",
+      "current": true,
+      "n": 10000
+    },
+    {
+      "id": "S-3daa44e6-05",
+      "kind": "goldfish_row",
+      "text": "damage @T10: 112.48 -> 137.87, a change of +25.39 (+23%) [19.833, 30.9434] — better",
+      "tier": "data",
+      "source": "branches/chimil-v1/net_change.json#damage @T10",
+      "instrument": "goldfish",
+      "figure": 25.3882,
+      "ci95": [
+        19.833,
+        30.9434
+      ],
+      "measure": "damage @T10",
+      "verdict": "better"
+    },
+    {
+      "id": "S-3daa44e6-06",
+      "kind": "goldfish_row",
+      "text": "killed by T10: 98 games in 100 -> 96 in 100, a swing of 1 games per 100 [-0.0177, -0.0083] — worse",
+      "tier": "data",
+      "source": "branches/chimil-v1/net_change.json#killed by T10",
+      "instrument": "goldfish",
+      "figure": -0.013,
+      "ci95": [
+        -0.0177,
+        -0.0083
+      ],
+      "measure": "killed by T10",
+      "verdict": "worse"
+    },
+    {
+      "id": "S-3daa44e6-07",
+      "kind": "goldfish_row",
+      "text": "board power @T6: 22.61 -> 21.80, a change of -0.81 (-4%) [-1.2828, -0.3292] — worse",
+      "tier": "data",
+      "source": "branches/chimil-v1/net_change.json#board power @T6",
+      "instrument": "goldfish",
+      "figure": -0.806,
+      "ci95": [
+        -1.2828,
+        -0.3292
+      ],
+      "measure": "board power @T6",
+      "verdict": "worse"
+    },
+    {
+      "id": "S-3daa44e6-08",
+      "kind": "goldfish_row",
+      "text": "extra cards by T8: 3.23 -> 4.76, a change of +1.53 (+47%) [1.3628, 1.6972] — better",
+      "tier": "data",
+      "source": "branches/chimil-v1/net_change.json#extra cards by T8",
+      "instrument": "goldfish",
+      "figure": 1.53,
+      "ci95": [
+        1.3628,
+        1.6972
+      ],
+      "measure": "extra cards by T8",
+      "verdict": "better"
+    },
+    {
+      "id": "S-3daa44e6-09",
+      "kind": "goldfish_row",
+      "text": "missed drop by T5: no call — the gap of 0.018 is smaller than the 0.018 this run can resolve [-0.0304, -0.005] — noise",
+      "tier": "data",
+      "source": "branches/chimil-v1/net_change.json#missed drop by T5",
+      "instrument": "goldfish",
+      "figure": -0.0177,
+      "ci95": [
+        -0.0304,
+        -0.005
+      ],
+      "measure": "missed drop by T5",
+      "verdict": "noise"
+    },
+    {
+      "id": "S-3daa44e6-10",
+      "kind": "goldfish_row",
+      "text": "mulliganed: no call — the gap of 0.005 is smaller than the 0.015 this run can resolve [-0.015, 0.0056] — noise",
+      "tier": "data",
+      "source": "branches/chimil-v1/net_change.json#mulliganed",
+      "instrument": "goldfish",
+      "figure": -0.0047,
+      "ci95": [
+        -0.015,
+        0.0056
+      ],
+      "measure": "mulliganed",
+      "verdict": "noise"
+    }
+  ],
+  "goldfish_coverage": {
+    "named": 0,
+    "seen": [],
+    "partial": [],
+    "dark": [],
+    "invisible": [],
+    "unknown": [],
+    "share": null
+  },
+  "absent": [],
+  "decklist_sha256": "a8e095521fdaf095e941c7a36d6c8f9c749fbb0ea33717b0906fcbf76d1270c6",
+  "base_decklist_sha256": "d58a86fb118247cd6bde75b3694d2f449127ad54e57db553f60b4598cb1d77cb",
+  "_meta": {
+    "v": 1,
+    "built_at": "2026-12-03T13:12:52-08:00",
+    "facts": 10
+  }
+}
