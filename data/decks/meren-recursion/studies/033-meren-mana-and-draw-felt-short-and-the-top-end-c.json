@@ -7,7 +7,53 @@
   "decided_at": null,
   "cards": [],
   "swap": null,
-  "contributions": [],
+  "contributions": [
+    {
+      "agent": "card-scout",
+      "model": "sonnet",
+      "text": "Card scout (study 033), no Game Changers, none in the 99, goldfish coverage not checked, no prices quoted.\nTop end (MV 7+): Protean Hulk (dies: creatures with total MV 6 or less onto battlefield; stacked tutoring per Meren return); Vaultborn Tyrant (power-4+ ETB: gain 3, draw; dies: token copy); Colossal Grave-Reaver (ETB/attack mill 3; creature cards milled -> one onto battlefield); Butcher of Malakir (each of our creature deaths -> each opponent sacrifices a creature); Overseer of the Damned (ETB destroy target creature; Zombies off opponents' deaths); Rune-Scarred Demon (ETB tutor any card).\nCheap: Skull Prophet (BG mana dork that mills 2); Undead Butler (ETB mill 3; dies -> exile to return a creature card).\nLeft out: Moldgraf Monstrosity, Bringer of the Last Gift, Seedship Broodtender, Mire Triton.",
+      "cites": {
+        "facts": [],
+        "strategy": [],
+        "rules": []
+      },
+      "added_at": "2026-12-03T08:02:37-08:00",
+      "from": "/private/tmp/claude-501/-Users-michellemacrae-mana-map/ffc516da-1268-41ae-b6ca-f0ca7b2474c9/scratchpad/meren033-scout.md"
+    },
+    {
+      "agent": "data-analyst",
+      "model": "haiku",
+      "text": "Data analyst (study 033), read-only, v1.0.0.\n1. 35 lands (7 fetches, 10 tapped). Ramp 8 copies against a target of 10-12 (UNDER, deck-audit): Sol Ring, Llanowar Elves, Pawn of Ulamog, Ashnod's Altar, Phyrexian Altar, Agadeem's Awakening, Malakir Rebirth (+1 unidentified ramp land; Sakura-Tribe Elder is in the 99 but not in the producer list). On curve, lands only: B 0.855, G 0.907. Goldfish: Meren cast by T4 77.9%, by T6 91.4%, with the Altar in the list; no no-Altar split was measured. Hypergeometric for 3+ lands by T3 (35/99, no mulligan): 68.1% on the play, 75.9% on the draw.\n2. Draw: deck-audit card-advantage 3 against a target of 10+ (UNDER). The taxonomy misses Archon, Castle Locthwain, Festering Thicket, Nurturing Peatland, Unshakable Tail and Yawgmoth. Goldfish mean extra cards: 0.84 by T6, 4.51 by T10.\n3. Creatures: 40 (MV 0-2: 17; MV 3-4: 15; MV 5: 3; MV 6+: 5). Top MV is Archon of Cruelty at 8. MV 6+: Archon 8; Noxious Gearhulk, Massacre Wurm, Kokusho, Grave Titan at 6.\n4. Discard outlets: Fauna Shaman, Formidable Speaker, Takenuma channel, Festering Thicket cycling. Surveil/mill: Twilight Diviner, Unshakable Tail, Underground Mortuary, Nyx Weaver, Stitcher's Supplier, Six, Satyr Wayfinder.",
+      "cites": {
+        "facts": [],
+        "strategy": [],
+        "rules": []
+      },
+      "added_at": "2026-12-03T08:02:45-08:00",
+      "from": "/private/tmp/claude-501/-Users-michellemacrae-mana-map/ffc516da-1268-41ae-b6ca-f0ca7b2474c9/scratchpad/meren033-analyst.md"
+    },
+    {
+      "agent": "strategist",
+      "model": "sonnet",
+      "text": "Strategist (study 033). Answer: fix the mana and draw first and keep top-end growth small. The deck already has a discard outlet in another form.\n1. Mana: 35 lands plus Sol Ring, Elves, Sakura-Tribe Elder and Wayfinder sit at the edge of the template (strategy:deckbuilding.ratios: 36-38 lands, 10-12 ramp, derive from failure modes). Missing the turn-3 land drop runs about 26% in average lists (strategy:deckbuilding.mana-base). This tensions with the pilot's own V21 ramp cut (\"experience, not mana\"), and that is his call. It is one game, so a hypothesis.\n2. Draw shape: on-plan death draw pays nothing in an engine-less hand (strategy:card-advantage.plan-draw). Wants steady draw for the enabler-less keep. Recon (S-704347a7-03): B3 lists run Grim Haruspex, Midnight Reaper and Simulacrum Shaper; Haruspex was cut in V23.\n3. Engine-less starts: hand quality is the failure, not payoff count (strategy:aristocrats; strategy:conversion.payoff-density). More self-sufficient early bodies are on-theme.\n4. Top end: the average deck runs about 1.5 at MV 8+ and casts roughly one big spell a game (strategy:deckbuilding.curve). MV 8-12 cards work only as Entomb/Buried Alive/Fauna Shaman/Reanimate targets, or once experience is at least their MV. The log had 5-6 counters two turns after Meren landed. Argument, not tested.\n5. Volume: more fatties that pay on both enter and death. 1-2 more 7+ bodies versus a bigger MV-6 set is open; no source gives a Meren-specific density.\n6. Discard: Fauna Shaman, Formidable Speaker, Six, Entomb and Buried Alive already cover it. One Wurm anecdote; the companion has no section on this (a doc gap).\nopen: /research-strategy topic \"reanimator discard outlets and top-end density at bracket 3\"; the pilot decides which axis comes first (ramp or draw versus the V21 cut).",
+      "cites": {
+        "facts": [
+          "S-704347a7-03"
+        ],
+        "strategy": [
+          "strategy:aristocrats",
+          "strategy:card-advantage.plan-draw",
+          "strategy:conversion.payoff-density",
+          "strategy:deckbuilding.curve",
+          "strategy:deckbuilding.mana-base",
+          "strategy:deckbuilding.ratios"
+        ],
+        "rules": []
+      },
+      "added_at": "2026-12-03T08:03:39-08:00",
+      "from": "/private/tmp/claude-501/-Users-michellemacrae-mana-map/ffc516da-1268-41ae-b6ca-f0ca7b2474c9/scratchpad/meren033-strategist.md"
+    }
+  ],
   "call": {
     "decision": "open",
     "decided_by": [],
