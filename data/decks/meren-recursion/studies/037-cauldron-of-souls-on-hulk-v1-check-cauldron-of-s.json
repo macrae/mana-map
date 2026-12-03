@@ -1,0 +1,158 @@
+{
+  "id": "037",
+  "slug": "meren-recursion",
+  "branch": "hulk-v1",
+  "question": "Cauldron of Souls on hulk-v1 — 'check cauldron of souls for a place.. pretty goated artifact for wipe protection and accelerating experience counters :)'",
+  "opened": "2026-12-03",
+  "decided_at": "2026-12-03",
+  "cards": [
+    "Cauldron of Souls"
+  ],
+  "swap": null,
+  "contributions": [
+    {
+      "agent": "rules-question",
+      "model": "haiku",
+      "text": "Cauldron of Souls on hulk-v1: (a) no two-card or compact deterministic infinite. Persist returns only with no -1/-1 counter (CR 702.79a). Clearing it needs +1/+1 annihilation (CR 704.5q), and nothing puts +1/+1 counters on arbitrary creatures. Proliferate (Cankerbloom, Karn's Bastion, Yawgmoth) only adds existing kinds (CR 701.34a). The one repeatable untap is Formidable Speaker, which is itself a once-per-untap tap. Winding Constrictor makes the persist return carry two -1/-1 counters. (b) The returned creature is a new object without persist (CR 400.7; Cauldron ruling 2008-05-01). Tokens trigger persist but cannot return (CR 111.7, 111.8). Scan of untap/counter/persist paths only, not a full combo search.",
+      "cites": {
+        "facts": [],
+        "strategy": [],
+        "rules": [
+          "111.7",
+          "111.8",
+          "400.7",
+          "701.34a",
+          "702.79a",
+          "704.5q"
+        ]
+      },
+      "added_at": "2026-12-03T12:45:29-08:00"
+    },
+    {
+      "agent": "deck-doctor",
+      "text": "{\n  \"reading\": \"Cauldron of Souls is a fair add here. The rules agent cleared it: no infinite. It gives the deck instant-speed wipe protection on a protection axis at 2 (Heroic Intervention, Tamiyo's Safekeeping) against a 5-7 target. It also doubles every death trigger for a turn: Meren's counter, Grave Pact, Zulaport, Kokusho's drain, Cavalier's return, Archon's and Gearhulk's ETBs. One caution on the premise. Log 001 says experience was 'no problem at all' (5-6 counters two turns after Meren landed), so the wipe protection is the reason to play it, and the experience boost is a bonus. Pick: Toph, Earthbending Master out. Runner-up: Reassembling Skeleton. The goldfish cannot read Cauldron (INVISIBLE), so its rows below are only a FLOOR on what each cut costs.\",\n  \"log_entries_read\": [\"001\"],\n  \"axes_engaged\": [\n    {\"axis\": \"protection\", \"verdict\": \"weakness\", \"measured\": {\"value\": 2},\n     \"reading\": \"Two counted protection cards, Heroic Intervention and Tamiyo's Safekeeping (the taxonomy files Golgari Charm's regenerate mode as a sweeper). Cauldron is a third, and a repeatable one, so the cut must not come out of this group.\",\n     \"citations\": [{\"rule\": \"strategy:deckbuilding.threat-density\", \"quote\": \"3-5 finishers, \\\"at least 3 finishers in your deck\\\", 5-7 protection slots, 20-25 flexible strategy cards\"}]},\n    {\"axis\": \"ramp\", \"verdict\": \"weakness\", \"measured\": {\"value\": 9},\n     \"reading\": \"On hulk-v1 the deck has 9 ramp pieces against 10-12, and log 001 was a mana-starved game. Cauldron costs 5 and makes no mana, so the cut should come from the top of the curve, not from the ramp.\",\n     \"citations\": [{\"rule\": \"strategy:deckbuilding.ratios\", \"quote\": \"36–38 lands, 10–12 ramp, 10 card draw, 10–12 targeted removal, 3–4 board wipes\"}]}\n  ],\n  \"cut_candidates\": [\n    {\"card\": \"Toph, Earthbending Master\",\n     \"why\": \"PICK. Toph was added (V17) to raise Meren's experience counters through landfall. Cauldron does the same job: every creature that persists dies twice, so each one gives Meren two counters. Log 001 says experience was 'no problem at all'. The goldfish, which reads Toph, prices her experience at almost nothing: experience @T7 6.17 -> 6.15, diff -0.02 [-0.03, -0.01]; experience 5+ by T6 no call. Toph's other half, attacking with earthbent lands, is the landfall plan the pilot turned down in study 035 ('this isn't a landfall deck'). She is also a 4-drop, the closest in cost to Cauldron's 5, so the curve barely moves.\",\n     \"cost_of_cutting\": \"Experience that needs no deaths: Toph adds a counter on every land drop (two with a fetch, doubled again by Winding Constrictor), including after a wipe leaves the board empty. She also gives up attacking earthbent lands that return when they die. The goldfish puts that clock at damage @T10 23.4 -> 20.5, diff -3.0 [-3.2, -2.8], and killed by T10 -0.4 pts [-0.6, -0.3]. The goldfish has no blockers, so that damage figure is inflated. She is also one creature (41 -> 40 on hulk-v1), one less body to sacrifice and one less 4-mana card Meren can return. The pilot approved her in V17, so this reverses his own call.\",\n     \"orphans_stack\": [],\n     \"difficulty\": \"contested\"},\n    {\"card\": \"Reassembling Skeleton\",\n     \"why\": \"RUNNER-UP. The Skeleton's job is to be a creature that comes back after it dies. Cauldron gives that to the whole board for one turn, and to better bodies. The goldfish reads the cut as cheap: experience @T7 6.17 -> 6.10, diff -0.07 [-0.09, -0.05]; tokens converted by T8 +0.05 [+0.03, +0.06]; damage @T10 -0.1 [-0.2, -0.1].\",\n     \"cost_of_cutting\": \"The deck's only fodder that comes back by itself without Meren ({1}{B} from the yard, every turn), so it keeps outlets fed after Meren is answered. It is a 2-drop in a deck that missed land drops, and the exchange moves the curve up by three. It is one creature and one Protean Hulk target. Log 001 says the fodder mix is right, so this thins a group the pilot is happy with. That is why it is the runner-up and not the pick.\",\n     \"orphans_stack\": [],\n     \"difficulty\": \"painful\"}\n  ],\n  \"add_candidates\": [\n    {\"card\": \"Cauldron of Souls\", \"closes\": \"protection\", \"source\": \"prompt\",\n     \"why\": \"This is the pilot's add. It is the third protection piece and the only one that can be used again every turn (Heroic Intervention and Tamiyo's Safekeeping are one-shot instants). It answers destroy, damage and -X/-X wipes, but not exile or bounce. A persist return comes from the graveyard, so Twilight Diviner copies it (once a turn). Formidable Speaker can untap it for a second use in a turn. Its 5 mana is the cost.\",\n     \"natural_cut\": \"Toph, Earthbending Master\"}\n  ],\n  \"open_questions\": [\n    {\"question\": \"Does Forge's AI ever activate Cauldron of Souls (target creatures in response to a wipe), or does it hold it?\",\n     \"settled_by\": \"goldfish\",\n     \"why_it_matters\": \"The goldfish cannot see the card. Forge is the only instrument that could, and only if the AI uses it (`forge-cast-check meren-recursion --card \\\"Cauldron of Souls\\\"`). Until then the case rests on the pilot's judgement and the rules agent's answer.\"}\n  ],\n  \"gaps\": [\n    \"No goldfish channel reads Cauldron of Souls. Every row above prices only what the cut takes away (a FLOOR), never what Cauldron adds.\",\n    \"Log 001 is a single game, an anecdote and not a trend. It is the only basis for 'experience is not the bottleneck'.\",\n    \"Persist conflicts (none of them stops the card): (1) Winding Constrictor: a returning creature gets two -1/-1 counters, not one. Anything with toughness 2 or less comes back and dies again at once. That is another death for Meren, Grave Pact and Zulaport, plus a second Wriggling Grub trigger or Stitcher's mill, but a 1-toughness mana dork or outlet does not stay on the board. Bigger bodies come back two smaller (Meren as a 1/2, Kokusho as a 3/3). (2) Hangarback Walker comes back with X=0 and a -1/-1 counter: it dies at once and makes no Thopters. (3) Yawgmoth's, Cankerbloom's and Karn's Bastion's proliferate let you choose what to proliferate. Leave persisted creatures out, or they get a second -1/-1 counter. (4) Tokens trigger persist but never return (CR 111.7/111.8), so the faeries, zombies, worms and goats get nothing from it. (5) Scavenging Ooze can cancel its own -1/-1 counter with a +1/+1 (CR 704.5q), which makes it eligible to persist again on a later activation. That is not a loop.\",\n    \"Name confusion: the deck already runs Cauldron of Essence ({1}{B}{G}, a sorcery-speed reanimator). Cauldron of Souls ({5}) is a different card, and neither replaces the other.\",\n    \"Bracket: Cauldron of Souls is not a Game Changer, and the rules agent found no infinite, so B3 should hold. No bracket-check was run on the staged list.\"\n  ]\n}",
+      "cites": {
+        "facts": [],
+        "strategy": [
+          "strategy:deckbuilding.ratios",
+          "strategy:deckbuilding.threat-density"
+        ],
+        "rules": [
+          "111.7",
+          "111.8",
+          "704.5q"
+        ]
+      },
+      "added_at": "2026-12-03T12:54:56-08:00",
+      "from": "data/decks/meren-recursion/.agent-out/deck-doctor-prescribe-study037.json"
+    }
+  ],
+  "call": {
+    "decision": "no-change",
+    "decided_by": [
+      "pilot",
+      "deck-doctor",
+      "rules-question"
+    ],
+    "pilot_words": "woof, all of this is painful... toph makes sense.. but I like Toph, I like all the other cards!!! ... hold it, I'll play hulk-v1 first",
+    "reading": "",
+    "at": "2026-12-03"
+  },
+  "slug_name": "cauldron-of-souls-on-hulk-v1-check-cauldron-of-s",
+  "facts": [
+    {
+      "id": "S-d990b6fd-01",
+      "kind": "record",
+      "text": "1 game(s): 0W 1L; not yet debriefed: 001",
+      "tier": "data",
+      "source": "log.jsonl + log_causes.json",
+      "as_of": "2026-12-02",
+      "n": 1,
+      "figure": {
+        "win": 0,
+        "loss": 1
+      }
+    },
+    {
+      "id": "S-d990b6fd-02",
+      "kind": "deckcheck",
+      "text": "DeckCheck bracket 3 score 38/96 as of 2026-12-01",
+      "tier": "data",
+      "source": "deckcheck.json",
+      "as_of": "2026-12-01",
+      "figure": 38
+    },
+    {
+      "id": "S-d990b6fd-03",
+      "kind": "recon",
+      "text": "recon as of 2026-11-23: The aggregate bracket-3 list (EDHREC 'Upgraded', 2,710 decks) is a creature-dense sacrifice/reanimator deck: about 37 creatures and 35 lands. Its staples are cheap bodies whose value repeats on every Meren return. Those are ramp bodies (Sakura-Tribe Elder 89%)",
+      "tier": "coach",
+      "source": "deck_recon.json",
+      "as_of": "2026-11-23"
+    },
+    {
+      "id": "S-d990b6fd-04",
+      "kind": "oracle",
+      "text": "Artifact · {5} — {T}: Choose any number of target creatures. Each of those creatures gains persist until end of turn. (When it dies, if it had no -1/-1 counters on it, return it to the battlefield under its owner's control with a -1/-1 counter on it.)",
+      "tier": "data",
+      "source": "cards.csv",
+      "card": "Cauldron of Souls"
+    },
+    {
+      "id": "S-d990b6fd-05",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: Blasting Station (0.81), Hangarback Walker (0.81), Ashnod's Altar (0.81)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "Cauldron of Souls",
+      "neighbours": [
+        {
+          "name": "Blasting Station",
+          "score": 0.8143
+        },
+        {
+          "name": "Hangarback Walker",
+          "score": 0.8123
+        },
+        {
+          "name": "Ashnod's Altar",
+          "score": 0.8065
+        }
+      ]
+    },
+    {
+      "id": "S-d990b6fd-06",
+      "kind": "coverage",
+      "text": "goldfish: invisible — no channel reads it",
+      "tier": "data",
+      "source": "model_coverage.card_state",
+      "card": "Cauldron of Souls",
+      "state": "invisible",
+      "channels": []
+    }
+  ],
+  "goldfish_coverage": {
+    "named": 1,
+    "seen": [],
+    "partial": [],
+    "dark": [],
+    "invisible": [
+      "Cauldron of Souls"
+    ],
+    "unknown": [],
+    "share": 0.0
+  },
+  "absent": [
+    {
+      "source": "net_change.json",
+      "why": "the instrument has not read this branch"
+    }
+  ],
+  "decklist_sha256": "5fa1698e32c79c5e1ddaa30d0c0cd566d7428ff810b3a7836219d3d7212920af",
+  "base_decklist_sha256": "f99f35ec233004630fe412b8da36eb32d701a821a0e8ab5282e2081f59a1916b",
+  "_meta": {
+    "v": 1,
+    "built_at": "2026-12-03T12:57:26-08:00",
+    "facts": 6
+  }
+}

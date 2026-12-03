@@ -1,0 +1,135 @@
+{
+  "id": "036",
+  "slug": "meren-recursion",
+  "branch": "hulk-v1",
+  "question": "Butcher of Malakir on hulk-v1 — 'butcher of malakir is mean!!!! i like it' — what comes out for it?",
+  "opened": "2026-12-03",
+  "decided_at": "2026-12-03",
+  "cards": [
+    "Butcher of Malakir"
+  ],
+  "swap": null,
+  "contributions": [
+    {
+      "agent": "deck-doctor",
+      "text": "Butcher of Malakir cut: pick Cavalier of Night (Butcher takes its kill-a-creature job as an edict on every death of ours). Goldfish flat on experience: exp@T7 -0.00 [-0.02,+0.01]; 6+ drop by T6 +0.8 pts; damage@T10 -0.2. The goldfish cannot read edicts (Grave Pact INVISIBLE), so none of these rows prices Butcher's edict. Cost: a 5-drop Meren returns at 5 vs 7, targeted destroy vs edict, lifelink, Cavalier's MV<=3 reanimation on death. Runner-up Massacre Wurm (one-sided sweep; 6 finishers). Two edict engines: yes, redundancy for Grave Pact (the thinnest piece, 21.3% assembled); strategy:recursion.targets names Butcher. Risk: exile; a stolen Butcher edicts us. Hulk can't fetch it (MV 7).",
+      "cites": {
+        "facts": [],
+        "strategy": [
+          "strategy:recursion.targets"
+        ],
+        "rules": []
+      },
+      "added_at": "2026-12-03T12:12:03-08:00"
+    }
+  ],
+  "call": {
+    "decision": "no-change",
+    "decided_by": [
+      "pilot",
+      "deck-doctor"
+    ],
+    "pilot_words": "no, hold butcher (we already have grave pact)",
+    "reading": "",
+    "at": "2026-12-03"
+  },
+  "slug_name": "butcher-of-malakir-on-hulk-v1-butcher-of-malakir",
+  "facts": [
+    {
+      "id": "S-124e13da-01",
+      "kind": "record",
+      "text": "1 game(s): 0W 1L; not yet debriefed: 001",
+      "tier": "data",
+      "source": "log.jsonl + log_causes.json",
+      "as_of": "2026-12-02",
+      "n": 1,
+      "figure": {
+        "win": 0,
+        "loss": 1
+      }
+    },
+    {
+      "id": "S-124e13da-02",
+      "kind": "deckcheck",
+      "text": "DeckCheck bracket 3 score 38/96 as of 2026-12-01",
+      "tier": "data",
+      "source": "deckcheck.json",
+      "as_of": "2026-12-01",
+      "figure": 38
+    },
+    {
+      "id": "S-124e13da-03",
+      "kind": "recon",
+      "text": "recon as of 2026-11-23: The aggregate bracket-3 list (EDHREC 'Upgraded', 2,710 decks) is a creature-dense sacrifice/reanimator deck: about 37 creatures and 35 lands. Its staples are cheap bodies whose value repeats on every Meren return. Those are ramp bodies (Sakura-Tribe Elder 89%)",
+      "tier": "coach",
+      "source": "deck_recon.json",
+      "as_of": "2026-11-23"
+    },
+    {
+      "id": "S-124e13da-04",
+      "kind": "oracle",
+      "text": "Creature — Vampire Warrior · {5}{B}{B} — Flying Whenever this creature or another creature you control dies, each opponent sacrifices a creature of their choice.",
+      "tier": "data",
+      "source": "cards.csv",
+      "card": "Butcher of Malakir"
+    },
+    {
+      "id": "S-124e13da-05",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: Grave Pact (0.95), Kokusho, the Evening Star (0.92), The Meathook Massacre (0.87)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "Butcher of Malakir",
+      "neighbours": [
+        {
+          "name": "Grave Pact",
+          "score": 0.9468
+        },
+        {
+          "name": "Kokusho, the Evening Star",
+          "score": 0.9222
+        },
+        {
+          "name": "The Meathook Massacre",
+          "score": 0.8696
+        }
+      ]
+    },
+    {
+      "id": "S-124e13da-06",
+      "kind": "coverage",
+      "text": "goldfish: seen",
+      "tier": "data",
+      "source": "model_coverage.card_state",
+      "card": "Butcher of Malakir",
+      "state": "seen",
+      "channels": [
+        "bodies"
+      ]
+    }
+  ],
+  "goldfish_coverage": {
+    "named": 1,
+    "seen": [
+      "Butcher of Malakir"
+    ],
+    "partial": [],
+    "dark": [],
+    "invisible": [],
+    "unknown": [],
+    "share": 1.0
+  },
+  "absent": [
+    {
+      "source": "net_change.json",
+      "why": "the instrument has not read this branch"
+    }
+  ],
+  "decklist_sha256": "5fa1698e32c79c5e1ddaa30d0c0cd566d7428ff810b3a7836219d3d7212920af",
+  "base_decklist_sha256": "f99f35ec233004630fe412b8da36eb32d701a821a0e8ab5282e2081f59a1916b",
+  "_meta": {
+    "v": 1,
+    "built_at": "2026-12-03T12:42:58-08:00",
+    "facts": 6
+  }
+}

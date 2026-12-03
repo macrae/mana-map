@@ -250,15 +250,15 @@ Earlier calls still standing: the pilot turned down Ancient Tomb (another Game C
 ## Studies
 
 <!-- ctx:gen studies -->
+- **037 no-change** (pilot, deck-doctor, rules-question) — Cauldron of Souls on hulk-v1 — 'check cauldron of souls for a place.. pretty goated artifact for wipe protection and accelerating experience · on `hulk-v1` · 2026-12-03 · goldfish saw 0/1 named cards · “woof, all of this is painful... toph makes sense.. but I like Toph, I like all the other cards!!! ... hold it, I'll play”
+- **036 no-change** (pilot, deck-doctor) — Butcher of Malakir on hulk-v1 — 'butcher of malakir is mean!!!! i like it' — what comes out for it? · on `hulk-v1` · 2026-12-03 · goldfish saw 1/1 named cards · “no, hold butcher (we already have grave pact)”
 - **035 approve** (pilot, deck-doctor) — card pull and ramp on hulk-v1 — 'there is more optimization based on the feedback and findings, especially around card pull and ramp... I am · on `hulk-v1` · 2026-12-03 · “yes, blasting station for the birds!!! ... yes, opportunist for scute swarm; this isn't a landfall deck, scute swarms va”
 - **034 approve** (pilot, deck-doctor, rules-question, recon) — Protean Hulk in — 'protean hulk is amazing, I feel like I want that!!!!' — what comes out for it? · 2026-12-03 · goldfish saw 1/1 named cards · “protean hulk is amazing, I feel like I want that!!!! ... yes, ozox out, stage it”
 - **033 open** (—) — Meren: mana and draw felt short and the top end can be bigger, more volume and stacked — counters could reach 10 or 12 with lots of fodder a · open
 - **032 no-change** (pilot) — what about Unmarked Grave for two? · 2026-11-30 · goldfish saw 1/1 named cards · “leave it out, no change”
 - **031 no-change** (pilot, strategist, deck-doctor) — brooo, I just came up on a Yawgmoth's Will!!!! Meren could use a card like that, yeah!??!?!? · 2026-11-30 · goldfish saw 0/1 named cards · “no change, keep it for another deck”
 - **030 no-change** (pilot, strategist) — a basic Forest in for a Swamp (or for Mana Confluence / Exotic Orchard), so Misty Rainforest and Wooded Foothills have a basic to fetch; the · 2026-11-30 · goldfish saw 6/6 named cards · “ok, so keep it as is then?”
-- **029 approve** (pilot, deck-doctor) — castle locthwain in meren!?!? · 2026-11-29 · goldfish saw 1/1 named cards · “approve, locthwain in for boseiju”
-- **028 no-change** (pilot, deck-doctor) — how about prismatic vista as an upgrade for any deck? [Meren: black is 2 sources short; Vista fetches a Swamp, two landfall triggers for Top · 2026-11-29 · goldfish saw 1/1 named cards · “no change on vista”
-- … 27 earlier: `manamap pilot study meren-recursion list`
+- … 29 earlier: `manamap pilot study meren-recursion list`
 <!-- /ctx:gen studies -->
 
 ## Change history

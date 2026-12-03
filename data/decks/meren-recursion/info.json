@@ -468,20 +468,24 @@
       ],
       "has_cards": true,
       "study": {
-        "id": "035",
-        "question": "card pull and ramp on hulk-v1 — 'there is more optimization based on the feedback and findings, especially around card pull and ramp... I am running green for crissakes'",
+        "id": "037",
+        "question": "Cauldron of Souls on hulk-v1 — 'check cauldron of souls for a place.. pretty goated artifact for wipe protection and accelerating experience counters :)'",
         "branch": "hulk-v1",
-        "file": "035-card-pull-and-ramp-on-hulk-v1-there-is-more-opti.json",
-        "decision": "approve",
+        "file": "037-cauldron-of-souls-on-hulk-v1-check-cauldron-of-s.json",
+        "decision": "no-change",
         "decided_by": [
           "pilot",
-          "deck-doctor"
+          "deck-doctor",
+          "rules-question"
         ],
-        "pilot_words": "yes, blasting station for the birds!!! ... yes, opportunist for scute swarm; this isn't a landfall deck, scute swarms value is not unleashed here ... satyr wayfinder needs to stay, sorry, filling the grave is important! ... i like hapatra ... fiend artisan is money!!! skip shaper ... skip tracker, gisa stays, close the round",
+        "pilot_words": "woof, all of this is painful... toph makes sense.. but I like Toph, I like all the other cards!!! ... hold it, I'll play hulk-v1 first",
         "decided_at": "2026-12-03",
         "opened": "2026-12-03",
         "swap": null,
-        "goldfish_saw": null
+        "goldfish_saw": [
+          0,
+          1
+        ]
       },
       "summary": {
         "title": "Protean Hulk on top, Birds and Morbid Opportunist for mana and cards",
@@ -1819,6 +1823,45 @@
     }
   ],
   "studies": [
+    {
+      "id": "037",
+      "question": "Cauldron of Souls on hulk-v1 — 'check cauldron of souls for a place.. pretty goated artifact for wipe protection and accelerating experience counters :)'",
+      "branch": "hulk-v1",
+      "file": "037-cauldron-of-souls-on-hulk-v1-check-cauldron-of-s.json",
+      "decision": "no-change",
+      "decided_by": [
+        "pilot",
+        "deck-doctor",
+        "rules-question"
+      ],
+      "pilot_words": "woof, all of this is painful... toph makes sense.. but I like Toph, I like all the other cards!!! ... hold it, I'll play hulk-v1 first",
+      "decided_at": "2026-12-03",
+      "opened": "2026-12-03",
+      "swap": null,
+      "goldfish_saw": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "036",
+      "question": "Butcher of Malakir on hulk-v1 — 'butcher of malakir is mean!!!! i like it' — what comes out for it?",
+      "branch": "hulk-v1",
+      "file": "036-butcher-of-malakir-on-hulk-v1-butcher-of-malakir.json",
+      "decision": "no-change",
+      "decided_by": [
+        "pilot",
+        "deck-doctor"
+      ],
+      "pilot_words": "no, hold butcher (we already have grave pact)",
+      "decided_at": "2026-12-03",
+      "opened": "2026-12-03",
+      "swap": null,
+      "goldfish_saw": [
+        1,
+        1
+      ]
+    },
     {
       "id": "035",
       "question": "card pull and ramp on hulk-v1 — 'there is more optimization based on the feedback and findings, especially around card pull and ramp... I am running green for crissakes'",
@@ -3721,7 +3764,7 @@
   "next": [
     "1 artifact(s) fail their own gate (rating.json) — `deck-status meren-recursion` names them; fix before anything else reads them",
     "1 logged game(s) not yet debriefed (001) — `/debrief meren-recursion`",
-    "branch `hulk-v1` is open (latest study 035) — keep staging, or `manamap pilot deck-branch meren-recursion propose hulk-v1 --study <NNN>` on the pilot's word, or `withdraw`",
+    "branch `hulk-v1` is open (latest study 037) — keep staging, or `manamap pilot deck-branch meren-recursion propose hulk-v1 --study <NNN>` on the pilot's word, or `withdraw`",
     "study 033 is open: Meren: mana and draw felt short and the top end can be bigger, more vo — `manamap pilot study meren-recursion call 033 …`, then `install`",
     "open questions routed: goldfish ×3, parser ×5, research-strategy ×1, resolve-stack ×6"
   ],
