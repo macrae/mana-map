@@ -18,6 +18,7 @@
     "stale": [],
     "older_model": [],
     "invalid": [
+      "CONTEXT.md",
       "rating.json"
     ],
     "verified": true,
@@ -74,8 +75,8 @@
       "proposal": null,
       "base_version": 34,
       "size": 100,
-      "add": 1,
-      "out": 1,
+      "add": 2,
+      "out": 2,
       "cards": [
         {
           "name": "Agadeem's Awakening // Agadeem, the Undercrypt",
@@ -102,15 +103,15 @@
           "is_new": false
         },
         {
+          "name": "Birds of Paradise",
+          "is_new": true
+        },
+        {
           "name": "Bitterbloom Bearer",
           "is_new": false
         },
         {
           "name": "Bitterblossom",
-          "is_new": false
-        },
-        {
-          "name": "Blasting Station",
           "is_new": false
         },
         {
@@ -467,6 +468,19 @@
         }
       ],
       "has_cards": true,
+      "study": {
+        "id": "035",
+        "question": "card pull and ramp on hulk-v1 — 'there is more optimization based on the feedback and findings, especially around card pull and ramp... I am running green for crissakes'",
+        "branch": "hulk-v1",
+        "file": "035-card-pull-and-ramp-on-hulk-v1-there-is-more-opti.json",
+        "decision": "open",
+        "decided_by": [],
+        "pilot_words": "",
+        "decided_at": null,
+        "opened": "2026-12-03",
+        "swap": null,
+        "goldfish_saw": null
+      },
       "summary": {
         "title": "Protean Hulk joins the top end",
         "blurb": "Protean Hulk replaces Ozox: a fatty Meren recurs whose death puts a stack of small creatures onto the battlefield, from a fair Gearhulk to the Skeleton, Pawn and Seer loop pieces.",
@@ -1803,6 +1817,19 @@
     }
   ],
   "studies": [
+    {
+      "id": "035",
+      "question": "card pull and ramp on hulk-v1 — 'there is more optimization based on the feedback and findings, especially around card pull and ramp... I am running green for crissakes'",
+      "branch": "hulk-v1",
+      "file": "035-card-pull-and-ramp-on-hulk-v1-there-is-more-opti.json",
+      "decision": "open",
+      "decided_by": [],
+      "pilot_words": "",
+      "decided_at": null,
+      "opened": "2026-12-03",
+      "swap": null,
+      "goldfish_saw": null
+    },
     {
       "id": "034",
       "question": "Protean Hulk in — 'protean hulk is amazing, I feel like I want that!!!!' — what comes out for it?",
@@ -3687,9 +3714,10 @@
     ]
   },
   "next": [
-    "1 artifact(s) fail their own gate (rating.json) — `deck-status meren-recursion` names them; fix before anything else reads them",
+    "2 artifact(s) fail their own gate (CONTEXT.md, rating.json) — `deck-status meren-recursion` names them; fix before anything else reads them",
     "1 logged game(s) not yet debriefed (001) — `/debrief meren-recursion`",
-    "branch `hulk-v1` has no study — `manamap pilot study meren-recursion new \"<question>\" --branch hulk-v1`, then add the agents' answers, call, install",
+    "branch `hulk-v1` is open (latest study 035) — keep staging, or `manamap pilot deck-branch meren-recursion propose hulk-v1 --study <NNN>` on the pilot's word, or `withdraw`",
+    "study 035 is open: card pull and ramp on hulk-v1 — 'there is more optimization based on t — `manamap pilot study meren-recursion call 035 …`, then `install`",
     "study 033 is open: Meren: mana and draw felt short and the top end can be bigger, more vo — `manamap pilot study meren-recursion call 033 …`, then `install`",
     "open questions routed: goldfish ×3, parser ×5, research-strategy ×1, resolve-stack ×6"
   ],
