@@ -1,0 +1,150 @@
+{
+  "id": "034",
+  "slug": "meren-recursion",
+  "branch": null,
+  "question": "Protean Hulk in — 'protean hulk is amazing, I feel like I want that!!!!' — what comes out for it?",
+  "opened": "2026-12-03",
+  "decided_at": "2026-12-03",
+  "cards": [
+    "Protean Hulk"
+  ],
+  "swap": null,
+  "contributions": [
+    {
+      "agent": "rules-question",
+      "model": "haiku",
+      "text": "Rules question (study 034): does Protean Hulk add a two- or three-card infinite to meren-recursion? No and no.\n- Hulk cannot find itself: its trigger resolves with Hulk in the graveyard (CR 400.7), and the search looks only in the library (CR 701.23a).\n- The only in-deck returns are Cauldron of Essence (sorcery speed, once per untap) and Meren's end step (to the battlefield once experience >= 7). Neither repeats within a turn, so a Hulk death gives a finite board, not a loop.\n- Value lines from one death (total MV 6 or less): Grave Titan, Massacre Wurm, Noxious Gearhulk, or Kokusho alone; Pawn of Ulamog + Reassembling Skeleton + Viscera Seer (3+2+1); Cavalier of Night + Llanowar Elves. X cards count as X=0 in the library (CR 107.3g). Hulk's own death also triggers Meren, Pawn, Zulaport, Cauldron and Grave Pact (CR 603.10a).",
+      "cites": {
+        "facts": [],
+        "strategy": [],
+        "rules": [
+          "107.3g",
+          "400.7",
+          "603.10a",
+          "701.23a"
+        ]
+      },
+      "added_at": "2026-12-03T08:34:01-08:00",
+      "from": "/private/tmp/claude-501/-Users-michellemacrae-mana-map/ffc516da-1268-41ae-b6ca-f0ca7b2474c9/scratchpad/meren034-rules.md"
+    },
+    {
+      "agent": "deck-doctor",
+      "text": "{\n  \"prompt\": \"Protean Hulk is coming in on the pilot's word (\\\"protean hulk is amazing, I feel like I want that!!!!\\\"). Which ONE card in the 99 does it replace?\",\n  \"study\": \"034\",\n  \"reading\": \"The pilot has made the call on the add; the question is only the cut. Lands (35, the floor), ramp (8 against 10-12) and draw (3 against 10) are all UNDER in deck-audit, and the log's one game says interaction answered when it had to, so the cut comes from the cheap creature slots. The most crowded component there is the free sacrifice outlet, nine cards assembling 0.872. Hulk also tutors for the Phyrexian Altar loop that Ozox exists for, so the pick is Ozox, the Clattering King, with Woe Strider the runner-up.\",\n  \"log_entries_read\": [\"001\"],\n  \"axes_engaged\": [\n    {\"axis\": \"mana-base\", \"verdict\": \"weakness\", \"measured\": {\"value\": 35},\n     \"reading\": \"At the 35-land floor, and log 001 says he was 'mana starved' and cast Meren only because Ashnod's Altar was in his opener. No land can be the cut.\"},\n    {\"axis\": \"ramp\", \"verdict\": \"weakness\", \"measured\": {\"value\": 8},\n     \"reading\": \"8 against 10-12, so Pawn of Ulamog, Sakura-Tribe Elder, Llanowar Elves and both altars are off the table.\"},\n    {\"axis\": \"card-advantage\", \"verdict\": \"weakness\", \"measured\": {\"value\": 3},\n     \"reading\": \"Only Dark Prophecy, Fell Stinger and Skullclamp are counted. Fell Stinger is a draw slot and stays.\"},\n    {\"axis\": \"interaction\", \"verdict\": \"strength\", \"measured\": {\"value\": 16},\n     \"reading\": \"Above the floor of 8, and log 001 says he could respond when it mattered. The pilot keeps it, so none of the 16 is the cut.\"}\n  ],\n  \"cut_candidates\": [\n    {\"card\": \"Ozox, the Clattering King\",\n     \"rank\": 1,\n     \"why\": \"Ozox does one job: it is a half of two of the five combos.json lines, Ozox + Ashnod's Altar + Phyrexian Altar and Ozox + Phyrexian Altar + Pawn of Ulamog. Hulk takes over most of that job. With Phyrexian Altar on the table, sacrificing Hulk to the altar fetches Reassembling Skeleton (2) + Pawn of Ulamog (3) + Viscera Seer (1), total 6, and that assembles the Skeleton + Phyrexian Altar + Pawn line (needs a stack scenario). Outside the loop Ozox is a 3-mana body that can't block. Meren returning it is wasted, because it already returns itself to hand through Jumblebones. And fodder is the deck's most redundant class: the fodder-engine component has 7 cards, plus Wriggling Grub, Hangarback Walker and Stitcher's Supplier. On the goldfish (10,000 paired games, 'try' with Ozox out and Hulk in), the experience rows Meren cares about do not move: experience @T7 is -0.01 [-0.03, +0.01] and experience 5+ by T6 is +0.0 [-0.1, +0.2]. Of the six cheap cuts screened, only Twilight Diviner read as clean on those two rows.\",\n     \"cost_of_cutting\": \"The deck loses the only known line that needs no Pawn of Ulamog: Ozox + Ashnod's Altar + Phyrexian Altar. The goldfish's 'a combo line whole by T8' falls from 2.0% to 1.3% (-0.7 pts [-0.9, -0.5]), so about a third of the deck's measured combo assembly. The goldfish does not model Hulk's death-search, so none of that comes back in its rows even though Hulk can tutor the Skeleton/Pawn half. The deck also loses a recursive body that refills itself for the altars. Ozox was weighed and kept in study 011 as a combo piece, and the pilot said 'lean into the combos'.\",\n     \"orphans_stack\": [],\n     \"difficulty\": \"contested\",\n     \"citations\": [{\"rule\": \"strategy:deckbuilding.redundancy-vs-tutors\", \"quote\": \"5 copies is 31% of openers, 7 is 41% (WitchPHD's 7-of, the singleton 4-of, 41.1%), 10 is 54%\"}]},\n    {\"card\": \"Woe Strider\",\n     \"rank\": 2,\n     \"why\": \"It is one of nine cards in the deck-audit free-sacrifice-outlet component, the deck's thickest at 0.872 assembled. The other eight are Viscera Seer, Ashnod's Altar, Phyrexian Altar, Altar of Dementia, Blasting Station, High Market, Phyrexian Tower and Yawgmoth. With eight left, Hulk still has a free way to die, and Hulk can fetch Viscera Seer for 1 of its 6.\",\n     \"cost_of_cutting\": \"On the goldfish it costs more than Ozox on Meren's own axis: experience @T7 is -0.45 [-0.50, -0.41], experience 5+ by T6 is -2.4 pts [-2.7, -2.1] and tokens converted by T8 is -0.20 [-0.23, -0.17]. Most of that is the Goat, a free body on entry. It also loses a blocker, the scry, and a 5-mana escape from a full yard. The pilot kept it in study 011 on 'the self-feeding thesis', and a doctor in study 015 called it the worst-reading cut.\",\n     \"orphans_stack\": [],\n     \"difficulty\": \"painful\"}\n  ],\n  \"add_candidates\": [\n    {\"card\": \"Protean Hulk\", \"closes\": \"threat-density\", \"source\": \"prompt\",\n     \"why\": \"This is the pilot's add. It is the top-end body log 001 asked for ('wants more heavy hitters... counters could have gone to 8 or 9'), and every death turns into creatures from the library onto the battlefield, the 'stacked/nested tutoring' the Context says he loves. At MV 7 it is mostly a target for Entomb, Buried Alive or Fauna Shaman plus Reanimate (7 life), Animate Dead or Cauldron of Essence. Meren puts it into play only at 7+ experience, and below that she returns it to hand.\",\n     \"natural_cut\": \"Ozox, the Clattering King\",\n     \"evidence\": {\"combo_lines_opened\": [\n       {\"cards\": [\"Protean Hulk\", \"Phyrexian Altar\", \"Reassembling Skeleton\", \"Pawn of Ulamog\"], \"status\": \"needs a stack scenario\"},\n       {\"cards\": [\"Protean Hulk\", \"Pawn of Ulamog\", \"Yawgmoth, Thran Physician\", \"Zulaport Cutthroat\"], \"status\": \"needs a stack scenario\"},\n       {\"cards\": [\"Protean Hulk\", \"Twilight Diviner\"], \"status\": \"needs a stack scenario\"}]}}\n  ],\n  \"hulk_fetches\": {\n    \"rule\": \"creature cards with total mana value 6 or less, onto the battlefield. These enter from the library, so Twilight Diviner and Grist do NOT trigger off them.\",\n    \"ranked\": [\n      {\"package\": \"Reassembling Skeleton (2) + Pawn of Ulamog (3) + Viscera Seer (1) = 6\",\n       \"when\": \"Phyrexian Altar is on the battlefield\",\n       \"why\": \"Completes the combos.json line Skeleton + Phyrexian Altar + Pawn of Ulamog: unbounded deaths, so unbounded experience, Zulaport/Cauldron/Meathook drains and Grave Pact edicts. Seer is the spare free outlet. Needs a stack scenario.\"},\n      {\"package\": \"Yawgmoth, Thran Physician (4) + Zulaport Cutthroat (2) = 6\",\n       \"when\": \"Pawn of Ulamog is on the battlefield\",\n       \"why\": \"Completes the combos.json line Yawgmoth + Zulaport + Pawn (card draw and drain). Needs a stack scenario.\"},\n      {\"package\": \"Noxious Gearhulk (6), or Kokusho, the Evening Star (6)\",\n       \"when\": \"no combo half is out; the fair default\",\n       \"why\": \"Gearhulk was log 001's best Meren return (it killed Alex's commander and gained 7 life). Kokusho is the stack-001 drain body (5 from each opponent on death). Pick Gearhulk when there is a threat to kill, Kokusho when the table is low.\"},\n      {\"package\": \"Stitcher's Supplier (1) + Wriggling Grub (2) + Pawn of Ulamog (3) = 6\",\n       \"when\": \"early, rebuilding after a wipe\",\n       \"why\": \"Mills 3 now, and leaves two death-triggers' worth of bodies plus Spawn for the altars: experience and fodder at once.\"}\n    ],\n    \"note\": \"Twilight Diviner copies Hulk itself when Hulk enters from the graveyard (Reanimate, Animate Dead, Cauldron or Meren at 7+). The token copy's death searches again. Needs a stack scenario.\"\n  },\n  \"open_questions\": [\n    {\"question\": \"Does the Hulk + Phyrexian Altar -> Reassembling Skeleton + Pawn of Ulamog (+ Viscera Seer) line resolve to unbounded deaths as the combos.json line says, and what does it produce at this table?\",\n     \"settled_by\": \"resolve-stack\",\n     \"why_it_matters\": \"It is the reason Ozox's combo job is covered. If it fails, the runner-up Woe Strider becomes the pick.\"},\n    {\"question\": \"Is Hulk + Twilight Diviner (the token copy dying and searching again) legal, and is it bounded?\",\n     \"settled_by\": \"resolve-stack\",\n     \"why_it_matters\": \"If unbounded with an outlet, it could move the bracket read. bracket-check was not run with Hulk in.\"},\n    {\"question\": \"Teach the goldfish a dies-search (Protean Hulk) so the combo and big-body rows can see it\",\n     \"settled_by\": \"goldfish\",\n     \"why_it_matters\": \"Today it reads Hulk as a 7-mana body only ('seen' through the body channel; no dies-tutor in goldfish_turn.py). Every row on this swap undercounts the add.\"}\n  ],\n  \"gaps\": [\n    \"The goldfish models Hulk only as a body; its death-search is not read, so the 'try' rows (10,000 paired games) price the cut correctly and the add not at all.\",\n    \"No bracket-check was run with Hulk in. Hulk is not on the bench's Game Changer list and combos.json has no near-line that names it, but the floor should be re-read after the edit.\",\n    \"One logged game (001), not yet debriefed: there is no deck-notes tally, so no per-card reads back either cut.\",\n    \"Twilight Diviner read cleanest on the goldfish (experience 5+ by T6 +0.3 [+0.1, +0.5]) but is not ranked. The pilot approved it in study 006, and its copy of a Meren-returned Gearhulk is table value the goldfish does not price. Hangarback Walker (-5.8 pts on experience 5+ by T6) and Bitterbloom Bearer (-2.7) read worst. Reassembling Skeleton was excluded because it is the Hulk package's own combo half.\"\n  ]\n}",
+      "cites": {
+        "facts": [],
+        "strategy": [
+          "strategy:deckbuilding.redundancy-vs-tutors"
+        ],
+        "rules": []
+      },
+      "added_at": "2026-12-03T08:39:00-08:00",
+      "from": "data/decks/meren-recursion/.agent-out/deck-doctor-prescribe-study034.json"
+    }
+  ],
+  "call": {
+    "decision": "approve",
+    "decided_by": [
+      "pilot",
+      "deck-doctor",
+      "rules-question",
+      "recon"
+    ],
+    "pilot_words": "protean hulk is amazing, I feel like I want that!!!! ... yes, ozox out, stage it",
+    "reading": "",
+    "at": "2026-12-03"
+  },
+  "slug_name": "protean-hulk-in-protean-hulk-is-amazing-i-feel-l",
+  "facts": [
+    {
+      "id": "S-9ca4d8b8-01",
+      "kind": "record",
+      "text": "1 game(s): 0W 1L; not yet debriefed: 001",
+      "tier": "data",
+      "source": "log.jsonl + log_causes.json",
+      "as_of": "2026-12-02",
+      "n": 1,
+      "figure": {
+        "win": 0,
+        "loss": 1
+      }
+    },
+    {
+      "id": "S-9ca4d8b8-02",
+      "kind": "deckcheck",
+      "text": "DeckCheck bracket 3 score 38/96 as of 2026-12-01",
+      "tier": "data",
+      "source": "deckcheck.json",
+      "as_of": "2026-12-01",
+      "figure": 38
+    },
+    {
+      "id": "S-9ca4d8b8-03",
+      "kind": "recon",
+      "text": "recon as of 2026-11-23: The aggregate bracket-3 list (EDHREC 'Upgraded', 2,710 decks) is a creature-dense sacrifice/reanimator deck: about 37 creatures and 35 lands. Its staples are cheap bodies whose value repeats on every Meren return. Those are ramp bodies (Sakura-Tribe Elder 89%)",
+      "tier": "coach",
+      "source": "deck_recon.json",
+      "as_of": "2026-11-23"
+    },
+    {
+      "id": "S-9ca4d8b8-04",
+      "kind": "oracle",
+      "text": "Creature — Beast · {5}{G}{G} — When this creature dies, search your library for any number of creature cards with total mana value 6 or less, put them onto the battlefield, then shuffle.",
+      "tier": "data",
+      "source": "cards.csv",
+      "card": "Protean Hulk"
+    },
+    {
+      "id": "S-9ca4d8b8-05",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: Entomb (0.97), Buried Alive (0.97), Demonic Tutor (0.96)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "Protean Hulk",
+      "neighbours": [
+        {
+          "name": "Entomb",
+          "score": 0.969
+        },
+        {
+          "name": "Buried Alive",
+          "score": 0.9682
+        },
+        {
+          "name": "Demonic Tutor",
+          "score": 0.9622
+        }
+      ]
+    },
+    {
+      "id": "S-9ca4d8b8-06",
+      "kind": "coverage",
+      "text": "goldfish: seen",
+      "tier": "data",
+      "source": "model_coverage.card_state",
+      "card": "Protean Hulk",
+      "state": "seen",
+      "channels": [
+        "bodies"
+      ]
+    }
+  ],
+  "goldfish_coverage": {
+    "named": 1,
+    "seen": [
+      "Protean Hulk"
+    ],
+    "partial": [],
+    "dark": [],
+    "invisible": [],
+    "unknown": [],
+    "share": 1.0
+  },
+  "absent": [],
+  "decklist_sha256": "f99f35ec233004630fe412b8da36eb32d701a821a0e8ab5282e2081f59a1916b",
+  "base_decklist_sha256": null,
+  "_meta": {
+    "v": 1,
+    "built_at": "2026-12-03T08:41:24-08:00",
+    "facts": 6
+  }
+}

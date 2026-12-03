@@ -13,22 +13,18 @@
   "size": 100,
   "lands": 35,
   "status": {
-    "complete": 17,
+    "complete": 18,
     "of": 19,
     "stale": [],
     "older_model": [],
-    "invalid": [],
+    "invalid": [
+      "rating.json"
+    ],
     "verified": true,
     "missing": [
-      "log",
       "sim"
     ],
     "todo": [
-      {
-        "stage": "log",
-        "what": "the captain's log — `deck-notes add`; debriefed by the `debrief` agent",
-        "how": "manamap pilot deck-notes meren-recursion add \"<what happened>\" --result win|loss --opponents 3"
-      },
       {
         "stage": "sim",
         "what": "OPTIONAL Forge probe (2026-10-04): a study decides, `try` is the goldfish's read; Forge answers narrow questions — does the AI play this card",
@@ -68,6 +64,416 @@
     ]
   },
   "branches": [
+    {
+      "name": "hulk-v1",
+      "opened": "2026-12-03",
+      "why": "Protean Hulk for the top end — pilot: 'protean hulk is amazing, I feel like I want that!!!!' (study 034)",
+      "state": "OPEN",
+      "state_why": "no proposal — this is an experiment, not a decision",
+      "base_moved": null,
+      "proposal": null,
+      "base_version": 34,
+      "size": 100,
+      "add": 1,
+      "out": 1,
+      "cards": [
+        {
+          "name": "Agadeem's Awakening // Agadeem, the Undercrypt",
+          "is_new": false
+        },
+        {
+          "name": "Altar of Dementia",
+          "is_new": false
+        },
+        {
+          "name": "Animate Dead",
+          "is_new": false
+        },
+        {
+          "name": "Archon of Cruelty",
+          "is_new": false
+        },
+        {
+          "name": "Ashnod's Altar",
+          "is_new": false
+        },
+        {
+          "name": "Assassin's Trophy",
+          "is_new": false
+        },
+        {
+          "name": "Bitterbloom Bearer",
+          "is_new": false
+        },
+        {
+          "name": "Bitterblossom",
+          "is_new": false
+        },
+        {
+          "name": "Blasting Station",
+          "is_new": false
+        },
+        {
+          "name": "Bloodstained Mire",
+          "is_new": false
+        },
+        {
+          "name": "Blooming Marsh",
+          "is_new": false
+        },
+        {
+          "name": "Bojuka Bog",
+          "is_new": false
+        },
+        {
+          "name": "Buried Alive",
+          "is_new": false
+        },
+        {
+          "name": "Cabal Coffers",
+          "is_new": false
+        },
+        {
+          "name": "Cankerbloom",
+          "is_new": false
+        },
+        {
+          "name": "Castle Locthwain",
+          "is_new": false
+        },
+        {
+          "name": "Cauldron of Essence",
+          "is_new": false
+        },
+        {
+          "name": "Cavalier of Night",
+          "is_new": false
+        },
+        {
+          "name": "Command Tower",
+          "is_new": false
+        },
+        {
+          "name": "Dark Prophecy",
+          "is_new": false
+        },
+        {
+          "name": "Deadly Rollick",
+          "is_new": false
+        },
+        {
+          "name": "Deathcap Glade",
+          "is_new": false
+        },
+        {
+          "name": "Demonic Tutor",
+          "is_new": false
+        },
+        {
+          "name": "Entomb",
+          "is_new": false
+        },
+        {
+          "name": "Exotic Orchard",
+          "is_new": false
+        },
+        {
+          "name": "Fabled Passage",
+          "is_new": false
+        },
+        {
+          "name": "Fauna Shaman",
+          "is_new": false
+        },
+        {
+          "name": "Fell Stinger",
+          "is_new": false
+        },
+        {
+          "name": "Festering Thicket",
+          "is_new": false
+        },
+        {
+          "name": "Fiend Artisan",
+          "is_new": false
+        },
+        {
+          "name": "Formidable Speaker",
+          "is_new": false
+        },
+        {
+          "name": "Ghoulcaller Gisa",
+          "is_new": false
+        },
+        {
+          "name": "Golgari Charm",
+          "is_new": false
+        },
+        {
+          "name": "Grave Pact",
+          "is_new": false
+        },
+        {
+          "name": "Grave Titan",
+          "is_new": false
+        },
+        {
+          "name": "Grist, Voracious Larva // Grist, the Plague Swarm",
+          "is_new": false
+        },
+        {
+          "name": "Hangarback Walker",
+          "is_new": false
+        },
+        {
+          "name": "Hapatra, the Desert Fang",
+          "is_new": false
+        },
+        {
+          "name": "Heroic Intervention",
+          "is_new": false
+        },
+        {
+          "name": "High Market",
+          "is_new": false
+        },
+        {
+          "name": "Jadar, Ghoulcaller of Nephalia",
+          "is_new": false
+        },
+        {
+          "name": "Jarad, Golgari Lich Lord",
+          "is_new": false
+        },
+        {
+          "name": "Karn's Bastion",
+          "is_new": false
+        },
+        {
+          "name": "Kokusho, the Evening Star",
+          "is_new": false
+        },
+        {
+          "name": "Llanowar Elves",
+          "is_new": false
+        },
+        {
+          "name": "Llanowar Wastes",
+          "is_new": false
+        },
+        {
+          "name": "Malakir Rebirth // Malakir Mire",
+          "is_new": false
+        },
+        {
+          "name": "Mana Confluence",
+          "is_new": false
+        },
+        {
+          "name": "Marsh Flats",
+          "is_new": false
+        },
+        {
+          "name": "Massacre Wurm",
+          "is_new": false
+        },
+        {
+          "name": "Meren of Clan Nel Toth",
+          "is_new": false
+        },
+        {
+          "name": "Misty Rainforest",
+          "is_new": false
+        },
+        {
+          "name": "Necroblossom Snarl",
+          "is_new": false
+        },
+        {
+          "name": "Noxious Gearhulk",
+          "is_new": false
+        },
+        {
+          "name": "Nurturing Peatland",
+          "is_new": false
+        },
+        {
+          "name": "Nyx Weaver",
+          "is_new": false
+        },
+        {
+          "name": "Ophiomancer",
+          "is_new": false
+        },
+        {
+          "name": "Overgrown Tomb",
+          "is_new": false
+        },
+        {
+          "name": "Pawn of Ulamog",
+          "is_new": false
+        },
+        {
+          "name": "Phyrexian Altar",
+          "is_new": false
+        },
+        {
+          "name": "Phyrexian Tower",
+          "is_new": false
+        },
+        {
+          "name": "Polluted Delta",
+          "is_new": false
+        },
+        {
+          "name": "Protean Hulk",
+          "is_new": true
+        },
+        {
+          "name": "Reanimate",
+          "is_new": false
+        },
+        {
+          "name": "Reassembling Skeleton",
+          "is_new": false
+        },
+        {
+          "name": "Sakura-Tribe Elder",
+          "is_new": false
+        },
+        {
+          "name": "Satyr Wayfinder",
+          "is_new": false
+        },
+        {
+          "name": "Scavenging Ooze",
+          "is_new": false
+        },
+        {
+          "name": "Scute Swarm",
+          "is_new": false
+        },
+        {
+          "name": "Six",
+          "is_new": false
+        },
+        {
+          "name": "Skullclamp",
+          "is_new": false
+        },
+        {
+          "name": "Sol Ring",
+          "is_new": false
+        },
+        {
+          "name": "Stitcher's Supplier",
+          "is_new": false
+        },
+        {
+          "name": "Swamp",
+          "is_new": false
+        },
+        {
+          "name": "Sylvan Library",
+          "is_new": false
+        },
+        {
+          "name": "Tainted Wood",
+          "is_new": false
+        },
+        {
+          "name": "Takenuma, Abandoned Mire",
+          "is_new": false
+        },
+        {
+          "name": "Tamiyo's Safekeeping",
+          "is_new": false
+        },
+        {
+          "name": "The Meathook Massacre",
+          "is_new": false
+        },
+        {
+          "name": "Toph, Earthbending Master",
+          "is_new": false
+        },
+        {
+          "name": "Twilight Diviner",
+          "is_new": false
+        },
+        {
+          "name": "Twilight Mire",
+          "is_new": false
+        },
+        {
+          "name": "Underground Mortuary",
+          "is_new": false
+        },
+        {
+          "name": "Undergrowth Stadium",
+          "is_new": false
+        },
+        {
+          "name": "Unshakable Tail",
+          "is_new": false
+        },
+        {
+          "name": "Urborg, Tomb of Yawgmoth",
+          "is_new": false
+        },
+        {
+          "name": "Vampiric Tutor",
+          "is_new": false
+        },
+        {
+          "name": "Verdant Catacombs",
+          "is_new": false
+        },
+        {
+          "name": "Viscera Seer",
+          "is_new": false
+        },
+        {
+          "name": "Wastewood Verge",
+          "is_new": false
+        },
+        {
+          "name": "Winding Constrictor",
+          "is_new": false
+        },
+        {
+          "name": "Woe Strider",
+          "is_new": false
+        },
+        {
+          "name": "Wooded Foothills",
+          "is_new": false
+        },
+        {
+          "name": "Woodland Cemetery",
+          "is_new": false
+        },
+        {
+          "name": "Wriggling Grub",
+          "is_new": false
+        },
+        {
+          "name": "Yawgmoth, Thran Physician",
+          "is_new": false
+        },
+        {
+          "name": "Zulaport Cutthroat",
+          "is_new": false
+        }
+      ],
+      "has_cards": true,
+      "summary": {
+        "title": "Protean Hulk joins the top end",
+        "blurb": "Protean Hulk replaces Ozox: a fatty Meren recurs whose death puts a stack of small creatures onto the battlefield, from a fair Gearhulk to the Skeleton, Pawn and Seer loop pieces.",
+        "by": "jarvis",
+        "at": "2026-12-03"
+      }
+    },
     {
       "name": "budget-v2",
       "opened": "2026-11-14",
@@ -1398,6 +1804,40 @@
   ],
   "studies": [
     {
+      "id": "034",
+      "question": "Protean Hulk in — 'protean hulk is amazing, I feel like I want that!!!!' — what comes out for it?",
+      "branch": null,
+      "file": "034-protean-hulk-in-protean-hulk-is-amazing-i-feel-l.json",
+      "decision": "approve",
+      "decided_by": [
+        "pilot",
+        "deck-doctor",
+        "rules-question",
+        "recon"
+      ],
+      "pilot_words": "protean hulk is amazing, I feel like I want that!!!! ... yes, ozox out, stage it",
+      "decided_at": "2026-12-03",
+      "opened": "2026-12-03",
+      "swap": null,
+      "goldfish_saw": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "033",
+      "question": "Meren: mana and draw felt short and the top end can be bigger, more volume and stacked — counters could reach 10 or 12 with lots of fodder and things to kill. Research only; more games before any change.",
+      "branch": null,
+      "file": "033-meren-mana-and-draw-felt-short-and-the-top-end-c.json",
+      "decision": "open",
+      "decided_by": [],
+      "pilot_words": "",
+      "decided_at": null,
+      "opened": "2026-12-03",
+      "swap": null,
+      "goldfish_saw": null
+    },
+    {
       "id": "032",
       "question": "what about Unmarked Grave for two?",
       "branch": null,
@@ -2679,13 +3119,15 @@
     "release": "v1.0.0"
   },
   "record": {
-    "games": 0,
+    "games": 1,
     "win": 0,
-    "loss": 0,
+    "loss": 1,
     "draw": 0,
-    "last_played": null,
-    "first_played": null,
-    "undebriefed": [],
+    "last_played": "2026-12-02",
+    "first_played": "2026-12-02",
+    "undebriefed": [
+      "001"
+    ],
     "causes": {},
     "cause_counts": {},
     "feel": {},
@@ -3245,7 +3687,10 @@
     ]
   },
   "next": [
-    "nothing in the captain's log — play it, then `deck-notes meren-recursion add \"…\" --result win|loss --opponents N`",
+    "1 artifact(s) fail their own gate (rating.json) — `deck-status meren-recursion` names them; fix before anything else reads them",
+    "1 logged game(s) not yet debriefed (001) — `/debrief meren-recursion`",
+    "branch `hulk-v1` has no study — `manamap pilot study meren-recursion new \"<question>\" --branch hulk-v1`, then add the agents' answers, call, install",
+    "study 033 is open: Meren: mana and draw felt short and the top end can be bigger, more vo — `manamap pilot study meren-recursion call 033 …`, then `install`",
     "open questions routed: goldfish ×3, parser ×5, research-strategy ×1, resolve-stack ×6"
   ],
   "_note": "Written by `deck-info --write`. The version block is deliberately absent: it is a git walk, and a committed copy is one commit behind forever. The deck page reads versions.json instead."
