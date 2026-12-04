@@ -684,3 +684,11 @@ def test_a_touchup_repaints_only_its_boxes(private):
     assert out.getpixel((390, 285)) == (255, 255, 255)        # inside: repainted
     with pytest.raises(SystemExit):
         polish.touchup("demo", card, "h-1.png", [(0.9, 0.9, 0.5, 0.5)], "x")   # off the image
+
+
+def test_a_land_attaches_no_faces_by_default_whatever_its_tie():
+    from manamap.studio import art
+    assert art.people({"tie": "All five", "card_type": "Land"}) == []
+    assert art.people({"tie": "Sean", "type_line": "Basic Land — Forest"}) == []
+    assert art.people({"tie": "Sean and Levi", "card_type": "Creature"}) == ["sean", "levi"]
+    assert len(art.people({"tie": "All five", "card_type": "Sorcery"})) == 5

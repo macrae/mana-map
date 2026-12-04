@@ -220,6 +220,11 @@ MAX_EDGE = 1536          # references are downscaled before upload: same likenes
 
 
 def people(card: dict) -> list[str]:
+    """The default subjects: the people a card's tie names. A LAND is a place, so it attaches
+    nobody by default -- a "Sean" or "All five" tie on a land once queued 3-19 face photos
+    and the faces preamble would paint the family into a landscape (2026-12-04)."""
+    if "land" in f"{card.get('type_line') or ''} {card.get('card_type') or ''}".lower():
+        return []
     tie = (card.get("tie") or "").lower()
     if "all five" in tie:
         return list(PEOPLE)
