@@ -686,6 +686,36 @@ def test_a_touchup_repaints_only_its_boxes(private):
         polish.touchup("demo", card, "h-1.png", [(0.9, 0.9, 0.5, 0.5)], "x")   # off the image
 
 
+def test_a_touchup_that_comes_back_blank_is_refused_not_saved(private):
+    """2026-12-05: the model returned a transparent box (read as black) and it was saved as a
+    candidate. A blank box is refused, its cost still logged, and no file is written."""
+    import base64
+    import io
+
+    from PIL import Image
+
+    from manamap.studio import pipeline, polish
+    card = _pipeline_set(private)
+    d = private / "demo" / "art" / "5"
+    Image.new("RGB", (626, 457), (40, 80, 120)).save(d / "h-1.png")
+
+    class Fake:
+        status_code = 200
+
+        def json(self):
+            b = io.BytesIO()
+            Image.new("RGBA", (626, 457), (0, 0, 0, 0)).save(b, "PNG")   # all transparent
+            return {"data": [{"b64_json": base64.b64encode(b.getvalue()).decode()}],
+                    "usage": {"input_tokens": 10, "output_tokens": 10}}
+    before = set(d.iterdir())
+    with pytest.raises(SystemExit, match="blank"):
+        polish.touchup("demo", card, "h-1.png", [(0.5, 0.5, 0.25, 0.25)], "fix",
+                       go=True, post=lambda url, **kw: Fake(), key="k")
+    assert not [p for p in set(d.iterdir()) - before if "touch" in p.name]
+    calls = pipeline.load("demo", card).get("calls", [])
+    assert calls and calls[-1].get("refused") == "blank"
+
+
 def test_a_land_attaches_no_faces_by_default_whatever_its_tie():
     from manamap.studio import art
     assert art.people({"tie": "All five", "card_type": "Land"}) == []

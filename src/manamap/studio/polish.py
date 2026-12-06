@@ -363,14 +363,32 @@ def touchup(slug: str, card: dict, src: str, boxes: list, note: str, refs: list 
     if getattr(resp, "status_code", 200) >= 400:
         raise SystemExit(f"OpenAI refused the touch-up ({resp.status_code}): {resp.text[:400]}")
     body = resp.json()
-    raw = Image.open(io.BytesIO(base64.b64decode(body["data"][0]["b64_json"]))).convert("RGB")
+    raw = Image.open(io.BytesIO(base64.b64decode(body["data"][0]["b64_json"])))
+    raw = Image.alpha_composite(Image.new("RGBA", raw.size, (0, 0, 0, 255)), raw.convert("RGBA")
+                                ).convert("RGB")       # a transparent return reads as black
     if raw.size != base.size:
         raw = raw.resize(base.size, Image.LANCZOS)
-    touchup_blend(raw, base, boxes).save(out)
     usage = body.get("usage") or {}
     rec = dict(plan, kind="touchup", hash=h, usage=usage, cost_usd=art.cost(usage, MODEL))
+    blank = [b for b in boxes if touchup_is_blank(raw, base, b)]
+    if blank:
+        pipeline.log_call(slug, card, {**{k: rec[k] for k in ("kind", "hash", "model", "usage",
+                                                             "cost_usd")}, "refused": "blank"})
+        raise SystemExit(f"#{num}: the model returned a blank (black) area in box(es) {blank}; "
+                         f"nothing written (charged ${rec['cost_usd']:.4f})")
+    touchup_blend(raw, base, boxes).save(out)
     pipeline.log_call(slug, card, {k: rec[k] for k in ("kind", "hash", "model", "usage", "cost_usd")})
     return rec
+
+
+def touchup_is_blank(raw, base, box, floor: float = 6.0) -> bool:
+    """True when the model left a box empty: near-black and flat where the candidate was not
+    (2026-12-05, #28's paws came back as a black square and were saved as a candidate)."""
+    from PIL import ImageStat
+    w, h = base.size
+    r = (int(box[0] * w), int(box[1] * h), int((box[0] + box[2]) * w), int((box[1] + box[3]) * h))
+    got, had = ImageStat.Stat(raw.crop(r).convert("L")), ImageStat.Stat(base.crop(r).convert("L"))
+    return got.mean[0] < floor and got.stddev[0] < floor and had.mean[0] >= floor * 3
 
 
 def touchup_main(args) -> int:
