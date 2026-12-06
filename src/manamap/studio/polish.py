@@ -384,11 +384,14 @@ def touchup(slug: str, card: dict, src: str, boxes: list, note: str, refs: list 
 def touchup_is_blank(raw, base, box, floor: float = 6.0) -> bool:
     """True when the model left a box empty: near-black and flat where the candidate was not
     (2026-12-05, #28's paws came back as a black square and were saved as a candidate)."""
-    from PIL import ImageStat
     w, h = base.size
     r = (int(box[0] * w), int(box[1] * h), int((box[0] + box[2]) * w), int((box[1] + box[3]) * h))
-    got, had = ImageStat.Stat(raw.crop(r).convert("L")), ImageStat.Stat(base.crop(r).convert("L"))
-    return got.mean[0] < floor and got.stddev[0] < floor and had.mean[0] >= floor * 3
+
+    def dark(im):                                       # share of near-black pixels in the box
+        hist = im.crop(r).convert("L").histogram()
+        return sum(hist[:int(floor * 2)]) / max(1, sum(hist))
+    # a share, not a mean: #20's blank box kept a few painted pixels at its edge (std 17.7)
+    return dark(raw) > 0.8 and dark(base) < 0.3
 
 
 def touchup_main(args) -> int:
