@@ -1,0 +1,318 @@
+{
+  "id": "038",
+  "slug": "meren-recursion",
+  "branch": null,
+  "question": "it is a real candidate... does it replace an existing mill card because it does it better (does it replace six) or is it an additional mill body and we cut a different card in a different mechanic???",
+  "opened": "2026-12-06",
+  "decided_at": "2026-12-06",
+  "cards": [
+    "Aftermath Analyst",
+    "Six"
+  ],
+  "swap": {
+    "out": null,
+    "in": "Aftermath Analyst"
+  },
+  "contributions": [
+    {
+      "agent": "strategist",
+      "model": "sonnet",
+      "text": "Answer: it is neither a clean replacement for Six nor a clear add. My call is no change now. If the pilot wants it anyway, it is framing B, and the cut comes from a redundant fodder body, not from the yard-fill cards.\n\nA (replaces Six): no. The 0.94 neighbour score (S-3b984027-05) is a function match, not a role match. Six mills 3 on every attack, gives a land, and grants retrace to nonland permanents in the yard. That makes it a second engine beside Meren (S-3b984027-13, -14, -18). Analyst mills 3 once, as a 1/3 for {1}{G}. Its land-return sacrifice costs {3}{G} and is late. It has no retrace and no land-to-hand. Six is a recurring engine and Analyst is a one-shot, so Analyst does not do Six's job better. The synergy you noted (retrace discards lands, Analyst's sacrifice returns them) is real but small. The pilot also said \"SIX IS A GREAT CARD\" (S-3b984027-16).\n\nB (additional mill body): Analyst is really a cheap Meren-rebuy body, like Wayfinder or Supplier. Each Meren return would re-mill 3, but with no land to hand, so it is a weaker Wayfinder. The \"fill the yard\" role already has Wayfinder, Six, Nyx Weaver, Supplier, Diviner, Tail, Entomb and Buried Alive. Every one of them is on the pilot's protected list or is a loader. The framework says \"cut duplicated function before any uncovered class\" (strategy:deckbuilding.cutting). It also says a card that duplicates a covered job is worse than a mediocre card covering an open one (strategy:deckbuilding). The pilot's V26 complaint, \"light on milling\", was answered with three volume millers. Study 001 listed Analyst and the pilot chose those three instead.\n\nSwaps on this bench have only ever measured as decreases, and a 7-out-of-10 card replacing an 8 is a net loss (strategy:conversion.substitution). That is observational and tier ★, not proof. Analyst's land return does not fix the early mana starvation seen in the one logged game (0W 1L, not yet debriefed, S-3b984027-01).\n\nIf the pilot still wants it, the over-served sections are:\n- Fodder bodies: about 15 cards listed.\n- Free sacrifice outlets: 9 cards.\n\nThe cut should come from a plain fodder body with no ETB, death or mill value and no role in a three-card line. Do not cut a land, because the deck must stay at 35 or more. Do not cut any yard-fill card. I did not pick the exact card, since I did not check each fodder body against the protected list.\n\nopen: (1) Does the late land-return, with Cabal Coffers and Urborg in the deck, justify a slot as ramp? That is a possible /research-strategy topic. (2) After the first debrief, was the deck short on yard fuel or short on mana? That decides whether any mill add matters.",
+      "cites": {
+        "facts": [
+          "S-3b984027-01",
+          "S-3b984027-05",
+          "S-3b984027-13",
+          "S-3b984027-16"
+        ],
+        "strategy": [
+          "strategy:conversion.substitution",
+          "strategy:deckbuilding",
+          "strategy:deckbuilding.cutting"
+        ],
+        "rules": []
+      },
+      "added_at": "2026-12-06T21:05:22-08:00",
+      "from": "/private/tmp/claude-501/s/374462763897/scratchpad/strategist-038.md"
+    },
+    {
+      "agent": "deck-doctor",
+      "text": "Prescription for study 038 (meren-recursion v1.0.0). Nothing was written to the deck. No protected.json exists.\n\nMy recommendation is no change: Aftermath Analyst is not a clear upgrade over anything in the 99.\n\n1. It does not replace Six. Six does the job better. Six mills three on every attack and also puts a land into your hand each time. Its retrace also lets you cast permanents from the yard by discarding lands. Analyst mills three once, when it enters, and again only when Meren returns it. Its land return costs {3}{G} plus sacrificing it, so it is a late-game effect, not early mana. The log's mana starvation (entry 001) was a problem in the early turns. Six's land-to-hand addresses that and Analyst does not. The pilot's own line also stands: \"SIX IS A GREAT CARD!\" The two cards are near-twins in what they do (0.94 similarity), but Six is the stronger engine.\n\n2. If you want it as an extra body, the best cut from another mechanic is Bitterbloom Bearer (tokens/fodder). The audit's repeatable-fodder group already has 7 cards without the Bearer (Bitterblossom, Jadar, Ophiomancer, Scute Swarm, Reassembling Skeleton, Pawn of Ulamog, Grist), and that group is drawn by turn 6 in 80.0% of games. The Bearer copies Bitterblossom's effect, including the life lost every upkeep, and that stacks with Dark Prophecy. What the deck loses: a two-mana flash flyer that makes fodder every turn, and a body Meren returns from two counters. Difficulty: contested. It is in no proven combo, and the one checker-passed stack (001, the Kokusho end-step line) does not use it.\n   - Alternate: Ghoulcaller Gisa. She is a paid sacrifice outlet at five mana, and the deck already has 9 free outlets, drawn 87.2% of the time. Cutting her loses the line that turns a sacrificed fatty's power into Zombies.\n\n3. Goldfish (one input, not the reason): I ran `try` on Bearer out, Analyst in. It can see both cards. It read 0 better, 13 worse, 10 no call. Experience counters at turn 7 fell from 6.17 to 5.62 (95% range on the difference [-0.60, -0.50]). Missed land drop by turn 5 did not move: 42.0% to 42.1%, no call. So even with the land return in the list, the model found no help for the mana.\n\n4. The real upside is untested. Returning every land at once triggers landfall on Toph (an experience counter per land) and Scute Swarm, and the deck runs eight fetch-style lands that end up in the yard. Whether the goldfish models that sacrifice ability is unchecked, so a null here may just be a blind spot. Run `card-dossier` on Analyst to check before relying on the result.\n\nGaps: the log has a single game and it has not been debriefed, so the mana starvation is one anecdote, not a pattern. The audit has ramp under target (8 copies against 10-12). A two-mana mill body is not a ramp card, so that is not a reason to add Analyst.\n\nFor the orchestrator to decide: call it \"no change\". If the pilot wants to test it anyway, the swap is Bearer out, Analyst in, with Gisa as the alternate cut.",
+      "cites": {
+        "facts": [],
+        "strategy": [],
+        "rules": []
+      },
+      "added_at": "2026-12-06T21:06:48-08:00",
+      "commands": [
+        "try meren-recursion --out 'Bitterbloom Bearer' --in 'Aftermath Analyst'"
+      ],
+      "from": "/private/tmp/claude-501/s/374462763897/scratchpad/doctor-038.md"
+    }
+  ],
+  "call": {
+    "decision": "no-change",
+    "decided_by": [
+      "pilot",
+      "strategist",
+      "deck-doctor",
+      "log"
+    ],
+    "pilot_words": "no change",
+    "reading": "Aftermath Analyst does not replace Six: Six mills on every attack, hands a land and grants retrace; Analyst mills once and its land return is late. As an extra body it is a weaker Satyr Wayfinder in a yard-fill role already covered; the best cut would have been Bitterbloom Bearer, Ghoulcaller Gisa the alternate. The goldfish models the mill and the body but not the land-return sacrifice, so its read was partial and decided nothing.",
+    "at": "2026-12-06"
+  },
+  "slug_name": "it-is-a-real-candidate-does-it-replace-an-existi",
+  "facts": [
+    {
+      "id": "S-3b984027-01",
+      "kind": "record",
+      "text": "1 game(s): 0W 1L; not yet debriefed: 001",
+      "tier": "data",
+      "source": "log.jsonl + log_causes.json",
+      "as_of": "2026-12-02",
+      "n": 1,
+      "figure": {
+        "win": 0,
+        "loss": 1
+      }
+    },
+    {
+      "id": "S-3b984027-02",
+      "kind": "deckcheck",
+      "text": "DeckCheck bracket 3 score 38/96 as of 2026-12-01",
+      "tier": "data",
+      "source": "deckcheck.json",
+      "as_of": "2026-12-01",
+      "figure": 38
+    },
+    {
+      "id": "S-3b984027-03",
+      "kind": "recon",
+      "text": "recon as of 2026-11-23: The aggregate bracket-3 list (EDHREC 'Upgraded', 2,710 decks) is a creature-dense sacrifice/reanimator deck: about 37 creatures and 35 lands. Its staples are cheap bodies whose value repeats on every Meren return. Those are ramp bodies (Sakura-Tribe Elder 89%)",
+      "tier": "coach",
+      "source": "deck_recon.json",
+      "as_of": "2026-11-23"
+    },
+    {
+      "id": "S-3b984027-04",
+      "kind": "oracle",
+      "text": "Creature — Elf Detective · {1}{G} — When this creature enters, mill three cards. (Put the top three cards of your library into your graveyard.) {3}{G}, Sacrifice this creature: Return all land cards from your graveyard to the battlefield tapped.",
+      "tier": "data",
+      "source": "cards.csv",
+      "card": "Aftermath Analyst"
+    },
+    {
+      "id": "S-3b984027-05",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: Six (0.94), Nyx Weaver (0.93), Reassembling Skeleton (0.92)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "Aftermath Analyst",
+      "neighbours": [
+        {
+          "name": "Six",
+          "score": 0.942
+        },
+        {
+          "name": "Nyx Weaver",
+          "score": 0.9281
+        },
+        {
+          "name": "Reassembling Skeleton",
+          "score": 0.9165
+        }
+      ]
+    },
+    {
+      "id": "S-3b984027-06",
+      "kind": "coverage",
+      "text": "goldfish: seen",
+      "tier": "data",
+      "source": "model_coverage.card_state",
+      "card": "Aftermath Analyst",
+      "state": "seen",
+      "channels": [
+        "bodies",
+        "sacrifice"
+      ]
+    },
+    {
+      "id": "S-3b984027-07",
+      "kind": "oracle",
+      "text": "Legendary Creature — Treefolk · {2}{G} — Reach | Whenever Six attacks, mill three cards. You may put a land card from among them into your hand. | During your turn, nonland permanent cards in your graveyard have retrace. (You may cast permanent cards from your graveyard by discarding a land card in addition to paying their other costs.)",
+      "tier": "data",
+      "source": "cards.json",
+      "card": "Six"
+    },
+    {
+      "id": "S-3b984027-08",
+      "kind": "engine_stage",
+      "text": "engine stage ignition: Ignition",
+      "tier": "data",
+      "source": "engine.json",
+      "card": "Six",
+      "stage": "ignition",
+      "as_of": "f99f35ec2330"
+    },
+    {
+      "id": "S-3b984027-09",
+      "kind": "engine_events",
+      "text": "consumes ATTACK; produces MILL, RECURSION (read by forge)",
+      "tier": "data",
+      "source": "engine.json",
+      "card": "Six",
+      "consumes": [
+        "ATTACK"
+      ],
+      "produces": [
+        "MILL",
+        "RECURSION"
+      ],
+      "reader": "forge",
+      "as_of": "f99f35ec2330"
+    },
+    {
+      "id": "S-3b984027-10",
+      "kind": "engine_feeds",
+      "text": "feeds on ATTACK: Toph, Earthbending Master",
+      "tier": "data",
+      "source": "engine.json",
+      "card": "Six",
+      "event": "ATTACK",
+      "cards": [
+        "Toph, Earthbending Master"
+      ]
+    },
+    {
+      "id": "S-3b984027-11",
+      "kind": "engine_feeds",
+      "text": "feeds on ETB: Blasting Station, Grist, Voracious Larva // Grist, the Plague Swarm, Twilight Diviner (unproven)",
+      "tier": "data",
+      "source": "engine.json",
+      "card": "Six",
+      "event": "ETB",
+      "cards": [
+        "Blasting Station",
+        "Grist, Voracious Larva // Grist, the Plague Swarm",
+        "Twilight Diviner (unproven)"
+      ]
+    },
+    {
+      "id": "S-3b984027-12",
+      "kind": "engine_feeds",
+      "text": "feeds on RECURSION: Grist, Voracious Larva // Grist, the Plague Swarm (unproven)",
+      "tier": "data",
+      "source": "engine.json",
+      "card": "Six",
+      "event": "RECURSION",
+      "cards": [
+        "Grist, Voracious Larva // Grist, the Plague Swarm (unproven)"
+      ]
+    },
+    {
+      "id": "S-3b984027-13",
+      "kind": "context",
+      "text": "CONTEXT plays: Six mills three whenever it attacks and turns the yard into a second hand: nonland permanents there can be cast on your turn by discarding a land, and the lands you mill and take are the lands to discard.",
+      "tier": "coach",
+      "source": "CONTEXT.md#plays",
+      "card": "Six"
+    },
+    {
+      "id": "S-3b984027-14",
+      "kind": "context",
+      "text": "CONTEXT plays: That is Entomb, Buried Alive, Satyr Wayfinder, Six, Nyx Weaver, Stitcher's Supplier, Altar of Dementia and its own surveil.",
+      "tier": "coach",
+      "source": "CONTEXT.md#plays",
+      "card": "Six"
+    },
+    {
+      "id": "S-3b984027-15",
+      "kind": "context",
+      "text": "CONTEXT pilot: we need to fill the graveyard faster than casting creatures and them dying.\" In: Satyr Wayfinder, Six, Nyx Weaver (the volume millers), Exotic Orchard and Fabled Passage and Fauna Shaman (already in since budget-v2).",
+      "tier": "coach",
+      "source": "CONTEXT.md#pilot",
+      "card": "Six"
+    },
+    {
+      "id": "S-3b984027-16",
+      "kind": "context",
+      "text": "CONTEXT pilot: On Worldly Tutor: \"no change on worldly, sIX IS A GREAT CARD!",
+      "tier": "coach",
+      "source": "CONTEXT.md#pilot",
+      "card": "Six"
+    },
+    {
+      "id": "S-3b984027-17",
+      "kind": "context",
+      "text": "CONTEXT cards: Six mills three on every attack and gives a land.",
+      "tier": "coach",
+      "source": "CONTEXT.md#cards",
+      "card": "Six"
+    },
+    {
+      "id": "S-3b984027-18",
+      "kind": "context",
+      "text": "CONTEXT cards: Six gives every nonland permanent card in the yard retrace on your turn, paid by discarding a land.",
+      "tier": "coach",
+      "source": "CONTEXT.md#cards",
+      "card": "Six"
+    },
+    {
+      "id": "S-3b984027-19",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: Nyx Weaver (0.93), Reassembling Skeleton (0.91), Meren of Clan Nel Toth (0.90)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "Six",
+      "neighbours": [
+        {
+          "name": "Nyx Weaver",
+          "score": 0.9311
+        },
+        {
+          "name": "Reassembling Skeleton",
+          "score": 0.905
+        },
+        {
+          "name": "Meren of Clan Nel Toth",
+          "score": 0.9012
+        }
+      ]
+    },
+    {
+      "id": "S-3b984027-20",
+      "kind": "coverage",
+      "text": "goldfish: seen",
+      "tier": "data",
+      "source": "model_coverage.card_state",
+      "card": "Six",
+      "state": "seen",
+      "channels": [
+        "bodies",
+        "combat",
+        "target"
+      ]
+    }
+  ],
+  "goldfish_coverage": {
+    "named": 2,
+    "seen": [
+      "Aftermath Analyst",
+      "Six"
+    ],
+    "partial": [],
+    "dark": [],
+    "invisible": [],
+    "unknown": [],
+    "share": 1.0
+  },
+  "absent": [],
+  "decklist_sha256": "f99f35ec233004630fe412b8da36eb32d701a821a0e8ab5282e2081f59a1916b",
+  "base_decklist_sha256": null,
+  "_meta": {
+    "v": 1,
+    "built_at": "2026-12-06T21:13:53-08:00",
+    "facts": 20
+  }
+}
