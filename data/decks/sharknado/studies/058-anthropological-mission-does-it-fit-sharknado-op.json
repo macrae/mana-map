@@ -1,0 +1,119 @@
+{
+  "id": "058",
+  "slug": "sharknado",
+  "branch": null,
+  "question": "anthropological mission... does it fit Sharknado? open the study",
+  "opened": "2026-12-06",
+  "decided_at": "2026-12-06",
+  "cards": [
+    "Anthropological Mission"
+  ],
+  "swap": {
+    "out": null,
+    "in": "Anthropological Mission"
+  },
+  "contributions": [
+    {
+      "agent": "strategist",
+      "model": "sonnet",
+      "text": "Verdict: Anthropological Mission fits only over Mask of Memory, and even then it is a close call. I lean \"no change\" under your own rule that only clear upgrades get pitched.\n\n- What it is: a 3-mana enchantment that does nothing on the turn it lands, then draws off noncreature spells. The first two draws cost a discard, and from the third spell on it is pure draw. The deck has about 36 noncreature nonland spells, so it would fire.\n- For it: it is a permanent engine, and Sean said \"too many wheels, not enough permanent spells\". Each draw is a Shabraz counter and a life, and Krang, Teferi's Ageless Insight and Bard all double it. The discards feed Monument to Endurance, Inti, Conspiracy Theorist and Library of Leng. It also stacks with Longshot and The Queen of Dale, which both key off noncreature spells.\n- Against it: it is on-plan draw. It pays only once spells are flowing and does nothing in an engine-less hand. The framework says on-plan draw fails with the plan, and a deck that empties its hand by turn 7 wants steady and on-plan draw split (strategy:card-advantage.plan-draw). Rhystic Study and Mastermind are the steady half.\n- Speed: the drip draw \"just isn't all that impressive\" if games end between turns 6 and 9 (strategy:card-advantage.plan-draw). The A table (Krenko, Purphoros, Tiny Bones) is where Sean lost game 008, and the first rule there is to answer the named threat, not durdle (strategy:whos-the-beatdown). A 3-mana, no-board, no-evasion turn works against that. The deck already has about 13 draw slots in \"make it big through card draw\", and Sean's engine keeps (Teferi's Ageless Insight, Windfall, Bard) are doublers and wheels, not slow drippers.\n- Overlap: it is more of the same job as Enduring Curiosity, Rhystic Study and Kitsa. Strategy:deckbuilding.threat-density says enabler slots fail first (strategy:mulligans.engine-hands), and the deck has plenty of enablers.\n- What it would replace: Mask of Memory is the weakest of the draw slots I can name. It needs a body, an equip and a hit to draw, and it competes for the same 3-mana turn. Nothing in the context shows it underperforming, so this is a judgment, not a finding.\n- Evidence gaps: the goldfish saw 0 of 1 cards (S-3d3ba0f1 shows the card is not in the corpus), so there is no number. Any `try` would need the card added to the model first, and the goldfish has no opponents, so it could not settle the speed question anyway.\n- What would settle it: a few games on v3.1.0 (none are logged yet) with Mission in Mask's slot, judged by whether it was a turn-3 play or a dead one.\n\nopen: should the goldfish model \"noncreature-spell-count draw\" enablers (Mission, Longshot, Queen of Dale) so a try can price the family? What does Mask of Memory actually do in the logged games (card-dossier)?",
+      "cites": {
+        "facts": [],
+        "strategy": [
+          "strategy:card-advantage.plan-draw",
+          "strategy:mulligans.engine-hands",
+          "strategy:whos-the-beatdown"
+        ],
+        "rules": []
+      },
+      "added_at": "2026-12-06T20:56:20-08:00",
+      "from": "/private/tmp/claude-501/s/374462763897/scratchpad/strategist-058.md"
+    },
+    {
+      "agent": "deck-doctor",
+      "text": "Study 058, Anthropological Mission into sharknado v3.1.0: no change. No cut makes it a clear upgrade.\n\n1. It fits the plan. Every trigger draws a card, so every trigger is a Shabraz counter. Teferi's Ageless Insight and Bard double that draw. Until the third counter, the discard feeds Monument to Endurance, Inti and Conspiracy Theorist. The list has 36 noncreature nonland cards out of 61 nonland cards (cards.json), so it will fire.\n2. The deck does not lack this job. The audit's \"standing draw engine drawn\" component has 8 cards and is measured at 94.3%. Mission would be a ninth passive draw permanent.\n3. It is the same shape as three recent no-change calls. Studies 049 (Ominous Seas), 055 (Monologue Tax) and 057 (Trouble in Pairs) were all 2-4 mana enchantments that add no body. Context: \"Too many wheels, not enough permanent spells\" was about permanents that do something on the table.\n4. The log says it costs a turn. Logs 003 and 007 say \"slow\", and 4 of 9 games ended with the deck raced. Game 009's lesson was to cast Humans as flying blockers, and Humans do not trigger Mission.\n5. It adds a blue pip. Colour-sources is already UNDER, the worst colour 2 sources short (deck-audit).\n6. If you want it anyway, primary cut: Mask of Memory. Both are draw-and-discard. Mask only fires when an equipped creature connects, and its equip mana competes with Swiftfoot Boots and Lizard Blades. Mission fires off spells the deck already casts. What you lose: an artifact, and the draw-2 that lands on a flying Shabraz every turn he connects, which is the stronger draw once he is out.\n7. Alternate cut: Izzet Signet. Ramp is OVER at 13 copies against a 10-12 target (deck-audit). What you lose: a blue/red source and an artifact. That pushes colour-sources from 2 short to 3 short. Treat this cut as painful.\n8. Do not cut: Conspiracy Theorist (the pilot chose it in study 013), Library of Leng (recon's no-maximum-hand-size spine) or Brainstorm (a 1-mana trigger for Mission).\n9. What decided it: the deck context, the log (003, 007, 009), the audit's draw-engine and colour-source figures, and the precedent of studies 049, 055 and 057. The goldfish cannot read the card (0 of 1 seen), so no goldfish figure was used.\n\nGap: game 008's table counted nobody's noncreature spells per turn, so how often Mission reaches its third counter is an argument, not a measurement.",
+      "cites": {
+        "facts": [],
+        "strategy": [],
+        "rules": []
+      },
+      "added_at": "2026-12-06T20:56:29-08:00",
+      "from": "/private/tmp/claude-501/s/374462763897/scratchpad/doctor-058.md"
+    }
+  ],
+  "call": {
+    "decision": "no-change",
+    "decided_by": [
+      "pilot",
+      "strategist",
+      "deck-doctor",
+      "log"
+    ],
+    "pilot_words": "no chnage",
+    "reading": "Fits the plan (every draw is a Shabraz counter, doubled by Krang, Teferi's Ageless Insight and Bard) but not a clear upgrade: one more passive draw permanent, a body-less turn against the A table, the same shape as recent no-change enchantment studies; the best cut would have been Mask of Memory. The goldfish could not read the card.",
+    "at": "2026-12-06"
+  },
+  "slug_name": "anthropological-mission-does-it-fit-sharknado-op",
+  "facts": [
+    {
+      "id": "S-3d3ba0f1-01",
+      "kind": "record",
+      "text": "9 game(s): 0W 6L; how they ended: raced 4, combo 3, stalled 1, won 1",
+      "tier": "data",
+      "source": "log.jsonl + log_causes.json",
+      "as_of": "2026-11-12",
+      "n": 9,
+      "figure": {
+        "win": 0,
+        "loss": 6
+      }
+    },
+    {
+      "id": "S-3d3ba0f1-02",
+      "kind": "deckcheck",
+      "text": "DeckCheck bracket 3 score 33/96 as of 2026-12-01",
+      "tier": "data",
+      "source": "deckcheck.json",
+      "as_of": "2026-12-01",
+      "figure": 33
+    },
+    {
+      "id": "S-3d3ba0f1-03",
+      "kind": "recon",
+      "text": "recon as of 2026-11-20: Nobody builds Shabraz-first at scale on the PAIR. EDHREC's 3,974 Brallin//Shabraz decks are a wheel/discard deck in every filter the brief asked for: the Upgraded (bracket 3, 339 decks) page's top non-mana cards are Windfall 74%, Faithless Looting 70%, Frantic",
+      "tier": "coach",
+      "source": "deck_recon.json",
+      "as_of": "2026-11-20"
+    }
+  ],
+  "goldfish_coverage": {
+    "named": 1,
+    "seen": [],
+    "partial": [],
+    "dark": [],
+    "invisible": [],
+    "unknown": [
+      "Anthropological Mission"
+    ],
+    "share": 0.0
+  },
+  "absent": [
+    {
+      "card": "Anthropological Mission",
+      "source": "oracle",
+      "why": "not in the list and no corpus on this machine"
+    },
+    {
+      "card": "Anthropological Mission",
+      "source": "similar-cards",
+      "why": "could not resolve:"
+    }
+  ],
+  "decklist_sha256": "48a37719c5fd1e02c13be00a71183225a81619a19ae9620f8159f9de32199820",
+  "base_decklist_sha256": null,
+  "_meta": {
+    "v": 1,
+    "built_at": "2026-12-06T20:57:30-08:00",
+    "facts": 3
+  }
+}
