@@ -3579,6 +3579,15 @@ _ATTACKS_RE = re.compile(
     # plural verb, so the alternative above never saw it. Gated on company in the turn loop.
     r"|whenever (?:this creature|[A-Z][\w' ,-]{2,30}?) and at least (?P<company>one|two) other creatures? attack\b",
     re.IGNORECASE)
+#: DRAW THAT MANY, ON ANY CREATURE'S HIT (2026-12-07, Starwinder, sharknado study 059):
+#: "Whenever a creature you control deals combat damage to a player, you may draw that many
+#: cards." The count is the combat damage dealt, so it is paid at the settlement that knows it,
+#: not with the flat `attack_draw`. Corpus sweep 2026-12-07: 15 cards draw "that many" on a
+#: combat hit; Starwinder is the only one keyed to ANY creature. The other 14 ("this creature",
+#: "equipped creature") still read no draw -- a floor, named in the channel table.
+_TEAM_COMBAT_DRAW_RE = re.compile(
+    r"whenever a creature you control deals combat damage to a player, (?:you may )?"
+    r"draw that many cards", re.I)
 _COMBAT_DMG_RE = re.compile(
     # "TO AN OPPONENT" IS "TO A PLAYER" WITH NO BLOCKERS AND ONE SEAT (2026-11-06): Willie
     # Lumpkin. The goldfish only ever damages an opponent, so the two read the same here.
@@ -5154,6 +5163,11 @@ _CYCLING_RE = re.compile(r"(?:^|[\s.])Cycling ((?:\{[^}]+\})+)")
 _CYCLE_DAMAGE_RE = re.compile(
     r"when you cycle this card, it deals (\d+) damage to each opponent", re.I)
 _FLASHBACK_RE = re.compile(r"\bFlashback ((?:\{[^}]+\})+)")
+#: WARP (2026-12-07, Starwinder, sharknado study 059): "You may cast this card from your hand by
+#: paying [cost] rather than its mana cost"; the permanent is exiled at the beginning of the next
+#: end step and its owner may cast it from exile, for its MANA COST, on a later turn (CR
+#: 702.185a). Corpus sweep 2026-12-07: 36 cards, none in the fleet.
+_WARP_RE = re.compile(r"(?:^|[\s.])Warp ((?:\{[^}]+\})+)")
 _CAST_LOOT_DRAW_FIRST_RE = re.compile(
     r"whenever you cast a noncreature spell, you may draw a card\. if you do, discard a card", re.I)
 _CAST_LOOT_DISCARD_FIRST_RE = re.compile(
@@ -5256,7 +5270,10 @@ def engine_profile(card):
            "rebuy_on_dragon": False,
            "etb_tutor_dragons": 0,
            "loyalty_loot": False, "activation_discount": 0, "free_with_commander": False,
-           "cycling": None, "flashback": None, "end_step_wheel": False}
+           "cycling": None, "flashback": None, "warp": None, "end_step_wheel": False}
+    _wp = _WARP_RE.search(text)
+    if _wp and "Creature" in tl:
+        out["warp"] = {"cost": _activation_mana(_wp.group(1)), "pips": cast_pips(_wp.group(1))}
     _cy = _CYCLING_RE.search(text)
     if _cy:
         _dmg = _CYCLE_DAMAGE_RE.search(text)
@@ -5426,6 +5443,9 @@ def combat_profile(card):
         "attack_mana": 0,
         "attack_treasure": 0,
         "attack_draw": 0,
+        # DRAW THAT MANY on any creature's combat hit (Starwinder, 2026-12-07): paid at the
+        # damage settlement, the count being the combat damage dealt.
+        "team_combat_draw": bool(_TEAM_COMBAT_DRAW_RE.search(text)),
         # 2026-11-06: Mask of Memory's discard after its draw; Sokka's "and at least one
         # other creature attack"; an Equipment's equip, paid once before its trigger counts.
         "attack_discard": 0,
@@ -5718,6 +5738,7 @@ def combat_profile(card):
                     profile.get("attack_counters_typed"),
                     profile.get("attack_discard_counter"),
                     profile["attack_copies_per_discard"],
+                    profile["team_combat_draw"],
                     # Checked against the FULL text, not the window: Scourge of
                     # the Throne's reminder clause pushes "additional combat
                     # phase" past 220 characters, and flagging a card whose

@@ -629,6 +629,11 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
     drawn_this_turn = 0
     # NARSET'S DRAWS (2026-11-04), made at the end step and paid at the next main phase's payoffs.
     carried_draws = 0
+    # WARP (2026-12-07, Starwinder, sharknado study 059; CR 702.185a). `warped_this_turn` leaves
+    # the battlefield at this turn's end step -- exiled, not a death -- into `warp_exile`, from
+    # where it may be cast on a later turn for its MANA COST (warp is a cast from HAND only).
+    warped_this_turn = []
+    warp_exile = []
     end_step_wheels = 0
     event_payoff_permanents = []
     # WHEN EACH OF THOSE ARRIVED, index-aligned (2026-11-04). The payoffs are read at the end
@@ -4868,6 +4873,30 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                     bodies_cum += card["creature_bodies"] if model_combat else card["bodies"]
                     _note_cast(card)
                     _resolve_body(card)
+                elif (model_combat and card["engine"]["warp"]
+                      and card["combat"]["team_combat_draw"]
+                      and any(_e[0] > 0 and (_e[1] < turn or _e[2]) for _e in battlefield)
+                      and spend(card["engine"]["warp"]["cost"], card["engine"]["warp"]["pips"])):
+                    # WARP, A STATED POLICY (2026-12-07): the full cost is out of reach, so a
+                    # pilot warps it -- only a card whose value lands THIS turn (Starwinder's draw
+                    # on the hit) and only with a creature that can swing. Cheapest-first, so the
+                    # bodies that cost less were paid for before it. It leaves at the end step.
+                    # A floor: the other warp cards (an entry trigger for a turn) are not warped,
+                    # and no cost reduction reaches a warp cost.
+                    bodies_cum += card["creature_bodies"] if model_combat else card["bodies"]
+                    _note_cast(card)
+                    _resolve_body(card)
+                    warped_this_turn.append(card)
+            # A WARPED CARD IN EXILE IS CAST FOR ITS MANA COST on a later turn (CR 702.185a), when
+            # the mana pays for it -- a 7/7 that stays this time.
+            for card in list(warp_exile):
+                if spend(reduced_cost(card, reductions, chosen_type, pip_reductions),
+                         reduced_pips(card, pip_reductions, chosen_type)):
+                    warp_exile.remove(card)
+                    hand.append(card)
+                    bodies_cum += card["creature_bodies"] if model_combat else card["bodies"]
+                    _note_cast(card)
+                    _resolve_body(card)
 
             # CASCADE, CAST FOR THE CASCADE. A cascade card that is a body, a pump
             # or anything else a loop above selects was cast there, and its
@@ -6511,6 +6540,24 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             # entered, died and pinged this turn (`etb_by`: the sacrifice sweep's drains
             # included), so it could not say whether a kill came from attacking an empty board
             # or from the drain the deck is built on. `combat_only_by_turn` is the attack.
+            # STARWINDER (2026-12-07, sharknado study 059): "Whenever a creature you control deals
+            # combat damage to a player, you may draw that many cards." Summed over the swing it is
+            # the combat damage dealt, after the combat multipliers (Fiery Emancipation triples the
+            # hit, so it triples the draw). CARRIED like every combat draw: the payoffs settled
+            # before combat, so Shabraz takes his counters at the next settlement. "You may": the
+            # stated policy draws all of it but never below `LIFE_CHAIN_LIBRARY_FLOOR`. A warped
+            # Starwinder is still here -- it leaves at the end step, below.
+            if model_combat and dealt > 0:
+                _tcd = sum(1 for _e in battlefield if len(_e) > 12 and _e[12]
+                           and (((_e[12].get("card") or {}).get("combat") or {})
+                                .get("team_combat_draw")))
+                if _tcd:
+                    _n_tcd = min(int(dealt * _combat_mult()) * _tcd,
+                                 max(0, len(deck) - LIFE_CHAIN_LIBRARY_FLOOR))
+                    if _n_tcd > 0:
+                        _b4 = drawn_this_turn
+                        draw_n(_n_tcd)
+                        carried_draws += drawn_this_turn - _b4
             _swing = dealt * _combat_mult() * life_loss_mult
             dealt = (dealt * _combat_mult() + sum(_n * _noncombat_mult(_kind)
                                                   for _kind, _n in etb_by.items())) * life_loss_mult
@@ -6556,6 +6603,28 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                         if model_treasures:
                             treasures += max(0, min(_tr_made, _tr_now))
                         blood += max(0, min(blood - _blood_start, blood))
+            # A WARPED PERMANENT IS EXILED at the beginning of the end step (CR 702.185a): it
+            # leaves, and nothing dies -- no death trigger, no graveyard. Its combat draw was paid
+            # above. Its engines registered on arrival are not unregistered: a floor the other way
+            # for any warp card with a standing engine (Starwinder has none but the draw).
+            for _wc in warped_this_turn:
+                _at = next((i for i in range(len(battlefield) - 1, -1, -1)
+                            if len(battlefield[i]) > 12 and battlefield[i][12]
+                            and battlefield[i][12].get("card") is _wc), None)
+                if _at is not None:
+                    battlefield.pop(_at)
+                    creature_types.pop(_at)
+                    creature_flying.pop(_at)
+                _tl_w = _wc.get("type_line") or ""
+                _pi = next((i for i in range(len(battlefield_types) - 1, -1, -1)
+                            if battlefield_types[i] == _tl_w and battlefield_mv[i] == _wc["cmc"]),
+                           None)
+                if _pi is not None:
+                    for _lst in (battlefield_pips, battlefield_types, battlefield_mv,
+                                 battlefield_rooms):
+                        _lst.pop(_pi)
+                warp_exile.append(_wc)
+            warped_this_turn.clear()
             # THE ONE-TURN TOKEN COPIES LEAVE, at the end step, after they have
             # attacked and after their arrival payoffs have been counted. Placed
             # HERE on purpose: above `board_power_by_turn` below, so a board
