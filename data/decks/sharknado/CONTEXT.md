@@ -289,15 +289,15 @@ The games together: commanders first, wheels finish and do not start; slow start
 ## Studies
 
 <!-- ctx:gen studies -->
+- **059 approve** (pilot, deck-doctor, rules-question, goldfish) — open a study on sharknadow for starwinder... that warp looks compelling!!!! · 2026-12-07 · goldfish saw 1/1 named cards · “yes!  Mask out, Starwinder in.”
+- **058 no-change** (pilot, strategist, deck-doctor, log) — anthropological mission... does it fit Sharknado? open the study · 2026-12-06 · goldfish saw 0/1 named cards · “no chnage”
 - **057 no-change** (pilot, strategist, deck-doctor) — I just came up on a card "Trouble in Pairs" that looks possibly amazing in Shabraz · on `jaws-v1` · 2026-12-01 · goldfish saw 1/1 named cards · “no change on sharknado, keep it”
 - **056 approve** (pilot, strategist, deck-doctor) — is jaws-v1 good to go as the next version? the pilot: good to go, propose it · on `jaws-v1` · 2026-11-30 · “hell yes!!!! bro, sharknado and edgar are good to go, mfer!!! propose those too... we about to pimp out these decks sonn”
 - **055 no-change** (pilot, strategist, deck-doctor) — monologue tax in Shabraz!?!??! · on `jaws-v1` · 2026-11-29 · goldfish saw 1/1 named cards · “cool, no change.”
 - **054 no-change** (pilot, strategist, deck-doctor) — ok alhammerret's archive in sharknado.. doubles life, doubles card draw, which also doubles life.. .this one feels NASTY!!!! · on `jaws-v1` · 2026-11-29 · goldfish saw 1/1 named cards · “cool, no change.”
 - **053 no-change** (pilot, strategist, deck-doctor) — ok... chandra's ignition in sharknado!??!? · on `jaws-v1` · 2026-11-29 · goldfish saw 1/1 named cards · “no change on sharknado”
 - **052 no-change** (pilot, strategist, deck-doctor) — I have a spare swan song on hand :) would that improve/upgrade either shabraz or heliod!??! · on `jaws-v1` · 2026-11-29 · goldfish saw 0/1 named cards · “cool, no change.”
-- **051 no-change** (pilot, strategist, deck-doctor) — how about Mikaeus, the Lunarch for Shabraz... bring him in with some +1/+1 counters 4 or 5 easily with treasure's going... and then remove t · on `jaws-v1` · 2026-11-29 · goldfish saw 1/1 named cards · “no change on sharknado”
-- **050 no-change** (pilot, strategist) — nimble obstructionist a 3 drop bird crearture, flash and flying... cycling... counter target activated or triggered ability... it's protecti · on `jaws-v1` · 2026-11-28 · goldfish saw 1/1 named cards · “hold it, next card coming”
-- … 49 earlier: `manamap pilot study sharknado list`
+- … 51 earlier: `manamap pilot study sharknado list`
 <!-- /ctx:gen studies -->
 
 ## Change history

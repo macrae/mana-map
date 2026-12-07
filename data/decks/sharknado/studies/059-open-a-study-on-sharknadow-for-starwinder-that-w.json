@@ -1,0 +1,186 @@
+{
+  "id": "059",
+  "slug": "sharknado",
+  "branch": null,
+  "question": "open a study on sharknadow for starwinder... that warp looks compelling!!!!",
+  "opened": "2026-12-07",
+  "decided_at": "2026-12-07",
+  "cards": [
+    "Starwinder"
+  ],
+  "swap": {
+    "out": null,
+    "in": "Starwinder"
+  },
+  "contributions": [
+    {
+      "agent": "strategist",
+      "model": "sonnet",
+      "text": "Verdict: not a clear upgrade as a warp card, because the repeatable 4-mana warp doesn't work the way the pilot read it. I'd call it no change, or at most a conditional swap for a body-less 7-drop-class slot, and I'd rule-check it first.\n\n- Warp is not repeatable at 4. As I read the rules, the warp cost applies only to casting from hand. After the end-step exile you recast it from exile for its full {5}{U}{U}, so the warp cost is a one-shot. The \"draw each turn for 4\" line is therefore wrong. This is from memory of the warp rules and not from a fetched source, so it needs a rules query before the pilot relies on it (query-rules).\n- The warp turn is strong but isolated. Starwinder sits on the battlefield precombat, so a Shabraz hit draws that many cards. Shabraz also gets a counter and a life per card, and Krang doubles each draw-caused trigger. A 7-power hit tripled by Fiery Emancipation is 21 damage, and 21 draws are optional, so there is no decking risk. Willie Lumpkin and flying Humans draw on connect too. Starwinder itself has no haste and no evasion, so it doesn't swing the turn it's warped. Swiftfoot Boots gives it haste only on a 7-mana hardcast, where a ground 7/7 is easily chump-blocked. This is a burst needing Shabraz already on board, and it can't start the engine.\n- It competes with the protection plan and the A table. The warped body leaves at end step, so it never blocks. Game 009's lesson was to spend mana on flying blockers, and 4 mana for a creature that vanishes before the opponents' turns runs against it. Role assignment is per matchup (strategy:whos-the-beatdown), and at a table that beat us in 4 of 9 games by racing, the cheap permanent flyer matters more than a one-turn burst. The same text puts weight on who is faster: a Krenko or Purphoros table is the faster clock, so we are the control seat there.\n- Compared with the draw already in. Enduring Curiosity is a permanent flying body that draws on every creature that connects, and it works every turn. Mask of Memory draws on a hit and is a body-less equipment. Starwinder out-scales both only on the turns Shabraz is already huge, and by then the game is mostly won. That fits strategy:card-advantage.plan-draw: on-plan draw pays in bursts, and the deck already has several on-plan draw slots.\n- Counter and stax interactions. Starwinder is a creature spell, so Mana Drain and Counterspell can hit the opponents' answers to it, and Grand Abolisher keeps our own warp turn uncounterable. That's real, but it is the same support the engine already gets. A 4-mana tapped-out warp into an open blue opponent loses to a counterspell and gets no second chance, since the card is exiled on resolution.\n- No goldfish figure applies. The goldfish reads only a 7-mana 7/7 (facts S-f52c8f2f-04 and -06), so it can't price the warp turn or the damage trigger. The only support for \"this works\" is a scenario, and no stack exists for it.\n\nVerdict: no change by default. If the pilot still wants it, it should replace a body-less draw enchantment or a slow 6-to-7-drop top-end card, never a flying blocker or a protection spell.",
+      "cites": {
+        "facts": [
+          "S-f52c8f2f-04"
+        ],
+        "strategy": [
+          "strategy:card-advantage.plan-draw",
+          "strategy:whos-the-beatdown"
+        ],
+        "rules": []
+      },
+      "added_at": "2026-12-07T11:44:11-08:00",
+      "from": "/private/tmp/claude-501/s/374462763897/scratchpad/strat-059.md"
+    },
+    {
+      "agent": "deck-doctor",
+      "text": "Study 059: Starwinder into sharknado v3.1.0. My call is Starwinder in for Mask of Memory. It is a judgment on the deck's plan and is unproven. The goldfish is blind to warp and to the draw trigger, so no goldfish figure is cited, and no logged game has Starwinder in it. Weighed that way it is \"contested\", not a slam dunk. If you hold to \"clear upgrades only\", \"no change\" is still a valid answer.\n\n- Why it fits. The plan is to hit hard with a flying Shabraz and grow him through card draw. Starwinder draws once for each point of combat damage a creature of yours deals to a player. Warped for {2}{U}{U} before combat, it turns one Shabraz hit into a large draw, and each card drawn is a counter. Teferi's Ageless Insight and Bard double the cards, and Fiery Emancipation triples the damage. Enduring Curiosity and Mask draw a flat amount per hit, so it scales past both. Warped, it does nothing to defend you. Cast for its full {5}{U}{U}, it is a 7/7 with no evasion.\n- Primary cut: Mask of Memory. It fires on the same trigger, a creature dealing combat damage to a player, and study 058 already named it the weakest draw slot. No stack scenario uses it. What you lose: a 2-mana repeatable draw-2, discard-1 that also feeds Monument to Endurance, Inti, Conspiracy Theorist and Brallin. The curve's 2-drop becomes a 4. Two blue pips are added on top of the blue shortfall: deck-audit's colour-sources axis is UNDER, U has 34 sources against a target of 36. Cards played stays at 99 and lands stay at 37. Ramp is 13 against a target of 10-12, which leaves room for a slightly higher curve.\n- Alternate cut: Consecrated Sphinx. It is pip-neutral ({4}{U}{U} out, {U}{U} in) and also a top-end slot. What you lose: one of the 8 cards in the \"standing draw engine\" component, which measures 94.3% (deck-audit), and a flying body that keeps working. It is harder than Mask: stack 009 (009-sphinx-wheel-cleanup-kill) uses Sphinx, so this cut orphans stack 009.\n- Not proposed: Bard, Shark Typhoon and Teferi's Ageless Insight (your keeps) and Krang (new this version). The deck has no 7-drop to swap with Starwinder.\n- Open questions: after warp exiles it, can it only be cast from exile for the full 7, or can it be warped again? With Lizard Blades, Blade Historian or Akroma's Will, does the first-strike draw grow Shabraz before the regular-damage hit lands?\n- Gaps: no log entries (001-009 predate the card), and there is no goldfish or Forge reading for Starwinder.",
+      "cites": {
+        "facts": [],
+        "strategy": [],
+        "rules": []
+      },
+      "added_at": "2026-12-07T11:44:11-08:00",
+      "from": "/private/tmp/claude-501/s/374462763897/scratchpad/doc-059.md"
+    },
+    {
+      "agent": "rules-question",
+      "model": "haiku",
+      "text": "Q: once Starwinder is warped and exiled, can it be warped again from exile? A: No. CR 702.185a, verbatim: \"Warp [cost]\" means \"You may cast this card from your hand by paying [cost] rather than its mana cost\" and \"If this spell's warp cost was paid, exile the permanent this spell becomes at the beginning of the next end step. Its owner may cast this card after the current turn has ended for as long as it remains exiled.\" The warp cost is an alternative cost available only when casting from hand; a cast from exile pays the mana cost, {5}{U}{U}. Warp is a one-shot 4-mana turn, then a 7-mana recast.",
+      "cites": {
+        "facts": [],
+        "strategy": [],
+        "rules": [
+          "702.185a"
+        ]
+      },
+      "added_at": "2026-12-07T11:44:12-08:00",
+      "commands": [
+        "query-rules warp (702.185a)"
+      ],
+      "from": "/private/tmp/claude-501/s/374462763897/scratchpad/rules-059.md"
+    },
+    {
+      "agent": "data-analyst",
+      "model": "haiku",
+      "text": "GOLDFISH (one instrument, labelled; model taught warp + team_combat_draw in f14e263b): try sharknado --out \"Mask of Memory\" --in \"Starwinder\", 10,000 paired games per list. Coverage: sees 2 of 2. Read: trade -- 6 better, 5 worse, 7 no call (Holm). Better: extra cards by T8 21.4 -> 23.2 (+1.8 [+1.6, +2.0]); damage @T10 224.7 -> 232.8 (+8.1 [+4.3, +12.0]); killed by T6 22.7% -> 23.5% (+0.8 pts); board power @T6, hoard @T6, keep rule. Worse: stall 2 in a row 7.2% -> 8.0% (+0.8 pts); hand can act by T3 97.5% -> 97.0%; finisher wheel by T8 65.3% -> 64.6%; wheels cast by T10 1.99 -> 1.94; cards seen by T5 -0.1. No blockers, no removal, no opponents: it cannot see that the warped body never blocks, or a counterspell on the warp turn. Checks: colour sources U short by 2 after (unchanged).",
+      "cites": {
+        "facts": [],
+        "strategy": [],
+        "rules": [
+          "224.7",
+          "232.8"
+        ]
+      },
+      "added_at": "2026-12-07T11:57:36-08:00",
+      "commands": [
+        "try sharknado --out 'Mask of Memory' --in 'Starwinder'"
+      ],
+      "from": "/private/tmp/claude-501/s/374462763897/scratchpad/gf-059.md"
+    }
+  ],
+  "call": {
+    "decision": "approve",
+    "decided_by": [
+      "pilot",
+      "deck-doctor",
+      "rules-question",
+      "goldfish"
+    ],
+    "pilot_words": "yes!  Mask out, Starwinder in.",
+    "reading": "Starwinder replaces Mask of Memory, the deck doctor's pick: both draw on a creature's combat hit, and Starwinder draws as many cards as the hit deals, after Fiery Emancipation. Warp is a cast from hand only, so the four-mana turn is a one-shot and a later cast is the full seven. The strategist argued no change, since the warped body never blocks. The goldfish, taught warp and the draw before its read, called it a trade: more cards and damage, slightly more stalls.",
+    "at": "2026-12-07"
+  },
+  "slug_name": "open-a-study-on-sharknadow-for-starwinder-that-w",
+  "facts": [
+    {
+      "id": "S-f52c8f2f-01",
+      "kind": "record",
+      "text": "9 game(s): 0W 6L; how they ended: raced 4, combo 3, stalled 1, won 1",
+      "tier": "data",
+      "source": "log.jsonl + log_causes.json",
+      "as_of": "2026-11-12",
+      "n": 9,
+      "figure": {
+        "win": 0,
+        "loss": 6
+      }
+    },
+    {
+      "id": "S-f52c8f2f-02",
+      "kind": "deckcheck",
+      "text": "DeckCheck bracket 3 score 33/96 as of 2026-12-01",
+      "tier": "data",
+      "source": "deckcheck.json",
+      "as_of": "2026-12-01",
+      "figure": 33
+    },
+    {
+      "id": "S-f52c8f2f-03",
+      "kind": "recon",
+      "text": "recon as of 2026-11-20: Nobody builds Shabraz-first at scale on the PAIR. EDHREC's 3,974 Brallin//Shabraz decks are a wheel/discard deck in every filter the brief asked for: the Upgraded (bracket 3, 339 decks) page's top non-mana cards are Windfall 74%, Faithless Looting 70%, Frantic",
+      "tier": "coach",
+      "source": "deck_recon.json",
+      "as_of": "2026-11-20"
+    },
+    {
+      "id": "S-f52c8f2f-04",
+      "kind": "oracle",
+      "text": "Creature — Leviathan · {5}{U}{U} — Whenever a creature you control deals combat damage to a player, you may draw that many cards. Warp {2}{U}{U} (You may cast this card from your hand for its warp cost. Exile this creature at the beginning of the next end step, then you may cast it from exile on a later turn.)",
+      "tier": "data",
+      "source": "cards.csv",
+      "card": "Starwinder"
+    },
+    {
+      "id": "S-f52c8f2f-05",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: Faerie Mastermind (0.91), Jaws, Relentless Predator (0.90), Conspiracy Theorist (0.89)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "Starwinder",
+      "neighbours": [
+        {
+          "name": "Faerie Mastermind",
+          "score": 0.9101
+        },
+        {
+          "name": "Jaws, Relentless Predator",
+          "score": 0.9038
+        },
+        {
+          "name": "Conspiracy Theorist",
+          "score": 0.892
+        }
+      ]
+    },
+    {
+      "id": "S-f52c8f2f-06",
+      "kind": "coverage",
+      "text": "goldfish: seen",
+      "tier": "data",
+      "source": "model_coverage.card_state",
+      "card": "Starwinder",
+      "state": "seen",
+      "channels": [
+        "bodies"
+      ]
+    }
+  ],
+  "goldfish_coverage": {
+    "named": 1,
+    "seen": [
+      "Starwinder"
+    ],
+    "partial": [],
+    "dark": [],
+    "invisible": [],
+    "unknown": [],
+    "share": 1.0
+  },
+  "absent": [],
+  "decklist_sha256": "48a37719c5fd1e02c13be00a71183225a81619a19ae9620f8159f9de32199820",
+  "base_decklist_sha256": null,
+  "_meta": {
+    "v": 1,
+    "built_at": "2026-12-07T11:59:20-08:00",
+    "facts": 6
+  }
+}
