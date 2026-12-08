@@ -139,7 +139,7 @@ Three games are logged, all before v1.2.0. The Record block has the count. The p
 ## Studies
 
 <!-- ctx:gen studies -->
-- **021 open** (—) — discover package on chimil-v1 — 'everything except Monstrous Vortex looks great.. let's try them out in a discover package': Curator of Sun' · on `chimil-v1` · open · goldfish saw 5/5 named cards
+- **021 approve** (pilot, strategist, deck-doctor, data-analyst) — discover package on chimil-v1 — 'everything except Monstrous Vortex looks great.. let's try them out in a discover package': Curator of Sun' · on `chimil-v1` · 2026-12-08 · goldfish saw 5/5 named cards · “yes, Nursery and Egg in, pass on the rest”
 - **020 open** (—) — cascade and discover in Gishath — pilot after Oliver's Gruul cascade deck (2026-12-02): 'cascade triggers would be really good in Gishath… 1 · on `chimil-v1` · open
 - **019 no-change** (pilot, strategist) — Runic Armasaur (2/5, the best blocker, draws when opponents activate abilities) for something else · on `chimil-v1` · 2026-11-30 · goldfish saw 1/1 named cards · “no, we aren't losing onslaught”
 - **016 no-change** (pilot, strategist) — re-visit that early game... I want to get that early game back up, how do we do it without losing the power... we just want to not have an e · on `chimil-v1` · 2026-11-30 · “no change”
