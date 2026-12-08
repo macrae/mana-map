@@ -43,8 +43,8 @@
       "name": "spirit-v1",
       "opened": "2026-11-27",
       "why": "pilot 2026-11-27: 'I am now interested in openeing a branch investigathing the Call of the Spirit Dragon win condition' -- Call the Spirit Dragons and Scion of the Ur-Dragon, plus the black and white Dragons the win needs",
-      "state": "PROPOSED",
-      "state_why": "accepted as v1.4.0 — `deck-branch ur-dragon merge spirit-v1 --write` on the pilot's word",
+      "state": "PROPOSED · STALE",
+      "state_why": "the list has changed since it was proposed — re-run `net-change` and propose again, or `unstage` back to what was accepted",
       "base_moved": null,
       "proposal": {
         "at": "2026-11-28",
@@ -237,8 +237,8 @@
       },
       "base_version": 6,
       "size": 100,
-      "add": 17,
-      "out": 17,
+      "add": 18,
+      "out": 18,
       "cards": [
         {
           "name": "Ancient Gold Dragon",
@@ -333,10 +333,6 @@
           "is_new": false
         },
         {
-          "name": "Delighted Halfling",
-          "is_new": false
-        },
-        {
           "name": "Desolation of Smaug",
           "is_new": false
         },
@@ -355,6 +351,10 @@
         {
           "name": "Dragonspeaker Shaman",
           "is_new": false
+        },
+        {
+          "name": "Eladamri's Call",
+          "is_new": true
         },
         {
           "name": "Enlightened Tutor",
@@ -631,25 +631,22 @@
       ],
       "has_cards": true,
       "study": {
-        "id": "024",
-        "question": "yes, study Realmwalker and Black Market Connections and mirror entity -- changelings to help the early game without skimping on power, damage, lines, wincons: just be better, faster",
+        "id": "028",
+        "question": "these ar fascinating.. open a studi these recommendations piecemeal or in pairs/sets, plese -- set 4: more Dragon tutors (Sivitri, Dragon Master; Fierce Empath; Eladamri's Call)",
         "branch": "spirit-v1",
-        "file": "024-yes-study-realmwalker-and-black-market-connectio.json",
+        "file": "028-these-ar-fascinating-open-a-studi-these-recommen.json",
         "decision": "approve",
         "decided_by": [
           "pilot",
           "deck-doctor",
-          "goldfish"
+          "strategist"
         ],
-        "pilot_words": "yes, option 2, screen it first, no on Mirror Entity",
-        "decided_at": "2026-11-28",
-        "opened": "2026-11-28",
-        "swap": {
-          "out": null,
-          "in": "Realmwalker"
-        },
+        "pilot_words": "sure! Eladamri's Call for Halfling",
+        "decided_at": "2026-12-07",
+        "opened": "2026-12-07",
+        "swap": null,
         "goldfish_saw": [
-          3,
+          2,
           3
         ]
       },
@@ -676,7 +673,8 @@
         "reading": 0.9614,
         "shortfall": null
       },
-      "measured": true,
+      "measured": false,
+      "measured_why": "net_change.json describes an older list of this branch",
       "blind_spots": [
         "Call the Spirit Dragons",
         "Crux of Fate",
@@ -5103,6 +5101,74 @@
   ],
   "studies": [
     {
+      "id": "028",
+      "question": "these ar fascinating.. open a studi these recommendations piecemeal or in pairs/sets, plese -- set 4: more Dragon tutors (Sivitri, Dragon Master; Fierce Empath; Eladamri's Call)",
+      "branch": "spirit-v1",
+      "file": "028-these-ar-fascinating-open-a-studi-these-recommen.json",
+      "decision": "approve",
+      "decided_by": [
+        "pilot",
+        "deck-doctor",
+        "strategist"
+      ],
+      "pilot_words": "sure! Eladamri's Call for Halfling",
+      "decided_at": "2026-12-07",
+      "opened": "2026-12-07",
+      "swap": null,
+      "goldfish_saw": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "027",
+      "question": "these ar fascinating.. open a studi these recommendations piecemeal or in pairs/sets, plese -- set 3: black reanimation (Entomb, Necromancy, Reanimate, Bladewing the Risen)",
+      "branch": "spirit-v1",
+      "file": "027-these-ar-fascinating-open-a-studi-these-recommen.json",
+      "decision": "open",
+      "decided_by": [],
+      "pilot_words": "",
+      "decided_at": null,
+      "opened": "2026-12-07",
+      "swap": null,
+      "goldfish_saw": [
+        1,
+        4
+      ]
+    },
+    {
+      "id": "026",
+      "question": "these ar fascinating.. open a studi these recommendations piecemeal or in pairs/sets, plese -- set 2: a tutor that finds Call the Spirit Dragons (Pia, Aether Ascetic; Idyllic Tutor; Academy Rector)",
+      "branch": "spirit-v1",
+      "file": "026-these-ar-fascinating-open-a-studi-these-recommen.json",
+      "decision": "open",
+      "decided_by": [],
+      "pilot_words": "",
+      "decided_at": null,
+      "opened": "2026-12-07",
+      "swap": null,
+      "goldfish_saw": [
+        4,
+        4
+      ]
+    },
+    {
+      "id": "025",
+      "question": "these ar fascinating.. open a studi these recommendations piecemeal or in pairs/sets, plese -- set 1: Rivaz of the Claw + Scion of the Ur-Dragon (bin a Dragon, cast it back)",
+      "branch": "spirit-v1",
+      "file": "025-these-ar-fascinating-open-a-studi-these-recommen.json",
+      "decision": "open",
+      "decided_by": [],
+      "pilot_words": "",
+      "decided_at": null,
+      "opened": "2026-12-07",
+      "swap": null,
+      "goldfish_saw": [
+        1,
+        2
+      ]
+    },
+    {
       "id": "024",
       "question": "yes, study Realmwalker and Black Market Connections and mirror entity -- changelings to help the early game without skimping on power, damage, lines, wincons: just be better, faster",
       "branch": "spirit-v1",
@@ -6924,7 +6990,10 @@
   },
   "next": [
     "measured under an older simulator: goldfish, mana, benchmark — the figures were right when taken; `manamap pilot regen --slug ur-dragon` re-reads them when you want, never on its own",
-    "`spirit-v1` is PROPOSED as v1.4.0 — when the list is in the sleeves, `manamap pilot deck-branch ur-dragon merge spirit-v1 --write`",
+    "`spirit-v1` was proposed as v1.4.0 and the list has changed since — recompute its study's facts (`study ur-dragon facts <NNN> --write --force`), read them, and propose again with `--study`, or `deck-branch ur-dragon withdraw spirit-v1`",
+    "study 027 is open: these ar fascinating.. open a studi these recommendations piecemeal or — `manamap pilot study ur-dragon call 027 …`, then `install`",
+    "study 026 is open: these ar fascinating.. open a studi these recommendations piecemeal or — `manamap pilot study ur-dragon call 026 …`, then `install`",
+    "study 025 is open: these ar fascinating.. open a studi these recommendations piecemeal or — `manamap pilot study ur-dragon call 025 …`, then `install`",
     "diagnosis.json describes an older list — `/diagnose-deck ur-dragon`",
     "engine.json's reading was written for another list — `/engine-reading ur-dragon` rewrites it over the computed graph",
     "open questions routed: diagnose ×6, goldfish ×11, research-strategy ×6, resolve-stack ×11"
