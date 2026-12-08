@@ -139,15 +139,15 @@ Three games are logged, all before v1.2.0. The Record block has the count. The p
 ## Studies
 
 <!-- ctx:gen studies -->
+- **021 open** (—) — discover package on chimil-v1 — 'everything except Monstrous Vortex looks great.. let's try them out in a discover package': Curator of Sun' · on `chimil-v1` · open · goldfish saw 5/5 named cards
+- **020 open** (—) — cascade and discover in Gishath — pilot after Oliver's Gruul cascade deck (2026-12-02): 'cascade triggers would be really good in Gishath… 1 · on `chimil-v1` · open
 - **019 no-change** (pilot, strategist) — Runic Armasaur (2/5, the best blocker, draws when opponents activate abilities) for something else · on `chimil-v1` · 2026-11-30 · goldfish saw 1/1 named cards · “no, we aren't losing onslaught”
 - **016 no-change** (pilot, strategist) — re-visit that early game... I want to get that early game back up, how do we do it without losing the power... we just want to not have an e · on `chimil-v1` · 2026-11-30 · “no change”
 - **005 approve** (pilot, strategist, deck-doctor) — push the boundaries of this as an optimized bracket 3, 3 game changers, possibly some infinite combos, possibly some fun interesting unexpec · on `chimil-v1` · 2026-11-30 · “that's great! gishath is proposed!!!! this is banger bro, banger!”
 - **018 no-change** (pilot, strategist) — run a study on Belligerent Yearling in for Three Visits · on `chimil-v1` · 2026-11-29 · goldfish saw 2/2 named cards · “no change on yearling”
 - **017 decline** (pilot) — Nightshade Dryad for Three Visits (early game, study 016) · on `chimil-v1` · 2026-11-29 · goldfish saw 2/2 named cards · “no. what about dinos? we need dinos, this is a dino typal... don't bring me a druid lol”
 - **015 approve** (pilot, data-analyst, strategist) — Aura Shards for Arcane Signet (the third Game Changer slot; Garruk's Uprising is a keep) · on `chimil-v1` · 2026-11-29 · goldfish saw 1/2 named cards · “aura shards is goated, let's do it! (cut: Arcane Signet)”
-- **014 approve** (pilot, data-analyst) — Forest for Rockfall Vale (mana pass: red is the short colour) · on `chimil-v1` · 2026-11-29 · goldfish saw 2/2 named cards · “yes and yes!!!”
-- **013 approve** (pilot, data-analyst) — Forest for Rootbound Crag (mana pass: red is the short colour) · on `chimil-v1` · 2026-11-29 · goldfish saw 2/2 named cards · “yes and yes!!!”
-- … 11 earlier: `manamap pilot study gishath list`
+- … 13 earlier: `manamap pilot study gishath list`
 <!-- /ctx:gen studies -->
 
 ## Change history

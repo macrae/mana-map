@@ -1,0 +1,428 @@
+{
+  "id": "021",
+  "slug": "gishath",
+  "branch": "chimil-v1",
+  "question": "discover package on chimil-v1 — 'everything except Monstrous Vortex looks great.. let's try them out in a discover package': Curator of Sun's Creation, Dinosaur Egg, Hidden Caves (Nursery/Volcano/Courtyard)",
+  "opened": "2026-12-03",
+  "decided_at": null,
+  "cards": [
+    "Curator of Sun's Creation",
+    "Dinosaur Egg",
+    "Hidden Nursery",
+    "Hidden Volcano",
+    "Hidden Courtyard"
+  ],
+  "swap": null,
+  "contributions": [
+    {
+      "agent": "deck-doctor",
+      "text": "{\n \"reading\": \"The pilot asked where discover can be pushed further, then narrowed it to a package: Curator of Sun's Creation, Dinosaur Egg and the Hidden Caves, without Monstrous Vortex. chimil-v1 already has three discover cards, enumerated from the oracle text: Chimil (end-step discover 5), Trumpeting Carnosaur (ETB discover 5) and Pantlaza, Sun-Favored (whenever a Dinosaur enters, discover X = its toughness, once a turn). Pantlaza and Carnosaur both fire off a Gishath reveal, because they trigger on entering, not on casting. Four of the five package cards fit as one-for-one swaps. Hidden Courtyard does not fit, because it would replace the only basic Plains. The goldfish sees all eight cards but reads none of their discover text, so its rows (board power @T6 -1.2 [-1.6, -0.7], worse) price only the bodies and the tapped lands.\",\n \"log_entries_read\": [\n  \"001\",\n  \"002\"\n ],\n \"axes_engaged\": [\n  {\n   \"axis\": \"card-advantage\",\n   \"verdict\": \"weakness\",\n   \"measured\": {\n    \"value\": 6\n   },\n   \"reading\": \"Six counted draw cards against a target of ten. The audit flags five more it did not count. Every discover is a card that gets cast for free, so this is the axis the package feeds.\"\n  },\n  {\n   \"axis\": \"taplands\",\n   \"verdict\": \"strength\",\n   \"measured\": {\n    \"value\": 2\n   },\n   \"reading\": \"Two lands enter tapped with no condition. Two Caves would make it four, still under the ceiling of eight. A third Cave is not limited by this axis; the basic count limits it.\"\n  },\n  {\n   \"axis\": \"colour-sources\",\n   \"verdict\": \"weakness\",\n   \"measured\": {\n    \"value\": -12\n   },\n   \"reading\": \"Red is the short colour (24 against 36, from a mana_analysis the audit flags as stale). A Cave may only replace a basic of its own colour. Even then it is one fewer basic for Canopy Vista and Cinder Glade, which need two basics to enter untapped, and one fewer target for Prismatic Vista.\"\n  },\n  {\n   \"axis\": \"ramp\",\n   \"verdict\": \"adequate\",\n   \"measured\": {\n    \"value\": 18\n   },\n   \"reading\": \"18 ramp cards against a target of 10-12. Knight of the Stampede is the most expendable of the three cost reducers (Knight, Otepec Huntmaster, Urza's Incubator), so the Curator slot comes out of a suite that is over target.\"\n  },\n  {\n   \"axis\": \"mana-base\",\n   \"verdict\": \"adequate\",\n   \"measured\": {\n    \"value\": 36\n   },\n   \"reading\": \"36 lands. Every Cave swap here is land-for-land, so the count stays at 36.\"\n  }\n ],\n \"cut_candidates\": [\n  {\n   \"card\": \"Forest\",\n   \"why\": \"Pick for Hidden Nursery: one of five basic Forests. The Cave makes the same G and adds a late {4}{G}, tap, sacrifice: discover 4.\",\n   \"cost_of_cutting\": \"One green source now enters tapped, and the deck has one fewer basic Forest. Canopy Vista and Cinder Glade still have six basics to count. Skyshroud Claim, Nature's Lore, Three Visits and four fetches can still find four basic Forests plus Stomping Ground, Temple Garden, Canopy Vista and Cinder Glade. Goldfish, this swap alone: nothing the run can resolve.\",\n   \"orphans_stack\": [],\n   \"difficulty\": \"easy\"\n  },\n  {\n   \"card\": \"Exotic Orchard\",\n   \"why\": \"Runner-up for Hidden Nursery: its colours belong to the opponents, while the Cave's G is certain. It is not a basic, so the basic count would hold.\",\n   \"cost_of_cutting\": \"An untapped land that usually makes any colour, which matters for red, the short colour, becomes a tapped G-only land. It is a worse trade for colours than the Forest pick.\",\n   \"orphans_stack\": [],\n   \"difficulty\": \"contested\"\n  },\n  {\n   \"card\": \"Sunfrill Imitator\",\n   \"why\": \"Pick for Dinosaur Egg: both are cheap Dinosaurs, so Gishath can still reveal the slot. The Imitator is a 3/3 that only copies something once the board is already built. The Egg turns a wipe into a discover.\",\n   \"cost_of_cutting\": \"A 3-mana 3/3 that copies the best Dinosaur when it attacks. Goldfish, priced against a blind add: damage @T10 -3.2 [-5.9, -0.6] (no call), board power @T6 -0.4 [-0.4, -0.3] (worse), killed by T10 -0.5 pts [-0.6, -0.3] (worse).\",\n   \"orphans_stack\": [],\n   \"difficulty\": \"contested\"\n  },\n  {\n   \"card\": \"Drover of the Mighty\",\n   \"why\": \"Runner-up for Dinosaur Egg: same mana value, from a ramp suite at 18 against a target of 10-12.\",\n   \"cost_of_cutting\": \"A turn-two any-colour mana creature, and study 016 wanted the early game kept. Goldfish, priced against a blind add: damage @T10 -3.0 [-4.8, -1.2] (worse), board power @T6 -0.7 [-0.8, -0.6] (worse).\",\n   \"orphans_stack\": [],\n   \"difficulty\": \"contested\"\n  },\n  {\n   \"card\": \"Knight of the Stampede\",\n   \"why\": \"Pick for Curator of Sun's Creation: a 4-mana non-Dinosaur Human for a 4-mana non-Dinosaur Human. Knight is the third cost reducer in a ramp suite that is over target.\",\n   \"cost_of_cutting\": \"Dinosaur spells cost {2} less, tied with Urza's Incubator for the biggest discount in the deck (Otepec Huntmaster gives {1}). CONTEXT names it among the cards that cheapen the Dinosaurs. Goldfish, swap alone: hoard @T10, damage @T10, board power @T6 and both kill rows worse. That is the discount being lost; the Curator's doubling is dark to the model.\",\n   \"orphans_stack\": [],\n   \"difficulty\": \"painful\"\n  },\n  {\n   \"card\": \"Skyshroud Claim\",\n   \"why\": \"Runner-up for Curator: 4-mana ramp from a suite over target.\",\n   \"cost_of_cutting\": \"Two Forest cards untapped, which is a green fix (log 002 was a green-screw loss) and can fetch Stomping Ground or Cinder Glade for red. Goldfish, priced against a blind add: damage @T10 -7.0 [-9.5, -4.6], extra cards by T8 -0.23 [-0.27, -0.18], both worse. That is a dearer cut than Knight on damage.\",\n   \"orphans_stack\": [],\n   \"difficulty\": \"painful\"\n  },\n  {\n   \"card\": \"Mountain\",\n   \"why\": \"Pick for Hidden Volcano: same colour, so the red source count holds.\",\n   \"cost_of_cutting\": \"Leaves one basic Mountain. Red, the short colour, now has one source that enters tapped and that no fetch or Huatli can find. Six basics remain for Canopy Vista and Cinder Glade. Goldfish, this swap alone: nothing the run can resolve.\",\n   \"orphans_stack\": [],\n   \"difficulty\": \"contested\"\n  }\n ],\n \"add_candidates\": [\n  {\n   \"card\": \"Hidden Nursery\",\n   \"closes\": \"card-advantage\",\n   \"source\": \"prompt\",\n   \"why\": \"Rank 1. It costs the least for what it gives: a Forest that turns into a sorcery-speed discover 4 late, when the deck has spare mana and lands that are worth little. Discover 4 can hit Natural Order, Congregation at Dawn, Hulking Raptor or Garruk's Uprising, all cast for free. Cut: Forest (runner-up Exotic Orchard). Lands stay at 36; tapped lands go from 2 to 3. GOLDFISH: reads it as a tapped land only; the discover is dark (goldfish_profiles names the Hidden lands out of scope).\",\n   \"natural_cut\": \"Forest\",\n   \"bracket_delta\": {\n    \"before\": 3,\n    \"after\": 3\n   }\n  },\n  {\n   \"card\": \"Dinosaur Egg\",\n   \"closes\": \"card-advantage\",\n   \"source\": \"prompt\",\n   \"why\": \"Rank 2. A 2-mana Dinosaur, so it is in the reveal pool and is on the early board study 016 asked for. Evolve grows its toughness as bigger Dinosaurs arrive. When it dies, a wipe (the pilot's named weakness, logs 001 and 002) or the deck's own Blasphemous Act becomes a discover X = its toughness. Palani's Hatcher sacrifices 'an Egg' at the start of combat, and Dinosaur Egg is an Egg (needs a stack scenario). Cut: Sunfrill Imitator (runner-up Drover of the Mighty). GOLDFISH: sees a 0/3 body; evolve and the death discover are dark, so its board power @T6 and kill-row losses are a floor.\",\n   \"natural_cut\": \"Sunfrill Imitator\",\n   \"evidence\": {\n    \"combo_lines_opened\": [\n     {\n      \"cards\": [\n       \"Dinosaur Egg\",\n       \"Palani's Hatcher\"\n      ],\n      \"status\": \"needs a stack scenario\"\n     }\n    ]\n   },\n   \"bracket_delta\": {\n    \"before\": 3,\n    \"after\": 3\n   }\n  },\n  {\n   \"card\": \"Curator of Sun's Creation\",\n   \"closes\": \"card-advantage\",\n   \"source\": \"prompt\",\n   \"why\": \"Rank 3. The package's payoff: once a turn, whenever you discover, discover again for the same value. That turns Chimil into discover 5 twice, a Carnosaur reveal into two free spells, and Pantlaza's once-a-turn discover into two. It does nothing on its own. It needs one of three discover sources in play (Chimil, Pantlaza, Carnosaur), six with this package. It is a Human, so Gishath cannot reveal it, and the pilot has said he wants Dinosaurs (study 017). Cut: Knight of the Stampede (runner-up Skyshroud Claim). GOLDFISH: reads it as a vanilla 3/3; the doubling is dark. The swap-alone rows (worse on damage, board power and kill rows) measure Knight's lost discount, not Curator's value.\",\n   \"natural_cut\": \"Knight of the Stampede\",\n   \"bracket_delta\": {\n    \"before\": 3,\n    \"after\": 3\n   }\n  },\n  {\n   \"card\": \"Hidden Volcano\",\n   \"closes\": \"colour-sources\",\n   \"source\": \"prompt\",\n   \"why\": \"Rank 4, optional. It holds red as a red-for-red swap and adds a second Cave's discover 4. The cost is real on the short colour: the deck's red RR 5-6 drops (Carnosaur, Bonehoard, Kogla, Quartzwood, Etali Storm) are unaffected by a late tapped land, but early red (Otepec, Itzquinth) loses an untapped, fetchable basic. Cut: Mountain (no clean runner-up: replacing a Forest would cost green, the colour log 002 was screwed on). Two Caves is the ceiling: tapped lands go to 4 of 8, basics to 6. GOLDFISH: tapped land only; discover dark.\",\n   \"natural_cut\": \"Mountain\",\n   \"bracket_delta\": {\n    \"before\": 3,\n    \"after\": 3\n   }\n  }\n ],\n \"open_questions\": [\n  {\n   \"question\": \"With Roaming Throne naming Dinosaur, does Pantlaza's 'Do this only once each turn' allow a second discover from the doubled trigger? And does Curator's once-a-turn copy then stack on top?\",\n   \"settled_by\": \"resolve-stack\",\n   \"why_it_matters\": \"It sets how many discovers one Gishath reveal is worth with the package in. Roaming Throne already doubles Carnosaur's ETB discover.\"\n  },\n  {\n   \"question\": \"Can Palani's Hatcher's 'sacrifice an Egg' choose Dinosaur Egg over its own Egg tokens, and does the Egg's discover use its evolved toughness?\",\n   \"settled_by\": \"resolve-stack\",\n   \"why_it_matters\": \"If it works, the Egg becomes a repeatable, controlled discover rather than only wipe insurance.\"\n  },\n  {\n   \"question\": \"Model discover on permanents (ETB, death, Cave sacrifice, Curator's doubling, Pantlaza's X) so the goldfish can price this package.\",\n   \"settled_by\": \"goldfish\",\n   \"why_it_matters\": \"Every discover line in this package is dark today, so the rows only price the cost side.\"\n  }\n ],\n \"gaps\": [\n  \"Hidden Courtyard was declined: it could only replace the one basic Plains. That leaves no basic Plains for Prismatic Vista, makes the source for 1-mana white interaction (Swords, Path, Enlightened Tutor) enter tapped, and drops the deck to 5 basics. A third Cave fails on basics, not on the tapland count.\",\n  \"colour-sources reads from a mana_analysis.json computed on a different decklist (the audit's own note). Re-run mana-analysis on the branch before quoting per-colour figures.\",\n  \"No deck_recon.json for gishath, so no dated inclusion-rate evidence for any of these cards.\",\n  \"The goldfish marks all eight cards 'seen', but that covers their bodies and tapped-land status only. goldfish_profiles.py names permanent discover (ETB, death, activation, discover X) as out of scope, and Chimil's end-step discover is the only one modelled. The package screen (board power @T6 -1.2 [-1.6, -0.7], hoard @T10 -0.038 [-0.064, -0.013], both worse; 10 no call) is a floor, not a verdict.\",\n  \"None of the four adds is a Game Changer (cards.csv game_changer False). The bracket floor stays 3 with Aura Shards, Enlightened Tutor and Natural Order as the three.\",\n  \"Monstrous Vortex was dropped on the pilot's word and is not ranked.\"\n ]\n}",
+      "cites": {
+        "facts": [],
+        "strategy": [],
+        "rules": []
+      },
+      "added_at": "2026-12-03T13:54:37-08:00",
+      "from": "data/decks/gishath/.agent-out/deck-doctor-prescribe-study020.json"
+    }
+  ],
+  "call": {
+    "decision": "open",
+    "decided_by": [],
+    "pilot_words": "",
+    "reading": ""
+  },
+  "slug_name": "discover-package-on-chimil-v1-everything-except",
+  "facts": [
+    {
+      "id": "S-4e0ae010-01",
+      "kind": "record",
+      "text": "3 game(s): 1W 2L; how they ended: politics 2, won 1; not yet debriefed: 003",
+      "tier": "data",
+      "source": "log.jsonl + log_causes.json",
+      "as_of": "2026-10-29",
+      "n": 3,
+      "figure": {
+        "win": 1,
+        "loss": 2
+      }
+    },
+    {
+      "id": "S-4e0ae010-02",
+      "kind": "deckcheck",
+      "text": "DeckCheck bracket 3 score 36/96 as of 2026-11-06",
+      "tier": "data",
+      "source": "deckcheck.json",
+      "as_of": "2026-11-06",
+      "figure": 36
+    },
+    {
+      "id": "S-4e0ae010-03",
+      "kind": "oracle",
+      "text": "Creature — Human Artificer · {3}{R} — Whenever you discover, discover again for the same value. This ability triggers only once each turn.",
+      "tier": "data",
+      "source": "cards.csv",
+      "card": "Curator of Sun's Creation"
+    },
+    {
+      "id": "S-4e0ae010-04",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: Wrathful Raptors (0.91), Pantlaza, Sun-Favored (0.91), Sunfrill Imitator (0.88)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "Curator of Sun's Creation",
+      "neighbours": [
+        {
+          "name": "Wrathful Raptors",
+          "score": 0.907
+        },
+        {
+          "name": "Pantlaza, Sun-Favored",
+          "score": 0.9069
+        },
+        {
+          "name": "Sunfrill Imitator",
+          "score": 0.883
+        }
+      ]
+    },
+    {
+      "id": "S-4e0ae010-05",
+      "kind": "coverage",
+      "text": "goldfish: seen",
+      "tier": "data",
+      "source": "model_coverage.card_state",
+      "card": "Curator of Sun's Creation",
+      "state": "seen",
+      "channels": [
+        "bodies"
+      ]
+    },
+    {
+      "id": "S-4e0ae010-06",
+      "kind": "oracle",
+      "text": "Creature — Dinosaur Egg · {1}{G} — Evolve (Whenever a creature you control enters, if that creature has greater power or toughness than this creature, put a +1/+1 counter on this creature.) When this creature dies, you may discover X, where X is its toughness.",
+      "tier": "data",
+      "source": "cards.csv",
+      "card": "Dinosaur Egg"
+    },
+    {
+      "id": "S-4e0ae010-07",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: Pantlaza, Sun-Favored (0.82), Sunfrill Imitator (0.82), Ghalta and Mavren (0.82)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "Dinosaur Egg",
+      "neighbours": [
+        {
+          "name": "Pantlaza, Sun-Favored",
+          "score": 0.8238
+        },
+        {
+          "name": "Sunfrill Imitator",
+          "score": 0.8209
+        },
+        {
+          "name": "Ghalta and Mavren",
+          "score": 0.8175
+        }
+      ]
+    },
+    {
+      "id": "S-4e0ae010-08",
+      "kind": "coverage",
+      "text": "goldfish: seen",
+      "tier": "data",
+      "source": "model_coverage.card_state",
+      "card": "Dinosaur Egg",
+      "state": "seen",
+      "channels": [
+        "bodies"
+      ]
+    },
+    {
+      "id": "S-4e0ae010-09",
+      "kind": "oracle",
+      "text": "Land — Cave — This land enters tapped. {T}: Add {G}. {4}{G}, {T}, Sacrifice this land: Discover 4. Activate only as a sorcery. (Exile cards from the top of your library until you exile a nonland card with mana value 4 or less. Cast it without paying its mana cost or put it into your hand. Put the rest on the bott",
+      "tier": "data",
+      "source": "cards.csv",
+      "card": "Hidden Nursery"
+    },
+    {
+      "id": "S-4e0ae010-10",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: Jetmir's Garden (0.98), Path of Ancestry (0.96), Spire Garden (0.95)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "Hidden Nursery",
+      "neighbours": [
+        {
+          "name": "Jetmir's Garden",
+          "score": 0.9772
+        },
+        {
+          "name": "Path of Ancestry",
+          "score": 0.9618
+        },
+        {
+          "name": "Spire Garden",
+          "score": 0.9539
+        }
+      ]
+    },
+    {
+      "id": "S-4e0ae010-11",
+      "kind": "coverage",
+      "text": "goldfish: seen",
+      "tier": "data",
+      "source": "model_coverage.card_state",
+      "card": "Hidden Nursery",
+      "state": "seen",
+      "channels": [
+        "mana"
+      ]
+    },
+    {
+      "id": "S-4e0ae010-12",
+      "kind": "oracle",
+      "text": "Land — Cave — This land enters tapped. {T}: Add {R}. {4}{R}, {T}, Sacrifice this land: Discover 4. Activate only as a sorcery. (Exile cards from the top of your library until you exile a nonland card with mana value 4 or less. Cast it without paying its mana cost or put it into your hand. Put the rest on the bott",
+      "tier": "data",
+      "source": "cards.csv",
+      "card": "Hidden Volcano"
+    },
+    {
+      "id": "S-4e0ae010-13",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: Jetmir's Garden (0.97), Path of Ancestry (0.96), Spire Garden (0.95)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "Hidden Volcano",
+      "neighbours": [
+        {
+          "name": "Jetmir's Garden",
+          "score": 0.9742
+        },
+        {
+          "name": "Path of Ancestry",
+          "score": 0.9612
+        },
+        {
+          "name": "Spire Garden",
+          "score": 0.9528
+        }
+      ]
+    },
+    {
+      "id": "S-4e0ae010-14",
+      "kind": "coverage",
+      "text": "goldfish: seen",
+      "tier": "data",
+      "source": "model_coverage.card_state",
+      "card": "Hidden Volcano",
+      "state": "seen",
+      "channels": [
+        "mana"
+      ]
+    },
+    {
+      "id": "S-4e0ae010-15",
+      "kind": "oracle",
+      "text": "Land — Cave — This land enters tapped. {T}: Add {W}. {4}{W}, {T}, Sacrifice this land: Discover 4. Activate only as a sorcery. (Exile cards from the top of your library until you exile a nonland card with mana value 4 or less. Cast it without paying its mana cost or put it into your hand. Put the rest on the bott",
+      "tier": "data",
+      "source": "cards.csv",
+      "card": "Hidden Courtyard"
+    },
+    {
+      "id": "S-4e0ae010-16",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: Jetmir's Garden (0.98), Path of Ancestry (0.96), Temple Garden (0.94)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "Hidden Courtyard",
+      "neighbours": [
+        {
+          "name": "Jetmir's Garden",
+          "score": 0.9759
+        },
+        {
+          "name": "Path of Ancestry",
+          "score": 0.9573
+        },
+        {
+          "name": "Temple Garden",
+          "score": 0.9433
+        }
+      ]
+    },
+    {
+      "id": "S-4e0ae010-17",
+      "kind": "coverage",
+      "text": "goldfish: seen",
+      "tier": "data",
+      "source": "model_coverage.card_state",
+      "card": "Hidden Courtyard",
+      "state": "seen",
+      "channels": [
+        "mana"
+      ]
+    },
+    {
+      "id": "S-4e0ae010-18",
+      "kind": "decision",
+      "text": "decision 007 propose (2026-11-30)",
+      "tier": "coach",
+      "source": "decisions.jsonl",
+      "as_of": "2026-11-30"
+    },
+    {
+      "id": "S-4e0ae010-19",
+      "kind": "goldfish_profile",
+      "text": "goldfish, 5 of 5 named card(s) read: 2 rows better, 5 worse, 5 no call over 10000 paired games. No blockers, no removal, no opponents: the rows are one input, never the call.",
+      "tier": "data",
+      "source": "branches/chimil-v1/net_change.json",
+      "instrument": "goldfish",
+      "current": true,
+      "coverage_share": 1.0,
+      "n": 10000
+    },
+    {
+      "id": "S-4e0ae010-20",
+      "kind": "goldfish_row",
+      "text": "damage @T10: 112.48 -> 137.87, a change of +25.39 (+23%) [19.833, 30.9434] — better",
+      "tier": "data",
+      "source": "branches/chimil-v1/net_change.json#damage @T10",
+      "instrument": "goldfish",
+      "figure": 25.3882,
+      "ci95": [
+        19.833,
+        30.9434
+      ],
+      "measure": "damage @T10",
+      "verdict": "better"
+    },
+    {
+      "id": "S-4e0ae010-21",
+      "kind": "goldfish_row",
+      "text": "killed by T10: 98 games in 100 -> 96 in 100, a swing of 1 games per 100 [-0.0177, -0.0083] — worse",
+      "tier": "data",
+      "source": "branches/chimil-v1/net_change.json#killed by T10",
+      "instrument": "goldfish",
+      "figure": -0.013,
+      "ci95": [
+        -0.0177,
+        -0.0083
+      ],
+      "measure": "killed by T10",
+      "verdict": "worse"
+    },
+    {
+      "id": "S-4e0ae010-22",
+      "kind": "goldfish_row",
+      "text": "board power @T6: 22.61 -> 21.80, a change of -0.81 (-4%) [-1.2828, -0.3292] — worse",
+      "tier": "data",
+      "source": "branches/chimil-v1/net_change.json#board power @T6",
+      "instrument": "goldfish",
+      "figure": -0.806,
+      "ci95": [
+        -1.2828,
+        -0.3292
+      ],
+      "measure": "board power @T6",
+      "verdict": "worse"
+    },
+    {
+      "id": "S-4e0ae010-23",
+      "kind": "goldfish_row",
+      "text": "extra cards by T8: 3.23 -> 4.76, a change of +1.53 (+47%) [1.3628, 1.6972] — better",
+      "tier": "data",
+      "source": "branches/chimil-v1/net_change.json#extra cards by T8",
+      "instrument": "goldfish",
+      "figure": 1.53,
+      "ci95": [
+        1.3628,
+        1.6972
+      ],
+      "measure": "extra cards by T8",
+      "verdict": "better"
+    },
+    {
+      "id": "S-4e0ae010-24",
+      "kind": "goldfish_row",
+      "text": "missed drop by T5: no call — the gap of 0.018 is smaller than the 0.018 this run can resolve [-0.0304, -0.005] — noise",
+      "tier": "data",
+      "source": "branches/chimil-v1/net_change.json#missed drop by T5",
+      "instrument": "goldfish",
+      "figure": -0.0177,
+      "ci95": [
+        -0.0304,
+        -0.005
+      ],
+      "measure": "missed drop by T5",
+      "verdict": "noise"
+    },
+    {
+      "id": "S-4e0ae010-25",
+      "kind": "goldfish_row",
+      "text": "mulliganed: no call — the gap of 0.005 is smaller than the 0.015 this run can resolve [-0.015, 0.0056] — noise",
+      "tier": "data",
+      "source": "branches/chimil-v1/net_change.json#mulliganed",
+      "instrument": "goldfish",
+      "figure": -0.0047,
+      "ci95": [
+        -0.015,
+        0.0056
+      ],
+      "measure": "mulliganed",
+      "verdict": "noise"
+    }
+  ],
+  "goldfish_coverage": {
+    "named": 5,
+    "seen": [
+      "Curator of Sun's Creation",
+      "Dinosaur Egg",
+      "Hidden Nursery",
+      "Hidden Volcano",
+      "Hidden Courtyard"
+    ],
+    "partial": [],
+    "dark": [],
+    "invisible": [],
+    "unknown": [],
+    "share": 1.0
+  },
+  "absent": [
+    {
+      "card": "Curator of Sun's Creation",
+      "source": "deck_recon.json",
+      "why": "no dated recon"
+    },
+    {
+      "card": "Dinosaur Egg",
+      "source": "deck_recon.json",
+      "why": "no dated recon"
+    },
+    {
+      "card": "Hidden Nursery",
+      "source": "deck_recon.json",
+      "why": "no dated recon"
+    },
+    {
+      "card": "Hidden Volcano",
+      "source": "deck_recon.json",
+      "why": "no dated recon"
+    },
+    {
+      "card": "Hidden Courtyard",
+      "source": "deck_recon.json",
+      "why": "no dated recon"
+    }
+  ],
+  "decklist_sha256": "a8e095521fdaf095e941c7a36d6c8f9c749fbb0ea33717b0906fcbf76d1270c6",
+  "base_decklist_sha256": "d58a86fb118247cd6bde75b3694d2f449127ad54e57db553f60b4598cb1d77cb",
+  "_meta": {
+    "v": 1,
+    "built_at": "2026-12-03T13:41:00-08:00",
+    "facts": 25
+  }
+}
