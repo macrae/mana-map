@@ -23,12 +23,28 @@ from conftest import decklist_names
 from manamap import config
 from manamap.pilot import deck_edit
 
-SLUG = "meren-recursion"
 OUT = "Sol Ring"
-# CHOSEN FROM THE LIST, never pinned: V5 (2026-11-07) took Necromancy in and the edit this test
-# makes was refused as a duplicate. IN is the first of these the deck does not run.
+
+
+def _editable_black_deck():
+    """The subject is CHOSEN, never pinned: a deck edited in place (dev or bench —
+    a SLEEVED one is refused by `deck_edit.guard`) that runs Sol Ring and can cast
+    a black reanimation spell. meren-recursion was the subject until it was
+    sleeved (2026-12); the edit was then refused before the test began."""
+    from manamap.pilot import promote
+    for slug in ("valgavoth", "meren-recursion"):
+        if not (config.DECKS_DIR / slug / "decklist.txt").exists():
+            continue
+        if promote.stage(slug) in (promote.DEV, promote.BENCH) and OUT in decklist_names(slug):
+            return slug
+    return None
+
+
+SLUG = _editable_black_deck() or "valgavoth"
+# CHOSEN FROM THE LIST, never pinned: meren's V5 (2026-11-07) took Necromancy in and the edit
+# this test makes was refused as a duplicate. IN is the first of these the deck does not run.
 _LIST = config.DECKS_DIR / SLUG / "decklist.txt"
-_HAVE = decklist_names(SLUG)
+_HAVE = decklist_names(SLUG) if _LIST.exists() else set()
 IN = next(c for c in ("Necromancy", "Exhume", "Victimize", "Reanimate") if c not in _HAVE)
 REAL_ROOT = config.DECKS_DIR.parent.parent
 
@@ -82,6 +98,8 @@ def repo(tmp_path, monkeypatch):
 
 def test_save_version_is_the_list_then_its_version_list(repo):
     from manamap.pilot import deck_versions
+    assert _editable_black_deck(), ("no dev/bench deck runs Sol Ring and black — "
+                                    "repoint `_editable_black_deck`")
     before_versions = len(deck_versions.versions(SLUG))
     head = _git(repo, "rev-parse", "HEAD").strip()
     (repo / "docs" / "notes.md").write_text("an edit the pilot has not committed\n")

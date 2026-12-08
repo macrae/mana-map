@@ -77,6 +77,18 @@ def test_the_working_tree_does_not_stage_a_decklist_with_its_version_list():
         f"    make manuals && git add data/decks && git commit   # the record")
 
 
+# Commits already in history that broke the rule. History is not rewritten, so each
+# is named here with its cause; the cause is fixed at the source, never by adding
+# to this list. 2026-12-01: three releases swept a dirty versions.json into the
+# merge commit (release-branch step 6 said "commit the deck's paths"; it now names
+# versions.json as step 7's and commits with `--only`).
+KNOWN_BREAKS = {
+    "8637e090",   # heliod v2.0.0 (b3-v1)
+    "de611eac",   # edgar-vampires v3.1.0 (threat-v1)
+    "dd72e76a",   # sharknado v3.1.0 (jaws-v1)
+}
+
+
 @pytest.mark.regression
 def test_no_commit_in_recent_history_broke_the_protocol():
     """The same rule held at rest over what is already committed.
@@ -104,6 +116,8 @@ def test_no_commit_in_recent_history_broke_the_protocol():
         if not any(_slug_of(p, "versions.json") for p in paths):
             continue
         checked += 1
+        if rev[:8] in KNOWN_BREAKS:
+            continue
         bad = _violations(paths)
         assert not bad, (
             f"commit {rev[:12]} changed both the decklist and versions.json "

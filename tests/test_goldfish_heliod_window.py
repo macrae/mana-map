@@ -156,9 +156,22 @@ def test_a_fractional_fruition_rate_is_sampled_not_a_crash(monkeypatch):
 def test_the_engine_s_output_is_measured_and_its_opponent_draw_payoffs_pay(monkeypatch):
     """The group-hug engine is reported per turn after the flip, and the window's forced draws
     pay "whenever an opponent draws" payoffs. PROVED BY REMOVING THEM: blank Consecrated
-    Sphinx's draw on the sleeved list and the cards we draw on their turns fall."""
+    Sphinx's draw and the cards we draw on their turns fall.
+
+    THE SUBJECT IS BROUGHT, NOT ASSUMED (2026-12-08): Sphinx left the sleeved list with
+    v2.0.0 and nothing else carries `per_opponent_draw_our_draw`, so blanking it moved
+    nothing and the two arms read the same. Both arms now hold the SAME hundred, Sphinx in
+    for Counterspell (the goldfish never counters); only the payoff line differs."""
+    import copy
+
+    from manamap.pilot import candidates
     from manamap.pilot import goldfish_library as gl
-    on = goldfish.run("heliod", iterations=1500, seed=7, quiet=True, _band=False)["metrics"]
+    from manamap.pilot.common import load_deck_cards
+    doc = copy.deepcopy(load_deck_cards("heliod"))
+    assert any(c["name"] == "Counterspell" for c in doc["cards"]), "Counterspell left the list"
+    doc["cards"] = [c for c in doc["cards"] if c["name"] != "Counterspell"]
+    doc["cards"].append(dict(candidates._resolve("Consecrated Sphinx")))
+    on = goldfish.run("heliod", doc=doc, iterations=1500, seed=7, quiet=True, _band=False)["metrics"]
     h = on["heliod_window"]
     for key in ("spells", "mv", "saved", "drawn", "damage"):
         assert h[f"engine_{key}_by_turn"]["10"] is not None
@@ -166,7 +179,7 @@ def test_the_engine_s_output_is_measured_and_its_opponent_draw_payoffs_pay(monke
     real = gl.event_payoffs
     monkeypatch.setattr(gl, "event_payoffs",
                         lambda card: {**real(card), "per_opponent_draw_our_draw": 0})
-    off = goldfish.run("heliod", iterations=1500, seed=7, quiet=True, _band=False)["metrics"]
+    off = goldfish.run("heliod", doc=doc, iterations=1500, seed=7, quiet=True, _band=False)["metrics"]
     assert off["heliod_window"]["engine_drawn_by_turn"]["10"] < h["engine_drawn_by_turn"]["10"]
 
 

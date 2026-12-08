@@ -616,11 +616,12 @@ def test_a_wheel_refills_the_opponent_and_that_is_part_of_the_tax():
         # was Fiery Emancipation, a damage TRIPLER, and the "tax" read negative.
         # Any slot moves the whole damage figure (Brallin's pings ride on it),
         # so both arms now hold the SAME hundred and only the tax line differs:
-        # Needlehead with its trigger, against Needlehead without it. Negate
-        # makes the room, because the goldfish never counters.
+        # Needlehead with its trigger, against Needlehead without it. A counter
+        # makes the room, because the goldfish never counters (Negate until it
+        # left the list; Counterspell since 2026-12-08).
         d = copy.deepcopy(d)
-        assert any(c["name"] == "Negate" for c in d["cards"]), "Negate left the list"
-        d["cards"] = [c for c in d["cards"] if c["name"] != "Negate"]
+        assert any(c["name"] == "Counterspell" for c in d["cards"]), "Counterspell left the list"
+        d["cards"] = [c for c in d["cards"] if c["name"] != "Counterspell"]
         needle = dict(candidates._resolve("Razorkin Needlehead"))
         if not live:
             needle["oracle_text"] = "This creature has first strike during your turn."
@@ -635,6 +636,7 @@ def test_a_wheel_refills_the_opponent_and_that_is_part_of_the_tax():
     for c in blind["cards"]:
         t = c.get("oracle_text") or ""
         if ("discards their hand" in t or "discard your hand" in t
+                or "may discard their hand" in t
                 or "shuffles their hand" in t
                 or "all the cards in their hand" in t
                 or "all the cards in your hand" in t):
@@ -649,7 +651,10 @@ def test_a_wheel_refills_the_opponent_and_that_is_part_of_the_tax():
     # say "all the cards in your/their hand" (Tolarian Winds, Fateful Showdown,
     # Collective Defiance, Incendiary Command) — that wording joins the grep, the
     # floor stays at eight.
-    assert blinded >= 8, f"only {blinded} wheels blinded — the control is weak"
+    # 2026-12-08: jaws-v1 (v3.x) left six — Wheel of Fortune, Windfall, Magus of
+    # the Wheel, Jace's Archivist, Collective Defiance and Will of the Jeskai,
+    # whose "may discard their hand" joins the grep. The floor is the list.
+    assert blinded >= 6, f"only {blinded} wheels blinded — the control is weak"
     without_wheels = ping(plus_tax(blind)) - ping(plus_tax(blind, live=False))
 
     assert with_wheels > without_wheels + 0.4, (

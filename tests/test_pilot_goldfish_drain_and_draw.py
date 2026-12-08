@@ -321,9 +321,15 @@ def test_the_suite_it_counted_is_named():
     doc = goldfish.run("edgar-vampires", iterations=200, quiet=True)
     named = doc["meta"]["interaction_suite_counted"]
     assert len(named) >= 8, "edgar-vampires runs twelve interaction cards"
-    assert "Teferi's Protection" in named and "Deflecting Swat" in named, (
-        "the two cards the pilot's log says sat in hand all game must be in the "
-        "set the metric was measured against")
+    # The two cards the pilot's log says sat in hand all game must be in the set
+    # the metric was measured against — each of them the list still runs
+    # (Deflecting Swat left in v3.1.0; Teferi's Protection stays).
+    from manamap.pilot.card_search import deck_names
+    in_list = deck_names("edgar-vampires")
+    checked = [c for c in ("Teferi's Protection", "Deflecting Swat") if c in in_list]
+    assert checked, "neither card the log names is in the list — repoint this test"
+    for card in checked:
+        assert card in named, f"{card} is in the list but not in the counted suite"
 
 
 @requires_data

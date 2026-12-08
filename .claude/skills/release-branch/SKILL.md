@@ -61,14 +61,20 @@ no sourcing gate, no order list, nothing to reconcile before the merge.
    `context <slug> --check` says current.
 
 5. **The deck's own artifacts.** `prices <slug> --write` (the merge leaves the old list's
-   prices, INVALID); `deck-info <slug> --write`; `build-index`.
+   prices, INVALID); `sim-findings <slug> --write` if the deck has a `sim_findings.json`
+   (each run's held-card `played_share` is read against the CURRENT list — the 2026-12-01
+   releases left Edgar's and Sharknado's stale and the push gate caught it a week later);
+   `deck-info <slug> --write`; `build-index`.
    `deck-status <slug>` should now list only what was red before plus the agent files the
    merge genuinely stales (engine, tutors, prose) — those wait for `/engine-reading` and
    pilot-notes, and the commit message names them.
 
 6. **Check, then the merge commit.** `make check-deck SLUG=<slug>` (~1 min).
    `test_versions_json_matches_a_fresh_run` FAILS here by design: the list is uncommitted,
-   and the versions ledger is a separate commit. Commit the deck's paths plus
+   and the versions ledger is a separate commit. Commit the deck's paths **except
+   `versions.json`** (step 7 owns it; `git commit --only` with the paths named, never the
+   whole deck directory — all three 2026-12-01 releases swept a dirty `versions.json` into
+   this commit and broke `test_no_commit_in_recent_history_broke_the_protocol`) plus
    `data/decks/index.json` and `data/fleet/analytics.json`, with
    the swaps, the study's call and who decided in the message. **This commit mints the version.**
 

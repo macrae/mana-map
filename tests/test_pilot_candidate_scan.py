@@ -64,8 +64,9 @@ def test_converters_are_admitted_flagged_and_sorted_last_not_ranked_or_dropped(d
     assert all(not r["combos"]["infinite_with"] for r in drain[:first_flagged])
     assert all(r["combos"]["infinite_with"] for r in drain[first_flagged:])
     assert doc["dimensions"]["drain"]["flagged_infinite"] == len(drain) - first_flagged >= 2
-    # a plain death drain is unflagged and says why it is here
-    z = by["Zulaport Cutthroat"]
+    # a plain death drain is unflagged and says why it is here (Zulaport Cutthroat was
+    # this row until edgar v3.1.0 ran it, 2026-12-01)
+    z = by["Falkenrath Noble"]
     assert z["flags"] == {"death_drain": True, "converter": None} and "wincon:drain" in z["matched"]["roles"]
 
 
@@ -100,7 +101,8 @@ def test_the_threat_dimension_reads_printed_power_and_keywords(doc):
     # Butcher of Malakir is the same shape — a flying Vampire with a death drain.
     vr = threat["Butcher of Malakir"]
     assert vr["power"] == 5 and vr["matched"]["keywords"] == ["Flying"] and vr["flags"]["typal"] and vr["flags"]["death_drain"]
-    assert threat["Malakir Bloodwitch"]["flags"]["typal"] is True
+    # (Malakir Bloodwitch was this row until edgar v3.1.0 ran it.)
+    assert threat["Patron of the Vein"]["flags"]["typal"] is True
     assert "Twilight Prophet" not in threat, "a 2/4 is not big; it is a drain and draw card"
     assert all(r["power"] is not None and r["power"] >= cs.THREAT_MIN_POWER for r in threat.values())
 
