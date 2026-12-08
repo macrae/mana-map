@@ -207,6 +207,7 @@ Standing keep: [Kokusho, the Evening Star](https://manamap.seanmacrae.com/viz/in
 
 <!-- ctx:gen record -->
 - **1 game(s):** 0 won, 1 lost · 2026-12-02 to 2026-12-02
+- **How games ended:** politics 1
 - **Not yet read:** 001
 <!-- /ctx:gen record -->
 
