@@ -22,7 +22,9 @@
       "mana",
       "benchmark"
     ],
-    "invalid": [],
+    "invalid": [
+      "CONTEXT.md"
+    ],
     "verified": true,
     "missing": [
       "brief"
@@ -2567,6 +2569,35 @@
   ],
   "studies": [
     {
+      "id": "021",
+      "question": "discover package on chimil-v1 — 'everything except Monstrous Vortex looks great.. let's try them out in a discover package': Curator of Sun's Creation, Dinosaur Egg, Hidden Caves (Nursery/Volcano/Courtyard)",
+      "branch": "chimil-v1",
+      "file": "021-discover-package-on-chimil-v1-everything-except.json",
+      "decision": "open",
+      "decided_by": [],
+      "pilot_words": "",
+      "decided_at": null,
+      "opened": "2026-12-03",
+      "swap": null,
+      "goldfish_saw": [
+        5,
+        5
+      ]
+    },
+    {
+      "id": "020",
+      "question": "cascade and discover in Gishath — pilot after Oliver's Gruul cascade deck (2026-12-02): 'cascade triggers would be really good in Gishath… 100% look at it. Gishath reveals dinosaurs, they come in, they cascade or discover, more dinosaurs come in.' Research only.",
+      "branch": "chimil-v1",
+      "file": "020-cascade-and-discover-in-gishath-pilot-after-oliv.json",
+      "decision": "open",
+      "decided_by": [],
+      "pilot_words": "",
+      "decided_at": null,
+      "opened": "2026-12-03",
+      "swap": null,
+      "goldfish_saw": null
+    },
+    {
       "id": "019",
       "question": "Runic Armasaur (2/5, the best blocker, draws when opponents activate abilities) for something else",
       "branch": "chimil-v1",
@@ -4145,9 +4176,12 @@
     ]
   },
   "next": [
+    "1 artifact(s) fail their own gate (CONTEXT.md) — `deck-status gishath` names them; fix before anything else reads them",
     "measured under an older simulator: goldfish, mana, benchmark — the figures were right when taken; `manamap pilot regen --slug gishath` re-reads them when you want, never on its own",
     "1 logged game(s) not yet debriefed (003) — `/debrief gishath`",
     "`chimil-v1` is PROPOSED as v1.3.0 — when the list is in the sleeves, `manamap pilot deck-branch gishath merge chimil-v1 --write`",
+    "study 021 is open: discover package on chimil-v1 — 'everything except Monstrous Vortex lo — `manamap pilot study gishath call 021 …`, then `install`",
+    "study 020 is open: cascade and discover in Gishath — pilot after Oliver's Gruul cascade d — `manamap pilot study gishath call 020 …`, then `install`",
     "diagnosis.json describes an older list — `/diagnose-deck gishath`",
     "engine.json's reading was written for another list — `/engine-reading gishath` rewrites it over the computed graph",
     "open questions routed: diagnose ×2, goldfish ×4, research-strategy ×2, resolve-stack ×10"

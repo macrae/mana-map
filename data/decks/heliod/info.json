@@ -16,8 +16,15 @@
     "complete": 18,
     "of": 19,
     "stale": [],
-    "older_model": [],
-    "invalid": [],
+    "older_model": [
+      "goldfish",
+      "mana",
+      "benchmark"
+    ],
+    "invalid": [
+      "CONTEXT.md",
+      "rating.json"
+    ],
     "verified": true,
     "missing": [
       "brief"
@@ -2921,6 +2928,22 @@
   ],
   "studies": [
     {
+      "id": "012",
+      "question": "Heliod shouldn't only do the Approach thing — what other engines fit: symmetric 'all players draw' cards that feed Smothering Tithe and the flipped discount, paid off by X spells sized by the discount (Mathemagics + Psychosis Crawler, Walking Ballista) — fun, forced massive card draw, make them pay. Research only; more games before any change.",
+      "branch": null,
+      "file": "012-heliod-shouldn-t-only-do-the-approach-thing-what.json",
+      "decision": "open",
+      "decided_by": [],
+      "pilot_words": "",
+      "decided_at": null,
+      "opened": "2026-12-03",
+      "swap": null,
+      "goldfish_saw": [
+        3,
+        4
+      ]
+    },
+    {
       "id": "011",
       "question": "Live Long and Prosper a 7 drop for Heliod that doubles life, no maximum hand size... extra life is a big benefit of this card; it's a star trek card, which is why it's not in my database yet",
       "branch": "b3-v1",
@@ -3615,24 +3638,26 @@
     "release": "v2.0.0"
   },
   "record": {
-    "games": 3,
-    "win": 1,
+    "games": 4,
+    "win": 2,
     "loss": 2,
     "draw": 0,
-    "last_played": "2026-11-03",
+    "last_played": "2026-12-02",
     "first_played": "2026-08-28",
     "undebriefed": [
-      "003"
+      "003",
+      "004"
     ],
     "causes": {
       "001": "removal",
       "002": "combo",
-      "003": "won"
+      "003": "won",
+      "004": "won"
     },
     "cause_counts": {
       "combo": 1,
       "removal": 1,
-      "won": 1
+      "won": 2
     },
     "feel": {},
     "feel_n": 0,
@@ -4285,7 +4310,10 @@
     ]
   },
   "next": [
-    "1 logged game(s) not yet debriefed (003) — `/debrief heliod`",
+    "2 artifact(s) fail their own gate (CONTEXT.md, rating.json) — `deck-status heliod` names them; fix before anything else reads them",
+    "measured under an older simulator: goldfish, mana, benchmark — the figures were right when taken; `manamap pilot regen --slug heliod` re-reads them when you want, never on its own",
+    "2 logged game(s) not yet debriefed (003, 004) — `/debrief heliod`",
+    "study 012 is open: Heliod shouldn't only do the Approach thing — what other engines fit:  — `manamap pilot study heliod call 012 …`, then `install`",
     "open questions routed: diagnose ×2, goldfish ×3, parser ×2, research-strategy ×1, resolve-stack ×9"
   ],
   "_note": "Written by `deck-info --write`. The version block is deliberately absent: it is a git walk, and a committed copy is one commit behind forever. The deck page reads versions.json instead."

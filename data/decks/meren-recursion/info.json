@@ -16,10 +16,12 @@
     "complete": 18,
     "of": 19,
     "stale": [],
-    "older_model": [],
-    "invalid": [
-      "rating.json"
+    "older_model": [
+      "goldfish",
+      "mana",
+      "benchmark"
     ],
+    "invalid": [],
     "verified": true,
     "missing": [
       "sim"
@@ -1823,6 +1825,30 @@
     }
   ],
   "studies": [
+    {
+      "id": "038",
+      "question": "it is a real candidate... does it replace an existing mill card because it does it better (does it replace six) or is it an additional mill body and we cut a different card in a different mechanic???",
+      "branch": null,
+      "file": "038-it-is-a-real-candidate-does-it-replace-an-existi.json",
+      "decision": "no-change",
+      "decided_by": [
+        "pilot",
+        "strategist",
+        "deck-doctor",
+        "log"
+      ],
+      "pilot_words": "no change",
+      "decided_at": "2026-12-06",
+      "opened": "2026-12-06",
+      "swap": {
+        "out": null,
+        "in": "Aftermath Analyst"
+      },
+      "goldfish_saw": [
+        2,
+        2
+      ]
+    },
     {
       "id": "037",
       "question": "Cauldron of Souls on hulk-v1 — 'check cauldron of souls for a place.. pretty goated artifact for wipe protection and accelerating experience counters :)'",
@@ -3762,7 +3788,7 @@
     ]
   },
   "next": [
-    "1 artifact(s) fail their own gate (rating.json) — `deck-status meren-recursion` names them; fix before anything else reads them",
+    "measured under an older simulator: goldfish, mana, benchmark — the figures were right when taken; `manamap pilot regen --slug meren-recursion` re-reads them when you want, never on its own",
     "1 logged game(s) not yet debriefed (001) — `/debrief meren-recursion`",
     "branch `hulk-v1` is open (latest study 037) — keep staging, or `manamap pilot deck-branch meren-recursion propose hulk-v1 --study <NNN>` on the pilot's word, or `withdraw`",
     "study 033 is open: Meren: mana and draw felt short and the top end can be bigger, more vo — `manamap pilot study meren-recursion call 033 …`, then `install`",
