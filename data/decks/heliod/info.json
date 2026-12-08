@@ -21,10 +21,7 @@
       "mana",
       "benchmark"
     ],
-    "invalid": [
-      "CONTEXT.md",
-      "rating.json"
-    ],
+    "invalid": [],
     "verified": true,
     "missing": [
       "brief"
@@ -4310,7 +4307,6 @@
     ]
   },
   "next": [
-    "2 artifact(s) fail their own gate (CONTEXT.md, rating.json) — `deck-status heliod` names them; fix before anything else reads them",
     "measured under an older simulator: goldfish, mana, benchmark — the figures were right when taken; `manamap pilot regen --slug heliod` re-reads them when you want, never on its own",
     "2 logged game(s) not yet debriefed (003, 004) — `/debrief heliod`",
     "study 012 is open: Heliod shouldn't only do the Approach thing — what other engines fit:  — `manamap pilot study heliod call 012 …`, then `install`",
