@@ -139,10 +139,10 @@ The pilot's own words are the source here. The record above has the tally; games
 ## Studies
 
 <!-- ctx:gen studies -->
+- **025 approve** (pilot, deck-doctor, strategist) — these ar fascinating.. open a studi these recommendations piecemeal or in pairs/sets, plese -- set 1: Rivaz of the Claw + Scion of the Ur-Dr · on `spirit-v1` · 2026-12-08 · goldfish saw 1/2 named cards · “yes,  Rivaz for Skyshroud Claim”
 - **028 approve** (pilot, deck-doctor, strategist) — these ar fascinating.. open a studi these recommendations piecemeal or in pairs/sets, plese -- set 4: more Dragon tutors (Sivitri, Dragon Ma · on `spirit-v1` · 2026-12-07 · goldfish saw 2/3 named cards · “sure! Eladamri's Call for Halfling”
 - **027 open** (—) — these ar fascinating.. open a studi these recommendations piecemeal or in pairs/sets, plese -- set 3: black reanimation (Entomb, Necromancy, · on `spirit-v1` · open · goldfish saw 1/4 named cards
 - **026 open** (—) — these ar fascinating.. open a studi these recommendations piecemeal or in pairs/sets, plese -- set 2: a tutor that finds Call the Spirit Dra · on `spirit-v1` · open · goldfish saw 4/4 named cards
-- **025 open** (—) — these ar fascinating.. open a studi these recommendations piecemeal or in pairs/sets, plese -- set 1: Rivaz of the Claw + Scion of the Ur-Dr · on `spirit-v1` · open · goldfish saw 1/2 named cards
 - **024 approve** (pilot, deck-doctor, goldfish) — yes, study Realmwalker and Black Market Connections and mirror entity -- changelings to help the early game without skimping on power, damag · on `spirit-v1` · 2026-11-28 · goldfish saw 3/3 named cards · “yes, option 2, screen it first, no on Mirror Entity”
 - **023 approve** (pilot, deck-doctor) — here's a white/black/red 4 cmc drop that doubles ETB damage!!! -- Neriv, Heart of the Storm on spirit-v1 · on `spirit-v1` · 2026-11-28 · goldfish saw 1/1 named cards · “call of the spirit dragon gives indestructible, mithril coat can cut... keep lathliss, drop mithril for Neriv!!!”
 - **022 no-change** (deck-doctor) — ehhh.. the jump-start is weak... 5 color, fixer for call... sure open a quick study... -- Niv-Mizzet, Supreme on spirit-v1 · on `spirit-v1` · 2026-11-28 · goldfish saw 1/1 named cards · “cool... any specifici color dragon we are short on, or two colors we are short on???”

@@ -237,8 +237,8 @@
       },
       "base_version": 6,
       "size": 100,
-      "add": 18,
-      "out": 18,
+      "add": 19,
+      "out": 19,
       "cards": [
         {
           "name": "Ancient Gold Dragon",
@@ -485,6 +485,10 @@
           "is_new": false
         },
         {
+          "name": "Rivaz of the Claw",
+          "is_new": true
+        },
+        {
           "name": "Roiling Dragonstorm",
           "is_new": false
         },
@@ -515,10 +519,6 @@
         {
           "name": "Shadrix Silverquill",
           "is_new": true
-        },
-        {
-          "name": "Skyshroud Claim",
-          "is_new": false
         },
         {
           "name": "Smaug the Magnificent",
@@ -631,23 +631,23 @@
       ],
       "has_cards": true,
       "study": {
-        "id": "028",
-        "question": "these ar fascinating.. open a studi these recommendations piecemeal or in pairs/sets, plese -- set 4: more Dragon tutors (Sivitri, Dragon Master; Fierce Empath; Eladamri's Call)",
+        "id": "025",
+        "question": "these ar fascinating.. open a studi these recommendations piecemeal or in pairs/sets, plese -- set 1: Rivaz of the Claw + Scion of the Ur-Dragon (bin a Dragon, cast it back)",
         "branch": "spirit-v1",
-        "file": "028-these-ar-fascinating-open-a-studi-these-recommen.json",
+        "file": "025-these-ar-fascinating-open-a-studi-these-recommen.json",
         "decision": "approve",
         "decided_by": [
           "pilot",
           "deck-doctor",
           "strategist"
         ],
-        "pilot_words": "sure! Eladamri's Call for Halfling",
-        "decided_at": "2026-12-07",
+        "pilot_words": "yes,  Rivaz for Skyshroud Claim",
+        "decided_at": "2026-12-08",
         "opened": "2026-12-07",
         "swap": null,
         "goldfish_saw": [
-          2,
-          3
+          1,
+          2
         ]
       },
       "objective": {
@@ -5101,6 +5101,26 @@
   ],
   "studies": [
     {
+      "id": "025",
+      "question": "these ar fascinating.. open a studi these recommendations piecemeal or in pairs/sets, plese -- set 1: Rivaz of the Claw + Scion of the Ur-Dragon (bin a Dragon, cast it back)",
+      "branch": "spirit-v1",
+      "file": "025-these-ar-fascinating-open-a-studi-these-recommen.json",
+      "decision": "approve",
+      "decided_by": [
+        "pilot",
+        "deck-doctor",
+        "strategist"
+      ],
+      "pilot_words": "yes,  Rivaz for Skyshroud Claim",
+      "decided_at": "2026-12-08",
+      "opened": "2026-12-07",
+      "swap": null,
+      "goldfish_saw": [
+        1,
+        2
+      ]
+    },
+    {
       "id": "028",
       "question": "these ar fascinating.. open a studi these recommendations piecemeal or in pairs/sets, plese -- set 4: more Dragon tutors (Sivitri, Dragon Master; Fierce Empath; Eladamri's Call)",
       "branch": "spirit-v1",
@@ -5150,22 +5170,6 @@
       "goldfish_saw": [
         4,
         4
-      ]
-    },
-    {
-      "id": "025",
-      "question": "these ar fascinating.. open a studi these recommendations piecemeal or in pairs/sets, plese -- set 1: Rivaz of the Claw + Scion of the Ur-Dragon (bin a Dragon, cast it back)",
-      "branch": "spirit-v1",
-      "file": "025-these-ar-fascinating-open-a-studi-these-recommen.json",
-      "decision": "open",
-      "decided_by": [],
-      "pilot_words": "",
-      "decided_at": null,
-      "opened": "2026-12-07",
-      "swap": null,
-      "goldfish_saw": [
-        1,
-        2
       ]
     },
     {
@@ -6993,7 +6997,6 @@
     "`spirit-v1` was proposed as v1.4.0 and the list has changed since — recompute its study's facts (`study ur-dragon facts <NNN> --write --force`), read them, and propose again with `--study`, or `deck-branch ur-dragon withdraw spirit-v1`",
     "study 027 is open: these ar fascinating.. open a studi these recommendations piecemeal or — `manamap pilot study ur-dragon call 027 …`, then `install`",
     "study 026 is open: these ar fascinating.. open a studi these recommendations piecemeal or — `manamap pilot study ur-dragon call 026 …`, then `install`",
-    "study 025 is open: these ar fascinating.. open a studi these recommendations piecemeal or — `manamap pilot study ur-dragon call 025 …`, then `install`",
     "diagnosis.json describes an older list — `/diagnose-deck ur-dragon`",
     "engine.json's reading was written for another list — `/engine-reading ur-dragon` rewrites it over the computed graph",
     "open questions routed: diagnose ×6, goldfish ×11, research-strategy ×6, resolve-stack ×11"
