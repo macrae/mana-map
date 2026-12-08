@@ -549,8 +549,13 @@ MODEL_ASSUMPTIONS = [
     "ritual, a draw spell, a discover spell, a storm spell, a pump or token "
     "copy (with a board, under model_combat), or a body. Any other hit goes "
     "to HAND and is cast later at full cost — a floor. The rest go to the "
-    "bottom in a random order. A permanent's discover (the Hidden lands, an "
-    "ETB, a death) and discover X are not read.",
+    "bottom in a random order. A PERMANENT'S DISCOVER since 2026-12-08: an "
+    "entry's ('When this creature enters, [if you cast it,] discover N', on a "
+    "cast and on Gishath's put-onto), Pantlaza's (a Dinosaur's entry, X = its "
+    "toughness, once a turn), Curator of Sun's Creation's (discover again, "
+    "once a turn) and a Hidden Cave's (sacrificed after combat on spare mana, "
+    "ROCK_SAC_MIN_MANA, authored). A death's discover (Dinosaur Egg), an "
+    "attack's or a hit's, and every other discover X are not read.",
     "CASCADE, always on, the card's OWN keyword only (grants are not read). "
     "Every cast — paid, free or a cascade hit's own — walks to the first "
     "nonland card with mana value STRICTLY LESS and casts it free through the "

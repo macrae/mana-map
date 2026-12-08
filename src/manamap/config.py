@@ -1528,6 +1528,12 @@ CUMULATIVE_UPKEEP_MAX_AGE = 3
 #: AUTHORED (2026-11-04). The mana a deck must still have after sacrificing a rock or a land for a
 #: card (Mind Stone, Fiery Islet). Below this the mana is worth more than the card.
 ROCK_SAC_MIN_MANA = 7
+#: AUTHORED (2026-12-08, gishath study 021). The mana a deck must still make after sacrificing a
+#: Hidden Cave for its discover 4 ("{4}{C}, {T}, Sacrifice this land: Discover 4"). Lower than
+#: ROCK_SAC_MIN_MANA because the Cave buys a free SPELL of mana value 4 or less, not one card: a
+#: pilot cracks it with six lands and the mana spare. Under ROCK_SAC_MIN_MANA it fired 3 times in
+#: 800 games on chimil-v1 -- a Cave that is never cracked is a channel placed where it cannot fire.
+CAVE_SAC_MIN_MANA = 5
 #: A DRAW THE SIZE OF THE HAND (Live Long and Prosper, 2026-11-27) is cast only with at least this
 #: many other cards held. AUTHORED: a pilot holds a seven-mana "draw your hand" for a full grip.
 DRAW_HAND_MIN = 4

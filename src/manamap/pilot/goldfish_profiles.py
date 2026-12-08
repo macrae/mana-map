@@ -5227,6 +5227,33 @@ _DRAW_COUNTER_TOKEN_RE = re.compile(
 _EXTRA_LAND_DROP_RE = re.compile(
     r"you may play (an|two) additional lands? on each of your turns", re.I)
 _END_STEP_DISCOVER_RE = re.compile(r"at the beginning of your end step, discover (\d+)", re.I)
+#: A PERMANENT'S DISCOVER (2026-12-08, gishath study 021). Corpus sweep that day: 27 permanents
+#: say "discover"; four shapes are read here, the rest are named and dark.
+#:   ENTRY, "When this <type> enters, [if you cast it,] discover N": Trumpeting Carnosaur (5),
+#:     Geological Appraiser (3, cast only), Etali's Favor (3). The free cast and the put-onto
+#:     (Gishath's reveal) both fire it, the cast-only clause only the cast.
+#:   PANTLAZA, SUN-FAVORED, the one card: "Whenever Pantlaza or another Dinosaur you control
+#:     enters, you may discover X, where X is that creature's toughness. Do this only once each
+#:     turn." A Dinosaur TOKEN carries no toughness the entry path keeps: a floor.
+#:   CURATOR OF SUN'S CREATION, the one card: "Whenever you discover, discover again for the same
+#:     value. This ability triggers only once each turn."
+#:   THE HIDDEN CAVES (Nursery, Volcano, Courtyard, Cataract, Necropolis): "{4}{C}, {T}, Sacrifice
+#:     this land: Discover 4. Activate only as a sorcery." Spent after combat on mana the turn
+#:     did not use, under the rock-and-land sacrifice rule (ROCK_SAC_MIN_MANA, AUTHORED).
+#: DARK, named: a death's discover (Dinosaur Egg, Primordial Gnawer, Digsite Conservator — the
+#: goldfish has no removal and no wipe), an attack's or a hit's (Caparocti, Scalesoul Gnome, Aloy),
+#: an activation off the yard or counters (Ellie and Alan, Buried Treasure, Long-Range Sensor,
+#: Swashbuckler's Whip), a cast trigger's (Monstrous Vortex), Franklin Richards, Quintorius Kand.
+_ETB_DISCOVER_RE = re.compile(r"When this \w+ enters, (if you cast it, )?discover (\d+)\.", re.I)
+_DINO_ENTER_DISCOVER_RE = re.compile(
+    r"Whenever [^.]{1,40} or another Dinosaur you control enters, you may discover X, where X is "
+    r"that creature's toughness\. Do this only once each turn", re.I)
+_DISCOVER_AGAIN_RE = re.compile(
+    r"Whenever you discover, discover again for the same value\. This ability triggers only once "
+    r"each turn", re.I)
+_CAVE_DISCOVER_RE = re.compile(
+    r"((?:\{[^}]+\})+), \{T\}, Sacrifice this land: Discover (\d+)\. Activate only as a sorcery",
+    re.I)
 _END_STEP_LIFE_TOKEN_RE = re.compile(
     r"at the beginning of your end step, if you gained life this turn, create (?:a|an|one) "
     r"(\d+)/(\d+) (\w+) (\w+) creature token", re.I)
@@ -5270,7 +5297,11 @@ def engine_profile(card):
            "rebuy_on_dragon": False,
            "etb_tutor_dragons": 0,
            "loyalty_loot": False, "activation_discount": 0, "free_with_commander": False,
-           "cycling": None, "flashback": None, "warp": None, "end_step_wheel": False}
+           "cycling": None, "flashback": None, "warp": None, "end_step_wheel": False,
+           # A permanent's discover (2026-12-08): on entry {"n", "cast_only"}; Pantlaza's
+           # Dinosaur-entry discover; Curator's discover-again; a Cave's sacrifice.
+           "etb_discover": None, "dino_enter_discover": False, "discover_again": False,
+           "cave_discover": None}
     _wp = _WARP_RE.search(text)
     if _wp and "Creature" in tl:
         out["warp"] = {"cost": _activation_mana(_wp.group(1)), "pips": cast_pips(_wp.group(1))}
@@ -5285,6 +5316,11 @@ def engine_profile(card):
     if _fb and is_spell:
         out["flashback"] = {"cost": _activation_mana(_fb.group(1)), "pips": cast_pips(_fb.group(1))}
     out["free_with_commander"] = bool(_FREE_WITH_COMMANDER_RE.search(text))
+    # A CAVE'S DISCOVER is a land's, so it is read before the lands leave.
+    _cav = _CAVE_DISCOVER_RE.search(text)
+    if _cav and "Land" in tl:
+        out["cave_discover"] = {"cost": _activation_mana(_cav.group(1)),
+                                "pips": cast_pips(_cav.group(1)), "n": int(_cav.group(2))}
     if is_spell or "Land" in tl:
         return out
     if _CAST_LOOT_DRAW_FIRST_RE.search(text):
@@ -5341,6 +5377,11 @@ def engine_profile(card):
     _esd = _END_STEP_DISCOVER_RE.search(text)
     if _esd:
         out["end_step_discover"] = int(_esd.group(1))
+    _etd_ = _ETB_DISCOVER_RE.search(text)
+    if _etd_ and not is_spell:
+        out["etb_discover"] = {"n": int(_etd_.group(2)), "cast_only": bool(_etd_.group(1))}
+    out["dino_enter_discover"] = bool(_DINO_ENTER_DISCOVER_RE.search(text))
+    out["discover_again"] = bool(_DISCOVER_AGAIN_RE.search(text))
     _elt = _END_STEP_LIFE_TOKEN_RE.search(text)
     if _elt:
         out["end_step_life_token"] = {"power": int(_elt.group(1)), "toughness": int(_elt.group(2)),

@@ -74,6 +74,7 @@ from manamap.config import (
     CUMULATIVE_UPKEEP_MAX_AGE,
     LIFE_CHAIN_LIBRARY_FLOOR,
     ROCK_SAC_MIN_MANA,
+    CAVE_SAC_MIN_MANA,
     DRAW_HAND_MIN,
     TITHE_PAY_RATE,
 )
@@ -633,6 +634,11 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
     # the battlefield at this turn's end step -- exiled, not a death -- into `warp_exile`, from
     # where it may be cast on a later turn for its MANA COST (warp is a cast from HAND only).
     warped_this_turn = []
+    # A PERMANENT'S DISCOVER (2026-12-08): Curator of Sun's Creation doubles a discover once a
+    # turn, Pantlaza discovers off a Dinosaur's entry once a turn, a Cave sacrifices for one.
+    discover_doublers = 0
+    dino_discover_engines = 0
+    caves_out = []
     warp_exile = []
     end_step_wheels = 0
     event_payoff_permanents = []
@@ -1188,6 +1194,8 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
         # `enchantments_entered` because only Eerie reads it — see _EERIE_RE.
         rooms_unlocked = 0
         creatures_entered_this_turn = 0
+        pantlaza_used = False     # "Do this only once each turn"
+        curator_used = False      # "This ability triggers only once each turn"
         deaths_drained = 0      # LIFE LOSS from OUR creatures dying, this turn
         deaths_damaged = 0      # DAMAGE from OUR creatures dying, this turn
         deaths_gained = 0       # life from THEIRS dying, this turn
@@ -1263,6 +1271,8 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             # at the `scales_with_colors` branch below.
             # A LAND PAYS WHAT THE BOARD ALLOWS (`land_gate`, 2026-11-04).
             _lands_played.append(played)
+            if played["engine"]["cave_discover"]:
+                caves_out.append(played)
             _lg = played["land_gate"]
             if _lg is None:
                 sources.append(played["colors"])
@@ -1426,7 +1436,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             follows the declared reveal's, and is the only place this reading
             touches the rng: a deck without Discover never gets here.
             """
-            nonlocal discover_to_hand, cards_to_hand
+            nonlocal discover_to_hand, cards_to_hand, curator_used
             skipped = []
             hit = None
             while deck:
@@ -1445,7 +1455,36 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             deck.extend(skipped)
             if route is not None:
                 _free_cast(hit, route)
+            # CURATOR OF SUN'S CREATION (2026-12-08): "Whenever you discover, discover again for
+            # the same value. This ability triggers only once each turn." After the first
+            # discover finishes, its hit cast; the second is a discover too, and the once-a-turn
+            # clause is what ends it.
+            if discover_doublers and not curator_used:
+                curator_used = True
+                _discover(n)
             return hit
+
+        def _entry_discovers(card, cast):
+            """A PERMANENT'S DISCOVER ON ENTRY (2026-12-08). Called from the cast door
+            (`_resolve_body`) and the put-onto door (`_free_creature_enters`, Gishath's reveal):
+            the card registers Curator's and Pantlaza's engines first, so Pantlaza's own entry
+            is "Pantlaza or another Dinosaur"; then its own entry discover (a cast-only one only
+            on a cast); then Pantlaza's, once a turn, X = the entering Dinosaur's toughness."""
+            nonlocal discover_doublers, dino_discover_engines, pantlaza_used
+            eng = card["engine"]
+            if eng["discover_again"]:
+                discover_doublers += 1
+            if eng["dino_enter_discover"]:
+                dino_discover_engines += 1
+            ed = eng["etb_discover"]
+            if ed and (cast or not ed["cast_only"]):
+                _discover(ed["n"])
+            if dino_discover_engines and not pantlaza_used \
+                    and "Dinosaur" in (card.get("type_line") or ""):
+                _x = card["combat"]["toughness"] or 0
+                if _x > 0:
+                    pantlaza_used = True
+                    _discover(_x)
 
         def _to_yard(cards):
             """WHAT A DISCARD LEAVES BEHIND (2026-11-04): spells for Rielle, flashback cards to
@@ -2302,6 +2341,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             battlefield_rooms.append(None)
             if card["engine"]["etb_exile_cast_each"]:
                 _exile_cast_ours()
+            _entry_discovers(card, cast=False)
             if model_draw:
                 draw_n(card["draw"]["etb_draw"])
                 _hand_redraw(card)
@@ -2856,6 +2896,8 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             # ETALI, PRIMAL CONQUEROR (2026-11-29): our library's free cast on entry.
             if card["engine"]["etb_exile_cast_each"]:
                 _exile_cast_ours()
+            # A PERMANENT'S DISCOVER ON ENTRY (2026-12-08): Carnosaur's, Pantlaza's.
+            _entry_discovers(card, cast=True)
             # TIAMAT (2026-11-28): cast, it fetches up to N Dragons with different names to hand,
             # each the tutor policy's pick (the missing colour for Call first).
             for _k in range(card["engine"]["etb_tutor_dragons"]):
@@ -5418,6 +5460,29 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                         _fired.add(id(_de))
                         # A ONE-SHOT'S SECOND GO DOES NOT EXIST; everything else tries again.
                         _progress = True
+
+        # THE HIDDEN CAVES (2026-12-08): "{4}{C}, {T}, Sacrifice this land: Discover 4. Activate
+        # only as a sorcery." After combat, on mana the main phase did not spend -- what was
+        # castable was cast -- while the deck keeps CAVE_SAC_MIN_MANA (AUTHORED) after the land is
+        # gone; the land taps itself for the cost, so its own mana is not in the pool that pays.
+        # ROCK_SAC_MIN_MANA's rule (a card for a land) cracked it 3 times in 800 games. A floor:
+        # a pilot also cracks it in the first main phase over a worse cast. Discover is always on.
+        for _cave in list(caves_out):
+            _cd = _cave["engine"]["cave_discover"]
+            _left = (lands_in_play * (1 + land_mana_bonus) + rock_production) - 1
+            if _left < CAVE_SAC_MIN_MANA or pool < _act_cost(_cd["cost"]) + 1:
+                continue
+            if len(deck) <= LIFE_CHAIN_LIBRARY_FLOOR or not spend(_act_cost(_cd["cost"]), _cd["pips"]):
+                continue
+            caves_out.remove(_cave)
+            pool -= 1
+            lands_in_play -= 1
+            if _cave in _lands_played:
+                _lands_played.remove(_cave)
+            _gone = _cave["colors"] or frozenset()
+            if _gone in sources:
+                sources.remove(_gone)
+            _discover(_cd["n"])
 
         # THE DISCARD AND DRAW PAYOFFS, paid on the turn's events. Applied
         # OUTSIDE the combat gate, the way drain is, so Brallin's ping counts

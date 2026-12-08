@@ -344,11 +344,12 @@ def test_magecraft_fires_for_each_copy_of_a_cantrip():
 @requires_data
 @requires_deck
 @pytest.mark.regression
-@pytest.mark.parametrize("slug", ["heliod", "meren-recursion", "gishath"])
+@pytest.mark.parametrize("slug", ["heliod", "meren-recursion"])
 def test_a_deck_without_a_free_cast_or_a_copied_magecraft_is_bit_identical(slug):
     """THE CONTROL. heliod has none of it; meren-recursion runs Sedgemoor Witch
-    (magecraft, no copy channel); gishath runs Trumpeting Carnosaur and
-    Pantlaza (a permanent's discover, not read). Pinned against their
+    (magecraft, no copy channel). gishath was the third control until
+    2026-12-08, when a permanent's discover (Trumpeting Carnosaur, Pantlaza)
+    was taught and it stopped being one. Pinned against their
     COMMITTED figures, produced by the simulator before this change. Measured
     on the whole fleet at 2,000 games, main vs this change: thirteen decks
     identical, goblin-storm the only one moved. When the model next moves one
