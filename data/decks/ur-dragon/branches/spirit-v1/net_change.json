@@ -30,37 +30,39 @@
   },
   {
    "cards": [
+    "Canopy Vista",
     "Forest",
     "Haven of the Spirit Dragon",
     "Inspiring Vantage",
     "Overgrown Tomb",
     "Plains",
-    "Windswept Heath"
+    "Windswept Heath",
+    "Ziatora's Proving Ground"
    ],
    "class": "land",
-   "headline": "3 land swap(s)",
+   "headline": "4 land swap(s)",
    "why": "this model plays the first land in hand and credits its colours the same turn \u2014 there is no tapped state, so it cannot rank two lands that make the same colours. The deterministic mana block is the whole of the evidence for a land swap"
   }
  ],
  "branch": "spirit-v1",
  "changes": {
-  "count": 20,
+  "count": 21,
   "counts": {
-   "in": 19,
-   "out": 19,
-   "rows": 20
+   "in": 20,
+   "out": 20,
+   "rows": 21
   },
   "diff": {
    "base_names": 97,
    "base_size": 100,
    "changed": [],
    "counts": {
-    "in": 19,
-    "in_copies": 19,
-    "lands_in": 3,
-    "lands_out": 3,
-    "out": 19,
-    "out_copies": 19,
+    "in": 20,
+    "in_copies": 20,
+    "lands_in": 4,
+    "lands_out": 4,
+    "out": 20,
+    "out_copies": 20,
     "spells_in": 16,
     "spells_out": 16
    },
@@ -235,6 +237,15 @@
      "pair": "Overgrown Tomb",
      "type_line": "Land",
      "why": "5. the mana study looks good, apply the three swaps!!!! (study 014)"
+    },
+    {
+     "cmc": 0,
+     "copies": 1,
+     "kind": "land",
+     "name": "Ziatora's Proving Ground",
+     "pair": "Canopy Vista",
+     "type_line": "Land \u2014 Swamp Mountain Forest",
+     "why": "pilot 2026-12-08: 'just add Ziatora's to the latest feature branch for Canopy Vista, and save the branch... it's a clear upgrade get it in' -- covers the B and R shortfall (mana-fit: B -2 -> 0, R -2 -> -1, W 0 -> -1), lands stay 35, fetchable by all five fetches"
     }
    ],
    "names": 97,
@@ -387,6 +398,15 @@
      "cmc": 0,
      "copies": 1,
      "kind": "land",
+     "name": "Canopy Vista",
+     "pair": "Ziatora's Proving Ground",
+     "type_line": "Land \u2014 Forest Plains",
+     "why": "pilot 2026-12-08: 'just add Ziatora's to the latest feature branch for Canopy Vista, and save the branch... it's a clear upgrade get it in' -- covers the B and R shortfall (mana-fit: B -2 -> 0, R -2 -> -1, W 0 -> -1), lands stay 35, fetchable by all five fetches"
+    },
+    {
+     "cmc": 0,
+     "copies": 1,
+     "kind": "land",
      "name": "Forest",
      "pair": "Haven of the Spirit Dragon",
      "type_line": "Basic Land \u2014 Forest",
@@ -435,6 +455,12 @@
     "in": "Windswept Heath",
     "out": "Overgrown Tomb",
     "why": "5. the mana study looks good, apply the three swaps!!!! (study 014)"
+   },
+   {
+    "at": "2026-12-08",
+    "in": "Ziatora's Proving Ground",
+    "out": "Canopy Vista",
+    "why": "pilot 2026-12-08: 'just add Ziatora's to the latest feature branch for Canopy Vista, and save the branch... it's a clear upgrade get it in' -- covers the B and R shortfall (mana-fit: B -2 -> 0, R -2 -> -1, W 0 -> -1), lands stay 35, fetchable by all five fetches"
    }
   ],
   "opened": "2026-11-27",
@@ -542,17 +568,19 @@
     "why": "stage Call for Crux of Fate, no land changes; garukk's is back in baby! I can live with it! (study 008)"
    }
   ],
-  "staged_count": 21,
+  "staged_count": 22,
   "why": "pilot 2026-11-27: 'I am now interested in openeing a branch investigathing the Call of the Spirit Dragon win condition' -- Call the Spirit Dragons and Scion of the Ur-Dragon, plus the black and white Dragons the win needs"
  },
  "coverage": {
   "available": true,
-  "dark": [],
+  "dark": [
+   "Ziatora's Proving Ground"
+  ],
   "invisible": [
    "Crux of Fate",
    "Mithril Coat"
   ],
-  "named": 38,
+  "named": 40,
   "names": [
    "Black Market Connections",
    "Call the Spirit Dragons",
@@ -572,8 +600,10 @@
    "Tiamat",
    "Windswept Heath",
    "Worldly Tutor",
+   "Ziatora's Proving Ground",
    "Ziatora, the Incinerator",
    "Atsushi, the Blazing Sky",
+   "Canopy Vista",
    "Crux of Fate",
    "Delighted Halfling",
    "Dragonlord's Servant",
@@ -616,6 +646,7 @@
    "Worldly Tutor",
    "Ziatora, the Incinerator",
    "Atsushi, the Blazing Sky",
+   "Canopy Vista",
    "Delighted Halfling",
    "Dragonlord's Servant",
    "Drakuseth, Maw of Flames",
@@ -633,11 +664,11 @@
    "Thunderbreak Regent",
    "Transcendent Dragon"
   ],
-  "share": 0.947,
-  "text": "* ONE INSTRUMENT \u2014 the goldfish sees 36 of 38 card(s) in question (seen: Black Market Connections, Call the Spirit Dragons, Eladamri's Call, Galazeth Prismari, Haven of the Spirit Dragon, Inspiring Vantage, Mox Jasper, Oros, the Avenger, Realmwalker, Rivaz of the Claw, Sarkhan, Soul Aflame, Scaled Nurturer, Shadrix Silverquill, Talisman of Creativity, Tiamat, Windswept Heath, Worldly Tutor, Ziatora, the Incinerator, Atsushi, the Blazing Sky, Delighted Halfling, Dragonlord's Servant, Drakuseth, Maw of Flames, Forest, Gadrak, the Crown-Scourge, Herald's Horn, Old Gnawbone, Overgrown Tomb, Panharmonicon, Plains, Scourge of the Throne, Skyshroud Claim, Steel Hellkite, Talisman of Dominance, Thunderbreak Regent, Transcendent Dragon; partly read: Neriv, Heart of the Storm; invisible (nothing reads them): Crux of Fate, Mithril Coat). No blockers, no removal, no opponents: the rows are one input, never the call.",
+  "share": 0.925,
+  "text": "* ONE INSTRUMENT \u2014 the goldfish sees 37 of 40 card(s) in question (seen: Black Market Connections, Call the Spirit Dragons, Eladamri's Call, Galazeth Prismari, Haven of the Spirit Dragon, Inspiring Vantage, Mox Jasper, Oros, the Avenger, Realmwalker, Rivaz of the Claw, Sarkhan, Soul Aflame, Scaled Nurturer, Shadrix Silverquill, Talisman of Creativity, Tiamat, Windswept Heath, Worldly Tutor, Ziatora, the Incinerator, Atsushi, the Blazing Sky, Canopy Vista, Delighted Halfling, Dragonlord's Servant, Drakuseth, Maw of Flames, Forest, Gadrak, the Crown-Scourge, Herald's Horn, Old Gnawbone, Overgrown Tomb, Panharmonicon, Plains, Scourge of the Throne, Skyshroud Claim, Steel Hellkite, Talisman of Dominance, Thunderbreak Regent, Transcendent Dragon; partly read: Neriv, Heart of the Storm; DARK (a channel is off): Ziatora's Proving Ground; invisible (nothing reads them): Crux of Fate, Mithril Coat). No blockers, no removal, no opponents: the rows are one input, never the call.",
   "unknown": []
  },
- "decklist_sha256": "1cf9fbe38e225461ef00bee5be6fa964e657a1d777558025ec6c5f649dfc24bb",
+ "decklist_sha256": "62c20be3485b8c5e2e9e23c2c935befcce5fbd91bdb5f05c7b231b40e711577a",
  "definitions": {
   "derived": [
    {
@@ -1146,14 +1177,14 @@
   "colours": [
    {
     "colour": "W",
-    "delta": 2,
+    "delta": 1,
     "gap": [
      -2,
-     0
+     -1
     ],
     "have": [
      20,
-     22
+     21
     ],
     "target": [
      22,
@@ -1178,14 +1209,14 @@
    },
    {
     "colour": "B",
-    "delta": 7,
+    "delta": 9,
     "gap": [
      -9,
-     -2
+     0
     ],
     "have": [
      21,
-     20
+     22
     ],
     "target": [
      30,
@@ -1194,14 +1225,14 @@
    },
    {
     "colour": "R",
-    "delta": 4,
+    "delta": 5,
     "gap": [
      -6,
-     -2
+     -1
     ],
     "have": [
      30,
-     34
+     35
     ],
     "target": [
      36,
@@ -1227,7 +1258,7 @@
   ],
   "enters_tapped_always": [
    1,
-   1
+   2
   ],
   "lands": [
    35,
@@ -1247,7 +1278,7 @@
   "on_curve": {
    "B": [
     0.729,
-    0.881
+    0.907
    ],
    "G": [
     0.907,
@@ -1255,7 +1286,7 @@
    ],
    "R": [
     0.822,
-    0.882
+    0.895
    ],
    "U": [
     0.881,
@@ -1263,7 +1294,7 @@
    ],
    "W": [
     0.881,
-    0.907
+    0.895
    ]
   }
  },
@@ -1274,12 +1305,12 @@
   "why": "pilot 2026-11-27: 'maintaining our sharp, flying, targeted damage, flaming fireball strategy!!!' -- the main plan must hold (kill by turn ten at v1.3.0's level, about 0.94 in the goldfish), while the branch raises how often Dragons cover all five colours (clock.five_colour_dragons_by_turn, 0.112 by turn ten on v1.3.0) so Call the Spirit Dragons can win when it is drawn"
  },
  "objective_grade": {
-  "reading": 0.9606,
+  "reading": 0.9618,
   "shortfall": null,
   "state": "met"
  },
  "recommendation": {
-  "because": "You buy hoard @T6, damage @T10, killed by T6, extra cards by T8, hand can act by T3, turns until the watched card is castable, Dragon colours @T8 and Dragons cover all five colours by T10 and pay hoard @T10.",
+  "because": "You buy hoard @T6, damage @T10, killed by T6, extra cards by T8, hand can act by T3, watched card castable by T7, watched card castable by T8, turns until the watched card is castable, Dragon colours @T8 and Dragons cover all five colours by T10 and pay hoard @T10.",
   "fell": [
    "hoard @T10"
   ],
@@ -1292,8 +1323,6 @@
    "interaction affordable @T6",
    "watched card castable by T5",
    "watched card castable by T6",
-   "watched card castable by T7",
-   "watched card castable by T8",
    "watched card castable by T9",
    "watched card castable by T10"
   ],
@@ -1306,7 +1335,7 @@
    },
    {
     "measure": "damage @T10",
-    "reads_as": "75.09 -> 103.07, a change of +27.98 (+37%)",
+    "reads_as": "75.09 -> 104.36, a change of +29.26 (+39%)",
     "why_we_care": "The headline output figure and the one a doubler moves. It has no ceiling, so unlike the kill rate it keeps separating two lists after both of them already win."
    },
    {
@@ -1316,41 +1345,51 @@
    },
    {
     "measure": "extra cards by T8",
-    "reads_as": "1.39 -> 1.74, a change of +0.35 (+25%)",
+    "reads_as": "1.39 -> 1.73, a change of +0.34 (+25%)",
     "why_we_care": "A board with nothing in hand has no way to rebuild, and until 2026-08-28 the model could not see it: it drew one card a turn whatever the list said. Read it against the count of draw cards, not alone \u2014 a deck listing twelve draw sources whose modelled figure is one has almost no UNCONDITIONAL card advantage, and that is a fact about the deck rather than a limit of the parser."
    },
    {
     "measure": "hand can act by T3",
-    "reads_as": "88 games in 100 -> 91 in 100, a swing of 3 games per 100",
+    "reads_as": "88 games in 100 -> 90 in 100, a swing of 3 games per 100",
     "why_we_care": "A stricter threshold than the 2-5 lands rule the model actually mulligans by, and it is REPORTED rather than enforced, so it cannot restate a figure on any deck. It separates \"this hand had lands\" from \"this hand could do something\" \u2014 the distinction behind a two-land keep that never got going."
    },
    {
+    "measure": "watched card castable by T7",
+    "reads_as": "82 games in 100 -> 83 in 100, a swing of 1 games per 100",
+    "why_we_care": "The ramp's curve into a named card, one turn at a time (the pilot, 2026-11-28: \"I want it measured across T5, T6, T7, T8, T9 and T10\")."
+   },
+   {
+    "measure": "watched card castable by T8",
+    "reads_as": "88 games in 100 -> 90 in 100, a swing of 1 games per 100",
+    "why_we_care": "The ramp's curve into a named card, one turn at a time (the pilot, 2026-11-28: \"I want it measured across T5, T6, T7, T8, T9 and T10\")."
+   },
+   {
     "measure": "turns until the watched card is castable",
-    "reads_as": "5.89 -> 5.83, a change of -0.05 (-1%)",
+    "reads_as": "5.89 -> 5.80, a change of -0.08 (-1%)",
     "why_we_care": "The pilot (2026-11-28): \"we want to push the area of the curve to the left\"."
    },
    {
     "measure": "Dragon colours @T8",
-    "reads_as": "2.49 -> 3.05, a change of +0.57 (+23%)",
+    "reads_as": "2.49 -> 3.07, a change of +0.58 (+23%)",
     "why_we_care": "The pilot (2026-11-28): \"make sure the goldfish metrics are measuring the right thing too... distribution of dragons on the board\". Call the Spirit Dragons wins when five Dragons cover all five."
    },
    {
     "measure": "Dragons cover all five colours by T10",
-    "reads_as": "14 games in 100 -> 48 in 100, a swing of 34 games per 100",
+    "reads_as": "14 games in 100 -> 49 in 100, a swing of 34 games per 100",
     "why_we_care": "The board Call the Spirit Dragons needs, whether or not Call is drawn."
    }
   ],
   "risk": [
    {
-    "detail": "2.07 -> 1.94, a change of -0.13 (-6%)",
+    "detail": "2.07 -> 1.95, a change of -0.12 (-6%)",
     "kind": "paid",
     "what": "hoard @T10",
     "why_it_matters": "The second axis, and the only one that is not combat. It is near-uncorrelated with damage, power and kill (r = 0.08-0.25 across the fleet), so it can fall while they rise and mean it."
    },
    {
-    "detail": "the largest is watched card castable by T8 at +0.008 against an MDE of 0.009. This run rules out a difference bigger than that and says nothing about a smaller one.",
+    "detail": "the largest is watched card castable by T5 at +0.014 against an MDE of 0.014. This run rules out a difference bigger than that and says nothing about a smaller one.",
     "kind": "unresolved",
-    "what": "12 row(s) returned no call",
+    "what": "10 row(s) returned no call",
     "why_it_matters": "an unresolved row is an open question, not a settled zero"
    },
    {
@@ -1386,16 +1425,18 @@
    },
    {
     "cards": [
+     "Canopy Vista",
      "Forest",
      "Haven of the Spirit Dragon",
      "Inspiring Vantage",
      "Overgrown Tomb",
      "Plains",
-     "Windswept Heath"
+     "Windswept Heath",
+     "Ziatora's Proving Ground"
     ],
     "detail": "this model plays the first land in hand and credits its colours the same turn \u2014 there is no tapped state, so it cannot rank two lands that make the same colours. The deterministic mana block is the whole of the evidence for a land swap",
     "kind": "unmeasured",
-    "what": "3 land swap(s)",
+    "what": "4 land swap(s)",
     "why_it_matters": "it is the EFFECT that no figure above can price, not the whole card \u2014 a body or a trigger on the same card is still measured"
    },
    {
@@ -1411,6 +1452,8 @@
    "killed by T6",
    "extra cards by T8",
    "hand can act by T3",
+   "watched card castable by T7",
+   "watched card castable by T8",
    "turns until the watched card is castable",
    "Dragon colours @T8",
    "Dragons cover all five colours by T10"
@@ -1418,45 +1461,45 @@
   "state": "guard met, rows fell"
  },
  "slug": "ur-dragon",
- "staged": 21,
+ "staged": 22,
  "table": [
   {
    "better_is": "higher",
-   "branch": 1.9414,
+   "branch": 1.9505,
    "champion": 2.0732,
    "ci95_diff": [
-    -0.1824,
-    -0.0812
+    -0.1771,
+    -0.0683
    ],
-   "delta": -0.1318,
+   "delta": -0.1227,
    "excludes_zero": true,
    "holm": {
     "family": 21,
-    "rank": 8,
+    "rank": 9,
     "significant": true,
-    "threshold": 2.914
+    "threshold": 2.891
    },
-   "mde": 0.0724,
+   "mde": 0.0777,
    "measure": "hoard @T10",
    "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
-   "reads_as": "2.07 -> 1.94, a change of -0.13 (-6%)",
+   "reads_as": "2.07 -> 1.95, a change of -0.12 (-6%)",
    "role": "exploratory",
    "scale": null,
    "unit": "mean",
    "verdict": "worse",
    "what": "Treasures still standing at the END of turn 10, after the turn has spent what it spent, averaged over every game. (Until 2026-11-04 the number was read before the turn's spending, under this same label.)",
    "why_we_care": "The second axis, and the only one that is not combat. It is near-uncorrelated with damage, power and kill (r = 0.08-0.25 across the fleet), so it can fall while they rise and mean it.",
-   "z": -5.104
+   "z": -4.423
   },
   {
    "better_is": "higher",
-   "branch": 0.5116,
+   "branch": 0.5112,
    "champion": 0.4367,
    "ci95_diff": [
-    0.0585,
-    0.0913
+    0.0572,
+    0.0918
    ],
-   "delta": 0.0749,
+   "delta": 0.0745,
    "excludes_zero": true,
    "holm": {
     "family": 21,
@@ -1464,7 +1507,7 @@
     "significant": true,
     "threshold": 2.955
    },
-   "mde": 0.0234,
+   "mde": 0.0248,
    "measure": "hoard @T6",
    "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
    "reads_as": "0.44 -> 0.51, a change of +0.07 (+17%)",
@@ -1474,17 +1517,17 @@
    "verdict": "better",
    "what": "The same count at the end of turn 6 \u2014 the hoard you actually have when the deck wants to deploy, rather than the one you end up with.",
    "why_we_care": "A big turn-10 hoard that was not there on turn 6 arrived too late to cast anything that mattered.",
-   "z": 8.978
+   "z": 8.427
   },
   {
    "better_is": "higher",
-   "branch": 103.0745,
+   "branch": 104.3567,
    "champion": 75.0918,
    "ci95_diff": [
-    23.7691,
-    32.1963
+    25.2005,
+    33.3293
    ],
-   "delta": 27.9827,
+   "delta": 29.2649,
    "excludes_zero": true,
    "holm": {
     "family": 21,
@@ -1492,63 +1535,63 @@
     "significant": true,
     "threshold": 2.991
    },
-   "mde": 6.0228,
+   "mde": 5.8096,
    "measure": "damage @T10",
    "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
-   "reads_as": "75.09 -> 103.07, a change of +27.98 (+37%)",
+   "reads_as": "75.09 -> 104.36, a change of +29.26 (+39%)",
    "role": "exploratory",
    "scale": "one turn's damage, so 40.0 would be lethal in a single swing from an opponent at full life \u2014 not a total across the game",
    "unit": "mean",
    "verdict": "better",
    "what": "Damage dealt to the single goldfish opponent ON turn 10, averaged over every game \u2014 the clock at its tenth turn, not a running total. THE SWING AND WHAT FIRES AROUND IT: combat damage, attack triggers, arrival and burn. IT EXCLUDES the payoffs on a discard or a draw and the drain; `output.total_damage_by_turn` in the diagnostic is the figure with them (not a row: it tracks this one game for game, one measurement twice). The cumulative series does not exist for this pillar; `mean_cumulative_event_damage_by_turn` is the only running total the model keeps, and it covers event damage alone.",
    "why_we_care": "The headline output figure and the one a doubler moves. It has no ceiling, so unlike the kill rate it keeps separating two lists after both of them already win.",
-   "z": 13.017
+   "z": 14.113
   },
   {
    "better_is": "higher",
-   "branch": 14.0456,
+   "branch": 14.1437,
    "champion": 14.0415,
    "ci95_diff": [
-    -0.1631,
-    0.1713
+    -0.0803,
+    0.2847
    ],
-   "delta": 0.0041,
+   "delta": 0.1022,
    "excludes_zero": false,
    "holm": {
     "family": 21,
-    "rank": 21,
+    "rank": 18,
     "significant": false,
-    "threshold": 1.96
+    "threshold": 2.498
    },
-   "mde": 0.2389,
+   "mde": 0.2608,
    "measure": "board power @T6",
    "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
-   "reads_as": "no call \u2014 the gap of 0.004 is smaller than the 0.239 this run can resolve",
+   "reads_as": "no call \u2014 the gap of 0.102 is smaller than the 0.261 this run can resolve",
    "role": "exploratory",
    "scale": null,
    "unit": "mean",
    "verdict": "noise",
    "what": "Total power on the battlefield at the end of turn 6: printed power, anthems, lords, power that reads the hand or the graveyard, and +1/+1 counters (since 2026-11-04; they had been left out). One-turn pumps and prowess have worn off.",
    "why_we_care": "The deck's turn-6 threat, before any of it has connected. It is what a table sees and decides to answer, and it moves earlier than damage does.",
-   "z": 0.048
+   "z": 1.098
   },
   {
    "better_is": "higher",
-   "branch": 0.1892,
+   "branch": 0.1873,
    "champion": 0.1696,
    "ci95_diff": [
-    0.0123,
-    0.0269
+    0.0099,
+    0.0255
    ],
-   "delta": 0.0196,
+   "delta": 0.0177,
    "excludes_zero": true,
    "holm": {
     "family": 21,
-    "rank": 7,
+    "rank": 8,
     "significant": true,
-    "threshold": 2.935
+    "threshold": 2.914
    },
-   "mde": 0.0104,
+   "mde": 0.0111,
    "measure": "killed by T6",
    "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
    "reads_as": "17 games in 100 -> 19 in 100, a swing of 2 games per 100",
@@ -1558,73 +1601,45 @@
    "verdict": "better",
    "what": "The share of games in which cumulative damage reaches 40 by the end of turn 6.",
    "why_we_care": "THE CLOCK, at the turn a real pod is still setting up. This is the figure a faster list is bought for.",
-   "z": 5.299
+   "z": 4.467
   },
   {
    "better_is": "higher",
-   "branch": 0.9606,
+   "branch": 0.9618,
    "champion": 0.9609,
    "ci95_diff": [
-    -0.0045,
-    0.0039
+    -0.0035,
+    0.0053
    ],
-   "delta": -0.0003,
+   "delta": 0.0009,
    "excludes_zero": false,
    "holm": {
     "family": 21,
-    "rank": 20,
+    "rank": 21,
     "significant": false,
-    "threshold": 2.241
+    "threshold": 1.96
    },
-   "mde": 0.006,
+   "mde": 0.0062,
    "measure": "killed by T10",
    "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
-   "reads_as": "no call \u2014 the gap of 0.000 is smaller than the 0.006 this run can resolve",
+   "reads_as": "no call \u2014 the gap of 0.001 is smaller than the 0.006 this run can resolve",
    "role": "exploratory",
    "scale": "a CLOCK against one unblocking opponent, never a win rate",
    "unit": "rate",
    "verdict": "noise",
    "what": "The same, by the end of turn 10 \u2014 the harness's last turn.",
    "why_we_care": "Whether the deck closes at all. It saturates near 1.0, so on a list that already wins it stops discriminating and damage @T10 is the honest axis instead.",
-   "z": -0.141
+   "z": 0.404
   },
   {
    "better_is": "lower",
-   "branch": 0.1292,
+   "branch": 0.131,
    "champion": 0.1279,
    "ci95_diff": [
-    -0.0051,
-    0.0077
+    -0.0036,
+    0.0098
    ],
-   "delta": 0.0013,
-   "excludes_zero": false,
-   "holm": {
-    "family": 21,
-    "rank": 18,
-    "significant": false,
-    "threshold": 2.498
-   },
-   "mde": 0.0091,
-   "measure": "stall, 2 in a row",
-   "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
-   "reads_as": "no call \u2014 the gap of 0.001 is smaller than the 0.009 this run can resolve",
-   "role": "exploratory",
-   "scale": null,
-   "unit": "rate",
-   "verdict": "noise",
-   "what": "The share of games with two consecutive turns, from turn 2 on, where nothing in hand could be cast with the mana available.",
-   "why_we_care": "Two dead turns in a row is how a deck loses without ever being interacted with. Curve and colour problems both surface here.",
-   "z": 0.399
-  },
-  {
-   "better_is": "lower",
-   "branch": 0.486,
-   "champion": 0.4866,
-   "ci95_diff": [
-    -0.0082,
-    0.007
-   ],
-   "delta": -0.0006,
+   "delta": 0.0031,
    "excludes_zero": false,
    "holm": {
     "family": 21,
@@ -1632,55 +1647,83 @@
     "significant": false,
     "threshold": 2.394
    },
-   "mde": 0.0109,
+   "mde": 0.0096,
+   "measure": "stall, 2 in a row",
+   "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
+   "reads_as": "no call \u2014 the gap of 0.003 is smaller than the 0.010 this run can resolve",
+   "role": "exploratory",
+   "scale": null,
+   "unit": "rate",
+   "verdict": "noise",
+   "what": "The share of games with two consecutive turns, from turn 2 on, where nothing in hand could be cast with the mana available.",
+   "why_we_care": "Two dead turns in a row is how a deck loses without ever being interacted with. Curve and colour problems both surface here.",
+   "z": 0.907
+  },
+  {
+   "better_is": "lower",
+   "branch": 0.4832,
+   "champion": 0.4866,
+   "ci95_diff": [
+    -0.0129,
+    0.0061
+   ],
+   "delta": -0.0034,
+   "excludes_zero": false,
+   "holm": {
+    "family": 21,
+    "rank": 20,
+    "significant": false,
+    "threshold": 2.241
+   },
+   "mde": 0.0136,
    "measure": "missed drop by T5",
    "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
-   "reads_as": "no call \u2014 the gap of 0.001 is smaller than the 0.011 this run can resolve",
+   "reads_as": "no call \u2014 the gap of 0.003 is smaller than the 0.014 this run can resolve",
    "role": "exploratory",
    "scale": null,
    "unit": "rate",
    "verdict": "noise",
    "what": "The share of games that miss at least one land drop across turns 1 to 5.",
    "why_we_care": "The single best predictor of a slow start, and the row most sensitive to a land count change.",
-   "z": -0.155
+   "z": -0.701
   },
   {
    "better_is": "lower",
-   "branch": 0.2271,
+   "branch": 0.2213,
    "champion": 0.2301,
    "ci95_diff": [
-    -0.0081,
-    0.0021
+    -0.0155,
+    -0.0021
    ],
-   "delta": -0.003,
-   "excludes_zero": false,
+   "delta": -0.0088,
+   "excludes_zero": true,
    "holm": {
     "family": 21,
-    "rank": 14,
+    "rank": 13,
     "significant": false,
-    "threshold": 2.734
+    "threshold": 2.773
    },
-   "mde": 0.0073,
+   "mde": 0.0096,
    "measure": "mulliganed",
    "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
-   "reads_as": "no call \u2014 the gap of 0.003 is smaller than the 0.007 this run can resolve",
+   "reads_as": "no call \u2014 the gap of 0.009 is smaller than the 0.010 this run can resolve",
    "role": "exploratory",
    "scale": null,
    "unit": "rate",
    "verdict": "noise",
    "what": "The share of games that took at least one mulligan under the harness rule: keep a 7 with 2-5 lands, up to two redraws.",
    "why_we_care": "A proxy for whether the land count fits the curve. It should barely move unless the land count did.",
-   "z": -1.145
+   "z": -2.556
   },
   {
    "better_is": "higher",
-   "branch": 1.7353,
+   "branch": 1.7323,
    "champion": 1.3902,
    "ci95_diff": [
-    0.3026,
-    0.3876
+    0.2957,
+    0.3885
    ],
-   "delta": 0.3451,
+   "delta": 0.3421,
    "excludes_zero": true,
    "holm": {
     "family": 21,
@@ -1688,223 +1731,27 @@
     "significant": true,
     "threshold": 3.008
    },
-   "mde": 0.0607,
+   "mde": 0.0663,
    "measure": "extra cards by T8",
    "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
-   "reads_as": "1.39 -> 1.74, a change of +0.35 (+25%)",
+   "reads_as": "1.39 -> 1.73, a change of +0.34 (+25%)",
    "role": "exploratory",
    "scale": "against the 8 cards every deck draws for free by then",
    "unit": "mean",
    "verdict": "better",
    "what": "Cards drawn BEYOND the one-a-turn draw step, cumulative to the end of turn 8, averaged over every game. Counts only draw the model can price \u2014 a card's own ETB draw, an instant or sorcery that draws, an upkeep trigger, a trigger that draws when other creatures or tokens enter, and (since 2026-10-19) a trigger that draws when a creature dies, on the deaths the sacrifice and death channels produce and no others, activated draws at the end of the main phase while spare mana pays and X-cost draw spells with what is left (2026-11-04: this said those were not counted, and they have been). A draw whose cost has no reader ('you may pay 2 life. If you do') is NOT counted, and the card is named in the goldfish artifact.",
    "why_we_care": "A board with nothing in hand has no way to rebuild, and until 2026-08-28 the model could not see it: it drew one card a turn whatever the list said. Read it against the count of draw cards, not alone \u2014 a deck listing twelve draw sources whose modelled figure is one has almost no UNCONDITIONAL card advantage, and that is a fact about the deck rather than a limit of the parser.",
-   "z": 15.92
+   "z": 14.455
   },
   {
    "better_is": "higher",
-   "branch": 0.4823,
+   "branch": 0.4868,
    "champion": 0.4741,
    "ci95_diff": [
-    -0.0066,
-    0.0229
+    -0.0021,
+    0.0274
    ],
-   "delta": 0.0082,
-   "excludes_zero": false,
-   "holm": {
-    "family": 21,
-    "rank": 15,
-    "significant": false,
-    "threshold": 2.69
-   },
-   "mde": 0.0214,
-   "measure": "interaction affordable @T6",
-   "method": "Newcombe score interval on the difference of proportions",
-   "reads_as": "no call \u2014 the gap of 0.008 is smaller than the 0.021 this run can resolve",
-   "role": "exploratory",
-   "scale": "conditional on holding one \u2014 the denominator is games where an answer was in hand, not all games",
-   "unit": "rate",
-   "verdict": "noise",
-   "what": "Of the games where an answer was in hand on turn 6, the share where the turn also ended with enough unspent mana to cast it, or where it is free for controlling a commander and one is out. The suite is removal + sweepers + protection, the same set `deck-audit` counts.",
-   "why_we_care": "Whether the deck can spend its mana developing and still hold up the answer in its hand. It is CONDITIONAL on purpose: the raw castable rate falls when you simply cut interaction, which answers a different question. Measured at the END OF THE MAIN PHASE, before combat is paid for. And it is a FLOOR \u2014 the model casts everything it can afford every turn, so a pilot choosing to hold up scores higher.",
-   "z": 1.089
-  },
-  {
-   "better_is": "higher",
-   "branch": 0.9057,
-   "champion": 0.8771,
-   "ci95_diff": [
-    0.0229,
-    0.0343
-   ],
-   "delta": 0.0286,
-   "excludes_zero": true,
-   "holm": {
-    "family": 21,
-    "rank": 5,
-    "significant": true,
-    "threshold": 2.974
-   },
-   "mde": 0.0082,
-   "measure": "hand can act by T3",
-   "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
-   "reads_as": "88 games in 100 -> 91 in 100, a swing of 3 games per 100",
-   "role": "exploratory",
-   "scale": "against the keep rate itself \u2014 this is a property of the seven cards kept, assuming no draws",
-   "unit": "rate",
-   "verdict": "better",
-   "what": "The share of kept opening hands containing a nonland card the hand's own lands can pay for by turn three, counting at most three land drops and no draws.",
-   "why_we_care": "A stricter threshold than the 2-5 lands rule the model actually mulligans by, and it is REPORTED rather than enforced, so it cannot restate a figure on any deck. It separates \"this hand had lands\" from \"this hand could do something\" \u2014 the distinction behind a two-land keep that never got going.",
-   "z": 9.81
-  },
-  {
-   "better_is": "higher",
-   "branch": 0.5506,
-   "champion": 0.5422,
-   "ci95_diff": [
-    0.0001,
-    0.0167
-   ],
-   "delta": 0.0084,
-   "excludes_zero": true,
-   "holm": {
-    "family": 21,
-    "rank": 12,
-    "significant": false,
-    "threshold": 2.807
-   },
-   "mde": 0.0118,
-   "measure": "watched card castable by T5",
-   "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
-   "reads_as": "no call \u2014 the gap of 0.008 is smaller than the 0.012 this run can resolve",
-   "role": "exploratory",
-   "scale": "against the games themselves",
-   "unit": "rate",
-   "verdict": "noise",
-   "what": "The share of games whose mana, after the turn-5 land drop and before anything is cast, could pay the card the deck names in `castable_watch` -- lands, rocks, Treasures, colour sources, the commander's discount and every cost reducer out -- whether or not the card is in hand.",
-   "why_we_care": "The ramp's curve into a named card, one turn at a time (the pilot, 2026-11-28: \"I want it measured across T5, T6, T7, T8, T9 and T10\").",
-   "z": 1.991
-  },
-  {
-   "better_is": "higher",
-   "branch": 0.7276,
-   "champion": 0.7203,
-   "ci95_diff": [
-    -0.0002,
-    0.0148
-   ],
-   "delta": 0.0073,
-   "excludes_zero": false,
-   "holm": {
-    "family": 21,
-    "rank": 13,
-    "significant": false,
-    "threshold": 2.773
-   },
-   "mde": 0.0107,
-   "measure": "watched card castable by T6",
-   "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
-   "reads_as": "no call \u2014 the gap of 0.007 is smaller than the 0.011 this run can resolve",
-   "role": "exploratory",
-   "scale": "against the games themselves",
-   "unit": "rate",
-   "verdict": "noise",
-   "what": "The share of games whose mana, after the turn-6 land drop and before anything is cast, could pay the card the deck names in `castable_watch` -- lands, rocks, Treasures, colour sources, the commander's discount and every cost reducer out -- whether or not the card is in hand.",
-   "why_we_care": "The ramp's curve into a named card, one turn at a time (the pilot, 2026-11-28: \"I want it measured across T5, T6, T7, T8, T9 and T10\").",
-   "z": 1.909
-  },
-  {
-   "better_is": "higher",
-   "branch": 0.8255,
-   "champion": 0.8182,
-   "ci95_diff": [
-    0.0005,
-    0.0141
-   ],
-   "delta": 0.0073,
-   "excludes_zero": true,
-   "holm": {
-    "family": 21,
-    "rank": 11,
-    "significant": false,
-    "threshold": 2.838
-   },
-   "mde": 0.0097,
-   "measure": "watched card castable by T7",
-   "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
-   "reads_as": "no call \u2014 the gap of 0.007 is smaller than the 0.010 this run can resolve",
-   "role": "exploratory",
-   "scale": "against the games themselves",
-   "unit": "rate",
-   "verdict": "noise",
-   "what": "The share of games whose mana, after the turn-7 land drop and before anything is cast, could pay the card the deck names in `castable_watch` -- lands, rocks, Treasures, colour sources, the commander's discount and every cost reducer out -- whether or not the card is in hand.",
-   "why_we_care": "The ramp's curve into a named card, one turn at a time (the pilot, 2026-11-28: \"I want it measured across T5, T6, T7, T8, T9 and T10\").",
-   "z": 2.102
-  },
-  {
-   "better_is": "higher",
-   "branch": 0.8913,
-   "champion": 0.8834,
-   "ci95_diff": [
-    0.002,
-    0.0138
-   ],
-   "delta": 0.0079,
-   "excludes_zero": true,
-   "holm": {
-    "family": 21,
-    "rank": 10,
-    "significant": false,
-    "threshold": 2.865
-   },
-   "mde": 0.0085,
-   "measure": "watched card castable by T8",
-   "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
-   "reads_as": "no call \u2014 the gap of 0.008 is smaller than the 0.009 this run can resolve",
-   "role": "exploratory",
-   "scale": "against the games themselves",
-   "unit": "rate",
-   "verdict": "noise",
-   "what": "The share of games whose mana, after the turn-8 land drop and before anything is cast, could pay the card the deck names in `castable_watch` -- lands, rocks, Treasures, colour sources, the commander's discount and every cost reducer out -- whether or not the card is in hand.",
-   "why_we_care": "The ramp's curve into a named card, one turn at a time (the pilot, 2026-11-28: \"I want it measured across T5, T6, T7, T8, T9 and T10\").",
-   "z": 2.615
-  },
-  {
-   "better_is": "higher",
-   "branch": 0.9289,
-   "champion": 0.9268,
-   "ci95_diff": [
-    -0.0029,
-    0.0071
-   ],
-   "delta": 0.0021,
-   "excludes_zero": false,
-   "holm": {
-    "family": 21,
-    "rank": 16,
-    "significant": false,
-    "threshold": 2.638
-   },
-   "mde": 0.0072,
-   "measure": "watched card castable by T9",
-   "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
-   "reads_as": "no call \u2014 the gap of 0.002 is smaller than the 0.007 this run can resolve",
-   "role": "exploratory",
-   "scale": "against the games themselves",
-   "unit": "rate",
-   "verdict": "noise",
-   "what": "The share of games whose mana, after the turn-9 land drop and before anything is cast, could pay the card the deck names in `castable_watch` -- lands, rocks, Treasures, colour sources, the commander's discount and every cost reducer out -- whether or not the card is in hand.",
-   "why_we_care": "The ramp's curve into a named card, one turn at a time (the pilot, 2026-11-28: \"I want it measured across T5, T6, T7, T8, T9 and T10\").",
-   "z": 0.819
-  },
-  {
-   "better_is": "higher",
-   "branch": 0.9542,
-   "champion": 0.9533,
-   "ci95_diff": [
-    -0.0032,
-    0.005
-   ],
-   "delta": 0.0009,
+   "delta": 0.0127,
    "excludes_zero": false,
    "holm": {
     "family": 21,
@@ -1912,55 +1759,251 @@
     "significant": false,
     "threshold": 2.576
    },
-   "mde": 0.0058,
+   "mde": 0.0214,
+   "measure": "interaction affordable @T6",
+   "method": "Newcombe score interval on the difference of proportions",
+   "reads_as": "no call \u2014 the gap of 0.013 is smaller than the 0.021 this run can resolve",
+   "role": "exploratory",
+   "scale": "conditional on holding one \u2014 the denominator is games where an answer was in hand, not all games",
+   "unit": "rate",
+   "verdict": "noise",
+   "what": "Of the games where an answer was in hand on turn 6, the share where the turn also ended with enough unspent mana to cast it, or where it is free for controlling a commander and one is out. The suite is removal + sweepers + protection, the same set `deck-audit` counts.",
+   "why_we_care": "Whether the deck can spend its mana developing and still hold up the answer in its hand. It is CONDITIONAL on purpose: the raw castable rate falls when you simply cut interaction, which answers a different question. Measured at the END OF THE MAIN PHASE, before combat is paid for. And it is a FLOOR \u2014 the model casts everything it can afford every turn, so a pilot choosing to hold up scores higher.",
+   "z": 1.685
+  },
+  {
+   "better_is": "higher",
+   "branch": 0.9043,
+   "champion": 0.8771,
+   "ci95_diff": [
+    0.0209,
+    0.0335
+   ],
+   "delta": 0.0272,
+   "excludes_zero": true,
+   "holm": {
+    "family": 21,
+    "rank": 5,
+    "significant": true,
+    "threshold": 2.974
+   },
+   "mde": 0.009,
+   "measure": "hand can act by T3",
+   "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
+   "reads_as": "88 games in 100 -> 90 in 100, a swing of 3 games per 100",
+   "role": "exploratory",
+   "scale": "against the keep rate itself \u2014 this is a property of the seven cards kept, assuming no draws",
+   "unit": "rate",
+   "verdict": "better",
+   "what": "The share of kept opening hands containing a nonland card the hand's own lands can pay for by turn three, counting at most three land drops and no draws.",
+   "why_we_care": "A stricter threshold than the 2-5 lands rule the model actually mulligans by, and it is REPORTED rather than enforced, so it cannot restate a figure on any deck. It separates \"this hand had lands\" from \"this hand could do something\" \u2014 the distinction behind a two-land keep that never got going.",
+   "z": 8.448
+  },
+  {
+   "better_is": "higher",
+   "branch": 0.5558,
+   "champion": 0.5422,
+   "ci95_diff": [
+    0.0036,
+    0.0236
+   ],
+   "delta": 0.0136,
+   "excludes_zero": true,
+   "holm": {
+    "family": 21,
+    "rank": 12,
+    "significant": false,
+    "threshold": 2.807
+   },
+   "mde": 0.0143,
+   "measure": "watched card castable by T5",
+   "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
+   "reads_as": "no call \u2014 the gap of 0.014 is smaller than the 0.014 this run can resolve",
+   "role": "exploratory",
+   "scale": "against the games themselves",
+   "unit": "rate",
+   "verdict": "noise",
+   "what": "The share of games whose mana, after the turn-5 land drop and before anything is cast, could pay the card the deck names in `castable_watch` -- lands, rocks, Treasures, colour sources, the commander's discount and every cost reducer out -- whether or not the card is in hand.",
+   "why_we_care": "The ramp's curve into a named card, one turn at a time (the pilot, 2026-11-28: \"I want it measured across T5, T6, T7, T8, T9 and T10\").",
+   "z": 2.671
+  },
+  {
+   "better_is": "higher",
+   "branch": 0.732,
+   "champion": 0.7203,
+   "ci95_diff": [
+    0.0024,
+    0.021
+   ],
+   "delta": 0.0117,
+   "excludes_zero": true,
+   "holm": {
+    "family": 21,
+    "rank": 15,
+    "significant": false,
+    "threshold": 2.69
+   },
+   "mde": 0.0133,
+   "measure": "watched card castable by T6",
+   "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
+   "reads_as": "no call \u2014 the gap of 0.012 is smaller than the 0.013 this run can resolve",
+   "role": "exploratory",
+   "scale": "against the games themselves",
+   "unit": "rate",
+   "verdict": "noise",
+   "what": "The share of games whose mana, after the turn-6 land drop and before anything is cast, could pay the card the deck names in `castable_watch` -- lands, rocks, Treasures, colour sources, the commander's discount and every cost reducer out -- whether or not the card is in hand.",
+   "why_we_care": "The ramp's curve into a named card, one turn at a time (the pilot, 2026-11-28: \"I want it measured across T5, T6, T7, T8, T9 and T10\").",
+   "z": 2.468
+  },
+  {
+   "better_is": "higher",
+   "branch": 0.8304,
+   "champion": 0.8182,
+   "ci95_diff": [
+    0.0041,
+    0.0203
+   ],
+   "delta": 0.0122,
+   "excludes_zero": true,
+   "holm": {
+    "family": 21,
+    "rank": 11,
+    "significant": true,
+    "threshold": 2.838
+   },
+   "mde": 0.0116,
+   "measure": "watched card castable by T7",
+   "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
+   "reads_as": "82 games in 100 -> 83 in 100, a swing of 1 games per 100",
+   "role": "exploratory",
+   "scale": "against the games themselves",
+   "unit": "rate",
+   "verdict": "better",
+   "what": "The share of games whose mana, after the turn-7 land drop and before anything is cast, could pay the card the deck names in `castable_watch` -- lands, rocks, Treasures, colour sources, the commander's discount and every cost reducer out -- whether or not the card is in hand.",
+   "why_we_care": "The ramp's curve into a named card, one turn at a time (the pilot, 2026-11-28: \"I want it measured across T5, T6, T7, T8, T9 and T10\").",
+   "z": 2.948
+  },
+  {
+   "better_is": "higher",
+   "branch": 0.8954,
+   "champion": 0.8834,
+   "ci95_diff": [
+    0.0051,
+    0.0189
+   ],
+   "delta": 0.012,
+   "excludes_zero": true,
+   "holm": {
+    "family": 21,
+    "rank": 10,
+    "significant": true,
+    "threshold": 2.865
+   },
+   "mde": 0.0099,
+   "measure": "watched card castable by T8",
+   "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
+   "reads_as": "88 games in 100 -> 90 in 100, a swing of 1 games per 100",
+   "role": "exploratory",
+   "scale": "against the games themselves",
+   "unit": "rate",
+   "verdict": "better",
+   "what": "The share of games whose mana, after the turn-8 land drop and before anything is cast, could pay the card the deck names in `castable_watch` -- lands, rocks, Treasures, colour sources, the commander's discount and every cost reducer out -- whether or not the card is in hand.",
+   "why_we_care": "The ramp's curve into a named card, one turn at a time (the pilot, 2026-11-28: \"I want it measured across T5, T6, T7, T8, T9 and T10\").",
+   "z": 3.393
+  },
+  {
+   "better_is": "higher",
+   "branch": 0.9343,
+   "champion": 0.9268,
+   "ci95_diff": [
+    0.0017,
+    0.0133
+   ],
+   "delta": 0.0075,
+   "excludes_zero": true,
+   "holm": {
+    "family": 21,
+    "rank": 14,
+    "significant": false,
+    "threshold": 2.734
+   },
+   "mde": 0.0083,
+   "measure": "watched card castable by T9",
+   "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
+   "reads_as": "no call \u2014 the gap of 0.007 is smaller than the 0.008 this run can resolve",
+   "role": "exploratory",
+   "scale": "against the games themselves",
+   "unit": "rate",
+   "verdict": "noise",
+   "what": "The share of games whose mana, after the turn-9 land drop and before anything is cast, could pay the card the deck names in `castable_watch` -- lands, rocks, Treasures, colour sources, the commander's discount and every cost reducer out -- whether or not the card is in hand.",
+   "why_we_care": "The ramp's curve into a named card, one turn at a time (the pilot, 2026-11-28: \"I want it measured across T5, T6, T7, T8, T9 and T10\").",
+   "z": 2.545
+  },
+  {
+   "better_is": "higher",
+   "branch": 0.9581,
+   "champion": 0.9533,
+   "ci95_diff": [
+    0.0001,
+    0.0095
+   ],
+   "delta": 0.0048,
+   "excludes_zero": true,
+   "holm": {
+    "family": 21,
+    "rank": 16,
+    "significant": false,
+    "threshold": 2.638
+   },
+   "mde": 0.0067,
    "measure": "watched card castable by T10",
    "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
-   "reads_as": "no call \u2014 the gap of 0.001 is smaller than the 0.006 this run can resolve",
+   "reads_as": "no call \u2014 the gap of 0.005 is smaller than the 0.007 this run can resolve",
    "role": "exploratory",
    "scale": "against the games themselves",
    "unit": "rate",
    "verdict": "noise",
    "what": "The share of games whose mana, after the turn-10 land drop and before anything is cast, could pay the card the deck names in `castable_watch` -- lands, rocks, Treasures, colour sources, the commander's discount and every cost reducer out -- whether or not the card is in hand.",
    "why_we_care": "The ramp's curve into a named card, one turn at a time (the pilot, 2026-11-28: \"I want it measured across T5, T6, T7, T8, T9 and T10\").",
-   "z": 0.435
+   "z": 2.0
   },
   {
    "better_is": "lower",
-   "branch": 5.8339,
+   "branch": 5.8045,
    "champion": 5.8878,
    "ci95_diff": [
-    -0.0831,
-    -0.0247
+    -0.1197,
+    -0.0469
    ],
-   "delta": -0.0539,
+   "delta": -0.0833,
    "excludes_zero": true,
    "holm": {
     "family": 21,
-    "rank": 9,
+    "rank": 7,
     "significant": true,
-    "threshold": 2.891
+    "threshold": 2.935
    },
-   "mde": 0.0417,
+   "mde": 0.0521,
    "measure": "turns until the watched card is castable",
    "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
-   "reads_as": "5.89 -> 5.83, a change of -0.05 (-1%)",
+   "reads_as": "5.89 -> 5.80, a change of -0.08 (-1%)",
    "role": "exploratory",
    "scale": "turns; a game that never gets there counts as turn 11",
    "unit": "mean",
    "verdict": "better",
    "what": "The mean turn the watched card first becomes payable (as in the rows above), a game that never pays it by turn 10 counted as 11. It is the area above the curve of those rows: lower is the curve pushed left.",
    "why_we_care": "The pilot (2026-11-28): \"we want to push the area of the curve to the left\".",
-   "z": -3.622
+   "z": -4.481
   },
   {
    "better_is": "higher",
-   "branch": 3.0532,
+   "branch": 3.0684,
    "champion": 2.4858,
    "ci95_diff": [
-    0.5439,
-    0.5909
+    0.5561,
+    0.6091
    ],
-   "delta": 0.5674,
+   "delta": 0.5826,
    "excludes_zero": true,
    "holm": {
     "family": 21,
@@ -1968,27 +2011,27 @@
     "significant": true,
     "threshold": 3.023
    },
-   "mde": 0.0335,
+   "mde": 0.0378,
    "measure": "Dragon colours @T8",
    "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
-   "reads_as": "2.49 -> 3.05, a change of +0.57 (+23%)",
+   "reads_as": "2.49 -> 3.07, a change of +0.58 (+23%)",
    "role": "exploratory",
    "scale": "out of five",
    "unit": "mean",
    "verdict": "better",
    "what": "How many of the five colours our Dragons cover at the end of turn 8, one Dragon a colour (a gold Dragon fills any one of its colours), averaged over every game.",
    "why_we_care": "The pilot (2026-11-28): \"make sure the goldfish metrics are measuring the right thing too... distribution of dragons on the board\". Call the Spirit Dragons wins when five Dragons cover all five.",
-   "z": 47.415
+   "z": 43.143
   },
   {
    "better_is": "higher",
-   "branch": 0.4798,
+   "branch": 0.4853,
    "champion": 0.1431,
    "ci95_diff": [
-    0.3266,
-    0.3468
+    0.3317,
+    0.3527
    ],
-   "delta": 0.3367,
+   "delta": 0.3422,
    "excludes_zero": true,
    "holm": {
     "family": 21,
@@ -1996,17 +2039,17 @@
     "significant": true,
     "threshold": 3.038
    },
-   "mde": 0.0144,
+   "mde": 0.015,
    "measure": "Dragons cover all five colours by T10",
    "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
-   "reads_as": "14 games in 100 -> 48 in 100, a swing of 34 games per 100",
+   "reads_as": "14 games in 100 -> 49 in 100, a swing of 34 games per 100",
    "role": "exploratory",
    "scale": "against the games themselves",
    "unit": "rate",
    "verdict": "better",
    "what": "The share of games where, by the end of turn 10, five different Dragons we control cover the five colours.",
    "why_we_care": "The board Call the Spirit Dragons needs, whether or not Call is drawn.",
-   "z": 65.387
+   "z": 63.929
   }
  ]
 }

@@ -43,8 +43,8 @@
       "name": "spirit-v1",
       "opened": "2026-11-27",
       "why": "pilot 2026-11-27: 'I am now interested in openeing a branch investigathing the Call of the Spirit Dragon win condition' -- Call the Spirit Dragons and Scion of the Ur-Dragon, plus the black and white Dragons the win needs",
-      "state": "PROPOSED",
-      "state_why": "accepted as v1.4.0 — `deck-branch ur-dragon merge spirit-v1 --write` on the pilot's word",
+      "state": "PROPOSED · STALE",
+      "state_why": "the list has changed since it was proposed — re-run `net-change` and propose again, or `unstage` back to what was accepted",
       "base_moved": null,
       "proposal": {
         "at": "2026-12-08",
@@ -275,8 +275,8 @@
       },
       "base_version": 6,
       "size": 100,
-      "add": 19,
-      "out": 19,
+      "add": 20,
+      "out": 20,
       "cards": [
         {
           "name": "Ancient Gold Dragon",
@@ -337,10 +337,6 @@
         {
           "name": "Call the Spirit Dragons",
           "is_new": true
-        },
-        {
-          "name": "Canopy Vista",
-          "is_new": false
         },
         {
           "name": "Cavern of Souls",
@@ -663,6 +659,10 @@
           "is_new": true
         },
         {
+          "name": "Ziatora's Proving Ground",
+          "is_new": true
+        },
+        {
           "name": "Ziatora, the Incinerator",
           "is_new": true
         }
@@ -702,18 +702,19 @@
       "verdict": {
         "state": "guard met, rows fell",
         "word": "guard met, rows fell",
-        "rose": 8,
+        "rose": 10,
         "fell": 1,
-        "no_call": 12
+        "no_call": 10
       },
       "objective_grade": {
         "state": "met",
-        "reading": 0.9606,
+        "reading": 0.9618,
         "shortfall": null
       },
       "measured": true,
       "blind_spots": [
         "Call the Spirit Dragons",
+        "Canopy Vista",
         "Crux of Fate",
         "Drakuseth, Maw of Flames",
         "Forest",
@@ -725,7 +726,8 @@
         "Plains",
         "Steel Hellkite",
         "Transcendent Dragon",
-        "Windswept Heath"
+        "Windswept Heath",
+        "Ziatora's Proving Ground"
       ],
       "impact": {
         "state": "guard met, rows fell",
@@ -735,6 +737,8 @@
           "killed by T6",
           "extra cards by T8",
           "hand can act by T3",
+          "watched card castable by T7",
+          "watched card castable by T8",
           "turns until the watched card is castable",
           "Dragon colours @T8",
           "Dragons cover all five colours by T10"
@@ -745,48 +749,48 @@
         "headline": [
           {
             "measure": "damage @T10",
-            "delta": 27.9827,
+            "delta": 29.2649,
             "ci95_diff": [
-              23.7691,
-              32.1963
+              25.2005,
+              33.3293
             ],
-            "mde": 6.0228,
+            "mde": 5.8096,
             "verdict": "better",
             "unit": "mean",
             "better_is": "higher"
           },
           {
             "measure": "killed by T10",
-            "delta": -0.0003,
+            "delta": 0.0009,
             "ci95_diff": [
-              -0.0045,
-              0.0039
+              -0.0035,
+              0.0053
             ],
-            "mde": 0.006,
+            "mde": 0.0062,
             "verdict": "noise",
             "unit": "rate",
             "better_is": "higher"
           },
           {
             "measure": "board power @T6",
-            "delta": 0.0041,
+            "delta": 0.1022,
             "ci95_diff": [
-              -0.1631,
-              0.1713
+              -0.0803,
+              0.2847
             ],
-            "mde": 0.2389,
+            "mde": 0.2608,
             "verdict": "noise",
             "unit": "mean",
             "better_is": "higher"
           },
           {
             "measure": "extra cards by T8",
-            "delta": 0.3451,
+            "delta": 0.3421,
             "ci95_diff": [
-              0.3026,
-              0.3876
+              0.2957,
+              0.3885
             ],
-            "mde": 0.0607,
+            "mde": 0.0663,
             "verdict": "better",
             "unit": "mean",
             "better_is": "higher"
@@ -7033,7 +7037,7 @@
   },
   "next": [
     "measured under an older simulator: goldfish, mana, benchmark — the figures were right when taken; `manamap pilot regen --slug ur-dragon` re-reads them when you want, never on its own",
-    "`spirit-v1` is PROPOSED as v1.4.0 — when the list is in the sleeves, `manamap pilot deck-branch ur-dragon merge spirit-v1 --write`",
+    "`spirit-v1` was proposed as v1.4.0 and the list has changed since — recompute its study's facts (`study ur-dragon facts <NNN> --write --force`), read them, and propose again with `--study`, or `deck-branch ur-dragon withdraw spirit-v1`",
     "diagnosis.json describes an older list — `/diagnose-deck ur-dragon`",
     "engine.json's reading was written for another list — `/engine-reading ur-dragon` rewrites it over the computed graph",
     "open questions routed: diagnose ×6, goldfish ×11, research-strategy ×6, resolve-stack ×11"
