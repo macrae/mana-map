@@ -40,6 +40,22 @@
       },
       "added_at": "2026-12-08T13:56:13-08:00",
       "from": "/private/tmp/claude-501/s/374462763897/scratchpad/s021-strategist.md"
+    },
+    {
+      "agent": "data-analyst",
+      "model": "haiku",
+      "text": "The goldfish re-read after the model learned a permanent's discover (commit 81b18c1c: entry, Pantlaza, Curator, the Hidden Caves; a death's discover stays dark). One instrument, paired over the same seeds, Holm across the rows.\n\nThe four swaps together on chimil-v1: 0 better, 3 worse, 9 no call. killed by T6 20.9% -> 19.4% [-2.6, -0.6] worse; board power @T6 22.3 -> 21.2 [-1.6, -0.7] worse; hoard @T10 0.547 -> 0.503 [-0.069, -0.019] worse; damage @T10 153.4 -> 151.1 [-8.9, +4.3] no call; extra cards by T8 4.96 -> 4.87 no call.\n\nEach swap alone:\n- Forest -> Hidden Nursery: nothing the run can resolve. The Cave's discover is now read and costs nothing the run sees.\n- Mountain -> Hidden Volcano: nothing the run can resolve.\n- Sunfrill Imitator -> Dinosaur Egg: damage @T10, board power @T6 and both kill rows worse; hand can act by T3 better. The Egg's value is its death discover, which the goldfish cannot read (no removal, no wipe): these rows price only the body and are a floor.\n- Knight of the Stampede -> Curator of Sun's Creation: hoard @T10, board power @T6, both kill rows and extra cards by T8 worse. Curator's doubling IS read now, so this row is not a blind spot: losing Knight's {2} Dinosaur discount costs more than a once-a-turn second discover returns.\n\nBaseline note: chimil-v1's own damage @T10 now reads 153.4 (it read 112.5 in the study's facts) because Trumpeting Carnosaur's and Pantlaza's discovers are now cast.\n\nran: manamap pilot try gishath --branch chimil-v1 --out \"Forest\" --in \"Hidden Nursery\" --out \"Sunfrill Imitator\" --in \"Dinosaur Egg\" --out \"Knight of the Stampede\" --in \"Curator of Sun's Creation\" --out \"Mountain\" --in \"Hidden Volcano\" --each",
+      "cites": {
+        "facts": [],
+        "strategy": [],
+        "rules": [
+          "112.5",
+          "151.1",
+          "153.4"
+        ]
+      },
+      "added_at": "2026-12-08T14:32:56-08:00",
+      "from": "/private/tmp/claude-501/s/374462763897/scratchpad/s021-analyst.md"
     }
   ],
   "call": {
