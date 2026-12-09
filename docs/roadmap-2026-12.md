@@ -54,6 +54,17 @@ needs a DAG object. They are one file (a routes module under src/manamap/jarvis/
 - the routing tests run against it;
 - the diagnostics board draws it.
 
+## Progress
+
+- **2026-12-09, Phase 1, day one.**
+  - **A. Hosting:** `make site` / `deploy` / `site-check` are built (`hosting.md`); waiting on Sean's Cloudflare account.
+  - **B. Jarvis audit:** done (`audit-2026-12-09.md`).
+  - **C. Corpus refresh:** the heavy half is scripted for tonight (`tools/refresh_overnight.sh`).
+  - **D. KPIs:** the `kpis` key is validated, and coverage history is read from the studies. The drafts per deck wait on Sean.
+  - **E. Search:** popular/off-path tags, the exploration quota, `--seed` and `--log`.
+  - **F. Digital only:** marketplaces side by side, unpinned cards named at merge (a warning until scanner import), dead ownership code removed.
+  - **G. The map:** calm in use with an idle-only sway; each Atlas mode is one click away.
+
 ## Phase 0 — lock the decisions (Dec 9–10)
 
 The decisions that block code. Each has a default, so nothing waits on it; Sean overrides
