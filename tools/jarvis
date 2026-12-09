@@ -1,0 +1,11 @@
+#!/bin/bash
+# THE JARVIS ENTRY (roadmap 3.3, 2026-12-09): a Claude Code session that IS Jarvis until
+# you exit, so no follow-up needs `/jarvis` again (the audit's case 17).
+#
+# It APPENDS .claude/jarvis-mode.md to Claude Code's own system prompt. It does not use
+# `--agent`: a session agent's prompt REPLACES the default prompt entirely (the Claude
+# Code docs, sub-agents), which would drop the tool guidance and the safety rules.
+#     tools/jarvis                # or: make jarvis
+#     tools/jarvis --continue     # any claude flag passes through
+cd "$(dirname "$0")/.." || exit 1
+exec claude --append-system-prompt "$(cat .claude/jarvis-mode.md)" "$@"

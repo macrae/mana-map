@@ -29,7 +29,7 @@ PORT    ?= 8000
 PYTHON310 ?= python3.10
 
 .DEFAULT_GOAL := help
-.PHONY: site deploy site-check help setup smoke impact-map regression-scoped test test-unit-isolated regression integration prepush prepush-full check-deck test-all test-browser test-fresh test-report serve artifacts clean check demo docs-sizes jobs reap
+.PHONY: jarvis site deploy site-check help setup smoke impact-map regression-scoped test test-unit-isolated regression integration prepush prepush-full check-deck test-all test-browser test-fresh test-report serve artifacts clean check demo docs-sizes jobs reap
 
 help:  ## Show this help
 	@grep -hE '^[a-z-]+:.*?## ' $(MAKEFILE_LIST) \
@@ -197,6 +197,9 @@ serve:  ## Serve the map, the deck pages and the handbooks (PORT=8000 by default
 	@echo "  atlas     http://localhost:$(PORT)/viz/index.html"
 	@echo "  a deck    http://localhost:$(PORT)/viz/deck.html?deck=heliod"
 	python3 -m http.server $(PORT)
+
+jarvis:  ## Start a Claude Code session that is Jarvis until you exit (tools/jarvis)
+	@tools/jarvis
 
 # THE PUBLIC SITE (2026-12-09, roadmap 6.2): static, LLM-free, on Cloudflare Pages.
 # `site` builds dist/ (src/manamap/site.py); `deploy` publishes it (wrangler, after a

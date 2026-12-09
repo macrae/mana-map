@@ -68,7 +68,7 @@ needs a DAG object. They are one file (a routes module under src/manamap/jarvis/
   - the skill's thirteen, word for word;
   - three the audit found missing: a cut question, a bracket question, and a go-ahead that states its cost first.
 
-  Each route has a size tier, a plan, its agents and what it must never do. The skill's table is rendered from it, and `manamap pilot route "<his words>"` classifies a request in under a second. `tests/test_jarvis_routes.py` asks the audit's 16 failure cases as Sean asked them, and every one takes the route that avoids it. Left in Phase 2: the sticky `jarvis` entry (3.3, the audit's case 17), Sven as a front door, then hunter/judge and lanes.
+  Each route has a size tier, a plan, its agents and what it must never do. The skill's table is rendered from it, and `manamap pilot route "<his words>"` classifies a request in under a second. `tests/test_jarvis_routes.py` asks the audit's 16 failure cases as Sean asked them, and every one takes the route that avoids it. `tools/jarvis` (or `make jarvis`) starts a session that stays Jarvis until exit (3.3, case 17). It appends `.claude/jarvis-mode.md` to Claude Code's prompt; it does not use `--agent`, because the docs say a session agent replaces the default prompt. Left in Phase 2: Sven as a front door (Sean's call), then hunter/judge and lanes.
 
 ## Phase 0 — lock the decisions (Dec 9–10)
 
