@@ -998,7 +998,10 @@ def add_pilot_parser(subparsers):
                                       # the build card on its own (roadmap 4.5)
                                       "build-card",
                                       # mana-fit on the final list, recorded: the gate before propose (4.4)
-                                      "mana-tune"],
+                                      "mana-tune",
+                                      # the loop's record: a round after each re-measure, and the
+                                      # stopping rule (4.2, 4.3, 4.8) — never a merge
+                                      "round", "rounds"],
                              help="list branches / new: open one from a list / show it / "
                                   "diff it against the deck / stage: one card out, one in / "
                                   "propose: accept it as the deck's next version / "

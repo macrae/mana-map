@@ -201,3 +201,75 @@ def test_the_change_log_never_writes_the_legacy_history():
     assert history.ARTIFACT == "CHANGELOG.md"
     from manamap.pilot.deck_status import VALIDATED
     assert "HISTORY.md" not in VALIDATED
+
+
+# ── 4.2, 4.3, 4.8 the loop's record and its stopping rule ──────────────────
+
+from manamap.pilot import branch_loop  # noqa: E402
+
+
+def _round(n, **kpis):
+    """kpis: label=(delta, mde, verdict)."""
+    return {"n": n, "kpis": {k: {"delta": d, "mde": m, "verdict": v} for k, (d, m, v) in kpis.items()},
+            "profile": {"better": 0, "worse": 0, "noise": 0}, "staged": n,
+            "decklist_sha256": f"{n:064d}"}
+
+
+def test_a_kpi_that_fell_is_a_fix_and_all_flat_or_better_is_a_clear_win():
+    fix = branch_loop.assess([_round(1, kill=(-0.02, 0.01, "worse"), dmg=(5, 2, "better"))])
+    assert fix["status"] == "FIX" and fix["fell"] == ["kill"] and not fix["stop"]
+    win = branch_loop.assess([_round(1, kill=(0.0, 0.01, "noise"), dmg=(5, 2, "better"))])
+    assert win["status"] == "CLEAR WIN" and win["rose"] == ["dmg"]
+    flat = branch_loop.assess([_round(1, kill=(0.0, 0.01, "noise"))])
+    assert flat["status"] == "FLAT"
+
+
+def test_moved_means_a_delta_changed_by_its_mde():
+    a = _round(1, dmg=(5.0, 2.0, "better"))
+    assert not branch_loop.moved(a, _round(2, dmg=(6.5, 2.0, "better")))   # 1.5 < MDE 2
+    assert branch_loop.moved(a, _round(2, dmg=(7.5, 2.0, "better")))       # 2.5 >= 2
+
+
+def test_the_loop_stops_when_the_kpis_stop_moving():
+    rounds = [_round(1, dmg=(5.0, 2.0, "better")), _round(2, dmg=(5.5, 2.0, "better")),
+              _round(3, dmg=(5.9, 2.0, "better"))]
+    a = branch_loop.assess(rounds)
+    assert a["stop"] and a["flat_streak"] == 2 and "clear win" in a["recommendation"]
+    assert not branch_loop.assess(rounds[:2])["stop"]
+
+
+def test_the_loop_stops_at_the_cap_and_names_what_it_needs():
+    rounds = [_round(i, dmg=(i * 10.0, 2.0, "noise")) for i in range(1, branch_loop.ROUND_CAP + 1)]
+    a = branch_loop.assess(rounds, kind="package")
+    assert a["stop"] and "cap" in a["stop_reason"]
+    assert "larger overhaul" in a["recommendation"]
+    assert "not achievable in this style" in branch_loop.assess(rounds, kind="overhaul")["recommendation"]
+
+
+def test_a_round_needs_a_current_measurement(tmp_path, monkeypatch):
+    monkeypatch.setattr(branch_loop, "deck_dir", lambda slug, branch=None: tmp_path)
+    with pytest.raises(SystemExit, match="not measured"):
+        branch_loop.reading("d", "b", "sha-now")
+    (tmp_path / "net_change.json").write_text(json.dumps({"decklist_sha256": "sha-old", "table": []}))
+    with pytest.raises(SystemExit, match="earlier list"):
+        branch_loop.reading("d", "b", "sha-now")
+
+
+def test_a_round_is_recorded_once_per_list_and_never_on_a_decided_branch(monkeypatch):
+    doc = {"rounds": [{"n": 1, "decklist_sha256": "sha-now"}]}
+    monkeypatch.setattr(deck_branch, "is_decided", lambda s, b: False)
+    monkeypatch.setattr(deck_branch, "meta", lambda s, b: doc)
+    monkeypatch.setattr(deck_branch, "_sha_of_list", lambda s, b: "sha-now")
+    with pytest.raises(SystemExit, match="already read this list"):
+        branch_loop.record("d", "b")
+    monkeypatch.setattr(deck_branch, "is_decided", lambda s, b: True)
+    with pytest.raises(SystemExit, match="decided"):
+        branch_loop.record("d", "b")
+
+
+def test_the_loop_skill_never_merges_and_stages_only_on_a_yes():
+    from pathlib import Path
+    text = (Path(__file__).resolve().parents[1] / ".claude/skills/branch-loop/SKILL.md").read_text()
+    assert "Never merges" in text or "never merges" in text.lower()
+    assert "Stage nothing without his" in text
+    assert "deck-branch <slug> round <name>" in text

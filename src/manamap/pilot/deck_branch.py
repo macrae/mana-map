@@ -1990,6 +1990,15 @@ def _dispatch(args):
         for line in champion_reading(slug, o):
             print(line)
         return
+    if action == "round":
+        from manamap.pilot import branch_loop
+        entry, a, r = branch_loop.record(slug, branch, note=getattr(args, "message", None))
+        print(branch_loop.format_round(entry, a, r))
+        return
+    if action == "rounds":
+        from manamap.pilot import branch_loop
+        branch_loop.show(slug, branch, as_json=getattr(args, "as_json", False) or getattr(args, "json", False))
+        return
     if action == "mana-tune":
         from manamap.pilot import mana_fit
         print(mana_fit.format_report(mana_fit.propose(slug, branch=branch)))

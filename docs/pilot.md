@@ -311,6 +311,11 @@ manamap pilot history <slug> [--write]   # THE CHANGE LOG (4.10): CHANGELOG.md (
                               # with their whys, studies, what was tested (nulls too), the mana tune. Rendered from
                               # tracked files; merge re-renders it; validate-history compares
 manamap pilot validate-history <slug>   # CHANGELOG.md equals a fresh render of the merged branches
+manamap pilot deck-branch <slug> round <name> [-m "what was staged"] | rounds <name> [--json]
+                              # THE LOOP'S RECORD (4.2, 4.3, 4.8): after a re-measure, the KPI rows of the CURRENT
+                              # net_change.json -> FIX (a KPI fell) / CLEAR WIN / FLAT, and the STOPPING RULE: six
+                              # rounds, or the KPIs unmoved by their MDE for two -> "needs a larger overhaul" or
+                              # "not achievable in this style". /branch-loop drives it; it never merges
 manamap pilot deck-branch <slug> show <name> | diff <name>
 manamap pilot deck-branch <slug> merge <name> [--write]
                                         #   a candidate 99 not yet in the sleeves: diff it,

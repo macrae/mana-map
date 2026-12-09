@@ -225,8 +225,8 @@ that AI agents drive from the outside, and most of the bench (`deck-info`, `deck
 The agent routines are what cost tokens — the doctor and its skeptic, the resolver and its
 checker, the engineer and its critic, the strategy researcher, the notes writer, the handbook's
 procedures author, the debrief, the captain's log and the cartographer — and an invocation
-cache is what makes iterating on them affordable. Twenty-four agent charters live in
-`.claude/agents/`, twenty-four skills in `.claude/skills/`. `docs/agent-cost.md` has the
+cache is what makes iterating on them affordable. Thirty-one agent charters live in
+`.claude/agents/`, thirty skills in `.claude/skills/`. `docs/agent-cost.md` has the
 breakdown; **one deliberate opt-in exception** is the only LLM call reachable from Python
 itself: `serve.py`'s `ask` bridge, which shells out to `claude -p` as a polled job. (`mm ask`
 was retired 2026-12-09; Jarvis is the one front door.)
