@@ -5244,6 +5244,17 @@ _END_STEP_DISCOVER_RE = re.compile(r"at the beginning of your end step, discover
 #: goldfish has no removal and no wipe), an attack's or a hit's (Caparocti, Scalesoul Gnome, Aloy),
 #: an activation off the yard or counters (Ellie and Alan, Buried Treasure, Long-Range Sensor,
 #: Swashbuckler's Whip), a cast trigger's (Monstrous Vortex), Franklin Richards, Quintorius Kand.
+#: PREPARED (2026-12-09, meren study 039). "This creature enters prepared. (While it's prepared,
+#: you may cast a copy of its spell. Doing so unprepares it.)" Corpus sweep that day: 75 cards
+#: say "prepared"; ONE is read -- a creature that ENTERS prepared and whose spell face returns a
+#: CREATURE card from the graveyard to hand: Cheerful Osteomancer // Raise Dead. Every entry
+#: prepares it again, so a creature Meren returns recharges. DARK, named: the other 74 (their
+#: spell faces -- Regrowth on Emeritus of Abundance returns ANY card, which the yard model does not
+#: hold; Reanimate on Grave Researcher; Demonic Tutor; Seething Song...), and every "becomes
+#: prepared" trigger.
+_ENTERS_PREPARED_RE = re.compile(r"\benters prepared\b", re.I)
+_PREPARED_REGROW_CREATURE_RE = re.compile(
+    r"^\s*Return target creature card from your graveyard to your hand\.?\s*$", re.I)
 _ETB_DISCOVER_RE = re.compile(r"When this \w+ enters, (if you cast it, )?discover (\d+)\.", re.I)
 _DINO_ENTER_DISCOVER_RE = re.compile(
     r"Whenever [^.]{1,40} or another Dinosaur you control enters, you may discover X, where X is "
@@ -5301,7 +5312,10 @@ def engine_profile(card):
            # A permanent's discover (2026-12-08): on entry {"n", "cast_only"}; Pantlaza's
            # Dinosaur-entry discover; Curator's discover-again; a Cave's sacrifice.
            "etb_discover": None, "dino_enter_discover": False, "discover_again": False,
-           "cave_discover": None}
+           "cave_discover": None,
+           # Prepared (2026-12-09): the Raise Dead copy's cost, when the creature enters prepared
+           # and its spell returns a creature card from the graveyard to hand; else None.
+           "prepared_regrow": None}
     _wp = _WARP_RE.search(text)
     if _wp and "Creature" in tl:
         out["warp"] = {"cost": _activation_mana(_wp.group(1)), "pips": cast_pips(_wp.group(1))}
@@ -5316,6 +5330,15 @@ def engine_profile(card):
     if _fb and is_spell:
         out["flashback"] = {"cost": _activation_mana(_fb.group(1)), "pips": cast_pips(_fb.group(1))}
     out["free_with_commander"] = bool(_FREE_WITH_COMMANDER_RE.search(text))
+    # PREPARED is a creature's whose type line ends "// Sorcery", so `is_spell` reads it as a
+    # spell: it is read before the spells leave.
+    if " // " in text and "Creature" in tl:
+        _front, _back = text.split(" // ", 1)
+        _back_cost = (str(card.get("mana_cost") or "").split(" // ") + [""])[1]
+        if _ENTERS_PREPARED_RE.search(_front) and _PREPARED_REGROW_CREATURE_RE.search(_back) \
+                and _back_cost:
+            out["prepared_regrow"] = {"cost": _activation_mana(_back_cost),
+                                      "pips": cast_pips(_back_cost)}
     # A CAVE'S DISCOVER is a land's, so it is read before the lands leave.
     _cav = _CAVE_DISCOVER_RE.search(text)
     if _cav and "Land" in tl:

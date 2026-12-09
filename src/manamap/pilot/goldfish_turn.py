@@ -639,6 +639,11 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
     discover_doublers = 0
     dino_discover_engines = 0
     caves_out = []
+    # PREPARED (2026-12-09, meren study 039): each entry of a creature that "enters prepared" with
+    # a Raise Dead spell face leaves one copy of that spell waiting to be cast (a sorcery: a main
+    # phase); `prepared_regrown` counts the creature cards it returned to hand.
+    prepared_regrows = []
+    prepared_regrown = 0
     warp_exile = []
     end_step_wheels = 0
     event_payoff_permanents = []
@@ -1465,13 +1470,17 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             return hit
 
         def _entry_discovers(card, cast):
-            """A PERMANENT'S DISCOVER ON ENTRY (2026-12-08). Called from the cast door
+            """A PERMANENT'S DISCOVER ON ENTRY (2026-12-08), and since 2026-12-09 a creature that
+            ENTERS PREPARED: every entry prepares it again, so its spell copy is queued here and
+            cast in a main phase (`_cast_prepared`). Called from the cast door
             (`_resolve_body`) and the put-onto door (`_free_creature_enters`, Gishath's reveal):
             the card registers Curator's and Pantlaza's engines first, so Pantlaza's own entry
             is "Pantlaza or another Dinosaur"; then its own entry discover (a cast-only one only
             on a cast); then Pantlaza's, once a turn, X = the entering Dinosaur's toughness."""
             nonlocal discover_doublers, dino_discover_engines, pantlaza_used
             eng = card["engine"]
+            if eng["prepared_regrow"]:
+                prepared_regrows.append(eng["prepared_regrow"])
             if eng["discover_again"]:
                 discover_doublers += 1
             if eng["dino_enter_discover"]:
@@ -1485,6 +1494,26 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                 if _x > 0:
                     pantlaza_used = True
                     _discover(_x)
+
+        def _cast_prepared():
+            """RAISE DEAD, THE PREPARED COPY (2026-12-09): "Return target creature card from your
+            graveyard to your hand." A sorcery, so only in a main phase; paid from what the turn
+            has; the target is the best creature card in the graveyard -- highest mana value,
+            Meren's own stated policy. The yard of creature cards is kept under
+            `commander_recursion` only: off that channel it is dark, a floor."""
+            nonlocal prepared_regrown, cards_to_hand
+            for _pr in list(prepared_regrows):
+                if not (commander_recursion and yard_creatures):
+                    return
+                if not spend(_act_cost(_pr["cost"]), _pr["pips"]):
+                    continue
+                prepared_regrows.remove(_pr)
+                _pick = max(yard_creatures, key=lambda c: c["cmc"])
+                yard_creatures.remove(_pick)
+                hand.append(_pick)
+                seen.add(_pick["name"])
+                cards_to_hand += 1
+                prepared_regrown += 1
 
         def _to_yard(cards):
             """WHAT A DISCARD LEAVES BEHIND (2026-11-04): spells for Rielle, flashback cards to
@@ -5483,6 +5512,10 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             if _gone in sources:
                 sources.remove(_gone)
             _discover(_cd["n"])
+        # THE PREPARED COPIES (2026-12-09), the second main phase, on what the turn did not spend.
+        # A floor: the first main phase never casts one ahead of a creature, so a card it returns
+        # waits a turn to be cast.
+        _cast_prepared()
 
         # THE DISCARD AND DRAW PAYOFFS, paid on the turn's events. Applied
         # OUTSIDE the combat gate, the way drain is, so Brallin's ping counts
@@ -7628,7 +7661,8 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             "big_arrival_names": list(own_deaths["arrivals"]),     # same order, for a reader
             "recursion_to_battlefield": recursion_to_battlefield,
             "meren_returns": meren_returns,
-            "recursion_to_hand": recursion_to_hand} if commander_recursion else {}),
+            "recursion_to_hand": recursion_to_hand,
+            "prepared_regrown": prepared_regrown} if commander_recursion else {}),
         "sac_cap_hits": sac_cap_hits,
         "interaction_in_hand_by_turn": interaction_in_hand_by_turn,
         "interaction_castable_by_turn": interaction_castable_by_turn,

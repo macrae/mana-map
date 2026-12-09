@@ -1108,7 +1108,12 @@ def aggregate(results, targets, max_turn, model_treasures=False,
                 for t in turns},
             "mean_returned_to_battlefield": _round(
                 sum(r["recursion_to_battlefield"] for r in results) / n),
-            "mean_returned_to_hand": _round(sum(r["recursion_to_hand"] for r in results) / n)}}
+            "mean_returned_to_hand": _round(sum(r["recursion_to_hand"] for r in results) / n),
+            # PREPARED (2026-12-09): creature cards a prepared Raise Dead copy returned to hand,
+            # beside Meren's own returns. Absent unless the list runs such a card.
+            **({"mean_regrown_by_prepared": _round(
+                sum(r.get("prepared_regrown", 0) for r in results) / n)}
+               if any(r.get("prepared_regrown") for r in results) else {})}}
            if results and "experience_by_turn" in results[0] else {}),
         **({"mean_sacrifices_by_turn": {
             str(t): _round(sum(r["sacrifices_by_turn"][t - 1] for r in results) / n)

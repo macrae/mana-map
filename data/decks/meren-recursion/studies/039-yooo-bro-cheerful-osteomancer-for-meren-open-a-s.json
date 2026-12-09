@@ -1,0 +1,156 @@
+{
+  "id": "039",
+  "slug": "meren-recursion",
+  "branch": null,
+  "question": "yooo bro, cheerful osteomancer for Meren -- open a study... but make sure the metrics can measure what we are testing for",
+  "opened": "2026-12-09",
+  "decided_at": null,
+  "cards": [
+    "Cheerful Osteomancer"
+  ],
+  "swap": null,
+  "contributions": [
+    {
+      "agent": "strategist",
+      "model": "sonnet",
+      "text": "Verdict (argument): marginal, not a clear upgrade — a fair include, but the pilot's \"only clear upgrades\" rule holds it unless a cut is plainly worse.\n\n- strategy:recursion: Meren's window is the cheap, repeatable return, and Osteomancer fits — its enters-prepared Raise Dead is a second return lane, which the context names as a gap.\n- But Raise Dead returns to HAND, not the battlefield; strategy:recursion.top-end calls a body that only reaches hand \"a card in hand\". The deck's other lanes (Reanimate, Animate Dead, Meren, Fiend Artisan) put creatures straight onto the battlefield, so this is slow, card-neutral value, not the fast fatties or end-step loop the pilot wants.\n- {3}{B} plus {B} per Raise Dead; Meren returns it to the battlefield only from 4 experience, and a 4/2 is a weak body. The payoff comes late for a 4-drop.\n- Under strategy:deckbuilding it must beat the 4-drops already in (Hapatra, Gisa, Yawgmoth), and it does not; Gisa and Fiend Artisan are the stacked-tutoring and sacrifice payoffs the pilot named.\n- Best case: Meren at 4+ experience, each return a free re-prepare.\n\nCut, if it goes in (argument): Tamiyo's Safekeeping (protection, not the loop), then Scute Swarm or Golgari Charm. Never the Ooze or yard-fill; lands stay 35.\n\nWhat the goldfish should measure, once it reads the card: cards returned per game by turns 6-8; turns at 4+ experience with the second lane live; whether the Reanimate lines are crowded out; a fatty in play by turns 5-6, which must not drop. It cannot judge the body's survival (no opponents, no graveyard hate).",
+      "cites": {
+        "facts": [],
+        "strategy": [
+          "strategy:deckbuilding",
+          "strategy:recursion",
+          "strategy:recursion.top-end"
+        ],
+        "rules": []
+      },
+      "added_at": "2026-12-09T00:07:06-08:00",
+      "from": "/private/tmp/claude-501/s/374462763897/scratchpad/s039-strategist.md"
+    },
+    {
+      "agent": "deck-doctor",
+      "text": "{\n  \"reading\": \"Asked: is Cheerful Osteomancer a clear upgrade, and what does it replace. No, it is not; the answer is NO CHANGE. Its prepared Raise Dead puts a creature card in your HAND, which is the same thing Meren already does at her end step when a card's mana value is above your experience counters (her oracle: 'Otherwise, put it into your hand'). The pilot has already turned down this exact role twice: Grave Researcher's prepared Reanimate ('slightly off axis... the strategy is meren's experience counters') and Bala Ged Recovery for hand recursion (study 026, 'cool, no change'). On top of that, each loop costs {B} plus the returned creature's own cost, and log 001's binding complaint was mana ('Mana starved. Missed several land drops'), not a shortage of creature cards to cast.\",\n  \"log_entries_read\": [\"001\"],\n  \"axes_engaged\": [\n    {\"axis\": \"card-advantage\", \"verdict\": \"weakness\", \"measured\": {\"value\": 3},\n     \"reading\": \"The axis reads under, and the oracle probe names six uncounted cards (Archon, Castle Locthwain, Festering Thicket, Nurturing Peatland, Unshakable Tail, Yawgmoth). Osteomancer adds one creature card to hand per entry. That card still has to be cast, so it does not touch the shortfall log 001 describes.\",\n     \"citations\": [{\"rule\": \"strategy:deckbuilding.ratios\", \"quote\": \"36–38 lands, 10–12 ramp, 10 card draw, 10–12 targeted removal, 3–4 board wipes\"}]},\n    {\"axis\": \"ramp\", \"verdict\": \"weakness\", \"measured\": {\"value\": 8},\n     \"reading\": \"Log 001 says Meren was castable only off Ashnod's Altar. A 4-mana body whose value needs another {B} plus the returned creature's cost makes the binding axis worse, not better.\",\n     \"citations\": [{\"rule\": \"strategy:deckbuilding.ratios\", \"quote\": \"36–38 lands, 10–12 ramp, 10 card draw, 10–12 targeted removal, 3–4 board wipes\"}]},\n    {\"axis\": \"mana-base\", \"verdict\": \"weakness\", \"measured\": {\"value\": 35},\n     \"reading\": \"35 lands is the pilot's floor (standing 35-36 rule), so no land is offered as a cut. Adding a 4-drop that needs its own mana works against the same shortfall.\",\n     \"citations\": [{\"rule\": \"strategy:deckbuilding.ratios\", \"quote\": \"36–38 lands, 10–12 ramp, 10 card draw, 10–12 targeted removal, 3–4 board wipes\"}]}\n  ],\n  \"cut_candidates\": [\n    {\"card\": \"Bitterbloom Bearer\",\n     \"why\": \"If the pilot wants Osteomancer anyway, this is the cut. Study 038 named Bearer as the best cut in its round. It overlaps Bitterblossom almost exactly: an upkeep 1/1 flier for 1 life.\",\n     \"cost_of_cutting\": \"Loses a second Bitterblossom: a 2-mana flash flier that makes a sacrifice body every upkeep with no mana spent after it lands. It is the fodder Meren's counters run on. The pilot asked for it by name (study 017). Osteomancer gives a body only when it enters, not one every turn.\",\n     \"orphans_stack\": [], \"difficulty\": \"contested\"},\n    {\"card\": \"Woe Strider\",\n     \"why\": \"Earlier dork-versus-Strider screens read it as marginal (study 010 round). It is one of 9 free sacrifice outlets, a component the audit measures at 87.2% assembled.\",\n     \"cost_of_cutting\": \"Drops the free outlets from 9 to 8. Also loses a Goat on entry and an escape body that comes back from the yard with no Meren return spent on it. Viscera Seer is the only other creature among the free outlets that costs 1-2 mana.\",\n     \"orphans_stack\": [], \"difficulty\": \"contested\"},\n    {\"card\": \"Hangarback Walker\",\n     \"why\": \"Flexible fodder. It is a weaker Meren return than most of the 2-4 drops because it re-enters with no counters.\",\n     \"cost_of_cutting\": \"Loses the X=0 'dies on entry' experience counter the pilot added it for in V31 (study 010, for Tergrid). Also loses a late-game mana sink that turns into flying Thopter fodder. It is painful because it was chosen on purpose for the T6 experience-ramp plan.\",\n     \"orphans_stack\": [], \"difficulty\": \"painful\"}\n  ],\n  \"add_candidates\": [\n    {\"card\": \"Cheerful Osteomancer\", \"closes\": \"card-advantage\", \"source\": \"prompt\",\n     \"why\": \"Ranked only because the pilot named it, and not pitched. It is a 4/2 that is good fodder for Ghoulcaller Gisa (four Zombies) and Jarad (drain 4), and Meren re-prepares it on every return. But its spell regrows to HAND, which Meren already does, and its value costs mana the deck was short on in log 001. Playable; not clearly better than any of the cuts above.\",\n     \"natural_cut\": \"Bitterbloom Bearer\",\n     \"bracket_delta\": {\"before\": 3, \"after\": 3}},\n    {\"card\": \"Eternal Witness\", \"closes\": \"card-advantage\", \"source\": \"recon\",\n     \"why\": \"If the gap the pilot is feeling is regrowth, this is the better version. It costs 3, regrows ANY card (removal, tutors, Reanimate) where Osteomancer only regrows creatures, and gets its card on entry with no extra {B}. The audit also names it as a closer for the cheap-reanimation group.\",\n     \"evidence\": {\"recon_support\": \"deck_recon 2026-11-23: 'Eternal Witness is the third-most-included card in Upgraded Meren and is absent here' (80% of 2,710 Upgraded lists)\"},\n     \"natural_cut\": \"Bitterbloom Bearer\",\n     \"bracket_delta\": {\"before\": 3, \"after\": 3}}\n  ],\n  \"open_questions\": [\n    {\"question\": \"Once the goldfish reads 'prepared', does Osteomancer re-prepare on a Meren return to the battlefield and cast Raise Dead the next main phase? Re-read try against Bitterbloom Bearer then.\",\n     \"settled_by\": \"goldfish\",\n     \"why_it_matters\": \"Today the model sees a vanilla 4/2, so any row on it measures nothing. A read with the spell modelled would put a number on how much it adds to the hand versus the mana it costs.\"},\n    {\"question\": \"Does a card Meren returns to the battlefield enter 'prepared' again? That is, is prepared a fresh entry status on every zone change, as the reminder text implies?\",\n     \"settled_by\": \"resolve-stack\",\n     \"why_it_matters\": \"The whole loop rests on this. The pilot's brief says it re-prepares on every entry, but no rules citation in this repo confirms it yet.\"}\n  ],\n  \"gaps\": [\n    \"No prescription file was opened with `prescribe`. This answer is keyed to study 039, so the orchestrator must open one (or `study add` it) to merge.\",\n    \"Only one captain's-log entry (001), not yet debriefed. Its mana complaint is one game, an anecdote, though it matches the ramp and mana-base axes both reading under.\",\n    \"Recon (as_of 2026-11-23) predates Secrets of Strixhaven adoption data, so no inclusion rate for Osteomancer exists in any artifact.\",\n    \"Open branch hulk-v1 already cuts Scute Swarm, Ozox and Blasting Station, so those were not offered again here; a cut taken for Osteomancer must not double-book them.\"\n  ]\n}",
+      "cites": {
+        "facts": [],
+        "strategy": [
+          "strategy:deckbuilding.ratios"
+        ],
+        "rules": [
+          "710"
+        ]
+      },
+      "added_at": "2026-12-09T00:07:11-08:00",
+      "from": "data/decks/meren-recursion/.agent-out/deck-doctor-prescribe-039.json"
+    },
+    {
+      "agent": "rules-question",
+      "model": "haiku",
+      "text": "1. Yes — it enters prepared on every entry, not only a cast (inference from the rules; no sentence says \"every entry\" in those words).\n- CR 722.3a: \"Some spells and abilities cause a permanent with a prepare spell to become prepared or state that a permanent enters prepared. If that permanent has the alternative characteristics of a prepare spell, this gives the permanent the 'prepared' designation.\"\n- CR 403.4: \"Whenever a permanent enters the battlefield, it becomes a new object and has no relationship to any previous permanent represented by the same card, except for the cases listed in rule 400.7.\"\n- Ruling (2026-03-20, on CR 722.3c): \"As an effect causes a creature with a prepare spell to become prepared (including effects that state that a creature 'enters prepared'), that creature's controller creates a copy of that creature's prepare spell in exile.\"\nMeren returns it to the battlefield, so it enters and \"enters prepared\" applies.\n\n2. Not in the end step: the copy is a sorcery, cast in a later main phase with the stack empty.\n- CR 722.3c: the copy's \"characteristics become the copy's normal characteristics\". Ruling: \"Preparation cards can only be cast with their base characteristics.\"\n- CR 117.1a: \"A player may cast a noninstant spell during their main phase any time they have priority and the stack is empty.\"\n- CR 307.1: a sorcery may be cast \"during a main phase of their turn when the stack is empty.\"\nCaveat: CR 307.1 says \"from their hand\" and the copy is in exile; 117.1a is read as covering it.\n\n3. Yes — a new object with no memory of having been unprepared.\n- CR 400.7: \"An object that moves from one zone to another becomes a new object with no memory of, or relation to, its previous existence.\"\n- Not settled: whether the old exile copy is removed the moment it dies (CR 722.3c ties its lifetime to the prepared permanent without saying it ceases to exist).\n- Meren can target it in the graveyard. Ruling: \"A preparation card is a creature card in every zone.\"\n\nran: card-search, card-rulings \"Cheerful Osteomancer\", \"Raise Dead\"; query-rules; lookup-rule 722, 722.1, 722.2, 722.3, 722.3a, 722.3c, 400.7, 403.4, 307.1, 307.5, 117.1a, 601.2i",
+      "cites": {
+        "facts": [],
+        "strategy": [],
+        "rules": [
+          "117.1a",
+          "307.1",
+          "307.5",
+          "400.7",
+          "403.4",
+          "601.2i",
+          "722",
+          "722.1",
+          "722.2",
+          "722.3",
+          "722.3a",
+          "722.3c"
+        ]
+      },
+      "added_at": "2026-12-09T00:09:21-08:00",
+      "from": "/private/tmp/claude-501/s/374462763897/scratchpad/s039-rules.md"
+    }
+  ],
+  "call": {
+    "decision": "open",
+    "decided_by": [],
+    "pilot_words": "",
+    "reading": ""
+  },
+  "slug_name": "yooo-bro-cheerful-osteomancer-for-meren-open-a-s",
+  "facts": [
+    {
+      "id": "S-6815baf3-01",
+      "kind": "record",
+      "text": "1 game(s): 0W 1L; how they ended: politics 1; not yet debriefed: 001",
+      "tier": "data",
+      "source": "log.jsonl + log_causes.json",
+      "as_of": "2026-12-02",
+      "n": 1,
+      "figure": {
+        "win": 0,
+        "loss": 1
+      }
+    },
+    {
+      "id": "S-6815baf3-02",
+      "kind": "deckcheck",
+      "text": "DeckCheck bracket 3 score 38/96 as of 2026-12-01",
+      "tier": "data",
+      "source": "deckcheck.json",
+      "as_of": "2026-12-01",
+      "figure": 38
+    },
+    {
+      "id": "S-6815baf3-03",
+      "kind": "recon",
+      "text": "recon as of 2026-11-23: The aggregate bracket-3 list (EDHREC 'Upgraded', 2,710 decks) is a creature-dense sacrifice/reanimator deck: about 37 creatures and 35 lands. Its staples are cheap bodies whose value repeats on every Meren return. Those are ramp bodies (Sakura-Tribe Elder 89%)",
+      "tier": "coach",
+      "source": "deck_recon.json",
+      "as_of": "2026-11-23"
+    },
+    {
+      "id": "S-6815baf3-04",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: Reassembling Skeleton (0.92), Grave Researcher // Reanimate (0.90), Meren of Clan Nel Toth (0.89)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "Cheerful Osteomancer",
+      "neighbours": [
+        {
+          "name": "Reassembling Skeleton",
+          "score": 0.9195
+        },
+        {
+          "name": "Grave Researcher // Reanimate",
+          "score": 0.8991
+        },
+        {
+          "name": "Meren of Clan Nel Toth",
+          "score": 0.8916
+        }
+      ]
+    }
+  ],
+  "goldfish_coverage": {
+    "named": 1,
+    "seen": [],
+    "partial": [],
+    "dark": [],
+    "invisible": [],
+    "unknown": [
+      "Cheerful Osteomancer"
+    ],
+    "share": 0.0
+  },
+  "absent": [
+    {
+      "card": "Cheerful Osteomancer",
+      "source": "oracle",
+      "why": "not in the list and no corpus on this machine"
+    }
+  ],
+  "decklist_sha256": "f99f35ec233004630fe412b8da36eb32d701a821a0e8ab5282e2081f59a1916b",
+  "base_decklist_sha256": null,
+  "_meta": {
+    "v": 1,
+    "built_at": "2026-12-09T00:01:24-08:00",
+    "facts": 4
+  }
+}
