@@ -16,12 +16,9 @@ What is asserted here:
   - a turn that read a volatile command is never cacheable
 """
 
-import json
-import re
-
 import pytest
 
-from manamap.sven import cache, core, stream, tools
+from manamap.sven import cache, core, tools
 
 from conftest import requires_data, requires_deck
 
@@ -148,36 +145,6 @@ def test_churn_that_must_not_invalidate_is_skipped(tmp_path):
 
 # ── the answer cache ──────────────────────────────────────────────────────
 
-def test_an_answer_is_served_back_and_then_invalidated(tmp_path, monkeypatch):
-    monkeypatch.setattr(cache, "SVEN_CACHE_DIR", tmp_path / "answers")
-    art = tmp_path / "deck.json"
-    art.write_text("{}")
-
-    sig = cache.signature([art])
-    cache.answer_put("is zur ready?", sig, "haiku", "Four of six gates.")
-    hit = cache.answer_get("is zur ready?", sig, "haiku")
-    assert hit and hit["answer"] == "Four of six gates."
-
-    art.write_text('{"changed": true}')
-    assert cache.answer_get("is zur ready?", cache.signature([art]), "haiku") is None, (
-        "the answer must not survive a change to what it read")
-
-
-def test_the_model_is_in_the_answer_key(tmp_path, monkeypatch):
-    """An escalated turn's answer must not be served later from the cheap
-    model's entry — they are different artifacts."""
-    monkeypatch.setattr(cache, "SVEN_CACHE_DIR", tmp_path / "answers")
-    cache.answer_put("q", "sig", "haiku", "the quick read")
-    assert cache.answer_get("q", "sig", "sonnet") is None
-    assert cache.answer_get("q", "sig", "haiku")["answer"] == "the quick read"
-
-
-def test_wording_of_the_question_is_normalised(tmp_path, monkeypatch):
-    monkeypatch.setattr(cache, "SVEN_CACHE_DIR", tmp_path / "answers")
-    cache.answer_put("Is  Zur READY?", "sig", "haiku", "yes")
-    assert cache.answer_get("is zur ready?", "sig", "haiku")["answer"] == "yes"
-
-
 @requires_deck
 def test_a_volatile_command_makes_the_turn_uncacheable():
     """`sim-progress` reads logs the signature deliberately skips, so its answer
@@ -213,39 +180,6 @@ def test_an_unknown_test_names_the_ones_that_exist():
 
 
 # ── the wire keeps the answer out of the theatre ──────────────────────────
-
-def test_only_answer_text_reaches_stdout():
-    """`console.py`'s first rule: stdout is the ANSWER, stderr is the theatre.
-    `mm ask --json | jq` has to stay byte-clean while Sven narrates."""
-    import io
-
-    out, err = io.StringIO(), io.StringIO()
-    for kind, data in [("tool", "reading zur's gates"), ("text", "Four of six."),
-                       ("note", "60 games is about 18 min"), ("done", {"summary": "ok"})]:
-        stream.route(kind, data, out, err)
-    assert out.getvalue() == "Four of six."
-    assert "reading zur's gates" in err.getvalue()
-    assert "Four of six." not in err.getvalue()
-
-
-def test_frames_round_trip():
-    frames = [("text", "hello"), ("tool", "reading"), ("done", {"n": 1})]
-    blob = "".join(stream.encode(k, d) for k, d in frames)
-    assert list(stream.iter_frames(blob.splitlines(keepends=True))) == frames
-
-
-def test_a_payload_containing_a_newline_does_not_split_a_frame():
-    blob = stream.encode("text", "line one\nline two")
-    assert list(stream.iter_frames(blob.splitlines(keepends=True))) == [
-        ("text", "line one\nline two")]
-
-
-def test_an_unknown_frame_kind_is_refused_at_the_encoder():
-    with pytest.raises(ValueError, match="not one of"):
-        stream.encode("shell_command", "rm -rf /")
-
-
-# ── what the first four real turns taught ─────────────────────────────────
 
 @pytest.mark.slow
 @requires_data

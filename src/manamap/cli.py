@@ -194,158 +194,12 @@ def build_parser():
     ecs.add_argument("--limit", type=int, default=None,
                      help="cap the number of decks fetched when refreshing")
 
-    ask_parser = subparsers.add_parser(
-        "ask", help="Ask Sven — the one front door over every pilot subcommand")
-    ask_parser.add_argument("question", nargs="*", help="what you want to know")
-    ask_parser.add_argument(
-        "--no-cache", action="store_true",
-        help="re-ask even if the same question was answered against this exact "
-             "state of the repo")
-    ask_parser.add_argument(
-        "--deep", action="store_true",
-        help="start on the stronger model instead of escalating into it")
-    ask_parser.add_argument(
-        "--json", dest="as_json", action="store_true",
-        help="emit the raw event stream on stdout, nothing on stderr")
-    ask_parser.add_argument(
-        "--spend", action="store_true",
-        help="what Sven has cost so far (a local ESTIMATE — the console is the "
-             "authority) and the ceiling in force")
-
     add_pilot_parser(subparsers)
 
     from manamap.studio import cli as _studio_cli
     _studio_cli.add_parser(subparsers)
 
     return parser
-
-
-def _sven_frames(question, deep=False, no_cache=False):
-    """Frames from a WARM Sven, or None if there is no server. Never raises.
-
-    `_daemon_run`'s twin, and the same doctrine: FAILING OPEN IS THE WHOLE
-    DESIGN. No server, a refusal, a malformed frame — any of them returns None
-    and the caller runs the identical loop in-process. The only difference is
-    that the local path pays ~5.5s to import sentence-transformers and build the
-    MiniLM, which the daemon paid once at boot.
-
-    Deliberately does NOT start a server. `serve.py` is unauthenticated on
-    localhost and its lifecycle is a decision somebody should make on purpose;
-    the caller says how to make it instead.
-    """
-    import os
-
-    if os.environ.get("MANAMAP_NO_DAEMON"):
-        return None
-    target = os.environ.get("MANAMAP_DAEMON") or "127.0.0.1:8000"
-    try:
-        import http.client
-        import json as _json
-
-        from manamap.sven import stream
-
-        host, _, port = target.partition(":")
-        conn = http.client.HTTPConnection(host or "127.0.0.1",
-                                          int(port or 8000), timeout=0.15)
-        body = _json.dumps({"question": question, "deep": deep,
-                            "no_cache": no_cache})
-        conn.request("POST", "/api/ask/stream", body,
-                     {"Content-Type": "application/json"})
-        conn.sock.settimeout(600)      # only the CONNECT needs to be impatient
-        response = conn.getresponse()
-        if response.status != 200:
-            return None
-        return stream.iter_frames(iter(lambda: response.readline(), b""))
-    except Exception:                                  # noqa: BLE001 - fail open
-        return None
-
-
-def _ask(args):
-    """`mm ask` — one question, streamed.
-
-    THE STDOUT/STDERR SPLIT IS THE WHOLE CONTRACT, and it is `console.py`'s first
-    rule: stdout is the ANSWER, stderr is the theatre. So `mm ask "..." > out.txt`
-    captures the answer and nothing else, while the narration still reaches a
-    terminal.
-
-    On a TTY the two streams share a cursor, so a narration line arriving
-    mid-sentence would land beside the answer text. The fix is to write the
-    newline TO STDERR — `_col` tracks how far into a line stdout is, and the
-    break goes on the theatre stream. Injecting it into stdout would corrupt a
-    redirect, which is exactly what the rule above forbids.
-    """
-    import sys
-
-    from manamap import console
-
-    if getattr(args, "spend", False):
-        from manamap.sven import spend
-
-        print(spend.report())
-        return 0
-
-    question = " ".join(args.question)
-    out, err = sys.stdout, sys.stderr
-    as_json = getattr(args, "as_json", False)
-
-    try:
-        from manamap.sven import llm, loop
-    except ImportError as exc:                      # pragma: no cover - defensive
-        err.write(f"sven is not importable: {exc}\n")
-        return 1
-
-    deep = getattr(args, "deep", False)
-    no_cache = getattr(args, "no_cache", False)
-    col = 0
-    started = __import__("time").time()
-    try:
-        frames = _sven_frames(question, deep=deep, no_cache=no_cache)
-        warm = frames is not None
-        if not warm:
-            frames = loop.run(question,
-                              model=llm.DEEP_MODEL if deep else None,
-                              use_cache=not no_cache)
-        for kind, data in frames:
-            if as_json:
-                import json as _json
-                out.write(_json.dumps({"t": kind, "d": data}) + "\n")
-                out.flush()
-                continue
-            if kind == "text":
-                out.write(data)
-                out.flush()
-                col = 0 if data.endswith("\n") else col + len(data)
-                continue
-            if col:                                  # break the line on STDERR
-                err.write("\n")
-                col = 0
-            if kind == "tool":
-                err.write(f"  · {data}\n" if not console.is_plain()
-                          else f"  tool {data}\n")
-            elif kind == "note":
-                err.write(f"  {data}\n")
-            elif kind == "error":
-                err.write(f"  ! {data}\n")
-            elif kind == "done" and isinstance(data, dict):
-                err.write(f"  {data.get('summary', '')}\n")
-            err.flush()
-    except llm.SvenUnavailable as exc:
-        err.write(f"\n{exc}\n")
-        return 1
-    except KeyboardInterrupt:
-        err.write("\n  interrupted\n")
-        return 130
-    if not as_json:
-        out.write("\n")
-        # SAY WHAT THE COLD PATH COST, and how to stop paying it. A slow answer
-        # with no explanation reads as "this tool is slow"; the same answer with
-        # this line reads as "there is a server I did not start". The threshold
-        # is 2s so a fast local answer stays quiet.
-        elapsed = __import__("time").time() - started
-        if not warm and elapsed > 2:
-            err.write(f"  · cold start ({elapsed:.1f}s) — `manamap serve` in "
-                      f"another window makes this about 0.4s\n")
-    return 0
 
 
 def main():
@@ -388,8 +242,6 @@ def main():
     elif args.command == "eval-commander-search":
         from manamap.analysis import eval_commander_search
         eval_commander_search.main(args)
-    elif args.command == "ask":
-        raise SystemExit(_ask(args))
     elif args.command == "studio":
         from manamap.studio import cli as studio_cli
         raise SystemExit(studio_cli.main(args))

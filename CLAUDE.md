@@ -39,8 +39,9 @@ committed artifacts, figures with their intervals. The
 Handbook (`manuals/p/`) was retired, its data kept; the magazine before it was **deleted
 2026-09-13** (record: `docs/gotchas-magazine-legacy.md`).
 Runs locally on a Mac. **The pipeline and the pilot commands make zero LLM calls**; two
-opt-in exceptions do — `serve.py`'s `ask` bridge (shells out to `claude -p`) and `mm ask`
-(Sven Botstrom, an optional extra the core install does not pull).
+opt-in exception does — `serve.py`'s `ask` bridge (shells out to `claude -p`). `mm ask`
+(Sven) was retired as a second front door on 2026-12-09; Jarvis is the one entry, and
+`sven.api` survives as the registry behind the MCP tools.
 
 ## Layout
 

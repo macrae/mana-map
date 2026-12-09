@@ -1313,8 +1313,8 @@ body as JSON — so any page the pilot had open could reach the write endpoints.
   fine). JSON is not a CORS-safelisted type, so a foreign page cannot send it unpreflighted.
 
 Every in-repo client already passes: `viz/js/api.js` (`Api.call`, which `page-state.js`
-also uses), the CLI's warm-worker routing and `mm ask`'s stream (`cli._daemon_run`,
-`cli._sven_frames` — JSON, no `Origin`). `tests/test_serve_origin.py` holds all of it
+also uses) and the CLI's warm-worker routing (`cli._daemon_run` — JSON, no `Origin`;
+`mm ask`'s stream went with it on 2026-12-09). `tests/test_serve_origin.py` holds all of it
 against a real server on an ephemeral port.
 
 **Build never overwrites a deck.** `build/save` and `build/run` refuse a slug that already
@@ -2685,7 +2685,7 @@ the pass.
 ## Agent invocation cache
 
 Subagent spawns are the only real cost here (the renderer is free and deterministic —
-**no pilot command calls a model**; `serve.py`'s `ask` bridge and `mm ask` are the
+**no pilot command calls a model**; `serve.py`'s `ask` bridge (and, until its retirement on 2026-12-09, `mm ask`) is the
 two opt-in exceptions, and neither is a pilot command). A full manual regeneration is ~330k
 tokens across four serially-dependent agents, so every skill that spawns one checks
 first:

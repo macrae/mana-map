@@ -275,7 +275,7 @@ _HINTED = set()
 
 def load_token(env_name, *, keychain_service):
     """`os.environ[env_name]`, or None with a one-line-per-process hint on stderr
-    saying where to put it — the same Keychain recipe `sven/llm.py` prints, so
+    saying where to put it — the same Keychain recipe `sven/llm.py` printed before its retirement, so
     every token this package reads is stored the same way."""
     value = os.environ.get(env_name)
     if value:

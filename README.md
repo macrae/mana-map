@@ -227,9 +227,9 @@ checker, the engineer and its critic, the strategy researcher, the notes writer,
 procedures author, the debrief, the captain's log and the cartographer — and an invocation
 cache is what makes iterating on them affordable. Twenty-four agent charters live in
 `.claude/agents/`, twenty-four skills in `.claude/skills/`. `docs/agent-cost.md` has the
-breakdown; **two deliberate opt-in exceptions** are the only LLM calls reachable from Python
-itself: `serve.py`'s `ask` bridge, which shells out to `claude -p` as a polled job, and
-`mm ask`, whose SDK is an optional extra the core install does not pull.
+breakdown; **one deliberate opt-in exception** is the only LLM call reachable from Python
+itself: `serve.py`'s `ask` bridge, which shells out to `claude -p` as a polled job. (`mm ask`
+was retired 2026-12-09; Jarvis is the one front door.)
 
 ### 1. Environment
 

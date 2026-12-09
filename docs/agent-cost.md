@@ -277,7 +277,7 @@ spends a single token, and those seconds are what make the whole bench feel heav
 Still deferred: `preprocess.py:74` hardcodes `show_progress_bar=True`, so a single-text
 query emits a one-item bar into the `--json` interface.
 
-### Sven — measured 2026-09-08
+### Sven — measured 2026-09-08 (retired 2026-12-09: `mm ask` is gone; kept as a record)
 
 `mm ask` inherits that warm worker and adds two caches on top. Measured on the
 deterministic path with a scripted transport, so these are the harness's own

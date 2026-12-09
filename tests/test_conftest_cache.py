@@ -226,7 +226,7 @@ def test_the_closure_actually_narrows_and_excludes_what_it_should():
 
     # Things a goldfish run provably cannot reach. Each is a whole subtree that
     # used to re-run 279 heavy cases when anyone touched it.
-    for never in ("sven/loop.py", "training/train_vae.py", "export/reduce.py",
+    for never in ("studio/art.py", "training/train_vae.py", "export/reduce.py",
                   "analysis/eval_embeddings.py"):
         assert SRC / never not in closure, f"{never} should not be in a goldfish closure"
 
@@ -264,7 +264,7 @@ def test_touching_a_dependency_moves_the_key_and_touching_a_stranger_does_not():
 
         pilot/common.py           moves it   (a transitive dependency)
         config.py                 moves it   (always in the closure)
-        sven/llm.py               does not   (nothing reaches it)
+        studio/art.py             does not   (nothing reaches it; sven/llm.py until 2026-12-09)
         training/train_vae.py     does not
         pilot/build_manual.py     does not   (the frozen magazine renderer)
     """
@@ -280,7 +280,7 @@ def test_touching_a_dependency_moves_the_key_and_touching_a_stranger_does_not():
     base = key()
     cases = {"src/manamap/pilot/common.py": True,
              "src/manamap/config.py": True,
-             "src/manamap/sven/llm.py": False,
+             "src/manamap/studio/art.py": False,
              "src/manamap/training/train_vae.py": False,
              "src/manamap/pilot/build_manual.py": False}
     wrong, checked = [], 0

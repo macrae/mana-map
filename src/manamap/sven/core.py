@@ -1,4 +1,7 @@
-"""A turn of Sven's, with no model in it.
+"""Sven's session, with no model in it — the fact cache behind the MCP tools.
+
+`mm ask` (the model loop that used to sit on top) was retired on 2026-12-09; Jarvis
+is the one front door. What is left is the deterministic half.
 
 Everything here runs, and is tested, with no API key and no network. The model
 is a face on top of this — `sven/llm.py` decides WHICH of these to call and how
@@ -135,7 +138,7 @@ def prewarm(session=None, decks=None):
     Runs at daemon boot on a background thread. Every failure is swallowed on
     purpose: a prewarm is an optimisation, and one that can break startup is a
     liability. What it cannot do is hide a problem — the returned report says
-    what failed, and `mm ask --status` prints it.
+    what failed, and `manamap serve` prints it at startup.
     """
     session = session or Session()
     report = {"decks": [], "errors": [], "seconds": None}

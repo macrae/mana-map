@@ -110,7 +110,7 @@ Nothing in the tables above is deleted until every deck's context is approved.
 
 D-1's third clause. Every one reads a **committed artifact**, never an agent —
 the pipeline and pilot commands make zero LLM calls and the deployed site makes
-none either. The two local exceptions — `serve.py`'s `ask` bridge and `mm ask` —
+none either. The local exception — `serve.py`'s `ask` bridge (`mm ask` was retired 2026-12-09) —
 are opt-in and never run on the deployed site.
 
 | Surface | Artifacts it needs | Agents behind them |

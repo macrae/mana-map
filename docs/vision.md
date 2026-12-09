@@ -97,7 +97,7 @@ cannot render a win rate without its interval and Forge's own caveat about its A
 Every agent returns JSON a validator checks. No agent writes prose claiming a tier it was
 not granted. **The pipeline and the pilot commands make zero LLM calls** — every figure
 on this bench is arithmetic you can re-derive, and that is not negotiable. Two local,
-opt-in surfaces do call a model: `serve.py`'s `ask` bridge, and `mm ask` (Sven Botstrom),
+opt-in surface does call a model: `serve.py`'s `ask` bridge (`mm ask`, Sven Botstrom, was retired 2026-12-09),
 which routes questions to those same deterministic commands and is installed only by the
 `ask` extra. Neither can compute a figure; both can only read one back. The deployed site
 calls nothing, and your machine runs the same code.

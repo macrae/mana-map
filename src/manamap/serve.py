@@ -16,13 +16,13 @@ MAP OF THIS FILE (in order):
   ── Measuring a deck from the page ──  MEASURES / SCAFFOLDS, `_measure` and
                     `_scaffold` (each refreshes the dossier); then the warm worker:
                     CLI_READONLY + `_CLI_WRITE_ATTRS` gate `_cli`, which runs one
-                    read-only pilot command in-process; `_sven_*` hold Sven's
-                    session and its two slots.
+                    read-only pilot command in-process; `_sven_*` hold the
+                    `sven.core` session the prewarm fills.
   ── The fleet ──    `_deck_state` / `_deck_delete`.
   GETTABLE / ENDPOINTS  the allow-list itself: name -> (function, arg coercers).
   call              run one allow-listed command (KeyError for an unknown name).
-  Handler           static files, plus `/api/<command>` on GET and POST, and
-                    `/api/ask/stream` (Sven, which `mm ask` routes to).
+  Handler           static files, plus `/api/<command>` on GET and POST. (Sven's
+                    `/api/ask/stream` was retired 2026-12-09 with `mm ask`.)
   serve / main      build the server on 127.0.0.1 at the repo root; run it.
 
 THIS REVERSES A DECISION, AND THE REVERSAL IS DELIBERATE. `CLAUDE.md` recorded,
@@ -1396,14 +1396,8 @@ CLI_READONLY_ACTIONS = {
 #: another deck's question is not a trade this bench would make to get them back.
 _STDOUT_LOCK = threading.Lock()
 
-#: AT MOST TWO SVEN TURNS AT ONCE. Not a performance tuning knob — this socket is
-#: unauthenticated on 127.0.0.1 and a turn spends money, so a retrying browser
-#: must not become an unbounded stream of model calls. A third caller is refused
-#: with a sentence rather than queued.
-_SVEN_SLOTS = threading.BoundedSemaphore(2)
-
-#: One process-wide Sven session, so its fact cache spans questions — the second
-#: question about a deck is answered out of the first question's reads. Built on
+#: One process-wide Sven session (`sven.core`, the fact cache behind the MCP tools and
+#: the prewarm), so its reads span requests. Built on
 #: first use rather than at import, because importing `sven` pulls the pilot
 #: modules and `serve` should still start when a deck is mid-edit.
 _SVEN_SESSION = None
@@ -2017,8 +2011,6 @@ class Handler(SimpleHTTPRequestHandler):
                 "error": "POST a JSON body with Content-Type: application/json "
                          f"(got {ctype or 'none'!r})"})
         name = self.path[len("/api/"):].split("?")[0].rstrip("/")
-        if name == "ask/stream":
-            return self._ask_stream()
         length = int(self.headers.get("Content-Length") or 0)
         try:
             payload = json.loads(self.rfile.read(length) or b"{}")
@@ -2027,61 +2019,6 @@ class Handler(SimpleHTTPRequestHandler):
         if not isinstance(payload, dict):
             return self._json(400, {"error": "body must be an object"})
         return self._run(name, payload)
-
-    def _ask_stream(self):
-        """One Sven turn, streamed as it happens.
-
-        ITS OWN BRANCH, ahead of `_run`, because `_run` always terminates in a
-        single JSON body — and the entire reason this exists is that the first
-        token must reach the terminal before the turn is finished.
-
-        Frames go out one per chunk and are flushed immediately; buffering here
-        would undo the feature. A client that hangs up mid-turn raises
-        `BrokenPipeError` on the next write, which ends the turn rather than
-        leaving a model call running and billing against nobody watching.
-
-        The SESSION IS PROCESS-WIDE AND REUSED, which is the whole point of
-        answering from this process at all: the second question about a deck is
-        served out of the first question's reads.
-        """
-        length = int(self.headers.get("Content-Length") or 0)
-        try:
-            payload = json.loads(self.rfile.read(length) or b"{}")
-            question = (payload or {}).get("question") or ""
-        except ValueError:
-            return self._json(400, {"error": "body is not JSON"})
-        if not question.strip():
-            return self._json(400, {"error": "ask: no question"})
-
-        if not _SVEN_SLOTS.acquire(blocking=False):
-            # A queue here would let a retrying browser turn into unbounded
-            # model calls. Refusing with a sentence is the honest answer.
-            return self._json(429, {
-                "error": "Sven is already answering two questions. Try again in "
-                         "a moment, or ask in the terminal."})
-        try:
-            from manamap.sven import llm, loop, stream
-
-            self.send_response(200)
-            self.send_header("Content-Type", "text/event-stream")
-            self.send_header("Cache-Control", "no-store")
-            self.end_headers()
-            model = llm.DEEP_MODEL if payload.get("deep") else None
-            frames = loop.run(question, session=_sven_session(), model=model,
-                              use_cache=not payload.get("no_cache"))
-            for kind, data in frames:
-                self.wfile.write(stream.encode(kind, data).encode())
-                self.wfile.flush()
-        except BrokenPipeError:
-            console.err("  sven: client hung up mid-turn")
-        except Exception as exc:               # noqa: BLE001 — a server must not die
-            console.err(traceback.format_exc())
-            with contextlib.suppress(Exception):
-                self.wfile.write(
-                    stream.encode("error", f"{type(exc).__name__}: {exc}").encode())
-                self.wfile.flush()
-        finally:
-            _SVEN_SLOTS.release()
 
     def _run(self, name, payload):
         if name not in ENDPOINTS:
@@ -2137,7 +2074,6 @@ def main(args=None):
     print(f"  workbench  {base}/viz/workbench.html")
     print(f"  atlas      {base}/viz/index.html")
     print(f"  api        {base}/api/   ({len(ENDPOINTS)} commands, local only)")
-    print(f"  sven       {base}/api/ask/stream   (`mm ask` routes here)")
     print("\n  The deployed site has no /api — Build shows its static half there,")
     print("  and says so rather than failing quietly.")
     # AFTER the port is bound, so the server answers while it warms. A question
