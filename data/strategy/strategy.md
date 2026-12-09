@@ -647,6 +647,153 @@ Sources:
 - David Royale, "Teysa Karlov Commander Deck Guide" — https://draftsim.com/mtg-teysa-karlov-edh-deck/
 - Reid Duke, "Board Sweepers" — https://magic.wizards.com/en/articles/archive/level-one/board-sweepers-2015-06-22
 
+## strategy:recursion — Recursion & Reanimation: The Graveyard as a Second Hand
+
+A recursion deck has three parts — targets, a way to bin them, and the returns
+— and Carrozza's rule is that it is "necessary to strike a balance" among them,
+not to max any one. Migalla calls Meren's graveyard "a second hand". Graveyard
+commanders split on one axis that shapes the whole 99. Some put the card onto
+the battlefield without casting it: Meren of Clan Nel Toth at or under your
+experience, Chainer for {B}{B}{B} and 3 life from any graveyard. Others let you
+cast it from the yard at full price: Muldrotha one permanent of each type a
+turn, Karador one creature a turn (his discount is on Karador alone). Migalla
+leaves Muldrotha off his reanimator list for exactly this reason. The first
+family can afford a top end. The second pays full mana for every body every
+time, so it wants cheap, repeatable ones (Sutton: "a large chunk of options on
+the lower end"). Both share one weakness. Carrozza: "Your plan is weak to
+graveyard hate". Dunn: "One well-timed Bojuka Bog" can sink the game. Keep
+enough bodies that work straight off the top
+(strategy:resource-hedging.playing-to-outs).
+
+Sources:
+- Mike Carrozza, "EDHREC Guide to Reanimator in Commander" — https://edhrec.com/guides/edhrec-guide-to-reanimator-in-commander
+- Sean Migalla, "The 38 Best Reanimator Commanders in Magic Ranked" — https://draftsim.com/reanimator-commanders-edh/
+- Scot Sutton, "The Knowledge Pool - Karador, Ghost Chieftain" — https://edhrec.com/articles/the-knowledge-pool-karador-ghost-chieftain
+- Jeff Dunn, "Karador, Ghost Chieftain Commander Deck Guide" — https://draftsim.com/karador-edh-deck/
+
+### strategy:recursion.top-end — Top-End Density: What Recursion Commanders Actually Run
+
+EDHREC's Upgraded (bracket 3) average decks, read 2026-12-03, sort by family.
+Meren (2,742 decks): 37 creatures, 28 at MV 3 or less, two at 7+ (Protean Hulk,
+Sheoldred, Whispering One), two at 6 (Massacre Wurm, Mikaeus, the Unhallowed).
+Muldrotha (2,794): 31 creatures, one at 7+. Karador (803): 42 creatures, one at
+7+, one at 6. Chainer (248, a thin sample): 30 creatures, six at 7+, five at 6.
+Across all 23,058 Meren decks, the most-played 7+ bodies are Hulk 46%,
+Sheoldred 35%, Butcher of Malakir 30%. Generic reanimator advice runs higher,
+DonSpider's "8–12 high-mana-value creatures (typically 5–7 mana)". That is
+Chainer's shape, a commander that ignores cost. Meren sits between the two. Her
+trigger checks MV against experience as it resolves, so a 7-drop goes to hand
+until you hold seven counters. Experience is a player's counter (Scryfall
+rulings), so it survives her death. Size the top end to the experience you
+actually reach by turn 6-7, not to the ceiling. A body above that count is a
+card in hand: hard-cast it (strategy:recursion.hard-cast) or bin it for a
+spell. The average deck runs two or three plus the spells (Reanimate 52%), not
+more (strategy:deckbuilding.curve).
+
+Sources:
+- EDHREC, "Meren of Clan Nel Toth — Average Deck" (Upgraded) — https://edhrec.com/average-decks/meren-of-clan-nel-toth/upgraded
+- EDHREC, "Muldrotha, the Gravetide — Average Deck" (Upgraded) — https://edhrec.com/average-decks/muldrotha-the-gravetide/upgraded
+- EDHREC, "Karador, Ghost Chieftain — Average Deck" (Upgraded) — https://edhrec.com/average-decks/karador-ghost-chieftain/upgraded
+- EDHREC, "Chainer, Dementia Master — Average Deck" (Upgraded) — https://edhrec.com/average-decks/chainer-dementia-master/upgraded
+- EDHREC, "Meren of Clan Nel Toth" (commander page, inclusion rates) — https://edhrec.com/commanders/meren-of-clan-nel-toth
+- DonSpider, "How to Build an EDH Reanimator Deck" — https://www.nerdleagues.com/blog/how-to-build-an-edh-reanimator-deck
+- Scryfall, "Meren of Clan Nel Toth" (oracle text and rulings, API) — https://api.scryfall.com/cards/named?exact=Meren%20of%20Clan%20Nel%20Toth
+
+### strategy:recursion.targets — Targets That Pay Twice: Entry and Death
+
+With a free outlet and a return engine, each cycle fires the ETB on the way in
+and the death trigger on the way out. A fatty that pays at both ends doubles
+the yield per return (strategy:conversion.yield). It also beats destroy and
+edict, because the answer pays you (strategy:aristocrats). Four patterns, with
+examples. Enter-or-die symmetry: Ashen Rider exiles on both ends, and Royale
+says it "does the job twice". The ETB fatty plus an outlet, removal on a stick:
+Massacre Wurm, Archon of Cruelty, Grave Titan. Once the ETB resolves, the body
+is fuel, not a loss. Death payoffs that also feed the engine: Kokusho, Butcher
+of Malakir (an edict for every death, its own included), and Junji, which
+Carrozza calls "a great target to reanimate and a reanimator itself".
+Self-returners: Sheoldred, Whispering One's upkeep return, and Avacyn, Angel of
+Horror returning every nontoken death. Two reads against your list. Exile
+answers both halves. Theft turns the death half against you, since the trigger
+belongs to whoever controlled the creature when it died (CR 603.3a;
+strategy:recursion.hard-cast). A pure-death body is the worst one to hard-cast.
+
+Sources:
+- David Royale, "The 39 Best Reanimation Targets in Magic Ranked" — https://draftsim.com/mtg-reanimation-target/
+- Mike Carrozza, "EDHREC Guide to Reanimator in Commander" — https://edhrec.com/guides/edhrec-guide-to-reanimator-in-commander
+
+### strategy:recursion.targets.dies-tutor — Stacked Top End: Dies-Tutors in Bracket Terms
+
+Protean Hulk is the template: at 7 MV, its death puts creature cards with total
+MV 6 or less onto the battlefield. One slot is several cards. Sacrificed to a
+free outlet, it turns one death into a board of utility bodies, gives Meren a
+counter, and lands as the next return target. Melibeu sees "ways to play it as
+a value engine, especially in low-to-the-ground creature-based decks". The same
+article warns that it "needs sacrifice outlets, otherwise he is vulnerable to
+exile-based removal", and: "Be careful against permanent graveyard hate". Meren
+decks overall run it at 46% (strategy:recursion.top-end). The bracket cost is
+that the budget also builds combos: "it's far too easy to grab a game-winning
+lineup". If any MV-6 package in your list holds both halves of a two-card
+infinite, Hulk is a tutor for that combo. Audit the package, not the Hulk,
+against bracket 3's no-early-two-card- infinite floor
+(strategy:deckbuilding.power-level.barometers). Game Changers: Survival of the
+Fittest is on the 53-card list (Scryfall is:gamechanger, 2026-12-03). Protean
+Hulk, Entomb, Buried Alive, Fauna Shaman, Reanimate and Animate Dead are not;
+the recursion core costs none of bracket 3's slots.
+
+Sources:
+- Bernardo Melibeu, "Epic Experiment - Protean Hulk" — https://edhrec.com/articles/epic-experiment-protean-hulk
+- Scryfall, "is:gamechanger" search (API, 53 cards on 2026-12-03) — https://api.scryfall.com/cards/search?q=is%3Agamechanger
+- Gavin Verhey, "Commander Brackets Beta Update – October 21, 2025" — https://magic.wizards.com/en/news/announcements/commander-brackets-beta-update-october-21-2025
+
+### strategy:recursion.enablers — Filling the Yard: Self-Mill, Entomb and Tutor-Discard
+
+Three routes, priced by precision. Self-mill is volume: it "lacks the precision
+of graveyard-based tutors like Entomb" (Walser). Dunn: "The fewer creatures you
+have, the fewer hits you get on your self-mill". Bin-tutors are precision:
+Entomb (any card, instant, one mana), Buried Alive (three creatures). Dunn says
+they "take the place of traditional tutors". Discard outlets are third; blue
+gets them free as looting (Carrozza: "Prioritize looting as your card draw
+options"). Golgari has no looting; its outlets are tutors that discard (Fauna
+Shaman, Formidable Speaker) or recursion that does (Tortured Existence). Meren
+inclusion: Buried Alive 61%, Entomb 42%, Fauna Shaman 25%, Survival of the
+Fittest 9% (a Game Changer). The doc's reading, not a source's: an outlet earns
+its slot when (1) the commander returns only what you cannot yet cast, so a
+Meren fatty stuck in hand above your experience is dead until binned and Fauna
+Shaman makes it a tutor; (2) cheap reanimation spells need a target by turn
+3-4, which mill hits only at high creature density. Under a commander that
+casts from the yard it earns less: Burgess calls self-mill there "almost
+equivalent to drawing those cards".
+
+Sources:
+- A.L. Walser, "Araumi Self-Mill Commander Deck Guide" — https://draftsim.com/edh-self-mill-deck/
+- Jeff Dunn, "Karador, Ghost Chieftain Commander Deck Guide" — https://draftsim.com/karador-edh-deck/
+- Mike Carrozza, "EDHREC Guide to Reanimator in Commander" — https://edhrec.com/guides/edhrec-guide-to-reanimator-in-commander
+- Nate Burgess, "Commander Focus — Muldrotha, the Gravetide" — https://edhrec.com/articles/commander-focus-muldrotha-the-gravetide
+- EDHREC, "Meren of Clan Nel Toth" (commander page, inclusion rates) — https://edhrec.com/commanders/meren-of-clan-nel-toth
+
+### strategy:recursion.hard-cast — Hard-Casting a Fatty Into Counters and Theft
+
+Carrozza plays Ashen Rider and Archon of Cruelty only with "a way to take
+advantage of them without having to pay their high mana costs". Hard-casting is
+the fallback: "you've still got some action if you have to hard-cast them". The
+reason is tempo: a countered seven-drop spends your turn, though the fatty
+lands in your yard as a target. A countered reanimation spell costs one to
+three mana, and the target stays. Meren's return is a triggered ability, not a
+spell, so an ordinary counterspell cannot touch it. Migalla values Chainer,
+Nightmare Adept's cast-from-graveyard as backup for when your "reanimate spells
+are countered". Theft is worse than a counter. A steal takes the body and its
+future. A stolen death-value creature pays the thief when it dies (CR 603.3a),
+though the card still goes to your graveyard (CR 400.3) for your recursion to
+reclaim. Against blue: front-loaded ETB fatties lose least when stolen.
+Death-value fatties want an outlet open, so you sacrifice in response to the
+steal and keep the trigger (strategy:aristocrats). Keep hard-cast-only bodies
+to the one big spell a game the clock allows (strategy:deckbuilding.curve;
+strategy:threat-assessment.answer-economy).
+
+Sources:
+- Mike Carrozza, "EDHREC Guide to Reanimator in Commander" — https://edhrec.com/guides/edhrec-guide-to-reanimator-in-commander
+- Sean Migalla, "The 38 Best Reanimator Commanders in Magic Ranked" — https://draftsim.com/reanimator-commanders-edh/
+
 ## strategy:conversion — Conversion: Turning a Board Into Dead Opponents
 
 Production is not conversion. John puts the whole of it in two sentences: "The

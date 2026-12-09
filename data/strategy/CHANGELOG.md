@@ -339,3 +339,22 @@ not consulted; it is not cited. The mirror PDF of Karsten's 2017 article is
 cited only for the figures the doc already carried from it
 (strategy:deckbuilding.mana-base), since no PDF text extractor is installed
 in this environment to re-verify it.
+
+## 2026-12-03 — recursion and reanimation: top-end density, two-ended targets, enablers, hard-cast risk (meren-recursion study 033 gap)
+
+- added strategy:recursion — the pillar: targets, binning and returns held in balance (Carrozza); the axis that shapes the 99 is whether the commander puts a card onto the battlefield (Meren, Chainer) or casts it from the yard at full price (Muldrotha, Karador), from Migalla's own distinction and Sutton's "options on the lower end"; graveyard hate as the shared weakness (Carrozza, Dunn)
+- added strategy:recursion.top-end — counts read from EDHREC's Upgraded (bracket 3) average decks on 2026-12-03: Meren two creatures at MV 7+ and two at 6 of 37, Muldrotha one of 31, Karador one of 42, Chainer six of 30 (248 decks, thin); Meren-wide inclusion Hulk 46%, Sheoldred 35%, Butcher 30%; DonSpider's generic "8–12" as the cost-ignoring shape; Meren's MV-versus-experience check from oracle text and Scryfall rulings, with the size-to-the-experience-you-reach reading labelled as the doc's
+- added strategy:recursion.targets — four patterns of fatty that pay on both entry and death (enter-or-die, ETB plus outlet, death payoffs that feed the engine, self-returners), every example's oracle text checked on Scryfall; Royale's "does the job twice", Carrozza on Junji; theft flips the death half (CR 603.3a)
+- added strategy:recursion.targets.dies-tutor — Protean Hulk as the stacked top end (Melibeu: value engine, needs outlets, graveyard hate, "far too easy to grab a game-winning lineup"); bracket terms: audit the MV-6 package for a two-card infinite against the October 2025 turn floor; Game Changers checked live: Survival of the Fittest on the 53-card list, Hulk/Entomb/Buried Alive/Fauna Shaman/Reanimate/Animate Dead not
+- added strategy:recursion.enablers — self-mill versus bin-tutors versus discard outlets, priced by precision (Walser, Dunn), looting as blue's free outlet (Carrozza), Golgari's discard outlets as tutors (Fauna Shaman, Formidable Speaker) or recursion (Tortured Existence), Meren inclusion rates; when an outlet earns its slot in a Golgari deck is labelled as the doc's reading, with Burgess's Muldrotha line as the counter-case
+- added strategy:recursion.hard-cast — Carrozza's cheat-first/hard-cast-as-fallback, the tempo cost of a countered seven-drop against a countered one-to-three-mana reanimation spell, Meren's return as an uncounterable-by-Counterspell trigger, Migalla's backup line, and theft: the thief gets a death trigger (CR 603.3a) while the card still goes to your graveyard (CR 400.3); sacrifice in response to the steal
+
+Verification note: every URL above was fetched this pass and every quoted
+phrase grepped against the fetched page text (all 21 matched). EDHREC figures
+come from the JSON behind the cited pages (json.edhrec.com), fetched
+2026-12-03; the human pages were fetched and their creature lists match.
+Scryfall's web pages return 403 to the fetcher, so Scryfall is cited by its
+API URLs, which were fetched. Reached and NOT used: mtg.wiki "Reanimator"
+(403), a TappedOut Meren primer (403). No source found gives a Meren-specific
+top-end count beyond EDHREC's averages, or compares a discard outlet with
+self-mill head to head; both readings are labelled as the doc's own.
