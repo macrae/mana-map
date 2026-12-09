@@ -1097,3 +1097,41 @@ def test_watch_moves_a_card_out_of_unreviewed_through_the_endpoint(page):
     assert posted and posted[0]["verdict"] == "watching" and posted[0]["set"] == "wheel-interaction"
     assert after["name"] not in after["left"], "a watched card stayed in Unreviewed"
     assert after["tiles"] == before["tiles"] - 1
+
+
+def test_the_map_is_calm_in_use_and_sways_only_when_idle(canvas_page):
+    """CALM WHILE IN USE (2026-12-09, the pilot): the field is still under input; the
+    ambient sway begins only after the page has been idle, runs for a bounded time, then
+    settles and stops; any input stills it again. The old rule was the reverse."""
+    r = canvas_page.evaluate("() => ({phase: MM.mapRenderer.phase, level: MM.mapRenderer.motionLevel})")
+    assert r["phase"] == "active", f"the map booted {r['phase']}, not still"
+    assert r["level"] == 0, "the map is moving while someone is using it"
+
+    canvas_page.evaluate("() => { MM.mapRenderer.restMs = 300; }")
+    canvas_page.wait_for_function("() => MM.mapRenderer.phase === 'ambient' && MM.mapRenderer.motionLevel > 0",
+                                  timeout=15000)
+
+    canvas_page.evaluate("() => window.dispatchEvent(new PointerEvent('pointermove'))")
+    assert canvas_page.evaluate("() => MM.mapRenderer.phase") == "active"
+    canvas_page.wait_for_function("() => MM.mapRenderer.motionLevel === 0", timeout=15000)
+
+    canvas_page.evaluate("() => { MM.mapRenderer.ambientMaxMs = 200; MM.mapRenderer.restMs = 200; }")
+    canvas_page.wait_for_function("() => MM.mapRenderer.phase === 'settled' && MM.mapRenderer.resting",
+                                  timeout=15000)
+    assert canvas_page.js_errors == []
+
+
+def test_the_strip_reaches_each_atlas_mode_without_a_reload(canvas_page):
+    """Discover, Explore and Build are one click from the strip (2026-12-09, roadmap
+    9.1); on the Atlas the link presses the page's own tab rather than reloading 13 MB."""
+    canvas_page.evaluate("() => { window.__sameDocument = true; }")
+    hrefs = canvas_page.evaluate(
+        "() => [...document.querySelectorAll('#shell [data-shell-mode]')].map(a => a.getAttribute('href'))")
+    assert hrefs == ["index.html?mode=discover", "index.html?mode=explore", "index.html?mode=build"]
+    canvas_page.click("#shell [data-shell-mode='discover']")
+    canvas_page.wait_for_function(
+        "() => document.querySelector('.mode-tab[data-mode=\"discover\"]').classList.contains('active')"
+        " || document.querySelector('.mode-tab[data-mode=\"discover\"]').getAttribute('aria-selected') === 'true'",
+        timeout=15000)
+    assert canvas_page.evaluate("() => window.__sameDocument === true"), "the mode link reloaded the page"
+    assert canvas_page.js_errors == []

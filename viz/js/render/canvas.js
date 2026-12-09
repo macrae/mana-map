@@ -129,6 +129,7 @@
       });
 
       resize();
+      scheduleAmbient();             // still on arrival; the idle sway comes later
       return api;
     }
 
@@ -140,6 +141,7 @@
 
     function destroy() {
       ticking = false;               // or the loop keeps calling draw() against a null ctx
+      if (idleTimer) { clearTimeout(idleTimer); idleTimer = null; }
       hoverRow = null;
       ripples = [];
       if (surface) surface.destroy();
@@ -251,22 +253,25 @@
     // crisp dots, and a card you are trying to click must not be moving. `ambient()` is
     // gone by the time a region fills the screen, so points slide home as you approach.
     const MOTION = {
-      AMP: 0.145,        // rad — peak swirl angle before the radial falloff
+      AMP: 0.10,         // rad — peak swirl angle before the radial falloff (0.145 until
+                         //   2026-12-09: the pilot found the swirl too fast and too much)
       SOFT: 0.5,         // A(u) = AMP · SOFT/(u+SOFT): outer arcs travel further in pixels
-      PERIOD: 27000,     // ms — the reference orbital period
+      PERIOD: 48000,     // ms — the reference orbital period (27 s until 2026-12-09)
       KEP_U0: 0.35,      // softening, or the core would spin infinitely fast at u→0
       KEP_EXP: 1.5,      // Kepler's third law: T ∝ a^(3/2)
       PHASE: 2.4,        // rad of phase lag per unit radius — this is what makes it a spiral
-      DRIFT: 0.011,      // bounded Lissajous drift of the whole field, as a fraction of extent
+      DRIFT: 0.008,      // bounded Lissajous drift of the whole field, as a fraction of extent
       DRIFT_PX: 41000, DRIFT_PY: 57000,   // deliberately not commensurate: it never loops
-      BREATHE: 0.12, BREATHE_MS: 31000,   // the halo inhales; one scalar, not 34,322
+      BREATHE: 0.12, BREATHE_MS: 45000,   // the halo inhales; one scalar, not 34,322
       K1: 6,             // gone by a region — the same altitude the aura fades at
       FRAME_MS: 32,      // ~30 fps while something is under the cursor
       IDLE_MS: 50,       // ~20 fps for the ambient sway alone — see the pacing note in tick()
       BINS: 96,          // radial bins for the rotation table (see below)
-      GAIN_MS: 700,      // how long motion takes to arrive or leave when toggled
-      REST_MS: 10000,    // no pointer, wheel or key for this long and the sway settles
-      SETTLE_MS: 2500,   // ...over this long: a slow exhale, not the toggle's snap
+      GAIN_MS: 450,      // how fast the field goes still when someone touches the page
+      REST_MS: 20000,    // no pointer, wheel or key for this long and the sway BEGINS
+      ARRIVE_MS: 6000,   // ...arriving over this long: a slow inhale, not a jolt
+      AMBIENT_MAX_MS: 180000,  // and after this long it settles and the ticker stops
+      SETTLE_MS: 2500,   // ...over this long: a slow exhale
     };
 
     // Reduced motion is a system-level request not to animate, and an ambient drift is
@@ -277,7 +282,7 @@
     let motionEnabled = !reduceMotion;
     let clock = 0;                   // accumulated ANIMATED ms — not wall time, so pausing
     let lastTick = 0;                // in a hidden tab resumes in phase instead of jumping
-    let gain = 0, gainTarget = motionEnabled ? 1 : 0;
+    let gain = 0, gainTarget = 0;
     /* AT REST THE MAP STOPS (2026-10-08). The sway redraws every card ~20 times a second
      * for as long as the page is open, and a page left open on a second monitor was a
      * page burning a core forever — measured headless at ~1 s of main-thread work per
@@ -286,7 +291,17 @@
      * key and it eases to the stored positions and the ticker stops; the next input
      * brings it back, in phase (`clock` only advances while `gain > 0`). Turning motion
      * off is still the button; this is about rest, not preference. */
+    /* CALM IN USE, AMBIENT AT REST (2026-12-09, the pilot: "the view is calm while in
+     * use; gentle ambient motion takes over only after the screen has been idle"). The
+     * old rule was the reverse — sway while someone is there, settle after ten idle
+     * seconds — so the map moved under every click. Now: still while touched; after
+     * REST_MS without input the sway arrives over ARRIVE_MS, runs at most
+     * AMBIENT_MAX_MS (the second-monitor CPU lesson above still binds), then settles
+     * and the ticker stops. Any input eases the field home over GAIN_MS. */
     let lastInput = performance.now();
+    let phase = 'active';            // 'active' (still) | 'ambient' | 'settled'
+    let ambientAt = 0, idleTimer = null;
+    // Kept for the API: true once the sway has run its course and stopped.
     let resting = false;
     let ticking = false, lastDraw = 0;
     let hoverRow = null, hoverAt = 0;
@@ -395,12 +410,33 @@
       return (gainTarget > 0 && ambient() > 0.002) || hoverRow != null || ripples.length > 0;
     }
 
+    function scheduleAmbient() {
+      if (idleTimer) clearTimeout(idleTimer);
+      idleTimer = null;
+      if (!motionEnabled) return;
+      idleTimer = setTimeout(beginAmbient, MOTION.REST_MS);
+    }
+
+    function beginAmbient() {
+      idleTimer = null;
+      if (!motionEnabled || document.hidden) { scheduleAmbient(); return; }
+      if (performance.now() - lastInput < MOTION.REST_MS - 5) { scheduleAmbient(); return; }
+      phase = 'ambient';
+      resting = false;
+      ambientAt = performance.now();
+      gainTarget = 1;
+      startTicking();
+    }
+
     function wake() {
       lastInput = performance.now();
-      if (!resting) return;
-      resting = false;
-      gainTarget = motionEnabled ? 1 : 0;
-      startTicking();
+      if (phase !== 'active') {
+        phase = 'active';
+        resting = false;
+        gainTarget = 0;
+        startTicking();              // to ease the field home
+      }
+      scheduleAmbient();
     }
     ['pointermove', 'pointerdown', 'wheel', 'keydown'].forEach(function (ev) {
       window.addEventListener(ev, wake, { passive: true });
@@ -423,12 +459,15 @@
        * bounds the return-from-hidden jump to something invisible. */
       const dt = Math.min(200, now - lastTick);
       lastTick = now;
-      if (motionEnabled && !resting && now - lastInput > MOTION.REST_MS) {
+      if (phase === 'ambient' && now - ambientAt > MOTION.AMBIENT_MAX_MS) {
+        phase = 'settled';
         resting = true;
         gainTarget = 0;
       }
       if (gain !== gainTarget) {
-        const step = dt / (resting ? MOTION.SETTLE_MS : MOTION.GAIN_MS);
+        const span = phase === 'settled' ? MOTION.SETTLE_MS
+                   : phase === 'ambient' ? MOTION.ARRIVE_MS : MOTION.GAIN_MS;
+        const step = dt / span;
         gain = gainTarget > gain ? Math.min(gainTarget, gain + step)
                                  : Math.max(gainTarget, gain - step);
       }
@@ -1125,7 +1164,7 @@
       pick, pickRect, getCamera, setCamera, dataToPixel,
       // A camera transition, or a motion TOGGLE still easing (0.7 s) — not the 2.5 s
       // exhale after ten idle seconds, which is ambience, not work.
-      isMoving: function () { return performance.now() < movingUntil || (ticking && gain !== gainTarget && !resting); },
+      isMoving: function () { return performance.now() < movingUntil || (ticking && gain !== gainTarget && phase === 'active'); },
       setAnnotations, updateLayerBy, reindex,
       get visibleLabelCount() { return lastVisibleLabels; },
       setSelectMode: function (on) { selectMode = !!on; if (canvas) canvas.style.cursor = on ? 'crosshair' : 'grab'; },
@@ -1137,18 +1176,24 @@
       setMotion: function (on) {
         motionEnabled = !!on;
         lastInput = performance.now();
+        phase = 'active';
         resting = false;
-        gainTarget = motionEnabled ? 1 : 0;
-        if (motionEnabled) startTicking(); else schedule();
+        gainTarget = 0;
+        scheduleAmbient();
+        startTicking(); schedule();
       },
       get motion() { return motionEnabled; },
-      // True while the sway has settled for lack of input (motion still ON).
+      // True once an idle sway has run its course and stopped (motion still ON).
       get resting() { return resting; },
-      // Someone is here: wake a settled sway (pointer, wheel and key already do).
+      // 'active' (still, someone is here) | 'ambient' (idle sway) | 'settled'.
+      get phase() { return phase; },
+      // Someone is here: still the field (pointer, wheel and key already do).
       wake: wake,
-      // How long without input before the sway settles; tests shorten it.
+      // How long without input before the sway BEGINS; tests shorten it.
       get restMs() { return MOTION.REST_MS; },
-      set restMs(ms) { MOTION.REST_MS = +ms; },
+      set restMs(ms) { MOTION.REST_MS = +ms; scheduleAmbient(); },
+      get ambientMaxMs() { return MOTION.AMBIENT_MAX_MS; },
+      set ambientMaxMs(ms) { MOTION.AMBIENT_MAX_MS = +ms; },
       // "Is the map moving right now" — which is false when it is zoomed in, switched off,
       // in a background tab, or hidden behind the graph modes. Deliberately not just
       // `ambient()`: a level of 1 on a canvas nobody is drawing to is not a true answer.

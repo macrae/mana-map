@@ -547,6 +547,33 @@ window.Shell = (function () {
     return 'atlas';
   }
 
+  /* THE ATLAS'S THREE MODES, ONE CLICK FROM EVERY PAGE (2026-12-09, roadmap 9.1).
+   * The pilot had to remember a path — Atlas, then the tab, then the thing — so each
+   * mode is its own link in the strip. On the Atlas itself a mode link presses the
+   * page's own tab instead of reloading: the projection is 13 MB, and a nav that
+   * re-downloads the map to change a tab is the clunkiness this is here to remove. */
+  var ATLAS_MODES = [
+    { mode: 'discover', label: 'Discover', hint: 'a random card, and its neighbourhood' },
+    { mode: 'explore', label: 'Explore', hint: 'the whole card space' },
+    { mode: 'build', label: 'Build', hint: 'a deck in progress, on the map' },
+  ];
+
+  function atlasModes() {
+    return '<span class="shell-modes">' + ATLAS_MODES.map(function (m) {
+      return '<a href="index.html?mode=' + m.mode + '" data-shell-mode="' + m.mode + '"'
+        + ' title="' + esc(m.hint) + '">' + esc(m.label) + '</a>';
+    }).join('') + '</span>';
+  }
+
+  function onModeLink(ev) {
+    var a = ev.target.closest && ev.target.closest('[data-shell-mode]');
+    if (!a) return;
+    var tab = document.querySelector('.mode-tab[data-mode="' + a.getAttribute('data-shell-mode') + '"]');
+    if (!tab) return;                // another page: follow the link
+    ev.preventDefault();
+    tab.click();
+  }
+
   function render() {
     var strip = document.getElementById('shell');
     if (!strip) return;
@@ -557,9 +584,10 @@ window.Shell = (function () {
       // The surface you are on is NOT a link. A nav that offers to take you
       // where you already are teaches the reader the nav is decorative.
       var on = s.id === here;
-      return on
+      var head = on
         ? '<span class="shell-here" title="' + esc(s.hint) + '">' + esc(s.label) + '</span>'
         : '<a href="' + s.href + '" title="' + esc(s.hint) + '">' + esc(s.label) + '</a>';
+      return s.id === 'atlas' ? head + atlasModes() : head;
     });
 
     // A deck page is a place, so it gets a crumb rather than a fourth surface:
@@ -610,6 +638,7 @@ window.Shell = (function () {
       var strip = document.createElement('div');
       strip.id = 'shell';
       strip.className = 'shell';
+      strip.addEventListener('click', onModeLink);
       document.body.insertBefore(strip, document.body.firstChild);
     }
     // The drawer is a SIBLING under the strip rather than a child of it: the
