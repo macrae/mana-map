@@ -222,10 +222,30 @@ ROUTES['go-ahead'] = Route(
 
 #: The order rules are tried in: the most specific words first. "make the swap" is an
 #: edit before it is a swap; "cut it?" after a night's play is a cut, not a pilot log.
-PRIORITY = ('go-ahead', 'pilot-log', 'edit', 'proxies', 'queue', 'watch', 'rating', 'bracket', 'combo', 'branch', 'rules', 'cut', 'card-search', 'swap', 'strategy')
+ROUTES['refresher'] = Route(
+    key='refresher',
+    says='**Before a game night** ("what changed since I last played Edgar?")',
+    does='`manamap pilot refresher <slug>`: the last logged game\'s list against today\'s, in copies, lands last, and the combo lines the new cards opened; the deck page\'s "Play it" leads with it. Then the game plan from the context in two sentences.',
+    tier='S',
+    patterns=('\\bsince i last played\\b', '\\bsince (the )?last (game|time)\\b', '\\bgame night\\b', '\\brefresh(er)? me\\b'),
+    plan=('refresher <slug>', 'context <slug> --slice summary', 'two sentences: what is new, then the plan'),
+    agents=(),
+    never=(),
+)
+ROUTES['findings'] = Route(
+    key='findings',
+    says='**What the nightly run found** ("anything new? what came up overnight?")',
+    does='`manamap pilot findings`: new sets since the corpus, unread games, queue items waiting, outclassed pairs, studies due, each with the command that acts on it. Act on none without his word: the drains spend tokens and a corpus refresh is heavy.',
+    tier='S',
+    patterns=('\\bfindings\\b', '\\bovernight\\b', '\\banything new\\b', '\\bnightly\\b'),
+    plan=('findings', 'a sentence per kind; name the command for each and wait for his word'),
+    agents=(),
+    never=('run /refresh-corpus, /outclassed-drain or /incubate unasked',),
+)
+PRIORITY = ('go-ahead', 'refresher', 'findings', 'pilot-log', 'edit', 'proxies', 'queue', 'watch', 'rating', 'bracket', 'combo', 'branch', 'rules', 'cut', 'card-search', 'swap', 'strategy')
 
 #: The order the skill's table lists them in.
-ORDER = ('deck-question', 'combo', 'pilot-log', 'card-search', 'swap', 'cut', 'strategy', 'rules', 'bracket', 'queue', 'branch', 'proxies', 'watch', 'edit', 'rating', 'go-ahead')
+ORDER = ('deck-question', 'refresher', 'findings', 'combo', 'pilot-log', 'card-search', 'swap', 'cut', 'strategy', 'rules', 'bracket', 'queue', 'branch', 'proxies', 'watch', 'edit', 'rating', 'go-ahead')
 
 DEFAULT = "deck-question"
 

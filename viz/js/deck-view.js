@@ -43,6 +43,7 @@
    * unchanged, because deep links and tests address them. */
   var PLAIN = {
     cover: 'At a glance', summary: 'What it is', next: 'What to do next',
+    refresher: 'New since you last played it',
     // THE HANDBOOK ON THE PAGE (2026-11-22): the authored half of the Pilot's
     // Operating Handbook, which PRD v2 had left on an unlinked page.
     wins: 'How it wins', mulligan: 'Mulligan', procedures: 'The turns',
@@ -2307,6 +2308,40 @@
                  ['coach'], 'var(--tier-coach)', body);
   }
 
+  /* NEW SINCE YOU LAST PLAYED IT (2026-12-09, roadmap Epic 10): the list the last
+   * logged game was played on against today's, in copies, and the combo lines the new
+   * cards opened. Computed by `refresher` into info.json; the page only draws it. A deck
+   * with no game logged shows nothing; a list git never saw says so. */
+  function refresherPanel(d) {
+    var r = (d.info || {}).refresher;
+    if (!r || !r.last_game) return '';
+    var promise = 'What is different since game ' + r.last_game + ' on ' + r.last_played + '.';
+    var body;
+    if (r.absent) {
+      body = '<p class="ev">' + esc(r.absent) + '</p>';
+    } else if (r.same_list) {
+      body = '<p class="brief-lede">The same list you played on ' + esc(r.last_played) +
+        '. Nothing in, nothing out.</p>';
+    } else {
+      // ONE CARD PER LINE, non-lands then lands (the pilot's standing list order).
+      var list = function (xs) {
+        return xs.length ? '<ul class="refresher-cards">' + xs.map(function (n) {
+          return '<li>' + esc(n) + '</li>'; }).join('') + '</ul>' : '<p class="ev">\u2014</p>';
+      };
+      body = '<div class="mull-cols"><div><h4>In (' + r.in_copies + ')</h4>' + list(r.in || []) +
+        '</div><div><h4>Out (' + r.out_copies + ')</h4>' + list(r.out || []) + '</div></div>';
+      if ((r.new_lines || []).length) {
+        body += '<ul class="refresher-lines">' + r.new_lines.map(function (l) {
+          return '<li><b>New line</b> via ' + esc(l['new'].join(', ')) + ': ' +
+            esc(l.cards.join(' + ')) +
+            (l.produces.length ? ' <span class="ev">(' + esc(l.produces.join(', ')) + ')</span>' : '') +
+            '</li>';
+        }).join('') + '</ul>';
+      }
+    }
+    return panel('refresher', PLAIN.refresher, promise, ['data'], 'var(--tier-data)', body);
+  }
+
   function mulliganPanel(d) {
     var ps = paras((d.prose || {}).mulligan);
     var pre = (((d.procedures || {}).normal) || {}).preflight || null;
@@ -3093,7 +3128,7 @@
     FOLDS.branches = inFlight ? 'open' : 'closed';
     var content = {
       brief: [coverPanel(d), summaryPanel(d), winsPanel(d), nextPanel(d)],
-      play: [mulliganPanel(d), lessonsPanel(d), proceduresPanel(d), emergenciesPanel(d),
+      play: [refresherPanel(d), mulliganPanel(d), lessonsPanel(d), proceduresPanel(d), emergenciesPanel(d),
              tableReadPanel(d), tutorPanel(d)],
       cards: [decklistPanel(d), contextPanel(d), combosPanel(d), stacksPanel(d),
               rosterPanel(d), constellationPanel(d), artPanel(d)],

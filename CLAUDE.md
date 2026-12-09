@@ -152,6 +152,7 @@ manamap pilot card-search --deck <slug> --oracle REGEX     # mine the corpus
 manamap pilot prices <slug> [--branch B] --write            # the list's prices as DATED evidence (prices.json)
 manamap pilot scan-candidates <slug> [--dimension …] --write  # one pass along the deck's axes
 manamap pilot model-coverage <slug>         # what the goldfish cannot see: seen / DARK / invisible
+manamap pilot refresher <slug>              # before a game night: what changed since the last logged game
 manamap pilot findings                      # what the nightly run found (new sets, unread games,
                               # queue items waiting, outclassed pairs), each with the command that acts
 data/decks/<slug>/protected.json            # THE PILOT'S KEEP LIST, hand-written only;

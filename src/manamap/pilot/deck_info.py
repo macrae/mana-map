@@ -547,6 +547,14 @@ def _handbook(slug, base, vdoc):
     return out
 
 
+def _refresher(slug, log, vdoc):
+    from manamap.pilot import refresher
+    try:
+        return refresher.compute(slug, log=log, versions=vdoc.get("versions"))
+    except (FileNotFoundError, KeyError) as exc:
+        return {"absent": f"not computed ({type(exc).__name__})"}
+
+
 def compose(slug, verify=False, ladder=True, today=None):
     """The workbench view. `verify` RUNS THE GATES, and costs about two seconds.
 
@@ -785,6 +793,10 @@ def compose(slug, verify=False, ladder=True, today=None):
         # deck's sleeves.
         "paper": versions_mod.paper(slug),
         "record": record,
+        # NEW SINCE YOU LAST PLAYED IT (2026-12-09, Epic 10): the last logged game's list
+        # against today's, in copies, and the combo lines the new cards opened.
+        # Content-only, so it reads the same before and after a commit; see `refresher`.
+        "refresher": _refresher(slug, log, vdoc),
         # THE COMPOSED MODEL — see `deck_model`. Both the dossier and the
         # handbook read this; neither reads a raw artifact. `goldfish` below is
         # the legacy roll-up and is deleted when the last panel converts.

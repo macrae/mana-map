@@ -92,6 +92,9 @@ PILOT_STEPS = [
     ("similar-cards", "manamap.pilot.similar_cards",
      "Cards that DO what a named card does: nearest neighbours in the ability space, "
      "identity-derived from --deck, the deck's own list and cards illegal in its format excluded"),
+    ("refresher", "manamap.pilot.refresher",
+     "NEW SINCE YOU LAST PLAYED IT (Epic 10): the list the last logged game was played on "
+     "against today's, in copies, and the combo lines the new cards opened. <slug> [--json]"),
     ("nightly", "manamap.pilot.nightly",
      "THE NIGHTLY RUN (Epic 7): new sets, un-debriefed games, queue items waiting, "
      "outclassed pairs on decks under construction, pre-registered studies due -> "
@@ -1639,6 +1642,9 @@ def add_pilot_parser(subparsers):
                              help="the scenario spec JSON (the scenario-sim agent writes it)")
             cmd.add_argument("--check", action="store_true",
                              help="convert and show each arm's board per seat; play nothing")
+            cmd.add_argument("--json", action="store_true", dest="as_json")
+        if name == "refresher":
+            cmd.add_argument("slug")
             cmd.add_argument("--json", action="store_true", dest="as_json")
         if name == "nightly":
             cmd.add_argument("--notify", action="store_true", help="macOS notification for new findings")

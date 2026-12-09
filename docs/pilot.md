@@ -322,6 +322,9 @@ manamap pilot nightly [--notify] [--dry-run]   # THE NIGHTLY RUN (Epic 7): new s
                               # -> data/findings.json. No LLM call, no heavy job. `make nightly-install`
                               # schedules it at 06:30 (launchd), on Sean's word
 manamap pilot findings [list|ack <key>]   # the feed: each finding with the command that acts on it
+manamap pilot refresher <slug> [--json]   # NEW SINCE YOU LAST PLAYED IT (Epic 10): the last logged
+                              # game's list vs today's, in copies, lands last, + the combo lines the
+                              # new cards opened; in info.json `refresher`, first panel of "Play it"
 manamap pilot deck-branch <slug> round <name> [-m "what was staged"] | rounds <name> [--json]
                               # THE LOOP'S RECORD (4.2, 4.3, 4.8): after a re-measure, the KPI rows of the CURRENT
                               # net_change.json -> FIX (a KPI fell) / CLEAR WIN / FLAT, and the STOPPING RULE: six
