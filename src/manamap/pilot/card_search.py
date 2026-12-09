@@ -265,14 +265,17 @@ def apply_quota(rows, limit, share=EXPLORE_SHARE):
     return kept, quota
 
 
-def log_search(slug, doc):
-    """Append one search to the deck's search log, so a hunt can be reviewed and repeated."""
+def log_search(slug, doc, hunt=None):
+    """Append one search to the deck's search log, so a hunt can be reviewed, scored
+    (`manamap pilot hunt`) and repeated. `hunt` names the hunt this query belongs to."""
     from datetime import datetime, timezone
     entry = {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+             "hunt": hunt,
              "query": doc["query"], "seeds": doc.get("seeds") or [],
              "matched": doc["meta"].get("matched"), "returned": doc["meta"].get("returned"),
              "quota": doc["meta"].get("quota"),
-             "results": [r["name"] for r in doc["results"]]}
+             "results": [{"name": r["name"], "popularity": r.get("popularity"),
+                          "via": r.get("via", "text")} for r in doc["results"]]}
     path = deck_dir(slug) / SEARCH_LOG
     with open(path, "a", encoding="utf-8") as f:
         f.write(json.dumps(entry, ensure_ascii=False, sort_keys=True) + "\n")
@@ -569,7 +572,7 @@ def main(args):
     if getattr(args, "log", False):
         if not getattr(args, "deck", None):
             raise SystemExit("--log needs --deck: the log is kept with the deck it hunted for")
-        log_search(args.deck, doc)
+        log_search(args.deck, doc, hunt=getattr(args, "hunt", None))
     if getattr(args, "as_json", False):
         print(json.dumps(doc, indent=2, sort_keys=True, ensure_ascii=False))
     else:

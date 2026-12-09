@@ -92,6 +92,14 @@ PILOT_STEPS = [
     ("similar-cards", "manamap.pilot.similar_cards",
      "Cards that DO what a named card does: nearest neighbours in the ability space, "
      "identity-derived from --deck, the deck's own list and cards illegal in its format excluded"),
+    ("hunt", "manamap.pilot.hunt",
+     "THE HUNT, SCORED ON BREADTH (card-scout's card-searches logged under --hunt NAME): "
+     "phrasings, type-only queries, the off-path share, the quota — BROAD or NARROW with "
+     "reasons. Never ranks a card; card-judge decides"),
+    ("validate-judgment", "manamap.pilot.judgment",
+     "Form-check card-judge's verdicts (better / worse / situational, each citing a "
+     "docs/rules-of-thumb.md rule): incumbent in the deck, candidate a real card not in "
+     "it, and no keep beaten"),
     ("route", "manamap.jarvis.routes",
      "JARVIS'S ROUTING TABLE as code: which route his words take (deck question, swap, cut, "
      "card search, …), the plan in steps, the agents, the size target and what it must never "
@@ -389,7 +397,7 @@ _DECK_COMMANDS = {
     "cache-status", "cache-record", "cache-clear", "cache-rebless",
     "cache-snapshot", "cache-rerecord",
     "artist-credits",
-    "model-coverage", "resource-scan",
+    "model-coverage", "resource-scan", "hunt", "validate-judgment",
     "bracket-check", "deck-combos", "validate-deck-combos", "build-deck", "validate-build", "deck-facts", "deck-audit", "deck-map", "deck-status", "engine-facts", "engine-graph", "validate-engine", "merge-deck-map", "validate-deck-map", "deck-history",
     "mana-analysis", "validate-strategic-frame", "scaffold-targets",
     "validate-diagnosis", "validate-goldfish-targets",
@@ -1577,6 +1585,9 @@ def add_pilot_parser(subparsers):
             cmd.add_argument("--log", action="store_true",
                              help="--deck: append the query, counts and results to the deck's "
                                   "search_log.jsonl (gitignored), so a hunt can be reviewed")
+            cmd.add_argument("--hunt", default=None, metavar="NAME",
+                             help="with --log: the hunt this query belongs to, so "
+                                  "`manamap pilot hunt <slug>` scores them together")
             cmd.add_argument("--json", action="store_true", dest="as_json")
             # NOT slug-guarded: the results are corpus rows, not this deck's numbers,
             # even when --deck scoped the query.
@@ -1589,6 +1600,13 @@ def add_pilot_parser(subparsers):
             cmd.add_argument("--check", action="store_true",
                              help="convert and show each arm's board per seat; play nothing")
             cmd.add_argument("--json", action="store_true", dest="as_json")
+        if name == "hunt":
+            cmd.add_argument("--hunt", default=None, metavar="NAME",
+                             help="the hunt to score (default: the latest named one)")
+            cmd.add_argument("--json", action="store_true", dest="as_json")
+        if name == "validate-judgment":
+            cmd.add_argument("--file", required=True, metavar="PATH",
+                             help="card-judge's JSON ('-' reads stdin)")
         if name == "route":
             cmd.add_argument("question", nargs="*", help="his words, as he said them")
             cmd.add_argument("--json", action="store_true", dest="as_json")

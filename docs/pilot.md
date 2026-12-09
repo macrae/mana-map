@@ -99,6 +99,8 @@ manamap pilot similar-cards <card…> [--deck <slug>] [--identity URW] [--limit 
                                         # --space interaction (2026-11-22): rank by the typed events cards consume and
                                         #   produce; --feeds: what the ONE seed feeds and what feeds it (directed)
 manamap pilot scenario-ab --spec FILE [--check] [--json]  # a Forge scenario-slice A/B (docs/simulation.md); --check = the board, unplayed
+manamap pilot hunt <slug> [--hunt NAME] [--json]  # THE HUNT SCORED ON BREADTH (2026-12-09): card-scout's card-searches logged with --log --hunt NAME — phrasings, type-only queries, the off-path share, the quota -> BROAD or NARROW with reasons. Never ranks a card
+manamap pilot validate-judgment <slug> --file J.json  # card-judge's verdicts, form-checked: better/worse/situational, a rule that exists in docs/rules-of-thumb.md, incumbent in the deck, candidate a real card not in it, no keep beaten
 manamap pilot route "<his words>" [--json] [--render|--write]  # JARVIS'S ROUTING TABLE as code (src/manamap/jarvis/routes.py, 2026-12-09): the route, the plan in steps, the agents, the size target, what it must never do; --write re-renders the skill's table
 manamap pilot page-state [--json] [--clear-ask]  # what Sean has open in the browser, focused tab first (Jarvis resolves "this card"); a pending page ASK first; --clear-ask marks it taken
 manamap pilot commander-search <cards…> | --from FILE | --deck <slug>  # cards in, commanders out
