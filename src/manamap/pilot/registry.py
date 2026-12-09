@@ -92,6 +92,10 @@ PILOT_STEPS = [
     ("similar-cards", "manamap.pilot.similar_cards",
      "Cards that DO what a named card does: nearest neighbours in the ability space, "
      "identity-derived from --deck, the deck's own list and cards illegal in its format excluded"),
+    ("route", "manamap.jarvis.routes",
+     "JARVIS'S ROUTING TABLE as code: which route his words take (deck question, swap, cut, "
+     "card search, …), the plan in steps, the agents, the size target and what it must never "
+     "do; --render prints the skill's table, --write re-renders it into SKILL.md"),
     ("page-state", "manamap.pilot.page_state",
      "What Sean has open in the browser (page, deck, mode, focused card, selection), "
      "latest per tab, as reported to `manamap serve`; for resolving \"this card\". "
@@ -1585,6 +1589,13 @@ def add_pilot_parser(subparsers):
             cmd.add_argument("--check", action="store_true",
                              help="convert and show each arm's board per seat; play nothing")
             cmd.add_argument("--json", action="store_true", dest="as_json")
+        if name == "route":
+            cmd.add_argument("question", nargs="*", help="his words, as he said them")
+            cmd.add_argument("--json", action="store_true", dest="as_json")
+            cmd.add_argument("--render", action="store_true",
+                             help="print the skill's intent table, rendered from the routes")
+            cmd.add_argument("--write", action="store_true",
+                             help="re-render the table into .claude/skills/jarvis/SKILL.md")
         if name == "page-state":
             cmd.add_argument("--json", action="store_true", dest="as_json")
             # A WRITE (of the gitignored page-state file only), so `clear_ask` is in

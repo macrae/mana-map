@@ -64,6 +64,11 @@ needs a DAG object. They are one file (a routes module under src/manamap/jarvis/
   - **E. Search:** popular/off-path tags, the exploration quota, `--seed` and `--log`.
   - **F. Digital only:** marketplaces side by side, unpinned cards named at merge (a warning until scanner import), dead ownership code removed.
   - **G. The map:** calm in use with an idle-only sway; each Atlas mode is one click away.
+- **2026-12-09, Phase 2 started early: routing as code (3.2, 3.4).** `src/manamap/jarvis/routes.py` holds sixteen routes:
+  - the skill's thirteen, word for word;
+  - three the audit found missing: a cut question, a bracket question, and a go-ahead that states its cost first.
+
+  Each route has a size tier, a plan, its agents and what it must never do. The skill's table is rendered from it, and `manamap pilot route "<his words>"` classifies a request in under a second. `tests/test_jarvis_routes.py` asks the audit's 16 failure cases as Sean asked them, and every one takes the route that avoids it. Left in Phase 2: the sticky `jarvis` entry (3.3, the audit's case 17), Sven as a front door, then hunter/judge and lanes.
 
 ## Phase 0 — lock the decisions (Dec 9–10)
 
