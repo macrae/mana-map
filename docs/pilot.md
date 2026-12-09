@@ -299,7 +299,18 @@ manamap pilot deck-notes <slug> mark <id> --mark KEY=N …   # THE PILOT'S COUNT
                                         #   AUTHORED — the instrument the pilot trusts where the
                                         #   goldfish is blind; an agent may quote a mark, never write one
 manamap pilot validate-log-causes <slug>            # the cause vocabulary, its ids, and result clashes
-manamap pilot deck-branch <slug> [list] | new <name> --from <file> [--why …]
+manamap pilot deck-branch <slug> [list] | new <name> --from <file> [--why …] [--kind overhaul|package|upgrade|mana-tune] [--intent "…"] [--from-log ID]
+                              # (2026-12-09, roadmap 4.4, 4.5, 4.7) a branch is ONE PACKAGE with a kind and an intent; with
+                              # no card changes, --intent opens an investigation study on it. `new` and every `stage` print
+                              # the BUILD CARD (size, identity, legality, lands, bracket floor vs target, Game Changers);
+                              # a Game Changer past the target's allowance is REFUSED at stage. `build-card <name>` alone.
+manamap pilot deck-branch <slug> mana-tune <name> [--why "why a shortfall stands"]
+                              # mana-fit on the FINAL list, recorded against its sha: `propose` refuses a branch whose
+                              # colours are short without one (no version ships without tuned mana, 4.4)
+manamap pilot history <slug> [--write]   # THE CHANGE LOG (4.10): CHANGELOG.md (NOT the legacy hand-written HISTORY.md), one entry per merge — start, swaps
+                              # with their whys, studies, what was tested (nulls too), the mana tune. Rendered from
+                              # tracked files; merge re-renders it; validate-history compares
+manamap pilot validate-history <slug>   # CHANGELOG.md equals a fresh render of the merged branches
 manamap pilot deck-branch <slug> show <name> | diff <name>
 manamap pilot deck-branch <slug> merge <name> [--write]
                                         #   a candidate 99 not yet in the sleeves: diff it,
@@ -372,7 +383,7 @@ manamap pilot decisions <slug> [list|show ID|outcome|backfill|adopt-policy] [--d
                                         #   the merge it closes (predicted beside realised, inside or not)
 manamap pilot validate-decisions <slug> #   sequential ids, the closed kind vocabulary, a reason on every
                                         #   withdraw and reject, an outcome that names a merge
-manamap pilot deck-branch <slug> [list|new|show|diff|stage|unstage|commit|log|propose|withdraw|reject|merge|delete|summary|objective]
+manamap pilot deck-branch <slug> [list|new|show|diff|stage|unstage|commit|log|propose|withdraw|reject|merge|delete|summary|objective|build-card|mana-tune]
                                         #   `summary <name> --title "…" --blurb "…"` (2026-10-20): the branch
                                         #   in plain words, written by Jarvis, no digits — the pages' headline
                                         #   `objective <name> --objective "<axis> <op> <n>[ @pod]" --why "…"`

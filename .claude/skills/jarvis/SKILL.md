@@ -243,7 +243,8 @@ tracked, the artifact a decision rests on. The goldfish is at most one labelled 
 Rules that bind here: a DARK or invisible card is a floor, never a cut; protection is for
 the A team, an unused-protection night never justifies cutting it; never cut a card on the
 keep list or in his standing keeps; count lands (35–36, never below 35) on any land swap;
-a Game Changer past the bracket's three is refused on the spot; the bracket call is yours
+a Game Changer past the bracket's allowance is refused by `stage` itself (the build card,
+2026-12-09), and no version is proposed without `deck-branch mana-tune` on its final list; the bracket call is yours
 from the tools, never a question to him.
 
 ## The roster

@@ -623,7 +623,14 @@ def _band_caveat(slug, axis, now):
             f"assumption rather than a card."]
 
 
-def new(slug, branch, text, why=None, at=None, objective=None):
+#: What a branch IS (roadmap 4.4, 2026-12-09): every branch is one package with a purpose.
+KINDS = ("overhaul", "package", "upgrade", "mana-tune")
+
+
+def new(slug, branch, text, why=None, at=None, objective=None, kind=None, intent=None,
+        from_log=None):
+    if kind is not None and kind not in KINDS:
+        raise SystemExit(f"--kind {kind!r}: one of {', '.join(KINDS)}")
     if not NAME_RE.match(branch or ""):
         raise SystemExit(
             f"'{branch}' is not a usable branch name — lowercase letters, digits, "
@@ -671,6 +678,14 @@ def new(slug, branch, text, why=None, at=None, objective=None):
            # place between saves, so the version alone cannot see that the deck
            # moved under the branch; `base_moved` compares this to the list.
            "base_sha256": _common.decklist_sha256(slug)}
+    # THE PURPOSE (roadmap 4.4, 4.7): its kind, and what it is trying to do, in his
+    # words or from a game he logged.
+    if kind:
+        doc["kind"] = kind
+    if intent:
+        doc["intent"] = intent
+    if from_log:
+        doc["from_log"] = from_log
     (path / BRANCH_FILE).write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
     return {"path": str(path), "warnings": checked["warnings"],
             # `cards` is the mainboard count; `count_copies(entries)` would
@@ -851,6 +866,12 @@ def stage(slug, branch, out_name, in_name, strength=None, why=None, instrument=N
     if checked["blocking"]:
         raise SystemExit("Refusing to stage that swap:\n  - "
                          + "\n  - ".join(checked["blocking"]))
+    # THE BUILD CARD (roadmap 4.5): a Game Changer past the bracket's allowance is
+    # refused here, before the list is written; the rest is reported.
+    from manamap.pilot import build_card
+    card = build_card.card(slug, text)
+    if card["refusals"]:
+        raise SystemExit("Refusing to stage that swap:\n  - " + "\n  - ".join(card["refusals"]))
     (path / "decklist.txt").write_text(
         check_in.render_decklist(checked["entries"]), encoding="utf-8")
 
@@ -875,7 +896,7 @@ def stage(slug, branch, out_name, in_name, strength=None, why=None, instrument=N
     doc.setdefault("staged", []).append(entry)
     _write_meta(slug, branch, doc)
     return {"slug": slug, "branch": branch, "out": out_e["name"], "in": in_name,
-            "staged": len(doc["staged"]), "warnings": checked["warnings"]}
+            "staged": len(doc["staged"]), "warnings": checked["warnings"], "card": card}
 
 
 def unstage(slug, branch, out_name=None, in_name=None):
@@ -1202,6 +1223,58 @@ def _study_for(slug, branch, study_id):
     return doc
 
 
+def mana_short(slug, branch):
+    """{colour: sources short} on the branch's list, from `mana_fit.shortfall` (which
+    composes `mana_analysis`). A splash colour short is still short."""
+    from manamap.pilot import mana_fit
+    facts = mana_fit.shortfall(slug, branch)
+    return ({c: -v["short"] for c, v in facts["colours"].items() if v["short"] < 0},
+            facts["lands"])
+
+
+def mana_tune(slug, branch, why=None):
+    """THE MANA TUNE, THE LAST STEP BEFORE A VERSION (roadmap 4.4, 2026-12-09).
+
+    Run after the card changes are done: `mana-fit` on the branch's final list, and the
+    result recorded against that exact list. A shortfall left standing needs the
+    pilot's reason (`--why`); a later `stage` changes the list and the tune with it."""
+    short, lands = mana_short(slug, branch)
+    if short and not (why or "").strip():
+        raise SystemExit(
+            f"{slug}/{branch} is short of " + ", ".join(f"{c} {n}" for c, n in short.items())
+            + f" source(s) on {lands} lands. Close it (`manamap pilot mana-fit {slug} --branch "
+            f"{branch}` proposes the lands, rocks and dorks), or record why it stands: "
+            f"`deck-branch {slug} mana-tune {branch} --why \"…\"`")
+    doc = meta(slug, branch) or {"slug": slug, "branch": branch, "v": 2}
+    doc["mana_tune"] = {"at": datetime.date.today().isoformat(),
+                        "decklist_sha256": _sha_of_list(slug, branch),
+                        "short": short, "lands": lands, "why": (why or "").strip()}
+    _write_meta(slug, branch, doc)
+    return doc["mana_tune"]
+
+
+def mana_gate(slug, branch, doc):
+    """None when the branch may be proposed; else the refusal. Passes on a list with
+    no shortfall, or one tuned (`mana_tune`) on exactly this list. A list the analysis
+    cannot read (no card data) is not refused here; `propose` says so out loud."""
+    try:
+        short, lands = mana_short(slug, branch)
+    except (FileNotFoundError, KeyError, TypeError) as exc:
+        print(f"  mana tune: not computed — {type(exc).__name__}: {str(exc)[:100]}")
+        return None
+    if not short:
+        return None
+    tune = (doc or {}).get("mana_tune") or {}
+    if tune.get("decklist_sha256") == _sha_of_list(slug, branch):
+        return None
+    stale = " (the last tune was on an earlier list)" if tune else ""
+    return (f"no mana tune on the final list{stale}: short of "
+            + ", ".join(f"{c} {n}" for c, n in short.items()) + f" source(s) on {lands} lands. "
+            f"`manamap pilot mana-fit {slug} --branch {branch}`, then "
+            f"`deck-branch {slug} mana-tune {branch} [--why \"why it stands\"]` — no version "
+            f"ships without tuned mana (roadmap 4.4)")
+
+
 def propose(slug, branch, as_version, why=None, reason=None, at=None, study=None):
     """Accept this branch as the deck's next version; the merge is the pilot's word.
 
@@ -1244,6 +1317,9 @@ def propose(slug, branch, as_version, why=None, reason=None, at=None, study=None
     from manamap.pilot import protected
     if protected.names(slug):
         protected.refuse(slug, diff(slug, branch).get("out") or [], f"to propose {branch}")
+    refusal = mana_gate(slug, branch, doc)
+    if refusal:
+        raise SystemExit(f"Refusing to propose {slug}/{branch}: {refusal}")
     # SAME VERSION AMENDS; A DIFFERENT ONE STILL REFUSES.
     #
     # This refused any second proposal, so the way back from `PROPOSED · STALE`
@@ -1647,6 +1723,9 @@ def merge(slug, branch, write=False, run_chain=True):
                      into_version_before=doc["merged"]["into_version_before"],
                      as_version=(doc.get("proposal") or {}).get("as_version"),
                      prediction=_pred, prediction_note=_note, base=deck_dir(slug))
+    # THE CHANGE LOG (roadmap 4.10): one entry per merge, re-rendered from the record.
+    from manamap.pilot import history
+    out["history"] = str(history.write(slug))
 
     # WHAT IS NOW STALE. The registry already carries the command for each stage,
     # so this reads `deck_status` rather than keeping a second list that can
@@ -1728,9 +1807,34 @@ def _dispatch(args):
             if not from_list.exists():
                 raise SystemExit(f"{slug} has no decklist.txt to branch from — pass --from <file>")
             print(f"  (no --from: starting from {slug}'s own decklist.txt)")
+        from_log = getattr(args, "from_log", None)
+        intent = getattr(args, "intent", None)
+        if from_log:
+            from manamap.pilot import deck_notes
+            hit = [e for e in deck_notes.read_log(slug) if str(e.get("id")) == str(from_log)]
+            if not hit:
+                raise SystemExit(f"{slug}: no log entry {from_log!r} — `manamap pilot deck-notes {slug} list`")
+            if not intent:
+                intent = f"from log {from_log}: " + " ".join(str(hit[0].get("text") or "").split())[:400]
         got = new(slug, branch, check_in.read_list(from_list),
-                  why=getattr(args, "why", None), objective=objective)
-        print(f"Opened {got['path']}  ({got['size']} cards)")
+                  why=getattr(args, "why", None), objective=objective,
+                  kind=getattr(args, "kind", None), intent=intent, from_log=from_log)
+        print(f"Opened {got['path']}  ({got['size']} cards)"
+              + (f" · kind {args.kind}" if getattr(args, "kind", None) else
+                 " · kind not stated (`--kind " + "|".join(KINDS) + "`)"))
+        from manamap.pilot import build_card
+        try:
+            print(build_card.format_card(build_card.card(slug, _list_text(slug, branch))))
+        except (FileNotFoundError, KeyError) as exc:
+            print(f"  build card: not computed — {type(exc).__name__}: {str(exc)[:100]}")
+        # A PROMPT-ONLY BRANCH STARTS AN INVESTIGATION (roadmap 4.7): no card
+        # changes yet, only what it is for, so the study is opened on the intent.
+        if intent and not (diff(slug, branch).get("add") or diff(slug, branch).get("out")):
+            from manamap.pilot import study
+            sdoc = study.new(slug, intent, branch=branch)
+            study.write(slug, sdoc)
+            print(f"  investigation: study {sdoc['id']} opened on the intent — "
+                  f"`manamap pilot study {slug} show {sdoc['id']}`")
         if objective:
             print(f"  guard: {objective['axis']} {objective['op']} {objective['value']}"
                   + (f" @{objective['pod']}" if objective.get("pod") else ""))
@@ -1772,6 +1876,8 @@ def _dispatch(args):
                         strength=getattr(args, "strength", None),
                         why=getattr(args, "why", None))
             print(f"Staged on {slug}/{branch}:  - {got['out']}  + {got['in']}")
+            from manamap.pilot import build_card
+            print(build_card.format_card(got["card"]))
         else:
             got = unstage(slug, branch, out_name, in_name)
             print(f"Unstaged on {slug}/{branch}:  + {got['out']}  - {got['in']}")
@@ -1883,6 +1989,20 @@ def _dispatch(args):
                   f"objective_history; `net-change --write` re-grades against the new line")
         for line in champion_reading(slug, o):
             print(line)
+        return
+    if action == "mana-tune":
+        from manamap.pilot import mana_fit
+        print(mana_fit.format_report(mana_fit.propose(slug, branch=branch)))
+        got = mana_tune(slug, branch, why=getattr(args, "why", None))
+        print(f"\nMana tune recorded on {slug}/{branch} [{got['decklist_sha256'][:12]}] — "
+              + ("no shortfall" if not got["short"] else
+                 "short " + ", ".join(f"{c} {n}" for c, n in got["short"].items())
+                 + f", kept: {got['why']}"))
+        return
+    if action == "build-card":
+        from manamap.pilot import build_card
+        print(build_card.format_card(build_card.card(slug, _list_text(slug, branch)),
+                                     title=f"BUILD CARD {slug}@{branch}"))
         return
     if action == "summary":
         got = summary(slug, branch, title=getattr(args, "title", None), blurb=getattr(args, "blurb", None))

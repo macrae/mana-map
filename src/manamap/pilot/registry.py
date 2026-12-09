@@ -92,6 +92,12 @@ PILOT_STEPS = [
     ("similar-cards", "manamap.pilot.similar_cards",
      "Cards that DO what a named card does: nearest neighbours in the ability space, "
      "identity-derived from --deck, the deck's own list and cards illegal in its format excluded"),
+    ("history", "manamap.pilot.history",
+     "THE CHANGE LOG (roadmap 4.10): one entry per merged branch — where it started, what "
+     "changed and why, the studies, what was tested (null results too), the mana tune. "
+     "Rendered from tracked files; --write keeps data/decks/<slug>/CHANGELOG.md"),
+    ("validate-history", "manamap.pilot.validate_history",
+     "CHANGELOG.md equals what the deck's merged branches render"),
     ("lane", "manamap.pilot.lane",
      "SIZE A CHANGE AND PICK ITS TEST before any simulation (roadmap 2.1): small -> "
      "judgment (rules of thumb, no sim), a package -> the goldfish as one unit, an overhaul "
@@ -402,7 +408,7 @@ _DECK_COMMANDS = {
     "cache-status", "cache-record", "cache-clear", "cache-rebless",
     "cache-snapshot", "cache-rerecord",
     "artist-credits",
-    "model-coverage", "resource-scan", "lane", "hunt", "validate-judgment",
+    "model-coverage", "resource-scan", "lane", "hunt", "history", "validate-history", "validate-judgment",
     "bracket-check", "deck-combos", "validate-deck-combos", "build-deck", "validate-build", "deck-facts", "deck-audit", "deck-map", "deck-status", "engine-facts", "engine-graph", "validate-engine", "merge-deck-map", "validate-deck-map", "deck-history",
     "mana-analysis", "validate-strategic-frame", "scaffold-targets",
     "validate-diagnosis", "validate-goldfish-targets",
@@ -988,7 +994,11 @@ def add_pilot_parser(subparsers):
                                       # the branch in plain words, written by Jarvis (2026-10-20)
                                       "summary",
                                       # re-aim an OPEN branch's objective (2026-10-21); refused once proposed
-                                      "objective"],
+                                      "objective",
+                                      # the build card on its own (roadmap 4.5)
+                                      "build-card",
+                                      # mana-fit on the final list, recorded: the gate before propose (4.4)
+                                      "mana-tune"],
                              help="list branches / new: open one from a list / show it / "
                                   "diff it against the deck / stage: one card out, one in / "
                                   "propose: accept it as the deck's next version / "
@@ -998,6 +1008,14 @@ def add_pilot_parser(subparsers):
                              help="new: the candidate list (a file, or `-` for stdin); default: the deck's own decklist.txt")
             cmd.add_argument("--why", default=None,
                              help="new: why this branch exists; stage: why this swap")
+            cmd.add_argument("--kind", default=None,
+                             choices=["overhaul", "package", "upgrade", "mana-tune"],
+                             help="new: what the branch IS — one package with a purpose (roadmap 4.4)")
+            cmd.add_argument("--intent", default=None,
+                             help="new: what it is trying to do; with no card changes it opens an "
+                                  "investigation study on it (roadmap 4.7)")
+            cmd.add_argument("--from-log", dest="from_log", default=None, metavar="ID",
+                             help="new: a captain's-log entry as the intent's source")
             cmd.add_argument("--title", default=None,
                              help="summary: the branch in words (not its slug), at most 80 characters, no digits")
             cmd.add_argument("--blurb", default=None,
@@ -1605,6 +1623,9 @@ def add_pilot_parser(subparsers):
             cmd.add_argument("--check", action="store_true",
                              help="convert and show each arm's board per seat; play nothing")
             cmd.add_argument("--json", action="store_true", dest="as_json")
+        if name == "history":
+            cmd.add_argument("--write", action="store_true",
+                             help="write data/decks/<slug>/CHANGELOG.md (else print it)")
         if name == "lane":
             cmd.add_argument("--out", action="append", metavar="CARD", help="a card leaving (repeat)")
             cmd.add_argument("--in", dest="in_", action="append", metavar="CARD",

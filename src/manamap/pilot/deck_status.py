@@ -589,6 +589,9 @@ VALIDATED = {
     # THE PILOT'S KEEP LIST (2026-10-04). Every path that can cut a card refuses one
     # named here; the gate checks each is in the 99, not the commander, with a why.
     "protected.json": "manamap.pilot.validate_protected",
+    # THE CHANGE LOG (2026-12-09, roadmap 4.10): one entry per merge, RENDERED from the
+    # branches, their studies and measurements; the gate re-renders and compares.
+    "CHANGELOG.md": "manamap.pilot.validate_history",
     # `pilot_policy.json` IS NOT HERE YET, and `test_the_registries_name_artifacts_that_
     # exist_on_a_real_deck` is why. No deck has a policy, so an entry for it is
     # indistinguishable from a typo — "either nothing writes it, or the name is wrong", in
