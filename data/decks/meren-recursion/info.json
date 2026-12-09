@@ -21,7 +21,9 @@
       "mana",
       "benchmark"
     ],
-    "invalid": [],
+    "invalid": [
+      "CONTEXT.md"
+    ],
     "verified": true,
     "missing": [
       "sim"
@@ -1825,6 +1827,22 @@
     }
   ],
   "studies": [
+    {
+      "id": "039",
+      "question": "yooo bro, cheerful osteomancer for Meren -- open a study... but make sure the metrics can measure what we are testing for",
+      "branch": null,
+      "file": "039-yooo-bro-cheerful-osteomancer-for-meren-open-a-s.json",
+      "decision": "open",
+      "decided_by": [],
+      "pilot_words": "",
+      "decided_at": null,
+      "opened": "2026-12-09",
+      "swap": null,
+      "goldfish_saw": [
+        0,
+        1
+      ]
+    },
     {
       "id": "038",
       "question": "it is a real candidate... does it replace an existing mill card because it does it better (does it replace six) or is it an additional mill body and we cut a different card in a different mechanic???",
@@ -3792,9 +3810,11 @@
     ]
   },
   "next": [
+    "1 artifact(s) fail their own gate (CONTEXT.md) — `deck-status meren-recursion` names them; fix before anything else reads them",
     "measured under an older simulator: goldfish, mana, benchmark — the figures were right when taken; `manamap pilot regen --slug meren-recursion` re-reads them when you want, never on its own",
     "1 logged game(s) not yet debriefed (001) — `/debrief meren-recursion`",
     "branch `hulk-v1` is open (latest study 037) — keep staging, or `manamap pilot deck-branch meren-recursion propose hulk-v1 --study <NNN>` on the pilot's word, or `withdraw`",
+    "study 039 is open: yooo bro, cheerful osteomancer for Meren -- open a study... but make s — `manamap pilot study meren-recursion call 039 …`, then `install`",
     "study 033 is open: Meren: mana and draw felt short and the top end can be bigger, more vo — `manamap pilot study meren-recursion call 033 …`, then `install`",
     "open questions routed: goldfish ×3, parser ×5, research-strategy ×1, resolve-stack ×6"
   ],
