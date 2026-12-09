@@ -48,6 +48,20 @@ UNRANKED = 10 ** 9
 
 MAX_RESULTS = 50
 
+#: THE EXPLORATION QUOTA (2026-12-09, roadmap Story 1.2). Results sort by EDHREC
+#: rank and are capped, so on any broad query the cap used to cut exactly the
+#: less-played cards the pilot asked to see ("it recalls popular cards"). When a
+#: result is truncated, this share of the shown slots is held for OFF-PATH cards.
+EXPLORE_SHARE = 0.5
+#: A card is POPULAR for a deck when that commander's EDHREC page shows it in at
+#: least this share of decks; with no cached page for the commander, when its
+#: global EDHREC rank is at or inside POPULAR_RANK. Both are deliberately simple
+#: and both are printed with the result, so a reader can see what "popular" meant.
+POPULAR_INCLUSION = 0.20
+POPULAR_RANK = 1500
+#: Where a deck-scoped search is logged (gitignored; a search is reviewable, not tracked).
+SEARCH_LOG = "search_log.jsonl"
+
 
 #: THE GOLDFISH CHANNELS A CARD FEEDS, as a searchable filter.
 #:
@@ -177,6 +191,94 @@ def deck_names(slug):
     return out
 
 
+def commander_popularity(slug):
+    """`({name: inclusion}, source)` for a deck's commander(s), from the CACHED
+    EDHREC commander page (`data/edhrec/themes-<commander>.json`), or `({}, None)`.
+
+    Never fetched here: a search is offline and deterministic. The page's card
+    rows carry `num_decks` / `potential_decks`, which is the inclusion rate for
+    THAT commander — the honest meaning of "popular for this deck".
+    """
+    from manamap.ingest import edhrec
+    from manamap.sim.opponents import edhrec_slug
+    try:
+        doc = load_deck_cards(slug)
+    except Exception:
+        return {}, None
+    out, sources = {}, []
+    for c in doc.get("cards") or []:
+        if not c.get("is_commander"):
+            continue
+        path = edhrec.CACHE_DIR / f"themes-{edhrec_slug(c['name'].split(' // ')[0])}.json"
+        if not path.exists():
+            continue
+        sources.append(path.name)
+        for row in edhrec._cardviews(json.loads(path.read_text(encoding="utf-8"))):
+            seen, of = row.get("num_decks"), row.get("potential_decks")
+            if row.get("name") and seen is not None and of:
+                out[row["name"]] = max(out.get(row["name"], 0.0), seen / of)
+    return out, (", ".join(sources) or None)
+
+
+def tag_popularity(rows, inclusion=None, popular_rank=POPULAR_RANK,
+                   popular_inclusion=POPULAR_INCLUSION):
+    """Mark every row `popular` or `off-path`, in place, and say why.
+
+    With a commander page (`inclusion` non-empty), popular means played in at least
+    `popular_inclusion` of that commander's decks; otherwise a global EDHREC rank at
+    or inside `popular_rank`. An unranked card is always off-path.
+    """
+    for r in rows:
+        if inclusion:
+            share = inclusion.get(r["name"], 0.0)
+            r["inclusion"] = round(share, 3)
+            r["popularity"] = "popular" if share >= popular_inclusion else "off-path"
+        else:
+            rank = r.get("edhrec_rank")
+            r["popularity"] = ("popular" if rank is not None and rank <= popular_rank
+                               else "off-path")
+    return rows
+
+
+def apply_quota(rows, limit, share=EXPLORE_SHARE):
+    """Cap `rows` (already rank-sorted) at `limit`, holding `share` of the slots for
+    off-path cards. Returns `(kept, quota)`; `quota` says what was asked and what was met.
+
+    Untruncated results keep every row: the quota only decides what a CAP drops.
+    """
+    want = int(round(limit * share)) if share else 0
+    off = [r for r in rows if r.get("popularity") == "off-path"]
+    on = [r for r in rows if r.get("popularity") != "off-path"]
+    if len(rows) <= limit:
+        kept = rows
+    else:
+        take_off = off[:max(want, limit - len(on))]
+        kept_names = {r["name"] for r in take_off}
+        kept_names |= {r["name"] for r in on[:limit - len(take_off)]}
+        kept = [r for r in rows if r["name"] in kept_names]
+    shown_off = sum(1 for r in kept if r.get("popularity") == "off-path")
+    truncated = len(rows) > limit
+    # Untruncated, every off-path match is shown and the quota has nothing to hold.
+    quota = {"share": share, "wanted": min(want, len(kept)), "off_path_shown": shown_off,
+             "off_path_matched": len(off),
+             "met": (not truncated) or shown_off >= min(want, len(kept))}
+    return kept, quota
+
+
+def log_search(slug, doc):
+    """Append one search to the deck's search log, so a hunt can be reviewed and repeated."""
+    from datetime import datetime, timezone
+    entry = {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+             "query": doc["query"], "seeds": doc.get("seeds") or [],
+             "matched": doc["meta"].get("matched"), "returned": doc["meta"].get("returned"),
+             "quota": doc["meta"].get("quota"),
+             "results": [r["name"] for r in doc["results"]]}
+    path = deck_dir(slug) / SEARCH_LOG
+    with open(path, "a", encoding="utf-8") as f:
+        f.write(json.dumps(entry, ensure_ascii=False, sort_keys=True) + "\n")
+    return path
+
+
 def date_bound(text, end):
     """'2024' / '2024-06' / '2024-06-15' -> an inclusive ISO bound.
 
@@ -196,7 +298,8 @@ def date_bound(text, end):
 def search(identity=None, oracle=None, names=None, types=None, roles=None, cmc_max=None,
            cmc_min=None, exclude=(), limit=MAX_RESULTS, allow_game_changers=True,
            require_all=False, channels=None, unmodelled=None,
-           sets=None, released_after=None, released_before=None, spec=None):
+           sets=None, released_after=None, released_before=None, spec=None,
+           explore_share=None, inclusion=None):
     """Filter the corpus. Returns (rows, meta) — rows already ranked and capped.
 
     `oracle` is a list of regexes: a card matches when ANY of them hits, or ALL
@@ -306,17 +409,24 @@ def search(identity=None, oracle=None, names=None, types=None, roles=None, cmc_m
 
     rows.sort(key=lambda r: (r["edhrec_rank"] if r["edhrec_rank"] is not None else UNRANKED,
                              r["name"]))
-    meta = {"matched": len(rows), "returned": min(len(rows), limit),
-            "commander_illegal_skipped": skipped_illegal}
+    matched = len(rows)
+    tag_popularity(rows, inclusion)
+    rows, quota = apply_quota(rows, limit, EXPLORE_SHARE if explore_share is None
+                              else explore_share)
+    meta = {"matched": matched, "returned": len(rows),
+            "commander_illegal_skipped": skipped_illegal,
+            "quota": quota,
+            "popular_means": (f"in >= {POPULAR_INCLUSION:.0%} of this commander's EDHREC decks"
+                              if inclusion else f"EDHREC rank <= {POPULAR_RANK}")}
     if other:
         # Same count, named for the format it was checked against.
         meta["illegal_skipped"] = meta.pop("commander_illegal_skipped")
         meta["format"] = spec.legality_key
-    if len(rows) > limit:
+    if matched > len(rows):
         # Say what was dropped. A silently truncated list reads as "that is all
         # of them", which is the claim this tool must never make by accident.
-        meta["truncated"] = len(rows) - limit
-    return rows[:limit], meta
+        meta["truncated"] = matched - len(rows)
+    return rows, meta
 
 
 def analyze(args):
@@ -341,7 +451,12 @@ def analyze(args):
              if getattr(args, "released_after", None) else None)
     before = (date_bound(args.released_before, end=True)
               if getattr(args, "released_before", None) else None)
+    inclusion, inclusion_src = ({}, None)
+    if getattr(args, "deck", None):
+        inclusion, inclusion_src = commander_popularity(args.deck)
+    explore = getattr(args, "explore_share", None)
     rows, meta = search(
+        explore_share=explore, inclusion=inclusion,
         identity=identity,
         oracle=getattr(args, "oracle", None) or [],
         names=getattr(args, "name", None) or [],
@@ -360,7 +475,35 @@ def analyze(args):
         released_before=before,
         spec=formats.for_deck(args.deck) if getattr(args, "deck", None) else None,
     )
-    return {
+    if inclusion_src:
+        meta["popular_source"] = inclusion_src
+    # FUNCTION, NOT ONLY WORDS (2026-12-09, roadmap Story 1.4): `--seed` adds the
+    # seed's neighbours in the function space under the same identity, legality and
+    # exclusion, so a card that does the job in other words is in the same list.
+    seeds = list(getattr(args, "seed", None) or [])
+    if seeds:
+        from manamap.pilot.similar_cards import similar
+        near, _ = similar(seeds, identity=identity, exclude=exclude,
+                          limit=getattr(args, "seed_limit", None) or 15,
+                          allow_game_changers=not getattr(args, "no_game_changers", False),
+                          spec=formats.for_deck(args.deck) if getattr(args, "deck", None) else None)
+        have = {r["name"] for r in rows}
+        extra_names = [r["name"] for r in near if r["name"] not in have]
+        if extra_names:
+            more, _ = search(
+                identity=identity, exclude=exclude, inclusion=inclusion,
+                names=["^" + re.escape(n) + "$" for n in extra_names],
+                limit=len(extra_names), explore_share=0,
+                allow_game_changers=not getattr(args, "no_game_changers", False),
+                spec=formats.for_deck(args.deck) if getattr(args, "deck", None) else None)
+            for r in rows:
+                r["via"] = "text"
+            for r in more:
+                r["via"] = "neighbour of " + " + ".join(seeds)
+            rows = rows + more
+            meta["neighbours_added"] = len(more)
+    doc = {
+        "seeds": seeds,
         "identity": sorted(identity) if identity is not None else None,
         "identity_derived_from": derived_from,
         "excluded_deck_cards": len(exclude),
@@ -377,6 +520,7 @@ def analyze(args):
         "meta": meta,
         "results": rows,
     }
+    return doc
 
 
 def format_report(doc):
@@ -389,11 +533,21 @@ def format_report(doc):
         out.append(f"  excluding {doc['excluded_deck_cards']} name(s) already in the deck")
     if m.get("truncated"):
         out.append(f"  {m['truncated']} further match(es) not shown — raise --limit")
+    q = m.get("quota")
+    if q:
+        out.append(f"  off-path: {q['off_path_shown']} shown of {q['off_path_matched']} matched "
+                   f"(quota {q['wanted']}{', MET' if q['met'] else ', SHORT — widen the query'})"
+                   f" · popular = {m.get('popular_means')}")
+    if m.get("neighbours_added"):
+        out.append(f"  + {m['neighbours_added']} function-space neighbour(s) of "
+                   f"{', '.join(doc.get('seeds') or [])}")
     out.append("")
     for r in doc["results"]:
         rank = r["edhrec_rank"]
         gc = " ★GC" if r["game_changer"] else ""
-        out.append(f"  {str(r['mana_cost']) or '—':<12} {r['name']}{gc}")
+        tag = f"  [{r['popularity']}]" if r.get("popularity") else ""
+        via = f"  ({r['via']})" if r.get("via", "text") != "text" else ""
+        out.append(f"  {str(r['mana_cost']) or '—':<12} {r['name']}{gc}{tag}{via}")
         first = r.get("first_released_at")
         out.append(f"    {r['type_line']}  ·  edhrec "
                    f"{rank if rank is not None else 'unranked'}"
@@ -412,6 +566,10 @@ def format_report(doc):
 
 def main(args):
     doc = analyze(args)
+    if getattr(args, "log", False):
+        if not getattr(args, "deck", None):
+            raise SystemExit("--log needs --deck: the log is kept with the deck it hunted for")
+        log_search(args.deck, doc)
     if getattr(args, "as_json", False):
         print(json.dumps(doc, indent=2, sort_keys=True, ensure_ascii=False))
     else:

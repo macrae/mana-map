@@ -323,3 +323,50 @@ def test_deck_identity_comes_from_the_commander_or_from_the_cards():
         {"name": "Forest", "color_identity": []},
     ], "sideboard": [{"name": "Rest in Peace", "color_identity": ["W"]}]}
     assert card_search.deck_identity(modern_doc) == {"G"}
+
+
+# ── The exploration quota (2026-12-09, roadmap Stories 1.2 and 1.4) ──────
+
+def _r(name, rank):
+    return {"name": name, "edhrec_rank": rank}
+
+
+def test_popularity_reads_the_commander_page_before_the_global_rank():
+    from manamap.pilot import card_search as cs
+    rows = [_r("Staple", 10), _r("Pet", 90000)]
+    cs.tag_popularity(rows, inclusion={"Pet": 0.5, "Staple": 0.01})
+    assert [r["popularity"] for r in rows] == ["off-path", "popular"]
+    rows = [_r("Staple", 10), _r("Pet", 90000), _r("New", None)]
+    cs.tag_popularity(rows)
+    assert [r["popularity"] for r in rows] == ["popular", "off-path", "off-path"]
+
+
+def test_a_cap_holds_its_share_for_off_path_cards():
+    """Rank order alone fills a capped list with popular cards; the quota holds half."""
+    from manamap.pilot import card_search as cs
+    rows = [{"name": f"p{i}", "popularity": "popular"} for i in range(10)]
+    rows += [{"name": f"o{i}", "popularity": "off-path"} for i in range(10)]
+    kept, quota = cs.apply_quota(rows, 6, share=0.5)
+    assert len(kept) == 6
+    assert sum(r["popularity"] == "off-path" for r in kept) == 3 and quota["met"]
+    assert [r["name"] for r in kept][:3] == ["p0", "p1", "p2"]     # rank order kept
+    kept0, _ = cs.apply_quota(rows, 6, share=0)
+    assert all(r["popularity"] == "popular" for r in kept0)
+
+
+def test_an_untruncated_result_keeps_every_row():
+    from manamap.pilot import card_search as cs
+    rows = [{"name": "a", "popularity": "popular"}]
+    kept, quota = cs.apply_quota(rows, 6, share=0.5)
+    assert kept == rows and quota["met"]
+
+
+def test_search_applies_the_quota_when_it_truncates():
+    """Driven through `search`: a broad query's cap is no longer pure EDHREC order."""
+    from manamap.pilot import card_search as cs
+    if cs.load_pool() is None:
+        pytest.skip("no corpus")
+    rows, meta = cs.search(oracle=["draw a card"], limit=10)
+    assert meta["matched"] > 10
+    assert sum(r["popularity"] == "off-path" for r in rows) >= 5
+    assert meta["quota"]["met"]

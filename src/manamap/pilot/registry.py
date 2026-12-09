@@ -780,6 +780,10 @@ def add_pilot_parser(subparsers):
                              help="run an underpowered --detect as a screen rather than a test")
         if name == "model-coverage":
             cmd.add_argument("--json", action="store_true", dest="as_json")
+            cmd.add_argument("--history", action="store_true",
+                             help="the blind spots over time, read from the deck's studies: "
+                                  "each study's coverage, and the cards dark or invisible "
+                                  "most often (the register of gaps to fix)")
         if name == "resource-scan":
             cmd.add_argument("--resource", default=None, metavar="NAME",
                              help="just this declared resource (default: all of them)")
@@ -1558,6 +1562,17 @@ def add_pilot_parser(subparsers):
                              help="drop Game Changers (they force bracket 4)")
             cmd.add_argument("--limit", type=int, default=None,
                              help=f"max results (default {50})")
+            cmd.add_argument("--seed", action="append", default=[], metavar="CARD",
+                             help="add this card's function-space neighbours (repeatable; "
+                                  "a centroid of several), under the same identity and exclusion")
+            cmd.add_argument("--seed-limit", type=int, default=None, dest="seed_limit",
+                             help="neighbours to add for --seed (default 15)")
+            cmd.add_argument("--explore-share", type=float, default=None, dest="explore_share",
+                             help="share of a TRUNCATED result held for off-path cards "
+                                  "(default 0.5; 0 restores pure EDHREC order)")
+            cmd.add_argument("--log", action="store_true",
+                             help="--deck: append the query, counts and results to the deck's "
+                                  "search_log.jsonl (gitignored), so a hunt can be reviewed")
             cmd.add_argument("--json", action="store_true", dest="as_json")
             # NOT slug-guarded: the results are corpus rows, not this deck's numbers,
             # even when --deck scoped the query.

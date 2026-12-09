@@ -90,6 +90,11 @@ manamap pilot deckcheck <slug> [--url U] [--text] [--write] [--near K] [--histor
 manamap pilot validate-deckcheck <slug>                  # deckcheck.json: the twelve grades, score 0-96, bracket 1-5, dates, hosts,
                                         #   readings in order and deduped, omni re-adds; WARN when it describes an older list
 manamap pilot card-search [--deck <slug>] [--identity GU] [--oracle REGEX]…  # mine the corpus for candidates
+                                        #   2026-12-09: every row tagged [popular]/[off-path] (the commander's
+                                        #   cached EDHREC page, 20%+ inclusion; else global rank <= 1500); a
+                                        #   CAPPED result holds half its slots off-path (--explore-share 0 =
+                                        #   pure EDHREC order); --seed CARD adds function-space neighbours;
+                                        #   --log appends the hunt to the deck's gitignored search_log.jsonl
 manamap pilot similar-cards <card…> [--deck <slug>] [--identity URW] [--limit N]  # cards that DO what this does (ability space)
                                         # --space interaction (2026-11-22): rank by the typed events cards consume and
                                         #   produce; --feeds: what the ONE seed feeds and what feeds it (directed)
@@ -114,6 +119,8 @@ manamap pilot deck-notes <slug> add "…" [--result win|loss|draw] [--opponents 
 manamap pilot deck-notes <slug> list [--since D] | show <id>
 manamap pilot validate-log <slug>                   # log.jsonl on FORM: ids in order, result/opponents/tags, the survey's vocabulary and range
 manamap pilot model-coverage <slug> [--json]    # WHAT THE GOLDFISH CANNOT SEE in this deck: seen / DARK (a channel it feeds is off) / invisible
+manamap pilot model-coverage <slug> --history  # the blind spots OVER TIME, read from the studies' coverage stamps: per study,
+                                                # then the REGISTER — every card dark/invisible/unknown in a study, most often first
 manamap pilot resource-scan <slug> [--resource NAME] [--json]   # the deck's ENGINE RESOURCE (brief.json `resources`: name, kind, makes, spends):
                                                 # every card in its identity that MAKES or MULTIPLIES it, from card text — never from what
                                                 # the goldfish reads — non-lands then lands, each READ or BLIND, in-deck marked. `kind`
@@ -571,6 +578,11 @@ manamap pilot benchmark [<slug>|--all]  # THE STANDARD BENCHMARK (PRD-v1 §9): f
                                         #   spread says speed is not archetype-neutral.
 manamap pilot validate-goldfish-targets <slug>  # the DECLARATION itself: cards still in the 99,
                                         #   and any card in 2+ passing stacks with no component
+                                        #   + THE DECK'S KPIs (2026-12-09): `kpis` is 1-4 of
+                                        #   {name, why, row}; row is a net-change ROWS label the
+                                        #   deck's diagnostic.json reads, or null + `gap` (a DECLARED
+                                        #   blind spot). Every run says which KPIs are read and
+                                        #   which are BLIND, or that none are declared.
 manamap pilot mana-analysis <slug>      # the mana audit, deterministic — run AFTER goldfish (embeds its figures)
 manamap pilot scenario-facts <slug> [--stack NNN]  # the deterministic brief for ONE scenario
 manamap pilot validate-tutor-guide <slug>   # every fetch target is in this deck
