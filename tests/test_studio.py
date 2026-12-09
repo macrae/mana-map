@@ -722,3 +722,123 @@ def test_a_land_attaches_no_faces_by_default_whatever_its_tie():
     assert art.people({"tie": "Sean", "type_line": "Basic Land — Forest"}) == []
     assert art.people({"tie": "Sean and Levi", "card_type": "Creature"}) == ["sean", "levi"]
     assert len(art.people({"tie": "All five", "card_type": "Sorcery"})) == 5
+
+
+# --- the print export and the card back ----------------------------------------------------
+
+def _polished(private, num, colour):
+    """A card polished on its current frame, as polish.latest() reads it."""
+    from PIL import Image
+
+    from manamap.studio import polish
+    d = private / "demo" / "art" / str(num) / "final"
+    d.mkdir(parents=True)
+    im = Image.new("RGB", (polish.WIDTH, polish.HEIGHT), (0, 0, 0))
+    im.paste(Image.new("RGB", (polish.WIDTH - 60, polish.HEIGHT - 60), colour), (30, 30))
+    im.save(d / "framed.png")
+    (d / "regions.json").write_text(json.dumps({"sha": polish._sha(d / "framed.png")}))
+    im.save(d / "polished-x.png")
+    (d / "polishes.json").write_text(json.dumps([{"file": "polished-x.png",
+                                                  "framed_sha": polish._sha(d / "framed.png")}]))
+    return {"num": num, "name": f"Card {num}"}
+
+
+def test_the_export_is_the_exact_magic_card_shape_at_every_size(private, tmp_path):
+    """MPC's template is 822x1122 at 300 dpi (2.5x3.5 in + 0.12 in of bleed), 1644x2244 at 600;
+    the trimmed set is the card alone. Every file in a folder is the same size, the bleed is
+    black, and the card's own colour survives the scale (no stretch, no shift)."""
+    from PIL import Image
+
+    from manamap.studio import export
+    cards = [_polished(private, 1, (200, 0, 0)), _polished(private, 2, (0, 0, 200))]
+    r = export.export("demo", tmp_path / "out", cards=cards)
+    want = {"mpc300": (822, 1122), "hi600": (1644, 2244), "trim600": (1500, 2100)}
+    checked = 0
+    for key, (folder, dpi, bleed_in) in export.FOLDERS.items():
+        files = sorted((tmp_path / "out" / folder).glob("*.png"))
+        assert [f.name for f in files] == ["001 - Card 1.png", "002 - Card 2.png"]
+        for f in files:
+            im = Image.open(f)
+            assert im.size == want[key] and r["folders"][key]["size"] == want[key]
+            px = round(bleed_in * dpi)
+            if px:
+                assert im.getpixel((2, 2)) == export.BLACK          # the bleed
+            assert im.getpixel((im.width // 2, im.height // 2)) in ((200, 0, 0), (0, 0, 200))
+            checked += 1
+    assert checked == 6
+    assert (tmp_path / "out" / "README.txt").exists() and (tmp_path / "out" / "Contact sheet.jpg").exists()
+
+
+def test_card_at_scales_uniformly_and_never_stretches():
+    """A 63:88 master off by a pixel is cropped, not squeezed: a square drawn on the card stays
+    square at the export size."""
+    from PIL import Image, ImageDraw
+
+    from manamap.studio import export
+    im = Image.new("RGB", (1200, 1520), "white")                          # 8% too wide
+    ImageDraw.Draw(im).rectangle((500, 660, 699, 859), fill="black")      # a 200px square
+    out = export.card_at(im, 750, 1050)
+    assert out.size == (750, 1050)
+    g = out.convert("L")
+    xs = [x for x in range(750) if g.getpixel((x, 525)) < 128]
+    ys = [y for y in range(1050) if g.getpixel((375, y)) < 128]
+    assert abs(len(xs) - len(ys)) <= 1                                  # still square
+
+
+def test_the_export_refuses_a_card_not_polished_on_its_current_frame(private, tmp_path):
+    from manamap.studio import export
+    ok = _polished(private, 1, (200, 0, 0))
+    with pytest.raises(SystemExit, match="#7"):
+        export.export("demo", tmp_path / "out", cards=[ok, {"num": 7, "name": "Stale"}])
+
+
+def test_the_card_back_gets_an_even_black_border_at_the_exact_card_shape():
+    """The generator's own black edge is uneven (a thick band at the bottom here); the finished
+    back is 1500x2100 with the same black border on all four sides, the painted frame inside."""
+    from PIL import Image
+
+    from manamap.studio import export
+    src = Image.new("RGB", (1104, 1536), (8, 8, 8))
+    src.paste(Image.new("RGB", (990, 1330), (150, 100, 50)), (57, 50))    # bottom band ~156px
+    out = export.finish_back(src)
+    b = round(export.BORDER_IN * 600)
+    assert out.size == (1500, 2100)
+    for x, y in ((b // 2, 1050), (1500 - b // 2, 1050), (750, b // 2), (750, 2100 - b // 2)):
+        assert out.getpixel((x, y)) == export.BLACK
+    for x, y in ((b + 3, 1050), (1500 - b - 4, 1050), (750, b + 3), (750, 2100 - b - 4)):
+        assert out.getpixel((x, y)) == (150, 100, 50)
+
+
+def test_the_card_back_is_a_dry_run_until_go(private):
+    """A paid call: without go nothing is posted; with go the options land in art/back/."""
+    import base64
+    import io
+
+    from PIL import Image
+
+    from manamap.studio import export
+    d = private / "demo" / "art" / "back"
+    (d / "base").mkdir(parents=True)
+    (d / "style-card.md").write_text("# Back\n\nnotes\n\n## Prompt\n\nA classic card back.\n")
+    Image.new("RGB", (20, 28), (1, 2, 3)).save(d / "base" / "ref.jpg")
+    calls = []
+
+    def post(*a, **k):
+        calls.append(k)
+        buf = io.BytesIO()
+        Image.new("RGB", (11, 15), (9, 9, 9)).save(buf, "PNG")
+
+        class R:
+            status_code = 200
+            text = ""
+
+            def json(self):
+                return {"data": [{"b64_json": base64.b64encode(buf.getvalue()).decode()}],
+                        "usage": {}}
+        return R()
+
+    plan = export.back("demo", n=1, post=post, key="t")
+    assert plan["dry_run"] and plan["refs"] == ["ref.jpg"] and not calls
+    assert export.back_prompt("demo") == "A classic card back."
+    rec = export.back("demo", n=1, go=True, post=post, key="t")
+    assert len(calls) == 1 and rec["written"] and (d / rec["written"][0]).exists()

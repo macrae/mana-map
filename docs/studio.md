@@ -25,6 +25,8 @@ manamap studio verify <set>                # each reskin's text vs the real card
 manamap studio neighbors <set> [--k 8]     # each card's nearest REAL cards in CardBERT space (~12 s)
 manamap studio serve <set> [--port 8765]   # the viewer, on 127.0.0.1 only (frames.html: the frame family)
 manamap studio status <set> [<card>…]      # where each card stands in the nine stages, and the next command
+manamap studio export <set> [--out DIR]    # every polished card at the exact Magic size: MPC 300 dpi, 600 dpi, trimmed (+ the back)
+manamap studio back <set> [--n 4] [--go]   # card-back options from art/back/style-card.md; --pick FILE finishes one
 ```
 
 ## The card pipeline: nine stages, two sign-offs
@@ -61,6 +63,10 @@ stored**: `pipeline.stage_of` derives it from what is on disk.
   - **In the viewer both are toggles:** click to approve (with an optional note), click again to withdraw (`pipeline.unapprove`). Withdrawing the art also clears the final. Every sign-off and withdrawal is a commit in the set's own git.
 - **The key** is read from `OPENAI_API_KEY` or the macOS Keychain item `openai-api-key`. It is never printed or written.
 
+**The export** (`studio export`, 2026-12-09) is what goes to the printer: every card at the exact Magic card shape, 63 x 88 mm, in three folders: MakePlayingCards' template (822x1122 at 300 dpi, 0.12" of bleed), the same at 600 dpi (1644x2244), and the trimmed card with no bleed (1500x2100) for services that take a card-sized image and add their own. The card is scaled uniformly, never stretched; the bleed is solid black to match the border. A card not polished on its current frame stops the export. A README and a contact sheet ride along.
+
+**The card back** (`studio back`): a brief in `art/back/style-card.md` (the prompt is everything under `## Prompt`) and references in `art/back/base/` give n portrait options (a paid call: a dry run until `--go`). `--pick FILE` finishes the chosen one: it finds the painted frame inside the generator's uneven black edge and gives it an even ~2.5 mm black border at the exact card shape (`art/back/final/back.png`), which the export includes as `000 - Card back.png`.
+
 **The print file** (`studio render`) is the polished card with 1/8" of black bleed on every side (about 435 dpi: turn the printer's margin toggle ON), in `print/<num>.png`. Alongside it, `print/<num>-home-test.pdf` puts the card at true size on Letter with crop marks; print it at 100%.
 
 ## The set folder (`private/<set>/`)
@@ -94,4 +100,3 @@ stored**: `pipeline.stage_of` derives it from what is on disk.
 ## Not built yet
 
 - **Batch runs.** Every stage runs one card at a time, by design, while the first cards shake the process out.
-- **The card back** is drawn by hand for now.

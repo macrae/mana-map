@@ -86,6 +86,18 @@ def add_parser(subparsers) -> None:
     nb.add_argument("--k", type=int, default=8, help="neighbours kept per card (default 8)")
     nb.add_argument("--show", type=int, default=3, help="neighbours printed per card")
 
+    ex = sub.add_parser("export", help="every polished card at the exact Magic card size: "
+                        "MPC 300 dpi, 600 dpi, and trimmed (no bleed), plus the card back")
+    ex.add_argument("slug")
+    ex.add_argument("--out", help="output folder (default: export/ inside the private set)")
+
+    bk = sub.add_parser("back", help="a custom card back: n options from art/back/style-card.md "
+                        "(dry run unless --go); --pick FILE finishes one at exact card shape")
+    bk.add_argument("slug")
+    bk.add_argument("--n", type=int, default=4)
+    bk.add_argument("--go", action="store_true")
+    bk.add_argument("--pick", help="an option file in art/back/, e.g. abc123-3.png")
+
 
 
 def main(args) -> int:
@@ -130,4 +142,10 @@ def main(args) -> int:
     if cmd == "neighbors":
         from manamap.studio import neighbors
         return neighbors.main(args)
+    if cmd == "export":
+        from manamap.studio import export
+        return export.export_main(args)
+    if cmd == "back":
+        from manamap.studio import export
+        return export.back_main(args)
     raise SystemExit(f"unknown studio command {cmd}")
