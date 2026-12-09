@@ -2955,6 +2955,37 @@ def _print_ledger(doc):
             print(_wrap("cards: " + ", ".join(r["cards"])))
 
 
+def kpi_lines(doc):
+    """THE DECK'S KPIs FIRST (roadmap 4.6, 2026-12-09): the few rows the deck wins by —
+    its declared `kpis`, else lane's default rows — read off this report's own table,
+    labelled directional. Print only: the artifact is unchanged."""
+    from manamap.pilot import lane
+    try:
+        rows, blind, declared = lane.kpi_rows(doc["slug"])
+    except Exception:                                   # noqa: BLE001 — no deck dir: nothing to lead with
+        return []
+    table = {r.get("measure"): r for r in doc.get("table") or [] if isinstance(r, dict)}
+    src = "declared" if declared else "default rows — no KPIs declared"
+    lines = [f"  THE DECK'S KPIs ({src}) — directional: no opponent, no interaction"]
+    for label, name in rows:
+        r = table.get(label)
+        tag = f"{name}: " if name else ""
+        if not r or r.get("delta") is None:
+            lines.append(f"    {tag}{label:<30} not in this report")
+            continue
+        lines.append(f"    {tag}{label:<30} {r['delta']:+.3f}  (MDE {r.get('mde')})  {r.get('verdict')}")
+    for b in blind:
+        lines.append(f"    {b}: no goldfish row — BLIND, argued in words (never 'no change')")
+    return lines
+
+
+def _print_kpis(doc):
+    lines = kpi_lines(doc)
+    if lines:
+        print()
+        print("\n".join(lines))
+
+
 def _print(doc, full=False):
     """The report, in the order a reader decides: what the instrument could see
     of the cards that moved and what the bench knows about them (2026-11-21), the
@@ -2969,6 +3000,7 @@ def _print(doc, full=False):
     print(f"  {'against ' + base + ', ' if base else ''}"
           f"{h['iterations']:,} goldfish games per list, same seeds (seed {h['seed']})")
     _print_coverage(doc)
+    _print_kpis(doc)
     _print_profile(doc)
     _print_blind(doc, full)
     _print_mana(doc, full)

@@ -273,3 +273,16 @@ def test_the_loop_skill_never_merges_and_stages_only_on_a_yes():
     assert "Never merges" in text or "never merges" in text.lower()
     assert "Stage nothing without his" in text
     assert "deck-branch <slug> round <name>" in text
+
+
+def test_the_net_change_report_leads_with_the_decks_kpis(monkeypatch):
+    from manamap.pilot import lane, net_change
+    monkeypatch.setattr(lane, "kpi_rows", lambda slug: (
+        [("damage @T10", "speed"), ("killed by T6", "the clock")], ["commander damage"], True))
+    doc = {"slug": "d", "table": [{"measure": "damage @T10", "delta": 4.0, "mde": 2.0,
+                                   "verdict": "better"}]}
+    text = "\n".join(net_change.kpi_lines(doc))
+    assert "THE DECK'S KPIs (declared)" in text and "directional" in text
+    assert "speed: damage @T10" in text and "+4.000" in text
+    assert "the clock: killed by T6" in text and "not in this report" in text
+    assert "commander damage: no goldfish row — BLIND" in text
