@@ -29,7 +29,7 @@ PORT    ?= 8000
 PYTHON310 ?= python3.10
 
 .DEFAULT_GOAL := help
-.PHONY: jarvis site deploy site-check help setup smoke impact-map regression-scoped test test-unit-isolated regression integration prepush prepush-full check-deck test-all test-browser test-fresh test-report serve artifacts clean check demo docs-sizes jobs reap
+.PHONY: jarvis nightly-install nightly-uninstall site deploy site-check help setup smoke impact-map regression-scoped test test-unit-isolated regression integration prepush prepush-full check-deck test-all test-browser test-fresh test-report serve artifacts clean check demo docs-sizes jobs reap
 
 help:  ## Show this help
 	@grep -hE '^[a-z-]+:.*?## ' $(MAKEFILE_LIST) \
@@ -206,6 +206,19 @@ jarvis:  ## Start a Claude Code session that is Jarvis until you exit (tools/jar
 # one-time `npx wrangler login`); `site-check` HEADs every shipped file at SITE_URL.
 CF_PROJECT ?= manamap
 SITE_URL   ?= https://manamap.seanmacrae.com
+NIGHTLY_PLIST := $(HOME)/Library/LaunchAgents/com.manamap.nightly.plist
+
+nightly-install:  ## Schedule `manamap pilot nightly --notify` daily at 06:30 (launchd; a STANDING job — ask first)
+	mkdir -p .progress $(dir $(NIGHTLY_PLIST))
+	sed 's#__REPO__#$(CURDIR)#g' tools/launchd/com.manamap.nightly.plist > $(NIGHTLY_PLIST)
+	launchctl bootout gui/$$(id -u) $(NIGHTLY_PLIST) 2>/dev/null || true
+	launchctl bootstrap gui/$$(id -u) $(NIGHTLY_PLIST)
+	@echo "scheduled: $(NIGHTLY_PLIST) (log: .progress/nightly.log)"
+
+nightly-uninstall:  ## Remove the nightly launchd job
+	launchctl bootout gui/$$(id -u) $(NIGHTLY_PLIST) 2>/dev/null || true
+	rm -f $(NIGHTLY_PLIST)
+
 site:  ## Build the public site into dist/ (viz/ + the data the pages read, nothing over 25 MiB)
 	$(PY) -m manamap.site
 

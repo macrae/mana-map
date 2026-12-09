@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- THE NIGHTLY RUN (roadmap Epic 7). `make nightly-install` copies this to
+     ~/Library/LaunchAgents with REPO filled in and loads it; `make nightly-uninstall`
+     removes it. It runs `manamap pilot nightly --notify` at 06:30: deterministic, no
+     LLM call, no heavy job; it writes data/findings.json and nothing else. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.manamap.nightly</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>__REPO__/.venv/bin/manamap</string>
+    <string>pilot</string><string>nightly</string><string>--notify</string>
+  </array>
+  <key>WorkingDirectory</key><string>__REPO__</string>
+  <key>StartCalendarInterval</key>
+  <dict><key>Hour</key><integer>6</integer><key>Minute</key><integer>30</integer></dict>
+  <key>StandardOutPath</key><string>__REPO__/.progress/nightly.log</string>
+  <key>StandardErrorPath</key><string>__REPO__/.progress/nightly.log</string>
+  <key>Nice</key><integer>10</integer>
+</dict>
+</plist>

@@ -316,6 +316,12 @@ manamap pilot outclassed [status|next|record|export|show|pin]   # OUTCLASSED BY,
                               # docs/outclassed-rubric.md; records.jsonl keeps pass AND fail;
                               # the card viewer shows only passes (validated.json)
 manamap pilot validate-outclassed   # every record sound and unique; validated.json = the render
+manamap pilot nightly [--notify] [--dry-run]   # THE NIGHTLY RUN (Epic 7): new sets since the corpus,
+                              # un-debriefed games, queue items waiting, outclassed pairs on decks
+                              # under construction, pre-registered studies due (studies_planned.json)
+                              # -> data/findings.json. No LLM call, no heavy job. `make nightly-install`
+                              # schedules it at 06:30 (launchd), on Sean's word
+manamap pilot findings [list|ack <key>]   # the feed: each finding with the command that acts on it
 manamap pilot deck-branch <slug> round <name> [-m "what was staged"] | rounds <name> [--json]
                               # THE LOOP'S RECORD (4.2, 4.3, 4.8): after a re-measure, the KPI rows of the CURRENT
                               # net_change.json -> FIX (a KPI fell) / CLEAR WIN / FLAT, and the STOPPING RULE: six

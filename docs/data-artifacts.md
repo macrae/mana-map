@@ -30,6 +30,7 @@ Everything lives in `data/`. Most files are gitignored (regenerable via `manamap
 | `embeddings_ability.bin` | export (9) | ~17MB | **tracked** | viz (Abilities map similarity) |
 | `synergy_graph.json` | synergy (10) | 28.1 MB (2.5 MB gz) | **tracked** | viz (Find Synergies, deck builder) |
 | `obsolescence_index.json` | power-creep (11) | 4.8 MB (0.6 MB gz) | **tracked** | viz (the outclassed-by CANDIDATES, labelled unchecked since 2026-12-09); `outclassed next` (the nominations) |
+| `findings.json`, `studies_planned.json` | `nightly` (Epic 7, 2026-12-09) / authored | small | gitignored (local state) | findings: what the nightly run found, a STATE per stable key (open / resolved / acked), read by `findings`; planned: studies pre-registered for a day (`[{deck, question, on, why}]`) |
 | `outclassed/records.jsonl`, `outclassed/validated.json`, `outclassed/priority.json` | `outclassed record` / `export` / `pin` (Epic 5, 2026-12-09) | small | **tracked** | records: every checked pair, pass AND fail, never rechecked; validated: the passes the card viewer shows, gated by `validate-outclassed`; priority: cards the pilot pinned to the front of the derived queue |
 | `regions_default.json` | cluster-regions (12) | ~579KB, `{meta, regions, membership, nearest}`; **20 L0 + 108 L1 + 234 L2**, each with `cx/cy/span/w/h/count/top_tags` | **tracked** | viz (region labels, drill-by-region) |
 | `regions_ability.json` | cluster-regions (12) | ~502KB, same shape; **13 L0 + 54 L1 + 142 L2** | **tracked** | viz (region labels, drill-by-region) |
