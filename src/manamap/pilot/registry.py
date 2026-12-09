@@ -92,6 +92,11 @@ PILOT_STEPS = [
     ("similar-cards", "manamap.pilot.similar_cards",
      "Cards that DO what a named card does: nearest neighbours in the ability space, "
      "identity-derived from --deck, the deck's own list and cards illegal in its format excluded"),
+    ("lane", "manamap.pilot.lane",
+     "SIZE A CHANGE AND PICK ITS TEST before any simulation (roadmap 2.1): small -> "
+     "judgment (rules of thumb, no sim), a package -> the goldfish as one unit, an overhaul "
+     "-> forge-deferred; the games each KPI row would need for the ceiling lift, the "
+     "coverage, and why. A study keeps it as a fact"),
     ("hunt", "manamap.pilot.hunt",
      "THE HUNT, SCORED ON BREADTH (card-scout's card-searches logged under --hunt NAME): "
      "phrasings, type-only queries, the off-path share, the quota — BROAD or NARROW with "
@@ -397,7 +402,7 @@ _DECK_COMMANDS = {
     "cache-status", "cache-record", "cache-clear", "cache-rebless",
     "cache-snapshot", "cache-rerecord",
     "artist-credits",
-    "model-coverage", "resource-scan", "hunt", "validate-judgment",
+    "model-coverage", "resource-scan", "lane", "hunt", "validate-judgment",
     "bracket-check", "deck-combos", "validate-deck-combos", "build-deck", "validate-build", "deck-facts", "deck-audit", "deck-map", "deck-status", "engine-facts", "engine-graph", "validate-engine", "merge-deck-map", "validate-deck-map", "deck-history",
     "mana-analysis", "validate-strategic-frame", "scaffold-targets",
     "validate-diagnosis", "validate-goldfish-targets",
@@ -1324,7 +1329,7 @@ def add_pilot_parser(subparsers):
                                   "registered in the manifest — commit it")
         if name == "study":
             cmd.add_argument("action", nargs="?", default="list",
-                             choices=["list", "new", "show", "facts", "add", "call", "install"],
+                             choices=["list", "new", "show", "facts", "add", "call", "template", "install"],
                              help="list the deck's studies / new: open one from a question / show one "
                                   "(--facts: just the skeleton, to hand an agent) / facts: recompute the "
                                   "skeleton (--write) / add: keep one agent's answer / call: the decision, "
@@ -1599,6 +1604,15 @@ def add_pilot_parser(subparsers):
                              help="the scenario spec JSON (the scenario-sim agent writes it)")
             cmd.add_argument("--check", action="store_true",
                              help="convert and show each arm's board per seat; play nothing")
+            cmd.add_argument("--json", action="store_true", dest="as_json")
+        if name == "lane":
+            cmd.add_argument("--out", action="append", metavar="CARD", help="a card leaving (repeat)")
+            cmd.add_argument("--in", dest="in_", action="append", metavar="CARD",
+                             help="a card coming in (repeat)")
+            cmd.add_argument("--branch", default=None, metavar="NAME",
+                             help="size the branch's whole change against the deck")
+            cmd.add_argument("--overhaul", action="store_true",
+                             help="the pilot calls it an overhaul, whatever its size")
             cmd.add_argument("--json", action="store_true", dest="as_json")
         if name == "hunt":
             cmd.add_argument("--hunt", default=None, metavar="NAME",

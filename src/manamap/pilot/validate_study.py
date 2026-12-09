@@ -24,6 +24,10 @@ _ID = re.compile(r"^\d{3}$")
 TIERS = ("verified", "data", "coach")
 
 
+#: The day the lane fact began; a study opened before it predates the lane.
+LANE_SINCE = "2026-12-10"
+
+
 def _base_names(slug, branch):
     """Every name the swap's OUT card could legitimately be: the deck's list, the
     branch's list, and the branch's own staged OUTs (a backfilled study names a card
@@ -170,6 +174,19 @@ def validate(doc, slug=None, strict=False):
             soft.append(f"{where}: a rules answer with no CR number quoted")
         if c.get("agent") == "data-analyst" and not (c.get("commands") or []):
             notes.append(f"{where}: an analyst answer naming no commands — its figures cannot be re-run")
+
+    # THE LANE (roadmap 2.1, 2026-12-09): a decided call on a change says which test it
+    # got. Studies opened before LANE_SINCE predate the lane and are not held to it.
+    changes = bool((doc.get("swap") or {}).get("in") or (doc.get("swap") or {}).get("out")
+                   or doc.get("branch"))
+    has_lane = any(f.get("kind") == "lane" for f in facts.values())
+    if (decision != "open" and changes and str(doc.get("opened") or "") >= LANE_SINCE
+            and not has_lane and not doc.get("backfilled")):
+        errors.append("a decided call on a change carries its lane — no `lane` fact; "
+                      "recompute with `study facts --write` (manamap pilot lane sizes it)")
+    if "goldfish" in by and (doc.get("lane") or {}).get("lane") == "judgment":
+        notes.append("the goldfish is among the deciders of a JUDGMENT-lane change — the lane "
+                     "said the goldfish cannot read a change this size; say why it still counts")
 
     # the swap names a card the list (or the branch's staged OUTs) actually has
     swap = doc.get("swap") or {}

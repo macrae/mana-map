@@ -42,11 +42,11 @@ DECISIONS = ("approve", "decline", "no-change", "open")
 #: Who or what a call may rest on. `pilot` is the pilot's own word; the rest are
 #: the bench's sources. `goldfish` is admitted only beside `pilot`, and only when
 #: every card the study names is one the model reads (`validate_study`).
-DECIDED_BY = ("pilot", "log", "strategist", "rules-question", "data-analyst", "card-scout",
+DECIDED_BY = ("pilot", "log", "strategist", "rules-question", "data-analyst", "card-scout", "card-judge",
               "deck-doctor", "recon", "stacks", "engine", "context", "goldfish", "forge",
               "mana", "deckcheck")
 #: The agents whose answers a study keeps. Each is spawned by its own type.
-AGENTS = ("strategist", "rules-question", "data-analyst", "card-scout", "deck-doctor")
+AGENTS = ("strategist", "rules-question", "data-analyst", "card-scout", "card-judge", "deck-doctor")
 #: The charter's `model:` line, read once; a contribution records which model wrote it.
 CHARTERS = ".claude/agents"
 
@@ -206,6 +206,23 @@ def skeleton(slug, doc):
     read_n = len(cov["seen"]) + len(cov["partial"])
     cov["share"] = round(read_n / cov["named"], 3) if cov["named"] else None
 
+    # THE LANE (roadmap 2.1, 2026-12-09): the size of the change and the test that
+    # fits it, decided BEFORE any instrument is read, so the call says which test it
+    # rested on and why. A pure read like every other fact.
+    doc.pop("lane", None)
+    change = _change(slug, doc)
+    if change:
+        try:
+            from manamap.pilot import lane as lane_mod
+            a = lane_mod.assess(slug, change[1], change[0],
+                                branch=branch if _branch_exists(slug, branch) else None)
+            add("lane", lane_mod.fact_text(a), "data", "lane.assess", lane=a["lane"], size=a["size"],
+                figure={e["row"]: e.get("games_per_arm") for e in a["estimate"]})
+            doc["lane"] = {"lane": a["lane"], "size": a["size"], "reason": a["reason"],
+                           "blind": a["coverage"]["blind"]}
+        except (SystemExit, Exception) as exc:            # noqa: BLE001
+            absent.append({"source": "lane", "why": str(exc).splitlines()[0][:120]})
+
     # the ledger on this branch, deck-level
     if branch:
         try:
@@ -254,6 +271,70 @@ def skeleton(slug, doc):
     doc["base_decklist_sha256"] = decklist_sha256(slug) if branch else None
     doc["_meta"] = {"v": 1, "built_at": _now(), "facts": len(facts)}
     return doc
+
+
+def _change(slug, doc):
+    """(outs, ins) the study is about: its swap, else its OPEN branch's whole diff;
+    None for a question that changes no list."""
+    swap = doc.get("swap") or {}
+    if swap.get("in") or swap.get("out"):
+        return [swap["out"]] if swap.get("out") else [], [swap["in"]] if swap.get("in") else []
+    branch = doc.get("branch")
+    if branch and _branch_exists(slug, branch):
+        from manamap.pilot import deck_branch
+        state, _ = deck_branch.branch_state(slug, branch)
+        if state in (deck_branch.MERGED, deck_branch.REJECTED):
+            return None
+        d = deck_branch.diff(slug, branch)
+        if d.get("add") or d.get("out"):
+            return list(d.get("out") or []), list(d.get("add") or [])
+    return None
+
+
+#: The synthesis Jarvis writes into `call.reading` (roadmap 2.5): no single metric
+#: decides; the measures that apply, read in this order, into one argued answer.
+SYNTHESIS = (
+    ("the lane", "which test this change got and why (the `lane` fact)"),
+    ("the KPIs first", "each KPI row's figure with its fact id, read as DIRECTIONAL: the goldfish "
+                       "has no opponent, no blockers, no removal"),
+    ("what no instrument sees", "the blind cards' value argued in words (counters, protection, "
+                                "answers): never read as no change"),
+    ("the pod check", "would an experienced pod player call it an obvious include? Then thin "
+                      "goldfish evidence does not block it (rot:staples-are-a-plain-yes)"),
+    ("the package", "does it fit what the branch is building (its why and objective)?"),
+    ("the call", "one reasoned answer, every figure cited by fact id; the pilot decides"),
+)
+
+
+def template(doc, slug):
+    """The synthesis skeleton for a study, filled with what the record already holds."""
+    facts = doc.get("facts") or []
+    by_kind = {}
+    for f in facts:
+        by_kind.setdefault(f["kind"], []).append(f)
+    out = [f"SYNTHESIS — {slug} study {doc['id']}: {doc['question']}"]
+    lane = (by_kind.get("lane") or [None])[0]
+    rows = by_kind.get("goldfish_row") or []
+    cov = doc.get("goldfish_coverage") or {}
+    blind = sorted(set((cov.get("dark") or []) + (cov.get("invisible") or []) + (cov.get("unknown") or [])
+                       + ((doc.get("lane") or {}).get("blind") or [])))
+    why = None
+    if doc.get("branch") and _branch_exists(slug, doc["branch"]):
+        b = load_json(deck_dir(slug) / "branches" / doc["branch"] / "branch.json") or {}
+        why = b.get("why") or (b.get("objective") or {}).get("text")
+    fills = {
+        "the lane": f"{lane['id']} {lane['text']}" if lane else "NO LANE FACT — `study facts --write` (a swap or an open branch)",
+        "the KPIs first": "; ".join(f"{f['id']} {f['text'][:90]}" for f in rows) or "no goldfish rows read yet",
+        "what no instrument sees": ", ".join(blind) or "the goldfish reads every card in the change",
+        "the pod check": "",
+        "the package": f"{doc['branch']}: {why}" if why else (doc.get("branch") or "no branch"),
+        "the call": "",
+    }
+    for i, (head, ask) in enumerate(SYNTHESIS, 1):
+        out.append(f"{i}. {head.upper()} — {ask}")
+        if fills.get(head):
+            out.append(f"   {fills[head]}")
+    return "\n".join(out)
 
 
 def _branch_exists(slug, branch):
@@ -568,6 +649,10 @@ def main(args):
         p = write(slug, doc)
         print(f"{slug}: study {ref} — {doc['call']['decision'].upper()} decided by {', '.join(by)} -> {p}")
         print(f"  next: `manamap pilot study {slug} install {ref}` to stamp and freeze it")
+        return
+
+    if action == "template":
+        print(template(doc, slug))
         return
 
     if action == "install":
