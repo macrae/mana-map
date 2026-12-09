@@ -6,7 +6,7 @@ rules; this says where things stand and what is open. Earlier plans are kept who
 ratings, Sharknado's Forge A/Bs, PRD v2's reviews and deletions) and
 [`docs/history/plan-to-2026-10-05.md`](docs/history/plan-to-2026-10-05.md).*
 
-Last updated **2026-11-23**. Do not quote a figure from here without re-running the
+Last updated **2026-12-09**. Do not quote a figure from here without re-running the
 command beside it.
 
 ## Where things stand
@@ -39,6 +39,13 @@ branches, each waiting on the pilot's call: edgar-vampires `threat-v1`, heliod `
 sharknado `jaws-v1` (`deck-branch <slug> list`).
 
 ## Next, in order
+
+**The December sprint leads (2026-12-09).** The Next-Quarter Backlog is phased in
+[`docs/roadmap-2026-12.md`](docs/roadmap-2026-12.md): hosting, the Jarvis audit, KPIs and
+search first; the router and lanes; then the branch loop as the Dec 31 demo. The items
+below carry on where the roadmap reaches them (the goldfish register under KPIs and
+coverage; agent response times under the routing spec).
+
 
 1. **The open branches.** edgar threat-v1, heliod b3-v1 (a stack scenario is owed after
    its merge), sharknado jaws-v1 — each merges on the pilot's word via `/release-branch`,

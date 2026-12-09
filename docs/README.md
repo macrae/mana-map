@@ -12,6 +12,7 @@ fails the suite rather than drifting quietly.
 
 | | | |
 |---|---:|---|
+| **[roadmap-2026-12.md](roadmap-2026-12.md)** | 259 | **The December sprint (2026-12-09 → 12-31)** — the Next-Quarter Backlog (kept whole in `history/backlog-2026-12-01.md`) phased by dependency: what exists per epic and the real gap, the decisions with their defaults, five phases to a Dec 31 demo, the cut line, and what waits for the backlog's later horizons. `PLAN.md` points here until the sprint closes. |
 | **[prd.md](prd.md)** | 651 | **The product requirements (Sept 2026)** — the three environments, the five epics, the metrics catalog, and the four blocking decisions resolved in its **Intake notes**. Says what is being BUILT; `vision.md` says what the bench IS. Where they disagree on the present tense, `vision.md` wins; on the future tense, this does. |
 | **[deck-context.md](deck-context.md)** | 124 | **The Deck Context (PRD v2, 2026-10-07)** — `CONTEXT.md` per deck: the prose the Context Keeper writes, the generated blocks code renders, the gate that will not let a cut card hide, the commands, the Keeper's three modes and the response-time targets. What `/jarvis` reads first. |
 | **[study.md](study.md)** | 103 | **The Study (2026-11-21)** — the artifact a decision rests on: one question, the facts from every source with tier and stamp, each agent's answer kept, the call and who decided, the pilot's words; the verbs, the gate (`validate-study`: the goldfish is never the sole decider), who reads it, and how `/jarvis` runs one card at a time through it. |
