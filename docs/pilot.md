@@ -311,6 +311,11 @@ manamap pilot history <slug> [--write]   # THE CHANGE LOG (4.10): CHANGELOG.md (
                               # with their whys, studies, what was tested (nulls too), the mana tune. Rendered from
                               # tracked files; merge re-renders it; validate-history compares
 manamap pilot validate-history <slug>   # CHANGELOG.md equals a fresh render of the merged branches
+manamap pilot outclassed [status|next|record|export|show|pin]   # OUTCLASSED BY, VALIDATED (Epic 5):
+                              # the index nominates, the outclassed-checker decides against
+                              # docs/outclassed-rubric.md; records.jsonl keeps pass AND fail;
+                              # the card viewer shows only passes (validated.json)
+manamap pilot validate-outclassed   # every record sound and unique; validated.json = the render
 manamap pilot deck-branch <slug> round <name> [-m "what was staged"] | rounds <name> [--json]
                               # THE LOOP'S RECORD (4.2, 4.3, 4.8): after a re-measure, the KPI rows of the CURRENT
                               # net_change.json -> FIX (a KPI fell) / CLEAR WIN / FLAT, and the STOPPING RULE: six

@@ -659,6 +659,9 @@ def _validity(slug, artifact):
 FLEET_VALIDATED = {
     "queue.jsonl": "manamap.pilot.validate_queue",
     "fleet/analytics.json": "manamap.pilot.validate_fleet_analytics",
+    # OUTCLASSED BY, VALIDATED (2026-12-09, Epic 5): the checker's verdicts and the
+    # passes the card viewer shows; the gate re-renders validated.json from the records.
+    "outclassed/validated.json": "manamap.pilot.validate_outclassed",
 }
 
 

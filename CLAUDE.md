@@ -182,6 +182,7 @@ manamap pilot sim-scenario <slug> <run> --game G --turn T --stack   # a board ->
 # /write-manual /research-strategy /refresh-corpus /test-report (pre/post-test agents) /print-proxies
 # /rate-deck /rate-fleet — the rating loop (deck-rater ⇄ rating-skeptic): ★ coaching over ◆ inputs, within a bracket
 # /branch-loop — an open branch carried round by round: hunt, judge, lane, pitch, stage on yes, re-measure, `deck-branch round` (stopping rule); never merges
+# /outclassed-drain — the outclassed-by queue, N pairs: the checker rules each against docs/outclassed-rubric.md; the viewer shows only passes
 # /release-branch — a sleeved deck's branch into the sleeves: measure, propose, merge, Keeper, commit, tag + paper, DeckCheck, re-rate
 # /jarvis — THE ENTRY POINT (PRD v2): context-keeper writes CONTEXT.md, data-analyst computes (<30 s)
 # /incubate — feedback -> incubation-pod proposes, challenger argues once -> data/queue.jsonl (`manamap pilot queue`)

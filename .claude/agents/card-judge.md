@@ -22,6 +22,8 @@ answer; Jarvis checks it and puts it in the study.
 - `data/decks/<slug>/protected.json`: the keep list. A keep never loses to a candidate.
 - `manamap pilot card-dossier <slug> "<incumbent>"`: what the log, the debrief and the
   bench know about the card that would go out.
+- `manamap pilot outclassed show --card "<incumbent>"`: a rules-checked outclassed-by
+  record is evidence you may cite (its kind and impact); an unchecked candidate is not.
 - The cards' text: `manamap pilot card-search --name "^<name>$" --identity WUBRG` when
   you need a candidate's oracle text.
 

@@ -92,6 +92,13 @@ PILOT_STEPS = [
     ("similar-cards", "manamap.pilot.similar_cards",
      "Cards that DO what a named card does: nearest neighbours in the ability space, "
      "identity-derived from --deck, the deck's own list and cards illegal in its format excluded"),
+    ("outclassed", "manamap.pilot.outclassed",
+     "OUTCLASSED BY, VALIDATED (Epic 5): the index nominates, the outclassed-checker agent "
+     "decides against docs/outclassed-rubric.md. status | next [-n N] [--json] (the derived "
+     "queue, decks under construction first) | record --file J | export | show --card X | "
+     "pin --card X"),
+    ("validate-outclassed", "manamap.pilot.validate_outclassed",
+     "Every outclassed record sound and unique; validated.json equals the records' render"),
     ("history", "manamap.pilot.history",
      "THE CHANGE LOG (roadmap 4.10): one entry per merged branch — where it started, what "
      "changed and why, the studies, what was tested (null results too), the mana tune. "
@@ -1625,6 +1632,15 @@ def add_pilot_parser(subparsers):
                              help="the scenario spec JSON (the scenario-sim agent writes it)")
             cmd.add_argument("--check", action="store_true",
                              help="convert and show each arm's board per seat; play nothing")
+            cmd.add_argument("--json", action="store_true", dest="as_json")
+        if name == "outclassed":
+            cmd.add_argument("action", nargs="?", default="status",
+                             choices=["status", "next", "record", "export", "show", "pin"])
+            cmd.add_argument("-n", type=int, default=None, help="next: how many pairs")
+            cmd.add_argument("--file", default=None, help="record: the checker's JSON")
+            cmd.add_argument("--card", default=None, help="show / pin: a card name")
+            cmd.add_argument("--checker", default=None, help="record: who checked")
+            cmd.add_argument("--model", dest="agent_model", default=None)
             cmd.add_argument("--json", action="store_true", dest="as_json")
         if name == "history":
             cmd.add_argument("--write", action="store_true",

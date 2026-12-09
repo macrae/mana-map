@@ -51,6 +51,10 @@ deck is trying to do — read it, so the reasons fit the deck rather than the ca
 abstract. Respect the pilot's standing rules it records (e.g. no flat anthems, no small
 creatures for sharknado, never a filler slot).
 
+**Outclassed, checked (2026-12-09):** `manamap pilot outclassed show --card "<an in-deck card>"`
+lists the cards a rules check found truly better (kind, impact, reason). Those go in the
+pool marked `[outclassed ✓]`; the obsolescence index's own list is a nomination, not a find.
+
 **The similarity score is a lead, not a verdict.** It says the rules text reads alike.
 Read every card's text before it goes in the pool; drop the ones that only look alike.
 

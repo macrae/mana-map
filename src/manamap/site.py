@@ -33,7 +33,7 @@ MAX_BYTES = 25 * 1024 * 1024
 PART_BYTES = 20 * 1024 * 1024
 #: Folders under data/ the pages fetch by path, and single files beside them.
 DATA_DIRS = ("decks", "fleet")
-DATA_FILES = ("eval/space_projections.json",)
+DATA_FILES = ("eval/space_projections.json", "outclassed/validated.json")
 #: Never shipped from inside a deck: run records no page reads.
 DECK_SKIP = re.compile(r"(^|/)(sim|experiments)/")
 

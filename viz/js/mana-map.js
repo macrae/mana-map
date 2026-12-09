@@ -115,6 +115,9 @@
   // Same class as the `membership` incident: a schema change, politely stale.
   const DATA = {
     obsolescence: v(DATA_BASE + 'obsolescence_index.json'),
+    // OUTCLASSED BY, RULES-CHECKED (2026-12-09, Epic 5): the only records the panel shows
+    // as fact; the index above is the embedding's nomination, labelled as such.
+    outclassed: v(DATA_BASE + 'outclassed/validated.json'),
     synergyGraph: v(DATA_BASE + 'synergy_graph.json'),
     // `combo_graph.json` was registered here and fetched by NOTHING. The deck
     // builder that read it is gone, and a registered URL nobody requests is a
@@ -2675,9 +2678,12 @@
   async function loadObsolescenceIndex() {
     if (obsolescenceIndex) return true;
     try {
-      const r = await fetch(DATA.obsolescence);
+      const [r, c] = await Promise.all([fetch(DATA.obsolescence),
+                                        fetch(DATA.outclassed).catch(() => null)]);
       if (!r.ok) return false;
       obsolescenceIndex = await r.json();
+      // Absent means absent: no checked file is "no record yet", never a failure.
+      outclassedChecked = (c && c.ok) ? await c.json() : { cards: {} };
       return true;
     } catch (e) {
       return false;
@@ -2850,8 +2856,8 @@
       return '<span class="obsolescence-placeholder" data-card="'
         + escHtml(cardName) + '"></span>';
     }
-    if (!obsolescenceIndex[cardName]) return '';
-    const data = obsolescenceIndex[cardName];
+    const checked = ((outclassedChecked || {}).cards || {})[cardName] || [];
+    const data = obsolescenceIndex[cardName] || {};
     // `compare_with` since the 2026-08 repair; `obsoleted_by` is the pre-repair
     // key, read so an older index still renders rather than silently showing
     // nothing.
@@ -2859,7 +2865,30 @@
       .slice().sort(function (x, y) {
         return (y.strength || 0) - (x.strength || 0);
       });
-    if (rows.length === 0) return '';
+    if (rows.length === 0 && checked.length === 0) return '';
+
+    // RULES-CHECKED FIRST, AND OPEN (Epic 5). A record here passed the outclassed-checker
+    // against docs/outclassed-rubric.md: its kind, its impact and the reason.
+    let out = '';
+    if (checked.length) {
+      out += '<details class="obsolescence-section checked" open>';
+      out += '<summary class="obsolescence-title">Outclassed by ' + checked.length +
+             ' \u2014 rules-checked</summary>';
+      for (const rec of checked) {
+        out += '<div class="obsolescence-item">';
+        out += '<span class="obsolescence-name clickable" onclick="MM.selectByName(\'' +
+               escHtml(rec.by).replace(/'/g, "\\'") + '\')">' + escHtml(rec.by) + '</span>';
+        out += '<div class="obsolescence-advantages">';
+        out += '<span class="obsolescence-badge">' + escHtml(rec.kind || '') + '</span>';
+        out += '<span class="obsolescence-badge impact-' + escHtml(rec.impact || '') + '">' +
+               escHtml(rec.impact || '') + ' impact</span>';
+        out += '</div>';
+        out += '<p class="obsolescence-reason">' + escHtml(rec.reason || '') + '</p>';
+        out += '</div>';
+      }
+      out += '</details>';
+    }
+    if (rows.length === 0) return out;
 
     // NOT "Obsoleted By". That was a VERDICT about all contexts, published to
     // users on data where 36.5% of pairs failed a purely mechanical check —
@@ -2870,9 +2899,14 @@
     // "Outclassed by" button below read the same index — two answers to one question,
     // 115px apart. It is now the button's own detail: collapsed under the relation row,
     // carrying what only it shows (the strength, gains and costs of each).
-    let html = '<details class="obsolescence-section">';
-    html += '<summary class="obsolescence-title">Compare the ' + rows.length +
-            ' that outclass it</summary>';
+    // THE INDEX IS A NOMINATION, SAID SO (Epic 5): the embedding thinks these may
+    // outclass the card; none has passed a rules check until it appears above.
+    let html = out + '<details class="obsolescence-section candidates">';
+    html += '<summary class="obsolescence-title" title="The embedding nominated these; ' +
+            'a rules check has not judged them. Only the rules-checked list above is a ' +
+            'verdict.">' + (checked.length ? '' : 'No rules-checked record yet \u00b7 ') +
+            rows.length + ' unchecked candidate' + (rows.length === 1 ? '' : 's') +
+            '</summary>';
     for (const rep of rows) {
       html += '<div class="obsolescence-item">';
       html += '<span class="obsolescence-name clickable" onclick="MM.selectByName(\'' + escHtml(rep.name).replace(/'/g, "\\'") + '\')">' + escHtml(rep.name) + '</span>';
@@ -2952,6 +2986,7 @@
 
   let synergyGraph = null; // lazy-loaded
   let obsolescenceIndex = null; // lazy-loaded
+  let outclassedChecked = null;  // lazy-loaded with it: the rules-checked passes
 
   async function loadSynergyGraph() {
     if (synergyGraph) return true;

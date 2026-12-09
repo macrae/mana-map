@@ -22,8 +22,10 @@ Every number comes from a command; every call goes into a study.
 1. **Hunt (4.1, 4.3, 4.8)** — spawn `card-scout` with the slug, the branch's intent, and
    the round's status: on **FIX**, the KPIs that fell are the job; otherwise the intent.
    Add what the list itself offers:
+   - `manamap pilot outclassed show --card "<card>"` for the list's cards: the RULES-CHECKED
+     outclassed-by records (Epic 5), each a real upgrade with its kind and impact;
    - `manamap pilot upgrades <slug> --branch <name>`: cards in the list that a cheaper
-     card outclasses (the outclassed-within-the-deck pass, a candidate list, not a verdict);
+     card outclasses (the index's nomination, a candidate list, not a verdict);
    - `manamap pilot deck-combos <slug> --branch <name>`: the near misses the last change
      opened up (a line one card short).
    Size the proposals to the intent: one card to an engine of six to twelve.

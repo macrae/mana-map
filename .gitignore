@@ -34,6 +34,13 @@ data/*
 # difference between the two. ~34.8 MB, doubling the tracked embedding set.
 !data/embeddings_cardbert.bin
 !data/neighbours_cardbert.bin
+# OUTCLASSED BY (2026-12-09, Epic 5): the checked verdicts are the database (records),
+# the viewer reads the passes (validated); the pins are the pilot's. The queue is derived.
+!data/outclassed/
+data/outclassed/*
+!data/outclassed/records.jsonl
+!data/outclassed/validated.json
+!data/outclassed/priority.json
 !data/projection_2d_cardbert.json
 !data/regions_cardbert.json
 __pycache__/
