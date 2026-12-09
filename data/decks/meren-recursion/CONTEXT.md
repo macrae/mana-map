@@ -251,6 +251,7 @@ Earlier calls still standing: the pilot turned down Ancient Tomb (another Game C
 ## Studies
 
 <!-- ctx:gen studies -->
+- **039 open** (—) — yooo bro, cheerful osteomancer for Meren -- open a study... but make sure the metrics can measure what we are testing for · open · goldfish saw 0/1 named cards
 - **038 no-change** (pilot, strategist, deck-doctor, log) — it is a real candidate... does it replace an existing mill card because it does it better (does it replace six) or is it an additional mill  · 2026-12-06 · goldfish saw 2/2 named cards · “no change”
 - **037 no-change** (pilot, deck-doctor, rules-question) — Cauldron of Souls on hulk-v1 — 'check cauldron of souls for a place.. pretty goated artifact for wipe protection and accelerating experience · on `hulk-v1` · 2026-12-03 · goldfish saw 0/1 named cards · “woof, all of this is painful... toph makes sense.. but I like Toph, I like all the other cards!!! ... hold it, I'll play”
 - **036 no-change** (pilot, deck-doctor) — Butcher of Malakir on hulk-v1 — 'butcher of malakir is mean!!!! i like it' — what comes out for it? · on `hulk-v1` · 2026-12-03 · goldfish saw 1/1 named cards · “no, hold butcher (we already have grave pact)”
@@ -258,8 +259,7 @@ Earlier calls still standing: the pilot turned down Ancient Tomb (another Game C
 - **034 approve** (pilot, deck-doctor, rules-question, recon) — Protean Hulk in — 'protean hulk is amazing, I feel like I want that!!!!' — what comes out for it? · 2026-12-03 · goldfish saw 1/1 named cards · “protean hulk is amazing, I feel like I want that!!!! ... yes, ozox out, stage it”
 - **033 open** (—) — Meren: mana and draw felt short and the top end can be bigger, more volume and stacked — counters could reach 10 or 12 with lots of fodder a · open
 - **032 no-change** (pilot) — what about Unmarked Grave for two? · 2026-11-30 · goldfish saw 1/1 named cards · “leave it out, no change”
-- **031 no-change** (pilot, strategist, deck-doctor) — brooo, I just came up on a Yawgmoth's Will!!!! Meren could use a card like that, yeah!??!?!? · 2026-11-30 · goldfish saw 0/1 named cards · “no change, keep it for another deck”
-- … 30 earlier: `manamap pilot study meren-recursion list`
+- … 31 earlier: `manamap pilot study meren-recursion list`
 <!-- /ctx:gen studies -->
 
 ## Change history
