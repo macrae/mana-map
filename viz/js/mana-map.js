@@ -2957,12 +2957,29 @@
     if (synergyGraph) return true;
     try {
       const r = await fetch(DATA.synergyGraph);
-      if (!r.ok) return false;
-      synergyGraph = await r.json();
-      return true;
+      if (r.ok) { synergyGraph = await r.json(); return true; }
+      synergyGraph = await loadParts(DATA_BASE + 'synergy_graph');
+      return !!synergyGraph;
     } catch (e) {
       return false;
     }
+  }
+
+  /* THE HOSTED SITE SPLITS A FILE OVER ITS 25 MiB CAP (2026-12-09, `manamap.site`):
+   * `<stem>.parts.json` names the parts, each a slice of one JSON object by key, and
+   * they merge back into the object the page expected. Locally the whole file is
+   * there and this never runs. Returns null when there is no manifest either. */
+  async function loadParts(stem) {
+    const m = await fetch(v(stem + '.parts.json'));
+    if (!m.ok) return null;
+    const manifest = await m.json();
+    const parts = await Promise.all((manifest.parts || []).map(function (name) {
+      return fetch(v(DATA_BASE + name)).then(function (r) {
+        if (!r.ok) throw new Error(name + ' ' + r.status);
+        return r.json();
+      });
+    }));
+    return Object.assign.apply(null, [{}].concat(parts));
   }
 
   // ── Region loading and rendering ──

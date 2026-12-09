@@ -2,6 +2,7 @@
 
 import contextlib
 import functools
+import os
 import hashlib
 import http.server
 import socket
@@ -702,9 +703,20 @@ class _QuietHandler(http.server.SimpleHTTPRequestHandler):
 
 @pytest.fixture(scope="session")
 def viz_server() -> str:
-    """Serve the repo root; yield the base URL."""
+    """Serve the repo root; yield the base URL.
+
+    THE SAME SUITE AGAINST THE PUBLIC SITE (2026-12-09, roadmap 6.2):
+    `MANAMAP_SITE_ROOT=dist` serves the built site instead of the repo, and
+    `MANAMAP_SITE_URL=https://…` points the suite at a deployed one.
+    """
+    remote = os.environ.get("MANAMAP_SITE_URL")
+    if remote:
+        yield remote.rstrip("/")
+        return
     port = _free_port()
-    handler = functools.partial(_QuietHandler, directory=str(ROOT))
+    site_root = os.environ.get("MANAMAP_SITE_ROOT")
+    root = (ROOT / site_root) if site_root else ROOT
+    handler = functools.partial(_QuietHandler, directory=str(root))
     httpd = http.server.ThreadingHTTPServer(("127.0.0.1", port), handler)
     thread = threading.Thread(target=httpd.serve_forever, daemon=True)
     thread.start()

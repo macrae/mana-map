@@ -29,7 +29,7 @@ PORT    ?= 8000
 PYTHON310 ?= python3.10
 
 .DEFAULT_GOAL := help
-.PHONY: help setup smoke impact-map regression-scoped test test-unit-isolated regression integration prepush prepush-full check-deck test-all test-browser test-fresh test-report serve artifacts clean check demo docs-sizes jobs reap
+.PHONY: site deploy site-check help setup smoke impact-map regression-scoped test test-unit-isolated regression integration prepush prepush-full check-deck test-all test-browser test-fresh test-report serve artifacts clean check demo docs-sizes jobs reap
 
 help:  ## Show this help
 	@grep -hE '^[a-z-]+:.*?## ' $(MAKEFILE_LIST) \
@@ -197,6 +197,20 @@ serve:  ## Serve the map, the deck pages and the handbooks (PORT=8000 by default
 	@echo "  atlas     http://localhost:$(PORT)/viz/index.html"
 	@echo "  a deck    http://localhost:$(PORT)/viz/deck.html?deck=heliod"
 	python3 -m http.server $(PORT)
+
+# THE PUBLIC SITE (2026-12-09, roadmap 6.2): static, LLM-free, on Cloudflare Pages.
+# `site` builds dist/ (src/manamap/site.py); `deploy` publishes it (wrangler, after a
+# one-time `npx wrangler login`); `site-check` HEADs every shipped file at SITE_URL.
+CF_PROJECT ?= manamap
+SITE_URL   ?= https://manamap.seanmacrae.com
+site:  ## Build the public site into dist/ (viz/ + the data the pages read, nothing over 25 MiB)
+	$(PY) -m manamap.site
+
+deploy: site  ## Build and publish dist/ to Cloudflare Pages (CF_PROJECT=manamap); ask before running
+	npx wrangler pages deploy dist --project-name=$(CF_PROJECT) --branch=main
+
+site-check:  ## Every file in dist/ answers 200 at SITE_URL (run after a deploy)
+	$(PY) -m manamap.site check $(SITE_URL)
 
 artifacts:  ## Rebuild the version lists, the deck manifest and the fleet artifact (deterministic; should be a no-op)
 # CI's DETERMINISM GATE: rebuild, then `git diff --exit-code -- data/decks/ data/fleet/`.

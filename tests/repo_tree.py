@@ -35,7 +35,7 @@ ROOT = Path(__file__).resolve().parent.parent
 # doc ever needs to claim `data/foo.py` exists, it will carry a slash and take
 # `(ROOT / ref).exists()` instead of this index.
 PRUNED = {".venv", ".git", "node_modules", "__pycache__", ".pytest_cache",
-          ".ruff_cache", ".mypy_cache", "data", "venv", "env", ".tox"}
+          ".ruff_cache", ".mypy_cache", "data", "venv", "env", ".tox", "dist"}
 
 #: An agent's git worktree (`.claude/worktrees/<id>/`) is a WHOLE SECOND CHECKOUT
 #: inside this one. Every scan below that walks `.claude/` or the tree read its
@@ -44,13 +44,22 @@ PRUNED = {".venv", ".git", "node_modules", "__pycache__", ".pytest_cache",
 WORKTREES = ROOT / ".claude" / "worktrees"
 
 
+#: THE BUILT PUBLIC SITE (`make site`, 2026-12-09) is a copy of `viz/` and part of
+#: `data/` — a second tree for the same reason a worktree is, so a doc walk that
+#: counted it would find every deck README twice.
+SITE_DIST = ROOT / "dist"
+
+
 def in_worktree(path):
-    """Is `path` inside an agent's worktree (another checkout, not this one)?"""
-    try:
-        Path(path).resolve().relative_to(WORKTREES.resolve())
-        return True
-    except ValueError:
-        return False
+    """Is `path` inside another copy of the tree — an agent's worktree, or `dist/`?"""
+    resolved = Path(path).resolve()
+    for other in (WORKTREES, SITE_DIST):
+        try:
+            resolved.relative_to(other.resolve())
+            return True
+        except ValueError:
+            continue
+    return False
 
 
 def claude_md():
