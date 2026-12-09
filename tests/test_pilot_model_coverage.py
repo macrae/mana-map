@@ -613,3 +613,28 @@ def test_no_maximum_hand_size_is_read_cast_and_its_redirect_named():
     assert "top of your library" in mc.unread_replacement(leng, unread)
     tower = mc.card_state(_corpus_card("Reliquary Tower"), {"model_draw": True})
     assert tower["state"] != "dark", tower
+
+
+def test_history_reads_the_studies_and_ranks_the_register(tmp_path, monkeypatch):
+    """The blind spots over time come from the studies' own coverage stamps
+    (2026-12-09): a card blind in two studies outranks one blind in one, and a card
+    the corpus does not hold counts as blind, not as seen."""
+    import json
+    from manamap.pilot import model_coverage, study
+    monkeypatch.setattr(study, "studies_dir", lambda slug: tmp_path)
+    stamps = [("001", "2026-11-01", {"named": 2, "share": 0.5, "invisible": ["Fork"]}),
+              ("002", "2026-11-02", {"named": 2, "share": 0.0, "dark": ["Fork"],
+                                     "unknown": ["New Card"]}),
+              ("003", "2026-11-03", None)]
+    for sid, when, cov in stamps:
+        doc = {"id": sid, "opened": when}
+        if cov is not None:
+            doc["goldfish_coverage"] = cov
+        (tmp_path / f"{sid}.json").write_text(json.dumps(doc))
+    report = model_coverage.history("x")
+    assert [r["id"] for r in report["studies"]] == ["001", "002"]
+    reg = {e["name"]: e for e in report["register"]}
+    assert reg["Fork"]["studies"] == 2 and reg["Fork"]["states"] == ["dark", "invisible"]
+    assert reg["New Card"]["states"] == ["unknown"]
+    assert report["register"][0]["name"] == "Fork"
+    assert reg["Fork"]["last"] == "2026-11-02"

@@ -813,7 +813,74 @@ def _print(report):
           "a run — the deck has the cards, and\n  the model was told not to look.")
 
 
+def history(slug):
+    """THE BLIND SPOTS OVER TIME (2026-12-09, roadmap Story 2.6), read from the studies.
+
+    Every study stamps `goldfish_coverage` on the day it was opened, so the record
+    already exists; this reads it rather than keeping a second log. `try` writes
+    nothing by design, and a history kept beside the studies could disagree with them.
+    Returns `{"slug", "studies": [...], "register": [...]}` — one row per study that
+    carries a coverage stamp, oldest first, and every card that was ever dark or
+    invisible with how many studies it was blind in and when it was last seen blind.
+    """
+    from manamap.pilot import study
+    rows, blind = [], {}
+    base = study.studies_dir(slug)
+    for path in sorted(base.glob("*.json")) if base.is_dir() else []:
+        doc = json.loads(path.read_text(encoding="utf-8"))
+        cov = doc.get("goldfish_coverage")
+        if not isinstance(cov, dict):
+            continue
+        when = doc.get("opened") or ""
+        dark, invisible = list(cov.get("dark") or []), list(cov.get("invisible") or [])
+        unknown = list(cov.get("unknown") or [])   # not in the corpus: blind too
+        rows.append({"id": doc.get("id") or path.stem, "opened": when,
+                     "named": cov.get("named"), "share": cov.get("share"),
+                     "dark": dark, "invisible": invisible, "unknown": unknown})
+        for state, names in (("dark", dark), ("invisible", invisible), ("unknown", unknown)):
+            for name in names:
+                entry = blind.setdefault(name, {"name": name, "studies": 0,
+                                                "states": set(), "last": ""})
+                entry["studies"] += 1
+                entry["states"].add(state)
+                entry["last"] = max(entry["last"], when)
+    rows.sort(key=lambda r: (r["opened"], str(r["id"])))
+    register = sorted(({**e, "states": sorted(e["states"])} for e in blind.values()),
+                      key=lambda e: (-e["studies"], e["name"]))
+    return {"slug": slug, "studies": rows, "register": register}
+
+
+def _print_history(report):
+    rows = report["studies"]
+    print(f"MODEL COVERAGE OVER TIME — {report['slug']}   {len(rows)} stud(ies) with a "
+          f"coverage stamp")
+    if not rows:
+        print("\n  No study carries a coverage stamp yet; `study new` stamps one.")
+        return
+    print("\n  STUDY                                   OPENED      NAMED  SEEN   BLIND")
+    for r in rows:
+        share = "" if r["share"] is None else f"{r['share']:.0%}"
+        print(f"  {str(r['id'])[:38]:38}  {r['opened']:10}  {r['named'] or 0:>5}  "
+              f"{share:>5}  {len(r['dark']) + len(r['invisible']) + len(r['unknown']):>5}")
+    reg = report["register"]
+    print(f"\n  THE REGISTER — {len(reg)} card(s) the goldfish could not read in at least "
+          f"one study,\n  most often first. A card here twice is a blind spot worth a model "
+          f"fix, not a footnote.")
+    for e in reg[:25]:
+        print(f"    {e['studies']:>3}x  {e['name'][:44]:44}  {'/'.join(e['states']):17}  "
+              f"last {e['last']}")
+    if len(reg) > 25:
+        print(f"    … {len(reg) - 25} more (--json for all)")
+
+
 def main(args):
+    if getattr(args, "history", False):
+        report = history(args.slug)
+        if getattr(args, "as_json", False):
+            print(json.dumps(report, indent=2, ensure_ascii=False))
+        else:
+            _print_history(report)
+        return
     report = analyze(args.slug, branch=getattr(args, "branch", None))
     if getattr(args, "as_json", False):
         print(json.dumps(report, indent=2, ensure_ascii=False))

@@ -398,6 +398,96 @@ def _validate_win_line_coverage(doc, slug, main_names, commander_names, base,
     return errors
 
 
+#: THE DECK'S KPIs (2026-12-09, roadmap Story 2.6): the three or four things that
+#: matter for how THIS deck wins, read by the goldfish, Jarvis and the study alike.
+#: The backlog says "three or four"; one is allowed so a deck can start small.
+KPI_MAX = 4
+
+
+def _kpi_reading(base):
+    """The deck's last goldfish reading (`diagnostic.json`), or None when there is none."""
+    path = base / "diagnostic.json"
+    if not path.exists():
+        return None
+    try:
+        return load_json(path)
+    except Exception:                      # pragma: no cover
+        return None
+
+
+def _validate_kpis(doc, reading=None):
+    """Each KPI names a net-change row the goldfish actually reads on this deck, or
+    says it has none.
+
+    A KPI is `{"name", "why", "row"}`; `row` is a label from `net_change.ROWS`, or
+    null with a `gap` saying what the goldfish would need. A null row is a
+    DECLARED blind spot and is legitimate: most of the KPIs the pilot named on
+    2026-12-01 (Sharknado's commander damage, Goblin Storm's copied spells) have no
+    row yet, and the backlog's rule is "never report 'no change' for something the
+    goldfish cannot see". What is NOT legitimate is a row the deck's own reading
+    does not produce: the channel behind it is off, so the KPI would read as absent
+    and look like the card did nothing.
+
+    Absent `kpis` is not checked here; `main` says so on every run.
+    """
+    kpis = doc.get("kpis")
+    if kpis is None:
+        return []
+    if not isinstance(kpis, list) or not kpis:
+        return ["kpis must be a non-empty list — leave the key out rather than "
+                "declare an empty one"]
+    from manamap.pilot.net_change import ROWS, _cell
+    rows = {r[0]: r for r in ROWS}
+    errors = []
+    if len(kpis) > KPI_MAX:
+        errors.append(f"kpis: {len(kpis)} declared — at most {KPI_MAX}. A KPI is one "
+                      f"of the few things the deck wins by, not every row")
+    seen = set()
+    for i, kpi in enumerate(kpis):
+        if not isinstance(kpi, dict):
+            errors.append(f"kpis[{i}]: must be an object with name, why and row")
+            continue
+        name = str(kpi.get("name") or "").strip()
+        tag = f"kpis[{i}] ({name or '?'})"
+        if not name:
+            errors.append(f"kpis[{i}]: name is empty")
+        if not str(kpi.get("why") or "").strip():
+            errors.append(f"{tag}: why is empty — a KPI says how it ties to the win")
+        if "row" not in kpi:
+            errors.append(f"{tag}: row is missing — name a net-change row, or null "
+                          f"with a gap if the goldfish has none")
+            continue
+        row = kpi["row"]
+        if row is None:
+            if not str(kpi.get("gap") or "").strip():
+                errors.append(f"{tag}: row is null and gap is empty — say what the "
+                              f"goldfish would need to read it")
+            continue
+        if row not in rows:
+            errors.append(f"{tag}: row {row!r} is not a net-change row")
+            continue
+        if row in seen:
+            errors.append(f"{tag}: row {row!r} is already another KPI")
+        seen.add(row)
+        if reading is not None:
+            _, blk, key, turn, _ = rows[row]
+            if not _cell(reading, blk, key, turn):
+                errors.append(
+                    f"{tag}: row {row!r} is not in this deck's goldfish reading — its "
+                    f"channel is off, so the KPI would read as absent and look like "
+                    f"no change. Turn the channel on, or declare row null with a gap")
+    return errors
+
+
+def kpi_summary(doc):
+    """(read, blind) — the KPI names the goldfish reads, and those it is blind to."""
+    read, blind = [], []
+    for kpi in doc.get("kpis") or []:
+        if isinstance(kpi, dict):
+            (blind if kpi.get("row") is None else read).append(str(kpi.get("name") or "?"))
+    return read, blind
+
+
 def validate(doc, slug, base, branch=None, notes=None):
     """Return a list of error strings (empty = the declaration holds).
 
@@ -415,6 +505,7 @@ def validate(doc, slug, base, branch=None, notes=None):
     errors = _validate_shape(doc)
     if errors:
         return errors                      # shape first; the rest would cascade
+    errors += _validate_kpis(doc, _kpi_reading(base))
 
     try:
         deck_doc = load_deck_cards(slug, branch)
@@ -518,13 +609,23 @@ def main(args):
     # THE HEADLINE WORD CARRIES HOW MUCH WAS ACTUALLY CHECKED. "OK" over a run
     # that only checked the file's shape is the validator asserting something it
     # did not look at, which is worse than saying nothing.
+    # THE KPIs, said every run: which the goldfish reads and which it is blind to.
+    read, blind = kpi_summary(doc)
+    if not doc.get("kpis"):
+        kpi_note = ("\n     NO KPIs — the deck has not named the three or four things it "
+                    "wins by, so a net change cannot be sized against them. Add \"kpis\".")
+    else:
+        kpi_note = (f"\n     KPIs: {len(read)} read ({', '.join(read) or 'none'})"
+                    + (f"; BLIND to {len(blind)} ({', '.join(blind)}) — a change to "
+                       f"these is unmeasured, never 'no change'" if blind else ""))
+
     headline = "OK  " if not notes else "PARTIAL"
     note_block = "".join("\n     " + n for n in notes)
     report_errors(
         path.name, errors,
         f"{headline} {path.name} — {len(doc.get('targets', []))} target(s), "
         f"{groups} component group(s); sizes are redundancy claims ◆"
-        + note_block + required_note + scaffold_note
+        + note_block + kpi_note + required_note + scaffold_note
         + "".join(_combat_route_notes(doc)))
 
 

@@ -541,3 +541,57 @@ def test_a_card_in_an_open_branch_is_not_a_stranded_name(tmp_path, monkeypatch):
                                       slug="slug", branch=None)
     assert any("Greater Auramancy" in e for e in errors), (
         "a merged branch's cards must not excuse a stranded name")
+
+
+# ── KPIs (2026-12-09, roadmap Story 2.6) ─────────────────────────────────
+
+_READING = {"steam": {"extra_cards_by_turn": {"8": {"rate": 0.4, "n": 100}}}}
+
+
+def _kpi(name, row, **extra):
+    return {"name": name, "why": "how it wins", "row": row, **extra}
+
+
+def test_no_kpis_is_not_an_error():
+    assert vgt._validate_kpis({"targets": []}) == []
+
+
+def test_a_kpi_on_a_row_the_deck_reads_passes():
+    doc = {"kpis": [_kpi("card draw", "extra cards by T8")]}
+    assert vgt._validate_kpis(doc, _READING) == []
+
+
+def test_a_kpi_on_a_row_the_deck_does_not_read_is_an_error():
+    """The channel is off, so the KPI would read as absent and look like no change."""
+    doc = {"kpis": [_kpi("copied spells", "finisher wheel by T8")]}
+    errors = vgt._validate_kpis(doc, _READING)
+    assert len(errors) == 1 and "not in this deck's goldfish reading" in errors[0]
+
+
+def test_a_kpi_naming_no_such_row_is_an_error():
+    errors = vgt._validate_kpis({"kpis": [_kpi("x", "damage @T6")]}, _READING)
+    assert errors and "is not a net-change row" in errors[0]
+
+
+def test_a_blind_kpi_needs_its_gap_said():
+    assert vgt._validate_kpis({"kpis": [_kpi("commander damage", None)]})
+    ok = {"kpis": [_kpi("commander damage", None, gap="no commander-damage row")]}
+    assert vgt._validate_kpis(ok, _READING) == []
+    assert vgt.kpi_summary(ok) == ([], ["commander damage"])
+
+
+def test_kpis_are_capped_and_unique():
+    many = {"kpis": [_kpi(f"k{i}", None, gap="g") for i in range(vgt.KPI_MAX + 1)]}
+    assert any("at most" in e for e in vgt._validate_kpis(many))
+    dupe = {"kpis": [_kpi("a", "extra cards by T8"), _kpi("b", "extra cards by T8")]}
+    assert any("already another KPI" in e for e in vgt._validate_kpis(dupe, _READING))
+
+
+def test_validate_runs_the_kpi_check(tmp_path, monkeypatch):
+    """Driven through `validate`, the production entry: a bad KPI fails the file."""
+    (tmp_path / "diagnostic.json").write_text(json.dumps(_READING))
+    monkeypatch.setattr(vgt, "load_deck_cards",
+                        lambda *a, **k: (_ for _ in ()).throw(FileNotFoundError("no")))
+    doc = {**_doc(["Sol Ring"]), "kpis": [_kpi("wheels", "finisher wheel by T8")]}
+    errors = vgt.validate(doc, "x", tmp_path, notes=[])
+    assert any("not in this deck's goldfish reading" in e for e in errors)
