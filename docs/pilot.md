@@ -185,6 +185,8 @@ manamap pilot validate-edhrec-cards <slug>               # edhrec_cards.json: th
                                         #   by their own as_of; cards newer than the corpus are listed
                                         #   apart rather than failed
 manamap pilot prices <slug> [--branch B] [--source auto|manapool|scryfall] [--write] [--json]
+                                        #   2026-12-09: each row also carries `markets` — TCGplayer (USD) and
+                                        #   Cardmarket (EUR) from Scryfall, beside the source, never summed
                                         # THE LIST'S PRICES AS DATED EVIDENCE: Mana Pool's singles feed
                                         #   with a token, else Scryfall's prices.usd; `--write` -> prices.json
 manamap pilot validate-prices <slug> [--branch B]        # prices.json: FORM only — names in the list, cents

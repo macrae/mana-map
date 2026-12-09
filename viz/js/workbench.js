@@ -91,12 +91,14 @@
     return tag ? '<span class="wb-stamp">' + esc(tag) + '</span>' : '';
   }
 
-  /* What is left for the chip row once the version has moved onto the art: the
-   * pull list, which is an ERRAND rather than an identity. */
+  /* What is left for the chip row once the version has moved onto the art: how
+   * far the working list has drifted from the SLEEVED one (2026-12-09). The
+   * digital list is the definition the pilot sleeves from, so the chip says the
+   * two differ — never what to buy or which box a card is in. */
   function lockChips(paper) {
     if (!paper || paper.unresolved || paper.in_sync) return '';
     var d = paper.drift || { pull: [], add: [] };
-    return chip('pull ' + d.pull.length + ' · add ' + d.add.length, 'warn');
+    return chip('vs sleeved: ' + d.pull.length + ' out · ' + d.add.length + ' in', 'warn');
   }
 
   /* AN OPEN PROPOSAL, which the landing page could not see at all. A branch
@@ -945,8 +947,7 @@
   /* One verb, then a full reload.
    *
    * RELOAD RATHER THAN PATCHING THE PAGE'S OWN STATE. Archiving a deck rewrites
-   * `info.json` AND the manifest AND — through `deck_is_apart` — what every
-   * other deck's branch pull list says about whose cards are free. A page that
+   * `info.json` AND the manifest. A page that
    * moved one card between two racks in memory would be showing a fleet that
    * no longer matches the artifacts it claims to render, which is the whole
    * failure this surface exists to end.

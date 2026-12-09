@@ -14,7 +14,7 @@ from datetime import date, datetime
 from urllib.parse import urlsplit
 
 from manamap.pilot.common import deck_dir, load_json, report_errors
-from manamap.pilot.prices import ALLOWED_HOSTS, ARTIFACT, SOURCES
+from manamap.pilot.prices import ALLOWED_HOSTS, ARTIFACT, MARKETS, SOURCES
 from manamap.pilot.prices import _totals as prices_totals
 
 REQUIRED = ("slug", "branch", "as_of", "source", "currency", "decklist_sha256",
@@ -77,6 +77,17 @@ def validate(slug, branch, doc, deck_names=None):
             if not _is_cents(row.get(k)):
                 errors.append(f"cards[{name!r}].{k} {row.get(k)!r} is not a non-negative "
                               f"integer or null")
+        mk = row.get("markets")
+        if mk is not None:
+            if not isinstance(mk, dict):
+                errors.append(f"cards[{name!r}].markets is not a dict")
+            else:
+                for k, v in mk.items():
+                    if k not in {key for key, _ in MARKETS}:
+                        errors.append(f"cards[{name!r}].markets has an unknown market {k!r}")
+                    elif not _is_cents(v):
+                        errors.append(f"cards[{name!r}].markets.{k} {v!r} is not a "
+                                      f"non-negative integer or null")
         qty = row.get("quantity")
         if not (isinstance(qty, int) and not isinstance(qty, bool) and qty >= 1):
             errors.append(f"cards[{name!r}].quantity {qty!r} is not a positive integer")

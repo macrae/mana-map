@@ -134,7 +134,10 @@ def test_the_manapool_document_has_the_shape_the_readers_quote(fake_deck, monkey
     assert doc["slug"] == "fixture" and doc["branch"] is None
     assert doc["as_of"] == date.today().isoformat()
     assert doc["decklist_sha256"] == "0" * 64
-    sol = doc["cards"]["Sol Ring"]
+    sol = dict(doc["cards"]["Sol Ring"])
+    # THE OTHER MARKETS RIDE BESIDE THE SOURCE (2026-12-09): TCGplayer and Cardmarket
+    # from the same Scryfall collection, never summed into the totals below.
+    assert set(sol.pop("markets")) == {"tcgplayer_usd", "cardmarket_eur"}
     assert sol == {"scryfall_id": SID_A, "printing": "(C20) 232", "nm_cents": 199,
                    "lp_cents": 150, "foil_cents": 1200, "quantity": 1, "note": None,
                    "url": "https://manapool.com/card/c20/232/sol-ring"}
@@ -155,7 +158,7 @@ def test_the_manapool_document_has_the_shape_the_readers_quote(fake_deck, monkey
     assert get[0][1] == config.MANAPOOL_API_BASE + config.MANAPOOL_PRICES_PATH
     assert get[0][2]["headers"] == {config.MANAPOOL_TOKEN_HEADER: "sekrit-token",
                                     config.MANAPOOL_EMAIL_HEADER: "pilot@example.com"}
-    # Windfall had no scryfall_id, so ONE collection POST resolved it.
+    # ONE collection POST: it resolved Windfall (no scryfall_id) and read the markets.
     assert len([c for c in s.calls if c[0] == "post"]) == 1
     assert not validate_prices.validate("fixture", None, doc,
                                         {c["name"] for c in CARDS["cards"]})
@@ -365,3 +368,15 @@ def test_scryfall_id_is_shaped_in_and_is_not_agent_semantic(tmp_path):
     after.write_text(json.dumps({"cards": [shaped]}))
     assert cards_semantic_digest(before) == cards_semantic_digest(after), (
         "the new key invalidates every agent routine on the next fetch")
+
+
+def test_a_bad_market_figure_is_refused():
+    row = {"scryfall_id": None, "printing": None, "nm_cents": 1, "lp_cents": None,
+           "foil_cents": None, "url": None, "quantity": 1, "note": None,
+           "markets": {"tcgplayer_usd": "1.99", "ebay": 5}}
+    full = {"slug": "x", "branch": None, "as_of": "2026-12-09", "source": "scryfall",
+            "currency": "USD", "decklist_sha256": "0" * 64, "cards": {"A": row},
+            "total_cents": 1, "total_nm_cents": 1, "missing": []}
+    errors = validate_prices.validate("x", None, full, None)
+    assert any("tcgplayer_usd" in e for e in errors)
+    assert any("unknown market 'ebay'" in e for e in errors)

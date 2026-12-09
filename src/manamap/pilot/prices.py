@@ -142,6 +142,7 @@ def scryfall_prices(cards, session=None):
         for sc in doc.get("data") or []:
             prices = sc.get("prices") or {}
             row = {"usd": prices.get("usd"), "usd_foil": prices.get("usd_foil"),
+                   "eur": prices.get("eur"),
                    "id": sc.get("id"), "set": sc.get("set"),
                    "collector_number": sc.get("collector_number"),
                    "name": sc.get("name"), "uri": sc.get("scryfall_uri")}
@@ -206,6 +207,20 @@ def _scryfall_row(card, sc):
         "quantity": int(card.get("quantity") or 1),
         "note": None if sc.get("usd") is not None else "foil listing only",
     }, sid
+
+
+#: The marketplaces Scryfall reports for a printing, and the key each lands under.
+#: EUR stays EUR: converting it would be a number nobody quoted.
+MARKETS = (("tcgplayer_usd", "usd"), ("cardmarket_eur", "eur"))
+
+
+def markets(sc):
+    """`{tcgplayer_usd, cardmarket_eur}` in cents (or None) for one Scryfall row.
+
+    Informational, beside the chosen source: never summed into the totals, which stay
+    one source's figures so a total is never a mix of two marketplaces.
+    """
+    return {key: _dollars_to_cents(sc.get(field)) for key, field in MARKETS}
 
 
 def _row_nm(row):
@@ -305,8 +320,10 @@ def build(slug, branch=None, source="auto", session=None):
                 "above); run with --source scryfall.")
     used = "manapool" if feed is not None else "scryfall"
 
-    need_scryfall = used == "scryfall" or any(not c.get("scryfall_id") for c in cards)
-    sc_map = scryfall_prices(cards, session=session) if need_scryfall else {}
+    # ALWAYS READ NOW (2026-12-09, roadmap Story 11.2): Scryfall's collection carries
+    # TCGplayer (`usd`) and Cardmarket (`eur`) beside whatever the source is, so every
+    # row can show the marketplaces side by side. One cached POST per 75 cards.
+    sc_map = scryfall_prices(cards, session=session)
 
     by_name = {}
     if feed is not None:
@@ -352,6 +369,8 @@ def build(slug, branch=None, source="auto", session=None):
         else:
             if card.get("foil"):
                 row["foil"] = True
+            if sc:
+                row["markets"] = markets(sc)
             out_cards[card["name"]] = row
 
     extra = {"feed_as_of": feed_meta["as_of"]} if used == "manapool" and feed_meta.get("as_of") else {}
@@ -427,11 +446,15 @@ def print_report(doc):
     print(f"  {len(doc['cards'])} priced, {len(doc['missing'])} missing; total at NM "
           f"{_dollars(doc['total_cents'])} (every copy), {_dollars(doc['total_nm_cents'])} "
           f"(one of each)")
-    print("  top 10 by NM price:")
+    print(f"  top 10 by NM price:{'':22}{doc['source']:>10}  {'TCGplayer':>10}  {'Cardmarket':>10}")
     for _line, name, r in sorted(rows, key=lambda t: -(t[2].get("nm_cents") or 0))[:10]:
         qty = f" x{r['quantity']}" if r.get("quantity", 1) > 1 else ""
         note = f"   ({r['note']})" if r.get("note") else ""
-        print(f"    {name[:36]:38} {_dollars(r.get('nm_cents')):>10}{qty:4}  "
+        mk = r.get("markets") or {}
+        eur = mk.get("cardmarket_eur")
+        print(f"    {name[:36]:38} {_dollars(r.get('nm_cents')):>10}  "
+              f"{_dollars(mk.get('tcgplayer_usd')):>10}  "
+              f"{'—' if eur is None else f'€{eur / 100:,.2f}':>10}{qty:4}  "
               f"{r.get('printing') or '':12}{note}")
     if doc["missing"]:
         print(f"  no listing ({len(doc['missing'])}): " + ", ".join(doc["missing"][:12])

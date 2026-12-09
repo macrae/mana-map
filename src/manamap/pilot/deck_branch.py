@@ -1464,6 +1464,27 @@ def delete(slug, branch, force=False):
     return {"slug": slug, "branch": branch, "deleted": str(path)}
 
 
+def unpinned(entries):
+    """The names in a parsed list with no exact printing (set and collector number)."""
+    return [e["name"] for e in entries if not e.get("set")]
+
+
+def pin_warnings(entries):
+    """MAIN MEANS SLEEVED, WITH EXACT PRINTINGS (2026-12-09, roadmap Story 11.4).
+
+    A WARNING for now, not a refusal: on the day it landed most of the fleet was
+    unpinned (sharknado 99 of 99) and three merges were waiting, so refusing would
+    have blocked them all on data entry. It becomes a refusal once a card-scanner
+    export can be loaded (`art`), which is the quick way the backlog asks for.
+    """
+    names = unpinned(entries)
+    if not names:
+        return []
+    shown = ", ".join(names[:8]) + (f" … +{len(names) - 8}" if len(names) > 8 else "")
+    return [f"{len(names)} card(s) not pinned to an exact printing: {shown} — main is "
+            f"the sleeved deck; pin them with `manamap pilot art`"]
+
+
 def merge(slug, branch, write=False, run_chain=True):
     """Make the branch the deck's list. Refuses what it cannot honestly apply.
 
@@ -1479,7 +1500,8 @@ def merge(slug, branch, write=False, run_chain=True):
     if protected.names(slug):
         blocking += protected.refusals(slug, diff(slug, branch).get("out") or [])
     out = {"slug": slug, "branch": branch, "blocking": blocking,
-           "warnings": checked["warnings"], "written": False}
+           "warnings": list(checked["warnings"]) + pin_warnings(checked["entries"]),
+           "written": False}
     if blocking or not write:
         return out
     # A BACKUP FIRST, the way `check_in.apply` does. Merge overwrites the deck's

@@ -755,3 +755,15 @@ def test_an_open_branch_can_be_re_aimed_and_a_proposed_or_merged_one_cannot(mode
     with pytest.raises(SystemExit, match="merged"):
         deck_branch.reaim("md", "b", "stall <= 0.2")
     assert "objective" in deck_branch.MUTATES_THE_DOSSIER
+
+
+def test_merge_names_the_cards_not_pinned_to_a_printing():
+    """Main means sleeved, with exact printings (2026-12-09, roadmap 11.4): a merge
+    says which cards carry no set and number. A warning until scanner import lands."""
+    from manamap.pilot import deck_branch
+    entries = [{"name": "Sol Ring", "set": "c20", "collector_number": "232"},
+               {"name": "Island"}, {"name": "Windfall"}]
+    assert deck_branch.unpinned(entries) == ["Island", "Windfall"]
+    (w,) = deck_branch.pin_warnings(entries)
+    assert w.startswith("2 card(s) not pinned") and "Island, Windfall" in w
+    assert deck_branch.pin_warnings(entries[:1]) == []

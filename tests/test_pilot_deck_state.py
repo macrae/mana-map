@@ -247,25 +247,3 @@ def test_no_tracked_deck_is_both_dead_and_sleeved():
     assert checked >= 8
 
 
-@pytest.mark.regression
-def test_the_holder_report_reads_the_path_the_artifact_actually_uses():
-    """A REPORT THAT IS SILENT LOOKS EXACTLY LIKE A REPORT WITH NOTHING TO SAY.
-
-    `holders` first read a top-level `cost` key on `net_change.json`. There is
-    none — the block lives at `recommendation.cost` — so it returned [] for every
-    deck and printed nothing, while Edgar's `bloodline-v4` was `mergeable: false`
-    on "unsleeve The Ozolith from kianne", a deck that has never existed in paper.
-    Caught by deleting kianne and noticing the report say nothing about a claim
-    that had been read out of the same file by hand ten minutes earlier.
-
-    Driven against the real committed artifact rather than a fixture: the point
-    is the SHAPE on disk, and a fixture would have re-encoded the wrong guess.
-    """
-    branch = DECKS / "edgar-vampires" / "branches" / "bloodline-v4" / "net_change.json"
-    if not branch.exists():
-        pytest.skip("bloodline-v4 has been merged or deleted")
-    doc = json.loads(branch.read_text())
-    rows = ((doc.get("recommendation") or {}).get("cost") or {}).get("must_unsleeve")
-    assert rows is not None, (
-        "net_change.json no longer carries recommendation.cost.must_unsleeve — "
-        "deck_delete.holders reads that path and would go silent again")

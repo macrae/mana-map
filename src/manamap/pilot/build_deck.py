@@ -20,7 +20,7 @@ Deterministic: same brief, same artifacts, same plan, byte for byte.
 
 MAP OF THIS FILE (in order):
   BriefError / scaffold_brief / load_brief  write and sanity-check `brief.json`.
-  deck_printings / resolve_pool  the owned printing per name; the names a build
+  deck_printings / resolve_pool  the pinned printing per name; the names a build
                     may draw from (a named pool, or None for the whole format).
   commander_identity / resolve_partner  the identity licensed, and a Partner pair.
   role_group / candidate_pool  the budget line a card fills; the HARD filters

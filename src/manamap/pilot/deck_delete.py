@@ -87,34 +87,6 @@ def blockers(slug, base=None):
     return out
 
 
-def holders(slug):
-    """Other decks' branch pull lists that currently name this deck as a holder.
-
-    NOT A REFUSAL — a report. When the cards physically exist the right verb was
-    archive, and `blockers` already catches that (a deck whose cards exist was
-    sleeved). When they never existed, every one of these rows was wrong the
-    whole time and deleting the deck is what corrects them. Either way the pilot
-    should see the number before they act, and re-run `net-change` after.
-    """
-    out = []
-    for deck in sorted((DATA_DIR / "decks").iterdir()):
-        if not deck.is_dir() or deck.name == slug:
-            continue
-        for branch in sorted((deck / "branches").glob("*")):
-            # `recommendation.cost`, NOT `cost`. The first cut read a top-level
-            # `cost` key that does not exist, so this returned nothing on every
-            # deck and printed nothing — a report that looks correct because it
-            # is silent. Caught by deleting kianne, whose holder claim I had read
-            # out of the same file by hand ten minutes earlier.
-            doc = load_json(branch / "net_change.json", {})
-            cost = (doc.get("recommendation") or {}).get("cost") or {}
-            named = [r["name"] for r in (cost.get("must_unsleeve") or [])
-                     if slug in (r.get("decks") or [])]
-            if named:
-                out.append((deck.name, branch.name, named))
-    return out
-
-
 def delete(slug, force=False):
     base = deck_dir(slug)
     if not base.is_dir():
@@ -128,7 +100,6 @@ def delete(slug, force=False):
             f"`manamap pilot deck-state {slug} retire` keeps it and moves it to "
             f"the archive rack.")
 
-    claims = holders(slug)
     paths = [base]
 
     # `git rm -r --cached` then remove, rather than `git rm -rf`: the latter
@@ -144,12 +115,8 @@ def delete(slug, force=False):
     print(f"{slug}: DELETED " + ", ".join(rel))
     if why:
         print("  --force overrode: " + "; ".join(w.split(" — ")[0] for w in why))
-    for deck, branch, names in claims:
-        print(f"  {deck}/{branch} named this deck as the holder of "
-              f"{', '.join(names)} — re-run `manamap pilot regen --only net-change`")
     print(f"  staged, NOT committed. Undo:  git checkout HEAD -- {' '.join(rel)}")
     print(f"  after committing:             git show HEAD~1:data/decks/{slug}/decklist.txt")
-    return claims
 
 
 def main(args):
