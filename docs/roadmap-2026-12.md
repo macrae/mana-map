@@ -57,7 +57,7 @@ needs a DAG object. They are one file (a routes module under src/manamap/jarvis/
 ## Progress
 
 - **2026-12-09, Phase 1, day one.**
-  - **A. Hosting:** `make site` / `deploy` / `site-check` are built (`hosting.md`); waiting on Sean's Cloudflare account.
+  - **A. Hosting:** `make site` / `deploy` / `site-check` are built (`hosting.md`). seanmacrae.com is off Bluehost: DNS is on Cloudflare, the personal site is a Worker, and the registrar transfer is in flight. Mana Map's own cutover is Phase 5.
   - **B. Jarvis audit:** done (`audit-2026-12-09.md`).
   - **C. Corpus refresh:** the heavy half is scripted for tonight (`tools/refresh_overnight.sh`).
   - **D. KPIs:** the `kpis` key is validated, and coverage history is read from the studies. The drafts per deck wait on Sean.

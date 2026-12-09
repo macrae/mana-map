@@ -1,7 +1,8 @@
 # Hosting — the public Mana Map on Cloudflare (roadmap 6.1, 6.2)
 
-*2026-12-09. Today the site is GitHub Pages serving the repo root at
-manamap.seanmacrae.com (`CNAME`). This page is the move to Cloudflare Pages.*
+*2026-12-09. Today Mana Map is GitHub Pages serving the repo root at
+manamap.seanmacrae.com (`CNAME`); the domain itself is already on Cloudflare. This page
+is Mana Map's move to Cloudflare Pages.*
 
 **The public site is hosted data, nothing else.** Visitors browse and explore. There is
 no chat, no `/api` and no model call; agents and Jarvis stay on the Mac. `serve.py`'s
@@ -29,16 +30,16 @@ local API is never deployed.
 
 On 2026-12-09 the build came to 1,343 files, 123 MB in total; the largest file is 21 MB.
 
-## Sean's steps (once)
+## Where the domain stands (2026-12-09)
 
-1. Create a Cloudflare account.
-2. Move the seanmacrae.com nameservers from Bluehost to Cloudflare: Cloudflare's "Add a
-   site" gives two nameservers, which go in Bluehost's domain settings. The
-   registration can stay at Bluehost. Cloudflare copies the existing DNS records, so
-   the current subdomain keeps working until the cutover.
-3. Export the WordPress site to static files (the Simply Static plugin, or similar) for
-   the personal site's own Pages project.
-4. Run `npx wrangler login` once on the Mac.
+The move off Bluehost is done, except for the registrar transfer that is in flight.
+- **DNS** is on Cloudflare (nameservers `kristina` / `will`). The zone holds five records:
+  - the two the Worker made for the root and `www`;
+  - `manamap` CNAME `macrae.github.io`, DNS only;
+  - `v=spf1 -all` and a DMARC `p=reject`, because nothing sends mail as @seanmacrae.com.
+- **The personal site** (repo `~/seanmacrae.com`) is a Cloudflare **Worker**, `seanmacrae-com`, serving that repo's `docs/`. Its own `DEPLOY.md` covers it.
+- **The registrar** transfer to Cloudflare was submitted on 2026-12-09, at $11.17 a year. Bluehost renews nothing; its plan lapses on 2027-02-05.
+- **Mana Map is still GitHub Pages** until the cutover below. `npx wrangler login` is already done on the Mac.
 
 ## Deploy and check
 
