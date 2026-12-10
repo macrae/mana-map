@@ -56,3 +56,14 @@
 .jb-job { flex-wrap: nowrap; }
 .jb-job .jb-label { white-space: nowrap; }
 .jb-job .jb-dim { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+
+/* ── The terminal (2026-12-10): a real Claude Code session, drawn by xterm.js ── */
+.jb-term { border: 1px solid var(--rule); border-radius: var(--radius); background: #000; overflow: hidden; margin-bottom: 14px; }
+.jb-term[data-state="live"] { border-color: rgba(227, 197, 107, .45); }
+.jb-term-bar { display: flex; align-items: center; gap: 12px; padding: 9px 14px; border-bottom: 1px solid var(--rule); }
+.jb-term-bar .caps { flex: 1; }
+.jb-term-btn { font-family: var(--mono); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; cursor: pointer;
+  color: var(--ink); background: none; border: 1px solid var(--rule); border-radius: 999px; padding: 6px 12px; }
+.jb-term-btn:hover { border-color: var(--phosphor); }
+.jb-term-screen { height: min(62vh, 620px); padding: 10px 6px 6px 12px; }
+.jb-term[data-state="idle"] .jb-term-screen { height: 0; padding: 0; overflow: hidden; }

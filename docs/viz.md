@@ -2539,6 +2539,18 @@ a pair counted twice).
 
 ## The diagnostics board (2026-12-09, roadmap Epic 8) — local only
 
+**The terminal (2026-12-10).** Above the board the page holds a real terminal: `manamap serve`
+keeps ONE `claude` session in a pseudo-terminal at the repo root (`src/manamap/term.py`) and
+`viz/js/jarvis-term.js` draws it with xterm.js (vendored, MIT, in `viz/vendor/xterm/`; local
+only, never part of `make site`). Type `/jarvis …` as in any terminal. Nothing starts on page
+load: a running session is attached to and its recent screen replayed, a new one starts on the
+button. The page types INTO the session and cannot choose what runs (`term.COMMAND` is fixed on
+the server); the six `/api/term/*` calls are POST-only behind the same Host and Origin checks as
+the rest of `/api`. The session is the pilot's own Claude Code, with his settings and
+permission mode: anything that can reach `/api` on this machine can type into it, which is why
+the server binds to 127.0.0.1 and must stay there. Tests: `tests/test_term.py`,
+`tests/test_viz_jarvis_term.py` (a harmless shell stands in for `claude`).
+
 `viz/jarvis.html` reads one thing, `/api/diagnostics` (`src/manamap/diagnostics.py`, served by
 `manamap serve`, polled every 3 s while the tab is visible), and computes nothing:
 

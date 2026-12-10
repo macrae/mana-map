@@ -35,7 +35,7 @@ the deletions is in (2026-10-09); nothing old is deleted until every deck's cont
 (`viz/library.html`) and the embedding-space appendix (`viz/spaces.html`) — all rendering
 committed artifacts, figures with their intervals. An eighth, **local only**, is Jarvis's
 diagnostics board (`viz/jarvis.html`, 2026-12-09): live jobs, the routes as a graph, agent SLAs
-and open findings from `manamap serve`'s `/api/diagnostics`. **Only the card viewer is published** (`viz/viewer/`, built by `make site`, live at seanmacrae.com/manamap/ since 2026-12-10 as its own Cloudflare Worker; `make deploy` on the pilot's word, `docs/hosting.md`; GitHub Pages is off): every page named here is the pilot's bench and stays local; `site.audit` fails a build that ships one. The
+and open findings from `manamap serve`'s `/api/diagnostics`. Since 2026-12-10 it also holds **the Jarvis terminal**: one real `claude` session in a pty kept by `manamap serve` (`src/manamap/term.py`, xterm.js vendored in `viz/vendor/`), and the bench's map links go through `viz/map.html` to the viewer. **Only the card viewer is published** (`viz/viewer/`, built by `make site`, live at seanmacrae.com/manamap/ since 2026-12-10 as its own Cloudflare Worker; `make deploy` on the pilot's word, `docs/hosting.md`; GitHub Pages is off): every page named here is the pilot's bench and stays local; `site.audit` fails a build that ships one. The
 **The deck page is the one place a deck is read** (2026-11-22): the rendered Pilot's Operating
 Handbook (`manuals/p/`) was retired, its data kept; the magazine before it was **deleted
 2026-09-13** (record: `docs/gotchas-magazine-legacy.md`).

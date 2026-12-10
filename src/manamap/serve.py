@@ -1896,7 +1896,22 @@ ENDPOINTS = {
     "branch/axes": (_branch_axes, {"slug": _str}),
     # The diagnostics board (viz/jarvis.html, local only): jobs, routes, SLA, findings.
     "diagnostics": (lambda: __import__("manamap.diagnostics", fromlist=["board"]).board(), {}),
+    # THE JARVIS TERMINAL (2026-12-10): one real `claude` session in a pty, shown by
+    # viz/jarvis.html. The command is fixed in `manamap.term`; a caller types into the
+    # session and can never choose what runs. None of these is GETTABLE.
+    "term/state": (lambda: _term().state(), {}),
+    "term/open": (lambda cols=120, rows=32, fresh=False: _term().open_(cols, rows, fresh),
+                  {"cols": _int, "rows": _int, "fresh": bool}),
+    "term/read": (lambda offset=0, wait=None: _term().read(offset, wait), {"offset": _int, "wait": float}),
+    "term/write": (lambda data="": _term().write(data), {"data": _str}),
+    "term/resize": (lambda cols=120, rows=32: _term().resize(cols, rows), {"cols": _int, "rows": _int}),
+    "term/close": (lambda: _term().close(), {}),
 }
+
+
+def _term():
+    from manamap import term
+    return term
 
 
 def call(name, payload):
