@@ -95,6 +95,7 @@ def test_the_gate_holds_the_export_to_the_records(store, monkeypatch, capsys):
     assert any("not what the records render" in e for e in validate_outclassed.validate()[0])
 
 
+@pytest.mark.regression          # reads the TRACKED records; the unit tier runs on an empty data dir
 def test_the_tracked_export_is_what_the_tracked_records_render():
     path = ROOT / "data" / "outclassed" / "validated.json"
     if not path.exists():
