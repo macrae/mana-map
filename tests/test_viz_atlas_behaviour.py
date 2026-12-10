@@ -1231,3 +1231,47 @@ def test_the_bare_landing_arrives_somewhere_in_the_atlas(browser, viz_server):
         assert page.js_errors == []
     finally:
         page.close()
+
+
+def _bare_canvas_point(page):
+    """A point whose top element is the atlas canvas: a region label takes the
+    pointer, so a wheel aimed through one never reaches the map."""
+    return page.evaluate("""() => {
+        for (let y = 200; y < 800; y += 37) for (let x = 100; x < 900; x += 41) {
+            const e = document.elementFromPoint(x, y);
+            if (e && e.classList.contains('map-canvas')) return [x, y];
+        } return null; }""")
+
+
+def test_the_atlas_zooms_and_pans_smoothly(canvas_page):
+    """Roadmap 9.6. A trackpad pinch (a ctrl+wheel) zooms — the atlas's pointer filter
+    used to refuse it; a wheel notch glides over several frames and lands exactly where
+    d3's own step would; a drag released while moving keeps moving."""
+    page = canvas_page
+    page.wait_for_function("() => !matchMedia('(prefers-reduced-motion: reduce)').matches")
+    pt = _bare_canvas_point(page)
+    assert pt, "no bare canvas to aim at"
+    k = "d3.zoomTransform(document.querySelector('.map-canvas')).k"
+    idle(page)
+
+    k0 = page.evaluate(k)
+    page.mouse.move(*pt)
+    page.keyboard.down("Control"); page.mouse.wheel(0, -40); page.keyboard.up("Control")
+    page.wait_for_function(f"() => {k} > {k0} * 1.2", timeout=5_000)
+
+    k1 = page.evaluate(k)
+    page.mouse.wheel(0, -100)
+    page.wait_for_timeout(30)
+    mid = page.evaluate(k)
+    page.wait_for_timeout(800)
+    k2 = page.evaluate(k)
+    assert k1 < mid < k2, f"the notch did not glide: {k1} -> {mid} -> {k2}"
+    assert abs(k2 / k1 - 2 ** 0.2) < 0.01, "a notch should land where d3's own step does"
+
+    page.mouse.move(*pt); page.mouse.down()
+    page.mouse.move(pt[0] + 300, pt[1], steps=6); page.mouse.up()
+    x_up = page.evaluate("d3.zoomTransform(document.querySelector('.map-canvas')).x")
+    page.wait_for_timeout(400)
+    x_later = page.evaluate("d3.zoomTransform(document.querySelector('.map-canvas')).x")
+    assert x_later - x_up > 5, "a flung drag stopped dead on release"
+    assert page.js_errors == []

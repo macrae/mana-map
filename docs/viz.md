@@ -2516,3 +2516,18 @@ destination. `MM.arrive({region})` / `MM.arrive({card})` pin one;
 `test_the_bare_landing_arrives_somewhere_in_the_atlas` holds it (proven red against the old
 Discover landing and against an Escape that ignores the banner). Cost: the bare landing now
 waits on the projection (2.9 MB gz) rather than Discover's 0.56 MB.
+
+## Smoother zoom and pan (2026-12-09, roadmap 9.6)
+
+`Stage.camera` (both the atlas and the graph) owns the wheel now, and eases two motions d3-zoom
+applied in one frame. **A mouse-wheel notch** (deltaMode lines, or |deltaY| ≥ 50) sets a target
+scale and closes 30% of the remaining log-distance each frame about the pointer, landing exactly
+where d3's own step would (2^0.2 per 100); a trackpad's stream of small deltas is applied directly,
+since easing it again only adds lag. **A drag released while moving glides** and decays 0.9 a
+frame; a pointer that stopped (> 80 ms) before release does not. Both pass the originating event
+through d3, so `onZoom` still reads them as the pilot's (the graph's camera-ownership rule). A
+press, a wheel or any programmatic move (a `start` with no source event) stops motion in flight;
+reduced motion gets the instant behaviour back. **Fixed on the way: a trackpad pinch never zoomed
+the atlas** — its pointer filter (`!ev.ctrlKey && !ev.button`, for ctrl-click) refused the
+ctrl+wheel a pinch arrives as. A caller's filter now applies to pointers only. Measured: a pinch
+took the fitted width 82.8 → 47.6. `test_the_atlas_zooms_and_pans_smoothly`, proven red three ways.

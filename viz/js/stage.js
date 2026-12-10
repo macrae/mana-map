@@ -85,8 +85,114 @@ window.Stage = (function () {
         // that auto-fit need it to stop competing with the user.
         opts.onZoom(transform, !!ev.sourceEvent);
       });
-    if (opts.filter) behaviour.filter(opts.filter);
+    /* A CALLER'S FILTER IS FOR POINTERS, NEVER FOR THE WHEEL. The atlas passed
+     * `!ev.ctrlKey && !ev.button`, written for ctrl-click, and a trackpad PINCH arrives
+     * as a wheel event with ctrlKey set — so pinch-to-zoom on the atlas was dead
+     * (measured 2026-12-09: a ctrl+wheel moved the camera not at all). d3's own default
+     * lets a ctrl+wheel through for exactly this reason; the wheel is ours now anyway. */
+    const pointerFilter = opts.filter || function (ev) { return !ev.ctrlKey && !ev.button; };
+    behaviour.filter(function (ev) { return ev.type === 'wheel' ? false : pointerFilter(ev); });
     d3.select(canvas).call(behaviour);
+
+    /* ── Smoothing (2026-12-09, roadmap 9.6) ─────────────────────────────
+     *
+     * Two motions d3-zoom applies in one frame, eased here. Both pass the ORIGINATING
+     * event through d3 (`scaleTo`/`translateBy`'s fourth argument), so `onZoom` still
+     * reads them as the user's — the camera-ownership rule the graph's follow camera
+     * depends on. Reduced motion gets d3's instant behaviour back.
+     *
+     *   WHEEL: a mouse-wheel notch (deltaMode lines, or |deltaY| >= 50) jumped ~15% in
+     *   one frame. It now sets a TARGET scale, and each frame closes 30% of the
+     *   remaining log-distance about the pointer — several notches compound into one
+     *   glide. A trackpad's stream of small deltas is already smooth and is applied
+     *   directly: easing it again only adds lag.
+     *   RELEASE: a drag released while moving keeps moving and decays (0.9 a frame), the
+     *   way every map the pilot uses behaves. Any new press, wheel or programmatic move
+     *   stops it. */
+    const sel = d3.select(canvas);
+    const reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    const extent = behaviour.scaleExtent();
+    let wheelTarget = null, wheelAt = null, wheelEvent = null, wheelRaf = 0;
+    let glideRaf = 0;
+    const samples = [];
+
+    function stopMotion() {
+      if (wheelRaf) cancelAnimationFrame(wheelRaf);
+      if (glideRaf) cancelAnimationFrame(glideRaf);
+      wheelRaf = glideRaf = 0;
+      wheelTarget = null;
+    }
+
+    function wheelStep() {
+      wheelRaf = 0;
+      if (wheelTarget == null) return;
+      const k = transform.k;
+      const gap = Math.log(wheelTarget / k);
+      const next = Math.abs(gap) < 0.002 ? wheelTarget : k * Math.exp(gap * 0.3);
+      behaviour.scaleTo(sel, next, wheelAt, wheelEvent);
+      if (next === wheelTarget) { wheelTarget = null; return; }
+      wheelRaf = requestAnimationFrame(wheelStep);
+    }
+
+    canvas.addEventListener('wheel', function (ev) {
+      if (opts.filter && !ev.ctrlKey && !opts.filter(ev)) return;
+      ev.preventDefault();
+      if (glideRaf) { cancelAnimationFrame(glideRaf); glideRaf = 0; }
+      // d3-zoom's own default wheelDelta, so a notch lands where it always did.
+      const delta = -ev.deltaY * (ev.deltaMode === 1 ? 0.05 : ev.deltaMode ? 1 : 0.002)
+                    * (ev.ctrlKey ? 10 : 1);
+      const at = d3.pointer(ev, canvas);
+      const notch = ev.deltaMode === 1 || Math.abs(ev.deltaY) >= 50;
+      if (reduced || !notch || document.hidden) {
+        wheelTarget = null;
+        behaviour.scaleBy(sel, Math.pow(2, delta), at, ev);
+        return;
+      }
+      const base = wheelTarget == null ? transform.k : wheelTarget;
+      wheelTarget = Math.max(extent[0], Math.min(extent[1], base * Math.pow(2, delta)));
+      wheelAt = at;
+      wheelEvent = ev;
+      if (!wheelRaf) wheelRaf = requestAnimationFrame(wheelStep);
+    }, { passive: false });
+
+    behaviour.on('start.smooth', function (ev) {
+      const se = ev.sourceEvent;
+      // No source event is a PROGRAMMATIC move — canvas.js and force.js call
+      // `behaviour.transform` directly as well as through `set` — and it outranks any
+      // motion in flight. Our own glide and wheel steps always carry their event.
+      if (!se) { stopMotion(); return; }
+      if (se.type === 'mousedown' || se.type === 'touchstart') {
+        stopMotion();
+        samples.length = 0;
+      }
+    });
+    behaviour.on('zoom.smooth', function (ev) {
+      const se = ev.sourceEvent;
+      if (!se || (se.type !== 'mousemove' && se.type !== 'touchmove')) return;
+      samples.push({ t: performance.now(), x: ev.transform.x, y: ev.transform.y });
+      if (samples.length > 8) samples.shift();
+    });
+    behaviour.on('end.smooth', function (ev) {
+      const se = ev.sourceEvent;
+      if (reduced || document.hidden || !se || (se.type !== 'mouseup' && se.type !== 'touchend')) return;
+      const now = performance.now();
+      const last = samples[samples.length - 1];
+      // A pointer that STOPPED before letting go is placing the map, not flinging it.
+      if (!last || now - last.t > 80) { samples.length = 0; return; }
+      const recent = samples.filter(function (s) { return last.t - s.t <= 100; });
+      samples.length = 0;
+      if (recent.length < 2) return;
+      const a = recent[0], b = last;
+      const dt = Math.max(b.t - a.t, 1);
+      let vx = (b.x - a.x) / dt * 16, vy = (b.y - a.y) / dt * 16;   // px per frame
+      if (Math.hypot(vx, vy) < 2) return;
+      (function glide() {
+        vx *= 0.9; vy *= 0.9;
+        if (Math.hypot(vx, vy) < 0.3) { glideRaf = 0; return; }
+        behaviour.translateBy(sel, vx / transform.k, vy / transform.k, se);
+        glideRaf = requestAnimationFrame(glide);
+      })();
+    });
     /* d3-zoom binds its own `dblclick.zoom`, which zooms in one step on every double
      * click. A surface that gives double-click a meaning of its own — the graph expands
      * a card's neighbours — has to take it back, and the right place is here, beside the
@@ -102,7 +208,7 @@ window.Stage = (function () {
      * camera passes its target and settles back, which reads as physical rather than
      * mechanical on a surface that is itself moving. */
     function set(t, animate, ease) {
-      const sel = d3.select(canvas);
+      stopMotion();     // a programmatic move outranks a glide or a wheel in flight
       if (!animate) { sel.call(behaviour.transform, t); return; }
       const tr = sel.transition().duration(animate === true ? 450 : animate);
       if (ease) tr.ease(ease);
