@@ -1,9 +1,14 @@
-/* THE STAR-CHART TERMINAL (2026-12-09, roadmap 9.7) — the atlas's tokens. The other
- * six pages read the same values out of tokens.css; this page loads mana-map.css alone. */
+/* THE VIEWER'S SKIN (2026-12-10) — the atlas's tokens. The other bench pages read the
+ * same values out of tokens.css; this page loads mana-map.css alone, so they are mirrored. */
 :root {
-  --paper: #07080c; --panel: #0d0f15; --panel-hi: #141720; --rule: #262a34;
-  --ink: #e6dcc0; --ink-soft: #8f8670; --phosphor: #e0c973;
+  --paper: #000; --panel: rgba(16, 16, 19, .78); --panel-hi: rgba(30, 30, 34, .86);
+  --rule: rgba(239, 230, 207, .14);
+  --ink: #efe6cf; --ink-soft: #8d8672; --phosphor: #e3c56b;
   --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --void: var(--paper); --fg: var(--ink); --dim: var(--ink-soft); --faint: #4a4638;
+  --gold: var(--phosphor); --teal: #6fd0c8; --glass: rgba(10, 10, 12, .72); --ink-2: #000;
+  --serif: "Instrument Serif", Georgia, serif; --display: var(--serif); --condensed: var(--mono);
+  --ease: cubic-bezier(.2, .8, .2, 1); --radius: 12px;
 }
 /* ── Reset & Base ─────────────────────────────────────────────────────── */
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -840,12 +845,13 @@ body { background: #090a0d; color: #e9e4d7; font-family: system-ui, -apple-syste
    Global navigation and the library live here; page-specific actions stay in
    the page's own `.head-links`, because those are about the thing you are
    looking at rather than about where you are. */
-.shell { display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap;
-  padding: 9px 22px; border-bottom: 1px solid var(--rule, #11141a);
+.shell { display: flex; align-items: baseline; gap: 20px; flex-wrap: wrap;
+  padding: 12px 26px 11px; border-bottom: 1px solid var(--rule, #11141a);
   background: var(--ink-2, #040406); font-family: var(--condensed, inherit);
-  font-size: 0.74rem; letter-spacing: 0.06em; text-transform: uppercase; }
-.shell-brand { font-family: var(--display, inherit); letter-spacing: 0.02em;
-  color: var(--gold, #c4a747); text-transform: none; font-size: 0.9rem; }
+  font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; }
+.shell-brand { font-family: var(--display, inherit); letter-spacing: 0;
+  color: var(--fg, #f2efe6); text-transform: none; font-size: 24px; line-height: 1; }
+.shell-brand i { color: var(--gold, #c4a747); }
 .shell-nav { display: flex; align-items: baseline; gap: 10px; }
 .shell-nav a { color: var(--dim, #a29b88); text-decoration: none;
   border-bottom: 1px solid transparent; }

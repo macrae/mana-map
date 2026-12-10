@@ -614,7 +614,7 @@ window.Shell = (function () {
     if (here === 'deck') { main = links.slice(); extra = []; }
 
     strip.innerHTML =
-      '<div class="shell-brand">Mana&nbsp;Map</div>' +
+      '<div class="shell-brand">Mana&nbsp;<i>Map</i></div>' +
       '<nav class="shell-nav">' + main.join('<span class="shell-sep">·</span>') +
         (extra.length
           ? '<span class="shell-sep shell-appendix-sep">|</span>' +

@@ -1,35 +1,43 @@
-/* Design tokens — the magazine's system in its dark register.
+/* Design tokens for the bench pages (every page under viz/ but the atlas, which mirrors
+ * the :root block in mana-map.css, and the published viewer, which is one file of its own).
  *
- * Ported from src/manamap/pilot/design.py's CSS token block. The tier colours are
- * fixed by STYLEv3 §8.3 and must not drift: a reader who learns ✓/◆/★ in the manual
- * reads the same three colours here. Everything else is the same palette with the
- * paper/ink relationship inverted for a screen surface that sits beside a dark map.
- *
- * If design.py's tokens change, change them here too — this is a port, not a fork.
+ * The tier colours are fixed (STYLEv3 §8.3) and must not drift: a reader who learns
+ * ✓/◆/★ reads the same three colours everywhere. The file these tokens were first ported
+ * from (pilot/design.py, the magazine's) is gone; this is their home now.
  */
 :root {
-  /* THE STAR-CHART TERMINAL (2026-12-09, roadmap 9.7): a near-black ground, panels a
-   * step up, bone-phosphor text, gold for what you act on, a monospace face for the
-   * labels and figures. Was the inverted magazine (warm brown-black #14120F). */
-  --paper: #07080c;
-  --panel: #0d0f15;
-  --panel-hi: #141720;
-  --ink: #e6dcc0;
-  --ink-soft: #8f8670;
-  --rule: #262a34;
-  --phosphor: #e0c973;
+  /* THE VIEWER'S SKIN (2026-12-10): the bench wears the look of the published card viewer
+   * (viz/viewer/). Black ground, bone ink, gold for what you act on, teal for a second voice;
+   * Instrument Serif for names and headings, IBM Plex Mono for labels and figures; panels
+   * are glass over the black. The token NAMES are the star-chart terminal's (2026-12-09),
+   * so every rule that reads them moved with one edit; the viewer's own names sit beside
+   * them. Was a near-black blue (#07080c) with solid panels. */
+  --paper: #000;
+  --panel: rgba(16, 16, 19, .78);
+  --panel-hi: rgba(30, 30, 34, .86);
+  --ink: #efe6cf;
+  --ink-soft: #8d8672;
+  --rule: rgba(239, 230, 207, .14);
+  --phosphor: #e3c56b;
   --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* The viewer's names for the same things, and the few it adds. */
+  --void: var(--paper); --fg: var(--ink); --dim: var(--ink-soft); --faint: #4a4638;
+  --gold: var(--phosphor); --teal: #6fd0c8; --glass: rgba(10, 10, 12, .72); --ink-2: #000;
+  --serif: "Instrument Serif", Georgia, serif;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --radius: 12px;
 
-  /* Era palette, unchanged from design.py. */
-  --power-red: #E4002B;
-  --burst-yellow: #FFD800;
-  --radical-purple: #9B4DAB;
-  --slime-green: #3FBF3F;
-  --hot-magenta: #E4007C;
-  --y2k-blue: #6cc4d4;   /* cyan phosphor (9.7); the data tier keeps its own blue */
-  --y2k-violet: #8B5ECE;
+  /* The meaning colours (loss/win/warn and friends). The names are the magazine's era
+   * palette; the values were calmed on 2026-12-10 so none of them shouts on black. */
+  --power-red: #e5584f;
+  --burst-yellow: #f0cf5a;
+  --radical-purple: #b48ad6;
+  --slime-green: #63c17c;
+  --hot-magenta: #dc5fa0;
+  --y2k-blue: #6fd0c8;   /* the viewer's teal; the data tier keeps its own blue */
+  --y2k-violet: #a48be0;
   --manila: #E8D9A8;
-  --stamp-red: #C41E1E;
+  --stamp-red: #d2524a;
 
   /* The evidence contract. Same three tiers, lifted for contrast on dark. */
   --tier-verified: #4CAF50;
@@ -37,13 +45,13 @@
   --tier-coach: #D4AF4A;
 
   --trim: 1180px;
-  /* The three display faces collapse into the terminal's one: headings, kickers and
-   * figures are the console's voice; prose stays in --body to stay readable. */
-  --display: var(--mono);
+  /* Names and headings are the serif; kickers, labels and figures are the mono; prose is
+   * the system's own sans. All faces are local (viewer/fonts/): the bench works offline. */
+  --display: var(--serif);
   --condensed: var(--mono);
   --techno: var(--mono);
-  --type: "Special Elite", "Courier New", monospace;
-  --body: "Inter", system-ui, -apple-system, sans-serif;
+  --type: var(--mono);
+  --body: -apple-system, BlinkMacSystemFont, "Helvetica Neue", system-ui, sans-serif;
 }
 
 /* ── Page ────────────────────────────────────────────────────────────── */
@@ -51,19 +59,24 @@
 body {
   margin: 0; background: var(--paper); color: var(--ink);
   font-family: var(--body); font-size: 15px; line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
 }
-a { color: var(--phosphor); }
+a { color: var(--phosphor); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+::selection { background: rgba(227, 197, 107, .3); }
+/* The viewer's two helpers, for any page that wants them. */
+.glass { background: var(--glass); backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%); border: 1px solid var(--rule); }
+.caps { font-family: var(--mono); letter-spacing: .16em; text-transform: uppercase; font-size: 10px; color: var(--dim); }
 img { max-width: 100%; display: block; }
 .trim { max-width: var(--trim); margin: 0 auto; padding: 0 22px 64px; }
 
 /* ── Masthead ────────────────────────────────────────────────────────── */
 .dossier-head {
   display: flex; align-items: flex-end; gap: 18px; flex-wrap: wrap;
-  border-bottom: 3px solid var(--rule); padding: 26px 0 14px; margin-bottom: 26px;
+  border-bottom: 1px solid var(--rule); padding: 30px 0 16px; margin-bottom: 26px;
 }
 .dossier-head h1 {
-  font-family: var(--display); text-transform: uppercase; margin: 0;
-  font-size: clamp(24px, 4vw, 40px); line-height: 1;
+  font-family: var(--display); font-weight: 400; margin: 0;
+  font-size: clamp(34px, 5vw, 56px); line-height: 1.08; letter-spacing: -.005em; padding-bottom: 4px;
 }
 .slug-line {
   font-family: var(--condensed); text-transform: uppercase; letter-spacing: .28em;
@@ -75,13 +88,13 @@ img { max-width: 100%; display: block; }
 /* ── Panels ──────────────────────────────────────────────────────────── */
 .panels { display: grid; gap: 22px; grid-template-columns: repeat(auto-fit, minmax(430px, 1fr)); }
 .panel {
-  background: var(--panel); border: 1px solid var(--rule);
-  border-top: 4px solid var(--accent, var(--rule)); padding: 18px 20px 20px;
+  background: var(--panel); border: 1px solid var(--rule); border-radius: var(--radius);
+  border-top: 1px solid var(--accent, var(--rule)); padding: 20px 22px 22px;
 }
 .panel.wide { grid-column: 1 / -1; }
 .panel h2 {
-  font-family: var(--display); text-transform: uppercase; font-size: 1.05em;
-  margin: 0 0 2px; letter-spacing: .01em;
+  font-family: var(--display); font-weight: 400; font-size: 1.6em; line-height: 1.15;
+  margin: 0 0 4px;
 }
 .panel .promise {
   font-family: var(--condensed); text-transform: uppercase; letter-spacing: .14em;
@@ -207,8 +220,8 @@ details.case .body { padding: 0 14px 14px; }
  */
 .wb-rack { margin: 0 0 40px; }
 .wb-rack h2 {
-  font-family: var(--display); text-transform: uppercase; letter-spacing: .02em;
-  font-size: 20px; margin: 0 0 4px; display: flex; align-items: baseline; gap: 10px;
+  font-family: var(--display); font-weight: 400;
+  font-size: 30px; line-height: 1.1; margin: 0 0 6px; display: flex; align-items: baseline; gap: 12px;
 }
 .wb-count {
   font-family: var(--condensed); font-size: 13px; color: var(--ink-soft);
@@ -413,12 +426,13 @@ details.case .body { padding: 0 14px 14px; }
    Global navigation and the library live here; page-specific actions stay in
    the page's own `.head-links`, because those are about the thing you are
    looking at rather than about where you are. */
-.shell { display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap;
-  padding: 9px 22px; border-bottom: 1px solid var(--rule, #11141a);
+.shell { display: flex; align-items: baseline; gap: 20px; flex-wrap: wrap;
+  padding: 12px 26px 11px; border-bottom: 1px solid var(--rule, #11141a);
   background: var(--ink-2, #040406); font-family: var(--condensed, inherit);
-  font-size: 0.74rem; letter-spacing: 0.06em; text-transform: uppercase; }
-.shell-brand { font-family: var(--display, inherit); letter-spacing: 0.02em;
-  color: var(--gold, #c4a747); text-transform: none; font-size: 0.9rem; }
+  font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; }
+.shell-brand { font-family: var(--display, inherit); letter-spacing: 0;
+  color: var(--fg, #f2efe6); text-transform: none; font-size: 24px; line-height: 1; }
+.shell-brand i { color: var(--gold, #c4a747); }
 .shell-nav { display: flex; align-items: baseline; gap: 10px; }
 .shell-nav a { color: var(--dim, #a29b88); text-decoration: none;
   border-bottom: 1px solid transparent; }
@@ -830,7 +844,7 @@ pre.cmd { background: var(--panel-hi); border: 1px solid var(--rule);
  * something. Green for what you get, red for what you pay, and a warning line
  * for the two flags that say the SEARCH failed rather than the comparison. */
 
-.panel.verdict h2 { font-family: var(--display); letter-spacing: .04em; }
+.panel.verdict h2 { font-family: var(--display); }
 .panel.verdict.met         { border-left: 4px solid var(--tier-verified); }
 .panel.verdict.failed      { border-left: 4px solid var(--power-red); }
 .panel.verdict.unresolved  { border-left: 4px solid var(--burst-yellow); }
@@ -911,7 +925,7 @@ li.swap { padding: .6rem 0; border-top: 1px solid var(--rule); }
 .branch-report .exec-summary h3 { margin: 18px 0 8px; font-size: 15px; letter-spacing: .04em; }
 .branch-report .exec-summary h3 .ev { font-weight: 400; margin-left: 8px; }
 .branch-report .exec-facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px 18px; margin: 0; }
-.branch-report .exec-facts dt { font-family: var(--display); text-transform: uppercase; font-size: 12px; letter-spacing: .08em; color: var(--ink-soft); padding-top: 2px; }
+.branch-report .exec-facts dt { font-family: var(--condensed); text-transform: uppercase; font-size: 10px; letter-spacing: .16em; color: var(--ink-soft); padding-top: 2px; }
 .branch-report .exec-facts dd { margin: 0; font-size: 15px; line-height: 1.5; max-width: 90ch; }
 .branch-report .exec-evidence { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
 .branch-report .exec-evidence > div { background: var(--panel-hi); border: 1px solid var(--rule); border-left: 4px solid var(--rule); padding: 10px 12px; }
@@ -1057,7 +1071,7 @@ li.swap { padding: .6rem 0; border-top: 1px solid var(--rule); }
 .cov-stamp.is-dead { color: var(--stamp-red);     border-color: var(--stamp-red); }
 .cov-stamp.is-open { color: var(--ink-soft);      border-color: var(--rule); }
 .cov-alias {
-  font-family: var(--display); text-transform: uppercase; font-size: 28px;
+  font-family: var(--display); font-weight: 400; font-size: 38px;
   line-height: 1.05; margin-bottom: 2px;
 }
 .cov-sub { color: var(--ink-soft); font-size: 14px; margin-bottom: 12px; }
@@ -1578,11 +1592,11 @@ details.rost-fold > summary {
 .dossier-nav a.is-here { color: var(--ink); background: var(--panel); box-shadow: inset 0 -2px 0 var(--burst-yellow); }
 .chapter { margin-bottom: 40px; scroll-margin-top: 56px; }
 .dossier [id^="panel-"] { scroll-margin-top: 60px; }
-.chapter-title { font-family: var(--display); text-transform: uppercase; font-size: 22px; margin: 0; line-height: 1.2; }
+.chapter-title { font-family: var(--display); font-weight: 400; font-size: 34px; margin: 0; line-height: 1.15; }
 .chapter-promise { color: var(--ink-soft); font-size: 14px; margin: 2px 0 14px; }
 .dossier .panels { align-items: start; grid-template-columns: repeat(auto-fit, minmax(min(430px, 100%), 1fr)); }
 .dossier .panel { min-width: 0; }
-.dossier .panel-title { font-family: var(--display); text-transform: uppercase; font-size: 1.02em; margin: 0 0 2px; letter-spacing: .01em; }
+.dossier .panel-title { font-family: var(--display); font-weight: 400; font-size: 1.6em; line-height: 1.15; margin: 0 0 4px; }
 .dossier .panel .promise { text-transform: none; letter-spacing: 0; font-family: var(--body); font-size: 13px; margin-bottom: 12px; }
 .dossier .badge, .dossier .chip { font-size: 11px; letter-spacing: .06em; padding: 1px 6px; border-width: 1px; }
 .dossier .slug-line { letter-spacing: .12em; font-size: 12px; }
