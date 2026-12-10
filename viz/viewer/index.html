@@ -107,7 +107,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 #art{width:100%;aspect-ratio:488/680;border-radius:4.4% / 3.2%;background:#0b0b0d;display:block;opacity:0;transition:opacity .35s;box-shadow:0 18px 50px rgba(0,0,0,.7)}
 #art.in{opacity:1}
 #oracle{font-family:var(--serif);font-size:17px;line-height:1.32;margin:18px 0 6px;white-space:pre-line}
-#where{margin:14px 0 0}
+#meta{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:14px 0 0}
+#where{margin:0}
+#share{flex:none;color:var(--dim);border:1px solid var(--rule);border-radius:999px;padding:5px 11px;transition:border-color .2s,color .2s}
+#share:hover,#share.done{color:var(--gold);border-color:rgba(227,197,107,.6)}
 #where b{color:var(--gold);font-weight:400}
 .tabs{display:flex;gap:22px;margin:24px 0 4px;border-bottom:1px solid var(--rule)}
 .tabs button{padding:0 0 9px;color:var(--dim);border-bottom:1px solid transparent;margin-bottom:-1px;transition:color .2s}
@@ -118,7 +121,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 #list button:hover{padding-left:8px}
 #list .nm{font-family:var(--serif);font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #list .why{margin-left:auto;color:var(--dim);white-space:nowrap;font-size:11px}
-#list .combo{display:block;padding:11px 0;border-bottom:1px solid rgba(239,230,207,.06)}
+#list .combo{display:block;padding:11px 0 11px 10px;border-bottom:1px solid rgba(239,230,207,.06);cursor:pointer;transition:box-shadow .15s,background .15s}
+#list .combo:hover{background:rgba(239,230,207,.03)}
+#list .combo.on{box-shadow:inset 2px 0 0 var(--ink);background:rgba(239,230,207,.05)}
 #list .combo button{display:inline;width:auto;border:0;padding:0;font-family:var(--serif);font-size:18px}
 #list .combo button:hover{color:var(--gold);padding:0}
 #list .combo .plus{color:var(--faint);margin:0 6px}
@@ -212,7 +217,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
     <button class="x" data-close aria-label="Close">×</button>
     <h2>Mana <i style="color:var(--gold)">Map</i></h2>
     <p>About 35,000 Magic: The Gathering cards, placed by a neural network so that cards that do similar things sit near each other. Each star is a card. The brighter the star, the more the card is played.</p>
-    <p>You arrive on the card of the day. Click a card to stand on it and see what it is drawn with. Click a neighbour to look at it; click it again to travel there. Search for any other card and the map can show the way to it: a chain of cards, each reading like the next. The filter button in the search bar narrows the sky by colour, type and cost. Your path is drawn behind you and forgotten when you leave.</p>
+    <p>You arrive on the card of the day. Click a card to stand on it and see what it is drawn with. Click a neighbour to look at it; click it again to travel there. Search for any other card and the map can show the way to it: a chain of cards, each reading like the next. The filter button in the search bar narrows the sky by colour, type and cost. On the Combos tab, click a combo to see its pieces joined on the sky. Your path is drawn behind you and forgotten when you leave.</p>
     <h3 class="caps">How it was made · AI-assisted</h3>
     <p>Made by Sean MacRae with coding agents (Claude, from Anthropic). The idea, the direction and the judgement are his; the agents wrote the code.</p>
     <h3 class="caps">Where the cards come from</h3>
@@ -254,7 +259,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
     <div id="type" class="caps"></div>
     <img id="art" alt="">
     <div id="oracle"></div>
-    <div id="where" class="caps"></div>
+    <div id="meta"><div id="where" class="caps"></div><button id="share" class="caps">Copy link</button></div>
     <div class="tabs">
       <button class="caps on" data-rel="similar">Reads alike<em></em></button>
       <button class="caps" data-rel="synergy">Plays with<em></em></button>
@@ -345,7 +350,9 @@ Promise.all([
              fc: FC[d.c] || 'C', ft: typesOf(d.t), fm: String(Math.min(7, Math.floor(d.m || 0))),
              col: colourOf(d.c), tw: Math.random() * 6.283 };
   });
-  cards.forEach(d => byName.set(d.n.toLowerCase(), d.i));
+  cards.forEach(d => { const key = d.n.toLowerCase(), rows = sameName.get(key) || [];
+    rows.push(d.i); sameName.set(key, rows); if (!byName.has(key)) byName.set(key, d.i); });
+  if (matchMedia('(max-width:720px)').matches) q.placeholder = 'Find a card…';    // the full line runs under the filter button
   tree = d3.quadtree().x(d => d.x).y(d => d.y).addAll(cards);
   regions = reg.regions.map(r => Object.assign({}, r, { cy: -r.cy })).sort((a, b) => b.count - a.count);
   const mem = reg.membership || {};
@@ -358,7 +365,8 @@ Promise.all([
   $('boot').classList.add('out');
   const want = new URLSearchParams(location.search).get('card');
   // A link to a card opens on that card. Otherwise you arrive on the card of the day.
-  setTimeout(() => (want && byName.has(want.toLowerCase())) ? select(byName.get(want.toLowerCase())) : today(), REDUCED ? 0 : 500);
+  const wanted = want ? rowOfLink(want) : -1;
+  setTimeout(() => wanted >= 0 ? select(wanted) : today(), REDUCED ? 0 : 500);
   requestAnimationFrame(frame);
 });
 
@@ -377,6 +385,16 @@ function resize() {
 }
 addEventListener('resize', resize);
 const sx = d => T.applyX(cx0 + d.x * base), sy = d => T.applyY(cy0 + d.y * base);
+// A few dozen names belong to more than one card (joke cards, mostly). A link names the card, and
+// says which one when it is not the first: `?card=Very Cryptic Command~2`.
+const sameName = new Map();
+const linkName = d => { const at = sameName.get(d.n.toLowerCase()).indexOf(d.i); return at > 0 ? d.n + '~' + (at + 1) : d.n; };
+function rowOfLink(text) {
+  const key = text.toLowerCase(), m = /^(.*)~(\d+)$/.exec(key);
+  if (byName.has(key)) return byName.get(key);
+  const rows = m && sameName.get(m[1]);
+  return rows && rows[+m[2] - 1] != null ? rows[+m[2] - 1] : -1;
+}
 // A phone is a narrow screen: the card is a sheet at the bottom there, a drawer at the right elsewhere.
 const PHONE = () => W <= 720;
 // The part of the screen the sky has to itself: left of the drawer, or between the header and the sheet.
@@ -396,6 +414,14 @@ function frameRows(rows, ms) {
   let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
   rows.forEach(r => { const d = cards[r]; x0 = Math.min(x0, d.x); x1 = Math.max(x1, d.x); y0 = Math.min(y0, d.y); y1 = Math.max(y1, d.y); });
   flyTo((x0 + x1) / 2, (y0 + y1) / 2, Math.max(x1 - x0, y1 - y0, 0.5) * 1.25, ms);
+}
+// Frame a card with the NEAR part of what it is drawn with: the closest two thirds, at least six.
+// "Plays with" partners sit all over the sky, and framing every one of them shrank the card to a
+// dot; the far ones run to the edge of the view, where their names are printed.
+function frameNear(anchor, rows, also, ms) {
+  const a = cards[anchor], by = rows.map(r => [Math.hypot(cards[r].x - a.x, cards[r].y - a.y), r]).sort((p, q) => p[0] - q[0]);
+  const keep = by.slice(0, Math.max(6, Math.ceil(by.length * 0.66))).map(p => p[1]);
+  frameRows(keep.concat(anchor, also || []), ms);
 }
 
 // ── drawing ─────────────────────────────────────────────────────────────
@@ -491,6 +517,12 @@ function draw(now) {
   // The path walked: one line through every card you have stood on, oldest faintest. A step along
   // a drawn line is solid in that line's colour; a jump (search, a far click) is dotted.
   const placed = [];                      // where a name already sits, so the next one does not print over it
+  // A name goes to the right of its star; to the left when it would run off the view; above when neither fits.
+  const V = view(), put = (text, x, y, gap) => { const w = ctx.measureText(text).width;
+    if (x + gap + w <= V.x1 - 6) ctx.fillText(text, x + gap, y);
+    else if (x - gap - w > V.x0 + 6) { ctx.textAlign = 'right'; ctx.fillText(text, x - gap, y); ctx.textAlign = 'left'; }
+    else ctx.fillText(text, Math.max(V.x0 + 6, V.x1 - 6 - w), y - gap - 8); };      // fits on neither side: above, pulled in from the edge
+  const off = (x, y) => x < V.x0 || x > V.x1 || y < V.y0 || y > V.y1;
   if (trail.length > 1) {
     ctx.lineWidth = 1.6; ctx.font = 'italic 15px Instrument Serif, Georgia, serif'; ctx.textAlign = 'left';
     for (let i = 1; i < trail.length; i++) {
@@ -500,26 +532,32 @@ function draw(now) {
       ctx.globalAlpha = Math.max(0.3, 0.7 - age * 0.05);
       ctx.strokeStyle = via === 'synergy' ? '#6fd0c8' : via === 'jump' ? '#8d8672' : via === 'combo' ? '#efe6cf' : '#e3c56b';
       ctx.setLineDash(via === 'jump' ? [2, 7] : []);
-      ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke(); ctx.setLineDash([]);
+      // A step between cards that read alike but sit far apart is a LEAP: drawn as an arc, so a
+      // long crossing reads as one stride and not as a line through everything under it.
+      const leap = via !== 'jump' && Math.hypot(b.x - a.x, b.y - a.y) > LEAP, bow = leap ? 0.16 : 0;
+      const qx = (ax + bx) / 2 - (by - ay) * bow, qy = (ay + by) / 2 + (bx - ax) * bow;
+      ctx.beginPath(); ctx.moveTo(ax, ay); leap ? ctx.quadraticCurveTo(qx, qy, bx, by) : ctx.lineTo(bx, by); ctx.stroke(); ctx.setLineDash([]);
       // a chevron at the middle says which way you went
-      const mx = (ax + bx) / 2, my = (ay + by) / 2, an = Math.atan2(by - ay, bx - ax);
+      const mx = (ax + bx) / 2 - (by - ay) * bow / 2, my = (ay + by) / 2 + (bx - ax) * bow / 2, an = Math.atan2(by - ay, bx - ax);
       if (Math.hypot(bx - ax, by - ay) > 46) { ctx.beginPath();
         ctx.moveTo(mx - 6 * Math.cos(an - .5), my - 6 * Math.sin(an - .5)); ctx.lineTo(mx, my);
         ctx.lineTo(mx - 6 * Math.cos(an + .5), my - 6 * Math.sin(an + .5)); ctx.stroke(); }
       ctx.fillStyle = '#000'; ctx.beginPath(); ctx.arc(ax, ay, 4, 0, 6.283); ctx.fill(); ctx.stroke();
       if (!lit.some(l => l.row === a.i) && a.i !== looking && !placed.some(p => Math.abs(p[1] - (ay - 9)) < 15 && Math.abs(p[0] - (ax + 9)) < 130)) {
         placed.push([ax + 9, ay - 9]); ctx.fillStyle = '#efe6cf'; ctx.shadowColor = '#000'; ctx.shadowBlur = 8;
-        ctx.fillText(a.n, ax + 9, ay - 9); ctx.shadowBlur = 0; }
+        put(a.n, ax, ay - 9, 9); ctx.shadowBlur = 0; }
     }
     ctx.globalAlpha = 1;
   }
 
   // The constellation: the selected card, lines to what it is drawn with, names beside them.
   if (focus) {
-    const s = cards[selected], x0 = sx(s), y0 = sy(s), ink = rel === 'synergy' ? '#6fd0c8' : '#e3c56b';
+    const s = cards[selected], x0 = sx(s), y0 = sy(s), ink = rel === 'synergy' ? '#6fd0c8' : rel === 'combo' ? '#efe6cf' : '#e3c56b';
+    const fig = rel === 'combo' ? figure() : null, inFig = fig ? new Set(fig) : null;
+    if (fig) canvas.dataset.figure = fig.map(r => cards[r].n).join('|');           // what is drawn, for tests to read
     ctx.lineWidth = 1; ctx.strokeStyle = ink;
     lit.forEach((l, j) => {
-      const d = cards[l.row]; ctx.globalAlpha = 0.5 - j * 0.02;
+      const d = cards[l.row]; ctx.globalAlpha = fig ? 0.13 : Math.max(0.2, 0.5 - j * 0.02);
       ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(sx(d), sy(d)); ctx.stroke();
     });
     ctx.globalAlpha = 1; ctx.strokeStyle = ink;
@@ -527,13 +565,33 @@ function draw(now) {
     ctx.font = '17px Instrument Serif, Georgia, serif'; ctx.textAlign = 'left'; ctx.fillStyle = '#efe6cf';
     ctx.shadowColor = '#000'; ctx.shadowBlur = 8;
     placed.push([x0 + 20, y0]);
+    // THE COMBO, DRAWN: its pieces joined into one closed figure, in the order they sit round its middle.
+    if (fig && fig.length > 1) {
+      const pts = fig.map(r => [sx(cards[r]), sy(cards[r]), r]), mx = d3.mean(pts, p => p[0]), my = d3.mean(pts, p => p[1]);
+      pts.sort((p, q) => Math.atan2(p[1] - my, p[0] - mx) - Math.atan2(q[1] - my, q[0] - mx));
+      ctx.shadowBlur = 0; ctx.globalAlpha = 0.85; ctx.lineWidth = 1.5; ctx.strokeStyle = '#efe6cf';
+      ctx.beginPath(); pts.forEach((p, j) => j ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); if (pts.length > 2) ctx.closePath(); ctx.stroke();
+      ctx.fillStyle = '#000'; pts.forEach(p => { if (p[2] === selected) return; ctx.beginPath(); ctx.arc(p[0], p[1], 5, 0, 6.283); ctx.fill(); ctx.stroke(); });
+      ctx.lineWidth = 1; ctx.fillStyle = '#efe6cf'; ctx.shadowBlur = 8; ctx.globalAlpha = 1;
+    }
     lit.forEach(l => {
-      const d = cards[l.row], x = sx(d) + 9, y = sy(d);
+      if (inFig && !inFig.has(l.row)) return;         // on the combo tab only the drawn combo's pieces are named
+      const d = cards[l.row]; let x = sx(d), y = sy(d), far = false;
+      if (off(x, y)) {                                // off the view: name it where its line leaves
+        if (off(x0, y0)) return;
+        const dx = x - x0, dy = y - y0; let t = 1;
+        if (dx > 0) t = Math.min(t, (V.x1 - 14 - x0) / dx); if (dx < 0) t = Math.min(t, (V.x0 + 14 - x0) / dx);
+        if (dy > 0) t = Math.min(t, (V.y1 - 18 - y0) / dy); if (dy < 0) t = Math.min(t, (V.y0 + 18 - y0) / dy);
+        x = x0 + dx * t; y = y0 + dy * t; far = true;
+      }
       if (placed.some(p => Math.abs(p[1] - y) < 15 && Math.abs(p[0] - x) < 130)) return;
-      placed.push([x, y]); ctx.globalAlpha = l.row === hover ? 1 : 0.8; ctx.fillText(d.n, x, y);
+      placed.push([x, y]); ctx.globalAlpha = l.row === hover ? 1 : far ? 0.5 : 0.8;
+      if (far) ctx.font = 'italic 14px Instrument Serif, Georgia, serif';
+      put(d.n, x, y, far ? 0 : 9);
+      if (far) ctx.font = '17px Instrument Serif, Georgia, serif';
     });
     ctx.globalAlpha = 1; ctx.font = '24px Instrument Serif, Georgia, serif'; ctx.fillStyle = ink;
-    ctx.fillText(s.n, x0 + 20, y0); ctx.shadowBlur = 0;
+    put(s.n, x0, y0, 20); ctx.shadowBlur = 0;
     // Looking at another card: a double ring on it, and faint lines to where IT would lead.
     if (looking >= 0 && looking !== selected) {
       const L = cards[looking], lx = sx(L), ly = sy(L);
@@ -544,7 +602,7 @@ function draw(now) {
       ctx.beginPath(); ctx.arc(lx, ly, 9, 0, 6.283); ctx.stroke();
       ctx.globalAlpha = 0.5; ctx.beginPath(); ctx.arc(lx, ly, 14, 0, 6.283); ctx.stroke(); ctx.globalAlpha = 1;
       if (!lit.some(l => l.row === looking)) { ctx.font = '19px Instrument Serif, Georgia, serif'; ctx.fillStyle = '#efe6cf';
-        ctx.shadowColor = '#000'; ctx.shadowBlur = 8; ctx.fillText(L.n, lx + 18, ly); ctx.shadowBlur = 0; }
+        ctx.shadowColor = '#000'; ctx.shadowBlur = 8; put(L.n, lx, ly, 18); ctx.shadowBlur = 0; }
     }
   }
   if (hover >= 0 && hover !== selected && hover !== looking) {
@@ -678,7 +736,7 @@ function select(row, fromTrail) {
   setRel(rel, prev >= 0 && prev !== row && via && via !== 'jump' ? prev : -1);
   show(row);
   loadCombos().then(() => { if (selected === row) document.querySelector('[data-rel=combo] em').textContent = comboCount(cards[row].n) || ''; });
-  address(cards[row].n);
+  address(linkName(cards[row]));
 }
 // The phone sheet's grip: a tap toggles its height, a swipe up or down sets it.
 $('art').addEventListener('click', () => { if (PHONE()) { $('art').classList.toggle('big'); if ($('art').classList.contains('big')) $('drawer').classList.add('tall'); } });
@@ -692,6 +750,7 @@ grip.addEventListener('pointerup', e => { if (gripY == null) return; const dy = 
 // two well-known cards are usually about eight steps apart. Found by a breadth-first search over
 // the neighbour table already loaded: nothing is fetched, and it takes a few milliseconds.
 const TRAIL_MAX = 48;
+const LEAP = 9;                    // a step longer than this (the sky is 48 wide) is drawn as an arc
 let rev = null;                    // who lists each card as a neighbour: offsets, then rows
 function reverseLinks() {
   const n = cards.length, k = nb.ks, at = new Int32Array(n + 1);
@@ -705,16 +764,27 @@ let lastWay = null;
 function route(from, to) {
   if (lastWay && lastWay.from === from && lastWay.to === to) return lastWay.rows;
   rev = rev || reverseLinks();
-  const n = cards.length, k = nb.ks, prev = new Int32Array(n).fill(-1), queue = new Int32Array(n);
+  const n = cards.length, k = nb.ks, level = new Int32Array(n).fill(-1), queue = new Int32Array(n);
   let head = 0, tail = 0, rows = null;
-  // Searched from the far end, so following `prev` from `from` reads the route in walking order.
-  prev[to] = to; queue[tail++] = to;
-  while (head < tail && prev[from] < 0) {
+  // Searched from the far end: `level` is how many steps a card is from `to`.
+  level[to] = 0; queue[tail++] = to;
+  while (head < tail && !(level[from] >= 0 && level[queue[head]] >= level[from])) {
     const u = queue[head++];
-    for (let j = 0; j < k; j++) { const v = nb.sim[u * k + j]; if (v !== 0xFFFF && prev[v] < 0) { prev[v] = u; queue[tail++] = v; } }
-    for (let j = rev.at[u]; j < rev.at[u + 1]; j++) { const v = rev.rows[j]; if (prev[v] < 0) { prev[v] = u; queue[tail++] = v; } }
+    for (let j = 0; j < k; j++) { const v = nb.sim[u * k + j]; if (v !== 0xFFFF && level[v] < 0) { level[v] = level[u] + 1; queue[tail++] = v; } }
+    for (let j = rev.at[u]; j < rev.at[u + 1]; j++) { const v = rev.rows[j]; if (level[v] < 0) { level[v] = level[u] + 1; queue[tail++] = v; } }
   }
-  if (prev[from] >= 0) { rows = [from]; while (rows[rows.length - 1] !== to) rows.push(prev[rows[rows.length - 1]]); }
+  if (level[from] >= 0) {
+    // Many routes are equally short. Take the one that keeps its steps short on the sky (least sum
+    // of squared step lengths), so it leaps across the map as little as its length allows.
+    const cost = new Float64Array(n), next = new Int32Array(n).fill(-1);
+    const weigh = (v, u) => { if (level[u] !== level[v] - 1) return;
+      const dx = cards[v].x - cards[u].x, dy = cards[v].y - cards[u].y, c = dx * dx + dy * dy + cost[u];
+      if (next[v] < 0 || c < cost[v]) { cost[v] = c; next[v] = u; } };
+    for (let i = 1; i < tail; i++) { const v = queue[i]; if (level[v] > level[from]) break;      // the queue is in level order
+      for (let j = 0; j < k; j++) { const u = nb.sim[v * k + j]; if (u !== 0xFFFF) weigh(v, u); }
+      for (let j = rev.at[v]; j < rev.at[v + 1]; j++) weigh(v, rev.rows[j]); }
+    rows = [from]; while (rows[rows.length - 1] !== to) rows.push(next[rows[rows.length - 1]]);
+  }
   lastWay = { from, to, rows };
   return rows;
 }
@@ -749,20 +819,24 @@ function setRel(r, keep) {
   document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.rel === r));
   const list = $('list');
   if (looking !== selected) { looking = selected; ghost = []; show(selected); }
-  if (r === 'combo') { lit = lit.length ? lit : neighbours(selected, 'similar'); renderCombos(); dirty = true; return; }
+  if (r === 'combo') { activeCombo = 0; hoverCombo = -1; lit = []; renderCombos(true); dirty = true; return; }
   lit = neighbours(selected, r);
   list.innerHTML = lit.length ? lit.map(l => { const d = cards[l.row];
     return '<button data-row="' + l.row + '"' + (pass && !pass[l.row] ? ' class="out"' : '') + '><span class="pip" style="background:' + d.col + '"></span><span class="nm">' + esc(d.n) +
       '</span><span class="why">' + esc(l.why || (d.t || '').split(' — ')[0]) + '</span></button>'; }).join('')
     : '<div class="none">Nothing drawn for this card here.</div>';
-  frameRows(lit.map(l => l.row).concat(selected, keep >= 0 ? [keep] : [])); dirty = true;
+  frameNear(selected, lit.map(l => l.row), keep >= 0 ? [keep] : []); dirty = true;
 }
 document.querySelector('.tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setRel(b.dataset.rel); });
 // In the list, as on the sky: one click looks, a second click (or a double click) travels.
-$('list').addEventListener('click', e => { const b = e.target.closest('[data-row]'); if (!b) return;
+// A combo's row: a click anywhere on it draws that combo; a click on a name also looks at the card.
+$('list').addEventListener('click', e => { const b = e.target.closest('[data-row]'), c = e.target.closest('.combo');
+  if (c) setCombo(+c.dataset.c, !b);
+  if (!b) return;
   const row = +b.dataset.row; row === looking && row !== selected ? arrive(row) : look(row); });
-$('list').addEventListener('mouseleave', () => { hover = -1; dirty = true; });
-$('list').addEventListener('mouseover', e => { const b = e.target.closest('[data-row]'); hover = b ? +b.dataset.row : -1; dirty = true; });
+$('list').addEventListener('mouseleave', () => { hover = -1; hoverCombo = -1; dirty = true; });
+$('list').addEventListener('mouseover', e => { const b = e.target.closest('[data-row]'), c = e.target.closest('.combo');
+  hover = b ? +b.dataset.row : -1; hoverCombo = c ? +c.dataset.c : -1; dirty = true; });
 $('close').onclick = deselect;
 
 function loadCombos() {
@@ -770,16 +844,34 @@ function loadCombos() {
 }
 let comboData = null; loadCombos().then(c => { comboData = c; });
 const comboCount = n => (comboData && comboData.by_card[n] ? comboData.by_card[n].n : 0);
-function renderCombos() {
+// COMBOS ON THE SKY: every partner in the listed combos is lit, and ONE combo at a time is drawn
+// as a figure joining its pieces: the first to begin with, the one under the pointer while it
+// hovers, the one last clicked otherwise.
+let comboSets = [], activeCombo = 0, hoverCombo = -1;
+const figure = () => comboSets[hoverCombo >= 0 ? hoverCombo : activeCombo] || [];
+function setCombo(i, frame) {
+  activeCombo = i;
+  $('list').querySelectorAll('.combo').forEach(el => el.classList.toggle('on', +el.dataset.c === i));
+  if (frame && comboSets[i]) { if (looking !== selected) look(selected); frameRows(comboSets[i].concat(selected)); }
+  dirty = true;
+}
+function renderCombos(frame) {
   const list = $('list'), d = cards[selected];
-  if (!comboData) { list.innerHTML = '<div class="none">Loading combos…</div>'; loadCombos().then(() => rel === 'combo' && renderCombos()); return; }
+  comboSets = []; canvas.dataset.figure = '';
+  if (!comboData) { list.innerHTML = '<div class="none">Loading combos…</div>'; loadCombos().then(() => rel === 'combo' && renderCombos(frame)); return; }
   const e = comboData.by_card[d.n];
   if (!e || !e.top.length) { list.innerHTML = '<div class="none">No known combo uses this card.</div>'; return; }
-  list.innerHTML = e.top.map(ix => { const c = comboData.combos[ix]; if (!c) return '';
-    return '<div class="combo">' + c[1].map(n => { const row = byName.get(n.toLowerCase());
+  const tops = e.top.map(ix => comboData.combos[ix]).filter(Boolean), partners = new Set();
+  comboSets = tops.map(c => { const rows = c[1].map(n => byName.get(n.toLowerCase())).filter(r => r != null);
+    if (!rows.includes(selected)) rows.unshift(selected);
+    rows.forEach(r => r !== selected && partners.add(r)); return rows; });
+  lit = [...partners].map(row => ({ row }));
+  list.innerHTML = tops.map((c, i) => {
+    return '<div class="combo" data-c="' + i + '">' + c[1].map(n => { const row = byName.get(n.toLowerCase());
       return row == null ? esc(n) : '<button data-row="' + row + '"' + (n === d.n ? ' style="color:var(--gold)"' : '') + '>' + esc(n) + '</button>'; })
       .join('<span class="plus">+</span>') + '</div>'; }).join('') +
     (e.n > e.top.length ? '<div class="none">' + e.top.length + ' of ' + e.n.toLocaleString() + ' combos shown.</div>' : '');
+  setCombo(Math.min(activeCombo, comboSets.length - 1), frame);
 }
 
 function renderTrail() {
@@ -836,7 +928,7 @@ function applyFilter(quiet) {
   $('count').textContent = (n ? count.toLocaleString() + ' of ' + of : of) + ' cards · ' + regions.filter(r => r.level === 0).length + ' regions';
   canvas.dataset.matching = count;                                      // for tests to read
   $('list').querySelectorAll('[data-row]').forEach(b => b.classList.toggle('out', !!pass && !pass[+b.dataset.row]));
-  if (!quiet) address(selected >= 0 ? cards[selected].n : null, selected < 0);
+  if (!quiet) address(selected >= 0 ? linkName(cards[selected]) : null, selected < 0);
   dirty = true;
 }
 function togglePanel(open) {
@@ -853,12 +945,28 @@ $('fpanel').addEventListener('click', e => {
 });
 // The address says where you stand and what is filtered, and nothing else.
 function address(card, keepDay) {
+  history.replaceState(null, '', location.pathname + query(card, keepDay));
+}
+function query(card, keepDay) {
   const p = new URLSearchParams();
   if (card) p.set('card', card); else if (keepDay && askedDay === DAY) p.set('day', DAY);
   const f = filterText(); if (f) p.set('f', f);
   const text = p.toString();
-  history.replaceState(null, '', location.pathname + (text ? '?' + text : ''));
+  return text ? '?' + text : '';
 }
+// COPY LINK: the address of the card in the drawer (the one you are looking at), with the filter.
+// A phone offers its own share sheet; elsewhere the link goes to the clipboard. Nothing is sent anywhere.
+function shareLink() { return location.origin + location.pathname + query(looking >= 0 ? linkName(cards[looking]) : null); }
+$('share').onclick = async () => {
+  const url = shareLink(), b = $('share'), said = text => { b.textContent = text; b.classList.add('done');
+    setTimeout(() => { b.textContent = 'Copy link'; b.classList.remove('done'); }, 1800); };
+  if (coarse && navigator.share) { try { await navigator.share({ title: cards[looking].n + ' · Mana Map', url }); } catch (e) {} return; }
+  try { await navigator.clipboard.writeText(url); said('Copied'); }
+  catch (e) {                       // no clipboard permission: the old way
+    const t = document.createElement('textarea'); t.value = url; t.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(t); t.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch (e2) {} t.remove(); said(ok ? 'Copied' : 'Copy failed');
+  }
+};
 
 const askedDay = new URLSearchParams(location.search).get('day');
 const NOW = new Date(), pad = n => String(n).padStart(2, '0');

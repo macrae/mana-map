@@ -379,3 +379,114 @@ def test_under_a_filter_search_somewhere_and_a_click_reach_only_its_cards(browse
     assert picked, "no click on the filtered sky picked a card"
     assert set(picked) <= names, f"a click picked a card outside the filter: {set(picked) - names}"
     page.close()
+
+
+# ── the polish pass: shared names, copy link, framing, the kindest route ─
+
+
+def test_a_link_reaches_each_card_that_shares_a_name(browser, viz_server):
+    """A few dozen names belong to several cards. `~2` names the second; the address a card
+    writes for itself opens that same card."""
+    import json
+    from collections import Counter
+
+    from manamap import config
+    doc = json.loads(config.VIEWER_CARDS_PATH.read_text(encoding="utf-8"))
+    name = next(n for n, k in Counter(doc["n"]).items() if k > 1)
+    texts = [o for n, o in zip(doc["n"], doc["o"]) if n == name]
+    assert len(set(texts)) > 1, "the fixture needs same-named cards that read differently"
+    seen = []
+    for at in range(len(texts)):
+        suffix = "" if at == 0 else f"~{at + 1}"
+        page, (got, search, _) = _arrive(browser, viz_server, "?card=" + (name + suffix).replace(" ", "%20"))
+        assert got == name
+        seen.append(page.inner_text("#oracle"))
+        again, (_, _, _) = _arrive(browser, viz_server, search)        # the address it wrote
+        assert again.inner_text("#oracle") == seen[-1], "a card's own address opened a different card"
+        page.close()
+        again.close()
+    assert seen == texts
+
+
+def test_copy_link_copies_the_card_in_the_drawer_with_the_filter(browser, viz_server):
+    ctx = browser.new_context(viewport={"width": 1440, "height": 900})
+    ctx.grant_permissions(["clipboard-read", "clipboard-write"])
+    page = ctx.new_page()
+    page.route("**://*.scryfall.io/**", lambda route: route.abort())
+    page.goto(f"{viz_server}/viz/viewer/index.html?card={CARD.replace(' ', '%20')}&f=m.2")
+    page.wait_for_selector("#list button[data-row]")
+    page.click("#list button[data-row]:nth-child(2)")              # look at a neighbour
+    looked = page.inner_text("#name")
+    assert looked != CARD
+    page.click("#share")
+    page.wait_for_function("document.getElementById('share').textContent === 'Copied'")
+    link = page.evaluate("navigator.clipboard.readText()")
+    assert link.startswith(viz_server) and "f=m.2" in link
+    opened = ctx.new_page()
+    opened.route("**://*.scryfall.io/**", lambda route: route.abort())
+    opened.goto(link)
+    opened.wait_for_selector("#list button[data-row]")
+    assert opened.inner_text("#name") == looked, "the link opened the card stood on, not the one shown"
+    ctx.close()
+
+
+def test_plays_with_keeps_the_card_large_enough_to_read(viewer):
+    """Partners sit all over the sky. Framing every one of them shrank the card to a dot
+    (zoom 0.95 on this card); the near two thirds are framed instead."""
+    viewer.wait_for_timeout(1700)
+    near = float(viewer.evaluate("document.getElementById('sky').dataset.zoom"))
+    viewer.click("[data-rel=synergy]")
+    viewer.wait_for_timeout(1700)
+    wide = float(viewer.evaluate("document.getElementById('sky').dataset.zoom"))
+    assert wide >= 1.2, f"plays-with zoomed out to {wide}"
+    assert wide < near, "the fixture card's partners are not spread; pick another"
+
+
+def test_a_clicked_combo_is_the_figure_drawn(viewer):
+    import json
+
+    from manamap import config
+    doc = json.loads(config.COMBO_INDEX_PATH.read_text(encoding="utf-8"))
+    tops = [doc["combos"][ix][1] for ix in doc["by_card"][CARD]["top"]]
+    figure = "document.getElementById('sky').dataset.figure"
+    viewer.click("[data-rel=combo]")
+    viewer.wait_for_selector("#list .combo.on")
+    viewer.wait_for_function("document.getElementById('sky').dataset.figure")
+    assert set(viewer.evaluate(figure).split("|")) == set(tops[0]), "the first combo is drawn to begin with"
+    at = next(i for i, c in enumerate(tops) if set(c) != set(tops[0]))
+    viewer.click(f"#list .combo[data-c='{at}']", position={"x": 4, "y": 6})
+    viewer.mouse.move(400, 450)                # off the list: the figure must stay, not only while hovered
+    viewer.wait_for_timeout(150)
+    assert set(viewer.evaluate(figure).split("|")) == set(tops[at])
+    assert viewer.evaluate("document.querySelector('#list .combo.on').dataset.c") == str(at)
+    assert viewer.inner_text("#name") == CARD and _trail(viewer) == [CARD], "drawing a combo moved you"
+    assert viewer.errors == []
+
+
+def test_among_equally_short_ways_the_one_with_the_shortest_steps_is_taken(viewer):
+    import json
+
+    import numpy as np
+
+    from manamap import config
+    _search(viewer, FAR)
+    viewer.click("#way")
+    way = _trail(viewer)
+    rows, links = _reads_alike_graph()
+    xy = np.array(json.loads(config.SKY_PATH.read_text(encoding="utf-8"))["xy"]).reshape(-1, 2)
+    step = lambda a, b: float(((xy[a] - xy[b]) ** 2).sum())                     # noqa: E731
+    took = sum(step(rows[a], rows[b]) for a, b in zip(way, way[1:]))
+    # The least possible, by levels out from the far end.
+    goal, level, frontier = rows[FAR], {rows[FAR]: 0}, [rows[FAR]]
+    best = {goal: 0.0}
+    while rows[CARD] not in level:
+        nxt = []
+        for u in frontier:
+            for v in links[u]:
+                if v not in level:
+                    level[v] = level[u] + 1
+                    nxt.append(v)
+        for v in nxt:
+            best[v] = min(step(v, u) + best[u] for u in links[v] if level.get(u) == level[v] - 1)
+        frontier = nxt
+    assert took <= best[rows[CARD]] * 1.0001, f"a kinder way exists: {took:.1f} against {best[rows[CARD]]:.1f}"
