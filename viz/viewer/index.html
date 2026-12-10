@@ -129,7 +129,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 #boot{position:fixed;inset:0;display:grid;place-items:center;background:#000;z-index:20;transition:opacity .9s;font-family:var(--serif);font-size:30px}
 #boot.out{opacity:0;pointer-events:none}
 #boot small{display:block;font-family:var(--mono);margin-top:10px;text-align:center}
-#grip{display:none}
+#grip,#ctl .sm{display:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
 /* A PHONE: the card is a sheet rising from the bottom, the sky stays above it. The sheet has
@@ -146,6 +146,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
   #ctl{transition:bottom .45s var(--ease)}
   body.held #ctl{bottom:calc(46% + 12px)}            /* the sheet would cover them: ride above it */
   #ctl button{padding:11px 15px}
+  #ctl .lg{display:none} #ctl .sm{display:inline}      /* three buttons across a narrow screen */
   #fan{left:16px;bottom:9px;font-size:8px;letter-spacing:.06em}
   #drawer{top:auto;left:0;right:0;width:auto;height:46%;transform:translateY(105%);border-width:1px 0 0;border-radius:18px 18px 0 0;transition:transform .45s var(--ease),height .35s var(--ease)}
   #drawer.on{transform:none}
@@ -186,7 +187,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
     <button class="x" data-close aria-label="Close">×</button>
     <h2>Mana <i style="color:var(--gold)">Map</i></h2>
     <p>About 35,000 Magic: The Gathering cards, placed by a neural network so that cards that do similar things sit near each other. Each star is a card. The brighter the star, the more the card is played.</p>
-    <p>Click a card to stand on it and see what it is drawn with. Click a neighbour to look at it; click it again to travel there. Your path is drawn behind you and forgotten when you leave.</p>
+    <p>You arrive on the card of the day. Click a card to stand on it and see what it is drawn with. Click a neighbour to look at it; click it again to travel there. Your path is drawn behind you and forgotten when you leave.</p>
     <h3 class="caps">How it was made · AI-assisted</h3>
     <p>Made by Sean MacRae with coding agents (Claude, from Anthropic). The idea, the direction and the judgement are his; the agents wrote the code.</p>
     <h3 class="caps">Where the cards come from</h3>
@@ -204,8 +205,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 <div id="hits" class="glass"></div>
 
 <div id="ctl">
-  <button class="glass caps" id="lucky">Take me somewhere</button>
-  <button class="glass caps" id="home">The whole sky</button>
+  <button class="glass caps" id="today"><span class="lg">Card of the day</span><span class="sm">Today</span></button>
+  <button class="glass caps" id="lucky"><span class="lg">Take me somewhere</span><span class="sm">Somewhere</span></button>
+  <button class="glass caps" id="home"><span class="lg">The whole sky</span><span class="sm">Whole sky</span></button>
 </div>
 <div id="trail" class="glass"></div>
 
@@ -301,7 +303,7 @@ Promise.all([
     // Diffraction spikes, as a telescope's optics put on its brightest stars: more points the
     // better known the card (top 2,000 four, top 300 six, top 30 eight). Unranked cards get none.
     const pts = !d.er ? 0 : d.er <= 30 ? 8 : d.er <= 300 ? 6 : d.er <= 2000 ? 4 : 0;
-    return { i, x: d.x, y: -d.y, n: d.n, t: d.t, o: d.o, mc: d.mc, c: d.c, im: d.im, pop, pts,
+    return { i, x: d.x, y: -d.y, n: d.n, t: d.t, o: d.o, mc: d.mc, c: d.c, im: d.im, er: d.er, pop, pts,
              col: colourOf(d.c), tw: Math.random() * 6.283 };
   });
   cards.forEach(d => byName.set(d.n.toLowerCase(), d.i));
@@ -316,7 +318,8 @@ Promise.all([
   resize(); home(0);
   $('boot').classList.add('out');
   const want = new URLSearchParams(location.search).get('card');
-  setTimeout(() => (want && byName.has(want.toLowerCase())) ? select(byName.get(want.toLowerCase())) : lucky(), REDUCED ? 0 : 500);
+  // A link to a card opens on that card. Otherwise you arrive on the card of the day.
+  setTimeout(() => (want && byName.has(want.toLowerCase())) ? select(byName.get(want.toLowerCase())) : today(), REDUCED ? 0 : 500);
   requestAnimationFrame(frame);
 });
 
@@ -581,6 +584,8 @@ function show(row) {
     via.innerHTML = 'Looking from <b>' + esc(here.n) + '</b>' + (how ? ' · ' + how : ' · not drawn to it') +
       '<div class="acts"><button id="travel" class="caps">Travel here<kbd>↵</kbd></button><button id="stay" class="caps">Stay<kbd>esc</kbd></button></div>';
     via.classList.add('on');
+  } else if (row === dayRow && trail.length <= 1) {
+    via.innerHTML = 'Card of the day · <b>' + esc(DAY_SAYS) + '</b>'; via.classList.add('on');
   } else if (trail.length > 1) {
     const step = trail[trail.length - 1], from = cards[trail[trail.length - 2].row];
     via.innerHTML = 'Step ' + trail.length + ' · came from <b>' + esc(from.n) + '</b>' + (VIA[step.via] ? ' · ' + VIA[step.via] : '') +
@@ -684,6 +689,37 @@ $('trail').addEventListener('click', e => { const b = e.target.closest('button')
   const i = +b.dataset.i; trail.length = i + 1; select(trail[i].row, true); });
 
 // ── somewhere / home / search ───────────────────────────────────────────
+// THE CARD OF THE DAY: one well-known card per calendar date, the same for everyone who opens
+// the map on that date, with nothing stored. The candidates (the thousand best-known cards, lands
+// left out) are put in a fixed shuffled order by a hash of their names, and each date takes the
+// next one, so no card comes round again until all have had a day: nearly two years.
+// A corpus refresh changes the candidates and so re-deals the order. `?day=2026-12-25` shows
+// another date's card.
+const askedDay = new URLSearchParams(location.search).get('day');
+const NOW = new Date(), pad = n => String(n).padStart(2, '0');
+const DAY = /^\d{4}-\d{2}-\d{2}$/.test(askedDay || '') ? askedDay : NOW.getFullYear() + '-' + pad(NOW.getMonth() + 1) + '-' + pad(NOW.getDate());
+const DAY_SAYS = new Date(+DAY.slice(0, 4), +DAY.slice(5, 7) - 1, +DAY.slice(8, 10)).toLocaleDateString(undefined, { day: 'numeric', month: 'long' });
+const DAILY_MAX_RANK = 1000;       // well known enough to recognise: the top thousand by EDHREC rank
+function score(text) {             // FNV-1a, then a final mix so near-identical strings land far apart
+  let h = 2166136261;
+  for (let i = 0; i < text.length; i++) { h ^= text.charCodeAt(i); h = Math.imul(h, 16777619); }
+  h ^= h >>> 16; h = Math.imul(h, 2246822507); h ^= h >>> 13; h = Math.imul(h, 3266489909); h ^= h >>> 16;
+  return h >>> 0;
+}
+let dayRow = -1;
+function today() {
+  if (dayRow < 0) {
+    const pool = cards.filter(d => d.er && d.er <= DAILY_MAX_RANK && !/\bLand\b/.test(d.t) && neighbours(d.i, 'similar').length >= 6)
+      .map(d => [score(d.n), d.i]).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    const dayNumber = Math.round(Date.UTC(+DAY.slice(0, 4), +DAY.slice(5, 7) - 1, +DAY.slice(8, 10)) / 864e5);
+    if (pool.length) dayRow = pool[((dayNumber % pool.length) + pool.length) % pool.length][1];
+  }
+  if (dayRow < 0) return lucky();
+  trail = []; select(dayRow);
+  // The address stays bare (or keeps its ?day=), so a bookmark opens on that day's card, not this one.
+  history.replaceState(null, '', location.pathname + (askedDay === DAY ? '?day=' + DAY : ''));
+}
+$('today').onclick = today;
 function lucky() {
   const pool = cards.filter(d => d.pop > 0.45 && neighbours(d.i, 'similar').length >= 6);
   select(pool[Math.floor(Math.random() * pool.length)].i);

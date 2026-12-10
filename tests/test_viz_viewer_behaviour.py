@@ -159,3 +159,46 @@ def test_on_a_phone_two_fingers_zoom_and_one_finger_pans_without_picking(phone):
     phone.wait_for_timeout(300)
     assert _state(phone) == stood, "a one-finger drag picked or let go of a card"
     assert phone.errors == []
+
+
+# ── the card of the day ─────────────────────────────────────────────────
+
+
+def _arrive(browser, viz_server, query=""):
+    page = browser.new_page(viewport={"width": 1440, "height": 900})
+    page.route("**://*.scryfall.io/**", lambda route: route.abort())
+    page.goto(f"{viz_server}/viz/viewer/index.html{query}")
+    page.wait_for_selector("#list button[data-row]")
+    got = page.evaluate("[document.getElementById('name').textContent, location.search,"
+                        " document.getElementById('via').innerText]")
+    return page, got
+
+
+def test_a_bare_address_arrives_on_the_card_of_the_day_and_stays_bare(browser, viz_server):
+    page, (name, search, via) = _arrive(browser, viz_server)
+    assert name and "card of the day" in via.lower()
+    assert search == "", "the address was rewritten, so a bookmark would pin today's card for ever"
+    # Wander off, then ask for it again.
+    page.click("#list button[data-row]:nth-child(2)")
+    page.keyboard.press("Enter")
+    assert page.inner_text("#name") != name
+    page.click("#today")
+    assert page.inner_text("#name") == name
+    assert page.evaluate("document.querySelectorAll('#trail button').length") == 1
+    page.close()
+
+
+def test_one_date_gives_one_card_and_other_dates_give_others(browser, viz_server):
+    names = {}
+    for day in ("2026-12-24", "2026-12-25", "2026-12-26", "2026-12-27", "2026-12-28", "2026-12-25"):
+        page, (name, search, _) = _arrive(browser, viz_server, f"?day={day}")
+        assert search == f"?day={day}"
+        assert names.setdefault(day, name) == name, f"{day} gave two different cards"
+        page.close()
+    assert len(set(names.values())) == 5, f"five dates in a row repeated a card: {names}"
+
+
+def test_a_link_to_a_card_wins_over_the_card_of_the_day(browser, viz_server):
+    page, (name, _, via) = _arrive(browser, viz_server, f"?card={CARD.replace(' ', '%20')}")
+    assert name == CARD and "card of the day" not in via.lower()
+    page.close()
