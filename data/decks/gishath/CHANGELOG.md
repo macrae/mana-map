@@ -55,3 +55,43 @@ Rendered by `manamap pilot history gishath --write` from the branches, their stu
 - **Tested:** the goldfish (no opponent, no interaction), 10000 paired games: 9 row(s) better, 0 worse, 3 no call
 - **Mana tune:** none recorded (before the gate of 2026-12-09)
 - **Proposed:** The pilot, 2026-11-05: going in; proxies printed and sleeved today; merge only after he places the card order
+
+## v1.3.0 · chimil-v1 · merged 2026-12-10
+
+- **Kind:** not stated · **opened** 2026-11-27 from V6
+- **Started from:** pilot 2026-11-27: 'stage Chimil for Worldly Tutor and open Teferi's Protection study' -- Chimil's end-step discover and uncounterable spells for the A table; the freed Game Changer slot goes to wipe protection
+- **The change:** 11 swap(s)
+  - Worldly Tutor → **Chimil, the Inner Sun**: stage Chimil for Worldly Tutor and open Teferi's Protection study
+  - Pugnacious Hammerskull → **The Great Henge**: pilot 2026-11-29 (study 007): Hammerskull is fine, it's kind of a weak small dino anyway; Henge for card draw on every reveal
+  - Hunting Velociraptor → **Ghalta the Unstoppable**: pilot 2026-11-29 (study 008): yes, ghalta for velociraptor
+  - Thrashing Brontodon → **Crested Herdcaller**: pilot 2026-11-29 (study 009): yes, Crested Herdcaller in for Thrashing Brontodon
+  - Temple Altisaur → **Kogla and Yidaro**: pilot 2026-11-29 (study 010): yes -- Kogla and Yidaro for Temple Altisaur
+  - Wrathful Raptors → **Etali, Primal Conqueror // Etali, Primal Sickness**: pilot 2026-11-29 (study 011): yes, Etali for Raptors
+  - Forest → **Rootbound Crag**: pilot 2026-11-29 (study 013): yes -- mana pass, Forest for Rootbound Crag
+  - Forest → **Rockfall Vale**: pilot 2026-11-29 (study 014): yes -- mana pass, Forest for Rockfall Vale
+  - Arcane Signet → **Aura Shards**: pilot 2026-11-29 (study 015): aura shards is goated, let's do it -- Arcane Signet out
+  - Forest → **Hidden Nursery**: study 021, pilot 2026-12-08: 'yes, Nursery and Egg in, pass on the rest' -- a green source with a late discover 4
+  - Sunfrill Imitator → **Dinosaur Egg**: study 021, pilot 2026-12-08: 'yes, Nursery and Egg in, pass on the rest' -- a 2-drop Dinosaur for the reveal and the early board; its death discover is wipe insurance
+- **Research:** study 002 — open Teferi's Protection study -- the Game Changer slot Worldly Tutor freed, for the wipe protection Gishath wants → NO-CHANGE (pilot, strategist): “hold teferi's protection”
+- **Research:** study 003 — jeska's will is interesting.. gishath is about ramping fast, it fits the theme → NO-CHANGE (pilot, deck-doctor): “no on jeska's will”
+- **Research:** study 004 — wayward swordtooth ... allows us to play an additional land card → NO-CHANGE (pilot, deck-doctor): “no on swordtooth, next card coming -- done with gishath for now.”
+- **Research:** study 005 — push the boundaries of this as an optimized bracket 3, 3 game changers, possibly some infinite combos, possibly some fun interesting unexpe… → APPROVE (pilot, strategist, deck-doctor): “that's great! gishath is proposed!!!! this is banger bro, banger!”
+- **Research:** study 006 — The Great Henge for Hulking Raptor (from study 005: push it as an optimized bracket 3, stronger, better, meaner, faster) → DECLINE (pilot): “keep raptor... search for another swap”
+- **Research:** study 007 — The Great Henge for Pugnacious Hammerskull (from study 005/006: Henge's card draw, keep Hulking Raptor and Congregation at Dawn) → APPROVE (pilot, deck-doctor, data-analyst): “congregation of dawn tutors for dinos before gishath!!! it's goated wtf is wrong with you. Hammerskull is fine, it's kind of a weak small dino anywya”
+- **Research:** study 008 — Ghalta the Unstoppable for Hunting Velociraptor (from study 005: more dinos, team trample, stronger meaner faster) → APPROVE (pilot, card-scout): “yes, ghalta for velociraptor”
+- **Research:** study 009 — Crested Herdcaller for Thrashing Brontodon (from study 005: more dinos, two trampling bodies per reveal hit) → APPROVE (pilot, card-scout): “yes, Crested Herdcaller in for Thrashing Brontodon”
+- **Research:** study 010 — Kogla and Yidaro for Temple Altisaur (from study 005: a dinosaur that tramples/fights on entry and restores an artifact/enchantment answer;… → APPROVE (pilot, card-scout, data-analyst, rules-question): “yes”
+- **Research:** study 011 — Etali, Primal Conqueror for Wrathful Raptors (from study 005: free spells from every library on entry; enrage idles and Temple is gone) → APPROVE (pilot, card-scout, goldfish): “yes, Etali for Raptors”
+- **Research:** study 012 — Gaea's Cradle for a Forest as the third Game Changer (from study 005) → DECLINE (pilot): “pass on cradle, any other game changer is welcome though”
+- **Research:** study 013 — Forest for Rootbound Crag (mana pass: red is the short colour) → APPROVE (pilot, data-analyst): “yes and yes!!!”
+- **Research:** study 014 — Forest for Rockfall Vale (mana pass: red is the short colour) → APPROVE (pilot, data-analyst): “yes and yes!!!”
+- **Research:** study 015 — Aura Shards for Arcane Signet (the third Game Changer slot; Garruk's Uprising is a keep) → APPROVE (pilot, data-analyst, strategist): “aura shards is goated, let's do it! (cut: Arcane Signet)”
+- **Research:** study 016 — re-visit that early game... I want to get that early game back up, how do we do it without losing the power... we just want to not have an… → NO-CHANGE (pilot, strategist): “no change”
+- **Research:** study 017 — Nightshade Dryad for Three Visits (early game, study 016) → DECLINE (pilot): “no. what about dinos? we need dinos, this is a dino typal... don't bring me a druid lol”
+- **Research:** study 018 — run a study on Belligerent Yearling in for Three Visits → NO-CHANGE (pilot, strategist): “no change on yearling”
+- **Research:** study 019 — Runic Armasaur (2/5, the best blocker, draws when opponents activate abilities) for something else → NO-CHANGE (pilot, strategist): “no, we aren't losing onslaught”
+- **Research:** study 020 — cascade and discover in Gishath — pilot after Oliver's Gruul cascade deck (2026-12-02): 'cascade triggers would be really good in Gishath…… → OPEN
+- **Research:** study 021 — discover package on chimil-v1 — 'everything except Monstrous Vortex looks great.. let's try them out in a discover package': Curator of Sun… → APPROVE (pilot, strategist, deck-doctor, data-analyst): “yes, Nursery and Egg in, pass on the rest”
+- **Tested:** the goldfish (no opponent, no interaction), 10000 paired games: 2 row(s) better, 5 worse, 5 no call
+- **Mana tune:** none recorded (before the gate of 2026-12-09)
+- **Proposed:** pilot 2026-12-08: 'yes, Nursery and Egg in, pass on the rest' (study 021) -- v1.3.0 amended with Hidden Nursery for a Forest and Dinosaur Egg for Sunfrill Imitator

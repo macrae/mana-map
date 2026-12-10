@@ -1,38 +1,40 @@
 {
   "meta": {
     "card_advantage": {
-      "cards_that_draw": 6,
+      "cards_that_draw": 8,
       "draw_not_modelled": [
         "Jetmir's Garden",
+        "Kogla and Yidaro",
         "Selvala, Heart of the Wilds",
         "Vaultborn Tyrant"
       ],
-      "modelled": 3,
+      "modelled": 4,
       "why": "ETB, spell, upkeep, arrival and death-triggered draw are modelled (death draw only on the deaths the sacrifice and death channels produce); activated, X-based and attack-triggered draw are not, and the cards are named in `draw_not_modelled`. Read the two numbers together: a deck whose count is twelve and whose modelled figure is one has almost no UNCONDITIONAL card advantage, which is a finding about the deck."
     },
     "combat_effects_not_modelled": [
-      "Etali, Primal Storm",
-      "Pugnacious Hammerskull",
-      "Sunfrill Imitator"
+      "Etali, Primal Conqueror // Etali, Primal Sickness",
+      "Etali, Primal Storm"
     ],
     "commander": "Gishath, Sun's Avatar",
     "commander_cmc": 8,
     "deck": "gishath",
-    "decklist_sha256": "d58a86fb118247cd6bde75b3694d2f449127ad54e57db553f60b4598cb1d77cb",
+    "decklist_sha256": "e8891c143f64e3133aeefd6e2e46320f4823a0201a27aab4431dba5611387a74",
     "interaction_suite_counted": [
       "Akroma's Will",
+      "Aura Shards",
       "Blasphemous Act",
       "Boros Charm",
       "Carnage Tyrant",
       "Devil Dinosaur",
+      "Etali, Primal Conqueror // Etali, Primal Sickness",
       "Flawless Maneuver",
       "Heroic Intervention",
       "Hulking Raptor",
       "Intrepid Paleontologist",
+      "Kogla and Yidaro",
       "Path to Exile",
       "Roaming Throne",
       "Swords to Plowshares",
-      "Thrashing Brontodon",
       "Tranquil Frillback",
       "Trumpeting Carnosaur",
       "Zacama, Primal Calamity"
@@ -61,7 +63,7 @@
       "ARRIVAL DRAW IS SMALLER WITHOUT `model_combat`, and legitimately so. The channel rides the one door onto the battlefield, which `model_combat` also uses to spawn token copies and ETB-payoff tokens — those are real additional arrivals that do not exist in the resource-only model. Measured on edgar-vampires: 1.264 extra cards by turn ten with both flags against 1.106 with draw alone. Before 2026-08-28 the gap was 1.264 against 0.323, because every call to that door sat inside `if model_combat:` and a draw-only deck silently lost three quarters of its arrival draws.",
       "HELD-UP INTERACTION is reported as two series and both are FLOORS. This model casts everything it can afford every turn, so `interaction_castable` is what a pilot developing at full speed has left over, not what a pilot choosing to hold up two mana would have. A low figure is therefore a real finding and a high one is unambiguous good news.",
       "Tutors are modeled as wildcards: a CAST tutor that fetches to hand or the top — including a TYPED one (Worldly Tutor, Sarkhan's Triumph), which the old literal 'a card' match missed entirely — fills ONE missing any_of group. Consumed once, mana paid, and a tutor that puts the card on top of the library costs a turn. An ACTIVATED, ETB or death-triggered tutor does not count, because this model only knows 'drawn and affordable'; nor does a land fetch, which is ramp and has no channel here yet. Reported as the *_assisted figures; the unassisted figures beside them exclude tutors entirely.",
-      "DISCOVER, always on. An instant or sorcery with 'Discover N' is cast like any spell (storm, magecraft and per-cast damage see it), and each resolution — plus one per Zada copy — walks to the first nonland card with mana value N or less and CASTS IT FREE when it has a free door: a ritual, a draw spell, a discover spell, a storm spell, a pump or token copy (with a board, under model_combat), or a body. Any other hit goes to HAND and is cast later at full cost — a floor. The rest go to the bottom in a random order. A permanent's discover (the Hidden lands, an ETB, a death) and discover X are not read.",
+      "DISCOVER, always on. An instant or sorcery with 'Discover N' is cast like any spell (storm, magecraft and per-cast damage see it), and each resolution — plus one per Zada copy — walks to the first nonland card with mana value N or less and CASTS IT FREE when it has a free door: a ritual, a draw spell, a discover spell, a storm spell, a pump or token copy (with a board, under model_combat), or a body. Any other hit goes to HAND and is cast later at full cost — a floor. The rest go to the bottom in a random order. A PERMANENT'S DISCOVER since 2026-12-08: an entry's ('When this creature enters, [if you cast it,] discover N', on a cast and on Gishath's put-onto), Pantlaza's (a Dinosaur's entry, X = its toughness, once a turn), Curator of Sun's Creation's (discover again, once a turn) and a Hidden Cave's (sacrificed after combat on spare mana, ROCK_SAC_MIN_MANA, authored). A death's discover (Dinosaur Egg), an attack's or a hit's, and every other discover X are not read.",
       "CASCADE, always on, the card's OWN keyword only (grants are not read). Every cast — paid, free or a cascade hit's own — walks to the first nonland card with mana value STRICTLY LESS and casts it free through the same doors as Discover; a hit with no free door goes to the bottom with the rest, in a random order (a floor). Copies never cascade. A cascade card no other loop casts is cast late in the main phase for the cascade alone, so it adds nothing to that turn's storm count.",
       "A FREE-CAST CHAIN IS CAPPED at FREE_CAST_DEPTH_LIMIT nested free casts (8); a hit past it takes the not-cast path. The depth reached and the refusals are reported in metrics.free_cast.",
       "MAGECRAFT FIRES ON EVERY COPY ('cast or copy'): one event per Zada copy of a spell, at every copy site (draw, pump, untap, storm, discover), counted once per spell however many arms the spell has.",
@@ -91,19 +93,19 @@
       "LIFE LOSS ON ARRIVAL COUNTS AS DAMAGE. 'Each opponent loses 1 life' (Corpse Knight) and 'deals 1 damage to each opponent' (Impact Tremors) are the same event, the same cadence and the same number against one opponent at 40 life, and only the second was priced until 2026-08-28. They are NOT the same in the rules — lifelink, damage prevention and 'whenever an opponent loses life' all separate them — and this model has none of those. Nine corpus cards read through this channel, plus Mirkwood Bats through a token-creation channel of its own.",
       "DEATH-TRIGGERED DRAIN FIRES ONLY ON THE DEATHS THIS MODEL PRODUCES. Blood Artist, Cruel Celebrant, Zulaport Cutthroat, Bastion of Remembrance, Vraan and Vein Ripper key on a creature DYING, and a death happens here in three places and nowhere else: a free sacrifice outlet converting tokens (`model_sacrifice`), a one-turn copy leaving at the end step, and the per-turn rate read off a Forge run (`model_deaths`). No blockers and no removal, so a deck with neither channel on has no deaths and the contribution is ABSENT, not zero; a deck whose kill runs through them is understated by however much that line is worth. `simulate` against a real pod is where that number lives."
     ],
-    "model_version": "b8153e3ebb09",
+    "model_version": "334734143ae5",
     "restricted_mana_counted_as_free": [
       "Ixalli's Lorekeeper (1)"
     ],
     "seed": 42,
-    "targets_sha256": "a7884df72a1c8f4d114a9aaeab4c08c7805a96c5b0476f506be0be9c2421c7fe",
+    "targets_sha256": "7283901eb2c04a02c8f4143af680b86cf79633a0c2060d9fabc8d0245919ce09",
     "treasure_sources_not_modelled": []
   },
   "metrics": {
     "clock": {
       "basis": "shares of ALL games, summing to the kill rate by turn 10. A life kill is 'combat' when the attacks dealt at least as much as everything else by the kill turn, else 'noncombat'; combo, approach, trisk and poison are their own clocks. Combat here is into an empty board.",
       "kill_source_by_turn_10": {
-        "combat": 0.962
+        "combat": 0.957
       },
       "mean_noncombat_life_by_turn": {
         "1": 0.0,
@@ -122,50 +124,50 @@
       "kill_by_poison_rate": 0.0,
       "kill_by_turn_rate": {
         "1": 0.0,
-        "10": 0.962,
+        "10": 0.957,
         "2": 0.0,
         "3": 0.0,
         "4": 0.003,
-        "5": 0.039,
-        "6": 0.194,
-        "7": 0.509,
-        "8": 0.783,
-        "9": 0.914
+        "5": 0.043,
+        "6": 0.203,
+        "7": 0.526,
+        "8": 0.79,
+        "9": 0.912
       },
       "kill_turn_histogram": {
-        "10": 477,
-        "4": 28,
-        "5": 363,
-        "6": 1547,
-        "7": 3151,
-        "8": 2745,
-        "9": 1310
+        "10": 452,
+        "4": 31,
+        "5": 397,
+        "6": 1602,
+        "7": 3228,
+        "8": 2645,
+        "9": 1217
       },
       "mean_board_power_by_turn": {
         "1": 0.0,
-        "10": 82.398,
-        "2": 0.248,
-        "3": 1.933,
-        "4": 5.683,
-        "5": 11.425,
-        "6": 19.987,
-        "7": 31.265,
-        "8": 45.305,
-        "9": 62.236
+        "10": 105.202,
+        "2": 0.173,
+        "3": 1.429,
+        "4": 4.877,
+        "5": 11.501,
+        "6": 21.844,
+        "7": 36.068,
+        "8": 53.874,
+        "9": 76.582
       },
       "mean_damage_by_turn": {
         "1": 0.0,
-        "10": 96.577,
-        "2": 0.066,
-        "3": 0.508,
-        "4": 2.986,
-        "5": 8.213,
-        "6": 16.148,
-        "7": 28.061,
-        "8": 44.141,
-        "9": 66.993
+        "10": 153.312,
+        "2": 0.056,
+        "3": 0.42,
+        "4": 2.542,
+        "5": 7.774,
+        "6": 17.349,
+        "7": 32.713,
+        "8": 56.257,
+        "9": 94.67
       },
-      "mean_kill_turn": 7.461,
+      "mean_kill_turn": 7.412,
       "mean_poison_by_turn": {
         "1": 0.0,
         "10": 0.0,
@@ -179,221 +181,213 @@
         "9": 0.0
       },
       "median_kill_turn": 7,
-      "no_kill_by_max_turn_rate": 0.038
+      "no_kill_by_max_turn_rate": 0.043
     },
     "commander": {
-      "cast_by_turn_6_rate": 0.403,
+      "cast_by_turn_6_rate": 0.489,
       "cast_turn_histogram": {
-        "10": 659,
-        "3": 213,
-        "4": 843,
-        "5": 1319,
-        "6": 1657,
-        "7": 1604,
-        "8": 1389,
-        "9": 899,
-        "not_by_max_turn": 1417
+        "10": 526,
+        "3": 195,
+        "4": 907,
+        "5": 1775,
+        "6": 2016,
+        "7": 1748,
+        "8": 1277,
+        "9": 790,
+        "not_by_max_turn": 766
       },
-      "mean_cast_turn": 6.707,
-      "median_cast_turn": 7
+      "mean_cast_turn": 6.498,
+      "median_cast_turn": 6
     },
     "commander_reveal": {
       "ceiling_note": "this model has no blockers; the rate is Forge's, not this model's",
       "declared": true,
-      "games_it_fired": 8267,
-      "mean_bodies": 5.216,
-      "mean_fired": 2.58,
+      "games_it_fired": 8915,
+      "mean_bodies": 5.611,
+      "mean_fired": 2.906,
       "rate": {
         "connects_per_attack": 0.7,
         "source": "sim/sythis-enchantress-vs-jarad-graveyard-vs-abaddon-n40-432faa65 (V3, 40 games): Gishath assigned to attack 60 times, the reveal trigger resolved 42 times = 0.70 per attack, read 2026-09-11 from the logs' `Combat: … assigned … to attack` and `Resolve Stack: Whenever Gishath` lines",
         "type": "Dinosaur"
       }
     },
+    "free_cast": {
+      "basis": "a hit is cast without paying through the resolution a paid cast of it gets (ritual, draw, discover, storm, pump, body); anything else goes to hand (discover) or the bottom (cascade) — see MODEL_ASSUMPTIONS",
+      "depth_guard_hits": 0,
+      "depth_limit": 8,
+      "games_with_a_free_cast": 6721,
+      "max_depth": 2,
+      "mean_cascades": 0.0,
+      "mean_discover_to_hand": 1.063,
+      "mean_free_casts": 1.744
+    },
     "interaction_castable_by_turn": {
-      "1": 0.116,
-      "10": 0.545,
-      "2": 0.181,
-      "3": 0.161,
-      "4": 0.214,
-      "5": 0.232,
-      "6": 0.279,
-      "7": 0.342,
-      "8": 0.404,
-      "9": 0.483
+      "1": 0.122,
+      "10": 0.673,
+      "2": 0.176,
+      "3": 0.197,
+      "4": 0.227,
+      "5": 0.243,
+      "6": 0.303,
+      "7": 0.387,
+      "8": 0.481,
+      "9": 0.579
     },
     "interaction_in_hand_by_turn": {
-      "1": 0.751,
-      "10": 0.797,
-      "2": 0.767,
-      "3": 0.776,
-      "4": 0.765,
-      "5": 0.755,
-      "6": 0.753,
-      "7": 0.758,
-      "8": 0.762,
-      "9": 0.775
+      "1": 0.788,
+      "10": 0.922,
+      "2": 0.811,
+      "3": 0.83,
+      "4": 0.836,
+      "5": 0.848,
+      "6": 0.858,
+      "7": 0.873,
+      "8": 0.889,
+      "9": 0.906
     },
     "iterations": 10000,
     "land_drop_hit_rate_by_turn": {
       "1": 0.999,
-      "10": 0.604,
-      "2": 0.998,
-      "3": 0.894,
-      "4": 0.747,
-      "5": 0.619,
-      "6": 0.555,
-      "7": 0.535,
-      "8": 0.547,
-      "9": 0.578
+      "10": 0.693,
+      "2": 0.996,
+      "3": 0.903,
+      "4": 0.767,
+      "5": 0.638,
+      "6": 0.565,
+      "7": 0.564,
+      "8": 0.585,
+      "9": 0.64
     },
     "mean_available_mana_by_turn": {
       "1": 0.999,
-      "10": 11.456,
-      "2": 2.197,
-      "3": 3.641,
-      "4": 4.943,
-      "5": 5.958,
-      "6": 6.979,
-      "7": 7.945,
-      "8": 8.98,
-      "9": 10.169
+      "10": 13.689,
+      "2": 2.201,
+      "3": 3.69,
+      "4": 5.085,
+      "5": 6.287,
+      "6": 7.42,
+      "7": 8.611,
+      "8": 9.98,
+      "9": 11.657
     },
     "mean_bodies_by_turn": {
       "1": 0.0,
-      "10": 12.387,
-      "2": 0.114,
-      "3": 0.506,
-      "4": 1.163,
-      "5": 2.053,
-      "6": 3.293,
-      "7": 4.958,
-      "8": 7.065,
-      "9": 9.567
+      "10": 15.736,
+      "2": 0.131,
+      "3": 0.446,
+      "4": 1.022,
+      "5": 1.888,
+      "6": 3.338,
+      "7": 5.475,
+      "8": 8.267,
+      "9": 11.679
     },
     "mean_extra_cards_drawn_by_turn": {
       "1": 0.0,
-      "10": 6.199,
+      "10": 12.458,
       "2": 0.0,
-      "3": 0.007,
-      "4": 0.083,
-      "5": 0.349,
-      "6": 0.92,
-      "7": 1.747,
-      "8": 2.856,
-      "9": 4.325
+      "3": 0.006,
+      "4": 0.087,
+      "5": 0.449,
+      "6": 1.308,
+      "7": 2.775,
+      "8": 4.969,
+      "9": 8.142
     },
     "opening_hand": {
       "first_seven_land_histogram": {
-        "0": 369,
-        "1": 1672,
-        "2": 3023,
-        "3": 2885,
-        "4": 1478,
-        "5": 484,
-        "6": 85,
+        "0": 387,
+        "1": 1626,
+        "2": 2908,
+        "3": 2923,
+        "4": 1559,
+        "5": 501,
+        "6": 92,
         "7": 4
       },
-      "keep_can_act_by_t3_rate": 0.855,
-      "keep_first_seven_rate": 0.787,
+      "keep_can_act_by_t3_rate": 0.821,
+      "keep_first_seven_rate": 0.789,
       "kept_hand_land_histogram": {
-        "0": 8,
-        "1": 72,
-        "2": 3776,
-        "3": 3666,
-        "4": 1882,
-        "5": 596
+        "0": 23,
+        "1": 65,
+        "2": 3634,
+        "3": 3683,
+        "4": 1993,
+        "5": 602
       },
       "mean_mulligans": 0.257
     },
     "targets": [
       {
-        "assembled_rate": 0.979,
-        "assembled_rate_assisted": 0.989,
-        "by_turn_6_rate": 0.905,
-        "by_turn_6_rate_assisted": 0.935,
+        "assembled_rate": 0.986,
+        "assembled_rate_assisted": 0.992,
+        "by_turn_6_rate": 0.896,
+        "by_turn_6_rate_assisted": 0.919,
         "label": "Ramp or fixing drawn",
-        "mean_turn": 2.018,
-        "mean_turn_assisted": 1.927
+        "mean_turn": 2.205,
+        "mean_turn_assisted": 2.131
       },
       {
-        "assembled_rate": 0.711,
-        "assembled_rate_assisted": 0.845,
-        "by_turn_6_rate": 0.525,
-        "by_turn_6_rate_assisted": 0.668,
+        "assembled_rate": 0.836,
+        "assembled_rate_assisted": 0.898,
+        "by_turn_6_rate": 0.559,
+        "by_turn_6_rate_assisted": 0.65,
         "label": "Cost reducer or cheat-into-play drawn",
-        "mean_turn": 3.824,
-        "mean_turn_assisted": 3.7
+        "mean_turn": 4.356,
+        "mean_turn_assisted": 4.152
       },
       {
-        "assembled_rate": 0.886,
-        "assembled_rate_assisted": 0.938,
-        "by_turn_6_rate": 0.654,
-        "by_turn_6_rate_assisted": 0.752,
+        "assembled_rate": 0.941,
+        "assembled_rate_assisted": 0.961,
+        "by_turn_6_rate": 0.731,
+        "by_turn_6_rate_assisted": 0.78,
         "label": "Dinosaur payoff drawn (per-dino trigger engine)",
-        "mean_turn": 3.933,
-        "mean_turn_assisted": 3.589
+        "mean_turn": 3.643,
+        "mean_turn_assisted": 3.475
       },
       {
-        "assembled_rate": 0.897,
-        "assembled_rate_assisted": 0.947,
-        "by_turn_6_rate": 0.697,
-        "by_turn_6_rate_assisted": 0.791,
+        "assembled_rate": 0.935,
+        "assembled_rate_assisted": 0.96,
+        "by_turn_6_rate": 0.705,
+        "by_turn_6_rate_assisted": 0.766,
         "label": "The Gishath connection kit (haste or evasion for the 7/6)",
-        "mean_turn": 3.557,
-        "mean_turn_assisted": 3.26
+        "mean_turn": 3.714,
+        "mean_turn_assisted": 3.505
       },
       {
-        "assembled_rate": 0.408,
-        "assembled_rate_assisted": 0.61,
-        "by_turn_6_rate": 0.172,
-        "by_turn_6_rate_assisted": 0.341,
-        "label": "Enrage engine drawn",
-        "mean_turn": 6.339,
-        "mean_turn_assisted": 5.703
-      },
-      {
-        "assembled_rate": 0.719,
-        "assembled_rate_assisted": 0.719,
-        "by_turn_6_rate": 0.526,
-        "by_turn_6_rate_assisted": 0.526,
+        "assembled_rate": 0.847,
+        "assembled_rate_assisted": 0.847,
+        "by_turn_6_rate": 0.553,
+        "by_turn_6_rate_assisted": 0.553,
         "label": "Protection held for the board",
-        "mean_turn": 3.869,
-        "mean_turn_assisted": 3.869
-      },
-      {
-        "assembled_rate": 0.1,
-        "assembled_rate_assisted": 0.14,
-        "by_turn_6_rate": 0.019,
-        "by_turn_6_rate_assisted": 0.038,
-        "label": "THE ONE-SIDED APOCALYPSE (stack 004): Blasphemous Act + Temple Altisaur",
-        "mean_turn": 7.851,
-        "mean_turn_assisted": 7.471
+        "mean_turn": 4.48,
+        "mean_turn_assisted": 4.48
       }
     ],
     "treasure": {
       "engine_online_rate_by_turn": {
         "1": 0.0,
-        "10": 0.279,
+        "10": 0.358,
         "2": 0.0,
         "3": 0.0,
         "4": 0.003,
-        "5": 0.015,
-        "6": 0.044,
-        "7": 0.086,
-        "8": 0.142,
-        "9": 0.207
+        "5": 0.019,
+        "6": 0.056,
+        "7": 0.108,
+        "8": 0.184,
+        "9": 0.266
       },
       "mean_treasures_in_hoard_by_turn": {
         "1": 0.0,
-        "10": 0.53,
+        "10": 0.562,
         "2": 0.0,
         "3": 0.0,
         "4": 0.002,
-        "5": 0.012,
-        "6": 0.037,
-        "7": 0.091,
-        "8": 0.189,
-        "9": 0.333
+        "5": 0.015,
+        "6": 0.048,
+        "7": 0.106,
+        "8": 0.218,
+        "9": 0.369
       }
     }
   }

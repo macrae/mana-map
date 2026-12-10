@@ -1,23 +1,23 @@
 {
   "slug": "gishath",
-  "decklist_sha256": "d58a86fb118247cd6bde75b3694d2f449127ad54e57db553f60b4598cb1d77cb",
-  "model_version": "b8153e3ebb09",
+  "decklist_sha256": "e8891c143f64e3133aeefd6e2e46320f4823a0201a27aab4431dba5611387a74",
+  "model_version": "334734143ae5",
   "lands": {
     "total": 36,
-    "entries": 29,
+    "entries": 32,
     "life": {
       "recurring_per_tap_cycle": 4,
       "one_time_on_entry": 9
     },
-    "enters_tapped": 9,
-    "enters_tapped_always": 2,
+    "enters_tapped": 12,
+    "enters_tapped_always": 3,
     "classes": {
-      "basic": 10,
+      "basic": 7,
       "fetch": 5,
       "fixing": 9,
-      "tapped": 9,
+      "tapped": 12,
       "untapped-dual": 11,
-      "utility": 11
+      "utility": 12
     },
     "list": [
       {
@@ -138,9 +138,20 @@
       },
       {
         "name": "Forest",
-        "copies": 7,
+        "copies": 4,
         "classes": [
           "basic"
+        ],
+        "produces": [
+          "G"
+        ]
+      },
+      {
+        "name": "Hidden Nursery",
+        "copies": 1,
+        "classes": [
+          "tapped",
+          "utility"
         ],
         "produces": [
           "G"
@@ -237,6 +248,28 @@
           "G",
           "R",
           "W"
+        ]
+      },
+      {
+        "name": "Rockfall Vale",
+        "copies": 1,
+        "classes": [
+          "tapped"
+        ],
+        "produces": [
+          "G",
+          "R"
+        ]
+      },
+      {
+        "name": "Rootbound Crag",
+        "copies": 1,
+        "classes": [
+          "tapped"
+        ],
+        "produces": [
+          "G",
+          "R"
         ]
       },
       {
@@ -358,21 +391,21 @@
       "W": 16,
       "U": 0,
       "B": 0,
-      "R": 19,
+      "R": 21,
       "G": 28
     },
     "nonland": {
-      "W": 5,
+      "W": 4,
       "U": 0,
       "B": 0,
-      "R": 5,
+      "R": 4,
       "G": 6
     },
     "total": {
-      "W": 21,
+      "W": 20,
       "U": 0,
       "B": 0,
-      "R": 24,
+      "R": 25,
       "G": 34
     },
     "gated": {
@@ -381,16 +414,6 @@
       "why": "counted in `total` and in every colour they can make, but their coloured mode costs extra mana on top of the tap, so they cannot pay a coloured cost on curve"
     },
     "producers": [
-      {
-        "name": "Arcane Signet",
-        "kind": "ramp:rock",
-        "cmc": 2.0,
-        "produces": [
-          "G",
-          "R",
-          "W"
-        ]
-      },
       {
         "name": "Atzocan Seer",
         "kind": "ramp:dork",
@@ -468,19 +491,27 @@
         "kind": "ramp:rock",
         "cmc": 1.0,
         "produces": []
+      },
+      {
+        "name": "The Great Henge",
+        "kind": "ramp:rock",
+        "cmc": 9.0,
+        "produces": [
+          "G"
+        ]
       }
     ]
   },
   "pips": {
     "G": {
-      "total_pips": 58.0,
+      "total_pips": 62.0,
       "max_pips": 2,
-      "cards": 42,
+      "cards": 44,
       "earliest_turn": 1,
       "effective_pips": 2
     },
     "R": {
-      "total_pips": 21.0,
+      "total_pips": 23.0,
       "max_pips": 2,
       "cards": 16,
       "earliest_turn": 2,
@@ -496,16 +527,16 @@
   },
   "shares": {
     "G": {
-      "pip_share": 0.592,
-      "source_share": 0.444
+      "pip_share": 0.596,
+      "source_share": 0.431
     },
     "R": {
-      "pip_share": 0.214,
-      "source_share": 0.302
+      "pip_share": 0.221,
+      "source_share": 0.323
     },
     "W": {
-      "pip_share": 0.194,
-      "source_share": 0.254
+      "pip_share": 0.183,
+      "source_share": 0.246
     }
   },
   "source_targets": {
@@ -516,17 +547,17 @@
   "on_curve_probability": {
     "lands_only": {
       "W": 0.81,
-      "R": 0.548,
+      "R": 0.61,
       "G": 0.785
     },
     "with_rocks_and_dorks": {
-      "W": 0.895,
-      "R": 0.694,
+      "W": 0.881,
+      "R": 0.718,
       "G": 0.882
     },
     "lands_only_ungated": {
       "W": 0.81,
-      "R": 0.548,
+      "R": 0.61,
       "G": 0.785
     }
   },
@@ -539,27 +570,27 @@
   "goldfish": {
     "land_drop_hit_rate_by_turn": {
       "1": 0.999,
-      "10": 0.604,
-      "2": 0.998,
-      "3": 0.894,
-      "4": 0.747,
-      "5": 0.619,
-      "6": 0.555,
-      "7": 0.535,
-      "8": 0.547,
-      "9": 0.578
+      "10": 0.693,
+      "2": 0.996,
+      "3": 0.903,
+      "4": 0.767,
+      "5": 0.638,
+      "6": 0.565,
+      "7": 0.564,
+      "8": 0.585,
+      "9": 0.64
     },
     "mean_available_mana_by_turn": {
       "1": 0.999,
-      "10": 11.456,
-      "2": 2.197,
-      "3": 3.641,
-      "4": 4.943,
-      "5": 5.958,
-      "6": 6.979,
-      "7": 7.945,
-      "8": 8.98,
-      "9": 10.169
+      "10": 13.689,
+      "2": 2.201,
+      "3": 3.69,
+      "4": 5.085,
+      "5": 6.287,
+      "6": 7.42,
+      "7": 8.611,
+      "8": 9.98,
+      "9": 11.657
     }
   },
   "assumptions": [
@@ -570,7 +601,7 @@
   ],
   "notes": [
     "G: 28 land sources against the 36 a 90% on-curve rate would take — the target is a yardstick, not a possibility, in a 36-land deck; rocks and dorks lift the count to 34.",
-    "R: 19 land sources against the 36 a 90% on-curve rate would take — the target is a yardstick, not a possibility, in a 36-land deck; rocks and dorks lift the count to 24.",
-    "W: 16 land sources against the 22 a 90% on-curve rate would take — the target is a yardstick, not a possibility, in a 36-land deck; rocks and dorks lift the count to 21."
+    "R: 21 land sources against the 36 a 90% on-curve rate would take — the target is a yardstick, not a possibility, in a 36-land deck; rocks and dorks lift the count to 25.",
+    "W: 16 land sources against the 22 a 90% on-curve rate would take — the target is a yardstick, not a possibility, in a 36-land deck; rocks and dorks lift the count to 20."
   ]
 }

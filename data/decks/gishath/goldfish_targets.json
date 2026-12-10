@@ -5,7 +5,6 @@
       "need": [
         {
           "any_of": [
-            "Arcane Signet",
             "Atzocan Seer",
             "Drover of the Mighty",
             "Faeburrow Elder",
@@ -50,7 +49,8 @@
             "Pantlaza, Sun-Favored",
             "Quartzwood Crasher",
             "Regisaur Alpha",
-            "Roaming Throne"
+            "Roaming Throne",
+            "The Great Henge"
           ]
         }
       ]
@@ -73,16 +73,6 @@
       "route": "the connection"
     },
     {
-      "label": "Enrage engine drawn",
-      "need": [
-        {
-          "any_of": [
-            "Wrathful Raptors"
-          ]
-        }
-      ]
-    },
-    {
       "label": "Protection held for the board",
       "need": [
         {
@@ -95,22 +85,6 @@
           ]
         }
       ]
-    },
-    {
-      "label": "THE ONE-SIDED APOCALYPSE (stack 004): Blasphemous Act + Temple Altisaur",
-      "need": [
-        {
-          "any_of": [
-            "Blasphemous Act"
-          ]
-        },
-        {
-          "any_of": [
-            "Temple Altisaur"
-          ]
-        }
-      ],
-      "route": "one-sided wipe"
     }
   ],
   "model_combat": true,
@@ -124,5 +98,6 @@
   },
   "_route_note": "Routes marked 2026-09-21. `required` alone left `engine.any_route_by_turn` present with no rate cell, which fails validate-diagnostic — the figure needs at least one ROUTE to count as a union. The two marked are the deck's real alternative kills: the one-sided wipe (stack 004, Blasphemous Act plus Temple Altisaur) and the connection kit that gets the 7/6 through so the reveal fires at all.",
   "_jurassic_v1_note": "REPAIRED 2026-11-06 after jurassic-v1 merged as v1.2.0, by oracle text: the cut names removed from every group (Descendants' Path, Belbe's Portal, Monster Manual, Rogue's Passage, Trapjaw Tyrant and the rest). Ramp: Atzocan Seer, Drover of the Mighty, Faeburrow Elder, Intrepid Paleontologist, Ixalli's Lorekeeper (Dinosaur-only mana), Three Visits. Cheat-into-play: Natural Order. Dinosaur payoff: Roaming Throne (a Dinosaur's triggers twice). Connection kit: Palani's Hatcher (other Dinosaurs have haste), Berserkers' Onslaught (attackers double strike). In no group: Devil Dinosaur (a lord plus hexproof), Rydia's Return (pump or regrowth), Thrashing Brontodon and Tranquil Frillback (answers). The enrage group keeps Wrathful Raptors alone, since Trapjaw Tyrant left.",
-  "_chimil_v1_note": "2026-11-27 (study 001): branch chimil-v1 stages Chimil, the Inner Sun for Worldly Tutor. Worldly was named in no target group; Chimil joins none (its discover hits any nonland card of mana value 5 or less)."
+  "_chimil_v1_note": "2026-11-27 (study 001): branch chimil-v1 stages Chimil, the Inner Sun for Worldly Tutor. Worldly was named in no target group; Chimil joins none (its discover hits any nonland card of mana value 5 or less).",
+  "_chimil_v1_merge_note": "REPAIRED 2026-12-10 after chimil-v1 merged as v1.3.0, by oracle text. Arcane Signet removed from the ramp group. The enrage target is deleted: Wrathful Raptors was its only member and left. The one-sided-apocalypse target (stack 004) is deleted: Temple Altisaur left, so the pair can no longer be drawn; the connection kit remains the one marked route. The Great Henge joins the Dinosaur payoff group (a card on every nontoken creature entering, beside Garruk's Uprising). In no group: Ghalta the Unstoppable (trample to the others; Gishath has trample already), Chimil, Aura Shards (an answer), Crested Herdcaller, Dinosaur Egg, Etali Primal Conqueror, Kogla and Yidaro, and the three lands."
 }

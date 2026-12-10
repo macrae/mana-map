@@ -8,43 +8,44 @@
   "model_treasures": true,
   "model_combat": true
  },
- "decklist_sha256": "d58a86fb118247cd6bde75b3694d2f449127ad54e57db553f60b4598cb1d77cb",
- "model_version": "b8153e3ebb09",
+ "decklist_sha256": "e8891c143f64e3133aeefd6e2e46320f4823a0201a27aab4431dba5611387a74",
+ "model_version": "334734143ae5",
  "metrics": {
   "mana_screw": {
-   "missed_land_drop_rate": 0.2374,
+   "missed_land_drop_rate": 0.2262,
    "worst_turn": "6",
-   "mulligan_rate": 0.213,
+   "mulligan_rate": 0.211,
    "mean_mulligans": 0.257,
-   "mana_at_turn_five": 5.958
+   "mana_at_turn_five": 6.287
   },
   "speed": {
-   "kill_by_turn_6": 0.194,
-   "kill_by_turn_8": 0.783,
-   "kill_by_turn_10": 0.962,
-   "never_kills_rate": 0.038,
+   "kill_by_turn_6": 0.203,
+   "kill_by_turn_8": 0.79,
+   "kill_by_turn_10": 0.957,
+   "never_kills_rate": 0.043,
    "median_kill_turn": 7
   },
   "consistency": {
    "mana_stdev_by_turn": {
-    "4": 1.7584,
-    "5": 2.2001,
-    "6": 2.7309
+    "4": 1.7901,
+    "5": 2.2887,
+    "6": 2.8467
    },
-   "mana_stdev_turn_five": 2.2001,
-   "land_drops_by_six_stdev": 1.1281,
+   "mana_stdev_turn_five": 2.2887,
+   "land_drops_by_six_stdev": 1.1132,
    "basis": "spread across all games of a quantity every deck has — not of kill turn, which is censored by how often a deck kills at all"
   },
   "response": {
-   "answer_cards": 16,
-   "answer_share": 0.1739,
-   "classes_covered": 5,
+   "answer_cards": 18,
+   "answer_share": 0.1895,
+   "classes_covered": 6,
    "classes_possible": 15,
    "classes": [
     "hate:graveyard",
     "protection:granted",
     "protection:self",
     "removal:damage",
+    "removal:fight",
     "removal:spot"
    ],
    "basis": "card_roles.json over the 99 — CAPACITY, not performance"
@@ -56,36 +57,36 @@
    "2": 0.0,
    "3": 0.0,
    "4": 0.003,
-   "5": 0.039,
-   "6": 0.194,
-   "7": 0.509,
-   "8": 0.783,
-   "9": 0.914,
-   "10": 0.962
+   "5": 0.043,
+   "6": 0.203,
+   "7": 0.526,
+   "8": 0.79,
+   "9": 0.912,
+   "10": 0.957
   },
   "mean_available_mana_by_turn": {
    "1": 0.999,
-   "2": 2.197,
-   "3": 3.641,
-   "4": 4.943,
-   "5": 5.958,
-   "6": 6.979,
-   "7": 7.945,
-   "8": 8.98,
-   "9": 10.169,
-   "10": 11.456
+   "2": 2.201,
+   "3": 3.69,
+   "4": 5.085,
+   "5": 6.287,
+   "6": 7.42,
+   "7": 8.611,
+   "8": 9.98,
+   "9": 11.657,
+   "10": 13.689
   },
   "land_drop_hit_rate_by_turn": {
    "1": 0.999,
-   "2": 0.998,
-   "3": 0.894,
-   "4": 0.747,
-   "5": 0.619,
-   "6": 0.555,
-   "7": 0.535,
-   "8": 0.547,
-   "9": 0.578,
-   "10": 0.604
+   "2": 0.996,
+   "3": 0.903,
+   "4": 0.767,
+   "5": 0.638,
+   "6": 0.565,
+   "7": 0.564,
+   "8": 0.585,
+   "9": 0.64,
+   "10": 0.693
   }
  },
  "score": null,
