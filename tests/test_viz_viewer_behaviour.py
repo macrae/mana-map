@@ -14,10 +14,27 @@ pytestmark = pytest.mark.browser
 
 CARD = "Blood Artist"
 
+# The page turns every flight, fade and layout animation off when the browser asks for
+# reduced motion, so the tests ask for it and never sleep: a wait is `_settle`, which
+# returns when no camera move is running, the figure's layout is at rest, and two frames
+# have been drawn. (Fixed sleeps were wrong on a loaded machine and slow on a quiet one.)
+STILL = {"reduced_motion": "reduce"}
+_SETTLED = """() => new Promise(done => {
+  const moving = () => !!d3.active(document.getElementById('sky'))
+    || (typeof mol !== 'undefined' && mol && mol.sim && mol.sim.alpha() > mol.sim.alphaMin() && !matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const look = () => moving() ? setTimeout(look, 25)
+    : requestAnimationFrame(() => requestAnimationFrame(() => done(true)));
+  look();
+})"""
+
+
+def _settle(page):
+    page.evaluate(_SETTLED)
+
 
 @pytest.fixture()
 def viewer(browser, viz_server):
-    page = browser.new_page(viewport={"width": 1440, "height": 900})
+    page = browser.new_page(viewport={"width": 1440, "height": 900}, **STILL)
     errors, hosts = [], set()
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.on("request", lambda r: hosts.add(urlparse(r.url).netloc))
@@ -80,7 +97,7 @@ def test_the_fan_note_and_the_mark_are_on_the_page_and_about_opens(viewer):
 
 def test_it_talks_only_to_its_own_folder_and_scryfall_and_keeps_nothing(viewer):
     viewer.click("[data-rel=combo]")
-    viewer.wait_for_timeout(500)
+    _settle(viewer)
     outside = {h for h in viewer.hosts if h != viewer.home}
     assert outside <= {"cards.scryfall.io"}, outside
     assert "cards.scryfall.io" in outside, "the card on screen asked for no picture"
@@ -94,14 +111,14 @@ def test_it_talks_only_to_its_own_folder_and_scryfall_and_keeps_nothing(viewer):
 @pytest.fixture()
 def phone(browser, viz_server):
     context = browser.new_context(viewport={"width": 390, "height": 844}, has_touch=True,
-                                  is_mobile=True, device_scale_factor=2)
+                                  is_mobile=True, device_scale_factor=2, **STILL)
     page = context.new_page()
     errors = []
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.route("**://*.scryfall.io/**", lambda route: route.abort())
     page.goto(f"{viz_server}/viz/viewer/index.html?card={CARD.replace(' ', '%20')}")
     page.wait_for_selector("#list button[data-row]")
-    page.wait_for_timeout(1800)                      # the arrival flight ends
+    _settle(page)
     page.errors = errors
     yield page
     context.close()
@@ -119,7 +136,7 @@ def test_on_a_phone_the_card_is_a_sheet_below_the_sky(phone):
     # Nothing a thumb needs is underneath it: the two sky buttons ride above the sheet.
     assert _box(phone, "#ctl")[3] <= top
     phone.tap("#grip")
-    phone.wait_for_timeout(600)
+    _settle(phone)
     assert _box(phone, "#drawer")[1] < 150, "the grip did not make the sheet taller"
 
 
@@ -149,14 +166,14 @@ def test_on_a_phone_two_fingers_zoom_and_one_finger_pans_without_picking(phone):
     for spread in (20, 50, 80, 110):
         _touch(session, "touchMove", [(170 - spread, y), (220 + spread, y)])
     _touch(session, "touchEnd", [])
-    phone.wait_for_timeout(300)
+    _settle(phone)
     assert zoom() > before * 1.5, "spreading two fingers did not zoom the sky"
     stood = _state(phone)
     _touch(session, "touchStart", [(200, y)])
     for dx in (20, 50, 90):
         _touch(session, "touchMove", [(200 + dx, y)])
     _touch(session, "touchEnd", [])
-    phone.wait_for_timeout(300)
+    _settle(phone)
     assert _state(phone) == stood, "a one-finger drag picked or let go of a card"
     assert phone.errors == []
 
@@ -165,7 +182,7 @@ def test_on_a_phone_two_fingers_zoom_and_one_finger_pans_without_picking(phone):
 
 
 def _arrive(browser, viz_server, query=""):
-    page = browser.new_page(viewport={"width": 1440, "height": 900})
+    page = browser.new_page(viewport={"width": 1440, "height": 900}, **STILL)
     page.route("**://*.scryfall.io/**", lambda route: route.abort())
     page.goto(f"{viz_server}/viz/viewer/index.html{query}")
     page.wait_for_selector("#list button[data-row]")
@@ -277,7 +294,7 @@ def _look_at_a_far_star(page):
     """Zoom out until the sky is dense, then click it: some card no line leads to."""
     page.mouse.move(420, 450)
     page.mouse.wheel(0, 3000)
-    page.wait_for_timeout(500)
+    _settle(page)
     for x, y in ((420, 450), (520, 380), (360, 520), (600, 470), (300, 420)):
         page.mouse.click(x, y)
         if page.is_visible("#walk"):
@@ -368,7 +385,7 @@ def test_under_a_filter_search_somewhere_and_a_click_reach_only_its_cards(browse
         assert page.inner_text("#name") in names
     # The whole sky, then clicks on it: whatever is picked is inside the filter.
     page.click("#home")
-    page.wait_for_timeout(1800)
+    _settle(page)
     picked = []
     for x, y in ((340, 200), (450, 590), (960, 120), (640, 240), (500, 500)):
         page.mouse.click(x, y)
@@ -409,7 +426,7 @@ def test_a_link_reaches_each_card_that_shares_a_name(browser, viz_server):
 
 
 def test_copy_link_copies_the_card_in_the_drawer_with_the_filter(browser, viz_server):
-    ctx = browser.new_context(viewport={"width": 1440, "height": 900})
+    ctx = browser.new_context(viewport={"width": 1440, "height": 900}, **STILL)
     ctx.grant_permissions(["clipboard-read", "clipboard-write"])
     page = ctx.new_page()
     page.route("**://*.scryfall.io/**", lambda route: route.abort())
@@ -433,10 +450,10 @@ def test_copy_link_copies_the_card_in_the_drawer_with_the_filter(browser, viz_se
 def test_plays_with_keeps_the_card_large_enough_to_read(viewer):
     """Partners sit all over the sky. Framing every one of them shrank the card to a dot
     (zoom 0.95 on this card); the near two thirds are framed instead."""
-    viewer.wait_for_timeout(1700)
+    _settle(viewer)
     near = float(viewer.evaluate("document.getElementById('sky').dataset.zoom"))
     viewer.click("[data-rel=synergy]")
-    viewer.wait_for_timeout(1700)
+    _settle(viewer)
     wide = float(viewer.evaluate("document.getElementById('sky').dataset.zoom"))
     assert wide >= 1.2, f"plays-with zoomed out to {wide}"
     assert wide < near, "the fixture card's partners are not spread; pick another"
@@ -456,7 +473,7 @@ def test_a_clicked_combo_is_the_figure_drawn(viewer):
     at = next(i for i, c in enumerate(tops) if set(c) != set(tops[0]))
     viewer.click(f"#list .combo[data-c='{at}']", position={"x": 4, "y": 6})
     viewer.mouse.move(400, 450)                # off the list: the figure must stay, not only while hovered
-    viewer.wait_for_timeout(150)
+    _settle(viewer)
     assert set(viewer.evaluate(figure).split("|")) == set(tops[at])
     assert viewer.evaluate("document.querySelector('#list .combo.on').dataset.c") == str(at)
     assert viewer.inner_text("#name") == CARD and _trail(viewer) == [CARD], "drawing a combo moved you"
@@ -631,7 +648,7 @@ def test_the_molecule_closes_back_to_the_sky_where_you_stood(viewer):
 
 def test_in_the_molecule_a_click_looks_and_a_second_click_travels_out(viewer):
     _drill(viewer)
-    viewer.wait_for_timeout(2600)                                   # let the figure settle
+    _settle(viewer)
     found = None
     for y in range(110, 680, 14):
         for x in range(120, 1000, 14):
@@ -658,14 +675,14 @@ def test_an_embedding_from_another_matrix_is_refused(browser, viz_server):
     from manamap import config
     blob = bytearray(config.VIEWER_EMBEDDING_PATH.read_bytes())
     blob[16] ^= 0xFF                                               # one byte of the stamp
-    page = browser.new_page(viewport={"width": 1440, "height": 900})
+    page = browser.new_page(viewport={"width": 1440, "height": 900}, **STILL)
     page.route("**://*.scryfall.io/**", lambda route: route.abort())
     page.route("**/viewer_embedding.bin", lambda route: route.fulfill(body=bytes(blob), content_type="application/octet-stream"))
     page.goto(f"{viz_server}/viz/viewer/index.html?card={CARD.replace(' ', '%20')}")
     page.wait_for_selector("#list button[data-row]")
     with page.expect_response("**/viewer_embedding.bin"):
         page.click("#drill")
-    page.wait_for_timeout(400)
+    _settle(page)
     assert not page.evaluate("document.body.classList.contains('drilled')"), "a mismatched embedding was drawn"
     page.close()
 
@@ -708,7 +725,7 @@ def test_a_set_is_drilled_by_searching_its_name_and_its_link_reopens_it(browser,
     assert page.inner_text("#name") == CARD, "drilling a set moved you off your card"
     link = page.evaluate("location.href")
     assert f"d=set%3A{code}" in link
-    again = browser.new_page(viewport={"width": 1440, "height": 900})
+    again = browser.new_page(viewport={"width": 1440, "height": 900}, **STILL)
     again.route("**://*.scryfall.io/**", lambda route: route.abort())
     again.goto(link)
     assert sorted(_wait_drilled(again)) == want, "the link did not reopen the drilled set"
@@ -857,7 +874,7 @@ def test_a_list_keeps_its_cards_when_the_kind_of_bond_changes_and_the_link_says_
 def test_on_a_phone_the_figure_sits_between_its_bar_and_the_sheet(phone):
     phone.tap("#drill")
     phone.wait_for_function("document.getElementById('mol').dataset.bonds")
-    phone.wait_for_timeout(4500)                     # the figure settles and the sheet drops
+    _settle(phone)
     bar, sheet = _box(phone, "#molbar"), _box(phone, "#drawer")
     assert bar[0] <= 14 and bar[2] >= 376, "the bar is not the width of the screen"
     assert bar[3] < 240, "the bar takes the figure's room"
@@ -902,7 +919,7 @@ def test_the_bench_sends_a_deck_to_the_viewer_as_its_list(browser, viz_server):
     deck = json.loads((config.DATA_DIR / "decks" / slug / "cards.json").read_text(encoding="utf-8"))
     doc = _card_file()
     held = set(doc["n"])
-    page = browser.new_page(viewport={"width": 1440, "height": 900})
+    page = browser.new_page(viewport={"width": 1440, "height": 900}, **STILL)
     asked = []
     page.on("request", lambda r: asked.append(r.url))
     page.route("**://*.scryfall.io/**", lambda route: route.abort())
