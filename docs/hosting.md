@@ -75,18 +75,30 @@ touches nothing else. It has no script, no bindings and no secrets.
 - **Every file arrived**, after a release: `make site-check` sends a HEAD for every shipped
   file at `SITE_URL` (default `https://seanmacrae.com`) and names any that do not answer 200.
 
-Not yet done, and not checkable from here:
+## Released 2026-12-10
 
-- **The first release.** The Worker exists and answers at its workers.dev preview address
-  (uploaded 2026-12-10 with no route). Nothing is live on seanmacrae.com: `/manamap/` is 404.
-  Whether the routes win over the root site, and whether `www` ends at the apex address, are
-  confirmed only by doing it.
+The viewer is live at **https://seanmacrae.com/manamap/**. Checked from outside that day:
+
+- **The routes behave as documented.** `/manamap/` and all 17 files answer 200
+  (`make site-check`); `/manamap` redirects to `/manamap/`; a bad path under it gets the
+  viewer's 404 page; `/manamap-x` and `/` are the portfolio's, untouched.
+- **`www`** redirects to the apex address (301, the root site's rule).
+- **A preview** is `make deploy-preview`: a version that takes no traffic, at
+  `https://<version>-manamap.seanmacrae-com.workers.dev/manamap/`. It is public to anyone
+  with the address: Cloudflare Access is not on it. The plain workers.dev address is off.
+- **The old address.** GitHub Pages is off for the repository (it had been serving the whole
+  repository, bench included) and the `CNAME` file is gone. In Cloudflare the `manamap` DNS
+  record is proxied and one redirect rule ("Old Mana Map subdomain to /manamap/") sends
+  every address on manamap.seanmacrae.com to https://seanmacrae.com/manamap/ (301). The
+  record still names `macrae.github.io` as its target; nothing reaches it.
+
+Still open:
+
+- **http is served, not redirected.** `http://seanmacrae.com/manamap/` answers 200. "Always
+  Use HTTPS" is a zone setting that covers the whole domain, so it is Sean's call with the
+  portfolio.
 - **A private preview.** The site's requirements want staging behind a sign-in. Cloudflare
   Access on the Worker's preview URLs is a dashboard step for Sean.
-- **The old address.** GitHub Pages was switched off for the repository on 2026-12-10 (it
-  had been serving the whole repository, bench included) and the `CNAME` file removed;
-  manamap.seanmacrae.com answers 404. Still to do in Cloudflare, by Sean: make it redirect
-  to https://seanmacrae.com/manamap/ (a proxied record plus a redirect rule) once that is live.
 
 ## What the page says, and why
 
