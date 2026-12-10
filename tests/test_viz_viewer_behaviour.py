@@ -490,3 +490,19 @@ def test_among_equally_short_ways_the_one_with_the_shortest_steps_is_taken(viewe
             best[v] = min(step(v, u) + best[u] for u in links[v] if level.get(u) == level[v] - 1)
         frontier = nxt
     assert took <= best[rows[CARD]] * 1.0001, f"a kinder way exists: {took:.1f} against {best[rows[CARD]]:.1f}"
+
+
+def test_the_hover_card_is_as_large_as_the_drawer_card_and_clear_of_the_drawer(viewer):
+    """Hovering a name in the list shows its card at reading size, beside the drawer."""
+    viewer.hover("#list button[data-row]:nth-child(4)")
+    viewer.wait_for_function("document.getElementById('tip').classList.contains('on')")
+    name = viewer.inner_text("#list button[data-row]:nth-child(4) .nm")
+    tip, art, drawer = viewer.evaluate("""['tip', 'art', 'drawer'].map(id => {
+        const r = document.getElementById(id).getBoundingClientRect(); return [r.left, r.right, r.width, r.top, r.bottom]; })""")
+    assert viewer.inner_text("#tip .nm") == name
+    assert tip[2] >= art[2] * 0.95, f"the hover card is {tip[2]} wide beside a {art[2]} drawer card"
+    assert tip[1] <= drawer[0], "the hover card covers the drawer"
+    assert tip[0] >= 0 and tip[3] >= 0 and tip[4] <= 900, "the hover card runs off the window"
+    assert viewer.inner_text("#name") == CARD, "hovering changed the card in the drawer"
+    viewer.mouse.move(720, 40)                 # onto the search bar: off the list and off the sky
+    viewer.wait_for_function("!document.getElementById('tip').classList.contains('on')")

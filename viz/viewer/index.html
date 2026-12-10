@@ -143,12 +143,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 #keys kbd{margin:0 5px 0 0}
 
 /* hover: the card itself, beside the pointer */
-#tip{position:fixed;pointer-events:none;padding:8px;border-radius:10px;opacity:0;transition:opacity .12s;z-index:7;width:176px}
+#tip{position:fixed;pointer-events:none;padding:8px;border-radius:10px;opacity:0;transition:opacity .12s;z-index:7;width:320px;box-shadow:0 18px 50px rgba(0,0,0,.7)}
 #tip.on{opacity:1}
-#tip .nm{font-family:var(--serif);font-size:18px;line-height:1.1;padding:1px 2px 2px}
+#tip .nm{font-family:var(--serif);font-size:22px;line-height:1.1;padding:1px 2px 2px}
 #tip .ty{color:var(--dim);padding:0 2px;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#tip img{display:none;width:100%;aspect-ratio:488/680;border-radius:4.4% / 3.2%;margin-top:7px;background:#0b0b0d}
-#tip img.in{display:block}
+#tip img{display:block;width:100%;aspect-ratio:488/680;border-radius:4.4% / 3.2%;margin-top:7px;background:#0b0b0d;opacity:0;transition:opacity .15s}
+#tip img.in{opacity:1}
+#tip img.none{display:none}
 #boot{position:fixed;inset:0;display:grid;place-items:center;background:#000;z-index:20;transition:opacity .9s;font-family:var(--serif);font-size:30px}
 #boot.out{opacity:0;pointer-events:none}
 #boot small{display:block;font-family:var(--mono);margin-top:10px;text-align:center}
@@ -636,16 +637,24 @@ canvas.addEventListener('mouseleave', () => { hover = -1; hideTip(); dirty = tru
 // the API allows two lookups a second, and a sweep of the sky would pass that.
 const IMG = (d, v) => d.im ? 'https://cards.scryfall.io/' + v + '/' + d.im : '';
 let tipRow = -1, tipTimer = 0;
-function showTip(row, x, y) {
+function showTip(row, x, y, endAt) {          // endAt: the card's right edge sits at x (beside the drawer)
   const tip = $('tip'), d = cards[row];
-  tip.style.left = Math.min(x + 18, W - 196) + 'px'; tip.style.top = Math.max(8, Math.min(y - 40, H - 330)) + 'px';
+  // THE HOVER CARD is as large as the card in the drawer, so it can be read without a click. It
+  // sits beside the pointer on whichever side has room, and shrinks only if the window is short.
+  // Its picture box keeps its place before the picture arrives, so the card never jumps.
+  const w = Math.round(Math.max(200, Math.min(TIP_W, (H - 96) * 488 / 680))), h = w * 680 / 488 + 70;
+  tip.style.width = w + 'px';
+  tip.style.left = (endAt ? Math.max(8, x - w) : x + 22 + w <= W - 8 ? x + 22 : Math.max(8, x - 22 - w)) + 'px';
+  tip.style.top = Math.max(8, Math.min(y - h / 3, H - h - 8)) + 'px';
   tip.classList.add('on');
   if (row === tipRow) return;
   tipRow = row; clearTimeout(tipTimer);
   tip.querySelector('.nm').textContent = d.n; tip.querySelector('.ty').textContent = (d.t || '');
-  const img = tip.querySelector('img'); img.classList.remove('in'); img.removeAttribute('src');
-  tipTimer = setTimeout(() => { if (tipRow !== row) return; if (!d.im) return; img.onload = () => tipRow === row && img.classList.add('in'); img.src = IMG(d, 'small'); }, 220);
+  const img = tip.querySelector('img'); img.classList.remove('in'); img.removeAttribute('src'); img.classList.toggle('none', !d.im);
+  // The same file the drawer shows, so looking at the card afterwards costs no second download.
+  tipTimer = setTimeout(() => { if (tipRow !== row) return; if (!d.im) return; img.onload = () => tipRow === row && img.classList.add('in'); img.src = IMG(d, 'normal'); }, 160);
 }
+const TIP_W = 320;
 function hideTip() { tipRow = -1; clearTimeout(tipTimer); $('tip').classList.remove('on'); }
 let downAt = null;
 canvas.addEventListener('pointerdown', e => { downAt = [e.clientX, e.clientY]; coarse = e.pointerType !== 'mouse'; if (coarse) { hover = -1; hideTip(); } });
@@ -834,9 +843,11 @@ $('list').addEventListener('click', e => { const b = e.target.closest('[data-row
   if (c) setCombo(+c.dataset.c, !b);
   if (!b) return;
   const row = +b.dataset.row; row === looking && row !== selected ? arrive(row) : look(row); });
-$('list').addEventListener('mouseleave', () => { hover = -1; hoverCombo = -1; dirty = true; });
+$('list').addEventListener('mouseleave', () => { hover = -1; hoverCombo = -1; hideTip(); dirty = true; });
 $('list').addEventListener('mouseover', e => { const b = e.target.closest('[data-row]'), c = e.target.closest('.combo');
-  hover = b ? +b.dataset.row : -1; hoverCombo = c ? +c.dataset.c : -1; dirty = true; });
+  hover = b ? +b.dataset.row : -1; hoverCombo = c ? +c.dataset.c : -1; dirty = true;
+  // A name in the list shows its card too, to the left of the drawer and level with the row.
+  if (b && hover !== looking && !coarse) { const r = b.getBoundingClientRect(); showTip(hover, $('drawer').getBoundingClientRect().left - 14, r.top + r.height / 2, true); } else hideTip(); });
 $('close').onclick = deselect;
 
 function loadCombos() {
