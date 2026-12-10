@@ -1,13 +1,13 @@
 {
  "slug": "ur-dragon",
  "branch": null,
- "decklist_sha256": "99419d5b9145729b8c8fc3fd58c8e7bc5de71e6ba5af37ba4436c0ab84525170",
+ "decklist_sha256": "62c20be3485b8c5e2e9e23c2c935befcce5fbd91bdb5f05c7b231b40e711577a",
  "_meta": {
   "v": 2,
-  "decklist_sha256": "99419d5b9145729b8c8fc3fd58c8e7bc5de71e6ba5af37ba4436c0ab84525170",
+  "decklist_sha256": "62c20be3485b8c5e2e9e23c2c935befcce5fbd91bdb5f05c7b231b40e711577a",
   "forge_digest": "8918393bf430edff",
   "ability_graph_version": "1",
-  "model_version": "04a02c069a09",
+  "model_version": "334734143ae5",
   "readers": {
    "forge": 97
   },
@@ -530,115 +530,6 @@
     ]
    },
    {
-    "id": "Atsushi, the Blazing Sky",
-    "zone": "library",
-    "copies": 1,
-    "types": [
-     "Creature"
-    ],
-    "subtypes": [
-     "Dragon",
-     "Spirit"
-    ],
-    "colors": [
-     "R"
-    ],
-    "pt": "4/4",
-    "mana_cost": "2 R R",
-    "abilities": [
-     {
-      "kind": "trigger",
-      "consumes": {
-       "event": "DIES",
-       "filters": [
-        {
-         "any": "Card",
-         "self": true
-        }
-       ],
-       "actor": null,
-       "origin": "Battlefield",
-       "destination": "Graveyard"
-      },
-      "produces": [
-       {
-        "event": "DRAW",
-        "actor": "you"
-       },
-       {
-        "event": "TUTOR",
-        "actor": "you"
-       },
-       {
-        "event": "TREASURE",
-        "actor": "you",
-        "amount": 3,
-        "token": "c_a_treasure_sac"
-       },
-       {
-        "event": "ETB",
-        "actor": "you",
-        "amount": 3,
-        "token": "c_a_treasure_sac"
-       },
-       {
-        "event": "TOKEN",
-        "actor": "you",
-        "amount": 3,
-        "token": "c_a_treasure_sac"
-       }
-      ],
-      "optional": false,
-      "zone": "battlefield",
-      "text": "When CARDNAME dies, ABILITY"
-     },
-     {
-      "kind": "implicit",
-      "consumes": null,
-      "costs": [],
-      "produces": [
-       {
-        "event": "CAST",
-        "actor": "you",
-        "self": true
-       },
-       {
-        "event": "ETB",
-        "actor": "you",
-        "self": true
-       },
-       {
-        "event": "ATTACK",
-        "actor": "you",
-        "self": true
-       },
-       {
-        "event": "COMBAT_DAMAGE",
-        "actor": "opponent",
-        "self": true
-       }
-      ],
-      "optional": false,
-      "zone": "battlefield",
-      "text": ""
-     }
-    ],
-    "coverage": {
-     "reader": "forge",
-     "partial": true,
-     "unmapped": [],
-     "loose": [
-      "Charm",
-      "Effect"
-     ],
-     "ai_remove_deck": null
-    },
-    "keywords": [
-     "Flying",
-     "Trample"
-    ]
-   },
-   {
     "id": "Battlefield Forge",
     "zone": "library",
     "copies": 1,
@@ -814,6 +705,113 @@
     "keywords": [
      "Flying"
     ]
+   },
+   {
+    "id": "Black Market Connections",
+    "zone": "library",
+    "copies": 1,
+    "types": [
+     "Enchantment"
+    ],
+    "subtypes": [],
+    "colors": [
+     "B"
+    ],
+    "pt": null,
+    "mana_cost": "2 B",
+    "abilities": [
+     {
+      "kind": "trigger",
+      "consumes": {
+       "event": "TURN_PHASE",
+       "filters": [
+        {
+         "player": "you"
+        }
+       ],
+       "actor": "you"
+      },
+      "produces": [
+       {
+        "event": "TREASURE",
+        "actor": "you",
+        "token": "c_a_treasure_sac"
+       },
+       {
+        "event": "ETB",
+        "actor": "you",
+        "token": "c_a_treasure_sac"
+       },
+       {
+        "event": "TOKEN",
+        "actor": "you",
+        "token": "c_a_treasure_sac"
+       },
+       {
+        "event": "LIFE_LOSS",
+        "actor": "you",
+        "amount": 1
+       },
+       {
+        "event": "DRAW",
+        "actor": "you"
+       },
+       {
+        "event": "LIFE_LOSS",
+        "actor": "you",
+        "amount": 2
+       },
+       {
+        "event": "ETB",
+        "actor": "you",
+        "token": "c_3_2_shapeshifter_changeling"
+       },
+       {
+        "event": "TOKEN",
+        "actor": "you",
+        "token": "c_3_2_shapeshifter_changeling"
+       },
+       {
+        "event": "LIFE_LOSS",
+        "actor": "you",
+        "amount": 3
+       }
+      ],
+      "optional": false,
+      "zone": "battlefield",
+      "text": "At the beginning of your first main phase, ABILITY"
+     },
+     {
+      "kind": "implicit",
+      "consumes": null,
+      "costs": [],
+      "produces": [
+       {
+        "event": "CAST",
+        "actor": "you",
+        "self": true
+       },
+       {
+        "event": "ETB",
+        "actor": "you",
+        "self": true
+       }
+      ],
+      "optional": false,
+      "zone": "battlefield",
+      "text": ""
+     }
+    ],
+    "coverage": {
+     "reader": "forge",
+     "partial": true,
+     "unmapped": [],
+     "loose": [
+      "Charm"
+     ],
+     "ai_remove_deck": null
+    },
+    "keywords": []
    },
    {
     "id": "Blood Crypt",
@@ -1272,32 +1270,83 @@
     "keywords": []
    },
    {
-    "id": "Canopy Vista",
+    "id": "Call the Spirit Dragons",
     "zone": "library",
     "copies": 1,
     "types": [
-     "Land"
+     "Enchantment"
     ],
-    "subtypes": [
-     "Forest",
-     "Plains"
+    "subtypes": [],
+    "colors": [
+     "W",
+     "U",
+     "B",
+     "R",
+     "G"
     ],
-    "colors": [],
     "pt": null,
-    "mana_cost": "no cost",
+    "mana_cost": "W U B R G",
     "abilities": [
+     {
+      "kind": "static",
+      "consumes": null,
+      "produces": [],
+      "scales": {
+       "event": "PUMP",
+       "filters": [
+        {
+         "subtypes": [
+          "Dragon"
+         ],
+         "controller": "you"
+        }
+       ],
+       "keywords": [
+        "Indestructible"
+       ]
+      },
+      "zone": "battlefield",
+      "text": "Dragons you control have indestructible."
+     },
+     {
+      "kind": "trigger",
+      "consumes": {
+       "event": "TURN_PHASE",
+       "filters": [
+        {
+         "player": "you"
+        }
+       ],
+       "actor": "you"
+      },
+      "produces": [
+       {
+        "event": "COUNTER_ADD",
+        "actor": "you",
+        "amount": 1,
+        "counter": "P1P1"
+       },
+       {
+        "event": "ALT_WIN",
+        "actor": "you"
+       }
+      ],
+      "optional": false,
+      "zone": "battlefield",
+      "text": "At the beginning of your upkeep, for each color, put a +1/+1 counter on a Dragon you control of that color. If you put +1/+1 counters on five Dragons this way, you win the game."
+     },
      {
       "kind": "implicit",
       "consumes": null,
       "costs": [],
       "produces": [
        {
-        "event": "ETB",
+        "event": "CAST",
         "actor": "you",
         "self": true
        },
        {
-        "event": "LAND_DROP",
+        "event": "ETB",
         "actor": "you",
         "self": true
        }
@@ -1312,7 +1361,7 @@
      "partial": false,
      "unmapped": [],
      "loose": [],
-     "ai_remove_deck": null
+     "ai_remove_deck": "Random"
     },
     "keywords": []
    },
@@ -1760,114 +1809,6 @@
     "keywords": []
    },
    {
-    "id": "Crux of Fate",
-    "zone": "library",
-    "copies": 1,
-    "types": [
-     "Sorcery"
-    ],
-    "subtypes": [],
-    "colors": [
-     "B"
-    ],
-    "pt": null,
-    "mana_cost": "3 B B",
-    "abilities": [
-     {
-      "kind": "spell",
-      "consumes": null,
-      "costs": [],
-      "produces": [
-       {
-        "event": "DIES",
-        "actor": "you",
-        "targets": [
-         {
-          "types": [
-           "Creature"
-          ],
-          "subtypes": [
-           "Dragon"
-          ]
-         }
-        ]
-       },
-       {
-        "event": "REMOVAL",
-        "actor": "you",
-        "targets": [
-         {
-          "types": [
-           "Creature"
-          ],
-          "subtypes": [
-           "Dragon"
-          ]
-         }
-        ]
-       },
-       {
-        "event": "DIES",
-        "actor": "you",
-        "targets": [
-         {
-          "types": [
-           "Creature"
-          ],
-          "unparsed": [
-           "nonDragon"
-          ]
-         }
-        ]
-       },
-       {
-        "event": "REMOVAL",
-        "actor": "you",
-        "targets": [
-         {
-          "types": [
-           "Creature"
-          ],
-          "unparsed": [
-           "nonDragon"
-          ]
-         }
-        ]
-       }
-      ],
-      "optional": false,
-      "zone": "hand",
-      "text": "",
-      "charm": true
-     },
-     {
-      "kind": "implicit",
-      "consumes": null,
-      "costs": [],
-      "produces": [
-       {
-        "event": "CAST",
-        "actor": "you",
-        "self": true
-       }
-      ],
-      "optional": false,
-      "zone": "battlefield",
-      "text": ""
-     }
-    ],
-    "coverage": {
-     "reader": "forge",
-     "partial": true,
-     "unmapped": [],
-     "loose": [
-      "Charm"
-     ],
-     "ai_remove_deck": null
-    },
-    "keywords": []
-   },
-   {
     "id": "Deflecting Swat",
     "zone": "library",
     "copies": 1,
@@ -1922,111 +1863,6 @@
      "unmapped": [
       "effect:ChangeTargets"
      ],
-     "loose": [],
-     "ai_remove_deck": null
-    },
-    "keywords": []
-   },
-   {
-    "id": "Delighted Halfling",
-    "zone": "library",
-    "copies": 1,
-    "types": [
-     "Creature"
-    ],
-    "subtypes": [
-     "Halfling",
-     "Citizen"
-    ],
-    "colors": [
-     "G"
-    ],
-    "pt": "1/2",
-    "mana_cost": "G",
-    "abilities": [
-     {
-      "kind": "activated",
-      "consumes": null,
-      "costs": [
-       {
-        "event": "TAP",
-        "stock": null,
-        "filters": [
-         {
-          "self": true
-         }
-        ]
-       }
-      ],
-      "produces": [
-       {
-        "event": "MANA",
-        "actor": "you"
-       }
-      ],
-      "optional": false,
-      "zone": "battlefield",
-      "text": "Add {C}."
-     },
-     {
-      "kind": "activated",
-      "consumes": null,
-      "costs": [
-       {
-        "event": "TAP",
-        "stock": null,
-        "filters": [
-         {
-          "self": true
-         }
-        ]
-       }
-      ],
-      "produces": [
-       {
-        "event": "MANA",
-        "actor": "you"
-       }
-      ],
-      "optional": false,
-      "zone": "battlefield",
-      "text": "Add one mana of any color. Spend this mana only to cast a legendary spell, and that spell can't be countered."
-     },
-     {
-      "kind": "implicit",
-      "consumes": null,
-      "costs": [],
-      "produces": [
-       {
-        "event": "CAST",
-        "actor": "you",
-        "self": true
-       },
-       {
-        "event": "ETB",
-        "actor": "you",
-        "self": true
-       },
-       {
-        "event": "ATTACK",
-        "actor": "you",
-        "self": true
-       },
-       {
-        "event": "COMBAT_DAMAGE",
-        "actor": "opponent",
-        "self": true
-       }
-      ],
-      "optional": false,
-      "zone": "battlefield",
-      "text": ""
-     }
-    ],
-    "coverage": {
-     "reader": "forge",
-     "partial": false,
-     "unmapped": [],
      "loose": [],
      "ai_remove_deck": null
     },
@@ -2331,73 +2167,6 @@
     "keywords": []
    },
    {
-    "id": "Dragonlord's Servant",
-    "zone": "library",
-    "copies": 1,
-    "types": [
-     "Creature"
-    ],
-    "subtypes": [
-     "Goblin",
-     "Shaman"
-    ],
-    "colors": [
-     "R"
-    ],
-    "pt": "1/3",
-    "mana_cost": "1 R",
-    "abilities": [
-     {
-      "kind": "static",
-      "consumes": null,
-      "produces": [],
-      "scales": {
-       "event": "COST_REDUCTION"
-      },
-      "zone": "battlefield",
-      "text": "Dragon spells you cast cost {1} less to cast."
-     },
-     {
-      "kind": "implicit",
-      "consumes": null,
-      "costs": [],
-      "produces": [
-       {
-        "event": "CAST",
-        "actor": "you",
-        "self": true
-       },
-       {
-        "event": "ETB",
-        "actor": "you",
-        "self": true
-       },
-       {
-        "event": "ATTACK",
-        "actor": "you",
-        "self": true
-       },
-       {
-        "event": "COMBAT_DAMAGE",
-        "actor": "opponent",
-        "self": true
-       }
-      ],
-      "optional": false,
-      "zone": "battlefield",
-      "text": ""
-     }
-    ],
-    "coverage": {
-     "reader": "forge",
-     "partial": false,
-     "unmapped": [],
-     "loose": [],
-     "ai_remove_deck": null
-    },
-    "keywords": []
-   },
-   {
     "id": "Dragonskull Summit",
     "zone": "library",
     "copies": 1,
@@ -2532,62 +2301,33 @@
     "keywords": []
    },
    {
-    "id": "Drakuseth, Maw of Flames",
+    "id": "Eladamri's Call",
     "zone": "library",
     "copies": 1,
     "types": [
-     "Creature"
+     "Instant"
     ],
-    "subtypes": [
-     "Dragon"
-    ],
+    "subtypes": [],
     "colors": [
-     "R"
+     "G",
+     "W"
     ],
-    "pt": "7/7",
-    "mana_cost": "4 R R R",
+    "pt": null,
+    "mana_cost": "G W",
     "abilities": [
      {
-      "kind": "trigger",
-      "consumes": {
-       "event": "ATTACK",
-       "filters": [
-        {
-         "any": "Card",
-         "self": true
-        }
-       ],
-       "actor": null
-      },
+      "kind": "spell",
+      "consumes": null,
+      "costs": [],
       "produces": [
        {
-        "event": "DAMAGE",
-        "actor": "target",
-        "amount": 4,
-        "targets": [
-         {
-          "subtypes": [
-           "Any"
-          ]
-         }
-        ]
-       },
-       {
-        "event": "DAMAGE",
-        "actor": "target",
-        "amount": 3,
-        "targets": [
-         {
-          "subtypes": [
-           "Any"
-          ]
-         }
-        ]
+        "event": "TUTOR",
+        "actor": "you"
        }
       ],
       "optional": false,
-      "zone": "battlefield",
-      "text": "Whenever CARDNAME attacks, it deals 4 damage to any target and 3 damage to each of up to two other targets."
+      "zone": "hand",
+      "text": "Search your library for a creature card, reveal that card, put it into your hand, then shuffle."
      },
      {
       "kind": "implicit",
@@ -2598,21 +2338,6 @@
         "event": "CAST",
         "actor": "you",
         "self": true
-       },
-       {
-        "event": "ETB",
-        "actor": "you",
-        "self": true
-       },
-       {
-        "event": "ATTACK",
-        "actor": "you",
-        "self": true
-       },
-       {
-        "event": "COMBAT_DAMAGE",
-        "actor": "opponent",
-        "self": true
        }
       ],
       "optional": false,
@@ -2622,16 +2347,12 @@
     ],
     "coverage": {
      "reader": "forge",
-     "partial": true,
-     "unmapped": [
-      "effect:DamageResolve"
-     ],
+     "partial": false,
+     "unmapped": [],
      "loose": [],
      "ai_remove_deck": null
     },
-    "keywords": [
-     "Flying"
-    ]
+    "keywords": []
    },
    {
     "id": "Enlightened Tutor",
@@ -3077,109 +2798,75 @@
     "keywords": []
    },
    {
-    "id": "Forest",
-    "zone": "library",
-    "copies": 1,
-    "types": [
-     "Land"
-    ],
-    "subtypes": [
-     "Forest"
-    ],
-    "colors": [],
-    "pt": null,
-    "mana_cost": "no cost",
-    "abilities": [
-     {
-      "kind": "implicit",
-      "consumes": null,
-      "costs": [],
-      "produces": [
-       {
-        "event": "ETB",
-        "actor": "you",
-        "self": true
-       },
-       {
-        "event": "LAND_DROP",
-        "actor": "you",
-        "self": true
-       }
-      ],
-      "optional": false,
-      "zone": "battlefield",
-      "text": ""
-     }
-    ],
-    "coverage": {
-     "reader": "forge",
-     "partial": false,
-     "unmapped": [],
-     "loose": [],
-     "ai_remove_deck": null
-    },
-    "keywords": []
-   },
-   {
-    "id": "Gadrak, the Crown-Scourge",
+    "id": "Galazeth Prismari",
     "zone": "library",
     "copies": 1,
     "types": [
      "Creature"
     ],
     "subtypes": [
+     "Elder",
      "Dragon"
     ],
     "colors": [
+     "U",
      "R"
     ],
-    "pt": "5/4",
-    "mana_cost": "2 R",
+    "pt": "3/4",
+    "mana_cost": "2 U R",
     "abilities": [
-     {
-      "kind": "static",
-      "consumes": null,
-      "produces": [],
-      "scales": {
-       "event": "DENIAL"
-      },
-      "zone": "battlefield",
-      "text": "CARDNAME can't attack unless you control four or more artifacts."
-     },
      {
       "kind": "trigger",
       "consumes": {
-       "event": "TURN_PHASE",
+       "event": "ETB",
        "filters": [
         {
-         "player": "you"
+         "any": "Card",
+         "self": true
         }
        ],
-       "actor": "you"
+       "actor": null,
+       "origin": "Any",
+       "destination": "Battlefield"
       },
       "produces": [
        {
         "event": "TREASURE",
         "actor": "you",
-        "amount": "X",
         "token": "c_a_treasure_sac"
        },
        {
         "event": "ETB",
         "actor": "you",
-        "amount": "X",
         "token": "c_a_treasure_sac"
        },
        {
         "event": "TOKEN",
         "actor": "you",
-        "amount": "X",
         "token": "c_a_treasure_sac"
        }
       ],
       "optional": false,
       "zone": "battlefield",
-      "text": "At the beginning of your end step, create a Treasure token for each nontoken creature that died this turn. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")"
+      "text": "When CARDNAME enters, create a Treasure token."
+     },
+     {
+      "kind": "static",
+      "consumes": null,
+      "produces": [],
+      "scales": {
+       "event": "PUMP",
+       "filters": [
+        {
+         "types": [
+          "Artifact"
+         ],
+         "controller": "you"
+        }
+       ]
+      },
+      "zone": "battlefield",
+      "text": "Artifacts you control have \"{T}: Add one mana of any color. Spend this mana only to cast an instant or sorcery spell.\""
      },
      {
       "kind": "implicit",
@@ -3834,6 +3521,156 @@
     ]
    },
    {
+    "id": "Haven of the Spirit Dragon",
+    "zone": "library",
+    "copies": 1,
+    "types": [
+     "Land"
+    ],
+    "subtypes": [],
+    "colors": [],
+    "pt": null,
+    "mana_cost": "no cost",
+    "abilities": [
+     {
+      "kind": "activated",
+      "consumes": null,
+      "costs": [
+       {
+        "event": "TAP",
+        "stock": null,
+        "filters": [
+         {
+          "self": true
+         }
+        ]
+       }
+      ],
+      "produces": [
+       {
+        "event": "MANA",
+        "actor": "you"
+       }
+      ],
+      "optional": false,
+      "zone": "battlefield",
+      "text": "Add {C}."
+     },
+     {
+      "kind": "activated",
+      "consumes": null,
+      "costs": [
+       {
+        "event": "TAP",
+        "stock": null,
+        "filters": [
+         {
+          "self": true
+         }
+        ]
+       }
+      ],
+      "produces": [
+       {
+        "event": "MANA",
+        "actor": "you",
+        "amount": 1
+       }
+      ],
+      "optional": false,
+      "zone": "battlefield",
+      "text": "Add one mana of any color. Spend this mana only to cast a Dragon creature spell."
+     },
+     {
+      "kind": "activated",
+      "consumes": null,
+      "costs": [
+       {
+        "event": "DIES",
+        "stock": "BODIES",
+        "amount": "1",
+        "filters": [
+         {
+          "self": true
+         }
+        ]
+       },
+       {
+        "event": "TAP",
+        "stock": null,
+        "filters": [
+         {
+          "self": true
+         }
+        ]
+       },
+       {
+        "event": "MANA",
+        "stock": "MANA",
+        "amount": "2"
+       }
+      ],
+      "produces": [
+       {
+        "event": "RECURSION",
+        "actor": "target",
+        "targets": [
+         {
+          "types": [
+           "Creature"
+          ],
+          "subtypes": [
+           "Dragon"
+          ],
+          "controller": "you"
+         },
+         {
+          "types": [
+           "Planeswalker"
+          ],
+          "subtypes": [
+           "Ugin"
+          ],
+          "controller": "you"
+         }
+        ]
+       }
+      ],
+      "optional": false,
+      "zone": "battlefield",
+      "text": "Return target Dragon creature card or Ugin planeswalker card from your graveyard to your hand."
+     },
+     {
+      "kind": "implicit",
+      "consumes": null,
+      "costs": [],
+      "produces": [
+       {
+        "event": "ETB",
+        "actor": "you",
+        "self": true
+       },
+       {
+        "event": "LAND_DROP",
+        "actor": "you",
+        "self": true
+       }
+      ],
+      "optional": false,
+      "zone": "battlefield",
+      "text": ""
+     }
+    ],
+    "coverage": {
+     "reader": "forge",
+     "partial": false,
+     "unmapped": [],
+     "loose": [],
+     "ai_remove_deck": "Random"
+    },
+    "keywords": []
+   },
+   {
     "id": "Hellkite Courser",
     "zone": "library",
     "copies": 1,
@@ -3924,83 +3761,6 @@
     },
     "keywords": [
      "Flying"
-    ]
-   },
-   {
-    "id": "Herald's Horn",
-    "zone": "library",
-    "copies": 1,
-    "types": [
-     "Artifact"
-    ],
-    "subtypes": [],
-    "colors": [],
-    "pt": null,
-    "mana_cost": "3",
-    "abilities": [
-     {
-      "kind": "static",
-      "consumes": null,
-      "produces": [],
-      "scales": {
-       "event": "COST_REDUCTION"
-      },
-      "zone": "battlefield",
-      "text": "Creature spells you cast of the chosen type cost {1} less to cast."
-     },
-     {
-      "kind": "trigger",
-      "consumes": {
-       "event": "TURN_PHASE",
-       "filters": [
-        {
-         "player": "you"
-        }
-       ],
-       "actor": "you"
-      },
-      "produces": [
-       {
-        "event": "TUTOR",
-        "actor": "target"
-       }
-      ],
-      "optional": false,
-      "zone": "battlefield",
-      "text": "At the beginning of your upkeep, look at the top card of your library. If it's a creature card of the chosen type, you may reveal it and put it into your hand."
-     },
-     {
-      "kind": "implicit",
-      "consumes": null,
-      "costs": [],
-      "produces": [
-       {
-        "event": "CAST",
-        "actor": "you",
-        "self": true
-       },
-       {
-        "event": "ETB",
-        "actor": "you",
-        "self": true
-       }
-      ],
-      "optional": false,
-      "zone": "battlefield",
-      "text": ""
-     }
-    ],
-    "coverage": {
-     "reader": "forge",
-     "partial": true,
-     "unmapped": [
-      "effect:PeekAndReveal"
-     ],
-     "loose": [],
-     "ai_remove_deck": null
-    },
-    "keywords": [
-     "ETBReplacement:Other:ChooseCT"
     ]
    },
    {
@@ -4148,6 +3908,72 @@
     "keywords": [
      "Exalted"
     ]
+   },
+   {
+    "id": "Inspiring Vantage",
+    "zone": "library",
+    "copies": 1,
+    "types": [
+     "Land"
+    ],
+    "subtypes": [],
+    "colors": [],
+    "pt": null,
+    "mana_cost": "no cost",
+    "abilities": [
+     {
+      "kind": "activated",
+      "consumes": null,
+      "costs": [
+       {
+        "event": "TAP",
+        "stock": null,
+        "filters": [
+         {
+          "self": true
+         }
+        ]
+       }
+      ],
+      "produces": [
+       {
+        "event": "MANA",
+        "actor": "you"
+       }
+      ],
+      "optional": false,
+      "zone": "battlefield",
+      "text": "Add {R} or {W}."
+     },
+     {
+      "kind": "implicit",
+      "consumes": null,
+      "costs": [],
+      "produces": [
+       {
+        "event": "ETB",
+        "actor": "you",
+        "self": true
+       },
+       {
+        "event": "LAND_DROP",
+        "actor": "you",
+        "self": true
+       }
+      ],
+      "optional": false,
+      "zone": "battlefield",
+      "text": ""
+     }
+    ],
+    "coverage": {
+     "reader": "forge",
+     "partial": false,
+     "unmapped": [],
+     "loose": [],
+     "ai_remove_deck": null
+    },
+    "keywords": []
    },
    {
     "id": "Island",
@@ -4681,98 +4507,6 @@
     ]
    },
    {
-    "id": "Mithril Coat",
-    "zone": "library",
-    "copies": 1,
-    "types": [
-     "Artifact"
-    ],
-    "subtypes": [
-     "Equipment"
-    ],
-    "colors": [],
-    "pt": null,
-    "mana_cost": "3",
-    "abilities": [
-     {
-      "kind": "trigger",
-      "consumes": {
-       "event": "ETB",
-       "filters": [
-        {
-         "any": "Card",
-         "self": true
-        }
-       ],
-       "actor": null,
-       "origin": "Any",
-       "destination": "Battlefield"
-      },
-      "produces": [],
-      "optional": false,
-      "zone": "battlefield",
-      "text": "When CARDNAME enters, attach it to target legendary creature you control."
-     },
-     {
-      "kind": "static",
-      "consumes": null,
-      "produces": [],
-      "scales": {
-       "event": "PUMP",
-       "filters": [
-        {
-         "types": [
-          "Creature"
-         ],
-         "flags": [
-          "EquippedBy"
-         ]
-        }
-       ],
-       "keywords": [
-        "Indestructible"
-       ]
-      },
-      "zone": "battlefield",
-      "text": "Equipped creature has indestructible."
-     },
-     {
-      "kind": "implicit",
-      "consumes": null,
-      "costs": [],
-      "produces": [
-       {
-        "event": "CAST",
-        "actor": "you",
-        "self": true
-       },
-       {
-        "event": "ETB",
-        "actor": "you",
-        "self": true
-       }
-      ],
-      "optional": false,
-      "zone": "battlefield",
-      "text": ""
-     }
-    ],
-    "coverage": {
-     "reader": "forge",
-     "partial": true,
-     "unmapped": [
-      "effect:Attach"
-     ],
-     "loose": [],
-     "ai_remove_deck": null
-    },
-    "keywords": [
-     "Flash",
-     "Indestructible",
-     "Equip:3"
-    ]
-   },
-   {
     "id": "Mountain",
     "zone": "library",
     "copies": 4,
@@ -4798,6 +4532,73 @@
        },
        {
         "event": "LAND_DROP",
+        "actor": "you",
+        "self": true
+       }
+      ],
+      "optional": false,
+      "zone": "battlefield",
+      "text": ""
+     }
+    ],
+    "coverage": {
+     "reader": "forge",
+     "partial": false,
+     "unmapped": [],
+     "loose": [],
+     "ai_remove_deck": null
+    },
+    "keywords": []
+   },
+   {
+    "id": "Mox Jasper",
+    "zone": "library",
+    "copies": 1,
+    "types": [
+     "Artifact"
+    ],
+    "subtypes": [],
+    "colors": [],
+    "pt": null,
+    "mana_cost": "0",
+    "abilities": [
+     {
+      "kind": "activated",
+      "consumes": null,
+      "costs": [
+       {
+        "event": "TAP",
+        "stock": null,
+        "filters": [
+         {
+          "self": true
+         }
+        ]
+       }
+      ],
+      "produces": [
+       {
+        "event": "MANA",
+        "actor": "you",
+        "amount": 1
+       }
+      ],
+      "optional": false,
+      "zone": "battlefield",
+      "text": "Add one mana of any color. Activate only if you control a Dragon."
+     },
+     {
+      "kind": "implicit",
+      "consumes": null,
+      "costs": [],
+      "produces": [
+       {
+        "event": "CAST",
+        "actor": "you",
+        "self": true
+       },
+       {
+        "event": "ETB",
         "actor": "you",
         "self": true
        }
@@ -4874,58 +4675,42 @@
     "keywords": []
    },
    {
-    "id": "Old Gnawbone",
+    "id": "Neriv, Heart of the Storm",
     "zone": "library",
     "copies": 1,
     "types": [
      "Creature"
     ],
     "subtypes": [
+     "Spirit",
      "Dragon"
     ],
     "colors": [
-     "G"
+     "R",
+     "W",
+     "B"
     ],
-    "pt": "7/7",
-    "mana_cost": "5 G G",
+    "pt": "4/5",
+    "mana_cost": "1 R W B",
     "abilities": [
      {
-      "kind": "trigger",
-      "consumes": {
-       "event": "COMBAT_DAMAGE",
+      "kind": "replacement",
+      "consumes": null,
+      "produces": [],
+      "scales": {
+       "event": "DAMAGE",
+       "actor": "you",
        "filters": [
         {
-         "types": [
-          "Creature"
-         ],
-         "controller": "you"
+         "any": "Permanent"
+        },
+        {
+         "player": "player"
         }
-       ],
-       "actor": "player"
+       ]
       },
-      "produces": [
-       {
-        "event": "TREASURE",
-        "actor": "you",
-        "amount": "X",
-        "token": "c_a_treasure_sac"
-       },
-       {
-        "event": "ETB",
-        "actor": "you",
-        "amount": "X",
-        "token": "c_a_treasure_sac"
-       },
-       {
-        "event": "TOKEN",
-        "actor": "you",
-        "amount": "X",
-        "token": "c_a_treasure_sac"
-       }
-      ],
-      "optional": false,
       "zone": "battlefield",
-      "text": "Whenever a creature you control deals combat damage to a player, create that many Treasure tokens."
+      "text": "If a creature you control that entered this turn would deal damage, it deals twice that much damage instead."
      },
      {
       "kind": "implicit",
@@ -4970,71 +4755,55 @@
     ]
    },
    {
-    "id": "Overgrown Tomb",
+    "id": "Oros, the Avenger",
     "zone": "library",
     "copies": 1,
     "types": [
-     "Land"
+     "Creature"
     ],
     "subtypes": [
-     "Swamp",
-     "Forest"
+     "Dragon"
     ],
-    "colors": [],
-    "pt": null,
-    "mana_cost": "no cost",
+    "colors": [
+     "R",
+     "W",
+     "B"
+    ],
+    "pt": "6/6",
+    "mana_cost": "3 R W B",
     "abilities": [
      {
-      "kind": "implicit",
-      "consumes": null,
-      "costs": [],
+      "kind": "trigger",
+      "consumes": {
+       "event": "COMBAT_DAMAGE",
+       "filters": [
+        {
+         "any": "Card",
+         "self": true
+        }
+       ],
+       "actor": "player"
+      },
       "produces": [
        {
-        "event": "ETB",
+        "event": "DAMAGE",
         "actor": "you",
-        "self": true
-       },
-       {
-        "event": "LAND_DROP",
-        "actor": "you",
-        "self": true
+        "amount": 3,
+        "targets": [
+         {
+          "types": [
+           "Creature"
+          ],
+          "unparsed": [
+           "nonWhite"
+          ]
+         }
+        ]
        }
       ],
-      "optional": false,
+      "optional": true,
       "zone": "battlefield",
-      "text": ""
-     }
-    ],
-    "coverage": {
-     "reader": "forge",
-     "partial": false,
-     "unmapped": [],
-     "loose": [],
-     "ai_remove_deck": null
-    },
-    "keywords": []
-   },
-   {
-    "id": "Panharmonicon",
-    "zone": "library",
-    "copies": 1,
-    "types": [
-     "Artifact"
-    ],
-    "subtypes": [],
-    "colors": [],
-    "pt": null,
-    "mana_cost": "4",
-    "abilities": [
-     {
-      "kind": "static",
-      "consumes": null,
-      "produces": [],
-      "scales": {
-       "event": "ETB"
-      },
-      "zone": "battlefield",
-      "text": "If an artifact or creature entering causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time."
+      "text": "Whenever CARDNAME deals combat damage to a player, you may pay {2}{W}. If you do, NICKNAME deals 3 damage to each nonwhite creature."
      },
      {
       "kind": "implicit",
@@ -5050,6 +4819,16 @@
         "event": "ETB",
         "actor": "you",
         "self": true
+       },
+       {
+        "event": "ATTACK",
+        "actor": "you",
+        "self": true
+       },
+       {
+        "event": "COMBAT_DAMAGE",
+        "actor": "opponent",
+        "self": true
        }
       ],
       "optional": false,
@@ -5064,7 +4843,9 @@
      "loose": [],
      "ai_remove_deck": null
     },
-    "keywords": []
+    "keywords": [
+     "Flying"
+    ]
    },
    {
     "id": "Path of Ancestry",
@@ -5133,32 +4914,88 @@
     "keywords": []
    },
    {
-    "id": "Plains",
+    "id": "Realmwalker",
     "zone": "library",
     "copies": 1,
     "types": [
-     "Land"
+     "Creature"
     ],
     "subtypes": [
-     "Plains"
+     "Shapeshifter"
     ],
-    "colors": [],
-    "pt": null,
-    "mana_cost": "no cost",
+    "colors": [
+     "G"
+    ],
+    "pt": "2/3",
+    "mana_cost": "2 G",
     "abilities": [
+     {
+      "kind": "static",
+      "consumes": null,
+      "produces": [],
+      "scales": {
+       "event": "PUMP",
+       "filters": [
+        {
+         "any": "Card",
+         "unparsed": [
+          "TopLibrary"
+         ],
+         "controller": "you"
+        }
+       ]
+      },
+      "zone": "battlefield",
+      "text": "You may look at the top card of your library any time."
+     },
+     {
+      "kind": "static",
+      "consumes": null,
+      "produces": [],
+      "scales": {
+       "event": "PUMP",
+       "filters": [
+        {
+         "types": [
+          "Creature"
+         ],
+         "unparsed": [
+          "ChosenType",
+          "TopLibrary"
+         ],
+         "controller": "you",
+         "not_types": [
+          "Land"
+         ]
+        }
+       ]
+      },
+      "zone": "battlefield",
+      "text": "You may cast creature spells of the chosen type from the top of your library."
+     },
      {
       "kind": "implicit",
       "consumes": null,
       "costs": [],
       "produces": [
        {
+        "event": "CAST",
+        "actor": "you",
+        "self": true
+       },
+       {
         "event": "ETB",
         "actor": "you",
         "self": true
        },
        {
-        "event": "LAND_DROP",
+        "event": "ATTACK",
         "actor": "you",
+        "self": true
+       },
+       {
+        "event": "COMBAT_DAMAGE",
+        "actor": "opponent",
         "self": true
        }
       ],
@@ -5174,7 +5011,10 @@
      "loose": [],
      "ai_remove_deck": null
     },
-    "keywords": []
+    "keywords": [
+     "Changeling",
+     "ETBReplacement:Other:ChooseCT"
+    ]
    },
    {
     "id": "Reflecting Pool",
@@ -5241,6 +5081,140 @@
      "ai_remove_deck": null
     },
     "keywords": []
+   },
+   {
+    "id": "Rivaz of the Claw",
+    "zone": "library",
+    "copies": 1,
+    "types": [
+     "Creature"
+    ],
+    "subtypes": [
+     "Lizard",
+     "Warlock"
+    ],
+    "colors": [
+     "B",
+     "R"
+    ],
+    "pt": "3/3",
+    "mana_cost": "1 B R",
+    "abilities": [
+     {
+      "kind": "activated",
+      "consumes": null,
+      "costs": [
+       {
+        "event": "TAP",
+        "stock": null,
+        "filters": [
+         {
+          "self": true
+         }
+        ]
+       }
+      ],
+      "produces": [
+       {
+        "event": "MANA",
+        "actor": "you",
+        "amount": 2
+       }
+      ],
+      "optional": false,
+      "zone": "battlefield",
+      "text": "Add two mana in any combination of colors. Spend this mana only to cast Dragon creature spells."
+     },
+     {
+      "kind": "static",
+      "consumes": null,
+      "produces": [],
+      "scales": {
+       "event": "PUMP",
+       "filters": [
+        {
+         "types": [
+          "Creature"
+         ],
+         "subtypes": [
+          "Dragon"
+         ],
+         "controller": "you"
+        }
+       ]
+      },
+      "zone": "battlefield",
+      "text": "Once during each of your turns, you may cast a Dragon creature spell from your graveyard."
+     },
+     {
+      "kind": "trigger",
+      "consumes": {
+       "event": "CAST",
+       "filters": [
+        {
+         "subtypes": [
+          "Dragon"
+         ],
+         "unparsed": [
+          "wasCastFromYourGraveyard"
+         ]
+        }
+       ],
+       "actor": "you"
+      },
+      "produces": [
+       {
+        "event": "PUMP",
+        "actor": "target"
+       }
+      ],
+      "optional": false,
+      "zone": "battlefield",
+      "text": "Whenever you cast a Dragon creature spell from your graveyard, it gains \"When this creature dies, exile it.\""
+     },
+     {
+      "kind": "implicit",
+      "consumes": null,
+      "costs": [],
+      "produces": [
+       {
+        "event": "CAST",
+        "actor": "you",
+        "self": true
+       },
+       {
+        "event": "ETB",
+        "actor": "you",
+        "self": true
+       },
+       {
+        "event": "ATTACK",
+        "actor": "you",
+        "self": true
+       },
+       {
+        "event": "COMBAT_DAMAGE",
+        "actor": "opponent",
+        "self": true
+       }
+      ],
+      "optional": false,
+      "zone": "battlefield",
+      "text": ""
+     }
+    ],
+    "coverage": {
+     "reader": "forge",
+     "partial": true,
+     "unmapped": [],
+     "loose": [
+      "Animate"
+     ],
+     "ai_remove_deck": null
+    },
+    "keywords": [
+     "Menace"
+    ]
    },
    {
     "id": "Roiling Dragonstorm",
@@ -5445,6 +5419,104 @@
     "keywords": []
    },
    {
+    "id": "Sarkhan, Soul Aflame",
+    "zone": "library",
+    "copies": 1,
+    "types": [
+     "Creature"
+    ],
+    "subtypes": [
+     "Human",
+     "Shaman"
+    ],
+    "colors": [
+     "U",
+     "R"
+    ],
+    "pt": "2/4",
+    "mana_cost": "1 U R",
+    "abilities": [
+     {
+      "kind": "static",
+      "consumes": null,
+      "produces": [],
+      "scales": {
+       "event": "COST_REDUCTION"
+      },
+      "zone": "battlefield",
+      "text": "Dragon spells you cast cost {1} less to cast."
+     },
+     {
+      "kind": "trigger",
+      "consumes": {
+       "event": "ETB",
+       "filters": [
+        {
+         "subtypes": [
+          "Dragon"
+         ],
+         "controller": "you"
+        }
+       ],
+       "actor": "you",
+       "origin": "Any",
+       "destination": "Battlefield"
+      },
+      "produces": [
+       {
+        "event": "ETB",
+        "actor": "target"
+       },
+       {
+        "event": "COPY",
+        "actor": "target"
+       }
+      ],
+      "optional": false,
+      "zone": "battlefield",
+      "text": "Whenever a Dragon you control enters, you may have CARDNAME become a copy of it until end of turn, except its name is Sarkhan, Soul Aflame and it's legendary in addition to its other types."
+     },
+     {
+      "kind": "implicit",
+      "consumes": null,
+      "costs": [],
+      "produces": [
+       {
+        "event": "CAST",
+        "actor": "you",
+        "self": true
+       },
+       {
+        "event": "ETB",
+        "actor": "you",
+        "self": true
+       },
+       {
+        "event": "ATTACK",
+        "actor": "you",
+        "self": true
+       },
+       {
+        "event": "COMBAT_DAMAGE",
+        "actor": "opponent",
+        "self": true
+       }
+      ],
+      "optional": false,
+      "zone": "battlefield",
+      "text": ""
+     }
+    ],
+    "coverage": {
+     "reader": "forge",
+     "partial": false,
+     "unmapped": [],
+     "loose": [],
+     "ai_remove_deck": null
+    },
+    "keywords": []
+   },
+   {
     "id": "Scalding Tarn",
     "zone": "library",
     "copies": 1,
@@ -5517,6 +5589,87 @@
        {
         "event": "LAND_DROP",
         "actor": "you",
+        "self": true
+       }
+      ],
+      "optional": false,
+      "zone": "battlefield",
+      "text": ""
+     }
+    ],
+    "coverage": {
+     "reader": "forge",
+     "partial": false,
+     "unmapped": [],
+     "loose": [],
+     "ai_remove_deck": null
+    },
+    "keywords": []
+   },
+   {
+    "id": "Scaled Nurturer",
+    "zone": "library",
+    "copies": 1,
+    "types": [
+     "Creature"
+    ],
+    "subtypes": [
+     "Dragon",
+     "Druid"
+    ],
+    "colors": [
+     "G"
+    ],
+    "pt": "0/2",
+    "mana_cost": "1 G",
+    "abilities": [
+     {
+      "kind": "activated",
+      "consumes": null,
+      "costs": [
+       {
+        "event": "TAP",
+        "stock": null,
+        "filters": [
+         {
+          "self": true
+         }
+        ]
+       }
+      ],
+      "produces": [
+       {
+        "event": "MANA",
+        "actor": "you"
+       }
+      ],
+      "optional": false,
+      "zone": "battlefield",
+      "text": "Add {G}. When you spend this mana to cast a Dragon creature spell, you gain 2 life."
+     },
+     {
+      "kind": "implicit",
+      "consumes": null,
+      "costs": [],
+      "produces": [
+       {
+        "event": "CAST",
+        "actor": "you",
+        "self": true
+       },
+       {
+        "event": "ETB",
+        "actor": "you",
+        "self": true
+       },
+       {
+        "event": "ATTACK",
+        "actor": "you",
+        "self": true
+       },
+       {
+        "event": "COMBAT_DAMAGE",
+        "actor": "opponent",
         "self": true
        }
       ],
@@ -5652,58 +5805,84 @@
     ]
    },
    {
-    "id": "Scourge of the Throne",
+    "id": "Shadrix Silverquill",
     "zone": "library",
     "copies": 1,
     "types": [
      "Creature"
     ],
     "subtypes": [
+     "Elder",
      "Dragon"
     ],
     "colors": [
-     "R"
+     "W",
+     "B"
     ],
-    "pt": "5/5",
-    "mana_cost": "4 R R",
+    "pt": "2/5",
+    "mana_cost": "3 W B",
     "abilities": [
      {
       "kind": "trigger",
       "consumes": {
-       "event": "ATTACK",
+       "event": "TURN_PHASE",
        "filters": [
         {
-         "types": [
-          "Creature"
-         ],
-         "self": true
+         "player": "you"
         }
        ],
-       "actor": null
+       "actor": "you"
       },
       "produces": [
        {
-        "event": "UNTAP",
-        "actor": "you",
+        "event": "ETB",
+        "actor": "player",
+        "token": "wb_2_1_inkling_flying",
         "targets": [
          {
-          "types": [
-           "Creature"
-          ],
-          "flags": [
-           "attacking"
-          ]
+          "player": "player"
          }
         ]
        },
        {
-        "event": "ATTACK",
-        "actor": "you"
+        "event": "TOKEN",
+        "actor": "player",
+        "token": "wb_2_1_inkling_flying",
+        "targets": [
+         {
+          "player": "player"
+         }
+        ]
+       },
+       {
+        "event": "DRAW",
+        "actor": "player",
+        "targets": [
+         {
+          "player": "player"
+         }
+        ]
+       },
+       {
+        "event": "LIFE_LOSS",
+        "actor": "target",
+        "amount": 1
+       },
+       {
+        "event": "COUNTER_ADD",
+        "actor": "player",
+        "amount": 1,
+        "counter": "P1P1",
+        "targets": [
+         {
+          "player": "player"
+         }
+        ]
        }
       ],
       "optional": false,
       "zone": "battlefield",
-      "text": "Whenever CARDNAME attacks for the first time each turn, if it's attacking the player with the most life or tied for most life, untap all attacking creatures. After this phase, there is an additional c"
+      "text": "At the beginning of combat on your turn, you may ABILITY"
      },
      {
       "kind": "implicit",
@@ -5738,72 +5917,17 @@
     ],
     "coverage": {
      "reader": "forge",
-     "partial": false,
+     "partial": true,
      "unmapped": [],
-     "loose": [],
+     "loose": [
+      "Charm"
+     ],
      "ai_remove_deck": null
     },
     "keywords": [
      "Flying",
-     "Dethrone"
+     "Double Strike"
     ]
-   },
-   {
-    "id": "Skyshroud Claim",
-    "zone": "library",
-    "copies": 1,
-    "types": [
-     "Sorcery"
-    ],
-    "subtypes": [],
-    "colors": [
-     "G"
-    ],
-    "pt": null,
-    "mana_cost": "3 G",
-    "abilities": [
-     {
-      "kind": "spell",
-      "consumes": null,
-      "costs": [],
-      "produces": [
-       {
-        "event": "ETB",
-        "actor": "you"
-       },
-       {
-        "event": "TUTOR",
-        "actor": "you"
-       }
-      ],
-      "optional": false,
-      "zone": "hand",
-      "text": "Search your library for up to two Forest cards, put them onto the battlefield, then shuffle."
-     },
-     {
-      "kind": "implicit",
-      "consumes": null,
-      "costs": [],
-      "produces": [
-       {
-        "event": "CAST",
-        "actor": "you",
-        "self": true
-       }
-      ],
-      "optional": false,
-      "zone": "battlefield",
-      "text": ""
-     }
-    ],
-    "coverage": {
-     "reader": "forge",
-     "partial": false,
-     "unmapped": [],
-     "loose": [],
-     "ai_remove_deck": null
-    },
-    "keywords": []
    },
    {
     "id": "Smaug the Magnificent",
@@ -6377,131 +6501,6 @@
     "keywords": []
    },
    {
-    "id": "Steel Hellkite",
-    "zone": "library",
-    "copies": 1,
-    "types": [
-     "Artifact",
-     "Creature"
-    ],
-    "subtypes": [
-     "Dragon"
-    ],
-    "colors": [],
-    "pt": "5/5",
-    "mana_cost": "6",
-    "abilities": [
-     {
-      "kind": "activated",
-      "consumes": null,
-      "costs": [
-       {
-        "event": "MANA",
-        "stock": "MANA",
-        "amount": "2"
-       }
-      ],
-      "produces": [
-       {
-        "event": "PUMP",
-        "actor": "you"
-       }
-      ],
-      "optional": false,
-      "zone": "battlefield",
-      "text": "CARDNAME gets +1/+0 until end of turn."
-     },
-     {
-      "kind": "activated",
-      "consumes": null,
-      "costs": [
-       {
-        "event": "MANA",
-        "stock": "MANA",
-        "amount": "X"
-       }
-      ],
-      "produces": [
-       {
-        "event": "DIES",
-        "actor": "you",
-        "targets": [
-         {
-          "any": "Permanent",
-          "not_types": [
-           "Land"
-          ],
-          "unparsed": [
-           "cmcEQX",
-           "controllerWasDealtCombatDamageByThisTurn"
-          ]
-         }
-        ]
-       },
-       {
-        "event": "REMOVAL",
-        "actor": "you",
-        "targets": [
-         {
-          "any": "Permanent",
-          "not_types": [
-           "Land"
-          ],
-          "unparsed": [
-           "cmcEQX",
-           "controllerWasDealtCombatDamageByThisTurn"
-          ]
-         }
-        ]
-       }
-      ],
-      "optional": false,
-      "zone": "battlefield",
-      "text": "Destroy each nonland permanent with mana value X whose controller was dealt combat damage by CARDNAME this turn. Activate only once each turn."
-     },
-     {
-      "kind": "implicit",
-      "consumes": null,
-      "costs": [],
-      "produces": [
-       {
-        "event": "CAST",
-        "actor": "you",
-        "self": true
-       },
-       {
-        "event": "ETB",
-        "actor": "you",
-        "self": true
-       },
-       {
-        "event": "ATTACK",
-        "actor": "you",
-        "self": true
-       },
-       {
-        "event": "COMBAT_DAMAGE",
-        "actor": "opponent",
-        "self": true
-       }
-      ],
-      "optional": false,
-      "zone": "battlefield",
-      "text": ""
-     }
-    ],
-    "coverage": {
-     "reader": "forge",
-     "partial": false,
-     "unmapped": [],
-     "loose": [],
-     "ai_remove_deck": null
-    },
-    "keywords": [
-     "Flying"
-    ]
-   },
-   {
     "id": "Stomping Ground",
     "zone": "library",
     "copies": 1,
@@ -6800,7 +6799,7 @@
     "keywords": []
    },
    {
-    "id": "Talisman of Dominance",
+    "id": "Talisman of Creativity",
     "zone": "library",
     "copies": 1,
     "types": [
@@ -6862,7 +6861,7 @@
       ],
       "optional": false,
       "zone": "battlefield",
-      "text": "Add {U} or {B}. CARDNAME deals 1 damage to you."
+      "text": "Add {U} or {R}. CARDNAME deals 1 damage to you."
      },
      {
       "kind": "implicit",
@@ -7237,103 +7236,25 @@
     ]
    },
    {
-    "id": "Thunderbreak Regent",
+    "id": "Tiamat",
     "zone": "library",
     "copies": 1,
     "types": [
      "Creature"
     ],
     "subtypes": [
-     "Dragon"
+     "Dragon",
+     "God"
     ],
     "colors": [
-     "R"
+     "W",
+     "U",
+     "B",
+     "R",
+     "G"
     ],
-    "pt": "4/4",
-    "mana_cost": "2 R R",
-    "abilities": [
-     {
-      "kind": "trigger",
-      "consumes": {
-       "event": "COUNTERSPELL",
-       "filters": [
-        {
-         "subtypes": [
-          "SpellAbility"
-         ],
-         "controller": "opponent"
-        }
-       ],
-       "actor": "you"
-      },
-      "produces": [
-       {
-        "event": "DAMAGE",
-        "actor": "target",
-        "amount": 3
-       }
-      ],
-      "optional": false,
-      "zone": "battlefield",
-      "text": "Whenever a Dragon you control becomes the target of a spell or ability an opponent controls, CARDNAME deals 3 damage to that player."
-     },
-     {
-      "kind": "implicit",
-      "consumes": null,
-      "costs": [],
-      "produces": [
-       {
-        "event": "CAST",
-        "actor": "you",
-        "self": true
-       },
-       {
-        "event": "ETB",
-        "actor": "you",
-        "self": true
-       },
-       {
-        "event": "ATTACK",
-        "actor": "you",
-        "self": true
-       },
-       {
-        "event": "COMBAT_DAMAGE",
-        "actor": "opponent",
-        "self": true
-       }
-      ],
-      "optional": false,
-      "zone": "battlefield",
-      "text": ""
-     }
-    ],
-    "coverage": {
-     "reader": "forge",
-     "partial": false,
-     "unmapped": [],
-     "loose": [],
-     "ai_remove_deck": null
-    },
-    "keywords": [
-     "Flying"
-    ]
-   },
-   {
-    "id": "Transcendent Dragon",
-    "zone": "library",
-    "copies": 1,
-    "types": [
-     "Creature"
-    ],
-    "subtypes": [
-     "Dragon"
-    ],
-    "colors": [
-     "U"
-    ],
-    "pt": "4/3",
-    "mana_cost": "4 U U",
+    "pt": "7/7",
+    "mana_cost": "2 W U B R G",
     "abilities": [
      {
       "kind": "trigger",
@@ -7342,10 +7263,10 @@
        "filters": [
         {
          "any": "Card",
+         "self": true,
          "unparsed": [
           "wasCastByYou"
-         ],
-         "self": true
+         ]
         }
        ],
        "actor": null,
@@ -7353,22 +7274,13 @@
       },
       "produces": [
        {
-        "event": "COUNTERSPELL",
-        "actor": "target",
-        "targets": [
-         {
-          "any": "Card"
-         }
-        ]
-       },
-       {
-        "event": "CAST",
+        "event": "TUTOR",
         "actor": "you"
        }
       ],
       "optional": false,
       "zone": "battlefield",
-      "text": "When this creature enters, if you cast it, counter target spell. If that spell is countered this way, exile it instead of putting it into its owner's graveyard, then you may cast it without paying its"
+      "text": "When CARDNAME enters, if you cast it, search your library for up to five Dragon cards not named Tiamat that each have different names, reveal them, put them into your hand, then shuffle."
      },
      {
       "kind": "implicit",
@@ -7409,7 +7321,6 @@
      "ai_remove_deck": null
     },
     "keywords": [
-     "Flash",
      "Flying"
     ]
    },
@@ -7754,6 +7665,92 @@
     ]
    },
    {
+    "id": "Windswept Heath",
+    "zone": "library",
+    "copies": 1,
+    "types": [
+     "Land"
+    ],
+    "subtypes": [],
+    "colors": [],
+    "pt": null,
+    "mana_cost": "no cost",
+    "abilities": [
+     {
+      "kind": "activated",
+      "consumes": null,
+      "costs": [
+       {
+        "event": "DIES",
+        "stock": "BODIES",
+        "amount": "1",
+        "filters": [
+         {
+          "self": true
+         }
+        ]
+       },
+       {
+        "event": "LIFE_LOSS",
+        "stock": "LIFE",
+        "amount": "1",
+        "actor": "you"
+       },
+       {
+        "event": "TAP",
+        "stock": null,
+        "filters": [
+         {
+          "self": true
+         }
+        ]
+       }
+      ],
+      "produces": [
+       {
+        "event": "ETB",
+        "actor": "you"
+       },
+       {
+        "event": "TUTOR",
+        "actor": "you"
+       }
+      ],
+      "optional": false,
+      "zone": "battlefield",
+      "text": "Search your library for a Forest or Plains card, put it onto the battlefield, then shuffle."
+     },
+     {
+      "kind": "implicit",
+      "consumes": null,
+      "costs": [],
+      "produces": [
+       {
+        "event": "ETB",
+        "actor": "you",
+        "self": true
+       },
+       {
+        "event": "LAND_DROP",
+        "actor": "you",
+        "self": true
+       }
+      ],
+      "optional": false,
+      "zone": "battlefield",
+      "text": ""
+     }
+    ],
+    "coverage": {
+     "reader": "forge",
+     "partial": false,
+     "unmapped": [],
+     "loose": [],
+     "ai_remove_deck": null
+    },
+    "keywords": []
+   },
+   {
     "id": "Wooded Foothills",
     "zone": "library",
     "copies": 1,
@@ -7838,6 +7835,230 @@
      "ai_remove_deck": null
     },
     "keywords": []
+   },
+   {
+    "id": "Worldly Tutor",
+    "zone": "library",
+    "copies": 1,
+    "types": [
+     "Instant"
+    ],
+    "subtypes": [],
+    "colors": [
+     "G"
+    ],
+    "pt": null,
+    "mana_cost": "G",
+    "abilities": [
+     {
+      "kind": "spell",
+      "consumes": null,
+      "costs": [],
+      "produces": [
+       {
+        "event": "TUTOR",
+        "actor": "you"
+       }
+      ],
+      "optional": false,
+      "zone": "hand",
+      "text": "Search your library for a creature card, reveal it, then shuffle and put the card on top."
+     },
+     {
+      "kind": "implicit",
+      "consumes": null,
+      "costs": [],
+      "produces": [
+       {
+        "event": "CAST",
+        "actor": "you",
+        "self": true
+       }
+      ],
+      "optional": false,
+      "zone": "battlefield",
+      "text": ""
+     }
+    ],
+    "coverage": {
+     "reader": "forge",
+     "partial": false,
+     "unmapped": [],
+     "loose": [],
+     "ai_remove_deck": null
+    },
+    "keywords": []
+   },
+   {
+    "id": "Ziatora's Proving Ground",
+    "zone": "library",
+    "copies": 1,
+    "types": [
+     "Land"
+    ],
+    "subtypes": [
+     "Swamp",
+     "Mountain",
+     "Forest"
+    ],
+    "colors": [],
+    "pt": null,
+    "mana_cost": "no cost",
+    "abilities": [
+     {
+      "kind": "keyword",
+      "consumes": null,
+      "produces": [
+       {
+        "event": "CYCLE",
+        "actor": "you"
+       }
+      ],
+      "optional": false,
+      "zone": "battlefield",
+      "text": "Cycling:3"
+     },
+     {
+      "kind": "implicit",
+      "consumes": null,
+      "costs": [],
+      "produces": [
+       {
+        "event": "ETB",
+        "actor": "you",
+        "self": true
+       },
+       {
+        "event": "LAND_DROP",
+        "actor": "you",
+        "self": true
+       }
+      ],
+      "optional": false,
+      "zone": "battlefield",
+      "text": ""
+     }
+    ],
+    "coverage": {
+     "reader": "forge",
+     "partial": false,
+     "unmapped": [],
+     "loose": [],
+     "ai_remove_deck": null
+    },
+    "keywords": [
+     "Cycling:3"
+    ]
+   },
+   {
+    "id": "Ziatora, the Incinerator",
+    "zone": "library",
+    "copies": 1,
+    "types": [
+     "Creature"
+    ],
+    "subtypes": [
+     "Demon",
+     "Dragon"
+    ],
+    "colors": [
+     "B",
+     "R",
+     "G"
+    ],
+    "pt": "6/6",
+    "mana_cost": "3 B R G",
+    "abilities": [
+     {
+      "kind": "trigger",
+      "consumes": {
+       "event": "TURN_PHASE",
+       "filters": [
+        {
+         "player": "you"
+        }
+       ],
+       "actor": "you"
+      },
+      "produces": [
+       {
+        "event": "DAMAGE",
+        "actor": "target",
+        "amount": "XPower",
+        "targets": [
+         {
+          "subtypes": [
+           "Any"
+          ]
+         }
+        ]
+       },
+       {
+        "event": "TREASURE",
+        "actor": "you",
+        "amount": 3,
+        "token": "c_a_treasure_sac"
+       },
+       {
+        "event": "ETB",
+        "actor": "you",
+        "amount": 3,
+        "token": "c_a_treasure_sac"
+       },
+       {
+        "event": "TOKEN",
+        "actor": "you",
+        "amount": 3,
+        "token": "c_a_treasure_sac"
+       }
+      ],
+      "optional": false,
+      "zone": "battlefield",
+      "text": "At the beginning of your end step, you may sacrifice another creature. When you do, CARDNAME deals damage equal to that creature's power to any target and you create three Treasure tokens."
+     },
+     {
+      "kind": "implicit",
+      "consumes": null,
+      "costs": [],
+      "produces": [
+       {
+        "event": "CAST",
+        "actor": "you",
+        "self": true
+       },
+       {
+        "event": "ETB",
+        "actor": "you",
+        "self": true
+       },
+       {
+        "event": "ATTACK",
+        "actor": "you",
+        "self": true
+       },
+       {
+        "event": "COMBAT_DAMAGE",
+        "actor": "opponent",
+        "self": true
+       }
+      ],
+      "optional": false,
+      "zone": "battlefield",
+      "text": ""
+     }
+    ],
+    "coverage": {
+     "reader": "forge",
+     "partial": true,
+     "unmapped": [],
+     "loose": [
+      "ImmediateTrigger"
+     ],
+     "ai_remove_deck": null
+    },
+    "keywords": [
+     "Flying"
+    ]
    },
    {
     "id": "token:u_1_1_faerie_dragon_flying",
@@ -7970,6 +8191,58 @@
     "keywords": []
    },
    {
+    "id": "token:c_3_2_shapeshifter_changeling",
+    "zone": "token",
+    "copies": 0,
+    "is_token": true,
+    "types": [
+     "Creature"
+    ],
+    "subtypes": [
+     "Shapeshifter"
+    ],
+    "colors": [],
+    "pt": "3/2",
+    "mana_cost": null,
+    "abilities": [
+     {
+      "kind": "implicit",
+      "consumes": null,
+      "costs": [],
+      "produces": [
+       {
+        "event": "ETB",
+        "actor": "you",
+        "self": true
+       },
+       {
+        "event": "ATTACK",
+        "actor": "you",
+        "self": true
+       },
+       {
+        "event": "COMBAT_DAMAGE",
+        "actor": "opponent",
+        "self": true
+       }
+      ],
+      "optional": false,
+      "zone": "battlefield",
+      "text": ""
+     }
+    ],
+    "coverage": {
+     "reader": "forge",
+     "partial": false,
+     "unmapped": [],
+     "loose": [],
+     "ai_remove_deck": null
+    },
+    "keywords": [
+     "Changeling"
+    ]
+   },
+   {
     "id": "token:g_3_3_elephant",
     "zone": "token",
     "copies": 0,
@@ -8074,6 +8347,61 @@
     "keywords": [
      "Flying"
     ]
+   },
+   {
+    "id": "token:wb_2_1_inkling_flying",
+    "zone": "token",
+    "copies": 0,
+    "is_token": true,
+    "types": [
+     "Creature"
+    ],
+    "subtypes": [
+     "Inkling"
+    ],
+    "colors": [
+     "W",
+     "B"
+    ],
+    "pt": "2/1",
+    "mana_cost": null,
+    "abilities": [
+     {
+      "kind": "implicit",
+      "consumes": null,
+      "costs": [],
+      "produces": [
+       {
+        "event": "ETB",
+        "actor": "you",
+        "self": true
+       },
+       {
+        "event": "ATTACK",
+        "actor": "you",
+        "self": true
+       },
+       {
+        "event": "COMBAT_DAMAGE",
+        "actor": "opponent",
+        "self": true
+       }
+      ],
+      "optional": false,
+      "zone": "battlefield",
+      "text": ""
+     }
+    ],
+    "coverage": {
+     "reader": "forge",
+     "partial": false,
+     "unmapped": [],
+     "loose": [],
+     "ai_remove_deck": null
+    },
+    "keywords": [
+     "Flying"
+    ]
    }
   ],
   "edges": [
@@ -8099,26 +8427,6 @@
    },
    {
     "kind": "feeds",
-    "from": "Atsushi, the Blazing Sky",
-    "to": "The Ur-Dragon",
-    "event": "ATTACK",
-    "proven": true,
-    "via": [],
-    "implicit": true,
-    "class": false
-   },
-   {
-    "kind": "feeds",
-    "from": "Drakuseth, Maw of Flames",
-    "to": "The Ur-Dragon",
-    "event": "ATTACK",
-    "proven": true,
-    "via": [],
-    "implicit": true,
-    "class": false
-   },
-   {
-    "kind": "feeds",
     "from": "Firespitter Whelp",
     "to": "The Ur-Dragon",
     "event": "ATTACK",
@@ -8129,7 +8437,7 @@
    },
    {
     "kind": "feeds",
-    "from": "Gadrak, the Crown-Scourge",
+    "from": "Galazeth Prismari",
     "to": "The Ur-Dragon",
     "event": "ATTACK",
     "proven": true,
@@ -8199,7 +8507,27 @@
    },
    {
     "kind": "feeds",
-    "from": "Old Gnawbone",
+    "from": "Neriv, Heart of the Storm",
+    "to": "The Ur-Dragon",
+    "event": "ATTACK",
+    "proven": true,
+    "via": [],
+    "implicit": true,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Oros, the Avenger",
+    "to": "The Ur-Dragon",
+    "event": "ATTACK",
+    "proven": true,
+    "via": [],
+    "implicit": true,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Scaled Nurturer",
     "to": "The Ur-Dragon",
     "event": "ATTACK",
     "proven": true,
@@ -8219,17 +8547,7 @@
    },
    {
     "kind": "feeds",
-    "from": "Scourge of the Throne",
-    "to": "The Ur-Dragon",
-    "event": "ATTACK",
-    "proven": true,
-    "via": [],
-    "implicit": false,
-    "class": false
-   },
-   {
-    "kind": "feeds",
-    "from": "Smaug the Magnificent",
+    "from": "Shadrix Silverquill",
     "to": "The Ur-Dragon",
     "event": "ATTACK",
     "proven": true,
@@ -8239,7 +8557,7 @@
    },
    {
     "kind": "feeds",
-    "from": "Steel Hellkite",
+    "from": "Smaug the Magnificent",
     "to": "The Ur-Dragon",
     "event": "ATTACK",
     "proven": true,
@@ -8269,17 +8587,7 @@
    },
    {
     "kind": "feeds",
-    "from": "Thunderbreak Regent",
-    "to": "The Ur-Dragon",
-    "event": "ATTACK",
-    "proven": true,
-    "via": [],
-    "implicit": true,
-    "class": false
-   },
-   {
-    "kind": "feeds",
-    "from": "Transcendent Dragon",
+    "from": "Tiamat",
     "to": "The Ur-Dragon",
     "event": "ATTACK",
     "proven": true,
@@ -8290,6 +8598,16 @@
    {
     "kind": "feeds",
     "from": "Twinflame Tyrant",
+    "to": "The Ur-Dragon",
+    "event": "ATTACK",
+    "proven": true,
+    "via": [],
+    "implicit": true,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Ziatora, the Incinerator",
     "to": "The Ur-Dragon",
     "event": "ATTACK",
     "proven": true,
@@ -8349,26 +8667,6 @@
    },
    {
     "kind": "feeds",
-    "from": "Atsushi, the Blazing Sky",
-    "to": "Atarka, World Render",
-    "event": "ATTACK",
-    "proven": true,
-    "via": [],
-    "implicit": true,
-    "class": false
-   },
-   {
-    "kind": "feeds",
-    "from": "Drakuseth, Maw of Flames",
-    "to": "Atarka, World Render",
-    "event": "ATTACK",
-    "proven": true,
-    "via": [],
-    "implicit": true,
-    "class": false
-   },
-   {
-    "kind": "feeds",
     "from": "Firespitter Whelp",
     "to": "Atarka, World Render",
     "event": "ATTACK",
@@ -8379,7 +8677,7 @@
    },
    {
     "kind": "feeds",
-    "from": "Gadrak, the Crown-Scourge",
+    "from": "Galazeth Prismari",
     "to": "Atarka, World Render",
     "event": "ATTACK",
     "proven": true,
@@ -8449,7 +8747,27 @@
    },
    {
     "kind": "feeds",
-    "from": "Old Gnawbone",
+    "from": "Neriv, Heart of the Storm",
+    "to": "Atarka, World Render",
+    "event": "ATTACK",
+    "proven": true,
+    "via": [],
+    "implicit": true,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Oros, the Avenger",
+    "to": "Atarka, World Render",
+    "event": "ATTACK",
+    "proven": true,
+    "via": [],
+    "implicit": true,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Scaled Nurturer",
     "to": "Atarka, World Render",
     "event": "ATTACK",
     "proven": true,
@@ -8469,17 +8787,7 @@
    },
    {
     "kind": "feeds",
-    "from": "Scourge of the Throne",
-    "to": "Atarka, World Render",
-    "event": "ATTACK",
-    "proven": true,
-    "via": [],
-    "implicit": false,
-    "class": false
-   },
-   {
-    "kind": "feeds",
-    "from": "Smaug the Magnificent",
+    "from": "Shadrix Silverquill",
     "to": "Atarka, World Render",
     "event": "ATTACK",
     "proven": true,
@@ -8489,7 +8797,7 @@
    },
    {
     "kind": "feeds",
-    "from": "Steel Hellkite",
+    "from": "Smaug the Magnificent",
     "to": "Atarka, World Render",
     "event": "ATTACK",
     "proven": true,
@@ -8519,17 +8827,7 @@
    },
    {
     "kind": "feeds",
-    "from": "Thunderbreak Regent",
-    "to": "Atarka, World Render",
-    "event": "ATTACK",
-    "proven": true,
-    "via": [],
-    "implicit": true,
-    "class": false
-   },
-   {
-    "kind": "feeds",
-    "from": "Transcendent Dragon",
+    "from": "Tiamat",
     "to": "Atarka, World Render",
     "event": "ATTACK",
     "proven": true,
@@ -8540,6 +8838,16 @@
    {
     "kind": "feeds",
     "from": "Twinflame Tyrant",
+    "to": "Atarka, World Render",
+    "event": "ATTACK",
+    "proven": true,
+    "via": [],
+    "implicit": true,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Ziatora, the Incinerator",
     "to": "Atarka, World Render",
     "event": "ATTACK",
     "proven": true,
@@ -8565,6 +8873,16 @@
     "proven": true,
     "via": [],
     "implicit": true,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "TURN",
+    "to": "Black Market Connections",
+    "event": "TURN_PHASE",
+    "proven": true,
+    "via": [],
+    "implicit": false,
     "class": false
    },
    {
@@ -8621,32 +8939,12 @@
    },
    {
     "kind": "feeds",
-    "from": "Atsushi, the Blazing Sky",
-    "to": "Breaching Dragonstorm",
-    "event": "ETB",
-    "proven": true,
-    "via": [],
-    "implicit": true,
-    "class": false
-   },
-   {
-    "kind": "feeds",
     "from": "Bloodstained Mire",
     "to": "Breaching Dragonstorm",
     "event": "ETB",
     "proven": false,
     "via": [],
     "implicit": false,
-    "class": false
-   },
-   {
-    "kind": "feeds",
-    "from": "Drakuseth, Maw of Flames",
-    "to": "Breaching Dragonstorm",
-    "event": "ETB",
-    "proven": true,
-    "via": [],
-    "implicit": true,
     "class": false
    },
    {
@@ -8671,7 +8969,7 @@
    },
    {
     "kind": "feeds",
-    "from": "Gadrak, the Crown-Scourge",
+    "from": "Galazeth Prismari",
     "to": "Breaching Dragonstorm",
     "event": "ETB",
     "proven": true,
@@ -8753,12 +9051,32 @@
    },
    {
     "kind": "feeds",
-    "from": "Old Gnawbone",
+    "from": "Neriv, Heart of the Storm",
     "to": "Breaching Dragonstorm",
     "event": "ETB",
     "proven": true,
     "via": [],
     "implicit": true,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Oros, the Avenger",
+    "to": "Breaching Dragonstorm",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": true,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Sarkhan, Soul Aflame",
+    "to": "Breaching Dragonstorm",
+    "event": "ETB",
+    "proven": false,
+    "via": [],
+    "implicit": false,
     "class": false
    },
    {
@@ -8773,6 +9091,16 @@
    },
    {
     "kind": "feeds",
+    "from": "Scaled Nurturer",
+    "to": "Breaching Dragonstorm",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": true,
+    "class": false
+   },
+   {
+    "kind": "feeds",
     "from": "Scourge of Valkas",
     "to": "Breaching Dragonstorm",
     "event": "ETB",
@@ -8783,22 +9111,12 @@
    },
    {
     "kind": "feeds",
-    "from": "Scourge of the Throne",
+    "from": "Shadrix Silverquill",
     "to": "Breaching Dragonstorm",
     "event": "ETB",
     "proven": true,
     "via": [],
     "implicit": true,
-    "class": false
-   },
-   {
-    "kind": "feeds",
-    "from": "Skyshroud Claim",
-    "to": "Breaching Dragonstorm",
-    "event": "ETB",
-    "proven": false,
-    "via": [],
-    "implicit": false,
     "class": false
    },
    {
@@ -8823,16 +9141,6 @@
    },
    {
     "kind": "feeds",
-    "from": "Steel Hellkite",
-    "to": "Breaching Dragonstorm",
-    "event": "ETB",
-    "proven": true,
-    "via": [],
-    "implicit": true,
-    "class": false
-   },
-   {
-    "kind": "feeds",
     "from": "Terror of the Peaks",
     "to": "Breaching Dragonstorm",
     "event": "ETB",
@@ -8853,17 +9161,7 @@
    },
    {
     "kind": "feeds",
-    "from": "Thunderbreak Regent",
-    "to": "Breaching Dragonstorm",
-    "event": "ETB",
-    "proven": true,
-    "via": [],
-    "implicit": true,
-    "class": false
-   },
-   {
-    "kind": "feeds",
-    "from": "Transcendent Dragon",
+    "from": "Tiamat",
     "to": "Breaching Dragonstorm",
     "event": "ETB",
     "proven": true,
@@ -8883,12 +9181,32 @@
    },
    {
     "kind": "feeds",
+    "from": "Windswept Heath",
+    "to": "Breaching Dragonstorm",
+    "event": "ETB",
+    "proven": false,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "feeds",
     "from": "Wooded Foothills",
     "to": "Breaching Dragonstorm",
     "event": "ETB",
     "proven": false,
     "via": [],
     "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Ziatora, the Incinerator",
+    "to": "Breaching Dragonstorm",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": true,
     "class": false
    },
    {
@@ -8909,6 +9227,16 @@
     "proven": true,
     "via": [],
     "implicit": true,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "TURN",
+    "to": "Call the Spirit Dragons",
+    "event": "TURN_PHASE",
+    "proven": true,
+    "via": [],
+    "implicit": false,
     "class": false
    },
    {
@@ -8955,16 +9283,6 @@
    },
    {
     "kind": "feeds",
-    "from": "Atsushi, the Blazing Sky",
-    "to": "Dragon Tempest",
-    "event": "ETB",
-    "proven": true,
-    "via": [],
-    "implicit": true,
-    "class": false
-   },
-   {
-    "kind": "feeds",
     "from": "Birds of Paradise",
     "to": "Dragon Tempest",
     "event": "ETB",
@@ -8972,6 +9290,18 @@
     "via": [],
     "implicit": true,
     "class": true
+   },
+   {
+    "kind": "feeds",
+    "from": "Black Market Connections",
+    "to": "Dragon Tempest",
+    "event": "ETB",
+    "proven": false,
+    "via": [
+     "token:c_3_2_shapeshifter_changeling"
+    ],
+    "implicit": false,
+    "class": false
    },
    {
     "kind": "feeds",
@@ -8995,26 +9325,6 @@
    },
    {
     "kind": "feeds",
-    "from": "Delighted Halfling",
-    "to": "Dragon Tempest",
-    "event": "ETB",
-    "proven": false,
-    "via": [],
-    "implicit": true,
-    "class": true
-   },
-   {
-    "kind": "feeds",
-    "from": "Dragonlord's Servant",
-    "to": "Dragon Tempest",
-    "event": "ETB",
-    "proven": false,
-    "via": [],
-    "implicit": true,
-    "class": true
-   },
-   {
-    "kind": "feeds",
     "from": "Dragonspeaker Shaman",
     "to": "Dragon Tempest",
     "event": "ETB",
@@ -9022,16 +9332,6 @@
     "via": [],
     "implicit": true,
     "class": true
-   },
-   {
-    "kind": "feeds",
-    "from": "Drakuseth, Maw of Flames",
-    "to": "Dragon Tempest",
-    "event": "ETB",
-    "proven": true,
-    "via": [],
-    "implicit": true,
-    "class": false
    },
    {
     "kind": "feeds",
@@ -9065,7 +9365,7 @@
    },
    {
     "kind": "feeds",
-    "from": "Gadrak, the Crown-Scourge",
+    "from": "Galazeth Prismari",
     "to": "Dragon Tempest",
     "event": "ETB",
     "proven": true,
@@ -9169,12 +9469,52 @@
    },
    {
     "kind": "feeds",
-    "from": "Old Gnawbone",
+    "from": "Neriv, Heart of the Storm",
     "to": "Dragon Tempest",
     "event": "ETB",
     "proven": true,
     "via": [],
     "implicit": true,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Oros, the Avenger",
+    "to": "Dragon Tempest",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": true,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Realmwalker",
+    "to": "Dragon Tempest",
+    "event": "ETB",
+    "proven": false,
+    "via": [],
+    "implicit": true,
+    "class": true
+   },
+   {
+    "kind": "feeds",
+    "from": "Rivaz of the Claw",
+    "to": "Dragon Tempest",
+    "event": "ETB",
+    "proven": false,
+    "via": [],
+    "implicit": true,
+    "class": true
+   },
+   {
+    "kind": "feeds",
+    "from": "Sarkhan, Soul Aflame",
+    "to": "Dragon Tempest",
+    "event": "ETB",
+    "proven": false,
+    "via": [],
+    "implicit": false,
     "class": false
    },
    {
@@ -9189,6 +9529,16 @@
    },
    {
     "kind": "feeds",
+    "from": "Scaled Nurturer",
+    "to": "Dragon Tempest",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": true,
+    "class": false
+   },
+   {
+    "kind": "feeds",
     "from": "Scourge of Valkas",
     "to": "Dragon Tempest",
     "event": "ETB",
@@ -9199,21 +9549,13 @@
    },
    {
     "kind": "feeds",
-    "from": "Scourge of the Throne",
+    "from": "Shadrix Silverquill",
     "to": "Dragon Tempest",
     "event": "ETB",
     "proven": true,
-    "via": [],
-    "implicit": true,
-    "class": false
-   },
-   {
-    "kind": "feeds",
-    "from": "Skyshroud Claim",
-    "to": "Dragon Tempest",
-    "event": "ETB",
-    "proven": false,
-    "via": [],
+    "via": [
+     "token:wb_2_1_inkling_flying"
+    ],
     "implicit": false,
     "class": false
    },
@@ -9249,16 +9591,6 @@
    },
    {
     "kind": "feeds",
-    "from": "Steel Hellkite",
-    "to": "Dragon Tempest",
-    "event": "ETB",
-    "proven": true,
-    "via": [],
-    "implicit": true,
-    "class": false
-   },
-   {
-    "kind": "feeds",
     "from": "Terror of the Peaks",
     "to": "Dragon Tempest",
     "event": "ETB",
@@ -9279,17 +9611,7 @@
    },
    {
     "kind": "feeds",
-    "from": "Thunderbreak Regent",
-    "to": "Dragon Tempest",
-    "event": "ETB",
-    "proven": true,
-    "via": [],
-    "implicit": true,
-    "class": false
-   },
-   {
-    "kind": "feeds",
-    "from": "Transcendent Dragon",
+    "from": "Tiamat",
     "to": "Dragon Tempest",
     "event": "ETB",
     "proven": true,
@@ -9309,12 +9631,32 @@
    },
    {
     "kind": "feeds",
+    "from": "Windswept Heath",
+    "to": "Dragon Tempest",
+    "event": "ETB",
+    "proven": false,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "feeds",
     "from": "Wooded Foothills",
     "to": "Dragon Tempest",
     "event": "ETB",
     "proven": false,
     "via": [],
     "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Ziatora, the Incinerator",
+    "to": "Dragon Tempest",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": true,
     "class": false
    },
    {
@@ -9326,6 +9668,16 @@
     "via": [],
     "implicit": true,
     "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "token:c_3_2_shapeshifter_changeling",
+    "to": "Dragon Tempest",
+    "event": "ETB",
+    "proven": false,
+    "via": [],
+    "implicit": true,
+    "class": true
    },
    {
     "kind": "feeds",
@@ -9346,6 +9698,16 @@
     "via": [],
     "implicit": true,
     "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "token:wb_2_1_inkling_flying",
+    "to": "Dragon Tempest",
+    "event": "ETB",
+    "proven": false,
+    "via": [],
+    "implicit": true,
+    "class": true
    },
    {
     "kind": "feeds",
@@ -9391,32 +9753,12 @@
    },
    {
     "kind": "feeds",
-    "from": "Atsushi, the Blazing Sky",
-    "to": "Dragon's Hoard",
-    "event": "ETB",
-    "proven": true,
-    "via": [],
-    "implicit": true,
-    "class": false
-   },
-   {
-    "kind": "feeds",
     "from": "Bloodstained Mire",
     "to": "Dragon's Hoard",
     "event": "ETB",
     "proven": false,
     "via": [],
     "implicit": false,
-    "class": false
-   },
-   {
-    "kind": "feeds",
-    "from": "Drakuseth, Maw of Flames",
-    "to": "Dragon's Hoard",
-    "event": "ETB",
-    "proven": true,
-    "via": [],
-    "implicit": true,
     "class": false
    },
    {
@@ -9441,7 +9783,7 @@
    },
    {
     "kind": "feeds",
-    "from": "Gadrak, the Crown-Scourge",
+    "from": "Galazeth Prismari",
     "to": "Dragon's Hoard",
     "event": "ETB",
     "proven": true,
@@ -9523,12 +9865,32 @@
    },
    {
     "kind": "feeds",
-    "from": "Old Gnawbone",
+    "from": "Neriv, Heart of the Storm",
     "to": "Dragon's Hoard",
     "event": "ETB",
     "proven": true,
     "via": [],
     "implicit": true,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Oros, the Avenger",
+    "to": "Dragon's Hoard",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": true,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Sarkhan, Soul Aflame",
+    "to": "Dragon's Hoard",
+    "event": "ETB",
+    "proven": false,
+    "via": [],
+    "implicit": false,
     "class": false
    },
    {
@@ -9543,6 +9905,16 @@
    },
    {
     "kind": "feeds",
+    "from": "Scaled Nurturer",
+    "to": "Dragon's Hoard",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": true,
+    "class": false
+   },
+   {
+    "kind": "feeds",
     "from": "Scourge of Valkas",
     "to": "Dragon's Hoard",
     "event": "ETB",
@@ -9553,22 +9925,12 @@
    },
    {
     "kind": "feeds",
-    "from": "Scourge of the Throne",
+    "from": "Shadrix Silverquill",
     "to": "Dragon's Hoard",
     "event": "ETB",
     "proven": true,
     "via": [],
     "implicit": true,
-    "class": false
-   },
-   {
-    "kind": "feeds",
-    "from": "Skyshroud Claim",
-    "to": "Dragon's Hoard",
-    "event": "ETB",
-    "proven": false,
-    "via": [],
-    "implicit": false,
     "class": false
    },
    {
@@ -9593,16 +9955,6 @@
    },
    {
     "kind": "feeds",
-    "from": "Steel Hellkite",
-    "to": "Dragon's Hoard",
-    "event": "ETB",
-    "proven": true,
-    "via": [],
-    "implicit": true,
-    "class": false
-   },
-   {
-    "kind": "feeds",
     "from": "Terror of the Peaks",
     "to": "Dragon's Hoard",
     "event": "ETB",
@@ -9623,17 +9975,7 @@
    },
    {
     "kind": "feeds",
-    "from": "Thunderbreak Regent",
-    "to": "Dragon's Hoard",
-    "event": "ETB",
-    "proven": true,
-    "via": [],
-    "implicit": true,
-    "class": false
-   },
-   {
-    "kind": "feeds",
-    "from": "Transcendent Dragon",
+    "from": "Tiamat",
     "to": "Dragon's Hoard",
     "event": "ETB",
     "proven": true,
@@ -9653,12 +9995,32 @@
    },
    {
     "kind": "feeds",
+    "from": "Windswept Heath",
+    "to": "Dragon's Hoard",
+    "event": "ETB",
+    "proven": false,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "feeds",
     "from": "Wooded Foothills",
     "to": "Dragon's Hoard",
     "event": "ETB",
     "proven": false,
     "via": [],
     "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Ziatora, the Incinerator",
+    "to": "Dragon's Hoard",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": true,
     "class": false
    },
    {
@@ -9733,7 +10095,7 @@
    },
    {
     "kind": "feeds",
-    "from": "Atsushi, the Blazing Sky",
+    "from": "Black Market Connections",
     "to": "Firespitter Whelp",
     "event": "CAST",
     "proven": true,
@@ -9763,6 +10125,16 @@
    },
    {
     "kind": "feeds",
+    "from": "Call the Spirit Dragons",
+    "to": "Firespitter Whelp",
+    "event": "CAST",
+    "proven": true,
+    "via": [],
+    "implicit": true,
+    "class": false
+   },
+   {
+    "kind": "feeds",
     "from": "Chaos Warp",
     "to": "Firespitter Whelp",
     "event": "CAST",
@@ -9774,16 +10146,6 @@
    {
     "kind": "feeds",
     "from": "Chromatic Lantern",
-    "to": "Firespitter Whelp",
-    "event": "CAST",
-    "proven": true,
-    "via": [],
-    "implicit": true,
-    "class": false
-   },
-   {
-    "kind": "feeds",
-    "from": "Crux of Fate",
     "to": "Firespitter Whelp",
     "event": "CAST",
     "proven": true,
@@ -9833,7 +10195,7 @@
    },
    {
     "kind": "feeds",
-    "from": "Drakuseth, Maw of Flames",
+    "from": "Eladamri's Call",
     "to": "Firespitter Whelp",
     "event": "CAST",
     "proven": true,
@@ -9873,7 +10235,7 @@
    },
    {
     "kind": "feeds",
-    "from": "Gadrak, the Crown-Scourge",
+    "from": "Galazeth Prismari",
     "to": "Firespitter Whelp",
     "event": "CAST",
     "proven": true,
@@ -9943,16 +10305,6 @@
    },
    {
     "kind": "feeds",
-    "from": "Herald's Horn",
-    "to": "Firespitter Whelp",
-    "event": "CAST",
-    "proven": true,
-    "via": [],
-    "implicit": true,
-    "class": false
-   },
-   {
-    "kind": "feeds",
     "from": "Heroic Intervention",
     "to": "Firespitter Whelp",
     "event": "CAST",
@@ -9993,7 +10345,7 @@
    },
    {
     "kind": "feeds",
-    "from": "Mithril Coat",
+    "from": "Mox Jasper",
     "to": "Firespitter Whelp",
     "event": "CAST",
     "proven": true,
@@ -10013,7 +10365,7 @@
    },
    {
     "kind": "feeds",
-    "from": "Old Gnawbone",
+    "from": "Neriv, Heart of the Storm",
     "to": "Firespitter Whelp",
     "event": "CAST",
     "proven": true,
@@ -10023,7 +10375,7 @@
    },
    {
     "kind": "feeds",
-    "from": "Panharmonicon",
+    "from": "Oros, the Avenger",
     "to": "Firespitter Whelp",
     "event": "CAST",
     "proven": true,
@@ -10053,6 +10405,16 @@
    },
    {
     "kind": "feeds",
+    "from": "Scaled Nurturer",
+    "to": "Firespitter Whelp",
+    "event": "CAST",
+    "proven": true,
+    "via": [],
+    "implicit": true,
+    "class": false
+   },
+   {
+    "kind": "feeds",
     "from": "Scourge of Valkas",
     "to": "Firespitter Whelp",
     "event": "CAST",
@@ -10063,17 +10425,7 @@
    },
    {
     "kind": "feeds",
-    "from": "Scourge of the Throne",
-    "to": "Firespitter Whelp",
-    "event": "CAST",
-    "proven": true,
-    "via": [],
-    "implicit": true,
-    "class": false
-   },
-   {
-    "kind": "feeds",
-    "from": "Skyshroud Claim",
+    "from": "Shadrix Silverquill",
     "to": "Firespitter Whelp",
     "event": "CAST",
     "proven": true,
@@ -10113,16 +10465,6 @@
    },
    {
     "kind": "feeds",
-    "from": "Steel Hellkite",
-    "to": "Firespitter Whelp",
-    "event": "CAST",
-    "proven": true,
-    "via": [],
-    "implicit": true,
-    "class": false
-   },
-   {
-    "kind": "feeds",
     "from": "Stubborn Denial",
     "to": "Firespitter Whelp",
     "event": "CAST",
@@ -10143,7 +10485,7 @@
    },
    {
     "kind": "feeds",
-    "from": "Talisman of Dominance",
+    "from": "Talisman of Creativity",
     "to": "Firespitter Whelp",
     "event": "CAST",
     "proven": true,
@@ -10193,22 +10535,12 @@
    },
    {
     "kind": "feeds",
-    "from": "Thunderbreak Regent",
+    "from": "Tiamat",
     "to": "Firespitter Whelp",
     "event": "CAST",
     "proven": true,
     "via": [],
     "implicit": true,
-    "class": false
-   },
-   {
-    "kind": "feeds",
-    "from": "Transcendent Dragon",
-    "to": "Firespitter Whelp",
-    "event": "CAST",
-    "proven": true,
-    "via": [],
-    "implicit": false,
     "class": false
    },
    {
@@ -10243,12 +10575,22 @@
    },
    {
     "kind": "feeds",
-    "from": "TURN",
-    "to": "Gadrak, the Crown-Scourge",
-    "event": "TURN_PHASE",
+    "from": "Worldly Tutor",
+    "to": "Firespitter Whelp",
+    "event": "CAST",
     "proven": true,
     "via": [],
-    "implicit": false,
+    "implicit": true,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Ziatora, the Incinerator",
+    "to": "Firespitter Whelp",
+    "event": "CAST",
+    "proven": true,
+    "via": [],
+    "implicit": true,
     "class": false
    },
    {
@@ -10295,32 +10637,12 @@
    },
    {
     "kind": "feeds",
-    "from": "Atsushi, the Blazing Sky",
-    "to": "Ganax, Astral Hunter",
-    "event": "ETB",
-    "proven": true,
-    "via": [],
-    "implicit": true,
-    "class": false
-   },
-   {
-    "kind": "feeds",
     "from": "Bloodstained Mire",
     "to": "Ganax, Astral Hunter",
     "event": "ETB",
     "proven": false,
     "via": [],
     "implicit": false,
-    "class": false
-   },
-   {
-    "kind": "feeds",
-    "from": "Drakuseth, Maw of Flames",
-    "to": "Ganax, Astral Hunter",
-    "event": "ETB",
-    "proven": true,
-    "via": [],
-    "implicit": true,
     "class": false
    },
    {
@@ -10345,7 +10667,7 @@
    },
    {
     "kind": "feeds",
-    "from": "Gadrak, the Crown-Scourge",
+    "from": "Galazeth Prismari",
     "to": "Ganax, Astral Hunter",
     "event": "ETB",
     "proven": true,
@@ -10417,12 +10739,32 @@
    },
    {
     "kind": "feeds",
-    "from": "Old Gnawbone",
+    "from": "Neriv, Heart of the Storm",
     "to": "Ganax, Astral Hunter",
     "event": "ETB",
     "proven": true,
     "via": [],
     "implicit": true,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Oros, the Avenger",
+    "to": "Ganax, Astral Hunter",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": true,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Sarkhan, Soul Aflame",
+    "to": "Ganax, Astral Hunter",
+    "event": "ETB",
+    "proven": false,
+    "via": [],
+    "implicit": false,
     "class": false
    },
    {
@@ -10437,6 +10779,16 @@
    },
    {
     "kind": "feeds",
+    "from": "Scaled Nurturer",
+    "to": "Ganax, Astral Hunter",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": true,
+    "class": false
+   },
+   {
+    "kind": "feeds",
     "from": "Scourge of Valkas",
     "to": "Ganax, Astral Hunter",
     "event": "ETB",
@@ -10447,22 +10799,12 @@
    },
    {
     "kind": "feeds",
-    "from": "Scourge of the Throne",
+    "from": "Shadrix Silverquill",
     "to": "Ganax, Astral Hunter",
     "event": "ETB",
     "proven": true,
     "via": [],
     "implicit": true,
-    "class": false
-   },
-   {
-    "kind": "feeds",
-    "from": "Skyshroud Claim",
-    "to": "Ganax, Astral Hunter",
-    "event": "ETB",
-    "proven": false,
-    "via": [],
-    "implicit": false,
     "class": false
    },
    {
@@ -10487,16 +10829,6 @@
    },
    {
     "kind": "feeds",
-    "from": "Steel Hellkite",
-    "to": "Ganax, Astral Hunter",
-    "event": "ETB",
-    "proven": true,
-    "via": [],
-    "implicit": true,
-    "class": false
-   },
-   {
-    "kind": "feeds",
     "from": "Terror of the Peaks",
     "to": "Ganax, Astral Hunter",
     "event": "ETB",
@@ -10517,17 +10849,7 @@
    },
    {
     "kind": "feeds",
-    "from": "Thunderbreak Regent",
-    "to": "Ganax, Astral Hunter",
-    "event": "ETB",
-    "proven": true,
-    "via": [],
-    "implicit": true,
-    "class": false
-   },
-   {
-    "kind": "feeds",
-    "from": "Transcendent Dragon",
+    "from": "Tiamat",
     "to": "Ganax, Astral Hunter",
     "event": "ETB",
     "proven": true,
@@ -10547,12 +10869,32 @@
    },
    {
     "kind": "feeds",
+    "from": "Windswept Heath",
+    "to": "Ganax, Astral Hunter",
+    "event": "ETB",
+    "proven": false,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "feeds",
     "from": "Wooded Foothills",
     "to": "Ganax, Astral Hunter",
     "event": "ETB",
     "proven": false,
     "via": [],
     "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Ziatora, the Incinerator",
+    "to": "Ganax, Astral Hunter",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": true,
     "class": false
    },
    {
@@ -10617,16 +10959,6 @@
    },
    {
     "kind": "feeds",
-    "from": "Atsushi, the Blazing Sky",
-    "to": "Garruk's Uprising",
-    "event": "ETB",
-    "proven": true,
-    "via": [],
-    "implicit": true,
-    "class": false
-   },
-   {
-    "kind": "feeds",
     "from": "Bloodstained Mire",
     "to": "Garruk's Uprising",
     "event": "ETB",
@@ -10637,32 +10969,12 @@
    },
    {
     "kind": "feeds",
-    "from": "Drakuseth, Maw of Flames",
-    "to": "Garruk's Uprising",
-    "event": "ETB",
-    "proven": true,
-    "via": [],
-    "implicit": true,
-    "class": false
-   },
-   {
-    "kind": "feeds",
     "from": "Farseek",
     "to": "Garruk's Uprising",
     "event": "ETB",
     "proven": false,
     "via": [],
     "implicit": false,
-    "class": false
-   },
-   {
-    "kind": "feeds",
-    "from": "Gadrak, the Crown-Scourge",
-    "to": "Garruk's Uprising",
-    "event": "ETB",
-    "proven": true,
-    "via": [],
-    "implicit": true,
     "class": false
    },
    {
@@ -10729,12 +11041,32 @@
    },
    {
     "kind": "feeds",
-    "from": "Old Gnawbone",
+    "from": "Neriv, Heart of the Storm",
     "to": "Garruk's Uprising",
     "event": "ETB",
     "proven": true,
     "via": [],
     "implicit": true,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Oros, the Avenger",
+    "to": "Garruk's Uprising",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": true,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Sarkhan, Soul Aflame",
+    "to": "Garruk's Uprising",
+    "event": "ETB",
+    "proven": false,
+    "via": [],
+    "implicit": false,
     "class": false
    },
    {
@@ -10755,26 +11087,6 @@
     "proven": true,
     "via": [],
     "implicit": true,
-    "class": false
-   },
-   {
-    "kind": "feeds",
-    "from": "Scourge of the Throne",
-    "to": "Garruk's Uprising",
-    "event": "ETB",
-    "proven": true,
-    "via": [],
-    "implicit": true,
-    "class": false
-   },
-   {
-    "kind": "feeds",
-    "from": "Skyshroud Claim",
-    "to": "Garruk's Uprising",
-    "event": "ETB",
-    "proven": false,
-    "via": [],
-    "implicit": false,
     "class": false
    },
    {
@@ -10809,16 +11121,6 @@
    },
    {
     "kind": "feeds",
-    "from": "Steel Hellkite",
-    "to": "Garruk's Uprising",
-    "event": "ETB",
-    "proven": true,
-    "via": [],
-    "implicit": true,
-    "class": false
-   },
-   {
-    "kind": "feeds",
     "from": "Terror of the Peaks",
     "to": "Garruk's Uprising",
     "event": "ETB",
@@ -10829,7 +11131,7 @@
    },
    {
     "kind": "feeds",
-    "from": "Thunderbreak Regent",
+    "from": "Tiamat",
     "to": "Garruk's Uprising",
     "event": "ETB",
     "proven": true,
@@ -10839,12 +11141,12 @@
    },
    {
     "kind": "feeds",
-    "from": "Transcendent Dragon",
+    "from": "Windswept Heath",
     "to": "Garruk's Uprising",
     "event": "ETB",
-    "proven": true,
+    "proven": false,
     "via": [],
-    "implicit": true,
+    "implicit": false,
     "class": false
    },
    {
@@ -10855,6 +11157,16 @@
     "proven": false,
     "via": [],
     "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Ziatora, the Incinerator",
+    "to": "Garruk's Uprising",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": true,
     "class": false
    },
    {
@@ -10878,26 +11190,6 @@
     "class": false
    },
    {
-    "kind": "feeds",
-    "from": "Transcendent Dragon",
-    "to": "Goldspan Dragon",
-    "event": "COUNTERSPELL",
-    "proven": true,
-    "via": [],
-    "implicit": false,
-    "class": false
-   },
-   {
-    "kind": "feeds",
-    "from": "TURN",
-    "to": "Herald's Horn",
-    "event": "TURN_PHASE",
-    "proven": true,
-    "via": [],
-    "implicit": false,
-    "class": false
-   },
-   {
     "kind": "supplies",
     "from": "LIFE",
     "to": "Mana Confluence",
@@ -10910,332 +11202,232 @@
    {
     "kind": "feeds",
     "from": "The Ur-Dragon",
-    "to": "Old Gnawbone",
-    "event": "COMBAT_DAMAGE",
-    "proven": true,
+    "to": "Rivaz of the Claw",
+    "event": "CAST",
+    "proven": false,
     "via": [],
     "implicit": true,
-    "class": true
+    "class": false
    },
    {
     "kind": "feeds",
     "from": "Ancient Gold Dragon",
-    "to": "Old Gnawbone",
-    "event": "COMBAT_DAMAGE",
-    "proven": true,
+    "to": "Rivaz of the Claw",
+    "event": "CAST",
+    "proven": false,
     "via": [],
     "implicit": true,
-    "class": true
+    "class": false
    },
    {
     "kind": "feeds",
     "from": "Atarka, World Render",
-    "to": "Old Gnawbone",
-    "event": "COMBAT_DAMAGE",
-    "proven": true,
+    "to": "Rivaz of the Claw",
+    "event": "CAST",
+    "proven": false,
     "via": [],
     "implicit": true,
-    "class": true
+    "class": false
    },
    {
     "kind": "feeds",
-    "from": "Atsushi, the Blazing Sky",
-    "to": "Old Gnawbone",
-    "event": "COMBAT_DAMAGE",
-    "proven": true,
+    "from": "Breaching Dragonstorm",
+    "to": "Rivaz of the Claw",
+    "event": "CAST",
+    "proven": false,
     "via": [],
-    "implicit": true,
-    "class": true
-   },
-   {
-    "kind": "feeds",
-    "from": "Birds of Paradise",
-    "to": "Old Gnawbone",
-    "event": "COMBAT_DAMAGE",
-    "proven": true,
-    "via": [],
-    "implicit": true,
-    "class": true
-   },
-   {
-    "kind": "feeds",
-    "from": "Bloom Tender",
-    "to": "Old Gnawbone",
-    "event": "COMBAT_DAMAGE",
-    "proven": true,
-    "via": [],
-    "implicit": true,
-    "class": true
-   },
-   {
-    "kind": "feeds",
-    "from": "Delighted Halfling",
-    "to": "Old Gnawbone",
-    "event": "COMBAT_DAMAGE",
-    "proven": true,
-    "via": [],
-    "implicit": true,
-    "class": true
-   },
-   {
-    "kind": "feeds",
-    "from": "Dragonlord's Servant",
-    "to": "Old Gnawbone",
-    "event": "COMBAT_DAMAGE",
-    "proven": true,
-    "via": [],
-    "implicit": true,
-    "class": true
-   },
-   {
-    "kind": "feeds",
-    "from": "Dragonspeaker Shaman",
-    "to": "Old Gnawbone",
-    "event": "COMBAT_DAMAGE",
-    "proven": true,
-    "via": [],
-    "implicit": true,
-    "class": true
-   },
-   {
-    "kind": "feeds",
-    "from": "Drakuseth, Maw of Flames",
-    "to": "Old Gnawbone",
-    "event": "COMBAT_DAMAGE",
-    "proven": true,
-    "via": [],
-    "implicit": true,
-    "class": true
-   },
-   {
-    "kind": "feeds",
-    "from": "Faeburrow Elder",
-    "to": "Old Gnawbone",
-    "event": "COMBAT_DAMAGE",
-    "proven": true,
-    "via": [],
-    "implicit": true,
-    "class": true
+    "implicit": false,
+    "class": false
    },
    {
     "kind": "feeds",
     "from": "Firespitter Whelp",
-    "to": "Old Gnawbone",
-    "event": "COMBAT_DAMAGE",
-    "proven": true,
+    "to": "Rivaz of the Claw",
+    "event": "CAST",
+    "proven": false,
     "via": [],
     "implicit": true,
-    "class": true
+    "class": false
    },
    {
     "kind": "feeds",
-    "from": "Gadrak, the Crown-Scourge",
-    "to": "Old Gnawbone",
-    "event": "COMBAT_DAMAGE",
-    "proven": true,
+    "from": "Galazeth Prismari",
+    "to": "Rivaz of the Claw",
+    "event": "CAST",
+    "proven": false,
     "via": [],
     "implicit": true,
-    "class": true
+    "class": false
    },
    {
     "kind": "feeds",
     "from": "Ganax, Astral Hunter",
-    "to": "Old Gnawbone",
-    "event": "COMBAT_DAMAGE",
-    "proven": true,
+    "to": "Rivaz of the Claw",
+    "event": "CAST",
+    "proven": false,
     "via": [],
     "implicit": true,
-    "class": true
+    "class": false
    },
    {
     "kind": "feeds",
     "from": "Glorybringer",
-    "to": "Old Gnawbone",
-    "event": "COMBAT_DAMAGE",
-    "proven": true,
+    "to": "Rivaz of the Claw",
+    "event": "CAST",
+    "proven": false,
     "via": [],
     "implicit": true,
-    "class": true
+    "class": false
    },
    {
     "kind": "feeds",
     "from": "Goldspan Dragon",
-    "to": "Old Gnawbone",
-    "event": "COMBAT_DAMAGE",
-    "proven": true,
+    "to": "Rivaz of the Claw",
+    "event": "CAST",
+    "proven": false,
     "via": [],
     "implicit": true,
-    "class": true
+    "class": false
    },
    {
     "kind": "feeds",
     "from": "Hellkite Courser",
-    "to": "Old Gnawbone",
-    "event": "COMBAT_DAMAGE",
-    "proven": true,
+    "to": "Rivaz of the Claw",
+    "event": "CAST",
+    "proven": false,
     "via": [],
     "implicit": true,
-    "class": true
-   },
-   {
-    "kind": "feeds",
-    "from": "Ignoble Hierarch",
-    "to": "Old Gnawbone",
-    "event": "COMBAT_DAMAGE",
-    "proven": true,
-    "via": [],
-    "implicit": true,
-    "class": true
+    "class": false
    },
    {
     "kind": "feeds",
     "from": "Lathliss, Dragon Queen",
-    "to": "Old Gnawbone",
-    "event": "COMBAT_DAMAGE",
-    "proven": true,
+    "to": "Rivaz of the Claw",
+    "event": "CAST",
+    "proven": false,
     "via": [],
     "implicit": true,
-    "class": true
+    "class": false
    },
    {
     "kind": "feeds",
     "from": "Miirym, Sentinel Wyrm",
-    "to": "Old Gnawbone",
-    "event": "COMBAT_DAMAGE",
-    "proven": true,
+    "to": "Rivaz of the Claw",
+    "event": "CAST",
+    "proven": false,
     "via": [],
     "implicit": true,
-    "class": true
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Neriv, Heart of the Storm",
+    "to": "Rivaz of the Claw",
+    "event": "CAST",
+    "proven": false,
+    "via": [],
+    "implicit": true,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Oros, the Avenger",
+    "to": "Rivaz of the Claw",
+    "event": "CAST",
+    "proven": false,
+    "via": [],
+    "implicit": true,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Scaled Nurturer",
+    "to": "Rivaz of the Claw",
+    "event": "CAST",
+    "proven": false,
+    "via": [],
+    "implicit": true,
+    "class": false
    },
    {
     "kind": "feeds",
     "from": "Scourge of Valkas",
-    "to": "Old Gnawbone",
-    "event": "COMBAT_DAMAGE",
-    "proven": true,
+    "to": "Rivaz of the Claw",
+    "event": "CAST",
+    "proven": false,
     "via": [],
     "implicit": true,
-    "class": true
+    "class": false
    },
    {
     "kind": "feeds",
-    "from": "Scourge of the Throne",
-    "to": "Old Gnawbone",
-    "event": "COMBAT_DAMAGE",
-    "proven": true,
+    "from": "Shadrix Silverquill",
+    "to": "Rivaz of the Claw",
+    "event": "CAST",
+    "proven": false,
     "via": [],
     "implicit": true,
-    "class": true
+    "class": false
    },
    {
     "kind": "feeds",
     "from": "Smaug the Magnificent",
-    "to": "Old Gnawbone",
-    "event": "COMBAT_DAMAGE",
-    "proven": true,
+    "to": "Rivaz of the Claw",
+    "event": "CAST",
+    "proven": false,
     "via": [],
     "implicit": true,
-    "class": true
-   },
-   {
-    "kind": "feeds",
-    "from": "Solphim, Mayhem Dominus",
-    "to": "Old Gnawbone",
-    "event": "COMBAT_DAMAGE",
-    "proven": true,
-    "via": [],
-    "implicit": true,
-    "class": true
-   },
-   {
-    "kind": "feeds",
-    "from": "Steel Hellkite",
-    "to": "Old Gnawbone",
-    "event": "COMBAT_DAMAGE",
-    "proven": true,
-    "via": [],
-    "implicit": true,
-    "class": true
+    "class": false
    },
    {
     "kind": "feeds",
     "from": "Terror of the Peaks",
-    "to": "Old Gnawbone",
-    "event": "COMBAT_DAMAGE",
-    "proven": true,
+    "to": "Rivaz of the Claw",
+    "event": "CAST",
+    "proven": false,
     "via": [],
     "implicit": true,
-    "class": true
+    "class": false
    },
    {
     "kind": "feeds",
     "from": "Thrakkus the Butcher",
-    "to": "Old Gnawbone",
-    "event": "COMBAT_DAMAGE",
-    "proven": true,
+    "to": "Rivaz of the Claw",
+    "event": "CAST",
+    "proven": false,
     "via": [],
     "implicit": true,
-    "class": true
+    "class": false
    },
    {
     "kind": "feeds",
-    "from": "Thunderbreak Regent",
-    "to": "Old Gnawbone",
-    "event": "COMBAT_DAMAGE",
-    "proven": true,
+    "from": "Tiamat",
+    "to": "Rivaz of the Claw",
+    "event": "CAST",
+    "proven": false,
     "via": [],
     "implicit": true,
-    "class": true
-   },
-   {
-    "kind": "feeds",
-    "from": "Transcendent Dragon",
-    "to": "Old Gnawbone",
-    "event": "COMBAT_DAMAGE",
-    "proven": true,
-    "via": [],
-    "implicit": true,
-    "class": true
+    "class": false
    },
    {
     "kind": "feeds",
     "from": "Twinflame Tyrant",
-    "to": "Old Gnawbone",
-    "event": "COMBAT_DAMAGE",
-    "proven": true,
+    "to": "Rivaz of the Claw",
+    "event": "CAST",
+    "proven": false,
     "via": [],
     "implicit": true,
-    "class": true
+    "class": false
    },
    {
     "kind": "feeds",
-    "from": "token:u_1_1_faerie_dragon_flying",
-    "to": "Old Gnawbone",
-    "event": "COMBAT_DAMAGE",
-    "proven": true,
+    "from": "Ziatora, the Incinerator",
+    "to": "Rivaz of the Claw",
+    "event": "CAST",
+    "proven": false,
     "via": [],
     "implicit": true,
-    "class": true
-   },
-   {
-    "kind": "feeds",
-    "from": "token:g_3_3_elephant",
-    "to": "Old Gnawbone",
-    "event": "COMBAT_DAMAGE",
-    "proven": true,
-    "via": [],
-    "implicit": true,
-    "class": true
-   },
-   {
-    "kind": "feeds",
-    "from": "token:r_5_5_dragon_flying",
-    "to": "Old Gnawbone",
-    "event": "COMBAT_DAMAGE",
-    "proven": true,
-    "via": [],
-    "implicit": true,
-    "class": true
+    "class": false
    },
    {
     "kind": "feeds",
@@ -11281,32 +11473,12 @@
    },
    {
     "kind": "feeds",
-    "from": "Atsushi, the Blazing Sky",
-    "to": "Roiling Dragonstorm",
-    "event": "ETB",
-    "proven": true,
-    "via": [],
-    "implicit": true,
-    "class": false
-   },
-   {
-    "kind": "feeds",
     "from": "Bloodstained Mire",
     "to": "Roiling Dragonstorm",
     "event": "ETB",
     "proven": false,
     "via": [],
     "implicit": false,
-    "class": false
-   },
-   {
-    "kind": "feeds",
-    "from": "Drakuseth, Maw of Flames",
-    "to": "Roiling Dragonstorm",
-    "event": "ETB",
-    "proven": true,
-    "via": [],
-    "implicit": true,
     "class": false
    },
    {
@@ -11331,7 +11503,7 @@
    },
    {
     "kind": "feeds",
-    "from": "Gadrak, the Crown-Scourge",
+    "from": "Galazeth Prismari",
     "to": "Roiling Dragonstorm",
     "event": "ETB",
     "proven": true,
@@ -11413,12 +11585,32 @@
    },
    {
     "kind": "feeds",
-    "from": "Old Gnawbone",
+    "from": "Neriv, Heart of the Storm",
     "to": "Roiling Dragonstorm",
     "event": "ETB",
     "proven": true,
     "via": [],
     "implicit": true,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Oros, the Avenger",
+    "to": "Roiling Dragonstorm",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": true,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Sarkhan, Soul Aflame",
+    "to": "Roiling Dragonstorm",
+    "event": "ETB",
+    "proven": false,
+    "via": [],
+    "implicit": false,
     "class": false
    },
    {
@@ -11433,6 +11625,16 @@
    },
    {
     "kind": "feeds",
+    "from": "Scaled Nurturer",
+    "to": "Roiling Dragonstorm",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": true,
+    "class": false
+   },
+   {
+    "kind": "feeds",
     "from": "Scourge of Valkas",
     "to": "Roiling Dragonstorm",
     "event": "ETB",
@@ -11443,22 +11645,12 @@
    },
    {
     "kind": "feeds",
-    "from": "Scourge of the Throne",
+    "from": "Shadrix Silverquill",
     "to": "Roiling Dragonstorm",
     "event": "ETB",
     "proven": true,
     "via": [],
     "implicit": true,
-    "class": false
-   },
-   {
-    "kind": "feeds",
-    "from": "Skyshroud Claim",
-    "to": "Roiling Dragonstorm",
-    "event": "ETB",
-    "proven": false,
-    "via": [],
-    "implicit": false,
     "class": false
    },
    {
@@ -11483,16 +11675,6 @@
    },
    {
     "kind": "feeds",
-    "from": "Steel Hellkite",
-    "to": "Roiling Dragonstorm",
-    "event": "ETB",
-    "proven": true,
-    "via": [],
-    "implicit": true,
-    "class": false
-   },
-   {
-    "kind": "feeds",
     "from": "Terror of the Peaks",
     "to": "Roiling Dragonstorm",
     "event": "ETB",
@@ -11513,17 +11695,7 @@
    },
    {
     "kind": "feeds",
-    "from": "Thunderbreak Regent",
-    "to": "Roiling Dragonstorm",
-    "event": "ETB",
-    "proven": true,
-    "via": [],
-    "implicit": true,
-    "class": false
-   },
-   {
-    "kind": "feeds",
-    "from": "Transcendent Dragon",
+    "from": "Tiamat",
     "to": "Roiling Dragonstorm",
     "event": "ETB",
     "proven": true,
@@ -11543,12 +11715,32 @@
    },
    {
     "kind": "feeds",
+    "from": "Windswept Heath",
+    "to": "Roiling Dragonstorm",
+    "event": "ETB",
+    "proven": false,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "feeds",
     "from": "Wooded Foothills",
     "to": "Roiling Dragonstorm",
     "event": "ETB",
     "proven": false,
     "via": [],
     "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Ziatora, the Incinerator",
+    "to": "Roiling Dragonstorm",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": true,
     "class": false
    },
    {
@@ -11565,6 +11757,330 @@
     "kind": "feeds",
     "from": "token:r_5_5_dragon_flying",
     "to": "Roiling Dragonstorm",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": true,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "The Ur-Dragon",
+    "to": "Sarkhan, Soul Aflame",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Ancient Gold Dragon",
+    "to": "Sarkhan, Soul Aflame",
+    "event": "ETB",
+    "proven": true,
+    "via": [
+     "token:u_1_1_faerie_dragon_flying"
+    ],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Arid Mesa",
+    "to": "Sarkhan, Soul Aflame",
+    "event": "ETB",
+    "proven": false,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Atarka, World Render",
+    "to": "Sarkhan, Soul Aflame",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": true,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Bloodstained Mire",
+    "to": "Sarkhan, Soul Aflame",
+    "event": "ETB",
+    "proven": false,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Farseek",
+    "to": "Sarkhan, Soul Aflame",
+    "event": "ETB",
+    "proven": false,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Firespitter Whelp",
+    "to": "Sarkhan, Soul Aflame",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": true,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Galazeth Prismari",
+    "to": "Sarkhan, Soul Aflame",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": true,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Ganax, Astral Hunter",
+    "to": "Sarkhan, Soul Aflame",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": true,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Glorybringer",
+    "to": "Sarkhan, Soul Aflame",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": true,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Goldspan Dragon",
+    "to": "Sarkhan, Soul Aflame",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": true,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Hellkite Courser",
+    "to": "Sarkhan, Soul Aflame",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Lathliss, Dragon Queen",
+    "to": "Sarkhan, Soul Aflame",
+    "event": "ETB",
+    "proven": true,
+    "via": [
+     "token:r_5_5_dragon_flying"
+    ],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Miirym, Sentinel Wyrm",
+    "to": "Sarkhan, Soul Aflame",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Nature's Lore",
+    "to": "Sarkhan, Soul Aflame",
+    "event": "ETB",
+    "proven": false,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Neriv, Heart of the Storm",
+    "to": "Sarkhan, Soul Aflame",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": true,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Oros, the Avenger",
+    "to": "Sarkhan, Soul Aflame",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": true,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Scalding Tarn",
+    "to": "Sarkhan, Soul Aflame",
+    "event": "ETB",
+    "proven": false,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Scaled Nurturer",
+    "to": "Sarkhan, Soul Aflame",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": true,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Scourge of Valkas",
+    "to": "Sarkhan, Soul Aflame",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": true,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Shadrix Silverquill",
+    "to": "Sarkhan, Soul Aflame",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": true,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Smaug the Magnificent",
+    "to": "Sarkhan, Soul Aflame",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": true,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Sneak Attack",
+    "to": "Sarkhan, Soul Aflame",
+    "event": "ETB",
+    "proven": false,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Terror of the Peaks",
+    "to": "Sarkhan, Soul Aflame",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": true,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Thrakkus the Butcher",
+    "to": "Sarkhan, Soul Aflame",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": true,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Tiamat",
+    "to": "Sarkhan, Soul Aflame",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": true,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Twinflame Tyrant",
+    "to": "Sarkhan, Soul Aflame",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": true,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Windswept Heath",
+    "to": "Sarkhan, Soul Aflame",
+    "event": "ETB",
+    "proven": false,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Wooded Foothills",
+    "to": "Sarkhan, Soul Aflame",
+    "event": "ETB",
+    "proven": false,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Ziatora, the Incinerator",
+    "to": "Sarkhan, Soul Aflame",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": true,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "token:u_1_1_faerie_dragon_flying",
+    "to": "Sarkhan, Soul Aflame",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": true,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "token:r_5_5_dragon_flying",
+    "to": "Sarkhan, Soul Aflame",
     "event": "ETB",
     "proven": true,
     "via": [],
@@ -11625,32 +12141,12 @@
    },
    {
     "kind": "feeds",
-    "from": "Atsushi, the Blazing Sky",
-    "to": "Scourge of Valkas",
-    "event": "ETB",
-    "proven": true,
-    "via": [],
-    "implicit": true,
-    "class": false
-   },
-   {
-    "kind": "feeds",
     "from": "Bloodstained Mire",
     "to": "Scourge of Valkas",
     "event": "ETB",
     "proven": false,
     "via": [],
     "implicit": false,
-    "class": false
-   },
-   {
-    "kind": "feeds",
-    "from": "Drakuseth, Maw of Flames",
-    "to": "Scourge of Valkas",
-    "event": "ETB",
-    "proven": true,
-    "via": [],
-    "implicit": true,
     "class": false
    },
    {
@@ -11675,7 +12171,7 @@
    },
    {
     "kind": "feeds",
-    "from": "Gadrak, the Crown-Scourge",
+    "from": "Galazeth Prismari",
     "to": "Scourge of Valkas",
     "event": "ETB",
     "proven": true,
@@ -11757,12 +12253,32 @@
    },
    {
     "kind": "feeds",
-    "from": "Old Gnawbone",
+    "from": "Neriv, Heart of the Storm",
     "to": "Scourge of Valkas",
     "event": "ETB",
     "proven": true,
     "via": [],
     "implicit": true,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Oros, the Avenger",
+    "to": "Scourge of Valkas",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": true,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Sarkhan, Soul Aflame",
+    "to": "Scourge of Valkas",
+    "event": "ETB",
+    "proven": false,
+    "via": [],
+    "implicit": false,
     "class": false
    },
    {
@@ -11777,7 +12293,7 @@
    },
    {
     "kind": "feeds",
-    "from": "Scourge of the Throne",
+    "from": "Scaled Nurturer",
     "to": "Scourge of Valkas",
     "event": "ETB",
     "proven": true,
@@ -11787,12 +12303,12 @@
    },
    {
     "kind": "feeds",
-    "from": "Skyshroud Claim",
+    "from": "Shadrix Silverquill",
     "to": "Scourge of Valkas",
     "event": "ETB",
-    "proven": false,
+    "proven": true,
     "via": [],
-    "implicit": false,
+    "implicit": true,
     "class": false
    },
    {
@@ -11817,16 +12333,6 @@
    },
    {
     "kind": "feeds",
-    "from": "Steel Hellkite",
-    "to": "Scourge of Valkas",
-    "event": "ETB",
-    "proven": true,
-    "via": [],
-    "implicit": true,
-    "class": false
-   },
-   {
-    "kind": "feeds",
     "from": "Terror of the Peaks",
     "to": "Scourge of Valkas",
     "event": "ETB",
@@ -11847,17 +12353,7 @@
    },
    {
     "kind": "feeds",
-    "from": "Thunderbreak Regent",
-    "to": "Scourge of Valkas",
-    "event": "ETB",
-    "proven": true,
-    "via": [],
-    "implicit": true,
-    "class": false
-   },
-   {
-    "kind": "feeds",
-    "from": "Transcendent Dragon",
+    "from": "Tiamat",
     "to": "Scourge of Valkas",
     "event": "ETB",
     "proven": true,
@@ -11877,12 +12373,32 @@
    },
    {
     "kind": "feeds",
+    "from": "Windswept Heath",
+    "to": "Scourge of Valkas",
+    "event": "ETB",
+    "proven": false,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "feeds",
     "from": "Wooded Foothills",
     "to": "Scourge of Valkas",
     "event": "ETB",
     "proven": false,
     "via": [],
     "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Ziatora, the Incinerator",
+    "to": "Scourge of Valkas",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": true,
     "class": false
    },
    {
@@ -11903,6 +12419,16 @@
     "proven": true,
     "via": [],
     "implicit": true,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "TURN",
+    "to": "Shadrix Silverquill",
+    "event": "TURN_PHASE",
+    "proven": true,
+    "via": [],
+    "implicit": false,
     "class": false
    },
    {
@@ -11987,16 +12513,6 @@
    },
    {
     "kind": "feeds",
-    "from": "Atsushi, the Blazing Sky",
-    "to": "Temur Ascendancy",
-    "event": "ETB",
-    "proven": true,
-    "via": [],
-    "implicit": true,
-    "class": false
-   },
-   {
-    "kind": "feeds",
     "from": "Bloodstained Mire",
     "to": "Temur Ascendancy",
     "event": "ETB",
@@ -12007,32 +12523,12 @@
    },
    {
     "kind": "feeds",
-    "from": "Drakuseth, Maw of Flames",
-    "to": "Temur Ascendancy",
-    "event": "ETB",
-    "proven": true,
-    "via": [],
-    "implicit": true,
-    "class": false
-   },
-   {
-    "kind": "feeds",
     "from": "Farseek",
     "to": "Temur Ascendancy",
     "event": "ETB",
     "proven": false,
     "via": [],
     "implicit": false,
-    "class": false
-   },
-   {
-    "kind": "feeds",
-    "from": "Gadrak, the Crown-Scourge",
-    "to": "Temur Ascendancy",
-    "event": "ETB",
-    "proven": true,
-    "via": [],
-    "implicit": true,
     "class": false
    },
    {
@@ -12099,12 +12595,32 @@
    },
    {
     "kind": "feeds",
-    "from": "Old Gnawbone",
+    "from": "Neriv, Heart of the Storm",
     "to": "Temur Ascendancy",
     "event": "ETB",
     "proven": true,
     "via": [],
     "implicit": true,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Oros, the Avenger",
+    "to": "Temur Ascendancy",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": true,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Sarkhan, Soul Aflame",
+    "to": "Temur Ascendancy",
+    "event": "ETB",
+    "proven": false,
+    "via": [],
+    "implicit": false,
     "class": false
    },
    {
@@ -12125,26 +12641,6 @@
     "proven": true,
     "via": [],
     "implicit": true,
-    "class": false
-   },
-   {
-    "kind": "feeds",
-    "from": "Scourge of the Throne",
-    "to": "Temur Ascendancy",
-    "event": "ETB",
-    "proven": true,
-    "via": [],
-    "implicit": true,
-    "class": false
-   },
-   {
-    "kind": "feeds",
-    "from": "Skyshroud Claim",
-    "to": "Temur Ascendancy",
-    "event": "ETB",
-    "proven": false,
-    "via": [],
-    "implicit": false,
     "class": false
    },
    {
@@ -12179,16 +12675,6 @@
    },
    {
     "kind": "feeds",
-    "from": "Steel Hellkite",
-    "to": "Temur Ascendancy",
-    "event": "ETB",
-    "proven": true,
-    "via": [],
-    "implicit": true,
-    "class": false
-   },
-   {
-    "kind": "feeds",
     "from": "Terror of the Peaks",
     "to": "Temur Ascendancy",
     "event": "ETB",
@@ -12199,7 +12685,7 @@
    },
    {
     "kind": "feeds",
-    "from": "Thunderbreak Regent",
+    "from": "Tiamat",
     "to": "Temur Ascendancy",
     "event": "ETB",
     "proven": true,
@@ -12209,12 +12695,12 @@
    },
    {
     "kind": "feeds",
-    "from": "Transcendent Dragon",
+    "from": "Windswept Heath",
     "to": "Temur Ascendancy",
     "event": "ETB",
-    "proven": true,
+    "proven": false,
     "via": [],
-    "implicit": true,
+    "implicit": false,
     "class": false
    },
    {
@@ -12225,6 +12711,16 @@
     "proven": false,
     "via": [],
     "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Ziatora, the Incinerator",
+    "to": "Temur Ascendancy",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": true,
     "class": false
    },
    {
@@ -12281,7 +12777,7 @@
    },
    {
     "kind": "feeds",
-    "from": "Atsushi, the Blazing Sky",
+    "from": "Birds of Paradise",
     "to": "Terror of the Peaks",
     "event": "ETB",
     "proven": true,
@@ -12291,13 +12787,15 @@
    },
    {
     "kind": "feeds",
-    "from": "Birds of Paradise",
+    "from": "Black Market Connections",
     "to": "Terror of the Peaks",
     "event": "ETB",
     "proven": true,
-    "via": [],
-    "implicit": true,
-    "class": true
+    "via": [
+     "token:c_3_2_shapeshifter_changeling"
+    ],
+    "implicit": false,
+    "class": false
    },
    {
     "kind": "feeds",
@@ -12321,37 +12819,7 @@
    },
    {
     "kind": "feeds",
-    "from": "Delighted Halfling",
-    "to": "Terror of the Peaks",
-    "event": "ETB",
-    "proven": true,
-    "via": [],
-    "implicit": true,
-    "class": true
-   },
-   {
-    "kind": "feeds",
-    "from": "Dragonlord's Servant",
-    "to": "Terror of the Peaks",
-    "event": "ETB",
-    "proven": true,
-    "via": [],
-    "implicit": true,
-    "class": true
-   },
-   {
-    "kind": "feeds",
     "from": "Dragonspeaker Shaman",
-    "to": "Terror of the Peaks",
-    "event": "ETB",
-    "proven": true,
-    "via": [],
-    "implicit": true,
-    "class": true
-   },
-   {
-    "kind": "feeds",
-    "from": "Drakuseth, Maw of Flames",
     "to": "Terror of the Peaks",
     "event": "ETB",
     "proven": true,
@@ -12391,7 +12859,7 @@
    },
    {
     "kind": "feeds",
-    "from": "Gadrak, the Crown-Scourge",
+    "from": "Galazeth Prismari",
     "to": "Terror of the Peaks",
     "event": "ETB",
     "proven": true,
@@ -12495,13 +12963,53 @@
    },
    {
     "kind": "feeds",
-    "from": "Old Gnawbone",
+    "from": "Neriv, Heart of the Storm",
     "to": "Terror of the Peaks",
     "event": "ETB",
     "proven": true,
     "via": [],
     "implicit": true,
     "class": true
+   },
+   {
+    "kind": "feeds",
+    "from": "Oros, the Avenger",
+    "to": "Terror of the Peaks",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": true,
+    "class": true
+   },
+   {
+    "kind": "feeds",
+    "from": "Realmwalker",
+    "to": "Terror of the Peaks",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": true,
+    "class": true
+   },
+   {
+    "kind": "feeds",
+    "from": "Rivaz of the Claw",
+    "to": "Terror of the Peaks",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": true,
+    "class": true
+   },
+   {
+    "kind": "feeds",
+    "from": "Sarkhan, Soul Aflame",
+    "to": "Terror of the Peaks",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": false,
+    "class": false
    },
    {
     "kind": "feeds",
@@ -12515,6 +13023,16 @@
    },
    {
     "kind": "feeds",
+    "from": "Scaled Nurturer",
+    "to": "Terror of the Peaks",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": true,
+    "class": true
+   },
+   {
+    "kind": "feeds",
     "from": "Scourge of Valkas",
     "to": "Terror of the Peaks",
     "event": "ETB",
@@ -12525,21 +13043,13 @@
    },
    {
     "kind": "feeds",
-    "from": "Scourge of the Throne",
+    "from": "Shadrix Silverquill",
     "to": "Terror of the Peaks",
     "event": "ETB",
     "proven": true,
-    "via": [],
-    "implicit": true,
-    "class": true
-   },
-   {
-    "kind": "feeds",
-    "from": "Skyshroud Claim",
-    "to": "Terror of the Peaks",
-    "event": "ETB",
-    "proven": false,
-    "via": [],
+    "via": [
+     "token:wb_2_1_inkling_flying"
+    ],
     "implicit": false,
     "class": false
    },
@@ -12575,16 +13085,6 @@
    },
    {
     "kind": "feeds",
-    "from": "Steel Hellkite",
-    "to": "Terror of the Peaks",
-    "event": "ETB",
-    "proven": true,
-    "via": [],
-    "implicit": true,
-    "class": true
-   },
-   {
-    "kind": "feeds",
     "from": "Thrakkus the Butcher",
     "to": "Terror of the Peaks",
     "event": "ETB",
@@ -12595,17 +13095,7 @@
    },
    {
     "kind": "feeds",
-    "from": "Thunderbreak Regent",
-    "to": "Terror of the Peaks",
-    "event": "ETB",
-    "proven": true,
-    "via": [],
-    "implicit": true,
-    "class": true
-   },
-   {
-    "kind": "feeds",
-    "from": "Transcendent Dragon",
+    "from": "Tiamat",
     "to": "Terror of the Peaks",
     "event": "ETB",
     "proven": true,
@@ -12625,6 +13115,16 @@
    },
    {
     "kind": "feeds",
+    "from": "Windswept Heath",
+    "to": "Terror of the Peaks",
+    "event": "ETB",
+    "proven": false,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "feeds",
     "from": "Wooded Foothills",
     "to": "Terror of the Peaks",
     "event": "ETB",
@@ -12635,7 +13135,27 @@
    },
    {
     "kind": "feeds",
+    "from": "Ziatora, the Incinerator",
+    "to": "Terror of the Peaks",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": true,
+    "class": true
+   },
+   {
+    "kind": "feeds",
     "from": "token:u_1_1_faerie_dragon_flying",
+    "to": "Terror of the Peaks",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": true,
+    "class": true
+   },
+   {
+    "kind": "feeds",
+    "from": "token:c_3_2_shapeshifter_changeling",
     "to": "Terror of the Peaks",
     "event": "ETB",
     "proven": true,
@@ -12665,20 +13185,20 @@
    },
    {
     "kind": "feeds",
-    "from": "Stubborn Denial",
-    "to": "Thunderbreak Regent",
-    "event": "COUNTERSPELL",
-    "proven": false,
+    "from": "token:wb_2_1_inkling_flying",
+    "to": "Terror of the Peaks",
+    "event": "ETB",
+    "proven": true,
     "via": [],
-    "implicit": false,
-    "class": false
+    "implicit": true,
+    "class": true
    },
    {
-    "kind": "feeds",
-    "from": "Transcendent Dragon",
-    "to": "Thunderbreak Regent",
-    "event": "COUNTERSPELL",
-    "proven": false,
+    "kind": "supplies",
+    "from": "LIFE",
+    "to": "Windswept Heath",
+    "event": "LIFE",
+    "proven": true,
     "via": [],
     "implicit": false,
     "class": false
@@ -12688,6 +13208,16 @@
     "from": "LIFE",
     "to": "Wooded Foothills",
     "event": "LIFE",
+    "proven": true,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "TURN",
+    "to": "Ziatora, the Incinerator",
+    "event": "TURN_PHASE",
     "proven": true,
     "via": [],
     "implicit": false,
@@ -12705,7 +13235,7 @@
    },
    {
     "kind": "makes",
-    "from": "Atsushi, the Blazing Sky",
+    "from": "Black Market Connections",
     "to": "token:c_a_treasure_sac",
     "event": "TOKEN",
     "proven": true,
@@ -12715,7 +13245,17 @@
    },
    {
     "kind": "makes",
-    "from": "Gadrak, the Crown-Scourge",
+    "from": "Black Market Connections",
+    "to": "token:c_3_2_shapeshifter_changeling",
+    "event": "TOKEN",
+    "proven": true,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "makes",
+    "from": "Galazeth Prismari",
     "to": "token:c_a_treasure_sac",
     "event": "TOKEN",
     "proven": true,
@@ -12765,8 +13305,8 @@
    },
    {
     "kind": "makes",
-    "from": "Old Gnawbone",
-    "to": "token:c_a_treasure_sac",
+    "from": "Shadrix Silverquill",
+    "to": "token:wb_2_1_inkling_flying",
     "event": "TOKEN",
     "proven": true,
     "via": [],
@@ -12776,6 +13316,16 @@
    {
     "kind": "makes",
     "from": "Smaug the Magnificent",
+    "to": "token:c_a_treasure_sac",
+    "event": "TOKEN",
+    "proven": true,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "makes",
+    "from": "Ziatora, the Incinerator",
     "to": "token:c_a_treasure_sac",
     "event": "TOKEN",
     "proven": true,
@@ -12885,66 +13435,6 @@
    },
    {
     "kind": "fills",
-    "from": "Atsushi, the Blazing Sky",
-    "to": "HAND",
-    "event": "DRAW",
-    "proven": true,
-    "via": [],
-    "implicit": false,
-    "class": false
-   },
-   {
-    "kind": "fills",
-    "from": "Atsushi, the Blazing Sky",
-    "to": "HAND",
-    "event": "TUTOR",
-    "proven": true,
-    "via": [],
-    "implicit": false,
-    "class": false
-   },
-   {
-    "kind": "fills",
-    "from": "Atsushi, the Blazing Sky",
-    "to": "MANA",
-    "event": "TREASURE",
-    "proven": true,
-    "via": [],
-    "implicit": false,
-    "class": false
-   },
-   {
-    "kind": "fills",
-    "from": "Atsushi, the Blazing Sky",
-    "to": "BODIES",
-    "event": "ETB",
-    "proven": true,
-    "via": [],
-    "implicit": false,
-    "class": false
-   },
-   {
-    "kind": "fills",
-    "from": "Atsushi, the Blazing Sky",
-    "to": "BODIES",
-    "event": "TOKEN",
-    "proven": true,
-    "via": [],
-    "implicit": false,
-    "class": false
-   },
-   {
-    "kind": "ends",
-    "from": "Atsushi, the Blazing Sky",
-    "to": "TERMINAL",
-    "event": "COMBAT_DAMAGE",
-    "proven": true,
-    "via": [],
-    "implicit": true,
-    "class": false
-   },
-   {
-    "kind": "fills",
     "from": "Battlefield Forge",
     "to": "MANA",
     "event": "MANA",
@@ -12971,6 +13461,46 @@
     "proven": true,
     "via": [],
     "implicit": true,
+    "class": false
+   },
+   {
+    "kind": "fills",
+    "from": "Black Market Connections",
+    "to": "MANA",
+    "event": "TREASURE",
+    "proven": true,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "fills",
+    "from": "Black Market Connections",
+    "to": "BODIES",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "fills",
+    "from": "Black Market Connections",
+    "to": "BODIES",
+    "event": "TOKEN",
+    "proven": true,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "fills",
+    "from": "Black Market Connections",
+    "to": "HAND",
+    "event": "DRAW",
+    "proven": true,
+    "via": [],
+    "implicit": false,
     "class": false
    },
    {
@@ -13034,6 +13564,16 @@
     "class": false
    },
    {
+    "kind": "ends",
+    "from": "Call the Spirit Dragons",
+    "to": "TERMINAL",
+    "event": "ALT_WIN",
+    "proven": true,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
     "kind": "fills",
     "from": "Cavern of Souls",
     "to": "MANA",
@@ -13071,36 +13611,6 @@
     "proven": true,
     "via": [],
     "implicit": false,
-    "class": false
-   },
-   {
-    "kind": "fills",
-    "from": "Crux of Fate",
-    "to": "GRAVEYARD",
-    "event": "DIES",
-    "proven": true,
-    "via": [],
-    "implicit": false,
-    "class": false
-   },
-   {
-    "kind": "fills",
-    "from": "Delighted Halfling",
-    "to": "MANA",
-    "event": "MANA",
-    "proven": true,
-    "via": [],
-    "implicit": false,
-    "class": false
-   },
-   {
-    "kind": "ends",
-    "from": "Delighted Halfling",
-    "to": "TERMINAL",
-    "event": "COMBAT_DAMAGE",
-    "proven": true,
-    "via": [],
-    "implicit": true,
     "class": false
    },
    {
@@ -13144,16 +13654,6 @@
     "class": false
    },
    {
-    "kind": "ends",
-    "from": "Dragonlord's Servant",
-    "to": "TERMINAL",
-    "event": "COMBAT_DAMAGE",
-    "proven": true,
-    "via": [],
-    "implicit": true,
-    "class": false
-   },
-   {
     "kind": "fills",
     "from": "Dragonskull Summit",
     "to": "MANA",
@@ -13174,23 +13674,13 @@
     "class": false
    },
    {
-    "kind": "ends",
-    "from": "Drakuseth, Maw of Flames",
-    "to": "TERMINAL",
-    "event": "DAMAGE",
+    "kind": "fills",
+    "from": "Eladamri's Call",
+    "to": "HAND",
+    "event": "TUTOR",
     "proven": true,
     "via": [],
     "implicit": false,
-    "class": false
-   },
-   {
-    "kind": "ends",
-    "from": "Drakuseth, Maw of Flames",
-    "to": "TERMINAL",
-    "event": "COMBAT_DAMAGE",
-    "proven": true,
-    "via": [],
-    "implicit": true,
     "class": false
    },
    {
@@ -13275,7 +13765,7 @@
    },
    {
     "kind": "fills",
-    "from": "Gadrak, the Crown-Scourge",
+    "from": "Galazeth Prismari",
     "to": "MANA",
     "event": "TREASURE",
     "proven": true,
@@ -13285,7 +13775,7 @@
    },
    {
     "kind": "fills",
-    "from": "Gadrak, the Crown-Scourge",
+    "from": "Galazeth Prismari",
     "to": "BODIES",
     "event": "ETB",
     "proven": true,
@@ -13295,7 +13785,7 @@
    },
    {
     "kind": "fills",
-    "from": "Gadrak, the Crown-Scourge",
+    "from": "Galazeth Prismari",
     "to": "BODIES",
     "event": "TOKEN",
     "proven": true,
@@ -13305,7 +13795,7 @@
    },
    {
     "kind": "ends",
-    "from": "Gadrak, the Crown-Scourge",
+    "from": "Galazeth Prismari",
     "to": "TERMINAL",
     "event": "COMBAT_DAMAGE",
     "proven": true,
@@ -13435,6 +13925,16 @@
    },
    {
     "kind": "fills",
+    "from": "Haven of the Spirit Dragon",
+    "to": "MANA",
+    "event": "MANA",
+    "proven": true,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "fills",
     "from": "Hellkite Courser",
     "to": "BODIES",
     "event": "ETB",
@@ -13471,6 +13971,16 @@
     "proven": true,
     "via": [],
     "implicit": true,
+    "class": false
+   },
+   {
+    "kind": "fills",
+    "from": "Inspiring Vantage",
+    "to": "MANA",
+    "event": "MANA",
+    "proven": true,
+    "via": [],
+    "implicit": false,
     "class": false
    },
    {
@@ -13545,6 +14055,16 @@
    },
    {
     "kind": "fills",
+    "from": "Mox Jasper",
+    "to": "MANA",
+    "event": "MANA",
+    "proven": true,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "fills",
     "from": "Nature's Lore",
     "to": "BODIES",
     "event": "ETB",
@@ -13564,38 +14084,18 @@
     "class": false
    },
    {
-    "kind": "fills",
-    "from": "Old Gnawbone",
-    "to": "MANA",
-    "event": "TREASURE",
+    "kind": "ends",
+    "from": "Neriv, Heart of the Storm",
+    "to": "TERMINAL",
+    "event": "COMBAT_DAMAGE",
     "proven": true,
     "via": [],
-    "implicit": false,
-    "class": false
-   },
-   {
-    "kind": "fills",
-    "from": "Old Gnawbone",
-    "to": "BODIES",
-    "event": "ETB",
-    "proven": true,
-    "via": [],
-    "implicit": false,
-    "class": false
-   },
-   {
-    "kind": "fills",
-    "from": "Old Gnawbone",
-    "to": "BODIES",
-    "event": "TOKEN",
-    "proven": true,
-    "via": [],
-    "implicit": false,
+    "implicit": true,
     "class": false
    },
    {
     "kind": "ends",
-    "from": "Old Gnawbone",
+    "from": "Oros, the Avenger",
     "to": "TERMINAL",
     "event": "COMBAT_DAMAGE",
     "proven": true,
@@ -13614,6 +14114,16 @@
     "class": false
    },
    {
+    "kind": "ends",
+    "from": "Realmwalker",
+    "to": "TERMINAL",
+    "event": "COMBAT_DAMAGE",
+    "proven": true,
+    "via": [],
+    "implicit": true,
+    "class": false
+   },
+   {
     "kind": "fills",
     "from": "Reflecting Pool",
     "to": "MANA",
@@ -13621,6 +14131,26 @@
     "proven": true,
     "via": [],
     "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "fills",
+    "from": "Rivaz of the Claw",
+    "to": "MANA",
+    "event": "MANA",
+    "proven": true,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "ends",
+    "from": "Rivaz of the Claw",
+    "to": "TERMINAL",
+    "event": "COMBAT_DAMAGE",
+    "proven": true,
+    "via": [],
+    "implicit": true,
     "class": false
    },
    {
@@ -13654,6 +14184,16 @@
     "class": false
    },
    {
+    "kind": "ends",
+    "from": "Sarkhan, Soul Aflame",
+    "to": "TERMINAL",
+    "event": "COMBAT_DAMAGE",
+    "proven": true,
+    "via": [],
+    "implicit": true,
+    "class": false
+   },
+   {
     "kind": "fills",
     "from": "Scalding Tarn",
     "to": "BODIES",
@@ -13671,6 +14211,26 @@
     "proven": true,
     "via": [],
     "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "fills",
+    "from": "Scaled Nurturer",
+    "to": "MANA",
+    "event": "MANA",
+    "proven": true,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "ends",
+    "from": "Scaled Nurturer",
+    "to": "TERMINAL",
+    "event": "COMBAT_DAMAGE",
+    "proven": true,
+    "via": [],
+    "implicit": true,
     "class": false
    },
    {
@@ -13694,18 +14254,8 @@
     "class": false
    },
    {
-    "kind": "ends",
-    "from": "Scourge of the Throne",
-    "to": "TERMINAL",
-    "event": "COMBAT_DAMAGE",
-    "proven": true,
-    "via": [],
-    "implicit": true,
-    "class": false
-   },
-   {
     "kind": "fills",
-    "from": "Skyshroud Claim",
+    "from": "Shadrix Silverquill",
     "to": "BODIES",
     "event": "ETB",
     "proven": true,
@@ -13715,12 +14265,42 @@
    },
    {
     "kind": "fills",
-    "from": "Skyshroud Claim",
-    "to": "HAND",
-    "event": "TUTOR",
+    "from": "Shadrix Silverquill",
+    "to": "BODIES",
+    "event": "TOKEN",
     "proven": true,
     "via": [],
     "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "fills",
+    "from": "Shadrix Silverquill",
+    "to": "HAND",
+    "event": "DRAW",
+    "proven": true,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "ends",
+    "from": "Shadrix Silverquill",
+    "to": "TERMINAL",
+    "event": "LIFE_LOSS",
+    "proven": true,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "ends",
+    "from": "Shadrix Silverquill",
+    "to": "TERMINAL",
+    "event": "COMBAT_DAMAGE",
+    "proven": true,
+    "via": [],
+    "implicit": true,
     "class": false
    },
    {
@@ -13815,26 +14395,6 @@
    },
    {
     "kind": "fills",
-    "from": "Steel Hellkite",
-    "to": "GRAVEYARD",
-    "event": "DIES",
-    "proven": true,
-    "via": [],
-    "implicit": false,
-    "class": false
-   },
-   {
-    "kind": "ends",
-    "from": "Steel Hellkite",
-    "to": "TERMINAL",
-    "event": "COMBAT_DAMAGE",
-    "proven": true,
-    "via": [],
-    "implicit": true,
-    "class": false
-   },
-   {
-    "kind": "fills",
     "from": "Sunbaked Canyon",
     "to": "MANA",
     "event": "MANA",
@@ -13855,7 +14415,7 @@
    },
    {
     "kind": "fills",
-    "from": "Talisman of Dominance",
+    "from": "Talisman of Creativity",
     "to": "MANA",
     "event": "MANA",
     "proven": true,
@@ -13904,10 +14464,10 @@
     "class": false
    },
    {
-    "kind": "ends",
-    "from": "Thunderbreak Regent",
-    "to": "TERMINAL",
-    "event": "DAMAGE",
+    "kind": "fills",
+    "from": "Tiamat",
+    "to": "HAND",
+    "event": "TUTOR",
     "proven": true,
     "via": [],
     "implicit": false,
@@ -13915,17 +14475,7 @@
    },
    {
     "kind": "ends",
-    "from": "Thunderbreak Regent",
-    "to": "TERMINAL",
-    "event": "COMBAT_DAMAGE",
-    "proven": true,
-    "via": [],
-    "implicit": true,
-    "class": false
-   },
-   {
-    "kind": "ends",
-    "from": "Transcendent Dragon",
+    "from": "Tiamat",
     "to": "TERMINAL",
     "event": "COMBAT_DAMAGE",
     "proven": true,
@@ -13955,6 +14505,26 @@
    },
    {
     "kind": "fills",
+    "from": "Windswept Heath",
+    "to": "BODIES",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "fills",
+    "from": "Windswept Heath",
+    "to": "HAND",
+    "event": "TUTOR",
+    "proven": true,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "fills",
     "from": "Wooded Foothills",
     "to": "BODIES",
     "event": "ETB",
@@ -13971,6 +14541,66 @@
     "proven": true,
     "via": [],
     "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "fills",
+    "from": "Worldly Tutor",
+    "to": "HAND",
+    "event": "TUTOR",
+    "proven": true,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "ends",
+    "from": "Ziatora, the Incinerator",
+    "to": "TERMINAL",
+    "event": "DAMAGE",
+    "proven": true,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "fills",
+    "from": "Ziatora, the Incinerator",
+    "to": "MANA",
+    "event": "TREASURE",
+    "proven": true,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "fills",
+    "from": "Ziatora, the Incinerator",
+    "to": "BODIES",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "fills",
+    "from": "Ziatora, the Incinerator",
+    "to": "BODIES",
+    "event": "TOKEN",
+    "proven": true,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "ends",
+    "from": "Ziatora, the Incinerator",
+    "to": "TERMINAL",
+    "event": "COMBAT_DAMAGE",
+    "proven": true,
+    "via": [],
+    "implicit": true,
     "class": false
    },
    {
@@ -13995,6 +14625,16 @@
    },
    {
     "kind": "ends",
+    "from": "token:c_3_2_shapeshifter_changeling",
+    "to": "TERMINAL",
+    "event": "COMBAT_DAMAGE",
+    "proven": true,
+    "via": [],
+    "implicit": true,
+    "class": false
+   },
+   {
+    "kind": "ends",
     "from": "token:g_3_3_elephant",
     "to": "TERMINAL",
     "event": "COMBAT_DAMAGE",
@@ -14011,6 +14651,26 @@
     "proven": true,
     "via": [],
     "implicit": true,
+    "class": false
+   },
+   {
+    "kind": "ends",
+    "from": "token:wb_2_1_inkling_flying",
+    "to": "TERMINAL",
+    "event": "COMBAT_DAMAGE",
+    "proven": true,
+    "via": [],
+    "implicit": true,
+    "class": false
+   },
+   {
+    "kind": "supplies",
+    "from": "GRAVEYARD",
+    "to": "Haven of the Spirit Dragon",
+    "event": "GRAVEYARD",
+    "proven": true,
+    "via": [],
+    "implicit": false,
     "class": false
    }
   ],
@@ -14046,14 +14706,6 @@
     "filters": []
    },
    {
-    "card": "Dragonlord's Servant",
-    "event": "COST_REDUCTION",
-    "kind": "static",
-    "actor": null,
-    "your_turn": false,
-    "filters": []
-   },
-   {
     "card": "Dragonspeaker Shaman",
     "event": "COST_REDUCTION",
     "kind": "static",
@@ -14080,6 +14732,20 @@
     "actor": null,
     "your_turn": false,
     "filters": []
+   },
+   {
+    "card": "Galazeth Prismari",
+    "event": "COMBAT_DAMAGE",
+    "kind": "pump",
+    "filters": [
+     {
+      "types": [
+       "Artifact"
+      ],
+      "controller": "you"
+     }
+    ],
+    "keywords": []
    },
    {
     "card": "Garruk's Uprising",
@@ -14137,16 +14803,76 @@
     "keywords": []
    },
    {
-    "card": "Herald's Horn",
-    "event": "COST_REDUCTION",
-    "kind": "static",
-    "actor": null,
+    "card": "Neriv, Heart of the Storm",
+    "event": "DAMAGE",
+    "kind": "replacement",
+    "actor": "you",
     "your_turn": false,
-    "filters": []
+    "filters": [
+     {
+      "any": "Permanent"
+     },
+     {
+      "player": "player"
+     }
+    ]
    },
    {
-    "card": "Panharmonicon",
-    "event": "ETB",
+    "card": "Realmwalker",
+    "event": "COMBAT_DAMAGE",
+    "kind": "pump",
+    "filters": [
+     {
+      "any": "Card",
+      "unparsed": [
+       "TopLibrary"
+      ],
+      "controller": "you"
+     }
+    ],
+    "keywords": []
+   },
+   {
+    "card": "Realmwalker",
+    "event": "COMBAT_DAMAGE",
+    "kind": "pump",
+    "filters": [
+     {
+      "types": [
+       "Creature"
+      ],
+      "unparsed": [
+       "ChosenType",
+       "TopLibrary"
+      ],
+      "controller": "you",
+      "not_types": [
+       "Land"
+      ]
+     }
+    ],
+    "keywords": []
+   },
+   {
+    "card": "Rivaz of the Claw",
+    "event": "COMBAT_DAMAGE",
+    "kind": "pump",
+    "filters": [
+     {
+      "types": [
+       "Creature"
+      ],
+      "subtypes": [
+       "Dragon"
+      ],
+      "controller": "you"
+     }
+    ],
+    "keywords": []
+   },
+   {
+    "card": "Sarkhan, Soul Aflame",
+    "event": "COST_REDUCTION",
     "kind": "static",
     "actor": null,
     "your_turn": false,
@@ -14251,6 +14977,21 @@
     "kind": "spell"
    },
    {
+    "card": "Call the Spirit Dragons",
+    "filters": [
+     {
+      "subtypes": [
+       "Dragon"
+      ],
+      "controller": "you"
+     }
+    ],
+    "keywords": [
+     "Indestructible"
+    ],
+    "kind": "static"
+   },
+   {
     "card": "Flawless Maneuver",
     "filters": [
      {
@@ -14264,14 +15005,6 @@
      "Indestructible"
     ],
     "kind": "spell"
-   },
-   {
-    "card": "Gadrak, the Crown-Scourge",
-    "filters": [],
-    "keywords": [
-     "CARDNAME can't attack unless you control four or more artifa"
-    ],
-    "kind": "denial"
    },
    {
     "card": "Heroic Intervention",
@@ -14306,23 +15039,6 @@
     "kind": "static"
    },
    {
-    "card": "Mithril Coat",
-    "filters": [
-     {
-      "types": [
-       "Creature"
-      ],
-      "flags": [
-       "EquippedBy"
-      ]
-     }
-    ],
-    "keywords": [
-     "Indestructible"
-    ],
-    "kind": "static"
-   },
-   {
     "card": "Stubborn Denial",
     "filters": [],
     "keywords": [
@@ -14345,14 +15061,6 @@
      "Protection from everything"
     ],
     "kind": "spell"
-   },
-   {
-    "card": "Transcendent Dragon",
-    "filters": [],
-    "keywords": [
-     "Counter"
-    ],
-    "kind": "trigger"
    }
   ]
  },
@@ -14363,27 +15071,26 @@
    "producers": [
     "Ancient Gold Dragon",
     "Atarka, World Render",
-    "Atsushi, the Blazing Sky",
-    "Drakuseth, Maw of Flames",
     "Firespitter Whelp",
-    "Gadrak, the Crown-Scourge",
+    "Galazeth Prismari",
     "Ganax, Astral Hunter",
     "Glorybringer",
     "Goldspan Dragon",
     "Hellkite Courser",
     "Lathliss, Dragon Queen",
     "Miirym, Sentinel Wyrm",
-    "Old Gnawbone",
+    "Neriv, Heart of the Storm",
+    "Oros, the Avenger",
+    "Scaled Nurturer",
     "Scourge of Valkas",
-    "Scourge of the Throne",
+    "Shadrix Silverquill",
     "Smaug the Magnificent",
-    "Steel Hellkite",
     "Terror of the Peaks",
     "The Ur-Dragon",
     "Thrakkus the Butcher",
-    "Thunderbreak Regent",
-    "Transcendent Dragon",
-    "Twinflame Tyrant"
+    "Tiamat",
+    "Twinflame Tyrant",
+    "Ziatora, the Incinerator"
    ],
    "consumers": [
     "Atarka, World Render",
@@ -14403,15 +15110,15 @@
     "Smaug the Magnificent"
    ],
    "redundancy": {
-    "producers": 23,
+    "producers": 22,
     "consumers": 2
    },
    "activation": {
     "producers": {
-     "size": 22,
+     "size": 21,
      "odds": {
-      "opening_seven": 0.838,
-      "by_turn_three": 0.907
+      "opening_seven": 0.823,
+      "by_turn_three": 0.895
      }
     },
     "consumers": {
@@ -14433,169 +15140,147 @@
     "Arcane Signet",
     "Asceticism",
     "Atarka, World Render",
-    "Atsushi, the Blazing Sky",
+    "Black Market Connections",
     "Boros Charm",
     "Breaching Dragonstorm",
+    "Call the Spirit Dragons",
     "Chaos Warp",
     "Chromatic Lantern",
-    "Crux of Fate",
     "Deflecting Swat",
     "Desolation of Smaug",
     "Dragon Tempest",
     "Dragon's Hoard",
-    "Drakuseth, Maw of Flames",
+    "Eladamri's Call",
     "Enlightened Tutor",
     "Farseek",
     "Flawless Maneuver",
-    "Gadrak, the Crown-Scourge",
+    "Galazeth Prismari",
     "Ganax, Astral Hunter",
     "Garruk's Uprising",
     "Generous Gift",
     "Glorybringer",
     "Goldspan Dragon",
     "Hellkite Courser",
-    "Herald's Horn",
     "Heroic Intervention",
     "Lathliss, Dragon Queen",
     "Lightning Greaves",
     "Miirym, Sentinel Wyrm",
-    "Mithril Coat",
+    "Mox Jasper",
     "Nature's Lore",
-    "Old Gnawbone",
-    "Panharmonicon",
+    "Neriv, Heart of the Storm",
+    "Oros, the Avenger",
     "Roiling Dragonstorm",
     "Sarkhan's Triumph",
+    "Scaled Nurturer",
     "Scourge of Valkas",
-    "Scourge of the Throne",
-    "Skyshroud Claim",
+    "Shadrix Silverquill",
     "Smaug the Magnificent",
     "Sneak Attack",
     "Sol Ring",
-    "Steel Hellkite",
     "Stubborn Denial",
     "Swords to Plowshares",
-    "Talisman of Dominance",
+    "Talisman of Creativity",
     "Teferi's Protection",
     "Temur Ascendancy",
     "Terror of the Peaks",
     "The Ur-Dragon",
     "Thrakkus the Butcher",
-    "Thunderbreak Regent",
-    "Transcendent Dragon",
+    "Tiamat",
     "Twinflame Tyrant",
     "Urza's Incubator",
-    "Whirlwing Stormbrood // Dynamic Soar"
+    "Whirlwing Stormbrood // Dynamic Soar",
+    "Worldly Tutor",
+    "Ziatora, the Incinerator"
    ],
    "consumers": [
-    "Firespitter Whelp"
+    "Firespitter Whelp",
+    "Rivaz of the Claw"
    ],
    "deck_fed_consumers": [
-    "Firespitter Whelp"
+    "Firespitter Whelp",
+    "Rivaz of the Claw"
    ],
    "class_producers": 0,
-   "unproven_producers": [],
+   "unproven_producers": [
+    "Ancient Gold Dragon",
+    "Atarka, World Render",
+    "Breaching Dragonstorm",
+    "Firespitter Whelp",
+    "Galazeth Prismari",
+    "Ganax, Astral Hunter",
+    "Glorybringer",
+    "Goldspan Dragon",
+    "Hellkite Courser",
+    "Lathliss, Dragon Queen",
+    "Miirym, Sentinel Wyrm",
+    "Neriv, Heart of the Storm",
+    "Oros, the Avenger",
+    "Scaled Nurturer",
+    "Scourge of Valkas",
+    "Shadrix Silverquill",
+    "Smaug the Magnificent",
+    "Terror of the Peaks",
+    "The Ur-Dragon",
+    "Thrakkus the Butcher",
+    "Tiamat",
+    "Twinflame Tyrant",
+    "Ziatora, the Incinerator"
+   ],
    "from_opponent": false,
    "from_turn": false,
    "modifiers": [],
    "redundancy": {
-    "producers": 56,
-    "consumers": 1
+    "producers": 55,
+    "consumers": 2
    },
    "activation": {
     "producers": {
-     "size": 55,
+     "size": 54,
      "odds": {
       "opening_seven": 0.997,
-      "by_turn_three": 1.0
+      "by_turn_three": 0.999
      }
     },
     "consumers": {
-     "opening_seven": 0.071,
-     "by_turn_three": 0.091
+     "opening_seven": 0.137,
+     "by_turn_three": 0.174
     }
    },
    "thin": false,
    "channel": null
   },
   {
-   "id": "ev:COMBAT_DAMAGE",
-   "event": "COMBAT_DAMAGE",
-   "producers": [],
+   "id": "ev:COUNTERSPELL",
+   "event": "COUNTERSPELL",
+   "producers": [
+    "Stubborn Denial"
+   ],
    "consumers": [
-    "Old Gnawbone"
+    "Goldspan Dragon"
    ],
    "deck_fed_consumers": [
-    "Old Gnawbone"
+    "Goldspan Dragon"
    ],
-   "class_producers": 33,
+   "class_producers": 0,
    "unproven_producers": [],
    "from_opponent": false,
    "from_turn": false,
-   "modifiers": [
-    "Chromatic Lantern",
-    "Faeburrow Elder",
-    "Garruk's Uprising",
-    "Goldspan Dragon",
-    "Temur Ascendancy"
-   ],
+   "modifiers": [],
    "redundancy": {
-    "producers": 0,
+    "producers": 1,
     "consumers": 1
    },
    "activation": {
     "producers": {
-     "size": 0,
+     "size": 1,
      "odds": {
-      "opening_seven": 0.0,
-      "by_turn_three": 0.0
+      "opening_seven": 0.071,
+      "by_turn_three": 0.091
      }
     },
     "consumers": {
      "opening_seven": 0.071,
      "by_turn_three": 0.091
-    }
-   },
-   "thin": true,
-   "channel": "combat"
-  },
-  {
-   "id": "ev:COUNTERSPELL",
-   "event": "COUNTERSPELL",
-   "producers": [
-    "Stubborn Denial",
-    "Transcendent Dragon"
-   ],
-   "consumers": [
-    "Goldspan Dragon",
-    "Thunderbreak Regent"
-   ],
-   "deck_fed_consumers": [
-    "Goldspan Dragon",
-    "Thunderbreak Regent"
-   ],
-   "class_producers": 0,
-   "unproven_producers": [
-    "Stubborn Denial",
-    "Transcendent Dragon"
-   ],
-   "from_opponent": false,
-   "from_turn": false,
-   "modifiers": [],
-   "redundancy": {
-    "producers": 2,
-    "consumers": 2
-   },
-   "activation": {
-    "producers": {
-     "size": 2,
-     "odds": {
-      "opening_seven": 0.137,
-      "by_turn_three": 0.174
-     }
-    },
-    "consumers": {
-     "opening_seven": 0.137,
-     "by_turn_three": 0.174
     }
    },
    "thin": true,
@@ -14607,10 +15292,9 @@
    "producers": [
     "Ancient Gold Dragon",
     "Atarka, World Render",
-    "Atsushi, the Blazing Sky",
-    "Drakuseth, Maw of Flames",
+    "Black Market Connections",
     "Firespitter Whelp",
-    "Gadrak, the Crown-Scourge",
+    "Galazeth Prismari",
     "Ganax, Astral Hunter",
     "Generous Gift",
     "Glorybringer",
@@ -14618,18 +15302,20 @@
     "Hellkite Courser",
     "Lathliss, Dragon Queen",
     "Miirym, Sentinel Wyrm",
-    "Old Gnawbone",
+    "Neriv, Heart of the Storm",
+    "Oros, the Avenger",
+    "Sarkhan, Soul Aflame",
+    "Scaled Nurturer",
     "Scourge of Valkas",
-    "Scourge of the Throne",
+    "Shadrix Silverquill",
     "Smaug the Magnificent",
     "Solphim, Mayhem Dominus",
-    "Steel Hellkite",
     "Terror of the Peaks",
     "The Ur-Dragon",
     "Thrakkus the Butcher",
-    "Thunderbreak Regent",
-    "Transcendent Dragon",
-    "Twinflame Tyrant"
+    "Tiamat",
+    "Twinflame Tyrant",
+    "Ziatora, the Incinerator"
    ],
    "consumers": [
     "Breaching Dragonstorm",
@@ -14638,6 +15324,7 @@
     "Ganax, Astral Hunter",
     "Garruk's Uprising",
     "Roiling Dragonstorm",
+    "Sarkhan, Soul Aflame",
     "Scourge of Valkas",
     "Temur Ascendancy",
     "Terror of the Peaks"
@@ -14649,6 +15336,7 @@
     "Ganax, Astral Hunter",
     "Garruk's Uprising",
     "Roiling Dragonstorm",
+    "Sarkhan, Soul Aflame",
     "Scourge of Valkas",
     "Temur Ascendancy",
     "Terror of the Peaks"
@@ -14656,35 +15344,35 @@
    "class_producers": 28,
    "unproven_producers": [
     "Arid Mesa",
+    "Black Market Connections",
     "Bloodstained Mire",
     "Farseek",
     "Generous Gift",
     "Nature's Lore",
+    "Sarkhan, Soul Aflame",
     "Scalding Tarn",
-    "Skyshroud Claim",
     "Sneak Attack",
+    "Windswept Heath",
     "Wooded Foothills"
    ],
    "from_opponent": false,
    "from_turn": false,
-   "modifiers": [
-    "Panharmonicon"
-   ],
+   "modifiers": [],
    "redundancy": {
-    "producers": 25,
-    "consumers": 9
+    "producers": 26,
+    "consumers": 10
    },
    "activation": {
     "producers": {
-     "size": 24,
+     "size": 25,
      "odds": {
-      "opening_seven": 0.867,
-      "by_turn_three": 0.927
+      "opening_seven": 0.879,
+      "by_turn_three": 0.936
      }
     },
     "consumers": {
-     "opening_seven": 0.498,
-     "by_turn_three": 0.592
+     "opening_seven": 0.537,
+     "by_turn_three": 0.633
     }
    },
    "thin": false,
@@ -14695,9 +15383,11 @@
    "event": "TURN_PHASE",
    "producers": [],
    "consumers": [
-    "Gadrak, the Crown-Scourge",
-    "Herald's Horn",
-    "Smaug the Magnificent"
+    "Black Market Connections",
+    "Call the Spirit Dragons",
+    "Shadrix Silverquill",
+    "Smaug the Magnificent",
+    "Ziatora, the Incinerator"
    ],
    "deck_fed_consumers": [],
    "class_producers": 0,
@@ -14707,7 +15397,7 @@
    "modifiers": [],
    "redundancy": {
     "producers": 0,
-    "consumers": 3
+    "consumers": 5
    },
    "activation": {
     "producers": {
@@ -14718,8 +15408,8 @@
      }
     },
     "consumers": {
-     "opening_seven": 0.199,
-     "by_turn_three": 0.251
+     "opening_seven": 0.312,
+     "by_turn_three": 0.386
     }
    },
    "thin": false,
@@ -14739,42 +15429,43 @@
     "Bloodstained Mire",
     "Bloom Tender",
     "Breeding Pool",
-    "Canopy Vista",
     "Cavern of Souls",
     "Chromatic Lantern",
     "Cinder Glade",
     "City of Brass",
     "Command Tower",
-    "Delighted Halfling",
     "Desolation of Smaug",
     "Dragonskull Summit",
     "Exotic Orchard",
     "Faeburrow Elder",
-    "Forest",
     "Gemstone Mine",
+    "Haven of the Spirit Dragon",
     "Ignoble Hierarch",
+    "Inspiring Vantage",
     "Island",
     "Maelstrom of the Spirit Dragon",
     "Mana Confluence",
     "Mountain",
-    "Overgrown Tomb",
+    "Mox Jasper",
     "Path of Ancestry",
-    "Plains",
     "Reflecting Pool",
     "Sacred Foundry",
     "Scalding Tarn",
+    "Scaled Nurturer",
     "Smoldering Marsh",
     "Sol Ring",
     "Spire of Industry",
     "Steam Vents",
     "Stomping Ground",
     "Sunbaked Canyon",
-    "Talisman of Dominance",
+    "Talisman of Creativity",
     "Turbulent Springs",
     "Unclaimed Territory",
-    "Wooded Foothills"
+    "Windswept Heath",
+    "Wooded Foothills",
+    "Ziatora's Proving Ground"
    ],
-   "what_it_does": "42 card(s), by rule: a land (26); produces only ['MANA'] (8); a land that also feeds ['ETB', 'HAND'] (4)",
+   "what_it_does": "43 card(s), by rule: a land (24); produces only ['MANA'] (9); a land that also feeds ['ETB', 'HAND'] (5)",
    "also": {
     "Arid Mesa": [
      "ignition",
@@ -14795,11 +15486,14 @@
     "City of Brass": [
      "fuel"
     ],
-    "Delighted Halfling": [
-     "output"
-    ],
     "Faeburrow Elder": [
      "output"
+    ],
+    "Gemstone Mine": [
+     "ignition"
+    ],
+    "Haven of the Spirit Dragon": [
+     "fuel"
     ],
     "Ignoble Hierarch": [
      "output"
@@ -14816,10 +15510,18 @@
      "conversion",
      "fuel"
     ],
+    "Scaled Nurturer": [
+     "output"
+    ],
     "Spire of Industry": [
      "fuel"
     ],
     "Sunbaked Canyon": [
+     "ignition",
+     "conversion",
+     "fuel"
+    ],
+    "Windswept Heath": [
      "ignition",
      "conversion",
      "fuel"
@@ -14838,18 +15540,12 @@
    "cards": [
     "Asceticism",
     "Flawless Maneuver",
-    "Gadrak, the Crown-Scourge",
     "Heroic Intervention",
     "Lightning Greaves",
-    "Mithril Coat",
     "Teferi's Protection"
    ],
-   "what_it_does": "7 card(s), by rule: protects: Indestructible (2); protects: Hexproof; protects: CARDNAME can't attack unless you control four or more artifa",
+   "what_it_does": "5 card(s), by rule: protects: Hexproof; protects: Indestructible; protects: Hexproof, Indestructible",
    "also": {
-    "Gadrak, the Crown-Scourge": [
-     "fuel",
-     "output"
-    ],
     "Teferi's Protection": [
      "output"
     ]
@@ -14860,14 +15556,18 @@
    "stage": "wincon",
    "label": "Win condition",
    "cards": [
+    "Call the Spirit Dragons",
     "Dragon Tempest",
     "Firespitter Whelp",
     "Scourge of Valkas",
     "Smaug the Magnificent",
     "Terror of the Peaks"
    ],
-   "what_it_does": "5 card(s), by rule: a terminal with a variable or lethal amount (4); a terminal fed by 56 deck producers",
+   "what_it_does": "6 card(s), by rule: a terminal with a variable or lethal amount (4); wins the game; a terminal fed by 55 deck producers",
    "also": {
+    "Call the Spirit Dragons": [
+     "output"
+    ],
     "Dragon Tempest": [
      "output"
     ],
@@ -14893,7 +15593,7 @@
    "cards": [
     "The Ur-Dragon",
     "Ancient Gold Dragon",
-    "Atsushi, the Blazing Sky",
+    "Eladamri's Call",
     "Enlightened Tutor",
     "Farseek",
     "Generous Gift",
@@ -14902,13 +15602,12 @@
     "Miirym, Sentinel Wyrm",
     "Nature's Lore",
     "Sarkhan's Triumph",
-    "Scourge of the Throne",
-    "Skyshroud Claim",
     "Sneak Attack",
     "Stubborn Denial",
-    "Transcendent Dragon"
+    "Tiamat",
+    "Worldly Tutor"
    ],
-   "what_it_does": "16 card(s), by rule: nothing in the deck starts it; it produces ['ETB'] (6); nothing in the deck starts it; it produces ['HAND'] (3); nothing in the deck starts it; it produces ['ETB', 'HAND'] (3)",
+   "what_it_does": "15 card(s), by rule: nothing in the deck starts it; it produces ['ETB'] (6); nothing in the deck starts it; it produces ['HAND'] (5); nothing in the deck starts it; it produces ['ETB', 'HAND'] (2)",
    "also": {
     "The Ur-Dragon": [
      "conversion",
@@ -14917,9 +15616,8 @@
     "Ancient Gold Dragon": [
      "output"
     ],
-    "Atsushi, the Blazing Sky": [
-     "fuel",
-     "output"
+    "Eladamri's Call": [
+     "fuel"
     ],
     "Enlightened Tutor": [
      "fuel"
@@ -14945,17 +15643,15 @@
     "Sarkhan's Triumph": [
      "fuel"
     ],
-    "Scourge of the Throne": [
-     "output"
-    ],
-    "Skyshroud Claim": [
-     "fuel"
-    ],
     "Stubborn Denial": [
      "output"
     ],
-    "Transcendent Dragon": [
+    "Tiamat": [
+     "fuel",
      "output"
+    ],
+    "Worldly Tutor": [
+     "fuel"
     ]
    },
    "single_point_of_failure": null
@@ -14964,27 +15660,29 @@
    "stage": "conversion",
    "label": "Conversion",
    "cards": [
+    "Black Market Connections",
     "Breaching Dragonstorm",
     "Deflecting Swat",
     "Dragon's Hoard",
-    "Dragonlord's Servant",
     "Dragonspeaker Shaman",
     "Ganax, Astral Hunter",
     "Garruk's Uprising",
     "Glorybringer",
     "Goldspan Dragon",
-    "Old Gnawbone",
-    "Panharmonicon",
+    "Rivaz of the Claw",
     "Roiling Dragonstorm",
+    "Sarkhan, Soul Aflame",
+    "Shadrix Silverquill",
     "Temur Ascendancy",
     "Urza's Incubator"
    ],
-   "what_it_does": "14 card(s), by rule: consumes ['ETB'], produces ['HAND'] (5); scales ['COST_REDUCTION'] (4); turns ['ETB'] into ['MANA']",
+   "what_it_does": "15 card(s), by rule: consumes ['ETB'], produces ['HAND'] (4); scales ['COST_REDUCTION'] (3); consumes ['TURN_PHASE'], produces ['ETB', 'HAND'] (2)",
    "also": {
-    "Breaching Dragonstorm": [
+    "Black Market Connections": [
+     "fuel",
      "output"
     ],
-    "Dragonlord's Servant": [
+    "Breaching Dragonstorm": [
      "output"
     ],
     "Dragonspeaker Shaman": [
@@ -14999,24 +15697,39 @@
     "Goldspan Dragon": [
      "output"
     ],
-    "Old Gnawbone": [
+    "Rivaz of the Claw": [
      "output"
     ],
     "Roiling Dragonstorm": [
      "output"
+    ],
+    "Sarkhan, Soul Aflame": [
+     "output"
+    ],
+    "Shadrix Silverquill": [
+     "fuel",
+     "output"
     ]
    },
-   "single_point_of_failure": null
+   "single_point_of_failure": "Roiling Dragonstorm"
   },
   {
    "stage": "fuel",
    "label": "Fuel",
    "cards": [
     "Chaos Warp",
-    "Herald's Horn"
+    "Galazeth Prismari",
+    "Ziatora, the Incinerator"
    ],
-   "what_it_does": "2 card(s), by rule: ['DRAW', 'TUTOR'] off a cast; ['TUTOR'] off the turn",
-   "also": {},
+   "what_it_does": "3 card(s), by rule: ['DRAW', 'TUTOR'] off a cast; ['TREASURE'] off a cast; ['TREASURE'] off the turn",
+   "also": {
+    "Galazeth Prismari": [
+     "output"
+    ],
+    "Ziatora, the Incinerator": [
+     "output"
+    ]
+   },
    "single_point_of_failure": null
   },
   {
@@ -15025,16 +15738,15 @@
    "cards": [
     "Atarka, World Render",
     "Boros Charm",
-    "Crux of Fate",
-    "Drakuseth, Maw of Flames",
+    "Neriv, Heart of the Storm",
+    "Oros, the Avenger",
+    "Realmwalker",
     "Solphim, Mayhem Dominus",
-    "Steel Hellkite",
     "Swords to Plowshares",
     "Thrakkus the Butcher",
-    "Thunderbreak Regent",
     "Twinflame Tyrant"
    ],
-   "what_it_does": "10 card(s), by rule: a body that attacks (3); reaches the terminal by ['REMOVAL'] (2); reaches the terminal by ['COMBAT_DAMAGE', 'DAMAGE'] (2)",
+   "what_it_does": "9 card(s), by rule: a body that attacks (4); scales ['DAMAGE'] (2); reaches the terminal by ['DAMAGE']",
    "also": {},
    "single_point_of_failure": null
   }
@@ -15085,14 +15797,6 @@
    "also": [],
    "why": "a body that attacks"
   },
-  "Atsushi, the Blazing Sky": {
-   "stage": "ignition",
-   "also": [
-    "fuel",
-    "output"
-   ],
-   "why": "nothing in the deck starts it; it produces ['HAND']"
-  },
   "Battlefield Forge": {
    "stage": "mana",
    "also": [],
@@ -15104,6 +15808,14 @@
     "output"
    ],
    "why": "produces only ['MANA']"
+  },
+  "Black Market Connections": {
+   "stage": "conversion",
+   "also": [
+    "fuel",
+    "output"
+   ],
+   "why": "consumes ['TURN_PHASE'], produces ['ETB', 'HAND']"
   },
   "Blood Crypt": {
    "stage": "mana",
@@ -15143,10 +15855,12 @@
    "also": [],
    "why": "a land"
   },
-  "Canopy Vista": {
-   "stage": "mana",
-   "also": [],
-   "why": "a land"
+  "Call the Spirit Dragons": {
+   "stage": "wincon",
+   "also": [
+    "output"
+   ],
+   "why": "wins the game"
   },
   "Cavern of Souls": {
    "stage": "mana",
@@ -15180,22 +15894,10 @@
    "also": [],
    "why": "a land"
   },
-  "Crux of Fate": {
-   "stage": "output",
-   "also": [],
-   "why": "reaches the terminal by ['REMOVAL']"
-  },
   "Deflecting Swat": {
    "stage": "conversion",
    "also": [],
    "why": "scales ['COST_REDUCTION']"
-  },
-  "Delighted Halfling": {
-   "stage": "mana",
-   "also": [
-    "output"
-   ],
-   "why": "produces only ['MANA']"
   },
   "Desolation of Smaug": {
    "stage": "mana",
@@ -15214,13 +15916,6 @@
    "also": [],
    "why": "consumes ['ETB'], produces ['HAND']"
   },
-  "Dragonlord's Servant": {
-   "stage": "conversion",
-   "also": [
-    "output"
-   ],
-   "why": "scales ['COST_REDUCTION']"
-  },
   "Dragonskull Summit": {
    "stage": "mana",
    "also": [],
@@ -15233,10 +15928,12 @@
    ],
    "why": "scales ['COST_REDUCTION']"
   },
-  "Drakuseth, Maw of Flames": {
-   "stage": "output",
-   "also": [],
-   "why": "reaches the terminal by ['COMBAT_DAMAGE', 'DAMAGE']"
+  "Eladamri's Call": {
+   "stage": "ignition",
+   "also": [
+    "fuel"
+   ],
+   "why": "nothing in the deck starts it; it produces ['HAND']"
   },
   "Enlightened Tutor": {
    "stage": "ignition",
@@ -15269,25 +15966,19 @@
    "also": [
     "output"
    ],
-   "why": "a terminal fed by 56 deck producers"
+   "why": "a terminal fed by 55 deck producers"
   },
   "Flawless Maneuver": {
    "stage": "protection",
    "also": [],
    "why": "protects: Indestructible"
   },
-  "Forest": {
-   "stage": "mana",
-   "also": [],
-   "why": "a land"
-  },
-  "Gadrak, the Crown-Scourge": {
-   "stage": "protection",
+  "Galazeth Prismari": {
+   "stage": "fuel",
    "also": [
-    "fuel",
     "output"
    ],
-   "why": "protects: CARDNAME can't attack unless you control four or more artifa"
+   "why": "['TREASURE'] off a cast"
   },
   "Ganax, Astral Hunter": {
    "stage": "conversion",
@@ -15303,8 +15994,10 @@
   },
   "Gemstone Mine": {
    "stage": "mana",
-   "also": [],
-   "why": "a land"
+   "also": [
+    "ignition"
+   ],
+   "why": "a land that also feeds ['GRAVEYARD']"
   },
   "Generous Gift": {
    "stage": "ignition",
@@ -15327,17 +16020,19 @@
    ],
    "why": "turns ['ATTACK', 'COUNTERSPELL'] into ['MANA']"
   },
+  "Haven of the Spirit Dragon": {
+   "stage": "mana",
+   "also": [
+    "fuel"
+   ],
+   "why": "a land"
+  },
   "Hellkite Courser": {
    "stage": "ignition",
    "also": [
     "output"
    ],
    "why": "nothing in the deck starts it; it produces ['ETB']"
-  },
-  "Herald's Horn": {
-   "stage": "fuel",
-   "also": [],
-   "why": "['TUTOR'] off the turn"
   },
   "Heroic Intervention": {
    "stage": "protection",
@@ -15350,6 +16045,11 @@
     "output"
    ],
    "why": "produces only ['MANA']"
+  },
+  "Inspiring Vantage": {
+   "stage": "mana",
+   "also": [],
+   "why": "a land"
   },
   "Island": {
    "stage": "mana",
@@ -15390,15 +16090,15 @@
    ],
    "why": "nothing in the deck starts it; it produces ['ETB']"
   },
-  "Mithril Coat": {
-   "stage": "protection",
-   "also": [],
-   "why": "protects: Indestructible"
-  },
   "Mountain": {
    "stage": "mana",
    "also": [],
    "why": "a land"
+  },
+  "Mox Jasper": {
+   "stage": "mana",
+   "also": [],
+   "why": "produces only ['MANA']"
   },
   "Nature's Lore": {
    "stage": "ignition",
@@ -15407,44 +16107,44 @@
    ],
    "why": "nothing in the deck starts it; it produces ['ETB', 'HAND']"
   },
-  "Old Gnawbone": {
-   "stage": "conversion",
-   "also": [
-    "output"
-   ],
-   "why": "turns ['COMBAT_DAMAGE'] into ['MANA']"
-  },
-  "Overgrown Tomb": {
-   "stage": "mana",
+  "Neriv, Heart of the Storm": {
+   "stage": "output",
    "also": [],
-   "why": "a land"
+   "why": "scales ['DAMAGE']"
   },
-  "Panharmonicon": {
-   "stage": "conversion",
+  "Oros, the Avenger": {
+   "stage": "output",
    "also": [],
-   "why": "scales ['ETB']"
+   "why": "a body that attacks"
   },
   "Path of Ancestry": {
    "stage": "mana",
    "also": [],
    "why": "a land"
   },
-  "Plains": {
-   "stage": "mana",
+  "Realmwalker": {
+   "stage": "output",
    "also": [],
-   "why": "a land"
+   "why": "scales ['COMBAT_DAMAGE']"
   },
   "Reflecting Pool": {
    "stage": "mana",
    "also": [],
    "why": "a land"
   },
+  "Rivaz of the Claw": {
+   "stage": "conversion",
+   "also": [
+    "output"
+   ],
+   "why": "turns ['CAST'] into ['MANA']"
+  },
   "Roiling Dragonstorm": {
    "stage": "conversion",
    "also": [
     "output"
    ],
-   "why": "consumes ['ETB'], produces ['HAND']"
+   "why": "consumes ['ETB'], produces ['GRAVEYARD', 'HAND']"
   },
   "Sacred Foundry": {
    "stage": "mana",
@@ -15458,6 +16158,13 @@
    ],
    "why": "nothing in the deck starts it; it produces ['HAND']"
   },
+  "Sarkhan, Soul Aflame": {
+   "stage": "conversion",
+   "also": [
+    "output"
+   ],
+   "why": "consumes ['ETB'], produces ['ETB']"
+  },
   "Scalding Tarn": {
    "stage": "mana",
    "also": [
@@ -15467,6 +16174,13 @@
    ],
    "why": "a land that also feeds ['ETB', 'HAND']"
   },
+  "Scaled Nurturer": {
+   "stage": "mana",
+   "also": [
+    "output"
+   ],
+   "why": "produces only ['MANA']"
+  },
   "Scourge of Valkas": {
    "stage": "wincon",
    "also": [
@@ -15474,19 +16188,13 @@
    ],
    "why": "a terminal with a variable or lethal amount"
   },
-  "Scourge of the Throne": {
-   "stage": "ignition",
+  "Shadrix Silverquill": {
+   "stage": "conversion",
    "also": [
+    "fuel",
     "output"
    ],
-   "why": "nothing in the deck starts it; it produces ['ATTACK']"
-  },
-  "Skyshroud Claim": {
-   "stage": "ignition",
-   "also": [
-    "fuel"
-   ],
-   "why": "nothing in the deck starts it; it produces ['ETB', 'HAND']"
+   "why": "consumes ['TURN_PHASE'], produces ['ETB', 'HAND']"
   },
   "Smaug the Magnificent": {
    "stage": "wincon",
@@ -15528,11 +16236,6 @@
    "also": [],
    "why": "a land"
   },
-  "Steel Hellkite": {
-   "stage": "output",
-   "also": [],
-   "why": "reaches the terminal by ['COMBAT_DAMAGE']"
-  },
   "Stomping Ground": {
    "stage": "mana",
    "also": [],
@@ -15559,7 +16262,7 @@
    "also": [],
    "why": "reaches the terminal by ['REMOVAL']"
   },
-  "Talisman of Dominance": {
+  "Talisman of Creativity": {
    "stage": "mana",
    "also": [],
    "why": "produces only ['DAMAGE', 'MANA']"
@@ -15588,17 +16291,13 @@
    "also": [],
    "why": "a body that attacks"
   },
-  "Thunderbreak Regent": {
-   "stage": "output",
-   "also": [],
-   "why": "reaches the terminal by ['COMBAT_DAMAGE', 'DAMAGE']"
-  },
-  "Transcendent Dragon": {
+  "Tiamat": {
    "stage": "ignition",
    "also": [
+    "fuel",
     "output"
    ],
-   "why": "nothing in the deck starts it; it produces ['CAST', 'COUNTERSPELL']"
+   "why": "nothing in the deck starts it; it produces ['HAND']"
   },
   "Turbulent Springs": {
    "stage": "mana",
@@ -15625,6 +16324,15 @@
    "also": [],
    "why": "no rule matched: produces COUNTER_ADD (unmapped: static:CastWithFlash)"
   },
+  "Windswept Heath": {
+   "stage": "mana",
+   "also": [
+    "ignition",
+    "conversion",
+    "fuel"
+   ],
+   "why": "a land that also feeds ['ETB', 'HAND']"
+  },
   "Wooded Foothills": {
    "stage": "mana",
    "also": [
@@ -15633,6 +16341,25 @@
     "fuel"
    ],
    "why": "a land that also feeds ['ETB', 'HAND']"
+  },
+  "Worldly Tutor": {
+   "stage": "ignition",
+   "also": [
+    "fuel"
+   ],
+   "why": "nothing in the deck starts it; it produces ['HAND']"
+  },
+  "Ziatora's Proving Ground": {
+   "stage": "mana",
+   "also": [],
+   "why": "a land"
+  },
+  "Ziatora, the Incinerator": {
+   "stage": "fuel",
+   "also": [
+    "output"
+   ],
+   "why": "['TREASURE'] off the turn"
   }
  },
  "lines": [
@@ -15654,22 +16381,19 @@
     {
      "cards": [
       "Ancient Gold Dragon",
-      "Atsushi, the Blazing Sky",
       "Farseek",
       "Generous Gift",
       "Hellkite Courser",
       "Lathliss, Dragon Queen",
       "Miirym, Sentinel Wyrm",
       "Nature's Lore",
-      "Scourge of the Throne",
-      "Skyshroud Claim",
       "Sneak Attack",
-      "Transcendent Dragon",
+      "Tiamat",
       "The Ur-Dragon"
      ],
      "tokens": [],
      "stocks": [],
-     "n": 13,
+     "n": 10,
      "by_turn_three": 1.0
     },
     {
@@ -15684,10 +16408,9 @@
      "by_turn_three": 0.251
     }
    ],
-   "starts": 13,
+   "starts": 10,
    "cards": [
     "Ancient Gold Dragon",
-    "Atsushi, the Blazing Sky",
     "Dragon Tempest",
     "Farseek",
     "Generous Gift",
@@ -15696,12 +16419,10 @@
     "Miirym, Sentinel Wyrm",
     "Nature's Lore",
     "Scourge of Valkas",
-    "Scourge of the Throne",
-    "Skyshroud Claim",
     "Sneak Attack",
     "Terror of the Peaks",
     "The Ur-Dragon",
-    "Transcendent Dragon"
+    "Tiamat"
    ],
    "bottleneck": {
     "position": 1,
@@ -15804,31 +16525,30 @@
      "cards": [
       "Ancient Gold Dragon",
       "Atarka, World Render",
-      "Atsushi, the Blazing Sky",
-      "Drakuseth, Maw of Flames",
       "Firespitter Whelp",
-      "Gadrak, the Crown-Scourge",
+      "Galazeth Prismari",
       "Ganax, Astral Hunter",
       "Glorybringer",
       "Goldspan Dragon",
       "Hellkite Courser",
       "Lathliss, Dragon Queen",
       "Miirym, Sentinel Wyrm",
-      "Old Gnawbone",
+      "Neriv, Heart of the Storm",
+      "Oros, the Avenger",
+      "Scaled Nurturer",
       "Scourge of Valkas",
-      "Scourge of the Throne",
+      "Shadrix Silverquill",
       "Smaug the Magnificent",
-      "Steel Hellkite",
       "Terror of the Peaks",
       "Thrakkus the Butcher",
-      "Thunderbreak Regent",
-      "Transcendent Dragon",
-      "Twinflame Tyrant"
+      "Tiamat",
+      "Twinflame Tyrant",
+      "Ziatora, the Incinerator"
      ],
      "tokens": [],
      "stocks": [],
-     "n": 22,
-     "by_turn_three": 0.907
+     "n": 21,
+     "by_turn_three": 0.895
     },
     {
      "cards": [
@@ -15851,32 +16571,31 @@
      "by_turn_three": 0.251
     }
    ],
-   "starts": 22,
+   "starts": 21,
    "cards": [
     "Ancient Gold Dragon",
     "Atarka, World Render",
-    "Atsushi, the Blazing Sky",
     "Dragon Tempest",
-    "Drakuseth, Maw of Flames",
     "Firespitter Whelp",
-    "Gadrak, the Crown-Scourge",
+    "Galazeth Prismari",
     "Ganax, Astral Hunter",
     "Glorybringer",
     "Goldspan Dragon",
     "Hellkite Courser",
     "Lathliss, Dragon Queen",
     "Miirym, Sentinel Wyrm",
-    "Old Gnawbone",
+    "Neriv, Heart of the Storm",
+    "Oros, the Avenger",
+    "Scaled Nurturer",
     "Scourge of Valkas",
-    "Scourge of the Throne",
+    "Shadrix Silverquill",
     "Smaug the Magnificent",
-    "Steel Hellkite",
     "Terror of the Peaks",
     "The Ur-Dragon",
     "Thrakkus the Butcher",
-    "Thunderbreak Regent",
-    "Transcendent Dragon",
-    "Twinflame Tyrant"
+    "Tiamat",
+    "Twinflame Tyrant",
+    "Ziatora, the Incinerator"
    ],
    "bottleneck": {
     "position": 1,
@@ -15885,7 +16604,7 @@
      "The Ur-Dragon"
     ]
    },
-   "availability_by_turn_three": 0.2276,
+   "availability_by_turn_three": 0.2246,
    "verified_by": [],
    "stamp": "◆",
    "id": "L03"
@@ -15906,7 +16625,7 @@
     {
      "cards": [
       "Ancient Gold Dragon",
-      "Atsushi, the Blazing Sky",
+      "Eladamri's Call",
       "Enlightened Tutor",
       "Farseek",
       "Generous Gift",
@@ -15915,16 +16634,15 @@
       "Miirym, Sentinel Wyrm",
       "Nature's Lore",
       "Sarkhan's Triumph",
-      "Scourge of the Throne",
-      "Skyshroud Claim",
       "Sneak Attack",
       "Stubborn Denial",
-      "Transcendent Dragon",
+      "Tiamat",
+      "Worldly Tutor",
       "The Ur-Dragon"
      ],
      "tokens": [],
      "stocks": [],
-     "n": 16,
+     "n": 15,
      "by_turn_three": 1.0
     },
     {
@@ -15937,10 +16655,10 @@
      "by_turn_three": 0.091
     }
    ],
-   "starts": 16,
+   "starts": 15,
    "cards": [
     "Ancient Gold Dragon",
-    "Atsushi, the Blazing Sky",
+    "Eladamri's Call",
     "Enlightened Tutor",
     "Farseek",
     "Firespitter Whelp",
@@ -15950,12 +16668,11 @@
     "Miirym, Sentinel Wyrm",
     "Nature's Lore",
     "Sarkhan's Triumph",
-    "Scourge of the Throne",
-    "Skyshroud Claim",
     "Sneak Attack",
     "Stubborn Denial",
     "The Ur-Dragon",
-    "Transcendent Dragon"
+    "Tiamat",
+    "Worldly Tutor"
    ],
    "bottleneck": {
     "position": 1,
@@ -15971,56 +16688,203 @@
   },
   {
    "events": [
-    "COUNTERSPELL",
+    "ETB",
+    "ETB",
     "DAMAGE"
    ],
    "terminal": "DAMAGE",
    "from": "ignition",
-   "to": "output",
+   "to": "wincon",
    "via": [
-    "Stubborn Denial",
-    "Thunderbreak Regent",
-    "Transcendent Dragon"
+    "Dragon Tempest",
+    "Sarkhan, Soul Aflame",
+    "Scourge of Valkas",
+    "Terror of the Peaks"
    ],
-   "carries": "COUNTERSPELL › DAMAGE",
+   "carries": "ETB › ETB › DAMAGE",
    "hops": [
     {
      "cards": [
-      "Stubborn Denial",
-      "Transcendent Dragon"
+      "Ancient Gold Dragon",
+      "Farseek",
+      "Hellkite Courser",
+      "Lathliss, Dragon Queen",
+      "Miirym, Sentinel Wyrm",
+      "Nature's Lore",
+      "Sneak Attack",
+      "Tiamat",
+      "The Ur-Dragon"
      ],
      "tokens": [],
      "stocks": [],
-     "n": 2,
-     "by_turn_three": 0.174
+     "n": 9,
+     "by_turn_three": 1.0
     },
     {
      "cards": [
-      "Thunderbreak Regent"
+      "Sarkhan, Soul Aflame"
      ],
      "tokens": [],
      "stocks": [],
      "n": 1,
      "by_turn_three": 0.091
+    },
+    {
+     "cards": [
+      "Dragon Tempest",
+      "Scourge of Valkas",
+      "Terror of the Peaks"
+     ],
+     "tokens": [],
+     "stocks": [],
+     "n": 3,
+     "by_turn_three": 0.251
     }
    ],
-   "starts": 2,
+   "starts": 9,
    "cards": [
-    "Stubborn Denial",
-    "Thunderbreak Regent",
-    "Transcendent Dragon"
+    "Ancient Gold Dragon",
+    "Dragon Tempest",
+    "Farseek",
+    "Hellkite Courser",
+    "Lathliss, Dragon Queen",
+    "Miirym, Sentinel Wyrm",
+    "Nature's Lore",
+    "Sarkhan, Soul Aflame",
+    "Scourge of Valkas",
+    "Sneak Attack",
+    "Terror of the Peaks",
+    "The Ur-Dragon",
+    "Tiamat"
    ],
    "bottleneck": {
     "position": 1,
     "n": 1,
     "cards": [
-     "Thunderbreak Regent"
+     "Sarkhan, Soul Aflame"
     ]
    },
-   "availability_by_turn_three": 0.0159,
+   "availability_by_turn_three": 0.0228,
    "verified_by": [],
    "stamp": "◆",
    "id": "L05"
+  },
+  {
+   "events": [
+    "ATTACK",
+    "ETB",
+    "ETB",
+    "DAMAGE"
+   ],
+   "terminal": "DAMAGE",
+   "from": "ignition",
+   "to": "wincon",
+   "via": [
+    "Dragon Tempest",
+    "Sarkhan, Soul Aflame",
+    "Scourge of Valkas",
+    "Terror of the Peaks",
+    "The Ur-Dragon"
+   ],
+   "carries": "ATTACK › ETB › ETB › DAMAGE",
+   "hops": [
+    {
+     "cards": [
+      "Ancient Gold Dragon",
+      "Atarka, World Render",
+      "Firespitter Whelp",
+      "Galazeth Prismari",
+      "Ganax, Astral Hunter",
+      "Glorybringer",
+      "Goldspan Dragon",
+      "Hellkite Courser",
+      "Lathliss, Dragon Queen",
+      "Miirym, Sentinel Wyrm",
+      "Neriv, Heart of the Storm",
+      "Oros, the Avenger",
+      "Scaled Nurturer",
+      "Scourge of Valkas",
+      "Shadrix Silverquill",
+      "Smaug the Magnificent",
+      "Terror of the Peaks",
+      "Thrakkus the Butcher",
+      "Tiamat",
+      "Twinflame Tyrant",
+      "Ziatora, the Incinerator"
+     ],
+     "tokens": [],
+     "stocks": [],
+     "n": 21,
+     "by_turn_three": 0.895
+    },
+    {
+     "cards": [
+      "The Ur-Dragon"
+     ],
+     "tokens": [],
+     "stocks": [],
+     "n": 1,
+     "by_turn_three": 1.0
+    },
+    {
+     "cards": [
+      "Sarkhan, Soul Aflame"
+     ],
+     "tokens": [],
+     "stocks": [],
+     "n": 1,
+     "by_turn_three": 0.091
+    },
+    {
+     "cards": [
+      "Dragon Tempest",
+      "Scourge of Valkas",
+      "Terror of the Peaks"
+     ],
+     "tokens": [],
+     "stocks": [],
+     "n": 3,
+     "by_turn_three": 0.251
+    }
+   ],
+   "starts": 21,
+   "cards": [
+    "Ancient Gold Dragon",
+    "Atarka, World Render",
+    "Dragon Tempest",
+    "Firespitter Whelp",
+    "Galazeth Prismari",
+    "Ganax, Astral Hunter",
+    "Glorybringer",
+    "Goldspan Dragon",
+    "Hellkite Courser",
+    "Lathliss, Dragon Queen",
+    "Miirym, Sentinel Wyrm",
+    "Neriv, Heart of the Storm",
+    "Oros, the Avenger",
+    "Sarkhan, Soul Aflame",
+    "Scaled Nurturer",
+    "Scourge of Valkas",
+    "Shadrix Silverquill",
+    "Smaug the Magnificent",
+    "Terror of the Peaks",
+    "The Ur-Dragon",
+    "Thrakkus the Butcher",
+    "Tiamat",
+    "Twinflame Tyrant",
+    "Ziatora, the Incinerator"
+   ],
+   "bottleneck": {
+    "position": 1,
+    "n": 1,
+    "cards": [
+     "The Ur-Dragon"
+    ]
+   },
+   "availability_by_turn_three": 0.0204,
+   "verified_by": [],
+   "stamp": "◆",
+   "id": "L06"
   },
   {
    "events": [
@@ -16040,21 +16904,18 @@
     {
      "cards": [
       "Ancient Gold Dragon",
-      "Atsushi, the Blazing Sky",
       "Farseek",
       "Hellkite Courser",
       "Lathliss, Dragon Queen",
       "Miirym, Sentinel Wyrm",
       "Nature's Lore",
-      "Scourge of the Throne",
-      "Skyshroud Claim",
       "Sneak Attack",
-      "Transcendent Dragon",
+      "Tiamat",
       "The Ur-Dragon"
      ],
      "tokens": [],
      "stocks": [],
-     "n": 12,
+     "n": 9,
      "by_turn_three": 1.0
     },
     {
@@ -16076,10 +16937,9 @@
      "by_turn_three": 0.091
     }
    ],
-   "starts": 12,
+   "starts": 9,
    "cards": [
     "Ancient Gold Dragon",
-    "Atsushi, the Blazing Sky",
     "Breaching Dragonstorm",
     "Farseek",
     "Firespitter Whelp",
@@ -16087,11 +16947,9 @@
     "Lathliss, Dragon Queen",
     "Miirym, Sentinel Wyrm",
     "Nature's Lore",
-    "Scourge of the Throne",
-    "Skyshroud Claim",
     "Sneak Attack",
     "The Ur-Dragon",
-    "Transcendent Dragon"
+    "Tiamat"
    ],
    "bottleneck": {
     "position": 1,
@@ -16103,7 +16961,7 @@
    "availability_by_turn_three": 0.0083,
    "verified_by": [],
    "stamp": "◆",
-   "id": "L06"
+   "id": "L07"
   },
   {
    "events": [
@@ -16126,31 +16984,30 @@
      "cards": [
       "Ancient Gold Dragon",
       "Atarka, World Render",
-      "Atsushi, the Blazing Sky",
-      "Drakuseth, Maw of Flames",
       "Firespitter Whelp",
-      "Gadrak, the Crown-Scourge",
+      "Galazeth Prismari",
       "Ganax, Astral Hunter",
       "Glorybringer",
       "Goldspan Dragon",
       "Hellkite Courser",
       "Lathliss, Dragon Queen",
       "Miirym, Sentinel Wyrm",
-      "Old Gnawbone",
+      "Neriv, Heart of the Storm",
+      "Oros, the Avenger",
+      "Scaled Nurturer",
       "Scourge of Valkas",
-      "Scourge of the Throne",
+      "Shadrix Silverquill",
       "Smaug the Magnificent",
-      "Steel Hellkite",
       "Terror of the Peaks",
       "Thrakkus the Butcher",
-      "Thunderbreak Regent",
-      "Transcendent Dragon",
-      "Twinflame Tyrant"
+      "Tiamat",
+      "Twinflame Tyrant",
+      "Ziatora, the Incinerator"
      ],
      "tokens": [],
      "stocks": [],
-     "n": 22,
-     "by_turn_three": 0.907
+     "n": 21,
+     "by_turn_three": 0.895
     },
     {
      "cards": [
@@ -16180,32 +17037,31 @@
      "by_turn_three": 0.091
     }
    ],
-   "starts": 22,
+   "starts": 21,
    "cards": [
     "Ancient Gold Dragon",
     "Atarka, World Render",
-    "Atsushi, the Blazing Sky",
     "Breaching Dragonstorm",
-    "Drakuseth, Maw of Flames",
     "Firespitter Whelp",
-    "Gadrak, the Crown-Scourge",
+    "Galazeth Prismari",
     "Ganax, Astral Hunter",
     "Glorybringer",
     "Goldspan Dragon",
     "Hellkite Courser",
     "Lathliss, Dragon Queen",
     "Miirym, Sentinel Wyrm",
-    "Old Gnawbone",
+    "Neriv, Heart of the Storm",
+    "Oros, the Avenger",
+    "Scaled Nurturer",
     "Scourge of Valkas",
-    "Scourge of the Throne",
+    "Shadrix Silverquill",
     "Smaug the Magnificent",
-    "Steel Hellkite",
     "Terror of the Peaks",
     "The Ur-Dragon",
     "Thrakkus the Butcher",
-    "Thunderbreak Regent",
-    "Transcendent Dragon",
-    "Twinflame Tyrant"
+    "Tiamat",
+    "Twinflame Tyrant",
+    "Ziatora, the Incinerator"
    ],
    "bottleneck": {
     "position": 1,
@@ -16214,10 +17070,223 @@
      "The Ur-Dragon"
     ]
    },
-   "availability_by_turn_three": 0.0075,
+   "availability_by_turn_three": 0.0074,
    "verified_by": [],
    "stamp": "◆",
-   "id": "L07"
+   "id": "L08"
+  },
+  {
+   "events": [
+    "ETB",
+    "ETB",
+    "CAST",
+    "DAMAGE"
+   ],
+   "terminal": "DAMAGE",
+   "from": "ignition",
+   "to": "wincon",
+   "via": [
+    "Breaching Dragonstorm",
+    "Firespitter Whelp",
+    "Sarkhan, Soul Aflame"
+   ],
+   "carries": "ETB › ETB › CAST › DAMAGE",
+   "hops": [
+    {
+     "cards": [
+      "Ancient Gold Dragon",
+      "Farseek",
+      "Hellkite Courser",
+      "Lathliss, Dragon Queen",
+      "Miirym, Sentinel Wyrm",
+      "Nature's Lore",
+      "Sneak Attack",
+      "Tiamat",
+      "The Ur-Dragon"
+     ],
+     "tokens": [],
+     "stocks": [],
+     "n": 9,
+     "by_turn_three": 1.0
+    },
+    {
+     "cards": [
+      "Sarkhan, Soul Aflame"
+     ],
+     "tokens": [],
+     "stocks": [],
+     "n": 1,
+     "by_turn_three": 0.091
+    },
+    {
+     "cards": [
+      "Breaching Dragonstorm"
+     ],
+     "tokens": [],
+     "stocks": [],
+     "n": 1,
+     "by_turn_three": 0.091
+    },
+    {
+     "cards": [
+      "Firespitter Whelp"
+     ],
+     "tokens": [],
+     "stocks": [],
+     "n": 1,
+     "by_turn_three": 0.091
+    }
+   ],
+   "starts": 9,
+   "cards": [
+    "Ancient Gold Dragon",
+    "Breaching Dragonstorm",
+    "Farseek",
+    "Firespitter Whelp",
+    "Hellkite Courser",
+    "Lathliss, Dragon Queen",
+    "Miirym, Sentinel Wyrm",
+    "Nature's Lore",
+    "Sarkhan, Soul Aflame",
+    "Sneak Attack",
+    "The Ur-Dragon",
+    "Tiamat"
+   ],
+   "bottleneck": {
+    "position": 1,
+    "n": 1,
+    "cards": [
+     "Sarkhan, Soul Aflame"
+    ]
+   },
+   "availability_by_turn_three": 0.0008,
+   "verified_by": [],
+   "stamp": "◆",
+   "id": "L09"
+  },
+  {
+   "events": [
+    "ATTACK",
+    "ETB",
+    "ETB",
+    "CAST",
+    "DAMAGE"
+   ],
+   "terminal": "DAMAGE",
+   "from": "ignition",
+   "to": "wincon",
+   "via": [
+    "Breaching Dragonstorm",
+    "Firespitter Whelp",
+    "Sarkhan, Soul Aflame",
+    "The Ur-Dragon"
+   ],
+   "carries": "ATTACK › ETB › ETB › CAST › DAMAGE",
+   "hops": [
+    {
+     "cards": [
+      "Ancient Gold Dragon",
+      "Atarka, World Render",
+      "Firespitter Whelp",
+      "Galazeth Prismari",
+      "Ganax, Astral Hunter",
+      "Glorybringer",
+      "Goldspan Dragon",
+      "Hellkite Courser",
+      "Lathliss, Dragon Queen",
+      "Miirym, Sentinel Wyrm",
+      "Neriv, Heart of the Storm",
+      "Oros, the Avenger",
+      "Scaled Nurturer",
+      "Scourge of Valkas",
+      "Shadrix Silverquill",
+      "Smaug the Magnificent",
+      "Terror of the Peaks",
+      "Thrakkus the Butcher",
+      "Tiamat",
+      "Twinflame Tyrant",
+      "Ziatora, the Incinerator"
+     ],
+     "tokens": [],
+     "stocks": [],
+     "n": 21,
+     "by_turn_three": 0.895
+    },
+    {
+     "cards": [
+      "The Ur-Dragon"
+     ],
+     "tokens": [],
+     "stocks": [],
+     "n": 1,
+     "by_turn_three": 1.0
+    },
+    {
+     "cards": [
+      "Sarkhan, Soul Aflame"
+     ],
+     "tokens": [],
+     "stocks": [],
+     "n": 1,
+     "by_turn_three": 0.091
+    },
+    {
+     "cards": [
+      "Breaching Dragonstorm"
+     ],
+     "tokens": [],
+     "stocks": [],
+     "n": 1,
+     "by_turn_three": 0.091
+    },
+    {
+     "cards": [
+      "Firespitter Whelp"
+     ],
+     "tokens": [],
+     "stocks": [],
+     "n": 1,
+     "by_turn_three": 0.091
+    }
+   ],
+   "starts": 21,
+   "cards": [
+    "Ancient Gold Dragon",
+    "Atarka, World Render",
+    "Breaching Dragonstorm",
+    "Firespitter Whelp",
+    "Galazeth Prismari",
+    "Ganax, Astral Hunter",
+    "Glorybringer",
+    "Goldspan Dragon",
+    "Hellkite Courser",
+    "Lathliss, Dragon Queen",
+    "Miirym, Sentinel Wyrm",
+    "Neriv, Heart of the Storm",
+    "Oros, the Avenger",
+    "Sarkhan, Soul Aflame",
+    "Scaled Nurturer",
+    "Scourge of Valkas",
+    "Shadrix Silverquill",
+    "Smaug the Magnificent",
+    "Terror of the Peaks",
+    "The Ur-Dragon",
+    "Thrakkus the Butcher",
+    "Tiamat",
+    "Twinflame Tyrant",
+    "Ziatora, the Incinerator"
+   ],
+   "bottleneck": {
+    "position": 1,
+    "n": 1,
+    "cards": [
+     "The Ur-Dragon"
+    ]
+   },
+   "availability_by_turn_three": 0.0007,
+   "verified_by": [],
+   "stamp": "◆",
+   "id": "L10"
   }
  ],
  "spof": [
@@ -16226,9 +17295,28 @@
    "kind": "cut_vertex",
    "severs": [
     "L04",
-    "L06",
-    "L07"
+    "L07",
+    "L08",
+    "L09",
+    "L10"
    ]
+  },
+  {
+   "card": "Roiling Dragonstorm",
+   "kind": "cut_vertex",
+   "severs": []
+  },
+  {
+   "card": "Stubborn Denial",
+   "kind": "single_producer",
+   "event": "COUNTERSPELL",
+   "severs": []
+  },
+  {
+   "card": "Goldspan Dragon",
+   "kind": "single_consumer",
+   "event": "COUNTERSPELL",
+   "severs": []
   }
  ],
  "coverage": {
@@ -16238,27 +17326,23 @@
   "partial": [
    "Ancient Gold Dragon",
    "Asceticism",
-   "Atsushi, the Blazing Sky",
+   "Black Market Connections",
    "Boros Charm",
    "Breaching Dragonstorm",
-   "Crux of Fate",
    "Deflecting Swat",
-   "Drakuseth, Maw of Flames",
    "Glorybringer",
    "Hellkite Courser",
-   "Herald's Horn",
-   "Mithril Coat",
+   "Rivaz of the Claw",
+   "Shadrix Silverquill",
    "Sneak Attack",
    "Teferi's Protection",
    "Terror of the Peaks",
-   "Whirlwing Stormbrood // Dynamic Soar"
+   "Whirlwing Stormbrood // Dynamic Soar",
+   "Ziatora, the Incinerator"
   ],
   "unmapped_forge_names": [
-   "effect:Attach",
    "effect:ChangeTargets",
    "effect:ChangeZone",
-   "effect:DamageResolve",
-   "effect:PeekAndReveal",
    "effect:Phases",
    "effect:Regenerate",
    "effect:RollDice",
@@ -16268,10 +17352,12 @@
   ],
   "ai_remove_deck": [
    "Arcane Signet",
+   "Call the Spirit Dragons",
    "Command Tower",
    "Enlightened Tutor",
    "Farseek",
    "Gemstone Mine",
+   "Haven of the Spirit Dragon",
    "Hellkite Courser",
    "Path of Ancestry",
    "Sarkhan's Triumph",
@@ -16291,11 +17377,9 @@
     "Dragon Tempest",
     "Lathliss, Dragon Queen",
     "Miirym, Sentinel Wyrm",
-    "Panharmonicon",
     "Terror of the Peaks"
    ],
    "005": [
-    "Drakuseth, Maw of Flames",
     "Sneak Attack"
    ],
    "007": [
@@ -16305,7 +17389,6 @@
     "Terror of the Peaks"
    ],
    "009": [
-    "Gadrak, the Crown-Scourge",
     "Glorybringer",
     "Sneak Attack"
    ]

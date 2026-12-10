@@ -4,7 +4,7 @@
 
 <!-- ctx:gen summary -->
 - **Commander:** [The Ur-Dragon](https://manamap.seanmacrae.com/viz/index.html?cards=The+Ur-Dragon)
-- **Version:** VNone + uncommitted edits · **status:** sleeved since 2026-09-20
+- **Version:** v1.4.0 (V7) · **status:** sleeved since 2026-12-10
 - **Colours:** WUBRG · **lands:** 35 · **bracket floor:** 3 (Upgraded) · **DTI:** 35/96 → B3 (deckcheck.co, 2026-10-18, 1 reading) — older list
 - **Combos:** 1 known line (0 infinite, 0 two-card) · 82 one card short
 - **Links:** [deck page](https://manamap.seanmacrae.com/viz/deck.html?deck=ur-dragon) · [on the map](https://manamap.seanmacrae.com/viz/index.html?deck=ur-dragon)
@@ -94,7 +94,7 @@ A five-colour base with a lot of untapped duals. Special ones: [Cavern of Souls]
 - **DeckCheck (external, dated):** 35/96 → bracket 3, as of 2026-10-18 — an older list
 - **Proven lines:** 8 of 9 stack scenario(s) checker-passed (✓)
 - **The goldfish — one instrument.** It reads 86 of 97 distinct cards (1 DARK, 10 invisible); no blockers, no removal, no opponents. Its figures below are inputs to a study, never the call.
-Goldfish, 10,000 seeded games, measured on the working list (uncommitted). Each group below is the share of games that have DRAWN it by turn six. No blockers and no removal: read board quality with care.
+Goldfish, 10,000 seeded games, measured on v1.4.0 (V7), 2026-12-10. Each group below is the share of games that have DRAWN it by turn six. No blockers and no removal: read board quality with care.
 
 - share of seeded games where the commander was CAST by turn six: **44%**
 - MEDIAN turn the goldfish kills on, not the mean: **turn 7**
@@ -159,6 +159,8 @@ The pilot's own words are the source here. The record above has the tally. Games
 ## Change history
 
 <!-- ctx:gen history -->
+- **v1.4.0 · V7** (2026-12-10) — in: Black Market Connections, Call the Spirit Dragons, Eladamri's Call, Galazeth Prismari, Haven of the Spirit Dragon, Inspiring Vantage, Mox Jasper, Neriv, Heart of the Storm …; out: Atsushi, the Blazing Sky, Canopy Vista, Crux of Fate, Delighted Halfling, Dragonlord's Servant, Drakuseth, Maw of Flames, Forest, Gadrak, the Crown-Scourge …. _spirit-v1 merged: Call the Spirit Dragons, Dragons of every colour, Tiamat sooner_
+  - merge `spirit-v1`: objective kill_by_10 read **met** — pilot 2026-11-27: 'maintaining our sharp, flying, targeted damage, flaming fireball strategy!!!' -- the main plan must hold (kill by turn ten at v1.3.0's level,
 - **v1.3.0 · V6** (2026-09-20) — in: Asceticism, Mithril Coat, Steel Hellkite, Stubborn Denial, Transcendent Dragon, Whirlwing Stormbrood // Dynamic Soar; out: Radiant Destiny, Return of the Wildspeaker, Rishkar's Expertise, Sarkhan, Fireblood, Utvara Hellkite, Worldly Tutor
   - merge `final-v2`: objective kill_by_8 read **not met** — The pilot has sleeved the cards and directed the merge.
   - played 1: 1W 0L

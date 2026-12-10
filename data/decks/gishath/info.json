@@ -14,12 +14,10 @@
   "size": 100,
   "lands": 36,
   "status": {
-    "complete": 14,
+    "complete": 16,
     "of": 19,
     "stale": [
       "frame",
-      "engine",
-      "tutors",
       "prose"
     ],
     "older_model": [],
@@ -3102,7 +3100,7 @@
   ],
   "handbook": {
     "list_sha": "e8891c143f64",
-    "list_version": null,
+    "list_version": 7,
     "prose": {
       "written_for": "d58a86fb1182",
       "current": false,
@@ -3114,9 +3112,9 @@
       "version": 6
     },
     "tutors": {
-      "written_for": "d58a86fb1182",
-      "current": false,
-      "version": 6
+      "written_for": "e8891c143f64",
+      "current": true,
+      "version": 7
     },
     "read": {
       "written_for": "b394917f7b1b",
@@ -3634,12 +3632,12 @@
     "top": []
   },
   "paper": {
-    "version": 6,
-    "sha": "94381e12b01d",
-    "decklist_sha256": "d58a86fb118247cd6bde75b3694d2f449127ad54e57db553f60b4598cb1d77cb",
-    "built_at": "2026-11-06",
-    "note": "proxies in sleeves 2026-11-06; unowned cards to order",
-    "release": "v1.2.0"
+    "version": 7,
+    "sha": "234764d57a52",
+    "decklist_sha256": "e8891c143f64e3133aeefd6e2e46320f4823a0201a27aab4431dba5611387a74",
+    "built_at": "2026-12-10",
+    "note": "in the sleeves 2026-12-10 -- pilot: 'both gishath and ur-dragon branches were just sleeved'",
+    "release": "v1.3.0"
   },
   "record": {
     "games": 3,
@@ -4048,18 +4046,19 @@
   },
   "engine": {
     "v": 2,
-    "thesis": "Cast an eight-mana Gishath off a dork-and-land ramp base, make one hit land, and let the reveal put Dinosaurs onto the battlefield in batches whose entry triggers pay in cards and bodies, until a committed trampling alpha ends it by commander damage.",
+    "thesis": "Eight mana buys one hasty, trampling swing: every point Gishath lands flips a card, every Dinosaur flipped arrives for free, and each arrival is now a card off The Great Henge and a dead artifact or enchantment off Aura Shards, while Chimil keeps discovering on the turns he cannot connect.",
     "critic": "pass",
-    "reading_stale": true,
-    "lines": 24,
-    "verified_lines": 1,
+    "reading_stale": false,
+    "lines": 22,
+    "verified_lines": 0,
     "components": 7,
     "spof": [
       "Intrepid Paleontologist",
       "Curious Altisaur"
     ],
     "readers": {
-      "forge": 93
+      "forge": 95,
+      "goldfish": 1
     }
   },
   "diagnosis": {
@@ -4089,33 +4088,38 @@
   "open_questions": [
     {
       "from": "engine",
-      "question": "Re-resolve stack 001's connect on a reveal drawn only from this 99 (e.g. Regisaur Alpha, Vaultborn Tyrant, Palani's Hatcher, Earthshaker Dreadmaw) with Pantlaza and Garruk's Uprising out.",
+      "question": "Resolve a connect on THIS 99: Gishath deals 7 with The Great Henge, Aura Shards, Garruk's Uprising and Pantlaza out, and the reveal holds only cards in the list (for example Regisaur Alpha, Vaultborn Tyrant, Crested Herdcaller, Earthshaker Dreadmaw). How many Henge draws, Shards triggers and Uprising draws, in what order, and does the Herdcaller and Alpha token draw nothing off the Henge?",
       "settled_by": "resolve-stack"
     },
     {
       "from": "engine",
-      "question": "With Roaming Throne named Dinosaur, does Gishath's combat-damage trigger trigger an additional time (a second reveal off one hit), and how does Pantlaza's 'do this only once each turn' interact with Throne's extra trigger?",
+      "question": "With Roaming Throne named Dinosaur, does Gishath's combat-damage trigger trigger an additional time (two reveals off one hit), and how does Pantlaza's once-each-turn clause meet the extra trigger?",
       "settled_by": "resolve-stack"
     },
     {
       "from": "engine",
-      "question": "Berserkers' Onslaught (or Akroma's Will's double-strike mode, or Boros Charm's) on an attacking Gishath: two combat damage steps and two reveals? Do Dinosaurs revealed in the first-strike step (Devil Dinosaur, Regal Imperiosaur) raise the regular-step hit and so the second reveal?",
+      "question": "Berserkers' Onslaught (or Akroma's Will, or Boros Charm) on an attacking Gishath: two combat damage steps and two reveals? Do Dinosaurs dropped in the first-strike step (Devil Dinosaur, Regal Imperiosaur) raise the second hit, and do they attack?",
       "settled_by": "resolve-stack"
     },
     {
       "from": "engine",
-      "question": "Re-resolve stack 004 without Ripjaw Raptor: Blasphemous Act with Temple Altisaur, Wrathful Raptors and Gishath out.",
+      "question": "Chimil's end-step discover 5 into a Dinosaur: it is cast, not put. Confirm the entry pays Henge, Shards and Uprising at the end step, that Pantlaza's once-a-turn is spent if it already fired in combat, and what 'can't be countered' covers for a spell cast off discover.",
       "settled_by": "resolve-stack"
     },
     {
       "from": "engine",
-      "question": "Does the goldfish read Roaming Throne's trigger doubling on Gishath's reveal, and Berserkers' Onslaught's double strike as two reveals? model-coverage lists both as 'seen' on bodies/combat/target, which does not say either effect is modelled.",
+      "question": "Teach the registry: (a) DISCOVER as a producer of CAST and of an entry or a card in hand; (b) The Great Henge's trigger as ETB of a nontoken creature you control, not TOKEN(you); (c) Gishath's reveal as a put onto the battlefield (ETB), with Gishath a COMBAT_DAMAGE consumer; (d) Quartzwood Crasher's filter as COMBAT_DAMAGE by a trampler, not DAMAGE; (e) static:Panharmonicon, effect:BecomeMonarch, effect:SetState; (f) a Forge-script reading for Ghalta the Unstoppable.",
+      "settled_by": "parser"
+    },
+    {
+      "from": "engine",
+      "question": "Does the goldfish read The Great Henge's draw per arriving creature, Chimil's end-step discover, and Ghalta the Unstoppable's team trample? goldfish_targets already lists the Henge in the payoff group; Chimil and Ghalta are in no group. Its _route_note still describes the one-sided wipe (stack 004, Blasphemous Act plus Temple Altisaur), a line this list no longer has.",
       "settled_by": "goldfish"
     },
     {
       "from": "engine",
-      "question": "Nature's Lore, Three Visits and Skyshroud Claim are 'invisible' in model-coverage (no channel reads them) yet sit in the required 'Ramp or fixing drawn' group. Are they modelled as land drops at all?",
-      "settled_by": "goldfish"
+      "question": "engine-facts reports 4 verified pairings across 2 passing stacks (001 and 004, stamped on Gishath with Garruk's Uprising and Pantlaza, and with Blasphemous Act), while both boards hold departed cards and 004 is the Altisaur and Raptors wipe. Should a stack whose board names a card outside the list still stamp a pairing?",
+      "settled_by": "diagnose"
     },
     {
       "from": "diagnosis",
@@ -4185,7 +4189,7 @@
     "stale": true,
     "ran_on_decklist_sha256": "b394917f7b1bafafc993cbfb8199c4dd3b6349a818e561c58d0aea31c50a4e92",
     "ran_on_version": 4,
-    "current_version": null,
+    "current_version": 7,
     "runs_on_current_list": 0,
     "games": 40,
     "wins": 15,
@@ -4325,14 +4329,13 @@
     ]
   },
   "next": [
-    "stale: frame, engine, tutors, prose — regenerate against the current list (`/publish-deck` sequences it)",
-    "decklist.txt differs from every committed version — commit it so the log can stamp games against a version (`deck-version` will then show it)",
+    "stale: frame, prose — regenerate against the current list (`/publish-deck` sequences it)",
+    "DeckCheck copy is V6, sleeved is V7 — `manamap pilot deck-export gishath --format moxfield`, paste it on DeckCheck, then `manamap pilot deck-link gishath deckcheck <url>`",
     "DTI (2026-11-06) describes an older list — scan on DeckCheck, then `manamap pilot deckcheck gishath --write`",
     "1 logged game(s) not yet debriefed (003) — `/debrief gishath`",
     "study 020 is open: cascade and discover in Gishath — pilot after Oliver's Gruul cascade d — `manamap pilot study gishath call 020 …`, then `install`",
     "diagnosis.json describes an older list — `/diagnose-deck gishath`",
-    "engine.json's reading was written for another list — `/engine-reading gishath` rewrites it over the computed graph",
-    "open questions routed: diagnose ×2, goldfish ×4, research-strategy ×2, resolve-stack ×10"
+    "open questions routed: diagnose ×3, goldfish ×3, parser ×1, research-strategy ×2, resolve-stack ×10"
   ],
   "_note": "Written by `deck-info --write`. The version block is deliberately absent: it is a git walk, and a committed copy is one commit behind forever. The deck page reads versions.json instead."
 }

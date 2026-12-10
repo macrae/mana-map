@@ -4,7 +4,7 @@
 
 <!-- ctx:gen summary -->
 - **Commander:** [Gishath, Sun's Avatar](https://manamap.seanmacrae.com/viz/index.html?cards=Gishath%2C+Sun%27s+Avatar)
-- **Version:** VNone + uncommitted edits · **status:** sleeved since 2026-11-06
+- **Version:** v1.3.0 (V7) · **status:** sleeved since 2026-12-10
 - **Colours:** WRG · **lands:** 36 · **bracket floor:** 3 (Upgraded) · **DTI:** 36/96 → B3 (deckcheck.co, 2026-11-06, 2 readings) — older list
 - **Combos:** 0 known lines (0 infinite, 0 two-card) · 32 one card short
 - **Links:** [deck page](https://manamap.seanmacrae.com/viz/deck.html?deck=gishath) · [on the map](https://manamap.seanmacrae.com/viz/index.html?deck=gishath)
@@ -96,7 +96,7 @@ Green first. [Secluded Courtyard](https://manamap.seanmacrae.com/viz/index.html?
 - **DeckCheck (external, dated):** 36/96 → bracket 3, as of 2026-11-06 — an older list
 - **Proven lines:** 5 of 5 stack scenario(s) checker-passed (✓)
 - **The goldfish — one instrument.** It reads 86 of 96 distinct cards (3 DARK, 7 invisible); no blockers, no removal, no opponents. Its figures below are inputs to a study, never the call.
-Goldfish, 10,000 seeded games, measured on the working list (uncommitted). Each group below is the share of games that have DRAWN it by turn six. No blockers and no removal: read board quality with care.
+Goldfish, 10,000 seeded games, measured on v1.3.0 (V7), 2026-12-10. Each group below is the share of games that have DRAWN it by turn six. No blockers and no removal: read board quality with care.
 
 - share of seeded games where the commander was CAST by turn six: **49%**
 - MEDIAN turn the goldfish kills on, not the mean: **turn 7**
@@ -153,6 +153,8 @@ The logged games all come before v1.3.0. The Record block has the count. The pil
 ## Change history
 
 <!-- ctx:gen history -->
+- **v1.3.0 · V7** (2026-12-10) — in: Aura Shards, Chimil, the Inner Sun, Crested Herdcaller, Dinosaur Egg, Etali, Primal Conqueror // Etali, Primal Sickness, Ghalta the Unstoppable, Hidden Nursery, Kogla and Yidaro …; out: Arcane Signet, Hunting Velociraptor, Pugnacious Hammerskull, Sunfrill Imitator, Temple Altisaur, Thrashing Brontodon, Worldly Tutor, Wrathful Raptors. _chimil-v1 merged: Chimil, Henge, Ghalta, Kogla, Etali, Aura Shards and the discover package_
+  - merge `chimil-v1`
 - **v1.2.0 · V6** (2026-11-06) — in: Ancient Ziggurat, Atzocan Seer, Berserkers' Onslaught, Brushland, Cavern of Souls, Copperline Gorge, Devil Dinosaur, Drover of the Mighty …; out: Belbe's Portal, Bloodstained Mire, Descendants' Path, Forbidden Orchard, Hunter's Insight, Krosan Verge, Molten Echoes, Monster Manual …. _jurassic-v1: creatures through and through, Purphoros and Molten Echoes out, mana creatures and fixing in_
   - merge `jurassic-v1` — played on printed proxies sleeved; the pilot asked for the release 2026-11-06; the unowned cards are on the order list
 - **v1.1.0 · V5** (2026-09-20) — in: Arid Mesa, Bloodstained Mire, Bloom Tender, Hunting Velociraptor, Molten Echoes, Purphoros, God of the Forge, Savage Order, Savage Stomp …; out: Alpine Meadow, Arctic Treeline, Austere Command, Beast Within, Boros Signet, Clifftop Retreat, Commercial District, Enlarge …

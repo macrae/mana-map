@@ -1,64 +1,10 @@
 {
   "slug": "gishath",
-  "assessment": "Five tutors, split by where the card lands. Worldly Tutor, Congregation at Dawn and Enlightened Tutor put it on top of your library; all three are instants, so the card is your next draw if you cast them at the end step before your turn, or the first card of Gishath's reveal if you cast them in combat before damage. Huatli, Poet of Unity puts a basic land in your hand when she enters, and her saga's third chapter puts any Dinosaur card in your hand two turns after you flip her. Natural Order is the one that puts a body straight onto the battlefield: sacrifice a green creature, and a green creature card from the library arrives at sorcery speed.\n\nMost wishes answer the climb. Gishath is on the battlefield by turn six in 40.5% of 10,000 goldfish games, mean cast turn 6.706, and not by turn ten in 1,396. Knight of the Stampede and Otepec Huntmaster are reachable by the creature tutors; Urza's Incubator only by Enlightened Tutor.\n\nThe second use is the reveal. 28 of the 99 are Dinosaur creature cards, so a seven-damage hit shows about two. Worldly Tutor and Congregation at Dawn cast after your draw step decide what the first cards are.\n\nThe third is Natural Order, which skips the climb: off a mana creature it puts Vaultborn Tyrant, Carnage Tyrant or a Ghalta onto the battlefield as early as turn three. Any green creature pays for it; the cheap ones to give up are the six mana creatures, Selvala, Huatli and Knight of the Stampede, and green tokens (Palani's Hatcher's Eggs, Regisaur Alpha's 3/3, the saga's 3/3s). Its targets must be green: Temple Altisaur, Wrathful Raptors, Trumpeting Carnosaur, Etali, Bonehoard Dracosaur, Bronzebeak Foragers and Kinjalli's Sunwing are out of its reach.",
+  "assessment": "Four tutors, split by where the card lands. Congregation at Dawn and Enlightened Tutor put it on top of your library; both are instants, so the card is your next draw if you cast them at the end step before your turn, and Congregation's creatures are the first cards of Gishath's reveal if you cast it in combat before damage. Huatli, Poet of Unity puts a basic land in your hand when she enters, and her saga's third chapter puts any Dinosaur card in your hand two turns after you flip her. Natural Order is the one that puts a body straight onto the battlefield: sacrifice a green creature, and a green creature card from the library arrives at sorcery speed.\n\nMost wishes answer the climb. Gishath is cast by turn six in 48.9% of 10,000 goldfish games, mean cast turn 6.498, and not by turn ten in 766. Knight of the Stampede is reachable by Congregation at Dawn and Natural Order, Otepec Huntmaster by Congregation alone, Urza's Incubator only by Enlightened Tutor. No tutor here finds one creature for one mana any more; Congregation at three is the cheapest way to a named creature.\n\nThe second use is the reveal. 27 of the 99 are Dinosaur creature cards, so seven revealed cards hold about two by plain arithmetic (7 x 27/99). Congregation at Dawn cast after your draw step decides what the first three are.\n\nThe third is Natural Order, which skips the climb: off a mana creature it puts Vaultborn Tyrant, Carnage Tyrant or a Ghalta onto the battlefield as early as turn three. Any green creature pays for it; the cheap ones to give up are the six mana creatures, Selvala, Huatli, Knight of the Stampede, Dinosaur Egg and green tokens (Palani's Hatcher's Eggs, the 3/3s from Regisaur Alpha, Crested Herdcaller and the saga). Its targets must be green: Trumpeting Carnosaur, both Etalis, Bonehoard Dracosaur, Bronzebeak Foragers and Kinjalli's Sunwing are out of its reach.\n\nEnlightened Tutor's list grew in v1.3.0. Aura Shards, The Great Henge and Chimil, the Inner Sun joined it, and two of its four wishes below are new.",
   "tutors": [
     {
-      "card": "Worldly Tutor",
-      "notes": "The card goes on top, so cast in your main phase it is a turn of warning. Cast it at the end step before your turn to draw it, or in your own combat to aim the reveal. Two more calls: Selvala, Heart of the Wilds when the climb has stalled with a big body already out, since she taps for X equal to your greatest power; and Thrashing Brontodon when a lock piece is the problem.",
-      "targets": [
-        {
-          "scenario": "End step before your third turn, one green source untapped. Your hand is lands and Dinosaurs at four and five mana, and nothing in hand or on the battlefield makes a Dinosaur cheaper.",
-          "fetch": "Knight of the Stampede",
-          "why": "Buy the discount. Knight takes {2} off every Dinosaur spell you cast, Gishath from the command zone included, and Otepec Huntmaster and Urza's Incubator stack on top of it. The cost reducer group is drawn by turn six in 52.5% of games, mean turn 3.827; this tutor is the second copy of it.",
-          "citations": [
-            {
-              "rule": "strategy:deckbuilding.redundancy-vs-tutors",
-              "quote": "essentially an additional copy of any card in our deck"
-            }
-          ]
-        },
-        {
-          "scenario": "Gishath is attacking and unblocked, blockers have been declared, and you hold {G}. Your draw step and Bonehoard Dracosaur's upkeep exile are behind you.",
-          "fetch": "Earthshaker Dreadmaw",
-          "why": "Aim the reveal. The tutored card is the first of the cards he reveals, so one of the roughly two expected Dinosaurs is now a chosen one. Dreadmaw counts every other Dinosaur you control on resolution, Gishath and anything that entered with it included. Cast it before your draw step and you draw it instead, which is the other wish. Whether a reveal of this list's cards resolves the way stack 001's did needs a stack scenario.",
-          "citations": [
-            {
-              "rule": "504.1",
-              "quote": "First, the active player draws a card."
-            }
-          ]
-        },
-        {
-          "scenario": "Blasphemous Act is in your hand. Two seats have gone wide, a dozen creatures across the table, and your board is three Dinosaurs and two mana creatures.",
-          "fetch": "Temple Altisaur",
-          "why": "The Act cannot be tutored, so fetch the half that can. With the Altisaur out your other Dinosaurs take 1 each from the Act and live. The Act still kills every non-Dinosaur creature you control, both mana creatures here, so cast it when the table's board is worth more than your climb. Act and Altisaur are drawn together by turn six in 2.0% of games; on this list the line needs a stack scenario.",
-          "citations": [
-            {
-              "rule": "strategy:resource-hedging.wrath-math",
-              "quote": "buy resilience instead of restraint"
-            }
-          ]
-        },
-        {
-          "scenario": "Gishath is castable next turn. The seat you will attack holds mana up every turn and has flashed in a blocker twice this game.",
-          "fetch": "Kinjalli's Sunwing",
-          "why": "The wish nobody reads. Creatures your opponents control enter tapped, and a blocker must be untapped when it is declared, so whatever they flash in during your combat stands there. Three mana, a 2/3 flyer, and the lane is open the turn he swings.",
-          "citations": [
-            {
-              "rule": "509.1a",
-              "quote": "The chosen creatures must be untapped"
-            },
-            {
-              "rule": "strategy:multiplayer.pivot-window",
-              "quote": "count the table's open mana before committing"
-            }
-          ]
-        }
-      ]
-    },
-    {
       "card": "Congregation at Dawn",
-      "notes": "You choose the order, so choose it as a schedule. Cast at the end step before your turn, card one is this turn's draw and cards two and three are the next two. It says up to three; take two when a live draw is worth more than a known one. Cast in your combat after your draw step, all three are the top of Gishath's reveal.",
+      "notes": "You choose the order, so choose it as a schedule. Cast at the end step before your turn, card one is this turn's draw and cards two and three are the next two. It says up to three; take two when a live draw is worth more than a known one. Cast in your combat after your draw step, all three are the top of Gishath's reveal. Otepec Huntmaster is red and not a Dinosaur, so this is the only tutor that reaches it. Etali, Primal Conqueror has a red front face: Natural Order cannot find it, this and the saga's third chapter can.",
       "targets": [
         {
           "scenario": "Gishath is attacking unblocked with Pantlaza, Sun-Favored and Garruk's Uprising on the battlefield. Blockers have been declared and you hold {G}{G}{W}.",
@@ -100,7 +46,7 @@
         {
           "scenario": "One seat has a stax artifact out, another an enchantment that taxes your attacks, and a third a commander you cannot block. It is the end step before your turn and you have five mana next turn.",
           "fetch": "Bronzebeak Foragers",
-          "why": "The answer package. Stack Bronzebeak Foragers, then Thrashing Brontodon, then Tranquil Frillback. Foragers exiles up to one nonland permanent from each opponent when it enters, until it leaves; Brontodon sits on the battlefield as a {1} instant-speed answer to an artifact or enchantment; Frillback destroys one more on entry. Every answer to a lock piece in this deck is a creature, so this is how you get three.",
+          "why": "The answer package. Stack Bronzebeak Foragers, then Kogla and Yidaro, then Tranquil Frillback. Foragers exiles up to one nonland permanent from each opponent when it enters, until it leaves. Kogla and Yidaro is two answers in one card: from hand, {2}{R}{G} and a discard destroy an artifact or enchantment, shuffle it back and draw; cast for six, it fights a creature you don't control. Frillback destroys one artifact or enchantment for each {G} you add, up to three. Aura Shards is the one answer to a lock piece that is not a creature, and this tutor cannot find it.",
           "citations": [
             {
               "rule": "strategy:threat-assessment.resource-denial",
@@ -112,7 +58,7 @@
     },
     {
       "card": "Enlightened Tutor",
-      "notes": "Your only wish for a noncreature permanent, and it reaches seven: Sol Ring, Arcane Signet, Urza's Incubator, Roaming Throne, Mirari's Wake, Garruk's Uprising and Berserkers' Onslaught. None is a Dinosaur creature card, so never leave one on top for the reveal: it only spends a revealed slot. Cast it at the end step before your turn. Mirari's Wake is the call when a creature wipe has taken the dorks and you have seven lands: one extra mana per land, and it survives the next wipe.",
+      "notes": "Your only wish for a noncreature permanent, and it reaches nine: Aura Shards, Berserkers' Onslaught, Chimil, the Inner Sun, Garruk's Uprising, Mirari's Wake, Roaming Throne, Sol Ring, The Great Henge and Urza's Incubator. None is a Dinosaur creature card, so never leave one on top for the reveal: it only spends a revealed slot. Cast it at the end step before your turn. Three more calls. Mirari's Wake when a creature wipe has taken the dorks and you have seven lands: one extra mana per land, and it survives the next wipe. Chimil, the Inner Sun when a counterspell seat has stopped Gishath once: six mana, your spells can't be countered, and it discovers 5 at each of your end steps. Roaming Throne with Vaultborn Tyrant and Earthshaker Dreadmaw in hand: name Dinosaur and their enters triggers, and Trumpeting Carnosaur's discover, trigger an additional time.",
       "targets": [
         {
           "scenario": "End step before your third turn, one white source untapped. Your hand is Dinosaurs at four and five mana and no cost reducer has shown.",
@@ -127,8 +73,8 @@
         },
         {
           "scenario": "Your hand is empty after a long game. You control a 6/6 and lands, and the next three draws are what you have.",
-          "fetch": "Garruk's Uprising",
-          "why": "Turn the next bodies into cards. It draws on entry if you control a creature with power 4 or more, gives your creatures trample, and draws again for each power-4 creature that enters, revealed ones included. An enchantment survives a creature wipe.",
+          "fetch": "The Great Henge",
+          "why": "Turn the next bodies into cards. It costs {X} less where X is the greatest power among your creatures, so with the 6/6 out it is {1}{G}{G}. It taps for {G}{G} the turn it lands, and every nontoken creature that enters after it gets a +1/+1 counter and draws a card, revealed Dinosaurs included. An artifact survives a creature wipe. With nothing above power 4 out it costs five or more; fetch Garruk's Uprising then, three mana, a card for each power-4 creature that enters.",
           "citations": [
             {
               "rule": "strategy:resource-hedging.wrath-math",
@@ -152,13 +98,13 @@
           ]
         },
         {
-          "scenario": "Vaultborn Tyrant and Earthshaker Dreadmaw are in hand, Gishath is on the battlefield, and you have four mana to spare this turn.",
-          "fetch": "Roaming Throne",
-          "why": "The wish nobody sees. Name Dinosaur, and a triggered ability of another Dinosaur you control triggers an additional time: Vaultborn's draw and life, Dreadmaw's draw, Trumpeting Carnosaur's discover. A 4/4 with ward {2} that survives your own Act under Temple Altisaur. The extra trigger on Gishath's reveal and on Pantlaza's once-a-turn discover needs a stack scenario.",
+          "scenario": "Two seats sit behind lock pieces: a stax artifact on one side, an enchantment that taxes your attacks on the other. Gishath is on the battlefield and cannot profitably swing, you hold two creatures, and one white source is untapped at the end step before your turn.",
+          "fetch": "Aura Shards",
+          "why": "Whenever a creature you control enters, you may destroy target artifact or enchantment. Draw it, cast it for three, then cast the creatures: each one is a destroy, and so is each token. The part nobody counts is the reveal: every Dinosaur Gishath puts onto the battlefield triggers it too. It is the one answer to a lock piece in this deck that is not a creature, so a creature wipe leaves it, and it is the only one this tutor reaches; Bronzebeak Foragers, Tranquil Frillback, Kogla and Yidaro and Zacama belong to Congregation at Dawn.",
           "citations": [
             {
-              "rule": "strategy:deckbuilding.redundancy-vs-tutors",
-              "quote": "essentially an additional copy of any card in our deck"
+              "rule": "strategy:threat-assessment.resource-denial",
+              "quote": "Name your outs early"
             }
           ]
         }
@@ -166,7 +112,7 @@
     },
     {
       "card": "Natural Order",
-      "notes": "A sorcery: it never answers removal on the stack. Tap the mana creature for mana first, then sacrifice it as the cost. Zacama, Primal Calamity arrives without its land untap, because that ability checks 'if you cast it' and a put is not a cast. The creature it finds still has every 'when this enters' trigger.",
+      "notes": "A sorcery: it never answers removal on the stack. Tap the mana creature for mana first, then sacrifice it as the cost. Zacama, Primal Calamity arrives without its land untap, because that ability checks 'if you cast it' and a put is not a cast. The creature it finds still has every 'when this enters' trigger. Two more calls. Kogla and Yidaro when one creature is the problem: put onto the battlefield, it still chooses a mode and can fight a creature you don't control. Ghalta the Unstoppable instead of Ghalta, Primal Hunger when your board is wide and the blockers are many: other creatures you control have trample. Etali, Primal Conqueror is not a target: in the library it has only its red front face. Dinosaur Egg is a green creature and pays the cost; it dies doing so, and its discover is a 'when this dies' trigger.",
       "targets": [
         {
           "scenario": "Turn three. Three lands, Drover of the Mighty on the battlefield since turn two, Natural Order in hand, no Dinosaur in hand worth casting.",
@@ -220,12 +166,12 @@
     },
     {
       "card": "Huatli, Poet of Unity // Roar of the Fifth People",
-      "notes": "Two searches. On entry she finds a basic land: 7 Forest, 2 Mountain and 1 Plains in the 99. Flipped for {3}{R/W}{R/W} at sorcery speed she becomes a saga: two 3/3 Dinosaurs, then your creatures tap for {R}, {G} or {W}, then any Dinosaur card to hand, then double strike and trample for your Dinosaurs. Chapter three comes two turns after the flip.",
+      "notes": "Two searches. On entry she finds a basic land: 4 Forest, 2 Mountain and 1 Plains in the 99. Flipped for {3}{R/W}{R/W} at sorcery speed she becomes a saga: two 3/3 Dinosaurs, then your creatures tap for {R}, {G} or {W}, then any Dinosaur card to hand, then double strike and trample for your Dinosaurs. Chapter three comes two turns after the flip. The basic follows the hand: in log 002 you sat on double-green Dinosaurs with no green, and a hand like that takes the Forest.",
       "targets": [
         {
           "scenario": "Huatli enters on turn three off green mana. Your lands make green and white, no red source is out, and Otepec Huntmaster is in hand.",
           "fetch": "Mountain",
-          "why": "Fetch the colour most often missing. Red reads 0.548 on curve from lands alone and 0.694 with rocks and dorks, the lowest of the three. Otepec Huntmaster and Itzquinth want red on turn two or three.",
+          "why": "Fetch the colour this hand is missing. Red is also the colour the mana base is shortest on: 0.61 on curve from lands alone and 0.718 with rocks and dorks, the lowest of the three. Otepec Huntmaster and Itzquinth want red on turn two or three.",
           "citations": [
             {
               "rule": "strategy:deckbuilding.mana-base.color-sources",
@@ -257,8 +203,8 @@
         },
         {
           "scenario": "Chapter three triggers. A seat has a creature that wins the game if it attacks next turn, and you will have six mana.",
-          "fetch": "Trumpeting Carnosaur",
-          "why": "The wish that is also removal. From hand, {2}{R} and a discard deal 3 to a creature or planeswalker at instant speed; cast instead, it is a 7/6 trampler that discovers 5. Hold it, and you choose which it is once you see their turn.",
+          "fetch": "Kogla and Yidaro",
+          "why": "The wish that is also removal. Six mana on your turn: a 7/7 that fights the creature when it enters, before it ever attacks. If the problem turns out to be an artifact or enchantment instead, {2}{R}{G} and a discard destroy it from hand, shuffle Kogla and Yidaro back and draw you a card. Trumpeting Carnosaur is the fetch when 3 damage is enough and you want it at instant speed: {2}{R} and a discard.",
           "citations": [
             {
               "rule": "strategy:threat-assessment.answer-economy",
@@ -270,11 +216,11 @@
     }
   ],
   "gaps": [
-    "No tutor finds an instant or a sorcery. Blasphemous Act, Overwhelming Stampede, Rydia's Return and all five protection spells (Akroma's Will, Boros Charm, Eerie Interlude, Flawless Maneuver, Heroic Intervention) are unreachable. Hold the Act and fetch Temple Altisaur, never the reverse.",
-    "Every passing stack in this deck names at least one card v1.2.0 no longer runs, so no wish above rests on a verified line for this list. Needs a stack scenario: a Congregation-loaded reveal drawn only from this 99 (Earthshaker Dreadmaw, Vaultborn Tyrant, Regisaur Alpha with Pantlaza and Uprising out); Roaming Throne's extra trigger on Gishath and on Pantlaza; Berserkers' Onslaught as two reveals; Blasphemous Act under Temple Altisaur and Wrathful Raptors on this list's board; Natural Order into Vaultborn Tyrant.",
-    "Natural Order's targets must be green. Ten creatures in the 99 are not: Bonehoard Dracosaur, Bronzebeak Foragers, Etali, Hunting Velociraptor, Kinjalli's Sunwing, Otepec Huntmaster, Roaming Throne, Temple Altisaur, Trumpeting Carnosaur, Wrathful Raptors.",
-    "Read the unassisted goldfish figure for the Act-plus-Altisaur row (2.0% by turn six). Only the Altisaur half is tutorable; this guide has not checked whether the assisted figure (3.8%) credits a tutor for the Act half.",
-    "Three tutors deliver to the top of the library, so against a seat holding sweeper or discard mana the card can die in transit. Cast the instants at the end step before your turn to cut that exposure to your draw step. Forge has not seen v1.2.0, so no wish here has been watched in a game."
+    "No tutor finds an instant or a sorcery. Blasphemous Act, Overwhelming Stampede, Rydia's Return, Rishkar's Expertise, Swords to Plowshares, Path to Exile and all five protection spells (Akroma's Will, Boros Charm, Eerie Interlude, Flawless Maneuver, Heroic Intervention) are unreachable.",
+    "Every passing stack in this deck names at least one card v1.3.0 no longer runs, so no wish above rests on a verified line for this list. Needs a stack scenario: a Congregation-loaded reveal drawn only from this 99 (Earthshaker Dreadmaw, Vaultborn Tyrant, Regisaur Alpha with Pantlaza and Uprising out); Aura Shards across a reveal of several Dinosaurs; Roaming Throne's extra trigger on Gishath and on Pantlaza; Berserkers' Onslaught as two reveals; Natural Order into Vaultborn Tyrant; Dinosaur Egg sacrificed to Natural Order, and what its discover reads.",
+    "Natural Order's targets must be green. Eight creatures in the 99 are not: Bonehoard Dracosaur, Bronzebeak Foragers, Etali, Primal Conqueror (red front face), Etali, Primal Storm, Kinjalli's Sunwing, Otepec Huntmaster, Roaming Throne, Trumpeting Carnosaur.",
+    "No figure in this guide measures a tutor. The goldfish figures quoted are the commander's cast turn and the colour-on-curve read; whether the goldfish credits any of these four tutors for what they fetch has not been checked here.",
+    "Two tutors deliver to the top of the library, so against a seat with mill or a forced shuffle the card can be lost in transit. Cast the instants at the end step before your turn to cut that exposure to your draw step. No Forge record on disk carries v1.3.0's list, so no wish here has been watched in a game."
   ],
-  "decklist_sha256_prefix": "d58a86fb1182"
+  "decklist_sha256_prefix": "e8891c143f64"
 }

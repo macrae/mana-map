@@ -16,12 +16,10 @@
   "size": 100,
   "lands": 35,
   "status": {
-    "complete": 14,
+    "complete": 16,
     "of": 19,
     "stale": [
       "frame",
-      "engine",
-      "tutors",
       "prose"
     ],
     "older_model": [],
@@ -6221,7 +6219,7 @@
   ],
   "handbook": {
     "list_sha": "62c20be3485b",
-    "list_version": null,
+    "list_version": 7,
     "prose": {
       "written_for": "99419d5b9145",
       "current": false,
@@ -6233,9 +6231,9 @@
       "version": 6
     },
     "tutors": {
-      "written_for": "99419d5b9145",
-      "current": false,
-      "version": 6
+      "written_for": "62c20be3485b",
+      "current": true,
+      "version": 7
     },
     "read": {
       "written_for": "99419d5b9145",
@@ -6249,12 +6247,22 @@
             "007"
           ],
           "on_current_list": false,
-          "names_gone": []
+          "names_gone": [
+            {
+              "card": "Panharmonicon",
+              "left_at": 7
+            }
+          ]
         },
         {
           "games": [],
           "on_current_list": false,
-          "names_gone": []
+          "names_gone": [
+            {
+              "card": "Gadrak, the Crown-Scourge",
+              "left_at": 7
+            }
+          ]
         },
         {
           "games": [],
@@ -6274,7 +6282,12 @@
         {
           "games": [],
           "on_current_list": false,
-          "names_gone": []
+          "names_gone": [
+            {
+              "card": "Delighted Halfling",
+              "left_at": 7
+            }
+          ]
         },
         {
           "games": [],
@@ -6778,12 +6791,12 @@
     ]
   },
   "paper": {
-    "version": 6,
-    "sha": "9011c637301e",
-    "decklist_sha256": "99419d5b9145729b8c8fc3fd58c8e7bc5de71e6ba5af37ba4436c0ab84525170",
-    "built_at": "2026-09-20",
-    "note": "V6 sleeved 2026-09-20 — the protection package (Stubborn Denial, Mithril Coat, Asceticism, Steel Hellkite, Transcendent Dragon, Whirlwing Stormbrood), Hellkite Courser kept, a Forest to a Mountain",
-    "release": "v1.3.0"
+    "version": 7,
+    "sha": "739422b5e8a5",
+    "decklist_sha256": "62c20be3485b8c5e2e9e23c2c935befcce5fbd91bdb5f05c7b231b40e711577a",
+    "built_at": "2026-12-10",
+    "note": "in the sleeves 2026-12-10 -- pilot: 'both gishath and ur-dragon branches were just sleeved'",
+    "release": "v1.4.0"
   },
   "record": {
     "games": 7,
@@ -7249,11 +7262,14 @@
     "thesis": "An eminence-discounted Dragon deck whose engine is the ARRIVAL, not the attack: Miirym copies each nontoken Dragon that arrives, and Terror of the Peaks, Dragon Tempest and Scourge of Valkas price every arrival in damage — a cascade the passing stacks resolve from an assembled board, while the turn that puts two discounted Dragons down to build it is the model's claim, not a verified line. V6 bought a response suite four of whose six additions are castable at instant speed as printed, and two of those four are flash Dragons whose own entry is an arrival; Whirlwing Stormbrood's flash grant and Sneak Attack's unrestricted activation are the main doors for any other Dragon off your own turn — Chaos Warp on your own permanent and Transcendent Dragon's free cast of a countered Dragon spell (CR 608.2g) are narrower ones — and none of it is verified.",
     "critic": "pass",
     "reading_stale": true,
-    "lines": 7,
+    "lines": 10,
     "verified_lines": 2,
-    "components": 6,
+    "components": 5,
     "spof": [
-      "Firespitter Whelp"
+      "Firespitter Whelp",
+      "Roiling Dragonstorm",
+      "Stubborn Denial",
+      "Goldspan Dragon"
     ],
     "readers": {
       "forge": 97
@@ -7469,7 +7485,7 @@
     "stale": true,
     "ran_on_decklist_sha256": "7095f2d8d637b35302679123a6a47ebc7b5db94055822cb609e2680057b2bcd2",
     "ran_on_version": 4,
-    "current_version": null,
+    "current_version": 7,
     "runs_on_current_list": 0,
     "games": 40,
     "wins": 12,
@@ -7596,8 +7612,8 @@
     ]
   },
   "next": [
-    "stale: frame, engine, tutors, prose — regenerate against the current list (`/publish-deck` sequences it)",
-    "decklist.txt differs from every committed version — commit it so the log can stamp games against a version (`deck-version` will then show it)",
+    "stale: frame, prose — regenerate against the current list (`/publish-deck` sequences it)",
+    "DeckCheck copy is V6, sleeved is V7 — `manamap pilot deck-export ur-dragon --format moxfield`, paste it on DeckCheck, then `manamap pilot deck-link ur-dragon deckcheck <url>`",
     "DTI (2026-10-18) describes an older list — scan on DeckCheck, then `manamap pilot deckcheck ur-dragon --write`",
     "diagnosis.json describes an older list — `/diagnose-deck ur-dragon`",
     "engine.json's reading was written for another list — `/engine-reading ur-dragon` rewrites it over the computed graph",
