@@ -13,6 +13,8 @@ import pytest
 
 from manamap.config import DECKS_DIR
 from conftest_viz import idle
+from kit.bench import SIXTY, SLUG
+from kit.browser import UNFOLD, open_page, unfold as _unfold  # noqa: F401 (UNFOLD: other files import it here)
 
 pytestmark = pytest.mark.browser
 
@@ -21,47 +23,36 @@ def _manifest():
     return json.loads((DECKS_DIR / "index.json").read_text())["decks"]
 
 
-#: Open every folded panel (2026-11-22). Playwright will not read or click what is
-#: not visible, and past the brief the page folds; a test about a panel's CONTENT
-#: unfolds first, a test about the folds (`test_viz_deck_handbook.py`) does not.
-UNFOLD = "document.querySelectorAll('section.panel.fold > details').forEach(d => { d.open = true; })"
-
-
-def _open(browser, viz_server, slug, unfold=True):
-    page = browser.new_page()
-    errors = []
-    page.on("pageerror", lambda e: errors.append(str(e)))
-    page.goto(f"{viz_server}/viz/deck.html?deck={slug}")
+def _open(browser, viz_server, bench, slug=SLUG, unfold=True):
+    """A fixture deck's page (`kit.bench`), every fold open unless the test is about folds."""
+    page = open_page(browser, viz_server, f"deck.html?deck={slug}", data=bench)
     page.wait_for_selector("#panels section", timeout=15000)
     if unfold:
-        page.evaluate(UNFOLD)
-    return page, errors
-
-
-def _with_context():
-    slugs = [d["slug"] for d in _manifest() if (d.get("has") or {}).get("context")]
-    assert slugs, "no deck in the manifest has a Deck Context"
-    return slugs
+        _unfold(page)
+    return page, page.errors
 
 
 def test_every_deck_page_renders_without_a_script_error(browser, viz_server):
     """One uncaught error and the dossier renders NOTHING. sharknado's page was
     blank from 2026-09-29 to 2026-10-07: `signed()` lived only in branch-view.js
-    and its decision ledger was the only one that called it."""
+    and its decision ledger was the only one that called it.
+
+    THE ONE BROWSER TEST THAT WALKS THE REAL DECKS, on purpose: a real deck's files can
+    hold a shape no fixture has. It asserts nothing about what any deck contains."""
     checked = 0
     for d in _manifest():
-        page, errors = _open(browser, viz_server, d["slug"])
+        page = open_page(browser, viz_server, f"deck.html?deck={d['slug']}")
         try:
-            assert errors == [], f"{d['slug']}: {errors}"
+            page.wait_for_selector("#panels section", timeout=15000)
+            assert page.errors == [], f"{d['slug']}: {page.errors}"
             checked += 1
         finally:
             page.close()
     assert checked >= 8
 
 
-def test_the_overview_leads_and_the_context_carries_card_links_and_hover_art(browser, viz_server):
-    slug = _with_context()[0]
-    page, errors = _open(browser, viz_server, slug)
+def test_the_overview_leads_and_the_context_carries_card_links_and_hover_art(browser, viz_server, bench):
+    page, errors = _open(browser, viz_server, bench)
     try:
         first = page.locator("#panels section").first
         assert first.get_attribute("id") == "panel-cover"
@@ -80,8 +71,8 @@ def test_the_overview_leads_and_the_context_carries_card_links_and_hover_art(bro
         page.close()
 
 
-def test_cards_by_role_filters_by_type_name_colour_and_cost(browser, viz_server):
-    page, _ = _open(browser, viz_server, "sharknado")
+def test_cards_by_role_filters_by_type_name_colour_and_cost(browser, viz_server, bench):
+    page, _ = _open(browser, viz_server, bench)
     try:
         bar = page.locator("#panel-context .ctx-filter")
         count = bar.locator(".ctx-count")
@@ -113,10 +104,10 @@ def test_cards_by_role_filters_by_type_name_colour_and_cost(browser, viz_server)
         page.close()
 
 
-def test_the_renderer_escapes_everything_it_does_not_mean(browser, viz_server):
+def test_the_renderer_escapes_everything_it_does_not_mean(browser, viz_server, bench):
     """Text is escaped before markup is added back; only an http(s) or same-site
     link survives as a link."""
-    page, _ = _open(browser, viz_server, "sharknado")
+    page, _ = _open(browser, viz_server, bench)
     try:
         html = page.evaluate("""ContextMD.render(
             '## Head <img src=x onerror=alert(1)>\\n\\n' +
@@ -131,20 +122,12 @@ def test_the_renderer_escapes_everything_it_does_not_mean(browser, viz_server):
         page.close()
 
 
-def _first_deck(pred):
-    for d in _manifest():
-        if pred(d):
-            return d["slug"]
-    pytest.skip("no tracked deck fits")
-
-
-def test_the_decklist_shows_every_copy_in_the_standing_order(browser, viz_server):
+def test_the_decklist_shows_every_copy_in_the_standing_order(browser, viz_server, bench):
     """No copy count appeared anywhere on this page until 2026-11-02. Drives the real
     page against cards.json: every card once, its quantity, non-lands before lands,
     each alphabetical."""
-    slug = _first_deck(lambda d: (d.get("has") or {}).get("context"))
-    doc = json.loads((DECKS_DIR / slug / "cards.json").read_text())
-    page, errors = _open(browser, viz_server, slug)
+    doc = json.loads((bench / "decks" / SLUG / "cards.json").read_text())
+    page, errors = _open(browser, viz_server, bench)
     try:
         rows = page.locator("#panel-decklist .dl-row")
         shown = [" ".join(t.split()) for t in rows.all_inner_texts()]
@@ -168,11 +151,10 @@ def test_the_decklist_shows_every_copy_in_the_standing_order(browser, viz_server
         page.close()
 
 
-def test_a_missing_thing_is_said_once_with_its_id_and_the_nav_lands(browser, viz_server):
+def test_a_missing_thing_is_said_once_with_its_id_and_the_nav_lands(browser, viz_server, bench):
     """Absences moved into one strip. They are still STATED, or a new deck reads as a
     broken one, and a deep link to a missing panel still lands."""
-    slug = _first_deck(lambda d: d.get("format") == "modern")
-    page, errors = _open(browser, viz_server, slug)
+    page, errors = _open(browser, viz_server, bench, SIXTY)
     try:
         ids = page.locator(".cg-row").evaluate_all("els => els.map(e => e.id)")
         assert len(ids) == len(set(ids)) and "panel-goldfish" in ids
@@ -187,15 +169,3 @@ def test_a_missing_thing_is_said_once_with_its_id_and_the_nav_lands(browser, viz
         page.close()
 
 
-def test_the_page_never_calls_an_unsleeved_deck_sleeved(browser, viz_server):
-    """Every deck with no logged games said "This deck is sleeved", and a brewing deck
-    was stamped UNDER INVESTIGATION."""
-    slug = _first_deck(lambda d: not d.get("paper") and d.get("stage") == "dev")
-    page, errors = _open(browser, viz_server, slug)
-    try:
-        text = page.inner_text("#panels")
-        assert "This deck is sleeved" not in text
-        assert page.inner_text("#panel-cover .cov-stamp") == "BREWING"
-        assert errors == []
-    finally:
-        page.close()

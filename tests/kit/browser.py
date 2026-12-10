@@ -5,6 +5,9 @@
                      files={("alpha", "info.json"): {...}},     # a deck's files; None is a 404
                      api={"diagnostics": {...}})                # a local server that answers these
 
+    page = open_page(browser, viz_server, f"deck.html?deck={SLUG}", data=bench)
+                                                                # a whole built bench (kit.bench)
+
 What it settles for every test, so no test file has to:
 
 - `decks` and `files` are served from the test, never from `data/decks/`, so a test does
@@ -58,6 +61,52 @@ def serve_decks(page, decks, files=None):
     page.route("**/data/decks/index.json*", lambda route: _json(route, {"decks": decks}))
 
 
+def serve_data(page, root, files=None):
+    """Answer every `data/decks/...` request from the folder `root` (a bench from
+    `kit.bench`), with `files` laid over it: {(slug, name): doc}, None for a 404."""
+    import mimetypes
+    from pathlib import Path
+    files = files or {}
+
+    def answer(route):
+        rel = route.request.url.split("/data/decks/", 1)[1].split("?")[0]
+        parts = rel.split("/")
+        key = (parts[0], "/".join(parts[1:]))
+        if key in files:
+            doc = files[key]
+            if doc is None:
+                return route.fulfill(status=404, body="")
+            return route.fulfill(status=200, body=doc) if isinstance(doc, str) else _json(route, doc)
+        path = Path(root) / "decks" / rel
+        if not path.is_file():
+            return route.fulfill(status=404, body="")
+        route.fulfill(status=200, body=path.read_bytes(),
+                      content_type=mimetypes.guess_type(path.name)[0] or "text/plain")
+
+    page.route("**/data/decks/**", answer)
+
+
+def overlay(page, files):
+    """Lay `files` over the REAL `data/decks/` (for the few tests still on a real deck)."""
+    def answering(doc):
+        def answer(route):
+            if doc is None:
+                return route.fulfill(status=404, body="")
+            return route.fulfill(status=200, body=doc) if isinstance(doc, str) else _json(route, doc)
+        return answer
+
+    for (slug, name), doc in files.items():
+        page.route(f"**/data/decks/{slug}/{name}*", answering(doc))
+
+
+UNFOLD = "document.querySelectorAll('section.panel.fold > details').forEach(d => { d.open = true; })"
+
+
+def unfold(page):
+    """Open every folded panel: a browser will not read or click what is not visible."""
+    page.evaluate(UNFOLD)
+
+
 def serve_api(page, api):
     """A local server that is up and answers exactly the commands in `api`."""
     page.unmocked = []
@@ -84,7 +133,7 @@ def serve_api(page, api):
     page.route("**/api/**", answer)
 
 
-def open_page(browser, viz_server, path, *, decks=None, files=None, api=None,
+def open_page(browser, viz_server, path, *, decks=None, files=None, api=None, data=None,
               viewport=None, wait=True, before=None):
     """Open `viz/<path>` and return the page once it is idle. The caller closes it."""
     page = browser.new_page(viewport=viewport or {"width": 1440, "height": 900},
@@ -98,8 +147,12 @@ def open_page(browser, viz_server, path, *, decks=None, files=None, api=None,
             page.errors.append(text)
 
     page.on("pageerror", note)
-    if decks is not None:
+    if data is not None:
+        serve_data(page, data, files)
+    elif decks is not None:
         serve_decks(page, decks, files)
+    elif files:
+        overlay(page, files)
     if api is not None:
         serve_api(page, api)
     if before:

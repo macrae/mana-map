@@ -229,7 +229,7 @@ CACHED_SKIP = "cached: unchanged since the last passing run"
 
 # `--record-run PATH`: the raw input to `manamap.suite_report` (docs/testing.md,
 # "The measured report"). Inert unless the option is given.
-pytest_plugins = ["report_plugin"]
+pytest_plugins = ["report_plugin", "kit.bench"]
 
 
 # ── THE THREE TIERS (2026-10-05) ────────────────────────────────────────

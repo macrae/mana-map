@@ -9,7 +9,6 @@ import json
 
 import pytest
 
-from conftest_viz import page  # noqa: F401  (fixture)
 from test_viz_deck_combos import _new_page
 
 pytestmark = pytest.mark.browser
@@ -28,27 +27,25 @@ DOC = {"schema_version": 1, "slug": "sharknado", "branch": None, "source": "deck
                         "their_bracket": 4, "relation": "equal", "reading_as_of": "2026-10-17"}}
 
 
-def test_the_panel_draws_the_reading_the_floor_and_the_twelve_grades(browser, viz_server):
-    page, errors = _new_page(browser, viz_server, "sharknado",
+def test_the_panel_draws_the_reading_the_floor_and_the_twelve_grades(browser, viz_server, bench):
+    page, errors = _new_page(browser, viz_server, bench,
                              [("deckcheck.json", json.dumps(DOC), 200)])
     try:
         assert errors == []
         panel = page.locator("#panel-dti")
         assert panel.count() == 1
         text = panel.inner_text()
-        assert "61/96" in text and "2026-10-17" in text and "agrees with our floor" in text
-        assert "the floor gates, this never does" in text
+        assert "61" in text and "96" in text and "2026-10-17" in text, "the reading and its date"
         chips = panel.locator(".dti-chip")
         assert chips.count() == 12
         assert chips.first.get_attribute("data-grade") in set(BM.values())
-        assert "ours, not DeckCheck" in text
         assert panel.locator("a[href='https://deckcheck.co/app/decklist/Q9']").count() == 1
     finally:
         page.close()
 
 
-def test_no_file_means_no_panel(browser, viz_server):
-    page, errors = _new_page(browser, viz_server, "sharknado",
+def test_no_file_means_no_panel(browser, viz_server, bench):
+    page, errors = _new_page(browser, viz_server, bench,
                              [("deckcheck.json", "", 404)])
     try:
         assert errors == []

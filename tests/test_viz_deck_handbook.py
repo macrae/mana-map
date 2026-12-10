@@ -15,8 +15,27 @@ import json
 
 import pytest
 
-from test_viz_deck_combos import _new_page
-from test_viz_deck_context import _manifest, _open
+from manamap.config import DECKS_DIR
+from kit.browser import open_page, unfold as _unfold
+
+
+# STILL ON THE REAL DECKS (2026-12-10): these need a sleeved deck with authored prose,
+# which the fixture bench does not have yet. They move when it does.
+def _manifest():
+    return json.loads((DECKS_DIR / "index.json").read_text())["decks"]
+
+
+def _open(browser, viz_server, slug, unfold=True, files=None):
+    page = open_page(browser, viz_server, f"deck.html?deck={slug}", files=files)
+    page.wait_for_selector("#panels section", timeout=15000)
+    if unfold:
+        _unfold(page)
+    return page, page.errors
+
+
+def _new_page(browser, viz_server, slug, routes, unfold=True):
+    files = {(slug, name): (None if status == 404 else body) for name, body, status in routes}
+    return _open(browser, viz_server, slug, unfold=unfold, files=files)
 
 pytestmark = pytest.mark.browser
 

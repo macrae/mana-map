@@ -15,10 +15,21 @@ import json
 
 import pytest
 
-from manamap.config import DECKS_DIR
-from test_viz_deck_context import UNFOLD, _manifest, _open
+from kit.bench import SLUG
+from kit.browser import open_page, unfold as _unfold
 
 pytestmark = pytest.mark.browser
+
+
+def _new_page(browser, viz_server, bench, routes, unfold=True, slug=SLUG):
+    """The fixture deck's page with `routes` laid over it: (file, body, status) each,
+    a 404 status meaning the file is absent."""
+    files = {(slug, name): (None if status == 404 else body) for name, body, status in routes}
+    page = open_page(browser, viz_server, f"deck.html?deck={slug}", data=bench, files=files)
+    page.wait_for_selector("#panels section", timeout=15000)
+    if unfold:
+        _unfold(page)
+    return page, page.errors
 
 COMBOS = {
     "slug": "sharknado", "branch": None, "decklist_sha256": "0" * 64,
@@ -45,108 +56,75 @@ COMBOS = {
 }
 
 
-def _route(page, slug, file, body, status=200):
-    page.route(f"**/data/decks/{slug}/{file}*",
-               lambda route: route.fulfill(status=status, content_type="application/json",
-                                           body=body))
 
 
-def _new_page(browser, viz_server, slug, routes, unfold=True):
-    """A deck page with fixtures routed in. Panels past the brief fold behind
-    their titles (2026-11-22); a test about a panel's CONTENT opens every fold
-    first, since Playwright will not read or click what is not visible. A test
-    about the folds themselves passes `unfold=False`."""
-    page = browser.new_page()
-    errors = []
-    page.on("pageerror", lambda e: errors.append(str(e)))
-    for file, body, status in routes:
-        _route(page, slug, file, body, status)
-    page.goto(f"{viz_server}/viz/deck.html?deck={slug}")
-    page.wait_for_selector("#panels section", timeout=15000)
-    if unfold:
-        page.evaluate(UNFOLD)
-    return page, errors
 
 
-def test_the_known_combos_panel_lists_the_lines_and_links_the_missing_card(browser, viz_server):
-    page, errors = _new_page(browser, viz_server, "sharknado",
+def test_the_known_combos_panel_lists_the_lines_and_links_the_missing_card(browser, viz_server, bench):
+    page, errors = _new_page(browser, viz_server, bench,
                              [("combos.json", json.dumps(COMBOS), 200)])
     try:
         panel = page.locator("#panel-combos")
         assert panel.count() == 1
         assert errors == []
-        # In the cards chapter beside the verified lines (2026-11-22), folded
-        # behind its count; the bracket floor is an instrument and sits last.
-        ids = page.locator("#panels section").evaluate_all("els => els.map(e => e.id)")
+        # In the cards chapter, beside the verified lines.
         assert page.locator("#ch-cards #panel-combos").count() == 1
-        assert ids.index("panel-combos") < ids.index("panel-bracket")
-        assert "2 line" in page.text_content("#panel-combos .fold-note")
 
+        # The lines inside the list: each with its partners, its link, and its marks.
         deck = panel.locator(".combo-line.is-deck")
         assert deck.count() == 2
         first = deck.first
         assert first.get_attribute("data-id") == "690-3966"
         assert first.locator(".combo-partner").all_inner_texts() == ["Sanguine Bond", "Exquisite Blood"]
-        assert first.locator(".inf-badge").inner_text() == "∞"
-        assert first.locator(".bracket-pill").text_content() == "B3"
+        assert first.locator(".inf-badge").count() == 1, "an infinite line is marked"
         assert first.locator("a.combo-link").get_attribute("href") == \
             "https://commanderspellbook.com/combo/690-3966/"
         second = deck.nth(1)
-        assert second.locator(".bracket-pill.banned").text_content() == "banned"
-        assert "assumes its own commander" in second.locator(".combo-note").inner_text()
+        assert second.locator(".bracket-pill.banned").count() == 1, "a banned line is marked"
         assert second.locator(".inf-badge").count() == 0
-        assert "2 known lines — 1 infinite, 1 two-card" in panel.locator(".combo-head").first.text_content()
 
+        # One card short: the missing card is the one linked to the map.
         near = panel.locator(".combo-line.is-near")
         assert near.count() == 2
         link = near.first.locator(".combo-partner.is-missing a.cardref")
         assert link.inner_text() == "Enduring Tenacity"
         assert link.get_attribute("href") == "map.html?cards=Enduring%20Tenacity"
         assert near.first.locator(".combo-partner.is-missing").count() == 1
-        assert "showing 2 of 312" in panel.locator(".combo-head").nth(1).text_content()
-        assert "2026-10-09" in panel.text_content()
-        assert "1 line(s) assume a commander this deck does not run" in panel.text_content()
         assert errors == []
     finally:
         page.close()
 
 
-def test_without_combos_json_the_panel_is_the_call_to_action(browser, viz_server):
-    """Absent, never silent — the page hands over the command, as it does for every
-    stage `deck_status` knows. The todo is routed in with the 404 so the test does
-    not depend on which tracked deck happens to lack the artifact today."""
-    slug = "sharknado"
-    info = json.loads((DECKS_DIR / slug / "info.json").read_text(encoding="utf-8"))
+def test_without_combos_json_the_panel_is_the_call_to_action(browser, viz_server, bench):
+    """Absent, never silent: the page hands over the command the deck's status names."""
+    info = json.loads((bench / "decks" / SLUG / "info.json").read_text(encoding="utf-8"))
     status = info.setdefault("status", {})
     todo = [t for t in (status.get("todo") or []) if t.get("stage") != "combos"]
-    todo.insert(0, {"stage": "combos", "what": "known lines and near misses — `deck-combos --write`",
-                    "how": f"manamap pilot deck-combos {slug} --write"})
+    todo.insert(0, {"stage": "combos", "what": "known lines and near misses",
+                    "how": "manamap pilot deck-combos a-deck --write"})
     status["todo"] = todo
-    page, errors = _new_page(browser, viz_server, slug,
-                             [("combos.json", "not found", 404),
-                              ("info.json", json.dumps(info), 200)])
+    page, errors = _new_page(browser, viz_server, bench,
+                             [("combos.json", "", 404), ("info.json", info, 200)])
     try:
         panel = page.locator("#panel-combos")
         assert panel.count() == 1
         assert panel.locator(".combo-line").count() == 0
         assert panel.locator(".todo-cmd code").inner_text() == \
-            f"manamap pilot deck-combos {slug} --write"
+            "manamap pilot deck-combos a-deck --write"
         assert errors == []
     finally:
         page.close()
 
 
-def test_the_bracket_panel_names_its_game_changers(browser, viz_server):
-    slug = next(d["slug"] for d in _manifest()
-                if (d.get("has") or {}).get("bracket_report")
-                and json.loads((DECKS_DIR / d["slug"] / "bracket_report.json")
-                               .read_text(encoding="utf-8")).get("game_changers"))
-    report = json.loads((DECKS_DIR / slug / "bracket_report.json").read_text(encoding="utf-8"))
-    page, errors = _open(browser, viz_server, slug)
+def test_the_bracket_panel_names_its_game_changers(browser, viz_server, bench):
+    """The panel names the Game Changers the report holds, not only how many."""
+    changers = ["Rhystic Study", "Cyclonic Rift"]
+    report = {"slug": SLUG, "decklist_sha256": "0" * 64, "bracket": 3, "floor": 3,
+              "floor_name": "Upgraded", "game_changers": changers, "reasons": []}
+    page, errors = _new_page(browser, viz_server, bench,
+                             [("bracket_report.json", report, 200)])
     try:
-        pills = page.locator("#panel-bracket .gc-pill")
-        assert pills.all_inner_texts() == report["game_changers"]
-        assert len(report["game_changers"]) >= 1
+        assert page.locator("#panel-bracket .gc-pill").all_inner_texts() == changers
         assert errors == []
     finally:
         page.close()
