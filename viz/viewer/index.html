@@ -306,10 +306,28 @@ function decode(buf) {
   let off = 64;
   const sim = new Uint16Array(buf, off, n * ks); off += n * ks * 2;
   const syn = new Uint16Array(buf, off, n * ky); off += n * ky * 2;
-  off += n * ko * 2; off += n * ks;
+  off += n * ko * 2;
+  const val = new Uint8Array(buf, off, n * ks); off += n * ks;      // how alike, 0-255 between the header's lo and hi
   const why = new Uint8Array(buf, off, n * ky); off += n * ky; off += n * 3;
   const reasons = vocab ? JSON.parse(new TextDecoder().decode(new Uint8Array(buf, off, vocab))) : [];
-  return { ks, ky, sim, syn, why, reasons };
+  return { ks, ky, sim, syn, val, why, reasons, lo: dv.getFloat32(52, true), hi: dv.getFloat32(56, true) };
+}
+// THE WEB: the bonds AMONG a card's neighbours. Two of them are bonded when either lists the
+// other in the same table the spokes come from; `both` when each lists the other. The spokes say
+// how near each neighbour is to the card; the web says which neighbours belong together.
+let web = [];
+function lists(a, b, relation) {
+  const k = relation === 'synergy' ? nb.ky : nb.ks, t = relation === 'synergy' ? nb.syn : nb.sim;
+  for (let i = 0; i < k; i++) if (t[a * k + i] === b) return true;
+  return false;
+}
+function webOf(rows, relation) {
+  const out = [];
+  for (let i = 0; i < rows.length; i++) for (let j = i + 1; j < rows.length; j++) {
+    const a = rows[i], b = rows[j], ab = lists(a, b, relation), ba = lists(b, a, relation);
+    if (ab || ba) out.push({ a, b, both: ab && ba });
+  }
+  return out;
 }
 function neighbours(row, relation) {
   const out = [];
@@ -561,6 +579,12 @@ function draw(now) {
       const d = cards[l.row]; ctx.globalAlpha = fig ? 0.13 : Math.max(0.2, 0.5 - j * 0.02);
       ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(sx(d), sy(d)); ctx.stroke();
     });
+    // The web among the neighbours: fainter than the spokes, a mutual bond stronger than a one-way
+    // one, and the bonds of the neighbour under the pointer brought up.
+    if (!fig) web.forEach(w => { const a = cards[w.a], b = cards[w.b], mine = hover === w.a || hover === w.b || looking === w.a || looking === w.b;
+      ctx.globalAlpha = mine ? 0.75 : w.both ? 0.3 : 0.13; ctx.lineWidth = mine ? 1.2 : 0.8;
+      ctx.beginPath(); ctx.moveTo(sx(a), sy(a)); ctx.lineTo(sx(b), sy(b)); ctx.stroke(); });
+    ctx.lineWidth = 1;
     ctx.globalAlpha = 1; ctx.strokeStyle = ink;
     ctx.beginPath(); ctx.arc(x0, y0, 13, 0, 6.283); ctx.stroke();
     ctx.font = '17px Instrument Serif, Georgia, serif'; ctx.textAlign = 'left'; ctx.fillStyle = '#efe6cf';
@@ -820,7 +844,7 @@ function showTheWay() {
 }
 function back() { if (trail.length < 2) return; trail.pop(); select(trail[trail.length - 1].row, true); }
 function deselect() {
-  selected = looking = -1; lit = []; ghost = []; $('drawer').classList.remove('on', 'tall'); document.body.classList.remove('held'); dirty = true;
+  selected = looking = -1; lit = []; web = []; ghost = []; $('drawer').classList.remove('on', 'tall'); document.body.classList.remove('held'); dirty = true;
   address();
 }
 function setRel(r, keep) {
@@ -828,8 +852,10 @@ function setRel(r, keep) {
   document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.rel === r));
   const list = $('list');
   if (looking !== selected) { looking = selected; ghost = []; show(selected); }
-  if (r === 'combo') { activeCombo = 0; hoverCombo = -1; lit = []; renderCombos(true); dirty = true; return; }
+  if (r === 'combo') { activeCombo = 0; hoverCombo = -1; lit = []; web = []; canvas.dataset.web = ''; renderCombos(true); dirty = true; return; }
   lit = neighbours(selected, r);
+  web = webOf(lit.map(l => l.row), r);
+  canvas.dataset.web = web.map(w => Math.min(w.a, w.b) + '-' + Math.max(w.a, w.b) + (w.both ? '=' : '')).join('|');     // for tests to read
   list.innerHTML = lit.length ? lit.map(l => { const d = cards[l.row];
     return '<button data-row="' + l.row + '"' + (pass && !pass[l.row] ? ' class="out"' : '') + '><span class="pip" style="background:' + d.col + '"></span><span class="nm">' + esc(d.n) +
       '</span><span class="why">' + esc(l.why || (d.t || '').split(' — ')[0]) + '</span></button>'; }).join('')

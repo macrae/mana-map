@@ -506,3 +506,31 @@ def test_the_hover_card_is_as_large_as_the_drawer_card_and_clear_of_the_drawer(v
     assert viewer.inner_text("#name") == CARD, "hovering changed the card in the drawer"
     viewer.mouse.move(720, 40)                 # onto the search bar: off the list and off the sky
     viewer.wait_for_function("!document.getElementById('tip').classList.contains('on')")
+
+
+# ── the web among a card's neighbours ───────────────────────────────────
+
+
+def test_the_web_bonds_the_neighbours_that_list_each_other(viewer):
+    """Beyond the spokes, two neighbours are bonded when either lists the other, and the
+    bond is marked mutual when both do. Computed here from the file, not by the page."""
+    import numpy as np
+
+    from manamap import config
+    buf = config.NEIGHBOURS_BIN_PATH.read_bytes()
+    n, k = int.from_bytes(buf[8:12], "little"), int.from_bytes(buf[12:14], "little")
+    sim = np.frombuffer(buf, dtype="<u2", count=n * k, offset=64).reshape(n, k)
+    rows, _ = _reads_alike_graph()
+    here = rows[CARD]
+    lit = [int(j) for j in sim[here] if j != 0xFFFF]
+    want = set()
+    for i, a in enumerate(lit):
+        for b in lit[i + 1:]:
+            ab, ba = b in sim[a], a in sim[b]
+            if ab or ba:
+                want.add(f"{min(a, b)}-{max(a, b)}" + ("=" if ab and ba else ""))
+    got = set(viewer.evaluate("document.getElementById('sky').dataset.web").split("|"))
+    assert got == want and len(want) >= 10
+    assert any(w.endswith("=") for w in want) and any(not w.endswith("=") for w in want)
+    viewer.click("[data-rel=combo]")
+    assert viewer.evaluate("document.getElementById('sky').dataset.web") == "", "the combo tab draws its own figure"
