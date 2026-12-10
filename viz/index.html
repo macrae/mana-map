@@ -13,8 +13,8 @@
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
 <title>Mana Map</title>
 <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
-<link rel="stylesheet" href="css/mana-map.css?v=301">
-<link rel="stylesheet" href="css/printings.css?v=301">
+<link rel="stylesheet" href="css/mana-map.css?v=302">
+<link rel="stylesheet" href="css/printings.css?v=302">
 </head>
 <body>
 
@@ -64,7 +64,7 @@
        under the input instead of stretching the toolbar row. -->
   <div id="searchWrap">
     <label for="search">Search</label>
-    <input id="search" type="text" placeholder="Card name..." autocomplete="off">
+    <input id="search" type="text" placeholder="Card name, or t:dragon mv<=3 c:rg…" autocomplete="off" title="Plain words search name, type, keyword and oracle text. In Explore, narrow with fields: c:r (red, at least), id:ur (identity within U/R), c=ur (exactly), t:dragon, o:&quot;draw a card&quot;, k:flying, r:mythic, f:modern, mv<=3, pow>=5, near:&quot;Sol Ring&quot;, about:ramp. A leading - negates; every token must hold.">
     <div id="searchResults" class="search-results" hidden></div>
   </div>
   <!-- THE SET LENS: "show me the new set" in one click. `mana-map.js` derives the
@@ -170,20 +170,20 @@
      even if the atlas never loads. -->
 <!-- Probes for a local `manamap serve`. Dependency-free and early, because
      every agent affordance is gated on the answer. -->
-<script src="js/api.js?v=301"></script>
-<script src="js/page-state.js?v=301"></script>
-<script src="js/shell.js?v=301"></script>
-<script src="js/stage.js?v=301"></script>
-<script src="js/session.js?v=301"></script>
-<script src="js/decklist.js?v=301"></script>
-<script src="js/discovery.js?v=301"></script>
-<script src="js/render/canvas.js?v=301"></script>
-<script src="js/mana-map.js?v=301"></script>
-<script src="js/drill.js?v=301"></script>
-<script src="js/force.js?v=301"></script>
-<script src="js/printings.js?v=301"></script>
-<script src="js/build.js?v=301"></script>
+<script src="js/api.js?v=302"></script>
+<script src="js/page-state.js?v=302"></script>
+<script src="js/shell.js?v=302"></script>
+<script src="js/stage.js?v=302"></script>
+<script src="js/session.js?v=302"></script>
+<script src="js/decklist.js?v=302"></script>
+<script src="js/discovery.js?v=302"></script>
+<script src="js/render/canvas.js?v=302"></script>
+<script src="js/mana-map.js?v=302"></script>
+<script src="js/drill.js?v=302"></script>
+<script src="js/force.js?v=302"></script>
+<script src="js/printings.js?v=302"></script>
+<script src="js/build.js?v=302"></script>
 <!-- Build's edit tray: edit a bench deck in place, or start a branch on a sleeved one. -->
-<script src="js/deck-edit.js?v=301"></script>
+<script src="js/deck-edit.js?v=302"></script>
 </body>
 </html>

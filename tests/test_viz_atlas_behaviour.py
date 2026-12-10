@@ -1135,3 +1135,56 @@ def test_the_strip_reaches_each_atlas_mode_without_a_reload(canvas_page):
         timeout=15000)
     assert canvas_page.evaluate("() => window.__sameDocument === true"), "the mode link reloaded the page"
     assert canvas_page.js_errors == []
+
+
+def _query(page, text):
+    page.fill("#search", text)
+    page.wait_for_function(
+        "t => MM.queryFocus && MM.queryFocus.term === t && !MM.queryFocus.pending",
+        arg=text.lower(), timeout=15_000)
+    return page.evaluate("""() => { const f = MM.queryFocus;
+        return { total: f.total, fields: f.fields,
+                 rows: [...f.rows].map(i => { const d = MM.allData[i];
+                   return { n: d.n, t: d.t, m: d.m, mc: d.mc || '', ci: d.ci || '' }; }) }; }""")
+
+
+def test_search_narrows_by_parsed_property(page):
+    """Roadmap 9.4: `field:value` tokens narrow by what the projection parsed, ALL must
+    hold, and each clause reports its own count. Plain words still union as before."""
+    got = _query(page, "t:dragon mv<=3")
+    assert 0 < got["total"] < 200
+    assert all("dragon" in r["t"].lower() and r["m"] <= 3 for r in got["rows"])
+    # Each clause carries its own count, and the AND is no larger than either.
+    counts = dict(got["fields"])
+    assert counts["t:dragon"] > got["total"] and counts["mv<=3"] > got["total"]
+
+    # Scryfall's colour sense: c:r is every red card, so a red card outside a red
+    # identity can't exist and `-id:r` must leave only multicolour identities.
+    got = _query(page, "c:r -id:r")
+    assert got["total"] > 0
+    assert all("{R" in r["mc"] or "/R" in r["mc"] for r in got["rows"])
+    assert all(r["ci"] not in ("", "R") for r in got["rows"])
+
+    # Colourless means exactly none, never "at least none" (which is every card).
+    got = _query(page, "c:c t:artifact")
+    assert got["total"] > 0
+    assert not any(ch in r["mc"] for r in got["rows"] for ch in "WUBRG")
+
+    # A plain word is still the union across fields, untouched by the parser.
+    plain = _query(page, "treasure")
+    assert plain["total"] > 100 and len(plain["fields"]) >= 2
+
+
+def test_search_near_a_card_and_about_a_region(page):
+    """`near:"<card>"` is the card plus its nearest neighbours from the shipped table;
+    `about:` is every map region whose name or theme says so."""
+    page.wait_for_function("window.Discovery && Discovery.neighbours(0, 'similar').length > 0",
+                           timeout=30_000)
+    got = _query(page, 'near:"sol ring"')
+    names = [r["n"] for r in got["rows"]]
+    assert "Sol Ring" in names and 5 < got["total"] <= 13
+    got = _query(page, "about:ramp")
+    assert got["total"] > 100
+    # A token naming no region narrows to nothing and says which token did it.
+    got = _query(page, "about:zzzz t:creature")
+    assert got["total"] == 0 and dict(got["fields"])["about:zzzz"] == 0

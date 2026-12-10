@@ -576,11 +576,177 @@
     ['ORACLE TEXT', (d) => d.o],
   ];
 
+  /* SEARCH BEYOND KEYWORDS (2026-12-09, roadmap 9.4). The box still takes plain words
+   * (the union across name, type, keyword and oracle text below, unchanged); a token of
+   * the form `field:value` narrows by a property the projection already parsed, and
+   * every token must hold (AND). A leading `-` negates. Quote a value with spaces.
+   *
+   *   c:r   id:ur     Scryfall's sense: colour AT LEAST red; identity WITHIN U/R
+   *   c=ur  id>=ur  c<=ur   exactly; at least; within.   `c:c` is colourless.
+   *   t:dragon  o:"draw a card"  k:flying  r:mythic  f:modern  name:bolt
+   *   mv<=3  pow>=5  tou=1        mana value, power, toughness (`:` means `=`)
+   *   near:"Sol Ring"            the card and its twelve nearest neighbours
+   *   about:treasure             every map region whose name or theme says so
+   *
+   * Pure over (text, records, helpers) so a test can drive it without a canvas. */
+  const QUERY_FIELDS = {
+    c: 'c', color: 'c', colour: 'c', id: 'ci', ci: 'ci', identity: 'ci',
+    t: 't', type: 't', o: 'o', oracle: 'o', k: 'k', kw: 'k', keyword: 'k',
+    r: 'r', rarity: 'r', f: 'f', format: 'f', legal: 'f', name: 'n', n: 'n',
+    mv: 'm', cmc: 'm', pow: 'p', power: 'p', tou: 'th', toughness: 'th',
+    near: 'near', about: 'about', region: 'about',
+  };
+  const QUERY_TOKEN = /(-?)([a-z]+)(<=|>=|!=|:|=|<|>)("[^"]*"|\S+)/g;
+
+  function parseQuery(text) {
+    const clauses = [];
+    const rest = String(text || '').replace(QUERY_TOKEN, function (all, neg, key, op, val) {
+      const field = QUERY_FIELDS[key];
+      if (!field) return all;                 // not a field we know: leave it as words
+      clauses.push({ field: field, key: key, op: op, neg: neg === '-',
+                     value: val.replace(/^"|"$/g, '').toLowerCase(), raw: all });
+      return ' ';
+    });
+    return { clauses: clauses, free: rest.replace(/\s+/g, ' ').trim() };
+  }
+
+  /* Colours from what is exact, never from `d.c`: that field is a DISPLAY bucket, and
+   * "Colorless" spelled out read as red (it has an R) while "Multicolor" hides which
+   * colours. Identity is `d.ci` ("B, R", null for colourless); a card's colours are the
+   * coloured symbols in its mana cost (hybrid counts both halves). A typed value is
+   * letters ("ur"). */
+  function colourSet(s) {
+    const out = new Set();
+    for (const ch of String(s || '').toUpperCase()) if ('WUBRG'.includes(ch)) out.add(ch);
+    return out;
+  }
+  function recordColours(d, field) {
+    if (field === 'ci') return colourSet(String(d.ci || '').replace(/[^WUBRG]/gi, ''));
+    const out = new Set();
+    String(d.mc || '').replace(/\{([^}]*)\}/g, function (all, sym) {
+      for (const ch of sym.toUpperCase()) if ('WUBRG'.includes(ch)) out.add(ch);
+      return '';
+    });
+    return out;
+  }
+
+  function cmpNum(a, op, b) {
+    if (a === null || isNaN(a)) return false;
+    switch (op) {
+      case '<': return a < b; case '<=': return a <= b; case '>': return a > b;
+      case '>=': return a >= b; case '!=': return a !== b; default: return a === b;
+    }
+  }
+
+  /* One clause against one record; `sets` carries the row sets near/about resolved. */
+  function clauseHolds(cl, d, i, sets) {
+    let ok;
+    if (cl.field === 'near' || cl.field === 'about') {
+      ok = sets[cl.raw] ? sets[cl.raw].has(i) : false;
+    } else if (cl.field === 'c' || cl.field === 'ci') {
+      const have = recordColours(d, cl.field);
+      const want = cl.value === 'c' ? new Set() : colourSet(cl.value);
+      const within = [...have].every(function (x) { return want.has(x); });
+      const covers = [...want].every(function (x) { return have.has(x); });
+      // Scryfall's convention, which the pilot already types: colour `c:` is AT LEAST
+      // these colours (c:r is every red card); identity `id:` is WITHIN them (id:ur fits
+      // a UR deck). `=` exact, `>=` at least, `<=` within, `!=` not exactly.
+      // `c` (colourless) is always EXACTLY none: "at least no colours" is every card.
+      const op = cl.value === 'c' && (cl.op === ':' || cl.op === '>=') ? '='
+               : cl.op === ':' ? (cl.field === 'ci' ? '<=' : '>=') : cl.op;
+      ok = op === '=' ? (within && covers) : op === '>=' ? covers : op === '<=' ? within
+         : op === '!=' ? !(within && covers) : false;
+    } else if (cl.field === 'm' || cl.field === 'p' || cl.field === 'th') {
+      const v = parseFloat(d[cl.field]);
+      ok = cmpNum(isNaN(v) ? null : v, cl.op === ':' ? '=' : cl.op, parseFloat(cl.value));
+    } else if (cl.field === 'f') {
+      ok = String(d.f || '').toLowerCase().split(',').indexOf(cl.value) >= 0;
+    } else if (cl.field === 'r') {
+      ok = String(d.r || '').toLowerCase() === cl.value;
+    } else {
+      ok = String(d[cl.field] || '').toLowerCase().includes(cl.value);
+    }
+    return cl.neg ? !ok : ok;
+  }
+
+  /* The row sets for near:/about:, or `pending` naming what has not landed yet. */
+  function resolveQuerySets(clauses, data, helpers) {
+    const sets = {};
+    let pending = null;
+    for (const cl of clauses) {
+      if (cl.field === 'near') {
+        const row = data.findIndex(function (d) { return String(d.n).toLowerCase() === cl.value; });
+        if (row < 0) { sets[cl.raw] = new Set(); continue; }
+        const nb = helpers.neighbours ? helpers.neighbours(row) : null;
+        if (!nb) { pending = 'the neighbour table'; continue; }
+        sets[cl.raw] = new Set([row].concat(nb));
+      } else if (cl.field === 'about') {
+        const reg = helpers.regions ? helpers.regions() : null;
+        if (!reg) { pending = 'the map regions'; continue; }
+        const rows = new Set();
+        for (const r of reg.regions || []) {
+          // The region's NAME and theme only. Its top tags made `about:ramp` 12,791 cards:
+          // a tag in a region's top three is not what that region is about.
+          const hay = [r.label, r.short, r.mechanical].join(' ').toLowerCase();
+          if (!hay.includes(cl.value)) continue;
+          const m = /^l(\d)_(\d+)$/.exec(r.id);
+          const labels = m && reg.membership ? reg.membership['l' + m[1]] : null;
+          if (!labels) continue;
+          const cid = parseInt(m[2], 10);
+          for (let i = 0; i < labels.length; i++) if (labels[i] === cid) rows.add(i);
+        }
+        sets[cl.raw] = rows;
+      }
+    }
+    return { sets: sets, pending: pending };
+  }
+
+  function structuredQuery(q, term, data, keep, helpers) {
+    const got = resolveQuerySets(q.clauses, data, helpers);
+    if (got.pending) return { rows: new Set(), fields: [], total: 0, term, pending: got.pending };
+    const words = q.free ? q.free.toLowerCase() : '';
+    const rows = new Set();
+    const each = q.clauses.map(function () { return 0; });
+    for (let i = 0; i < data.length; i++) {
+      const d = data[i];
+      if (keep && !keep(d)) continue;
+      if (words && !SEARCH_FIELDS.some(function (f) {
+        const hay = f[1](d); return hay && hay.toLowerCase().includes(words); })) continue;
+      let all = true;
+      for (let c = 0; c < q.clauses.length; c++) {
+        if (clauseHolds(q.clauses[c], d, i, got.sets)) each[c]++; else all = false;
+      }
+      if (all) rows.add(i);
+    }
+    // EACH CLAUSE WITH ITS OWN COUNT, in the order typed: which token did the narrowing
+    // is the question a count alone cannot answer.
+    const fields = q.clauses.map(function (cl, c) { return [cl.raw, each[c]]; });
+    if (words) fields.unshift(['"' + words + '"', null]);
+    return { rows, fields, total: rows.size, term, structured: true };
+  }
+
   function computeQuery(term) {
     if (!term || term.length < 2) return null;
     // Oracle, type and keyword live only in the projection. Without it the honest
     // answer is "not yet", not an empty result set that looks like "none".
     if (!allData.length) return { rows: new Set(), fields: [], total: 0, term, pending: true };
+    const parsed = parseQuery(term);
+    if (parsed.clauses.length) {
+      return structuredQuery(parsed, term, allData, function (d) { return activeSupertypes.has(d.s); }, {
+        neighbours: function (row) {
+          if (!window.Discovery || !Discovery.neighbours) return null;
+          const nb = Discovery.neighbours(row, 'similar');
+          return nb && nb.length ? nb.map(function (x) { return x.row; }) : null;
+        },
+        regions: function () {
+          const reg = regionDataCache[currentMap];
+          if (!reg) loadRegionData(currentMap).then(function () {
+            if (searchTerm === term) { queryFocus = computeQuery(term); render(); frameQuery(); }
+          });
+          return reg || null;
+        },
+      });
+    }
 
     /* NO EXACT-NAME SHORTCUT, and it was tried. "An exact card name is
      * unambiguous intent" sounds right and is wrong here: a card is named
@@ -4595,16 +4761,26 @@
        * "treasure" is oracle text, 3,361 for "flying" is a keyword, and a pilot
        * seeing only the number cannot tell which question was answered. */
       if (queryFocus.pending) {
-        setStatus('Loading the card data to search \u2014 "' + searchTerm + '" in a moment');
+        setStatus('Loading ' + (typeof queryFocus.pending === 'string' ? queryFocus.pending : 'the card data')
+          + ' to search \u2014 "' + searchTerm + '" in a moment');
       } else if (queryFocus.total) {
         // The two biggest contributors, named. They OVERLAP, so they are listed
         // rather than summed — 413 oracle and 390 keyword is 433 cards, and a
         // reader shown only "433" cannot tell which question was answered.
-        const by = queryFocus.fields.slice(0, 2)
-          .map(function (f) { return f[0] + ' ' + f[1].toLocaleString(); }).join(', ');
+        const by = queryFocus.structured
+          ? queryFocus.fields.map(function (f) {
+              return f[1] === null ? f[0] : f[0] + ' ' + f[1].toLocaleString(); }).join(' \u00b7 ')
+          : queryFocus.fields.slice(0, 2)
+            .map(function (f) { return f[0] + ' ' + f[1].toLocaleString(); }).join(', ');
         setStatus(queryFocus.total.toLocaleString() + ' card'
           + (queryFocus.total === 1 ? '' : 's') + ' match "' + searchTerm + '"'
           + ' \u00b7 ' + by + ' \u00b7 Esc to clear');
+      } else if (queryFocus.structured) {
+        // WHICH TOKEN EMPTIED IT: each clause with its own count, so a 0 names itself
+        // ("about:treasure 0" — no region is about treasure) instead of a bare "none".
+        setStatus('No cards match all of "' + searchTerm + '" \u2014 '
+          + queryFocus.fields.map(function (f) {
+              return f[1] === null ? f[0] : f[0] + ' ' + f[1].toLocaleString(); }).join(' \u00b7 '));
       } else {
         setStatus('No cards match "' + searchTerm + '" \u2014 '
           + filtered.length.toLocaleString() + ' shown');
@@ -4755,6 +4931,10 @@
 
   window.MM = {
     whenIdle,
+    // Search beyond keywords (9.4): the parser and matcher, pure, for the tests.
+    parseQuery,
+    structuredQuery,
+    get queryFocus() { return queryFocus; },
     get allData() { return allData; },
     // The format table, which lives in api.js because four pages have no `MM`.
     // Mirrors `pilot/formats.py:FORMATS` (tests/test_viz_format_specs.py).

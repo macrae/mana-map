@@ -2483,3 +2483,22 @@ Archived and broken-down decks never appear (`isWorkableDeck`). `discovery.js` h
 manifest to `MM.setDecks` when `ready()` loads it; until then no pill is drawn — absent, not
 "in no deck". The graph's hover popup is unchanged (it draws the image only). Tests:
 `tests/test_viz_deck_pill.py`.
+
+## Search beyond keywords (2026-12-09, roadmap 9.4)
+
+In Explore, a token of the form `field:value` narrows the atlas by a property the projection
+already parsed, and **every token must hold** (plain words still union across name, type,
+keyword and oracle text, unchanged). A leading `-` negates; quote a value with spaces.
+
+| token | means |
+|---|---|
+| `c:r` · `c=ur` · `c<=ur` | colour **at least** red (Scryfall's sense) · exactly · within. Colours come from the mana cost's symbols, never the `c` display bucket ("Colorless" spelled out reads as red). `c:c` is exactly colourless |
+| `id:ur` · `id>=ur` | identity **within** U/R (fits the deck) · at least |
+| `t:` `o:"…"` `k:` `r:` `f:` `name:` | type, oracle, keyword, rarity, format, name |
+| `mv<=3` `pow>=5` `tou=1` | mana value, power, toughness (`:` means `=`) |
+| `near:"Sol Ring"` | the card and its twelve nearest neighbours from `neighbours.bin` |
+| `about:ramp` | every map region whose name or theme says so (not its top tags: those made `about:ramp` 12,791 cards) |
+
+The status line names each token with its own count in the order typed, so a zero says which
+token emptied the result. `MM.parseQuery` / `MM.structuredQuery` are pure and exported for the
+tests (`test_search_narrows_by_parsed_property`, `test_search_near_a_card_and_about_a_region`).
