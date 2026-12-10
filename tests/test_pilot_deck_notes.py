@@ -273,6 +273,28 @@ def test_a_card_from_nowhere_fails_but_a_note_named_card_passes(deck):
     assert any(".read:" in e for e in _validate(deck, {"001": bad_read}))
 
 
+def test_a_card_in_the_list_the_game_was_played_on_passes_after_it_is_cut(deck):
+    """ur-dragon 005, 2026-12-10: the note said "Halfling", the debrief named Delighted
+    Halfling, and a merge three months later cut it — the validator then refused a
+    debrief that was correct for the night it describes."""
+    _add(NOTE)
+    cut = dict(GOOD, cards=[{"card": "Sol Ring", "read": "over", "why": "in the 99 that night"}])
+    doc = {"slug": SLUG, "entries": {"001": cut}}
+    names = set()
+    for c in json.loads((deck / "cards.json").read_text())["cards"]:
+        names |= validate_debrief.expand_faces(c["name"])
+    assert "sol ring" not in {n.lower() for n in names}
+    log = deck_notes.read_log(SLUG)
+    args = (SLUG, doc, log, names, {"ignition", "wincon"}, deck)
+    played = {"001": validate_debrief.expand_faces("Sol Ring")}
+    assert validate_debrief.validate(*args, played_names=played) == []
+    # the allowance belongs to the game it was played in, never to another entry
+    assert any("neither in the 99 nor named in the note" in e
+               for e in validate_debrief.validate(*args, played_names={"002": played["001"]}))
+    assert any("neither in the 99 nor named in the note" in e
+               for e in validate_debrief.validate(*args))
+
+
 def test_a_line_is_not_verified_on_the_pilots_word(deck):
     _add(NOTE)
     no_stack = dict(GOOD, lines=[{"cards": ["Craterhoof Behemoth"], "status": "verified"}])

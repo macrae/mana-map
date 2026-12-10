@@ -41,8 +41,38 @@ def _norm(s):
     return _WS.sub(" ", str(s or "")).strip().lower()
 
 
-def validate(slug, doc, log_entries, deck_names, stage_names, deck_path):
+def names_when_played(slug, log_entries):
+    """`{log id: the names of the list that game was PLAYED on}`, from the deck's
+    versions (git) and each entry's own `decklist_sha256`.
+
+    A debrief is written about a game, and a game is played on a list. A card the
+    pilot nicknamed in the note ("Halfling") and that later left the 99 is not a
+    card "the pilot did not name": it was in the deck that night. Without this the
+    validator fired on correct data the day a merge cut such a card (ur-dragon 005,
+    Delighted Halfling, 2026-12-10). An entry whose sha matches no version gets no
+    key, and the caller falls back to the current 99 and the note's own text.
+    """
+    from manamap.pilot import deck_versions
+    try:
+        vers = deck_versions.versions(slug)
+    except Exception:
+        return {}
+    by_sha, names = {}, set()
+    for v in vers:
+        names = (names | set(v.get("in") or [])) - set(v.get("out") or [])
+        faces = set()
+        for n in names:
+            faces |= expand_faces(n)
+        for sha in v.get("decklist_sha256s") or []:
+            by_sha[sha] = faces
+    return {e["id"]: by_sha[e["decklist_sha256"]] for e in log_entries
+            if e.get("decklist_sha256") in by_sha}
+
+
+def validate(slug, doc, log_entries, deck_names, stage_names, deck_path,
+             played_names=None):
     errors = []
+    played_names = played_names or {}
     if doc.get("slug") != slug:
         errors.append(f"slug: expected {slug!r}, got {doc.get('slug')!r}")
     entries = doc.get("entries")
@@ -80,11 +110,13 @@ def validate(slug, doc, log_entries, deck_names, stage_names, deck_path):
             name = c.get("card")
             if not name:
                 errors.append(f"{where}.cards[{i}]: missing `card`"); continue
-            in_deck = any(f in deck_names for f in expand_faces(name))
+            in_deck = any(f in deck_names or f in played_names.get(eid, ())
+                          for f in expand_faces(name))
             in_note = any(_norm(f) in text for f in expand_faces(name))
             if not (in_deck or in_note):
                 errors.append(f"{where}.cards[{i}]: {name!r} is neither in the 99 nor "
-                              f"named in the note — the debrief may not name a card "
+                              f"named in the note (the 99 as it stands, or as it "
+                              f"stood when the game was played) — the debrief may not name a card "
                               f"the pilot did not")
             if c.get("read") not in CARD_READS:
                 errors.append(f"{where}.cards[{i}].read: {c.get('read')!r} not in "
@@ -137,7 +169,8 @@ def main(args):
         stage_names = {s.get("stage") for s in engine.get("stages", [])}
         stage_names |= {s.get("stage") for s in (engine.get("reading") or {}).get("v1_stages") or []}
         stage_names.discard(None)
-    errors = validate(slug, doc, log_entries, deck_names, stage_names, base)
+    errors = validate(slug, doc, log_entries, deck_names, stage_names, base,
+                      played_names=names_when_played(slug, log_entries))
     report_errors(f"{slug} debrief",
                   errors,
                   ok_line=f"OK   {slug} debrief — {len(doc.get('entries') or {})} "
