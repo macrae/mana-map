@@ -250,6 +250,18 @@ window.BranchRows = (function () {
       + '<a href="' + href + '#net-change">the cards</a>'
       + '<a href="deck.html?deck=' + slug + '#panel-branches">all of this deck’s branches</a>'
       + '</nav>';
+    // ONE LINE (2026-12-10, the workbench): the deck, the branch in words, its state and
+    // the call. The blurb rides as the row's tooltip; everything else is one click away.
+    if (opts.compact) {
+      var call = st ? 'study ' + e(st.id) + ' <b>' + e(st.decision || 'open') + '</b>' : 'no study yet';
+      return '<div class="wb-branch-row is-compact" data-state="' + e(String(b.state || 'OPEN').toLowerCase()) + '"'
+        + (sm.blurb ? ' title="' + e(sm.blurb) + '"' : '') + '>'
+        + '<div class="wb-br-head">'
+        + '<a class="wb-br-deck" href="deck.html?deck=' + slug + '">' + e(deck.deck_name || deck.slug) + '</a>'
+        + '<a class="wb-br-name" href="' + href + '">' + e(sm.title || b.name) + '</a>'
+        + window.branchStateBadge(b)
+        + '<span class="wb-br-call">' + call + '</span></div></div>';
+    }
     return '<div class="wb-branch-row" data-state="' + e(String(b.state || 'OPEN').toLowerCase()) + '">'
       + '<div class="wb-br-head">' + head + '</div>'
       + study + blurb

@@ -1701,3 +1701,31 @@ h1, h2, h3 { letter-spacing: 0.02em; }
 .dossier .engine-path { margin: 4px 0 10px 1.2em; padding: 0; }
 .dossier .engine-path li { margin: 0 0 6px; }
 .dossier .engine-keep { border-left: 2px solid var(--phosphor); padding-left: 8px; }
+
+/* ── The terminal (2026-12-10): a real Claude Code session, drawn by xterm.js ── */
+.jb-term { border: 1px solid var(--rule); border-radius: var(--radius); background: #000; overflow: hidden; margin-bottom: 14px; }
+.jb-term[data-state="live"] { border-color: rgba(227, 197, 107, .45); }
+.jb-term-bar { display: flex; align-items: center; gap: 12px; padding: 9px 14px; border-bottom: 1px solid var(--rule); }
+.jb-term-bar .caps { flex: 1; }
+.jb-term-btn { font-family: var(--mono); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; cursor: pointer;
+  color: var(--ink); background: none; border: 1px solid var(--rule); border-radius: 999px; padding: 6px 12px; }
+.jb-term-btn:hover { border-color: var(--phosphor); }
+.jb-term-screen { height: min(62vh, 620px); padding: 10px 6px 6px 12px; }
+.jb-term[data-state="idle"] .jb-term-screen { height: 0; padding: 0; overflow: hidden; }
+.jb-term-btn { text-decoration: none; }
+.wb-rack ~ .jb-term, .trim > .jb-term { margin-top: 14px; }
+
+/* ── The workbench, lighter (2026-12-10): a terminal, a short list, one line a branch, cards ── */
+.wb-attn-row { display: flex; align-items: baseline; gap: 12px; padding: 7px 0; border-top: 1px solid var(--rule); font-size: 13px; }
+.wb-attn-deck { font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--phosphor); text-decoration: none; min-width: 150px; }
+.wb-attn-text { flex: 1; color: var(--ink); }
+.wb-attn-act { font-family: var(--mono); font-size: 11px; color: var(--ink-soft); background: none; }
+.wb-attn-more { display: inline-block; margin-top: 8px; font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); }
+.wb-branch-row.is-compact { padding: 7px 0; margin: 0; border: 0; border-top: 1px solid var(--rule); background: none; border-radius: 0; }
+.wb-branch-row.is-compact .wb-br-head { display: grid; grid-template-columns: 200px minmax(0, 1fr) auto 170px; align-items: baseline; gap: 12px; }
+.wb-branchlist .wb-branches { max-width: none; gap: 0; }
+.wb-branch-row.is-compact .wb-br-name { font-family: var(--body); text-transform: none; letter-spacing: 0; font-size: 13px; font-weight: 400; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wb-attn-deck, .wb-branch-row.is-compact .wb-br-deck { width: 200px; flex: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wb-branch-row.is-compact .wb-br-deck { font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--phosphor); text-decoration: none; min-width: 150px; }
+.wb-br-call { text-align: right; font-family: var(--mono); font-size: 11px; color: var(--ink-soft); }
+a.wb-chip.wb-branch-n { text-decoration: none; color: var(--teal); }

@@ -88,55 +88,106 @@ def test_a_dead_deck_is_archived_even_when_it_still_holds_a_paper_lock(
         page.close()
 
 
-def test_every_live_branch_is_a_git_style_row_on_the_card(browser, viz_server):
-    """P0 (2026-10-20): "link to and highlight feature branches (like git), with
-    easy access to recommended card swaps, measured impact, net change report".
-    A live branch is a ROW under the chips — name linked to its page, the state
-    badge, the objective and its grade, the verdict, the swap count, the headline
-    deltas `review()` put on `info.json`, and four links: swaps, measured, net
-    change, the deck page's rack. A decided branch (merged, rejected, withdrawn)
-    is not shown; it lives in the deck page's fold."""
-    page = _workbench(browser, viz_server, [_deck("alpha")], infos={
-        "alpha": {"branches": [
-            {"name": "mean-v2", "state": "OPEN", "opened": "2026-10-20", "add": 13, "out": 13,
-             "summary": {"title": "The meanest bracket-four Edgar", "blurb": "Four denial Vampires, a third drain loop and cheaper casts.", "by": "jarvis", "at": "2026-10-20"},
-             "objective": {"axis": "extra_cards_8", "op": ">=", "value": 1.65},
-             "objective_grade": {"state": "met", "reading": 1.78},
-             "verdict": {"state": "a trade", "rose": 5, "fell": 2, "no_call": 3},
-             "impact": {"state": "a trade", "rose": ["damage @T10"], "fell": ["stall, 2 in a row"],
-                        "headline": [{"measure": "damage @T10", "delta": 1.94, "ci95_diff": [1.80, 2.08],
-                                      "mde": 0.3, "verdict": "better", "unit": "mean", "better_is": "higher"},
-                                     {"measure": "killed by T10", "delta": 0.057, "ci95_diff": [0.048, 0.067],
-                                      "mde": 0.01, "verdict": "better", "unit": "rate", "better_is": "higher"}]}},
-            {"name": "old", "state": "REJECTED"},
-            {"name": "done", "state": "MERGED"}]}})
+def _branches():
+    return {"alpha": {"branches": [
+        {"name": "mean-v2", "state": "OPEN", "opened": "2026-10-20", "add": 13, "out": 13,
+         "summary": {"title": "The meanest bracket-four Edgar", "blurb": "Four denial Vampires, a third drain loop and cheaper casts.", "by": "jarvis", "at": "2026-10-20"},
+         "study": {"id": "012", "decision": "approve", "decided_by": ["pilot"]},
+         "objective": {"axis": "extra_cards_8", "op": ">=", "value": 1.65},
+         "objective_grade": {"state": "met", "reading": 1.78},
+         "verdict": {"state": "a trade", "rose": 5, "fell": 2, "no_call": 3}},
+        {"name": "wide-v1", "state": "PROPOSED", "opened": "2026-10-22", "proposal": {"as_version": "v1.4.0"}},
+        {"name": "old", "state": "REJECTED"},
+        {"name": "done", "state": "MERGED"}]}}
+
+
+def test_every_open_branch_is_one_line_and_the_card_carries_a_count(browser, viz_server):
+    """ONE LINE A BRANCH (2026-12-10; the pilot: "too much text, too hard to parse"). The
+    Open branches rack lists each live branch once: the deck, the branch in Jarvis's words
+    linked to its page, the state, the call. The blurb is the row's tooltip; no paragraph, no
+    link row, no figure. A deck's card says how many it has and links to them; a decided
+    branch (merged, rejected) appears nowhere here."""
+    page = _workbench(browser, viz_server, [_deck("alpha")], infos=_branches())
     try:
-        rows = page.locator(".wb-card .wb-branch-row")
-        assert rows.count() == 1, "one live branch, two decided ones hidden"
-        text = rows.first.text_content()
-        # IN WORDS (2026-10-20): Jarvis's title leads, the slug sits beside it,
-        # the guard and the verdict are sentences, the deltas say "up"/"down".
-        for bit in ("The meanest bracket-four Edgar", "mean-v2", "OPEN", "Four denial Vampires"):
+        rows = page.locator(".wb-branchlist .wb-branch-row")
+        assert rows.count() == 2, "two live branches, two decided ones hidden"
+        assert page.locator(".wb-card .wb-branch-row").count() == 0, "the rows are back inside the card"
+        row = page.locator(".wb-branchlist .wb-branch-row", has_text="meanest").first
+        text = row.text_content()
+        for bit in ("ALPHA", "The meanest bracket-four Edgar", "OPEN", "study 012", "approve"):
             assert bit in text, bit
-        # WORDS ONLY (the pilot, 2026-10-20: the figures were "messy, illegible,
-        # takes up space"): no guard, no verdict, no swap count, no delta here —
-        # the branch page carries them and the links reach it.
-        for gone in ("extra_cards_8", "1.65", "a trade", "13 cards", "damage by turn ten", "+1.94", "pts"):
+        for gone in ("Four denial Vampires", "extra_cards_8", "1.65", "a trade", "13 cards", "candidate swaps"):
             assert gone not in text, gone
-        assert rows.first.locator(".wb-delta").count() == 0
-        assert rows.first.locator("a.wb-br-name").get_attribute("href") == "branch.html?deck=alpha&branch=mean-v2"
-        # Scoped to the card: the Branches rack above carries the same row.
-        hrefs = [a.get_attribute("href") for a in rows.first.locator(".wb-br-links a").all()]
-        # The rack's copy of a branch WITHOUT a summary says so rather than inventing one.
-        assert page.locator(".wb-br-unsummarised").count() == 0
-        # The call leads the links (2026-11-22); the goldfish and the cards follow.
-        assert hrefs == ["branch.html?deck=alpha&branch=mean-v2#study",
-                         "branch.html?deck=alpha&branch=mean-v2#swaps",
-                         "branch.html?deck=alpha&branch=mean-v2#measured",
-                         "branch.html?deck=alpha&branch=mean-v2#net-change",
-                         "deck.html?deck=alpha#panel-branches"]
-        assert rows.first.locator(".wb-br-study").count() == 1
-        assert page.locator(".wb-chips a.wb-branch").count() == 0, "the chip is gone; the block replaced it"
+        assert row.get_attribute("title") == "Four denial Vampires, a third drain loop and cheaper casts."
+        assert row.locator("p, nav").count() == 0
+        assert row.locator("a.wb-br-name").get_attribute("href") == "branch.html?deck=alpha&branch=mean-v2"
+        assert row.locator("a.wb-br-deck").get_attribute("href") == "deck.html?deck=alpha"
+        assert "no study yet" in page.locator(".wb-branchlist .wb-branch-row", has_text="wide-v1").first.text_content()
+        box = row.bounding_box()
+        assert box["height"] < 60, f"a branch row is {box['height']:.0f}px tall: it wrapped or grew"
+        chip = page.locator(".wb-card .wb-chips a.wb-branch-n")
+        assert chip.text_content() == "2 branches"
+        assert chip.get_attribute("href") == "deck.html?deck=alpha#panel-branches"
+    finally:
+        page.close()
+
+
+def _attention(browser, viz_server, findings, infos=None, decks=None):
+    """The workbench with a local server that reports `findings` (None: no server)."""
+    import json as _json
+    page = browser.new_page()
+    if findings is not None:
+        page.route("**/api/health", lambda r: r.fulfill(
+            status=200, content_type="application/json", body='{"ok": true, "result": {"ok": true, "api": 1}}'))
+        page.route("**/api/diagnostics*", lambda r: r.fulfill(
+            status=200, content_type="application/json",
+            body=_json.dumps({"ok": True, "result": {"findings": {"open": len(findings), "items": findings}}})))
+        page.route("**/api/term/**", lambda r: r.fulfill(
+            status=200, content_type="application/json", body='{"ok": true, "result": {"open": false}}'))
+    page.route("**/data/decks/*/rating.json", lambda route: route.fulfill(status=404, body=""))
+    page.route("**/data/decks/index.json*", lambda route: route.fulfill(
+        status=200, content_type="application/json", body=_json.dumps({"decks": decks or [_deck("alpha")]})))
+    page.route("**/data/decks/*/info.json", lambda route: route.fulfill(
+        status=200, content_type="application/json",
+        body=_json.dumps((infos or {}).get(route.request.url.split("/")[-2], {}))))
+    page.goto(f"{viz_server}/viz/workbench.html")
+    idle(page)
+    return page
+
+
+def test_needs_attention_is_a_short_list_with_the_command_that_settles_each(browser, viz_server):
+    """What the nightly run found (`/api/diagnostics`) and any version accepted but not
+    merged, one line each with the command; six at most, the rest one link away. The page
+    computes none of it."""
+    findings = [{"key": f"k{i}", "deck": "alpha", "text": f"finding number {i}", "act": f"/debrief alpha {i}", "kind": "new-games"}
+                for i in range(9)]
+    page = _attention(browser, viz_server, findings, infos=_branches())
+    try:
+        page.wait_for_selector(".wb-attn-row[data-kind='new-games']", timeout=10_000)
+        rows = page.locator(".wb-attn .wb-attn-row")
+        assert rows.count() == 6
+        first = rows.first.text_content()
+        assert "v1.4.0 accepted, not merged" in first and rows.first.get_attribute("data-kind") == "proposal"
+        second = rows.nth(1)
+        assert "finding number 0" in second.text_content() and second.locator("code").text_content() == "/debrief alpha 0"
+        assert second.locator("a.wb-attn-deck").get_attribute("href") == "deck.html?deck=alpha"
+        assert page.locator(".wb-attn h2 .wb-count").text_content() == "10"
+        more = page.locator(".wb-attn-more")
+        assert more.text_content().startswith("4 more") and more.get_attribute("href") == "jarvis.html"
+        # The terminal sits above it, idle: nothing was started by opening the page.
+        assert page.get_attribute("#jbTerm", "data-state") == "idle" and page.is_visible("#jbTermGo")
+    finally:
+        page.close()
+
+
+def test_with_nothing_to_report_there_is_no_attention_list_and_no_terminal(browser, viz_server):
+    """No server, no proposal: the section is absent, not an empty box, and the terminal
+    is hidden rather than offering a button that cannot work."""
+    page = _attention(browser, viz_server, None)
+    try:
+        page.wait_for_selector(".wb-card", timeout=10_000)
+        assert page.locator(".wb-attn").count() == 0
+        assert page.is_hidden("#jbTerm")
     finally:
         page.close()
 

@@ -99,10 +99,10 @@ def test_a_deep_link_opens_its_fold_on_the_branch_page(browser, viz_server):
         page.close()
 
 
-def test_the_workbench_card_leads_with_the_deck_in_one_sentence_and_its_latest_call(browser, viz_server):
-    """`info.lead` is the Context's first sentence, `info.studies[0]` the latest
-    call: the card says what the deck IS and what was last decided before any
-    instrument's chip, and the sim/experiment tallies are gone from it."""
+def test_the_workbench_card_is_a_way_in_and_the_branch_rows_carry_the_call(browser, viz_server):
+    """THE CARD IS NOT A SUMMARY (2026-12-10, the pilot: "too much text, too hard to parse").
+    `info.lead`, the Context's first sentence, is the title's tooltip and no paragraph; the
+    latest study is on the deck page. Each open branch is one line that carries its call."""
     page = browser.new_page()
     errors = []
     page.on("pageerror", lambda e: errors.append(str(e)))
@@ -120,19 +120,16 @@ def test_the_workbench_card_leads_with_the_deck_in_one_sentence_and_its_latest_c
             if not card.count():
                 continue
             if info.get("lead"):
-                assert card.locator(".wb-lead").text_content().strip() == info["lead"]
+                assert card.locator("a.wb-title").get_attribute("title") == info["lead"]
                 checked += 1
-            if info.get("studies"):
-                s = info["studies"][0]
-                assert s["id"] in card.locator(".wb-study").text_content()
+            assert card.locator("p").count() == 0, f"{d['slug']}: a paragraph is back on the card"
             chips = " ".join(card.locator(".wb-chip").all_text_contents()).lower()
             assert " sim" not in chips and "experiment" not in chips
         assert checked >= 3
-        # Every branch row carries the call, and its links lead with it.
         rows = page.locator(".wb-branchlist .wb-branch-row")
         if rows.count():
-            assert rows.first.locator(".wb-br-study").count() == 1
-            assert rows.first.locator(".wb-br-links a").first.get_attribute("href").endswith("#study")
+            assert rows.first.locator(".wb-br-call").count() == 1
+            assert rows.first.locator("p").count() == 0
         assert errors == []
     finally:
         page.close()

@@ -359,12 +359,50 @@
    * WITHOUT the measured line; they live on the branch page, which the four links
    * reach. */
   function liveBranches(info) { return window.BranchRows.live(info); }
-  function branchRow(e, b, withDeck) { return window.BranchRows.row(e, b, {withDeck: withDeck}); }
+  function branchRow(e, b, withDeck) { return window.BranchRows.row(e, b, {withDeck: withDeck, compact: true}); }
 
-  function branchBlock(e, info) {
-    var live = liveBranches(info);
-    if (!live.length) return '';
-    return '<div class="wb-branches">' + live.map(function (b) { return branchRow(e, b, false); }).join('') + '</div>';
+  /* A deck's open branches are ONE CHIP on its card (2026-12-10): the rows themselves are in
+   * the Open branches rack, once, and on the deck page. */
+  function branchChip(e, info) {
+    var n = liveBranches(info).length;
+    if (!n) return '';
+    return '<a class="wb-chip wb-branch-n" href="deck.html?deck=' + encodeURIComponent(e.slug) + '#panel-branches">'
+      + n + (n === 1 ? ' branch' : ' branches') + '</a>';
+  }
+
+  /* NEEDS ATTENTION (2026-12-10): a short list, each line a thing and the command that
+   * settles it. Two sources, neither computed here: a version accepted and not yet merged
+   * (info.json), and what the nightly run found (`/api/diagnostics`, local only). */
+  var ATTENTION_MAX = 6;
+  var FINDINGS = null;
+  function attention(decks, infos) {
+    var byslug = {};
+    decks.forEach(function (e) { byslug[e.slug] = e; });
+    function deckLink(slug) {
+      var e = byslug[slug];
+      return slug ? '<a class="wb-attn-deck" href="deck.html?deck=' + encodeURIComponent(slug) + '">'
+        + esc(e ? (e.deck_name || slug) : slug) + '</a>' : '';
+    }
+    var rows = [];
+    decks.forEach(function (e) {
+      if (e.status) return;
+      var p = proposalOf(infos[e.slug]);
+      if (!p) return;
+      rows.push('<div class="wb-attn-row" data-kind="proposal">' + deckLink(e.slug)
+        + '<span class="wb-attn-text">' + esc((p.proposal && p.proposal.as_version) || 'a version') + ' accepted, not merged</span>'
+        + '<code class="wb-attn-act">merge once it is sleeved</code></div>');
+    });
+    ((FINDINGS && FINDINGS.items) || []).forEach(function (f) {
+      rows.push('<div class="wb-attn-row" data-kind="' + esc(f.kind || 'finding') + '">' + deckLink(f.deck)
+        + '<span class="wb-attn-text">' + esc(f.text || '') + '</span>'
+        + (f.act ? '<code class="wb-attn-act">' + esc(f.act) + '</code>' : '') + '</div>');
+    });
+    if (!rows.length) return '';
+    var more = rows.length - ATTENTION_MAX;
+    return '<section class="wb-rack wb-attn"><h2>Needs attention <span class="wb-count">' + rows.length + '</span></h2>'
+      + rows.slice(0, ATTENTION_MAX).join('')
+      + (more > 0 ? '<a class="wb-attn-more" href="jarvis.html">' + more + ' more on the Jarvis page</a>' : '')
+      + '</section>';
   }
 
   /* THE FLEET'S BRANCHES, first on the page: every live branch across every
@@ -377,9 +415,7 @@
     });
     if (!rows.length) return '';
     rows.sort(function (x, y) { return String(y.b.opened || '').localeCompare(String(x.b.opened || '')); });
-    return '<section class="wb-rack wb-branchlist"><h2>Branches <span class="wb-count">' + rows.length + '</span></h2>'
-      + '<p class="wb-blurb">Every live branch on the bench, newest first: the call so far, what it would swap, '
-      + 'and the report behind it. A decided branch lives in its deck’s rack.</p>'
+    return '<section class="wb-rack wb-branchlist"><h2>Open branches <span class="wb-count">' + rows.length + '</span></h2>'
       + '<div class="wb-branches">' + rows.map(function (r) { return branchRow(r.e, r.b, true); }).join('') + '</div>'
       + '</section>';
   }
@@ -413,9 +449,12 @@
     // inbound contract that lands in Build with the deck loaded.
     var slug = encodeURIComponent(e.slug);
     var title = esc(e.deck_name || e.slug);
-    var heading = '<h3><a class="wb-title" href="deck.html?deck=' + slug + '">' + title + '</a></h3>';
+    // THE CARD IS A WAY IN, NOT A SUMMARY (2026-12-10): art, name, version, a row of chips.
+    // The deck in one sentence (`info.lead`) is the title's tooltip; the latest study and the
+    // branch rows are on the deck page and in the Open branches rack.
+    var heading = '<h3><a class="wb-title" href="deck.html?deck=' + slug + '"'
+      + (info && info.lead ? ' title="' + esc(info.lead) + '"' : '') + '>' + title + '</a></h3>';
     var links = '<nav class="wb-links">'
-      + '<a href="deck.html?deck=' + slug + '">Dossier</a>'
       + '<a href="map.html?deck=' + slug + '">On the map</a>'
       + moxfieldLink(e) + deckcheckLink(e)
       + actions(e)
@@ -429,31 +468,14 @@
     var sub = (e.commander && e.commander !== (e.deck_name || ''))
       ? esc(e.commander)
       : identityLine(info, e);
-    /* THE DECK IN ONE SENTENCE (2026-11-22): the Context's first line, written by
-     * the Keeper and carried on info.json (`lead`); then the latest study — the
-     * call and who made it — before any chip. A deck with no Context has no lead
-     * and no stand-in. */
-    var lead = info && info.lead ? '<p class="wb-lead">' + esc(info.lead) + '</p>' : '';
-    var studies = (info && info.studies) || [];
-    var s = studies[0];
-    var study = s
-      ? '<p class="wb-study">Latest study <b>' + esc(s.id) + ' ' + esc(s.decision || 'open') + '</b>'
-        + (s.decided_by && s.decided_by.length ? ' · ' + esc(s.decided_by.join(', ')) : '')
-        + (s.branch ? ' · on ' + esc(s.branch) : '')
-        + (studies.length > 1 ? ' <span class="wb-study-n">· ' + studies.length + ' studies</span>' : '')
-        + '</p>'
-      : '';
     return '<div class="wb-card' + (dead ? ' is-dead' : '') + '">'
       + '<div class="wb-artwrap">' + art + versionStamp(e) + '</div>'
       + '<div class="wb-body">'
       +   heading
       +   '<div class="wb-sub">' + sub + '</div>'
       +   (dead ? '<div class="wb-dead">' + esc(dead[1]) + '</div>' : '')
-      +   lead
       +   '<div class="wb-chips">' + lockChips(e.paper) + proposalChip(info)
-      +     evidenceChips(e, info, rt) + '</div>'
-      +   study
-      +   branchBlock(e, info)
+      +     evidenceChips(e, info, rt) + branchChip(e, info) + '</div>'
       +   links
       + '</div></div>';
   }
@@ -729,7 +751,6 @@
     }).join('');
     return '<section class="wb-rack">'
       + '<h2>In progress <span class="wb-count">' + drafts.length + '</span></h2>'
-      + '<p class="wb-blurb">Started and not finished. Pick one up where you left it.</p>'
       + '<div class="wb-grid">' + tiles + '</div></section>';
   }
 
@@ -746,9 +767,9 @@
    * thread, and Cmd-F finds text inside a closed one in every current browser. */
   function rack(title, blurb, entries, infos, collapsed, ratings) {
     if (!entries.length) return '';
-    var head = '<h2>' + esc(title)
-      + ' <span class="wb-count">' + entries.length + '</span></h2>'
-      + '<p class="wb-blurb">' + esc(blurb) + '</p>';
+    // The blurb is the heading's tooltip: said once, on request, not on every load.
+    var head = '<h2 title="' + esc(blurb) + '">' + esc(title)
+      + ' <span class="wb-count">' + entries.length + '</span></h2>';
     var body = '<div class="wb-grid">'
       + entries.map(function (e) { return card(e, infos[e.slug], ratings && ratings[e.slug]); }).join('')
       + '</div>';
@@ -848,19 +869,13 @@
       // ACCEPTED, NOT MERGED sits above Sleeved: a decision taken and not yet in
       // the deck. A deck appears here AND in its own rack — the chip marks it
       // wherever it is, the rack collects every open acceptance.
-      var waiting = living.filter(function (e) {
-        return proposalOf(infos[e.slug]);
-      });
       // THE BRANCHES RACK IS FIRST (2026-10-20, P0): the live branches across
       // the fleet, newest first, above the drafts — work in flight outranks
       // work not started.
       html = toggle
+        + attention(decks, infos)
         + branchRack(decks, infos)
         + draftRack(drafts)
-        + rack('Accepted, not merged',
-               'Decided and accepted as the deck\u2019s next version; the merge is '
-               + 'your word, once the list is in the sleeves.',
-               waiting, infos, false, ratings)
         + rack('Sleeved', 'Built in paper — you can play these tonight.',
                locked, infos, false, ratings)
         + rack('Teaching', 'Decks for teaching newcomers, played against each other. Not part of '
@@ -869,7 +884,7 @@
         + rack('On the bench', 'Lists, build plans and decks under research. Nothing here is '
                + 'sleeved yet.', live, infos, false, ratings)
         + rack('Brewing', 'Fresh builds in dev. Optimised for throughput, not rigour \u2014 '
-               + 'most of these get thrown away. <code>manamap pilot promote &lt;slug&gt;</code> '
+               + 'most of these get thrown away. manamap pilot promote <slug> '
                + 'says what each owes to reach the bench.', brewing, infos, false, ratings)
         + rack('Archive',
                'Broken down for parts, superseded, or retired \u2014 and builds you '
@@ -926,6 +941,14 @@
 
       var state = readState();
       render(decks, infos, state, m.drafts || [], ratings);
+      // What the nightly run found, where there is a local server to ask. Drawn when it
+      // arrives; the page never waits on it.
+      if (both[1]) {
+        fetch('/api/diagnostics').then(function (r) { return r.json(); }).then(function (j) {
+          FINDINGS = (j.result || {}).findings || null;
+          if (FINDINGS && FINDINGS.items && FINDINGS.items.length) render(decks, infos, state, m.drafts || [], ratings);
+        }).catch(function () {});
+      }
 
       // One delegated listener on the container, because `render` replaces its
       // whole innerHTML — per-button handlers would be re-bound on every

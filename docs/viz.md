@@ -6,9 +6,10 @@ directory and, between the families, nothing else:
 - **`index.html` — the card map.** One renderer: `<canvas>` + d3 v7 throughout, the atlas
   via `js/render/canvas.js` and the graph modes via `js/force.js`. Plotly is gone. Dark theme
   (#1a1a2e background, #c4a747 gold accents), styles in `css/mana-map.css`.
-- **`workbench.html` — the landing page.** Every deck, racked by whether it is sleeved,
-  accepted and not yet merged, on the bench or history; or one fleet table with five sorts.
-  Reads every deck's `info.json`.
+- **`workbench.html` — the landing page.** The Jarvis terminal, a short "needs attention"
+  list, the open branches one line each, then every deck as a card racked by whether it is
+  sleeved, on the bench or history; or one fleet table with five sorts. Reads every deck's
+  `info.json`.
 - **`deck.html` — the deck dossier.** One deck, one screen. The Deck Context leads it (`context-md.js`).
 - **`branch.html` — the branch workbench.** One candidate 99, read in the order a decision is made:
   the profile (grouped rows, with the guard and the rule's word under them), what it cannot
@@ -1525,6 +1526,22 @@ except once, from the pilot's own browser, in Discover. Three surfaces:
 The front door for a **pilot**, as `index.html` is the front door for the corpus. It
 fetches every deck's `info.json` from the manifest (N+1 requests, no new artifact) and
 answers one question: *which deck should I spend tonight on?*
+
+**Lighter since 2026-12-10** (the pilot: "too much text, too hard to parse"; about 1,800
+words on the page became about 570). Top to bottom in the racks view:
+
+1. **The Jarvis terminal**, the same session as `jarvis.html` (`jarvis-term.js`,
+   `src/manamap/term.py`); idle until started, hidden with no local server.
+2. **Needs attention**: one line each, the deck, the thing, the command that settles it.
+   Two sources, neither computed on the page: a version accepted and not merged
+   (`info.json`), and the findings from `/api/diagnostics` (local only). Six lines at most;
+   the rest are a link to the Jarvis page. Absent when there is nothing.
+3. **Open branches**: one line each (`BranchRows.row(…, {compact: true})`): deck, the branch
+   in Jarvis's words, state, the call. The blurb is the row's tooltip.
+4. **The racks of cards**: art, name, version stamp, one row of chips, and an "N branches"
+   chip. `info.lead` is the title's tooltip; a rack's blurb is its heading's tooltip. No
+   paragraph on a card (a test holds that). The "Accepted, not merged" rack is gone: those
+   are lines in Needs attention, and the chip still marks the deck's card.
 
 Two views over the same payload, toggled and carried in the URL
 (`?view=table&sort=played`, written with `history.replaceState` so a sorted view is
