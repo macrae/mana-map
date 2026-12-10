@@ -87,7 +87,6 @@ def test_the_manifest_version_is_not_the_card_map_version():
     """They move for different reasons and sharing one would bust 60 MB of
     embeddings because a deck gained a key."""
     api = (VIZ / "js" / "api.js").read_text(encoding="utf-8")
-    mm = (VIZ / "js" / "mana-map.js").read_text(encoding="utf-8")
     # CODE, NOT PROSE. The first draft of this asserted the string was absent
     # and fired on api.js's own comment explaining why the two are separate —
     # a check that forbids documenting the rule it enforces. Comment lines are
@@ -96,8 +95,6 @@ def test_the_manifest_version_is_not_the_card_map_version():
                      if not re.match(r"\s*(//|/\*|\*)", line))
     assert "DATA_VERSION" not in code, (
         "api.js must not reach for the card map's version in code")
-    assert re.search(r"const DATA_VERSION\s*=\s*\d+", mm), (
-        "mana-map.js no longer declares DATA_VERSION")
 
 
 _WORDS = {"one": 1, "two": 2, "eleven": 11, "twelve": 12, "thirteen": 13, "fourteen": 14,

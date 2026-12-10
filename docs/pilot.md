@@ -2663,7 +2663,7 @@ consumer of CAST and the loop above.
 `manamap pilot deck-map <slug>` re-lays-out ONE deck's cards from `embeddings_ability.npy` —
 the FUNCTION space; the layout space knows only colour and type, so a mono-green deck
 clusters there into a green blob and a land pile — and cuts two levels of cities and
-neighbourhoods. It is `viz/js/drill.js`'s argument applied to a decklist: a hundred cards
+neighbourhoods. It is `viz/js/drill.js` (removed 2026-12-10)'s argument applied to a decklist: a hundred cards
 scattered across the 34,890-card atlas are dust, because the structure that matters is
 exactly what a global projection compressed out.
 

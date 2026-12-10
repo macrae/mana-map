@@ -741,8 +741,7 @@
       if (d.bracket) bits.push('bracket ' + d.bracket);
       return '<article class="wb-card wb-draft">'
         + '<div class="wb-body">'
-        + '<div class="wb-title"><a href="index.html?mode=build&draft='
-        + encodeURIComponent(d.slug) + '">' + esc(d.deck_name || d.slug) + '</a></div>'
+        + '<div class="wb-title" title="Finish it from the terminal: /build-deck">' + esc(d.deck_name || d.slug) + '</div>'
         + '<div class="wb-sub">' + esc(d.commander || '') + '</div>'
         + (bits.length ? '<div class="wb-chips"><span class="wb-chip">'
             + bits.join('</span><span class="wb-chip">') + '</span></div>' : '')

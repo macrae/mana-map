@@ -179,7 +179,7 @@
    * wall. Membership is a property of the content, not of the id, but the id is
    * what the caller has. */
   var WIDE = { context: 1, kill: 1, ten: 1, cover: 1, 'rap-sheet': 1, priors: 1,
-               decklist: 1, art: 1, coverage: 1, logs: 1,
+               decklist: 1, art: 1, coverage: 1, logs: 1, edit: 1,
                mulligan: 1, lessons: 1, 'table-read': 1, emergencies: 1 };
 
   /* WHAT FOLDS, AND HOW IT OPENS (2026-11-22). Measured on sharknado the page
@@ -199,6 +199,7 @@
     logs: 'closed', history: 'closed', 'rap-sheet': 'closed', leads: 'closed',
     questions: 'closed', brief: 'closed', build: 'closed', assessment: 'closed',
     asked: 'closed', ten: 'closed', 'studies-ctx': 'closed',
+    edit: 'closed',
     mana: 'closed', audit: 'closed', vitals: 'closed', goldfish: 'closed',
     table: 'closed', targeting: 'closed', bracket: 'closed', dti: 'closed',
     engine: 'closed', numbers: 'closed'
@@ -780,6 +781,80 @@
     return '<div class="dl-curve" role="img" aria-label="Mana curve: copies at each mana value, lands excluded">' +
       '<div class="dl-curve-t">Mana curve <span class="ev">copies by mana value, no lands</span></div>' +
       '<div class="dl-bars">' + bars + '</div></div>';
+  }
+
+  /* CHANGE IT (2026-12-10): Build's editing, on the page the deck is read on. The atlas's
+   * Build mode is gone; what came here is the tray (`deck-edit.js`: add, cut, swap, the
+   * numbers that follow, undo, redo, save a version; a sleeved list starts a branch) and one
+   * box to find a card by name. Every rule about what is legal is Python's
+   * (`deck_edit.plan`); this panel draws what the tray says. Folded until asked for. */
+  function editPanel(d) {
+    var e = d.entry || {};
+    if (!window.DeckEdit || !((d.cards || {}).cards || []).length) return '';
+    var rung = window.deckRung ? window.deckRung(e) : null;
+    foldNote('edit', e.status ? 'archived: read only'
+      : rung === 'sleeved' ? 'sleeved: a change starts a branch' : 'add, cut, swap, save a version');
+    return panel('edit', 'Change it',
+      rung === 'sleeved' ? 'This list is sleeved, so a change is staged on a branch.'
+                         : 'A change lands on the list; undo takes it back; save a version when it is right.',
+      ['data'], 'var(--phosphor)',
+      '<div class="de-host">' +
+        '<div class="de-find"><input id="deSearch" type="search" autocomplete="off" spellcheck="false" ' +
+          'placeholder="A card to add, cut or swap" aria-label="Find a card by name">' +
+          '<ul class="de-found" id="deFound"></ul></div>' +
+        '<div id="deTrayHost"></div>' +
+      '</div>');
+  }
+
+  function wireEdit(d) {
+    var host = document.getElementById('deTrayHost');
+    if (!host || !window.DeckEdit) return;
+    var rows = ((d.cards || {}).cards || []).filter(function (c) { return !c.sideboard && c.board !== 'side'; });
+    var names = rows.map(function (c) { return c.name; });
+    var inDeck = {};
+    names.forEach(function (n) { inDeck[n] = 1; });
+    var active = {
+      spec: specOf(d), info: d.info || null, listSha: (d.cards || {}).decklist_sha256 || null,
+      copies: rows.reduce(function (n, c) { return n + (c.quantity || 1); }, 0)
+    };
+    var paintTray = function () { host.innerHTML = DeckEdit.trayHtml(); };
+    DeckEdit.attach(d.entry, active, {
+      render: paintTray,
+      hasCard: function (n) { return !!inDeck[n]; },
+      // The list on disk moved and its artifacts were rebuilt: every panel on this page is
+      // now about an older list, so read the page again and land back here.
+      reload: function () {
+        location.hash = 'panel-edit';
+        location.reload();
+        return new Promise(function () {});
+      }
+    });
+    paintTray();
+
+    var input = document.getElementById('deSearch'), found = document.getElementById('deFound');
+    var seq = 0, timer = null;
+    var li = function (name, type, here) {
+      return '<li><span class="de-f-name">' + esc(name) + '</span>' +
+        (here ? '<span class="de-f-in">in the deck</span>' : '') +
+        '<span class="de-f-type">' + esc(type || '') + '</span>' + DeckEdit.cardButtons(name) + '</li>';
+    };
+    var search = function () {
+      var q = input.value.trim().toLowerCase(), mine = ++seq;
+      if (q.length < 2) { found.innerHTML = ''; return; }
+      var here = names.filter(function (n, i) { return n.toLowerCase().indexOf(q) >= 0 && names.indexOf(n) === i; }).slice(0, 6);
+      var draw = function (others) {
+        if (mine !== seq) return;
+        found.innerHTML = here.map(function (n) { return li(n, (deckCards[n] || {}).type_line, true); }).join('') +
+          others.map(function (c) { return li(c.name, c.type_line, false); }).join('') ||
+          '<li class="de-found-none">No card by that name.</li>';
+      };
+      draw([]);
+      if (!window.Api || !Api.ready) return;
+      Api.call('card-names', { q: q, limit: 10 }).then(function (r) {
+        draw((r.cards || []).filter(function (c) { return !inDeck[c.name]; }));
+      }).catch(function () {});
+    };
+    input.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(search, 160); });
   }
 
   function decklistPanel(d) {
@@ -3152,7 +3227,7 @@
       brief: [coverPanel(d), summaryPanel(d), winsPanel(d), nextPanel(d)],
       play: [refresherPanel(d), mulliganPanel(d), lessonsPanel(d), proceduresPanel(d), emergenciesPanel(d),
              tableReadPanel(d), tutorPanel(d)],
-      cards: [decklistPanel(d), contextPanel(d), combosPanel(d), stacksPanel(d),
+      cards: [editPanel(d), decklistPanel(d), contextPanel(d), combosPanel(d), stacksPanel(d),
               rosterPanel(d), constellationPanel(d), artPanel(d)],
       record: [priorsPanel(d), branchPanel(d), logPanel(d),
                ctxPart(d, 'history', 'change-history', 'What changed in the deck, by the Context Keeper.', ['coach']),
@@ -3191,6 +3266,7 @@
     wireDecklist(d);
     wireMoxfield(d);
     wireArt(d);
+    wireEdit(d);
     wireNav();
     var bits = [d.stacks.length + ' verified line(s)'];
     if ((d.sims || []).length) bits.push(d.sims.length + ' sim run(s)');

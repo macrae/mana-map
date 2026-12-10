@@ -748,7 +748,7 @@ than "was it supplied".
 galaxies, solar systems, planets and satellites — which is a third scale on top
 of the two `cluster_regions` already runs (HDBSCAN L0 at 800, L1 at 100). The
 coordinates are a one-line change; **the cost is entirely the frontend**, since
-`viz/js/render/canvas.js` is 2D through hit-testing, labels and the force graph. A
+`viz/js/render/canvas.js` (removed 2026-12-10) is 2D through hit-testing, labels and the force graph. A
 rotatable 3D→2D camera is the cheap path and gives most of the exploration feel.
 
 #### RUNNING — the `VIEW_WEIGHT` ablation, and what comes after

@@ -14,10 +14,9 @@ import re
 import pytest
 from conftest import A_BRANCH, requires_branch, requires_deck
 from manamap.config import SYNERGY_RULES
-from conftest_viz import await_projection  # noqa: F401
 from conftest_viz import (  # noqa: F401
-    BOOT_TIMEOUT_MS, _record, canvas_page, corpus_count, discover_page, page,
-    idle, serve_watchlist_fixture, still_page,
+    BOOT_TIMEOUT_MS, _record, corpus_count, page,
+    idle, serve_watchlist_fixture,
 )
 pytestmark = pytest.mark.browser
 

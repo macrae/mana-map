@@ -122,7 +122,6 @@ are opt-in and never run on the deployed site.
 | `viz/workbench.html` | every `info.json`, `data/decks/index.json` | diagnosis, engine, prescriptions (counts only) |
 | `viz/deck.html` | `info.json` + the per-deck artifacts | deck-doctor, deck-engineer, pilot-notes, captains-log, debrief |
 | `viz/branch.html` | `branch.json`, `net_change.json` | none — both deterministic |
-| `viz/index.html` | the corpus artifacts | none |
 | `manuals/p/<slug>.html` | `poh_procedures.json` | poh-procedures |
 
 `serve.py`'s `ask` endpoint is the one exception in the whole repo: it shells out

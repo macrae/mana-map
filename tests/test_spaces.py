@@ -64,18 +64,6 @@ def test_the_pages_use_cardbert_and_the_bench_keeps_function():
     assert spaces.UI != spaces.DEFAULT
 
 
-def test_the_frontend_mirrors_the_ui_space():
-    """`mana-map.js` holds a JS copy of the registry; a silent duplicate is how
-    the two sides drift. The one space and the one map it boots must be `UI`."""
-    import re
-
-    from manamap import config
-
-    src = (config.VIZ_DIR / "js" / "mana-map.js").read_text()
-    assert re.search(r"const currentSpace = '" + spaces.UI + "'", src)
-    assert re.search(r"let currentMap = '" + spaces.UI + "'", src)
-
-
 def test_only_128_dimension_spaces_are_browsable():
     """`viz/js/mana-map.js:63` hardcodes `EMBED_DIM = 128` and the .bin is
     HEADERLESS with no validation, so a 384-d file parses as plausible garbage

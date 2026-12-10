@@ -26,7 +26,7 @@ import pathlib
 
 import pytest
 
-from conftest_viz import BOOT_TIMEOUT_MS, _record, discover_page  # noqa: F401  (fixtures)
+from conftest_viz import BOOT_TIMEOUT_MS, _record  # noqa: F401  (fixtures)
 from manamap.pilot import deck_export
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -288,57 +288,6 @@ def _paste(page, text):
                  note: document.getElementById('dcImportNote').textContent };
     }""", text)
 
-
-@pytest.mark.browser
-@pytest.mark.parametrize("how", ["403", "abort", "not-json"])
-def test_a_moxfield_url_moxfield_refuses_says_how_to_paste(discover_page, how):
-    page = discover_page
-    seen: list[str] = []
-
-    def refuse(route):
-        seen.append(route.request.url)
-        if how == "403":
-            route.fulfill(status=403, headers=_CORS, content_type="text/html", body="no")
-        elif how == "abort":
-            route.abort()
-        else:
-            route.fulfill(status=200, headers=_CORS, content_type="text/html",
-                          body="<html>challenge</html>")
-    page.route("https://api2.moxfield.com/**", refuse)
-    got = _paste(page, "https://www.moxfield.com/decks/AbC123xyz")
-    assert seen == ["https://api2.moxfield.com/v2/decks/all/AbC123xyz"], "one try, no retry"
-    assert got["note"] == BLOCKED
-    assert got["after"] == got["before"], "nothing imported"
-    assert page.js_errors == [], page.js_errors
-
-
-@pytest.mark.browser
-def test_a_moxfield_url_moxfield_answers_imports_the_deck(discover_page):
-    page = discover_page
-    page.route("https://api2.moxfield.com/**",
-               lambda r: r.fulfill(status=200, headers=_CORS,
-                                   content_type="application/json",
-                                   body=json.dumps(_MOX_DOC)))
-    got = _paste(page, "https://moxfield.com/decks/AbC123xyz")
-    assert got["note"] == ""
-    assert got["res"]["missing"] == [], got["res"]
-    assert got["res"]["resolved"] == 3, "commander + the two mainboard cards"
-    assert {"Zur the Enchanter", "Sol Ring", "Rhystic Study"} <= set(got["names"])
-    assert "Duress" not in got["names"], "the sideboard is not the deck"
-    assert page.evaluate("() => Discovery.index[Session.commander].n") == "Zur the Enchanter"
-    assert page.js_errors == [], page.js_errors
-
-
-@pytest.mark.browser
-def test_a_plain_list_never_touches_moxfield(discover_page):
-    page = discover_page
-    seen: list[str] = []
-    page.route("https://api2.moxfield.com/**",
-               lambda r: (seen.append(r.request.url), r.abort()))
-    got = _paste(page, "1 Sol Ring\n1 Rhystic Study")
-    assert seen == []
-    assert got["res"]["resolved"] == 2
-    assert page.js_errors == [], page.js_errors
 
 
 # ── DeckCheck: the second service, the same two surfaces ─────────────────────

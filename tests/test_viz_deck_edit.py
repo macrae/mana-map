@@ -1,7 +1,9 @@
-"""Build's edit tray (deck-edit.js) and the branch page's two verbs, in a browser.
+"""The deck page's edit tray (deck-edit.js, "Change it") and the branch page's two verbs, in a browser.
+
+The tray lived in the atlas's Build mode until 2026-12-10; these tests moved with it.
 
 The pilot's ruling (2026-10-10): a bench or brewing deck is edited STRAIGHT ON
-THE DECK from Build, with live before/after numbers, undo and redo; a SLEEVED
+THE DECK from its page, with live before/after numbers, undo and redo; a SLEEVED
 deck offers "Start a branch" instead; an archived deck is read-only; without
 `manamap serve` the page says so in one sentence.
 
@@ -40,6 +42,7 @@ def _decklist(slug):
 # every edit test lost its "add" button in CI. CUT must be in the 99, ADD must not.
 _LIST = _decklist(BENCH)
 CUT = next(c for c in ("Animate Dead", "Reanimate", "Eternal Witness") if c in _LIST)
+ALL_NAMES = sorted(_LIST)
 ADD = next(c for c in ("Llanowar Elves", "Fyndhorn Elves", "Arbor Elf", "Boreal Druid") if c not in _LIST)
 # A SECOND card in the 99 for the cut-then-undo step. It was Arcane Signet, which left Meren in
 # V9 (2026-11-07) and timed this test out on a Cut button that could not exist (2026-11-09).
@@ -49,7 +52,7 @@ CUT2 = next((c for c in ("Arcane Signet", "Sol Ring", "Reanimate", "Necromancy")
              if c in _LIST and c != CUT), "Sol Ring")
 BRANCH = "drain-density-v1"
 
-COMMANDS = ["health", "job", "deck/edit", "deck/edit/preview", "deck/edit/undo",
+COMMANDS = ["health", "job", "card-names", "deck/edit", "deck/edit/preview", "deck/edit/undo",
             "deck/edit/redo", "deck/edit/history", "deck/save-version", "branch/new",
             "branch/stage", "branch/axes", "branch/net-change", "branch/upgrades"]
 
@@ -162,6 +165,11 @@ def _fake_api(page, slug):
     page.route("**/api/health", lambda route: ok(route, {"ok": True, "api": 1}))
     page.route("**/api/", lambda route: route.fulfill(
         status=200, content_type="application/json", body=json.dumps({"commands": COMMANDS})))
+    def names(route):
+        q = (body(route).get("q") or "").lower()
+        ok(route, {"q": q, "cards": [{"name": n, "type_line": "Creature", "mana_cost": "", "identity": []}
+                                     for n in sorted(set(ALL_NAMES) | {ADD}) if q in n.lower()][:10]})
+    page.route("**/api/card-names*", names)
     page.route("**/api/deck/edit/history*", history)
     page.route("**/api/deck/edit/preview", preview)
     page.route("**/api/deck/edit", edit)
@@ -182,7 +190,7 @@ def _fake_api(page, slug):
     return st
 
 
-def _open(browser, viz_server, query, api_slug=None, path="index.html", stages=None):
+def _open(browser, viz_server, query, api_slug=None, path="deck.html", stages=None):
     page = browser.new_page(viewport={"width": 1440, "height": 900})
     errors: list[str] = []
     add = _record(errors)
@@ -203,7 +211,8 @@ def _open(browser, viz_server, query, api_slug=None, path="index.html", stages=N
 
 def _wait_mode(page, slug, mode):
     page.wait_for_function(
-        "([s, m]) => window.Build && Build.deckSlug === s && window.DeckEdit && DeckEdit.mode === m",
+        "([s, m]) => new URLSearchParams(location.search).get('deck') === s && window.DeckEdit"
+        " && document.getElementById('deTrayHost') && DeckEdit.mode === m",
         arg=[slug, mode], timeout=BOOT_TIMEOUT_MS)
 
 
@@ -217,22 +226,27 @@ def _until(page, cond, timeout_ms=10000):
 
 
 def _card(page, name):
-    page.evaluate("n => { MM.closeDetail(); MM.selectByName(n); }", name)
-    page.wait_for_selector("#detailInner .de-card button", timeout=10000)
+    """Find a card by name in the panel's box; its buttons are the tray's."""
+    page.fill("#deSearch", name)
+    page.wait_for_selector(_btn(name, None), timeout=10000)
+
+
+def _btn(name, act):
+    sel = '#deFound .de-card[data-name="%s"] ' % name.replace('"', '\\"')
+    return sel + ("[data-de-act='%s']" % act if act else "button")
 
 
 def test_a_bench_edit_previews_applies_and_undoes(browser, viz_server):
-    # The tray is Build's Change tab (2026-10-28); a bench deck opens on Deck.
-    page, st = _open(browser, viz_server, f"?mode=build&deck={BENCH}&tab=change", api_slug=BENCH)
+    page, st = _open(browser, viz_server, f"?deck={BENCH}#panel-edit", api_slug=BENCH)
     try:
         _wait_mode(page, BENCH, "edit")
         page.wait_for_function("() => DeckEdit.baseSha", timeout=10000)
         assert page.query_selector("#deckEditTray") is not None
 
         _card(page, CUT)
-        page.click("#detailInner .de-card [data-de-act='cut']")
+        page.click(_btn(CUT, "cut"))
         _card(page, ADD)
-        page.click("#detailInner .de-card [data-de-act='add']")
+        page.click(_btn(ADD, "add"))
         assert page.evaluate("() => DeckEdit.tray") == [
             {"op": "cut", "card": CUT, "qty": 1}, {"op": "add", "card": ADD, "qty": 1}]
         rows = page.inner_text("#deRows")
@@ -261,13 +275,13 @@ def test_a_bench_edit_previews_applies_and_undoes(browser, viz_server):
             "slug": BENCH, "expect_sha": _sha(BENCH),
             "ops": [{"op": "cut", "card": CUT, "qty": 1}, {"op": "add", "card": ADD, "qty": 1}]}]
 
-        # The rebuild lands, Build reloads, and Undo is offered from the history.
+        # The rebuild lands, the page reads the deck again, and Undo is offered from the history.
         page.wait_for_function(
             "() => !document.querySelector('.de-measuring') && "
             "document.querySelector('#deActions .de-undo') && "
             "!document.querySelector('#deActions .de-undo').disabled", timeout=15000)
         _card(page, CUT2)
-        page.click("#detailInner .de-card [data-de-act='cut']")
+        page.click(_btn(CUT2, "cut"))
         assert len(page.evaluate("() => DeckEdit.tray")) == 1
         page.click("#deActions .de-undo")
         page.wait_for_function("() => DeckEdit.tray.length === 0", timeout=10000)
@@ -277,33 +291,30 @@ def test_a_bench_edit_previews_applies_and_undoes(browser, viz_server):
         page.close()
 
 
-def _count(page):
-    el = page.locator("#deckInner #buildDeckCount")
-    return el.inner_text(), "is-off" in (el.get_attribute("class") or "")
-
-
-def test_the_header_count_follows_the_tray(browser, viz_server):
-    """Build's header count moves with the tray's pending edits, painted in place:
-    a cut reads short and off-size, the add that rebalances it reads whole again."""
-    page, _ = _open(browser, viz_server, f"?mode=build&deck={BENCH}", api_slug=BENCH)
+def test_the_balance_line_follows_the_tray(browser, viz_server):
+    """The tray says what the list would be: a cut alone reads short, the add that
+    rebalances it reads whole again."""
+    page, _ = _open(browser, viz_server, f"?deck={BENCH}#panel-edit", api_slug=BENCH)
     try:
         _wait_mode(page, BENCH, "edit")
         page.wait_for_function("() => DeckEdit.baseSha", timeout=10000)
-        assert _count(page) == ("100 / 100 cards", False)
         _card(page, CUT)
-        page.click("#detailInner .de-card [data-de-act='cut']")
-        assert _count(page) == ("99 / 100 cards · 1 pending", True)
+        page.click(_btn(CUT, "cut"))
+        line = page.inner_text("#deRows .de-balance")
+        assert "1 out, 0 in" in line and "needs 100" in line, line
+        # The found row follows the tray in place: no Cut button left on a card already cut.
+        assert page.query_selector(_btn(CUT, "cut")) is None
+        assert "in the tray" in page.inner_text('#deFound .de-card[data-name="%s"]' % CUT)
         _card(page, ADD)
-        page.click("#detailInner .de-card [data-de-act='add']")
-        text, off = _count(page)
-        assert text.startswith("100 / 100 cards") and off is False, (text, off)
+        page.click(_btn(ADD, "add"))
+        assert "1 out, 1 in — 100 cards" in page.inner_text("#deRows .de-balance")
         assert page.js_errors == []
     finally:
         page.close()
 
 
 def test_a_sleeved_deck_offers_a_branch_and_no_apply(browser, viz_server):
-    page, st = _open(browser, viz_server, f"?mode=build&deck={SLEEVED}", api_slug=SLEEVED)
+    page, st = _open(browser, viz_server, f"?deck={SLEEVED}#panel-edit", api_slug=SLEEVED)
     try:
         _wait_mode(page, SLEEVED, "branch")
         page.wait_for_selector("#deckEditTray[data-mode='branch']", timeout=10000)
@@ -314,9 +325,9 @@ def test_a_sleeved_deck_offers_a_branch_and_no_apply(browser, viz_server):
 
         # An unbalanced tray is refused with the reason, and nothing is posted.
         _card(page, "Arcane Denial")
-        page.click("#detailInner .de-card [data-de-act='cut']")
+        page.click(_btn("Arcane Denial", "cut"))
         page.wait_for_selector("#deActions .de-start-branch", timeout=5000)
-        assert "Start a branch" in page.inner_text("#deActions")
+        assert "Start a branch" in page.text_content("#deActions")
         # The axes select carries the deck's current reading; the guard is optional.
         page.wait_for_function("() => [...document.querySelectorAll('[data-de-field=axis] option')]"
                                ".some(o => o.value === 'kill_by_8')", timeout=10000)
@@ -334,7 +345,7 @@ def test_a_sleeved_deck_offers_a_branch_and_no_apply(browser, viz_server):
 
 
 def test_without_the_local_server_the_page_says_so_and_offers_no_edit(browser, viz_server):
-    page, _ = _open(browser, viz_server, f"?mode=build&deck={BENCH}&tab=change")
+    page, _ = _open(browser, viz_server, f"?deck={BENCH}#panel-edit")
     try:
         _wait_mode(page, BENCH, "noapi")
         page.wait_for_selector("#deckEditNoApi", timeout=10000)
@@ -342,16 +353,17 @@ def test_without_the_local_server_the_page_says_so_and_offers_no_edit(browser, v
         assert "Editing needs the local bench" in text, text
         assert "run manamap serve and open this page from it" in text, text
         assert page.query_selector("#deckEditTray") is None
-        page.evaluate("n => { MM.closeDetail(); MM.selectByName(n); }", CUT)
-        page.wait_for_selector("#detailInner .viewer-header", timeout=10000)
-        assert page.query_selector("#detailInner .de-card button") is None
+        # The box still finds the deck's own cards, and offers no button to change them.
+        page.fill("#deSearch", CUT)
+        page.wait_for_selector('#deFound .de-card[data-name="%s"]' % CUT, timeout=10000, state="attached")
+        assert page.query_selector("#deFound button") is None
         assert page.js_errors == []
     finally:
         page.close()
 
 
 def test_an_archived_deep_link_has_no_tray(browser, viz_server):
-    page, st = _open(browser, viz_server, f"?mode=build&deck={ARCHIVED}&tab=change", api_slug=ARCHIVED)
+    page, st = _open(browser, viz_server, f"?deck={ARCHIVED}#panel-edit", api_slug=ARCHIVED)
     try:
         _wait_mode(page, ARCHIVED, "readonly")
         page.wait_for_selector("#deckEditReadonly", timeout=10000)
@@ -412,12 +424,12 @@ def test_the_tray_survives_a_reload_until_the_list_moves(browser, viz_server):
     """sessionStorage under slug + the list's sha: the same list gets its tray
     back after a reload; a list that moved (an edit in another tab, the CLI)
     drops it, because a tray built against one list means nothing on another."""
-    page, st = _open(browser, viz_server, f"?mode=build&deck={BENCH}&tab=change", api_slug=BENCH)
+    page, st = _open(browser, viz_server, f"?deck={BENCH}#panel-edit", api_slug=BENCH)
     try:
         _wait_mode(page, BENCH, "edit")
         page.wait_for_function("() => DeckEdit.baseSha", timeout=10000)
         _card(page, CUT)
-        page.click("#detailInner .de-card [data-de-act='cut']")
+        page.click(_btn(CUT, "cut"))
         tray = [{"op": "cut", "card": CUT, "qty": 1}]
         assert page.evaluate("() => DeckEdit.tray") == tray
         assert _stored(page) == [f"mm.deckEdit.{BENCH}.{st['sha']}"]
@@ -447,15 +459,14 @@ def test_a_sixty_card_deck_edits_copy_counts(browser, viz_server):
     copy-count input, and the typed count is the `qty` the preview and Apply post
     (on the cut/add op — the tray does not send `set`)."""
     stages = dict(STAGES, **{SIXTY: ("bench", None)})
-    page, st = _open(browser, viz_server, f"?mode=build&deck={SIXTY}&tab=change", api_slug=SIXTY,
+    page, st = _open(browser, viz_server, f"?deck={SIXTY}#panel-edit", api_slug=SIXTY,
                      stages=stages)
     try:
         _wait_mode(page, SIXTY, "edit")
         page.wait_for_function("() => DeckEdit.baseSha", timeout=10000)
         _card(page, SIXTY_CUT)
-        page.click("#detailInner .de-card [data-de-act='cut']")
-        # The header count follows the tray: one copy out of a 60-card deck.
-        assert _count(page) == ("59 / 60 cards · 1 pending", True)
+        page.click(_btn(SIXTY_CUT, "cut"))
+        assert "1 out, 0 in" in page.inner_text("#deRows .de-balance")
         qty = page.wait_for_selector("#deRows input.de-qty[data-de-qty='0']", timeout=5000)
         assert qty.input_value() == "1"
         qty.fill("3")
@@ -479,7 +490,7 @@ def test_a_superseded_deep_link_is_read_only(browser, viz_server):
     call to the edit verbs."""
     stages = dict(STAGES, **{SUPERSEDED: (None, ["superseded", "SUPERSEDED",
                                                  "Replaced by a newer build."])})
-    page, st = _open(browser, viz_server, f"?mode=build&deck={SUPERSEDED}&tab=change",
+    page, st = _open(browser, viz_server, f"?deck={SUPERSEDED}#panel-edit",
                      api_slug=SUPERSEDED, stages=stages)
     try:
         _wait_mode(page, SUPERSEDED, "readonly")

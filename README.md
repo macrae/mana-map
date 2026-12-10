@@ -2,7 +2,7 @@
 
 [![tests](https://github.com/macrae/mana-map/actions/workflows/test.yml/badge.svg)](https://github.com/macrae/mana-map/actions/workflows/test.yml)
 [![licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
-[![the map](https://img.shields.io/badge/live-the%20card%20map-8b5cf6)](https://macrae.github.io/mana-map/viz/index.html)
+[![the map](https://img.shields.io/badge/live-the%20card%20map-8b5cf6)](https://seanmacrae.com/manamap/)
 
 **A workbench for crafting, experimenting, researching and analysing Commander decks.**
 It is built around one idea: **a claim about a deck is worth what the experiment behind it
@@ -180,7 +180,7 @@ git clone git@github.com:macrae/mana-map.git && cd mana-map
 python3 -m http.server 8000
 ```
 
-Open <http://localhost:8000/viz/index.html>.
+Open <http://localhost:8000/viz/workbench.html>.
 
 *Contributing? [CONTRIBUTING.md](CONTRIBUTING.md) is two commands and a list of landmines.
 [docs/README.md](docs/README.md) sorts the documentation into current reference and
@@ -189,7 +189,7 @@ historical design records, which saves reading 12,000 lines of the latter by acc
 Three things to know:
 
 - **Serve from the repo root.** The page fetches `../data/*`, so `viz/` and `data/` must
-  stay top-level siblings. Opening `viz/index.html` as a `file://` URL fails on CORS.
+  stay top-level siblings. Opening a page as a `file://` URL fails on CORS.
 - The clone carries **250 MB of tracked data** (and `git clone` transfers rather more
   than that — the history is ~254 MB), but **discovery boots on 1.9 MB gzipped** — a slim
   card index plus a precomputed neighbour table. The heavy artifacts load only if you ask
@@ -740,7 +740,7 @@ Two standing rules around this harness:
 | A panel on the deck page | a `*Panel(d)` function in `viz/js/deck-view.js` returning `''` when its artifact is absent, plus the artifact's filename in `deck_manifest.gather_entries` if a browser cannot list it |
 | A field the deck page reads | `deck_info.compose`, then `deck-info <slug> --write` for every deck — `info.json` is committed and staleness-gated |
 | A section of the handbook | `poh_spec.SECTIONS` **and** `poh.RENDERERS` — the spec declares ten sections and the map holds seven, so a section added to one alone never renders |
-| A data file the viz reads | The `DATA` map in `viz/js/mana-map.js`, plus a `.gitignore` negation |
+| A data file the card viewer reads | `src/manamap/export/viewer_cards.py` and `site.py`'s file list, plus a `.gitignore` negation |
 | A goldfish channel | a reader in `goldfish_profiles.py`, **the casting predicate in `goldfish_turn.py` in the same commit**, a flag the deck declares, an entry in `model_coverage`, and a corpus sweep in the commit message. Skip any one and the channel measures as zero on every deck |
 | A metric the branch report prints | `net_change.METRICS` — a test asserts it matches `ROWS` in both directions, because a figure whose definition a reader has to look up gets guessed at |
 | A synergy rule, tag, or threshold | `config.py`, nowhere else |
@@ -804,7 +804,7 @@ The ones that cost the most; `CLAUDE.md` has one line per rule and the gotchas p
 - **An edit to any of the four goldfish files is a model change** — its bytes are the
   `model_version` stamp — so it means `manamap pilot regen --jobs 8 && make artifacts`.
 - **`manamap serve` holds the old modules.** Restart it after editing Python.
-- **Bump `?v=N`** on the script and CSS tags in `viz/index.html` after any frontend edit.
+- **Bump `?v=N`** on the script and CSS tags of every page under `viz/` after any frontend edit.
 - **Cache ordering for agents**: check → spawn → write → validate → **record last**.
 - **Scryfall leaves `mana_cost` empty on transform and MDFC layouts** — read
   `common.front_field(card, "mana_cost")`, never `card["mana_cost"]`.
@@ -813,8 +813,8 @@ The ones that cost the most; `CLAUDE.md` has one line per rule and the gotchas p
 ## Deployment
 
 GitHub Pages serves the repo directly. There is no root index; the entry points are
-**`/viz/workbench.html` (the landing page — start here)**, `/viz/index.html` (the card
-atlas), `/viz/deck.html?deck=<slug>` (one deck's dossier),
+**`/viz/workbench.html` (the landing page — start here)**, `/viz/map.html` (the way to the card viewer; the
+atlas was removed 2026-12-10), `/viz/deck.html?deck=<slug>` (one deck's dossier),
 `/viz/branch.html?deck=<slug>&branch=<name>` (one candidate 99), `/viz/library.html`
 (Curate), `/viz/spaces.html` (the embedding-space appendix) and `/manuals/p/<slug>.html`
 (a deck's Pilot's Operating Handbook). Pushing to `main` deploys.

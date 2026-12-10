@@ -60,7 +60,7 @@ window.Shell = (function () {
     // The fleet page (2026-10-18) was removed on 2026-12-10: the pilot never opened it.
     // The fleet artifact (data/fleet/analytics.json) and `manamap pilot rating --all` remain.
     // THE MAP IS THE CARD VIEWER (2026-12-10): map.html sends you on to viewer/index.html.
-    // The old atlas (index.html) survives only for Build, until editing moves to the deck page.
+    // The old atlas and its Build mode are gone; a deck is changed on its own page.
     { id: 'atlas', href: 'map.html', label: 'Map',
       hint: 'every card, placed by what it does: the card viewer' },
     // AN APPENDIX, NOT A THIRD PLACE TO WORK. The Atlas offers a similarity
@@ -504,9 +504,7 @@ window.Shell = (function () {
         + (all.length
             ? 'Nothing in <b>' + esc(active) + '</b> yet. Cards you keep land in the '
               + 'pile that is open, so switch to another tab or keep something here.'
-            : 'Nothing kept yet. Open a card in the <a href="index.html">Atlas</a> and '
-              + 'press <b>Keep this card</b> — what you gather here becomes the deck '
-              + 'you are building.')
+            : 'Nothing kept yet.')
         + '</p>';
     }
     return head + '<div class="lib-grid">' + shown.map(tile).join('') + '</div>';
@@ -548,33 +546,7 @@ window.Shell = (function () {
     if (file === 'spaces.html') return 'spaces';
     if (file === 'library.html') return 'curate';
     if (file === 'jarvis.html') return 'jarvis';
-    // The old atlas page is Build now, not the map: the Map link stays a link from there.
-    return 'build';
-  }
-
-  /* THE ATLAS'S THREE MODES, ONE CLICK FROM EVERY PAGE (2026-12-09, roadmap 9.1).
-   * The pilot had to remember a path — Atlas, then the tab, then the thing — so each
-   * mode is its own link in the strip. On the Atlas itself a mode link presses the
-   * page's own tab instead of reloading: the projection is 13 MB, and a nav that
-   * re-downloads the map to change a tab is the clunkiness this is here to remove. */
-  var ATLAS_MODES = [
-    { mode: 'build', label: 'Build', hint: 'a deck in progress, on the map' },
-  ];
-
-  function atlasModes() {
-    return '<span class="shell-modes">' + ATLAS_MODES.map(function (m) {
-      return '<a href="index.html?mode=' + m.mode + '" data-shell-mode="' + m.mode + '"'
-        + ' title="' + esc(m.hint) + '">' + esc(m.label) + '</a>';
-    }).join('') + '</span>';
-  }
-
-  function onModeLink(ev) {
-    var a = ev.target.closest && ev.target.closest('[data-shell-mode]');
-    if (!a) return;
-    var tab = document.querySelector('.mode-tab[data-mode="' + a.getAttribute('data-shell-mode') + '"]');
-    if (!tab) return;                // another page: follow the link
-    ev.preventDefault();
-    tab.click();
+    return 'other';
   }
 
   function render() {
@@ -592,7 +564,7 @@ window.Shell = (function () {
       var head = on
         ? '<span class="shell-here" title="' + esc(s.hint) + '">' + esc(s.label) + '</span>'
         : '<a href="' + s.href + '" title="' + esc(s.hint) + '">' + esc(s.label) + '</a>';
-      return s.id === 'atlas' ? head + atlasModes() : head;
+      return head;
     });
 
     // A deck page is a place, so it gets a crumb rather than a fourth surface:
@@ -643,7 +615,6 @@ window.Shell = (function () {
       var strip = document.createElement('div');
       strip.id = 'shell';
       strip.className = 'shell';
-      strip.addEventListener('click', onModeLink);
       document.body.insertBefore(strip, document.body.firstChild);
     }
     // The drawer is a SIBLING under the strip rather than a child of it: the

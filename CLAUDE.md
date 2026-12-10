@@ -30,10 +30,10 @@ living **Deck Context** per deck (`data/decks/<slug>/CONTEXT.md`, `docs/deck-con
 sub-agents with response-time targets. **Deck questions go through `/jarvis`.** Everything but
 the deletions is in (2026-10-09); nothing old is deleted until every deck's context is approved.
 
-**Six pages over one data layer** (the fleet page was removed 2026-12-10): the landing page (`viz/workbench.html`), the card atlas (`viz/index.html`), the deck page
-(`viz/deck.html?deck=<slug>`), the branch workbench (`viz/branch.html`), Curate
+**Five pages over one data layer** (the fleet page was removed 2026-12-10): the landing page (`viz/workbench.html`), the deck page
+(`viz/deck.html?deck=<slug>`, where a deck is also CHANGED since 2026-12-10: the "Change it" panel, `deck-edit.js`), the branch workbench (`viz/branch.html`), Curate
 (`viz/library.html`) and the embedding-space appendix (`viz/spaces.html`) — all rendering
-committed artifacts, figures with their intervals. An eighth, **local only**, is Jarvis's
+committed artifacts, figures with their intervals. **The card atlas and its Build mode were removed 2026-12-10**: the map is the card viewer, reached from the bench through `viz/map.html`. A sixth, **local only**, is Jarvis's
 diagnostics board (`viz/jarvis.html`, 2026-12-09): live jobs, the routes as a graph, agent SLAs
 and open findings from `manamap serve`'s `/api/diagnostics`. Since 2026-12-10 it also holds **the Jarvis terminal**: one real `claude` session in a pty kept by `manamap serve` (`src/manamap/term.py`, xterm.js vendored in `viz/vendor/`), and the bench's map links go through `viz/map.html` to the viewer. **Only the card viewer is published** (`viz/viewer/`, built by `make site`, live at seanmacrae.com/manamap/ since 2026-12-10 as its own Cloudflare Worker; `make deploy` on the pilot's word, `docs/hosting.md`; GitHub Pages is off): every page named here is the pilot's bench and stays local; `site.audit` fails a build that ships one. The
 **The deck page is the one place a deck is read** (2026-11-22): the rendered Pilot's Operating
@@ -95,8 +95,8 @@ data/                 # artifacts; mostly gitignored, viz-served files tracked
   fleet/              #   analytics.json: the fleet compared — profiles and bands, never a score
 tools/claude-plugins/ # the job-band Claude Code plugin (live progress above the prompt), installed
                       #   from this folder at project scope; reads .progress/ (manamap.progress)
-viz/                  # static frontend: the seven pages above, d3 from CDN, window.MM;
-                      #   index.html has three modes — discover / explore / build
+viz/                  # static frontend: the pages above (no build step); viewer/ is the
+                      #   published card viewer, vendor/ is xterm.js for the Jarvis terminal
                       #   (docs/viz.md)
 docs/                 # docs/README.md indexes them, with line counts a test asserts
 ```
@@ -301,7 +301,7 @@ previous full-length digest is kept verbatim at the end of `docs/gotchas-bench.m
 ### The frontend
 
 - **A pinned printing is the pilot's art: `manamap pilot art` sets it on any live deck, sleeved included, and it is never a version or a swap.** Compare cards through `common.split_printing`, never raw text. `deck_versions.same_list` keeps stamps current across a change of art. → `docs/pilot.md`
-- **Cache-bust `?v=N` on every script and CSS tag in ALL SEVEN pages under `viz/` after any JS/CSS change** (`tests/test_viz_cache_busts.py` holds every page to one number). Bump `DATA_VERSION` when a consumer would draw a DIFFERENT CONCLUSION from the bytes.
+- **Cache-bust `?v=N` on every script and CSS tag in EVERY page under `viz/` after any JS/CSS change** (`tests/test_viz_cache_busts.py` holds every page to one number). Bump `DATA_VERSION` when a consumer would draw a DIFFERENT CONCLUSION from the bytes.
 - **`viz/` and `data/` must stay top-level siblings**; every fetch is `../data/<file>`. Serve from the repo root.
 - **The deck page is five chapters, one screen open (2026-11-22)**: brief, play it (the handbook's mulligan, turns, emergencies, table, the log's lessons), the cards, the record, the instruments last. Every other panel folds behind a count inside its `<section id="panel-…">`; every prose block says which list it was written for (`info.handbook`) and a line naming a departed card says so. `page_spec.DOSSIER_SECTIONS` owns the order. **The branch page is four** — the call (study, proposal, bill), the cards, the instruments (the goldfish closed), the trail — placed and folded after render by `arrange()`/`foldPanels()` so late-fetched panels and every id hold; **the workbench card** leads with `info.lead` (the Context's first sentence) and the latest study, and every branch row with its call. → `docs/viz.md`
 - **A renderer kept behind a flag is a renderer nobody is testing.** → `docs/gotchas-viz.md`

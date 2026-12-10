@@ -28,7 +28,7 @@ from http.server import ThreadingHTTPServer
 import pytest
 
 from conftest import ROOT, _free_port
-from conftest_viz import BOOT_TIMEOUT_MS, _boot, _record, canvas_page, idle  # noqa: F401
+from conftest_viz import BOOT_TIMEOUT_MS, _record, idle  # noqa: F401
 
 pytestmark = pytest.mark.browser
 
@@ -49,58 +49,6 @@ def _open(browser, base, path):
     page.goto(f"{base}{path}")
     return page
 
-
-def test_a_clicked_card_on_the_atlas_is_the_snapshots_focus(canvas_page):
-    """Explore: a real click on a point selects it; the snapshot names that card,
-    lists it in `selected`, and says the mode."""
-    page = canvas_page
-    pos = page.evaluate("""() => {
-        const host = document.getElementById('plot').getBoundingClientRect();
-        const i = MM.allData.findIndex(d => d.n === 'Sol Ring'), d = MM.allData[i];
-        const [px, py] = MM.mapRenderer.dataToPixel(d.x, d.y);
-        return { x: host.left + px, y: host.top + py };
-    }""")
-    page.mouse.click(pos["x"], pos["y"])
-    # The pick takes the nearest point under the cursor (the field drifts), so the
-    # invariant is "the snapshot names WHATEVER the click selected", not Sol Ring.
-    page.wait_for_function("() => MM.selectedRows().length > 0", timeout=10_000)
-    clicked = page.evaluate("() => MM.allData[MM.selectedRows()[0]].n")
-    snap = page.evaluate(COLLECT)
-    assert snap["page"] == "atlas"
-    assert snap.get("mode") == "explore", snap
-    assert snap.get("focus") == clicked, snap
-    assert clicked in snap.get("selected", []), snap
-    assert page.js_errors == []
-
-
-def test_a_clicked_card_in_build_is_the_focus_and_the_deck_is_named(browser, viz_server):
-    """Build: the deck in the graph is `deck`, and a real click on a node makes
-    that card the focus (the force graph routes it through Session's focus)."""
-    page = _boot(browser, viz_server, "?deck=sharknado")
-    try:
-        page.wait_for_function("() => window.Force && Force.nodeCount > 0", timeout=BOOT_TIMEOUT_MS)
-        page.wait_for_function("() => window.Build && Build.deckSlug === 'sharknado'",
-                               timeout=BOOT_TIMEOUT_MS)
-        idle(page, graph=True)   # the layout settles; a node mid-flight is a miss
-        pos = page.evaluate("""() => {
-            const c = document.querySelector('canvas.force-canvas');
-            const r = c.getBoundingClientRect();
-            const ns = Force.screenNodes();
-            const n = ns.find(n => n.x > 80 && n.y > 80 && n.x < r.width - 80 && n.y < r.height - 80)
-                      || ns[0];
-            return { x: r.left + n.x, y: r.top + n.y, name: n.name };
-        }""")
-        page.mouse.click(pos["x"], pos["y"])
-        page.wait_for_function(
-            "name => { const s = PageState.collect(); return s.focus === name; }",
-            arg=pos["name"], timeout=10_000)
-        snap = page.evaluate(COLLECT)
-        assert snap.get("mode") == "build", snap
-        assert snap.get("deck") == "sharknado", snap
-        assert snap.get("view") in ("graph", "map"), snap
-        assert page.js_errors == []
-    finally:
-        page.close()
 
 
 def test_the_deck_page_names_its_deck_and_posts_nothing_without_serve(browser, viz_server):

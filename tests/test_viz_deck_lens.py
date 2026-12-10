@@ -25,69 +25,9 @@ from conftest import requires_data, requires_deck, requires_roles
 
 from manamap.config import CARD_ROLES_PATH, DATA_DIR, DECKS_DIR, VIZ_DIR
 
-LENS_JS = VIZ_DIR / "js" / "build.js"
-INDEX_HTML = VIZ_DIR / "index.html"
-PROJECTION = DATA_DIR / "projection_2d.json"
-
-
-def _lens_source() -> str:
-    return LENS_JS.read_text(encoding="utf-8")
-
-
-def _map_source() -> str:
-    return (VIZ_DIR / "js" / "mana-map.js").read_text(encoding="utf-8")
-
-
-def _lens_families() -> set[str]:
-    """The families the role palette paints.
-
-    Parsed from mana-map.js, not build.js: the role taxonomy moved into the grouping
-    registry (`MM.GROUPINGS.role`) so that a role is the same colour on the atlas, in the
-    role-budget bars and in the segmented mana curve. Build now reads it rather than
-    keeping a second table — which is exactly what these tests exist to protect, since two
-    tables are how a family ends up coloured in one place and grey in another.
-    """
-    src = _map_source()
-    block = re.search(r"const ROLE_PALETTE = \{(.*?)\n  \};", src, re.DOTALL)
-    assert block, "ROLE_PALETTE block not found in mana-map.js"
-    return set(re.findall(r"'?([a-z-]+)'?\s*:", block.group(1)))
-
-
-def test_index_html_loads_the_lens_at_the_shared_cache_bust():
-    html = INDEX_HTML.read_text(encoding="utf-8")
-    assert 'value="build"' in html, "Build missing from the mode selector"
-
-    busts = dict(re.findall(r'src="js/([\w-]+)\.js\?v=(\d+)"', html))
-    assert "build" in busts, "build.js not loaded by viz/index.html"
-    # One bump moves all three or the browser serves a mismatched pair.
-    assert len(set(busts.values())) == 1, f"viz script cache-busts disagree: {busts}"
-
-
-@requires_roles
-def test_every_role_family_has_a_colour_in_the_lens():
-    roles = json.loads(CARD_ROLES_PATH.read_text(encoding="utf-8"))["roles"]
-    families = {r.split(":")[0] for card_roles in roles.values() for r in card_roles}
-    missing = families - _lens_families()
-    assert not missing, (
-        f"role families with no colour in MM.GROUPINGS.role: {sorted(missing)} — "
-        "they would render grey and be indistinguishable from unclassified"
-    )
-
-
-@requires_roles
-def test_family_priority_covers_every_coloured_family():
-    """A family with a colour but no priority entry can never win a tie."""
-    src = _map_source()
-    block = re.search(r"const ROLE_ORDER = \[(.*?)\];", src, re.DOTALL)
-    assert block, "ROLE_ORDER block not found in mana-map.js"
-    order = set(re.findall(r"'([a-z-]+)'", block.group(1)))
-    # 'unclassified' is in the order (it is a real bucket) but is the fallback family, so
-    # Build filters it out of its priority list rather than letting it win a tie.
-    assert _lens_families() == order
-    assert "unclassified" in order
-    assert "familyPriority()" in _lens_source(), (
-        "build.js must derive its priority from the registry, not keep its own list"
-    )
+#: The map is the card viewer (2026-12-10): `viz/map.html` hands it a deck as names, and a
+#: name the viewer's card file does not hold is dropped from the figure.
+VIEWER_CARDS = DATA_DIR / "viewer_cards.json"
 
 
 #: A deck built for a card the corpus does not hold yet. The map cannot draw
@@ -103,9 +43,8 @@ NOT_YET_IN_CORPUS = {
 @requires_data
 @requires_deck
 def test_every_deck_card_resolves_on_the_map():
-    """The lens matches by name with no fuzzy fallback; a miss is an unlit card."""
-    projection = json.loads(PROJECTION.read_text(encoding="utf-8"))
-    known = {row["n"] for row in projection}
+    """The viewer matches by name with no fuzzy fallback; a miss is a card left out of the figure."""
+    known = set(json.loads(VIEWER_CARDS.read_text(encoding="utf-8"))["n"])
 
     manifest_path = DECKS_DIR / "index.json"
     if not manifest_path.exists():
@@ -126,15 +65,14 @@ def test_every_deck_card_resolves_on_the_map():
         if missing:
             unmatched[slug] = missing
 
-    assert not unmatched, f"deck cards absent from projection_2d.json: {unmatched}"
+    assert not unmatched, f"deck cards absent from viewer_cards.json: {unmatched}"
 
 
 @requires_data
 @requires_deck
 def test_every_deck_names_a_commander_the_map_knows():
-    """The lens draws the commander as its one large star; a miss loses the anchor."""
-    projection = json.loads(PROJECTION.read_text(encoding="utf-8"))
-    known = {row["n"] for row in projection}
+    """The deck link stands on the commander; a miss lands on the card of the day instead."""
+    known = set(json.loads(VIEWER_CARDS.read_text(encoding="utf-8"))["n"])
 
     manifest_path = DECKS_DIR / "index.json"
     if not manifest_path.exists():
@@ -184,8 +122,9 @@ def test_deck_html_busts_its_own_assets():
     # `context-md` joined with the Deck Context panel (PRD v2), which renders through it.
     # `decklist` joined with "Copy for Moxfield": on a static host the page parses
     # `decklist.txt` and renders it as `deck-export` would.
+    # `deck-edit` joined when Build's editing came to this page (2026-12-10).
     assert set(busts) == {"deck-view", "context-md", "tokens", "shell", "session", "api",
-                          "page-state", "decklist", "printings"}, busts
+                          "page-state", "decklist", "printings", "deck-edit"}, busts
     assert all(int(v) > 0 for v in busts.values())
 
 

@@ -1,4 +1,4 @@
-/* deck-edit.js — edit a bench or brewing deck in place, from Build (window.DeckEdit).
+/* deck-edit.js — edit a bench or brewing deck in place, from the deck page (window.DeckEdit).
  *
  * THE PILOT'S RULING (2026-10-10): a deck on the bench or brewing is where he
  * experiments, so a change lands STRAIGHT ON THE DECK with live before/after
@@ -13,9 +13,14 @@
  * and never re-derives one, so the page and `manamap pilot edit` cannot
  * disagree. The static site has no API, and says so in one sentence.
  *
- * Loaded by index.html after build.js. Nothing here runs during mana-map.js's
- * boot: every entry point is called by Build (attach, trayHtml) or by the card
- * panel (cardButtons) at render time, behind a `window.DeckEdit` guard.
+ * THE HOST (2026-12-10). The tray lived in the atlas's Build mode until the atlas went; it
+ * now lives on the deck page (deck-view.js), and knows its page only through the HOST it is
+ * attached with:
+ *   host.render()       draw `trayHtml()` wherever the page keeps it
+ *   host.hasCard(name)  is this card in the list on disk
+ *   host.reload()       the list on disk moved and was rebuilt: read the deck again
+ *   host.count(after, pending)   optional: the deck's size after the tray, or null
+ * Card buttons are keyed by NAME (`cardButtons(name)`), so any list of cards can carry them.
  */
 window.DeckEdit = (function () {
   'use strict';
@@ -28,6 +33,7 @@ window.DeckEdit = (function () {
   var STORE = 'mm.deckEdit.';
 
   var S = fresh(null);
+  var HOST = null;
 
   function fresh(slug) {
     return {
@@ -66,9 +72,10 @@ window.DeckEdit = (function () {
 
   function editing() { return S.mode === 'edit' || S.mode === 'branch'; }
 
-  /* Build calls this whenever a deck is loaded — and again after a reload of
+  /* The page calls this whenever a deck is loaded — and again after a reload of
    * the SAME deck, which must keep the tray and the history it already has. */
-  function attach(entry, active) {
+  function attach(entry, active, host) {
+    HOST = host || HOST;
     var same = S.slug && entry && S.slug === entry.slug;
     if (!same) {
       if (S.timer) clearTimeout(S.timer);
@@ -76,7 +83,7 @@ window.DeckEdit = (function () {
     }
     S.entry = entry || null;
     S.active = active || null;
-    // Build renders its panel right after this returns, so the synchronous
+    // The page draws its panel right after this returns, so the synchronous
     // paths paint nothing themselves; only the probe's answer repaints.
     if (!entry) { S.mode = 'off'; return; }
     if (!window.isWorkableDeck(entry)) { S.mode = 'readonly'; return; }
@@ -99,26 +106,12 @@ window.DeckEdit = (function () {
     S = fresh(null);
   }
 
-  /* The panel is Build's; a mode change re-renders it whole so the tray's
-   * section appears or goes. Every smaller change paints only its own part.
-   *
-   * OFF THE CHANGE TAB (or under the card overlay) nothing of the tray is on
-   * screen, so nothing is repainted but the count on the tab ("Change · 2"), the
-   * header's count and the card's buttons: a Cut pressed on the overlay must not
-   * re-render the panel out from under the card it was pressed on. */
-  function onChangeTab() {
-    return !!(window.Build && Build.tab === 'change' && !Build.cardOpen);
-  }
-
+  /* The panel is the page's; a mode change re-renders it whole so the tray's
+   * section appears or goes. Every smaller change paints only its own part. */
   function repaintPanel() {
-    if (onChangeTab() && Build.renderPanel && window.MM && MM.mode === 'build') Build.renderPanel();
-    else { paintTabCount(); paintCount(); }
+    if (HOST && HOST.render) HOST.render();
+    paintCount();
     paintCards();
-  }
-
-  function paintTabCount() {
-    var el = document.getElementById('btChangeN');
-    if (el) el.textContent = S.tray.length ? ' · ' + S.tray.length : '';
   }
 
   /* ── server state: history, axes ──────────────────────────────────────── */
@@ -288,17 +281,9 @@ window.DeckEdit = (function () {
     return S.tray.length ? balance().after : null;
   }
 
-  /* Build's header count (#buildDeckCount), repainted in place as the tray
-   * changes, so the count follows a cut without a full panel re-render. The
-   * text and the off-size rule are Build.deckCount's; this only feeds it. */
+  /* The page's count of the deck after the tray's edits, where it shows one. */
   function paintCount() {
-    var el = document.getElementById('buildDeckCount');
-    if (!el || !S.active || !window.Build || !Build.deckCount) return;
-    var after = pendingCopies();
-    var c = typeof after === 'number' ? Build.deckCount(after, spec(), S.tray.length)
-                                      : Build.deckCount(S.active.copies, spec(), 0);
-    el.textContent = c.text;
-    el.classList.toggle('is-off', c.off);
+    if (HOST && HOST.count) HOST.count(pendingCopies(), S.tray.length);
   }
 
   function balanceLine() {
@@ -428,7 +413,7 @@ window.DeckEdit = (function () {
       if (row.state !== 'done') S.error = 'The rebuild failed: ' + (row.error || 'unknown');
       else if (r.behind) S.error = r.behind;
       else if (r.failures && r.failures.length) S.error = 'Rebuilt with failures: ' + r.failures.join('; ');
-      var reload = window.Build && Build.reloadDeck ? Build.reloadDeck() : Promise.resolve();
+      var reload = HOST && HOST.reload ? HOST.reload() : Promise.resolve();
       Promise.resolve(reload).then(function () { loadHistory(false); }, function () { paintAll(); });
     });
   }
@@ -498,7 +483,7 @@ window.DeckEdit = (function () {
     }
     if (why) { S.error = why; paint('status'); return; }
     var slug = S.slug;
-    var body = { slug: slug, name: name, why: S.form.why.trim() || 'started from Build' };
+    var body = { slug: slug, name: name, why: S.form.why.trim() || 'started from the deck page' };
     // A GUARD IS OPTIONAL (2026-10-28): a branch is judged on its whole profile, and
     // a guard is one row it must not fail, shown among the others — never the grade.
     if (S.form.axis) body.objective = S.form.axis + ' ' + S.form.op + ' ' + value;
@@ -540,19 +525,17 @@ window.DeckEdit = (function () {
       (opts.title ? ' title="' + esc(opts.title) + '"' : '') + '>' + esc(label) + '</button>';
   }
 
-  /* The card panel's half: Add to deck / Cut / Swap for…. Empty outside edit
-   * and branch mode, so the library's "+ Deck" behaviour is untouched there. */
-  function cardButtons(row) {
-    if (!window.MM || MM.mode !== 'build' || !S.entry) return '';
-    var d = MM.cardRecord && MM.cardRecord(row);
-    if (!d || !d.n) return '';
+  /* A card's half: Add to deck / Cut / Swap for…, for any list of cards the page draws.
+   * Keyed by name. Empty outside edit and branch mode. */
+  function cardButtons(name) {
+    if (!S.entry || !name) return '';
     // The container is there even while the mode is still being probed, so the
     // probe's answer can fill it in place (`paintCards`) without a panel repaint.
-    return '<div class="de-card" data-row="' + (+row) + '">' + (editing() ? cardInner(d.n) : '') + '</div>';
+    return '<div class="de-card" data-name="' + esc(name) + '">' + (editing() ? cardInner(name) : '') + '</div>';
   }
 
   function cardInner(name) {
-    var inDeck = !!(window.Build && Build.hasCard && Build.hasCard(name));
+    var inDeck = !!(HOST && HOST.hasCard && HOST.hasCard(name));
     var html = '<div class="de-card-row">';
     if (inDeck) {
       if (findIdx('cut', 'card', name) !== -1 || findIdx('swap', 'out', name) !== -1) {
@@ -572,10 +555,9 @@ window.DeckEdit = (function () {
   }
 
   function paintCards() {
-    var els = document.querySelectorAll('.de-card[data-row]');
+    var els = document.querySelectorAll('.de-card[data-name]');
     for (var i = 0; i < els.length; i++) {
-      var d = window.MM && MM.cardRecord ? MM.cardRecord(+els[i].getAttribute('data-row')) : null;
-      els[i].innerHTML = d && editing() ? cardInner(d.n) : '';
+      els[i].innerHTML = editing() ? cardInner(els[i].getAttribute('data-name')) : '';
     }
   }
 
@@ -634,7 +616,6 @@ window.DeckEdit = (function () {
     var el = p && document.getElementById(p[0]);
     if (el) el.innerHTML = p[1]();
     paintCount();
-    paintTabCount();
   }
 
   /* THE DECK'S LIVE BRANCHES — open or proposed — from `info.json`, each with its
@@ -996,7 +977,7 @@ window.DeckEdit = (function () {
     cardButtons: cardButtons,
     trayHtml: trayHtml,
     branchesHtml: branchesHtml,
-    // Build's header count: copies after the tray's edits (null when it has
+    // The page's count: copies after the tray's edits (null when it has
     // none) and how many edits are pending.
     pendingCopies: pendingCopies,
     pendingEdits: function () { return S.tray.length; },
@@ -1004,7 +985,7 @@ window.DeckEdit = (function () {
     // Read-only probes for the browser suite.
     get tray() { return JSON.parse(JSON.stringify(S.tray)); },
     get baseSha() { return S.baseSha; },
-    /* Another writer on this page moved the list (Build's printing strip). */
+    /* Another writer on this page moved the list (the printing strip). */
     listMoved: function () { return S.slug ? loadHistory(true) : Promise.resolve(); },
     __wireOps: wireOps,
     // What a landed job (history, apply, save) calls: with no tray on screen it

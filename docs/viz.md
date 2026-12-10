@@ -1,6 +1,17 @@
 # Visualization
 
-Static frontend in `viz/` — no build tooling. **Seven pages in two families**, sharing a
+Static frontend in `viz/` — no build tooling.
+
+> **THE ATLAS WAS REMOVED 2026-12-10.** `index.html`, its seven scripts (`mana-map.js`,
+> `build.js`, `discovery.js`, `drill.js`, `force.js`, `stage.js`, `render/canvas.js`) and
+> `mana-map.css` are deleted, with their tests. The map is the card viewer (`viz/viewer/`),
+> reached from the bench through `viz/map.html`; a deck is changed on its own page ("Change
+> it", `deck-edit.js`). **Every section below that describes the card map, Discover, Explore
+> or Build is the record of the removed page**, kept until this doc is pruned. What is live:
+> the workbench, the deck page, the branch page, Curate, spaces, the Jarvis page, `map.html`
+> and the viewer.
+
+What follows was written for **seven pages in two families**, sharing a
 directory and, between the families, nothing else:
 
 - **`index.html` — the card map.** One renderer: `<canvas>` + d3 v7 throughout, the atlas
@@ -26,7 +37,7 @@ directory and, between the families, nothing else:
   below.
 
 The last five share `css/tokens.css` (ported from the magazine renderer's palette, the legacy page's
-stylesheet) plus Google Fonts, load no `mana-map.js`, and export no globals except test
+stylesheet) plus Google Fonts, load no `mana-map.js` (removed 2026-12-10), and export no globals except test
 hooks. **They compute nothing**: every figure is composed by the Python and read out of a
 committed artifact, which is what lets them work on a static host.
 
@@ -71,7 +82,7 @@ untouched and this is the other half.
   the rows that flag reads, so with none assigned it would libel every card.
 - **Sort and filter, over `viz_index.json` — fetched AFTER the first render.** The first
   cut of the page declined to load the index at all, on the grounds that it is 3.5 MB. That
-  is the file on disk; `discovery.js` had already measured what crosses the wire and says so
+  is the file on disk; `discovery.js` (removed 2026-12-10) had already measured what crosses the wire and says so
   at the top of the file — **0.57 MB gzipped**, which is why the atlas boots on it. Sorting
   190 cards by mana value and filtering them by colour, type and role is most of what
   curating IS, and none of it is answerable from a name and a pile.
@@ -82,7 +93,7 @@ untouched and this is the other half.
   `Pile`) all still work, and the sorts that need facts are shown DISABLED rather than
   hidden, because a control that appears when a fetch returns is a control nobody finds.
   `cache: 'no-cache'` and no `?v=`, the idiom `workbench.js`, `branch-view.js` and
-  `deck-view.js` all use: `DATA_VERSION` lives in `mana-map.js`, which is the atlas's and
+  `deck-view.js` all use: `DATA_VERSION` lives in `mana-map.js` (removed 2026-12-10), which is the atlas's and
   is not loaded here, and a second copy of that constant is a constant that drifts.
 
   Within a facet group the chips are an **OR** (two colours means either); across groups
@@ -178,15 +189,15 @@ python -m http.server 8000
 
 | File | Role |
 |------|------|
-| `viz/index.html` | Map shell: toolbar, plot div, detail panel, deck panel, script tags |
+| `viz/index.html` (removed 2026-12-10) | Map shell: toolbar, plot div, detail panel, deck panel, script tags |
 | `viz/css/mana-map.css` | Map + panel styles, flat hex, no custom properties (~820 lines) |
 | `viz/js/mana-map.js` | Explore mode (~3,354 lines). IIFE; exposes shared state as `window.MM` |
-| `viz/js/drill.js` | Drill mode (~431 lines). IIFE; exposes `window.Drill`; depends on `MM` |
+| `viz/js/drill.js` (removed 2026-12-10) | Drill mode (~431 lines). IIFE; exposes `window.Drill`; depends on `MM` |
 | `viz/js/stage.js` | Shared canvas primitives (~285 lines). Surface, camera, labels, typed edges |
 | `viz/js/session.js` | Focus, **library**, commander (~605 lines). One answer each; force registers as its graph provider |
-| `viz/js/force.js` | The graph engine (~1,534 lines). Canvas + d3-force; exposes `window.Force` |
+| `viz/js/force.js` (removed 2026-12-10) | The graph engine (~1,534 lines). Canvas + d3-force; exposes `window.Force` |
 | `viz/js/discovery.js` | Discover — the front door (~1,300 lines). Landing card, relations, library, import, seeding from named cards, `brief()` |
-| `viz/js/render/canvas.js` | The map renderer (~1,147 lines). The ONLY renderer; owns the aura + ambient drift |
+| `viz/js/render/canvas.js` (removed 2026-12-10) | The map renderer (~1,147 lines). The ONLY renderer; owns the aura + ambient drift |
 | `viz/js/decklist.js` | Moxfield paste parser (~114 lines). Fixture-locked to the Python parser |
 | `viz/js/build.js` | Build (~1,818 lines). Deck Lens + Build Deck merged; exposes `window.Build` |
 | `viz/js/deck-edit.js` | Build's edit tray (~880 lines, 2026-10-10). Exposes `window.DeckEdit`; loaded LAST, read only at render time behind a guard. See "Build mode: editing a deck in place" |
@@ -208,13 +219,13 @@ python -m http.server 8000
 | `viz/js/spaces-view.js` | The appendix (174 lines) — a document, not a tool |
 | `viz/css/spaces.css` | The appendix's styles (63 lines) |
 
-**Script order matters on the map page**: `stage.js` and `session.js` load first, then `mana-map.js` before `build.js` (which reads `MM.*` at load time). mana-map degrades gracefully if either is absent — every call is guarded. `deck.html`, `workbench.html` and `branch.html` share `shell.js`, `session.js` and
+**Script order matters on the map page**: `stage.js` (removed 2026-12-10) and `session.js` load first, then `mana-map.js` before `build.js` (which reads `MM.*` at load time). mana-map degrades gracefully if either is absent — every call is guarded. `deck.html`, `workbench.html` and `branch.html` share `shell.js`, `session.js` and
 `api.js` with each other and no code at all with the map.
 
 ## The three map modes
 
 `#modeSelect` switches between them and `MM.setMode` owns the transition. **Discover is
-the front door** — `viz/index.html` opens on one random card, not the 34K scatter;
+the front door** — `viz/index.html` (removed 2026-12-10) opens on one random card, not the 34K scatter;
 `?mode=explore` asks for the atlas, `?mode=build` opens Build with the deck picker
 showing, and `?deck=<slug>` lands in Build on that deck.
 
@@ -253,7 +264,7 @@ two methods, and `render()` calls whichever mode is current:
   no dimming.
 
 Row indices are indices into `MM.allData`, which is `projection_2d.json`, which is
-`cards.csv` row order. Implemented by `build.js` and `drill.js` (Drill's `getDimmedIndices`
+`cards.csv` row order. Implemented by `build.js` (removed 2026-12-10) and `drill.js` (Drill's `getDimmedIndices`
 returns `null` — it re-lays-out a subset rather than dimming one), with `mana-map.js`
 supplying the no-overlay default. Both overlay modes also expose `enter()` / `exit()`.
 
@@ -361,7 +372,7 @@ A group and a line are two answers to "show me", so taking one puts the other do
 rim was stroked, so a spotlight left 96 bright outlines and the picture never actually
 dimmed. `Force.setLine` had shipped with the same defect. One alpha now covers both.
 
-## Drill mode (`viz/js/drill.js`)
+## Drill mode (`viz/js/drill.js` (removed 2026-12-10))
 
 **Orthogonal to mode.** Explore and Build decide what is *painted over* the map;
 drill replaces the map's **coordinates**. It works from any mode and the base traces go
@@ -441,7 +452,7 @@ was found by eye in a screenshot after the source checks already passed — a go
 the one colour the map uses to mean *this is the card you are looking at*, pointing at
 nothing.
 
-`tests/test_viz_drill.py` covers the contract, the suppressions, the local-position
+`tests/test_viz_drill.py` (removed 2026-12-10) covers the contract, the suppressions, the local-position
 lookup, the announced truncation, and the hidden-tab fallback.
 
 ## Explore is an orientation lens, not a second workspace
@@ -451,7 +462,7 @@ fixed picture behind filters, opening on 34,890 points and the words "34,890 car
 where clicking added to an 8-card *list* rather than to a structure. Same app, two different
 verbs, and the second one felt worse.
 
-So Explore was given the job it is uniquely good at. `force.js` states in its own header
+So Explore was given the job it is uniquely good at. `force.js` (removed 2026-12-10) states in its own header
 that the graph encodes **adjacency, not absolute position** — so "where does this sit in
 card space" is precisely what it cannot answer. `MM.orientTo(rows, label, anchor)` lights
 your cards gold, gives the card you were on a white star, dims the other 34,000 to texture,
@@ -474,14 +485,14 @@ The pilot's review: Explore "opens as a museum, not a lens" — coloured by supe
 set picker, two dates, nine type pills and Topo / Labels / Motion all in view, over
 "34,964 cards shown". His questions were *where do my decks live*, *where's the new set*
 and *what is near this hole in my deck*. Five changes, each held by
-`tests/test_viz_explore_lens.py` and each proven by putting the old behaviour back:
+`tests/test_viz_explore_lens.py` (removed 2026-12-10) and each proven by putting the old behaviour back:
 
 - **It opens coloured by "My decks"** (`GROUPINGS.decks`), unless the URL names another
   colouring (`?color=supertype|color|rarity|decks`, `?colour=` too). Every card in a
   **sleeved** deck draws in that deck's colour; everything else is the grouping's `quiet`
   group, *Not in a deck*, drawn first, small, at 0.2 alpha and with no halo, so the shape
   of the corpus stays legible behind the decks without competing with them. Membership has
-  one home — the deck manifest's `cards`, handed over by `discovery.js` through
+  one home — the deck manifest's `cards`, handed over by `discovery.js` (removed 2026-12-10) through
   `MM.setDecks`, the same list the card panel's "In: <deck>" pill and the combo tiers read,
   with api.js's `deckRung` / `isWorkableDeck` — and nothing new is fetched. **A card in two
   lit decks is *In 2+ decks*** (white), never the first deck's colour: that would claim the
@@ -550,7 +561,7 @@ and *what is near this hole in my deck*. Five changes, each held by
   any other colouring one line of what the picture is; hiding a type adds the drawn count,
   and every filter keeps the count it always printed (`baseExploreStatus`).
 
-**Region labels now reject overlaps**, which `force.js` has done for node labels since the
+**Region labels now reject overlaps**, which `force.js` (removed 2026-12-10) has done for node labels since the
 graph shipped. The map emitted every label unconditionally, so the atlas was a pile of
 colliding text while the graph never was — most of why one felt noisier than the other.
 
@@ -560,7 +571,7 @@ widths in pixels is a units error that rejects almost everything — world coord
 ±40 while a label is 150 px wide. Doing it at position time also makes it zoom-responsive
 for free: labels that collide zoomed out separate as you zoom in.
 
-## Discovery — the front door (`viz/js/discovery.js`)
+## Discovery — the front door (`viz/js/discovery.js` (removed 2026-12-10))
 
 The landing is **one card**, not the atlas: hover it, click a
 relation, and the graph grows from there. `?card=<name>` and `?seed=<n>` make a landing
@@ -848,7 +859,7 @@ somewhere different.
 
 `Session` owns the **focus** and the **library**, and is the interface everything asks.
 
-**It does not own the graph's storage, deliberately.** `force.js` holds nodes as live d3
+**It does not own the graph's storage, deliberately.** `force.js` (removed 2026-12-10) holds nodes as live d3
 bodies whose x/y/vx/vy are mutated every tick and whose identity d3 owns; a second
 membership array would be exactly the duplicate model this exists to delete. So force
 registers itself via `Session.useGraph({rows, links, has, grow})` and Session delegates.
@@ -888,7 +899,7 @@ unrelated palettes and two legends that could never agree.
   (0.40 MB gz) when the grouping is *selected* — never inside the 1.91 MB discovery boot.
 - **Build reads the registry through functions, not constants.** `familyColour()` /
   `familyPriority()` defer the `MM.*` read to first use; reading it at module scope would
-  make `build.js` depend on script order in `index.html`, and touching `MM.*` before
+  make `build.js` (removed 2026-12-10) depend on script order in `index.html`, and touching `MM.*` before
   `mana-map.js` has exported it aborts the IIFE and takes every later file with it.
 - **Changing the overlay calls `regroup()`**, which repaints the map *and* Build's panel.
   Repainting only the map left the mana curve answering in supertypes after the overlay had
@@ -916,7 +927,7 @@ haze far out and as sparse grey dots up close — the same dimness twice.
 
 `auraLevel()` is its inverse and drives the additive halo and the radial vignette. Zoomed
 in, Explore has to converge on Discover and Build, which are the same force engine drawing
-plain dots with **no halo at all** — there is no `shadowBlur` in `force.js`. A halo that
+plain dots with **no halo at all** — there is no `shadowBlur` in `force.js` (removed 2026-12-10). A halo that
 grew as you approached broke that parity and sat on top of the points you were reading.
 
 Both ramps use `transform.k`, which is **relative to `baseFit`** — k=1 is the whole-map fit,
@@ -1072,7 +1083,7 @@ call meant to remove them. It looks fixed and measures broken.
 ### stage.js — what the two canvas renderers stopped writing twice
 
 There are two canvas renderers and there always will be: the atlas draws 34,890 cards at
-fixed world positions (*where does this sit*), `force.js` draws a few hundred at simulated
+fixed world positions (*where does this sit*), `force.js` (removed 2026-12-10) draws a few hundred at simulated
 positions (*what is this next to*). They shared **zero lines** while separately implementing
 canvas creation and DPR resize (character-identical, both carrying the same "cost an
 afternoon" comment), d3-zoom wiring, the draw prologue, world→screen, screen→world,
@@ -1083,7 +1094,7 @@ collision — which `render/canvas.js` openly noted it had copied from the graph
 `camera()`, `placer()`/`placeLabels()`, `drawEdges()`/`edgeInk()`. −114 lines across the two
 renderers for +235 of shared primitive.
 
-**Stage never stores a coordinate, and that is the load-bearing decision.** `force.js`
+**Stage never stores a coordinate, and that is the load-bearing decision.** `force.js` (removed 2026-12-10)
 mutates node x/y every tick; `canvas.js` never touches its points and moves only the
 transform. An abstraction owning positions would have to serve both and become a union of
 two designs. Callers paint inside a transform Stage sets up and hand it screen-space boxes.
@@ -1234,7 +1245,7 @@ idea in this codebase and the only one that exports.
 
 **Import** parses a pasted Moxfield export with `viz/js/decklist.js`, resolves names
 against `viz_index.json`, and seeds the graph with the whole list, commander pinned. It
-deliberately does **not** touch the deck picker: `build.js` refuses any slug absent from the
+deliberately does **not** touch the deck picker: `build.js` (removed 2026-12-10) refuses any slug absent from the
 CLI-built `data/decks/index.json`, and an imported deck has no slug and never will.
 Measured on the tracked Edgar list — 136 entries, 129 unique cards, 0 unresolved, 26 ms.
 
@@ -1383,11 +1394,11 @@ was right and the bytes were old.
 
 Manual `?v=N` query strings, on **every script and stylesheet tag of the page you
 touched** — not just two pages. `index.html` carries **twelve** script busts plus
-`mana-map.css`; `deck.html` carries **six**, and `branch.html`, `workbench.html`,
+`mana-map.css` (removed 2026-12-10); `deck.html` carries **six**, and `branch.html`, `workbench.html`,
 `library.html` and `spaces.html` **five** each, plus their stylesheets. Every bust in the
 repo currently moves together at `?v=241`. **Bump before pushing** — Pages/browser caches are aggressive.
 On `index.html` all thirteen script busts must move together and a test asserts it, because
-a mismatched pair is how `build.js` ends up talking to a stale `mana-map.js`. The trap the
+a mismatched pair is how `build.js` (removed 2026-12-10) ends up talking to a stale `mana-map.js`. The trap the
 two-page framing created: `shell.js` is shared by five pages, so bumping only `deck.html`
 ships it stale on four.
 
@@ -1397,12 +1408,12 @@ For contrast, the handbook's stylesheet is **content-addressed** (`?v=<sha8>` fr
 
 **Two registries, one per page** — the map's and the dossier's, deliberately disjoint:
 
-- **Map** (`mana-map.js`): the `DATA` map at the top (built on `DATA_BASE = '../data/'`) holds all seventeen card-map entries (`cardFlags` at boot, `comboIndex` lazy). `MAP_CONFIGS` (per-map projection/embeddings/regions) and every fetch reference it; `build.js` and `discovery.js` consume `MM.DATA.*`. Add new card-map files there, never as inline literals.
+- **Map** (`mana-map.js` (removed 2026-12-10)): the `DATA` map at the top (built on `DATA_BASE = '../data/'`) holds all seventeen card-map entries (`cardFlags` at boot, `comboIndex` lazy). `MAP_CONFIGS` (per-map projection/embeddings/regions) and every fetch reference it; `build.js` (removed 2026-12-10) and `discovery.js` consume `MM.DATA.*`. Add new card-map files there, never as inline literals.
 - **Dossier** (`deck-view.js`): `BASE = '../data/decks/'` plus a `FILES` map of per-deck artifact names. It fetches `data/decks/index.json` first — the manifest written by `manamap pilot build-index`, carrying the deck list and each deck's **passing** stack filenames, because a browser can list neither the deck directory nor `stacks/`. Never hardcode a deck list; add a deck and re-run `build-index`.
 
 ## window.MM API surface
 
-**The `window.MM = {...}` block at the foot of `mana-map.js` is the list.** A
+**The `window.MM = {...}` block at the foot of `mana-map.js` (removed 2026-12-10) is the list.** A
 hand-maintained copy here was wrong in both directions for months — it named `findSimilar`
 and `findSynergies`, which are not exported at all (they survive only as a comment
 recording the broken originals), and it omitted roughly twenty members that are, including
@@ -1824,7 +1835,7 @@ against the union of EVERY `is_commander` card — partners are two (sharknado i
 Brallin R), and `deckColorIdentity` had read only the manifest's one commander, so *show
 illegal* called every red card in that deck off-colour. **Game Changer**, for a GC only, from
 `bracket_report.json` (`Build.cardContext` gains `gameChanger` and `bracket: {floor,
-gcCount, gcLimit, floorIfAdded}`; the per-bracket limit is `build.js`'s `GC_LIMIT`, a mirror
+gcCount, gcLimit, floorIfAdded}`; the per-bracket limit is `build.js` (removed 2026-12-10)'s `GC_LIMIT`, a mirror
 of `config.BRACKETS`): in the deck, "this deck runs 2 of 3 allowed at bracket 3"; not in the
 deck and over the allowance, "would be the 4th: floor moves to 4"; at bracket 4 and 5, "no
 limit". `loadDeck` fetches `bracket_report.json` and `combos.json` gated on `has.bracket_report`
@@ -1836,7 +1847,7 @@ one-write-per-card guard, its promise chain, its tile redraw — so there is no 
 path; it does not advance the grid's focus. `markCard` calls `MM.refreshDeckContext(name)` when
 a write is queued ("saving…") and when it lands, patching every `.deck-ctx` for that card in
 place (a re-render would reset `#detailInner`'s scroll), so the panel and the tile cannot
-disagree. Outside Build, or with no deck, there is no block. `tests/test_viz_card_panel.py`
+disagree. Outside Build, or with no deck, there is no block. `tests/test_viz_card_panel.py` (removed 2026-12-10)
 drives all of it with real clicks; `watch/mark` is mocked by the review grid's `_mock_api`
 and Scryfall is routed, so nothing reaches the network or the tracked `watchlist.json`.
 
@@ -2103,7 +2114,7 @@ on the map.
   DOM focus moves only from `<body>` or a non-text element inside the grid — never out of the
   search box or a note.
 
-`tests/test_viz_review_grid.py` drives all of it with real keys and clicks against a MOCKED
+`tests/test_viz_review_grid.py` (removed 2026-12-10) drives all of it with real keys and clicks against a MOCKED
 `watch/mark` (a catch-all refuses any other `/api/` call), so the tracked `watchlist.json` is
 never written. The card panel's **Watch / Pass** (its Build deck block — see "The card panel:
 text first") is a third caller of the same `markCard`, not a second write path.
@@ -2145,7 +2156,7 @@ never took it down — the matrix landed in seconds and the graph drew, but the 
 for as long as the deck was open. The load was never stuck. `Force.enter` now restores what
 was there, and only if nothing else wrote the status meanwhile.
 
-`tests/test_viz_atlas_review.py` drives all of this — the panel order, the three-row fold,
+`tests/test_viz_atlas_review.py` (removed 2026-12-10) drives all of this — the panel order, the three-row fold,
 the tiers, the empty relation, the chip, the badges against the files, their absence, and the
 status — each proven by putting the old behaviour back.
 
@@ -2200,7 +2211,7 @@ workbench leaves that line off, as the pilot asked on 2026-10-20. The report's m
 never the headline. The rows read `info.json`, so they list on GitHub Pages too, under the
 one line saying there is no tray.
 
-**The card is an overlay on the active tab.** A click on a graph node (`force.js`'s click and
+**The card is an overlay on the active tab.** A click on a graph node (`force.js` (removed 2026-12-10)'s click and
 double-click call `Build.noteCard()` before their own repaint) or `MM.openCard` in Build
 renders the card card-first in place of the tab body — `MM.buildCardDetailHtml`, the same
 block as before — with **×** and **Escape** returning to the tab at the scroll it was left at.
@@ -2257,7 +2268,7 @@ things, and the note under the field says which happened:
 All of it is `page-state.js` (`PageState.askButton`, `askText`, `openAsk`; the prompt's CSS
 is injected once from there rather than duplicated into both stylesheets). **The page never
 calls an LLM** — the ask is a note left on the record, and the pilot's paste is what starts
-the turn; serve's `ask` endpoint stays callerless. `tests/test_viz_jarvis_ask.py` drives it
+the turn; serve's `ask` endpoint stays callerless. `tests/test_viz_jarvis_ask.py` (removed 2026-12-10) drives it
 under serve's real `Handler` (the record written in tmp), against the fake `/api`, and on
 the static server, each test proven by putting the old behaviour back.
 
@@ -2326,7 +2337,7 @@ read-only. `window.DeckEdit` is the page half of `manamap pilot edit` (`docs/pil
 
 ES-module migration / splitting the IIFEs, moving the ~17 inline styles in generated HTML into CSS, content-hash cache busting. Lint and format are deliberately absent; CI does exist (`.github/workflows/test.yml`) and deliberately does NOT run the browser suite.
 
-## The graph engine (`viz/js/force.js`) — the first thing here that was not Plotly
+## The graph engine (`viz/js/force.js` (removed 2026-12-10)) — the first thing here that was not Plotly
 
 A fourth map mode, and the opening move of the renderer migration. Cards become nodes,
 128-d cosine distance becomes link length, and a velocity-Verlet simulation gives the
@@ -2397,7 +2408,7 @@ converts chord distance to pixels.
 
 **The card renders in the walk's own panel.** force mode hides `#detailPanel`, so the old
 "Open the card →" button pushed the card into an invisible element: nothing appeared, and
-it then popped open when you left the Walk, which is worse than nothing. `force.js` now
+it then popped open when you left the Walk, which is worse than nothing. `force.js` (removed 2026-12-10) now
 calls `MM.buildCardDetailHtml` — the same builder Explore uses, so there is one card
 renderer rather than two that drift.
 
@@ -2475,7 +2486,7 @@ they are in any sleeved/brewing decks". `quickStatsHtml` — the line drawn ever
 named: the atlas header, Discover's panel, Build's selected card — appends `deckPillHtml`:
 one linked pill per deck whose manifest `cards` holds the name, sleeved first, then on the
 bench, then brewing; the rung is the pill's title and each links `deck.html?deck=<slug>`.
-Archived and broken-down decks never appear (`isWorkableDeck`). `discovery.js` hands the
+Archived and broken-down decks never appear (`isWorkableDeck`). `discovery.js` (removed 2026-12-10) hands the
 manifest to `MM.setDecks` when `ready()` loads it; until then no pill is drawn — absent, not
 "in no deck". The graph's hover popup is unchanged (it draws the image only). Tests:
 `tests/test_viz_deck_pill.py`.
@@ -2501,7 +2512,7 @@ tests (`test_search_narrows_by_parsed_property`, `test_search_near_a_card_and_ab
 
 ## The arrival (2026-12-09, roadmap 9.2)
 
-A bare `viz/index.html` opens Explore and flies to a destination: half the time one of the
+A bare `viz/index.html` (removed 2026-12-10) opens Explore and flies to a destination: half the time one of the
 68 level-1 regions under 2,500 cards (level 2's names run to "Ranks 2"), otherwise a card with
 EDHREC rank ≤ 3,000 framed with its twelve nearest neighbours (a random card from the whole
 corpus is usually one nobody can place). The banner names it and offers **Walk from <card>**
@@ -2534,7 +2545,7 @@ The pilot's pick of three directions: a near-black ground (`--paper` #07080c, pa
 #141720, rules #262a34), bone-phosphor text (#e6dcc0), gold for what you act on, cyan phosphor
 for links (`--y2k-blue`, now #6cc4d4; the evidence tiers keep their own colours), and IBM Plex
 Mono (`--mono`) for headings, the shell, buttons, labels and figures while prose keeps `--body`.
-`tokens.css` folds `--display`/`--condensed`/`--techno` into `--mono`; `mana-map.css` carries
+`tokens.css` folds `--display`/`--condensed`/`--techno` into `--mono`; `mana-map.css` (removed 2026-12-10) carries
 the same tokens in its own `:root`, since the atlas loads it alone. A 3.5% scanline sits over the
 atlas canvas only (`#plot:not(.force-mode)::after`), under the labels, never catching the pointer.
 **The colours were remapped by one deterministic rule, not by hand**: low-saturation or navy-tinted
@@ -2555,6 +2566,16 @@ on a hand-solved graph and the live readout (proven red against a cache that nev
 a pair counted twice).
 
 ## The diagnostics board (2026-12-09, roadmap Epic 8) — local only
+
+**Changing a deck (2026-12-10).** The deck page's "Change it" panel (first in The cards,
+folded; `#panel-edit`) is Build's editing moved here: a box that finds a card by name (the
+deck's own cards first, then `/api/card-names`), each result with the tray's buttons, and
+the tray itself (`deck-edit.js`): rows, the instant checks and the goldfish profile, Apply,
+Undo, Redo, Save version; a sleeved deck stages a branch instead; an archived one is read
+only; with no local server it says so. The tray knows its page only through a HOST
+(`render`, `hasCard`, `reload`); after a rebuild the page reloads and lands back on the
+panel. Its styles are `css/deck-edit.css`. Tests: `tests/test_viz_deck_edit.py`,
+`tests/test_serve_card_names.py`.
 
 **The terminal (2026-12-10).** Above the board the page holds a real terminal: `manamap serve`
 keeps ONE `claude` session in a pseudo-terminal at the repo root (`src/manamap/term.py`) and

@@ -20,7 +20,8 @@ import re
 from pathlib import Path
 
 VIZ = Path(__file__).resolve().parents[1] / "viz"
-SHEETS = (VIZ / "css" / "mana-map.css", VIZ / "css" / "tokens.css")
+#: One stylesheet carries the library chrome since the atlas (and its mana-map.css) went, 2026-12-10.
+SHEETS = (VIZ / "css" / "tokens.css",)
 
 
 def _library_rules(path: Path) -> dict[str, str]:
@@ -37,28 +38,6 @@ def _library_rules(path: Path) -> dict[str, str]:
         if ".lib-" in sel or ".shell-lib" in sel or ".shell-library" in sel:
             out[sel] = " ".join(m.group(2).split())
     return out
-
-
-def test_the_library_block_agrees_between_the_two_stylesheets():
-    """One drawer, two stylesheets, and nothing but discipline holding them equal.
-
-    `index.html` loads `mana-map.css` alone and the other four pages load
-    `tokens.css` alone, so a fix applied to one copy ships to one surface. The
-    block even says so in its own comment — which is a note, not a check.
-    """
-    a, b = (_library_rules(p) for p in SHEETS)
-    assert a, "no library rules found in mana-map.css — the extraction is broken"
-    assert len(a) >= 30, f"only {len(a)} library rules matched; expected ~37"
-
-    only_a = sorted(set(a) - set(b))
-    only_b = sorted(set(b) - set(a))
-    assert not only_a, f"only in mana-map.css, so four pages never get it: {only_a}"
-    assert not only_b, f"only in tokens.css, so the atlas never gets it: {only_b}"
-
-    differing = sorted(k for k in a if a[k] != b[k])
-    assert not differing, (
-        "the two copies of the library block disagree on: "
-        + "; ".join(f"{k!r} -> {a[k]!r} vs {b[k]!r}" for k in differing))
 
 
 def test_the_drawer_declares_its_own_scroll():

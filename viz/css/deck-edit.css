@@ -1,0 +1,78 @@
+/* The edit tray (deck-edit.js) on the deck page (2026-12-10). Moved here from the atlas's
+ * stylesheet when Build's editing came to the deck page; colours are the bench tokens. */
+.de-host { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 22px; align-items: start; }
+@media (max-width: 900px) { .de-host { grid-template-columns: 1fr; } }
+.de-find input { width: 100%; box-sizing: border-box; background: #000; color: var(--ink); border: 1px solid var(--rule);
+  border-radius: 999px; padding: 9px 14px; font: 13px var(--body); }
+.de-find input:focus { outline: none; border-color: var(--phosphor); }
+.de-found { list-style: none; margin: 8px 0 0; padding: 0; }
+.de-found li { display: flex; align-items: center; gap: 10px; padding: 6px 2px; border-top: 1px solid var(--rule); font-size: 13px; }
+.de-found .de-f-name { color: var(--ink); }
+.de-found .de-f-type { color: var(--ink-soft); font-size: 11px; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.de-found .de-f-in { font-family: var(--mono); font-size: 9px; letter-spacing: .14em; text-transform: uppercase; color: var(--teal); }
+.de-found .de-card { margin: 0; }
+.de-found-none, .de-hint { color: var(--ink-soft); font-size: 12px; margin: 8px 2px; }
+.de-btn { font-family: var(--mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; cursor: pointer;
+  color: var(--ink); background: none; border: 1px solid var(--rule); border-radius: 999px; }
+.de-btn:hover:not(:disabled) { border-color: var(--phosphor); }
+.de-host .deck-section { margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--rule); }
+.de-host .deck-section:last-child { border-bottom: none; }
+.de-host .deck-section-title { font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft);
+  margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+.de-host .lens-note { color: var(--ink-soft); font-size: 12px; margin: 2px 0 10px; line-height: 1.4; }
+.de-host .de-branches { display: none; }   /* the Branches panel on this page already lists them */
+.de-tray input, .de-tray select { background: #000; color: var(--ink); border: 1px solid var(--rule);
+  border-radius: 4px; padding: 4px 6px; font-size: 0.78rem; }
+.de-tray input:focus, .de-tray select:focus { outline: none; border-color: var(--phosphor); }
+.de-rows { list-style: none; margin: 4px 0; padding: 0; }
+.de-row { display: flex; align-items: center; gap: 6px; padding: 4px 8px; margin: 3px 0;
+  background: #000; border-radius: 3px; font-size: 0.78rem; }
+.de-out { color: #e08a8a; }
+.de-in { color: #8ad08a; }
+.de-qty { width: 3.2em; }
+.de-btn { width: auto; margin: 6px 6px 0 0; padding: 5px 10px; }
+.de-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.de-x { margin: 0 0 0 auto; padding: 1px 7px; color: var(--ink-soft); }
+.de-balance { font-size: 0.75rem; color: var(--phosphor); margin: 4px 0 8px; }
+.de-actions { display: flex; flex-wrap: wrap; }
+.de-instant { list-style: none; margin: 6px 0; padding: 0; font-size: 0.74rem; color: var(--ink); }
+.de-instant li { margin: 2px 0; }
+.de-k { color: var(--ink-soft); display: inline-block; min-width: 7.5em; }
+.de-absent, .de-asof { color: var(--ink-soft); }
+.de-col.is-short { color: #e0a060; }
+.de-preview.is-stale { opacity: 0.55; }
+.de-gf { width: 100%; font-size: 0.7rem; margin: 6px 0; }
+.de-gf th { color: var(--ink-soft); font-weight: normal; text-align: left; border-bottom: 1px solid var(--rule); padding: 2px 3px; }
+.de-gf td { padding: 2px 3px; color: var(--ink); white-space: nowrap; }
+.de-gf .de-v-better td { color: #8ad08a; }
+.de-gf .de-v-worse td { color: #e08a8a; }
+/* The goldfish profile by axis (2026-10-28): three groups, no single call line. */
+.de-gf-group { margin: 6px 0 4px; }
+.de-gf-head { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--ink-soft); }
+.de-gf-head span { color: var(--ink-soft); margin-left: 4px; }
+.de-gf-group[data-verdict="better"] .de-gf-head { color: #8ad08a; }
+.de-gf-group[data-verdict="worse"] .de-gf-head { color: #e08a8a; }
+.de-gf-t { width: 100%; border-collapse: collapse; }
+.de-gf-m { white-space: normal !important; width: 42%; }
+.de-gf-none { font-size: 0.7rem; color: var(--ink-soft); margin: 1px 0 0 2px; }
+.de-optional { font-size: 0.66rem; color: var(--ink-soft); text-transform: none; margin-left: 4px; }
+.de-blocking, .de-error { color: #e08a8a; font-size: 0.75rem; margin: 4px 0; }
+.de-blocking ul { margin: 2px 0 0 1em; padding: 0; }
+.de-warnings { color: #e0a060; font-size: 0.72rem; margin: 4px 0; padding-left: 1em; }
+.de-notice { color: #8ad08a; font-size: 0.75rem; margin: 4px 0; }
+.de-measuring, .de-stale { color: var(--phosphor); font-size: 0.75rem; margin: 4px 0; }
+.de-form { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; font-size: 0.75rem; color: var(--ink); }
+.de-form label { display: flex; flex-direction: column; gap: 3px; }
+.de-objective { display: flex; gap: 4px; }
+.de-objective select:first-child { flex: 1; min-width: 0; }
+.de-since { text-transform: none; color: var(--ink-soft); }
+.de-history { margin-top: 10px; font-size: 0.72rem; color: var(--ink); }
+.de-history summary { cursor: pointer; color: var(--ink-soft); }
+.de-history ul { list-style: none; padding: 0; margin: 4px 0; }
+.de-history li { margin: 2px 0; }
+.de-h-save { color: var(--phosphor); }
+.de-h-at { color: var(--ink-soft); }
+.de-card { margin: 6px 0; }
+.de-card:empty { display: none; }   /* the container waits for the mode probe */
+.de-card-row { display: flex; flex-wrap: wrap; align-items: center; }
+.de-pending { font-size: 0.75rem; color: var(--phosphor); }

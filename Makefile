@@ -36,7 +36,7 @@ help:  ## Show this help
 	  | awk 'BEGIN{FS=":.*?## "}{printf "  \033[1m%-14s\033[0m %s\n", $$1, $$2}'
 	@echo ""
 	@echo "  Serve the map with no Python at all:"
-	@echo "    python3 -m http.server $(PORT)   then open localhost:$(PORT)/viz/index.html"
+	@echo "    python3 -m http.server $(PORT)   then open localhost:$(PORT)/viz/workbench.html"
 
 $(VENV):
 	@"$(PYTHON310)" -c 'import sys; sys.exit(0 if sys.version_info[:2]==(3,10) else 1)' \
@@ -194,7 +194,7 @@ check: prepush  ## Alias for `make prepush` — what to run before opening a PR
 
 serve:  ## Serve the map, the deck pages and the handbooks (PORT=8000 by default)
 	@echo "  bench     http://localhost:$(PORT)/viz/workbench.html   <- start here"
-	@echo "  atlas     http://localhost:$(PORT)/viz/index.html"
+	@echo "  map       http://localhost:$(PORT)/viz/map.html"
 	@echo "  a deck    http://localhost:$(PORT)/viz/deck.html?deck=heliod"
 	python3 -m http.server $(PORT)
 
@@ -264,7 +264,7 @@ demo:  ## Rebuild everything the demo shows, then serve it. Run before presentin
 	@echo ""
 	@echo "  Workbench   http://localhost:$(PORT)/viz/workbench.html   <- START HERE"
 	@echo "  A deck      http://localhost:$(PORT)/viz/deck.html?deck=edgar-vampires"
-	@echo "  The atlas   http://localhost:$(PORT)/viz/index.html"
+	@echo "  The map     http://localhost:$(PORT)/viz/map.html"
 	@echo ""
 	@echo "  DO NOT run 'simulate' or 'experiment' while presenting - Forge saturates"
 	@echo "  every core and the browser stops responding mid-click."

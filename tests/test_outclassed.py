@@ -114,12 +114,6 @@ def test_the_checker_never_passes_on_a_guess_and_the_rubric_names_three_kinds():
         assert f"`{impact}`" in rubric
 
 
-def test_the_viewer_labels_the_index_a_nomination():
-    js = (ROOT / "viz/js/mana-map.js").read_text()
-    assert "outclassed/validated.json" in js
-    assert "rules-checked" in js and "unchecked candidate" in js
-
-
 POOL = {"A": {"type_line": "Creature — Elf", "cmc": 3, "legal": True},
         "Cheap": {"type_line": "Artifact Creature — Elf", "cmc": 2, "legal": True},
         "Far": {"type_line": "Creature — Elf", "cmc": 0, "legal": True},

@@ -101,49 +101,6 @@ def _wait_for_boot(page, condition, what):
         ) from exc
 
 
-def _boot(browser, viz_server, query="", route=None):
-    page = browser.new_page(viewport={"width": 1440, "height": 900})
-    if route:
-        # `(glob, json body)`: a stated artifact in place of the tracked one, so a test
-        # can reach a shape no tracked file has today.
-        page.route(route[0], lambda r: r.fulfill(status=200, content_type="application/json",
-                                                 body=route[1]))
-    errors: list[str] = []
-    _add = _record(errors)
-    page.on("pageerror", lambda e: _add(e))
-    page.on("console", lambda m: _add(m.text) if m.type == "error" else None)
-    page.goto(f"{viz_server}/viz/index.html{query}")
-    page.add_style_tag(content="*, *::before, *::after {"
-                               " transition: none !important; animation: none !important; }")
-    page.js_errors = errors
-    _wait_for_boot(page, "() => window.MM && MM.allData && MM.allData.length > 0",
-                   "the projection to load")
-    return page
-
-
-
-
-def await_projection(page):
-    """Block until `MM.allData` is populated. For `discover_page` tests ONLY.
-
-    The discovery fixture waits on `Discovery.isReady()` and deliberately NOT on
-    the projection — booting the front door from 0.56 MB without the 12.9 MB
-    projection is the property those tests exist to observe, so the fixture
-    cannot wait for it without destroying what it measures.
-
-    Three tests then went on to read `MM.allData` anyway. It is fetched behind
-    the landing, so on an idle machine it has always arrived and the race is
-    invisible; under `-n 4` it has not, `findIndex` returns -1, and the failure
-    surfaces as `slug not derived from the commander: untitled` — which reads
-    like a brief-schema bug and is a timing bug. Caught once in three parallel
-    runs, in the same family as the five flakes the parallelisation pass fixed:
-    every one was a wait on the machine instead of on the behaviour.
-
-    Call this before touching `MM.allData` on a discovery page, and say why.
-    """
-    _wait_for_boot(page, "() => window.MM && MM.allData && MM.allData.length > 0",
-                   "the projection to arrive behind the landing")
-
 
 def _card_png(w=488, h=680):
     """A real, decodable PNG the shape of a Scryfall `normal` card image (488x680).
@@ -186,117 +143,24 @@ def serve_card_images_locally(page):
                if "format=image" in route.request.url else route.continue_())
 
 
-@pytest.fixture
-def discover_page(browser, viz_server):
-    """The landing, on a card chosen by deep link so the test is not random.
-
-    Waits on `Discovery.isReady()` rather than `MM.allData` — the whole point of the
-    front door is that it paints from 0.56 MB of viz_index without the 12.9 MB
-    projection, and a fixture that waited for allData could not observe that.
-    """
-    page = browser.new_page(viewport={"width": 1440, "height": 900})
-    errors: list[str] = []
-    _add = _record(errors)
-    page.on("pageerror", lambda e: _add(e))
-    page.on("console", lambda m: _add(m.text) if m.type == "error" else None)
-    serve_card_images_locally(page)
-    page.goto(f"{viz_server}/viz/index.html?card=Craterhoof%20Behemoth")
-    page.add_style_tag(content="*, *::before, *::after {"
-                               " transition: none !important; animation: none !important; }")
-    page.js_errors = errors
-    _wait_for_boot(page, "() => window.Discovery && Discovery.isReady() && Discovery.current >= 0",
-                   "discovery to land on a card")
-    try:
-        yield page
-    finally:
-        page.close()
-
-
-@pytest.fixture
-def canvas_page(browser, viz_server):
-    """The map under the canvas renderer.
-
-    `?renderer=canvas` is a HISTORICAL no-op: it selected between Plotly and canvas while
-    both were live, and nothing in the JS has read it since Plotly was deleted. Kept in the
-    URL only so this fixture's boot string is unchanged from the runs its measurements were
-    taken on; `?mode=explore` is the part that still does something.
-    """
-    page = _boot(browser, viz_server, "?renderer=canvas&mode=explore")
-    _wait_for_boot(page, "() => !!document.querySelector('.map-canvas')",
-                   "the canvas renderer to attach")
-    # ONE MAP SINCE 2026-10-10 (CardBERT, the pilot's choice). This fixture used to pin
-    # the colour+type map through `#mapSelect`, because its tests were written against
-    # that map's contours, labels and similarity arcs; the picker is gone, so the wait
-    # names the one map there is — a test that cares which map it is on still says so.
-    _wait_for_boot(page, "() => window.MM && MM.currentMap === 'cardbert' && MM.allData.length",
-                   "the CardBERT map to load")
-    # WAIT FOR THE RENDERER, not just for its canvas element and its data.
-    #
-    # `baseFit` is computed on the first `setLayers`, and until it exists `setCamera`
-    # returns EARLY AND SILENTLY while `getCamera` returns null. A test that moved the
-    # camera in that window simply did not move it, and then measured the fitted view
-    # believing it was measuring a zoomed one — which under full-suite load hit
-    # `test_canvas_draws_density_contours` about one run in three, reporting a saturated
-    # halo baseline (38.7 ink instead of 3.8) as though the contours had stopped drawing.
-    # `getCamera()` is the renderer's own readiness answer: non-null means both the canvas
-    # and the fit exist. Cheaper and more honest than a longer sleep, and it protects
-    # every test on this fixture rather than the one that happened to catch it.
-    _wait_for_boot(page, "() => MM.mapRenderer && MM.mapRenderer.getCamera() !== null",
-                   "the canvas renderer to compute its base fit")
-    idle(page)
-    try:
-        yield page
-    finally:
-        page.close()
-
 
 @pytest.fixture
 def page(browser, viz_server):
-    """A booted map page.
+    """A bench page with its errors recorded, opened on the workbench.
 
-    Waits for `MM.allData` to be populated rather than for a timer — the projection is
-    12.9 MB and its parse time depends on the machine.
+    The fixture for a test that then goes where it needs (`page.url.split("/viz/")[0]` is the
+    server). Until 2026-12-10 it booted the atlas; the atlas is gone and the tests that only
+    wanted a page kept the name.
     """
     page = browser.new_page(viewport={"width": 1440, "height": 900})
     errors: list[str] = []
     _add = _record(errors)
     page.on("pageerror", lambda e: _add(e))
     page.on("console", lambda m: _add(m.text) if m.type == "error" else None)
-    page.goto(f"{viz_server}/viz/index.html{EXPLORE}")
-    # Kill CSS transitions. Playwright pages run backgrounded, and Chrome throttles
-    # transitions there — the side panels' `transition: width 0.25s` never advances, so
-    # `.deck-panel.open` sits at 1px forever and every width assertion is meaningless.
-    # Verified: with transitions off the same panel measures 420px. This blinded the
-    # suite to a real bug (the panel being unreachable), so it is not a nicety.
+    page.goto(f"{viz_server}/viz/workbench.html")
     page.add_style_tag(content="*, *::before, *::after {"
                                " transition: none !important; animation: none !important; }")
     page.js_errors = errors        # the whole point: a ReferenceError must fail a test
-    _wait_for_boot(page, "() => window.MM && MM.allData && MM.allData.length > 0",
-                   "the projection to load")
-    try:
-        yield page
-    finally:
-        page.close()
-
-
-@pytest.fixture
-def still_page(browser, viz_server):
-    """The map for a viewer who has asked their OS not to animate things.
-
-    A separate fixture rather than a flag on `page`, because `prefers-reduced-motion` is
-    read once at renderer construction — it decides a default, not a per-frame condition,
-    so it cannot be toggled after boot and a test that tried would be testing nothing.
-    """
-    page = browser.new_page(viewport={"width": 1440, "height": 900},
-                            reduced_motion="reduce")
-    errors: list[str] = []
-    _add = _record(errors)
-    page.on("pageerror", lambda e: _add(e))
-    page.on("console", lambda m: _add(m.text) if m.type == "error" else None)
-    page.goto(f"{viz_server}/viz/index.html{EXPLORE}")
-    page.js_errors = errors
-    _wait_for_boot(page, "() => window.MM && MM.allData && MM.allData.length > 0",
-                   "the projection to load")
     try:
         yield page
     finally:

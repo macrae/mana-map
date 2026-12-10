@@ -176,6 +176,30 @@ def _card_search(identity=None, oracle=(), role=None, cmc=None, limit=40):
     return {"meta": meta, "cards": [row(dict(r)) for r in rows]}
 
 
+def _card_names(q=None, limit=12):
+    """Cards by NAME, for the deck page's "add a card" box: names starting with `q` first,
+    then names containing it, each group by EDHREC rank. `card_pool` is the one reader of
+    the corpus; legality for a given deck is `deck_edit.plan`'s to rule, not this lookup's."""
+    from manamap.pilot import card_pool
+
+    q = (q or "").strip().lower()
+    if len(q) < 2:
+        return {"q": q, "cards": []}
+    pool = card_pool.load_pool() or {}
+    hits = []
+    for name, c in pool.items():
+        at = name.lower().find(q)
+        if at < 0:
+            continue
+        rank = c.get("edhrec_rank")
+        hits.append((0 if at == 0 else 1, rank if rank is not None else 10 ** 9, name, c))
+    hits.sort(key=lambda h: h[:3])
+    return {"q": q, "cards": [
+        {"name": name, "type_line": c.get("type_line"), "mana_cost": c.get("mana_cost"),
+         "identity": sorted(c.get("color_identity") or [])}
+        for _, _, name, c in hits[:max(1, min(int(limit or 12), 40))]]}
+
+
 def _decks():
     """The manifest, so Build can list what is already on the bench."""
     path = DATA_DIR / "decks" / "index.json"
@@ -1809,7 +1833,7 @@ def _order(slugs=None, check=False, plain=False):
 #: `_CLI_WRITE_ATTRS` on the parsed namespace. Nothing else is trusted twice.
 GETTABLE = frozenset({
     "health", "cli", "formats", "decks", "commanders", "archetypes",
-    "commander-search", "card-search", "branch/upgrades",
+    "commander-search", "card-search", "card-names", "branch/upgrades",
     "agents", "job", "deck/measures", "printings", "deck/edit/history",
     "branch/axes", "diagnostics",
 })
@@ -1830,6 +1854,7 @@ ENDPOINTS = {
     "commander-search": (_commander_search, {
         "cards": _strlist, "space": _str, "limit": _int,
         "candidates": _int, "controlled": _bool}),
+    "card-names": (_card_names, {"q": _str, "limit": _int}),
     "card-search": (_card_search, {
         "identity": _str, "oracle": _strlist, "role": _str,
         "cmc": _int, "limit": _int}),

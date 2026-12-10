@@ -108,7 +108,7 @@ Six pages over one data layer: the card atlas, the workbench landing page, the d
 the branch workbench, **Curate**
 (`viz/library.html`) and the embedding-space appendix.
 
-**The card atlas** (`viz/index.html`) — 34,890 oracle cards embedded by two small neural
+**The card atlas** (`viz/index.html` (removed 2026-12-10)) — 34,890 oracle cards embedded by two small neural
 nets. It opens on **one card**; click a relation and its neighbours join a graph you grow.
 Three relations, each precomputed so a click is instant: **similar** (embedding
 neighbours), **synergy** (rule-based complements), **outclassed by** (strictly-better
