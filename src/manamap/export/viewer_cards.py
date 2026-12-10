@@ -1,9 +1,9 @@
 """Step 14b: The public viewer's card file -> only the fields the viewer draws.
 
 The public viewer (`viz/viewer/`) shows a card's name, type line, mana cost, rules text,
-colour and picture, and sizes its star by EDHREC rank. The tracked projection carries a
+colour and picture, filters by mana value, and sizes its star by EDHREC rank. The tracked projection carries a
 dozen fields the viewer never reads, in a record per card (13.7 MB). This step writes
-`viewer_cards.json`: seven fields as parallel lists in corpus order (about 10 MB, near
+`viewer_cards.json`: eight fields as parallel lists in corpus order (about 10 MB, near
 2 MB compressed on the wire), so a visitor downloads what the page uses.
 
 Reads `projection_2d_ability.json` — the same file the sky (step 12b) is spread from — and
@@ -33,7 +33,7 @@ from manamap.config import (
 )
 from manamap.export.spread import source_sha256
 
-VERSION = 2
+VERSION = 3
 #: Where Scryfall serves card pictures, and the shape of an address under it. The page
 #: builds `IMAGE_HOST + <size> + "/" + im[i]`, size being `small` or `normal`.
 IMAGE_HOST = "https://cards.scryfall.io/"
@@ -46,6 +46,7 @@ FIELDS = {
     "mc": "mana cost, braces kept",
     "o": "rules text",
     "c": "colour: W U B R G, Multicolor or Colorless",
+    "m": "mana value",
     "er": "EDHREC rank, lower is better known; null when unranked",
     "im": "picture: the address under cards.scryfall.io/<size>/; empty when there is none",
 }

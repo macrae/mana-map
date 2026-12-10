@@ -11,7 +11,7 @@ from manamap.export import spread, viewer_cards
 def _projection():
     return [
         {"x": 1.0, "y": 2.0, "n": "Blood Artist", "t": "Creature — Vampire", "mc": "{1}{B}",
-         "o": "Whenever a creature dies…", "c": "B", "er": 120, "k": "x", "f": "commander", "p": "0"},
+         "o": "Whenever a creature dies…", "c": "B", "m": 2.0, "er": 120, "k": "x", "f": "commander", "p": "0"},
         {"x": 3.0, "y": 4.0, "n": "Forest", "t": "Basic Land — Forest", "mc": None,
          "o": None, "c": "Colorless", "er": None, "r": "common"},
     ]
@@ -33,7 +33,8 @@ def test_missing_text_is_empty_and_a_missing_rank_stays_missing():
     doc = viewer_cards.build(_projection(), IMAGES)
     assert doc["im"] == IMAGES
     assert doc["mc"][1] == "" and doc["o"][1] == ""      # the page never tests a string for null
-    assert doc["er"] == [120, None]                       # unranked is absent, never rank zero
+    assert doc["er"] == [120, None]
+    assert doc["m"] == [2.0, None]                       # unranked is absent, never rank zero
 
 
 def test_the_stamp_is_the_skys_stamp_for_the_same_projection():

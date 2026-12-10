@@ -310,3 +310,72 @@ def test_jump_goes_straight_there(viewer):
     viewer.click("#jump")
     assert _trail(viewer) == [CARD, far]
     assert viewer.is_visible("#way"), "a jump can still be replaced by the way"
+
+
+# ── filters ─────────────────────────────────────────────────────────────
+
+
+def _blue_instants():
+    """Counted from the card file, not by the page: blue cards whose type line says Instant."""
+    import json
+
+    from manamap import config
+    doc = json.loads(config.VIEWER_CARDS_PATH.read_text(encoding="utf-8"))
+    return [n for n, c, t in zip(doc["n"], doc["c"], doc["t"]) if c == "U" and "Instant" in t.split(" — ")[0]]
+
+
+def _matching(page):
+    return int(page.evaluate("document.getElementById('sky').dataset.matching"))
+
+
+def test_a_filter_counts_what_the_card_file_holds_and_rides_in_the_address(viewer):
+    total = _matching(viewer)
+    viewer.click("#filt")
+    viewer.click("#fpanel [data-g=c] [data-v=U]")
+    blue = _matching(viewer)
+    viewer.click("#fpanel [data-g=t] [data-v=Instant]")
+    want = _blue_instants()
+    assert _matching(viewer) == len(want) and 0 < len(want) < blue < total
+    assert "f=c.U_t.Instant" in viewer.evaluate("location.search")
+    assert CARD.replace(" ", "+") in viewer.evaluate("location.search"), "the filter dropped the card from the address"
+    # Two choices in one group widen; they do not narrow.
+    viewer.click("#fpanel [data-g=t] [data-v=Sorcery]")
+    assert _matching(viewer) > len(want)
+    viewer.click("#fclear")
+    assert _matching(viewer) == total and "f=" not in viewer.evaluate("location.search")
+    assert viewer.errors == []
+
+
+def test_under_a_filter_search_somewhere_and_a_click_reach_only_its_cards(browser, viz_server):
+    page, (name, search, _) = _arrive(browser, viz_server, f"?card={CARD.replace(' ', '%20')}&f=c.U_t.Instant")
+    want = _blue_instants()
+    names = set(want)                      # a few joke cards share one name across several rows
+    assert name == CARD, "a filter must not stop a link to a card outside it"
+    assert _matching(page) == len(want), "the address's filter was not applied on arrival"
+    # Search: a card outside the filter is not offered; one inside is.
+    page.click("#q")
+    page.keyboard.type("Llanowar Elves")
+    page.wait_for_selector("#hits.on")
+    assert page.evaluate("document.querySelectorAll('#hits button').length") == 0
+    page.fill("#q", "Counterspell")
+    page.wait_for_function("document.querySelectorAll('#hits button').length > 0")
+    offered = page.evaluate("[...document.querySelectorAll('#hits .nm')].map(e => e.textContent)")
+    assert offered and set(offered) <= names
+    page.keyboard.press("Escape")
+    # Take me somewhere, three times: always inside the filter.
+    for _ in range(3):
+        page.click("#lucky")
+        assert page.inner_text("#name") in names
+    # The whole sky, then clicks on it: whatever is picked is inside the filter.
+    page.click("#home")
+    page.wait_for_timeout(1800)
+    picked = []
+    for x, y in ((340, 200), (450, 590), (960, 120), (640, 240), (500, 500)):
+        page.mouse.click(x, y)
+        if page.evaluate("document.body.classList.contains('held')"):
+            picked.append(page.inner_text("#name"))
+            page.keyboard.press("Escape")
+            page.keyboard.press("Escape")
+    assert picked, "no click on the filtered sky picked a card"
+    assert set(picked) <= names, f"a click picked a card outside the filter: {set(picked) - names}"
+    page.close()

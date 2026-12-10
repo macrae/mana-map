@@ -54,7 +54,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 #q{width:100%;background:none;border:0;outline:0;color:var(--ink);font:inherit;font-size:13px;padding:12px 20px 12px 42px}
 #q::placeholder{color:var(--dim)}
 #search svg{position:absolute;left:16px;top:12px;opacity:.6}
-#search kbd{position:absolute;right:16px;top:11px;font:inherit;color:var(--faint);border:1px solid var(--rule);border-radius:4px;padding:1px 6px}
+#search kbd{position:absolute;right:50px;top:11px;font:inherit;color:var(--faint);border:1px solid var(--rule);border-radius:4px;padding:1px 6px}
 #hits{position:fixed;top:68px;left:50%;transform:translateX(-50%);width:min(520px,calc(100vw - 420px));min-width:300px;border-radius:14px;z-index:5;overflow:hidden;display:none}
 #hits.on{display:block}
 #hits button{display:flex;width:100%;gap:10px;align-items:baseline;padding:9px 18px;text-align:left}
@@ -63,6 +63,24 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 #hits .ty{margin-left:auto;color:var(--dim);white-space:nowrap}
 #hits .hint{padding:9px 18px;color:var(--dim);border-top:1px solid var(--rule)}
 .pip{display:inline-block;width:8px;height:8px;border-radius:50%;flex:none;align-self:center}
+
+/* filters: which stars stay lit */
+/* the button sits inside the right end of the search bar */
+#filt{position:fixed;top:25px;left:calc(50% + max(150px,min(260px,50vw - 210px)) - 39px);width:32px;height:32px;border-radius:50%;z-index:6;display:grid;place-items:center;transition:border-color .2s}
+#filt:hover,#filt.open{border-color:rgba(227,197,107,.55)}
+#filt.set{border-color:var(--gold);color:var(--gold)}
+#filt b{position:absolute;right:-3px;top:-3px;min-width:16px;height:16px;border-radius:8px;background:var(--gold);color:#000;font-size:10px;font-weight:500;line-height:16px;text-align:center;display:none}
+#filt.set b{display:block}
+#fpanel{position:fixed;top:68px;left:50%;transform:translateX(-50%);width:min(520px,calc(100vw - 420px));min-width:300px;border-radius:14px;z-index:4;padding:14px 18px 12px;display:none}
+#fpanel.on{display:block}
+#fpanel .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}
+#fpanel .row>span{width:52px;flex:none}
+#fpanel .chip{border:1px solid var(--rule);border-radius:999px;padding:6px 11px;color:var(--dim);display:inline-flex;gap:6px;align-items:center;transition:border-color .15s,color .15s,background .15s}
+#fpanel .chip:hover{color:var(--ink)}
+#fpanel .chip.on{color:var(--ink);border-color:var(--gold);background:rgba(227,197,107,.12)}
+#fpanel .foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--rule);padding-top:10px;margin-top:2px}
+#fpanel #fclear{color:var(--dim);text-decoration:underline}
+#list button.out{opacity:.4}
 
 /* controls */
 #ctl{position:fixed;left:28px;bottom:32px;display:flex;gap:8px;z-index:4}
@@ -138,6 +156,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 @media (max-width:720px){
   #mark{left:16px;top:10px;font-size:22px}
   #count,#trail,#keys,#tip,#search kbd{display:none}
+  #filt{top:66px;left:auto;right:19px;width:34px;height:34px}
+  #fpanel{top:112px;left:14px;right:14px;width:auto;min-width:0;transform:none;padding:12px 14px 10px;max-height:calc(100% - 124px);overflow-y:auto;background:rgba(8,8,10,.94)}
+  body.held #fpanel{max-height:calc(54% - 124px)}
+  #fpanel .row{gap:5px;margin-bottom:8px} #fpanel .row>span{width:100%}
+  #fpanel .chip{padding:8px 10px}
+  body.filtering #ctl{display:none}
   #made{left:16px;top:40px}
   #search{top:62px;left:14px;right:14px;width:auto;min-width:0;transform:none}
   #q{font-size:16px;padding:11px 16px 11px 42px}          /* 16px: iOS zooms the page for anything smaller */
@@ -188,7 +212,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
     <button class="x" data-close aria-label="Close">×</button>
     <h2>Mana <i style="color:var(--gold)">Map</i></h2>
     <p>About 35,000 Magic: The Gathering cards, placed by a neural network so that cards that do similar things sit near each other. Each star is a card. The brighter the star, the more the card is played.</p>
-    <p>You arrive on the card of the day. Click a card to stand on it and see what it is drawn with. Click a neighbour to look at it; click it again to travel there. Search for any other card and the map can show the way to it: a chain of cards, each reading like the next. Your path is drawn behind you and forgotten when you leave.</p>
+    <p>You arrive on the card of the day. Click a card to stand on it and see what it is drawn with. Click a neighbour to look at it; click it again to travel there. Search for any other card and the map can show the way to it: a chain of cards, each reading like the next. The filter button in the search bar narrows the sky by colour, type and cost. Your path is drawn behind you and forgotten when you leave.</p>
     <h3 class="caps">How it was made · AI-assisted</h3>
     <p>Made by Sean MacRae with coding agents (Claude, from Anthropic). The idea, the direction and the judgement are his; the agents wrote the code.</p>
     <h3 class="caps">Where the cards come from</h3>
@@ -204,6 +228,15 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
   <kbd>/</kbd>
 </label>
 <div id="hits" class="glass"></div>
+<button id="filt" class="glass" aria-label="Filter the cards" aria-expanded="false">
+  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 3.5h12M4.5 8h7M7 12.5h2"/></svg><b></b>
+</button>
+<div id="fpanel" class="glass">
+  <div class="row" data-g="c"><span class="caps">Colour</span></div>
+  <div class="row" data-g="t"><span class="caps">Type</span></div>
+  <div class="row" data-g="m"><span class="caps">Cost</span></div>
+  <div class="foot caps"><span id="fcount"></span><button id="fclear" class="caps">Clear</button></div>
+</div>
 
 <div id="ctl">
   <button class="glass caps" id="today"><span class="lg">Card of the day</span><span class="sm">Today</span></button>
@@ -246,6 +279,10 @@ const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;
 
 // Star colours: the card's own colour, tuned to glow on black.
 const HUE = { W:'#f4e9c4', U:'#5aa9ff', B:'#a98bd6', R:'#ff6b57', G:'#59d98a', Multi:'#f0c24b', Colorless:'#9fb0bd' };
+// What a filter reads off a card: its star's colour as one letter, and the card types in its type line.
+const FC = { W: 'W', U: 'U', B: 'B', R: 'R', G: 'G', Multicolor: 'M', Colorless: 'C' };
+const TYPES = ['Creature', 'Instant', 'Sorcery', 'Artifact', 'Enchantment', 'Planeswalker', 'Land', 'Battle'];
+const typesOf = line => { const front = line.split(' — ')[0]; return TYPES.filter(t => front.includes(t)); };
 const colourOf = c => HUE[c] || (c && c.length > 1 ? HUE.Multi : HUE.Colorless);
 
 let cards = [], regions = [], nb = null, combos = null, byName = new Map(), tree = null;
@@ -295,7 +332,7 @@ Promise.all([
   if (sky.xy.length !== 2 * C.n.length || sky.meta.source_sha256 !== C.meta.source_sha256) {
     $('bootmsg').textContent = 'the card file and the sky are out of step'; return;
   }
-  const xy = sky.xy, proj = C.n.map((n, i) => ({ n, t: C.t[i], mc: C.mc[i], o: C.o[i], c: C.c[i], er: C.er[i], im: C.im[i], x: xy[2 * i], y: xy[2 * i + 1] }));
+  const xy = sky.xy, proj = C.n.map((n, i) => ({ n, t: C.t[i], mc: C.mc[i], o: C.o[i], c: C.c[i], m: C.m[i], er: C.er[i], im: C.im[i], x: xy[2 * i], y: xy[2 * i + 1] }));
   let maxRank = 1;
   proj.forEach(d => { if (d.er > maxRank) maxRank = d.er; });
   cards = proj.map((d, i) => {
@@ -305,6 +342,7 @@ Promise.all([
     // better known the card (top 2,000 four, top 300 six, top 30 eight). Unranked cards get none.
     const pts = !d.er ? 0 : d.er <= 30 ? 8 : d.er <= 300 ? 6 : d.er <= 2000 ? 4 : 0;
     return { i, x: d.x, y: -d.y, n: d.n, t: d.t, o: d.o, mc: d.mc, c: d.c, im: d.im, er: d.er, pop, pts,
+             fc: FC[d.c] || 'C', ft: typesOf(d.t), fm: String(Math.min(7, Math.floor(d.m || 0))),
              col: colourOf(d.c), tw: Math.random() * 6.283 };
   });
   cards.forEach(d => byName.set(d.n.toLowerCase(), d.i));
@@ -315,7 +353,7 @@ Promise.all([
   // The stars moved, so each region's name sits where the sky file puts it: among its own members.
   regions.forEach(r => { const c = sky.regions[r.id]; if (c) { r.cx = c[0]; r.cy = -c[1]; } });
   nb = decode(buf);
-  $('count').textContent = cards.length.toLocaleString() + ' cards · ' + regions.filter(r => r.level === 0).length + ' regions';
+  applyFilter(true);
   resize(); home(0);
   $('boot').classList.add('out');
   const want = new URLSearchParams(location.search).get('card');
@@ -411,8 +449,11 @@ function draw(now) {
     const on = !focus || litSet.has(i);
     const tw = REDUCED ? 1 : 0.9 + 0.1 * Math.sin(now / 900 + d.tw);
     const r = (0.55 + d.pop * d.pop * 3.2) * (0.75 + zoomed * 2.4);
-    if (!on) { ctx.globalAlpha = 0.16; ctx.fillStyle = d.col; ctx.fillRect(x - .6, y - .6, 1.2, 1.2); continue; }
-    if (r < 1.1) { ctx.globalAlpha = (0.38 + d.pop * 0.5) * tw; ctx.fillStyle = d.col; ctx.fillRect(x - r * .8, y - r * .8, r * 1.6, r * 1.6); continue; }
+    // Filtered out: a faint speck, so the sky keeps its shape while the matches stand out.
+    if (pass && !pass[i] && !(focus && on)) { ctx.globalAlpha = 0.07; ctx.fillStyle = d.col; ctx.fillRect(x - .5, y - .5, 1, 1); continue; }
+    if (!on) { ctx.globalAlpha = pass ? 0.4 : 0.16; ctx.fillStyle = d.col; ctx.fillRect(x - .6, y - .6, 1.2, 1.2); continue; }
+    if (r < 1.1) { const s = pass ? Math.max(r, 0.8) * 1.5 : r;      // a filter's matches are drawn larger and brighter
+      ctx.globalAlpha = (pass ? 0.75 + d.pop * 0.25 : 0.38 + d.pop * 0.5) * tw; ctx.fillStyle = d.col; ctx.fillRect(x - s * .8, y - s * .8, s * 1.6, s * 1.6); continue; }
     ctx.globalAlpha = (0.5 + d.pop * 0.5) * tw;
     const s = r * 4.2; ctx.drawImage(sprite(d.col), x - s / 2, y - s / 2, s, s);
     // Spikes only once the star is big enough to carry them, so the far sky stays calm.
@@ -520,7 +561,7 @@ function pick(mx, my) {
     lit.forEach(l => { const d = cards[l.row], q = (d.x - wx) ** 2 + (d.y - wy) ** 2; if (q < bd) { bd = q; best = l.row; } });
     if (best >= 0) return best;
   }
-  const d = tree.find(wx, wy, rad); return d ? d.i : -1;
+  const d = (ptree || tree).find(wx, wy, rad); return d ? d.i : -1;     // under a filter only its matches can be picked
 }
 // Hover belongs to a mouse. A finger has none: a tap looks, and the sheet shows the card.
 let coarse = false;
@@ -637,7 +678,7 @@ function select(row, fromTrail) {
   setRel(rel, prev >= 0 && prev !== row && via && via !== 'jump' ? prev : -1);
   show(row);
   loadCombos().then(() => { if (selected === row) document.querySelector('[data-rel=combo] em').textContent = comboCount(cards[row].n) || ''; });
-  history.replaceState(null, '', '?card=' + encodeURIComponent(cards[row].n));
+  address(cards[row].n);
 }
 // The phone sheet's grip: a tap toggles its height, a swipe up or down sets it.
 $('art').addEventListener('click', () => { if (PHONE()) { $('art').classList.toggle('big'); if ($('art').classList.contains('big')) $('drawer').classList.add('tall'); } });
@@ -701,7 +742,7 @@ function showTheWay() {
 function back() { if (trail.length < 2) return; trail.pop(); select(trail[trail.length - 1].row, true); }
 function deselect() {
   selected = looking = -1; lit = []; ghost = []; $('drawer').classList.remove('on', 'tall'); document.body.classList.remove('held'); dirty = true;
-  history.replaceState(null, '', location.pathname);
+  address();
 }
 function setRel(r, keep) {
   rel = r;
@@ -711,7 +752,7 @@ function setRel(r, keep) {
   if (r === 'combo') { lit = lit.length ? lit : neighbours(selected, 'similar'); renderCombos(); dirty = true; return; }
   lit = neighbours(selected, r);
   list.innerHTML = lit.length ? lit.map(l => { const d = cards[l.row];
-    return '<button data-row="' + l.row + '"><span class="pip" style="background:' + d.col + '"></span><span class="nm">' + esc(d.n) +
+    return '<button data-row="' + l.row + '"' + (pass && !pass[l.row] ? ' class="out"' : '') + '><span class="pip" style="background:' + d.col + '"></span><span class="nm">' + esc(d.n) +
       '</span><span class="why">' + esc(l.why || (d.t || '').split(' — ')[0]) + '</span></button>'; }).join('')
     : '<div class="none">Nothing drawn for this card here.</div>';
   frameRows(lit.map(l => l.row).concat(selected, keep >= 0 ? [keep] : [])); dirty = true;
@@ -757,6 +798,68 @@ $('trail').addEventListener('click', e => { const b = e.target.closest('button')
 // next one, so no card comes round again until all have had a day: nearly two years.
 // A corpus refresh changes the candidates and so re-deals the order. `?day=2026-12-25` shows
 // another date's card.
+// ── filters ─────────────────────────────────────────────────────────────
+// THREE WAYS TO NARROW THE SKY: the star's colour, the card's type, its mana value. Within one
+// group any choice matches; across groups all must. A filter dims every other star to a speck,
+// and narrows the search, "take me somewhere" and what a click can pick. It never changes a
+// card's own neighbours: those are the card's, and one outside the filter is only greyed in the list.
+// The choice rides in the address (`?f=c.U.B_t.Creature_m.1.2`), so a filtered sky can be linked.
+const GROUPS = {
+  c: [['W', 'White'], ['U', 'Blue'], ['B', 'Black'], ['R', 'Red'], ['G', 'Green'], ['M', 'Gold'], ['C', 'Colourless']],
+  t: TYPES.map(t => [t, t]),
+  m: ['0', '1', '2', '3', '4', '5', '6', '7'].map(v => [v, v === '7' ? '7+' : v]),
+};
+const chosen = { c: new Set(), t: new Set(), m: new Set() };
+let pass = null, ptree = null;         // null = no filter; else a 0/1 per card, and a tree of the matches
+(new URLSearchParams(location.search).get('f') || '').split('_').forEach(part => {
+  const [g, ...vals] = part.split('.');
+  if (GROUPS[g]) vals.forEach(v => GROUPS[g].some(o => o[0] === v) && chosen[g].add(v));
+});
+document.querySelectorAll('#fpanel .row').forEach(row => {
+  const g = row.dataset.g;
+  row.insertAdjacentHTML('beforeend', GROUPS[g].map(([v, label]) => '<button class="chip caps" data-v="' + v + '">' +
+    (g === 'c' ? '<span class="pip" style="background:' + HUE[{ M: 'Multi', C: 'Colorless' }[v] || v] + '"></span>' : '') + label + '</button>').join(''));
+});
+const matches = d => (!chosen.c.size || chosen.c.has(d.fc)) && (!chosen.m.size || chosen.m.has(d.fm)) &&
+                     (!chosen.t.size || d.ft.some(t => chosen.t.has(t)));
+function filterText() { return ['c', 't', 'm'].filter(g => chosen[g].size).map(g => g + '.' + [...chosen[g]].join('.')).join('_'); }
+function applyFilter(quiet) {
+  const n = chosen.c.size + chosen.t.size + chosen.m.size;
+  let count = cards.length;
+  if (n) { pass = new Uint8Array(cards.length); count = 0; cards.forEach(d => { if (matches(d)) { pass[d.i] = 1; count++; } });
+    ptree = d3.quadtree().x(d => d.x).y(d => d.y).addAll(cards.filter(d => pass[d.i])); }
+  else { pass = null; ptree = null; }
+  document.querySelectorAll('#fpanel .chip').forEach(b => b.classList.toggle('on', chosen[b.parentNode.dataset.g].has(b.dataset.v)));
+  $('filt').classList.toggle('set', n > 0); $('filt').querySelector('b').textContent = n || '';
+  const of = cards.length.toLocaleString();
+  $('fcount').textContent = n ? count.toLocaleString() + ' of ' + of + ' cards' : 'All ' + of + ' cards';
+  $('count').textContent = (n ? count.toLocaleString() + ' of ' + of : of) + ' cards · ' + regions.filter(r => r.level === 0).length + ' regions';
+  canvas.dataset.matching = count;                                      // for tests to read
+  $('list').querySelectorAll('[data-row]').forEach(b => b.classList.toggle('out', !!pass && !pass[+b.dataset.row]));
+  if (!quiet) address(selected >= 0 ? cards[selected].n : null, selected < 0);
+  dirty = true;
+}
+function togglePanel(open) {
+  const on = $('fpanel').classList.toggle('on', open);
+  $('filt').classList.toggle('open', on); $('filt').setAttribute('aria-expanded', on); document.body.classList.toggle('filtering', on);
+}
+$('filt').onclick = () => togglePanel();
+// A press anywhere else puts the panel away.
+document.addEventListener('pointerdown', e => { if ($('fpanel').classList.contains('on') && !e.target.closest('#fpanel,#filt')) togglePanel(false); });
+$('fpanel').addEventListener('click', e => {
+  const chip = e.target.closest('.chip');
+  if (chip) { const set = chosen[chip.parentNode.dataset.g]; set.has(chip.dataset.v) ? set.delete(chip.dataset.v) : set.add(chip.dataset.v); applyFilter(); }
+  else if (e.target.closest('#fclear')) { chosen.c.clear(); chosen.t.clear(); chosen.m.clear(); applyFilter(); }
+});
+// The address says where you stand and what is filtered, and nothing else.
+function address(card, keepDay) {
+  const p = new URLSearchParams();
+  if (card) p.set('card', card); else if (keepDay && askedDay === DAY) p.set('day', DAY);
+  const f = filterText(); if (f) p.set('f', f);
+  const text = p.toString();
+  history.replaceState(null, '', location.pathname + (text ? '?' + text : ''));
+}
+
 const askedDay = new URLSearchParams(location.search).get('day');
 const NOW = new Date(), pad = n => String(n).padStart(2, '0');
 const DAY = /^\d{4}-\d{2}-\d{2}$/.test(askedDay || '') ? askedDay : NOW.getFullYear() + '-' + pad(NOW.getMonth() + 1) + '-' + pad(NOW.getDate());
@@ -779,12 +882,14 @@ function today() {
   if (dayRow < 0) return lucky();
   trail = []; select(dayRow);
   // The address stays bare (or keeps its ?day=), so a bookmark opens on that day's card, not this one.
-  history.replaceState(null, '', location.pathname + (askedDay === DAY ? '?day=' + DAY : ''));
+  address(null, true);
 }
 $('today').onclick = today;
 function lucky() {
-  const pool = cards.filter(d => d.pop > 0.45 && neighbours(d.i, 'similar').length >= 6);
-  select(pool[Math.floor(Math.random() * pool.length)].i);
+  // Somewhere well known; under a filter, somewhere that matches it (the best-known hundred that do).
+  let pool = cards.filter(d => d.pop > 0.45 && neighbours(d.i, 'similar').length >= 6 && (!pass || pass[d.i]));
+  if (!pool.length && pass) pool = cards.filter(d => pass[d.i]).sort((a, b) => b.pop - a.pop).slice(0, 100);
+  if (pool.length) select(pool[Math.floor(Math.random() * pool.length)].i);
 }
 $('lucky').onclick = lucky;
 $('home').onclick = () => { deselect(); home(); };
@@ -796,13 +901,14 @@ function search(text) {
   if (t.length < 2) { hits.classList.remove('on'); return; }
   const starts = [], has = [], says = [];
   for (let i = 0; i < cards.length && starts.length < 8; i++) {
+    if (pass && !pass[i]) continue;                 // a filter narrows the search too
     const n = cards[i].n.toLowerCase();
     if (n.startsWith(t)) starts.push(cards[i]); else if (has.length < 8 && n.includes(t)) has.push(cards[i]);
   }
   // No name? Then it is a kind of card: match what the card SAYS, brightest first.
   if (starts.length + has.length < 4) {
     const words = t.split(/\s+/);
-    for (let i = 0; i < cards.length; i++) { const d = cards[i], hay = (d.o + ' ' + d.t).toLowerCase();
+    for (let i = 0; i < cards.length; i++) { if (pass && !pass[i]) continue; const d = cards[i], hay = (d.o + ' ' + d.t).toLowerCase();
       if (words.every(w => hay.includes(KIND.test(w) ? w.replace(/s$/, '') : w))) says.push(d); }
     says.sort((a, b) => b.pop - a.pop);
   }
@@ -810,7 +916,7 @@ function search(text) {
   hits.innerHTML = found.map((d, i) => '<button data-i="' + i + '"' + (i === 0 ? ' class="sel"' : '') + '><span class="pip" style="background:' + d.col +
     '"></span><span class="nm">' + esc(d.n) + '</span><span class="ty">' + esc((d.t || '').split(' — ')[0]) + '</span></button>').join('') +
     (found.length ? (says.length > 8 ? '<div class="hint">' + says.length.toLocaleString() + ' cards say this</div>' : '')
-                  : '<div class="hint">No card is named or says that.</div>');
+                  : '<div class="hint">No card ' + (pass ? 'in the filter ' : '') + 'is named or says that.</div>');
   hits.classList.add('on');
 }
 q.addEventListener('input', () => search(q.value));
@@ -834,6 +940,8 @@ addEventListener('keydown', e => {
   if (about.classList.contains('on')) { if (e.key === 'Escape') about.classList.remove('on'); return; }
   if (e.target === q) return;
   if (e.key === '/') { e.preventDefault(); q.focus(); }
+  if (e.key === 'f') togglePanel();
+  if (e.key === 'Escape' && $('fpanel').classList.contains('on')) return togglePanel(false);
   if (e.key === 'Escape') looking !== selected ? look(selected) : selected >= 0 ? deselect() : home();
   if (selected >= 0 && (e.key === 'ArrowDown' || e.key === 'ArrowUp') && lit.length) {   // look round the constellation
     e.preventDefault(); const at = lit.findIndex(l => l.row === looking), step = e.key === 'ArrowDown' ? 1 : -1;
