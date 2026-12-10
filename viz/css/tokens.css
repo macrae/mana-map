@@ -8,13 +8,17 @@
  * If design.py's tokens change, change them here too — this is a port, not a fork.
  */
 :root {
-  /* Inverted surface: the magazine's ink becomes the page, its paper the text. */
-  --paper: #14120F;
-  --panel: #1D1A16;
-  --panel-hi: #262119;
-  --ink: #F0EADC;
-  --ink-soft: #A79C8A;
-  --rule: #3A342B;
+  /* THE STAR-CHART TERMINAL (2026-12-09, roadmap 9.7): a near-black ground, panels a
+   * step up, bone-phosphor text, gold for what you act on, a monospace face for the
+   * labels and figures. Was the inverted magazine (warm brown-black #14120F). */
+  --paper: #07080c;
+  --panel: #0d0f15;
+  --panel-hi: #141720;
+  --ink: #e6dcc0;
+  --ink-soft: #8f8670;
+  --rule: #262a34;
+  --phosphor: #e0c973;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Era palette, unchanged from design.py. */
   --power-red: #E4002B;
@@ -22,7 +26,7 @@
   --radical-purple: #9B4DAB;
   --slime-green: #3FBF3F;
   --hot-magenta: #E4007C;
-  --y2k-blue: #4A7BFF;
+  --y2k-blue: #6cc4d4;   /* cyan phosphor (9.7); the data tier keeps its own blue */
   --y2k-violet: #8B5ECE;
   --manila: #E8D9A8;
   --stamp-red: #C41E1E;
@@ -33,9 +37,11 @@
   --tier-coach: #D4AF4A;
 
   --trim: 1180px;
-  --display: "Archivo Black", "Arial Black", sans-serif;
-  --condensed: "Oswald", "Arial Narrow", sans-serif;
-  --techno: "Michroma", "Arial Black", sans-serif;
+  /* The three display faces collapse into the terminal's one: headings, kickers and
+   * figures are the console's voice; prose stays in --body to stay readable. */
+  --display: var(--mono);
+  --condensed: var(--mono);
+  --techno: var(--mono);
   --type: "Special Elite", "Courier New", monospace;
   --body: "Inter", system-ui, -apple-system, sans-serif;
 }
@@ -46,7 +52,7 @@ body {
   margin: 0; background: var(--paper); color: var(--ink);
   font-family: var(--body); font-size: 15px; line-height: 1.55;
 }
-a { color: var(--y2k-blue); }
+a { color: var(--phosphor); }
 img { max-width: 100%; display: block; }
 .trim { max-width: var(--trim); margin: 0 auto; padding: 0 22px 64px; }
 
@@ -89,8 +95,8 @@ img { max-width: 100%; display: block; }
   letter-spacing: .12em; font-size: 10px; padding: 3px 8px; display: inline-block;
   border: 2px solid; white-space: nowrap;
 }
-.badge-verified { color: #fff; background: var(--tier-verified); border-color: var(--tier-verified); }
-.badge-data     { color: #fff; background: var(--tier-data); border-color: var(--tier-data); }
+.badge-verified { color: #ffffff; background: var(--tier-verified); border-color: var(--tier-verified); }
+.badge-data     { color: #ffffff; background: var(--tier-data); border-color: var(--tier-data); }
 .badge-coach    { color: var(--tier-coach); background: rgba(212,175,74,.14); border-color: var(--tier-coach); }
 .chip {
   font-family: var(--condensed); text-transform: uppercase; letter-spacing: .1em;
@@ -171,7 +177,7 @@ details.case .body { padding: 0 14px 14px; }
    thing the page adds is that every point is hoverable. `.dc-hit` is a
    transparent disc wider than the dot, because a 4px target is not a target. */
 .deck-constellation { width: 100%; height: auto; display: block;
-  border: 1px solid var(--line, #2a2a35); border-radius: 6px; background: #0B0A14; }
+  border: 1px solid var(--line, #0f1116); border-radius: 6px; background: #040406; }
 .dc-label { font-family: "Oswald", "Arial Narrow", sans-serif; font-size: 19px;
   font-weight: 700; letter-spacing: 1.4px; }
 .dc-card .dc-hit { cursor: help; }
@@ -236,8 +242,8 @@ details.case .body { padding: 0 14px 14px; }
   text-transform: uppercase; padding: 2px 8px; border-radius: 3px;
   /* Its own ground, not the panel's: it sits on a photograph, and a token
      background would be legible over some art and invisible over the rest. */
-  background: rgba(11, 10, 20, .82); color: #E8E6EF;
-  border: 1px solid rgba(255, 255, 255, .18);
+  background: rgba(4,4,6, .82); color: #f1ede4;
+  border: 1px solid rgba(255,255,255, .18);
   display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
 }
 .wb-stamp.is-ok   { border-color: var(--tier-verified); color: var(--tier-verified); }
@@ -354,7 +360,7 @@ details.case .body { padding: 0 14px 14px; }
 }
 .wb-view:hover, .wb-sort:hover { color: var(--ink); border-color: var(--ink-soft); }
 .wb-view.is-on, .wb-sort.is-on {
-  color: var(--paper-ink, #0B0A14); background: var(--y2k-blue); border-color: var(--y2k-blue);
+  color: var(--paper-ink, #040406); background: var(--y2k-blue); border-color: var(--y2k-blue);
 }
 
 /* The table scrolls in its OWN container. The page body must never scroll
@@ -408,22 +414,22 @@ details.case .body { padding: 0 14px 14px; }
    the page's own `.head-links`, because those are about the thing you are
    looking at rather than about where you are. */
 .shell { display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap;
-  padding: 9px 22px; border-bottom: 1px solid var(--rule, #2a2a3e);
-  background: var(--ink-2, #12121e); font-family: var(--condensed, inherit);
+  padding: 9px 22px; border-bottom: 1px solid var(--rule, #11141a);
+  background: var(--ink-2, #040406); font-family: var(--condensed, inherit);
   font-size: 0.74rem; letter-spacing: 0.06em; text-transform: uppercase; }
 .shell-brand { font-family: var(--display, inherit); letter-spacing: 0.02em;
   color: var(--gold, #c4a747); text-transform: none; font-size: 0.9rem; }
 .shell-nav { display: flex; align-items: baseline; gap: 10px; }
-.shell-nav a { color: var(--dim, #8a8aa0); text-decoration: none;
+.shell-nav a { color: var(--dim, #a29b88); text-decoration: none;
   border-bottom: 1px solid transparent; }
-.shell-nav a:hover { color: var(--fg, #e8e8f0); border-bottom-color: var(--gold, #c4a747); }
+.shell-nav a:hover { color: var(--fg, #f2efe6); border-bottom-color: var(--gold, #c4a747); }
 /* The surface you are on is not a link, and it is marked rather than merely
    unlinked — an unlinked word next to links reads as broken, not as current. */
-.shell-here { color: var(--fg, #e8e8f0); border-bottom: 1px solid var(--gold, #c4a747); }
+.shell-here { color: var(--fg, #f2efe6); border-bottom: 1px solid var(--gold, #c4a747); }
 .shell-modes { margin-left: 6px; font-size: 0.92em; }
 .shell-modes a { margin: 0 4px; }
-.shell-sep { color: var(--rule, #2a2a3e); }
-.shell-empty { color: var(--rule, #3a3a52); }
+.shell-sep { color: var(--rule, #11141a); }
+.shell-empty { color: var(--rule, #1b1f28); }
 @media print { .shell { display: none; } }
 
 /* ── The library drawer ────────────────────────────────────────────────────
@@ -442,7 +448,7 @@ details.case .body { padding: 0 14px 14px; }
   font: inherit; font-size: 0.78rem; color: var(--gold, #c4a747);
   padding: 3px 9px; border-radius: 3px; letter-spacing: 0.02em; }
 .shell-lib-btn:hover { border-color: var(--gold, #c4a747); }
-.shell-lib-btn.is-open { background: var(--gold, #c4a747); color: var(--paper, #12122a);
+.shell-lib-btn.is-open { background: var(--gold, #c4a747); color: var(--paper, #060709);
   border-color: var(--gold, #c4a747); }
 .shell-lib-mark { opacity: 0.75; }
 
@@ -463,26 +469,26 @@ details.case .body { padding: 0 14px 14px; }
  * is a SIBLING of the map, not a layer over it — 60vh leaves the toolbar, the
  * map and the status line on screen at every window height this runs at.
  */
-.lib-drawer { background: var(--panel, #16213e);
-  border-bottom: 1px solid var(--rule, #2a2a3e); padding: 0 20px 18px;
+.lib-drawer { background: var(--panel, #0c0e12);
+  border-bottom: 1px solid var(--rule, #11141a); padding: 0 20px 18px;
   max-height: 60vh; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
 /* The head and the pile tabs ride along, so the drawer's navigation is not the
  * first thing that scrolls away from it. It carries the drawer's top padding
  * and its background: the cards have to pass UNDER it, and a sticky block with
  * a transparent 14px gap above it is a sticky block you can read through. */
 .lib-top { position: sticky; top: 0; z-index: 2; padding-top: 14px;
-  background: var(--panel, #16213e); }
+  background: var(--panel, #0c0e12); }
 .lib-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap;
   margin-bottom: 12px; }
 .lib-title { font-size: 0.9rem; letter-spacing: 0.06em; text-transform: uppercase;
-  color: var(--ink, #e8e8f0); }
-.lib-n { font-size: 0.75rem; color: var(--ink-soft, #8a8aa0); }
+  color: var(--ink, #f2efe6); }
+.lib-n { font-size: 0.75rem; color: var(--ink-soft, #a29b88); }
 .lib-actions { margin-left: auto; display: flex; gap: 6px; }
-.lib-btn { background: none; border: 1px solid var(--rule, #3a3a5a); cursor: pointer;
-  color: var(--ink-soft, #8a8aa0); font: inherit; font-size: 0.72rem;
+.lib-btn { background: none; border: 1px solid var(--rule, #1d212b); cursor: pointer;
+  color: var(--ink-soft, #a29b88); font: inherit; font-size: 0.72rem;
   padding: 3px 10px; border-radius: 3px; }
-.lib-btn:hover { color: var(--ink, #e8e8f0); border-color: var(--gold, #c4a747); }
-.lib-empty { font-size: 0.82rem; color: var(--ink-soft, #8a8aa0); margin: 0; max-width: 60ch; }
+.lib-btn:hover { color: var(--ink, #f2efe6); border-color: var(--gold, #c4a747); }
+.lib-empty { font-size: 0.82rem; color: var(--ink-soft, #a29b88); margin: 0; max-width: 60ch; }
 .lib-empty a { color: var(--gold, #c4a747); }
 
 /* `auto-fill` with a floor, so the row reflows rather than stretching six cards
@@ -496,20 +502,20 @@ details.case .body { padding: 0 14px 14px; }
  * measures ~0 and the grid reflows as each one arrives — the same reason
  * `.card-popup img` pins its ratio. */
 .lib-open img { width: 100%; display: block; aspect-ratio: 488 / 680;
-  border-radius: 6px; background: var(--panel-hi, #2a2a4a);
+  border-radius: 6px; background: var(--panel-hi, #14171f);
   transition: transform .12s, box-shadow .12s; }
 .lib-open:hover img { transform: translateY(-2px);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45); }
+  box-shadow: 0 4px 14px rgba(4,4,6, 0.45); }
 .lib-name { display: block; font-size: 0.68rem; line-height: 1.25; margin-top: 5px;
-  color: var(--ink-soft, #8a8aa0); overflow: hidden; text-overflow: ellipsis;
+  color: var(--ink-soft, #a29b88); overflow: hidden; text-overflow: ellipsis;
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
-.lib-open:hover .lib-name { color: var(--ink, #e8e8f0); }
+.lib-open:hover .lib-name { color: var(--ink, #f2efe6); }
 
 /* The remove control appears on hover, and is always reachable by keyboard. */
 .lib-drop { position: absolute; top: 4px; right: 4px; z-index: 2;
   width: 22px; height: 22px; line-height: 1; padding: 0; cursor: pointer;
   border: 0; border-radius: 50%; font-size: 15px;
-  background: rgba(10, 10, 20, 0.82); color: #fff;
+  background: rgba(4,4,6, 0.82); color: #ffffff;
   opacity: 0; transition: opacity .12s; }
 .lib-tile:hover .lib-drop, .lib-drop:focus { opacity: 1; }
 .lib-drop:hover { background: var(--stamp-red, #c41e1e); }
@@ -522,7 +528,7 @@ details.case .body { padding: 0 14px 14px; }
 .lib-tile-noart { }
 .lib-tile-noart .lib-open::before { content: ""; display: block; width: 100%;
   aspect-ratio: 488 / 680; border-radius: 6px;
-  background: var(--panel-hi, #2a2a4a); }
+  background: var(--panel-hi, #14171f); }
 
 /* ── An absent section ─────────────────────────────────────────────────────
  *
@@ -566,10 +572,10 @@ details.case .body { padding: 0 14px 14px; }
 .lib-zones { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 14px; }
 .lib-zone { display: inline-flex; align-items: center; gap: 7px; cursor: pointer;
   font: inherit; font-size: 0.74rem; padding: 4px 11px; border-radius: 3px;
-  background: none; color: var(--ink-soft, #8a8aa0);
-  border: 1px solid var(--rule, #3a3a5a); }
-.lib-zone:hover { color: var(--ink, #e8e8f0); border-color: var(--gold, #c4a747); }
-.lib-zone.is-active { color: var(--paper, #12122a); background: var(--gold, #c4a747);
+  background: none; color: var(--ink-soft, #a29b88);
+  border: 1px solid var(--rule, #1d212b); }
+.lib-zone:hover { color: var(--ink, #f2efe6); border-color: var(--gold, #c4a747); }
+.lib-zone.is-active { color: var(--paper, #060709); background: var(--gold, #c4a747);
   border-color: var(--gold, #c4a747); }
 .lib-zone-n { font-size: 0.64rem; opacity: 0.75; font-variant-numeric: tabular-nums; }
 .lib-zone-new { font-size: 0.9rem; line-height: 1; padding: 3px 10px; }
@@ -578,8 +584,8 @@ details.case .body { padding: 0 14px 14px; }
  * third thing a tile does and must not compete with the card. */
 .lib-move { width: 100%; margin-top: 4px; font: inherit; font-size: 0.62rem;
   padding: 2px 4px; border-radius: 3px; cursor: pointer;
-  background: var(--panel-hi, #2a2a4a); color: var(--ink-soft, #8a8aa0);
-  border: 1px solid var(--rule, #3a3a5a);
+  background: var(--panel-hi, #14171f); color: var(--ink-soft, #a29b88);
+  border: 1px solid var(--rule, #1d212b);
   opacity: 0; transition: opacity .12s; }
 .lib-tile:hover .lib-move, .lib-move:focus { opacity: 1; }
 
@@ -590,7 +596,7 @@ details.case .body { padding: 0 14px 14px; }
 .brief-lede { font-size: 1.02rem; line-height: 1.62; }
 #panel-brief h3 {
   font-size: 0.74rem; letter-spacing: 0.1em; text-transform: uppercase;
-  color: var(--muted, #8a93a3); margin: 20px 0 7px; font-weight: 700;
+  color: var(--muted, #a39c8a); margin: 20px 0 7px; font-weight: 700;
 }
 #panel-brief .brief-rules { margin: 0; padding-left: 1.25em; }
 #panel-brief .brief-rules li { margin-bottom: 7px; line-height: 1.55; }
@@ -606,7 +612,7 @@ details.case .body { padding: 0 14px 14px; }
 #panel-branches h3 { font-size: 1.05rem; margin: 0 0 6px;
   display: flex; align-items: baseline; gap: 10px; }
 #panel-branches h4 { font-size: 0.74rem; letter-spacing: 0.1em; text-transform: uppercase;
-  color: var(--muted, #8a93a3); margin: 18px 0 7px; font-weight: 700; }
+  color: var(--muted, #a39c8a); margin: 18px 0 7px; font-weight: 700; }
 .branch-ok { font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; letter-spacing: 0.1em;
   text-transform: uppercase; color: #4a8b5c; border: 1px solid #4a8b5c;
   border-radius: 3px; padding: 1px 6px; }
@@ -625,16 +631,16 @@ details.case .body { padding: 0 14px 14px; }
 #panel-associates .rost-city {
   display: flex; align-items: baseline; gap: 9px; margin: 22px 0 8px;
   font-size: 0.82rem; letter-spacing: 0.1em; text-transform: uppercase;
-  font-weight: 700; color: var(--city-lt, #cfd6e2);
+  font-weight: 700; color: var(--city-lt, #e4decd);
 }
 #panel-associates .rost-city:first-child { margin-top: 0; }
 .rost-chip { width: 10px; height: 10px; border-radius: 2px;
-  background: var(--city, #6b727e); flex-shrink: 0; }
+  background: var(--city, #827b67); flex-shrink: 0; }
 .rost-count { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem;
-  letter-spacing: 0; color: #8a93a3; font-weight: 400; }
+  letter-spacing: 0; color: #a39c8a; font-weight: 400; }
 .rost-seal { font-family: 'JetBrains Mono', monospace; font-size: 0.66rem;
   color: #4a8b5c; letter-spacing: 0; }
-.rost-gloss { font-size: 0.88rem; color: #a8b0bc; margin: 0 0 8px; }
+.rost-gloss { font-size: 0.88rem; color: #bbb6a9; margin: 0 0 8px; }
 /* `#panel-associates`, NOT `#panel-roster`. The panel's id comes from the `id`
  * passed to the panel builder and the roster's is `associates` — so every rule
  * here was DEAD, and had been: the list never got its columns and `a.cardref`
@@ -658,8 +664,8 @@ details.case .body { padding: 0 14px 14px; }
 .rost-flat .rost-row { padding: 1px 0; }
 .rost-tag { font-family: 'JetBrains Mono', monospace; font-size: 0.58rem;
   letter-spacing: 0.05em; text-transform: uppercase; white-space: nowrap;
-  color: var(--city, #8a93a3); opacity: 0.85; }
-.rost-tag-none { color: #6b7280; font-style: italic; }
+  color: var(--city, #a39c8a); opacity: 0.85; }
+.rost-tag-none { color: #847c67; font-style: italic; }
 /* The row is `display:flex`; the ownership chip already claims `margin-left:auto`,
  * so the tag sits with the name and the chip stays hard right. */
 .rost-flat .rost-row > .rost-tag { flex: 0 1 auto; overflow: hidden;
@@ -674,7 +680,7 @@ details.case .body { padding: 0 14px 14px; }
 }
 .rost-buy { color: #c4a747; }
 .rost-have { color: #4a8b5c; }
-.rost-elsewhere { color: #8a93a3; }
+.rost-elsewhere { color: #a39c8a; }
 .rost-cmdr { margin: 0 0 18px; padding-bottom: 14px;
   border-bottom: 1px solid rgba(255,255,255,0.09); font-size: 1.02rem; }
 /* The link, and its preview. */
@@ -693,8 +699,8 @@ details.case .body { padding: 0 14px 14px; }
      CSS learned this on its swap list; a roster is a column of names, so it has
      the problem on every group's first entry. Open downward throughout. */
   top: 1.6em; width: 244px; max-width: 62vw;
-  border: 1px solid #38424f; border-radius: 10px;
-  box-shadow: 0 10px 30px rgba(0,0,0,.55); background: #0F1319;
+  border: 1px solid #191d26; border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(4,4,6,.55); background: #040406;
 }
 a.cardref:hover .card-pop, a.cardref:focus .card-pop { display: block; }
 
@@ -702,7 +708,7 @@ a.cardref:hover .card-pop, a.cardref:focus .card-pop { display: block; }
 #panel-vitals h3 { font-size: 1.02rem; margin: 22px 0 8px; }
 #panel-vitals h3:first-child { margin-top: 0; }
 .vit-ci { font-family: 'JetBrains Mono', monospace; font-size: 0.76rem;
-  color: #8a93a3; margin-left: 5px; }
+  color: #a39c8a; margin-left: 5px; }
 .vit-bottleneck { margin: 12px 0 6px; }
 .vit-note { margin-top: 12px; font-size: 0.84rem; }
 .vit-absent { margin: 0; }
@@ -850,7 +856,7 @@ li.swap { padding: .6rem 0; border-top: 1px solid var(--rule); }
                   padding: .05rem .35rem; border-radius: 2px; }
 .strength { font-family: var(--techno); font-size: .82rem; padding: .1rem .4rem;
             border-radius: 2px; font-variant-numeric: tabular-nums; }
-.strength.strong { color: #fff; background: var(--tier-verified); }
+.strength.strong { color: #ffffff; background: var(--tier-verified); }
 .strength.mild   { color: var(--paper); background: var(--burst-yellow); }
 .strength.weak   { color: var(--ink-soft); border: 1px solid var(--rule); }
 .badge.gain { color: var(--tier-verified); border-color: var(--tier-verified);
@@ -1198,7 +1204,7 @@ details.log-all { margin-top: .7rem; }
  * them. */
 .pl-read {
   margin: 0 0 2rem; padding: 1.1rem 1.3rem;
-  background: var(--surface-2, rgba(127, 127, 127, 0.05));
+  background: var(--surface-2, rgba(142,134,112, 0.05));
   border-left: 3px solid var(--tier-coach);
 }
 .pl-read p { margin: 0 0 0.9rem; }
@@ -1301,7 +1307,7 @@ a.cardname { color: inherit; text-decoration: none; border-bottom: 1px dotted
 a.cardname:hover, a.cardname:focus-visible { border-bottom-style: solid;
   text-decoration: none; }
 img.cardpop { position: fixed; width: 223px; z-index: 9000; border-radius: 11px;
-  box-shadow: 0 10px 34px rgba(0, 0, 0, 0.55); pointer-events: none; }
+  box-shadow: 0 10px 34px rgba(4,4,6, 0.55); pointer-events: none; }
 img.cardpop[hidden] { display: none; }
 ul.difflist .chip.count { color: var(--ink-soft); }
 
@@ -1355,13 +1361,13 @@ details.rost-fold > summary {
  * `loading="lazy"`, so the view you are not looking at fetches nothing. */
 .netchange h2 { display: flex; align-items: center; gap: 12px; }
 .viewtoggle { display: inline-flex; gap: 0; margin-left: auto;
-  border: 1px solid var(--rule, #33334d); border-radius: 6px; overflow: hidden; }
+  border: 1px solid var(--rule, #171b23); border-radius: 6px; overflow: hidden; }
 .viewtoggle .vt { font: inherit; font-size: 0.72rem; letter-spacing: 0.04em;
   text-transform: uppercase; padding: 4px 12px; border: 0; cursor: pointer;
-  background: none; color: var(--ink-soft, #8a8aa0); }
-.viewtoggle .vt:hover { color: var(--ink, #e8e8f0); }
-.viewtoggle .vt.is-on { background: var(--panel-hi, #2a2a4a);
-  color: var(--ink, #e8e8f0); }
+  background: none; color: var(--ink-soft, #a29b88); }
+.viewtoggle .vt:hover { color: var(--ink, #f2efe6); }
+.viewtoggle .vt.is-on { background: var(--panel-hi, #14171f);
+  color: var(--ink, #f2efe6); }
 
 .netchange[data-view="list"] .diffgrid { display: none; }
 .netchange[data-view="gallery"] .difflist { display: none; }
@@ -1406,7 +1412,7 @@ details.rost-fold > summary {
 #panel-context .ctx-filter { display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
   margin: 6px 0 14px; }
 #panel-context .ctx-filter input, #panel-context .ctx-filter select {
-  background: #0F1319; color: inherit; border: 1px solid #38424f; border-radius: 6px;
+  background: #040406; color: inherit; border: 1px solid #191d26; border-radius: 6px;
   padding: 5px 8px; font: inherit; font-size: 0.9rem; }
 #panel-context .ctx-filter input { min-width: 14em; }
 #panel-context .ctx-count { font-size: 0.85rem; opacity: 0.75; }
@@ -1418,7 +1424,7 @@ details.rost-fold > summary {
  * `.gc-pill` is the same pill the card panel pins to a Game Changer. The
  * deck page loads this stylesheet alone, so the block lives here. */
 .gc-pill { display: inline-block; padding: 1px 6px; border-radius: 3px; font-size: 0.65rem;
-  font-weight: 700; letter-spacing: 0.5px; color: #1a1a2e; background: #c4a747;
+  font-weight: 700; letter-spacing: 0.5px; color: #090a0d; background: #c4a747;
   border: 1px solid #a88a35; cursor: help; }
 .gc-list { margin: 10px 0 0; line-height: 1.9; }
 /* The DeckCheck Threat Index panel: five rows of the twelve S–F grades. The
@@ -1428,8 +1434,8 @@ details.rost-fold > summary {
 .dti-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
 .dti-group { min-width: 7.5em; font-size: 0.7rem; letter-spacing: 0.5px;
   text-transform: uppercase; color: var(--ink-soft); }
-.dti-chip[data-grade="S"] { background: #c4a747; color: #1a1a2e; border-color: #a88a35; }
-.dti-chip[data-grade="F"] { background: var(--stamp-red); color: #fff; border-color: var(--stamp-red); }
+.dti-chip[data-grade="S"] { background: #c4a747; color: #090a0d; border-color: #a88a35; }
+.dti-chip[data-grade="F"] { background: var(--stamp-red); color: #ffffff; border-color: var(--stamp-red); }
 .combo-head { margin-top: 0; }
 .combo-block { margin: 6px 0 4px; }
 .combo-line { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px;
@@ -1690,10 +1696,10 @@ details.rost-fold > summary {
 /* THE STUDY PANEL and the folded instrument (2026-11-21). The decision leads the
    branch page; the goldfish's table sits under a <details> whose summary says what
    it could see. */
-.panel.study { grid-column: 1 / -1; border-left: 4px solid var(--ink, #222); }
+.panel.study { grid-column: 1 / -1; border-left: 4px solid var(--ink, #08090c); }
 .panel.study.approve { border-left-color: #2e7d32; }
-.panel.study.decline, .panel.study.no-change { border-left-color: #8d6e63; }
-.panel.study.none { border-left-color: var(--ink-soft, #888); opacity: 0.92; }
+.panel.study.decline, .panel.study.no-change { border-left-color: #867f6a; }
+.panel.study.none { border-left-color: var(--ink-soft, #968f7a); opacity: 0.92; }
 .panel.study .study-call { text-transform: uppercase; letter-spacing: 0.04em; }
 .panel.study .study-words { font-style: italic; }
 .panel.study .study-text { white-space: pre-wrap; font: inherit; font-size: 0.92em; margin: 6px 0 0; }
@@ -1704,5 +1710,12 @@ details.panel.instrument > summary { cursor: pointer; list-style: none; }
 details.panel.instrument > summary::-webkit-details-marker { display: none; }
 details.panel.instrument > summary h2 { display: inline; }
 details.panel.instrument > summary h2 .asterisk { color: #b26a00; font-weight: 800; }
-details.panel.instrument > summary::before { content: "\25B8  "; color: var(--ink-soft, #888); }
+details.panel.instrument > summary::before { content: "\25B8  "; color: var(--ink-soft, #968f7a); }
 details.panel.instrument[open] > summary::before { content: "\25BE  "; }
+
+/* ── The terminal's voice (roadmap 9.7) ──────────────────────────────────
+ * Headings, the shell and every small-caps label speak in the mono face; prose
+ * keeps --body. Figures line up because a monospace digit is a tabular digit. */
+h1, h2, h3, h4, .shell, .shell-nav, button, .kicker, th, .num, .figure,
+.mono, code, kbd { font-family: var(--mono); }
+h1, h2, h3 { letter-spacing: 0.02em; }

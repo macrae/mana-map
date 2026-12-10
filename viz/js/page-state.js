@@ -160,19 +160,19 @@ window.PageState = (function () {
     '.mm-jarvis-btn{background:transparent;border:1px solid #c4a74766;color:#c4a747;font:inherit;' +
     'font-size:0.72rem;letter-spacing:0.02em;padding:2px 8px;border-radius:4px;cursor:pointer;margin:2px 4px 2px 0}' +
     '.mm-jarvis-btn:hover,.mm-jarvis-btn:focus-visible{border-color:#c4a747;background:#c4a7471a}' +
-    '.mm-ask{position:fixed;z-index:10000;width:min(460px,calc(100vw - 16px));background:#1a1a2e;' +
-    'border:1px solid #c4a747;border-radius:6px;padding:10px;box-shadow:0 8px 28px #000a;color:#e6e6ee;' +
+    '.mm-ask{position:fixed;z-index:10000;width:min(460px,calc(100vw - 16px));background:#090a0d;' +
+    'border:1px solid #c4a747;border-radius:6px;padding:10px;box-shadow:0 8px 28px #000a;color:#f0ede4;' +
     'font:13px/1.4 Inter,system-ui,sans-serif}' +
     '.mm-ask-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;' +
     'color:#c4a747;font-size:0.72rem;letter-spacing:0.06em;text-transform:uppercase}' +
     '.mm-ask-row{display:flex;gap:6px}' +
-    '.mm-ask-text{flex:1;min-width:0;background:#10101f;border:1px solid #3a3a5a;color:#f0f0f6;' +
+    '.mm-ask-text{flex:1;min-width:0;background:#040406;border:1px solid #1d212b;color:#f7f5ef;' +
     'border-radius:4px;padding:5px 7px;font:inherit}' +
     '.mm-ask-text:focus{outline:none;border-color:#c4a747}' +
-    '.mm-ask button{background:#c4a747;color:#1a1a2e;border:0;border-radius:4px;padding:4px 10px;' +
+    '.mm-ask button{background:#c4a747;color:#090a0d;border:0;border-radius:4px;padding:4px 10px;' +
     'font:inherit;font-weight:600;cursor:pointer}' +
-    '.mm-ask button.mm-ask-close{background:transparent;color:#aaa;padding:0 4px;font-size:1rem}' +
-    '.mm-ask-note{margin:6px 0 0;font-size:0.78rem;color:#b9b9c9}' +
+    '.mm-ask button.mm-ask-close{background:transparent;color:#b4afa0;padding:0 4px;font-size:1rem}' +
+    '.mm-ask-note{margin:6px 0 0;font-size:0.78rem;color:#d4caae}' +
     '.mm-ask-note:empty{display:none}' +
     '.mm-ask-note.warn{color:#e8b86a}';
 

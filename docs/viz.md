@@ -2531,3 +2531,17 @@ reduced motion gets the instant behaviour back. **Fixed on the way: a trackpad p
 the atlas** — its pointer filter (`!ev.ctrlKey && !ev.button`, for ctrl-click) refused the
 ctrl+wheel a pinch arrives as. A caller's filter now applies to pointers only. Measured: a pinch
 took the fitted width 82.8 → 47.6. `test_the_atlas_zooms_and_pans_smoothly`, proven red three ways.
+
+## The star-chart terminal (2026-12-09, roadmap 9.7)
+
+The pilot's pick of three directions: a near-black ground (`--paper` #07080c, panels #0d0f15 /
+#141720, rules #262a34), bone-phosphor text (#e6dcc0), gold for what you act on, cyan phosphor
+for links (`--y2k-blue`, now #6cc4d4; the evidence tiers keep their own colours), and IBM Plex
+Mono (`--mono`) for headings, the shell, buttons, labels and figures while prose keeps `--body`.
+`tokens.css` folds `--display`/`--condensed`/`--techno` into `--mono`; `mana-map.css` carries
+the same tokens in its own `:root`, since the atlas loads it alone. A 3.5% scanline sits over the
+atlas canvas only (`#plot:not(.force-mode)::after`), under the labels, never catching the pointer.
+**The colours were remapped by one deterministic rule, not by hand**: low-saturation or navy-tinted
+darks went to a cool near-black on a steepened curve (borders stay visible), low-saturation greys
+and lilac-greys to warm phosphor at the same lightness, saturated accents untouched — so the
+library block duplicated in both stylesheets stayed byte-equal (`tests/test_viz_shell.py`).
