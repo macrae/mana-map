@@ -7,7 +7,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mana Map</title>
 <link href="fonts/fonts.css" rel="stylesheet">
 <style>
@@ -19,7 +19,10 @@
 }
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--void);color:var(--ink);overflow:hidden;font-family:var(--mono);font-size:12px;-webkit-font-smoothing:antialiased}
-canvas{position:fixed;inset:0;width:100vw;height:100vh;display:block;cursor:grab}
+*{-webkit-tap-highlight-color:transparent}
+body{overscroll-behavior:none}
+/* The sky takes every gesture itself: one finger pans, two pinch, a tap picks. */
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 canvas.grabbing{cursor:grabbing} canvas.point{cursor:pointer}
 .glass{background:var(--glass);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);border:1px solid var(--rule)}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
@@ -126,7 +129,46 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 #boot{position:fixed;inset:0;display:grid;place-items:center;background:#000;z-index:20;transition:opacity .9s;font-family:var(--serif);font-size:30px}
 #boot.out{opacity:0;pointer-events:none}
 #boot small{display:block;font-family:var(--mono);margin-top:10px;text-align:center}
+#grip{display:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* A PHONE: the card is a sheet rising from the bottom, the sky stays above it. The sheet has
+   two heights (the grip toggles them, or a swipe on it); everything is sized for a thumb. */
+@media (max-width:720px){
+  #mark{left:16px;top:10px;font-size:22px}
+  #count,#trail,#keys,#tip,#search kbd{display:none}
+  #made{left:16px;top:40px}
+  #search{top:62px;left:14px;right:14px;width:auto;min-width:0;transform:none}
+  #q{font-size:16px;padding:11px 16px 11px 42px}          /* 16px: iOS zooms the page for anything smaller */
+  #hits{top:112px;left:14px;right:14px;width:auto;min-width:0;transform:none;max-height:calc(100% - 130px);overflow:auto}
+  #hits button{padding:12px 16px}
+  #ctl{left:14px;bottom:30px}
+  #ctl{transition:bottom .45s var(--ease)}
+  body.held #ctl{bottom:calc(46% + 12px)}            /* the sheet would cover them: ride above it */
+  #ctl button{padding:11px 15px}
+  #fan{left:16px;bottom:9px;font-size:8px;letter-spacing:.06em}
+  #drawer{top:auto;left:0;right:0;width:auto;height:46%;transform:translateY(105%);border-width:1px 0 0;border-radius:18px 18px 0 0;transition:transform .45s var(--ease),height .35s var(--ease)}
+  #drawer.on{transform:none}
+  #drawer.tall{height:88%}
+  #grip{display:block;flex:none;width:100%;height:26px;touch-action:none}
+  #grip::before{content:'';display:block;width:44px;height:4px;border-radius:2px;background:var(--dim);opacity:.6;margin:10px auto 0}
+  #close,#drawer.on #close{display:block;left:auto;right:12px;top:10px;width:34px;height:34px}
+  #drawer .scroll{padding:2px 18px 30px}
+  #via{margin-right:44px}
+  #via button{padding:11px 16px}
+  #via kbd{display:none}
+  #name{font-size:27px;margin-right:40px}
+  #type{margin-bottom:12px}
+  #art{float:left;width:112px;margin:2px 14px 8px 0;box-shadow:0 8px 24px rgba(0,0,0,.7)}
+  #art.big{float:none;width:100%;margin:2px 0 14px}     /* tap the picture to read the card itself */
+  #oracle{font-size:16px;margin-top:0}
+  #where,.tabs{clear:both}
+  .tabs{gap:18px;padding-top:6px}
+  .tabs button{padding:8px 0 11px}
+  #list button{padding:13px 0}
+  #about .card{padding:24px 22px 20px}
+  #about p{font-size:17px}
+}
 </style>
 </head>
 <body>
@@ -168,6 +210,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 <div id="trail" class="glass"></div>
 
 <aside id="drawer" class="glass">
+  <button id="grip" aria-label="Make the card taller or shorter"></button>
   <button id="close" class="glass" aria-label="Close">×</button>
   <div class="scroll">
     <div id="via" class="caps"></div>
@@ -281,7 +324,7 @@ Promise.all([
 const zoom = d3.zoom().scaleExtent([0.6, 220])
   .on('start', () => canvas.classList.add('grabbing'))
   .on('end', () => canvas.classList.remove('grabbing'))
-  .on('zoom', e => { T = e.transform; dirty = true; });
+  .on('zoom', e => { T = e.transform; dirty = true; canvas.dataset.zoom = T.k.toFixed(3); });   // the attribute is for tests to read
 d3.select(canvas).call(zoom).on('dblclick.zoom', null);
 
 function resize() {
@@ -292,13 +335,21 @@ function resize() {
 }
 addEventListener('resize', resize);
 const sx = d => T.applyX(cx0 + d.x * base), sy = d => T.applyY(cy0 + d.y * base);
+// A phone is a narrow screen: the card is a sheet at the bottom there, a drawer at the right elsewhere.
+const PHONE = () => W <= 720;
+// The part of the screen the sky has to itself: left of the drawer, or between the header and the sheet.
+function view() {
+  const held = selected >= 0;
+  return PHONE() ? { x0: 0, x1: W, y0: 108, y1: H - (held ? H * 0.46 : 76) }
+                 : { x0: 0, x1: W - (held ? 372 : 0), y0: 0, y1: H };
+}
 function flyTo(x, y, span, ms) {
-  const usable = W - (selected >= 0 ? 372 : 0);
-  const k = Math.max(0.6, Math.min(220, Math.min(usable, H) * 0.62 / (span * base)));
-  const t = d3.zoomIdentity.translate(usable / 2, H / 2).scale(k).translate(-(cx0 + x * base), -(cy0 + y * base));
+  const v = view(), w = v.x1 - v.x0, h = v.y1 - v.y0;
+  const k = Math.max(0.6, Math.min(220, Math.min(w, h) * (PHONE() ? 0.8 : 0.62) / (span * base)));
+  const t = d3.zoomIdentity.translate((v.x0 + v.x1) / 2, (v.y0 + v.y1) / 2).scale(k).translate(-(cx0 + x * base), -(cy0 + y * base));
   d3.select(canvas).transition().duration(REDUCED ? 0 : (ms == null ? 1400 : ms)).ease(d3.easeCubicInOut).call(zoom.transform, t);
 }
-function home(ms) { flyTo(0, 0, 24, ms); }
+function home(ms) { flyTo(0, 0, PHONE() ? 40 : 24, ms); }   // the sky is wider than tall; a phone is not
 function frameRows(rows, ms) {
   let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
   rows.forEach(r => { const d = cards[r]; x0 = Math.min(x0, d.x); x1 = Math.max(x1, d.x); y0 = Math.min(y0, d.y); y1 = Math.max(y1, d.y); });
@@ -377,14 +428,14 @@ function draw(now) {
     if (r.level !== lvl) return;
     const x = T.applyX(cx0 + r.cx * base), y = T.applyY(cy0 + r.cy * base);
     if (x < -200 || y < -40 || x > W + 200 || y > H + 40) return;
-    const hw = (r.short || r.label).length * (lvl === 0 ? 7.5 : 5.5) + 10;
+    const small = PHONE(), hw = (r.short || r.label).length * (lvl === 0 ? (small ? 5.2 : 7.5) : (small ? 4.4 : 5.5)) + 10;
     if (boxes.some(b => Math.abs(b[0] - x) < b[2] + hw && Math.abs(b[1] - y) < 44)) return;
     boxes.push([x, y, hw]);
     ctx.globalAlpha = focus ? 0.22 : 0.86;
-    ctx.font = (lvl === 0 ? 'italic 30px ' : lvl === 1 ? 'italic 21px ' : 'italic 16px ') + 'Instrument Serif, Georgia, serif';
+    ctx.font = (lvl === 0 ? (small ? 'italic 21px ' : 'italic 30px ') : lvl === 1 ? (small ? 'italic 17px ' : 'italic 21px ') : (small ? 'italic 14px ' : 'italic 16px ')) + 'Instrument Serif, Georgia, serif';
     ctx.fillStyle = '#efe6cf'; ctx.shadowColor = '#000'; ctx.shadowBlur = 12;
     ctx.fillText(r.short || r.label, x, y);
-    if (lvl < 2 && r.mechanical) {
+    if (lvl < 2 && r.mechanical && !small) {
       ctx.font = '10px IBM Plex Mono, monospace'; ctx.fillStyle = '#8d8672';
       ctx.fillText(String(r.mechanical).toUpperCase().split('').join(' '), x, y + (lvl === 0 ? 24 : 18));
     }
@@ -456,7 +507,7 @@ function draw(now) {
 
 // ── picking ─────────────────────────────────────────────────────────────
 function pick(mx, my) {
-  const wx = (T.invertX(mx) - cx0) / base, wy = (T.invertY(my) - cy0) / base, rad = 14 / (T.k * base);
+  const wx = (T.invertX(mx) - cx0) / base, wy = (T.invertY(my) - cy0) / base, rad = (coarse ? 26 : 14) / (T.k * base);   // a finger is wider than a pointer
   if (selected >= 0) {            // a lit star wins over the texture around it
     let best = -1, bd = rad * rad * 2.2;
     lit.forEach(l => { const d = cards[l.row], q = (d.x - wx) ** 2 + (d.y - wy) ** 2; if (q < bd) { bd = q; best = l.row; } });
@@ -464,7 +515,10 @@ function pick(mx, my) {
   }
   const d = tree.find(wx, wy, rad); return d ? d.i : -1;
 }
-canvas.addEventListener('mousemove', e => {
+// Hover belongs to a mouse. A finger has none: a tap looks, and the sheet shows the card.
+let coarse = false;
+canvas.addEventListener('pointermove', e => {
+  if (e.pointerType !== 'mouse') return;
   const h = pick(e.clientX, e.clientY);
   if (h !== hover) { hover = h; dirty = true; }
   canvas.classList.toggle('point', h >= 0);
@@ -488,7 +542,7 @@ function showTip(row, x, y) {
 }
 function hideTip() { tipRow = -1; clearTimeout(tipTimer); $('tip').classList.remove('on'); }
 let downAt = null;
-canvas.addEventListener('pointerdown', e => { downAt = [e.clientX, e.clientY]; });
+canvas.addEventListener('pointerdown', e => { downAt = [e.clientX, e.clientY]; coarse = e.pointerType !== 'mouse'; if (coarse) { hover = -1; hideTip(); } });
 canvas.addEventListener('click', e => {
   if (downAt && Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 5) return;   // that was a drag
   const h = pick(e.clientX, e.clientY);
@@ -546,13 +600,16 @@ function look(row) {
   show(row); if (row !== selected) $('drawer').querySelector('.scroll').scrollTop = 0;
   // Keep it on screen without re-framing: nudge only when it sits outside the view.
   const d = cards[row], x = sx(d), y = sy(d);
-  if (x < 60 || y < 90 || x > W - 432 || y > H - 80) frameRows(lit.map(l => l.row).concat(selected, row), 900);
+  const v = view();
+  if (x < v.x0 + 50 || y < v.y0 + 50 || x > v.x1 - 50 || y > v.y1 - 50) frameRows(lit.map(l => l.row).concat(selected, row), 900);
   dirty = true;
 }
 // Travel: stand on `row`. The step joins the path, and the view keeps where you came from in frame.
 function select(row, fromTrail) {
   const via = fromTrail ? null : viaOf(row), prev = selected;
   selected = looking = row; ghost = []; hideTip();
+  $('drawer').classList.remove('tall');           // travelling moves the sky: let it be seen
+  document.body.classList.add('held');
   if (!fromTrail) {
     const at = trail.findIndex(t => t.row === row);
     if (at >= 0) trail.length = at + 1;            // walking back onto the path shortens it
@@ -569,9 +626,15 @@ function select(row, fromTrail) {
   loadCombos().then(() => { if (selected === row) document.querySelector('[data-rel=combo] em').textContent = comboCount(cards[row].n) || ''; });
   history.replaceState(null, '', '?card=' + encodeURIComponent(cards[row].n));
 }
+// The phone sheet's grip: a tap toggles its height, a swipe up or down sets it.
+$('art').addEventListener('click', () => { if (PHONE()) { $('art').classList.toggle('big'); if ($('art').classList.contains('big')) $('drawer').classList.add('tall'); } });
+const grip = $('grip'); let gripY = null;
+grip.addEventListener('pointerdown', e => { gripY = e.clientY; grip.setPointerCapture(e.pointerId); });
+grip.addEventListener('pointerup', e => { if (gripY == null) return; const dy = e.clientY - gripY; gripY = null;
+  $('drawer').classList.toggle('tall', Math.abs(dy) < 8 ? !$('drawer').classList.contains('tall') : dy < 0); });
 function back() { if (trail.length < 2) return; trail.pop(); select(trail[trail.length - 1].row, true); }
 function deselect() {
-  selected = looking = -1; lit = []; ghost = []; $('drawer').classList.remove('on'); dirty = true;
+  selected = looking = -1; lit = []; ghost = []; $('drawer').classList.remove('on', 'tall'); document.body.classList.remove('held'); dirty = true;
   history.replaceState(null, '', location.pathname);
 }
 function setRel(r, keep) {
