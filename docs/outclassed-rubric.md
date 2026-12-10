@@ -30,7 +30,7 @@ trample, vigilance, flying and the rest of `KEYWORDS`, from Scryfall's own list,
 **held back, never recorded**: the screen is not a verdict, and changing it brings the
 pair forward again. `outclassed status` counts what it holds and why.
 
-## The three kinds
+## The four kinds
 
 ### `same-for-less`: the same effect for less mana
 B does everything A does, for the same targets, at the same timing, with no new
@@ -54,6 +54,13 @@ B costs more mana, but gives clearly more for the difference: at least one whole
 effect of A's own kind (two removal targets, not one), or A's effect plus a second,
 independent effect, so that at B's cost A is never the better pick except on mana alone.
 
+### `more-for-same`: the same cost, and B does more (added 2026-12-09, the pilot's word)
+B costs the same total mana with the same or fewer coloured pips, does everything A does
+for the same targets at the same timing with no new drawback, and does it bigger: a
+larger number (3 damage, not 2), a bigger body, a wider target, or a small extra effect.
+Shock -> Lightning Bolt and Quench -> Mana Leak are the cases that showed the gap: the
+three kinds above all need B to cost less or more, so the textbook outclass failed.
+
 ## A pair fails when
 
 - the cards do different jobs (a mana dork and a ramp spell; a wrath and spot removal);
@@ -73,9 +80,9 @@ A for B. Mana is the main factor:
 
 | impact | what it means |
 |---|---|
-| `small` | `same-for-less` saving one generic mana, or `similar-for-less` with its one allowed difference |
-| `medium` | `same-for-less` saving one coloured pip or two or more mana, or `more-for-cost` adding one whole effect |
-| `large` | `same-for-less` saving two or more mana on a card played on curve, or `more-for-cost` adding an effect at least as large as A's whole card |
+| `small` | `same-for-less` saving one generic mana, or the same total with a coloured pip turned generic (the pilot's call, 2026-12-09); `similar-for-less` with its one allowed difference; `more-for-same` with one number up by one |
+| `medium` | `same-for-less` saving one coloured mana outright (the total drops) or two or more mana; `more-for-cost` adding one whole effect; `more-for-same` with a number up by half or more, or a small extra effect |
+| `large` | `same-for-less` saving two or more mana on a card played on curve; `more-for-cost` adding an effect at least as large as A's whole card; `more-for-same` adding a whole second effect |
 
 ## What a record carries
 

@@ -14,7 +14,7 @@ should fail. A wrong pass is worse than a wrong fail: a pass is shown to Sean as
 
 ## Read first
 
-- `docs/outclassed-rubric.md`: the three kinds, the fail reasons, the impact sizes.
+- `docs/outclassed-rubric.md`: the four kinds, the fail reasons, the impact sizes.
   It is the only standard you apply.
 - Each pair's packet: both cards' mana cost, mana value, type line, Commander legality and
   oracle text, and what the index thought (its `gains`, `costs`, `narrows`; a nomination,
@@ -42,7 +42,7 @@ the JSON in a fenced block, exactly this shape:
 
 ```json
 {"verdicts": [{"card": "A", "by": "B", "verdict": "pass|fail",
-               "kind": "same-for-less|similar-for-less|more-for-cost|null",
+               "kind": "same-for-less|similar-for-less|more-for-cost|more-for-same|null",
                "impact": "small|medium|large|null",
                "reason": "one to three sentences from both cards' text",
                "rules": ["702.19b"]}]}

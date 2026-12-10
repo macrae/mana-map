@@ -30,7 +30,7 @@ VALIDATED = ROOT / "validated.json"
 PRIORITY = ROOT / "priority.json"
 INDEX = DATA_DIR / "obsolescence_index.json"
 
-KINDS = ("same-for-less", "similar-for-less", "more-for-cost")
+KINDS = ("same-for-less", "similar-for-less", "more-for-cost", "more-for-same")
 IMPACTS = ("small", "medium", "large")
 VERDICTS = ("pass", "fail")
 REASON_MAX = 600
