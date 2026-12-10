@@ -202,3 +202,111 @@ def test_a_link_to_a_card_wins_over_the_card_of_the_day(browser, viz_server):
     page, (name, _, via) = _arrive(browser, viz_server, f"?card={CARD.replace(' ', '%20')}")
     assert name == CARD and "card of the day" not in via.lower()
     page.close()
+
+
+# ── the way between two cards ───────────────────────────────────────────
+
+FAR = "Llanowar Elves"
+
+
+def _reads_alike_graph():
+    """The undirected "reads alike" graph, from the files the viewer loads."""
+    import json
+
+    import numpy as np
+
+    from manamap import config
+    names = json.loads(config.VIEWER_CARDS_PATH.read_text(encoding="utf-8"))["n"]
+    buf = config.NEIGHBOURS_BIN_PATH.read_bytes()
+    n, k = int.from_bytes(buf[8:12], "little"), int.from_bytes(buf[12:14], "little")
+    sim = np.frombuffer(buf, dtype="<u2", count=n * k, offset=64).reshape(n, k)
+    links = [set() for _ in range(n)]
+    for i in range(n):
+        for j in sim[i]:
+            if j != 0xFFFF:
+                links[i].add(int(j))
+                links[int(j)].add(i)
+    return {name: i for i, name in enumerate(names)}, links
+
+
+def _hops(links, start, goal):
+    from collections import deque
+    seen, queue = {start: 0}, deque([start])
+    while queue:
+        u = queue.popleft()
+        if u == goal:
+            return seen[u]
+        for v in links[u]:
+            if v not in seen:
+                seen[v] = seen[u] + 1
+                queue.append(v)
+    return None
+
+
+def _trail(page):
+    return page.evaluate("document.getElementById('sky').dataset.trail").split("|")
+
+
+def _search(page, name):
+    page.click("#q")
+    page.keyboard.type(name)
+    page.wait_for_function("document.querySelectorAll('#hits button').length > 0")
+    page.keyboard.press("Enter")
+    page.wait_for_function("n => document.getElementById('name').textContent === n", arg=name)
+
+
+def test_the_way_is_a_shortest_chain_in_which_each_card_reads_like_the_next(viewer):
+    _search(viewer, FAR)
+    assert _trail(viewer) == [CARD, FAR], "a search is a jump until the way is asked for"
+    viewer.click("#way")
+    way = _trail(viewer)
+    assert way[0] == CARD and way[-1] == FAR and len(way) > 2
+    rows, links = _reads_alike_graph()
+    for a, b in zip(way, way[1:]):
+        assert rows[b] in links[rows[a]], f"{a} -> {b} is not a reads-alike line"
+    assert len(way) - 1 == _hops(links, rows[CARD], rows[FAR]), "there is a shorter way"
+    assert _state(viewer)["stand"] == FAR
+    assert not viewer.is_visible("#way"), "the way is shown; there is no jump left to replace"
+    # The route is a path like any other: it can be walked back a card at a time.
+    viewer.keyboard.press("Backspace")
+    assert _state(viewer)["stand"] == way[-2]
+    assert viewer.errors == []
+
+
+def _look_at_a_far_star(page):
+    """Zoom out until the sky is dense, then click it: some card no line leads to."""
+    page.mouse.move(420, 450)
+    page.mouse.wheel(0, 3000)
+    page.wait_for_timeout(500)
+    for x, y in ((420, 450), (520, 380), (360, 520), (600, 470), (300, 420)):
+        page.mouse.click(x, y)
+        if page.is_visible("#walk"):
+            return page.inner_text("#name")
+        page.keyboard.press("Escape") if page.is_visible("#travel") else None
+    raise AssertionError("no click on the sky found a card to walk to")
+
+
+def test_a_neighbour_is_travelled_to_and_a_far_card_is_walked_to_or_jumped_to(viewer):
+    """Looking at a card, the main button goes along the line when one leads there, and by
+    the route when none does; the jump is still offered."""
+    viewer.click("#list button[data-row]:nth-child(2)")
+    assert viewer.is_visible("#travel") and not viewer.is_visible("#walk")
+    viewer.keyboard.press("Escape")
+    far = _look_at_a_far_star(viewer)
+    assert far != CARD and viewer.is_visible("#jump")
+    assert _trail(viewer) == [CARD], "looking moved the path"
+    viewer.click("#walk")
+    way = _trail(viewer)
+    rows, links = _reads_alike_graph()
+    assert way[0] == CARD and way[-1] == far
+    assert len(way) - 1 == _hops(links, rows[CARD], rows[far])
+    for a, b in zip(way, way[1:]):
+        assert rows[b] in links[rows[a]], f"{a} -> {b} is not a reads-alike line"
+    assert viewer.errors == []
+
+
+def test_jump_goes_straight_there(viewer):
+    far = _look_at_a_far_star(viewer)
+    viewer.click("#jump")
+    assert _trail(viewer) == [CARD, far]
+    assert viewer.is_visible("#way"), "a jump can still be replaced by the way"
