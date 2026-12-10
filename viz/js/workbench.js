@@ -416,7 +416,7 @@
     var heading = '<h3><a class="wb-title" href="deck.html?deck=' + slug + '">' + title + '</a></h3>';
     var links = '<nav class="wb-links">'
       + '<a href="deck.html?deck=' + slug + '">Dossier</a>'
-      + '<a href="index.html?deck=' + slug + '">On the map</a>'
+      + '<a href="map.html?deck=' + slug + '">On the map</a>'
       + moxfieldLink(e) + deckcheckLink(e)
       + actions(e)
       + '</nav>';

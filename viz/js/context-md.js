@@ -36,7 +36,7 @@
   function cardRef(name, label, opts) {
     var img = opts.cardImageUrl ? opts.cardImageUrl(name) : null;
     var pop = img ? '<img class="card-pop" data-src="' + esc(img) + '" alt="' + esc(name) + '">' : '';
-    return '<a class="cardref" data-card="' + esc(name) + '" href="index.html?cards=' +
+    return '<a class="cardref" data-card="' + esc(name) + '" href="map.html?cards=' +
       encodeURIComponent(name) + '" tabindex="0">' + esc(label) + pop + '</a>';
   }
 

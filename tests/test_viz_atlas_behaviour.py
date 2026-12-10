@@ -1121,17 +1121,20 @@ def test_the_map_is_calm_in_use_and_sways_only_when_idle(canvas_page):
     assert canvas_page.js_errors == []
 
 
-def test_the_strip_reaches_each_atlas_mode_without_a_reload(canvas_page):
-    """Discover, Explore and Build are one click from the strip (2026-12-09, roadmap
-    9.1); on the Atlas the link presses the page's own tab rather than reloading 13 MB."""
+def test_the_strip_offers_build_alone_and_the_map_is_the_viewer(canvas_page):
+    """Discover and Explore are the card viewer's job now (2026-12-10): the strip's Map link
+    goes to map.html, which sends you on, and the old atlas is offered only for Build. On the
+    atlas the Build link presses the page's own tab rather than reloading 13 MB."""
     canvas_page.evaluate("() => { window.__sameDocument = true; }")
     hrefs = canvas_page.evaluate(
         "() => [...document.querySelectorAll('#shell [data-shell-mode]')].map(a => a.getAttribute('href'))")
-    assert hrefs == ["index.html?mode=discover", "index.html?mode=explore", "index.html?mode=build"]
-    canvas_page.click("#shell [data-shell-mode='discover']")
+    assert hrefs == ["index.html?mode=build"]
+    assert canvas_page.evaluate(
+        "() => [...document.querySelectorAll('#shell a')].some(a => a.getAttribute('href') === 'map.html')")
+    canvas_page.click("#shell [data-shell-mode='build']")
     canvas_page.wait_for_function(
-        "() => document.querySelector('.mode-tab[data-mode=\"discover\"]').classList.contains('active')"
-        " || document.querySelector('.mode-tab[data-mode=\"discover\"]').getAttribute('aria-selected') === 'true'",
+        "() => document.querySelector('.mode-tab[data-mode=\"build\"]').classList.contains('active')"
+        " || document.querySelector('.mode-tab[data-mode=\"build\"]').getAttribute('aria-selected') === 'true'",
         timeout=15000)
     assert canvas_page.evaluate("() => window.__sameDocument === true"), "the mode link reloaded the page"
     assert canvas_page.js_errors == []

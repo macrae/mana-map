@@ -111,7 +111,7 @@ def test_every_card_offers_all_three_destinations_by_name(browser, viz_server):
     is the interaction bug the atlas already fixed once" — is obeyed here by
     deleting the invisible target rather than adding a second one.
 
-    `deck.html?deck=<slug>` and `index.html?deck=<slug>` are both inbound
+    `deck.html?deck=<slug>` and `map.html?deck=<slug>` (on to the viewer) are both inbound
     contracts other surfaces already rely on: the dossier deep-links from every
     manual, and the map reads `?deck=` on entry to land in Build with the deck
     loaded rather than on an unfiltered 34,890-card atlas.
@@ -120,7 +120,7 @@ def test_every_card_offers_all_three_destinations_by_name(browser, viz_server):
     try:
         hrefs = page.eval_on_selector_all(
             ".wb-links a", "els => els.map(e => e.getAttribute('href'))")
-        assert hrefs == ["deck.html?deck=alpha", "index.html?deck=alpha"], hrefs
+        assert hrefs == ["deck.html?deck=alpha", "map.html?deck=alpha"], hrefs
         # The title is the deck page (PRD v2: the Deck Context leads it; it was the
         # Pilot's Manual until 2026-10-07) — a LABELLED link, not a hidden hit area.
         assert page.get_attribute(".wb-title", "href") == "deck.html?deck=alpha"

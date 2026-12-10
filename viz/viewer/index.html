@@ -444,8 +444,8 @@ Promise.all([
   // A link to a card opens on that card. Otherwise you arrive on the card of the day.
   const wanted = want ? rowOfLink(want) : -1;
   const drilled = new URLSearchParams(location.search).get('d');      // read now: standing on a card rewrites the address
-  const drilledKind = new URLSearchParams(location.search).get('b');
-  setTimeout(() => { wanted >= 0 ? select(wanted) : today(); if (drilled) drillLink(drilled, drilledKind); }, REDUCED ? 0 : 500);
+  const drilledKind = new URLSearchParams(location.search).get('b'), drilledName = new URLSearchParams(location.search).get('dn');
+  setTimeout(() => { wanted >= 0 ? select(wanted) : today(); if (drilled) drillLink(drilled, drilledKind, drilledName); }, REDUCED ? 0 : 500);
   requestAnimationFrame(frame);
 });
 
@@ -942,12 +942,19 @@ function drillSays(text, kind) { const rows = saysRows(text); if (rows.length > 
 function filterTitle() { return ['c', 't', 'm'].map(g => GROUPS[g].filter(o => chosen[g].has(o[0])).map(o => g === 'm' ? 'cost ' + o[1] : o[1]).join(' or ')).filter(Boolean).join(' · '); }
 function drillFilter(kind) { if (!pass) return; const rows = cards.filter(d => pass[d.i]).map(d => d.i); if (rows.length > 1) { togglePanel(false); drill({ rows, link: 'filter' }, filterTitle(), kind); } }
 function drillPath() { const rows = [...new Set(trail.map(t => t.row))]; if (rows.length > 2) drill({ rows }, 'Your path'); }      // not linkable: a path lives only in this visit
-function drillLink(d, kind) {
+function drillLink(d, kind, name) {
   const at = d.indexOf(':'), what = at < 0 ? d : d.slice(0, at), rest = at < 0 ? '' : d.slice(at + 1);
   if (what === 'card') { const m = /^(.*?)(?:\^(\d))?$/.exec(rest), row = rowOfLink(m[1]); if (row >= 0) drill({ card: row, reach: m[2] === '2' ? 2 : 1 }, cards[row].n, kind); }
   else if (what === 'set' && SETS[rest]) drillSet(rest, kind);
   else if (what === 'q' && rest) drillSays(rest, kind);
   else if (what === 'filter') drillFilter(kind);
+  else if (what === 'list' && rest) drillList(rest, name, kind);
+}
+// ANY NAMED CARDS, straight from an address: `d=list:Sol Ring|Arcane Signet|…`, with an optional
+// title in `dn`. Names the corpus does not hold are dropped; the bar's count says what is left.
+function drillList(text, name, kind) {
+  const rows = [...new Set(text.split('|').map(n => rowOfLink(n.trim())).filter(r => r >= 0))];
+  if (rows.length > 1) drill({ rows, link: 'list:' + rows.map(r => linkName(cards[r])).join('|'), name: name || '' }, name || rows.length + ' cards', kind);
 }
 async function drill(source, title, kind) {
   let e; try { e = await loadEmbedding(); } catch (err) { console.error(err); return; }
@@ -1327,7 +1334,7 @@ function query(card, keepDay) {
   const p = new URLSearchParams();
   if (card) p.set('card', card); else if (keepDay && askedDay === DAY) p.set('day', DAY);
   const f = filterText(); if (f) p.set('f', f);
-  if (mol && mol.source.link) { p.set('d', mol.source.link); if (mol.kind !== 'reads') p.set('b', mol.kind); }
+  if (mol && mol.source.link) { p.set('d', mol.source.link); if (mol.source.name) p.set('dn', mol.source.name); if (mol.kind !== 'reads') p.set('b', mol.kind); }
   const text = p.toString();
   return text ? '?' + text : '';
 }

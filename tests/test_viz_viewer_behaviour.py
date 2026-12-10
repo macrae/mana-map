@@ -872,3 +872,47 @@ def test_on_a_phone_the_figure_sits_between_its_bar_and_the_sheet(phone):
     phone.tap("#molback")
     assert not phone.is_visible("#mol") and phone.is_visible("#search")
     assert phone.errors == []
+
+
+# ── a list of names in the address, and the bench's way in ─────────────
+
+
+def test_a_list_of_names_in_the_address_is_drilled_and_the_link_keeps_it(browser, viz_server):
+    doc = _card_file()
+    names = ["Sol Ring", "Arcane Signet", "Blood Artist", "Zulaport Cutthroat", "Not A Real Card", "Sol Ring"]
+    first = {}
+    for i, n in enumerate(doc["n"]):
+        first.setdefault(n, i)
+    want = [first[n] for n in dict.fromkeys(names) if n in first]
+    page, _ = _arrive(browser, viz_server, "?card=Sol%20Ring&d=list:" + "|".join(n.replace(" ", "%20") for n in names) + "&dn=My%20pile")
+    rows = _wait_drilled(page)
+    assert rows == want, "an unknown name was kept, or a repeat counted twice"
+    assert page.inner_text("#moltitle") == "My pile"
+    search = page.evaluate("location.search")
+    assert "dn=My+pile" in search and "list%3ASol+Ring%7CArcane+Signet" in search
+    page.close()
+
+
+def test_the_bench_sends_a_deck_to_the_viewer_as_its_list(browser, viz_server):
+    """map.html reads the deck on the bench and hands the viewer names; the viewer reads no deck data."""
+    import json
+
+    from manamap import config
+    slug = "sharknado"
+    deck = json.loads((config.DATA_DIR / "decks" / slug / "cards.json").read_text(encoding="utf-8"))
+    doc = _card_file()
+    held = set(doc["n"])
+    page = browser.new_page(viewport={"width": 1440, "height": 900})
+    asked = []
+    page.on("request", lambda r: asked.append(r.url))
+    page.route("**://*.scryfall.io/**", lambda route: route.abort())
+    page.goto(f"{viz_server}/viz/map.html?deck={slug}")
+    page.wait_for_url("**/viz/viewer/index.html?*")
+    rows = _wait_drilled(page)
+    assert {doc["n"][r] for r in rows} >= {c["name"] for c in deck["cards"] if c["name"] in held}
+    assert len(rows) >= 60
+    after = asked.index(next(u for u in asked if "/viz/viewer/index.html" in u))
+    assert not any("/data/decks/" in u for u in asked[after:]), "the viewer itself asked for deck data"
+    page.goto(f"{viz_server}/viz/map.html?cards=Blood%20Artist")
+    page.wait_for_url("**/viz/viewer/index.html?card=Blood+Artist")
+    page.close()

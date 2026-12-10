@@ -69,7 +69,7 @@ def test_the_overview_leads_and_the_context_carries_card_links_and_hover_art(bro
         page.evaluate("document.querySelector('#panel-context > details').open = true")
         refs = page.locator("#panel-context a.cardref")
         assert refs.count() >= 50
-        assert refs.first.get_attribute("href").startswith("index.html?cards=")
+        assert refs.first.get_attribute("href").startswith("map.html?cards=")
         refs.first.hover()
         idle(page)
         pop = refs.first.locator("img.card-pop")

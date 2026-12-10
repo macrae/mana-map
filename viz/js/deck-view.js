@@ -1174,7 +1174,7 @@
   function atlasRef(name) {
     var url = (window.Shell && Shell.cardImageUrl) ? Shell.cardImageUrl(name, 'normal', deckCards[name]) : null;
     var pop = url ? '<img class="card-pop" data-src="' + esc(url) + '" alt="' + esc(name) + '">' : '';
-    return '<a class="cardref" data-card="' + esc(name) + '" href="index.html?cards=' +
+    return '<a class="cardref" data-card="' + esc(name) + '" href="map.html?cards=' +
       encodeURIComponent(name) + '" tabindex="0">' + esc(name) + pop + '</a>';
   }
 
@@ -1641,7 +1641,7 @@
       'the 128-dim ability space and clustered, so neighbours are cards that read alike. ' +
       'How the deck actually turns on is the engine\'s path. Hover any point for the card ' +
       'and its city; positions are LOCAL to this deck. ' +
-      '<a href="index.html?deck=' + encodeURIComponent(d.slug) + '">See the whole deck on the map →</a></p>' +
+      '<a href="map.html?deck=' + encodeURIComponent(d.slug) + '">See the whole deck on the map →</a></p>' +
       parts.join('') + '<ul class="dc-legend">' + legend + '</ul>';
     return panel('constellation', 'The Constellation',
                  'Where its cards sit (a view, not the engine)', ['data'], 'var(--hot-magenta)', body);
@@ -3134,7 +3134,7 @@
     // pages under manuals/p/ stay on disk until Step 6's deletions, unlinked.
     // The map's Deck Lens reads ?deck=<slug> on entry, so this deep-links straight
     // into the overlay rather than dropping the reader on an unfiltered map.
-    document.getElementById('lensLink').href = 'index.html?deck=' + encodeURIComponent(slug);
+    document.getElementById('lensLink').href = 'map.html?deck=' + encodeURIComponent(slug);
 
     /* EIGHT CHAPTERS, one scrollable page, and a chapter with nothing in it is not
      * drawn: its absences are in the strip at the foot, which is built LAST because

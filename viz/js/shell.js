@@ -59,8 +59,10 @@ window.Shell = (function () {
       hint: 'your decks, and everything the bench knows about them' },
     // The fleet page (2026-10-18) was removed on 2026-12-10: the pilot never opened it.
     // The fleet artifact (data/fleet/analytics.json) and `manamap pilot rating --all` remain.
-    { id: 'atlas', href: 'index.html', label: 'Atlas',
-      hint: 'a tool on the workbench: all 34,890 cards in space' },
+    // THE MAP IS THE CARD VIEWER (2026-12-10): map.html sends you on to viewer/index.html.
+    // The old atlas (index.html) survives only for Build, until editing moves to the deck page.
+    { id: 'atlas', href: 'map.html', label: 'Map',
+      hint: 'every card, placed by what it does: the card viewer' },
     // AN APPENDIX, NOT A THIRD PLACE TO WORK. The Atlas offers a similarity
     // toggle and cannot explain what it is toggling; this is where that lives.
     // Marked `appendix` so it renders after a divider and in a quieter weight —
@@ -546,7 +548,8 @@ window.Shell = (function () {
     if (file === 'spaces.html') return 'spaces';
     if (file === 'library.html') return 'curate';
     if (file === 'jarvis.html') return 'jarvis';
-    return 'atlas';
+    // The old atlas page is Build now, not the map: the Map link stays a link from there.
+    return 'build';
   }
 
   /* THE ATLAS'S THREE MODES, ONE CLICK FROM EVERY PAGE (2026-12-09, roadmap 9.1).
@@ -555,8 +558,6 @@ window.Shell = (function () {
    * page's own tab instead of reloading: the projection is 13 MB, and a nav that
    * re-downloads the map to change a tab is the clunkiness this is here to remove. */
   var ATLAS_MODES = [
-    { mode: 'discover', label: 'Discover', hint: 'a random card, and its neighbourhood' },
-    { mode: 'explore', label: 'Explore', hint: 'the whole card space' },
     { mode: 'build', label: 'Build', hint: 'a deck in progress, on the map' },
   ];
 
@@ -687,7 +688,7 @@ window.Shell = (function () {
       render();
       return;
     }
-    location.href = 'index.html?cards=' + encodeURIComponent(name);
+    location.href = 'map.html?cards=' + encodeURIComponent(name);
   }
 
   /* CLEAR ASKS FIRST, and it now names the PILE rather than the library. It

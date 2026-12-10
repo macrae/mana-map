@@ -2565,7 +2565,9 @@ kinds of bond: reads alike (cosine from `viewer_embedding.bin`, at or above a ba
 neighbourhood, 0.80 for a mixed list), plays with (the synergy rules over each card's tag bits, the
 score `synergy_graph.json` is built from) and combos (combos both cards are pieces of). For a card,
 each kind gathers its own neighbourhood; for a list the cards stay and the bonds change. Over 400 cards
-the best-known 400 are shown and the bar says so. The view rides in the address (`d=`, `b=`). A "set"
+the best-known 400 are shown and the bar says so. The view rides in the address (`d=`, `b=`). A list of
+names can be given outright (`d=list:A|B|C`, titled by `dn=`): that is how the bench's `map.html`
+sends a deck's list, or a card, on to the viewer (2026-12-10), so the bench has one map. A "set"
 is the cards LISTED in it, so an old set is partial. The layout is a drawing of the bonds, never a
 measurement. On a phone the bar sits at the top and the sheet drops to a third. Tests:
 `tests/test_viz_viewer_behaviour.py` holds every graph the page draws to one computed in Python from

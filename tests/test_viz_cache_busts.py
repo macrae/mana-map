@@ -24,7 +24,15 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 VIZ = ROOT / "viz"
-PAGES = sorted(VIZ.glob("*.html"))
+#: map.html is a redirect with one inline script: it loads no asset, so it has nothing to bust.
+ASSETLESS = {"map.html"}
+PAGES = sorted(p for p in VIZ.glob("*.html") if p.name not in ASSETLESS)
+
+
+def test_a_page_excused_from_busting_really_loads_nothing():
+    for name in ASSETLESS:
+        text = (VIZ / name).read_text(encoding="utf-8")
+        assert not re.search(r"<script[^>]+src=|<link[^>]+href=", text), f"{name} loads an asset: bust it"
 
 
 def _busts(page):

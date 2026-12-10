@@ -279,7 +279,7 @@ def test_the_engine_panel_leads_with_the_path_and_the_map_is_a_view(browser, viz
         assert steps == [[cards[0]], [cards[2], cards[3]]]
         assert page.locator("#panel-engine .engine-keep").count() == 1
         href = page.evaluate("""() => { const a = [...document.querySelectorAll('#panel-constellation a')]
-            .find(a => a.getAttribute('href').startsWith('index.html?deck=')); return a && a.getAttribute('href'); }""")
-        assert href == f"index.html?deck={slug}"
+            .find(a => a.getAttribute('href').startsWith('map.html?deck=')); return a && a.getAttribute('href'); }""")
+        assert href == f"map.html?deck={slug}"
     finally:
         page.close()

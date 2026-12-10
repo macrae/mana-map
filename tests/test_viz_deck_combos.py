@@ -101,7 +101,7 @@ def test_the_known_combos_panel_lists_the_lines_and_links_the_missing_card(brows
         assert near.count() == 2
         link = near.first.locator(".combo-partner.is-missing a.cardref")
         assert link.inner_text() == "Enduring Tenacity"
-        assert link.get_attribute("href") == "index.html?cards=Enduring%20Tenacity"
+        assert link.get_attribute("href") == "map.html?cards=Enduring%20Tenacity"
         assert near.first.locator(".combo-partner.is-missing").count() == 1
         assert "showing 2 of 312" in panel.locator(".combo-head").nth(1).text_content()
         assert "2026-10-09" in panel.text_content()
