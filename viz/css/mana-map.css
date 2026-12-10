@@ -1243,3 +1243,26 @@ body { background: #1a1a2e; color: #e0e0e0; font-family: system-ui, -apple-syste
 .deck-badge-grade { border-color: #a88a35; color: #c4a747; }
 .deck-badge-asof { color: #7a7aa0; }
 .deck-badge.is-absent { color: #6f6f8a; border-style: dashed; font-style: italic; }
+
+/* THE ARRIVAL (roadmap 9.2): where the bare landing flew you, bottom-centre over the
+ * map so it never sits on the cluster it names. One banner, three exits. */
+.arrival {
+  position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%);
+  z-index: 25; max-width: min(560px, 86%); text-align: center;  /* over .map-labels (20) */
+  background: rgba(10,12,24,0.88); border: 1px solid #3a3a5a; border-radius: 6px;
+  padding: 12px 18px 12px; box-shadow: 0 4px 24px rgba(0,0,0,0.55);
+  animation: arrival-in 900ms ease-out 900ms both;
+}
+.arrival[hidden] { display: none; }
+@keyframes arrival-in { from { opacity: 0; transform: translate(-50%, 8px); } to { opacity: 1; transform: translate(-50%, 0); } }
+@media (prefers-reduced-motion: reduce) { .arrival { animation: none; } }
+.arrival-kicker { font-size: 0.66rem; letter-spacing: 0.14em; text-transform: uppercase; color: #8a8aa8; }
+.arrival-name { font-size: 1.15rem; color: #e0c973; margin: 2px 0 2px; }
+.arrival-sub { font-size: 0.74rem; color: #b8b8cc; }
+.arrival-acts { display: flex; gap: 8px; justify-content: center; margin-top: 10px; flex-wrap: wrap; }
+.arrival-acts button {
+  background: #1a1a2e; color: #c4a747; border: 1px solid #3a3a5a; border-radius: 3px;
+  padding: 4px 10px; font-size: 0.72rem; cursor: pointer; font-family: inherit;
+}
+.arrival-acts button:hover { border-color: #c4a747; color: #e0c973; }
+.arrival-acts button:focus-visible { outline: 2px solid #c4a747; outline-offset: 1px; }

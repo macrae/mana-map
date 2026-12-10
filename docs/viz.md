@@ -2502,3 +2502,17 @@ keyword and oracle text, unchanged). A leading `-` negates; quote a value with s
 The status line names each token with its own count in the order typed, so a zero says which
 token emptied the result. `MM.parseQuery` / `MM.structuredQuery` are pure and exported for the
 tests (`test_search_narrows_by_parsed_property`, `test_search_near_a_card_and_about_a_region`).
+
+## The arrival (2026-12-09, roadmap 9.2)
+
+A bare `viz/index.html` opens Explore and flies to a destination: half the time one of the
+68 level-1 regions under 2,500 cards (level 2's names run to "Ranks 2"), otherwise a card with
+EDHREC rank ≤ 3,000 framed with its twelve nearest neighbours (a random card from the whole
+corpus is usually one nobody can place). The banner names it and offers **Walk from <card>**
+(the region's most-played member, or the card itself: `MM.relate(row, 'similar')`, growing in
+place, then the camera frames the walk), **Somewhere else** and **Zoom out**. Arriving moves the
+camera only; nothing is narrowed. Any query parameter that names something keeps its old
+destination. `MM.arrive({region})` / `MM.arrive({card})` pin one;
+`test_the_bare_landing_arrives_somewhere_in_the_atlas` holds it (proven red against the old
+Discover landing and against an Escape that ignores the banner). Cost: the bare landing now
+waits on the projection (2.9 MB gz) rather than Discover's 0.56 MB.

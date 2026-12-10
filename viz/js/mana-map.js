@@ -328,6 +328,8 @@
   // legend group, then the orientation lens, then the selection. Each press does exactly
   // one visible thing.
   function escapeOnce() {
+    // The arrival banner is the outermost thing a fresh landing shows.
+    if (arrival) { leaveArrival(); return; }
     // The query is peeled first because it is the narrowing the pilot most
     // recently asked for, and because leaving it on while clearing a region
     // would look like Escape did nothing.
@@ -3575,6 +3577,16 @@
   // rendering — has to ask for it rather than assume it is what boot produces.
   const wantedMode = params.get('mode');
   if (wantedMode) currentMode = wantedMode;
+  /* THE LANDING DROPS YOU INTO THE UNIVERSE (2026-12-09, roadmap 9.2). A bare
+   * `index.html` used to open Discover's one card on an empty canvas; Discover and
+   * Explore were two views of one place and the pilot hopped between them. Now the
+   * bare URL opens the ATLAS and flies to somewhere — a named region, or a card and
+   * its neighbourhood — with Discover's walk one button away and growing in place.
+   * Any link that asks for something specific (`?card=`, `?cards=`, `?ref=`, `?seed=`,
+   * `?deck=`, `?draft=`, `?mode=`) still gets exactly what it asked for. */
+  const ARRIVAL_PARAMS = ['mode', 'card', 'cards', 'ref', 'seed', 'deck', 'draft'];
+  const wantsArrival = !ARRIVAL_PARAMS.some(function (k) { return params.has(k); });
+  if (wantsArrival) currentMode = 'explore';
   // `?color=` (or `?colour=`) names Explore's colouring explicitly; without it Explore
   // opens on "My decks". An unknown or Explore-less value (role) is ignored, not obeyed.
   const wantedColour = params.get('color') || params.get('colour');
@@ -3703,6 +3715,7 @@
       // names on it. Nothing errors when the answer is an empty list.
       loadRegionData(currentMap).then(data => {
         if (data && currentMode === 'explore') render();
+        if (wantsArrival && currentMode === 'explore') arrive();
       });
     })
     .catch(err => setStatus('Error loading data: ' + err.message));
@@ -4232,6 +4245,7 @@
 
   function setMode(mode) {
     currentMode = mode;
+    if (mode !== 'explore') leaveArrival();
     // `modeSelect` stays the ONE answer to "which mode is current" — it is
     // hidden now, but `?mode=` applies through it and the browser suite reads
     // it. The tabs are a view of it, never a second source of truth.
@@ -4892,6 +4906,159 @@
    * `Discovery.focus` notes the card and repaints Discovery's panel, and calling
    * it from Build would repaint Build's roles and curve with Discover's landing
    * controls. Nothing here touches the graph's membership at all. */
+  /* ── Arrival (roadmap 9.2) ─────────────────────────────────────────────
+   *
+   * A destination is a named level-1 region (68 of them, 101–5,895 cards; level 2's
+   * names run to "Ranks 2") or one card that people actually play (EDHREC rank
+   * ≤ 3,000, ~3,000 cards — a random card from all 34,964 is usually a 1994 common
+   * nobody can place) framed with its twelve nearest neighbours. Nothing is dimmed and
+   * nothing filtered: arriving is a CAMERA, never a lens (the Explore-entry rule).
+   * `MM.arrive({region})` / `MM.arrive({card})` pin it, for tests and for links. */
+  const ARRIVAL_REGION_MAX = 2500;
+  const ARRIVAL_RANK_MAX = 3000;
+  let arrival = null;      // { kind, label, sub, anchor, rows? } while the banner shows
+
+  function pickDestination(want) {
+    const reg = regionDataCache[currentMap];
+    const regions = reg ? (reg.regions || []).filter(function (r) {
+      return r.level === 1 && r.count <= ARRIVAL_REGION_MAX; }) : [];
+    if (want && want.region) {
+      const r = (reg && reg.regions || []).find(function (x) { return x.id === want.region; });
+      return r ? { kind: 'region', region: r } : null;
+    }
+    if (want && want.card) {
+      const lc = String(want.card).toLowerCase();
+      const row = allData.findIndex(function (d) { return String(d.n).toLowerCase() === lc; });
+      return row >= 0 ? { kind: 'card', row: row } : null;
+    }
+    if (regions.length && Math.random() < 0.5) {
+      return { kind: 'region', region: regions[Math.floor(Math.random() * regions.length)] };
+    }
+    const pool = [];
+    for (let i = 0; i < allData.length; i++) {
+      const er = allData[i].er;
+      if (er && er <= ARRIVAL_RANK_MAX) pool.push(i);
+    }
+    if (!pool.length) return null;
+    return { kind: 'card', row: pool[Math.floor(Math.random() * pool.length)] };
+  }
+
+  /* The card a region's walk starts from: its most-played member, so "walk from
+   * here" begins on a card the pilot can name. */
+  function regionAnchor(r) {
+    const reg = regionDataCache[currentMap];
+    const m = /^l(\d)_(\d+)$/.exec(r.id);
+    const labels = m && reg && reg.membership ? reg.membership['l' + m[1]] : null;
+    if (!labels) return -1;
+    const cid = parseInt(m[2], 10);
+    let best = -1, bestRank = Infinity;
+    for (let i = 0; i < labels.length; i++) {
+      if (labels[i] !== cid) continue;
+      const er = allData[i] && allData[i].er;
+      const rank = er || 1e9;
+      if (rank < bestRank) { bestRank = rank; best = i; }
+    }
+    return best;
+  }
+
+  function arrive(want) {
+    if (!mapCanvas || !allData.length) return false;
+    const dest = pickDestination(want);
+    if (!dest) return false;
+    let box;
+    if (dest.kind === 'region') {
+      const r = dest.region;
+      box = { x: [r.cx - r.w * 0.65, r.cx + r.w * 0.65], y: [r.cy - r.h * 0.65, r.cy + r.h * 0.65] };
+      // A region is a PLACE, not a card: whatever card panel was open belongs to the
+      // last destination and would read as this one's.
+      clearSelection();
+      arrival = { kind: 'region', id: r.id, label: r.label, anchor: regionAnchor(r),
+                  sub: r.count.toLocaleString() + ' cards' + (r.mechanical ? ' \u00b7 ' + r.mechanical : '') };
+    } else {
+      const rows = [dest.row];
+      if (window.Discovery && Discovery.neighbours) {
+        for (const nb of Discovery.neighbours(dest.row, 'similar')) rows.push(nb.row);
+      }
+      let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+      for (const i of rows) {
+        const d = allData[i]; if (!d) continue;
+        x0 = Math.min(x0, d.x); x1 = Math.max(x1, d.x); y0 = Math.min(y0, d.y); y1 = Math.max(y1, d.y);
+      }
+      const pad = Math.max(x1 - x0, y1 - y0, 2) * 0.35;
+      box = { x: [x0 - pad, x1 + pad], y: [y0 - pad, y1 + pad] };
+      const d = allData[dest.row];
+      arrival = { kind: 'card', label: d.n, anchor: dest.row,
+                  sub: (d.t || '') + ' \u00b7 and the ' + (rows.length - 1) + ' cards most like it' };
+      openCard(dest.row);
+    }
+    // A LONG, eased approach from the whole map: the arrival is the one camera move
+    // that should feel like travel. The sway is idle-only, so it never fights this.
+    mapCanvas.setCamera(box, { animate: true, duration: 1800 });
+    renderArrival();
+    return true;
+  }
+
+  function frameRows(rows, duration) {
+    if (!mapCanvas || !rows || !rows.length) return;
+    let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+    for (const i of rows) {
+      const d = allData[i]; if (!d) continue;
+      x0 = Math.min(x0, d.x); x1 = Math.max(x1, d.x); y0 = Math.min(y0, d.y); y1 = Math.max(y1, d.y);
+    }
+    if (!isFinite(x0)) return;
+    const pad = Math.max(x1 - x0, y1 - y0, 2) * 0.3;
+    mapCanvas.setCamera({ x: [x0 - pad, x1 + pad], y: [y0 - pad, y1 + pad] },
+                        { animate: true, duration: duration || 420 });
+  }
+
+  function leaveArrival() {
+    if (!arrival) return;
+    arrival = null;
+    renderArrival();
+  }
+
+  function renderArrival() {
+    let el = document.getElementById('arrival');
+    if (!arrival || currentMode !== 'explore') { if (el) el.hidden = true; return; }
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'arrival';
+      el.className = 'arrival';
+      document.getElementById('plot').appendChild(el);
+      el.addEventListener('click', function (e) {
+        const b = e.target.closest('button[data-act]');
+        if (!b) return;
+        const act = b.getAttribute('data-act');
+        if (act === 'walk') {
+          const row = arrival && arrival.anchor;
+          leaveArrival();
+          if (row >= 0) {
+            openCard(row);
+            relate(row, 'similar');
+            // Follow the walk: its cards are where they live on the map, which for a
+            // region's anchor is often outside the region you arrived in.
+            frameRows(Session.rows(), 900);
+          }
+        } else if (act === 'again') {
+          arrive();
+        } else if (act === 'out') {
+          leaveArrival();
+          if (mapCanvas) mapCanvas.fitToData();
+        }
+      });
+    }
+    const anchorName = arrival.anchor >= 0 ? (allData[arrival.anchor] || {}).n : null;
+    el.hidden = false;
+    el.innerHTML = '<div class="arrival-kicker">' + (arrival.kind === 'region' ? 'You have arrived at' : 'You have landed on') + '</div>'
+      + '<div class="arrival-name">' + escHtml(arrival.label) + '</div>'
+      + '<div class="arrival-sub">' + escHtml(arrival.sub) + '</div>'
+      + '<div class="arrival-acts">'
+      + (anchorName ? '<button data-act="walk" title="Grow a walk from ' + escHtml(anchorName)
+          + ' — its neighbours join the map where they live">Walk from ' + escHtml(anchorName) + '</button>' : '')
+      + '<button data-act="again">Somewhere else</button>'
+      + '<button data-act="out">Zoom out</button></div>';
+  }
+
   function openCard(nameOrRow) {
     if (!window.Discovery || !Discovery.isReady()) return false;
     const row = typeof nameOrRow === 'number'
@@ -4934,6 +5101,8 @@
     // Search beyond keywords (9.4): the parser and matcher, pure, for the tests.
     parseQuery,
     structuredQuery,
+    arrive,
+    get arrival() { return arrival; },
     get queryFocus() { return queryFocus; },
     get allData() { return allData; },
     // The format table, which lives in api.js because four pages have no `MM`.

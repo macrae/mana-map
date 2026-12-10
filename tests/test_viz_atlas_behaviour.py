@@ -16,7 +16,7 @@ from conftest import A_BRANCH, requires_branch, requires_deck
 from manamap.config import SYNERGY_RULES
 from conftest_viz import await_projection  # noqa: F401
 from conftest_viz import (  # noqa: F401
-    BOOT_TIMEOUT_MS, _record, canvas_page, corpus_count, discover_page, page,
+    BOOT_TIMEOUT_MS, _boot, _record, canvas_page, corpus_count, discover_page, page,
     idle, serve_watchlist_fixture, still_page,
 )
 pytestmark = pytest.mark.browser
@@ -1188,3 +1188,46 @@ def test_search_near_a_card_and_about_a_region(page):
     # A token naming no region narrows to nothing and says which token did it.
     got = _query(page, "about:zzzz t:creature")
     assert got["total"] == 0 and dict(got["fields"])["about:zzzz"] == 0
+
+
+def test_the_bare_landing_arrives_somewhere_in_the_atlas(browser, viz_server):
+    """Roadmap 9.2: a bare `index.html` opens the ATLAS and flies to a destination — a
+    named region or a card with its neighbourhood — as a camera, never a lens. A link
+    that names something (`?card=`) still gets the walk it asked for (discover_page)."""
+    page = _boot(browser, viz_server, "")
+    try:
+        page.wait_for_function("() => MM.arrival && MM.mapRenderer.getCamera()", timeout=30_000)
+        assert page.evaluate("MM.mode") == "explore"
+        assert page.evaluate("MM.arrival.kind") in ("region", "card")
+
+        # Pin a destination: the camera lands on the region, nothing is narrowed.
+        region = page.evaluate("""async () => {
+            const rd = await MM.getRegionData();
+            return rd.regions.find(r => r.level === 1 && r.count < 2500); }""")
+        page.evaluate("id => MM.arrive({region: id})", region["id"])
+        page.wait_for_function("id => MM.arrival && MM.arrival.id === id", arg=region["id"])
+        idle(page)
+        cam = page.evaluate("MM.mapRenderer.getCamera()")
+        xs, ys = sorted(cam["x"]), sorted(cam["y"])
+        assert xs[0] < region["cx"] < xs[1] and ys[0] < region["cy"] < ys[1]
+        # The viewport's aspect widens one axis, so bound the camera by the region's span.
+        span = max(region["w"], region["h"], region["span"])
+        assert min(xs[1] - xs[0], ys[1] - ys[0]) < span * 3, "the camera did not come in close"
+        assert page.evaluate("MM.regionFocus === null && MM.orientation === null"), (
+            "arriving narrowed the map; it should only move the camera")
+        assert page.locator("#arrival").is_visible()
+
+        # Walk from here grows the walk in place, from a card the region holds.
+        page.click("#arrival button[data-act=walk]")
+        page.wait_for_function("() => Session.size() > 1", timeout=15_000)
+        assert page.evaluate("MM.arrival") is None
+        assert not page.locator("#arrival").is_visible()
+
+        # Escape takes the banner down before anything else.
+        page.evaluate("MM.arrive()")
+        page.wait_for_function("() => MM.arrival !== null")
+        page.keyboard.press("Escape")
+        assert page.evaluate("MM.arrival") is None
+        assert page.js_errors == []
+    finally:
+        page.close()
