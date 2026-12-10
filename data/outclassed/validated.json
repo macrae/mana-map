@@ -38,6 +38,16 @@
     "rules": []
    }
   ],
+  "Quench": [
+   {
+    "by": "Mana Leak",
+    "checked_at": "2026-12-10T01:53:39+00:00",
+    "impact": "medium",
+    "kind": "more-for-same",
+    "reason": "Both cost {1}{U} (2 mana, one coloured pip) and are instants that counter target spell unless its controller pays a tax. Mana Leak's tax is {3} against Quench's {2}, with no new drawback. The tax rising from 2 to 3 is a half increase.",
+    "rules": []
+   }
+  ],
   "Sentinel Spider": [
    {
     "by": "Bitterbow Sharpshooters",
@@ -45,6 +55,16 @@
     "impact": "small",
     "kind": "same-for-less",
     "reason": "Both are 4/4 creatures with reach and vigilance. Both cost 5 mana, but {4}{G} has one fewer coloured pip than {3}{G}{G}. Neither card has rulings; the creature types differ, which only matters to tribal decks.",
+    "rules": []
+   }
+  ],
+  "Shock": [
+   {
+    "by": "Lightning Bolt",
+    "checked_at": "2026-12-10T01:53:39+00:00",
+    "impact": "medium",
+    "kind": "more-for-same",
+    "reason": "Both cost {R} (1 mana, one coloured pip) and are instants dealing damage to any target. Lightning Bolt deals 3 against Shock's 2, with no new drawback. The damage rising from 2 to 3 is a half increase.",
     "rules": []
    }
   ],
@@ -62,8 +82,8 @@
   ]
  },
  "meta": {
-  "checked": 58,
-  "passed": 6,
+  "checked": 60,
+  "passed": 8,
   "rubric": "docs/outclassed-rubric.md"
  }
 }
