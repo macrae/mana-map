@@ -85,6 +85,7 @@ PreToolUse guard refuses a second one, and `make jobs` / `make reap` show and cl
 
 ## Next, in order
 
+- **Gishath v1.3.0 and Ur-Dragon v1.4.0 (released 2026-12-10, V7 each, sleeved):** paste `deck-export <slug> --format moxfield` on DeckCheck for both (each copy is V6), rescan on Sean's go, `deckcheck <slug> --write`, then `/rate-deck` both (ratings are skeleton only) and settle Bracket 3. Ur-Dragon: `/engine-reading` (reading STALE), mana short one white and one red source on 35 lands, stacks 002/005/009 name cut cards. Gishath: no stack on this 99 resolves a connect (0 of 22 lines stamped); discover is unread by the engine parser. Both: strategic frame and pilot notes are stale.
 - **Gishath v1.2.0 (2026-11-06):** paste `~/Desktop/gishath-v1.2.0-deckcheck.txt` on DeckCheck (the copy is V5), rescan, `deckcheck gishath --write`; every stack 001–005 names a cut card, so `/resolve-stack` the core reveal, Roaming Throne doubling Gishath, and Blasphemous Act + Temple Altisaur + Wrathful Raptors on this list; decision 001 needs re-authoring; the sweepers axis reads 0 with Blasphemous Act in the list (role-tag miss?).
 
 1. DECISIONS FOR SEAN, from today's deck work:
