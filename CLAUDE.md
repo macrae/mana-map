@@ -30,8 +30,7 @@ living **Deck Context** per deck (`data/decks/<slug>/CONTEXT.md`, `docs/deck-con
 sub-agents with response-time targets. **Deck questions go through `/jarvis`.** Everything but
 the deletions is in (2026-10-09); nothing old is deleted until every deck's context is approved.
 
-**Seven pages over one data layer**: the landing page (`viz/workbench.html`), the fleet
-compared (`viz/fleet.html`, 2026-10-18), the card atlas (`viz/index.html`), the deck page
+**Six pages over one data layer** (the fleet page was removed 2026-12-10): the landing page (`viz/workbench.html`), the card atlas (`viz/index.html`), the deck page
 (`viz/deck.html?deck=<slug>`), the branch workbench (`viz/branch.html`), Curate
 (`viz/library.html`) and the embedding-space appendix (`viz/spaces.html`) — all rendering
 committed artifacts, figures with their intervals. An eighth, **local only**, is Jarvis's
@@ -339,7 +338,7 @@ archived deck is read-only until `deck-state revive`.
 ## Data artifacts
 
 - **The deck manifest is generated**: `manamap pilot build-index` writes `data/decks/index.json`, which every page fetches; a test asserts it matches the artifacts.
-- **The fleet artifact is generated and carries no score**: `manamap pilot fleet-analytics --write` writes `data/fleet/analytics.json` (the last step of `make artifacts` and of `regen`): every live deck's figures with interval, N, source and sha, per-bracket bands over the SLEEVED decks at three or more, placements, comparisons. The fleet is the sleeved decks: a bench deck keeps a row and joins no group, and `viz/fleet.html` draws members only. `validate-fleet-analytics` refuses a composite number; the rating is ★ and lives per sleeved deck.
+- **The fleet artifact is generated and carries no score**: `manamap pilot fleet-analytics --write` writes `data/fleet/analytics.json` (the last step of `make artifacts` and of `regen`): every live deck's figures with interval, N, source and sha, per-bracket bands over the SLEEVED decks at three or more, placements, comparisons. The fleet is the sleeved decks: a bench deck keeps a row and joins no group, and no page draws it (the fleet page was removed 2026-12-10; `manamap pilot rating --all` prints the leaderboard). `validate-fleet-analytics` refuses a composite number; the rating is ★ and lives per sleeved deck.
 - **`mana_analysis.json` is tracked and staleness-tested**: run `manamap pilot mana-analysis <slug>` AFTER `goldfish`, since it embeds goldfish figures.
 - **CI** (`.github/workflows/test.yml`) runs the unit tier, its isolation proof and the regression tier on every push and PR, then `make artifacts` and `git diff --exit-code -- data/decks/ data/fleet/` — the determinism claim asserted from outside the code. An `integration` job runs the browser suite on every push; Forge stays local. A weekly `corpus-gates` job downloads the corpus (the network leg) and runs the gates a push cannot reach.
 

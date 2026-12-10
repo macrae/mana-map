@@ -9,11 +9,6 @@ directory and, between the families, nothing else:
 - **`workbench.html` — the landing page.** Every deck, racked by whether it is sleeved,
   accepted and not yet merged, on the bench or history; or one fleet table with five sorts.
   Reads every deck's `info.json`.
-- **`fleet.html` — the fleet compared** (2026-10-18). One committed artifact,
-  `data/fleet/analytics.json`, drawn seven ways: the table with intervals, the bracket
-  racks with bands and placements, the ★ rating leaderboard (from each deck's
-  `rating.json`), floor against DTI with the Spearman refusal, interval bars, the kill /
-  mana / land curves as hand-written SVG, the twelve DeckCheck grades. It computes nothing.
 - **`deck.html` — the deck dossier.** One deck, one screen. The Deck Context leads it (`context-md.js`).
 - **`branch.html` — the branch workbench.** One candidate 99, read in the order a decision is made:
   the profile (grouped rows, with the guard and the rule's word under them), what it cannot
@@ -133,25 +128,11 @@ block is byte-identical between `mana-map.css` and `tokens.css` and does NOT sca
 `css/library.css`, so a `.lib-` rule here would pass that test and still restyle the live
 drawer, which `Shell.mount` injects on this page too.
 
-## `fleet.html` — the fleet compared
+## `fleet.html` — removed 2026-12-10
 
-The seventh page (2026-10-18), and the first drawn from a FLEET artifact rather than a
-deck's. `data/fleet/analytics.json` (`docs/pilot.md` → *Fleet analytics*) is the whole
-input; the page sorts, filters by bracket group, and draws — it computes nothing, which
-`tests/test_viz_fleet_page.py` holds it to (the only arithmetic over a figure is cents to
-dollars). Sections, top to bottom, each a pure function of the artifact: the fleet table
-(sortable; every absence a dash whose `title` is the artifact's `absent_because`), one rack
-per bracket group with its bands and each member's placement words, the ★ rating leaderboard
-(a `rating.json` per deck, fetched directly and drawn only when its `tier` is `★`; "no ratings
-yet" otherwise), our floor against DeckCheck's bracket with the Spearman cells printed as the
-artifact gives them (the `NOT ANSWERABLE` refusal included), interval bars for kill-by-8,
-the Forge win rate and the stall rate (a `.ci-bar` beside the interval printed as text — the
-bar decorates, the text is the figure), kill / mana / land curves as SVG small multiples
-built by string (no d3 on bench pages; `constellationPanel`'s precedent), the twelve
-DeckCheck grades as a grid of `.dti-chip`s, the DTI readings over time, the record by
-version with the survey means, and the artifact's `limits[]` verbatim. State (`?sort=`,
-`?bracket=`) lives in the URL and in `PageState`. Reads the shared formatters from
-`api.js`'s `window.Fmt`.
+The fleet page (2026-10-18) drew `data/fleet/analytics.json` seven ways. The pilot never
+opened it, so the page, its script and its tests were removed. The artifact, its validator
+and `manamap pilot rating --all` are unchanged; the workbench's fleet table is separate.
 
 ## `spaces.html` — the embedding-space reference
 
@@ -214,8 +195,6 @@ python -m http.server 8000
 | `viz/js/context-md.js` | The Deck Context renderer (PRD v2): CONTEXT.md's markdown subset, escaped, card links as `a.cardref`, and the Cards-by-role filter. `window.ContextMD`; loaded before `deck-view.js` |
 | `viz/workbench.html` | **The landing page**: racks + fleet table over every deck's `info.json` |
 | `viz/js/workbench.js` | The landing page (~807 lines). IIFE; no globals, no `MM` dependency — same shape as `deck-view.js` |
-| `viz/fleet.html` | **The fleet compared**: one artifact, seven sections, a `#fleet` mount |
-| `viz/js/fleet-view.js` | The fleet page (~470 lines). IIFE; reads `window.Fmt` from `api.js`, no `MM`, no d3 — SVG small multiples by string, `.ci-bar` beside the interval printed as text; the only arithmetic on a figure is cents→dollars |
 | `viz/branch.html` | Branch shell: the objective mount and the panel grid |
 | `viz/js/branch-view.js` | The branch workbench (~856 lines). IIFE; exposes `window.Branch` for the browser suite |
 | `viz/js/shell.js` | The library drawer (~930 lines), mounted on every page; `Shell.cardImageUrl(name, version, entry)` is the art helper — a `cards.json` entry's own image (its face by name for a DFC, `art_crop` when asked) when one is passed, the by-name Scryfall URL otherwise |
