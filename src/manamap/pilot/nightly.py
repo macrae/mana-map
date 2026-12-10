@@ -128,7 +128,7 @@ def queue_waiting(lines=None, today=None):
 def outclassed_front(items=None):
     from manamap.pilot import outclassed
     items = outclassed.queue() if items is None else items
-    front = [i for i in items if i["tier"] >= 2]
+    front = [i for i in items if i["tier"] >= 2 and not i.get("screen")]
     if not front:
         return []
     cards = sorted({i["card"] for i in front})

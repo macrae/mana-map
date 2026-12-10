@@ -12,7 +12,8 @@ viewer shows; every fail is kept so it is never checked twice.
 starting ("10 pairs = 2 checker runs"), and never go past the number Sean named (default
 10, at most 50 in one run).
 
-1. `manamap pilot outclassed status`: checked, passed, failed, queued by tier.
+1. `manamap pilot outclassed status`: checked, passed, failed, queued by tier, and what
+   the free screen holds back (it costs nothing; `next` only offers pairs that survive it).
    To check a card first: `manamap pilot outclassed pin --card "<name>"`.
 2. `manamap pilot outclassed next -n <N> --json > <scratch>/packets.json`: the packets.
 3. Split them into batches of five. For each batch spawn `outclassed-checker` with the

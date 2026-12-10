@@ -38,7 +38,8 @@ def _pass(card="Old Dork", by="Llanowar Elves", **kw):
 
 
 def test_the_queue_puts_decks_under_construction_first_then_clean_pairs():
-    q = outclassed.queue(index=INDEX, records=[], tiers={"Deck Card": 2}, pins=["Pinned Card"])
+    q = outclassed.queue(index=INDEX, records=[], tiers={"Deck Card": 2}, pins=["Pinned Card"],
+                         pool={}, oracle={}, kws={})
     order = [(i["card"], i["by"]) for i in q]
     assert order[0] == ("Pinned Card", "Rival")                    # a pin leads
     assert order[1] == ("Deck Card", "Better Card")                # under construction next
@@ -49,7 +50,7 @@ def test_the_queue_puts_decks_under_construction_first_then_clean_pairs():
 def test_a_recorded_pair_leaves_the_queue_for_good(store):
     outclassed.record([_pass(verdict="fail", kind=None, impact=None, reason="different jobs")],
                       checker="test")
-    q = outclassed.queue(index=INDEX, tiers={}, pins=[])
+    q = outclassed.queue(index=INDEX, tiers={}, pins=[], pool={}, oracle={}, kws={})
     assert ("Old Dork", "Llanowar Elves") not in [(i["card"], i["by"]) for i in q]
     with pytest.raises(SystemExit, match="never rechecked"):
         outclassed.record([_pass()], checker="test")
@@ -121,3 +122,39 @@ def test_the_viewer_labels_the_index_a_nomination():
 def test_the_site_ships_the_checked_records():
     from manamap import site
     assert "outclassed/validated.json" in site.DATA_FILES
+
+
+POOL = {"A": {"type_line": "Creature — Elf", "cmc": 3, "legal": True},
+        "Cheap": {"type_line": "Artifact Creature — Elf", "cmc": 2, "legal": True},
+        "Far": {"type_line": "Creature — Elf", "cmc": 0, "legal": True},
+        "Spell": {"type_line": "Instant", "cmc": 1, "legal": True},
+        "Banned": {"type_line": "Creature", "cmc": 1, "legal": False}}
+KWS = {"A": {"keywords": ["Flash", "Scry"]}, "Cheap": {"keywords": ["Flash", "Flying"]},
+       "Far": {"keywords": ["Flash"]}, "Spell": {"keywords": []}}
+
+
+@pytest.mark.parametrize("by, extra, says", [
+    ("Cheap", {}, None),                                         # an artifact creature is a creature
+    ("Spell", {}, "a creature against a non-creature"),
+    ("Banned", {}, "not Commander-legal"),
+    ("Far", {}, "3 mana apart"),
+    ("Cheap", {"costs": ["discard"]}, "lists a cost"),
+    ("Cheap", {"also_differs": ["tokens"]}, "different function (tokens)"),
+    ("Nobody", {}, "cannot read"),
+])
+def test_the_free_screen_holds_back_what_the_card_data_rules_out(by, extra, says):
+    got = outclassed.screen({"card": "A", "by": by, **extra}, POOL, {}, KWS)
+    assert got is None if says is None else says in got
+
+
+def test_a_lost_keyword_or_uncounterable_is_screened_and_action_words_are_not():
+    kws = {**KWS, "Cheap": {"keywords": ["Flying"]}}
+    assert outclassed.screen({"card": "A", "by": "Cheap"}, POOL, {}, kws) == "B lacks flash"
+    oracle = {"A": "This spell can't be countered."}
+    kws = {**KWS, "A": {"keywords": ["Scry"]}}               # scry is not a loss that counts
+    assert "uncounterable" in outclassed.screen({"card": "A", "by": "Cheap"}, POOL, oracle, kws)
+
+
+def test_next_never_offers_a_screened_pair():
+    q = outclassed.queue(index=INDEX, records=[], tiers={}, pins=[], pool={}, oracle={}, kws={})
+    assert q and all(i["screen"] for i in q)                 # nothing readable: all held

@@ -6,6 +6,18 @@ after the `outclassed-checker` agent passes it against this page. Fails are kept
 so no pair is checked twice. The verdict is judged across the whole set of Magic cards,
 not inside one deck.
 
+## Before the checker: the free screen
+
+The first 20 checks (2026-12-09) failed 20 of 20, nearly all on facts the card data
+already holds. So `outclassed next` offers a pair only if it survives a screen that costs
+nothing (`outclassed.screen`): both cards readable and B Commander-legal; a creature
+against a creature, or otherwise the same card types; no cost, narrowing or different
+function listed by the index; no keyword of A's that B lacks (flash, haste, hexproof,
+trample, vigilance, flying and the rest of `KEYWORDS`, from Scryfall's own list, plus
+"can't be countered"); and B no more than `MAX_GAP` = 2 mana cheaper. A screened pair is
+**held back, never recorded**: the screen is not a verdict, and changing it brings the
+pair forward again. `outclassed status` counts what it holds and why.
+
 ## The three kinds
 
 ### `same-for-less`: the same effect for less mana

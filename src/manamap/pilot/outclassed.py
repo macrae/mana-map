@@ -87,8 +87,67 @@ def _deck_tiers():
     return tiers
 
 
-def queue(index=None, records=None, tiers=None, pins=None):
-    """Every nominated pair not yet recorded, highest priority first."""
+#: THE FREE SCREEN (2026-12-09, after the first 20 checks failed 20 of 20). Spending a
+#: checker on a pair the card data already rules out is waste, so a pair goes to the
+#: checker only if it survives these. A screen is NOT a verdict: a screened pair is never
+#: recorded, only held back, and a change to the screen brings it forward again.
+KEYWORDS = ("flash", "haste", "hexproof", "shroud", "vigilance", "trample", "flying",
+            "lifelink", "deathtouch", "indestructible", "double strike", "first strike",
+            "menace", "reach", "ward", "protection", "split second", "storm", "cascade",
+            "convoke", "affinity", "undying", "persist", "annihilator", "infect")
+CARD_TYPES = ("Creature", "Instant", "Sorcery", "Artifact", "Enchantment", "Planeswalker",
+              "Land", "Battle")
+#: A card this much cheaper doing "the same thing" is almost always a different class of
+#: card (Super-Adaptoid for Atarka, five mana apart). Authored; the 20 first checks.
+MAX_GAP = 2
+
+
+def keywords(kw_list, text):
+    """The keyword abilities a card HAS, from Scryfall's own list (`card_keywords`), kept
+    to the ones a swap can lose (KEYWORDS), plus 'uncounterable' from the text."""
+    out = {k.lower() for k in kw_list or [] if k.lower() in KEYWORDS}
+    if "can't be countered" in str(text or "").lower():
+        out.add("uncounterable")
+    return out
+
+
+def _types(row):
+    line = str((row or {}).get("type_line") or "").split("//")[0]
+    return {t for t in CARD_TYPES if t in line}
+
+
+def screen(item, pool, oracle, kws=None):
+    """Why the card data alone rules this pair out, or None to send it to the checker."""
+    def row(n):
+        return (pool or {}).get(n) or (pool or {}).get(n.split(" // ")[0]) or {}
+    a, b = row(item["card"]), row(item["by"])
+    if not a or not b:
+        return "a card the corpus cannot read"
+    if b.get("legal") is False:
+        return "B is not Commander-legal"
+    ta, tb = _types(a), _types(b)
+    if ("Creature" in ta or "Creature" in tb) and not ("Creature" in ta and "Creature" in tb):
+        return "a creature against a non-creature"
+    if "Creature" not in ta and ta != tb:
+        return "different card types"
+    if item.get("costs") or item.get("narrows"):
+        return "the index lists a cost or narrowing on B"
+    if item.get("also_differs"):
+        return f"the index found a different function ({', '.join(item['also_differs'])})"
+    def kw(n):
+        return keywords(((kws or {}).get(n) or {}).get("keywords"), (oracle or {}).get(n))
+    lost = kw(item["card"]) - kw(item["by"])
+    if lost:
+        return f"B lacks {', '.join(sorted(lost))}"
+    ca, cb = a.get("cmc") or 0, b.get("cmc") or 0
+    if ca - cb > MAX_GAP:
+        return f"{ca - cb:g} mana apart: a different class of card"
+    return None
+
+
+def queue(index=None, records=None, tiers=None, pins=None, pool=None, oracle=None, kws=None):
+    """Every nominated pair not yet recorded, highest priority first; each carries
+    `screen`, the free screen's reason to hold it back (None: send it to the checker)."""
     index = load_json(INDEX) if index is None else index
     records = read_records() if records is None else records
     tiers = _deck_tiers() if tiers is None else tiers
@@ -108,7 +167,15 @@ def queue(index=None, records=None, tiers=None, pins=None):
             items.append({"pair": pid, "card": card, "by": by, "tier": tier, "clean": clean,
                           "strength": c.get("strength"), "similarity": c.get("similarity"),
                           "gains": c.get("gains") or [], "costs": c.get("costs") or [],
-                          "narrows": c.get("narrows") or []})
+                          "narrows": c.get("narrows") or [],
+                          "also_differs": c.get("also_differs") or []})
+    if pool is None or oracle is None or kws is None:
+        from manamap.pilot import card_pool
+        pool = card_pool.load_pool() if pool is None else pool
+        oracle = card_pool.corpus_oracle() if oracle is None else oracle
+        kws = card_pool.card_keywords() if kws is None else kws
+    for i in items:
+        i["screen"] = screen(i, pool, oracle, kws)
     items.sort(key=lambda i: (-i["tier"], not i["clean"], -(i["strength"] or 0), i["card"], i["by"]))
     return items
 
@@ -215,12 +282,21 @@ def export(path=None):
 def status():
     recs = read_records()
     q = queue(records=recs)
-    tiers = {}
+    tiers, held, why = {}, 0, {}
     for i in q:
+        if i["screen"]:
+            held += 1
+            key = i["screen"].split(" (")[0] if i["screen"].startswith("the index found") \
+                else ("B lacks a keyword A has" if i["screen"].startswith("B lacks") else
+                      ("too many mana apart" if "mana apart" in i["screen"] else i["screen"]))
+            why[key] = why.get(key, 0) + 1
+            continue
         tiers[i["tier"]] = tiers.get(i["tier"], 0) + 1
     return {"checked": len(recs), "passed": sum(1 for r in recs if r.get("verdict") == "pass"),
             "failed": sum(1 for r in recs if r.get("verdict") == "fail"),
-            "queued": len(q), "queued_by_tier": dict(sorted(tiers.items(), reverse=True))}
+            "queued": len(q) - held, "queued_by_tier": dict(sorted(tiers.items(), reverse=True)),
+            "screened_out": held,
+            "screened_by_reason": dict(sorted(why.items(), key=lambda kv: -kv[1]))}
 
 
 def for_card(name, records=None):
@@ -239,12 +315,15 @@ def main(args):
             print(json.dumps(s, indent=2))
             return
         print(f"OUTCLASSED — {s['checked']} checked ({s['passed']} pass, {s['failed']} fail); "
-              f"{s['queued']} pair(s) queued")
+              f"{s['queued']} pair(s) queued for the checker")
         for t, n in s["queued_by_tier"].items():
             print(f"  {TIER_NAMES.get(t, t):<20} {n}")
+        print(f"  held back by the free screen: {s['screened_out']} (never recorded; not a verdict)")
+        for why, n in s["screened_by_reason"].items():
+            print(f"    {n:>6}  {why}")
         return
     if action == "next":
-        items = queue()[:getattr(args, "n", None) or 10]
+        items = [i for i in queue() if not i["screen"]][:getattr(args, "n", None) or 10]
         if as_json:
             from manamap.pilot import card_pool
             pool, oracle = card_pool.load_pool(), card_pool.corpus_oracle()
