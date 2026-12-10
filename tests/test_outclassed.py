@@ -120,11 +120,6 @@ def test_the_viewer_labels_the_index_a_nomination():
     assert "rules-checked" in js and "unchecked candidate" in js
 
 
-def test_the_site_ships_the_checked_records():
-    from manamap import site
-    assert "outclassed/validated.json" in site.DATA_FILES
-
-
 POOL = {"A": {"type_line": "Creature — Elf", "cmc": 3, "legal": True},
         "Cheap": {"type_line": "Artifact Creature — Elf", "cmc": 2, "legal": True},
         "Far": {"type_line": "Creature — Elf", "cmc": 0, "legal": True},

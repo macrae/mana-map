@@ -52,6 +52,5 @@ def test_the_route_graph_is_the_routing_table():
 
 def test_the_board_never_ships_on_the_public_site():
     shipped = {dest for _, dest in site.plan()}
-    assert site.LOCAL_ONLY, "nothing is marked local-only"
-    for path in site.LOCAL_ONLY:
-        assert path not in shipped, f"{path} would be published"
+    assert shipped, "the site plans nothing"
+    assert not [dest for dest in shipped if "jarvis" in dest], "the board would be published"

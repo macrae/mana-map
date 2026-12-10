@@ -851,6 +851,8 @@ REGIONS_ABILITY_PATH = DATA_DIR / "regions_ability.json"
 # use goes 17% -> 72% and the median distance to a reads-alike neighbour 0.6% -> 2.0% of
 # the sky's width. None of this is model-facing: changing it needs only `manamap spread`.
 SKY_PATH = DATA_DIR / "sky_ability.json"
+# The public viewer's card file (export/viewer_cards.py): the six fields it draws.
+VIEWER_CARDS_PATH = DATA_DIR / "viewer_cards.json"
 SKY_BLEND = 0.8          # 0 = PaCMAP's own shape, 1 = a perfectly even ellipse
 SKY_ASPECT = 1.5         # the target ellipse's width over its height: a wide screen
 SKY_ITERS = 400          # slides; the layout stops changing visibly well before this

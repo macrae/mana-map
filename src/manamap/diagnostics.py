@@ -1,7 +1,7 @@
 """THE DIAGNOSTICS BOARD'S ONE READ (roadmap Epic 8, 2026-12-09).
 
 `viz/jarvis.html` is local only: `manamap serve` answers it at `/api/diagnostics`, and the
-site build (`site.LOCAL_ONLY`) never ships it. This assembles, from files already on disk:
+site build ships only the card viewer (`site.plan`), so it never ships. This assembles, from files already on disk:
 
 - jobs: the live `.progress/` job tree the band draws (running, finished, failed, and a
   heartbeat that stopped), with each job's children nested under its `parent`;

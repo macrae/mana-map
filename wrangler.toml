@@ -1,6 +1,6 @@
-# Cloudflare Pages: the public Mana Map (roadmap 6.2, 2026-12-09).
-# Static and LLM-free: `make site` builds dist/ from viz/ and the data the pages read,
-# and `make deploy` publishes it. No Functions, no secrets, nothing that calls a model.
+# NOT IN USE (2026-12-09). The public Mana Map is now the card viewer alone, built by
+# `make site` into dist/manamap/ for seanmacrae.com/manamap/. How that folder reaches
+# Cloudflare is the next step and is not decided here; this file's old Pages project
+# published the whole bench and must not be deployed. See docs/hosting.md.
 name = "manamap"
-pages_build_output_dir = "dist"
 compatibility_date = "2026-12-01"

@@ -201,11 +201,11 @@ serve:  ## Serve the map, the deck pages and the handbooks (PORT=8000 by default
 jarvis:  ## Start a Claude Code session that is Jarvis until you exit (tools/jarvis)
 	@tools/jarvis
 
-# THE PUBLIC SITE (2026-12-09, roadmap 6.2): static, LLM-free, on Cloudflare Pages.
-# `site` builds dist/ (src/manamap/site.py); `deploy` publishes it (wrangler, after a
-# one-time `npx wrangler login`); `site-check` HEADs every shipped file at SITE_URL.
-CF_PROJECT ?= manamap
-SITE_URL   ?= https://manamap.seanmacrae.com
+# THE PUBLIC SITE (2026-12-09): the card viewer and its data, nothing else, built for
+# seanmacrae.com/manamap/. `site` builds and audits dist/manamap/ (src/manamap/site.py);
+# `site-check` HEADs every shipped file at SITE_URL. `deploy` is not wired to the new
+# address yet and refuses (docs/hosting.md).
+SITE_URL   ?= https://seanmacrae.com
 NIGHTLY_PLIST := $(HOME)/Library/LaunchAgents/com.manamap.nightly.plist
 
 nightly-install:  ## Schedule `manamap pilot nightly --notify` daily at 06:30 (launchd; a STANDING job — ask first)
@@ -219,11 +219,13 @@ nightly-uninstall:  ## Remove the nightly launchd job
 	launchctl bootout gui/$$(id -u) $(NIGHTLY_PLIST) 2>/dev/null || true
 	rm -f $(NIGHTLY_PLIST)
 
-site:  ## Build the public site into dist/ (viz/ + the data the pages read, nothing over 25 MiB)
+site:  ## Build the public site into dist/manamap/: the card viewer and its five data files, audited
 	$(PY) -m manamap.site
 
-deploy: site  ## Build and publish dist/ to Cloudflare Pages (CF_PROJECT=manamap); ask before running
-	npx wrangler pages deploy dist --project-name=$(CF_PROJECT) --branch=main
+deploy:  ## NOT WIRED: publishing to seanmacrae.com/manamap/ is the next step, on the pilot's word
+	@echo "deploy is not wired yet. The site is now the viewer alone, built for"
+	@echo "seanmacrae.com/manamap/ (make site). The old target published the whole bench to a"
+	@echo "Pages project, so it was removed. See docs/hosting.md."; exit 1
 
 site-check:  ## Every file in dist/ answers 200 at SITE_URL (run after a deploy)
 	$(PY) -m manamap.site check $(SITE_URL)

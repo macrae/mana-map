@@ -34,6 +34,8 @@ STEPS = [
     # Depends on embeddings, synergy, obsolescence AND card-roles, so it has to come
     # after all of them — it is the last producer in the chain.
     ("viz-index", "manamap.export.viz_index", "Step 14: Discovery index + neighbour tables"),
+    # The public viewer's card file (2026-12-09): the fields `viz/viewer/` draws, nothing more.
+    ("viewer-cards", "manamap.export.viewer_cards", "Step 14b: The public viewer's card file"),
     # The only step that writes no artifact — it reports embedding quality against a
     # hand-authored golden set. Last so a full run ends by saying whether the thing it
     # just spent an hour training actually represents similarity.

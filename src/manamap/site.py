@@ -1,25 +1,25 @@
-"""The public site, built: `dist/` from `viz/` and the `data/` the pages read (roadmap 6.2).
+"""The public site, built: `dist/manamap/`, the card viewer and the data it reads.
 
-The site is static and LLM-free by construction: no chat, no `/api`, nothing that
-calls a model. Two rules decide what ships:
+WHAT IS PUBLISHED IS THE VIEWER AND NOTHING ELSE (the pilot, 2026-12-09). Mana Map on the
+web is a card-embedding viewer over a static database: search cards, link cards, walk
+paths, explore combos. The workbench, the fleet, the deck and branch pages, Curate, the
+old Atlas and Jarvis's board are the pilot's own bench and stay on this machine. So:
 
-  * THE PAGES SAY WHAT THEY READ. The top-level data files are the ones `mana-map.js`
-    registers as `DATA_BASE + '<file>'`, read out of the source rather than listed
-    here, so a file the page starts fetching ships without a second edit. Beside
-    them, the folders the pages fetch from by path: `decks/`, `fleet/`, and
-    `eval/space_projections.json`. Inside `decks/`, only TRACKED files, and never a
-    deck's `sim/` or `experiments/` (Forge run records, up to 15 MB each, that no
-    page reads).
-  * NO FILE OVER THE HOST'S CAP. Cloudflare Pages refuses an asset over 25 MiB.
-    A JSON OBJECT over the cap is split by key into parts with a small manifest
-    (`<name>.parts.json`); the page reads the parts when the whole file 404s
-    (`mana-map.js`, `loadSynergyGraph`). Anything else over the cap fails the build
-    rather than shipping a site with a hole in it.
+  * THE PAGES are the tracked files under `viz/viewer/`: one page, d3 and the two
+    typefaces beside it.
+  * THE DATA is `DATA_FILES`, five corpus files. No `data/decks`, no `data/fleet`.
+    A test holds the list to the fetches the page makes, both ways.
+  * THE ADDRESS is seanmacrae.com/manamap/ (`MOUNT`), so the build is `dist/manamap/`
+    and every path inside it is relative. The page reads `../../data/` in the repo and
+    `data/` when built; the build rewrites that one line and refuses if it is not there.
+  * `audit` READS THE BUILT FILES and names anything that would break the boundary: a
+    file nobody planned, a call to `/api`, browser storage, a path out of the folder, a
+    link to a private page, or a request to a host that is not on `HOSTS`. `build` fails
+    on any finding, so a site that crosses the line is never left in `dist/`.
 
-`make site` builds; `make deploy` builds and publishes with wrangler.
+`make site` builds. Publishing is a separate step on the pilot's word (`docs/hosting.md`).
 """
 
-import json
 import re
 import shutil
 import subprocess
@@ -27,25 +27,32 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 DIST = ROOT / "dist"
-#: Cloudflare Pages' per-asset limit.
+#: Where the viewer lives in the repo, and the folder it is served from.
+VIEWER = "viz/viewer"
+MOUNT = "manamap"
+#: The corpus files the viewer fetches. Nothing else under data/ is published.
+DATA_FILES = ("viewer_cards.json", "sky_ability.json", "regions_ability.json",
+              "neighbours.bin", "combo_index.json")
+#: The one line that differs between the repo and the built site.
+DATA_LINE = ("const DATA = '../../data/';", "const DATA = 'data/';")
+#: The host's per-file limit (Cloudflare static assets: 25 MiB).
 MAX_BYTES = 25 * 1024 * 1024
-#: Split a large object into parts comfortably under the cap.
-PART_BYTES = 20 * 1024 * 1024
-#: Folders under data/ the pages fetch by path, and single files beside them.
-DATA_DIRS = ("decks", "fleet")
-DATA_FILES = ("eval/space_projections.json", "outclassed/validated.json")
-#: Never shipped from inside a deck: run records no page reads.
-DECK_SKIP = re.compile(r"(^|/)(sim|experiments)/")
-#: LOCAL ONLY: the diagnostics board reads `manamap serve`'s /api/diagnostics (jobs on
-#: this machine, agent timings) and the public site is LLM-free and API-free, so it
-#: never ships (roadmap Epic 8).
-LOCAL_ONLY = frozenset({"viz/jarvis.html", "viz/js/jarvis-board.js", "viz/css/jarvis-board.css"})
-
-
-def registered_files(source=None):
-    """The top-level data files the Atlas registers (`DATA_BASE + '<file>'`)."""
-    text = (source or (ROOT / "viz" / "js" / "mana-map.js")).read_text(encoding="utf-8")
-    return sorted(set(re.findall(r"DATA_BASE \+ '([^'/]+\.[a-z]+)'", text)))
+#: Outside hosts the built pages may name: card pictures come from Scryfall.
+HOSTS = frozenset({"api.scryfall.com"})
+#: Text a built page may not contain, and why. Third-party code in vendor/ is not read:
+#: it is a pinned library, and it names storage and URLs in ways the page never calls.
+FORBIDDEN = (
+    # A path, not a host: `//api.scryfall.com` is the picture host, `/api/…` is `manamap serve`.
+    (re.compile(r"(?<![/\w])/api\b(?!\.)"), "calls the local API"),
+    (re.compile(r"localStorage|sessionStorage|indexedDB|document\.cookie"),
+     "keeps something in the visitor's browser"),
+    (re.compile(r"\.\./"), "reaches outside the site's folder"),
+    (re.compile(r"data/(decks|fleet|pods|opponents|queue|outclassed)\b"), "reads the pilot's bench data"),
+    (re.compile(r"\b(workbench|deck|branch|fleet|library|jarvis|spaces)\.html"),
+     "links to a private page"),
+)
+URL = re.compile(r"https?://([A-Za-z0-9.-]+)")
+AUDITED = {".html", ".css", ".js"}
 
 
 def tracked(prefix):
@@ -55,87 +62,72 @@ def tracked(prefix):
 
 
 def plan():
-    """Every (source, dest-relative) pair the site ships, before any splitting."""
-    pairs = [(ROOT / "index.html", "index.html")]
-    pairs += [(ROOT / p, p) for p in tracked("viz") if p not in LOCAL_ONLY]
-    for name in registered_files():
-        pairs.append((ROOT / "data" / name, f"data/{name}"))
-    for rel in DATA_FILES:
-        pairs.append((ROOT / "data" / rel, f"data/{rel}"))
-    for d in DATA_DIRS:
-        for p in tracked(f"data/{d}"):
-            if d == "decks" and DECK_SKIP.search(p[len("data/decks/"):]):
-                continue
-            pairs.append((ROOT / p, p))
+    """Every (source, dest-relative) pair the site ships."""
+    pairs = [(ROOT / p, f"{MOUNT}/{p[len(VIEWER) + 1:]}") for p in tracked(VIEWER)]
+    pairs += [(ROOT / "data" / name, f"{MOUNT}/data/{name}") for name in DATA_FILES]
     return pairs
 
 
-def split_object(doc, part_bytes=None):
-    """Split a JSON object by key into dicts each serialising under `part_bytes`
-    (default `PART_BYTES`, read at call time)."""
-    part_bytes = PART_BYTES if part_bytes is None else part_bytes
-    parts, cur, size = [], {}, 2
-    for key, value in doc.items():
-        piece = len(json.dumps({key: value}, separators=(",", ":"), ensure_ascii=False)
-                    .encode("utf-8"))
-        if cur and size + piece > part_bytes:
-            parts.append(cur)
-            cur, size = {}, 2
-        cur[key] = value
-        size += piece
-    if cur:
-        parts.append(cur)
-    return parts
+def page_fetches(html=None):
+    """The data files the viewer page asks for (`DATA + '<file>'`), read from its source."""
+    text = (html or (ROOT / VIEWER / "index.html")).read_text(encoding="utf-8")
+    return sorted(set(re.findall(r"DATA \+ '([^']+)'", text)))
 
 
-def write_parts(src, dest):
-    """Write `dest`'s parts and manifest instead of `dest`. Returns the part names."""
-    doc = json.loads(src.read_text(encoding="utf-8"))
-    if not isinstance(doc, dict):
-        raise SystemExit(f"{src.name} is over {MAX_BYTES} bytes and not a JSON object — "
-                         f"it cannot be split by key; shrink it or host it elsewhere")
-    stem = dest.name[:-len(".json")]
-    names = []
-    for i, part in enumerate(split_object(doc)):
-        name = f"{stem}.part{i}.json"
-        (dest.parent / name).write_text(json.dumps(part, separators=(",", ":"),
-                                                   ensure_ascii=False), encoding="utf-8")
-        names.append(name)
-    (dest.parent / f"{stem}.parts.json").write_text(
-        json.dumps({"source": dest.name, "parts": names}), encoding="utf-8")
-    return names
+def audit(dist=DIST, planned=None):
+    """Every way the built site crosses the public boundary, as readable lines. Empty = clean."""
+    planned = {rel for _, rel in plan()} if planned is None else set(planned)
+    found = []
+    for path in sorted(p for p in dist.rglob("*") if p.is_file()):
+        rel = path.relative_to(dist).as_posix()
+        if rel not in planned:
+            found.append(f"{rel}: not a file the site plans to ship")
+        if path.stat().st_size > MAX_BYTES:
+            found.append(f"{rel}: {path.stat().st_size:,} bytes, over the {MAX_BYTES:,}-byte cap")
+        if path.suffix not in AUDITED or "/vendor/" in f"/{rel}":
+            continue
+        text = path.read_text(encoding="utf-8")
+        for pattern, why in FORBIDDEN:
+            hit = pattern.search(text)
+            if hit:
+                found.append(f"{rel}: {why} ({hit.group(0)!r})")
+        for host in sorted(set(URL.findall(text)) - HOSTS):
+            found.append(f"{rel}: names an outside host ({host})")
+    return found
 
 
 def build(dist=DIST, echo=print):
-    """Build the site into `dist` (replaced). Returns a summary dict."""
+    """Build the site into `dist` (replaced) and audit it. Returns a summary dict."""
     if dist.exists():
         shutil.rmtree(dist)
-    files, total, split = 0, 0, {}
-    for src, rel in plan():
+    pairs = plan()
+    if not any(rel == f"{MOUNT}/index.html" for _, rel in pairs):
+        raise SystemExit(f"{VIEWER}/index.html is not tracked — there is no page to publish")
+    total = 0
+    for src, rel in pairs:
         if not src.exists():
             raise SystemExit(f"the site needs {rel} and it does not exist — run the "
                              f"step that makes it, or stop the page from fetching it")
         dest = dist / rel
         dest.parent.mkdir(parents=True, exist_ok=True)
-        size = src.stat().st_size
-        if size > MAX_BYTES:
-            if src.suffix != ".json":
-                raise SystemExit(f"{rel} is {size:,} bytes, over the {MAX_BYTES:,}-byte "
-                                 f"cap, and only a JSON object can be split")
-            split[rel] = write_parts(src, dest)
-            files += len(split[rel]) + 1
-            total += sum((dest.parent / n).stat().st_size for n in split[rel])
-            continue
-        shutil.copyfile(src, dest)
-        files += 1
-        total += size
-    biggest = max((p.stat().st_size for p in dist.rglob("*") if p.is_file()), default=0)
-    assert biggest <= MAX_BYTES, "a file over the cap reached dist/"
-    summary = {"files": files, "bytes": total, "split": split, "largest": biggest}
-    echo(f"SITE — {files:,} files, {total / 1e6:,.1f} MB in {dist.relative_to(ROOT)}/; "
-         f"largest {biggest / 1e6:.1f} MB (cap {MAX_BYTES / 1e6:.1f} MB)")
-    for rel, names in split.items():
-        echo(f"  split {rel} into {len(names)} part(s) + a manifest")
+        if rel == f"{MOUNT}/index.html":
+            text = src.read_text(encoding="utf-8")
+            if text.count(DATA_LINE[0]) != 1:
+                raise SystemExit(f"{VIEWER}/index.html must say {DATA_LINE[0]!r} exactly once; "
+                                 f"the build rewrites that line to read the site's own data/")
+            dest.write_text(text.replace(*DATA_LINE), encoding="utf-8")
+        else:
+            shutil.copyfile(src, dest)
+        total += dest.stat().st_size
+    found = audit(dist, {rel for _, rel in pairs})
+    if found:
+        shutil.rmtree(dist)
+        raise SystemExit("the built site crosses the public boundary; nothing was left in "
+                         f"{dist.name}/:\n  " + "\n  ".join(found))
+    biggest = max(p.stat().st_size for p in dist.rglob("*") if p.is_file())
+    summary = {"files": len(pairs), "bytes": total, "largest": biggest}
+    echo(f"SITE — {len(pairs)} files, {total / 1e6:,.1f} MB in {dist.name}/{MOUNT}/; "
+         f"largest {biggest / 1e6:.1f} MB (cap {MAX_BYTES / 1e6:.1f} MB); audit clean")
     return summary
 
 

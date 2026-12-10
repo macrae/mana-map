@@ -1,16 +1,15 @@
 <!DOCTYPE html>
-<!-- PROTOTYPE (2026-12-09): the PUBLIC Mana Map — a card-embedding viewer and nothing else.
-     Static data only (viz_index, the projection, neighbours.bin, regions, the combo index).
-     No decks, no fleet, no /api, no storage of any kind: reload and it has forgotten you.
-     One mode: arrive, look, walk. Untracked until the pilot has reacted to it. -->
+<!-- THE PUBLIC MANA MAP (2026-12-09): a card-embedding viewer and nothing else.
+     Static data only: the card file, the sky, the regions, the neighbour table, the combo index.
+     No decks, no fleet, no server calls, no storage of any kind: reload and it has forgotten you.
+     Everything it runs is in this folder (d3 in vendor/, the typefaces in fonts/); the only
+     outside request is a card's picture from Scryfall. `manamap.site` builds and audits it. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mana Map</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="fonts/fonts.css" rel="stylesheet">
 <style>
 :root{
   --void:#000; --ink:#efe6cf; --dim:#8d8672; --faint:#4a4638; --rule:rgba(239,230,207,.14);
@@ -155,15 +154,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 <div id="tip" class="glass"><div class="nm"></div><div class="ty caps"></div><img alt=""></div>
 <div id="boot"><div>Mana <i style="color:var(--gold)">Map</i><small class="caps" id="bootmsg">charting 34,964 cards</small></div></div>
 
-<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+<script src="vendor/d3.min.js"></script>
 <script>
 (() => {
 'use strict';
 const DATA = '../../data/';
-// The map must be the SAME space the neighbours are drawn from, or every line crosses the sky.
-// ?layout=raw draws PaCMAP's own packed islands, to compare with the spread sky.
-const LAYOUT = new URLSearchParams(location.search).get('layout') || 'sky';
-const SPACE = new URLSearchParams(location.search).get('space') || 'ability';
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -206,14 +201,20 @@ function neighbours(row, relation) {
 }
 
 Promise.all([
-  fetch(DATA + 'projection_2d_' + SPACE + '.json').then(r => r.json()),
-  fetch(DATA + 'regions_' + SPACE + '.json').then(r => r.json()),
+  // The cards: six parallel lists in corpus order (`manamap viewer-cards`).
+  fetch(DATA + 'viewer_cards.json').then(r => r.json()),
+  // The regions and the neighbours come from the function space, and so does the sky: a map in
+  // any other space sends every neighbour line across the screen.
+  fetch(DATA + 'regions_ability.json').then(r => r.json()),
   fetch(DATA + 'neighbours.bin').then(r => r.arrayBuffer()),
   // The sky: the same map spread into an even, wide layout (`manamap spread`), row for row.
-  LAYOUT === 'raw' || SPACE !== 'ability' ? null : fetch(DATA + 'sky_ability.json').then(r => r.ok ? r.json() : null).catch(() => null),
-]).then(([proj, reg, buf, sky]) => {
-  const xy = sky && sky.xy.length === 2 * proj.length ? sky.xy : null;
-  if (xy) proj.forEach((d, i) => { d.x = xy[2 * i]; d.y = xy[2 * i + 1]; });
+  fetch(DATA + 'sky_ability.json').then(r => r.json()),
+]).then(([C, reg, buf, sky]) => {
+  // Cards and positions are joined by row, so they must come from one projection.
+  if (sky.xy.length !== 2 * C.n.length || sky.meta.source_sha256 !== C.meta.source_sha256) {
+    $('bootmsg').textContent = 'the card file and the sky are out of step'; return;
+  }
+  const xy = sky.xy, proj = C.n.map((n, i) => ({ n, t: C.t[i], mc: C.mc[i], o: C.o[i], c: C.c[i], er: C.er[i], x: xy[2 * i], y: xy[2 * i + 1] }));
   let maxRank = 1;
   proj.forEach(d => { if (d.er > maxRank) maxRank = d.er; });
   cards = proj.map((d, i) => {
@@ -222,7 +223,7 @@ Promise.all([
     // Diffraction spikes, as a telescope's optics put on its brightest stars: more points the
     // better known the card (top 2,000 four, top 300 six, top 30 eight). Unranked cards get none.
     const pts = !d.er ? 0 : d.er <= 30 ? 8 : d.er <= 300 ? 6 : d.er <= 2000 ? 4 : 0;
-    return { i, x: d.x, y: -d.y, n: d.n, t: d.t || d.s, o: d.o || '', mc: d.mc || '', c: d.c, pop, pts,
+    return { i, x: d.x, y: -d.y, n: d.n, t: d.t, o: d.o, mc: d.mc, c: d.c, pop, pts,
              col: colourOf(d.c), tw: Math.random() * 6.283 };
   });
   cards.forEach(d => byName.set(d.n.toLowerCase(), d.i));
@@ -231,7 +232,7 @@ Promise.all([
   const mem = reg.membership || {};
   cards.forEach(d => { d.l0 = mem.l0 ? mem.l0[d.i] : -1; d.l1 = mem.l1 ? mem.l1[d.i] : -1; d.l2 = mem.l2 ? mem.l2[d.i] : -1; });
   // The stars moved, so each region's name sits where the sky file puts it: among its own members.
-  if (xy) regions.forEach(r => { const c = sky.regions[r.id]; if (c) { r.cx = c[0]; r.cy = -c[1]; } });
+  regions.forEach(r => { const c = sky.regions[r.id]; if (c) { r.cx = c[0]; r.cy = -c[1]; } });
   nb = decode(buf);
   $('count').textContent = cards.length.toLocaleString() + ' cards · ' + regions.filter(r => r.level === 0).length + ' regions';
   resize(); home(0);
@@ -262,7 +263,7 @@ function flyTo(x, y, span, ms) {
   const t = d3.zoomIdentity.translate(usable / 2, H / 2).scale(k).translate(-(cx0 + x * base), -(cy0 + y * base));
   d3.select(canvas).transition().duration(REDUCED ? 0 : (ms == null ? 1400 : ms)).ease(d3.easeCubicInOut).call(zoom.transform, t);
 }
-function home(ms) { flyTo(0, 0, LAYOUT === 'raw' ? 50 : 24, ms); }
+function home(ms) { flyTo(0, 0, 24, ms); }
 function frameRows(rows, ms) {
   let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
   rows.forEach(r => { const d = cards[r]; x0 = Math.min(x0, d.x); x1 = Math.max(x1, d.x); y0 = Math.min(y0, d.y); y1 = Math.max(y1, d.y); });

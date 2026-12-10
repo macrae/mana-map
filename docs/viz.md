@@ -2573,7 +2573,7 @@ a pair counted twice).
   figures `manamap pilot sla-report` prints.
 
 A missing source says so (`absent`) rather than drawing an empty panel. **It never ships**:
-`site.LOCAL_ONLY` drops the page, its script and stylesheet from `dist/`, the shell shows its link
+the site build ships only `viz/viewer/` (`site.plan`), so the page, its script and stylesheet never reach `dist/`, the shell shows its link
 only on localhost, and without a server the page says it is local only. Inline cards and chat are
 January's (roadmap). Tests: `tests/test_diagnostics.py` (the read; the site exclusion, meaningful only
 once the files are tracked) and `tests/test_viz_jarvis_board.py` (the page draws what the server read).
