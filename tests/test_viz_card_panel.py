@@ -217,7 +217,9 @@ def test_obsolescence_appears_once_under_its_button(page):
     n = min(len(entry["compare_with"]), config.NEIGHBOURS_K_OBSOLETE)
     assert n >= 1, "the fixture card has no outclassed-by entry left to test"
     assert r["button"] == str(n) and r["items"] == n, (n, r)
-    assert f"Compare the {n}" in r["summary"] or (n == 1 and "Compare" in r["summary"]), r["summary"]
+    # The fold names how many it holds (its wording changed when the rules-checked
+    # records joined it, 2026-12-09 — the count is the behaviour, not the phrase).
+    assert str(n) in r["summary"], r["summary"]
     assert r["strength"], "the strength the comparison uniquely carries is gone"
     assert "Compare with" not in r["html"], "the separate Compare-with box is back"
     # It opens with a real click on its summary.
