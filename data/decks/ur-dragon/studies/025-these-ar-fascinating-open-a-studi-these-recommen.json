@@ -53,7 +53,7 @@
   "slug_name": "these-ar-fascinating-open-a-studi-these-recommen",
   "facts": [
     {
-      "id": "S-fb0caa7d-01",
+      "id": "S-6f97e175-01",
       "kind": "record",
       "text": "7 game(s): 3W 4L; how they ended: won 3, mana-drought 2, politics 2",
       "tier": "data",
@@ -66,7 +66,7 @@
       }
     },
     {
-      "id": "S-fb0caa7d-02",
+      "id": "S-6f97e175-02",
       "kind": "deckcheck",
       "text": "DeckCheck bracket 3 score 35/96 as of 2026-10-18",
       "tier": "data",
@@ -75,15 +75,43 @@
       "figure": 35
     },
     {
-      "id": "S-fb0caa7d-03",
+      "id": "S-6f97e175-03",
       "kind": "oracle",
-      "text": "Legendary Creature — Lizard Warlock · {1}{B}{R} — Menace {T}: Add two mana in any combination of colors. Spend this mana only to cast Dragon creature spells. Once during each of your turns, you may cast a Dragon creature spell from your graveyard. Whenever you cast a Dragon creature spell from your graveyard, it gains \"When this creature dies, exil",
+      "text": "Legendary Creature — Lizard Warlock · {1}{B}{R} — Menace | {T}: Add two mana in any combination of colors. Spend this mana only to cast Dragon creature spells. | Once during each of your turns, you may cast a Dragon creature spell from your graveyard. | Whenever you cast a Dragon creature spell from your graveyard, it gains \"When this creature dies",
       "tier": "data",
-      "source": "cards.csv",
+      "source": "cards.json",
       "card": "Rivaz of the Claw"
     },
     {
-      "id": "S-fb0caa7d-04",
+      "id": "S-6f97e175-04",
+      "kind": "decision",
+      "text": "decision 016 amend `spirit-v1` (2026-12-08): pilot 2026-11-28: 'yes, open the study and propose it as v1.4.0' -- still reigning hell fire; Call the Spirit Dragons for the indestructible piece and the five-",
+      "tier": "coach",
+      "source": "decisions.jsonl",
+      "card": "Rivaz of the Claw",
+      "as_of": "2026-12-08"
+    },
+    {
+      "id": "S-6f97e175-05",
+      "kind": "staged",
+      "text": "staged 2026-12-08: Skyshroud Claim → Rivaz of the Claw — pilot 2026-12-08: 'yes,  Rivaz for Skyshroud Claim' (study 025)",
+      "tier": "coach",
+      "source": "branches/spirit-v1/branch.json",
+      "card": "Rivaz of the Claw",
+      "as_of": "2026-12-08"
+    },
+    {
+      "id": "S-6f97e175-06",
+      "kind": "price",
+      "text": "$0.78 NM ((DMU) 215) as of 2026-12-08",
+      "tier": "data",
+      "source": "prices.json",
+      "card": "Rivaz of the Claw",
+      "as_of": "2026-12-08",
+      "figure": 0.78
+    },
+    {
+      "id": "S-6f97e175-07",
       "kind": "neighbours",
       "text": "nearest in-deck by function: Delighted Halfling (0.94), Birds of Paradise (0.94), Bloom Tender (0.94)",
       "tier": "data",
@@ -105,7 +133,7 @@
       ]
     },
     {
-      "id": "S-fb0caa7d-05",
+      "id": "S-6f97e175-08",
       "kind": "coverage",
       "text": "goldfish: seen",
       "tier": "data",
@@ -114,11 +142,12 @@
       "state": "seen",
       "channels": [
         "bodies",
+        "combat",
         "mana"
       ]
     },
     {
-      "id": "S-fb0caa7d-06",
+      "id": "S-6f97e175-09",
       "kind": "oracle",
       "text": "Legendary Creature — Dragon Avatar · {W}{U}{B}{R}{G} — Flying {2}: Search your library for a Dragon permanent card and put it into your graveyard. If you do, Scion of the Ur-Dragon becomes a copy of that card until end of turn. Then shuffle.",
       "tier": "data",
@@ -126,7 +155,7 @@
       "card": "Scion of the Ur-Dragon"
     },
     {
-      "id": "S-fb0caa7d-07",
+      "id": "S-6f97e175-10",
       "kind": "neighbours",
       "text": "nearest in-deck by function: Sarkhan's Triumph (0.97), Enlightened Tutor (0.97), Nature's Lore (0.92)",
       "tier": "data",
@@ -148,7 +177,7 @@
       ]
     },
     {
-      "id": "S-fb0caa7d-08",
+      "id": "S-6f97e175-11",
       "kind": "coverage",
       "text": "goldfish: dark (channels off: recursion)",
       "tier": "data",
@@ -160,7 +189,21 @@
       ]
     },
     {
-      "id": "S-fb0caa7d-09",
+      "id": "S-6f97e175-12",
+      "kind": "lane",
+      "text": "lane forge-deferred (large, 20 in / 20 out): 20 cards in: an overhaul. Judgment, with the goldfish profile as directional evidence; the real-game test waits for a trusted Forge (Story 2.4); the goldfish is blind to Ziatora's Proving Ground: argue their value in words, never read it as no change",
+      "tier": "data",
+      "source": "lane.assess",
+      "lane": "forge-deferred",
+      "size": "large",
+      "figure": {
+        "killed by T10": 1216,
+        "damage @T10": 66,
+        "extra cards by T8": 68
+      }
+    },
+    {
+      "id": "S-6f97e175-13",
       "kind": "decision",
       "text": "decision 010 propose (2026-11-28): pilot 2026-11-28: 'yes, open the study and propose it as v1.4.0' -- still reigning hell fire; Call the Spirit Dragons for the indestructible piece and the five-",
       "tier": "coach",
@@ -168,7 +211,7 @@
       "as_of": "2026-11-28"
     },
     {
-      "id": "S-fb0caa7d-10",
+      "id": "S-6f97e175-14",
       "kind": "decision",
       "text": "decision 011 amend (2026-11-28): pilot 2026-11-28: 'yes, open the study and propose it as v1.4.0' -- still reigning hell fire; Call the Spirit Dragons for the indestructible piece and the five-",
       "tier": "coach",
@@ -176,7 +219,7 @@
       "as_of": "2026-11-28"
     },
     {
-      "id": "S-fb0caa7d-11",
+      "id": "S-6f97e175-15",
       "kind": "decision",
       "text": "decision 012 amend (2026-11-28): pilot 2026-11-28: 'yes, open the study and propose it as v1.4.0' -- still reigning hell fire; Call the Spirit Dragons for the indestructible piece and the five-",
       "tier": "coach",
@@ -184,7 +227,7 @@
       "as_of": "2026-11-28"
     },
     {
-      "id": "S-fb0caa7d-12",
+      "id": "S-6f97e175-16",
       "kind": "decision",
       "text": "decision 013 amend (2026-11-28): pilot 2026-11-28: 'yes, open the study and propose it as v1.4.0' -- still reigning hell fire; Call the Spirit Dragons for the indestructible piece and the five-",
       "tier": "coach",
@@ -192,7 +235,7 @@
       "as_of": "2026-11-28"
     },
     {
-      "id": "S-fb0caa7d-13",
+      "id": "S-6f97e175-17",
       "kind": "decision",
       "text": "decision 014 amend (2026-11-28): pilot 2026-11-28: 'yes, open the study and propose it as v1.4.0' -- still reigning hell fire; Call the Spirit Dragons for the indestructible piece and the five-",
       "tier": "coach",
@@ -200,9 +243,17 @@
       "as_of": "2026-11-28"
     },
     {
-      "id": "S-fb0caa7d-14",
+      "id": "S-6f97e175-18",
+      "kind": "decision",
+      "text": "decision 016 amend (2026-12-08): pilot 2026-11-28: 'yes, open the study and propose it as v1.4.0' -- still reigning hell fire; Call the Spirit Dragons for the indestructible piece and the five-",
+      "tier": "coach",
+      "source": "decisions.jsonl",
+      "as_of": "2026-12-08"
+    },
+    {
+      "id": "S-6f97e175-19",
       "kind": "goldfish_profile",
-      "text": "goldfish, 1 of 2 named card(s) read: 13 rows better, 2 worse, 6 no call over 10000 paired games. No blockers, no removal, no opponents: the rows are one input, never the call.",
+      "text": "goldfish, 1 of 2 named card(s) read: 10 rows better, 1 worse, 10 no call over 10000 paired games. No blockers, no removal, no opponents: the rows are one input, never the call.",
       "tier": "data",
       "source": "branches/spirit-v1/net_change.json",
       "instrument": "goldfish",
@@ -211,91 +262,91 @@
       "n": 10000
     },
     {
-      "id": "S-fb0caa7d-15",
+      "id": "S-6f97e175-20",
       "kind": "goldfish_row",
-      "text": "damage @T10: 75.09 -> 98.75, a change of +23.66 (+32%) [19.6813, 27.6385] — better",
+      "text": "damage @T10: 75.09 -> 104.36, a change of +29.26 (+39%) [25.2005, 33.3293] — better",
       "tier": "data",
       "source": "branches/spirit-v1/net_change.json#damage @T10",
       "instrument": "goldfish",
-      "figure": 23.6599,
+      "figure": 29.2649,
       "ci95": [
-        19.6813,
-        27.6385
+        25.2005,
+        33.3293
       ],
       "measure": "damage @T10",
       "verdict": "better"
     },
     {
-      "id": "S-fb0caa7d-16",
+      "id": "S-6f97e175-21",
       "kind": "goldfish_row",
-      "text": "killed by T10: no call — the gap of 0.001 is smaller than the 0.006 this run can resolve [-0.0036, 0.0046] — noise",
+      "text": "killed by T10: no call — the gap of 0.001 is smaller than the 0.006 this run can resolve [-0.0035, 0.0053] — noise",
       "tier": "data",
       "source": "branches/spirit-v1/net_change.json#killed by T10",
       "instrument": "goldfish",
-      "figure": 0.0005,
+      "figure": 0.0009,
       "ci95": [
-        -0.0036,
-        0.0046
+        -0.0035,
+        0.0053
       ],
       "measure": "killed by T10",
       "verdict": "noise"
     },
     {
-      "id": "S-fb0caa7d-17",
+      "id": "S-6f97e175-22",
       "kind": "goldfish_row",
-      "text": "board power @T6: no call — the gap of 0.189 is smaller than the 0.232 this run can resolve [0.0267, 0.3507] — noise",
+      "text": "board power @T6: no call — the gap of 0.102 is smaller than the 0.261 this run can resolve [-0.0803, 0.2847] — noise",
       "tier": "data",
       "source": "branches/spirit-v1/net_change.json#board power @T6",
       "instrument": "goldfish",
-      "figure": 0.1887,
+      "figure": 0.1022,
       "ci95": [
-        0.0267,
-        0.3507
+        -0.0803,
+        0.2847
       ],
       "measure": "board power @T6",
       "verdict": "noise"
     },
     {
-      "id": "S-fb0caa7d-18",
+      "id": "S-6f97e175-23",
       "kind": "goldfish_row",
-      "text": "extra cards by T8: 1.39 -> 1.75, a change of +0.36 (+26%) [0.3159, 0.4017] — better",
+      "text": "extra cards by T8: 1.39 -> 1.73, a change of +0.34 (+25%) [0.2957, 0.3885] — better",
       "tier": "data",
       "source": "branches/spirit-v1/net_change.json#extra cards by T8",
       "instrument": "goldfish",
-      "figure": 0.3588,
+      "figure": 0.3421,
       "ci95": [
-        0.3159,
-        0.4017
+        0.2957,
+        0.3885
       ],
       "measure": "extra cards by T8",
       "verdict": "better"
     },
     {
-      "id": "S-fb0caa7d-19",
+      "id": "S-6f97e175-24",
       "kind": "goldfish_row",
-      "text": "missed drop by T5: no call — the gap of 0.001 is smaller than the 0.011 this run can resolve [-0.0063, 0.0089] — noise",
+      "text": "missed drop by T5: no call — the gap of 0.003 is smaller than the 0.014 this run can resolve [-0.0129, 0.0061] — noise",
       "tier": "data",
       "source": "branches/spirit-v1/net_change.json#missed drop by T5",
       "instrument": "goldfish",
-      "figure": 0.0013,
+      "figure": -0.0034,
       "ci95": [
-        -0.0063,
-        0.0089
+        -0.0129,
+        0.0061
       ],
       "measure": "missed drop by T5",
       "verdict": "noise"
     },
     {
-      "id": "S-fb0caa7d-20",
+      "id": "S-6f97e175-25",
       "kind": "goldfish_row",
-      "text": "mulliganed: no call — the gap of 0.003 is smaller than the 0.007 this run can resolve [-0.0081, 0.0021] — noise",
+      "text": "mulliganed: no call — the gap of 0.009 is smaller than the 0.010 this run can resolve [-0.0155, -0.0021] — noise",
       "tier": "data",
       "source": "branches/spirit-v1/net_change.json#mulliganed",
       "instrument": "goldfish",
-      "figure": -0.003,
+      "figure": -0.0088,
       "ci95": [
-        -0.0081,
-        0.0021
+        -0.0155,
+        -0.0021
       ],
       "measure": "mulliganed",
       "verdict": "noise"
@@ -326,12 +377,20 @@
       "why": "no dated recon"
     }
   ],
-  "decklist_sha256": "954834b57c8c3697ddcc95ff13a4acfa54d5852817ff6aa16d6b8bd9d2acaee2",
+  "decklist_sha256": "62c20be3485b8c5e2e9e23c2c935befcce5fbd91bdb5f05c7b231b40e711577a",
   "base_decklist_sha256": "99419d5b9145729b8c8fc3fd58c8e7bc5de71e6ba5af37ba4436c0ab84525170",
   "_meta": {
     "v": 1,
-    "built_at": "2026-12-07T19:26:25-08:00",
-    "facts": 20
+    "built_at": "2026-12-10T13:38:25-08:00",
+    "facts": 25
   },
-  "decided_on_decklist_sha256": "1cf9fbe38e225461ef00bee5be6fa964e657a1d777558025ec6c5f649dfc24bb"
+  "decided_on_decklist_sha256": "1cf9fbe38e225461ef00bee5be6fa964e657a1d777558025ec6c5f649dfc24bb",
+  "lane": {
+    "lane": "forge-deferred",
+    "size": "large",
+    "reason": "20 cards in: an overhaul. Judgment, with the goldfish profile as directional evidence; the real-game test waits for a trusted Forge (Story 2.4)",
+    "blind": [
+      "Ziatora's Proving Ground"
+    ]
+  }
 }

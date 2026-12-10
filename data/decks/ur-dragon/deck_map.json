@@ -1,6 +1,6 @@
 {
   "slug": "ur-dragon",
-  "decklist_sha256": "99419d5b9145729b8c8fc3fd58c8e7bc5de71e6ba5af37ba4436c0ab84525170",
+  "decklist_sha256": "62c20be3485b8c5e2e9e23c2c935befcce5fbd91bdb5f05c7b231b40e711577a",
   "meta": {
     "space": "embeddings_cardbert.npy",
     "space_digest": "1c7fb3995420711c",
@@ -8,25 +8,15 @@
     "clustering": "average-linkage agglomerative on cosine distance, 2 levels",
     "cards": 97,
     "unresolved": [],
-    "note": "Positions are LOCAL to this deck and are not atlas positions — the deck is re-laid-out from its own cards, which is the whole point. Anything that draws this must say so.",
-    "named_by": "deck-cartographer",
-    "cartographer_notes": [
-      "city-0 is 27 cards, the deck's mass, and holds 5 of the deck's verified-line cards (Ancient Gold Dragon, Drakuseth, Lathliss, Miirym, Terror of the Peaks); with Dragon Tempest and Sneak Attack (city-1) and Panharmonicon (city-5) that is the engine on the record.",
-      "city-0-hood-0 reads half-arbitrary: Dragonlord's Servant, Dragonspeaker Shaman and Whirlwing Stormbrood enable Dragon casting (discount, flash grant), but Glorybringer (exert removal) and Twinflame Tyrant (damage doubler) do a different job; CardBERT likely grouped them on shared 'Dragon spells / Dragon' wording. Named for the three that fit.",
-      "city-0-hood-1 is ten legendary Dragons plus Goldspan; six of eleven make treasure. The split from hood-3 looks thematic (legendary vs not) more than functional.",
-      "city-5 and city-6 each have a single neighbourhood identical to the city; both left unnamed so they fall back, since a narrower name is impossible.",
-      "city-2-hood-1 puts Desolation of Smaug (a sorcery: sweeper plus four Dragon-only mana) beside two red-white lands; it belongs in the mana city on its ritual half but is the odd member of that hood.",
-      "city-3-hood-1 is all black-red producers (Blood Crypt, Dragonskull Summit, Smoldering Marsh); the split from hood-0 is by colour pair, which reads clean. Dragonskull Summit has no basic type, so the city name FETCH TARGETS is true for 14 of 15.",
-      "city-1-hood-0 includes Chaos Warp, which is removal, not a tutor; CardBERT grouped it on library-reveal wording. Membership left as measured."
-    ]
+    "note": "Positions are LOCAL to this deck and are not atlas positions — the deck is re-laid-out from its own cards, which is the whole point. Anything that draws this must say so."
   },
   "cards": [
     {
       "name": "The Ur-Dragon",
-      "x": -0.12891,
-      "y": -0.59707,
+      "x": 0.22167,
+      "y": -0.45228,
       "city": 0,
-      "hood": 1,
+      "hood": 2,
       "roles": [
         "ramp:cost-reduction",
         "threat:body"
@@ -36,8 +26,8 @@
     },
     {
       "name": "Ancient Gold Dragon",
-      "x": -0.37359,
-      "y": -0.44463,
+      "x": 0.40305,
+      "y": -0.27702,
       "city": 0,
       "hood": 3,
       "roles": [
@@ -49,10 +39,10 @@
     },
     {
       "name": "Arcane Signet",
-      "x": 0.13672,
-      "y": 0.345,
-      "city": 2,
-      "hood": 0,
+      "x": -0.37531,
+      "y": -0.3123,
+      "city": 4,
+      "hood": 3,
       "roles": [
         "ramp:rock",
         "utility:activated"
@@ -62,9 +52,9 @@
     },
     {
       "name": "Arid Mesa",
-      "x": 0.53685,
-      "y": 0.15269,
-      "city": 2,
+      "x": -0.50603,
+      "y": 0.12981,
+      "city": 4,
       "hood": 2,
       "roles": [
         "land:fetch",
@@ -75,10 +65,10 @@
     },
     {
       "name": "Asceticism",
-      "x": -0.37239,
-      "y": 0.82851,
+      "x": 0.41003,
+      "y": 0.76259,
       "city": 1,
-      "hood": 1,
+      "hood": 0,
       "roles": [
         "protection:granted",
         "protection:self"
@@ -88,10 +78,10 @@
     },
     {
       "name": "Atarka, World Render",
-      "x": -0.2169,
-      "y": -0.51756,
+      "x": 0.25826,
+      "y": -0.35499,
       "city": 0,
-      "hood": 1,
+      "hood": 2,
       "roles": [
         "threat:body",
         "wincon:combat"
@@ -100,25 +90,11 @@
       "commander": false
     },
     {
-      "name": "Atsushi, the Blazing Sky",
-      "x": -0.00592,
-      "y": -0.56779,
-      "city": 0,
-      "hood": 1,
-      "roles": [
-        "draw:impulse",
-        "ramp:treasure",
-        "threat:body"
-      ],
-      "verified": false,
-      "commander": false
-    },
-    {
       "name": "Battlefield Forge",
-      "x": 0.39553,
-      "y": 0.05163,
-      "city": 2,
-      "hood": 1,
+      "x": -0.36481,
+      "y": 0.12789,
+      "city": 4,
+      "hood": 0,
       "roles": [
         "land:untapped-dual",
         "land:utility"
@@ -128,10 +104,10 @@
     },
     {
       "name": "Birds of Paradise",
-      "x": 0.01322,
-      "y": -0.21767,
-      "city": 6,
-      "hood": 0,
+      "x": -0.15944,
+      "y": -0.45613,
+      "city": 1,
+      "hood": 1,
       "roles": [
         "ramp:dork",
         "threat:body",
@@ -141,9 +117,22 @@
       "commander": false
     },
     {
+      "name": "Black Market Connections",
+      "x": -0.16753,
+      "y": 0.66728,
+      "city": 2,
+      "hood": 1,
+      "roles": [
+        "ramp:treasure",
+        "threat:tokens"
+      ],
+      "verified": false,
+      "commander": false
+    },
+    {
       "name": "Blood Crypt",
-      "x": 0.64339,
-      "y": -0.15789,
+      "x": -0.42406,
+      "y": 0.43438,
       "city": 3,
       "hood": 1,
       "roles": [
@@ -154,9 +143,9 @@
     },
     {
       "name": "Bloodstained Mire",
-      "x": 0.54375,
-      "y": 0.21115,
-      "city": 2,
+      "x": -0.5401,
+      "y": 0.1048,
+      "city": 4,
       "hood": 2,
       "roles": [
         "land:fetch",
@@ -167,10 +156,10 @@
     },
     {
       "name": "Bloom Tender",
-      "x": 0.29785,
-      "y": 0.66635,
-      "city": 6,
-      "hood": 0,
+      "x": -0.45825,
+      "y": -0.52691,
+      "city": 1,
+      "hood": 1,
       "roles": [
         "ramp:dork",
         "threat:body",
@@ -181,10 +170,10 @@
     },
     {
       "name": "Boros Charm",
-      "x": -0.70826,
-      "y": 0.35781,
-      "city": 4,
-      "hood": 1,
+      "x": 0.72986,
+      "y": 0.11292,
+      "city": 5,
+      "hood": 0,
       "roles": [
         "protection:self",
         "removal:damage",
@@ -195,10 +184,10 @@
     },
     {
       "name": "Breaching Dragonstorm",
-      "x": -0.42741,
-      "y": -0.00338,
-      "city": 1,
-      "hood": 1,
+      "x": 0.25963,
+      "y": 0.35538,
+      "city": 2,
+      "hood": 0,
       "roles": [
         "value:etb"
       ],
@@ -207,8 +196,8 @@
     },
     {
       "name": "Breeding Pool",
-      "x": 0.6095,
-      "y": -0.19268,
+      "x": -0.34379,
+      "y": 0.44173,
       "city": 3,
       "hood": 0,
       "roles": [
@@ -218,23 +207,25 @@
       "commander": false
     },
     {
-      "name": "Canopy Vista",
-      "x": 0.59467,
-      "y": -0.07385,
-      "city": 3,
-      "hood": 0,
+      "name": "Call the Spirit Dragons",
+      "x": 0.12769,
+      "y": 0.39016,
+      "city": 2,
+      "hood": 1,
       "roles": [
-        "land:tapped"
+        "buff:counters",
+        "protection:self",
+        "wincon:alt"
       ],
       "verified": false,
       "commander": false
     },
     {
       "name": "Cavern of Souls",
-      "x": 0.47503,
-      "y": 0.26625,
-      "city": 2,
-      "hood": 0,
+      "x": -0.53401,
+      "y": -0.00696,
+      "city": 4,
+      "hood": 1,
       "roles": [
         "land:fixing",
         "land:untapped-dual"
@@ -244,9 +235,9 @@
     },
     {
       "name": "Chaos Warp",
-      "x": -0.71834,
-      "y": -0.10435,
-      "city": 1,
+      "x": 0.62561,
+      "y": -0.02133,
+      "city": 2,
       "hood": 0,
       "roles": [],
       "verified": false,
@@ -254,10 +245,10 @@
     },
     {
       "name": "Chromatic Lantern",
-      "x": 0.19168,
-      "y": 0.23814,
-      "city": 2,
-      "hood": 0,
+      "x": -0.35243,
+      "y": -0.21731,
+      "city": 4,
+      "hood": 3,
       "roles": [
         "ramp:rock",
         "utility:activated"
@@ -267,8 +258,8 @@
     },
     {
       "name": "Cinder Glade",
-      "x": 0.52803,
-      "y": -0.17916,
+      "x": -0.31365,
+      "y": 0.36987,
       "city": 3,
       "hood": 0,
       "roles": [
@@ -279,10 +270,10 @@
     },
     {
       "name": "City of Brass",
-      "x": 0.27431,
-      "y": 0.07553,
-      "city": 2,
-      "hood": 0,
+      "x": -0.35469,
+      "y": -0.09887,
+      "city": 4,
+      "hood": 1,
       "roles": [
         "land:fixing",
         "land:untapped-dual",
@@ -293,10 +284,10 @@
     },
     {
       "name": "Command Tower",
-      "x": 0.38833,
-      "y": 0.19615,
-      "city": 2,
-      "hood": 0,
+      "x": -0.45598,
+      "y": -0.14975,
+      "city": 4,
+      "hood": 1,
       "roles": [
         "land:fixing",
         "land:untapped-dual"
@@ -305,23 +296,11 @@
       "commander": false
     },
     {
-      "name": "Crux of Fate",
-      "x": 0.02814,
-      "y": 0.71768,
-      "city": 4,
-      "hood": 0,
-      "roles": [
-        "removal:sweeper"
-      ],
-      "verified": false,
-      "commander": false
-    },
-    {
       "name": "Deflecting Swat",
-      "x": -0.78692,
-      "y": 0.23078,
-      "city": 4,
-      "hood": 1,
+      "x": 0.75703,
+      "y": 0.08771,
+      "city": 5,
+      "hood": 0,
       "roles": [
         "protection:redirect"
       ],
@@ -329,25 +308,11 @@
       "commander": false
     },
     {
-      "name": "Delighted Halfling",
-      "x": 0.51616,
-      "y": 0.53081,
-      "city": 6,
-      "hood": 0,
-      "roles": [
-        "ramp:dork",
-        "threat:body",
-        "utility:activated"
-      ],
-      "verified": false,
-      "commander": false
-    },
-    {
       "name": "Desolation of Smaug",
-      "x": 0.05277,
-      "y": -0.10252,
-      "city": 2,
-      "hood": 1,
+      "x": -0.01596,
+      "y": 0.00627,
+      "city": 4,
+      "hood": 0,
       "roles": [
         "removal:damage"
       ],
@@ -356,10 +321,10 @@
     },
     {
       "name": "Dragon Tempest",
-      "x": -0.58125,
-      "y": 0.0172,
-      "city": 1,
-      "hood": 1,
+      "x": 0.39382,
+      "y": 0.41259,
+      "city": 2,
+      "hood": 0,
       "roles": [
         "removal:damage",
         "value:etb"
@@ -369,10 +334,10 @@
     },
     {
       "name": "Dragon's Hoard",
-      "x": -0.00313,
-      "y": 0.40891,
-      "city": 2,
-      "hood": 0,
+      "x": -0.37485,
+      "y": -0.39822,
+      "city": 4,
+      "hood": 3,
       "roles": [
         "ramp:rock",
         "utility:activated",
@@ -382,24 +347,11 @@
       "commander": false
     },
     {
-      "name": "Dragonlord's Servant",
-      "x": -0.61366,
-      "y": -0.17911,
-      "city": 0,
-      "hood": 0,
-      "roles": [
-        "ramp:cost-reduction",
-        "threat:body"
-      ],
-      "verified": false,
-      "commander": false
-    },
-    {
       "name": "Dragonskull Summit",
-      "x": 0.50735,
-      "y": -0.03999,
-      "city": 3,
-      "hood": 1,
+      "x": -0.39899,
+      "y": 0.23752,
+      "city": 4,
+      "hood": 0,
       "roles": [
         "land:tapped"
       ],
@@ -408,10 +360,10 @@
     },
     {
       "name": "Dragonspeaker Shaman",
-      "x": -0.62431,
-      "y": -0.10254,
+      "x": 0.59648,
+      "y": -0.12561,
       "city": 0,
-      "hood": 0,
+      "hood": 1,
       "roles": [
         "ramp:cost-reduction",
         "threat:body"
@@ -420,23 +372,22 @@
       "commander": false
     },
     {
-      "name": "Drakuseth, Maw of Flames",
-      "x": -0.25111,
-      "y": -0.58532,
-      "city": 0,
-      "hood": 1,
+      "name": "Eladamri's Call",
+      "x": 0.40466,
+      "y": 0.15349,
+      "city": 6,
+      "hood": 0,
       "roles": [
-        "removal:damage",
-        "threat:body"
+        "tutor:narrow"
       ],
-      "verified": true,
+      "verified": false,
       "commander": false
     },
     {
       "name": "Enlightened Tutor",
-      "x": -0.37015,
-      "y": 0.27408,
-      "city": 1,
+      "x": 0.39158,
+      "y": 0.0784,
+      "city": 6,
       "hood": 0,
       "roles": [
         "tutor:narrow"
@@ -446,10 +397,10 @@
     },
     {
       "name": "Exotic Orchard",
-      "x": 0.34974,
-      "y": 0.18702,
-      "city": 2,
-      "hood": 0,
+      "x": -0.42299,
+      "y": -0.11219,
+      "city": 4,
+      "hood": 1,
       "roles": [
         "land:fixing",
         "land:untapped-dual"
@@ -459,10 +410,10 @@
     },
     {
       "name": "Faeburrow Elder",
-      "x": 0.20415,
-      "y": 0.55374,
-      "city": 6,
-      "hood": 0,
+      "x": -0.35077,
+      "y": -0.49162,
+      "city": 1,
+      "hood": 1,
       "roles": [
         "ramp:dork",
         "threat:body",
@@ -473,9 +424,9 @@
     },
     {
       "name": "Farseek",
-      "x": 0.4759,
-      "y": -0.44838,
-      "city": 1,
+      "x": -0.13566,
+      "y": 0.39427,
+      "city": 6,
       "hood": 0,
       "roles": [
         "ramp:land"
@@ -485,12 +436,11 @@
     },
     {
       "name": "Firespitter Whelp",
-      "x": -0.43842,
-      "y": -0.51515,
+      "x": 0.46973,
+      "y": -0.33423,
       "city": 0,
       "hood": 3,
       "roles": [
-        "removal:damage",
         "threat:body"
       ],
       "verified": false,
@@ -498,9 +448,9 @@
     },
     {
       "name": "Flawless Maneuver",
-      "x": -0.7437,
-      "y": 0.48287,
-      "city": 4,
+      "x": 0.79041,
+      "y": 0.23038,
+      "city": 5,
       "hood": 0,
       "roles": [
         "protection:granted",
@@ -510,38 +460,27 @@
       "commander": false
     },
     {
-      "name": "Forest",
-      "x": 0.67626,
-      "y": -0.16572,
-      "city": 3,
-      "hood": 0,
-      "roles": [
-        "land:basic"
-      ],
-      "verified": false,
-      "commander": false
-    },
-    {
-      "name": "Gadrak, the Crown-Scourge",
-      "x": -0.01164,
-      "y": -0.38344,
+      "name": "Galazeth Prismari",
+      "x": 0.00634,
+      "y": -0.41695,
       "city": 0,
-      "hood": 1,
+      "hood": 0,
       "roles": [
         "ramp:dork",
         "ramp:treasure",
         "threat:body",
-        "utility:activated"
+        "utility:activated",
+        "value:etb"
       ],
       "verified": false,
       "commander": false
     },
     {
       "name": "Ganax, Astral Hunter",
-      "x": -0.0362,
-      "y": -0.34927,
+      "x": -0.0436,
+      "y": -0.43653,
       "city": 0,
-      "hood": 1,
+      "hood": 0,
       "roles": [
         "ramp:dork",
         "ramp:treasure",
@@ -553,9 +492,9 @@
     },
     {
       "name": "Garruk's Uprising",
-      "x": -0.25505,
-      "y": 0.31536,
-      "city": 1,
+      "x": 0.125,
+      "y": 0.59307,
+      "city": 2,
       "hood": 1,
       "roles": [
         "draw:engine",
@@ -566,10 +505,10 @@
     },
     {
       "name": "Gemstone Mine",
-      "x": 0.45148,
-      "y": 0.09431,
-      "city": 2,
-      "hood": 0,
+      "x": -0.45579,
+      "y": -0.01839,
+      "city": 4,
+      "hood": 1,
       "roles": [
         "land:fixing",
         "land:untapped-dual",
@@ -580,9 +519,9 @@
     },
     {
       "name": "Generous Gift",
-      "x": -0.03004,
-      "y": 0.80951,
-      "city": 4,
+      "x": 0.0572,
+      "y": 0.76009,
+      "city": 5,
       "hood": 0,
       "roles": [
         "removal:spot",
@@ -593,23 +532,23 @@
     },
     {
       "name": "Glorybringer",
-      "x": -0.39332,
-      "y": -0.40876,
+      "x": 0.43259,
+      "y": -0.28227,
       "city": 0,
-      "hood": 0,
+      "hood": 1,
       "roles": [
         "removal:damage",
         "threat:body"
       ],
-      "verified": false,
+      "verified": true,
       "commander": false
     },
     {
       "name": "Goldspan Dragon",
-      "x": -0.07583,
-      "y": -0.33369,
+      "x": -0.0193,
+      "y": -0.37117,
       "city": 0,
-      "hood": 1,
+      "hood": 0,
       "roles": [
         "ramp:dork",
         "ramp:treasure",
@@ -620,9 +559,23 @@
       "commander": false
     },
     {
+      "name": "Haven of the Spirit Dragon",
+      "x": -0.47275,
+      "y": -0.02055,
+      "city": 4,
+      "hood": 1,
+      "roles": [
+        "land:fixing",
+        "land:untapped-dual",
+        "land:utility"
+      ],
+      "verified": false,
+      "commander": false
+    },
+    {
       "name": "Hellkite Courser",
-      "x": -0.25235,
-      "y": -0.42595,
+      "x": 0.23513,
+      "y": -0.28437,
       "city": 0,
       "hood": 3,
       "roles": [
@@ -633,23 +586,10 @@
       "commander": false
     },
     {
-      "name": "Herald's Horn",
-      "x": -0.29806,
-      "y": 0.55637,
-      "city": 5,
-      "hood": 0,
-      "roles": [
-        "payoff:typal",
-        "ramp:cost-reduction"
-      ],
-      "verified": false,
-      "commander": false
-    },
-    {
       "name": "Heroic Intervention",
-      "x": -0.62815,
-      "y": 0.62816,
-      "city": 4,
+      "x": 0.72342,
+      "y": 0.40524,
+      "city": 5,
       "hood": 0,
       "roles": [
         "protection:self"
@@ -659,10 +599,10 @@
     },
     {
       "name": "Ignoble Hierarch",
-      "x": 0.23785,
-      "y": 0.6495,
-      "city": 6,
-      "hood": 0,
+      "x": -0.33273,
+      "y": -0.5987,
+      "city": 1,
+      "hood": 1,
       "roles": [
         "buff:pump",
         "ramp:dork",
@@ -673,9 +613,21 @@
       "commander": false
     },
     {
+      "name": "Inspiring Vantage",
+      "x": -0.30816,
+      "y": 0.16424,
+      "city": 4,
+      "hood": 0,
+      "roles": [
+        "land:tapped"
+      ],
+      "verified": false,
+      "commander": false
+    },
+    {
       "name": "Island",
-      "x": 0.66572,
-      "y": -0.24886,
+      "x": -0.40555,
+      "y": 0.47413,
       "city": 3,
       "hood": 0,
       "roles": [
@@ -686,8 +638,8 @@
     },
     {
       "name": "Lathliss, Dragon Queen",
-      "x": -0.2935,
-      "y": -0.5804,
+      "x": 0.31781,
+      "y": -0.43682,
       "city": 0,
       "hood": 2,
       "roles": [
@@ -700,9 +652,9 @@
     },
     {
       "name": "Lightning Greaves",
-      "x": -0.47281,
-      "y": 0.71054,
-      "city": 5,
+      "x": 0.62161,
+      "y": 0.54406,
+      "city": 1,
       "hood": 0,
       "roles": [
         "buff:attached",
@@ -713,10 +665,10 @@
     },
     {
       "name": "Maelstrom of the Spirit Dragon",
-      "x": 0.35981,
-      "y": 0.16809,
-      "city": 2,
-      "hood": 0,
+      "x": -0.40999,
+      "y": -0.07483,
+      "city": 4,
+      "hood": 1,
       "roles": [
         "land:fixing",
         "land:untapped-dual",
@@ -727,10 +679,10 @@
     },
     {
       "name": "Mana Confluence",
-      "x": 0.34385,
-      "y": 0.19846,
-      "city": 2,
-      "hood": 0,
+      "x": -0.42779,
+      "y": -0.13563,
+      "city": 4,
+      "hood": 1,
       "roles": [
         "land:fixing",
         "land:untapped-dual",
@@ -741,10 +693,10 @@
     },
     {
       "name": "Miirym, Sentinel Wyrm",
-      "x": -0.16793,
-      "y": -0.53846,
+      "x": 0.21317,
+      "y": -0.38505,
       "city": 0,
-      "hood": 1,
+      "hood": 2,
       "roles": [
         "protection:self",
         "threat:body"
@@ -753,23 +705,9 @@
       "commander": false
     },
     {
-      "name": "Mithril Coat",
-      "x": -0.50093,
-      "y": 0.68947,
-      "city": 5,
-      "hood": 0,
-      "roles": [
-        "buff:attached",
-        "protection:self",
-        "value:etb"
-      ],
-      "verified": false,
-      "commander": false
-    },
-    {
       "name": "Mountain",
-      "x": 0.55777,
-      "y": -0.24051,
+      "x": -0.35681,
+      "y": 0.37642,
       "city": 3,
       "hood": 0,
       "roles": [
@@ -779,10 +717,23 @@
       "commander": false
     },
     {
+      "name": "Mox Jasper",
+      "x": -0.32445,
+      "y": -0.30679,
+      "city": 4,
+      "hood": 3,
+      "roles": [
+        "ramp:rock",
+        "utility:activated"
+      ],
+      "verified": false,
+      "commander": false
+    },
+    {
       "name": "Nature's Lore",
-      "x": 0.44325,
-      "y": -0.43981,
-      "city": 1,
+      "x": -0.10361,
+      "y": 0.32648,
+      "city": 6,
       "hood": 0,
       "roles": [
         "ramp:land",
@@ -792,48 +743,36 @@
       "commander": false
     },
     {
-      "name": "Old Gnawbone",
-      "x": -0.08479,
-      "y": -0.49431,
+      "name": "Neriv, Heart of the Storm",
+      "x": 0.38242,
+      "y": -0.42294,
       "city": 0,
-      "hood": 1,
+      "hood": 2,
       "roles": [
-        "ramp:treasure",
         "threat:body"
       ],
       "verified": false,
       "commander": false
     },
     {
-      "name": "Overgrown Tomb",
-      "x": 0.7419,
-      "y": -0.03855,
-      "city": 3,
-      "hood": 0,
+      "name": "Oros, the Avenger",
+      "x": 0.28885,
+      "y": -0.50023,
+      "city": 0,
+      "hood": 2,
       "roles": [
-        "land:tapped"
+        "removal:damage",
+        "threat:body"
       ],
       "verified": false,
       "commander": false
     },
     {
-      "name": "Panharmonicon",
-      "x": -0.25447,
-      "y": 0.5039,
-      "city": 5,
-      "hood": 0,
-      "roles": [
-        "doubler:triggers"
-      ],
-      "verified": true,
-      "commander": false
-    },
-    {
       "name": "Path of Ancestry",
-      "x": 0.47943,
-      "y": 0.2256,
-      "city": 2,
-      "hood": 0,
+      "x": -0.51047,
+      "y": -0.09762,
+      "city": 4,
+      "hood": 1,
       "roles": [
         "land:fixing",
         "land:tapped"
@@ -842,23 +781,24 @@
       "commander": false
     },
     {
-      "name": "Plains",
-      "x": 0.65938,
-      "y": -0.08709,
-      "city": 3,
+      "name": "Realmwalker",
+      "x": 0.12172,
+      "y": 0.74247,
+      "city": 1,
       "hood": 0,
       "roles": [
-        "land:basic"
+        "payoff:typal",
+        "threat:body"
       ],
       "verified": false,
       "commander": false
     },
     {
       "name": "Reflecting Pool",
-      "x": 0.3766,
-      "y": 0.21153,
-      "city": 2,
-      "hood": 0,
+      "x": -0.44196,
+      "y": -0.09487,
+      "city": 4,
+      "hood": 1,
       "roles": [
         "land:fixing"
       ],
@@ -866,11 +806,25 @@
       "commander": false
     },
     {
+      "name": "Rivaz of the Claw",
+      "x": -0.06626,
+      "y": -0.62818,
+      "city": 0,
+      "hood": 0,
+      "roles": [
+        "ramp:dork",
+        "threat:body",
+        "utility:activated"
+      ],
+      "verified": false,
+      "commander": false
+    },
+    {
       "name": "Roiling Dragonstorm",
-      "x": -0.77228,
-      "y": 0.02639,
-      "city": 1,
-      "hood": 1,
+      "x": 0.40812,
+      "y": 0.58092,
+      "city": 2,
+      "hood": 0,
       "roles": [
         "draw:burst",
         "value:etb"
@@ -880,8 +834,8 @@
     },
     {
       "name": "Sacred Foundry",
-      "x": 0.50169,
-      "y": -0.13089,
+      "x": -0.3266,
+      "y": 0.31167,
       "city": 3,
       "hood": 0,
       "roles": [
@@ -892,9 +846,9 @@
     },
     {
       "name": "Sarkhan's Triumph",
-      "x": -0.37232,
-      "y": -0.13235,
-      "city": 1,
+      "x": 0.35751,
+      "y": -0.00546,
+      "city": 6,
       "hood": 0,
       "roles": [
         "tutor:narrow"
@@ -903,10 +857,24 @@
       "commander": false
     },
     {
+      "name": "Sarkhan, Soul Aflame",
+      "x": 0.34093,
+      "y": -0.57128,
+      "city": 0,
+      "hood": 2,
+      "roles": [
+        "ramp:cost-reduction",
+        "threat:body",
+        "value:etb"
+      ],
+      "verified": false,
+      "commander": false
+    },
+    {
       "name": "Scalding Tarn",
-      "x": 0.53995,
-      "y": 0.18566,
-      "city": 2,
+      "x": -0.52554,
+      "y": 0.13791,
+      "city": 4,
       "hood": 2,
       "roles": [
         "land:fetch",
@@ -916,11 +884,25 @@
       "commander": false
     },
     {
+      "name": "Scaled Nurturer",
+      "x": -0.40173,
+      "y": -0.51441,
+      "city": 1,
+      "hood": 1,
+      "roles": [
+        "ramp:dork",
+        "threat:body",
+        "utility:activated"
+      ],
+      "verified": false,
+      "commander": false
+    },
+    {
       "name": "Scourge of Valkas",
-      "x": -0.44393,
-      "y": -0.57491,
+      "x": 0.48848,
+      "y": -0.38735,
       "city": 0,
-      "hood": 2,
+      "hood": 3,
       "roles": [
         "buff:pump",
         "removal:damage",
@@ -930,36 +912,25 @@
       "commander": false
     },
     {
-      "name": "Scourge of the Throne",
-      "x": -0.46777,
-      "y": -0.50098,
+      "name": "Shadrix Silverquill",
+      "x": 0.26689,
+      "y": -0.56782,
       "city": 0,
-      "hood": 3,
+      "hood": 2,
       "roles": [
-        "buff:counters",
-        "threat:body"
-      ],
-      "verified": false,
-      "commander": false
-    },
-    {
-      "name": "Skyshroud Claim",
-      "x": 0.41574,
-      "y": -0.49375,
-      "city": 1,
-      "hood": 0,
-      "roles": [
-        "tutor:narrow"
+        "threat:body",
+        "threat:tokens",
+        "wincon:combat"
       ],
       "verified": false,
       "commander": false
     },
     {
       "name": "Smaug the Magnificent",
-      "x": -0.1118,
-      "y": -0.45619,
+      "x": 0.08231,
+      "y": -0.43473,
       "city": 0,
-      "hood": 1,
+      "hood": 0,
       "roles": [
         "ramp:treasure",
         "threat:body"
@@ -969,8 +940,8 @@
     },
     {
       "name": "Smoldering Marsh",
-      "x": 0.60636,
-      "y": -0.10998,
+      "x": -0.43194,
+      "y": 0.36278,
       "city": 3,
       "hood": 1,
       "roles": [
@@ -981,19 +952,19 @@
     },
     {
       "name": "Sneak Attack",
-      "x": -0.45695,
-      "y": 0.13125,
-      "city": 1,
-      "hood": 1,
+      "x": 0.29669,
+      "y": 0.40717,
+      "city": 2,
+      "hood": 0,
       "roles": [],
       "verified": true,
       "commander": false
     },
     {
       "name": "Sol Ring",
-      "x": 0.26972,
-      "y": 0.43202,
-      "city": 2,
+      "x": -0.59351,
+      "y": -0.09783,
+      "city": 4,
       "hood": 0,
       "roles": [
         "ramp:rock",
@@ -1004,10 +975,10 @@
     },
     {
       "name": "Solphim, Mayhem Dominus",
-      "x": -0.70785,
-      "y": -0.36583,
+      "x": 0.40725,
+      "y": -0.64913,
       "city": 0,
-      "hood": 2,
+      "hood": 0,
       "roles": [
         "protection:self",
         "threat:body",
@@ -1018,10 +989,10 @@
     },
     {
       "name": "Spire of Industry",
-      "x": 0.40025,
-      "y": 0.22342,
-      "city": 2,
-      "hood": 0,
+      "x": -0.46585,
+      "y": -0.06958,
+      "city": 4,
+      "hood": 1,
       "roles": [
         "land:fixing",
         "land:untapped-dual",
@@ -1032,8 +1003,8 @@
     },
     {
       "name": "Steam Vents",
-      "x": 0.44696,
-      "y": -0.25938,
+      "x": -0.26236,
+      "y": 0.35293,
       "city": 3,
       "hood": 0,
       "roles": [
@@ -1043,23 +1014,9 @@
       "commander": false
     },
     {
-      "name": "Steel Hellkite",
-      "x": -0.50702,
-      "y": -0.37088,
-      "city": 0,
-      "hood": 2,
-      "roles": [
-        "buff:pump",
-        "removal:sweeper",
-        "threat:body"
-      ],
-      "verified": false,
-      "commander": false
-    },
-    {
       "name": "Stomping Ground",
-      "x": 0.54124,
-      "y": -0.1993,
+      "x": -0.31925,
+      "y": 0.3952,
       "city": 3,
       "hood": 0,
       "roles": [
@@ -1070,10 +1027,10 @@
     },
     {
       "name": "Stubborn Denial",
-      "x": -1.0,
-      "y": 0.42951,
-      "city": 4,
-      "hood": 1,
+      "x": 1.0,
+      "y": 0.11429,
+      "city": 5,
+      "hood": 0,
       "roles": [
         "counterspell"
       ],
@@ -1082,10 +1039,10 @@
     },
     {
       "name": "Sunbaked Canyon",
-      "x": 0.39305,
-      "y": 0.07453,
-      "city": 2,
-      "hood": 1,
+      "x": -0.37175,
+      "y": 0.05675,
+      "city": 4,
+      "hood": 0,
       "roles": [
         "land:untapped-dual",
         "land:utility"
@@ -1095,9 +1052,9 @@
     },
     {
       "name": "Swords to Plowshares",
-      "x": -0.77227,
-      "y": 0.61651,
-      "city": 4,
+      "x": 0.84986,
+      "y": 0.33948,
+      "city": 5,
       "hood": 0,
       "roles": [
         "removal:spot"
@@ -1106,10 +1063,10 @@
       "commander": false
     },
     {
-      "name": "Talisman of Dominance",
-      "x": 0.42898,
-      "y": 0.57201,
-      "city": 2,
+      "name": "Talisman of Creativity",
+      "x": -0.23259,
+      "y": -0.02233,
+      "city": 4,
       "hood": 0,
       "roles": [
         "ramp:rock",
@@ -1120,9 +1077,9 @@
     },
     {
       "name": "Teferi's Protection",
-      "x": -0.69222,
-      "y": 0.52279,
-      "city": 4,
+      "x": 0.76351,
+      "y": 0.25586,
+      "city": 5,
       "hood": 0,
       "roles": [
         "protection:self"
@@ -1132,9 +1089,9 @@
     },
     {
       "name": "Temur Ascendancy",
-      "x": -0.16568,
-      "y": 0.01246,
-      "city": 1,
+      "x": 0.09973,
+      "y": 0.44639,
+      "city": 2,
       "hood": 1,
       "roles": [
         "draw:engine"
@@ -1144,8 +1101,8 @@
     },
     {
       "name": "Terror of the Peaks",
-      "x": -0.44752,
-      "y": -0.55149,
+      "x": 0.49856,
+      "y": -0.36837,
       "city": 0,
       "hood": 3,
       "roles": [
@@ -1157,10 +1114,10 @@
     },
     {
       "name": "Thrakkus the Butcher",
-      "x": -0.17198,
-      "y": -0.60399,
+      "x": 0.20437,
+      "y": -0.50052,
       "city": 0,
-      "hood": 1,
+      "hood": 2,
       "roles": [
         "threat:body"
       ],
@@ -1168,26 +1125,14 @@
       "commander": false
     },
     {
-      "name": "Thunderbreak Regent",
-      "x": -0.42544,
-      "y": -0.50947,
+      "name": "Tiamat",
+      "x": 0.15088,
+      "y": -0.38765,
       "city": 0,
-      "hood": 3,
+      "hood": 2,
       "roles": [
-        "threat:body"
-      ],
-      "verified": false,
-      "commander": false
-    },
-    {
-      "name": "Transcendent Dragon",
-      "x": -0.53718,
-      "y": -0.50729,
-      "city": 0,
-      "hood": 3,
-      "roles": [
-        "counterspell",
         "threat:body",
+        "tutor:narrow",
         "value:etb"
       ],
       "verified": false,
@@ -1195,8 +1140,8 @@
     },
     {
       "name": "Turbulent Springs",
-      "x": 0.45527,
-      "y": -0.22574,
+      "x": -0.28124,
+      "y": 0.32666,
       "city": 3,
       "hood": 0,
       "roles": [
@@ -1207,10 +1152,10 @@
     },
     {
       "name": "Twinflame Tyrant",
-      "x": -0.3577,
-      "y": -0.38576,
+      "x": 0.36727,
+      "y": -0.29489,
       "city": 0,
-      "hood": 0,
+      "hood": 1,
       "roles": [
         "threat:body",
         "wincon:combat"
@@ -1220,10 +1165,10 @@
     },
     {
       "name": "Unclaimed Territory",
-      "x": 0.49833,
-      "y": 0.24994,
-      "city": 2,
-      "hood": 0,
+      "x": -0.53577,
+      "y": 0.01504,
+      "city": 4,
+      "hood": 1,
       "roles": [
         "land:fixing",
         "land:untapped-dual"
@@ -1233,9 +1178,9 @@
     },
     {
       "name": "Urza's Incubator",
-      "x": -0.22835,
-      "y": 0.62748,
-      "city": 5,
+      "x": 0.28266,
+      "y": 0.5762,
+      "city": 1,
       "hood": 0,
       "roles": [
         "payoff:typal",
@@ -1246,10 +1191,10 @@
     },
     {
       "name": "Whirlwing Stormbrood // Dynamic Soar",
-      "x": -0.04806,
-      "y": -0.65111,
+      "x": 0.35735,
+      "y": -0.19843,
       "city": 0,
-      "hood": 0,
+      "hood": 1,
       "roles": [
         "buff:counters",
         "threat:body"
@@ -1258,14 +1203,65 @@
       "commander": false
     },
     {
-      "name": "Wooded Foothills",
-      "x": 0.55184,
-      "y": 0.13605,
-      "city": 2,
+      "name": "Windswept Heath",
+      "x": -0.49777,
+      "y": 0.12723,
+      "city": 4,
       "hood": 2,
       "roles": [
         "land:fetch",
         "land:utility"
+      ],
+      "verified": false,
+      "commander": false
+    },
+    {
+      "name": "Wooded Foothills",
+      "x": -0.50201,
+      "y": 0.16044,
+      "city": 4,
+      "hood": 2,
+      "roles": [
+        "land:fetch",
+        "land:utility"
+      ],
+      "verified": false,
+      "commander": false
+    },
+    {
+      "name": "Worldly Tutor",
+      "x": 0.28656,
+      "y": 0.15521,
+      "city": 6,
+      "hood": 0,
+      "roles": [
+        "tutor:narrow"
+      ],
+      "verified": false,
+      "commander": false
+    },
+    {
+      "name": "Ziatora's Proving Ground",
+      "x": -0.44228,
+      "y": 0.41094,
+      "city": 3,
+      "hood": 1,
+      "roles": [
+        "land:tapped",
+        "land:utility"
+      ],
+      "verified": false,
+      "commander": false
+    },
+    {
+      "name": "Ziatora, the Incinerator",
+      "x": 0.045,
+      "y": -0.49939,
+      "city": 0,
+      "hood": 0,
+      "roles": [
+        "ramp:treasure",
+        "threat:body"
       ],
       "verified": false,
       "commander": false
@@ -1275,201 +1271,299 @@
     {
       "id": "city-0",
       "level": 0,
-      "label": "THE AIR FORCE",
+      "label": null,
       "fallback": "Bodies",
-      "cx": -0.3035,
-      "cy": -0.46301,
-      "count": 27,
+      "cx": 0.2656,
+      "cy": -0.40647,
+      "count": 26,
       "cards": [
         "Ancient Gold Dragon",
         "Atarka, World Render",
-        "Atsushi, the Blazing Sky",
-        "Dragonlord's Servant",
         "Dragonspeaker Shaman",
-        "Drakuseth, Maw of Flames",
         "Firespitter Whelp",
-        "Gadrak, the Crown-Scourge",
+        "Galazeth Prismari",
         "Ganax, Astral Hunter",
         "Glorybringer",
         "Goldspan Dragon",
         "Hellkite Courser",
         "Lathliss, Dragon Queen",
         "Miirym, Sentinel Wyrm",
-        "Old Gnawbone",
+        "Neriv, Heart of the Storm",
+        "Oros, the Avenger",
+        "Rivaz of the Claw",
+        "Sarkhan, Soul Aflame",
         "Scourge of Valkas",
-        "Scourge of the Throne",
+        "Shadrix Silverquill",
         "Smaug the Magnificent",
         "Solphim, Mayhem Dominus",
-        "Steel Hellkite",
         "Terror of the Peaks",
         "The Ur-Dragon",
         "Thrakkus the Butcher",
-        "Thunderbreak Regent",
-        "Transcendent Dragon",
+        "Tiamat",
         "Twinflame Tyrant",
-        "Whirlwing Stormbrood // Dynamic Soar"
+        "Whirlwing Stormbrood // Dynamic Soar",
+        "Ziatora, the Incinerator"
       ],
-      "verified_count": 5,
-      "gloss": "The deck's mass and its clock: every arrival here discounts the next under eminence and turns into damage, treasure or reach."
+      "verified_count": 5
     },
     {
       "id": "city-0-hood-0",
       "level": 1,
       "parent": "city-0",
-      "label": "THE ENABLERS",
+      "label": null,
       "fallback": "Ramp",
-      "cx": -0.40741,
-      "cy": -0.34545,
-      "count": 5,
+      "cx": 0.05882,
+      "cy": -0.49087,
+      "count": 7,
       "cards": [
-        "Dragonlord's Servant",
-        "Dragonspeaker Shaman",
-        "Glorybringer",
-        "Twinflame Tyrant",
-        "Whirlwing Stormbrood // Dynamic Soar"
+        "Galazeth Prismari",
+        "Ganax, Astral Hunter",
+        "Goldspan Dragon",
+        "Rivaz of the Claw",
+        "Smaug the Magnificent",
+        "Solphim, Mayhem Dominus",
+        "Ziatora, the Incinerator"
       ],
-      "verified_count": 0,
-      "gloss": "Make the next Dragon cheaper or instant-speed; Glorybringer and Twinflame Tyrant ride along on wording, not job."
+      "verified_count": 0
     },
     {
       "id": "city-0-hood-1",
       "level": 1,
       "parent": "city-0",
-      "label": "THE HOARDING LEGENDS",
-      "fallback": "Bodies",
-      "cx": -0.11482,
-      "cy": -0.49337,
-      "count": 11,
+      "label": null,
+      "fallback": "Finishers",
+      "cx": 0.43842,
+      "cy": -0.2253,
+      "count": 4,
       "cards": [
-        "Atarka, World Render",
-        "Atsushi, the Blazing Sky",
-        "Drakuseth, Maw of Flames",
-        "Gadrak, the Crown-Scourge",
-        "Ganax, Astral Hunter",
-        "Goldspan Dragon",
-        "Miirym, Sentinel Wyrm",
-        "Old Gnawbone",
-        "Smaug the Magnificent",
-        "The Ur-Dragon",
-        "Thrakkus the Butcher"
+        "Dragonspeaker Shaman",
+        "Glorybringer",
+        "Twinflame Tyrant",
+        "Whirlwing Stormbrood // Dynamic Soar"
       ],
-      "verified_count": 2,
-      "gloss": "The named Dragons, half of them treasure makers: they pay for the next threat while they hit."
+      "verified_count": 1
     },
     {
       "id": "city-0-hood-2",
       "level": 1,
       "parent": "city-0",
-      "label": "THE FIREBREATHERS",
-      "fallback": "Interaction",
-      "cx": -0.48807,
-      "cy": -0.47301,
-      "count": 4,
+      "label": null,
+      "fallback": "Bodies",
+      "cx": 0.26452,
+      "cy": -0.45796,
+      "count": 10,
       "cards": [
+        "Atarka, World Render",
         "Lathliss, Dragon Queen",
-        "Scourge of Valkas",
-        "Solphim, Mayhem Dominus",
-        "Steel Hellkite"
+        "Miirym, Sentinel Wyrm",
+        "Neriv, Heart of the Storm",
+        "Oros, the Avenger",
+        "Sarkhan, Soul Aflame",
+        "Shadrix Silverquill",
+        "The Ur-Dragon",
+        "Thrakkus the Butcher",
+        "Tiamat"
       ],
-      "verified_count": 1,
-      "gloss": "Spare mana becomes power or burn; late game, every untapped land here is damage."
+      "verified_count": 2
     },
     {
       "id": "city-0-hood-3",
       "level": 1,
       "parent": "city-0",
-      "label": "THE TRIGGERS",
+      "label": null,
       "fallback": "Value",
-      "cx": -0.42033,
-      "cy": -0.49357,
-      "count": 7,
+      "cx": 0.41899,
+      "cy": -0.33027,
+      "count": 5,
       "cards": [
         "Ancient Gold Dragon",
         "Firespitter Whelp",
         "Hellkite Courser",
-        "Scourge of the Throne",
-        "Terror of the Peaks",
-        "Thunderbreak Regent",
-        "Transcendent Dragon"
+        "Scourge of Valkas",
+        "Terror of the Peaks"
       ],
-      "verified_count": 2,
-      "gloss": "Each punishes something happening: a Dragon landing, a spell cast, a Dragon targeted, an attack declared."
+      "verified_count": 2
     },
     {
       "id": "city-1",
       "level": 0,
-      "label": "THE SETUP",
-      "fallback": "Tutors",
-      "cx": -0.24284,
-      "cy": -0.00129,
-      "count": 13,
+      "label": null,
+      "fallback": "Ramp",
+      "cx": -0.02965,
+      "cy": 0.00417,
+      "count": 9,
       "cards": [
         "Asceticism",
-        "Breaching Dragonstorm",
-        "Chaos Warp",
-        "Dragon Tempest",
-        "Enlightened Tutor",
-        "Farseek",
-        "Garruk's Uprising",
-        "Nature's Lore",
-        "Roiling Dragonstorm",
-        "Sarkhan's Triumph",
-        "Skyshroud Claim",
-        "Sneak Attack",
-        "Temur Ascendancy"
+        "Birds of Paradise",
+        "Bloom Tender",
+        "Faeburrow Elder",
+        "Ignoble Hierarch",
+        "Lightning Greaves",
+        "Realmwalker",
+        "Scaled Nurturer",
+        "Urza's Incubator"
       ],
-      "verified_count": 2,
-      "gloss": "Noncreature spells that find the piece you need, then make every Dragon that lands draw, burn or hit sooner."
+      "verified_count": 0
     },
     {
       "id": "city-1-hood-0",
       "level": 1,
       "parent": "city-1",
-      "label": "THE LIBRARY RUN",
-      "fallback": "Tutors",
-      "cx": -0.02099,
-      "cy": -0.22409,
-      "count": 6,
+      "label": null,
+      "fallback": "Payoffs",
+      "cx": 0.35901,
+      "cy": 0.65633,
+      "count": 4,
       "cards": [
-        "Chaos Warp",
-        "Enlightened Tutor",
-        "Farseek",
-        "Nature's Lore",
-        "Sarkhan's Triumph",
-        "Skyshroud Claim"
+        "Asceticism",
+        "Lightning Greaves",
+        "Realmwalker",
+        "Urza's Incubator"
       ],
-      "verified_count": 0,
-      "gloss": "Searchers for lands, enchantments and Dragons; Chaos Warp is the answer that reads like a search."
+      "verified_count": 0
     },
     {
       "id": "city-1-hood-1",
       "level": 1,
       "parent": "city-1",
-      "label": "WHEN DRAGONS LAND",
-      "fallback": "Card Flow",
-      "cx": -0.433,
-      "cy": 0.18968,
-      "count": 7,
+      "label": null,
+      "fallback": "Bodies II",
+      "cx": -0.34058,
+      "cy": -0.51755,
+      "count": 5,
       "cards": [
-        "Asceticism",
+        "Birds of Paradise",
+        "Bloom Tender",
+        "Faeburrow Elder",
+        "Ignoble Hierarch",
+        "Scaled Nurturer"
+      ],
+      "verified_count": 0
+    },
+    {
+      "id": "city-2",
+      "level": 0,
+      "label": null,
+      "fallback": "Value",
+      "cx": 0.24097,
+      "cy": 0.42574,
+      "count": 9,
+      "cards": [
+        "Black Market Connections",
         "Breaching Dragonstorm",
+        "Call the Spirit Dragons",
+        "Chaos Warp",
         "Dragon Tempest",
         "Garruk's Uprising",
         "Roiling Dragonstorm",
         "Sneak Attack",
         "Temur Ascendancy"
       ],
-      "verified_count": 2,
-      "gloss": "Enchantments that sit on the table and pay off every big creature entering or cheat one in."
+      "verified_count": 2
     },
     {
-      "id": "city-2",
+      "id": "city-2-hood-0",
+      "level": 1,
+      "parent": "city-2",
+      "label": null,
+      "fallback": "Card Flow",
+      "cx": 0.39677,
+      "cy": 0.34695,
+      "count": 5,
+      "cards": [
+        "Breaching Dragonstorm",
+        "Chaos Warp",
+        "Dragon Tempest",
+        "Roiling Dragonstorm",
+        "Sneak Attack"
+      ],
+      "verified_count": 2
+    },
+    {
+      "id": "city-2-hood-1",
+      "level": 1,
+      "parent": "city-2",
+      "label": null,
+      "fallback": "Card Flow II",
+      "cx": 0.04623,
+      "cy": 0.52423,
+      "count": 4,
+      "cards": [
+        "Black Market Connections",
+        "Call the Spirit Dragons",
+        "Garruk's Uprising",
+        "Temur Ascendancy"
+      ],
+      "verified_count": 0
+    },
+    {
+      "id": "city-3",
       "level": 0,
-      "label": "THE FIXING",
+      "label": null,
+      "fallback": "Mana II",
+      "cx": -0.35523,
+      "cy": 0.38697,
+      "count": 11,
+      "cards": [
+        "Blood Crypt",
+        "Breeding Pool",
+        "Cinder Glade",
+        "Island",
+        "Mountain",
+        "Sacred Foundry",
+        "Smoldering Marsh",
+        "Steam Vents",
+        "Stomping Ground",
+        "Turbulent Springs",
+        "Ziatora's Proving Ground"
+      ],
+      "verified_count": 0
+    },
+    {
+      "id": "city-3-hood-0",
+      "level": 1,
+      "parent": "city-3",
+      "label": null,
+      "fallback": "Mana II",
+      "cx": -0.32616,
+      "cy": 0.38108,
+      "count": 8,
+      "cards": [
+        "Breeding Pool",
+        "Cinder Glade",
+        "Island",
+        "Mountain",
+        "Sacred Foundry",
+        "Steam Vents",
+        "Stomping Ground",
+        "Turbulent Springs"
+      ],
+      "verified_count": 0
+    },
+    {
+      "id": "city-3-hood-1",
+      "level": 1,
+      "parent": "city-3",
+      "label": null,
+      "fallback": "Mana IIII",
+      "cx": -0.43276,
+      "cy": 0.4027,
+      "count": 3,
+      "cards": [
+        "Blood Crypt",
+        "Smoldering Marsh",
+        "Ziatora's Proving Ground"
+      ],
+      "verified_count": 0
+    },
+    {
+      "id": "city-4",
+      "level": 0,
+      "label": null,
       "fallback": "Mana",
-      "cx": 0.36673,
-      "cy": 0.20876,
-      "count": 23,
+      "cx": -0.42044,
+      "cy": -0.0345,
+      "count": 28,
       "cards": [
         "Arcane Signet",
         "Arid Mesa",
@@ -1481,170 +1575,117 @@
         "Command Tower",
         "Desolation of Smaug",
         "Dragon's Hoard",
+        "Dragonskull Summit",
         "Exotic Orchard",
         "Gemstone Mine",
+        "Haven of the Spirit Dragon",
+        "Inspiring Vantage",
         "Maelstrom of the Spirit Dragon",
         "Mana Confluence",
+        "Mox Jasper",
         "Path of Ancestry",
         "Reflecting Pool",
         "Scalding Tarn",
         "Sol Ring",
         "Spire of Industry",
         "Sunbaked Canyon",
-        "Talisman of Dominance",
+        "Talisman of Creativity",
         "Unclaimed Territory",
+        "Windswept Heath",
         "Wooded Foothills"
       ],
-      "verified_count": 0,
-      "gloss": "Five colours on curve: lands and rocks that make any colour, and the fetches that dig for the right dual."
+      "verified_count": 0
     },
     {
-      "id": "city-2-hood-0",
+      "id": "city-4-hood-0",
       "level": 1,
-      "parent": "city-2",
-      "label": "ANY COLOUR",
-      "fallback": "Mana",
-      "cx": 0.33882,
-      "cy": 0.25577,
-      "count": 16,
+      "parent": "city-4",
+      "label": null,
+      "fallback": "Interaction",
+      "cx": -0.32654,
+      "cy": 0.0675,
+      "count": 7,
       "cards": [
-        "Arcane Signet",
+        "Battlefield Forge",
+        "Desolation of Smaug",
+        "Dragonskull Summit",
+        "Inspiring Vantage",
+        "Sol Ring",
+        "Sunbaked Canyon",
+        "Talisman of Creativity"
+      ],
+      "verified_count": 0
+    },
+    {
+      "id": "city-4-hood-1",
+      "level": 1,
+      "parent": "city-4",
+      "label": null,
+      "fallback": "Mana",
+      "cx": -0.45734,
+      "cy": -0.07202,
+      "count": 12,
+      "cards": [
         "Cavern of Souls",
-        "Chromatic Lantern",
         "City of Brass",
         "Command Tower",
-        "Dragon's Hoard",
         "Exotic Orchard",
         "Gemstone Mine",
+        "Haven of the Spirit Dragon",
         "Maelstrom of the Spirit Dragon",
         "Mana Confluence",
         "Path of Ancestry",
         "Reflecting Pool",
-        "Sol Ring",
         "Spire of Industry",
-        "Talisman of Dominance",
         "Unclaimed Territory"
       ],
-      "verified_count": 0,
-      "gloss": "One permanent, every colour: rainbow lands and rocks that never ask which pip you need."
+      "verified_count": 0
     },
     {
-      "id": "city-2-hood-1",
+      "id": "city-4-hood-2",
       "level": 1,
-      "parent": "city-2",
-      "label": "RED-WHITE, PLUS A RITUAL",
-      "fallback": "Mana IIII",
-      "cx": 0.28045,
-      "cy": 0.00788,
-      "count": 3,
-      "cards": [
-        "Battlefield Forge",
-        "Desolation of Smaug",
-        "Sunbaked Canyon"
-      ],
-      "verified_count": 0,
-      "gloss": null
-    },
-    {
-      "id": "city-2-hood-2",
-      "level": 1,
-      "parent": "city-2",
-      "label": "THE FETCHES",
+      "parent": "city-4",
+      "label": null,
       "fallback": "Mana III",
-      "cx": 0.5431,
-      "cy": 0.17139,
-      "count": 4,
+      "cx": -0.51429,
+      "cy": 0.13204,
+      "count": 5,
       "cards": [
         "Arid Mesa",
         "Bloodstained Mire",
         "Scalding Tarn",
+        "Windswept Heath",
         "Wooded Foothills"
       ],
-      "verified_count": 0,
-      "gloss": null
+      "verified_count": 0
     },
     {
-      "id": "city-3",
-      "level": 0,
-      "label": "FETCH TARGETS",
-      "fallback": "Mana II",
-      "cx": 0.58237,
-      "cy": -0.15664,
-      "count": 15,
-      "cards": [
-        "Blood Crypt",
-        "Breeding Pool",
-        "Canopy Vista",
-        "Cinder Glade",
-        "Dragonskull Summit",
-        "Forest",
-        "Island",
-        "Mountain",
-        "Overgrown Tomb",
-        "Plains",
-        "Sacred Foundry",
-        "Smoldering Marsh",
-        "Steam Vents",
-        "Stomping Ground",
-        "Turbulent Springs"
-      ],
-      "verified_count": 0,
-      "gloss": "The typed duals and basics the fetches and land searchers go and get; the base the fixing stands on."
-    },
-    {
-      "id": "city-3-hood-0",
+      "id": "city-4-hood-3",
       "level": 1,
-      "parent": "city-3",
-      "label": "SHOCKS AND BASICS",
-      "fallback": "Mana II",
-      "cx": 0.58153,
-      "cy": -0.17014,
-      "count": 12,
+      "parent": "city-4",
+      "label": null,
+      "fallback": "Ramp II",
+      "cx": -0.35676,
+      "cy": -0.30865,
+      "count": 4,
       "cards": [
-        "Breeding Pool",
-        "Canopy Vista",
-        "Cinder Glade",
-        "Forest",
-        "Island",
-        "Mountain",
-        "Overgrown Tomb",
-        "Plains",
-        "Sacred Foundry",
-        "Steam Vents",
-        "Stomping Ground",
-        "Turbulent Springs"
+        "Arcane Signet",
+        "Chromatic Lantern",
+        "Dragon's Hoard",
+        "Mox Jasper"
       ],
-      "verified_count": 0,
-      "gloss": null
+      "verified_count": 0
     },
     {
-      "id": "city-3-hood-1",
-      "level": 1,
-      "parent": "city-3",
-      "label": "THE BLACK-RED LANDS",
-      "fallback": "Mana IIIII",
-      "cx": 0.5857,
-      "cy": -0.10262,
-      "count": 3,
-      "cards": [
-        "Blood Crypt",
-        "Dragonskull Summit",
-        "Smoldering Marsh"
-      ],
-      "verified_count": 0,
-      "gloss": null
-    },
-    {
-      "id": "city-4",
+      "id": "city-5",
       "level": 0,
-      "label": "THE INSURANCE",
+      "label": null,
       "fallback": "Insurance",
-      "cx": -0.5926,
-      "cy": 0.53285,
-      "count": 9,
+      "cx": 0.70891,
+      "cy": 0.28825,
+      "count": 8,
       "cards": [
         "Boros Charm",
-        "Crux of Fate",
         "Deflecting Swat",
         "Flawless Maneuver",
         "Generous Gift",
@@ -1653,115 +1694,63 @@
         "Swords to Plowshares",
         "Teferi's Protection"
       ],
-      "verified_count": 0,
-      "gloss": "Held up, not cast: answers and shields that keep the Dragons alive through the turn you commit."
-    },
-    {
-      "id": "city-4-hood-0",
-      "level": 1,
-      "parent": "city-4",
-      "label": "WHITE SHIELDS AND SWORDS",
-      "fallback": "Insurance",
-      "cx": -0.47304,
-      "cy": 0.62959,
-      "count": 6,
-      "cards": [
-        "Crux of Fate",
-        "Flawless Maneuver",
-        "Generous Gift",
-        "Heroic Intervention",
-        "Swords to Plowshares",
-        "Teferi's Protection"
-      ],
-      "verified_count": 0,
-      "gloss": "The white half: protect the board wholesale or remove the one thing pointed at you."
-    },
-    {
-      "id": "city-4-hood-1",
-      "level": 1,
-      "parent": "city-4",
-      "label": "THE STACK TRICKS",
-      "fallback": "Finishers",
-      "cx": -0.83173,
-      "cy": 0.33937,
-      "count": 3,
-      "cards": [
-        "Boros Charm",
-        "Deflecting Swat",
-        "Stubborn Denial"
-      ],
-      "verified_count": 0,
-      "gloss": "Cheap or free responses that win a single exchange on the stack."
-    },
-    {
-      "id": "city-5",
-      "level": 0,
-      "label": "THE GEAR",
-      "fallback": "Payoffs",
-      "cx": -0.35092,
-      "cy": 0.61755,
-      "count": 5,
-      "cards": [
-        "Herald's Horn",
-        "Lightning Greaves",
-        "Mithril Coat",
-        "Panharmonicon",
-        "Urza's Incubator"
-      ],
-      "verified_count": 1,
-      "gloss": "Artifacts that make each Dragon cheaper, faster, harder to kill, or trigger twice on arrival."
+      "verified_count": 0
     },
     {
       "id": "city-5-hood-0",
       "level": 1,
       "parent": "city-5",
       "label": null,
-      "fallback": "Payoffs",
-      "cx": -0.35092,
-      "cy": 0.61755,
-      "count": 5,
+      "fallback": "Insurance",
+      "cx": 0.70891,
+      "cy": 0.28825,
+      "count": 8,
       "cards": [
-        "Herald's Horn",
-        "Lightning Greaves",
-        "Mithril Coat",
-        "Panharmonicon",
-        "Urza's Incubator"
+        "Boros Charm",
+        "Deflecting Swat",
+        "Flawless Maneuver",
+        "Generous Gift",
+        "Heroic Intervention",
+        "Stubborn Denial",
+        "Swords to Plowshares",
+        "Teferi's Protection"
       ],
-      "verified_count": 1
+      "verified_count": 0
     },
     {
       "id": "city-6",
       "level": 0,
-      "label": "MANA ON LEGS",
-      "fallback": "Ramp",
-      "cx": 0.25385,
-      "cy": 0.43655,
-      "count": 5,
+      "label": null,
+      "fallback": "Tutors",
+      "cx": 0.20017,
+      "cy": 0.18373,
+      "count": 6,
       "cards": [
-        "Birds of Paradise",
-        "Bloom Tender",
-        "Delighted Halfling",
-        "Faeburrow Elder",
-        "Ignoble Hierarch"
+        "Eladamri's Call",
+        "Enlightened Tutor",
+        "Farseek",
+        "Nature's Lore",
+        "Sarkhan's Triumph",
+        "Worldly Tutor"
       ],
-      "verified_count": 0,
-      "gloss": "Creatures that tap for colour early so the first Dragon arrives a turn ahead of schedule."
+      "verified_count": 0
     },
     {
       "id": "city-6-hood-0",
       "level": 1,
       "parent": "city-6",
       "label": null,
-      "fallback": "Bodies II",
-      "cx": 0.25385,
-      "cy": 0.43655,
-      "count": 5,
+      "fallback": "Tutors",
+      "cx": 0.20017,
+      "cy": 0.18373,
+      "count": 6,
       "cards": [
-        "Birds of Paradise",
-        "Bloom Tender",
-        "Delighted Halfling",
-        "Faeburrow Elder",
-        "Ignoble Hierarch"
+        "Eladamri's Call",
+        "Enlightened Tutor",
+        "Farseek",
+        "Nature's Lore",
+        "Sarkhan's Triumph",
+        "Worldly Tutor"
       ],
       "verified_count": 0
     }
@@ -1769,23 +1758,28 @@
   "edges": [
     {
       "a": 0,
-      "b": 6,
-      "d": 0.1143
+      "b": 86,
+      "d": 0.1194
     },
     {
       "a": 0,
-      "b": 55,
+      "b": 52,
       "d": 0.1289
     },
     {
       "a": 1,
-      "b": 46,
+      "b": 43,
       "d": 0.1318
     },
     {
       "a": 1,
-      "b": 89,
-      "d": 0.1567
+      "b": 84,
+      "d": 0.1896
+    },
+    {
+      "a": 2,
+      "b": 54,
+      "d": 0.0331
     },
     {
       "a": 2,
@@ -1793,14 +1787,79 @@
       "d": 0.0421
     },
     {
-      "a": 2,
-      "b": 27,
-      "d": 0.1205
+      "a": 3,
+      "b": 92,
+      "d": 0.002
     },
     {
       "a": 3,
-      "b": 96,
+      "b": 93,
       "d": 0.0046
+    },
+    {
+      "a": 4,
+      "b": 37,
+      "d": 0.5445
+    },
+    {
+      "a": 4,
+      "b": 72,
+      "d": 0.6043
+    },
+    {
+      "a": 5,
+      "b": 52,
+      "d": 0.0932
+    },
+    {
+      "a": 5,
+      "b": 48,
+      "d": 0.129
+    },
+    {
+      "a": 6,
+      "b": 79,
+      "d": 0.091
+    },
+    {
+      "a": 6,
+      "b": 46,
+      "d": 0.1377
+    },
+    {
+      "a": 7,
+      "b": 36,
+      "d": 0.2682
+    },
+    {
+      "a": 7,
+      "b": 31,
+      "d": 0.2811
+    },
+    {
+      "a": 8,
+      "b": 15,
+      "d": 0.445
+    },
+    {
+      "a": 8,
+      "b": 83,
+      "d": 0.4477
+    },
+    {
+      "a": 9,
+      "b": 71,
+      "d": 0.0236
+    },
+    {
+      "a": 9,
+      "b": 77,
+      "d": 0.144
+    },
+    {
+      "a": 10,
+      "b": 66,
+      "d": 0.012
     },
     {
       "a": 3,
@@ -1808,144 +1867,84 @@
       "d": 0.0133
     },
     {
-      "a": 4,
-      "b": 41,
-      "d": 0.5445
-    },
-    {
-      "a": 4,
-      "b": 74,
-      "d": 0.6043
-    },
-    {
-      "a": 5,
+      "a": 11,
       "b": 31,
-      "d": 0.0863
-    },
-    {
-      "a": 5,
-      "b": 55,
-      "d": 0.0932
-    },
-    {
-      "a": 6,
-      "b": 39,
-      "d": 0.1747
-    },
-    {
-      "a": 7,
-      "b": 82,
-      "d": 0.091
-    },
-    {
-      "a": 7,
-      "b": 29,
-      "d": 0.1543
-    },
-    {
-      "a": 8,
-      "b": 40,
-      "d": 0.2682
-    },
-    {
-      "a": 8,
-      "b": 34,
-      "d": 0.2811
-    },
-    {
-      "a": 9,
-      "b": 73,
-      "d": 0.0236
-    },
-    {
-      "a": 9,
-      "b": 80,
-      "d": 0.144
-    },
-    {
-      "a": 10,
-      "b": 68,
-      "d": 0.012
-    },
-    {
-      "a": 11,
-      "b": 24,
-      "d": 0.1777
-    },
-    {
-      "a": 11,
-      "b": 34,
       "d": 0.2114
     },
     {
+      "a": 11,
+      "b": 67,
+      "d": 0.2595
+    },
+    {
       "a": 12,
-      "b": 37,
+      "b": 34,
       "d": 0.2727
     },
     {
       "a": 12,
-      "b": 85,
+      "b": 82,
       "d": 0.3147
     },
     {
       "a": 13,
-      "b": 26,
+      "b": 24,
       "d": 0.1524
     },
     {
       "a": 13,
-      "b": 65,
+      "b": 62,
       "d": 0.1961
     },
     {
       "a": 14,
-      "b": 15,
-      "d": 0.0786
+      "b": 19,
+      "d": 0.0961
     },
     {
       "a": 14,
-      "b": 38,
-      "d": 0.0908
+      "b": 77,
+      "d": 0.1001
     },
     {
       "a": 15,
-      "b": 38,
-      "d": 0.0742
+      "b": 83,
+      "d": 0.1364
+    },
+    {
+      "a": 15,
+      "b": 37,
+      "d": 0.2409
     },
     {
       "a": 16,
-      "b": 93,
+      "b": 89,
       "d": 0.0113
     },
     {
       "a": 16,
-      "b": 62,
-      "d": 0.1217
+      "b": 42,
+      "d": 0.1013
     },
     {
       "a": 17,
-      "b": 67,
+      "b": 64,
       "d": 0.2973
     },
     {
       "a": 17,
-      "b": 23,
+      "b": 22,
       "d": 0.3815
     },
     {
       "a": 18,
       "b": 54,
-      "d": 0.0876
+      "d": 0.0653
     },
     {
       "a": 19,
-      "b": 80,
+      "b": 77,
       "d": 0.014
-    },
-    {
-      "a": 15,
-      "b": 19,
-      "d": 0.083
     },
     {
       "a": 20,
@@ -1954,518 +1953,518 @@
     },
     {
       "a": 20,
-      "b": 33,
+      "b": 30,
       "d": 0.1587
     },
     {
       "a": 21,
-      "b": 54,
+      "b": 51,
       "d": 0.0418
     },
     {
       "a": 21,
-      "b": 33,
+      "b": 30,
       "d": 0.0438
     },
     {
-      "a": 22,
-      "b": 43,
-      "d": 0.3688
-    },
-    {
-      "a": 22,
-      "b": 85,
-      "d": 0.5163
-    },
-    {
       "a": 12,
-      "b": 23,
+      "b": 22,
       "d": 0.3389
     },
     {
-      "a": 23,
-      "b": 85,
+      "a": 22,
+      "b": 82,
       "d": 0.3802
     },
     {
-      "a": 24,
-      "b": 34,
-      "d": 0.2798
-    },
-    {
-      "a": 7,
-      "b": 25,
+      "a": 6,
+      "b": 23,
       "d": 0.3944
     },
     {
-      "a": 25,
-      "b": 78,
+      "a": 23,
+      "b": 76,
       "d": 0.5054
     },
     {
-      "a": 26,
-      "b": 65,
+      "a": 24,
+      "b": 62,
       "d": 0.3113
     },
     {
+      "a": 2,
+      "b": 25,
+      "d": 0.1205
+    },
+    {
       "a": 18,
-      "b": 27,
+      "b": 25,
       "d": 0.1898
     },
     {
-      "a": 28,
-      "b": 30,
-      "d": 0.0379
-    },
-    {
-      "a": 28,
-      "b": 92,
-      "d": 0.3294
-    },
-    {
-      "a": 29,
-      "b": 73,
-      "d": 0.1341
-    },
-    {
-      "a": 30,
-      "b": 92,
-      "d": 0.3977
-    },
-    {
-      "a": 31,
-      "b": 55,
-      "d": 0.1351
-    },
-    {
-      "a": 32,
-      "b": 67,
-      "d": 0.3908
-    },
-    {
-      "a": 32,
-      "b": 71,
-      "d": 0.5838
-    },
-    {
-      "a": 33,
-      "b": 54,
-      "d": 0.0079
-    },
-    {
-      "a": 33,
-      "b": 64,
-      "d": 0.0238
-    },
-    {
-      "a": 35,
-      "b": 71,
-      "d": 0.0379
-    },
-    {
-      "a": 35,
-      "b": 58,
-      "d": 0.0595
-    },
-    {
-      "a": 36,
-      "b": 89,
-      "d": 0.0336
-    },
-    {
-      "a": 36,
-      "b": 69,
-      "d": 0.1292
-    },
-    {
-      "a": 37,
-      "b": 85,
-      "d": 0.1273
-    },
-    {
-      "a": 37,
-      "b": 83,
-      "d": 0.1756
-    },
-    {
-      "a": 38,
-      "b": 63,
-      "d": 0.0896
-    },
-    {
-      "a": 39,
-      "b": 40,
-      "d": 0.0665
-    },
-    {
-      "a": 39,
-      "b": 72,
-      "d": 0.1127
-    },
-    {
-      "a": 40,
-      "b": 72,
-      "d": 0.0955
-    },
-    {
-      "a": 41,
-      "b": 86,
-      "d": 0.1507
+      "a": 26,
+      "b": 46,
+      "d": 0.1282
     },
     {
       "a": 26,
-      "b": 41,
-      "d": 0.4387
-    },
-    {
-      "a": 42,
-      "b": 54,
-      "d": 0.1354
-    },
-    {
-      "a": 21,
-      "b": 42,
-      "d": 0.145
-    },
-    {
-      "a": 43,
-      "b": 85,
-      "d": 0.3243
-    },
-    {
-      "a": 43,
-      "b": 83,
-      "d": 0.3267
-    },
-    {
-      "a": 44,
-      "b": 92,
-      "d": 0.0662
-    },
-    {
-      "a": 44,
-      "b": 87,
-      "d": 0.1544
-    },
-    {
-      "a": 39,
-      "b": 45,
-      "d": 0.1368
-    },
-    {
-      "a": 40,
-      "b": 45,
-      "d": 0.1587
-    },
-    {
-      "a": 46,
-      "b": 89,
-      "d": 0.1072
-    },
-    {
-      "a": 47,
-      "b": 94,
-      "d": 0.2069
-    },
-    {
-      "a": 47,
-      "b": 61,
-      "d": 0.3666
-    },
-    {
-      "a": 37,
-      "b": 48,
-      "d": 0.2045
-    },
-    {
-      "a": 48,
-      "b": 85,
-      "d": 0.3489
-    },
-    {
-      "a": 11,
-      "b": 49,
-      "d": 0.3298
-    },
-    {
-      "a": 24,
-      "b": 49,
-      "d": 0.3889
-    },
-    {
-      "a": 50,
-      "b": 57,
-      "d": 0.1194
-    },
-    {
-      "a": 50,
-      "b": 63,
-      "d": 0.1288
-    },
-    {
-      "a": 5,
-      "b": 51,
-      "d": 0.129
-    },
-    {
-      "a": 51,
-      "b": 69,
-      "d": 0.1348
-    },
-    {
-      "a": 52,
-      "b": 94,
-      "d": 0.2251
-    },
-    {
-      "a": 52,
-      "b": 56,
-      "d": 0.2752
-    },
-    {
-      "a": 53,
-      "b": 77,
-      "d": 0.0535
-    },
-    {
-      "a": 53,
-      "b": 64,
-      "d": 0.0697
-    },
-    {
-      "a": 54,
-      "b": 64,
-      "d": 0.0279
-    },
-    {
-      "a": 47,
-      "b": 56,
-      "d": 0.3956
-    },
-    {
-      "a": 57,
-      "b": 80,
-      "d": 0.0982
-    },
-    {
-      "a": 57,
-      "b": 91,
-      "d": 0.1103
-    },
-    {
-      "a": 58,
       "b": 71,
-      "d": 0.0357
+      "d": 0.1341
     },
     {
-      "a": 59,
+      "a": 27,
       "b": 88,
-      "d": 0.1456
+      "d": 0.3977
     },
     {
-      "a": 59,
-      "b": 72,
-      "d": 0.1614
+      "a": 27,
+      "b": 40,
+      "d": 0.4819
     },
     {
-      "a": 38,
-      "b": 60,
-      "d": 0.1329
-    },
-    {
-      "a": 14,
-      "b": 60,
-      "d": 0.137
-    },
-    {
-      "a": 61,
+      "a": 28,
       "b": 94,
-      "d": 0.2204
+      "d": 0.1106
     },
     {
-      "a": 52,
-      "b": 61,
-      "d": 0.3168
+      "a": 28,
+      "b": 64,
+      "d": 0.2199
     },
     {
-      "a": 62,
-      "b": 93,
-      "d": 0.0912
+      "a": 28,
+      "b": 29,
+      "d": 0.2633
     },
     {
-      "a": 15,
-      "b": 63,
-      "d": 0.1093
+      "a": 29,
+      "b": 94,
+      "d": 0.3009
     },
     {
-      "a": 15,
-      "b": 66,
-      "d": 0.0974
+      "a": 30,
+      "b": 51,
+      "d": 0.0079
     },
     {
-      "a": 19,
-      "b": 66,
-      "d": 0.1007
+      "a": 30,
+      "b": 60,
+      "d": 0.0238
     },
     {
-      "a": 3,
+      "a": 32,
+      "b": 55,
+      "d": 0.0595
+    },
+    {
+      "a": 32,
+      "b": 94,
+      "d": 0.3283
+    },
+    {
+      "a": 33,
       "b": 68,
-      "d": 0.0201
+      "d": 0.1292
     },
     {
-      "a": 69,
-      "b": 89,
-      "d": 0.1186
+      "a": 33,
+      "b": 84,
+      "d": 0.1442
     },
     {
-      "a": 70,
-      "b": 87,
-      "d": 0.1896
+      "a": 34,
+      "b": 82,
+      "d": 0.1273
+    },
+    {
+      "a": 34,
+      "b": 80,
+      "d": 0.1756
+    },
+    {
+      "a": 35,
+      "b": 36,
+      "d": 0.094
+    },
+    {
+      "a": 35,
+      "b": 70,
+      "d": 0.0942
     },
     {
       "a": 36,
       "b": 70,
-      "d": 0.2034
+      "d": 0.0955
     },
     {
-      "a": 73,
+      "a": 37,
+      "b": 83,
+      "d": 0.1507
+    },
+    {
+      "a": 38,
+      "b": 51,
+      "d": 0.1354
+    },
+    {
+      "a": 21,
+      "b": 38,
+      "d": 0.145
+    },
+    {
+      "a": 39,
+      "b": 82,
+      "d": 0.3243
+    },
+    {
+      "a": 39,
       "b": 80,
+      "d": 0.3267
+    },
+    {
+      "a": 40,
+      "b": 88,
+      "d": 0.0662
+    },
+    {
+      "a": 40,
+      "b": 84,
+      "d": 0.1544
+    },
+    {
+      "a": 36,
+      "b": 41,
+      "d": 0.1587
+    },
+    {
+      "a": 35,
+      "b": 41,
+      "d": 0.159
+    },
+    {
+      "a": 42,
+      "b": 50,
+      "d": 0.0264
+    },
+    {
+      "a": 42,
+      "b": 75,
+      "d": 0.0463
+    },
+    {
+      "a": 33,
+      "b": 43,
+      "d": 0.1469
+    },
+    {
+      "a": 34,
+      "b": 44,
+      "d": 0.2045
+    },
+    {
+      "a": 44,
+      "b": 82,
+      "d": 0.3489
+    },
+    {
+      "a": 11,
+      "b": 45,
+      "d": 0.3298
+    },
+    {
+      "a": 31,
+      "b": 45,
+      "d": 0.3998
+    },
+    {
+      "a": 46,
+      "b": 79,
+      "d": 0.1251
+    },
+    {
+      "a": 47,
+      "b": 53,
+      "d": 0.1194
+    },
+    {
+      "a": 14,
+      "b": 47,
+      "d": 0.1305
+    },
+    {
+      "a": 48,
+      "b": 68,
+      "d": 0.1348
+    },
+    {
+      "a": 49,
+      "b": 90,
+      "d": 0.2251
+    },
+    {
+      "a": 49,
+      "b": 59,
+      "d": 0.7189
+    },
+    {
+      "a": 50,
+      "b": 75,
+      "d": 0.0535
+    },
+    {
+      "a": 51,
+      "b": 60,
+      "d": 0.0279
+    },
+    {
+      "a": 52,
+      "b": 86,
+      "d": 0.0444
+    },
+    {
+      "a": 53,
+      "b": 77,
+      "d": 0.0982
+    },
+    {
+      "a": 53,
+      "b": 87,
+      "d": 0.1103
+    },
+    {
+      "a": 55,
+      "b": 94,
+      "d": 0.2462
+    },
+    {
+      "a": 56,
+      "b": 88,
+      "d": 0.2014
+    },
+    {
+      "a": 56,
+      "b": 57,
+      "d": 0.2115
+    },
+    {
+      "a": 48,
+      "b": 57,
+      "d": 0.1685
+    },
+    {
+      "a": 5,
+      "b": 57,
+      "d": 0.1808
+    },
+    {
+      "a": 58,
+      "b": 89,
+      "d": 0.0912
+    },
+    {
+      "a": 16,
+      "b": 58,
+      "d": 0.1217
+    },
+    {
+      "a": 31,
+      "b": 59,
+      "d": 0.4717
+    },
+    {
+      "a": 59,
+      "b": 90,
+      "d": 0.5074
+    },
+    {
+      "a": 61,
+      "b": 96,
+      "d": 0.2154
+    },
+    {
+      "a": 35,
+      "b": 61,
+      "d": 0.3755
+    },
+    {
+      "a": 19,
+      "b": 63,
+      "d": 0.1007
+    },
+    {
+      "a": 63,
+      "b": 77,
+      "d": 0.106
+    },
+    {
+      "a": 64,
+      "b": 94,
+      "d": 0.2672
+    },
+    {
+      "a": 52,
+      "b": 65,
+      "d": 0.3006
+    },
+    {
+      "a": 0,
+      "b": 65,
+      "d": 0.3043
+    },
+    {
+      "a": 3,
+      "b": 66,
+      "d": 0.0201
+    },
+    {
+      "a": 7,
+      "b": 67,
+      "d": 0.3054
+    },
+    {
+      "a": 0,
+      "b": 69,
+      "d": 0.2394
+    },
+    {
+      "a": 57,
+      "b": 69,
+      "d": 0.2864
+    },
+    {
+      "a": 71,
+      "b": 77,
       "d": 0.1154
     },
     {
-      "a": 26,
-      "b": 74,
+      "a": 24,
+      "b": 72,
       "d": 0.3955
     },
     {
       "a": 13,
-      "b": 74,
+      "b": 72,
       "d": 0.429
     },
     {
-      "a": 75,
-      "b": 77,
+      "a": 73,
+      "b": 75,
       "d": 0.2302
     },
     {
-      "a": 10,
+      "a": 42,
+      "b": 73,
+      "d": 0.2856
+    },
+    {
+      "a": 61,
+      "b": 74,
+      "d": 0.4971
+    },
+    {
+      "a": 56,
+      "b": 74,
+      "d": 0.5109
+    },
+    {
+      "a": 60,
       "b": 75,
-      "d": 0.2882
-    },
-    {
-      "a": 76,
-      "b": 79,
-      "d": 0.4814
-    },
-    {
-      "a": 44,
-      "b": 76,
-      "d": 0.5201
-    },
-    {
-      "a": 64,
-      "b": 77,
       "d": 0.0291
     },
     {
-      "a": 78,
-      "b": 91,
+      "a": 76,
+      "b": 87,
       "d": 0.0085
     },
     {
-      "a": 57,
-      "b": 78,
+      "a": 53,
+      "b": 76,
       "d": 0.1272
     },
     {
-      "a": 44,
-      "b": 79,
-      "d": 0.3068
-    },
-    {
-      "a": 69,
-      "b": 79,
-      "d": 0.3099
-    },
-    {
-      "a": 23,
-      "b": 81,
+      "a": 22,
+      "b": 78,
       "d": 0.4398
     },
     {
-      "a": 37,
-      "b": 81,
+      "a": 34,
+      "b": 78,
       "d": 0.549
     },
     {
-      "a": 29,
+      "a": 80,
       "b": 82,
-      "d": 0.2137
-    },
-    {
-      "a": 83,
-      "b": 85,
       "d": 0.1661
     },
     {
-      "a": 75,
+      "a": 6,
+      "b": 81,
+      "d": 0.3921
+    },
+    {
+      "a": 79,
+      "b": 81,
+      "d": 0.4119
+    },
+    {
+      "a": 68,
       "b": 84,
-      "d": 0.3784
-    },
-    {
-      "a": 53,
-      "b": 84,
-      "d": 0.445
-    },
-    {
-      "a": 26,
-      "b": 86,
-      "d": 0.362
-    },
-    {
-      "a": 87,
-      "b": 89,
-      "d": 0.1046
-    },
-    {
-      "a": 69,
-      "b": 87,
       "d": 0.1415
     },
     {
       "a": 5,
-      "b": 88,
+      "b": 85,
       "d": 0.1292
     },
     {
-      "a": 89,
-      "b": 90,
-      "d": 0.2106
+      "a": 85,
+      "b": 96,
+      "d": 0.2029
     },
     {
-      "a": 36,
-      "b": 90,
-      "d": 0.2314
-    },
-    {
-      "a": 87,
-      "b": 92,
+      "a": 84,
+      "b": 88,
       "d": 0.1804
     },
     {
-      "a": 44,
-      "b": 95,
+      "a": 73,
+      "b": 90,
+      "d": 0.4222
+    },
+    {
+      "a": 40,
+      "b": 91,
       "d": 0.2139
     },
     {
-      "a": 92,
-      "b": 95,
+      "a": 88,
+      "b": 91,
       "d": 0.2162
     },
     {
-      "a": 68,
+      "a": 92,
+      "b": 93,
+      "d": 0.0045
+    },
+    {
+      "a": 77,
+      "b": 95,
+      "d": 0.1232
+    },
+    {
+      "a": 19,
+      "b": 95,
+      "d": 0.1287
+    },
+    {
+      "a": 70,
       "b": 96,
-      "d": 0.0271
+      "d": 0.1085
+    },
+    {
+      "a": 36,
+      "b": 96,
+      "d": 0.1671
     }
   ]
 }

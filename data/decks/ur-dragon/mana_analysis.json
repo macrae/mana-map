@@ -1,23 +1,23 @@
 {
   "slug": "ur-dragon",
-  "decklist_sha256": "99419d5b9145729b8c8fc3fd58c8e7bc5de71e6ba5af37ba4436c0ab84525170",
-  "model_version": "04a02c069a09",
+  "decklist_sha256": "62c20be3485b8c5e2e9e23c2c935befcce5fbd91bdb5f05c7b231b40e711577a",
+  "model_version": "334734143ae5",
   "lands": {
     "total": 35,
     "entries": 32,
     "life": {
       "recurring_per_tap_cycle": 5,
-      "one_time_on_entry": 16
+      "one_time_on_entry": 15
     },
     "enters_tapped": 12,
-    "enters_tapped_always": 1,
+    "enters_tapped_always": 2,
     "classes": {
-      "basic": 7,
-      "fetch": 4,
-      "fixing": 11,
+      "basic": 5,
+      "fetch": 5,
+      "fixing": 12,
       "tapped": 12,
-      "untapped-dual": 11,
-      "utility": 11
+      "untapped-dual": 12,
+      "utility": 14
     },
     "list": [
       {
@@ -82,17 +82,6 @@
         "produces": [
           "G",
           "U"
-        ]
-      },
-      {
-        "name": "Canopy Vista",
-        "copies": 1,
-        "classes": [
-          "tapped"
-        ],
-        "produces": [
-          "G",
-          "W"
         ]
       },
       {
@@ -173,16 +162,6 @@
         ]
       },
       {
-        "name": "Forest",
-        "copies": 1,
-        "classes": [
-          "basic"
-        ],
-        "produces": [
-          "G"
-        ]
-      },
-      {
         "name": "Gemstone Mine",
         "copies": 1,
         "classes": [
@@ -195,6 +174,27 @@
           "G",
           "R",
           "U",
+          "W"
+        ]
+      },
+      {
+        "name": "Haven of the Spirit Dragon",
+        "copies": 1,
+        "classes": [
+          "fixing",
+          "untapped-dual",
+          "utility"
+        ],
+        "produces": []
+      },
+      {
+        "name": "Inspiring Vantage",
+        "copies": 1,
+        "classes": [
+          "tapped"
+        ],
+        "produces": [
+          "R",
           "W"
         ]
       },
@@ -245,17 +245,6 @@
         ]
       },
       {
-        "name": "Overgrown Tomb",
-        "copies": 1,
-        "classes": [
-          "tapped"
-        ],
-        "produces": [
-          "B",
-          "G"
-        ]
-      },
-      {
         "name": "Path of Ancestry",
         "copies": 1,
         "classes": [
@@ -267,16 +256,6 @@
           "G",
           "R",
           "U",
-          "W"
-        ]
-      },
-      {
-        "name": "Plains",
-        "copies": 1,
-        "classes": [
-          "basic"
-        ],
-        "produces": [
           "W"
         ]
       },
@@ -396,6 +375,21 @@
         "produces": []
       },
       {
+        "name": "Windswept Heath",
+        "copies": 1,
+        "classes": [
+          "fetch",
+          "utility"
+        ],
+        "produces": [
+          "B",
+          "G",
+          "R",
+          "U",
+          "W"
+        ]
+      },
+      {
         "name": "Wooded Foothills",
         "copies": 1,
         "classes": [
@@ -409,30 +403,43 @@
           "U",
           "W"
         ]
+      },
+      {
+        "name": "Ziatora's Proving Ground",
+        "copies": 1,
+        "classes": [
+          "tapped",
+          "utility"
+        ],
+        "produces": [
+          "B",
+          "G",
+          "R"
+        ]
       }
     ]
   },
   "sources": {
     "lands": {
       "W": 16,
-      "U": 15,
-      "B": 15,
-      "R": 25,
-      "G": 17
+      "U": 16,
+      "B": 16,
+      "R": 28,
+      "G": 16
     },
     "nonland": {
-      "W": 4,
-      "U": 5,
+      "W": 5,
+      "U": 6,
       "B": 6,
-      "R": 5,
-      "G": 5
+      "R": 7,
+      "G": 7
     },
     "total": {
-      "W": 20,
-      "U": 20,
-      "B": 21,
-      "R": 30,
-      "G": 22
+      "W": 21,
+      "U": 22,
+      "B": 22,
+      "R": 35,
+      "G": 23
     },
     "gated": {
       "count": 0,
@@ -483,12 +490,6 @@
         ]
       },
       {
-        "name": "Delighted Halfling",
-        "kind": "ramp:dork",
-        "cmc": 1.0,
-        "produces": []
-      },
-      {
         "name": "Dragon's Hoard",
         "kind": "ramp:rock",
         "cmc": 3.0,
@@ -504,6 +505,12 @@
         "name": "Faeburrow Elder",
         "kind": "ramp:dork",
         "cmc": 3.0,
+        "produces": []
+      },
+      {
+        "name": "Galazeth Prismari",
+        "kind": "ramp:dork",
+        "cmc": 4.0,
         "produces": []
       },
       {
@@ -523,17 +530,43 @@
         ]
       },
       {
+        "name": "Mox Jasper",
+        "kind": "ramp:rock",
+        "cmc": 0.0,
+        "produces": [
+          "B",
+          "G",
+          "R",
+          "U",
+          "W"
+        ]
+      },
+      {
+        "name": "Rivaz of the Claw",
+        "kind": "ramp:dork",
+        "cmc": 3.0,
+        "produces": []
+      },
+      {
+        "name": "Scaled Nurturer",
+        "kind": "ramp:dork",
+        "cmc": 2.0,
+        "produces": [
+          "G"
+        ]
+      },
+      {
         "name": "Sol Ring",
         "kind": "ramp:rock",
         "cmc": 1.0,
         "produces": []
       },
       {
-        "name": "Talisman of Dominance",
+        "name": "Talisman of Creativity",
         "kind": "ramp:rock",
         "cmc": 2.0,
         "produces": [
-          "B",
+          "R",
           "U"
         ]
       }
@@ -541,65 +574,65 @@
   },
   "pips": {
     "B": {
-      "total_pips": 3.0,
-      "max_pips": 2,
-      "cards": 2,
-      "earliest_turn": 5,
-      "effective_pips": 2
+      "total_pips": 9.0,
+      "max_pips": 1,
+      "cards": 9,
+      "earliest_turn": 3,
+      "effective_pips": 1
     },
     "G": {
-      "total_pips": 19.0,
+      "total_pips": 22.0,
       "max_pips": 2,
-      "cards": 17,
+      "cards": 21,
       "earliest_turn": 1,
       "effective_pips": 1
     },
     "R": {
-      "total_pips": 48.0,
+      "total_pips": 45.0,
       "max_pips": 3,
-      "cards": 31,
+      "cards": 33,
       "earliest_turn": 2,
       "effective_pips": 2
     },
     "U": {
-      "total_pips": 8.0,
-      "max_pips": 2,
-      "cards": 7,
+      "total_pips": 10.0,
+      "max_pips": 1,
+      "cards": 10,
       "earliest_turn": 1,
       "effective_pips": 1
     },
     "W": {
-      "total_pips": 10.0,
+      "total_pips": 16.0,
       "max_pips": 2,
-      "cards": 9,
+      "cards": 15,
       "earliest_turn": 1,
       "effective_pips": 1
     }
   },
   "shares": {
     "B": {
-      "pip_share": 0.034,
-      "source_share": 0.17
+      "pip_share": 0.088,
+      "source_share": 0.174
     },
     "G": {
       "pip_share": 0.216,
-      "source_share": 0.193
+      "source_share": 0.174
     },
     "R": {
-      "pip_share": 0.545,
-      "source_share": 0.284
+      "pip_share": 0.441,
+      "source_share": 0.304
     },
     "U": {
-      "pip_share": 0.091,
-      "source_share": 0.17
+      "pip_share": 0.098,
+      "source_share": 0.174
     },
     "W": {
-      "pip_share": 0.114,
-      "source_share": 0.182
+      "pip_share": 0.157,
+      "source_share": 0.174
     }
   },
   "source_targets": {
-    "B": 30,
+    "B": 22,
     "G": 22,
     "R": 36,
     "U": 22,
@@ -608,56 +641,56 @@
   "on_curve_probability": {
     "lands_only": {
       "W": 0.81,
-      "U": 0.787,
-      "B": 0.524,
-      "R": 0.718,
-      "G": 0.831
+      "U": 0.81,
+      "B": 0.81,
+      "R": 0.785,
+      "G": 0.81
     },
     "with_rocks_and_dorks": {
-      "W": 0.881,
-      "U": 0.881,
-      "B": 0.729,
-      "R": 0.822,
-      "G": 0.907
+      "W": 0.895,
+      "U": 0.907,
+      "B": 0.907,
+      "R": 0.895,
+      "G": 0.918
     },
     "lands_only_ungated": {
       "W": 0.81,
-      "U": 0.787,
-      "B": 0.524,
-      "R": 0.718,
-      "G": 0.831
+      "U": 0.81,
+      "B": 0.81,
+      "R": 0.785,
+      "G": 0.81
     }
   },
   "ramp": {
-    "ramp:cost-reduction": 5,
-    "ramp:dork": 6,
+    "ramp:cost-reduction": 4,
+    "ramp:dork": 8,
     "ramp:land": 2,
-    "ramp:rock": 5
+    "ramp:rock": 6
   },
   "goldfish": {
     "land_drop_hit_rate_by_turn": {
       "1": 0.999,
-      "10": 0.464,
-      "2": 0.996,
-      "3": 0.889,
-      "4": 0.755,
+      "10": 0.514,
+      "2": 0.995,
+      "3": 0.886,
+      "4": 0.744,
       "5": 0.63,
-      "6": 0.543,
-      "7": 0.489,
-      "8": 0.463,
-      "9": 0.462
+      "6": 0.551,
+      "7": 0.512,
+      "8": 0.498,
+      "9": 0.502
     },
     "mean_available_mana_by_turn": {
       "1": 0.999,
-      "10": 10.498,
-      "2": 2.234,
-      "3": 3.671,
-      "4": 5.062,
-      "5": 6.269,
-      "6": 7.217,
-      "7": 8.046,
-      "8": 8.849,
-      "9": 9.682
+      "10": 11.051,
+      "2": 2.228,
+      "3": 3.701,
+      "4": 5.215,
+      "5": 6.462,
+      "6": 7.462,
+      "7": 8.329,
+      "8": 9.211,
+      "9": 10.115
     }
   },
   "assumptions": [
@@ -667,11 +700,11 @@
     "Rocks and dorks are counted as sources from the turn they can tap, with no survival discount on creatures."
   ],
   "notes": [
-    "B: 15 land sources against the 30 a 90% on-curve rate would take — the target is a yardstick, not a possibility, in a 35-land deck; rocks and dorks lift the count to 21.",
-    "G: 17 land sources against the 22 a 90% on-curve rate would take — the target is a yardstick, not a possibility, in a 35-land deck; rocks and dorks lift the count to 22.",
-    "R: 25 land sources against the 36 a 90% on-curve rate would take — the target is a yardstick, not a possibility, in a 35-land deck; rocks and dorks lift the count to 30.",
-    "U: 15 land sources against the 22 a 90% on-curve rate would take — the target is a yardstick, not a possibility, in a 35-land deck; rocks and dorks lift the count to 20.",
-    "W: 16 land sources against the 22 a 90% on-curve rate would take — the target is a yardstick, not a possibility, in a 35-land deck; rocks and dorks lift the count to 20.",
+    "B: 16 land sources against the 22 a 90% on-curve rate would take — the target is a yardstick, not a possibility, in a 35-land deck; rocks and dorks lift the count to 22.",
+    "G: 16 land sources against the 22 a 90% on-curve rate would take — the target is a yardstick, not a possibility, in a 35-land deck; rocks and dorks lift the count to 23.",
+    "R: 28 land sources against the 36 a 90% on-curve rate would take — the target is a yardstick, not a possibility, in a 35-land deck; rocks and dorks lift the count to 35.",
+    "U: 16 land sources against the 22 a 90% on-curve rate would take — the target is a yardstick, not a possibility, in a 35-land deck; rocks and dorks lift the count to 22.",
+    "W: 16 land sources against the 22 a 90% on-curve rate would take — the target is a yardstick, not a possibility, in a 35-land deck; rocks and dorks lift the count to 21.",
     "12 of 35 lands enter tapped (34%) — over the one-in-three budget the deck builder allows itself."
   ]
 }

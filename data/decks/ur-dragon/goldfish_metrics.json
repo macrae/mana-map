@@ -1,12 +1,13 @@
 {
   "meta": {
     "card_advantage": {
-      "cards_that_draw": 5,
+      "cards_that_draw": 7,
       "draw_not_modelled": [
         "Dragon's Hoard",
-        "Temur Ascendancy"
+        "Temur Ascendancy",
+        "Ziatora's Proving Ground"
       ],
-      "modelled": 3,
+      "modelled": 4,
       "why": "ETB, spell, upkeep, arrival and death-triggered draw are modelled (death draw only on the deaths the sacrifice and death channels produce); activated, X-based and attack-triggered draw are not, and the cards are named in `draw_not_modelled`. Read the two numbers together: a deck whose count is twelve and whose modelled figure is one has almost no UNCONDITIONAL card advantage, which is a finding about the deck."
     },
     "combat_effects_not_modelled": [
@@ -16,29 +17,26 @@
     "commander": "The Ur-Dragon",
     "commander_cmc": 9,
     "deck": "ur-dragon",
-    "decklist_sha256": "99419d5b9145729b8c8fc3fd58c8e7bc5de71e6ba5af37ba4436c0ab84525170",
+    "decklist_sha256": "62c20be3485b8c5e2e9e23c2c935befcce5fbd91bdb5f05c7b231b40e711577a",
     "interaction_suite_counted": [
       "Asceticism",
       "Boros Charm",
-      "Crux of Fate",
+      "Call the Spirit Dragons",
       "Deflecting Swat",
       "Desolation of Smaug",
       "Dragon Tempest",
-      "Drakuseth, Maw of Flames",
       "Flawless Maneuver",
       "Generous Gift",
       "Glorybringer",
       "Heroic Intervention",
       "Lightning Greaves",
       "Miirym, Sentinel Wyrm",
-      "Mithril Coat",
+      "Oros, the Avenger",
       "Scourge of Valkas",
       "Solphim, Mayhem Dominus",
-      "Steel Hellkite",
       "Stubborn Denial",
       "Swords to Plowshares",
-      "Teferi's Protection",
-      "Transcendent Dragon"
+      "Teferi's Protection"
     ],
     "iterations": 10000,
     "max_turn": 10,
@@ -64,7 +62,7 @@
       "ARRIVAL DRAW IS SMALLER WITHOUT `model_combat`, and legitimately so. The channel rides the one door onto the battlefield, which `model_combat` also uses to spawn token copies and ETB-payoff tokens — those are real additional arrivals that do not exist in the resource-only model. Measured on edgar-vampires: 1.264 extra cards by turn ten with both flags against 1.106 with draw alone. Before 2026-08-28 the gap was 1.264 against 0.323, because every call to that door sat inside `if model_combat:` and a draw-only deck silently lost three quarters of its arrival draws.",
       "HELD-UP INTERACTION is reported as two series and both are FLOORS. This model casts everything it can afford every turn, so `interaction_castable` is what a pilot developing at full speed has left over, not what a pilot choosing to hold up two mana would have. A low figure is therefore a real finding and a high one is unambiguous good news.",
       "Tutors are modeled as wildcards: a CAST tutor that fetches to hand or the top — including a TYPED one (Worldly Tutor, Sarkhan's Triumph), which the old literal 'a card' match missed entirely — fills ONE missing any_of group. Consumed once, mana paid, and a tutor that puts the card on top of the library costs a turn. An ACTIVATED, ETB or death-triggered tutor does not count, because this model only knows 'drawn and affordable'; nor does a land fetch, which is ramp and has no channel here yet. Reported as the *_assisted figures; the unassisted figures beside them exclude tutors entirely.",
-      "DISCOVER, always on. An instant or sorcery with 'Discover N' is cast like any spell (storm, magecraft and per-cast damage see it), and each resolution — plus one per Zada copy — walks to the first nonland card with mana value N or less and CASTS IT FREE when it has a free door: a ritual, a draw spell, a discover spell, a storm spell, a pump or token copy (with a board, under model_combat), or a body. Any other hit goes to HAND and is cast later at full cost — a floor. The rest go to the bottom in a random order. A permanent's discover (the Hidden lands, an ETB, a death) and discover X are not read.",
+      "DISCOVER, always on. An instant or sorcery with 'Discover N' is cast like any spell (storm, magecraft and per-cast damage see it), and each resolution — plus one per Zada copy — walks to the first nonland card with mana value N or less and CASTS IT FREE when it has a free door: a ritual, a draw spell, a discover spell, a storm spell, a pump or token copy (with a board, under model_combat), or a body. Any other hit goes to HAND and is cast later at full cost — a floor. The rest go to the bottom in a random order. A PERMANENT'S DISCOVER since 2026-12-08: an entry's ('When this creature enters, [if you cast it,] discover N', on a cast and on Gishath's put-onto), Pantlaza's (a Dinosaur's entry, X = its toughness, once a turn), Curator of Sun's Creation's (discover again, once a turn) and a Hidden Cave's (sacrificed after combat on spare mana, ROCK_SAC_MIN_MANA, authored). A death's discover (Dinosaur Egg), an attack's or a hit's, and every other discover X are not read.",
       "CASCADE, always on, the card's OWN keyword only (grants are not read). Every cast — paid, free or a cascade hit's own — walks to the first nonland card with mana value STRICTLY LESS and casts it free through the same doors as Discover; a hit with no free door goes to the bottom with the rest, in a random order (a floor). Copies never cascade. A cascade card no other loop casts is cast late in the main phase for the cascade alone, so it adds nothing to that turn's storm count.",
       "A FREE-CAST CHAIN IS CAPPED at FREE_CAST_DEPTH_LIMIT nested free casts (8); a hit past it takes the not-cast path. The depth reached and the refusals are reported in metrics.free_cast.",
       "MAGECRAFT FIRES ON EVERY COPY ('cast or copy'): one event per Zada copy of a spell, at every copy site (draw, pump, untap, storm, discover), counted once per spell however many arms the spell has.",
@@ -94,16 +92,16 @@
       "LIFE LOSS ON ARRIVAL COUNTS AS DAMAGE. 'Each opponent loses 1 life' (Corpse Knight) and 'deals 1 damage to each opponent' (Impact Tremors) are the same event, the same cadence and the same number against one opponent at 40 life, and only the second was priced until 2026-08-28. They are NOT the same in the rules — lifelink, damage prevention and 'whenever an opponent loses life' all separate them — and this model has none of those. Nine corpus cards read through this channel, plus Mirkwood Bats through a token-creation channel of its own.",
       "DEATH-TRIGGERED DRAIN FIRES ONLY ON THE DEATHS THIS MODEL PRODUCES. Blood Artist, Cruel Celebrant, Zulaport Cutthroat, Bastion of Remembrance, Vraan and Vein Ripper key on a creature DYING, and a death happens here in three places and nowhere else: a free sacrifice outlet converting tokens (`model_sacrifice`), a one-turn copy leaving at the end step, and the per-turn rate read off a Forge run (`model_deaths`). No blockers and no removal, so a deck with neither channel on has no deaths and the contribution is ABSENT, not zero; a deck whose kill runs through them is understated by however much that line is worth. `simulate` against a real pod is where that number lives."
     ],
-    "model_version": "04a02c069a09",
+    "model_version": "334734143ae5",
     "restricted_mana_counted_as_free": [
-      "Delighted Halfling (1)"
+      "Rivaz of the Claw (2)"
     ],
     "seed": 42,
-    "targets_sha256": "46d6b9590ddcfc7b573357ff2d55e6ffffaab6bce5d62d634ecd2d2185b63c73",
+    "targets_sha256": "fbe1c76ed3ac752e6902acca6ef108494141200fec4cca31e241029bf9e841fa",
     "treasure_sources_not_modelled": [
-      "Atsushi, the Blazing Sky",
-      "Gadrak, the Crown-Scourge",
-      "Ganax, Astral Hunter"
+      "Black Market Connections",
+      "Ganax, Astral Hunter",
+      "Ziatora, the Incinerator"
     ]
   },
   "metrics": {
@@ -111,93 +109,120 @@
       "basis": "shares of ALL games, summing to the kill rate by turn 10. A life kill is 'combat' when the attacks dealt at least as much as everything else by the kill turn, else 'noncombat'; combo, approach, trisk and poison are their own clocks. Combat here is into an empty board.",
       "five_colour_dragons_by_turn": {
         "1": 0.0,
-        "10": 0.143,
+        "10": 0.493,
         "2": 0.0,
         "3": 0.0,
         "4": 0.0,
         "5": 0.0,
-        "6": 0.002,
-        "7": 0.011,
-        "8": 0.037,
-        "9": 0.085
+        "6": 0.011,
+        "7": 0.065,
+        "8": 0.183,
+        "9": 0.337
       },
       "kill_source_by_turn_10": {
-        "combat": 0.938,
-        "noncombat": 0.024
+        "combat": 0.937,
+        "noncombat": 0.019,
+        "spirit_dragons": 0.009
       },
       "mean_dragon_colours_by_turn": {
         "1": 0.0,
-        "10": 3.36,
+        "10": 4.086,
         "2": 0.0,
-        "3": 0.08,
-        "4": 0.27,
-        "5": 0.723,
-        "6": 1.293,
-        "7": 1.922,
-        "8": 2.495,
-        "9": 2.984
+        "3": 0.065,
+        "4": 0.253,
+        "5": 0.788,
+        "6": 1.508,
+        "7": 2.345,
+        "8": 3.095,
+        "9": 3.671
       },
       "mean_noncombat_life_by_turn": {
         "1": 0.0,
-        "10": 36.34,
+        "10": 47.058,
         "2": 0.002,
-        "3": 0.072,
-        "4": 0.385,
-        "5": 1.224,
-        "6": 3.0,
-        "7": 6.24,
-        "8": 11.353,
-        "9": 19.569
-      }
+        "3": 0.073,
+        "4": 0.402,
+        "5": 1.296,
+        "6": 3.285,
+        "7": 7.004,
+        "8": 13.538,
+        "9": 25.124
+      },
+      "spirit_dragons_ready_by_turn": {
+        "1": 0.0,
+        "10": 0.094,
+        "2": 0.0,
+        "3": 0.0,
+        "4": 0.0,
+        "5": 0.0,
+        "6": 0.001,
+        "7": 0.004,
+        "8": 0.018,
+        "9": 0.048
+      },
+      "watched_card": "Tiamat",
+      "watched_castable_by_turn": {
+        "1": 0.0,
+        "10": 0.959,
+        "2": 0.0,
+        "3": 0.047,
+        "4": 0.243,
+        "5": 0.55,
+        "6": 0.738,
+        "7": 0.836,
+        "8": 0.898,
+        "9": 0.937
+      },
+      "watched_mean_first_castable_turn": 5.571
     },
     "combat": {
       "kill_by_poison_rate": 0.0,
       "kill_by_turn_rate": {
         "1": 0.0,
-        "10": 0.963,
+        "10": 0.965,
         "2": 0.0,
         "3": 0.0,
         "4": 0.0,
         "5": 0.022,
-        "6": 0.172,
-        "7": 0.48,
-        "8": 0.758,
-        "9": 0.899
+        "6": 0.183,
+        "7": 0.513,
+        "8": 0.781,
+        "9": 0.912
       },
       "kill_turn_histogram": {
-        "10": 634,
-        "4": 3,
-        "5": 222,
-        "6": 1492,
-        "7": 3084,
-        "8": 2776,
-        "9": 1415
+        "10": 531,
+        "4": 1,
+        "5": 219,
+        "6": 1606,
+        "7": 3300,
+        "8": 2689,
+        "9": 1305
       },
       "mean_board_power_by_turn": {
         "1": 0.0,
-        "10": 36.504,
-        "2": 0.319,
-        "3": 1.278,
-        "4": 4.059,
-        "5": 8.464,
-        "6": 14.026,
-        "7": 20.014,
-        "8": 25.838,
-        "9": 31.569
+        "10": 44.931,
+        "2": 0.151,
+        "3": 0.937,
+        "4": 3.692,
+        "5": 8.146,
+        "6": 14.177,
+        "7": 21.094,
+        "8": 28.576,
+        "9": 36.78
       },
       "mean_damage_by_turn": {
         "1": 0.0,
-        "10": 73.956,
-        "2": 0.011,
-        "3": 0.429,
-        "4": 2.158,
-        "5": 6.622,
-        "6": 14.005,
-        "7": 24.048,
-        "8": 36.274,
-        "9": 51.224
+        "10": 103.638,
+        "2": 0.019,
+        "3": 0.433,
+        "4": 2.131,
+        "5": 6.837,
+        "6": 14.938,
+        "7": 26.891,
+        "8": 43.626,
+        "9": 67.288
       },
-      "mean_kill_turn": 7.578,
+      "mean_kill_turn": 7.502,
       "mean_poison_by_turn": {
         "1": 0.0,
         "10": 0.0,
@@ -210,256 +235,256 @@
         "8": 0.0,
         "9": 0.0
       },
-      "median_kill_turn": 8,
-      "no_kill_by_max_turn_rate": 0.037
+      "median_kill_turn": 7,
+      "no_kill_by_max_turn_rate": 0.035
     },
     "commander": {
-      "cast_by_turn_6_rate": 0.392,
+      "cast_by_turn_6_rate": 0.435,
       "cast_turn_histogram": {
-        "10": 662,
-        "3": 94,
-        "4": 807,
-        "5": 1223,
-        "6": 1798,
-        "7": 1679,
-        "8": 1416,
-        "9": 1041,
-        "not_by_max_turn": 1280
+        "10": 599,
+        "3": 95,
+        "4": 967,
+        "5": 1337,
+        "6": 1949,
+        "7": 1746,
+        "8": 1328,
+        "9": 910,
+        "not_by_max_turn": 1069
       },
-      "mean_cast_turn": 6.821,
+      "mean_cast_turn": 6.669,
       "median_cast_turn": 7
     },
     "free_cast": {
       "basis": "a hit is cast without paying through the resolution a paid cast of it gets (ritual, draw, discover, storm, pump, body); anything else goes to hand (discover) or the bottom (cascade) — see MODEL_ASSUMPTIONS",
       "depth_guard_hits": 0,
       "depth_limit": 8,
-      "games_with_a_free_cast": 1394,
+      "games_with_a_free_cast": 1586,
       "max_depth": 1,
       "mean_cascades": 0.0,
-      "mean_discover_to_hand": 0.265,
-      "mean_free_casts": 0.256
+      "mean_discover_to_hand": 0.298,
+      "mean_free_casts": 0.295
     },
     "interaction_castable_by_turn": {
-      "1": 0.121,
-      "10": 0.784,
-      "2": 0.143,
-      "3": 0.2,
-      "4": 0.248,
-      "5": 0.336,
-      "6": 0.424,
-      "7": 0.517,
-      "8": 0.613,
-      "9": 0.705
+      "1": 0.111,
+      "10": 0.731,
+      "2": 0.149,
+      "3": 0.188,
+      "4": 0.253,
+      "5": 0.32,
+      "6": 0.401,
+      "7": 0.491,
+      "8": 0.582,
+      "9": 0.661
     },
     "interaction_in_hand_by_turn": {
-      "1": 0.846,
-      "10": 0.926,
-      "2": 0.863,
-      "3": 0.885,
-      "4": 0.9,
-      "5": 0.903,
-      "6": 0.901,
-      "7": 0.898,
-      "8": 0.907,
-      "9": 0.917
+      "1": 0.787,
+      "10": 0.897,
+      "2": 0.803,
+      "3": 0.83,
+      "4": 0.844,
+      "5": 0.846,
+      "6": 0.846,
+      "7": 0.855,
+      "8": 0.867,
+      "9": 0.883
     },
     "iterations": 10000,
     "land_drop_hit_rate_by_turn": {
       "1": 0.999,
-      "10": 0.464,
-      "2": 0.996,
-      "3": 0.889,
-      "4": 0.755,
+      "10": 0.514,
+      "2": 0.995,
+      "3": 0.886,
+      "4": 0.744,
       "5": 0.63,
-      "6": 0.543,
-      "7": 0.489,
-      "8": 0.463,
-      "9": 0.462
+      "6": 0.551,
+      "7": 0.512,
+      "8": 0.498,
+      "9": 0.502
     },
     "mean_available_mana_by_turn": {
       "1": 0.999,
-      "10": 10.498,
-      "2": 2.234,
-      "3": 3.671,
-      "4": 5.062,
-      "5": 6.269,
-      "6": 7.217,
-      "7": 8.046,
-      "8": 8.849,
-      "9": 9.682
+      "10": 11.051,
+      "2": 2.228,
+      "3": 3.701,
+      "4": 5.215,
+      "5": 6.462,
+      "6": 7.462,
+      "7": 8.329,
+      "8": 9.211,
+      "9": 10.115
     },
     "mean_bodies_by_turn": {
       "1": 0.0,
-      "10": 6.53,
-      "2": 0.117,
-      "3": 0.371,
-      "4": 0.877,
-      "5": 1.636,
-      "6": 2.482,
-      "7": 3.429,
-      "8": 4.38,
-      "9": 5.389
+      "10": 8.268,
+      "2": 0.072,
+      "3": 0.329,
+      "4": 0.841,
+      "5": 1.619,
+      "6": 2.537,
+      "7": 3.642,
+      "8": 4.923,
+      "9": 6.418
     },
     "mean_extra_cards_drawn_by_turn": {
       "1": 0.0,
-      "10": 2.459,
-      "2": 0.065,
-      "3": 0.126,
-      "4": 0.224,
-      "5": 0.403,
-      "6": 0.646,
-      "7": 0.972,
-      "8": 1.377,
-      "9": 1.863
+      "10": 3.307,
+      "2": 0.06,
+      "3": 0.133,
+      "4": 0.254,
+      "5": 0.464,
+      "6": 0.778,
+      "7": 1.199,
+      "8": 1.754,
+      "9": 2.436
     },
     "opening_hand": {
       "first_seven_land_histogram": {
-        "0": 434,
-        "1": 1752,
-        "2": 3050,
-        "3": 2759,
-        "4": 1486,
-        "5": 422,
-        "6": 91,
-        "7": 6
+        "0": 416,
+        "1": 1727,
+        "2": 3037,
+        "3": 2864,
+        "4": 1462,
+        "5": 413,
+        "6": 73,
+        "7": 8
       },
-      "keep_can_act_by_t3_rate": 0.888,
-      "keep_first_seven_rate": 0.772,
+      "keep_can_act_by_t3_rate": 0.912,
+      "keep_first_seven_rate": 0.778,
       "kept_hand_land_histogram": {
-        "0": 23,
-        "1": 87,
-        "2": 3884,
-        "3": 3545,
-        "4": 1925,
-        "5": 536
+        "0": 13,
+        "1": 98,
+        "2": 3887,
+        "3": 3634,
+        "4": 1869,
+        "5": 499
       },
-      "mean_mulligans": 0.28
+      "mean_mulligans": 0.274
     },
     "targets": [
       {
-        "assembled_rate": 0.591,
-        "assembled_rate_assisted": 0.664,
-        "by_turn_6_rate": 0.446,
-        "by_turn_6_rate_assisted": 0.509,
+        "assembled_rate": 0.506,
+        "assembled_rate_assisted": 0.74,
+        "by_turn_6_rate": 0.355,
+        "by_turn_6_rate_assisted": 0.563,
         "label": "Cost reducer drawn (the deck's real curve fixer)",
-        "mean_turn": 3.709,
-        "mean_turn_assisted": 3.757
+        "mean_turn": 4.152,
+        "mean_turn_assisted": 4.115
       },
       {
-        "assembled_rate": 0.932,
-        "assembled_rate_assisted": 0.944,
-        "by_turn_6_rate": 0.843,
-        "by_turn_6_rate_assisted": 0.862,
+        "assembled_rate": 0.955,
+        "assembled_rate_assisted": 0.982,
+        "by_turn_6_rate": 0.876,
+        "by_turn_6_rate_assisted": 0.93,
         "label": "Ramp or fixing drawn",
-        "mean_turn": 2.339,
-        "mean_turn_assisted": 2.296
+        "mean_turn": 2.174,
+        "mean_turn_assisted": 2.042
       },
       {
-        "assembled_rate": 0.777,
-        "assembled_rate_assisted": 0.852,
-        "by_turn_6_rate": 0.651,
-        "by_turn_6_rate_assisted": 0.734,
+        "assembled_rate": 0.784,
+        "assembled_rate_assisted": 0.911,
+        "by_turn_6_rate": 0.643,
+        "by_turn_6_rate_assisted": 0.797,
         "label": "Dragon payoff drawn (per-dragon trigger engine)",
-        "mean_turn": 2.958,
-        "mean_turn_assisted": 2.963
+        "mean_turn": 3.16,
+        "mean_turn_assisted": 3.008
       },
       {
-        "assembled_rate": 0.547,
-        "assembled_rate_assisted": 0.625,
-        "by_turn_6_rate": 0.368,
-        "by_turn_6_rate_assisted": 0.432,
+        "assembled_rate": 0.482,
+        "assembled_rate_assisted": 0.721,
+        "by_turn_6_rate": 0.303,
+        "by_turn_6_rate_assisted": 0.512,
         "label": "Reducer + ramp assembled (the turn-5-Ur-Dragon hand)",
-        "mean_turn": 4.631,
-        "mean_turn_assisted": 4.608
+        "mean_turn": 4.944,
+        "mean_turn_assisted": 4.69
       },
       {
-        "assembled_rate": 0.722,
-        "assembled_rate_assisted": 0.809,
-        "by_turn_6_rate": 0.514,
-        "by_turn_6_rate_assisted": 0.617,
-        "label": "Payoff + a castable dragon by mid-game",
-        "mean_turn": 4.321,
-        "mean_turn_assisted": 4.143
-      },
-      {
-        "assembled_rate": 0.875,
+        "assembled_rate": 0.767,
         "assembled_rate_assisted": 0.896,
-        "by_turn_6_rate": 0.746,
-        "by_turn_6_rate_assisted": 0.774,
+        "by_turn_6_rate": 0.568,
+        "by_turn_6_rate_assisted": 0.736,
+        "label": "Payoff + a castable dragon by mid-game",
+        "mean_turn": 4.098,
+        "mean_turn_assisted": 3.775
+      },
+      {
+        "assembled_rate": 0.893,
+        "assembled_rate_assisted": 0.903,
+        "by_turn_6_rate": 0.76,
+        "by_turn_6_rate_assisted": 0.776,
         "label": "Protection or a RESPONSE held for the big turn (v1.3.0 added three: Asceticism, Mithril Coat, Stubborn Denial)",
-        "mean_turn": 2.837,
-        "mean_turn_assisted": 2.807
+        "mean_turn": 2.893,
+        "mean_turn_assisted": 2.84
       },
       {
-        "assembled_rate": 0.203,
-        "assembled_rate_assisted": 0.203,
-        "by_turn_6_rate": 0.134,
-        "by_turn_6_rate_assisted": 0.134,
+        "assembled_rate": 0.504,
+        "assembled_rate_assisted": 0.677,
+        "by_turn_6_rate": 0.363,
+        "by_turn_6_rate_assisted": 0.509,
         "label": "Dragon-restricted mana drawn (counts for nothing in mana_analysis, everything for casting a Dragon)",
-        "mean_turn": 4.56,
-        "mean_turn_assisted": 4.56
+        "mean_turn": 3.976,
+        "mean_turn_assisted": 4.055
       },
       {
-        "assembled_rate": 0.721,
-        "assembled_rate_assisted": 0.781,
-        "by_turn_6_rate": 0.573,
-        "by_turn_6_rate_assisted": 0.636,
+        "assembled_rate": 0.676,
+        "assembled_rate_assisted": 0.859,
+        "by_turn_6_rate": 0.527,
+        "by_turn_6_rate_assisted": 0.724,
         "label": "A Treasure source drawn — six in the 99, of which the model can SPEND only two",
-        "mean_turn": 3.329,
-        "mean_turn_assisted": 3.347
+        "mean_turn": 3.499,
+        "mean_turn_assisted": 3.396
       },
       {
-        "assembled_rate": 0.235,
-        "assembled_rate_assisted": 0.373,
-        "by_turn_6_rate": 0.117,
-        "by_turn_6_rate_assisted": 0.199,
+        "assembled_rate": 0.251,
+        "assembled_rate_assisted": 0.556,
+        "by_turn_6_rate": 0.121,
+        "by_turn_6_rate_assisted": 0.315,
         "label": "THE ENTRY KILL (UNVERIFIED — no passing stack): a per-dragon DAMAGE payoff AND a way to put several Dragons on the battlefield at once",
-        "mean_turn": 5.994,
-        "mean_turn_assisted": 5.979
+        "mean_turn": 6.076,
+        "mean_turn_assisted": 5.857
       },
       {
-        "assembled_rate": 0.315,
-        "assembled_rate_assisted": 0.441,
-        "by_turn_6_rate": 0.188,
-        "by_turn_6_rate_assisted": 0.277,
+        "assembled_rate": 0.367,
+        "assembled_rate_assisted": 0.652,
+        "by_turn_6_rate": 0.217,
+        "by_turn_6_rate_assisted": 0.442,
         "label": "THE COMBAT KILL (UNVERIFIED — no passing stack): a Dragon-damage MULTIPLIER AND a Dragon to attack with",
-        "mean_turn": 5.211,
-        "mean_turn_assisted": 5.264
+        "mean_turn": 5.307,
+        "mean_turn_assisted": 5.077
       },
       {
-        "assembled_rate": 0.211,
-        "assembled_rate_assisted": 0.346,
-        "by_turn_6_rate": 0.144,
-        "by_turn_6_rate_assisted": 0.232,
+        "assembled_rate": 0.225,
+        "assembled_rate_assisted": 0.353,
+        "by_turn_6_rate": 0.148,
+        "by_turn_6_rate_assisted": 0.231,
         "label": "Sneak Attack drawn (cheats a Dragon in off any turn; stacks 005, 009)",
-        "mean_turn": 4.446,
-        "mean_turn_assisted": 4.826
+        "mean_turn": 4.622,
+        "mean_turn_assisted": 4.88
       }
     ],
     "treasure": {
       "engine_online_rate_by_turn": {
         "1": 0.0,
-        "10": 0.18,
+        "10": 0.186,
         "2": 0.0,
-        "3": 0.001,
-        "4": 0.023,
-        "5": 0.061,
-        "6": 0.098,
-        "7": 0.124,
-        "8": 0.146,
-        "9": 0.161
+        "3": 0.002,
+        "4": 0.024,
+        "5": 0.057,
+        "6": 0.094,
+        "7": 0.12,
+        "8": 0.143,
+        "9": 0.166
       },
       "mean_treasures_in_hoard_by_turn": {
         "1": 0.0,
-        "10": 2.152,
-        "2": 0.002,
-        "3": 0.034,
-        "4": 0.13,
-        "5": 0.271,
-        "6": 0.453,
-        "7": 0.73,
-        "8": 1.103,
-        "9": 1.583
+        "10": 1.937,
+        "2": 0.004,
+        "3": 0.055,
+        "4": 0.181,
+        "5": 0.334,
+        "6": 0.51,
+        "7": 0.751,
+        "8": 1.072,
+        "9": 1.464
       }
     }
   }

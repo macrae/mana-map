@@ -5,9 +5,7 @@
       "need": [
         {
           "any_of": [
-            "Dragonlord's Servant",
             "Dragonspeaker Shaman",
-            "Herald's Horn",
             "Urza's Incubator",
             "Sarkhan, Soul Aflame"
           ]
@@ -23,15 +21,15 @@
             "Birds of Paradise",
             "Bloom Tender",
             "Chromatic Lantern",
-            "Delighted Halfling",
             "Dragon's Hoard",
             "Faeburrow Elder",
             "Farseek",
             "Ignoble Hierarch",
             "Nature's Lore",
-            "Skyshroud Claim",
             "Sol Ring",
-            "Mox Jasper"
+            "Mox Jasper",
+            "Scaled Nurturer",
+            "Talisman of Creativity"
           ]
         }
       ],
@@ -59,9 +57,7 @@
       "need": [
         {
           "any_of": [
-            "Dragonlord's Servant",
             "Dragonspeaker Shaman",
-            "Herald's Horn",
             "Urza's Incubator",
             "Sarkhan, Soul Aflame"
           ]
@@ -72,14 +68,15 @@
             "Birds of Paradise",
             "Bloom Tender",
             "Chromatic Lantern",
-            "Delighted Halfling",
             "Dragon's Hoard",
             "Faeburrow Elder",
             "Farseek",
             "Ignoble Hierarch",
             "Nature's Lore",
-            "Skyshroud Claim",
-            "Sol Ring"
+            "Sol Ring",
+            "Mox Jasper",
+            "Scaled Nurturer",
+            "Talisman of Creativity"
           ]
         }
       ]
@@ -105,17 +102,15 @@
             "Lathliss, Dragon Queen",
             "Smaug the Magnificent",
             "Solphim, Mayhem Dominus",
-            "Steel Hellkite",
             "Thrakkus the Butcher",
-            "Thunderbreak Regent",
-            "Transcendent Dragon",
             "Twinflame Tyrant",
             "Whirlwing Stormbrood // Dynamic Soar",
-            "Utvara Hellkite",
             "Ziatora, the Incinerator",
             "Shadrix Silverquill",
             "Neriv, Heart of the Storm",
-            "Realmwalker"
+            "Realmwalker",
+            "Tiamat",
+            "Oros, the Avenger"
           ]
         }
       ],
@@ -132,9 +127,9 @@
             "Flawless Maneuver",
             "Heroic Intervention",
             "Lightning Greaves",
-            "Mithril Coat",
             "Stubborn Denial",
-            "Teferi's Protection"
+            "Teferi's Protection",
+            "Call the Spirit Dragons"
           ]
         }
       ]
@@ -145,7 +140,8 @@
         {
           "any_of": [
             "Desolation of Smaug",
-            "Haven of the Spirit Dragon"
+            "Haven of the Spirit Dragon",
+            "Rivaz of the Claw"
           ]
         }
       ]
@@ -155,14 +151,10 @@
       "need": [
         {
           "any_of": [
-            "Atsushi, the Blazing Sky",
-            "Gadrak, the Crown-Scourge",
             "Ganax, Astral Hunter",
             "Goldspan Dragon",
-            "Old Gnawbone",
             "Smaug the Magnificent",
             "Galazeth Prismari",
-            "Oros, the Avenger",
             "Black Market Connections"
           ]
         }
@@ -205,16 +197,14 @@
             "Lathliss, Dragon Queen",
             "Smaug the Magnificent",
             "Solphim, Mayhem Dominus",
-            "Steel Hellkite",
-            "Thunderbreak Regent",
-            "Transcendent Dragon",
             "Twinflame Tyrant",
             "Whirlwing Stormbrood // Dynamic Soar",
-            "Utvara Hellkite",
             "Ziatora, the Incinerator",
             "Shadrix Silverquill",
             "Neriv, Heart of the Storm",
-            "Realmwalker"
+            "Realmwalker",
+            "Tiamat",
+            "Oros, the Avenger"
           ]
         }
       ],
@@ -243,5 +233,6 @@
   "model_draw": true,
   "_model_draw_note": "2026-11-28, the pilot: \"make sure the goldfish metrics are measuring the right thing too... card draw\". The draw channel was off, so Roiling Dragonstorm, Sunbaked Canyon and Garruk's Uprising read DARK and no extra-cards row was printed. On, every draw the model reads is counted.",
   "castable_watch": "Tiamat",
-  "_castable_watch_note": "2026-11-28, the pilot: \"measure the speed/turn by which tiamat becomes castable... with discounts from Ur and other spells... land drops, missed land turns, mana fixing, and how fast we can ramp into casting tiamat (don't worry about if we have tiamat or not... there are tutors\". Read whether or not Tiamat is in the list (from the corpus when it is not)."
+  "_castable_watch_note": "2026-11-28, the pilot: \"measure the speed/turn by which tiamat becomes castable... with discounts from Ur and other spells... land drops, missed land turns, mana fixing, and how fast we can ramp into casting tiamat (don't worry about if we have tiamat or not... there are tutors\". Read whether or not Tiamat is in the list (from the corpus when it is not).",
+  "_spirit_v1_merge_note": "REPAIRED 2026-12-10 after spirit-v1 merged as v1.4.0, by oracle text. Every name the 99 no longer runs is removed from every group: Dragonlord's Servant, Herald's Horn, Delighted Halfling, Skyshroud Claim, Steel Hellkite, Thunderbreak Regent, Transcendent Dragon, Utvara Hellkite (its branch was rejected), Mithril Coat, Atsushi, Gadrak, Old Gnawbone. Placed: Scaled Nurturer and Talisman of Creativity in both ramp legs, Mox Jasper in the second ramp leg as well; Tiamat and Oros, the Avenger in both castable-Dragon legs; Rivaz of the Claw in the Dragon-restricted mana group (two mana, Dragon creature spells only); Call the Spirit Dragons in the protection group (Dragons have indestructible; it took Mithril Coat's job in the pilot's words, study 023). CORRECTION: Oros, the Avenger removed from the Treasure-source group, where it was placed beside Atsushi; it makes no Treasure. In no group: Worldly Tutor, Eladamri's Call, and the four lands other than Haven. Two labels still carry old wording (the protection label names Mithril Coat; the Treasure label says six) and are left as they are, because a label is the metric's key."
 }
