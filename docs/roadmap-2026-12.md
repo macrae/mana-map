@@ -72,6 +72,23 @@ needs a DAG object. They are one file (a routes module under src/manamap/jarvis/
 
 **Phase 3 (2026-12-09):** branches carry a `--kind` and an `--intent` (or `--from-log`), a prompt-only branch opens an investigation study; the build card prints at `new` and every `stage` and refuses a Game Changer past the allowance; `deck-branch mana-tune` on the final list gates `propose`; every merge renders `CHANGELOG.md` (backfilled for seven decks; the legacy `HISTORY.md` is untouched); `deck-branch round` records each re-measure against the KPIs with the stopping rule; `/branch-loop` carries the round. Left: the Dec 23 dry run on three branches (Sean picks the decks).
 
+**Phase 4 (2026-12-09, run early):**
+- **Outclassed (5):** the rubric (four kinds; pips small, a number up by half medium), the
+  queue, two nominators (index and text twins) behind a free screen, records kept pass and
+  fail, the card panel showing checked records first. 60 checked, 8 passed; draining waits on
+  Sean's word per run.
+- **Background (7):** `manamap pilot nightly` (new sets, unread games, expired queue items,
+  outclassed pairs at the front, planned studies), `findings`, the launchd plist (not
+  installed: Sean's call). Drains and `/incubate` stay on Sean's word.
+- **Deck documents (10):** the refresher on every deck page; the engine reading's `path` and
+  `keep` (validated, charters re-briefed, rendered first); the constellation relabelled a view
+  with a link to the map.
+- **The map (9):** the arrival landing, search by property, `near:` and `about:`, the smoother
+  wheel and fling (and pinch, which never worked), the star-chart terminal look, graph stats.
+- **The board (8):** `viz/jarvis.html`, local only: jobs, findings, the routes graph, agent SLAs.
+- **Left:** 6.5's findings push (needs Cloudflare), the Dec 23 dry run, the KPI drafts. The
+  demo script is `demo-2026-12-31.md`; the write-up outlines are `writeups-2026-01.md`.
+
 ## Phase 0 — lock the decisions (Dec 9–10)
 
 The decisions that block code. Each has a default, so nothing waits on it; Sean overrides
