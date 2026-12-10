@@ -51,7 +51,9 @@ The move off Bluehost is done, except for the registrar transfer that is in flig
 ## Deploy and check
 
 The host is an **assets-only Cloudflare Worker named `manamap`**, routed at
-`seanmacrae.com/manamap*` (`wrangler.toml`; the pilot's choice, 2026-12-10). It is separate
+`seanmacrae.com/manamap` and `seanmacrae.com/manamap/*` (`wrangler.toml`; the pilot's choice,
+2026-12-10; two exact routes since one `/manamap*` would also take `/manamap-anything` from
+the root site). It is separate
 from the `seanmacrae-com` Worker that serves the rest of the site, so releasing Mana Map
 touches nothing else. It has no script, no bindings and no secrets.
 
@@ -60,6 +62,14 @@ touches nothing else. It has no script, no bindings and no secrets.
   `http://localhost:8787/manamap/`. Checked on 2026-12-10 with wrangler 4.172.1:
   `/manamap/` and every file under it answer 200, `/manamap` redirects to `/manamap/`,
   and paths outside `/manamap` answer 404. `assets.base_path` needs wrangler 4.148 or later.
+  A bad path under `/manamap/` gets the viewer's own `404.html` (`not_found_handling`), status
+  404. Route patterns are not exercised by `wrangler dev`: they are confirmed only at release.
+- **Returning visitors get a release.** Every file is served `max-age=0, must-revalidate`
+  with an ETag (read off the preview, 2026-12-10), so the browser asks each time and a
+  changed file is fetched. No version query is needed, and a deploy swaps all files at once.
+- **What the page says about itself.** The audit requires a description, the canonical link
+  `https://seanmacrae.com/manamap/`, the mark `AI-assisted`, the fan-content note and the
+  link home (`/`, which is the portfolio's root once live).
 - **Preview.** `make deploy-preview` uploads a version that takes no traffic. On Sean's word.
 - **Release.** `make deploy` sends the built viewer live. On Sean's word, every time.
 - **Every file arrived**, after a release: `make site-check` sends a HEAD for every shipped
@@ -67,9 +77,10 @@ touches nothing else. It has no script, no bindings and no secrets.
 
 Not yet done, and not checkable from here:
 
-- **The first upload.** Nothing has been sent to Cloudflare. Whether the route wins over
-  the root site as the docs say, and what address a preview version gets, are confirmed
-  only by doing it.
+- **The first release.** The Worker exists and answers at its workers.dev preview address
+  (uploaded 2026-12-10 with no route). Nothing is live on seanmacrae.com: `/manamap/` is 404.
+  Whether the routes win over the root site, and whether `www` ends at the apex address, are
+  confirmed only by doing it.
 - **A private preview.** The site's requirements want staging behind a sign-in. Cloudflare
   Access on the Worker's preview URLs is a dashboard step for Sean.
 - **The old address.** manamap.seanmacrae.com is still GitHub Pages serving the whole

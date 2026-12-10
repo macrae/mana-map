@@ -16,7 +16,14 @@ preview_urls = true
 [assets]
 directory = "./dist/manamap"
 base_path = "/manamap"
+# A bad path under /manamap/ gets the viewer's own 404.html (a line and a link back), not a bare 404.
+not_found_handling = "404-page"
+
+# Two routes, not `/manamap*`: that one would also take /manamap-anything from the root site.
+[[routes]]
+pattern = "seanmacrae.com/manamap"
+zone_name = "seanmacrae.com"
 
 [[routes]]
-pattern = "seanmacrae.com/manamap*"
+pattern = "seanmacrae.com/manamap/*"
 zone_name = "seanmacrae.com"

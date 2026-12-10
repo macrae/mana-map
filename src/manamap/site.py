@@ -5,9 +5,9 @@ web is a card-embedding viewer over a static database: search cards, link cards,
 paths, explore combos. The workbench, the fleet, the deck and branch pages, Curate, the
 old Atlas and Jarvis's board are the pilot's own bench and stay on this machine. So:
 
-  * THE PAGES are the tracked files under `viz/viewer/`: one page, d3 and the two
-    typefaces beside it.
-  * THE DATA is `DATA_FILES`, five corpus files. No `data/decks`, no `data/fleet`.
+  * THE PAGES are the tracked files under `viz/viewer/`: one page, its 404 page, d3
+    and the two typefaces beside it.
+  * THE DATA is `DATA_FILES`, six corpus files. No `data/decks`, no `data/fleet`.
     A test holds the list to the fetches the page makes, both ways.
   * THE ADDRESS is seanmacrae.com/manamap/ (`MOUNT`), so the build is `dist/manamap/`
     and every path inside it is relative. The page reads `../../data/` in the repo and
@@ -16,7 +16,7 @@ old Atlas and Jarvis's board are the pilot's own bench and stay on this machine.
     file nobody planned, a call to `/api`, browser storage, a path out of the folder, a
     link to a private page, or a request to a host that is not on `HOSTS`; and anything
     the page must say and does not (`REQUIRED`: the fan-content note, the provenance
-    mark, the link home). `build` fails on any finding, so a site that crosses the line is never left in `dist/`.
+    mark, the link home, the canonical address, a description). `build` fails on any finding, so a site that crosses the line is never left in `dist/`.
 
 `make site` builds. Publishing is a separate step on the pilot's word (`docs/hosting.md`).
 """
@@ -40,7 +40,8 @@ DATA_LINE = ("const DATA = '../../data/';", "const DATA = 'data/';")
 MAX_BYTES = 25 * 1024 * 1024
 #: Outside hosts the built pages may name: card pictures come from Scryfall's image
 #: files. Not its API, which allows two card lookups a second (`export/viewer_cards.py`).
-HOSTS = frozenset({"cards.scryfall.io"})
+#: The site's own address is named once, as the page's canonical link; nothing is fetched from it.
+HOSTS = frozenset({"cards.scryfall.io", "seanmacrae.com"})
 #: What the page must SAY, word for word. The four sentences are the note Wizards' Fan
 #: Content Policy asks fan content to carry (company.wizards.com/en/legal/fancontentpolicy,
 #: last updated 2017-11-15, read 2026-12-09); the mark is the site's provenance rule.
@@ -51,6 +52,8 @@ REQUIRED = (
     ("©Wizards of the Coast LLC.", "the fan-content note"),
     ("AI-assisted", "the provenance mark"),
     ('href="/"', "the link home"),
+    ('<link rel="canonical" href="https://seanmacrae.com/manamap/">', "the canonical address"),
+    ('<meta name="description" content="', "the description"),
 )
 #: Text a built page may not contain, and why. Third-party code in vendor/ is not read:
 #: it is a pinned library, and it names storage and URLs in ways the page never calls.

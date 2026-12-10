@@ -220,7 +220,7 @@ nightly-uninstall:  ## Remove the nightly launchd job
 	launchctl bootout gui/$$(id -u) $(NIGHTLY_PLIST) 2>/dev/null || true
 	rm -f $(NIGHTLY_PLIST)
 
-site:  ## Build the public site into dist/manamap/: the card viewer and its five data files, audited
+site:  ## Build the public site into dist/manamap/: the card viewer and its six data files, audited
 	$(PY) -m manamap.site
 
 deploy-preview: site  ## Upload the built viewer as a Worker version that takes NO traffic (a preview URL); ask before running

@@ -128,3 +128,17 @@ def test_the_real_site_builds_clean(tmp_path):
     assert out["largest"] <= site.MAX_BYTES
     # A viewer and five data files: a site of thousands of files means the bench came along.
     assert out["files"] < 40
+
+
+def test_the_worker_takes_only_its_own_paths_and_a_bad_path_gets_the_404_page():
+    """`seanmacrae.com/manamap*` would also take /manamap-anything from the root site."""
+    import re
+    config = (site.ROOT / "wrangler.toml").read_text(encoding="utf-8")
+    patterns = re.findall(r'^pattern = "([^"]+)"', config, flags=re.M)
+    assert sorted(patterns) == ["seanmacrae.com/manamap", "seanmacrae.com/manamap/*"]
+    assert 'not_found_handling = "404-page"' in config
+    page = (site.ROOT / site.VIEWER / "404.html").read_text(encoding="utf-8")
+    # Served from any depth, so nothing in it may be a relative address.
+    addresses = re.findall(r'(?:href|src)="([^"]+)"', page)
+    assert addresses and all(a.startswith(f"/{site.MOUNT}/") for a in addresses), addresses
+    assert "<script" not in page
