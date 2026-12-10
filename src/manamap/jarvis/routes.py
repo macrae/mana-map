@@ -253,7 +253,10 @@ DEFAULT = "deck-question"
 def _deck_words():
     """{word: slug} for the decks in the manifest: the slug, its first part, and the
     commander's first name (Edgar, Gishath, Meren), so "on edgar" finds edgar-vampires."""
-    path = ROOT / "data" / "decks" / "index.json"
+    # Through config, never a path of our own: `MANAMAP_DATA_DIR` (and a test's bench)
+    # moves the decks, and a route that looked in the repo found none of them there.
+    from manamap import config
+    path = config.DECKS_DIR / "index.json"
     try:
         decks = json.loads(path.read_text())["decks"]
     except (OSError, ValueError, KeyError):
