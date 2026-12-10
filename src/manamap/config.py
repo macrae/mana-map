@@ -844,6 +844,19 @@ DEFAULT_TAG_VALENCE = "context"
 REGIONS_DEFAULT_PATH = DATA_DIR / "regions_default.json"
 REGIONS_ABILITY_PATH = DATA_DIR / "regions_ability.json"
 
+# ── The sky: the public viewer's layout (export/spread.py, 2026-12-09) ──
+# The function map slid toward an even, wide ellipse and stopped part-way. The pilot
+# chose 0.8 by eye over 0.5 and 0.65: "the night sky is lit up and voluminous" and a
+# card's neighbours read as a starburst. Measured on the 34,964-card corpus, the sky in
+# use goes 17% -> 72% and the median distance to a reads-alike neighbour 0.6% -> 2.0% of
+# the sky's width. None of this is model-facing: changing it needs only `manamap spread`.
+SKY_PATH = DATA_DIR / "sky_ability.json"
+SKY_BLEND = 0.8          # 0 = PaCMAP's own shape, 1 = a perfectly even ellipse
+SKY_ASPECT = 1.5         # the target ellipse's width over its height: a wide screen
+SKY_ITERS = 400          # slides; the layout stops changing visibly well before this
+SKY_SEED = 7
+SKY_HALF_HEIGHT = 16.0   # all but the outermost 0.5% of cards sit within this of y = 0
+
 REGION_L0_MIN_CLUSTER_SIZE = 800
 REGION_L0_MIN_SAMPLES = 50
 REGION_L1_MIN_CLUSTER_SIZE = 100

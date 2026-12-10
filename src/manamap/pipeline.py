@@ -23,6 +23,9 @@ STEPS = [
     ("synergy", "manamap.analysis.synergy", "Step 10: Build synergy graph"),
     ("power-creep", "manamap.analysis.power_creep", "Step 11: Build obsolescence index"),
     ("cluster-regions", "manamap.analysis.cluster_regions", "Step 12: Cluster + name map regions"),
+    # The public viewer's layout (2026-12-09): the function map spread into an even sky.
+    # After cluster-regions because it places each region's name among its own members.
+    ("spread", "manamap.export.spread", "Step 12b: Spread the function map into the sky"),
     ("card-roles", "manamap.analysis.card_roles", "Step 13: Classify deckbuilding roles"),
     # The interaction space (2026-11-22): every card's events from its Forge script,
     # then a 128-d matrix in corpus order. Needs only cards.csv and Forge; without

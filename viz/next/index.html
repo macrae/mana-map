@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<!-- PROTOTYPE (2026-12-09): the PUBLIC Mana Map — a card-embedding viewer and nothing else.
+     Static data only (viz_index, the projection, neighbours.bin, regions, the combo index).
+     No decks, no fleet, no /api, no storage of any kind: reload and it has forgotten you.
+     One mode: arrive, look, walk. Untracked until the pilot has reacted to it. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mana Map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --void:#000; --ink:#efe6cf; --dim:#8d8672; --faint:#4a4638; --rule:rgba(239,230,207,.14);
+  --gold:#e3c56b; --teal:#6fd0c8; --glass:rgba(10,10,12,.72);
+  --serif:'Instrument Serif',Georgia,serif; --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--void);color:var(--ink);overflow:hidden;font-family:var(--mono);font-size:12px;-webkit-font-smoothing:antialiased}
+canvas{position:fixed;inset:0;width:100vw;height:100vh;display:block;cursor:grab}
+canvas.grabbing{cursor:grabbing} canvas.point{cursor:pointer}
+.glass{background:var(--glass);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);border:1px solid var(--rule)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+.caps{letter-spacing:.16em;text-transform:uppercase;font-size:10px;color:var(--dim)}
+
+/* the mark */
+#mark{position:fixed;left:28px;top:22px;font-family:var(--serif);font-size:26px;letter-spacing:.01em;pointer-events:none}
+#mark i{color:var(--gold)}
+#count{position:fixed;left:30px;top:56px;pointer-events:none}
+
+/* search */
+#search{position:fixed;top:20px;left:50%;transform:translateX(-50%);width:min(520px,calc(100vw - 420px));min-width:300px;border-radius:999px;z-index:5;transition:border-color .2s}
+#search:focus-within{border-color:rgba(227,197,107,.55)}
+#q{width:100%;background:none;border:0;outline:0;color:var(--ink);font:inherit;font-size:13px;padding:12px 20px 12px 42px}
+#q::placeholder{color:var(--dim)}
+#search svg{position:absolute;left:16px;top:12px;opacity:.6}
+#search kbd{position:absolute;right:16px;top:11px;font:inherit;color:var(--faint);border:1px solid var(--rule);border-radius:4px;padding:1px 6px}
+#hits{position:fixed;top:68px;left:50%;transform:translateX(-50%);width:min(520px,calc(100vw - 420px));min-width:300px;border-radius:14px;z-index:5;overflow:hidden;display:none}
+#hits.on{display:block}
+#hits button{display:flex;width:100%;gap:10px;align-items:baseline;padding:9px 18px;text-align:left}
+#hits button.sel,#hits button:hover{background:rgba(239,230,207,.07)}
+#hits .nm{font-family:var(--serif);font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#hits .ty{margin-left:auto;color:var(--dim);white-space:nowrap}
+#hits .hint{padding:9px 18px;color:var(--dim);border-top:1px solid var(--rule)}
+.pip{display:inline-block;width:8px;height:8px;border-radius:50%;flex:none;align-self:center}
+
+/* controls */
+#ctl{position:fixed;left:28px;bottom:24px;display:flex;gap:8px;z-index:4}
+#ctl button{border-radius:999px;padding:9px 16px;transition:transform .15s var(--ease),border-color .2s}
+#ctl button:hover{border-color:rgba(227,197,107,.5);transform:translateY(-1px)}
+#ctl button:active{transform:scale(.97)}
+
+/* the trail: the path you have walked, in memory only */
+#trail{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);display:flex;gap:0;align-items:center;max-width:calc(100vw - 760px);overflow:hidden;z-index:4;border-radius:999px;padding:0 6px;opacity:0;transition:opacity .3s}
+#trail.on{opacity:1}
+#trail button{padding:9px 10px;white-space:nowrap;color:var(--dim);font-family:var(--serif);font-size:15px}
+#trail button:last-child{color:var(--ink)}
+#trail button:hover{color:var(--gold)}
+#trail span{color:var(--faint)}
+
+/* the card drawer */
+#drawer{position:fixed;top:0;right:0;bottom:0;width:372px;z-index:6;transform:translateX(104%);transition:transform .45s var(--ease);border-width:0 0 0 1px;display:flex;flex-direction:column}
+#drawer.on{transform:none}
+#drawer .scroll{overflow-y:auto;padding:22px 24px 28px;scrollbar-width:thin;scrollbar-color:var(--faint) transparent}
+#close{position:absolute;left:-44px;top:20px;width:32px;height:32px;border-radius:50%;font-size:16px;display:none}
+#drawer.on #close{display:block}
+#name{font-family:var(--serif);font-size:34px;line-height:1.02;margin:0 0 6px}
+#type{color:var(--dim);margin-bottom:16px}
+#art{width:100%;aspect-ratio:488/680;border-radius:4.4% / 3.2%;background:#0b0b0d;display:block;opacity:0;transition:opacity .35s;box-shadow:0 18px 50px rgba(0,0,0,.7)}
+#art.in{opacity:1}
+#oracle{font-family:var(--serif);font-size:17px;line-height:1.32;margin:18px 0 6px;white-space:pre-line}
+#where{margin:14px 0 0}
+#where b{color:var(--gold);font-weight:400}
+.tabs{display:flex;gap:22px;margin:24px 0 4px;border-bottom:1px solid var(--rule)}
+.tabs button{padding:0 0 9px;color:var(--dim);border-bottom:1px solid transparent;margin-bottom:-1px;transition:color .2s}
+.tabs button.on{color:var(--ink);border-color:var(--gold)}
+.tabs button[data-rel=synergy].on{border-color:var(--teal)}
+.tabs em{font-style:normal;color:var(--faint);margin-left:5px}
+#list button{display:flex;gap:10px;align-items:baseline;width:100%;text-align:left;padding:8px 0;border-bottom:1px solid rgba(239,230,207,.06);transition:padding .2s var(--ease)}
+#list button:hover{padding-left:8px}
+#list .nm{font-family:var(--serif);font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#list .why{margin-left:auto;color:var(--dim);white-space:nowrap;font-size:11px}
+#list .combo{display:block;padding:11px 0;border-bottom:1px solid rgba(239,230,207,.06)}
+#list .combo button{display:inline;width:auto;border:0;padding:0;font-family:var(--serif);font-size:18px}
+#list .combo button:hover{color:var(--gold);padding:0}
+#list .combo .plus{color:var(--faint);margin:0 6px}
+#list .none{color:var(--dim);padding:14px 0}
+
+/* hover tag + loading */
+#tip{position:fixed;pointer-events:none;font-family:var(--serif);font-size:18px;padding:3px 10px;border-radius:6px;transform:translate(14px,-50%);opacity:0;transition:opacity .12s;z-index:3;white-space:nowrap}
+#tip.on{opacity:1}
+#boot{position:fixed;inset:0;display:grid;place-items:center;background:#000;z-index:20;transition:opacity .9s;font-family:var(--serif);font-size:30px}
+#boot.out{opacity:0;pointer-events:none}
+#boot small{display:block;font-family:var(--mono);margin-top:10px;text-align:center}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<div id="mark">Mana <i>Map</i></div>
+<div id="count" class="caps"></div>
+
+<label id="search" class="glass">
+  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="7" cy="7" r="4.6"/><path d="M10.6 10.6 14 14"/></svg>
+  <input id="q" autocomplete="off" spellcheck="false" placeholder="Find a card, or a kind of card…">
+  <kbd>/</kbd>
+</label>
+<div id="hits" class="glass"></div>
+
+<div id="ctl">
+  <button class="glass caps" id="lucky">Take me somewhere</button>
+  <button class="glass caps" id="home">The whole sky</button>
+</div>
+<div id="trail" class="glass"></div>
+
+<aside id="drawer" class="glass">
+  <button id="close" class="glass" aria-label="Close">×</button>
+  <div class="scroll">
+    <h1 id="name"></h1>
+    <div id="type" class="caps"></div>
+    <img id="art" alt="">
+    <div id="oracle"></div>
+    <div id="where" class="caps"></div>
+    <div class="tabs">
+      <button class="caps on" data-rel="similar">Reads alike<em></em></button>
+      <button class="caps" data-rel="synergy">Plays with<em></em></button>
+      <button class="caps" data-rel="combo">Combos<em></em></button>
+    </div>
+    <div id="list"></div>
+  </div>
+</aside>
+
+<div id="tip" class="glass"></div>
+<div id="boot"><div>Mana <i style="color:var(--gold)">Map</i><small class="caps" id="bootmsg">charting 34,964 cards</small></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+<script>
+(() => {
+'use strict';
+const DATA = '../../data/';
+// The map must be the SAME space the neighbours are drawn from, or every line crosses the sky.
+// ?layout=raw draws PaCMAP's own packed islands, to compare with the spread sky.
+const LAYOUT = new URLSearchParams(location.search).get('layout') || 'sky';
+const SPACE = new URLSearchParams(location.search).get('space') || 'ability';
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+// Star colours: the card's own colour, tuned to glow on black.
+const HUE = { W:'#f4e9c4', U:'#5aa9ff', B:'#a98bd6', R:'#ff6b57', G:'#59d98a', Multi:'#f0c24b', Colorless:'#9fb0bd' };
+const colourOf = c => HUE[c] || (c && c.length > 1 ? HUE.Multi : HUE.Colorless);
+
+let cards = [], regions = [], nb = null, combos = null, byName = new Map(), tree = null;
+let selected = -1, rel = 'similar', hover = -1, lit = [], trail = [];
+const canvas = $('sky'), ctx = canvas.getContext('2d');
+let W = 0, H = 0, DPR = 1, T = d3.zoomIdentity, dirty = true, base = 1, cx0 = 0, cy0 = 0;
+
+// ── data ────────────────────────────────────────────────────────────────
+function decode(buf) {
+  const dv = new DataView(buf), n = dv.getUint32(8, true), ks = dv.getUint16(12, true),
+        ky = dv.getUint16(14, true), ko = dv.getUint16(16, true), vocab = dv.getUint32(60, true);
+  let off = 64;
+  const sim = new Uint16Array(buf, off, n * ks); off += n * ks * 2;
+  const syn = new Uint16Array(buf, off, n * ky); off += n * ky * 2;
+  off += n * ko * 2; off += n * ks;
+  const why = new Uint8Array(buf, off, n * ky); off += n * ky; off += n * 3;
+  const reasons = vocab ? JSON.parse(new TextDecoder().decode(new Uint8Array(buf, off, vocab))) : [];
+  return { ks, ky, sim, syn, why, reasons };
+}
+function neighbours(row, relation) {
+  const out = [];
+  if (!nb || row < 0) return out;
+  const k = relation === 'synergy' ? nb.ky : nb.ks, a = relation === 'synergy' ? nb.syn : nb.sim;
+  for (let i = 0; i < k; i++) {
+    const r = a[row * k + i];
+    if (r === 0xFFFF) continue;
+    const w = relation === 'synergy' ? nb.reasons[nb.why[row * k + i]] : null;
+    out.push({ row: r, why: typeof w === 'string' ? w : (w && (w.label || w.name)) || '' });
+  }
+  return out;
+}
+
+Promise.all([
+  fetch(DATA + 'projection_2d_' + SPACE + '.json').then(r => r.json()),
+  fetch(DATA + 'regions_' + SPACE + '.json').then(r => r.json()),
+  fetch(DATA + 'neighbours.bin').then(r => r.arrayBuffer()),
+  // The sky: the same map spread into an even, wide layout (`manamap spread`), row for row.
+  LAYOUT === 'raw' || SPACE !== 'ability' ? null : fetch(DATA + 'sky_ability.json').then(r => r.ok ? r.json() : null).catch(() => null),
+]).then(([proj, reg, buf, sky]) => {
+  const xy = sky && sky.xy.length === 2 * proj.length ? sky.xy : null;
+  if (xy) proj.forEach((d, i) => { d.x = xy[2 * i]; d.y = xy[2 * i + 1]; });
+  let maxRank = 1;
+  proj.forEach(d => { if (d.er > maxRank) maxRank = d.er; });
+  cards = proj.map((d, i) => {
+    // Popularity 0..1 from the EDHREC rank, on a log scale: the famous cards are the bright stars.
+    const pop = d.er ? 1 - Math.log(d.er) / Math.log(maxRank) : 0;
+    // Diffraction spikes, as a telescope's optics put on its brightest stars: more points the
+    // better known the card (top 2,000 four, top 300 six, top 30 eight). Unranked cards get none.
+    const pts = !d.er ? 0 : d.er <= 30 ? 8 : d.er <= 300 ? 6 : d.er <= 2000 ? 4 : 0;
+    return { i, x: d.x, y: -d.y, n: d.n, t: d.t || d.s, o: d.o || '', mc: d.mc || '', c: d.c, pop, pts,
+             col: colourOf(d.c), tw: Math.random() * 6.283 };
+  });
+  cards.forEach(d => byName.set(d.n.toLowerCase(), d.i));
+  tree = d3.quadtree().x(d => d.x).y(d => d.y).addAll(cards);
+  regions = reg.regions.map(r => Object.assign({}, r, { cy: -r.cy })).sort((a, b) => b.count - a.count);
+  const mem = reg.membership || {};
+  cards.forEach(d => { d.l0 = mem.l0 ? mem.l0[d.i] : -1; d.l1 = mem.l1 ? mem.l1[d.i] : -1; d.l2 = mem.l2 ? mem.l2[d.i] : -1; });
+  // The stars moved, so each region's name sits where the sky file puts it: among its own members.
+  if (xy) regions.forEach(r => { const c = sky.regions[r.id]; if (c) { r.cx = c[0]; r.cy = -c[1]; } });
+  nb = decode(buf);
+  $('count').textContent = cards.length.toLocaleString() + ' cards · ' + regions.filter(r => r.level === 0).length + ' regions';
+  resize(); home(0);
+  $('boot').classList.add('out');
+  const want = new URLSearchParams(location.search).get('card');
+  setTimeout(() => (want && byName.has(want.toLowerCase())) ? select(byName.get(want.toLowerCase())) : lucky(), REDUCED ? 0 : 500);
+  requestAnimationFrame(frame);
+});
+
+// ── camera ──────────────────────────────────────────────────────────────
+const zoom = d3.zoom().scaleExtent([0.6, 220])
+  .on('start', () => canvas.classList.add('grabbing'))
+  .on('end', () => canvas.classList.remove('grabbing'))
+  .on('zoom', e => { T = e.transform; dirty = true; });
+d3.select(canvas).call(zoom).on('dblclick.zoom', null);
+
+function resize() {
+  DPR = Math.min(devicePixelRatio || 1, 2);
+  W = innerWidth; H = innerHeight;
+  canvas.width = W * DPR; canvas.height = H * DPR;
+  base = Math.min(W, H) / 52; cx0 = W / 2; cy0 = H / 2; dirty = true;
+}
+addEventListener('resize', resize);
+const sx = d => T.applyX(cx0 + d.x * base), sy = d => T.applyY(cy0 + d.y * base);
+function flyTo(x, y, span, ms) {
+  const usable = W - (selected >= 0 ? 372 : 0);
+  const k = Math.max(0.6, Math.min(220, Math.min(usable, H) * 0.62 / (span * base)));
+  const t = d3.zoomIdentity.translate(usable / 2, H / 2).scale(k).translate(-(cx0 + x * base), -(cy0 + y * base));
+  d3.select(canvas).transition().duration(REDUCED ? 0 : (ms == null ? 1400 : ms)).ease(d3.easeCubicInOut).call(zoom.transform, t);
+}
+function home(ms) { flyTo(0, 0, LAYOUT === 'raw' ? 50 : 24, ms); }
+function frameRows(rows, ms) {
+  let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+  rows.forEach(r => { const d = cards[r]; x0 = Math.min(x0, d.x); x1 = Math.max(x1, d.x); y0 = Math.min(y0, d.y); y1 = Math.max(y1, d.y); });
+  flyTo((x0 + x1) / 2, (y0 + y1) / 2, Math.max(x1 - x0, y1 - y0, 0.5) * 1.25, ms);
+}
+
+// ── drawing ─────────────────────────────────────────────────────────────
+const sprites = {};
+function sprite(col) {
+  if (sprites[col]) return sprites[col];
+  const s = document.createElement('canvas'); s.width = s.height = 64;
+  const g = s.getContext('2d'), grad = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+  grad.addColorStop(0, '#fff'); grad.addColorStop(0.12, col); grad.addColorStop(0.4, col + '55'); grad.addColorStop(1, col + '00');
+  g.fillStyle = grad; g.fillRect(0, 0, 64, 64);
+  return (sprites[col] = s);
+}
+// One instrument, one signature: every star's spikes point the same way, as in a real exposure.
+// Four is a cross; six is three lines 60 degrees apart; eight is a long cross with a short one between.
+const SPIKES = { 4: [[0, 1], [90, 1]], 6: [[90, 1], [30, .86], [150, .86]], 8: [[0, 1], [90, 1], [45, .5], [135, .5]] };
+function spikes(col, pts) {
+  const key = col + pts;
+  if (sprites[key]) return sprites[key];
+  const N = 192, h = N / 2, s = document.createElement('canvas'); s.width = s.height = N;
+  const g = s.getContext('2d'); g.globalCompositeOperation = 'lighter';
+  SPIKES[pts].forEach(([deg, len]) => {
+    const L = h * len;
+    g.save(); g.translate(h, h); g.rotate(deg * Math.PI / 180);
+    const grad = g.createLinearGradient(-L, 0, L, 0);
+    grad.addColorStop(0, col + '00'); grad.addColorStop(0.3, col + '30'); grad.addColorStop(0.5, '#ffffffd0');
+    grad.addColorStop(0.7, col + '30'); grad.addColorStop(1, col + '00');
+    g.fillStyle = grad;
+    g.beginPath(); g.moveTo(-L, 0); g.lineTo(0, -1.5); g.lineTo(L, 0); g.lineTo(0, 1.5); g.closePath(); g.fill();
+    g.restore();
+  });
+  return (sprites[key] = s);
+}
+let clock = 0;
+function frame(now) {
+  // Stars breathe very slightly; redraw at a calm rate when nothing else is moving.
+  if (!REDUCED && now - clock > 90) { clock = now; dirty = true; }
+  if (dirty) { dirty = false; draw(now || 0); }
+  requestAnimationFrame(frame);
+}
+function draw(now) {
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
+  const k = T.k, focus = selected >= 0, litSet = focus ? new Set(lit.map(l => l.row).concat(selected)) : null;
+  const zoomed = Math.min(1, Math.log2(k + 1) / 5);
+
+  ctx.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < cards.length; i++) {
+    const d = cards[i], x = sx(d), y = sy(d);
+    if (x < -20 || y < -20 || x > W + 20 || y > H + 20) continue;
+    const on = !focus || litSet.has(i);
+    const tw = REDUCED ? 1 : 0.9 + 0.1 * Math.sin(now / 900 + d.tw);
+    const r = (0.55 + d.pop * d.pop * 3.2) * (0.75 + zoomed * 2.4);
+    if (!on) { ctx.globalAlpha = 0.16; ctx.fillStyle = d.col; ctx.fillRect(x - .6, y - .6, 1.2, 1.2); continue; }
+    if (r < 1.1) { ctx.globalAlpha = (0.38 + d.pop * 0.5) * tw; ctx.fillStyle = d.col; ctx.fillRect(x - r * .8, y - r * .8, r * 1.6, r * 1.6); continue; }
+    ctx.globalAlpha = (0.5 + d.pop * 0.5) * tw;
+    const s = r * 4.2; ctx.drawImage(sprite(d.col), x - s / 2, y - s / 2, s, s);
+    // Spikes only once the star is big enough to carry them, so the far sky stays calm.
+    if (d.pts && r > 2.1) {
+      const q = r * (9 + d.pts) * (REDUCED ? 1 : 0.94 + 0.06 * Math.sin(now / 1300 + d.tw * 1.7));
+      ctx.globalAlpha = Math.min(0.75, (r - 2.1) * 0.45) * (0.35 + d.pop * 0.55);
+      ctx.drawImage(spikes(d.col, d.pts), x - q / 2, y - q / 2, q, q);
+    }
+  }
+  ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+
+  // Region names: the big ones from afar, the small ones as you come close; they fade under a selection.
+  const lvl = k < 2.2 ? 0 : k < 7 ? 1 : 2;
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  const boxes = [];
+  regions.forEach(r => {
+    if (r.level !== lvl) return;
+    const x = T.applyX(cx0 + r.cx * base), y = T.applyY(cy0 + r.cy * base);
+    if (x < -200 || y < -40 || x > W + 200 || y > H + 40) return;
+    const hw = (r.short || r.label).length * (lvl === 0 ? 7.5 : 5.5) + 10;
+    if (boxes.some(b => Math.abs(b[0] - x) < b[2] + hw && Math.abs(b[1] - y) < 44)) return;
+    boxes.push([x, y, hw]);
+    ctx.globalAlpha = focus ? 0.22 : 0.86;
+    ctx.font = (lvl === 0 ? 'italic 30px ' : lvl === 1 ? 'italic 21px ' : 'italic 16px ') + 'Instrument Serif, Georgia, serif';
+    ctx.fillStyle = '#efe6cf'; ctx.shadowColor = '#000'; ctx.shadowBlur = 12;
+    ctx.fillText(r.short || r.label, x, y);
+    if (lvl < 2 && r.mechanical) {
+      ctx.font = '10px IBM Plex Mono, monospace'; ctx.fillStyle = '#8d8672';
+      ctx.fillText(String(r.mechanical).toUpperCase().split('').join(' '), x, y + (lvl === 0 ? 24 : 18));
+    }
+    ctx.shadowBlur = 0;
+  });
+  ctx.globalAlpha = 1;
+
+  // The constellation: the selected card, lines to what it is drawn with, names beside them.
+  if (focus) {
+    const s = cards[selected], x0 = sx(s), y0 = sy(s), ink = rel === 'synergy' ? '#6fd0c8' : '#e3c56b';
+    ctx.lineWidth = 1; ctx.strokeStyle = ink;
+    lit.forEach((l, j) => {
+      const d = cards[l.row]; ctx.globalAlpha = 0.5 - j * 0.02;
+      ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(sx(d), sy(d)); ctx.stroke();
+    });
+    ctx.globalAlpha = 1; ctx.strokeStyle = ink;
+    ctx.beginPath(); ctx.arc(x0, y0, 13, 0, 6.283); ctx.stroke();
+    ctx.font = '17px Instrument Serif, Georgia, serif'; ctx.textAlign = 'left'; ctx.fillStyle = '#efe6cf';
+    ctx.shadowColor = '#000'; ctx.shadowBlur = 8;
+    const placed = [];
+    lit.forEach(l => {
+      const d = cards[l.row], x = sx(d) + 9, y = sy(d);
+      if (placed.some(p => Math.abs(p[1] - y) < 15 && Math.abs(p[0] - x) < 130)) return;
+      placed.push([x, y]); ctx.globalAlpha = l.row === hover ? 1 : 0.8; ctx.fillText(d.n, x, y);
+    });
+    ctx.globalAlpha = 1; ctx.font = '24px Instrument Serif, Georgia, serif'; ctx.fillStyle = ink;
+    ctx.fillText(s.n, x0 + 20, y0); ctx.shadowBlur = 0;
+  }
+  if (hover >= 0 && hover !== selected) {
+    const d = cards[hover]; ctx.strokeStyle = '#efe6cf'; ctx.globalAlpha = .9; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.arc(sx(d), sy(d), 8, 0, 6.283); ctx.stroke(); ctx.globalAlpha = 1;
+  }
+}
+
+// ── picking ─────────────────────────────────────────────────────────────
+function pick(mx, my) {
+  const wx = (T.invertX(mx) - cx0) / base, wy = (T.invertY(my) - cy0) / base, rad = 14 / (T.k * base);
+  if (selected >= 0) {            // a lit star wins over the texture around it
+    let best = -1, bd = rad * rad * 2.2;
+    lit.forEach(l => { const d = cards[l.row], q = (d.x - wx) ** 2 + (d.y - wy) ** 2; if (q < bd) { bd = q; best = l.row; } });
+    if (best >= 0) return best;
+  }
+  const d = tree.find(wx, wy, rad); return d ? d.i : -1;
+}
+canvas.addEventListener('mousemove', e => {
+  const h = pick(e.clientX, e.clientY);
+  if (h !== hover) { hover = h; dirty = true; }
+  canvas.classList.toggle('point', h >= 0);
+  const tip = $('tip');
+  if (h >= 0 && h !== selected) { tip.textContent = cards[h].n; tip.style.left = e.clientX + 'px'; tip.style.top = e.clientY + 'px'; tip.classList.add('on'); }
+  else tip.classList.remove('on');
+});
+canvas.addEventListener('mouseleave', () => { hover = -1; $('tip').classList.remove('on'); dirty = true; });
+let downAt = null;
+canvas.addEventListener('pointerdown', e => { downAt = [e.clientX, e.clientY]; });
+canvas.addEventListener('click', e => {
+  if (downAt && Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 5) return;   // that was a drag
+  const h = pick(e.clientX, e.clientY);
+  if (h >= 0) select(h); else if (selected >= 0) deselect();
+});
+
+// ── the card ────────────────────────────────────────────────────────────
+function select(row, fromTrail) {
+  selected = row; $('tip').classList.remove('on');
+  const d = cards[row];
+  if (!fromTrail) { const at = trail.indexOf(row); if (at >= 0) trail.length = at; trail.push(row); if (trail.length > 7) trail.shift(); }
+  renderTrail();
+  $('name').textContent = d.n;
+  $('type').textContent = [d.t, d.mc.replace(/[{}]/g, ' ').trim()].filter(Boolean).join('  ·  ');
+  $('oracle').textContent = d.o;
+  const r0 = regions.find(r => r.id === 'l0_' + d.l0), r1 = regions.find(r => r.id === 'l1_' + d.l1);
+  $('where').innerHTML = (r1 || r0) ? 'In <b>' + esc((r1 || r0).short || (r1 || r0).label) + '</b>' + (r1 && r0 ? ', ' + esc(r0.label) : '') : '';
+  const art = $('art'); art.classList.remove('in');
+  art.onload = () => art.classList.add('in');
+  art.src = 'https://api.scryfall.com/cards/named?format=image&version=normal&exact=' + encodeURIComponent(d.n.split(' // ')[0]);
+  art.alt = d.n;
+  document.querySelector('[data-rel=similar] em').textContent = neighbours(row, 'similar').length || '';
+  document.querySelector('[data-rel=synergy] em').textContent = neighbours(row, 'synergy').length || '';
+  document.querySelector('[data-rel=combo] em').textContent = '';
+  $('drawer').classList.add('on'); $('drawer').querySelector('.scroll').scrollTop = 0;
+  if (rel === 'combo') rel = 'similar';
+  setRel(rel);
+  loadCombos().then(() => { if (selected === row) document.querySelector('[data-rel=combo] em').textContent = comboCount(d.n) || ''; });
+  history.replaceState(null, '', '?card=' + encodeURIComponent(d.n));
+}
+function deselect() {
+  selected = -1; lit = []; $('drawer').classList.remove('on'); dirty = true;
+  history.replaceState(null, '', location.pathname);
+}
+function setRel(r) {
+  rel = r;
+  document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.rel === r));
+  const list = $('list');
+  if (r === 'combo') { lit = lit.length ? lit : neighbours(selected, 'similar'); renderCombos(); dirty = true; return; }
+  lit = neighbours(selected, r);
+  list.innerHTML = lit.length ? lit.map(l => { const d = cards[l.row];
+    return '<button data-row="' + l.row + '"><span class="pip" style="background:' + d.col + '"></span><span class="nm">' + esc(d.n) +
+      '</span><span class="why">' + esc(l.why || (d.t || '').split(' — ')[0]) + '</span></button>'; }).join('')
+    : '<div class="none">Nothing drawn for this card here.</div>';
+  frameRows(lit.map(l => l.row).concat(selected)); dirty = true;
+}
+document.querySelector('.tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setRel(b.dataset.rel); });
+$('list').addEventListener('click', e => { const b = e.target.closest('[data-row]'); if (b) select(+b.dataset.row); });
+$('list').addEventListener('mouseover', e => { const b = e.target.closest('[data-row]'); hover = b ? +b.dataset.row : -1; dirty = true; });
+$('close').onclick = deselect;
+
+function loadCombos() {
+  return combos || (combos = fetch(DATA + 'combo_index.json').then(r => r.json()).catch(() => ({ by_card: {}, combos: [] })));
+}
+let comboData = null; loadCombos().then(c => { comboData = c; });
+const comboCount = n => (comboData && comboData.by_card[n] ? comboData.by_card[n].n : 0);
+function renderCombos() {
+  const list = $('list'), d = cards[selected];
+  if (!comboData) { list.innerHTML = '<div class="none">Loading combos…</div>'; loadCombos().then(() => rel === 'combo' && renderCombos()); return; }
+  const e = comboData.by_card[d.n];
+  if (!e || !e.top.length) { list.innerHTML = '<div class="none">No known combo uses this card.</div>'; return; }
+  list.innerHTML = e.top.map(ix => { const c = comboData.combos[ix]; if (!c) return '';
+    return '<div class="combo">' + c[1].map(n => { const row = byName.get(n.toLowerCase());
+      return row == null ? esc(n) : '<button data-row="' + row + '"' + (n === d.n ? ' style="color:var(--gold)"' : '') + '>' + esc(n) + '</button>'; })
+      .join('<span class="plus">+</span>') + '</div>'; }).join('') +
+    (e.n > e.top.length ? '<div class="none">' + e.top.length + ' of ' + e.n.toLocaleString() + ' combos shown.</div>' : '');
+}
+
+function renderTrail() {
+  const el = $('trail'); el.classList.toggle('on', trail.length > 1);
+  el.innerHTML = trail.map((r, i) => '<button data-i="' + i + '">' + esc(cards[r].n) + '</button>').join('<span>→</span>');
+}
+$('trail').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+  const i = +b.dataset.i; trail.length = i + 1; select(trail[i], true); });
+
+// ── somewhere / home / search ───────────────────────────────────────────
+function lucky() {
+  const pool = cards.filter(d => d.pop > 0.45 && neighbours(d.i, 'similar').length >= 6);
+  select(pool[Math.floor(Math.random() * pool.length)].i);
+}
+$('lucky').onclick = lucky;
+$('home').onclick = () => { deselect(); home(); };
+
+const q = $('q'), hits = $('hits'); let found = [], sel = 0;
+const KIND = /^(creature|instant|sorcery|artifact|enchantment|land|planeswalker|battle)s?$/i;
+function search(text) {
+  const t = text.trim().toLowerCase(); found = []; sel = 0;
+  if (t.length < 2) { hits.classList.remove('on'); return; }
+  const starts = [], has = [], says = [];
+  for (let i = 0; i < cards.length && starts.length < 8; i++) {
+    const n = cards[i].n.toLowerCase();
+    if (n.startsWith(t)) starts.push(cards[i]); else if (has.length < 8 && n.includes(t)) has.push(cards[i]);
+  }
+  // No name? Then it is a kind of card: match what the card SAYS, brightest first.
+  if (starts.length + has.length < 4) {
+    const words = t.split(/\s+/);
+    for (let i = 0; i < cards.length; i++) { const d = cards[i], hay = (d.o + ' ' + d.t).toLowerCase();
+      if (words.every(w => hay.includes(KIND.test(w) ? w.replace(/s$/, '') : w))) says.push(d); }
+    says.sort((a, b) => b.pop - a.pop);
+  }
+  found = starts.concat(has).sort((a, b) => b.pop - a.pop).concat(says.slice(0, 8)).slice(0, 9);
+  hits.innerHTML = found.map((d, i) => '<button data-i="' + i + '"' + (i === 0 ? ' class="sel"' : '') + '><span class="pip" style="background:' + d.col +
+    '"></span><span class="nm">' + esc(d.n) + '</span><span class="ty">' + esc((d.t || '').split(' — ')[0]) + '</span></button>').join('') +
+    (found.length ? (says.length > 8 ? '<div class="hint">' + says.length.toLocaleString() + ' cards say this</div>' : '')
+                  : '<div class="hint">No card is named or says that.</div>');
+  hits.classList.add('on');
+}
+q.addEventListener('input', () => search(q.value));
+q.addEventListener('keydown', e => {
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); sel = (sel + (e.key === 'ArrowDown' ? 1 : found.length - 1)) % Math.max(found.length, 1);
+    hits.querySelectorAll('button').forEach((b, i) => b.classList.toggle('sel', i === sel)); }
+  if (e.key === 'Enter' && found[sel]) go(found[sel].i);
+  if (e.key === 'Escape') { q.blur(); hits.classList.remove('on'); }
+});
+hits.addEventListener('mousedown', e => { const b = e.target.closest('button'); if (b) go(found[+b.dataset.i].i); });
+q.addEventListener('blur', () => setTimeout(() => hits.classList.remove('on'), 120));
+q.addEventListener('focus', () => q.value && search(q.value));
+function go(row) { hits.classList.remove('on'); q.value = ''; q.blur(); select(row); }
+addEventListener('keydown', e => {
+  if (e.target === q) return;
+  if (e.key === '/') { e.preventDefault(); q.focus(); }
+  if (e.key === 'Escape') selected >= 0 ? deselect() : home();
+  if (e.key === ' ') { e.preventDefault(); lucky(); }
+});
+})();
+</script>
+</body>
+</html>
