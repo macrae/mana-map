@@ -34,7 +34,9 @@ the deletions is in (2026-10-09); nothing old is deleted until every deck's cont
 compared (`viz/fleet.html`, 2026-10-18), the card atlas (`viz/index.html`), the deck page
 (`viz/deck.html?deck=<slug>`), the branch workbench (`viz/branch.html`), Curate
 (`viz/library.html`) and the embedding-space appendix (`viz/spaces.html`) — all rendering
-committed artifacts, figures with their intervals. The
+committed artifacts, figures with their intervals. An eighth, **local only**, is Jarvis's
+diagnostics board (`viz/jarvis.html`, 2026-12-09): live jobs, the routes as a graph, agent SLAs
+and open findings from `manamap serve`'s `/api/diagnostics`; `site.LOCAL_ONLY` never ships it. The
 **The deck page is the one place a deck is read** (2026-11-22): the rendered Pilot's Operating
 Handbook (`manuals/p/`) was retired, its data kept; the magazine before it was **deleted
 2026-09-13** (record: `docs/gotchas-magazine-legacy.md`).

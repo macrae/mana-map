@@ -1811,7 +1811,7 @@ GETTABLE = frozenset({
     "health", "cli", "formats", "decks", "commanders", "archetypes",
     "commander-search", "card-search", "branch/upgrades",
     "agents", "job", "deck/measures", "printings", "deck/edit/history",
-    "branch/axes",
+    "branch/axes", "diagnostics",
 })
 # `deck/state` is deliberately NOT here even though its read form mutates
 # nothing: with no `action` it reports, with one it moves the deck, and a verb
@@ -1894,6 +1894,8 @@ ENDPOINTS = {
                                                "confirm": _str}),
     # What a branch started from Build may aim at, with the deck's current reading.
     "branch/axes": (_branch_axes, {"slug": _str}),
+    # The diagnostics board (viz/jarvis.html, local only): jobs, routes, SLA, findings.
+    "diagnostics": (lambda: __import__("manamap.diagnostics", fromlist=["board"]).board(), {}),
 }
 
 

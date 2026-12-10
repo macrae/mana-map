@@ -2557,3 +2557,23 @@ the structure changed, so a reheat or a tick costs nothing (0.6 ms for 500 nodes
 Topology counts a pair once however many relations join it. `test_graph_stats_on_the_fly` checks it
 on a hand-solved graph and the live readout (proven red against a cache that never refreshes and
 a pair counted twice).
+
+## The diagnostics board (2026-12-09, roadmap Epic 8) — local only
+
+`viz/jarvis.html` reads one thing, `/api/diagnostics` (`src/manamap/diagnostics.py`, served by
+`manamap serve`, polled every 3 s while the tab is visible), and computes nothing:
+
+- **Jobs**: the `.progress/` job tree the band draws, children nested under `parent`, and a running
+  job whose heartbeat is older than 30 s shown as **stale** (a dead process or a machine that slept).
+- **Findings**: what the nightly run left open (`data/findings.json`), each with the command that acts.
+- **Routes**: `jarvis/routes.py` drawn as a graph, routes in the order `classify` tries them (the
+  default last) with tier and target, each linked to the agents it may spawn; hover lights a route's
+  agents. Agents are tinted by their timed runs (median within its `sla_s`, over, or untimed).
+- **Agent SLAs** and **first response**: `sla_report.summary` and `sla_report.latency`, the same
+  figures `manamap pilot sla-report` prints.
+
+A missing source says so (`absent`) rather than drawing an empty panel. **It never ships**:
+`site.LOCAL_ONLY` drops the page, its script and stylesheet from `dist/`, the shell shows its link
+only on localhost, and without a server the page says it is local only. Inline cards and chat are
+January's (roadmap). Tests: `tests/test_diagnostics.py` (the read; the site exclusion, meaningful only
+once the files are tracked) and `tests/test_viz_jarvis_board.py` (the page draws what the server read).

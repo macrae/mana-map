@@ -1,0 +1,58 @@
+/* The diagnostics board (roadmap Epic 8) — viz/jarvis.html, local only. Rides on
+ * tokens.css's star-chart terminal tokens. */
+.jb-absent { margin: 24px 0; padding: 14px 16px; border: 1px solid var(--rule); background: var(--panel); }
+.jb-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+@media (max-width: 900px) { .jb-row { grid-template-columns: 1fr; } }
+.jb-panel { background: var(--panel); border: 1px solid var(--rule); border-radius: 4px; padding: 10px 14px 12px; }
+.jb-wide { margin-top: 14px; }
+.jb-panel h2 { font-size: 0.95rem; margin: 2px 0 8px; color: var(--phosphor); }
+.jb-count { color: var(--ink-soft); font-weight: 400; font-size: 0.8rem; margin-left: 6px; }
+.jb-dim { color: var(--ink-soft); font-size: 0.78rem; }
+.jb-chips { margin-bottom: 8px; }
+.jb-chip { font-family: var(--mono); font-size: 0.7rem; padding: 1px 6px; border: 1px solid var(--rule); border-radius: 3px; }
+
+.jb-job { font-family: var(--mono); font-size: 0.76rem; padding: 3px 0 3px calc(var(--depth) * 18px);
+  display: flex; gap: 8px; align-items: center; flex-wrap: wrap; border-top: 1px solid var(--panel-hi); }
+.jb-state { min-width: 58px; text-transform: uppercase; font-size: 0.66rem; letter-spacing: 0.06em; }
+.jb-label { color: var(--ink); }
+.jb-bar { width: 90px; height: 5px; background: var(--panel-hi); display: inline-block; }
+.jb-bar i { display: block; height: 100%; background: var(--phosphor); }
+.jb-running .jb-state, .jb-chip.jb-running { color: var(--phosphor); }
+.jb-passed .jb-state, .jb-done .jb-state, .jb-chip.jb-passed, .jb-chip.jb-done { color: #7fd483; }
+.jb-failed .jb-state, .jb-chip.jb-failed { color: #e08a8a; }
+.jb-stale .jb-state, .jb-chip.jb-stale { color: #e0a030; }
+
+.jb-finding { font-size: 0.8rem; padding: 5px 0; border-top: 1px solid var(--panel-hi); }
+.jb-deck { font-family: var(--mono); font-size: 0.7rem; color: var(--phosphor); }
+.jb-act { font-family: var(--mono); font-size: 0.7rem; color: var(--ink-soft); margin-top: 2px; }
+
+.jb-dag { width: 100%; height: auto; display: block; margin-top: 6px; }
+.jb-dag text { font-family: var(--mono); font-size: 11px; fill: var(--ink); }
+.jb-dag .jb-colhead { fill: var(--ink-soft); font-size: 10px; letter-spacing: 0.1em; }
+.jb-dag .jb-tier { fill: var(--ink-soft); font-size: 10px; }
+.jb-route rect { fill: var(--panel-hi); stroke: var(--rule); cursor: default; }
+.jb-route.jb-tier-S rect { stroke: #4a8b5c; }
+.jb-route.jb-tier-M rect { stroke: #a88a35; }
+.jb-route.jb-tier-L rect { stroke: #b8564a; }
+.jb-route.is-lit rect { fill: #1d212b; stroke: var(--phosphor); }
+.jb-agent rect { fill: var(--panel-hi); stroke: var(--rule); }
+.jb-agent.jb-within rect { stroke: #4a8b5c; }
+.jb-agent.jb-over rect { stroke: #b8564a; }
+.jb-agent.is-lit rect { fill: #1d212b; stroke: var(--phosphor); }
+.jb-edge { fill: none; stroke: #3a3f4c; stroke-width: 1.2; }
+.jb-edge.is-lit { stroke: var(--phosphor); stroke-width: 1.8; }
+.jb-edge.is-dim { stroke: #1b1e27; }
+.jb-key { font-family: var(--mono); font-size: 0.7rem; padding: 0 5px; border: 1px solid var(--rule); border-radius: 3px; }
+.jb-key.jb-within { border-color: #4a8b5c; }
+.jb-key.jb-over { border-color: #b8564a; }
+
+.jb-table { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 0.72rem; }
+.jb-table th { text-align: left; color: var(--ink-soft); font-weight: 400; border-bottom: 1px solid var(--rule); padding: 3px 4px; }
+.jb-table td { padding: 3px 4px; border-bottom: 1px solid var(--panel-hi); }
+.jb-table tr.jb-over td:first-child { color: #e08a8a; }
+.jb-big { font-family: var(--mono); font-size: 1.05rem; margin: 6px 0; }
+.jb-big b { color: var(--phosphor); }
+/* One line per job: the counts truncate rather than wrap under the label. */
+.jb-job { flex-wrap: nowrap; }
+.jb-job .jb-label { white-space: nowrap; }
+.jb-job .jb-dim { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }

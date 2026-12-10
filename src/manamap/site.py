@@ -36,6 +36,10 @@ DATA_DIRS = ("decks", "fleet")
 DATA_FILES = ("eval/space_projections.json", "outclassed/validated.json")
 #: Never shipped from inside a deck: run records no page reads.
 DECK_SKIP = re.compile(r"(^|/)(sim|experiments)/")
+#: LOCAL ONLY: the diagnostics board reads `manamap serve`'s /api/diagnostics (jobs on
+#: this machine, agent timings) and the public site is LLM-free and API-free, so it
+#: never ships (roadmap Epic 8).
+LOCAL_ONLY = frozenset({"viz/jarvis.html", "viz/js/jarvis-board.js", "viz/css/jarvis-board.css"})
 
 
 def registered_files(source=None):
@@ -53,7 +57,7 @@ def tracked(prefix):
 def plan():
     """Every (source, dest-relative) pair the site ships, before any splitting."""
     pairs = [(ROOT / "index.html", "index.html")]
-    pairs += [(ROOT / p, p) for p in tracked("viz")]
+    pairs += [(ROOT / p, p) for p in tracked("viz") if p not in LOCAL_ONLY]
     for name in registered_files():
         pairs.append((ROOT / "data" / name, f"data/{name}"))
     for rel in DATA_FILES:

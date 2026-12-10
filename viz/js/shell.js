@@ -74,6 +74,10 @@ window.Shell = (function () {
     // verb: the place you read the pile you are about to cut.
     { id: 'curate', href: 'library.html', label: 'Curate',
       hint: 'read the library across piles, and prune it' },
+    // LOCAL ONLY (roadmap Epic 8): the diagnostics board reads `manamap serve`, and
+    // the public site never ships it, so the link shows only on this machine.
+    { id: 'jarvis', href: 'jarvis.html', label: 'Jarvis', appendix: true, local: true,
+      hint: 'local only: running jobs, Jarvis\'s routes and agent timings' },
     { id: 'spaces', href: 'spaces.html', label: 'Spaces', appendix: true,
       hint: 'reference: where each embedding space comes from, what its metrics '
           + 'mean, and which one to ask' },
@@ -544,6 +548,7 @@ window.Shell = (function () {
     if (file === 'deck.html') return 'deck';
     if (file === 'spaces.html') return 'spaces';
     if (file === 'library.html') return 'curate';
+    if (file === 'jarvis.html') return 'jarvis';
     return 'atlas';
   }
 
@@ -580,7 +585,9 @@ window.Shell = (function () {
     var here = currentSurface();
     var n = libraryCount();
 
-    var links = SURFACES.map(function (s) {
+    var local = /^(localhost|127\.0\.0\.1|\[::1\]|::1)$/.test(location.hostname);
+    var surfaces = SURFACES.filter(function (s) { return !s.local || local; });
+    var links = surfaces.map(function (s) {
       // The surface you are on is NOT a link. A nav that offers to take you
       // where you already are teaches the reader the nav is decorative.
       var on = s.id === here;
@@ -601,7 +608,7 @@ window.Shell = (function () {
     // the run of surfaces, so the nav still reads as "two places, plus a
     // reference" instead of three equal destinations.
     var main = [], extra = [];
-    SURFACES.forEach(function (s, i) {
+    surfaces.forEach(function (s, i) {
       (s.appendix ? extra : main).push(links[i]);
     });
     if (here === 'deck') { main = links.slice(); extra = []; }
@@ -611,7 +618,7 @@ window.Shell = (function () {
       '<nav class="shell-nav">' + main.join('<span class="shell-sep">·</span>') +
         (extra.length
           ? '<span class="shell-sep shell-appendix-sep">|</span>' +
-            '<span class="shell-appendix">' + extra.join('') + '</span>'
+            '<span class="shell-appendix">' + extra.join('<span class="shell-sep">·</span>') + '</span>'
           : '') +
       '</nav>' +
       '<div class="shell-library">' +
