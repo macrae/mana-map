@@ -2577,3 +2577,17 @@ the site build ships only `viz/viewer/` (`site.plan`), so the page, its script a
 only on localhost, and without a server the page says it is local only. Inline cards and chat are
 January's (roadmap). Tests: `tests/test_diagnostics.py` (the read; the site exclusion, meaningful only
 once the files are tracked) and `tests/test_viz_jarvis_board.py` (the page draws what the server read).
+
+**The published viewer's figure (2026-12-10).** `viz/viewer/index.html` is one file. Beside the sky it
+has a second view, the figure: `drill(source, title, kind)` takes any list of cards (a card's
+neighbourhood, a set, the filter, a search by what cards say, the path walked), bonds each card to its
+`k` strongest partners inside the list, and lays the result out by force over the dimmed sky. Three
+kinds of bond: reads alike (cosine from `viewer_embedding.bin`, at or above a bar: 0.90 for a
+neighbourhood, 0.80 for a mixed list), plays with (the synergy rules over each card's tag bits, the
+score `synergy_graph.json` is built from) and combos (combos both cards are pieces of). For a card,
+each kind gathers its own neighbourhood; for a list the cards stay and the bonds change. Over 400 cards
+the best-known 400 are shown and the bar says so. The view rides in the address (`d=`, `b=`). A "set"
+is the cards LISTED in it, so an old set is partial. The layout is a drawing of the bonds, never a
+measurement. On a phone the bar sits at the top and the sheet drops to a third. Tests:
+`tests/test_viz_viewer_behaviour.py` holds every graph the page draws to one computed in Python from
+the same files.

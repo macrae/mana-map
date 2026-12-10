@@ -213,6 +213,20 @@ body.drilled #molbar{display:block}
   #close,#drawer.on #close{display:block;left:auto;right:12px;top:10px;width:34px;height:34px}
   #drawer .scroll{padding:2px 18px 30px}
   #via{margin-right:44px}
+  /* THE FIGURE ON A PHONE: its bar takes the search bar's place at the top, the controls run in one
+     row that scrolls sideways, and the sheet drops to a third so the figure has the middle. */
+  body.drilled #search,body.drilled #made,body.drilled #hits,body.drilled #filt{display:none}
+  #meta{flex-wrap:wrap;gap:8px}                     /* two buttons beside the region's name run off a narrow sheet */
+  #molbar{left:10px;right:10px;top:44px;bottom:auto;max-width:none;padding:10px 12px 8px}
+  #molbar h2{font-size:18px;margin-right:132px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #molbar #molstat{font-size:9px;line-height:1.5}
+  #molbar .row{flex-wrap:nowrap;overflow-x:auto;gap:12px;margin-top:8px;padding-top:8px;scrollbar-width:none}
+  #molbar .row::-webkit-scrollbar{display:none}
+  #molbar label{flex:none;white-space:nowrap}
+  #molbar .seg button{padding:8px 11px}
+  #molbar #molback{position:absolute;right:10px;top:8px;margin:0;padding:7px 11px}
+  body.drilled #drawer{height:34%}
+  body.drilled #drawer.tall{height:88%}
   #via button{padding:11px 16px}
   #via kbd{display:none}
   #name{font-size:27px;margin-right:40px}
@@ -1023,6 +1037,12 @@ const mx = n => mol.T.applyX(n.x), my = n => mol.T.applyY(n.y);
 function fitMol() {
   const m = mol, v = view(); let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
   m.nodes.forEach(n => { x0 = Math.min(x0, n.x); x1 = Math.max(x1, n.x); y0 = Math.min(y0, n.y); y1 = Math.max(y1, n.y); });
+  if (PHONE()) {                // between the bar at the top and the sheet (a third of the screen while drilled)
+    const top = $('molbar').getBoundingClientRect().bottom + 22, foot = H - (selected >= 0 ? H * 0.34 : 0) - 26, w = W - 120, h = foot - top;
+    const k = Math.min(2.2, w / Math.max(x1 - x0, 60), h / Math.max(y1 - y0, 60));
+    m.T = d3.zoomIdentity.translate(W / 2 - 34, top + h / 2).scale(k).translate(-(x0 + x1) / 2, -(y0 + y1) / 2);
+    molCanvas.__zoom = m.T; m.fitted = true; return;
+  }
   const top = 96, bottom = $('molbar').offsetHeight + 56, w = v.x1 - v.x0 - 190, h = v.y1 - v.y0 - top - bottom;
   const k = Math.min(2.2, w / Math.max(x1 - x0, 60), h / Math.max(y1 - y0, 60));
   m.T = d3.zoomIdentity.translate((v.x0 + v.x1) / 2 - 20, v.y0 + top + h / 2).scale(k).translate(-(x0 + x1) / 2, -(y0 + y1) / 2);
@@ -1030,6 +1050,9 @@ function fitMol() {
 }
 function drawMol() {
   const m = mol; if (!m.fitted && !m.touched) fitMol();
+  { let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;                 // where the figure is drawn, for the tests
+    m.nodes.forEach(n => { x0 = Math.min(x0, mx(n)); x1 = Math.max(x1, mx(n)); y0 = Math.min(y0, my(n)); y1 = Math.max(y1, my(n)); });
+    molCanvas.dataset.box = [x0, y0, x1, y1].map(Math.round).join('|'); }
   mctx.setTransform(DPR, 0, 0, DPR, 0, 0); mctx.clearRect(0, 0, W, H);
   const hot = m.hover >= 0 ? m.hover : looking !== selected ? m.nodes.findIndex(n => n.row === looking) : -1, near = new Set();
   // bonds: the more alike, the brighter and thicker

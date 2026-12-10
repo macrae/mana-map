@@ -17,9 +17,11 @@ pilot's bench and stay on the Mac.
 
 - **The page.** The tracked files under `viz/viewer/`: `index.html`, d3 in `vendor/`,
   the two typefaces in `fonts/`, each with its licence.
-- **The data.** Five corpus files (`site.DATA_FILES`): `viewer_cards.json`,
-  `sky_ability.json`, `regions_ability.json`, `neighbours.bin`, `combo_index.json`. A test
-  holds the list to the fetches the page makes, both ways.
+- **The data.** Six corpus files (`site.DATA_FILES`): `viewer_cards.json`,
+  `sky_ability.json`, `regions_ability.json`, `neighbours.bin`, `combo_index.json`, and since
+  2026-12-10 `viewer_embedding.bin`, an 8-bit copy of the ability embedding the page reads
+  when a visitor drills into a set of cards. Publishing it makes the model's output vectors
+  public (the pilot's decision). A test holds the list to the fetches the page makes, both ways.
 - **Not shipped:** anything under `data/decks`, `data/fleet` or the rest of `data/`, and
   every other page under `viz/`.
 - **The address.** seanmacrae.com/manamap/. Every path in the build is relative. The page
@@ -31,6 +33,8 @@ pilot's bench and stay on the Mac.
   fails the build and removes `dist/`.
 
 On 2026-12-09 the build came to 15 files, 17 MB; the largest is the card file at 8.1 MB.
+On 2026-12-10, with the embedding and the card file's set and synergy fields, 16 files,
+24.4 MB; the largest is the card file at 11.0 MB.
 Before that day the site was every page and every deck: 1,343 files, 123 MB.
 
 ## Where the domain stands (2026-12-09)

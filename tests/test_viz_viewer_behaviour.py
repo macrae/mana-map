@@ -852,3 +852,23 @@ def test_a_list_keeps_its_cards_when_the_kind_of_bond_changes_and_the_link_says_
     assert set(_mol(page, "bonds").split("|")) == _bonds_in_python(rows, 3, 0.8)
     assert "&b=" not in page.evaluate("location.search"), "reads alike is the default and is not written"
     page.close()
+
+
+def test_on_a_phone_the_figure_sits_between_its_bar_and_the_sheet(phone):
+    phone.tap("#drill")
+    phone.wait_for_function("document.getElementById('mol').dataset.bonds")
+    phone.wait_for_timeout(4500)                     # the figure settles and the sheet drops
+    bar, sheet = _box(phone, "#molbar"), _box(phone, "#drawer")
+    assert bar[0] <= 14 and bar[2] >= 376, "the bar is not the width of the screen"
+    assert bar[3] < 240, "the bar takes the figure's room"
+    assert not phone.is_visible("#search") and not phone.is_visible("#filt"), "the search bar lies under the figure's bar"
+    assert sheet[1] > 500, "the sheet did not drop to leave the figure the middle"
+    x0, y0, x1, y1 = (int(v) for v in _mol(phone, "box").split("|"))
+    assert bar[3] <= y0 and y1 <= sheet[1], f"the figure ({y0}-{y1}) runs under the bar ({bar[3]}) or the sheet ({sheet[1]})"
+    assert 0 <= x0 and x1 <= 390 and x1 - x0 > 120, "the figure is off the screen or a dot"
+    for button in ("#drill", "#share", "#molback"):
+        left, _, right, _ = _box(phone, button)
+        assert 0 <= left and right <= 390, f"{button} runs off the screen"
+    phone.tap("#molback")
+    assert not phone.is_visible("#mol") and phone.is_visible("#search")
+    assert phone.errors == []
