@@ -29,7 +29,7 @@ PORT    ?= 8000
 PYTHON310 ?= python3.10
 
 .DEFAULT_GOAL := help
-.PHONY: jarvis nightly-install nightly-uninstall site deploy site-check help setup smoke impact-map regression-scoped test test-unit-isolated regression integration prepush prepush-full check-deck test-all test-browser test-fresh test-report serve artifacts clean check demo docs-sizes jobs reap
+.PHONY: jarvis nightly-install nightly-uninstall site deploy deploy-preview site-check help setup smoke impact-map regression-scoped test test-unit-isolated regression integration prepush prepush-full check-deck test-all test-browser test-fresh test-report serve artifacts clean check demo docs-sizes jobs reap
 
 help:  ## Show this help
 	@grep -hE '^[a-z-]+:.*?## ' $(MAKEFILE_LIST) \
@@ -203,8 +203,9 @@ jarvis:  ## Start a Claude Code session that is Jarvis until you exit (tools/jar
 
 # THE PUBLIC SITE (2026-12-09): the card viewer and its data, nothing else, built for
 # seanmacrae.com/manamap/. `site` builds and audits dist/manamap/ (src/manamap/site.py);
-# `site-check` HEADs every shipped file at SITE_URL. `deploy` is not wired to the new
-# address yet and refuses (docs/hosting.md).
+# `site-check` HEADs every shipped file at SITE_URL. The host is an assets-only Cloudflare
+# Worker routed at /manamap (wrangler.toml). BOTH deploy targets send files to Cloudflare:
+# run them only on the pilot's word (docs/hosting.md).
 SITE_URL   ?= https://seanmacrae.com
 NIGHTLY_PLIST := $(HOME)/Library/LaunchAgents/com.manamap.nightly.plist
 
@@ -222,10 +223,11 @@ nightly-uninstall:  ## Remove the nightly launchd job
 site:  ## Build the public site into dist/manamap/: the card viewer and its five data files, audited
 	$(PY) -m manamap.site
 
-deploy:  ## NOT WIRED: publishing to seanmacrae.com/manamap/ is the next step, on the pilot's word
-	@echo "deploy is not wired yet. The site is now the viewer alone, built for"
-	@echo "seanmacrae.com/manamap/ (make site). The old target published the whole bench to a"
-	@echo "Pages project, so it was removed. See docs/hosting.md."; exit 1
+deploy-preview: site  ## Upload the built viewer as a Worker version that takes NO traffic (a preview URL); ask before running
+	npx wrangler versions upload
+
+deploy: site  ## Build and send the viewer LIVE at seanmacrae.com/manamap/; ask before running
+	npx wrangler deploy
 
 site-check:  ## Every file in dist/ answers 200 at SITE_URL (run after a deploy)
 	$(PY) -m manamap.site check $(SITE_URL)

@@ -1,6 +1,22 @@
-# NOT IN USE (2026-12-09). The public Mana Map is now the card viewer alone, built by
-# `make site` into dist/manamap/ for seanmacrae.com/manamap/. How that folder reaches
-# Cloudflare is the next step and is not decided here; this file's old Pages project
-# published the whole bench and must not be deployed. See docs/hosting.md.
+# The public Mana Map: an assets-only Cloudflare Worker serving the card viewer at
+# seanmacrae.com/manamap/ (the pilot's choice, 2026-12-10: its own Worker, so releasing
+# Mana Map never touches the rest of the site, which is the `seanmacrae-com` Worker).
+#
+# `make site` builds and audits dist/manamap/. `base_path` serves that folder's files
+# under /manamap, so the folder itself holds no `manamap/` level. The route is the most
+# specific one on the zone, so it wins over the root site for these paths only.
+# No script, no bindings, no secrets: there is nothing here that runs or calls a model.
+# Publishing is on the pilot's word: `make deploy-preview` uploads a version that takes no
+# traffic; `make deploy` sends it live. See docs/hosting.md.
 name = "manamap"
 compatibility_date = "2026-12-01"
+workers_dev = false
+preview_urls = true
+
+[assets]
+directory = "./dist/manamap"
+base_path = "/manamap"
+
+[[routes]]
+pattern = "seanmacrae.com/manamap*"
+zone_name = "seanmacrae.com"

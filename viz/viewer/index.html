@@ -3,7 +3,7 @@
      Static data only: the card file, the sky, the regions, the neighbour table, the combo index.
      No decks, no fleet, no server calls, no storage of any kind: reload and it has forgotten you.
      Everything it runs is in this folder (d3 in vendor/, the typefaces in fonts/); the only
-     outside request is a card's picture from Scryfall. `manamap.site` builds and audits it. -->
+     outside request is a card's picture from Scryfall's image files. `manamap.site` builds and audits it. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -29,6 +29,21 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 #mark{position:fixed;left:28px;top:22px;font-family:var(--serif);font-size:26px;letter-spacing:.01em;pointer-events:none}
 #mark i{color:var(--gold)}
 #count{position:fixed;left:30px;top:56px;pointer-events:none}
+/* with the title: how it was made, what it is, and the way home */
+#made{position:fixed;left:30px;top:74px;z-index:4;display:flex;gap:9px;align-items:center}
+#made a,#made button{color:var(--dim);text-decoration:none;letter-spacing:inherit;text-transform:inherit;transition:color .2s}
+#made a:hover,#made button:hover{color:var(--gold)}
+#made .mk{color:var(--ink);border:1px solid var(--rule);border-radius:999px;padding:2px 8px}
+#made span{color:var(--faint)}
+#fan{position:fixed;left:30px;bottom:8px;z-index:3;font-size:9px;letter-spacing:.1em;color:var(--dim);opacity:.8}
+#about{position:fixed;inset:0;z-index:30;display:none;place-items:center;background:rgba(0,0,0,.6)}
+#about.on{display:grid}
+#about .card{width:min(560px,calc(100vw - 40px));max-height:calc(100vh - 60px);overflow:auto;border-radius:14px;padding:30px 34px 26px;position:relative}
+#about h2{font-family:var(--serif);font-weight:400;font-size:34px;margin:0 0 12px}
+#about h3{margin:22px 0 6px;font-weight:400}
+#about p{font-family:var(--serif);font-size:18px;line-height:1.38;margin:0 0 8px}
+#about .note{font-family:var(--mono);font-size:11px;line-height:1.6;color:var(--dim)}
+#about .x{position:absolute;right:18px;top:14px;font-size:20px;color:var(--dim)}
 
 /* search */
 #search{position:fixed;top:20px;left:50%;transform:translateX(-50%);width:min(520px,calc(100vw - 420px));min-width:300px;border-radius:999px;z-index:5;transition:border-color .2s}
@@ -47,7 +62,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 .pip{display:inline-block;width:8px;height:8px;border-radius:50%;flex:none;align-self:center}
 
 /* controls */
-#ctl{position:fixed;left:28px;bottom:24px;display:flex;gap:8px;z-index:4}
+#ctl{position:fixed;left:28px;bottom:32px;display:flex;gap:8px;z-index:4}
 #ctl button{border-radius:999px;padding:9px 16px;transition:transform .15s var(--ease),border-color .2s}
 #ctl button:hover{border-color:rgba(227,197,107,.5);transform:translateY(-1px)}
 #ctl button:active{transform:scale(.97)}
@@ -118,6 +133,26 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 <canvas id="sky"></canvas>
 <div id="mark">Mana <i>Map</i></div>
 <div id="count" class="caps"></div>
+<div id="made" class="caps">
+  <button class="mk caps" data-about title="How this was made">AI-assisted</button>
+  <button class="caps" data-about>About</button><span>·</span>
+  <a href="/">seanmacrae.com</a>
+</div>
+<div id="fan" class="caps">Unofficial Fan Content · Not approved/endorsed by Wizards · <button class="caps" data-about style="font-size:9px;text-decoration:underline">the full note</button></div>
+<div id="about" role="dialog" aria-modal="true" aria-label="About Mana Map">
+  <div class="card glass">
+    <button class="x" data-close aria-label="Close">×</button>
+    <h2>Mana <i style="color:var(--gold)">Map</i></h2>
+    <p>About 35,000 Magic: The Gathering cards, placed by a neural network so that cards that do similar things sit near each other. Each star is a card. The brighter the star, the more the card is played.</p>
+    <p>Click a card to stand on it and see what it is drawn with. Click a neighbour to look at it; click it again to travel there. Your path is drawn behind you and forgotten when you leave.</p>
+    <h3 class="caps">How it was made · AI-assisted</h3>
+    <p>Made by Sean MacRae with coding agents (Claude, from Anthropic). The idea, the direction and the judgement are his; the agents wrote the code.</p>
+    <h3 class="caps">Where the cards come from</h3>
+    <p>Card text and pictures are from Scryfall, combos from Commander Spellbook, and popularity from EDHREC. None of them endorses this site.</p>
+    <h3 class="caps">Fan content</h3>
+    <p class="note">Mana Map is unofficial Fan Content permitted under the Fan Content Policy. Not approved/endorsed by Wizards. Portions of the materials used are property of Wizards of the Coast. ©Wizards of the Coast LLC.</p>
+  </div>
+</div>
 
 <label id="search" class="glass">
   <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="7" cy="7" r="4.6"/><path d="M10.6 10.6 14 14"/></svg>
@@ -214,7 +249,7 @@ Promise.all([
   if (sky.xy.length !== 2 * C.n.length || sky.meta.source_sha256 !== C.meta.source_sha256) {
     $('bootmsg').textContent = 'the card file and the sky are out of step'; return;
   }
-  const xy = sky.xy, proj = C.n.map((n, i) => ({ n, t: C.t[i], mc: C.mc[i], o: C.o[i], c: C.c[i], er: C.er[i], x: xy[2 * i], y: xy[2 * i + 1] }));
+  const xy = sky.xy, proj = C.n.map((n, i) => ({ n, t: C.t[i], mc: C.mc[i], o: C.o[i], c: C.c[i], er: C.er[i], im: C.im[i], x: xy[2 * i], y: xy[2 * i + 1] }));
   let maxRank = 1;
   proj.forEach(d => { if (d.er > maxRank) maxRank = d.er; });
   cards = proj.map((d, i) => {
@@ -223,7 +258,7 @@ Promise.all([
     // Diffraction spikes, as a telescope's optics put on its brightest stars: more points the
     // better known the card (top 2,000 four, top 300 six, top 30 eight). Unranked cards get none.
     const pts = !d.er ? 0 : d.er <= 30 ? 8 : d.er <= 300 ? 6 : d.er <= 2000 ? 4 : 0;
-    return { i, x: d.x, y: -d.y, n: d.n, t: d.t, o: d.o, mc: d.mc, c: d.c, pop, pts,
+    return { i, x: d.x, y: -d.y, n: d.n, t: d.t, o: d.o, mc: d.mc, c: d.c, im: d.im, pop, pts,
              col: colourOf(d.c), tw: Math.random() * 6.283 };
   });
   cards.forEach(d => byName.set(d.n.toLowerCase(), d.i));
@@ -437,7 +472,9 @@ canvas.addEventListener('mousemove', e => {
 });
 canvas.addEventListener('mouseleave', () => { hover = -1; hideTip(); dirty = true; });
 // The hover card: the name at once, the picture after a short dwell so a sweep loads nothing.
-const IMG = (n, v) => 'https://api.scryfall.com/cards/named?format=image&version=' + v + '&exact=' + encodeURIComponent(n.split(' // ')[0]);
+// Pictures are Scryfall's own image files, addressed from the bulk data (`im`), never its API:
+// the API allows two lookups a second, and a sweep of the sky would pass that.
+const IMG = (d, v) => d.im ? 'https://cards.scryfall.io/' + v + '/' + d.im : '';
 let tipRow = -1, tipTimer = 0;
 function showTip(row, x, y) {
   const tip = $('tip'), d = cards[row];
@@ -447,7 +484,7 @@ function showTip(row, x, y) {
   tipRow = row; clearTimeout(tipTimer);
   tip.querySelector('.nm').textContent = d.n; tip.querySelector('.ty').textContent = (d.t || '');
   const img = tip.querySelector('img'); img.classList.remove('in'); img.removeAttribute('src');
-  tipTimer = setTimeout(() => { if (tipRow !== row) return; img.onload = () => tipRow === row && img.classList.add('in'); img.src = IMG(d.n, 'small'); }, 220);
+  tipTimer = setTimeout(() => { if (tipRow !== row) return; if (!d.im) return; img.onload = () => tipRow === row && img.classList.add('in'); img.src = IMG(d, 'small'); }, 220);
 }
 function hideTip() { tipRow = -1; clearTimeout(tipTimer); $('tip').classList.remove('on'); }
 let downAt = null;
@@ -483,7 +520,7 @@ function show(row) {
   $('where').innerHTML = (r1 || r0) ? 'In <b>' + esc((r1 || r0).short || (r1 || r0).label) + '</b>' + (r1 && r0 ? ', ' + esc(r0.label) : '') : '';
   const art = $('art'); art.classList.remove('in');
   art.onload = () => art.classList.add('in');
-  art.src = IMG(d.n, 'normal'); art.alt = d.n;
+  art.style.display = d.im ? '' : 'none'; if (d.im) art.src = IMG(d, 'normal'); art.alt = d.n;
   const via = $('via'), here = cards[selected];
   if (row !== selected) {
     const how = VIA[viaOf(row)];
@@ -626,7 +663,14 @@ hits.addEventListener('mousedown', e => { const b = e.target.closest('button'); 
 q.addEventListener('blur', () => setTimeout(() => hits.classList.remove('on'), 120));
 q.addEventListener('focus', () => q.value && search(q.value));
 function go(row) { hits.classList.remove('on'); q.value = ''; q.blur(); select(row); }
+// About: what this is, how it was made, and the fan-content note in full.
+const about = $('about');
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-about]')) about.classList.add('on');
+  else if (e.target === about || e.target.closest('[data-close]')) about.classList.remove('on');
+});
 addEventListener('keydown', e => {
+  if (about.classList.contains('on')) { if (e.key === 'Escape') about.classList.remove('on'); return; }
   if (e.target === q) return;
   if (e.key === '/') { e.preventDefault(); q.focus(); }
   if (e.key === 'Escape') looking !== selected ? look(selected) : selected >= 0 ? deselect() : home();

@@ -14,8 +14,9 @@ old Atlas and Jarvis's board are the pilot's own bench and stay on this machine.
     `data/` when built; the build rewrites that one line and refuses if it is not there.
   * `audit` READS THE BUILT FILES and names anything that would break the boundary: a
     file nobody planned, a call to `/api`, browser storage, a path out of the folder, a
-    link to a private page, or a request to a host that is not on `HOSTS`. `build` fails
-    on any finding, so a site that crosses the line is never left in `dist/`.
+    link to a private page, or a request to a host that is not on `HOSTS`; and anything
+    the page must say and does not (`REQUIRED`: the fan-content note, the provenance
+    mark, the link home). `build` fails on any finding, so a site that crosses the line is never left in `dist/`.
 
 `make site` builds. Publishing is a separate step on the pilot's word (`docs/hosting.md`).
 """
@@ -37,8 +38,20 @@ DATA_FILES = ("viewer_cards.json", "sky_ability.json", "regions_ability.json",
 DATA_LINE = ("const DATA = '../../data/';", "const DATA = 'data/';")
 #: The host's per-file limit (Cloudflare static assets: 25 MiB).
 MAX_BYTES = 25 * 1024 * 1024
-#: Outside hosts the built pages may name: card pictures come from Scryfall.
-HOSTS = frozenset({"api.scryfall.com"})
+#: Outside hosts the built pages may name: card pictures come from Scryfall's image
+#: files. Not its API, which allows two card lookups a second (`export/viewer_cards.py`).
+HOSTS = frozenset({"cards.scryfall.io"})
+#: What the page must SAY, word for word. The four sentences are the note Wizards' Fan
+#: Content Policy asks fan content to carry (company.wizards.com/en/legal/fancontentpolicy,
+#: last updated 2017-11-15, read 2026-12-09); the mark is the site's provenance rule.
+REQUIRED = (
+    ("Mana Map is unofficial Fan Content permitted under the Fan Content Policy.", "the fan-content note"),
+    ("Not approved/endorsed by Wizards.", "the fan-content note"),
+    ("Portions of the materials used are property of Wizards of the Coast.", "the fan-content note"),
+    ("©Wizards of the Coast LLC.", "the fan-content note"),
+    ("AI-assisted", "the provenance mark"),
+    ('href="/"', "the link home"),
+)
 #: Text a built page may not contain, and why. Third-party code in vendor/ is not read:
 #: it is a pinned library, and it names storage and URLs in ways the page never calls.
 FORBIDDEN = (
@@ -93,6 +106,10 @@ def audit(dist=DIST, planned=None):
                 found.append(f"{rel}: {why} ({hit.group(0)!r})")
         for host in sorted(set(URL.findall(text)) - HOSTS):
             found.append(f"{rel}: names an outside host ({host})")
+        if rel == f"{MOUNT}/index.html":
+            for words, what in REQUIRED:
+                if words not in text:
+                    found.append(f"{rel}: lacks {what} ({words!r})")
     return found
 
 

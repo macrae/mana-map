@@ -68,10 +68,21 @@ def test_travelling_moves_and_adds_a_step_and_backspace_returns(viewer):
     assert viewer.errors == []
 
 
+def test_the_fan_note_and_the_mark_are_on_the_page_and_about_opens(viewer):
+    assert viewer.is_visible("#made .mk") and viewer.is_visible("#fan")
+    assert not viewer.is_visible("#about")
+    viewer.click("#made .mk")
+    assert "unofficial Fan Content" in viewer.inner_text("#about")
+    viewer.keyboard.press("Escape")
+    assert not viewer.is_visible("#about")
+    assert _state(viewer)["stand"] == CARD, "closing About let go of the card"
+
+
 def test_it_talks_only_to_its_own_folder_and_scryfall_and_keeps_nothing(viewer):
     viewer.click("[data-rel=combo]")
     viewer.wait_for_timeout(500)
     outside = {h for h in viewer.hosts if h != viewer.home}
-    assert outside <= {"api.scryfall.com", "cards.scryfall.io"}, outside
+    assert outside <= {"cards.scryfall.io"}, outside
+    assert "cards.scryfall.io" in outside, "the card on screen asked for no picture"
     kept = viewer.evaluate("[localStorage.length, sessionStorage.length, document.cookie.length]")
     assert kept == [0, 0, 0]

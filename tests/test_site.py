@@ -38,7 +38,8 @@ def _site(tmp_path, page, extra=None):
 
 
 CLEAN = ("<script src='vendor/d3.min.js'></script><script>fetch('data/viewer_cards.json');"
-         "img.src='https://api.scryfall.com/cards/named?exact=x'</script>")
+         "img.src='https://cards.scryfall.io/normal/front/a/b/x.jpg'</script>"
+         + "".join(words for words, _ in site.REQUIRED))
 
 
 def test_a_clean_page_passes_the_audit(tmp_path):
@@ -59,11 +60,19 @@ def test_a_clean_page_passes_the_audit(tmp_path):
     ("<a href='deck.html?deck=edgar'>deck</a>", "private page"),
     ("<link href='https://fonts.googleapis.com/css2?family=X'>", "outside host (fonts.googleapis.com)"),
     ("<script src='https://cdn.jsdelivr.net/npm/d3@7'></script>", "outside host (cdn.jsdelivr.net)"),
+    # Scryfall's API is rate limited to two card lookups a second; pictures use its file host.
+    ("<img src='https://api.scryfall.com/cards/named?exact=x&format=image'>", "outside host (api.scryfall.com)"),
 ])
 def test_the_audit_names_each_way_across_the_boundary(tmp_path, planted, says):
     dist, planned = _site(tmp_path, CLEAN + planted)
     found = site.audit(dist, planned)
     assert len(found) >= 1 and any(says in line for line in found), found
+
+
+@pytest.mark.parametrize("words, what", site.REQUIRED)
+def test_the_audit_names_what_the_page_must_say_and_does_not(tmp_path, words, what):
+    dist, planned = _site(tmp_path, CLEAN.replace(words, ""))
+    assert any(f"lacks {what}" in line for line in site.audit(dist, planned))
 
 
 def test_the_audit_names_a_file_nobody_planned_and_one_over_the_cap(tmp_path, monkeypatch):
@@ -83,7 +92,8 @@ def _plan_from(tmp_path, monkeypatch, page):
 
 
 def test_build_points_the_page_at_the_sites_own_data(tmp_path, monkeypatch):
-    _plan_from(tmp_path, monkeypatch, f"<script>{site.DATA_LINE[0]} fetch(DATA + 'a.json')</script>")
+    _plan_from(tmp_path, monkeypatch, f"<script>{site.DATA_LINE[0]} fetch(DATA + 'a.json')</script>"
+               + "".join(words for words, _ in site.REQUIRED))
     dist = tmp_path / "dist"
     out = site.build(dist, echo=lambda *a: None)
     built = (dist / site.MOUNT / "index.html").read_text()

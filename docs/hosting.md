@@ -46,23 +46,49 @@ The move off Bluehost is done, except for the registrar transfer that is in flig
 
 ## Deploy and check
 
-Publishing is **not wired** to the new address yet: `make deploy` refuses and
-`wrangler.toml` is parked. What is settled:
+The host is an **assets-only Cloudflare Worker named `manamap`**, routed at
+`seanmacrae.com/manamap*` (`wrangler.toml`; the pilot's choice, 2026-12-10). It is separate
+from the `seanmacrae-com` Worker that serves the rest of the site, so releasing Mana Map
+touches nothing else. It has no script, no bindings and no secrets.
 
 - **Build and audit.** `make site`.
-- **Look at the built copy.** `python -m http.server 8765 -d dist`, then open
-  `http://localhost:8765/manamap/`.
-- **Every file arrived**, after a deploy: `make site-check` sends a HEAD for every shipped
+- **Look at the built copy as the Worker serves it.** `npx wrangler dev`, then open
+  `http://localhost:8787/manamap/`. Checked on 2026-12-10 with wrangler 4.172.1:
+  `/manamap/` and every file under it answer 200, `/manamap` redirects to `/manamap/`,
+  and paths outside `/manamap` answer 404. `assets.base_path` needs wrangler 4.148 or later.
+- **Preview.** `make deploy-preview` uploads a version that takes no traffic. On Sean's word.
+- **Release.** `make deploy` sends the built viewer live. On Sean's word, every time.
+- **Every file arrived**, after a release: `make site-check` sends a HEAD for every shipped
   file at `SITE_URL` (default `https://seanmacrae.com`) and names any that do not answer 200.
 
-What is open, for the deploy step:
+Not yet done, and not checkable from here:
 
-- **How `dist/manamap/` reaches seanmacrae.com/manamap/.** The personal site is the
-  `seanmacrae-com` Worker in its own repo. Either that Worker's assets gain this folder,
-  or a second Worker is routed at `seanmacrae.com/manamap/*`.
-- **Staging and release.** The site's requirements want a private preview and a release
-  that is a deliberate step, not every push.
+- **The first upload.** Nothing has been sent to Cloudflare. Whether the route wins over
+  the root site as the docs say, and what address a preview version gets, are confirmed
+  only by doing it.
+- **A private preview.** The site's requirements want staging behind a sign-in. Cloudflare
+  Access on the Worker's preview URLs is a dashboard step for Sean.
 - **The old address.** manamap.seanmacrae.com is still GitHub Pages serving the whole
-  repository. It should redirect to the new address, and GitHub Pages be switched off.
-- **Before release:** the Wizards fan-content notice, Scryfall's image rules, a link home
-  and the provenance mark (AI-assisted).
+  repository, and it updates on every push. It should redirect to the new address, and
+  GitHub Pages be switched off (repository settings, and the `manamap` DNS record).
+
+## What the page says, and why
+
+Held by `site.REQUIRED`: a build whose page lacks any of these fails.
+
+- **The fan-content note**, the four sentences Wizards' Fan Content Policy asks for (last
+  updated 2017-11-15, read 2026-12-09). A short form stays on screen; the full note is in
+  About. The policy allows free fan content and says a portfolio may include it when it
+  is not sold and is clearly unaffiliated. It does not rule on showing card text and
+  pictures, and it names "verbatim copying and reposting" as outside fan content, so a
+  card browser rests on the same footing as other card sites, not on an explicit grant.
+  It forbids Wizards' logos and trademarks, mana symbols included: the viewer writes
+  costs as letters and uses none.
+- **Card pictures** are links to Scryfall's image files (`cards.scryfall.io`), addressed
+  from the bulk data, never its API, which allows two card lookups a second
+  (scryfall.com/docs/api, read 2026-12-09). Scryfall's image rules: do not cover or crop
+  the artist or copyright line, distort, recolour or watermark a card. The viewer shows
+  the whole card at its own proportions. Its data rules: no paywall, no implied
+  endorsement, and add value beyond republishing.
+- **The provenance mark**, "AI-assisted", beside the title, with the wording in About.
+- **The link home**, to the root of seanmacrae.com.
