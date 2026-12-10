@@ -18,7 +18,7 @@ def _projection():
 
 
 IMAGES = ["front/a/4/a471b306-4941-4e46-a0cb-d92895c16f8a.jpg?1783907750", ""]
-PRINTINGS = {"s": ["soc", "lea"], "nw": [0, 1],
+PRINTINGS = {"s": ["soc", "lea"], "nw": [0, 1], "g": [0, 0],
              "sets": {"soc": ["Secrets of Strixhaven Commander", "2026-04-24"], "lea": ["Alpha", "1993-08-05"]}}
 
 
@@ -87,7 +87,7 @@ def test_the_tracked_file_is_what_the_tracked_projection_renders():
     # A bool, not the two strings: pytest would spend minutes diffing 10 MB to explain a failure.
     # The listed sets come from cards.csv, also untracked: rebuilt with it, carried over without.
     printings = (viewer_cards.load_printings(projection) if config.OUTPUT_CSV_PATH.exists()
-                 else {"s": doc["s"], "nw": doc["nw"], "sets": doc["meta"]["sets"]})
+                 else {"s": doc["s"], "nw": doc["nw"], "sets": doc["meta"]["sets"], "g": doc["g"]})
     fresh = viewer_cards.render(viewer_cards.build(projection, images, printings)) == tracked
     assert fresh, "viewer_cards.json is stale — run `manamap viewer-cards`"
     shaped = sum(1 for im in doc["im"] if viewer_cards.IMAGE_TAIL.match(im))
@@ -106,3 +106,42 @@ def test_a_card_carries_its_listed_set_and_whether_it_is_new_there():
         viewer_cards.build(_projection(), IMAGES, dict(PRINTINGS, s=["soc"]))
     with pytest.raises(ValueError, match="no name"):
         viewer_cards.build(_projection(), IMAGES, dict(PRINTINGS, sets={"soc": PRINTINGS["sets"]["soc"]}))
+
+
+def test_a_pair_scores_one_for_each_rule_they_complete_in_either_order():
+    bits = viewer_cards.tag_bits
+    assert viewer_cards.pair_score(bits({"sacrifice"}), bits({"death_trigger"})) == 1
+    assert viewer_cards.pair_score(bits({"death_trigger"}), bits({"sacrifice"})) == 1, "direction matters to nobody"
+    # Sac + Death Trigger, Tokens + Sacrifice, Sac + ETB.
+    assert viewer_cards.pair_score(bits({"sacrifice"}), bits({"death_trigger", "tokens", "etb"})) == 3
+    assert viewer_cards.pair_score(bits({"sacrifice"}), bits({"ramp"})) == 0
+    assert viewer_cards.tag_bits({"not_a_synergy_tag"}) == 0
+    doc = viewer_cards.build(_projection(), IMAGES, dict(PRINTINGS, g=[bits({"sacrifice"}), 0]))
+    tags, rules = doc["meta"]["synergy"]["tags"], doc["meta"]["synergy"]["rules"]
+    assert doc["g"][0] == 1 << tags.index("sacrifice")
+    a, b, label = rules[0]
+    assert (tags[a], tags[b], label) == tuple(config.SYNERGY_RULES[0])
+    assert len(rules) == len(config.SYNERGY_RULES)
+
+
+@pytest.mark.regression
+def test_the_pages_plays_with_score_is_the_synergy_graphs():
+    """The page scores a pair from the tags it carries; the list in the drawer comes from
+    synergy_graph.json. For every listed partner the two must give the same number."""
+    if not (config.SYNERGY_GRAPH_PATH.exists() and config.VIEWER_CARDS_PATH.exists()):
+        pytest.skip("synergy_graph.json or viewer_cards.json not generated")
+    doc = json.loads(config.VIEWER_CARDS_PATH.read_text(encoding="utf-8"))
+    graph = json.loads(config.SYNERGY_GRAPH_PATH.read_text(encoding="utf-8"))
+    graph = graph.get("graph", graph)
+    # A few dozen names belong to several cards; the graph is keyed by name and cannot tell
+    # them apart, so they are left out of the comparison.
+    from collections import Counter
+    shared = {name for name, k in Counter(doc["n"]).items() if k > 1}
+    bits = {name: g for name, g in zip(doc["n"], doc["g"]) if name not in shared}
+    checked = 0
+    for name in list(graph)[::40]:
+        for entry in graph[name]:
+            if name in bits and entry["partner"] in bits:
+                assert viewer_cards.pair_score(bits[name], bits[entry["partner"]]) == entry["score"], (name, entry)
+                checked += 1
+    assert checked >= 1000

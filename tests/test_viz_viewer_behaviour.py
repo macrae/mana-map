@@ -759,3 +759,96 @@ def test_the_filter_a_search_and_the_path_are_each_drilled(browser, viz_server):
     assert {doc["n"][r] for r in rows} == set(walked)
     assert "&d=" not in page.evaluate("location.search"), "a path lives in one visit and cannot be linked"
     page.close()
+
+
+# ── the other two kinds of bond ─────────────────────────────────────────
+
+
+def _bonds_from(score, rows, k, least, tie=None):
+    """The one bond rule over any score table: each card's k strongest inside the set."""
+    want = set()
+    for i in range(len(rows)):
+        order = sorted((j for j in range(len(rows)) if j != i),
+                       key=lambda j: (-score[i][j], tie[j] if tie else 0, j))
+        for j in order[:k]:
+            if score[i][j] < least:
+                break
+            want.add(f"{min(rows[i], rows[j])}-{max(rows[i], rows[j])}")
+    return want
+
+
+def test_plays_with_and_combos_each_gather_their_own_cards_and_bond_them(viewer):
+    """A card's look-alikes rarely combo with each other, so each kind of bond brings its own
+    neighbourhood: the play partners, or the pieces of the card's combos."""
+    import json
+
+    import numpy as np
+
+    from manamap import config
+    from manamap.export import viewer_cards
+    doc = _card_file()
+    rows_of, _ = _reads_alike_graph()
+    here = rows_of[CARD]
+    # Drill in starts on the kind of the open tab.
+    viewer.click("[data-rel=synergy]")
+    _drill(viewer)
+    assert _mol(viewer, "kind") == "plays"
+    buf = config.NEIGHBOURS_BIN_PATH.read_bytes()
+    n, ks, ky = (int.from_bytes(buf[8:12], "little"), int.from_bytes(buf[12:14], "little"),
+                 int.from_bytes(buf[14:16], "little"))
+    syn = np.frombuffer(buf, dtype="<u2", count=n * ky, offset=64 + n * ks * 2).reshape(n, ky)
+    want_rows = [here] + [int(j) for j in syn[here] if j != 0xFFFF]
+    rows = [int(r) for r in _mol(viewer, "rows").split("|")]
+    assert rows == want_rows
+    score = [[0 if a == b else viewer_cards.pair_score(doc["g"][a], doc["g"][b]) for b in rows] for a in rows]
+    tie = [doc["er"][r] or 1e9 for r in rows]
+    got = set(_mol(viewer, "bonds").split("|"))
+    assert got == _bonds_from(score, rows, 3, 1, tie) and len(got) >= 10
+    assert "b=plays" in viewer.evaluate("location.search")
+    assert not viewer.is_visible("#moltau"), "how alike has no meaning for a plays-with bond"
+    # Combos: the pieces of the card's listed combos.
+    viewer.click("#molbar [data-c=kind] [data-v=combo]")
+    viewer.wait_for_function("document.getElementById('mol').dataset.kind === 'combo'")
+    combos = json.loads(config.COMBO_INDEX_PATH.read_text(encoding="utf-8"))
+    first = {}
+    for i, name in enumerate(doc["n"]):
+        first.setdefault(name, i)
+    want_rows = [here]
+    for ix in combos["by_card"][CARD]["top"]:
+        for name in combos["combos"][ix][1]:
+            if name in first and first[name] not in want_rows:
+                want_rows.append(first[name])
+    rows = [int(r) for r in _mol(viewer, "rows").split("|")]
+    assert rows == want_rows
+    at = {doc["n"][r]: i for i, r in enumerate(rows)}
+    score = [[0] * len(rows) for _ in rows]
+    for _, names, *_ in combos["combos"]:
+        inside = [at[x] for x in names if x in at]
+        for p in range(len(inside)):
+            for q in range(p + 1, len(inside)):
+                if inside[p] != inside[q]:
+                    score[inside[p]][inside[q]] += 1
+                    score[inside[q]][inside[p]] += 1
+    got = set(_mol(viewer, "bonds").split("|"))
+    assert got == _bonds_from(score, rows, 3, 1) and len(got) >= 10
+    assert viewer.errors == []
+
+
+def test_a_list_keeps_its_cards_when_the_kind_of_bond_changes_and_the_link_says_which(browser, viz_server):
+    doc = _card_file()
+    from collections import Counter
+
+    from manamap.export import viewer_cards
+    sizes = Counter(doc["s"])
+    code = max((c for c in doc["meta"]["sets"] if 40 <= sizes[c] <= 300), key=lambda c: doc["meta"]["sets"][c][1])
+    page, _ = _arrive(browser, viz_server, f"?card={CARD.replace(' ', '%20')}&d=set:{code}&b=plays")
+    rows = _wait_drilled(page)
+    assert _mol(page, "kind") == "plays", "the link's kind of bond was not honoured"
+    score = [[0 if a == b else viewer_cards.pair_score(doc["g"][a], doc["g"][b]) for b in rows] for a in rows]
+    assert set(_mol(page, "bonds").split("|")) == _bonds_from(score, rows, 3, 1, [doc["er"][r] or 1e9 for r in rows])
+    page.click("#molbar [data-c=kind] [data-v=reads]")
+    page.wait_for_function("document.getElementById('mol').dataset.kind === 'reads'")
+    assert [int(r) for r in _mol(page, "rows").split("|")] == rows, "a list's cards changed with the kind of bond"
+    assert set(_mol(page, "bonds").split("|")) == _bonds_in_python(rows, 3, 0.8)
+    assert "&b=" not in page.evaluate("location.search"), "reads alike is the default and is not written"
+    page.close()

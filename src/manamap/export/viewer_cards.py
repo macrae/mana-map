@@ -3,7 +3,7 @@
 The public viewer (`viz/viewer/`) shows a card's name, type line, mana cost, rules text,
 colour and picture, filters by mana value, and sizes its star by EDHREC rank. The tracked projection carries a
 dozen fields the viewer never reads, in a record per card (13.7 MB). This step writes
-`viewer_cards.json`: ten fields as parallel lists in corpus order (about 10 MB, near
+`viewer_cards.json`: eleven fields as parallel lists in corpus order (about 10 MB, near
 2 MB compressed on the wire), so a visitor downloads what the page uses.
 
 Reads `projection_2d_ability.json` — the same file the sky (step 12b) is spread from — and
@@ -31,9 +31,15 @@ from manamap.config import (
     RAW_JSON_PATH,
     VIEWER_CARDS_PATH,
 )
+from manamap.analysis.common import parse_tag_set
+from manamap.config import SYNERGY_RULES
 from manamap.export.spread import source_sha256
 
-VERSION = 4
+#: Every tag a synergy rule names, in first-appearance order: the bit positions of field `g`.
+SYNERGY_TAGS = tuple(dict.fromkeys(tag for a, b, _ in SYNERGY_RULES for tag in (a, b)))
+assert len(SYNERGY_TAGS) <= 31, "field `g` is one signed 32-bit integer in the page"
+
+VERSION = 5
 #: Where Scryfall serves card pictures, and the shape of an address under it. The page
 #: builds `IMAGE_HOST + <size> + "/" + im[i]`, size being `small` or `normal`.
 IMAGE_HOST = "https://cards.scryfall.io/"
@@ -51,6 +57,7 @@ FIELDS = {
     "im": "picture: the address under cards.scryfall.io/<size>/; empty when there is none",
     "s": "set code of the LISTED printing (Scryfall's pick, usually the latest); not the first",
     "nw": "1 when the listed printing is the card's first printing, so the card is new in that set",
+    "g": "which synergy tags the card has: bit i is meta.synergy.tags[i]",
 }
 #: Text fields are never null in the file: a missing one is the empty string.
 TEXT = ("n", "t", "mc", "o", "c", "im", "s")
@@ -93,15 +100,23 @@ def build(projection, images, printings):
         raise ValueError(f"{len(images)} pictures for {len(projection)} cards — out of step")
     if len(printings["s"]) != len(projection) or len(printings["nw"]) != len(projection):
         raise ValueError(f"{len(printings['s'])} printings for {len(projection)} cards — out of step")
+    if len(printings["g"]) != len(projection):
+        raise ValueError(f"{len(printings['g'])} tag sets for {len(projection)} cards — out of step")
     missing = sorted({code for code in printings["s"] if code} - set(printings["sets"]))
     if missing:
         raise ValueError(f"cards are listed in sets with no name: {missing[:5]}")
     doc = {"meta": {"version": VERSION, "n": len(projection),
                     "source_sha256": source_sha256(projection),
                     "image_host": IMAGE_HOST, "fields": FIELDS,
-                    "sets": {code: printings["sets"][code] for code in sorted(printings["sets"])}}}
-    rows = [dict(d, im=im, s=s, nw=nw)
-            for d, im, s, nw in zip(projection, images, printings["s"], printings["nw"])]
+                    "sets": {code: printings["sets"][code] for code in sorted(printings["sets"])},
+                    # "Plays with" is a rule over tags (analysis/synergy.py): a pair scores one
+                    # for each rule whose two tags they hold between them, in either order. The
+                    # page carries the tags and the rules so it can score any pair in any set.
+                    "synergy": {"tags": list(SYNERGY_TAGS),
+                                "rules": [[SYNERGY_TAGS.index(a), SYNERGY_TAGS.index(b), label]
+                                          for a, b, label in SYNERGY_RULES]}}}
+    rows = [dict(d, im=im, s=s, nw=nw, g=g)
+            for d, im, s, nw, g in zip(projection, images, printings["s"], printings["nw"], printings["g"])]
     for key in FIELDS:
         doc[key] = [(d.get(key) or "") if key in TEXT else d.get(key) for d in rows]
     return doc
@@ -118,10 +133,26 @@ def load_images(projection):
     return image_tails(cards["oracle_id"], dump)
 
 
+def tag_bits(tags):
+    """A card's synergy tags as one integer: bit i set when it has `SYNERGY_TAGS[i]`."""
+    return sum(1 << i for i, tag in enumerate(SYNERGY_TAGS) if tag in tags)
+
+
+def pair_score(a_bits, b_bits):
+    """How many (rule, direction) hits two cards make: `synergy.build_synergy_graph`'s score."""
+    score = 0
+    for a, b, _ in SYNERGY_RULES:
+        ia, ib = SYNERGY_TAGS.index(a), SYNERGY_TAGS.index(b)
+        score += (a_bits >> ia & 1) & (b_bits >> ib & 1)
+        score += (a_bits >> ib & 1) & (b_bits >> ia & 1)
+    return score
+
+
 def load_printings(projection):
-    """Each row's listed set and whether that printing is its first, from cards.csv."""
+    """Each row's listed set, whether that printing is its first, and its synergy tags, from cards.csv."""
     cards = pd.read_csv(OUTPUT_CSV_PATH, low_memory=False, keep_default_na=False, dtype=str,
-                        usecols=["name", "set_code", "set_name", "released_at", "first_released_at"])
+                        usecols=["name", "set_code", "set_name", "released_at", "first_released_at",
+                                 "mechanical_tags"])
     if list(cards["name"]) != [d["n"] for d in projection]:
         raise SystemExit("cards.csv and the projection name different cards row for row — "
                          "re-run the pipeline from the step that changed")
@@ -130,7 +161,8 @@ def load_printings(projection):
         if code and (code not in sets or date < sets[code][1]):
             sets[code] = [name, date]                  # a set's date is its earliest card's
     new = [int(bool(a) and a == b) for a, b in zip(cards["released_at"], cards["first_released_at"])]
-    return {"s": list(cards["set_code"]), "nw": new, "sets": sets}
+    return {"s": list(cards["set_code"]), "nw": new, "sets": sets,
+            "g": [tag_bits(parse_tag_set(tags)) for tags in cards["mechanical_tags"]]}
 
 
 def render(doc):
