@@ -18,10 +18,12 @@ def _projection():
 
 
 IMAGES = ["front/a/4/a471b306-4941-4e46-a0cb-d92895c16f8a.jpg?1783907750", ""]
+PRINTINGS = {"s": ["soc", "lea"], "nw": [0, 1],
+             "sets": {"soc": ["Secrets of Strixhaven Commander", "2026-04-24"], "lea": ["Alpha", "1993-08-05"]}}
 
 
 def test_the_file_is_the_viewers_fields_row_for_row():
-    doc = viewer_cards.build(_projection(), IMAGES)
+    doc = viewer_cards.build(_projection(), IMAGES, PRINTINGS)
     assert set(doc) == {"meta", *viewer_cards.FIELDS}, "a field the viewer does not draw shipped"
     assert doc["n"] == ["Blood Artist", "Forest"]
     assert doc["t"][1] == "Basic Land — Forest" and doc["c"] == ["B", "Colorless"]
@@ -30,7 +32,7 @@ def test_the_file_is_the_viewers_fields_row_for_row():
 
 
 def test_missing_text_is_empty_and_a_missing_rank_stays_missing():
-    doc = viewer_cards.build(_projection(), IMAGES)
+    doc = viewer_cards.build(_projection(), IMAGES, PRINTINGS)
     assert doc["im"] == IMAGES
     assert doc["mc"][1] == "" and doc["o"][1] == ""      # the page never tests a string for null
     assert doc["er"] == [120, None]
@@ -40,11 +42,11 @@ def test_missing_text_is_empty_and_a_missing_rank_stays_missing():
 def test_the_stamp_is_the_skys_stamp_for_the_same_projection():
     """The viewer joins cards to positions by row; one stamp says they share a source."""
     projection = _projection()
-    assert viewer_cards.build(projection, IMAGES)["meta"]["source_sha256"] == spread.source_sha256(projection)
+    assert viewer_cards.build(projection, IMAGES, PRINTINGS)["meta"]["source_sha256"] == spread.source_sha256(projection)
     moved = [dict(projection[1]), dict(projection[0])]
-    assert viewer_cards.build(moved, IMAGES)["meta"]["source_sha256"] != spread.source_sha256(projection)
+    assert viewer_cards.build(moved, IMAGES, PRINTINGS)["meta"]["source_sha256"] != spread.source_sha256(projection)
     with pytest.raises(ValueError, match="out of step"):
-        viewer_cards.build(projection, IMAGES[:1])
+        viewer_cards.build(projection, IMAGES[:1], PRINTINGS)
 
 
 def test_a_picture_is_the_dumps_own_address_and_a_two_faced_card_shows_its_front():
@@ -83,7 +85,10 @@ def test_the_tracked_file_is_what_the_tracked_projection_renders():
     images = (viewer_cards.load_images(projection) if config.RAW_JSON_PATH.exists()
               else doc["im"])
     # A bool, not the two strings: pytest would spend minutes diffing 10 MB to explain a failure.
-    fresh = viewer_cards.render(viewer_cards.build(projection, images)) == tracked
+    # The listed sets come from cards.csv, also untracked: rebuilt with it, carried over without.
+    printings = (viewer_cards.load_printings(projection) if config.OUTPUT_CSV_PATH.exists()
+                 else {"s": doc["s"], "nw": doc["nw"], "sets": doc["meta"]["sets"]})
+    fresh = viewer_cards.render(viewer_cards.build(projection, images, printings)) == tracked
     assert fresh, "viewer_cards.json is stale — run `manamap viewer-cards`"
     shaped = sum(1 for im in doc["im"] if viewer_cards.IMAGE_TAIL.match(im))
     assert shaped + doc["im"].count("") == len(doc["im"]), "a picture address of another shape"
@@ -91,3 +96,13 @@ def test_the_tracked_file_is_what_the_tracked_projection_renders():
     sky = json.loads(config.SKY_PATH.read_text(encoding="utf-8"))
     assert doc["meta"]["source_sha256"] == sky["meta"]["source_sha256"], (
         "the viewer's cards and its sky were built from different projections")
+
+
+def test_a_card_carries_its_listed_set_and_whether_it_is_new_there():
+    doc = viewer_cards.build(_projection(), IMAGES, PRINTINGS)
+    assert doc["s"] == ["soc", "lea"] and doc["nw"] == [0, 1]
+    assert doc["meta"]["sets"]["lea"] == ["Alpha", "1993-08-05"]
+    with pytest.raises(ValueError, match="out of step"):
+        viewer_cards.build(_projection(), IMAGES, dict(PRINTINGS, s=["soc"]))
+    with pytest.raises(ValueError, match="no name"):
+        viewer_cards.build(_projection(), IMAGES, dict(PRINTINGS, sets={"soc": PRINTINGS["sets"]["soc"]}))

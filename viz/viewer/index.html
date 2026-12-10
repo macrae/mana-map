@@ -81,6 +81,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 #fpanel .foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--rule);padding-top:10px;margin-top:2px}
 #fpanel #fclear{color:var(--dim);text-decoration:underline}
 #list button.out{opacity:.4}
+#fpanel #fdrill{border:1px solid var(--rule);border-radius:999px;padding:5px 11px;color:var(--ink);margin-left:auto;margin-right:14px}
+#fpanel #fdrill:hover{border-color:rgba(227,197,107,.6)}
+#hits button.act{color:var(--gold)}
+#hits button.act .ty{color:var(--dim)}
+#trail button.drillpath{color:var(--gold);border-right:1px solid var(--rule);margin-right:6px;padding-right:12px}
 
 /* controls */
 #ctl{position:fixed;left:28px;bottom:32px;display:flex;gap:8px;z-index:4}
@@ -240,7 +245,7 @@ body.drilled #molbar{display:block}
     <button class="x" data-close aria-label="Close">×</button>
     <h2>Mana <i style="color:var(--gold)">Map</i></h2>
     <p>About 35,000 Magic: The Gathering cards, placed by a neural network so that cards that do similar things sit near each other. Each star is a card. The brighter the star, the more the card is played.</p>
-    <p>You arrive on the card of the day. Click a card to stand on it and see what it is drawn with. Click a neighbour to look at it; click it again to travel there. Search for any other card and the map can show the way to it: a chain of cards, each reading like the next. The filter button in the search bar narrows the sky by colour, type and cost. On the Combos tab, click a combo to see its pieces joined on the sky. Drill in takes a card and its neighbours off the sky and draws them as one figure, with a bond between any two that read alike. Your path is drawn behind you and forgotten when you leave.</p>
+    <p>You arrive on the card of the day. Click a card to stand on it and see what it is drawn with. Click a neighbour to look at it; click it again to travel there. Search for any other card and the map can show the way to it: a chain of cards, each reading like the next. The filter button in the search bar narrows the sky by colour, type and cost. On the Combos tab, click a combo to see its pieces joined on the sky. Drill in takes a set of cards off the sky and draws it as one figure, with a bond between any two that read alike: a card and its neighbours, a filter, a search, a release (search its name), or the path you have walked. Your path is drawn behind you and forgotten when you leave.</p>
     <h3 class="caps">How it was made · AI-assisted</h3>
     <p>Made by Sean MacRae with coding agents (Claude, from Anthropic). The idea, the direction and the judgement are his; the agents wrote the code.</p>
     <h3 class="caps">Where the cards come from</h3>
@@ -263,7 +268,7 @@ body.drilled #molbar{display:block}
   <div class="row" data-g="c"><span class="caps">Colour</span></div>
   <div class="row" data-g="t"><span class="caps">Type</span></div>
   <div class="row" data-g="m"><span class="caps">Cost</span></div>
-  <div class="foot caps"><span id="fcount"></span><button id="fclear" class="caps">Clear</button></div>
+  <div class="foot caps"><span id="fcount"></span><button id="fdrill" class="caps">Drill in</button><button id="fclear" class="caps">Clear</button></div>
 </div>
 
 <div id="ctl">
@@ -278,7 +283,7 @@ body.drilled #molbar{display:block}
   <div class="row caps">
     <label id="molreach">Reach <span class="seg" data-c="reach"><button data-v="1">Neighbours</button><button data-v="2">And theirs</button></span></label>
     <label>Bonds per card <span class="seg" data-c="k"><button data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button><button data-v="4">4</button><button data-v="6">6</button></span></label>
-    <label>How alike <input id="moltau" type="range" min="0.80" max="0.99" step="0.005"><span id="moltauv"></span></label>
+    <label>How alike <input id="moltau" type="range" min="0.60" max="0.99" step="0.01"><span id="moltauv"></span></label>
     <button id="molback" class="caps">Back to the sky</button>
   </div>
 </div>
@@ -323,6 +328,7 @@ const TYPES = ['Creature', 'Instant', 'Sorcery', 'Artifact', 'Enchantment', 'Pla
 const typesOf = line => { const front = line.split(' — ')[0]; return TYPES.filter(t => front.includes(t)); };
 const colourOf = c => HUE[c] || (c && c.length > 1 ? HUE.Multi : HUE.Colorless);
 
+let SETS = {};
 let cards = [], regions = [], nb = null, combos = null, byName = new Map(), tree = null;
 // `selected` is where you STAND: the constellation is drawn around it. `looking` is the card in
 // the drawer: you can look at anything without leaving, and only travelling moves the constellation.
@@ -390,7 +396,8 @@ Promise.all([
   if (sky.xy.length !== 2 * C.n.length || sky.meta.source_sha256 !== C.meta.source_sha256) {
     $('bootmsg').textContent = 'the card file and the sky are out of step'; return;
   }
-  const xy = sky.xy, proj = C.n.map((n, i) => ({ n, t: C.t[i], mc: C.mc[i], o: C.o[i], c: C.c[i], m: C.m[i], er: C.er[i], im: C.im[i], x: xy[2 * i], y: xy[2 * i + 1] }));
+  const xy = sky.xy, proj = C.n.map((n, i) => ({ n, t: C.t[i], mc: C.mc[i], o: C.o[i], c: C.c[i], m: C.m[i], er: C.er[i], im: C.im[i], s: C.s[i], nw: C.nw[i], x: xy[2 * i], y: xy[2 * i + 1] }));
+  SETS = C.meta.sets || {};
   let maxRank = 1;
   proj.forEach(d => { if (d.er > maxRank) maxRank = d.er; });
   cards = proj.map((d, i) => {
@@ -399,7 +406,7 @@ Promise.all([
     // Diffraction spikes, as a telescope's optics put on its brightest stars: more points the
     // better known the card (top 2,000 four, top 300 six, top 30 eight). Unranked cards get none.
     const pts = !d.er ? 0 : d.er <= 30 ? 8 : d.er <= 300 ? 6 : d.er <= 2000 ? 4 : 0;
-    return { i, x: d.x, y: -d.y, n: d.n, t: d.t, o: d.o, mc: d.mc, c: d.c, im: d.im, er: d.er, pop, pts,
+    return { i, x: d.x, y: -d.y, n: d.n, t: d.t, o: d.o, mc: d.mc, c: d.c, im: d.im, er: d.er, s: d.s, nw: d.nw, pop, pts,
              fc: FC[d.c] || 'C', ft: typesOf(d.t), fm: String(Math.min(7, Math.floor(d.m || 0))),
              col: colourOf(d.c), tw: Math.random() * 6.283 };
   });
@@ -419,7 +426,8 @@ Promise.all([
   const want = new URLSearchParams(location.search).get('card');
   // A link to a card opens on that card. Otherwise you arrive on the card of the day.
   const wanted = want ? rowOfLink(want) : -1;
-  setTimeout(() => wanted >= 0 ? select(wanted) : today(), REDUCED ? 0 : 500);
+  const drilled = new URLSearchParams(location.search).get('d');      // read now: standing on a card rewrites the address
+  setTimeout(() => { wanted >= 0 ? select(wanted) : today(); if (drilled) drillLink(drilled); }, REDUCED ? 0 : 500);
   requestAnimationFrame(frame);
 });
 
@@ -614,10 +622,12 @@ function draw(now) {
       const d = cards[l.row]; ctx.globalAlpha = fig ? 0.13 : Math.max(0.2, 0.5 - j * 0.02);
       ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(sx(d), sy(d)); ctx.stroke();
     });
-    // The web among the neighbours: fainter than the spokes, a mutual bond stronger than a one-way
-    // one, and the bonds of the neighbour under the pointer brought up.
-    if (!fig) web.forEach(w => { const a = cards[w.a], b = cards[w.b], mine = hover === w.a || hover === w.b || looking === w.a || looking === w.b;
-      ctx.globalAlpha = mine ? 0.75 : w.both ? 0.3 : 0.13; ctx.lineWidth = mine ? 1.2 : 0.8;
+    // The web among the neighbours, kept quiet so the spokes and names stay readable: at rest only
+    // the mutual bonds show, as a trace; the neighbour under the pointer (or looked at) brings up
+    // all of its own. The full figure is one click away in Drill in.
+    if (!fig) web.forEach(w => { const a = cards[w.a], b = cards[w.b], mine = hover === w.a || hover === w.b || (looking !== selected && (looking === w.a || looking === w.b));
+      if (!mine && !w.both) return;
+      ctx.globalAlpha = mine ? 0.6 : 0.09; ctx.lineWidth = mine ? 1 : 0.6;
       ctx.beginPath(); ctx.moveTo(sx(a), sy(a)); ctx.lineTo(sx(b), sy(b)); ctx.stroke(); });
     ctx.lineWidth = 1;
     ctx.globalAlpha = 1; ctx.strokeStyle = ink;
@@ -823,7 +833,10 @@ grip.addEventListener('pointerup', e => { if (gripY == null) return; const dy = 
 // alike. "Nearest inside the set" and not one global threshold, because similarity is compressed
 // (a card's nearest reads 0.97, a random pair 0.70): a fixed cut is either everything or nothing.
 // `k` and `tau` are the two live controls. Defaults tuned by eye, 2026-12-10.
-const DRILL_MAX = 400, DRILL_K = 3, DRILL_TAU = 0.9;
+// A card's neighbourhood is alike by construction, so its bar is high (0.90). A mixed set (a
+// release, a search) at that bar falls to pieces (Star Trek Commander: 40 cards, 18 groups), so
+// it starts lower (0.80) and the nearest-in-set rule does the pruning.
+const DRILL_MAX = 400, DRILL_K = 3, DRILL_TAU = 0.9, DRILL_TAU_MIXED = 0.8;
 let emb = null, molKeep = false;
 function loadEmbedding() {
   return emb || (emb = fetch(DATA + 'viewer_embedding.bin').then(r => { if (!r.ok) throw new Error('viewer_embedding.bin ' + r.status); return r.arrayBuffer(); }).then(buf => {
@@ -863,18 +876,42 @@ function neighbourhood(row, reach) {
   return [...set];
 }
 function drillCard(row, reach) { return drill({ card: row, reach: reach || 1 }, cards[row].n); }
+// ANYTHING THAT CAN BE LISTED CAN BE DRILLED. Each of these makes a list of rows and hands it over.
+// `link` is how the address says it, so a drilled view can be copied and opened elsewhere.
+const setRows = code => cards.filter(d => d.s === code).map(d => d.i);
+const setTitle = code => SETS[code] ? SETS[code][0] : code.toUpperCase();
+function drillSet(code) { const rows = setRows(code); if (rows.length > 1) drill({ rows, link: 'set:' + code }, setTitle(code)); }
+function saysRows(text) {          // the cards whose rules text or type line has every word, as the search matches them
+  const words = text.trim().toLowerCase().split(/\s+/).filter(Boolean), out = [];
+  if (words.length) cards.forEach(d => { if (pass && !pass[d.i]) return; const hay = (d.o + ' ' + d.t).toLowerCase();
+    if (words.every(w => hay.includes(KIND.test(w) ? w.replace(/s$/, '') : w))) out.push(d.i); });
+  return out;
+}
+function drillSays(text) { const rows = saysRows(text); if (rows.length > 1) drill({ rows, link: 'q:' + text.trim() }, '“' + text.trim() + '”'); }
+function filterTitle() { return ['c', 't', 'm'].map(g => GROUPS[g].filter(o => chosen[g].has(o[0])).map(o => g === 'm' ? 'cost ' + o[1] : o[1]).join(' or ')).filter(Boolean).join(' · '); }
+function drillFilter() { if (!pass) return; const rows = cards.filter(d => pass[d.i]).map(d => d.i); if (rows.length > 1) { togglePanel(false); drill({ rows, link: 'filter' }, filterTitle()); } }
+function drillPath() { const rows = [...new Set(trail.map(t => t.row))]; if (rows.length > 2) drill({ rows }, 'Your path'); }      // not linkable: a path lives only in this visit
+function drillLink(d) {
+  const at = d.indexOf(':'), kind = at < 0 ? d : d.slice(0, at), rest = at < 0 ? '' : d.slice(at + 1);
+  if (kind === 'card') { const m = /^(.*?)(?:\^(\d))?$/.exec(rest), row = rowOfLink(m[1]); if (row >= 0) drillCard(row, m[2] === '2' ? 2 : 1); }
+  else if (kind === 'set' && SETS[rest]) drillSet(rest);
+  else if (kind === 'q' && rest) drillSays(rest);
+  else if (kind === 'filter') drillFilter();
+}
 async function drill(source, title) {
   let e; try { e = await loadEmbedding(); } catch (err) { console.error(err); return; }
+  if (source.card != null) source.link = 'card:' + linkName(cards[source.card]) + (source.reach === 2 ? '^2' : '');
   let rows = source.card != null ? neighbourhood(source.card, source.reach) : source.rows.slice();
   const total = rows.length;
   if (rows.length > DRILL_MAX) rows = rows.sort((a, b) => cards[b].pop - cards[a].pop).slice(0, DRILL_MAX);      // the best known
   const keep = mol && mol.source.card === source.card && source.card != null ? mol : null;       // a change of reach keeps the controls
   const old = keep ? new Map(keep.nodes.map(n => [n.row, n])) : null;
-  mol = { source, title, total, rows, cos: cosines(rows, e), k: keep ? keep.k : DRILL_K, tau: keep ? keep.tau : DRILL_TAU, T: d3.zoomIdentity, fitted: false, hover: -1,
+  mol = { source, title, total, rows, cos: cosines(rows, e), k: keep ? keep.k : DRILL_K, tau: keep ? keep.tau : source.card != null ? DRILL_TAU : DRILL_TAU_MIXED, T: d3.zoomIdentity, fitted: false, hover: -1,
     nodes: rows.map((row, i) => { const was = old && old.get(row), a = i * 2.4; return { i, row, x: was ? was.x : Math.cos(a) * (20 + i * 3), y: was ? was.y : Math.sin(a) * (20 + i * 3) }; }) };
   document.body.classList.add('drilled'); hideTip(); dirty = true;
   d3.select(molCanvas).call(molZoom.transform, d3.zoomIdentity);
   bond(); syncMolbar();
+  address(selected >= 0 ? linkName(cards[selected]) : null);
 }
 // (Re)build the bonds from the controls and let the figure settle again.
 function bond() {
@@ -913,11 +950,12 @@ function syncMolbar() {
   $('molreach').style.display = m.source.card != null ? '' : 'none';
   document.querySelectorAll('#molbar .seg').forEach(seg => { const want = String(seg.dataset.c === 'k' ? m.k : m.source.reach);
     seg.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === want)); });
-  $('moltau').value = m.tau; $('moltauv').textContent = m.tau.toFixed(3).replace(/0$/, '');
+  $('moltau').value = m.tau; $('moltauv').textContent = m.tau.toFixed(2);
 }
 function closeMol() {
   if (!mol) return;
   mol.sim.stop(); mol = null; document.body.classList.remove('drilled'); hideTip();
+  address(selected >= 0 ? linkName(cards[selected]) : null, selected < 0);
   molCanvas.dataset.rows = molCanvas.dataset.bonds = ''; dirty = true;
 }
 $('molbar').addEventListener('click', e => {
@@ -1133,9 +1171,10 @@ function renderTrail() {
   canvas.dataset.trail = trail.map(t => cards[t.row].n).join('|');     // for tests to read, like data-zoom
   const el = $('trail'); el.classList.toggle('on', trail.length > 1);
   const from = Math.max(0, trail.length - 6);
-  el.innerHTML = (from ? '<span>… </span>' : '') + trail.slice(from).map((t, j) => '<button data-i="' + (from + j) + '">' + esc(cards[t.row].n) + '</button>').join('<span>→</span>');
+  el.innerHTML = (new Set(trail.map(t => t.row)).size > 2 ? '<button class="drillpath caps" data-drill="path">Drill in</button>' : '') + (from ? '<span>… </span>' : '') + trail.slice(from).map((t, j) => '<button data-i="' + (from + j) + '">' + esc(cards[t.row].n) + '</button>').join('<span>→</span>');
 }
 $('trail').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.drill) return drillPath();
   const i = +b.dataset.i; trail.length = i + 1; select(trail[i].row, true); });
 
 // ── somewhere / home / search ───────────────────────────────────────────
@@ -1179,6 +1218,7 @@ function applyFilter(quiet) {
   document.querySelectorAll('#fpanel .chip').forEach(b => b.classList.toggle('on', chosen[b.parentNode.dataset.g].has(b.dataset.v)));
   $('filt').classList.toggle('set', n > 0); $('filt').querySelector('b').textContent = n || '';
   const of = cards.length.toLocaleString();
+  $('fdrill').style.display = n ? '' : 'none';
   $('fcount').textContent = n ? count.toLocaleString() + ' of ' + of + ' cards' : 'All ' + of + ' cards';
   $('count').textContent = (n ? count.toLocaleString() + ' of ' + of : of) + ' cards · ' + regions.filter(r => r.level === 0).length + ' regions';
   canvas.dataset.matching = count;                                      // for tests to read
@@ -1196,6 +1236,7 @@ document.addEventListener('pointerdown', e => { if ($('fpanel').classList.contai
 $('fpanel').addEventListener('click', e => {
   const chip = e.target.closest('.chip');
   if (chip) { const set = chosen[chip.parentNode.dataset.g]; set.has(chip.dataset.v) ? set.delete(chip.dataset.v) : set.add(chip.dataset.v); applyFilter(); }
+  else if (e.target.closest('#fdrill')) drillFilter();
   else if (e.target.closest('#fclear')) { chosen.c.clear(); chosen.t.clear(); chosen.m.clear(); applyFilter(); }
 });
 // The address says where you stand and what is filtered, and nothing else.
@@ -1206,6 +1247,7 @@ function query(card, keepDay) {
   const p = new URLSearchParams();
   if (card) p.set('card', card); else if (keepDay && askedDay === DAY) p.set('day', DAY);
   const f = filterText(); if (f) p.set('f', f);
+  if (mol && mol.source.link) p.set('d', mol.source.link);
   const text = p.toString();
   return text ? '?' + text : '';
 }
@@ -1276,9 +1318,15 @@ function search(text) {
     says.sort((a, b) => b.pop - a.pop);
   }
   found = starts.concat(has).sort((a, b) => b.pop - a.pop).concat(says.slice(0, 8)).slice(0, 9);
+  // A set, by its code or its name (newest first): its cards as one figure.
+  const sets = t.length < 3 ? [] : Object.keys(SETS).filter(code => code === t || SETS[code][0].toLowerCase().includes(t))
+    .sort((a, b) => (b === t) - (a === t) || (SETS[b][1] < SETS[a][1] ? -1 : 1)).map(code => [code, setRows(code)]).filter(s => s[1].length > 1).slice(0, 3);
+  const acts = sets.map(([code, rows]) => '<button class="act" data-drill="set:' + code + '"><span class="nm">Drill into ' + esc(SETS[code][0]) + '</span><span class="ty">' +
+      rows.length + ' cards · ' + rows.filter(r => cards[r].nw).length + ' new</span></button>').join('') +
+    (says.length > 2 ? '<button class="act" data-drill="q:' + esc(t) + '"><span class="nm">Drill into the cards that say this</span><span class="ty">' + says.length.toLocaleString() + '</span></button>' : '');
   hits.innerHTML = found.map((d, i) => '<button data-i="' + i + '"' + (i === 0 ? ' class="sel"' : '') + '><span class="pip" style="background:' + d.col +
     '"></span><span class="nm">' + esc(d.n) + '</span><span class="ty">' + esc((d.t || '').split(' — ')[0]) + '</span></button>').join('') +
-    (found.length ? (says.length > 8 ? '<div class="hint">' + says.length.toLocaleString() + ' cards say this</div>' : '')
+    acts + (found.length || acts ? ''
                   : '<div class="hint">No card ' + (pass ? 'in the filter ' : '') + 'is named or says that.</div>');
   hits.classList.add('on');
 }
@@ -1287,9 +1335,12 @@ q.addEventListener('keydown', e => {
   if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); sel = (sel + (e.key === 'ArrowDown' ? 1 : found.length - 1)) % Math.max(found.length, 1);
     hits.querySelectorAll('button').forEach((b, i) => b.classList.toggle('sel', i === sel)); }
   if (e.key === 'Enter' && found[sel]) go(found[sel].i);
+  else if (e.key === 'Enter') { const act = hits.querySelector('button.act'); if (act) { hits.classList.remove('on'); q.value = ''; q.blur(); drillLink(act.dataset.drill); } }
   if (e.key === 'Escape') { q.blur(); hits.classList.remove('on'); }
 });
-hits.addEventListener('mousedown', e => { const b = e.target.closest('button'); if (b) go(found[+b.dataset.i].i); });
+hits.addEventListener('mousedown', e => { const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.drill) { e.preventDefault(); hits.classList.remove('on'); q.value = ''; q.blur(); return drillLink(b.dataset.drill); }
+  go(found[+b.dataset.i].i); });
 q.addEventListener('blur', () => setTimeout(() => hits.classList.remove('on'), 120));
 q.addEventListener('focus', () => q.value && search(q.value));
 function go(row) { hits.classList.remove('on'); q.value = ''; q.blur(); select(row); }

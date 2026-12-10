@@ -668,3 +668,94 @@ def test_an_embedding_from_another_matrix_is_refused(browser, viz_server):
     page.wait_for_timeout(400)
     assert not page.evaluate("document.body.classList.contains('drilled')"), "a mismatched embedding was drawn"
     page.close()
+
+
+# ── anything that can be listed can be drilled ──────────────────────────
+
+
+def _card_file():
+    import json
+
+    from manamap import config
+    return json.loads(config.VIEWER_CARDS_PATH.read_text(encoding="utf-8"))
+
+
+def _wait_drilled(page):
+    page.wait_for_function("document.getElementById('mol').dataset.bonds")
+    return [int(r) for r in _mol(page, "rows").split("|")]
+
+
+def test_a_set_is_drilled_by_searching_its_name_and_its_link_reopens_it(browser, viz_server):
+    doc = _card_file()
+    from collections import Counter
+    sizes = Counter(doc["s"])
+    # The newest set of a workable size: a release, as a visitor would look for it.
+    code = max((c for c in doc["meta"]["sets"] if 40 <= sizes[c] <= 300), key=lambda c: doc["meta"]["sets"][c][1])
+    name = doc["meta"]["sets"][code][0]
+    want = [i for i, s in enumerate(doc["s"]) if s == code]
+    page, _ = _arrive(browser, viz_server, f"?card={CARD.replace(' ', '%20')}")
+    page.click("#q")
+    page.keyboard.type(name)
+    act = page.locator(f"#hits button[data-drill='set:{code}']")
+    act.wait_for()
+    assert f"{len(want)} cards" in act.inner_text()
+    assert f"{sum(doc['nw'][i] for i in want)} new" in act.inner_text()
+    act.dispatch_event("mousedown")
+    rows = _wait_drilled(page)
+    assert sorted(rows) == want
+    assert page.inner_text("#moltitle") == name
+    assert set(_mol(page, "bonds").split("|")) == _bonds_in_python(rows, 3, 0.8), "a mixed set starts at the lower bar"
+    assert page.inner_text("#name") == CARD, "drilling a set moved you off your card"
+    link = page.evaluate("location.href")
+    assert f"d=set%3A{code}" in link
+    again = browser.new_page(viewport={"width": 1440, "height": 900})
+    again.route("**://*.scryfall.io/**", lambda route: route.abort())
+    again.goto(link)
+    assert sorted(_wait_drilled(again)) == want, "the link did not reopen the drilled set"
+    again.keyboard.press("Escape")
+    assert "&d=" not in again.evaluate("location.search"), "closing left the drill in the address"
+    page.close()
+    again.close()
+
+
+def test_the_filter_a_search_and_the_path_are_each_drilled(browser, viz_server):
+    doc = _card_file()
+    page, _ = _arrive(browser, viz_server, f"?card={CARD.replace(' ', '%20')}&f=c.U_t.Instant_m.1")
+    want = [i for i, (c, t, m) in enumerate(zip(doc["c"], doc["t"], doc["m"]))
+            if c == "U" and "Instant" in t.split(" — ")[0] and int(m or 0) == 1]
+    assert 20 < len(want) <= 400, "the fixture filter must fit in one figure"
+    page.click("#filt")
+    page.click("#fdrill")
+    assert sorted(_wait_drilled(page)) == want
+    assert "d=filter" in page.evaluate("location.search")
+    page.keyboard.press("Escape")
+    page.click("#filt")
+    page.click("#fclear")
+    assert not page.is_visible("#fdrill"), "with no filter there is nothing to drill"
+    page.keyboard.press("Escape")
+    # A search by what cards say.
+    page.click("#q")
+    page.keyboard.type("exile target creature")
+    act = page.locator("#hits button[data-drill^='q:']")
+    act.wait_for()
+    act.dispatch_event("mousedown")
+    rows = _wait_drilled(page)
+    assert len(rows) > 20
+    for r in rows:
+        text = (doc["o"][r] + " " + doc["t"][r]).lower()
+        assert all(w in text for w in ("exile", "target", "creature")), doc["n"][r]
+    page.keyboard.press("Escape")
+    # The path walked: two steps, three cards.
+    assert not page.is_visible("#trail [data-drill]"), "one card is not a path"
+    for _ in range(2):                       # a neighbour not yet walked: stepping back would shorten the path
+        fresh = page.evaluate("""() => { const been = document.getElementById('sky').dataset.trail.split('|');
+            return [...document.querySelectorAll('#list button[data-row]')].findIndex(b => !been.includes(b.querySelector('.nm').textContent)) + 1; }""")
+        page.click(f"#list button[data-row]:nth-child({fresh})")
+        page.keyboard.press("Enter")
+    walked = _trail(page)
+    assert len(set(walked)) == 3
+    page.click("#trail [data-drill]")
+    rows = _wait_drilled(page)
+    assert {doc["n"][r] for r in rows} == set(walked)
+    assert "&d=" not in page.evaluate("location.search"), "a path lives in one visit and cannot be linked"
+    page.close()
