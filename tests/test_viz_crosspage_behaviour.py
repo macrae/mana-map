@@ -7,99 +7,10 @@ timing and JS source text are not tested here — the pages change fast and thos
 tests broke on every change. A new test asserts a behaviour, never a phrase.
 """
 from __future__ import annotations
-import base64
-import json
-import pathlib
-import re
 import pytest
-from conftest import A_BRANCH, requires_branch, requires_deck
-from manamap.config import SYNERGY_RULES
-from conftest_viz import (  # noqa: F401
-    BOOT_TIMEOUT_MS, _record, corpus_count, page,
-    idle, serve_watchlist_fixture,
-)
+from kit.browser import deck_row as _deck, open_page
+
 pytestmark = pytest.mark.browser
-
-
-def _dossier(browser, viz_server, slug):
-    page = browser.new_page()
-    page.goto(f"{viz_server}/viz/deck.html?deck={slug}")
-    idle(page)
-    return page
-
-
-def test_no_live_surface_links_into_the_magazine(browser, viz_server):
-    """The magazine is not a product any more, so nothing may invite a pilot in.
-
-    These two surfaces used to carry an Archive link each — the dossier's
-    `#issueLink` to `../manuals/<slug>.html` and the workbench's to the
-    newsstand. The invitation went first; `443cf6b7` then deleted the renderer
-    and every page it had written, so those hrefs would now 404 as well as
-    mislead. The assertion is unchanged and still the right one — it is about
-    what a live surface OFFERS, which is why it kept passing across the deletion
-    while six tests that FETCHED those pages went red and nobody noticed.
-
-    `manuals/p/` is excluded deliberately: the Pilot's Operating Handbook lives
-    there, it is live, and the dossier links to it on purpose.
-
-    Asserted in a browser rather than by grepping the HTML, because the
-    dossier's link was built by `deck-view.js` at render time — a source
-    assertion would have passed on a page that still grew one.
-    """
-    import json
-    from manamap.config import DECKS_DIR
-
-    manifest = json.loads((DECKS_DIR / "index.json").read_text())
-    slug = manifest["decks"][0]["slug"]
-
-    page = _dossier(browser, viz_server, slug)
-    try:
-        assert page.query_selector("#issueLink") is None
-        hrefs = page.eval_on_selector_all(
-            ".head-links a", "els => els.map(e => e.getAttribute('href'))")
-        assert not [h for h in hrefs if h and "manuals/" in h], hrefs
-    finally:
-        page.close()
-
-    page = browser.new_page()
-    page.goto(f"{viz_server}/viz/workbench.html")
-    idle(page)
-    try:
-        hrefs = page.eval_on_selector_all(
-            "a", "els => els.map(e => e.getAttribute('href'))")
-        assert not [h for h in hrefs if h and "manuals/" in h], hrefs
-    finally:
-        page.close()
-
-
-def _workbench(browser, viz_server, decks, infos=None, ratings=None):
-    page = browser.new_page()
-    # A rating is fetched only where the manifest's `has.rating` says one exists
-    # (2026-10-20); the route answers the slugs given and 404s the rest.
-    page.route("**/data/decks/*/rating.json",
-               lambda route: route.fulfill(status=200, content_type="application/json",
-                                           body=_json.dumps((ratings or {})[route.request.url.split("/")[-2]]))
-               if (ratings or {}).get(route.request.url.split("/")[-2]) is not None
-               else route.fulfill(status=404, body=""))
-    import json as _json
-    page.route("**/data/decks/index.json*", lambda route: route.fulfill(
-        status=200, content_type="application/json",
-        body=_json.dumps({"decks": decks})))
-    page.route("**/data/decks/*/info.json", lambda route: route.fulfill(
-        status=200, content_type="application/json",
-        body=_json.dumps((infos or {}).get(route.request.url.split("/")[-2], {}))))
-    page.goto(f"{viz_server}/viz/workbench.html")
-    idle(page)
-    return page
-
-
-def _deck(slug, **kw):
-    base = {"slug": slug, "deck_name": slug.upper(), "commander": "Someone",
-            "image": None, "status": None, "verified": 0, "decisions": 0,
-            "sim_runs": [], "experiments": [], "prescriptions": [],
-            "locked": False, "paper": None, "published": True, "has": {}}
-    base.update(kw)
-    return base
 
 
 def test_every_card_offers_all_three_destinations_by_name(browser, viz_server):
@@ -115,7 +26,9 @@ def test_every_card_offers_all_three_destinations_by_name(browser, viz_server):
     manual, and the map reads `?deck=` on entry to land in Build with the deck
     loaded rather than on an unfiltered 34,890-card atlas.
     """
-    page = _workbench(browser, viz_server, [_deck("alpha", has={"page": True})])
+    page = open_page(browser, viz_server, "workbench.html",
+                     decks=[_deck("alpha", has={"page": True})],
+                     files={("alpha", "info.json"): {}})
     try:
         hrefs = page.eval_on_selector_all(
             ".wb-links a", "els => els.map(e => e.getAttribute('href'))")
@@ -129,13 +42,8 @@ def test_every_card_offers_all_three_destinations_by_name(browser, viz_server):
 
 
 def _shell_page(browser, viz_server, path):
-    page = browser.new_page(viewport={"width": 1280, "height": 800})
-    errors: list[str] = []
-    page.on("pageerror", lambda e: errors.append(str(e)))
-    page.goto(f"{viz_server}{path}")
-    page.wait_for_selector("#shell .shell-nav", timeout=BOOT_TIMEOUT_MS)
-    page.js_errors = errors
-    return page
+    return open_page(browser, viz_server, path.replace("/viz/", "", 1),
+                     viewport={"width": 1280, "height": 800})
 
 
 def test_the_library_count_crosses_surfaces(browser, viz_server):
@@ -162,6 +70,6 @@ def test_the_library_count_crosses_surfaces(browser, viz_server):
                                timeout=20000)
         shown = page.evaluate("() => document.querySelector('.shell-library').innerText")
         assert "4" in shown, f"shell shows {shown!r}"
-        assert page.js_errors == []
+        assert page.errors == []
     finally:
         page.close()

@@ -4,30 +4,17 @@ The static test server has no API, so `/api/*` is answered here with the board's
 read (`diagnostics.board()`), and the page must draw what it holds and compute nothing.
 """
 from __future__ import annotations
-import json
 import pytest
 from manamap import diagnostics
-from conftest_viz import _record
+from kit.browser import open_page
 
 pytestmark = pytest.mark.browser
 
 
 def _open(browser, viz_server, doc=None):
-    page = browser.new_page(viewport={"width": 1440, "height": 1000})
-    errors: list[str] = []
-    add = _record(errors)
-    page.on("pageerror", lambda e: add(e))
-    if doc is not None:
-        body = json.dumps({"ok": True, "command": "diagnostics", "result": doc})
-        page.route("**/api/health", lambda r: r.fulfill(
-            status=200, content_type="application/json", body='{"result": {"ok": true}}'))
-        page.route("**/api/", lambda r: r.fulfill(
-            status=200, content_type="application/json", body='{"commands": ["diagnostics"]}'))
-        page.route("**/api/diagnostics*", lambda r: r.fulfill(
-            status=200, content_type="application/json", body=body))
-    page.goto(f"{viz_server}/viz/jarvis.html")
-    page.js_errors = errors
-    return page
+    """The board with a local server that answers `doc` (None: no server)."""
+    return open_page(browser, viz_server, "jarvis.html", viewport={"width": 1440, "height": 1000},
+                     api=None if doc is None else {"diagnostics": doc, "term/state": {"open": False}})
 
 
 def test_the_board_draws_what_the_server_read(browser, viz_server):
@@ -49,7 +36,7 @@ def test_the_board_draws_what_the_server_read(browser, viz_server):
         mine = sum(1 for e in doc["routes"]["edges"] if e["from"] == swap["id"])
         page.hover(f".jb-route[data-route='{swap['id']}']")
         page.wait_for_function(f"() => document.querySelectorAll('.jb-edge.is-lit').length === {mine}")
-        assert page.js_errors == []
+        assert page.errors == []
     finally:
         page.close()
 
@@ -59,6 +46,6 @@ def test_without_a_server_the_board_says_it_is_local_only(browser, viz_server):
     try:
         page.wait_for_function("() => !document.getElementById('jbAbsent').hidden", timeout=15_000)
         assert page.locator("#jbBoard").is_hidden()
-        assert page.js_errors == []
+        assert page.errors == []
     finally:
         page.close()

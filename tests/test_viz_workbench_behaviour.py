@@ -7,48 +7,18 @@ timing and JS source text are not tested here — the pages change fast and thos
 tests broke on every change. A new test asserts a behaviour, never a phrase.
 """
 from __future__ import annotations
-import base64
-import json
-import pathlib
-import re
 import pytest
-from conftest import A_BRANCH, requires_branch, requires_deck
-from manamap.config import SYNERGY_RULES
-from conftest_viz import (  # noqa: F401
-    BOOT_TIMEOUT_MS, _record, corpus_count, page,
-    idle, serve_watchlist_fixture,
-)
+from kit.browser import deck_row as _deck, open_page
+
 pytestmark = pytest.mark.browser
 
 
-def _workbench(browser, viz_server, decks, infos=None, ratings=None):
-    page = browser.new_page()
-    # A rating is fetched only where the manifest's `has.rating` says one exists
-    # (2026-10-20); the route answers the slugs given and 404s the rest.
-    page.route("**/data/decks/*/rating.json",
-               lambda route: route.fulfill(status=200, content_type="application/json",
-                                           body=_json.dumps((ratings or {})[route.request.url.split("/")[-2]]))
-               if (ratings or {}).get(route.request.url.split("/")[-2]) is not None
-               else route.fulfill(status=404, body=""))
-    import json as _json
-    page.route("**/data/decks/index.json*", lambda route: route.fulfill(
-        status=200, content_type="application/json",
-        body=_json.dumps({"decks": decks})))
-    page.route("**/data/decks/*/info.json", lambda route: route.fulfill(
-        status=200, content_type="application/json",
-        body=_json.dumps((infos or {}).get(route.request.url.split("/")[-2], {}))))
-    page.goto(f"{viz_server}/viz/workbench.html")
-    idle(page)
-    return page
-
-
-def _deck(slug, **kw):
-    base = {"slug": slug, "deck_name": slug.upper(), "commander": "Someone",
-            "image": None, "status": None, "verified": 0, "decisions": 0,
-            "sim_runs": [], "experiments": [], "prescriptions": [],
-            "locked": False, "paper": None, "published": True, "has": {}}
-    base.update(kw)
-    return base
+def _workbench(browser, viz_server, decks, infos=None, ratings=None, api=None):
+    """The workbench over a made-up manifest. Every deck has an info.json (empty unless
+    given); a rating only where `ratings` names one, as on the real bench."""
+    files = {(d["slug"], "info.json"): (infos or {}).get(d["slug"], {}) for d in decks}
+    files.update({(slug, "rating.json"): doc for slug, doc in (ratings or {}).items()})
+    return open_page(browser, viz_server, "workbench.html", decks=decks, files=files, api=api)
 
 
 def test_a_dead_deck_is_archived_even_when_it_still_holds_a_paper_lock(
@@ -133,25 +103,10 @@ def test_every_open_branch_is_one_line_and_the_card_carries_a_count(browser, viz
 
 def _attention(browser, viz_server, findings, infos=None, decks=None):
     """The workbench with a local server that reports `findings` (None: no server)."""
-    import json as _json
-    page = browser.new_page()
-    if findings is not None:
-        page.route("**/api/health", lambda r: r.fulfill(
-            status=200, content_type="application/json", body='{"ok": true, "result": {"ok": true, "api": 1}}'))
-        page.route("**/api/diagnostics*", lambda r: r.fulfill(
-            status=200, content_type="application/json",
-            body=_json.dumps({"ok": True, "result": {"findings": {"open": len(findings), "items": findings}}})))
-        page.route("**/api/term/**", lambda r: r.fulfill(
-            status=200, content_type="application/json", body='{"ok": true, "result": {"open": false}}'))
-    page.route("**/data/decks/*/rating.json", lambda route: route.fulfill(status=404, body=""))
-    page.route("**/data/decks/index.json*", lambda route: route.fulfill(
-        status=200, content_type="application/json", body=_json.dumps({"decks": decks or [_deck("alpha")]})))
-    page.route("**/data/decks/*/info.json", lambda route: route.fulfill(
-        status=200, content_type="application/json",
-        body=_json.dumps((infos or {}).get(route.request.url.split("/")[-2], {}))))
-    page.goto(f"{viz_server}/viz/workbench.html")
-    idle(page)
-    return page
+    api = None if findings is None else {
+        "diagnostics": {"findings": {"open": len(findings), "items": findings}},
+        "term/state": {"open": False}}
+    return _workbench(browser, viz_server, decks or [_deck("alpha")], infos=infos, api=api)
 
 
 def test_needs_attention_is_a_short_list_with_the_command_that_settles_each(browser, viz_server):
@@ -308,7 +263,7 @@ def test_the_fleet_sort_is_in_the_url_so_it_can_be_sent(browser, viz_server):
     try:
         page.click('[data-view="table"]')
         page.click('[data-sort="analysis"]')
-        page.wait_for_timeout(150)
+        page.wait_for_function("() => location.search.includes('sort=analysis')")
         url = page.evaluate("location.search")
         assert "view=table" in url and "sort=analysis" in url, url
         # and it survives a reload, which is what "can be sent" means
