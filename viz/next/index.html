@@ -89,9 +89,26 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 #list .combo .plus{color:var(--faint);margin:0 6px}
 #list .none{color:var(--dim);padding:14px 0}
 
-/* hover tag + loading */
-#tip{position:fixed;pointer-events:none;font-family:var(--serif);font-size:18px;padding:3px 10px;border-radius:6px;transform:translate(14px,-50%);opacity:0;transition:opacity .12s;z-index:3;white-space:nowrap}
+/* looking without leaving: where you stand, and the way on */
+#via{display:none;margin:0 0 14px;padding:0 0 13px;border-bottom:1px solid var(--rule);color:var(--dim);line-height:1.7}
+#via.on{display:block}
+#via b{color:var(--ink);font-weight:400}
+#via .acts{display:flex;gap:8px;margin-top:9px}
+#via button{border:1px solid var(--rule);border-radius:999px;padding:7px 13px;white-space:nowrap;transition:border-color .2s,color .2s}
+#via button:hover{border-color:rgba(227,197,107,.6)}
+#via #travel{color:#000;background:var(--gold);border-color:var(--gold)}
+#via kbd,#keys kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--rule);border-radius:4px;padding:0 4px;margin-left:6px;opacity:.7}
+#list button.look{padding-left:8px;box-shadow:inset 2px 0 0 var(--gold)}
+#keys{margin:22px 0 0;color:var(--faint);line-height:2}
+#keys kbd{margin:0 5px 0 0}
+
+/* hover: the card itself, beside the pointer */
+#tip{position:fixed;pointer-events:none;padding:8px;border-radius:10px;opacity:0;transition:opacity .12s;z-index:7;width:176px}
 #tip.on{opacity:1}
+#tip .nm{font-family:var(--serif);font-size:18px;line-height:1.1;padding:1px 2px 2px}
+#tip .ty{color:var(--dim);padding:0 2px;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tip img{display:none;width:100%;aspect-ratio:488/680;border-radius:4.4% / 3.2%;margin-top:7px;background:#0b0b0d}
+#tip img.in{display:block}
 #boot{position:fixed;inset:0;display:grid;place-items:center;background:#000;z-index:20;transition:opacity .9s;font-family:var(--serif);font-size:30px}
 #boot.out{opacity:0;pointer-events:none}
 #boot small{display:block;font-family:var(--mono);margin-top:10px;text-align:center}
@@ -119,6 +136,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 <aside id="drawer" class="glass">
   <button id="close" class="glass" aria-label="Close">×</button>
   <div class="scroll">
+    <div id="via" class="caps"></div>
     <h1 id="name"></h1>
     <div id="type" class="caps"></div>
     <img id="art" alt="">
@@ -130,10 +148,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
       <button class="caps" data-rel="combo">Combos<em></em></button>
     </div>
     <div id="list"></div>
+    <div id="keys" class="caps"><kbd>↑</kbd><kbd>↓</kbd>look around &nbsp; <kbd>↵</kbd>travel &nbsp; <kbd>⌫</kbd>step back &nbsp; <kbd>esc</kbd>let go</div>
   </div>
 </aside>
 
-<div id="tip" class="glass"></div>
+<div id="tip" class="glass"><div class="nm"></div><div class="ty caps"></div><img alt=""></div>
 <div id="boot"><div>Mana <i style="color:var(--gold)">Map</i><small class="caps" id="bootmsg">charting 34,964 cards</small></div></div>
 
 <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
@@ -154,7 +173,10 @@ const HUE = { W:'#f4e9c4', U:'#5aa9ff', B:'#a98bd6', R:'#ff6b57', G:'#59d98a', M
 const colourOf = c => HUE[c] || (c && c.length > 1 ? HUE.Multi : HUE.Colorless);
 
 let cards = [], regions = [], nb = null, combos = null, byName = new Map(), tree = null;
-let selected = -1, rel = 'similar', hover = -1, lit = [], trail = [];
+// `selected` is where you STAND: the constellation is drawn around it. `looking` is the card in
+// the drawer: you can look at anything without leaving, and only travelling moves the constellation.
+// `trail` is the path walked, each step with how you got there (similar / synergy / combo / jump).
+let selected = -1, looking = -1, rel = 'similar', hover = -1, lit = [], ghost = [], trail = [];
 const canvas = $('sky'), ctx = canvas.getContext('2d');
 let W = 0, H = 0, DPR = 1, T = d3.zoomIdentity, dirty = true, base = 1, cx0 = 0, cy0 = 0;
 
@@ -288,7 +310,7 @@ function draw(now) {
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   ctx.globalCompositeOperation = 'source-over';
   ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
-  const k = T.k, focus = selected >= 0, litSet = focus ? new Set(lit.map(l => l.row).concat(selected)) : null;
+  const k = T.k, focus = selected >= 0, litSet = focus ? new Set(lit.map(l => l.row).concat(selected, looking, trail.map(t => t.row))) : null;
   const zoomed = Math.min(1, Math.log2(k + 1) / 5);
 
   ctx.globalCompositeOperation = 'lighter';
@@ -334,6 +356,29 @@ function draw(now) {
   });
   ctx.globalAlpha = 1;
 
+  // The path walked: one line through every card you have stood on, oldest faintest. A step along
+  // a drawn line is solid in that line's colour; a jump (search, a far click) is dotted.
+  if (trail.length > 1) {
+    ctx.lineWidth = 1.6; ctx.font = 'italic 15px Instrument Serif, Georgia, serif'; ctx.textAlign = 'left';
+    for (let i = 1; i < trail.length; i++) {
+      const a = cards[trail[i - 1].row], b = cards[trail[i].row], via = trail[i].via, age = trail.length - 1 - i;
+      const ax = sx(a), ay = sy(a), bx = sx(b), by = sy(b);
+      ctx.globalAlpha = Math.max(0.22, 0.7 - age * 0.09);
+      ctx.strokeStyle = via === 'synergy' ? '#6fd0c8' : via === 'jump' ? '#8d8672' : via === 'combo' ? '#efe6cf' : '#e3c56b';
+      ctx.setLineDash(via === 'jump' ? [2, 7] : []);
+      ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke(); ctx.setLineDash([]);
+      // a chevron at the middle says which way you went
+      const mx = (ax + bx) / 2, my = (ay + by) / 2, an = Math.atan2(by - ay, bx - ax);
+      if (Math.hypot(bx - ax, by - ay) > 46) { ctx.beginPath();
+        ctx.moveTo(mx - 6 * Math.cos(an - .5), my - 6 * Math.sin(an - .5)); ctx.lineTo(mx, my);
+        ctx.lineTo(mx - 6 * Math.cos(an + .5), my - 6 * Math.sin(an + .5)); ctx.stroke(); }
+      ctx.fillStyle = '#000'; ctx.beginPath(); ctx.arc(ax, ay, 4, 0, 6.283); ctx.fill(); ctx.stroke();
+      if (!lit.some(l => l.row === a.i) && a.i !== looking) { ctx.fillStyle = '#efe6cf'; ctx.shadowColor = '#000'; ctx.shadowBlur = 8;
+        ctx.fillText(a.n, ax + 9, ay - 9); ctx.shadowBlur = 0; }
+    }
+    ctx.globalAlpha = 1;
+  }
+
   // The constellation: the selected card, lines to what it is drawn with, names beside them.
   if (focus) {
     const s = cards[selected], x0 = sx(s), y0 = sy(s), ink = rel === 'synergy' ? '#6fd0c8' : '#e3c56b';
@@ -354,8 +399,20 @@ function draw(now) {
     });
     ctx.globalAlpha = 1; ctx.font = '24px Instrument Serif, Georgia, serif'; ctx.fillStyle = ink;
     ctx.fillText(s.n, x0 + 20, y0); ctx.shadowBlur = 0;
+    // Looking at another card: a double ring on it, and faint lines to where IT would lead.
+    if (looking >= 0 && looking !== selected) {
+      const L = cards[looking], lx = sx(L), ly = sy(L);
+      ctx.strokeStyle = '#efe6cf'; ctx.lineWidth = 1; ctx.setLineDash([1, 5]);
+      ghost.forEach(g => { if (g.row === selected) return; const d = cards[g.row]; ctx.globalAlpha = 0.22;
+        ctx.beginPath(); ctx.moveTo(lx, ly); ctx.lineTo(sx(d), sy(d)); ctx.stroke(); });
+      ctx.setLineDash([]); ctx.globalAlpha = 1;
+      ctx.beginPath(); ctx.arc(lx, ly, 9, 0, 6.283); ctx.stroke();
+      ctx.globalAlpha = 0.5; ctx.beginPath(); ctx.arc(lx, ly, 14, 0, 6.283); ctx.stroke(); ctx.globalAlpha = 1;
+      if (!lit.some(l => l.row === looking)) { ctx.font = '19px Instrument Serif, Georgia, serif'; ctx.fillStyle = '#efe6cf';
+        ctx.shadowColor = '#000'; ctx.shadowBlur = 8; ctx.fillText(L.n, lx + 18, ly); ctx.shadowBlur = 0; }
+    }
   }
-  if (hover >= 0 && hover !== selected) {
+  if (hover >= 0 && hover !== selected && hover !== looking) {
     const d = cards[hover]; ctx.strokeStyle = '#efe6cf'; ctx.globalAlpha = .9; ctx.lineWidth = 1;
     ctx.beginPath(); ctx.arc(sx(d), sy(d), 8, 0, 6.283); ctx.stroke(); ctx.globalAlpha = 1;
   }
@@ -375,25 +432,49 @@ canvas.addEventListener('mousemove', e => {
   const h = pick(e.clientX, e.clientY);
   if (h !== hover) { hover = h; dirty = true; }
   canvas.classList.toggle('point', h >= 0);
-  const tip = $('tip');
-  if (h >= 0 && h !== selected) { tip.textContent = cards[h].n; tip.style.left = e.clientX + 'px'; tip.style.top = e.clientY + 'px'; tip.classList.add('on'); }
-  else tip.classList.remove('on');
+  h >= 0 && h !== looking ? showTip(h, e.clientX, e.clientY) : hideTip();
 });
-canvas.addEventListener('mouseleave', () => { hover = -1; $('tip').classList.remove('on'); dirty = true; });
+canvas.addEventListener('mouseleave', () => { hover = -1; hideTip(); dirty = true; });
+// The hover card: the name at once, the picture after a short dwell so a sweep loads nothing.
+const IMG = (n, v) => 'https://api.scryfall.com/cards/named?format=image&version=' + v + '&exact=' + encodeURIComponent(n.split(' // ')[0]);
+let tipRow = -1, tipTimer = 0;
+function showTip(row, x, y) {
+  const tip = $('tip'), d = cards[row];
+  tip.style.left = Math.min(x + 18, W - 196) + 'px'; tip.style.top = Math.max(8, Math.min(y - 40, H - 330)) + 'px';
+  tip.classList.add('on');
+  if (row === tipRow) return;
+  tipRow = row; clearTimeout(tipTimer);
+  tip.querySelector('.nm').textContent = d.n; tip.querySelector('.ty').textContent = (d.t || '');
+  const img = tip.querySelector('img'); img.classList.remove('in'); img.removeAttribute('src');
+  tipTimer = setTimeout(() => { if (tipRow !== row) return; img.onload = () => tipRow === row && img.classList.add('in'); img.src = IMG(d.n, 'small'); }, 220);
+}
+function hideTip() { tipRow = -1; clearTimeout(tipTimer); $('tip').classList.remove('on'); }
 let downAt = null;
 canvas.addEventListener('pointerdown', e => { downAt = [e.clientX, e.clientY]; });
 canvas.addEventListener('click', e => {
   if (downAt && Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 5) return;   // that was a drag
   const h = pick(e.clientX, e.clientY);
-  if (h >= 0) select(h); else if (selected >= 0) deselect();
+  if (h < 0) { if (looking !== selected) look(selected); else if (selected >= 0) deselect(); return; }
+  if (selected < 0) select(h);                       // nothing held: stand here
+  else if (h === looking && h !== selected) select(h);   // a second click on what you are looking at: travel
+  else look(h);                                      // otherwise only look; the constellation stays put
 });
+canvas.addEventListener('dblclick', e => { const h = pick(e.clientX, e.clientY); if (h >= 0 && h !== selected) select(h); });
 
 // ── the card ────────────────────────────────────────────────────────────
-function select(row, fromTrail) {
-  selected = row; $('tip').classList.remove('on');
+// How `row` hangs off where you stand: along a drawn line, inside a shared combo, or a jump.
+function viaOf(row) {
+  if (selected < 0 || row === selected) return 'jump';
+  const inRel = r => neighbours(selected, r).some(l => l.row === row);
+  if (rel !== 'combo' && inRel(rel)) return rel;
+  if (rel === 'combo' && comboData) { const e = comboData.by_card[cards[selected].n];
+    if (e && e.top.some(ix => comboData.combos[ix] && comboData.combos[ix][1].includes(cards[row].n))) return 'combo'; }
+  return inRel('similar') ? 'similar' : inRel('synergy') ? 'synergy' : 'jump';
+}
+const VIA = { similar: 'reads alike', synergy: 'plays with', combo: 'combos with', jump: '' };
+// The drawer's card. It follows what you LOOK at; the list beneath stays the place you stand.
+function show(row) {
   const d = cards[row];
-  if (!fromTrail) { const at = trail.indexOf(row); if (at >= 0) trail.length = at; trail.push(row); if (trail.length > 7) trail.shift(); }
-  renderTrail();
   $('name').textContent = d.n;
   $('type').textContent = [d.t, d.mc.replace(/[{}]/g, ' ').trim()].filter(Boolean).join('  ·  ');
   $('oracle').textContent = d.o;
@@ -401,35 +482,78 @@ function select(row, fromTrail) {
   $('where').innerHTML = (r1 || r0) ? 'In <b>' + esc((r1 || r0).short || (r1 || r0).label) + '</b>' + (r1 && r0 ? ', ' + esc(r0.label) : '') : '';
   const art = $('art'); art.classList.remove('in');
   art.onload = () => art.classList.add('in');
-  art.src = 'https://api.scryfall.com/cards/named?format=image&version=normal&exact=' + encodeURIComponent(d.n.split(' // ')[0]);
-  art.alt = d.n;
+  art.src = IMG(d.n, 'normal'); art.alt = d.n;
+  const via = $('via'), here = cards[selected];
+  if (row !== selected) {
+    const how = VIA[viaOf(row)];
+    via.innerHTML = 'Looking from <b>' + esc(here.n) + '</b>' + (how ? ' · ' + how : ' · not drawn to it') +
+      '<div class="acts"><button id="travel" class="caps">Travel here<kbd>↵</kbd></button><button id="stay" class="caps">Stay<kbd>esc</kbd></button></div>';
+    via.classList.add('on');
+  } else if (trail.length > 1) {
+    const step = trail[trail.length - 1], from = cards[trail[trail.length - 2].row];
+    via.innerHTML = 'Step ' + trail.length + ' · came from <b>' + esc(from.n) + '</b>' + (VIA[step.via] ? ' · ' + VIA[step.via] : '') +
+      '<div class="acts"><button id="back" class="caps">Step back<kbd>⌫</kbd></button></div>';
+    via.classList.add('on');
+  } else via.classList.remove('on');
+  $('list').querySelectorAll('[data-row]').forEach(b => b.classList.toggle('look', +b.dataset.row === row && row !== selected));
+  const at = $('list').querySelector('.look'); if (at) at.scrollIntoView({ block: 'nearest' });
+}
+$('via').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+  b.id === 'travel' ? select(looking) : b.id === 'stay' ? look(selected) : back(); });
+// Look at a card without leaving. Its own lines show faintly, so you can see where it would lead.
+function look(row) {
+  if (selected < 0) return select(row);
+  looking = row; hideTip();
+  ghost = row === selected ? [] : neighbours(row, rel === 'synergy' ? 'synergy' : 'similar');
+  show(row); if (row !== selected) $('drawer').querySelector('.scroll').scrollTop = 0;
+  // Keep it on screen without re-framing: nudge only when it sits outside the view.
+  const d = cards[row], x = sx(d), y = sy(d);
+  if (x < 60 || y < 90 || x > W - 432 || y > H - 80) frameRows(lit.map(l => l.row).concat(selected, row), 900);
+  dirty = true;
+}
+// Travel: stand on `row`. The step joins the path, and the view keeps where you came from in frame.
+function select(row, fromTrail) {
+  const via = fromTrail ? null : viaOf(row), prev = selected;
+  selected = looking = row; ghost = []; hideTip();
+  if (!fromTrail) {
+    const at = trail.findIndex(t => t.row === row);
+    if (at >= 0) trail.length = at + 1;            // walking back onto the path shortens it
+    else { trail.push({ row, via: trail.length ? via : 'jump' }); if (trail.length > 24) trail.shift(); }
+  }
+  renderTrail();
   document.querySelector('[data-rel=similar] em').textContent = neighbours(row, 'similar').length || '';
   document.querySelector('[data-rel=synergy] em').textContent = neighbours(row, 'synergy').length || '';
   document.querySelector('[data-rel=combo] em').textContent = '';
   $('drawer').classList.add('on'); $('drawer').querySelector('.scroll').scrollTop = 0;
   if (rel === 'combo') rel = 'similar';
-  setRel(rel);
-  loadCombos().then(() => { if (selected === row) document.querySelector('[data-rel=combo] em').textContent = comboCount(d.n) || ''; });
-  history.replaceState(null, '', '?card=' + encodeURIComponent(d.n));
+  setRel(rel, prev >= 0 && prev !== row && via && via !== 'jump' ? prev : -1);
+  show(row);
+  loadCombos().then(() => { if (selected === row) document.querySelector('[data-rel=combo] em').textContent = comboCount(cards[row].n) || ''; });
+  history.replaceState(null, '', '?card=' + encodeURIComponent(cards[row].n));
 }
+function back() { if (trail.length < 2) return; trail.pop(); select(trail[trail.length - 1].row, true); }
 function deselect() {
-  selected = -1; lit = []; $('drawer').classList.remove('on'); dirty = true;
+  selected = looking = -1; lit = []; ghost = []; $('drawer').classList.remove('on'); dirty = true;
   history.replaceState(null, '', location.pathname);
 }
-function setRel(r) {
+function setRel(r, keep) {
   rel = r;
   document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.rel === r));
   const list = $('list');
+  if (looking !== selected) { looking = selected; ghost = []; show(selected); }
   if (r === 'combo') { lit = lit.length ? lit : neighbours(selected, 'similar'); renderCombos(); dirty = true; return; }
   lit = neighbours(selected, r);
   list.innerHTML = lit.length ? lit.map(l => { const d = cards[l.row];
     return '<button data-row="' + l.row + '"><span class="pip" style="background:' + d.col + '"></span><span class="nm">' + esc(d.n) +
       '</span><span class="why">' + esc(l.why || (d.t || '').split(' — ')[0]) + '</span></button>'; }).join('')
     : '<div class="none">Nothing drawn for this card here.</div>';
-  frameRows(lit.map(l => l.row).concat(selected)); dirty = true;
+  frameRows(lit.map(l => l.row).concat(selected, keep >= 0 ? [keep] : [])); dirty = true;
 }
 document.querySelector('.tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setRel(b.dataset.rel); });
-$('list').addEventListener('click', e => { const b = e.target.closest('[data-row]'); if (b) select(+b.dataset.row); });
+// In the list, as on the sky: one click looks, a second click (or a double click) travels.
+$('list').addEventListener('click', e => { const b = e.target.closest('[data-row]'); if (!b) return;
+  const row = +b.dataset.row; row === looking && row !== selected ? select(row) : look(row); });
+$('list').addEventListener('mouseleave', () => { hover = -1; dirty = true; });
 $('list').addEventListener('mouseover', e => { const b = e.target.closest('[data-row]'); hover = b ? +b.dataset.row : -1; dirty = true; });
 $('close').onclick = deselect;
 
@@ -452,10 +576,11 @@ function renderCombos() {
 
 function renderTrail() {
   const el = $('trail'); el.classList.toggle('on', trail.length > 1);
-  el.innerHTML = trail.map((r, i) => '<button data-i="' + i + '">' + esc(cards[r].n) + '</button>').join('<span>→</span>');
+  const from = Math.max(0, trail.length - 6);
+  el.innerHTML = (from ? '<span>… </span>' : '') + trail.slice(from).map((t, j) => '<button data-i="' + (from + j) + '">' + esc(cards[t.row].n) + '</button>').join('<span>→</span>');
 }
 $('trail').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
-  const i = +b.dataset.i; trail.length = i + 1; select(trail[i], true); });
+  const i = +b.dataset.i; trail.length = i + 1; select(trail[i].row, true); });
 
 // ── somewhere / home / search ───────────────────────────────────────────
 function lucky() {
@@ -503,7 +628,14 @@ function go(row) { hits.classList.remove('on'); q.value = ''; q.blur(); select(r
 addEventListener('keydown', e => {
   if (e.target === q) return;
   if (e.key === '/') { e.preventDefault(); q.focus(); }
-  if (e.key === 'Escape') selected >= 0 ? deselect() : home();
+  if (e.key === 'Escape') looking !== selected ? look(selected) : selected >= 0 ? deselect() : home();
+  if (selected >= 0 && (e.key === 'ArrowDown' || e.key === 'ArrowUp') && lit.length) {   // look round the constellation
+    e.preventDefault(); const at = lit.findIndex(l => l.row === looking), step = e.key === 'ArrowDown' ? 1 : -1;
+    const next = at < 0 ? (step > 0 ? 0 : lit.length - 1) : at + step;
+    look(next < 0 || next >= lit.length ? selected : lit[next].row);
+  }
+  if (e.key === 'Enter' && looking >= 0 && looking !== selected) select(looking);
+  if (e.key === 'Backspace') { e.preventDefault(); back(); }
   if (e.key === ' ') { e.preventDefault(); lucky(); }
 });
 })();
