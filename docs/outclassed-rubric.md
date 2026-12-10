@@ -80,8 +80,8 @@ A for B. Mana is the main factor:
 
 | impact | what it means |
 |---|---|
-| `small` | `same-for-less` saving one generic mana, or the same total with a coloured pip turned generic (the pilot's call, 2026-12-09); `similar-for-less` with its one allowed difference; `more-for-same` with one number up by one |
-| `medium` | `same-for-less` saving one coloured mana outright (the total drops) or two or more mana; `more-for-cost` adding one whole effect; `more-for-same` with a number up by half or more, or a small extra effect |
+| `small` | `same-for-less` saving one generic mana, or the same total with a coloured pip turned generic (the pilot's call, 2026-12-09); `similar-for-less` with its one allowed difference; `more-for-same` with a number up by less than half (4 -> 5) |
+| `medium` | `same-for-less` saving one coloured mana outright (the total drops) or two or more mana; `more-for-cost` adding one whole effect; `more-for-same` with a number up by half or more (2 -> 3 is medium: the pilot's call, 2026-12-09), or a small extra effect |
 | `large` | `same-for-less` saving two or more mana on a card played on curve; `more-for-cost` adding an effect at least as large as A's whole card; `more-for-same` adding a whole second effect |
 
 ## What a record carries
