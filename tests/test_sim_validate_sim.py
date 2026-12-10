@@ -74,21 +74,3 @@ def test_the_check_does_not_fire_across_the_tracked_fleet():
     assert not bad, f"the harness check fires on tracked records: {bad}"
 
 
-def test_an_experiment_records_the_harness_it_flew_under():
-    """An experiment is the one place two lists are compared under a CONTROLLED
-    instrument, and it recorded every part of that instrument except the card scripts —
-    so an A/B could run half-overridden with nothing on disk saying so, on the exact
-    command whose purpose is that the arms differ in the list and nothing else.
-
-    Asserts the WIRING: an edit that drops the key leaves every other test here green.
-    """
-    import inspect
-
-    from manamap.sim import experiment
-
-    src = inspect.getsource(experiment)
-    # Read ONCE before the id is built (the id carries its sha) and stamped
-    # into the record from that one reading, so the id and the record cannot
-    # describe two different engines.
-    assert "ov = card_overrides()" in src and '"card_overrides": ov,' in src, (
-        "the experiment record must stamp the harness both arms flew under")

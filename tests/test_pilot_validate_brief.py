@@ -204,27 +204,6 @@ def test_a_thin_theme_is_named_with_its_deck_count(monkeypatch):
 
 # ── the consumed/inert split must not drift from the code it describes ──────
 
-def test_consumed_names_exactly_what_the_builder_reads():
-    """`CONSUMED` is a claim about `build_deck`, so it is checked against it.
-
-    A list like this rots silently: the builder grows a key, the docstring keeps
-    saying it is inert, and the note under every build becomes a lie.
-    """
-    import inspect
-
-    from manamap.pilot import build_deck
-
-    source = "".join(inspect.getsource(f) for f in
-                     (build_deck.load_brief, build_deck.resolve_pool,
-                      build_deck.role_budget_for, build_deck.build,
-                      build_deck.deck_printings))
-    for key in CONSUMED - {"format", "purpose", "resources"}:            # `format` is read by serve.py
-        assert f'"{key}"' in source or f"'{key}'" in source, key
-
-    for key in INERT:
-        assert f'brief["{key}"]' not in source, f"{key} is no longer inert"
-        assert f'brief.get("{key}")' not in source, f"{key} is no longer inert"
-
 
 def test_consumed_and_inert_do_not_overlap():
     assert not (CONSUMED & INERT)

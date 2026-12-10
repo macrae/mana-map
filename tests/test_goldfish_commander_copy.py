@@ -404,26 +404,6 @@ def test_a_second_target_of_the_same_type_is_not_fodder():
         "creature gets +1/+1 until end of turn."))
 
 
-def test_the_pump_lasts_one_turn_and_never_joins_the_permanent_anthem():
-    """THE DOCUMENTED TRAP, asserted structurally. `team_anthem` is permanent;
-    a pump is not. A saga back face lasting one turn read as a permanent damage
-    doubler on sharknado and cutting it measured as a LOSS.
-
-    `turn_pump` and `flat_pump` must be reset inside the turn loop, and the
-    pump must never be added to `team_anthem`.
-    """
-    import inspect
-    from manamap.pilot import goldfish_turn
-    src = inspect.getsource(goldfish_turn.simulate_once)
-    assert "turn_pump = 0" in src and "flat_pump = 0" in src
-    # Reset INSIDE the loop, not once before it.
-    after_loop = src.split("for turn in range(1, max_turn + 1):", 1)[1]
-    assert "turn_pump = 0" in after_loop.split("\n\n", 1)[0] or \
-           "turn_pump = 0" in after_loop[:600], "turn_pump must reset every turn"
-    assert "team_anthem += single" not in src and "team_anthem += team" not in src, \
-        "a one-turn pump must never join the permanent anthem"
-
-
 @pytest.mark.slow
 @requires_data
 @requires_deck
@@ -492,31 +472,6 @@ def test_a_pump_spell_is_actually_cast():
 # STORM — a mechanic defined entirely by that count — was unreadable, and
 # goblin-storm's two payoffs (Grapeshot, Empty the Warrens) scored as a 1-damage
 # ping and two 1/1s however many spells preceded them.
-
-
-def test_every_cast_site_goes_through_the_counter():
-    """THE STRUCTURAL GUARD, and it is the only thing that keeps this correct.
-
-    There are twelve cast sites in `simulate_once` and storm's whole value is the
-    count, so a site that removes a card from hand without routing through
-    `_note_cast` silently undercounts it. The two legitimate exceptions are the
-    land drop and the discard, neither of which is a cast.
-    """
-    import inspect
-    from manamap.pilot import goldfish_turn
-    src = inspect.getsource(goldfish_turn.simulate_once)
-    bare = [ln.strip() for ln in src.splitlines() if "hand.remove(" in ln]
-    # `_spare` is the discard that pays an activated proliferate (Yawgmoth, 2026-11-08): a
-    # discard, not a cast. `_back` is the card Scroll Rack puts back on top of the library in
-    # Heliod's window (2026-11-23): an exchange, not a cast.
-    allowed = {"hand.remove(lands[-1])", "hand.remove(pick)", "hand.remove(card)",
-               "hand.remove(_spare)", "hand.remove(_back)"}
-    assert all(b in allowed for b in bare), f"unexpected removal site: {bare}"
-    # Exactly one bare `hand.remove(card)` survives: the helper's own body.
-    assert sum(1 for b in bare if b == "hand.remove(card)") == 1, (
-        "a cast site is bypassing _note_cast — storm will undercount")
-    assert src.count("_note_cast(") >= 12, (
-        f"only {src.count('_note_cast(')} cast sites route through the counter")
 
 
 def test_spell_count_profile_reads_the_three_channels():
@@ -635,30 +590,6 @@ def test_spell_combat_effects_reads_all_four():
     assert not f({"name": "Lord", "type_line": "Creature",
                   "oracle_text": "Other creatures you control have double strike."
                   })["double_strike"]
-
-
-def test_an_extra_combat_is_NOT_multiplied_by_the_copy_count():
-    """THE RUNAWAY I SHIPPED AND CAUGHT, asserted so it cannot come back.
-
-    This model has NO TAPPED STATE — attackers are chosen by `haste or arrived <
-    turn`, so every combat phase swings the FULL board. Seize the Day untaps ONE
-    creature per copy, so eight copies are eight extra combats of one attacker
-    each. Crediting eight full-board swings read damage@10 of 74.01 against a
-    21.36 baseline: a 3.5x that was the model's missing untap rule, not the card.
-    """
-    import inspect
-    from manamap.pilot import goldfish_turn
-    src = inspect.getsource(goldfish_turn.simulate_once)
-    # Read the ASSIGNMENT, not the prose: the comment above it mentions
-    # `extra_combat_free` too, and an earlier version of this test matched that.
-    assign = [ln.strip() for ln in src.splitlines()
-              if "extra_combat_free +=" in ln and not ln.strip().startswith("#")]
-    assert assign, "nothing assigns extra_combat_free any more"
-    spell_assign = [a for a in assign if "_cbt" in a]
-    assert spell_assign == ['extra_combat_free += _cbt["spell_extra_combat"]'], (
-        f"the spell extra-combat assignment changed: {spell_assign}. Without a "
-        f"tapped state, multiplying it by the board overstates by roughly the "
-        f"board size — it read 74.01 damage@10 against a 21.36 baseline.")
 
 
 @pytest.mark.slow

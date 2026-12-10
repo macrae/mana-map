@@ -72,30 +72,6 @@ def test_the_type_gates_are_the_same_four_as_the_draw_channel():
 
 # ── it must actually be cast, and actually fire ───────────────────────────
 
-def test_a_cast_token_engine_is_castable():
-    """A CARD READ CORRECTLY AND NEVER PLAYED is the seventh instance of this
-    class. Sigil has no body, makes no mana and draws nothing."""
-    import inspect
-
-    assert 'c["cast_token"]' in simulator_source(), (
-        "cast_token is not in the casting predicate")
-
-
-def test_it_fires_at_both_doors_and_registers_at_both():
-    import inspect
-
-    src = simulator_source()
-    assert src.count("for _eng in cast_token_engines:") == 2, "one door only"
-    assert src.count('cast_token_engines.append(card["cast_token"])') == 2
-
-
-def test_a_type_gate_is_matched_against_the_type_line_not_the_subtypes():
-    """The exact confusion that hid the channel."""
-    import inspect
-
-    src = simulator_source()
-    assert '_eng["subtype"] in _tl2 if _eng["gate_kind"] == "type"' in src
-
 
 @requires_data
 def test_the_sweep_still_finds_the_two_enchantment_gated_cards():

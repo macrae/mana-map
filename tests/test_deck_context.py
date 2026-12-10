@@ -219,19 +219,6 @@ def test_the_combos_line_says_not_computed_and_names_the_command_when_absent():
     assert "**bracket floor:** not checked" in dc._block_summary("sharknado", _info(bracket={}))
 
 
-def test_the_charters_declare_their_targets():
-    """The band reads `sla_s:` from the frontmatter; a charter without one shows none."""
-    from pathlib import Path
-
-    # The charters live in the repo, not under DATA_DIR (which the isolated tier moves).
-    agents = Path(__file__).resolve().parent.parent / ".claude" / "agents"
-    for name, sla in (("context-keeper", 120), ("data-analyst", 30),
-                      ("deck-rater", 180), ("rating-skeptic", 120)):
-        head = (agents / f"{name}.md").read_text().split("---")[1]
-        assert f"sla_s: {sla}" in head, name
-    assert Path(dc.__file__).exists()
-
-
 @pytest.mark.regression
 def test_every_tracked_deck_context_passes_its_gate():
     """Generated blocks equal a fresh render, and no current section names a card

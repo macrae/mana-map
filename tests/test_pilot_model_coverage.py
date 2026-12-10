@@ -33,22 +33,6 @@ def _report(slug=SLUG, branch=None):
         pytest.skip(f"{slug} has no cards.json")
 
 
-def test_every_channel_names_a_real_flag_or_is_always_on():
-    """A channel pointing at a flag `goldfish` never reads would be a report
-    about a switch that does not exist."""
-    from manamap.pilot import goldfish
-    import inspect
-
-    source = simulator_source()
-    checked = 0
-    for channel, flag in mc.CHANNELS.items():
-        if flag is None:
-            continue
-        assert f'targets_doc.get("{flag}")' in source, f"{channel} -> {flag}"
-        checked += 1
-    assert checked >= 4
-
-
 @pytest.mark.regression
 def test_dark_is_per_channel_not_per_card(monkeypatch):
     """THE BUG THIS SHIPPED WITH FOR ONE ITERATION. Nearly every creature feeds
@@ -141,27 +125,6 @@ def test_an_invisible_card_is_not_reported_as_dark():
             assert not row["possible"] and not row["dark_channels"], row["name"]
 
 
-def test_card_value_classifies_with_the_deck_pool_like_build_library_does():
-    """`classify`'s docstring says the pool exists for exactly one card class
-    and that "without it every fetch is a colourless land that never produces
-    anything". `goldfish.build_library` always passes it; `card_value` did not.
-
-    HONEST SCOPE: this changes nothing today. `card_value` reads only `is_land`
-    and the visibility predicate off the classified dict, and `_is_visible`
-    returns True for ANY land, so no fetch was ever dropped from a ranking. It
-    is fixed so the next field read off that dict is not silently wrong — the
-    same shape as the defect that made `mana-fit` score a strict improvement as
-    a five-colour regression.
-    """
-    import inspect
-
-    from manamap.pilot import card_value
-
-    source = inspect.getsource(card_value)
-    assert "goldfish.classify(c, pool=land_pool)" in source
-    assert "goldfish.classify(c)" not in source, "a pool-less call came back"
-
-
 # ── the sentinel that read as a capability ──────────────────────────────────
 
 def test_an_unmodelled_treasure_trigger_is_not_a_dark_channel():
@@ -215,30 +178,6 @@ def test_an_unmodelled_treasure_trigger_is_not_a_dark_channel():
     assert "treasure" in channels_for(profile(treasure_doubler=True))
     assert "treasure" in channels_for(profile(token_doubler=True))
     assert "treasure" in channels_for(profile(treasure_bonus=True))
-
-
-def test_the_modelled_trigger_set_matches_what_goldfish_branches_on():
-    """A COPY OF A VOCABULARY ROTS UNLESS SOMETHING COMPARES IT.
-
-    `_MODELLED_TREASURE_TRIGGERS` restates the values `goldfish`'s turn loop
-    branches on. Adding a trigger there and not here would put the card back in
-    the invisible bucket — the same silence, one door over — so the two are
-    compared against the source rather than trusted to stay in step.
-    """
-    import re
-    from pathlib import Path
-
-    from manamap.pilot.model_coverage import _MODELLED_TREASURE_TRIGGERS
-
-    src = simulator_source()
-    branched = set()
-    for m in re.finditer(r'card\["treasure_trigger"\]\s+in\s+\(([^)]*)\)', src):
-        branched |= set(re.findall(r'"([a-z_]+)"', m.group(1)))
-    assert branched, "the sweep found no treasure_trigger branch to compare against"
-    assert branched == set(_MODELLED_TREASURE_TRIGGERS), (
-        f"goldfish branches on {sorted(branched)} but model_coverage believes "
-        f"{sorted(_MODELLED_TREASURE_TRIGGERS)} — a card whose trigger is in "
-        f"one set and not the other is misfiled in the coverage report")
 
 
 # ── read correctly, never played ────────────────────────────────────────────

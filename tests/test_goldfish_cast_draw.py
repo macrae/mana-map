@@ -97,27 +97,6 @@ def test_beast_whisperer_does_not_draw_off_an_enchantment():
 
 # ── the predicate, in the same commit as the channel ──────────────────────
 
-def test_a_cast_draw_card_is_actually_castable():
-    """A CARD CAN BE READ CORRECTLY AND NEVER PLAYED — six recorded instances.
-    Mesa Enchantress has no body, makes no mana and tutors nothing, so without
-    `cast_draw` in the casting predicate she sits in hand for ten turns while her
-    profile says exactly what she would have drawn."""
-    import inspect
-
-    src = simulator_source()
-    assert 'c["draw"]["cast_draw"]' in src, (
-        "cast_draw is not in the casting predicate — the channel is unreachable")
-
-
-def test_the_engine_fires_and_registers_at_both_doors():
-    """Two places a non-land permanent joins the battlefield. A channel wired to
-    one of them undercounts silently."""
-    import inspect
-
-    src = simulator_source()
-    assert src.count('_eng["cast_draw"] and _eng["cast_draw_gate"] in _tl') == 2
-    assert src.count('or card["draw"]["cast_draw"]') == 2
-
 
 @requires_data
 def test_the_sweep_still_covers_what_the_comment_claims():

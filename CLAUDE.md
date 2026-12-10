@@ -98,7 +98,7 @@ tools/claude-plugins/ # the job-band Claude Code plugin (live progress above the
 viz/                  # static frontend: the pages above (no build step); viewer/ is the
                       #   published card viewer, vendor/ is xterm.js for the Jarvis terminal
                       #   (docs/viz.md)
-docs/                 # docs/README.md indexes them, with line counts a test asserts
+docs/                 # docs/README.md indexes them
 ```
 
 ## Environment

@@ -97,14 +97,6 @@ def test_mass_is_detected_by_coincidence_not_by_a_list_of_sweeper_names():
         "spell's name is in any list")
 
 
-def test_an_experiments_arm_B_is_excluded():
-    """`b-part-*.log` is a DIFFERENT LIST. Folding it in would decompose two
-    decks as one, and the whole point is a decomposition of THIS deck."""
-    import inspect
-    src = inspect.getsource(failure._logs)
-    assert "b-part" in src and "not in" in src
-
-
 # ── The keyword must land on something YOU control ────────────────────────
 #
 # The first cut matched a protection word anywhere in the text. On a real

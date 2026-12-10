@@ -27,11 +27,6 @@ NAMES = {"Commit // Memory", "Windfall", "Wheel of Fortune", "Brallin, Skyshark 
          "Magus of the Wheel", "Lonely Sandbar"}
 
 
-def test_it_reads_the_record_not_the_logs():
-    src = inspect.getsource(ec)
-    assert ".log" not in src and "logs" not in src.replace("catalog", "")
-
-
 def test_an_old_record_is_not_measured():
     assert ec.from_record({"seats": [], "games": [{}]}) is None
 

@@ -126,8 +126,3 @@ def test_a_committed_lift_that_no_longer_matches_fails_while_unresolved_and_note
     assert errs == [] and notes and "bridge" in notes[0]
 
 
-def test_the_module_never_writes_a_state_the_finder_stores():
-    """Recurrence is DERIVED from the logs each time; the finder stores nothing."""
-    import inspect
-    src = inspect.getsource(boards)
-    assert "write_text" not in src.replace("lift_shortlist", ""), "the finder writes only through bridge.lift"

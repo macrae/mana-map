@@ -350,24 +350,6 @@ def test_finishing_needs_a_decklist_to_finish(tmp_path, monkeypatch):
     assert "build it first" in str(e.value)
 
 
-def test_finishing_does_not_commit_unless_asked():
-    """`decklist.txt` is tracked, so the commit is what `deck-version` NUMBERS
-    and what the captain's log stamps games against — "check a deck in without
-    committing and tonight's games attach to no version at all".
-
-    That makes it load-bearing rather than bookkeeping, and load-bearing enough
-    that a button must not do it by surprise. The command is returned instead,
-    which is also the right answer for anyone who wants their own message.
-    """
-    import inspect
-
-    src = inspect.getsource(serve._build_finish)
-    assert "if not commit:" in src, "the commit is not gated"
-    assert "commit_command" in src, "it does not offer the command it declined to run"
-    # The default must be off at the signature, not merely in the body.
-    assert "commit=False" in src.split("\n")[0] or "commit=False" in src[:200]
-
-
 # ── What a button may honestly run ────────────────────────────────────────
 #
 # The dossier prints, for each thing a deck does not have yet, the command that

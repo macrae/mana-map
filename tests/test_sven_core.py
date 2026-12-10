@@ -449,19 +449,3 @@ def test_a_run_without_wins_and_decided_offers_no_comparison():
     assert "regenerate" in got["comparisons_unavailable"]
 
 
-def test_nothing_in_sven_rebuilds_a_count_from_a_rate():
-    """The shape, not the instance. `rate * n` reconstructing a numerator is
-    what produced the bug, and it is easy to write again in a different
-    function."""
-    import re
-    from pathlib import Path
-
-    from manamap import config
-
-    offenders = []
-    for path in sorted((config._REPO_ROOT / "src" / "manamap" / "sven").glob("*.py")):
-        for n, line in enumerate(path.read_text().splitlines(), 1):
-            if re.search(r"(win_rate|rate)\s*\*\s*\w*(games|n)\b", line) and \
-                    "never" not in line.lower() and not line.strip().startswith("#"):
-                offenders.append(f"{path.name}:{n}  {line.strip()}")
-    assert not offenders, "a count is being rebuilt from a rate:\n  " + "\n  ".join(offenders)

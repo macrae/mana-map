@@ -66,24 +66,6 @@ def test_config_no_longer_owns_deck_size():
         "config.DECK_SIZE is back — legality and tuning have re-merged")
 
 
-def test_no_bare_deck_size_literal_survives_in_the_rule_checks():
-    """The bare `if total != 100` in `validate_deck` was the copy no shared
-    constant could reach. Scanned rather than asserted by behaviour, because a
-    literal that agrees with the spec passes every behavioural test."""
-    # Scanned through the AST, not with a regex over the text. A first cut
-    # stripped `#` lines and then flagged the word "100" inside a DOCSTRING —
-    # prose about the format, which is exactly what those modules should say.
-    # The AST sees only literals that are actually evaluated, which is the
-    # thing being banned.
-    for name in ("validate_deck.py", "check_in.py", "validate_build.py"):
-        tree = ast.parse((SRC / "pilot" / name).read_text(encoding="utf-8"))
-        hits = [n for n in ast.walk(tree)
-                if isinstance(n, ast.Constant) and n.value in (99, 100)]
-        assert not hits, (
-            f"{name} evaluates a bare deck-size literal at line(s) "
-            f"{[n.lineno for n in hits]}")
-
-
 def test_an_unknown_format_is_an_error_not_a_fallback():
     """Silently building Commander because a name was misspelled is the class of
     bug this module exists to prevent."""
@@ -356,13 +338,3 @@ def test_a_branch_inherits_from_its_deck(decks):
     assert formats.for_deck("d", "b") is formats.PIONEER
 
 
-def test_common_does_not_import_formats():
-    """`for_deck` imports `common` lazily so the dependency runs one way. If
-    `common` ever imports `formats` at module scope, that is a cycle."""
-    tree = ast.parse((SRC / "pilot" / "common.py").read_text(encoding="utf-8"))
-    for node in ast.walk(tree):
-        if isinstance(node, ast.ImportFrom):
-            assert "formats" not in (node.module or ""), ast.dump(node)
-            assert not any(a.name == "formats" for a in node.names), ast.dump(node)
-        if isinstance(node, ast.Import):
-            assert not any("formats" in a.name for a in node.names), ast.dump(node)

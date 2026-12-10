@@ -107,8 +107,7 @@ moved one; a pre-2026-10-02 checkpoint is refused outright.
 
 ## 4. The sweep nothing automates: corpus counts in prose
 
-`tests/test_docs_counts.py` guards command/agent/skill counts but NOT card
-counts. Update by hand (grep for the old total to find any new ones):
+No test guards a count stated in prose. Update card counts by hand (grep for the old total to find any new ones):
 
 - `CLAUDE.md` — the header total, the supertype percentages (Creature share,
   Planeswalker, Battle counts), the discovery-boot notes if sizes moved.

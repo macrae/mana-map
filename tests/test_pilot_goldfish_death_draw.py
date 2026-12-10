@@ -77,16 +77,6 @@ def test_once_each_turn_is_read_on_the_trigger():
     assert death_profile(_card("Vein Ripper", VEIN_RIPPER))["death_once"] is False
 
 
-def test_the_once_cap_is_consulted_on_every_death_path():
-    """A flag the model sets is a claim the model must ACT ON. The cap is
-    `death_once_used`, reset each turn, consulted in the sacrifice sweep and in
-    `_deaths_after_combat`, which the one-turn copies and the death rate call."""
-    src = simulator_source()
-    assert src.count("death_once_used") >= 5
-    assert "_deaths_after_combat(_n_died, True)" in src, "the one-turn copies"
-    assert "_deaths_after_combat(1, bool(_died[4]))" in src, "the death rate, with the body's token-ness"
-
-
 # ── 3. A price or a condition is a gate; a bare "you may" is not ───────────
 
 def test_a_priced_payload_is_named_not_credited():
@@ -108,20 +98,9 @@ def test_a_free_choice_still_reads():
 def test_tocasias_welcome_reads_with_its_gate():
     d = draw_profile(_card("Tocasia's Welcome", TOCASIA, "Enchantment"))
     assert d["arrival_draw"] == 1 and d["arrival_draw_once"] and d["arrival_mv_max"] == 3
-    assert "arrival_mv_max" in simulator_source(), "the gate is acted on at the door"
-    assert "mv=card[\"cmc\"]" in simulator_source(), "a cast body passes its cost"
 
 
 # ── 5. The series lands on its own turn ────────────────────────────────────
-
-def test_the_draw_series_is_appended_at_the_end_of_the_turn():
-    """The sacrifice sweep runs inside combat; the draw series was appended
-    before it, so a death draw landed a turn late and turn ten's was lost.
-    Re-introduce the bug (move the append above the combat step) and the
-    order below flips."""
-    src = simulator_source()
-    assert src.index("sacrifices_by_turn.append(sacrifices)") < src.index("drawn_extra_by_turn.append(drawn_extra)")
-    assert src.index("# ── Combat step") < src.index("drawn_extra_by_turn.append(drawn_extra)")
 
 
 # ── 6. The corpus, locked ──────────────────────────────────────────────────

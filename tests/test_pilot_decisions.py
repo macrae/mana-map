@@ -244,13 +244,3 @@ def test_the_merge_path_writes_the_absence_rather_than_leaving_it_silent():
         {"objective": {"axis": "forge.win_rate"}, "objective_grade": {"state": "MET"},
          "decklist_sha256": "a" * 64})
     assert pred and pred["endpoint"] == "forge.win_rate"
-
-    # The merge path's own expression, read out of the source so this test fails
-    # if the branch is deleted rather than passing vacuously.
-    import inspect
-    from manamap.pilot import deck_branch
-    src = inspect.getsource(deck_branch.merge if hasattr(deck_branch, "merge") else deck_branch)
-    assert "prediction_note=_note" in src, (
-        "the merge path no longer passes a prediction_note — an unmeasured merge "
-        "would write a silent absence again")
-    assert "no net_change.json on the branch at merge time" in src

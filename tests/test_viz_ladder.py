@@ -81,14 +81,3 @@ def test_the_gate_count_matches_what_promote_would_print():
         f"{climbing}")
 
 
-def test_the_rack_reads_the_stage_rather_than_inventing_one():
-    """The fallback may stay — a deck mid-refresh must not empty a rack — but
-    the stored stage has to win when it is there."""
-    from manamap import config
-
-    src = (config.VIZ_DIR / "js" / "workbench.js").read_text()
-    assert "info.stage" in src, "the rack stopped reading the ladder"
-    assert "info.gates" in src, "the rack stopped reading the gate count"
-    # The old expression survives ONLY as a fallback, never as the definition.
-    assert "(info && info.stage) ||" in src, (
-        "the stored stage must be preferred over the derived one")

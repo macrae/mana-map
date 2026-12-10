@@ -15,6 +15,10 @@ from pathlib import Path
 
 import pytest
 
+# Marked by hand: a `skipif` alone would file these under regression, and a parse
+# error is exactly what every commit should catch.
+pytestmark = pytest.mark.unit
+
 VIZ_JS = Path(__file__).resolve().parents[1] / "viz" / "js"
 SCRIPTS = sorted(VIZ_JS.glob("*.js"))
 
@@ -24,6 +28,25 @@ SCRIPTS = sorted(VIZ_JS.glob("*.js"))
 def test_every_viz_script_parses(script):
     proc = subprocess.run(["node", "--check", str(script)], capture_output=True, text=True)
     assert proc.returncode == 0, proc.stderr.strip()
+
+
+INLINE_PAGES = [VIZ_JS.parent / "viewer" / "index.html", VIZ_JS.parent / "map.html"]
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="node is not on the PATH")
+@pytest.mark.parametrize("page", INLINE_PAGES, ids=[p.parent.name + "/" + p.name for p in INLINE_PAGES])
+def test_every_inline_script_parses(page, tmp_path):
+    """The viewer and the map redirect carry their code in the page, where the check
+    above never looked: the public page could ship a parse error and no test would say."""
+    import re
+
+    blocks = re.findall(r"<script>(.*?)</script>", page.read_text(), flags=re.S)
+    assert blocks, f"{page.name} has no inline script"
+    for i, code in enumerate(blocks):
+        f = tmp_path / f"inline{i}.js"
+        f.write_text(code)
+        proc = subprocess.run(["node", "--check", str(f)], capture_output=True, text=True)
+        assert proc.returncode == 0, proc.stderr.strip()
 
 
 def test_the_check_covers_the_scripts_the_pages_load():

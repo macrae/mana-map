@@ -1642,7 +1642,7 @@ AGENT_PROMPTS_DIR = _REPO_ROOT / ".claude" / "agents"
 # which is the point: it replaced ~1,000 lines pasted into twelve charters, and
 # an edit to the pasted copy invalidated exactly as much. It sits BESIDE
 # `agents/`, not inside, because Claude Code loads `.claude/agents/*.md` as agent
-# definitions and tests/test_docs_counts.py counts them.
+# definitions.
 AGENT_COMMON_PROMPT = _REPO_ROOT / ".claude" / "agents-common.md"
 
 # ── Simulation (docs/simulation.md) ──────────────────────────────────────

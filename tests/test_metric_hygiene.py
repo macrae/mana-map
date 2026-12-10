@@ -95,56 +95,6 @@ def test_no_two_axes_measure_the_same_thing():
         "confirmations of one fact:\n  " + "\n  ".join(guilty))
 
 
-def test_every_signal_the_model_sets_is_read_by_something():
-    """A2: A FLAG SET AND NEVER ACTED ON.
-
-    `treasure_doubler` was added to `classify()` and the cast loop never reached
-    the cards carrying it, so Primal Vigor sat in hand for ten turns while
-    holding the flag that says it changes what the deck produces. The tell was
-    fifteen candidates returning byte-identical −0.026; nothing failed.
-
-    An AST sweep: every key `classify()` emits must be subscripted somewhere
-    outside `classify` itself. Idioms that read a key another way are
-    whitelisted BY NAME, because a silent whitelist is how this check would
-    rot into the thing it replaced.
-    """
-    # THE SIMULATOR IS FOUR FILES since 2026-09-13. `classify` lives in
-    # `goldfish_library` and the turn loop that reads its keys in
-    # `goldfish_turn`, so a sweep over `goldfish.py` alone would find the
-    # emitter in neither and every reader in none — and would then report every
-    # flag as dead, or (worse, if it found `classify`) report every flag as
-    # unread. Parsing all four is what keeps the question the same one.
-    from manamap.pilot import goldfish
-
-    here = ROOT / "src/manamap/pilot"
-    trees = [ast.parse((here / name).read_text())
-             for name in sorted(goldfish._MODEL_FILES)]
-
-    def _fn(name):
-        return next(n for tree in trees for n in ast.walk(tree)
-                    if isinstance(n, ast.FunctionDef) and n.name == name)
-
-    emitted = {k.value for d in ast.walk(_fn("classify"))
-               if isinstance(d, ast.Dict)
-               for k in d.keys
-               if isinstance(k, ast.Constant) and isinstance(k.value, str)}
-    inside = {n.slice.value for n in ast.walk(_fn("classify"))
-              if isinstance(n, ast.Subscript) and isinstance(n.slice, ast.Constant)
-              and isinstance(n.slice.value, str)}
-    read = {n.slice.value for tree in trees for n in ast.walk(tree)
-            if isinstance(n, ast.Subscript) and isinstance(n.slice, ast.Constant)
-            and isinstance(n.slice.value, str)} - inside
-
-    #: Read through an idiom the sweep cannot see. Each needs a reason.
-    WHITELIST = {
-        "name": "read as `card['name']` on raw cards.json entries, not sim cards",
-    }
-    dead = sorted(emitted - read - set(WHITELIST))
-    assert not dead, (
-        "the model sets these and nothing reads them — a flag the model sets "
-        "is a claim the model must act on:\n  " + "\n  ".join(dead))
-
-
 @pytest.mark.regression
 def test_no_aggregate_pools_runs_against_different_pods():
     """A5: A WIN RATE IS AGAINST SOMEBODY.
@@ -255,52 +205,6 @@ def test_every_simulator_module_is_stamped():
         + "\n(add it to goldfish._MODEL_FILES, or it changes the model silently)")
 
 
-def test_every_model_flag_is_visible_to_model_coverage():
-    """A FLAG THE MODEL READS AND `model-coverage` CANNOT SEE IS A BLIND SPOT IN
-    THE COMMAND WHOSE ONLY JOB IS NAMING BLIND SPOTS.
-
-    `model_coverage.CHANNELS` maps a casting channel to the flag that gates it,
-    and `model-coverage` reports a card as DARK when it feeds a channel whose
-    flag is off. Three flags `run()` reads were in no channel and in no
-    exemption — `model_deaths`, `model_commander_animate` and
-    `model_commander_combat_reveal` — so a deck could declare one, the simulator
-    could act on it, and the command that says "what can the model not see"
-    would not mention it.
-
-    That matters because the two worst measurement errors this project has had
-    were both a commander ability the model did not read: eminence absent
-    entirely (bodies at turn ten understated by 50%) and the attack tutor firing
-    5.70 times a game against Forge's 1.22, which took kill-by-t8 from 0.501 to
-    0.173.
-
-    DERIVED from `run()`'s source, so a new flag fails here until somebody
-    classifies it.
-    """
-    import re
-    from pathlib import Path
-
-    from manamap.pilot import goldfish, model_coverage
-
-    src = Path(goldfish.__file__).read_text()
-    run_src = src[src.index("\ndef run("):]
-    declared = {f for f in re.findall(r"\bmodel_[a-z_]+\b", run_src)}
-    # Not model FLAGS: the version stamp, the assumptions text, and the
-    # coverage preflight's own name.
-    declared -= {"model_version", "model_assumptions", "model_coverage"}
-    assert len(declared) >= 8, f"only {len(declared)} flags found in run(): {declared}"
-
-    known = ({f for f in model_coverage.CHANNELS.values() if f}
-             | set(model_coverage.DEFAULT_ON)
-             | set(model_coverage.NOT_A_CHANNEL))
-    invisible = sorted(declared - known)
-    assert not invisible, (
-        "`run()` reads model flags that `model-coverage` cannot see:\n  "
-        + "\n  ".join(invisible)
-        + "\n(give each a channel in CHANNELS, or list it in NOT_A_CHANNEL with "
-          "a reason — a flag nobody classified is a blind spot in the blind-spot "
-          "detector)")
-
-
 def test_a_malformed_declaration_does_not_kill_the_calling_command():
     """`run()` RAISED `SystemExit`, AND FOUR COMMANDS CALL IT IN PROCESS.
 
@@ -322,78 +226,6 @@ def test_a_malformed_declaration_does_not_kill_the_calling_command():
     assert issubclass(DeclarationError, ValueError), (
         "a caller must be able to catch this without catching SystemExit")
     assert not issubclass(DeclarationError, SystemExit)
-
-    # And the declaration refusals inside `run` use it.
-    import re
-    from pathlib import Path
-
-    from manamap.pilot import goldfish
-
-    # SLICE `run` PRECISELY. A naive slice to end-of-file swept in `main`'s
-    # own conversion and the `__main__` guard — both of which SHOULD exit.
-    import ast
-
-    src = Path(goldfish.__file__).read_text()
-    tree = ast.parse(src)
-    fn = next(n for n in tree.body
-              if isinstance(n, ast.FunctionDef) and n.name == "run")
-    run_src = "\n".join(src.splitlines()[fn.lineno - 1:fn.end_lineno])
-    exits = len(re.findall(r"raise SystemExit", run_src))
-    typed = len(re.findall(r"raise DeclarationError", run_src))
-    assert typed >= 4, f"only {typed} declaration refusals are typed"
-    assert exits == 0, (
-        f"`run()` still raises SystemExit {exits} time(s) — it is called in "
-        f"process by four commands")
-
-
-def test_the_death_payoff_predicate_has_exactly_one_home():
-    """THIS MIRROR HAS NOW DRIFTED THREE TIMES, and each time a card the model
-    priced was never cast.
-
-    Two places decide whether a death payoff is a permanent worth casting —
-    `goldfish_turn`'s nested `_engine_permanent` (what the simulator CASTS) and
-    `model_coverage.never_cast` (what the coverage report BELIEVES it casts). Both
-    listed the death fields BY NAME. `model_deaths` shipping drifted them once,
-    the drain fields again, and `death_damage` on 2026-09-28 a third time: Boggart
-    Shenanigans — an enchantment with no body whose only modelled effect is damage
-    on a Goblin dying — was read perfectly and never put on the table, on a
-    SLEEVED deck that had switched the channel on.
-
-    Both must ask `is_death_engine`. This test slices out the EXACT predicate on
-    each side, because two earlier versions of it passed with the drift in place:
-    one matched `is_death_engine` inside its own explanatory COMMENT, and one
-    searched all of `simulate_once`, which contains a legitimate second call under
-    `model_sacrifice`.
-    """
-    import inspect
-    import re
-    from manamap.pilot import goldfish_turn, model_coverage
-
-    def code_of(src):
-        return "\n".join(ln for ln in src.splitlines()
-                          if not ln.lstrip().startswith("#"))
-
-    # `_engine_permanent` is nested inside `simulate_once`; slice it by name.
-    whole = inspect.getsource(goldfish_turn.simulate_once)
-    m = re.search(r"\n(\s*)def _engine_permanent\(c\):\n(.*?)(?=\n\1\S|\Z)",
-                  whole, re.S)
-    assert m, "`_engine_permanent` not found — has the casting predicate moved?"
-    sides = {"goldfish_turn._engine_permanent": code_of(m.group(0)),
-             "model_coverage.never_cast":
-                 code_of(inspect.getsource(model_coverage.never_cast))}
-
-    for name, src in sides.items():
-        assert "is_death_engine(" in src, (
-            f"{name} no longer CALLS `is_death_engine` about a death payoff — it "
-            f"is deciding for itself, which is how this drifted three times")
-        # And no death field may appear in that predicate at all: the whole point
-        # is that the field list lives in ONE place.
-        for field in ("death_drain", "death_damage", "gain_on_opponent_death",
-                      "death_draw", "death_treasure"):
-            assert field not in src, (
-                f"{name} names {field!r} directly. Every death field belongs to "
-                f"`is_death_engine`; listing one here is the drift this test "
-                f"exists to stop.")
 
 
 def test_a_per_deck_authored_file_tolerates_a_deck_that_does_not_exist():

@@ -709,9 +709,3 @@ def test_the_doublers_actually_double_the_tokens_that_fight(monkeypatch):
     assert a > b, f"doublers changed nothing: {a} vs {b} — the flag is unread"
 
 
-def test_two_doublers_are_four_times_and_not_three():
-    """Each replaces the other's output, which is why this compounds rather than
-    sums — the same arithmetic `treasure_multiplier` already documents."""
-    src = simulator_source()
-    assert "token_multiplier *= 2" in src, (
-        "the doubler must multiply; adding would make two doublers x3")

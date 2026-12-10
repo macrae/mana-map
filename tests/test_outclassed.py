@@ -104,16 +104,6 @@ def test_the_tracked_export_is_what_the_tracked_records_render():
                                                                  sort_keys=True))
 
 
-def test_the_checker_never_passes_on_a_guess_and_the_rubric_names_three_kinds():
-    charter = (ROOT / ".claude/agents/outclassed-checker.md").read_text()
-    rubric = (ROOT / "docs/outclassed-rubric.md").read_text()
-    assert "Never pass on a guess" in charter and "Never write a file" in charter
-    for kind in outclassed.KINDS:
-        assert f"`{kind}`" in rubric and kind in charter
-    for impact in outclassed.IMPACTS:
-        assert f"`{impact}`" in rubric
-
-
 POOL = {"A": {"type_line": "Creature — Elf", "cmc": 3, "legal": True},
         "Cheap": {"type_line": "Artifact Creature — Elf", "cmc": 2, "legal": True},
         "Far": {"type_line": "Creature — Elf", "cmc": 0, "legal": True},

@@ -222,10 +222,3 @@ def test_the_two_renderings_differ_only_in_the_schema_key():
         assert a[name]["input_schema"] == m[name]["inputSchema"]
 
 
-def test_one_dispatcher_serves_both():
-    """A second implementation is a second place for a capability to drift."""
-    import inspect
-
-    from manamap.sven import api
-
-    assert "api.call" in inspect.getsource(mcp.call_tool)

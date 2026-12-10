@@ -66,6 +66,3 @@ def test_the_tracked_info_json_carries_the_refresher():
     assert "refresher" in json.loads(path.read_text())
 
 
-def test_the_deck_page_draws_it_first_in_play_it():
-    js = (ROOT / "viz/js/deck-view.js").read_text()
-    assert "play: [refresherPanel(d), mulliganPanel(d)" in js

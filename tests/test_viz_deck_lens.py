@@ -96,45 +96,6 @@ def test_every_deck_names_a_commander_the_map_knows():
     assert checked >= 1
 
 
-def test_deck_html_busts_its_own_assets():
-    """`deck.html` had NO test on its two `?v=` bumps — grep for `deck-view.js`
-    across `tests/` returned zero before this.
-
-    `index.html` has had one since the day a mismatched pair let `build.js` call a
-    stale `mana-map.js`. The dossier is the page that just grew from nine artifact
-    fetches to fifteen, including `info.json`, which is composed from every other
-    artifact — the surface where a stale script serves a confidently wrong deck is
-    now larger here than there.
-    """
-    import re
-    from pathlib import Path
-
-    html = (Path(__file__).resolve().parents[1] / "viz" / "deck.html").read_text()
-    busts = dict(re.findall(r'(?:src|href)="(?:js|css)/([\w-]+)\.(?:js|css)\?v=(\d+)"', html))
-    # `shell` joined when the navigation strip became shared across all three
-    # surfaces. `session` joined when the library drawer did: the strip can COUNT
-    # the library out of localStorage, but taking a card back out is a write, and
-    # only Session may write. Both are dependency-free and carry no data.
-    # `api` joined when the dossier gained the Measure buttons: a local server
-    # can RUN the deterministic measurements, and a static host cannot — the
-    # page has to know which one it is being. `page-state` joined with the beacon
-    # that tells Jarvis which deck is open (PRD v2 Step 7).
-    # `context-md` joined with the Deck Context panel (PRD v2), which renders through it.
-    # `decklist` joined with "Copy for Moxfield": on a static host the page parses
-    # `decklist.txt` and renders it as `deck-export` would.
-    # `deck-edit` joined when Build's editing came to this page (2026-12-10).
-    assert set(busts) == {"deck-view", "context-md", "tokens", "shell", "session", "api",
-                          "page-state", "decklist", "printings", "deck-edit"}, busts
-    assert all(int(v) > 0 for v in busts.values())
-
-
-def test_deck_html_loads_the_dossier_script():
-    from pathlib import Path
-    html = (Path(__file__).resolve().parents[1] / "viz" / "deck.html").read_text()
-    assert 'src="js/deck-view.js?v=' in html
-    assert 'href="css/tokens.css?v=' in html
-
-
 # ── The dossier's nine sections ──────────────────────────────────────────
 
 

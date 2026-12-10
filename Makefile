@@ -290,9 +290,6 @@ jobs:  ## What suite, pipeline step, xdist worker, headless browser or server is
 reap:  ## Kill the ORPHANS among them (parent died); a process with a live parent is left
 	@$(PY) -I src/manamap/jobs.py reap
 
-docs-sizes:  ## Re-derive the size column in docs/README.md (run after editing a doc)
-	@$(PY) tools/docs_index_sizes.py
-
 clean:  ## Drop caches and bytecode. Never touches data/.
 	rm -rf .pytest_cache
 	find . -name __pycache__ -type d -not -path "./$(VENV)/*" -exec rm -rf {} +

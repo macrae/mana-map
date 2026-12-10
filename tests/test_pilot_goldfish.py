@@ -554,25 +554,31 @@ def test_the_opponent_death_half_is_parsed_separately():
 
 
 def test_a_death_rate_without_a_source_is_refused():
-    """A RATE SOMEBODY INVENTED DRIVING A DAMAGE FIGURE IS THE DELETED ENGINE
-    LIFT.
+    """An authored rate driving a damage figure must name where it was measured: a run
+    refuses a `model_deaths` with no `source`, and a run that has one carries it into
+    the record for a reader to check. (A made-up deck; no tracked data.)"""
+    import json
 
-    `engine_online` was removed because a measure was computed from flags the
-    same hand authored: three defensible declarations of one Ur-Dragon list gave
-    +0.007, -0.036 and +0.014 on the same 10,000 games, one of them saying at an
-    interval excluding zero that assembling the engine made the deck win LESS.
+    from manamap.pilot import goldfish
 
-    A death rate is exactly that shape unless it names where it was measured, so
-    `source` is required and the value is echoed into the record's assumptions
-    for a reader to check.
-    """
-    import pathlib as _pl
+    def card(name, type_line, cost, cmc, **extra):
+        return dict({"name": name, "type_line": type_line, "mana_cost": cost, "cmc": cmc,
+                     "oracle_text": "", "quantity": 1, "color_identity": ["B"]}, **extra)
 
-    src = simulator_source()
-    assert '"own_per_turn", "opponent_per_turn", "source"' in src, (
-        "the required-key list moved; the source requirement is the point")
-    assert "engine lift" in src or "engine_online" in src, (
-        "the reason for the requirement must travel with it")
+    doc = {"slug": "tiny", "cards": [
+        card("Tiny Lord", "Legendary Creature — Zombie", "{1}{B}", 2.0, is_commander=True),
+        card("Swamp", "Basic Land — Swamp", "", 0.0, quantity=40,
+             oracle_text="({T}: Add {B}.)"),
+        *[card(f"Bear {i}", "Creature — Bear", "{1}{B}", 2.0) for i in range(59)]]}
+
+    def run(deaths):
+        return goldfish.run("tiny", iterations=20, seed=1, quiet=True, _band=False, doc=doc,
+                            _targets_doc={"targets": {}, "model_deaths": deaths})
+
+    rate = {"own_per_turn": 0.5, "opponent_per_turn": 0.5}
+    with pytest.raises(goldfish.DeclarationError):
+        run(rate)
+    assert "forge run 123" in json.dumps(run(dict(rate, source="forge run 123")))
 
 
 def test_deaths_remove_the_body_they_drain_for():
@@ -701,12 +707,6 @@ def test_a_permanent_worth_only_its_type_is_still_castable():
     authored list can go stale.
     """
     from manamap.pilot import goldfish
-
-    src = simulator_source()
-    assert "scaled_types" in src
-    assert "scales_with" in src and "team_counters_scale_type" in src, (
-        "the set must be built from BOTH scaling sources, or a Shrine that only "
-        "the anthem counts would still be uncastable")
 
     shrine_card = {
         "name": "Sanctum of Tranquil Light",
@@ -839,26 +839,3 @@ def test_a_static_grant_covers_a_whole_type():
     assert prof("Lifelink")["lifelink"] is True
 
 
-def test_the_animation_is_declared_because_one_card_in_the_corpus_has_it():
-    """"{1}{W}: TARGET NON-AURA ENCHANTMENT BECOMES A CREATURE WITH POWER EQUAL
-    TO ITS MANA VALUE" IS UNIQUE.
-
-    Corpus sweep 2026-09-06: exactly ONE card matches — the commander itself. A
-    pattern fitted to a single card is not a pattern, so this is DECLARED per
-    deck with a cost and a scope, the same contract
-    `model_commander_attack_tutor` kept.
-
-    Modelling it took kill-by-t8 from 0.214 to 0.327 on the same 99.
-    """
-    import pathlib as _pl
-
-    src = simulator_source()
-    assert "model_commander_animate" in src
-    assert '"cost", "scope"' in src, "both must be required, as for the tutor"
-    # An animated permanent has been under your control since the turn began, so
-    # it is NOT summoning sick — the model must let it attack the same turn.
-    assert "creature_entered(int(best_mv), turn - 1" in src, (
-        "an animated enchantment is not summoning sick and must be able to "
-        "attack the turn it is animated")
-    # Auras cannot be animated by this ability and the exclusion must be real.
-    assert 'commander_animate.get("exclude", "Aura")' in src

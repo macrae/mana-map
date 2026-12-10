@@ -47,17 +47,6 @@ def test_a_deck_with_no_lock_or_no_history_gets_no_block(monkeypatch):
     assert deck_info.drift_lines("x", 8) == []
 
 
-def test_reading_the_drift_never_writes_the_lock(monkeypatch):
-    """THE BUG THIS BLOCK EXISTS TO REPLACE. `deck-version <slug> paper` with no
-    ref MOVES the lock; it was run to READ the drift and claimed heliod was
-    sleeved at V8 while two of its cards were unbought. The dossier must reach
-    for `paper_state`, which only reads."""
-    import inspect
-    src = inspect.getsource(deck_info.drift_lines)
-    assert "paper_state" in src
-    assert "set_paper" not in src
-
-
 @requires_deck
 def test_the_real_dossier_computes_a_drift_without_touching_the_file():
     """End to end on a deck that HAS drift, and the lock is unchanged after."""

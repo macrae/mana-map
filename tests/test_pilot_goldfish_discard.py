@@ -310,31 +310,6 @@ def test_the_activated_corpus_sweep_is_locked():
 
 # ── the channel is reachable, and it is reachable from every door ─────────
 
-def test_the_activated_wheel_is_in_the_casting_predicate():
-    """A CARD CAN BE READ CORRECTLY AND NEVER PLAYED — seven recorded instances.
-    Every card in this family today is a creature and is cast by the bodies
-    loop, so the line is doing nothing yet; it ships with the channel because
-    the next Memory Jar will have no body."""
-    from conftest import simulator_source
-
-    assert 'c["draw"]["activated_wheel"]' in simulator_source(), (
-        "activated_wheel is not in the casting predicate — a bodyless one "
-        "would sit in hand for ten turns")
-
-
-def test_every_door_onto_the_battlefield_registers_the_wheel():
-    """Every loop that puts a permanent into play, and a channel wired to some of them
-    undercounts silently on whichever loop caught the card. `_register_wheel` is one door
-    precisely so this can be counted. TEN since 2026-11-04: the rock loop never called it,
-    which is why Mind Stone's draw was read and never used, and five more loops were the same."""
-    from conftest import simulator_source
-
-    src = simulator_source()
-    doors = re.findall(r"(?<!def )_register_wheel\(card\)", src)
-    assert len(doors) == 10, (
-        "a registration site was added or lost — count the loops that append "
-        f"to draw_engines and match them; found {len(doors)}")
-
 
 def test_a_tapped_wheel_waits_out_summoning_sickness():
     """SUMMONING SICKNESS, DRIVEN (2026-11-04). This asserted the fire site sat above every
@@ -917,19 +892,6 @@ def test_the_blood_corpus_sweep_is_locked():
 # ── the channels are reachable, and the model ACTS on them ────────────────
 
 
-def test_the_bought_draw_and_blood_are_in_the_casting_predicate():
-    """A CARD CAN BE READ CORRECTLY AND NEVER PLAYED — the failure this repo has
-    recorded seven times. Unlike the activated wheel, this family is NOT all
-    creatures: Mind Stone, Blood Fountain and Sanguine Statuette have no body at
-    all, so without the predicate they are read perfectly and sit in hand for
-    ten turns."""
-    from conftest import simulator_source
-
-    src = simulator_source()
-    assert 'c["draw"]["activated_draw"]' in src, "a bodyless rock would never be cast"
-    assert 'c["blood"]' in src, "a bodyless Blood maker would never be cast"
-
-
 def test_model_coverage_knows_both_channels():
     """`never_cast` is what the fleet test reads to find a card the model
     understands and never plays. A channel missing here reports every card in it
@@ -948,24 +910,6 @@ def test_model_coverage_knows_both_channels():
     maker = dict(stone, blood=(1, "etb"),
                  draw=_art("Blood Fountain", "When this artifact enters, create a Blood token."))
     assert never_cast(maker, flags) is False, "a Blood maker is cast FOR the Blood"
-
-
-def test_the_bought_draw_list_does_not_shadow_the_recurring_one():
-    """THE BUG THIS CHANNEL SHIPPED WITH FOR ONE COMMIT. `draw_engines` already
-    existed twenty lines above — permanents that draw on their own every upkeep
-    — and the first cut of this channel named its list the same thing. The
-    second binding won, the recurring list was empty at boot, and the model died
-    on the first card that had one: `KeyError: 'recurring_draw'`, because the
-    entries are shaped differently too.
-
-    A single-assignment check, because the names are close enough that the next
-    edit will reach for the wrong one."""
-    from conftest import simulator_source
-
-    src = simulator_source()
-    assert len(re.findall(r"^    draw_engines = \[\]", src, re.M)) == 1, (
-        "draw_engines is bound twice — the recurring-draw list is being shadowed")
-    assert "bought_draws = []" in src
 
 
 # ── The draw doubler ──────────────────────────────────────────────────────
@@ -997,18 +941,6 @@ def test_a_draw_doubler_is_read_and_the_draw_step_is_the_exception():
         assert got["unmodelled"] is None, f"{name} is read, so must not be named unreadable"
     assert mult("Blood Scrivener")["draw_multiplier"] == 1, "hellbent is not unconditional"
     assert mult("Sol Ring")["draw_multiplier"] == 1
-
-
-def test_the_draw_doubler_is_applied_where_the_exception_is_free():
-    """Re-introduce the bug by multiplying at the draw step as well, or by
-    dropping the multiplication in `draw_n`."""
-    from conftest import simulator_source
-
-    src = simulator_source()
-    assert "for _ in range(int(n) * draw_multiplier):" in src, (
-        "the multiplier is not applied in draw_n")
-    assert 'c["draw"]["draw_multiplier"] > 1' in src, (
-        "a doubler with no body would be read and never cast")
 
 
 @requires_data

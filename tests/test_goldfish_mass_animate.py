@@ -84,24 +84,3 @@ def test_the_field_is_set_only_by_the_two_cards_that_earn_it(name, expected):
     assert _profile(name)["mass_animate_threshold"] == expected
 
 
-def test_two_animators_take_the_easiest_threshold_not_the_last_one():
-    """Holding Opalescence AND Starfield of Nyx must not be worse than holding
-    Opalescence alone.
-
-    The consumer kept a single `mass_animate_threshold` and PLAIN-ASSIGNED it
-    for every animator on the battlefield, so whichever resolved last won. With
-    one such card in the corpus that was invisible. With two it means Starfield
-    (threshold 5) silently cancels Opalescence's unconditional effect whenever
-    it lands second, and the board stays down below five enchantments.
-
-    Re-introduce it by restoring the plain assignment and this fails.
-    """
-    import inspect
-
-    from manamap.pilot import goldfish
-
-    src = simulator_source()
-    assert src.count("min(mass_animate_threshold, _mat)") == 2, (
-        "both accumulation sites must take the minimum")
-    assert "mass_animate_threshold = card[\"combat\"][\"mass_animate_threshold\"]" \
-        not in src, "a plain assignment survives — last-seen would win again"

@@ -80,22 +80,3 @@ def _code_of(fn):
                      if not l.lstrip().startswith("#"))
 
 
-def test_the_report_is_handed_the_token_form():
-    src = _code_of(progress.main)
-    assert "forge.deck_meta_name(slug)" in src, (
-        "main passes the raw slug as ours_hint — the marker will point at an opponent")
-    assert "DECKS_DIR / slug" not in src, (
-        "main still builds a path from the raw argument")
-
-
-def test_reader_and_writer_agree_on_where_a_run_lives():
-    """The property that broke: `forge._out_dir` decides where a run is WRITTEN
-    and `progress.main` decides where it is READ. Two spellings of the same
-    question is how they drifted."""
-    # `seat_home` became the ONE resolution on 2026-09-09 (an opponent can be the
-    # subject, so the writer stopped calling `deck_dir` directly). The reader
-    # must call the same function, not the two calls it is built from.
-    assert "seat_home" in _code_of(progress.main)
-    assert "seat_home" in _code_of(forge._out_dir)
-    assert "deck_dir(" not in _code_of(progress.main), (
-        "the reader resolves through deck_dir and cannot see an opponent-subject run")

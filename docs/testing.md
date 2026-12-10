@@ -403,6 +403,5 @@ are about the fleet rather than a module:
 | `test_pilot_artifact_freshness.py` | every tracked derived artifact equals a fresh run, per deck and branch |
 | `test_pilot_tracked_artifacts_validate.py` | every tracked authored artifact passes its validator |
 | `test_metric_hygiene.py` | no two axes are one measurement; every flag the model sets is read |
-| `test_docs_counts.py`, `test_docs_section_count.py` | the doc gates: stated counts, the index, every command and file named |
 | `test_conftest_cache.py` | the cache keys cover what the producers import |
 | `test_pilot_imports.py` | no module uses a name it never binds (the AST scan) |

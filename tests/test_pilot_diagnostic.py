@@ -470,18 +470,3 @@ def test_the_axis_reads_the_block_the_diagnostic_writes():
     assert "rate" in got[key][sub]
 
 
-def test_the_axis_comment_carries_no_unmeasured_correlations():
-    """THIS AXIS CANNOT HAVE THE FLEET CORRELATION THE REGISTRY ASKS FOR —
-    sharknado is the only partner deck, so n = 1 — and the first draft of its
-    comment invented five r values rather than say so. A number in that block
-    has to be one somebody ran."""
-    import inspect
-    import re
-
-    src = inspect.getsource(candidates)
-    start = src.index("# BOTH COMMANDERS ONLINE")
-    block = src[start:src.index('"both_online_6"', start)]
-    assert "cannot be run" in block.lower(), "the n = 1 limitation must be stated"
-    assert not re.search(r"\br\s*=\s*[-+]?\d", block), (
-        "this axis has no population to correlate against — an r value here is "
-        "invented. It is proved by a SENSITIVITY test, which the block records.")

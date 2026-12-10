@@ -38,10 +38,8 @@ A bare `pytest` is `make test` — `addopts` carries
 - **The regenerate-and-compare cache is real and never silent**: `make test` prints
   `N test(s) served from the cache`; `make test-fresh` runs them; a failing test never
   records; a corrupted artifact re-runs and fails rather than hiding.
-- **The doc guards** (`tests/test_docs_counts.py`, `tests/test_docs_section_count.py`)
-  fail when a doc states a stale count (agents, skills, subcommands, routines), omits a
-  pilot subcommand from `docs/pilot.md`'s command block, or leaves a tracked per-deck
-  file undocumented — they are the first thing to read when a docs-only change goes red.
+- **There are no doc guards** (removed 2026-12-10): nothing tests the wording, counts or
+  index of a doc. A docs-only change runs the credential scan alone.
 - **A strict xfail is a stated goal, not a broken test** — its reason names where the
   issue is tracked (e.g. `test_metric_hygiene.py`'s axis gate, known-issues 9b). It
   fails loudly the day it starts passing.

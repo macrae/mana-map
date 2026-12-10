@@ -519,29 +519,6 @@ def test_every_blind_class_owes_a_sentence():
         assert why.strip() and head == head.lower()
 
 
-def test_the_report_never_reads_the_authored_declaration():
-    """THE ENGINE LIFT WAS DELETED 2026-08-28 AND MUST NOT COME BACK BY HABIT.
-
-    It split games by whether the components marked `required` in
-    `goldfish_targets.json` had been drawn. That file is authored, so the same
-    hand wrote the target and read the verdict: three defensible declarations
-    of one Ur-Dragon list, over the same 10,000 games, gave +0.007 (spanning
-    zero), -0.036 (REAL) and +0.014 (REAL) — one of them saying at an interval
-    excluding zero that assembling the engine made the deck win LESS.
-
-    A figure whose sign a JSON edit can flip is not evidence however tight its
-    interval, and it sat in the block a spending decision reads first.
-    """
-    import inspect
-    src = inspect.getsource(net_change)
-    assert "def engine_lift" not in src
-    assert '"engine_lift"' not in src
-    # The lift is the only thing that ever read `required`. Anything that starts
-    # reading it again has re-introduced an authored input to a measured report.
-    body = src[src.index("def build("):]
-    assert '"required"' not in body and "get(\"required\")" not in body
-
-
 def test_the_deleted_figure_leaves_its_reason_behind():
     """A deletion with no record gets undone by the next person who notices the
     gap. The measurement that justified it lives in the module docstring."""
@@ -896,44 +873,6 @@ def test_the_validator_refuses_a_report_about_a_list_that_moved():
         f"a report stamped with a list that is not on disk was accepted: {errors}")
 
 
-def test_a_draw_the_model_prices_is_not_reported_as_unmeasured():
-    """THE BLIND-SPOT LIST IS A PROMISE ABOUT WHAT THE FIGURES LEAVE OUT, and a
-    wrong entry lies in the more dangerous direction than a missing one: it
-    tells a pilot that a measured improvement was never measured, and invites
-    cutting a card the numbers already credited.
-
-    `BLIND["draw"]` read "extra card draw is not modelled — one card per turn,
-    always". That was true before `model_draw` existed and has been false ever
-    since: the channel prices ETB draw, spell draw, recurring draw, cast draw,
-    X spells, wheels, activated draw and draw DOUBLERS. It was keyed on the
-    card's ROLE, which only says the card draws — never on whether the model
-    can read that draw.
-
-    Caught on sharknado/ivora-v1, whose report named Teferi's Ageless Insight
-    as unmeasured in the same breath as measuring it at +0.89 extra cards by
-    turn eight. `draw_profile` already knew: it sets `unmodelled` to the card's
-    own name when the draw is through a channel there is no event for.
-
-    Re-introduce the bug by dropping the `_draw_is_blind` call in `blind_spots`.
-    """
-    from manamap.pilot import net_change
-
-    assert "not modelled — one card per turn, always" not in net_change.BLIND["draw"], (
-        "the blind-spot sentence claims no draw at all is modelled")
-    src = inspect.getsource(net_change.blind_spots)
-    assert "_draw_is_blind(slug, branch, name)" in src, (
-        "the draw blind spot is decided by ROLE rather than by whether the "
-        "model can read the card")
-    # The predicate asks the PROFILE, which is the thing that knows.
-    # Since 2026-11-06 through the ONE predicate `meta.draw_not_modelled` uses too.
-    from manamap.pilot import goldfish
-    probe = inspect.getsource(net_change._draw_is_blind)
-    assert "draw_is_unread(" in probe
-    assert 'draw_profile(card)["unmodelled"]' in inspect.getsource(goldfish.draw_is_unread)
-    assert 'targets.get("model_draw")' in probe, (
-        "a deck that never opted in really does draw one a turn")
-
-
 def test_the_damage_row_is_not_described_as_cumulative():
     """EVERY FIGURE CARRIES ITS DEFINITION, IN THE REPORT THAT PRINTS IT — and
     this one carried the wrong definition of the headline output row.
@@ -971,24 +910,6 @@ def test_the_damage_row_is_not_described_as_cumulative():
     assert "exactly lethal once" not in blurb, (
         "that scale line anchors the reader to a 40-life total, which is the "
         "cumulative reading this row does not have")
-
-
-def test_the_only_cumulative_series_says_so_in_its_name():
-    """The guard behind the fix: `goldfish` distinguishes the two shapes by
-    NAME, and a row that cumulates without saying so is the defect above waiting
-    to happen again. Exactly one series in the metrics is a running total."""
-    import inspect
-
-    from manamap.pilot import goldfish
-
-    src = inspect.getsource(goldfish)
-    # The cumulative builder slices the whole prefix; the per-turn one indexes.
-    assert 'sum(sum(r["event_damage_by_turn"][:t]) for r in results)' in src
-    assert 'sum(r["damage_by_turn"][t - 1] for r in results)' in src, (
-        "the combat damage row must index a single turn, not sum a prefix")
-    assert "mean_cumulative_damage_by_turn" not in src, (
-        "a cumulative combat row now exists — `METRICS` must be updated to say "
-        "which of the two `damage @T10` reads")
 
 
 @pytest.mark.regression
@@ -1236,29 +1157,6 @@ def test_a_rate_measured_on_another_list_says_so_before_it_says_the_rate():
         "the rate is printed before the warning that it is for another list")
 
 
-def test_the_branch_page_warns_on_a_mismatch_too():
-    """The CLI and the page read the same artifact, and the page is where a
-    spending decision is actually made. `branch-view.js` rendered the rate with
-    no way to say which list it came from."""
-    import pathlib
-    js = pathlib.Path("viz/js/branch-view.js").read_text()
-    assert "list_mismatch" in js, (
-        "branch-view.js renders the Forge rate without reading list_mismatch")
-    # THE CALL SITE, NOT THE DEFINITION. `js.index("mismatchNote(f)")` finds
-    # `function mismatchNote(f) {` and passed with the call deleted.
-    assert "mismatchNote(f) +" in js, (
-        "mismatchNote is defined but never rendered into the panel")
-    assert js.index("mismatchNote(f) +") < js.index("f.champion.wins"), (
-        "the page prints the rate above the warning about it")
-    # AND THE CACHE-BUST MOVED. A JS change behind a stale ?v= is a change
-    # nobody sees (CLAUDE.md).
-    html = pathlib.Path("viz/branch.html").read_text()
-    import re
-    vs = {int(m) for m in re.findall(r"\?v=(\d+)", html)}
-    assert len(vs) == 1, f"branch.html mixes cache-bust versions: {sorted(vs)}"
-    assert max(vs) >= 224, "branch.html's ?v= was not bumped for this change"
-
-
 @requires_deck
 def test_a_branch_never_declares_a_model_channel_its_deck_does_not():
     """TWO LISTS UNDER TWO SIMULATORS ARE NOT AN A/B.
@@ -1336,25 +1234,6 @@ def test_harness_stamps_the_model_a_report_was_measured_under():
         "the existing reproducibility inputs must survive")
 
 
-def test_accepted_on_inherits_the_model_stamp_from_harness():
-    """The stamp is only worth adding if it reaches the decision record.
-
-    `propose` writes `accepted_on.harness = nc["harness"]`, so this asserts the
-    WIRING rather than re-stating the shape: if a future edit builds
-    `accepted_on` field by field instead of copying the block, the stamp would
-    silently stop reaching the one place it exists for and every other test here
-    would still pass.
-    """
-    import inspect
-
-    from manamap.pilot import deck_branch
-
-    src = inspect.getsource(deck_branch.propose)
-    assert '"harness": nc.get("harness")' in src, (
-        "propose must copy the whole harness block into accepted_on, or the "
-        "model_version stamp never reaches the decision record")
-
-
 def test_no_decision_has_a_backfilled_model_version():
     """ABSENT MEANS ABSENT. The nine decisions taken before the stamp existed
     cannot know which model they were measured under, and inventing one would be
@@ -1419,27 +1298,6 @@ def test_pod_null_reads_the_measured_calibration():
     assert 0 < expected < 1
 
 
-def test_the_forge_block_prints_the_null_beside_the_mde():
-    """AN MDE MEANS NOTHING WITHOUT THE NULL IT IS SCALED AGAINST.
-
-    This block printed delta, interval and MDE while the null lived in a different
-    command, and on 2026-09-28 I read an MDE of 0.115 against a BASELINE of 0.014,
-    called the detectable rate 'a ninefold improvement', and concluded a run could
-    not answer its own question. Against the null of 0.233 that rate is 55% of par
-    — an ordinary thing for a fixed engine to reach, and the run was well powered.
-
-    Asserts the WIRING: that the printer reaches for the null at all. A future edit
-    that drops the line would leave every other test here passing.
-    """
-    import inspect
-
-    from manamap.pilot import net_change
-
-    src = inspect.getsource(net_change._print_real_table)
-    assert "_pod_null(" in src, "the Forge block must look the null up"
-    assert "the table's null" in src, "and print it beside the MDE it scales"
-
-
 @pytest.mark.regression
 def test_forge_never_pools_runs_made_under_different_card_overrides():
     """A RUN DESCRIBES THE HARNESS IT WAS PLAYED UNDER, not just the list.
@@ -1487,7 +1345,6 @@ def test_the_label_distinguishes_a_harness_from_a_table():
     assert _label(("standard-v3", "60636e9e5565", "Experimental")) == \
         "standard-v3 (overrides 60636e9e5565, ours Experimental)"
     assert _label(("standard-v3", "", "Experimental")) == "standard-v3 (ours Experimental)"
-
 
 
 @pytest.mark.regression

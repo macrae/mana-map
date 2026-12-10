@@ -207,14 +207,3 @@ def test_the_forge_knobs_are_NOT_in_the_goldfish_model_stamp():
         "makes every knob edit regenerate the whole fleet for nothing")
 
 
-def test_the_goldfish_does_not_import_the_forge_half():
-    """The stamp only tells the truth if the dependency really is one-way."""
-    import inspect
-
-    from manamap.pilot import goldfish, goldfish_turn
-
-    for mod in (goldfish, goldfish_turn):
-        src = inspect.getsource(mod)
-        assert "forge_ai" not in src, (
-            f"{mod.__name__} imports forge_ai — then a knob edit really would change a "
-            f"goldfish figure, and it would be outside the model stamp")

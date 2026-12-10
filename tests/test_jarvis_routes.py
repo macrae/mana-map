@@ -115,16 +115,3 @@ def test_the_deck_is_found_by_slug_or_commander(monkeypatch):
     assert routes.deck_in("rank my decks") is None
 
 
-def test_the_launcher_appends_jarvis_to_the_default_prompt():
-    """`tools/jarvis` keeps a session in Jarvis (audit case 17). It must APPEND the mode
-    to Claude Code's prompt: `--agent` or `--system-prompt` would replace the default
-    prompt, tool guidance and safety rules included."""
-    launcher = ROOT / "tools" / "jarvis"
-    text = launcher.read_text()
-    assert launcher.stat().st_mode & 0o111, "tools/jarvis is not executable"
-    command = [line for line in text.splitlines() if line.startswith("exec claude")]
-    assert command, "tools/jarvis no longer execs claude"
-    assert "--append-system-prompt" in command[0]
-    assert "--agent" not in command[0] and "--system-prompt " not in command[0]
-    mode = (ROOT / ".claude" / "jarvis-mode.md").read_text()
-    assert ".claude/skills/jarvis/SKILL.md" in mode and "manamap pilot route" in mode

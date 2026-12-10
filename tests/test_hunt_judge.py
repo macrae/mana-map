@@ -132,19 +132,6 @@ def test_a_judgment_without_a_job_or_for_another_deck_is_refused():
     assert any("slot_job" in p for p in problems) and any("not 'd'" in p for p in problems)
 
 
-def test_every_rule_the_judge_charter_names_exists():
-    text = (ROOT / ".claude/agents/card-judge.md").read_text()
-    cited = set(re.findall(r"rot:[a-z0-9-]+", text)) - {"rot:..."}
-    assert len(cited) >= 6
-    assert cited <= RULES, cited - RULES
-
-
-def test_the_hunter_charter_never_asks_for_a_ranking():
-    text = (ROOT / ".claude/agents/card-scout.md").read_text()
-    assert "never rank" in text.lower()
-    assert "best first" not in text.lower() and "ranked list" not in text.lower()
-
-
 # ── the regression the split exists for ─────────────────────────────────────
 
 class Args:

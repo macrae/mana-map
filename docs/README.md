@@ -5,8 +5,7 @@ brief and a decklist, kept because live things cite them. It used to be roughly 
 history; the magazine era was deleted on 2026-08-25 and lives in git. This page says which
 doc is which, so you do not read a design record as a description of the code. **Start with
 the vision; everything else is written against it.** The line counts in the tables below are
-asserted by `tests/test_docs_counts.py`, so a doc that grows without its row being updated
-fails the suite rather than drifting quietly.
+approximate (nothing asserts them since 2026-12-10).
 
 ## Start here
 

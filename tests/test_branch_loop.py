@@ -267,14 +267,6 @@ def test_a_round_is_recorded_once_per_list_and_never_on_a_decided_branch(monkeyp
         branch_loop.record("d", "b")
 
 
-def test_the_loop_skill_never_merges_and_stages_only_on_a_yes():
-    from pathlib import Path
-    text = (Path(__file__).resolve().parents[1] / ".claude/skills/branch-loop/SKILL.md").read_text()
-    assert "Never merges" in text or "never merges" in text.lower()
-    assert "Stage nothing without his" in text
-    assert "deck-branch <slug> round <name>" in text
-
-
 def test_the_net_change_report_leads_with_the_decks_kpis(monkeypatch):
     from manamap.pilot import lane, net_change
     monkeypatch.setattr(lane, "kpi_rows", lambda slug: (

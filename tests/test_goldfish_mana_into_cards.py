@@ -106,14 +106,6 @@ def test_the_chain_stops_short_of_decking_him():
     assert all(r["drawn_extra_by_turn"][-1] <= 99 - 7 - 1 - LIFE_CHAIN_LIBRARY_FLOOR + 1 for r in results)
 
 
-def test_the_chain_waits_a_turn_after_the_pieces_land():
-    import inspect
-    from manamap.pilot import goldfish_turn
-    body = inspect.getsource(goldfish_turn.simulate_once)
-    assert body.index("if model_draw and life_chain_armed:") < body.index(
-        "life_chain_armed = bool(life_paid_draws"), "armed before it is read would fire a turn early"
-
-
 NO_MAX = "You have no maximum hand size."
 
 

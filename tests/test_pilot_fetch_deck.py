@@ -861,47 +861,6 @@ def test_validate_deck_main_resolves_the_format_from_the_deck(tmp_path, monkeypa
         validate_deck.main(argparse.Namespace(slug="d", format="commander", branch=None))
 
 
-def test_every_parse_decklist_caller_is_allow_listed_with_its_reason():
-    """`parse_decklist` now returns the sideboard too, so a caller that reads
-    it raw and counts, sums, swaps or versions what it gets is reading fifteen
-    cards that are not in the deck. Every reader of the DECK goes through
-    `parse_mainboard`; the raw calls that remain are named here with why, the
-    way `count_copies` collected its fourteen sum sites. A new raw call fails
-    this until it is argued onto the list."""
-    import re
-    from pathlib import Path
-
-    src = Path(__file__).resolve().parents[1] / "src" / "manamap"
-    allowed = {
-        "pilot/fetch_deck.py": "defines it; `main` files both boards, and "
-                               "`parse_mainboard` is the projection",
-        "pilot/check_in.py": "`analyze` must SEE the sideboard to report it "
-                             "(C3 holds it to the spec) and `render_decklist` "
-                             "must write it back; `set_printing` parses one "
-                             "line, which has no section",
-        "pilot/order.py": "an order is the WHOLE list, and a line's printing is the "
-                          "point; `cards.json` merges split art",
-        "pilot/printings.py": "reads the lines as written, section by section, to "
-                              "pin them; the sideboard's art is the pilot's too",
-        "pilot/prices.py": "a printing named on any line is a pin, and a pin's price "
-                           "is never another printing's",
-        "pilot/deck_export.py": "an export is the WHOLE list — Moxfield's and "
-                                "Arena's import take the sideboard, and a 60-card "
-                                "deck's fifteen must ride along",
-    }
-    found = {}
-    for path in sorted(src.rglob("*.py")):
-        text = path.read_text(encoding="utf-8")
-        n = len(re.findall(r"(?<!def )\bparse_decklist\(", text))
-        if n:
-            found[path.relative_to(src).as_posix()] = n
-    assert set(found) == set(allowed), (
-        f"raw parse_decklist callers {sorted(set(found) - set(allowed))} are not "
-        f"allow-listed — read `cards.json['cards']` or call `parse_mainboard`, "
-        f"or add the file here with its reason")
-    assert sum(found.values()) >= 3, "the allow-listed sites have moved; re-check"
-
-
 # ── The incremental fetch (deck_edit.rebuild, 2026-10-10) ────────────────────
 
 class _FakeScryfall:

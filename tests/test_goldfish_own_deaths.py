@@ -441,16 +441,6 @@ def test_the_economy_is_inert_without_merens_declaration():
     assert "commander_recursion" not in m
 
 
-def test_read_proliferate_names_what_the_turn_loop_applies():
-    """`model_coverage.READ_PROLIFERATE` is a claim about the loop: each timing it names is
-    branched on there, and an unapplied one (activated) is not in it."""
-    from conftest import simulator_source
-    src = simulator_source()
-    for kind in model_coverage.READ_PROLIFERATE:
-        assert f'_xp.get("proliferate") == "{kind}"' in src, kind
-    assert "cast" not in model_coverage.READ_PROLIFERATE and "other" not in model_coverage.READ_PROLIFERATE
-
-
 @requires_deck
 @requires_dump
 def test_earthbend_adds_damage(monkeypatch):

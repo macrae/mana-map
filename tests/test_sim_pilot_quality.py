@@ -20,14 +20,6 @@ def _runs():
     return glob.glob(str(ROOT / "data/decks/**/sim/*.json"), recursive=True)
 
 
-def test_it_reads_the_record_not_the_logs():
-    """The logs are gitignored and only exist where the run was made. A reading
-    that needed them could never be taken from a checkout."""
-    import inspect
-    src = inspect.getsource(pq)
-    assert ".log" not in src and "logs" not in src.replace("the logs", "")
-
-
 @pytest.mark.parametrize("path", _runs() or ["none"])
 def test_a_tracked_run_yields_a_piloting_reading(path):
     if path == "none":

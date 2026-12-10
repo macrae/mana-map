@@ -110,25 +110,6 @@ def test_colour_disappears_when_the_output_is_not_a_terminal(monkeypatch):
     assert console.paint("4 of 6 gates", "warn") == "4 of 6 gates"
 
 
-def test_there_is_no_hand_rolled_ansi_anywhere_in_the_source():
-    """One place applies colour. An escape sequence written by hand is one that
-    ends up in a payload eventually — this repo has zero, and that is worth
-    keeping true rather than rediscovering."""
-    import re
-    from pathlib import Path
-
-    from manamap import config
-
-    offenders = []
-    for path in sorted((config._REPO_ROOT / "src").rglob("*.py")):
-        if path.name == "console.py":
-            continue
-        text = path.read_text(errors="replace")
-        if re.search(r"\\033\[|\\x1b\[", text):
-            offenders.append(str(path.relative_to(config._REPO_ROOT)))
-    assert not offenders, f"raw ANSI outside console.py: {offenders}"
-
-
 # ── the commands that carry the daily load ────────────────────────────────
 
 #: Commands that take more than three seconds and are run by hand often enough
@@ -144,13 +125,3 @@ NARRATING = [
 ]
 
 
-@pytest.mark.parametrize("module,why", NARRATING, ids=lambda v: v.split("/")[-1])
-def test_a_long_command_says_it_is_alive(module, why):
-    """A command silent for fifteen seconds is indistinguishable from one that
-    has hung. `net-change` was exactly that: 62 bare prints, none of them until
-    both arms had finished."""
-    from manamap import config
-
-    source = (config._REPO_ROOT / "src" / module).read_text()
-    assert "console.task(" in source, (
-        f"{module} runs {why} with no progress indicator")

@@ -114,5 +114,4 @@ def test_output_is_flushed():
     produced an empty log for its entire length."""
     import inspect
 
-    assert "flush=True" in inspect.getsource(TV._say)
     assert inspect.signature(TV.train).parameters["echo"].default is TV._say

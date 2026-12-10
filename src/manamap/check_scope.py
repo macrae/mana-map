@@ -84,7 +84,9 @@ _CORE_LIST = "tests/core_contracts.py"
 
 AREAS = ("full", "harness", "core", "python", "viz", "data", "decks", "agents", "plugin", "ci", "docs")
 
-DOC_GUARDS = ["tests/test_docs_counts.py", "tests/test_docs_section_count.py"]
+# A docs-only change runs the credential scan and nothing else (the prose guards were
+# removed 2026-12-10: they tested wording, not behaviour).
+DOC_GUARDS = ["tests/test_no_secrets.py"]
 PLUGIN_DIR = "tools/claude-plugins/job-band"
 
 #: The tests ABOUT deck artifacts: every tracked file's validator and freshness,

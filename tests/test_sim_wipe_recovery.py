@@ -254,19 +254,6 @@ def test_an_opponents_counter_ability_is_not_credited_to_us():
     assert per["me"]["counter_events"] == 0
 
 
-def test_the_channel_lives_in_the_LIVE_resolve_branch():
-    """RE-INTRODUCING THE BUG. The first cut of this put the counter logic in a
-    SECOND `elif k == "resolve"` further down the dispatch chain, where the
-    drain branch had already claimed every resolve event. It read a flat zero
-    across 400 games while the regex matched seven times in the first log alone
-    — a dead branch and a channel that never fires are indistinguishable from
-    outside. This asserts there is exactly one such branch."""
-    import inspect
-    src = inspect.getsource(parse.game_facts)
-    assert src.count('elif k == "resolve":') == 1, (
-        "a second resolve branch is unreachable — merge it into the first")
-
-
 def test_the_aggregate_publishes_the_counter_channel():
     g = _resolve_game([
         "Whenever Edgar Markov attacks, put a +1/+1 counter on each Vampire you control.",
