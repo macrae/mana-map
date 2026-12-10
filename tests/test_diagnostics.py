@@ -50,6 +50,33 @@ def test_the_route_graph_is_the_routing_table():
     assert checked >= 10
 
 
+def _finding(key, **kw):
+    return dict({"key": key, "status": "open", "kind": "queue", "deck": "d", "text": "t",
+                 "act": "manamap pilot queue", "first_seen": "2026-12-01"}, **kw)
+
+
+def test_findings_are_the_open_unacknowledged_ones_in_a_steady_order(tmp_path):
+    path = tmp_path / "findings.json"
+    path.write_text(json.dumps({
+        "b": _finding("b", kind="sets", deck=None),
+        "a": _finding("a", deck="zed"),
+        "c": _finding("c", deck="abe"),
+        "done": _finding("done", status="closed"),
+        "seen": _finding("seen", acked=True)}))
+    doc = diagnostics.findings(path)
+    assert doc["open"] == 3
+    assert [v["key"] for v in doc["items"]] == ["c", "a", "b"], "by kind, then deck, then key"
+    assert all(v["act"] for v in doc["items"]), "each finding carries the command that acts"
+
+
+def test_no_findings_file_or_a_broken_one_is_absent_not_zero(tmp_path):
+    assert "absent" in diagnostics.findings(tmp_path / "nope.json")
+    broken = tmp_path / "findings.json"
+    broken.write_text("{not json")
+    doc = diagnostics.findings(broken)
+    assert "absent" in doc and "open" not in doc
+
+
 def test_the_board_never_ships_on_the_public_site():
     shipped = {dest for _, dest in site.plan()}
     assert shipped, "the site plans nothing"
