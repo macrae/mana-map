@@ -1,7 +1,7 @@
 # Hosting — the public Mana Map on Cloudflare (roadmap 6.1, 6.2)
 
-*2026-12-09. Today Mana Map is GitHub Pages serving the repo root at
-manamap.seanmacrae.com (`CNAME`); the domain itself is already on Cloudflare. This page
+*2026-12-09, updated 2026-12-10. Until 2026-12-10 Mana Map was GitHub Pages serving the repo
+root at manamap.seanmacrae.com; Pages is now off. The domain itself is on Cloudflare. This page
 is Mana Map's move to seanmacrae.com/manamap/, as one piece of the pilot's portfolio.*
 
 **The public site is hosted data, nothing else.** Visitors browse and explore. There is
@@ -83,9 +83,10 @@ Not yet done, and not checkable from here:
   confirmed only by doing it.
 - **A private preview.** The site's requirements want staging behind a sign-in. Cloudflare
   Access on the Worker's preview URLs is a dashboard step for Sean.
-- **The old address.** manamap.seanmacrae.com is still GitHub Pages serving the whole
-  repository, and it updates on every push. It should redirect to the new address, and
-  GitHub Pages be switched off (repository settings, and the `manamap` DNS record).
+- **The old address.** GitHub Pages was switched off for the repository on 2026-12-10 (it
+  had been serving the whole repository, bench included) and the `CNAME` file removed;
+  manamap.seanmacrae.com answers 404. Still to do in Cloudflare, by Sean: make it redirect
+  to https://seanmacrae.com/manamap/ (a proxied record plus a redirect rule) once that is live.
 
 ## What the page says, and why
 
