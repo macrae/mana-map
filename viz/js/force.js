@@ -770,6 +770,8 @@
   // ── Simulation ──────────────────────────────────────────────────────────
 
   function restart(reheat) {
+    // Stats follow the structure; the cache makes a pure reheat free.
+    if (active) renderGraphBar();
     if (!sim) {
       sim = d3.forceSimulation(nodes)
         .force('link', d3.forceLink(links).distance(l => l.d * PHYSICS.linkScale).strength(0.55))
@@ -1454,16 +1456,147 @@
    * What is decided here is only whether there is anything to act on — a lone
    * landing card has no layout to fit and no layout to stir, and two live-looking
    * buttons over one dot read as broken rather than as unavailable. */
+  /* ── Graph stats on the fly (2026-12-09, roadmap 9.8) ───────────────────
+   *
+   * The network's key properties, computed ONCE PER STRUCTURAL CHANGE and cached on a
+   * signature — never per tick, so the layout stays smooth. Topology counts a pair
+   * once however many relations join it; the relation breakdown counts typed links.
+   * Pure over (n, edges) so a test can check it on a graph it knows the answer for.
+   *
+   *   density      links / possible pairs
+   *   parts        connected components, and the largest
+   *   across       the largest part's diameter in hops (exact BFS from every node up
+   *                to STATS_EXACT_MAX nodes; above it a double sweep, reported as >=)
+   *   clustering   the mean local clustering coefficient: how often two neighbours
+   *                of a card are themselves linked
+   *   hubs         the most-linked cards */
+  const STATS_EXACT_MAX = 400;
+
+  function graphStats(n, edges) {
+    const adj = new Array(n);
+    for (let i = 0; i < n; i++) adj[i] = new Set();
+    const byRel = {};
+    for (const e of edges) {
+      byRel[e.rel] = (byRel[e.rel] || 0) + 1;
+      if (e.a === e.b) continue;
+      adj[e.a].add(e.b); adj[e.b].add(e.a);
+    }
+    let pairs = 0;
+    for (let i = 0; i < n; i++) pairs += adj[i].size;
+    pairs /= 2;
+    // Components.
+    const comp = new Int32Array(n).fill(-1);
+    const sizes = [];
+    for (let s = 0; s < n; s++) {
+      if (comp[s] >= 0) continue;
+      const id = sizes.length; let size = 0; const q = [s]; comp[s] = id;
+      while (q.length) { const v = q.pop(); size++; for (const w of adj[v]) if (comp[w] < 0) { comp[w] = id; q.push(w); } }
+      sizes.push(size);
+    }
+    let big = 0;
+    for (let c = 1; c < sizes.length; c++) if (sizes[c] > sizes[big]) big = c;
+    function ecc(src) {
+      const dist = new Map([[src, 0]]); const q = [src]; let far = src;
+      for (let h = 0; h < q.length; h++) {
+        const v = q[h];
+        for (const w of adj[v]) if (!dist.has(w)) { dist.set(w, dist.get(v) + 1); q.push(w); if (dist.get(w) > dist.get(far)) far = w; }
+      }
+      return { far: far, d: dist.get(far) };
+    }
+    const members = [];
+    for (let i = 0; i < n; i++) if (comp[i] === big) members.push(i);
+    let diameter = 0, exact = true;
+    if (members.length <= STATS_EXACT_MAX) {
+      for (const v of members) diameter = Math.max(diameter, ecc(v).d);
+    } else {
+      exact = false;
+      const a = ecc(members[0]); diameter = ecc(a.far).d;
+    }
+    // Local clustering, averaged over cards with two or more neighbours.
+    let csum = 0, ccount = 0;
+    for (let i = 0; i < n; i++) {
+      const nb = Array.from(adj[i]); const k = nb.length;
+      if (k < 2) continue;
+      let tri = 0;
+      for (let x = 0; x < k; x++) for (let y = x + 1; y < k; y++) if (adj[nb[x]].has(nb[y])) tri++;
+      csum += tri / (k * (k - 1) / 2); ccount++;
+    }
+    const degree = adj.map(function (s) { return s.size; });
+    const hubs = degree.map(function (d, i) { return [i, d]; })
+      .sort(function (x, y) { return y[1] - x[1] || x[0] - y[0]; }).slice(0, 3)
+      .filter(function (h) { return h[1] > 0; });
+    return {
+      nodes: n, links: edges.length, pairs: pairs, byRel: byRel,
+      density: n > 1 ? pairs / (n * (n - 1) / 2) : 0,
+      meanDegree: n ? 2 * pairs / n : 0,
+      parts: sizes.length, largest: sizes.length ? sizes[big] : 0,
+      diameter: diameter, diameterExact: exact,
+      clustering: ccount ? csum / ccount : 0,
+      hubs: hubs,   // [[node index, degree]]
+    };
+  }
+
+  let statsKey = '', statsCache = null, statsOpen = false;
+  function currentStats() {
+    const last = links.length ? links[links.length - 1] : null;
+    const key = nodes.length + ':' + links.length + ':' +
+      (last ? last.source.row + '-' + last.target.row + '-' + last.rel : '');
+    if (key === statsKey && statsCache) return statsCache;
+    const index = new Map();
+    nodes.forEach(function (nd, i) { index.set(nd, i); });
+    const edges = [];
+    for (const l of links) {
+      const a = index.get(l.source), b = index.get(l.target);
+      if (a == null || b == null) continue;
+      edges.push({ a: a, b: b, rel: l.rel || 'similar' });
+    }
+    const s = graphStats(nodes.length, edges);
+    s.hubNames = s.hubs.map(function (h) { return [nodes[h[0]].name, h[1]]; });
+    statsKey = key; statsCache = s;
+    return s;
+  }
+
+  const REL_LABEL = { similar: 'similar', synergy: 'synergy', obsolete: 'outclassed-by',
+                      verified: 'verified line' };
+
+  function statsHtml(s) {
+    const f2 = function (x) { return x.toFixed(2); };
+    const rels = Object.keys(s.byRel).sort(function (a, b) { return s.byRel[b] - s.byRel[a]; })
+      .map(function (r) { return s.byRel[r] + ' ' + (REL_LABEL[r] || r); }).join(' \u00b7 ');
+    const esc = window.MM && MM.escHtml ? MM.escHtml : function (x) { return x; };
+    return '<div class="graph-stats" role="dialog" aria-label="Graph stats">'
+      + '<div><b>' + s.nodes + '</b> cards \u00b7 <b>' + s.pairs + '</b> linked pairs'
+      + (rels ? '<div class="gs-dim">' + rels + '</div>' : '') + '</div>'
+      + '<div title="links over possible pairs; links per card">density <b>' + f2(s.density)
+      + '</b> \u00b7 mean degree <b>' + s.meanDegree.toFixed(1) + '</b></div>'
+      + '<div title="connected components; the largest one\'s diameter in hops">'
+      + '<b>' + s.parts + '</b> part' + (s.parts === 1 ? '' : 's')
+      + (s.parts > 1 ? ' (largest ' + s.largest + ')' : '')
+      + ' \u00b7 across <b>' + (s.diameterExact ? '' : '\u2265') + s.diameter + '</b> hops</div>'
+      + '<div title="how often two neighbours of a card are linked to each other">clustering <b>'
+      + f2(s.clustering) + '</b></div>'
+      + (s.hubNames.length ? '<div class="gs-dim">hubs: ' + s.hubNames.map(function (h) {
+          return esc(h[0]) + ' ' + h[1]; }).join(' \u00b7 ') + '</div>' : '')
+      + '</div>';
+  }
+
   function renderGraphBar() {
     const el = document.getElementById('graphBar');
     if (!el) return;
     if (!active || nodes.length < 2) { el.innerHTML = ''; el.hidden = true; return; }
     el.hidden = false;
+    const s = currentStats();
     el.innerHTML =
+      '<button class="graph-btn graph-stats-btn' + (statsOpen ? ' is-on' : '') + '" '
+        + 'onclick="Force.toggleStats()" aria-expanded="' + statsOpen + '" '
+        + 'title="This graph\'s properties: density, parts, diameter, clustering, hubs">'
+        + s.nodes + ' \u00b7 ' + s.pairs + ' \u00b7 ' + s.parts + (s.parts === 1 ? ' part' : ' parts')
+        + '</button>' +
       '<button class="graph-btn" onclick="Force.fit()" ' +
         'title="Frame the whole graph">Fit</button>' +
       '<button class="graph-btn" onclick="Force.reheat()" ' +
-        'title="Stir the layout and let it settle again">Reheat</button>';
+        'title="Stir the layout and let it settle again">Reheat</button>' +
+      (statsOpen ? statsHtml(s) : '');
   }
 
   // ONE PANEL. This used to branch: Discovery owned the side panel in discovery chrome,
@@ -1636,5 +1769,8 @@
       return { min: min, max: max, mean: sum / links.length, n: links.length };
     },
     MAX_NODES,
+    graphStats,
+    stats() { return nodes.length ? currentStats() : null; },
+    toggleStats() { statsOpen = !statsOpen; renderGraphBar(); return statsOpen; },
   };
 })();

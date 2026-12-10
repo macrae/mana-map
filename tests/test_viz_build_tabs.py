@@ -341,7 +341,10 @@ def test_view_and_show_live_in_a_popover_on_the_canvas(browser, viz_server):
         assert page.query_selector("#deckInner #bdAsk") is None
         page.wait_for_selector("#buildBar:not([hidden]) .bt-settings-btn", timeout=10000)
         bar, plot = (page.locator(s).bounding_box() for s in ("#buildBar", "#plot"))
-        assert bar["y"] - plot["y"] < 40 and plot["x"] + plot["width"] - (bar["x"] + bar["width"]) < 160, (bar, plot)
+        # On the canvas, top right: in its top band and its right half. (A fixed 160 px
+        # margin from the edge encoded the graph bar's old width beside it, and broke
+        # when the graph stats readout joined that bar, 2026-12-09.)
+        assert bar["y"] - plot["y"] < 40 and bar["x"] > plot["x"] + plot["width"] / 2, (bar, plot)
         page.click("#buildBar .bt-settings-btn")
         page.wait_for_selector("#buildSettings", timeout=3000)
         assert page.locator("#buildSettings .lens-toggle").count() == 4

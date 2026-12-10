@@ -1275,3 +1275,33 @@ def test_the_atlas_zooms_and_pans_smoothly(canvas_page):
     x_later = page.evaluate("d3.zoomTransform(document.querySelector('.map-canvas')).x")
     assert x_later - x_up > 5, "a flung drag stopped dead on release"
     assert page.js_errors == []
+
+
+def test_graph_stats_on_the_fly(discover_page):
+    """Roadmap 9.8. The stats are right on graphs whose answers are known by hand, and
+    the graph bar's readout follows the walk as it grows."""
+    page = discover_page
+    known = page.evaluate("""() => {
+        // A triangle 0-1-2 with a tail 2-3-4, and an island pair 5-6; one pair joined twice.
+        const e = [[0,1],[1,2],[2,0],[2,3],[3,4],[5,6]].map(([a,b]) => ({a, b, rel: 'similar'}));
+        e.push({a: 0, b: 1, rel: 'synergy'});
+        return Force.graphStats(7, e); }""")
+    assert known["pairs"] == 6 and known["links"] == 7, "a pair joined twice is one pair"
+    assert known["byRel"] == {"similar": 6, "synergy": 1}
+    assert known["parts"] == 2 and known["largest"] == 5
+    assert known["diameter"] == 3 and known["diameterExact"]      # 0 -> 2 -> 3 -> 4
+    # Local clustering: 0 and 1 are 1.0, 2 is 1/3, 3 is 0 (4, 5, 6 have one neighbour).
+    assert abs(known["clustering"] - (1 + 1 + 1 / 3 + 0) / 4) < 1e-9
+    assert abs(known["density"] - 6 / 21) < 1e-9
+    assert known["hubs"][0] == [2, 3]
+
+    before = page.evaluate("Force.stats() ? Force.stats().nodes : 0")
+    page.evaluate("MM.relate(Discovery.current, 'similar')")
+    page.wait_for_function(f"() => Force.nodeCount > {max(before, 1)}", timeout=15_000)
+    s = page.evaluate("Force.stats()")
+    assert s["nodes"] == page.evaluate("Force.nodeCount") and s["parts"] >= 1
+    btn = page.locator(".graph-stats-btn")
+    assert btn.is_visible() and str(s["nodes"]) in btn.inner_text()
+    btn.click()                                   # a real click: the bar must be reachable
+    assert page.locator(".graph-stats").is_visible()
+    assert page.js_errors == []

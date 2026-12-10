@@ -2545,3 +2545,15 @@ atlas canvas only (`#plot:not(.force-mode)::after`), under the labels, never cat
 darks went to a cool near-black on a steepened curve (borders stay visible), low-saturation greys
 and lilac-greys to warm phosphor at the same lightness, saturated accents untouched — so the
 library block duplicated in both stylesheets stayed byte-equal (`tests/test_viz_shell.py`).
+
+## Graph stats on the fly (2026-12-09, roadmap 9.8)
+
+The graph bar (Discover's walk, Build's deck graph) leads with a readout — cards · linked pairs ·
+parts — that opens the stats: links by relation, density, mean degree, components and the largest,
+the largest part's diameter in hops (exact BFS up to 400 nodes, a double sweep reported as ≥
+above), the mean local clustering coefficient, and the three most-linked cards. `Force.graphStats`
+is pure; `Force.stats()` caches it on a structural signature, recomputed from `restart()` only when
+the structure changed, so a reheat or a tick costs nothing (0.6 ms for 500 nodes / 3,000 links).
+Topology counts a pair once however many relations join it. `test_graph_stats_on_the_fly` checks it
+on a hand-solved graph and the live readout (proven red against a cache that never refreshes and
+a pair counted twice).
