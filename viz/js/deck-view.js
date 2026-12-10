@@ -1632,12 +1632,19 @@
           (g.gloss ? '<br><span class="ev">' + esc(g.gloss) + '</span>' : '') + '</li>';
       }).join('');
 
-    var body = '<p class="ev">The deck re-laid-out from its own cards in the 128-dim ' +
-      'ability space, then clustered. Hover any point for the card and its city. ' +
-      'Positions are LOCAL to this deck — they are not positions on the 34,890-card ' +
-      'atlas.</p>' + parts.join('') + '<ul class="dc-legend">' + legend + '</ul>';
+    /* A VIEW, NOT THE ENGINE (2026-12-09, roadmap 10.4/10.5). The cities are clusters of
+     * similar cards, which says where the deck's cards sit, not how it works: the pilot
+     * called it a failed concept AS an engine. The engine is the panel above (the path,
+     * the computed graph); this stays as a picture, and links to the whole deck on the
+     * card map, the one place the two pillars meet. */
+    var body = '<p class="ev">A view, not the engine: the deck re-laid-out from its own cards in ' +
+      'the 128-dim ability space and clustered, so neighbours are cards that read alike. ' +
+      'How the deck actually turns on is the engine\'s path. Hover any point for the card ' +
+      'and its city; positions are LOCAL to this deck. ' +
+      '<a href="index.html?deck=' + encodeURIComponent(d.slug) + '">See the whole deck on the map →</a></p>' +
+      parts.join('') + '<ul class="dc-legend">' + legend + '</ul>';
     return panel('constellation', 'The Constellation',
-                 'What shape is this deck?', ['data'], 'var(--hot-magenta)', body);
+                 'Where its cards sit (a view, not the engine)', ['data'], 'var(--hot-magenta)', body);
   }
 
 
@@ -1779,7 +1786,22 @@
     if (reading.thesis) {
       body += '<p class="ev">' + esc(reading.thesis) +
         (reading.stale ? ' <span class="chip cut">written for another list</span>' : '') + '</p>';
-    } else if (v2) {
+    }
+    /* THE PATH (roadmap 10.4): how the engine turns on, step by step, with each step's
+     * best cards and its redundancy, then what a hand needs to keep. First, because it is
+     * what an opening hand is read against; the computed record below is its evidence. */
+    if (reading.path && reading.path.length) {
+      body += '<p class="ev"><b>How it turns on</b></p><ol class="engine-path">' +
+        reading.path.map(function (s) {
+          return '<li><b>' + esc(s.step) + '</b><br>' + (s.cards || []).map(function (c) {
+              return '<span class="chip">' + esc(c) + '</span>'; }).join(' ') +
+            (s.backups && s.backups.length
+              ? ' <span class="ev">also ' + s.backups.map(esc).join(', ') + '</span>' : '') +
+            '</li>';
+        }).join('') + '</ol>';
+    }
+    if (reading.keep) body += '<p class="ev engine-keep"><b>Keep</b> ' + esc(reading.keep) + '</p>';
+    if (!reading.thesis && v2) {
       body += '<p class="ev">No reading yet: the graph below is computed from the cards\' own scripts; ' +
         'the engineer\'s words go under <code>reading</code>.</p>';
     }

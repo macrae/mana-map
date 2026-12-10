@@ -1719,3 +1719,8 @@ details.panel.instrument[open] > summary::before { content: "\25BE  "; }
 h1, h2, h3, h4, .shell, .shell-nav, button, .kicker, th, .num, .figure,
 .mono, code, kbd { font-family: var(--mono); }
 h1, h2, h3 { letter-spacing: 0.02em; }
+
+/* The engine's path (roadmap 10.4): numbered steps, the best cards as chips. */
+.dossier .engine-path { margin: 4px 0 10px 1.2em; padding: 0; }
+.dossier .engine-path li { margin: 0 0 6px; }
+.dossier .engine-keep { border-left: 2px solid var(--phosphor); padding-left: 8px; }

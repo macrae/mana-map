@@ -93,6 +93,37 @@ def test_a_stage_override_names_a_card_a_stage_and_a_why(written):
     assert any("'sideboard' is not a stage" in e for e in errs)
 
 
+def test_the_path_is_a_walk_through_the_99(written):
+    """Roadmap 10.4: the reading's `path` says how the engine turns on, step by step, with
+    the best cards for each and the backups; `keep` is what an opening hand needs. Both are
+    optional (every earlier reading passes) and, when written, held to the 99."""
+    doc, _ = written
+    good = copy.deepcopy(doc)
+    good["reading"]["path"] = [
+        {"step": "Get an outlet down", "cards": ["Blood Artist"], "backups": []},
+        {"step": "Ramp into the payoff", "cards": ["Sol Ring"], "backups": []},
+    ]
+    good["reading"]["keep"] = "Keep a hand with a ramp piece and an outlet."
+    assert _errors(good) == []
+
+    bad = copy.deepcopy(good)
+    bad["reading"]["path"][0]["cards"] = ["Nothing Here", "Blood Artist"]
+    bad["reading"]["path"][1]["backups"] = ["Sol Ring"]           # twice in one step
+    errs = _errors(bad)
+    assert any("'Nothing Here', not in the 99" in e for e in errs)
+    assert any("'Sol Ring' twice" in e for e in errs)
+
+    one = copy.deepcopy(good)
+    one["reading"]["path"] = one["reading"]["path"][:1]          # a list, not a walk
+    assert any("2-7 steps" in e for e in _errors(one))
+    nameless = copy.deepcopy(good)
+    nameless["reading"]["path"][1] = {"step": "", "cards": ["Sol Ring"]}
+    assert any("no step" in e for e in _errors(nameless))
+    long_keep = copy.deepcopy(good)
+    long_keep["reading"]["keep"] = "x" * 400
+    assert any("reading.keep" in e for e in _errors(long_keep))
+
+
 def test_a_critic_verdict_is_pass_or_fail(written):
     doc, _ = written
     bad = copy.deepcopy(doc)

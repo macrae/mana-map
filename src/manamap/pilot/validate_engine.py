@@ -142,6 +142,7 @@ def validate(slug, doc=None):
             errors.append(f"reading.stage_overrides[{i}]: no why")
         if o.get("stage") not in ENGINE_STAGE_RULES:
             errors.append(f"reading.stage_overrides[{i}]: stage {o.get('stage')!r} is not a stage")
+    errors += _path_errors(r, names)
     critic = r.get("critic")
     if critic:
         if critic.get("verdict") not in CRITIC_VERDICTS:
@@ -150,6 +151,48 @@ def validate(slug, doc=None):
             if f.get("status") not in CRITIC_STATUSES:
                 errors.append(f"reading.critic.findings[{i}]: status {f.get('status')!r} not in {sorted(CRITIC_STATUSES)}")
     return errors, doc, doc.get("placed") or {}
+
+
+#: THE PATH (2026-12-09, roadmap 10.4): how the engine TURNS ON, in a strategist's order —
+#: what the pilot reads an opening hand against. Optional, so every reading written before
+#: it still passes; when present it must be a real walk, not a list.
+PATH_STEPS = (2, 7)
+PATH_TOP_MAX = 3
+PATH_BACKUP_MAX = 8
+KEEP_MAX_CHARS = 300
+
+
+def _path_errors(r, names):
+    errors = []
+    path = r.get("path")
+    if path is not None:
+        if not isinstance(path, list) or not PATH_STEPS[0] <= len(path) <= PATH_STEPS[1]:
+            return [f"reading.path must be {PATH_STEPS[0]}-{PATH_STEPS[1]} steps in the order "
+                    "the engine turns on"]
+        for i, s in enumerate(path):
+            if not isinstance(s, dict) or not (s.get("step") or "").strip():
+                errors.append(f"reading.path[{i}]: no step — say what this part of the engine does")
+                continue
+            top, backups = s.get("cards") or [], s.get("backups") or []
+            if not 1 <= len(top) <= PATH_TOP_MAX:
+                errors.append(f"reading.path[{i}]: name the best 1-{PATH_TOP_MAX} cards for this step "
+                              f"(got {len(top)})")
+            if len(backups) > PATH_BACKUP_MAX:
+                errors.append(f"reading.path[{i}]: at most {PATH_BACKUP_MAX} backups — the redundancy, "
+                              "not the whole list")
+            seen = set()
+            for c in list(top) + list(backups):
+                if c not in names:
+                    errors.append(f"reading.path[{i}] names {c!r}, not in the 99")
+                if c in seen:
+                    errors.append(f"reading.path[{i}] names {c!r} twice")
+                seen.add(c)
+    keep = r.get("keep")
+    if keep is not None and (not isinstance(keep, str) or not keep.strip()
+                             or len(keep) > KEEP_MAX_CHARS):
+        errors.append(f"reading.keep must be one sentence (<= {KEEP_MAX_CHARS} chars): what an "
+                      "opening hand needs to keep")
+    return errors
 
 
 def main(args):

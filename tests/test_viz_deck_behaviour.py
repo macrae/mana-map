@@ -249,3 +249,37 @@ def test_the_pages_show_the_pilots_marks_as_the_table_instrument(browser, viz_se
         assert page.locator("#table-marks").count() == 0
     finally:
         page.close()
+
+
+def test_the_engine_panel_leads_with_the_path_and_the_map_is_a_view(browser, viz_server):
+    """Roadmap 10.4/10.5. A reading's `path` and `keep` render first in the engine panel,
+    each step with its cards, exactly as engine.json holds them; the constellation calls
+    itself a view and links the whole deck on the card map."""
+    from manamap.config import DECKS_DIR
+    slug = "edgar-vampires"
+    path = DECKS_DIR / slug / "engine.json"
+    if not path.exists() or not (DECKS_DIR / slug / "deck_map.json").exists():
+        pytest.skip(f"{slug} has no engine.json or deck_map.json")
+    doc = json.loads(path.read_text())
+    cards = [n["id"] for n in doc["graph"]["nodes"] if n.get("zone") in ("command", "library")]
+    assert len(cards) >= 4
+    doc["reading"]["path"] = [
+        {"step": "Step one of the walk", "cards": [cards[0]], "backups": [cards[1]]},
+        {"step": "Step two of the walk", "cards": [cards[2], cards[3]], "backups": []},
+    ]
+    doc["reading"]["keep"] = "Keep a hand that can do step one."
+    page = browser.new_page()
+    page.route(f"**/data/decks/{slug}/engine.json*", lambda route: route.fulfill(
+        status=200, content_type="application/json", body=json.dumps(doc)))
+    try:
+        page.goto(f"{viz_server}/viz/deck.html?deck={slug}")
+        idle(page)
+        steps = page.evaluate("""() => [...document.querySelectorAll('#panel-engine .engine-path li')]
+            .map(li => [...li.querySelectorAll('.chip')].map(c => c.textContent))""")
+        assert steps == [[cards[0]], [cards[2], cards[3]]]
+        assert page.locator("#panel-engine .engine-keep").count() == 1
+        href = page.evaluate("""() => { const a = [...document.querySelectorAll('#panel-constellation a')]
+            .find(a => a.getAttribute('href').startsWith('index.html?deck=')); return a && a.getAttribute('href'); }""")
+        assert href == f"index.html?deck={slug}"
+    finally:
+        page.close()

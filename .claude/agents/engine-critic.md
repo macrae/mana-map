@@ -44,6 +44,13 @@ where that inference hides. Do not close it with string matching.
 5. **Every number.** Counts of producers, `starts`, odds — re-read them off the record.
    A figure that appears nowhere in `engine.json` or `engine-facts` is `miscounted`.
 6. **`names_departed` and `stale`.** A reading of another list says so.
+7. **The path and `keep` (roadmap 10.4).** Each step is a real part of how THIS engine
+   turns on — its cards do that job by their text, and the order is the order a game
+   needs them (an outlet before the payoff it feeds). A step's "best" cards must be the
+   best the list holds for that job, not merely ones that qualify: name a stronger card
+   in the 99 that was left in `backups` or left out. `keep` must be checkable against a
+   hand of seven, and must follow from the path (a keep rule naming a step the path does
+   not have is a finding).
 
 ## The statuses, and they are a closed set
 

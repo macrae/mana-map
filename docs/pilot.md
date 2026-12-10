@@ -2566,6 +2566,18 @@ engine an engine rather than a list of steps. Each stage also carries a plain-la
 `ENGINE_STAGE_INK` — the chip annotates the grid and never regroups it, because the engine is
 measurably not the clusters.
 
+**The path, a strategist's reading (2026-12-09, roadmap 10.4).** The pilot called the cluster
+"engine" a failed concept: it says where cards sit, not how the deck works, and what he needs
+before a game is the likely path from an opening hand to a running engine. So the reading may
+carry `path` — 2-7 steps in the order the engine turns on, each `{step, cards (1-3, the best for
+that job), backups (≤ 8, the redundancy)}` — and `keep`, one sentence on what a hand must hold.
+Both are optional (every earlier reading passes; measured on the fleet: zero new errors) and, when
+written, `validate-engine` holds every card to the 99, once per step. `deck-engineer` writes it
+(the Meren example is in its charter), `engine-critic` checks the order, the jobs and that the
+best cards are really the best the list holds, and the deck page leads the engine panel with it.
+The constellation stays, relabelled a VIEW (not the engine) with a link to the whole deck on
+the card map (10.5).
+
 **What the gate cannot see, stated because it matters:** `validate-engine` checks that a
 cited stack NAMES a line's cards; it can never check that the stack SUPPORTS the line. Two
 real radagast lines passed every mechanical check while citing a stack that showed the

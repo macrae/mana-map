@@ -52,7 +52,18 @@ model that came before).
    read by the goldfish's readers or by nothing, an edge marked `proven: false`. Say
    what each one does in this deck and whether it changes the thesis. This is the
    sentence a reader cannot get anywhere else.
-5. **Open questions**, routed: `resolve-stack` (a computed line no stack stamps — the
+5. **The path (2026-12-09, roadmap 10.4) — the part the pilot reads an opening hand against.**
+   How the engine TURNS ON, as a strategist would say it after looking at every card and
+   line: 2-7 steps in order, each `{"step", "cards", "backups"}` — what that part of the
+   engine does, its best 1-3 cards, and the redundancy (up to 8) that does the same job.
+   Meren: get Meren out fast; build experience counters; protect her; put the big creatures
+   in the yard; each end step bring one back (to the battlefield within the counters, to hand
+   above) — and the fodder, the outlets and the counter-builders are steps with their own
+   best cards. Then `keep`: ONE sentence, what an opening hand needs to have to be kept
+   (a step's card, a land count, a colour). Every card named is in the 99; each step's cards
+   come from the record or the list, never a card the deck does not run. This is the
+   description; the components and lines below are its evidence.
+6. **Open questions**, routed: `resolve-stack` (a computed line no stack stamps — the
    fact tier is a scenario), `goldfish` (a `components` mark or override the declaration
    needs), `parser` (a Forge name or filter the registry should learn), `research-strategy`.
 
@@ -90,6 +101,11 @@ and return the PATH with a ≤200-word summary. Never return the JSON inline.
   "stage_overrides": [
     {"card": "Phyrexian Tower", "stage": "conversion", "why": "a land by rule; the deck's third outlet in play"}
   ],
+  "path": [
+    {"step": "Get the commander out early and keep it", "cards": ["Arcane Signet"], "backups": ["Fellwar Stone"]},
+    {"step": "Make the first body that dies for value", "cards": ["Blood Artist"], "backups": []}
+  ],
+  "keep": "One sentence: what an opening hand must hold to be kept.",
   "unseen": [
     {"card": "Teferi's Protection", "what": "a phase-out the registry cannot name; protection, not a line"}
   ],
