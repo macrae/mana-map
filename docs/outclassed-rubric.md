@@ -6,6 +6,18 @@ after the `outclassed-checker` agent passes it against this page. Fails are kept
 so no pair is checked twice. The verdict is judged across the whole set of Magic cards,
 not inside one deck.
 
+## Who nominates
+
+Two sources, merged and de-duplicated in `outclassed next`:
+
+- **Text twins** (`outclassed.twins`, ranked first in each priority tier): the same card
+  types and the same rules text once the card's own name and reminder text are stripped
+  (`twin:exact`), or the same text with the numbers free and B's no smaller
+  (`twin:numbers`), with B in A's colours, Commander-legal, no dearer and better
+  somewhere. Added 2026-12-09 because the index never offered Cancel → Counterspell or
+  Shock → Lightning Bolt: it nominates only a NEWER card, and the classics run backwards.
+- **The obsolescence index** (`power_creep`): embedding similarity plus a tag superset.
+
 ## Before the checker: the free screen
 
 The first 20 checks (2026-12-09) failed 20 of 20, nearly all on facts the card data

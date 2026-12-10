@@ -145,6 +145,95 @@ def screen(item, pool, oracle, kws=None):
     return None
 
 
+# ── THE SECOND NOMINATOR: TEXT TWINS (2026-12-09) ─────────────────────────────────
+# The index nominates only a NEWER card (`power_creep`'s gate 7) inside a similarity
+# threshold, so it never offered Cancel -> Counterspell or Shock -> Lightning Bolt: the
+# classic upgrades run backwards in time. A twin is found from the rules text alone:
+# the same card types and the same text once the card's own name and reminder text are
+# stripped (`exact`), or the same text with every number free (`numbers`), with B in A's
+# colours, Commander-legal, and costing no more. Still a NOMINATION: the screen and the
+# checker decide.
+TWIN_TYPES = ("Creature", "Instant", "Sorcery", "Artifact", "Enchantment", "Planeswalker", "Battle")
+#: A text shared by more cards than this is a vanilla or a template (a 2/2 for 2), not a twin.
+TWIN_GROUP_MAX = 40
+TWIN_MIN_TEXT = 12
+
+
+def _twin_text(name, text):
+    import re
+    t = str(text or "")
+    if not t or " // " in name:
+        return None
+    t = re.sub(r"\([^)]*\)", "", t)
+    for n in {name, name.split(",")[0]}:
+        t = t.replace(n, "~")
+    t = re.sub(r"\bthis (creature|spell|enchantment|artifact|card|aura|equipment|vehicle)\b",
+               "~", t, flags=re.I)
+    t = " ".join(t.lower().split())
+    return t if len(t) >= TWIN_MIN_TEXT else None
+
+
+def _pips(cost):
+    import re
+    return len(re.findall(r"\{[WUBRG]\}", cost or ""))
+
+
+def _numbers(text):
+    import re
+    return sum(int(n) for n in re.findall(r"\d+", text or ""))
+
+
+def _twin_better(a, b, pool, kws, texts, loose):
+    """Is B a plausible upgrade on A: in A's colours, no dearer, no smaller, and better
+    somewhere (cheaper, fewer coloured pips, a bigger body, or bigger numbers)."""
+    ra, rb = pool[a], pool[b]
+    if not set(rb.get("color_identity") or ()) <= set(ra.get("color_identity") or ()):
+        return False
+    ca, cb = ra.get("cmc") or 0, rb.get("cmc") or 0
+    if cb > ca:
+        return False
+    ka, kb = (kws or {}).get(a) or {}, (kws or {}).get(b) or {}
+    for s in ("power", "toughness"):
+        if ka.get(s) is not None and kb.get(s) is not None and kb[s] < ka[s]:
+            return False
+    if loose and _numbers(texts[b]) < _numbers(texts[a]):
+        return False                                    # cheaper and smaller is not better
+    body = lambda k: (k.get("power") or 0) + (k.get("toughness") or 0)
+    if cb < ca or _pips(rb.get("mana_cost")) < _pips(ra.get("mana_cost")) or body(kb) > body(ka):
+        return True
+    return loose and _numbers(texts[b]) > _numbers(texts[a])
+
+
+def twins(pool, oracle, kws):
+    """[(card, by, source)] for every text twin, source 'twin:exact' or 'twin:numbers'."""
+    import re
+    texts, exact, loose = {}, {}, {}
+    for n, r in (pool or {}).items():
+        if not r.get("legal") or "Land" in str(r.get("type_line") or ""):
+            continue
+        t = _twin_text(n, (oracle or {}).get(n))
+        if not t:
+            continue
+        texts[n] = t
+        ty = frozenset(x for x in TWIN_TYPES if x in str(r.get("type_line") or "").split("//")[0])
+        exact.setdefault((ty, t), []).append(n)
+        loose.setdefault((ty, re.sub(r"\d+", "#", t)), []).append(n)
+    out, seen = [], set()
+    for groups, source, is_loose in ((exact, "twin:exact", False), (loose, "twin:numbers", True)):
+        for g in groups.values():
+            if len(g) < 2 or len(g) > TWIN_GROUP_MAX:
+                continue
+            for a in g:
+                for b in g:
+                    if a != b and (a, b) not in seen and _twin_better(a, b, pool, kws, texts, is_loose):
+                        seen.add((a, b))
+                        out.append((a, b, source))
+    return out
+
+
+SOURCE_RANK = {"twin:exact": 0, "twin:numbers": 1, "index": 2}
+
+
 def queue(index=None, records=None, tiers=None, pins=None, pool=None, oracle=None, kws=None):
     """Every nominated pair not yet recorded, highest priority first; each carries
     `screen`, the free screen's reason to hold it back (None: send it to the checker)."""
@@ -165,6 +254,7 @@ def queue(index=None, records=None, tiers=None, pins=None, pool=None, oracle=Non
             tier = 3 if card in pins else tiers.get(card, 0)
             clean = not (c.get("costs") or c.get("narrows"))
             items.append({"pair": pid, "card": card, "by": by, "tier": tier, "clean": clean,
+                          "source": "index",
                           "strength": c.get("strength"), "similarity": c.get("similarity"),
                           "gains": c.get("gains") or [], "costs": c.get("costs") or [],
                           "narrows": c.get("narrows") or [],
@@ -174,9 +264,20 @@ def queue(index=None, records=None, tiers=None, pins=None, pool=None, oracle=Non
         pool = card_pool.load_pool() if pool is None else pool
         oracle = card_pool.corpus_oracle() if oracle is None else oracle
         kws = card_pool.card_keywords() if kws is None else kws
+    have = {i["pair"] for i in items}
+    for card, by, source in twins(pool, oracle, kws):
+        pid = pair_id(card, by)
+        if pid in done or pid in have:
+            continue
+        have.add(pid)
+        items.append({"pair": pid, "card": card, "by": by, "source": source,
+                      "tier": 3 if card in pins else tiers.get(card, 0), "clean": True,
+                      "strength": None, "similarity": None, "gains": [], "costs": [],
+                      "narrows": [], "also_differs": []})
     for i in items:
         i["screen"] = screen(i, pool, oracle, kws)
-    items.sort(key=lambda i: (-i["tier"], not i["clean"], -(i["strength"] or 0), i["card"], i["by"]))
+    items.sort(key=lambda i: (-i["tier"], SOURCE_RANK.get(i.get("source"), 9), not i["clean"],
+                              -(i["strength"] or 0), i["card"], i["by"]))
     return items
 
 
@@ -193,7 +294,8 @@ def packet(item, pool=None, oracle=None):
                 "type_line": row.get("type_line"), "commander_legal": row.get("legal"),
                 "oracle_text": (oracle or {}).get(name)}
     return {"pair": item["pair"], "card": side(item["card"]), "by": side(item["by"]),
-            "nominated_because": {"gains": item["gains"], "costs": item["costs"],
+            "nominated_because": {"source": item.get("source", "index"),
+                                  "gains": item["gains"], "costs": item["costs"],
                                   "narrows": item["narrows"], "strength": item["strength"]},
             "rubric": "docs/outclassed-rubric.md"}
 

@@ -158,3 +158,39 @@ def test_a_lost_keyword_or_uncounterable_is_screened_and_action_words_are_not():
 def test_next_never_offers_a_screened_pair():
     q = outclassed.queue(index=INDEX, records=[], tiers={}, pins=[], pool={}, oracle={}, kws={})
     assert q and all(i["screen"] for i in q)                 # nothing readable: all held
+
+
+TWIN_POOL = {
+    "Cancel": {"type_line": "Instant", "cmc": 3, "mana_cost": "{1}{U}{U}", "legal": True, "color_identity": ["U"]},
+    "Counterspell": {"type_line": "Instant", "cmc": 2, "mana_cost": "{U}{U}", "legal": True, "color_identity": ["U"]},
+    "Shock": {"type_line": "Instant", "cmc": 1, "mana_cost": "{R}", "legal": True, "color_identity": ["R"]},
+    "Lightning Bolt": {"type_line": "Instant", "cmc": 1, "mana_cost": "{R}", "legal": True, "color_identity": ["R"]},
+    "Spark": {"type_line": "Instant", "cmc": 0, "mana_cost": "{0}", "legal": True, "color_identity": ["R"]},
+    "Gold Counter": {"type_line": "Instant", "cmc": 1, "mana_cost": "{U}{B}", "legal": True, "color_identity": ["U", "B"]},
+    "Banned Counter": {"type_line": "Instant", "cmc": 1, "mana_cost": "{U}", "legal": False, "color_identity": ["U"]},
+}
+TWIN_ORACLE = {
+    "Cancel": "Counter target spell.", "Counterspell": "Counter target spell.",
+    "Shock": "Shock deals 2 damage to any target. (Reminder text 9.)",
+    "Lightning Bolt": "Lightning Bolt deals 3 damage to any target.",
+    "Spark": "Spark deals 1 damage to any target.",
+    "Gold Counter": "Counter target spell.", "Banned Counter": "Counter target spell.",
+}
+
+
+def test_text_twins_find_the_classics_the_index_never_nominated():
+    got = {(a, b): s for a, b, s in outclassed.twins(TWIN_POOL, TWIN_ORACLE, {})}
+    assert got[("Cancel", "Counterspell")] == "twin:exact"         # older, cheaper, same text
+    assert got[("Shock", "Lightning Bolt")] == "twin:numbers"      # same cost, bigger number
+    assert ("Lightning Bolt", "Shock") not in got                  # smaller is not better
+    assert ("Shock", "Spark") not in got                           # cheaper AND smaller: no
+    assert ("Cancel", "Gold Counter") not in got                   # outside A's colours
+    assert ("Cancel", "Banned Counter") not in got                 # not Commander-legal
+    assert ("Counterspell", "Cancel") not in got                   # dearer is not better
+
+
+def test_twins_join_the_queue_ahead_of_the_index_within_a_tier():
+    q = outclassed.queue(index={"Cancel": {"compare_with": [{"name": "Spark", "strength": 0.99}]}},
+                         records=[], tiers={}, pins=[], pool=TWIN_POOL, oracle=TWIN_ORACLE, kws={})
+    order = [(i["card"], i["by"], i["source"]) for i in q]
+    assert order.index(("Cancel", "Counterspell", "twin:exact")) < order.index(("Cancel", "Spark", "index"))
