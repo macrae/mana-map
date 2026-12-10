@@ -33,7 +33,7 @@ VIEWER = "viz/viewer"
 MOUNT = "manamap"
 #: The corpus files the viewer fetches. Nothing else under data/ is published.
 DATA_FILES = ("viewer_cards.json", "sky_ability.json", "regions_ability.json",
-              "neighbours.bin", "combo_index.json")
+              "neighbours.bin", "combo_index.json", "viewer_embedding.bin")
 #: The one line that differs between the repo and the built site.
 DATA_LINE = ("const DATA = '../../data/';", "const DATA = 'data/';")
 #: The host's per-file limit (Cloudflare static assets: 25 MiB).

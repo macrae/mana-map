@@ -1,6 +1,6 @@
 # Pipeline
 
-Fifteen numbered steps (nineteen registry entries — `train`/`train-ability` are 4a/4b, `cluster-regions`/`spread` 12/12b, `card-roles`/`interaction` 13/13b, `viz-index`/`viewer-cards` 14/14b) orchestrated by `src/manamap/pipeline.py`; the count is derived at runtime by `cli.pipeline_step_count()`, so trust the table below over any prose number. Run everything with `manamap run`, resume with `manamap run --from STEP`, or run any single step with `manamap <step>` (see `manamap --help`).
+Fifteen numbered steps (twenty registry entries — `train`/`train-ability` are 4a/4b, `cluster-regions`/`spread` 12/12b, `card-roles`/`interaction` 13/13b, `viz-index`/`viewer-cards`/`viewer-embedding` 14/14b/14c) orchestrated by `src/manamap/pipeline.py`; the count is derived at runtime by `cli.pipeline_step_count()`, so trust the table below over any prose number. Run everything with `manamap run`, resume with `manamap run --from STEP`, or run any single step with `manamap <step>` (see `manamap --help`).
 
 | # | CLI step | Module | What it does | Output |
 |---|----------|--------|--------------|--------|
@@ -22,6 +22,7 @@ Fifteen numbered steps (nineteen registry entries — `train`/`train-ability` ar
 | 13b | `interaction` | `analysis/interaction.py` | Every card's typed events from its Forge script (`pilot/ability_graph`, the engine graph's parser) → signature tokens; TF-IDF over tokens on ≥ 3 cards, seeded truncated SVD to 128, rows L2-normalised, corpus order. About 8 s. Without Forge the matrix is rebuilt from the committed `card_events.json` (2026-11-22; `docs/research/engine-model.md` §4) | `data/card_events.json` (tracked), `data/embeddings_interaction.npy` |
 | 14 | `viz-index` | `export/viz_index.py` | Discovery index + precomputed neighbour tables (all three relations) | `data/viz_index.json`, `data/neighbours.bin` |
 | 14b | `viewer-cards` | `export/viewer_cards.py` | The public viewer's card file: the eight fields `viz/viewer/` draws (name, type line, mana cost, rules text, colour, mana value, EDHREC rank, and the address of the card's picture on Scryfall's file host, taken from the bulk dump) as parallel lists in corpus order, stamped with the same projection hash as the sky. Needs the Scryfall dump; about 3 s (2026-12-09) | `data/viewer_cards.json` |
+| 14c | `viewer-embedding` | `export/viewer_embedding.py` | The public viewer's embedding: the function space as int8 (4.5 MB, keeps 94% of each card's top twelve), stamped with the same sha256 as `neighbours.bin`. What the viewer measures a drilled set with. ~2 s |
 | 15 | `eval-embeddings` | `analysis/eval_embeddings.py` | Reports embedding quality against a hand-authored golden set | *(none — the only reporting step)* |
 
 Steps 1 and 7 need internet. Every module also keeps a main-guard, so `python -m manamap.ingest.download` etc. works too.

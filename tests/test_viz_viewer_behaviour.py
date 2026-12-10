@@ -534,3 +534,137 @@ def test_the_web_bonds_the_neighbours_that_list_each_other(viewer):
     assert any(w.endswith("=") for w in want) and any(not w.endswith("=") for w in want)
     viewer.click("[data-rel=combo]")
     assert viewer.evaluate("document.getElementById('sky').dataset.web") == "", "the combo tab draws its own figure"
+
+
+# ── the molecule: drilling into a set of cards ──────────────────────────
+
+
+def _bonds_in_python(rows, k, tau):
+    """The bond rule, from the embedding file: inside the set each card reaches for its k
+    nearest, and a pair is bonded when either reached for the other and they are tau alike."""
+    import numpy as np
+
+    from manamap import config
+    from manamap.export import viewer_embedding
+    e = viewer_embedding.unpack(config.VIEWER_EMBEDDING_PATH.read_bytes())["rows"][rows].astype(np.float64)
+    length = np.sqrt((e * e).sum(axis=1))
+    cos = (e @ e.T) / np.outer(length, length)
+    want = set()
+    for i in range(len(rows)):
+        order = sorted((j for j in range(len(rows)) if j != i), key=lambda j: (-cos[i, j], j))
+        for j in order[:k]:
+            if cos[i, j] < tau:
+                break
+            want.add(f"{min(rows[i], rows[j])}-{max(rows[i], rows[j])}")
+    return want
+
+
+def _mol(page, key):
+    return page.evaluate(f"document.getElementById('mol').dataset.{key}")
+
+
+def _drill(page):
+    page.click("#drill")
+    page.wait_for_function("document.getElementById('mol').dataset.bonds")
+
+
+def _neighbour_rows(name, steps):
+    rows, _ = _reads_alike_graph()
+    import numpy as np
+
+    from manamap import config
+    buf = config.NEIGHBOURS_BIN_PATH.read_bytes()
+    n, k = int.from_bytes(buf[8:12], "little"), int.from_bytes(buf[12:14], "little")
+    sim = np.frombuffer(buf, dtype="<u2", count=n * k, offset=64).reshape(n, k)
+    seen, edge = [rows[name]], [rows[name]]
+    for _ in range(steps):
+        nxt = []
+        for r in edge:
+            for j in sim[r]:
+                if j != 0xFFFF and int(j) not in seen:
+                    seen.append(int(j))
+                    nxt.append(int(j))
+        edge = nxt
+    return seen
+
+
+def test_drilling_into_a_card_bonds_its_neighbourhood_by_the_rule(viewer):
+    fetched = []
+    viewer.on("request", lambda r: fetched.append(r.url.rsplit("/", 1)[-1]))
+    _drill(viewer)
+    rows = [int(r) for r in _mol(viewer, "rows").split("|")]
+    assert rows == _neighbour_rows(CARD, 1) and len(rows) == 13
+    got = set(_mol(viewer, "bonds").split("|"))
+    assert got == _bonds_in_python(rows, 3, 0.9) and len(got) >= 12
+    assert [f for f in fetched if not f.endswith(".jpg") and "?" not in f] == ["viewer_embedding.bin"], (
+        "drilling fetched more than the embedding")
+    # The two controls. Fewer bonds per card, or a higher bar, only ever removes bonds.
+    viewer.click("#molbar [data-c=k] [data-v='1']")
+    one = set(_mol(viewer, "bonds").split("|"))
+    assert one == _bonds_in_python(rows, 1, 0.9) and one < got
+    viewer.click("#molbar [data-c=k] [data-v='6']")
+    viewer.evaluate("""() => { const s = document.getElementById('moltau'); s.value = 0.96;
+                               s.dispatchEvent(new Event('input', { bubbles: true })); }""")
+    tight = set(filter(None, _mol(viewer, "bonds").split("|")))
+    loose = _bonds_in_python(rows, 6, 0.9)
+    assert tight == _bonds_in_python(rows, 6, 0.96) and tight < loose
+    # Reach: their neighbours too.
+    viewer.click("#molbar [data-c=reach] [data-v='2']")
+    viewer.wait_for_function("document.getElementById('mol').dataset.rows.split('|').length > 13")
+    wide = [int(r) for r in _mol(viewer, "rows").split("|")]
+    assert wide == _neighbour_rows(CARD, 2)
+    assert set(filter(None, _mol(viewer, "bonds").split("|"))) == _bonds_in_python(wide, 6, 0.96), (
+        "changing the reach lost the controls")
+    assert viewer.errors == []
+
+
+def test_the_molecule_closes_back_to_the_sky_where_you_stood(viewer):
+    _drill(viewer)
+    assert viewer.evaluate("document.body.classList.contains('drilled')")
+    viewer.keyboard.press("Escape")
+    assert not viewer.evaluate("document.body.classList.contains('drilled')")
+    assert viewer.inner_text("#name") == CARD and _trail(viewer) == [CARD], "Escape left the card"
+    _drill(viewer)
+    viewer.click("#molback")
+    assert not viewer.evaluate("document.body.classList.contains('drilled')")
+
+
+def test_in_the_molecule_a_click_looks_and_a_second_click_travels_out(viewer):
+    _drill(viewer)
+    viewer.wait_for_timeout(2600)                                   # let the figure settle
+    found = None
+    for y in range(110, 680, 14):
+        for x in range(120, 1000, 14):
+            viewer.mouse.move(x, y)
+            if viewer.evaluate("document.getElementById('tip').classList.contains('on')"):
+                found = (x, y, viewer.inner_text("#tip .nm"))
+                break
+        if found:
+            break
+    assert found, "no card of the molecule was found under the pointer"
+    x, y, name = found
+    assert name != CARD
+    viewer.mouse.click(x, y)
+    assert viewer.inner_text("#name") == name and _trail(viewer) == [CARD], "a click travelled"
+    assert viewer.evaluate("document.body.classList.contains('drilled')")
+    viewer.mouse.click(x, y)
+    viewer.wait_for_function("!document.body.classList.contains('drilled')")
+    assert _trail(viewer)[-1] == name and _trail(viewer)[0] == CARD
+    assert viewer.errors == []
+
+
+def test_an_embedding_from_another_matrix_is_refused(browser, viz_server):
+    """Bonds from one space beside neighbour lists from another would contradict each other."""
+    from manamap import config
+    blob = bytearray(config.VIEWER_EMBEDDING_PATH.read_bytes())
+    blob[16] ^= 0xFF                                               # one byte of the stamp
+    page = browser.new_page(viewport={"width": 1440, "height": 900})
+    page.route("**://*.scryfall.io/**", lambda route: route.abort())
+    page.route("**/viewer_embedding.bin", lambda route: route.fulfill(body=bytes(blob), content_type="application/octet-stream"))
+    page.goto(f"{viz_server}/viz/viewer/index.html?card={CARD.replace(' ', '%20')}")
+    page.wait_for_selector("#list button[data-row]")
+    with page.expect_response("**/viewer_embedding.bin"):
+        page.click("#drill")
+    page.wait_for_timeout(400)
+    assert not page.evaluate("document.body.classList.contains('drilled')"), "a mismatched embedding was drawn"
+    page.close()

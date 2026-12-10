@@ -36,6 +36,8 @@ STEPS = [
     ("viz-index", "manamap.export.viz_index", "Step 14: Discovery index + neighbour tables"),
     # The public viewer's card file (2026-12-09): the fields `viz/viewer/` draws, nothing more.
     ("viewer-cards", "manamap.export.viewer_cards", "Step 14b: The public viewer's card file"),
+    # The function embedding as int8 (2026-12-10): what the viewer measures a drilled set with.
+    ("viewer-embedding", "manamap.export.viewer_embedding", "Step 14c: The public viewer's embedding"),
     # The only step that writes no artifact — it reports embedding quality against a
     # hand-authored golden set. Last so a full run ends by saying whether the thing it
     # just spent an hour training actually represents similarity.

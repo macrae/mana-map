@@ -109,8 +109,29 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 #oracle{font-family:var(--serif);font-size:17px;line-height:1.32;margin:18px 0 6px;white-space:pre-line}
 #meta{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:14px 0 0}
 #where{margin:0}
-#share{flex:none;color:var(--dim);border:1px solid var(--rule);border-radius:999px;padding:5px 11px;transition:border-color .2s,color .2s}
-#share:hover,#share.done{color:var(--gold);border-color:rgba(227,197,107,.6)}
+#meta .acts{display:flex;gap:6px;flex:none}
+#share,#drill{flex:none;color:var(--dim);border:1px solid var(--rule);border-radius:999px;padding:5px 11px;transition:border-color .2s,color .2s}
+#share:hover,#share.done,#drill:hover{color:var(--gold);border-color:rgba(227,197,107,.6)}
+
+/* the molecule: a set of cards drawn as its own figure, the sky pulled back behind it */
+#sky{transition:transform .9s cubic-bezier(.4,0,.2,1),opacity .9s,filter .9s;transform-origin:50% 50%}
+body.drilled #sky{transform:scale(.8);opacity:.3;filter:blur(1.5px);pointer-events:none}
+#mol{display:none;z-index:2;cursor:grab}
+body.drilled #mol{display:block}
+body.drilled #ctl,body.drilled #trail,body.drilled #count{display:none}
+#molbar{position:fixed;left:28px;bottom:28px;z-index:4;border-radius:14px;padding:13px 16px 12px;display:none;max-width:min(640px,calc(100vw - 440px))}
+body.drilled #molbar{display:block}
+#molbar h2{font-family:var(--serif);font-weight:400;font-size:22px;line-height:1.1;margin:0 0 4px;color:var(--ink)}
+#molbar #molstat{line-height:1.7}
+#molbar #molstat b{color:var(--ink);font-weight:400}
+#molbar .row{display:flex;flex-wrap:wrap;gap:14px 18px;align-items:center;margin-top:10px;padding-top:10px;border-top:1px solid var(--rule)}
+#molbar label{display:inline-flex;gap:8px;align-items:center}
+#molbar .seg{display:inline-flex;border:1px solid var(--rule);border-radius:999px;overflow:hidden}
+#molbar .seg button{padding:5px 10px;color:var(--dim)}
+#molbar .seg button.on{color:#000;background:var(--gold)}
+#molbar input[type=range]{width:120px;accent-color:#e3c56b}
+#molbar #molback{border:1px solid var(--rule);border-radius:999px;padding:6px 12px;color:var(--ink);margin-left:auto}
+#molbar #molback:hover{border-color:rgba(227,197,107,.6)}
 #where b{color:var(--gold);font-weight:400}
 .tabs{display:flex;gap:22px;margin:24px 0 4px;border-bottom:1px solid var(--rule)}
 .tabs button{padding:0 0 9px;color:var(--dim);border-bottom:1px solid transparent;margin-bottom:-1px;transition:color .2s}
@@ -205,6 +226,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 </head>
 <body>
 <canvas id="sky"></canvas>
+<canvas id="mol"></canvas>
 <div id="mark">Mana <i>Map</i></div>
 <div id="count" class="caps"></div>
 <div id="made" class="caps">
@@ -218,7 +240,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
     <button class="x" data-close aria-label="Close">×</button>
     <h2>Mana <i style="color:var(--gold)">Map</i></h2>
     <p>About 35,000 Magic: The Gathering cards, placed by a neural network so that cards that do similar things sit near each other. Each star is a card. The brighter the star, the more the card is played.</p>
-    <p>You arrive on the card of the day. Click a card to stand on it and see what it is drawn with. Click a neighbour to look at it; click it again to travel there. Search for any other card and the map can show the way to it: a chain of cards, each reading like the next. The filter button in the search bar narrows the sky by colour, type and cost. On the Combos tab, click a combo to see its pieces joined on the sky. Your path is drawn behind you and forgotten when you leave.</p>
+    <p>You arrive on the card of the day. Click a card to stand on it and see what it is drawn with. Click a neighbour to look at it; click it again to travel there. Search for any other card and the map can show the way to it: a chain of cards, each reading like the next. The filter button in the search bar narrows the sky by colour, type and cost. On the Combos tab, click a combo to see its pieces joined on the sky. Drill in takes a card and its neighbours off the sky and draws them as one figure, with a bond between any two that read alike. Your path is drawn behind you and forgotten when you leave.</p>
     <h3 class="caps">How it was made · AI-assisted</h3>
     <p>Made by Sean MacRae with coding agents (Claude, from Anthropic). The idea, the direction and the judgement are his; the agents wrote the code.</p>
     <h3 class="caps">Where the cards come from</h3>
@@ -250,6 +272,16 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
   <button class="glass caps" id="home"><span class="lg">The whole sky</span><span class="sm">Whole sky</span></button>
 </div>
 <div id="trail" class="glass"></div>
+<div id="molbar" class="glass">
+  <h2 id="moltitle"></h2>
+  <div id="molstat" class="caps"></div>
+  <div class="row caps">
+    <label id="molreach">Reach <span class="seg" data-c="reach"><button data-v="1">Neighbours</button><button data-v="2">And theirs</button></span></label>
+    <label>Bonds per card <span class="seg" data-c="k"><button data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button><button data-v="4">4</button><button data-v="6">6</button></span></label>
+    <label>How alike <input id="moltau" type="range" min="0.80" max="0.99" step="0.005"><span id="moltauv"></span></label>
+    <button id="molback" class="caps">Back to the sky</button>
+  </div>
+</div>
 
 <aside id="drawer" class="glass">
   <button id="grip" aria-label="Make the card taller or shorter"></button>
@@ -260,7 +292,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
     <div id="type" class="caps"></div>
     <img id="art" alt="">
     <div id="oracle"></div>
-    <div id="meta"><div id="where" class="caps"></div><button id="share" class="caps">Copy link</button></div>
+    <div id="meta"><div id="where" class="caps"></div><span class="acts"><button id="drill" class="caps">Drill in</button><button id="share" class="caps">Copy link</button></span></div>
     <div class="tabs">
       <button class="caps on" data-rel="similar">Reads alike<em></em></button>
       <button class="caps" data-rel="synergy">Plays with<em></em></button>
@@ -297,6 +329,8 @@ let cards = [], regions = [], nb = null, combos = null, byName = new Map(), tree
 // `trail` is the path walked, each step with how you got there (similar / synergy / combo / jump).
 let selected = -1, looking = -1, rel = 'similar', hover = -1, lit = [], ghost = [], trail = [];
 const canvas = $('sky'), ctx = canvas.getContext('2d');
+const molCanvas = $('mol'), mctx = molCanvas.getContext('2d');
+let mol = null, molDirty = false;
 let W = 0, H = 0, DPR = 1, T = d3.zoomIdentity, dirty = true, base = 1, cx0 = 0, cy0 = 0;
 
 // ── data ────────────────────────────────────────────────────────────────
@@ -310,7 +344,7 @@ function decode(buf) {
   const val = new Uint8Array(buf, off, n * ks); off += n * ks;      // how alike, 0-255 between the header's lo and hi
   const why = new Uint8Array(buf, off, n * ky); off += n * ky; off += n * 3;
   const reasons = vocab ? JSON.parse(new TextDecoder().decode(new Uint8Array(buf, off, vocab))) : [];
-  return { ks, ky, sim, syn, val, why, reasons, lo: dv.getFloat32(52, true), hi: dv.getFloat32(56, true) };
+  return { ks, ky, sim, syn, val, why, reasons, digest: new Uint8Array(buf.slice(20, 52)), lo: dv.getFloat32(52, true), hi: dv.getFloat32(56, true) };
 }
 // THE WEB: the bonds AMONG a card's neighbours. Two of them are bonded when either lists the
 // other in the same table the spokes come from; `both` when each lists the other. The spokes say
@@ -400,6 +434,7 @@ function resize() {
   DPR = Math.min(devicePixelRatio || 1, 2);
   W = innerWidth; H = innerHeight;
   canvas.width = W * DPR; canvas.height = H * DPR;
+  molCanvas.width = W * DPR; molCanvas.height = H * DPR; molDirty = true;
   base = Math.min(W, H) / 52; cx0 = W / 2; cy0 = H / 2; dirty = true;
 }
 addEventListener('resize', resize);
@@ -484,7 +519,7 @@ function draw(now) {
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   ctx.globalCompositeOperation = 'source-over';
   ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
-  const k = T.k, focus = selected >= 0, litSet = focus ? new Set(lit.map(l => l.row).concat(selected, looking, trail.map(t => t.row))) : null;
+  const k = T.k, focus = selected >= 0 && !mol, litSet = focus ? new Set(lit.map(l => l.row).concat(selected, looking, trail.map(t => t.row))) : null;
   const zoomed = Math.min(1, Math.log2(k + 1) / 5);
 
   ctx.globalCompositeOperation = 'lighter';
@@ -751,6 +786,7 @@ function look(row) {
 }
 // Travel: stand on `row`. The step joins the path, and the view keeps where you came from in frame.
 function select(row, fromTrail) {
+  if (mol && !molKeep) closeMol();               // travelling returns you to the sky, standing on the card
   const via = fromTrail ? null : viaOf(row), prev = selected;
   selected = looking = row; ghost = []; hideTip();
   $('drawer').classList.remove('tall');           // travelling moves the sky: let it be seen
@@ -777,6 +813,187 @@ const grip = $('grip'); let gripY = null;
 grip.addEventListener('pointerdown', e => { gripY = e.clientY; grip.setPointerCapture(e.pointerId); });
 grip.addEventListener('pointerup', e => { if (gripY == null) return; const dy = e.clientY - gripY; gripY = null;
   $('drawer').classList.toggle('tall', Math.abs(dy) < 8 ? !$('drawer').classList.contains('tall') : dy < 0); });
+// ── the molecule: drilling into a set of cards ──────────────────────────
+// DRILL takes ANY list of cards and draws it as a figure of its own: the cards as atoms, a BOND
+// between two that read alike, laid out by force so bonded cards sit together. The sky is pulled
+// back behind it. One function, so anything that can be listed can be drilled.
+//
+// THE BOND RULE. Inside the set, each card reaches for its `k` nearest (cosine over the function
+// embedding); a pair is bonded when either reached for the other AND they are at least `tau`
+// alike. "Nearest inside the set" and not one global threshold, because similarity is compressed
+// (a card's nearest reads 0.97, a random pair 0.70): a fixed cut is either everything or nothing.
+// `k` and `tau` are the two live controls. Defaults tuned by eye, 2026-12-10.
+const DRILL_MAX = 400, DRILL_K = 3, DRILL_TAU = 0.9;
+let emb = null, molKeep = false;
+function loadEmbedding() {
+  return emb || (emb = fetch(DATA + 'viewer_embedding.bin').then(r => { if (!r.ok) throw new Error('viewer_embedding.bin ' + r.status); return r.arrayBuffer(); }).then(buf => {
+    const dv = new DataView(buf), n = dv.getUint32(8, true), dims = dv.getUint16(12, true), stamp = new Uint8Array(buf, 16, 32);
+    // Cut from the same matrix as the neighbour table, or the bonds would contradict the lists.
+    if (n !== cards.length || stamp.some((b, i) => b !== nb.digest[i])) throw new Error('the embedding and the neighbour table are out of step');
+    return { dims, rows: new Int8Array(buf, 64, n * dims) };
+  }));
+}
+// Every pair's cosine inside the set, as one flat N×N table.
+function cosines(rows, e) {
+  const N = rows.length, D = e.dims, v = e.rows, len = new Float64Array(N), out = new Float64Array(N * N);
+  for (let i = 0; i < N; i++) { let s = 0; const o = rows[i] * D; for (let d = 0; d < D; d++) s += v[o + d] * v[o + d]; len[i] = Math.sqrt(s); }
+  for (let i = 0; i < N; i++) for (let j = i + 1; j < N; j++) {
+    let s = 0; const a = rows[i] * D, b = rows[j] * D; for (let d = 0; d < D; d++) s += v[a + d] * v[b + d];
+    out[i * N + j] = out[j * N + i] = len[i] && len[j] ? s / (len[i] * len[j]) : 0;
+  }
+  return out;
+}
+function bondsOf(N, cos, k, tau) {
+  const seen = new Set(), out = [], order = new Array(N - 1);
+  for (let i = 0; i < N; i++) {
+    for (let j = 0, at = 0; j < N; j++) if (j !== i) order[at++] = j;
+    order.sort((p, q) => cos[i * N + q] - cos[i * N + p] || p - q);
+    for (let r = 0; r < Math.min(k, N - 1); r++) { const j = order[r], s = cos[i * N + j];
+      if (s < tau) break;
+      const key = Math.min(i, j) * N + Math.max(i, j);
+      if (!seen.has(key)) { seen.add(key); out.push({ source: Math.min(i, j), target: Math.max(i, j), s }); } }
+  }
+  return out;
+}
+// source: { rows } for any list, or { card, reach } for a card's neighbourhood (so reach can change).
+function neighbourhood(row, reach) {
+  const set = new Set([row]); let edge = [row];
+  for (let step = 0; step < reach; step++) { const next = [];
+    edge.forEach(r => neighbours(r, 'similar').forEach(l => { if (!set.has(l.row)) { set.add(l.row); next.push(l.row); } })); edge = next; }
+  return [...set];
+}
+function drillCard(row, reach) { return drill({ card: row, reach: reach || 1 }, cards[row].n); }
+async function drill(source, title) {
+  let e; try { e = await loadEmbedding(); } catch (err) { console.error(err); return; }
+  let rows = source.card != null ? neighbourhood(source.card, source.reach) : source.rows.slice();
+  const total = rows.length;
+  if (rows.length > DRILL_MAX) rows = rows.sort((a, b) => cards[b].pop - cards[a].pop).slice(0, DRILL_MAX);      // the best known
+  const keep = mol && mol.source.card === source.card && source.card != null ? mol : null;       // a change of reach keeps the controls
+  const old = keep ? new Map(keep.nodes.map(n => [n.row, n])) : null;
+  mol = { source, title, total, rows, cos: cosines(rows, e), k: keep ? keep.k : DRILL_K, tau: keep ? keep.tau : DRILL_TAU, T: d3.zoomIdentity, fitted: false, hover: -1,
+    nodes: rows.map((row, i) => { const was = old && old.get(row), a = i * 2.4; return { i, row, x: was ? was.x : Math.cos(a) * (20 + i * 3), y: was ? was.y : Math.sin(a) * (20 + i * 3) }; }) };
+  document.body.classList.add('drilled'); hideTip(); dirty = true;
+  d3.select(molCanvas).call(molZoom.transform, d3.zoomIdentity);
+  bond(); syncMolbar();
+}
+// (Re)build the bonds from the controls and let the figure settle again.
+function bond() {
+  const m = mol, N = m.rows.length;
+  m.bonds = bondsOf(N, m.cos, m.k, m.tau);
+  m.nodes.forEach(n => { n.deg = 0; n.g = n.i; });
+  const find = i => { while (m.nodes[i].g !== i) i = m.nodes[i].g = m.nodes[m.nodes[i].g].g; return i; };
+  m.bonds.forEach(b => { m.nodes[b.source].deg++; m.nodes[b.target].deg++; const p = find(b.source), q = find(b.target); if (p !== q) m.nodes[Math.max(p, q)].g = Math.min(p, q); });
+  m.nodes.forEach(n => { n.g = find(n.i); });
+  m.groups = new Set(m.nodes.map(n => n.g)).size;
+  m.hub = m.nodes.reduce((best, n) => n.deg > best.deg || (n.deg === best.deg && cards[n.row].pop > cards[best.row].pop) ? n : best, m.nodes[0]);
+  if (m.sim) m.sim.stop();
+  // Bonded cards pull together, the more alike the closer; every card pushes the others off; a
+  // weak pull to the middle keeps the unbonded from drifting away.
+  const spread = Math.max(1, Math.sqrt(N / 14));
+  m.sim = d3.forceSimulation(m.nodes)
+    .force('link', d3.forceLink(m.bonds.map(b => ({ source: b.source, target: b.target, s: b.s }))).distance(l => 46 + (1 - l.s) * 520).strength(0.5))
+    .force('charge', d3.forceManyBody().strength(-260).distanceMax(420))
+    .force('collide', d3.forceCollide(16))
+    .force('x', d3.forceX(0).strength(0.05 / spread)).force('y', d3.forceY(0).strength(0.05 / spread))
+    .alpha(1).alphaDecay(0.035)
+    .on('tick', () => { if (!m.touched) m.fitted = false; molDirty = true; });
+  if (REDUCED) { m.sim.stop(); m.sim.tick(260); }
+  // What is drawn, for tests to read: the cards by row, and each bond as its two rows.
+  molCanvas.dataset.rows = m.rows.join('|');
+  molCanvas.dataset.bonds = m.bonds.map(b => Math.min(m.rows[b.source], m.rows[b.target]) + '-' + Math.max(m.rows[b.source], m.rows[b.target])).join('|');
+  molCanvas.dataset.groups = m.groups;
+  molDirty = true;
+}
+function syncMolbar() {
+  const m = mol; if (!m) return;
+  $('moltitle').textContent = m.title;
+  $('molstat').innerHTML = '<b>' + m.rows.length.toLocaleString() + '</b>' + (m.total > m.rows.length ? ' of ' + m.total.toLocaleString() + ' (the best known)' : '') + ' cards · <b>' +
+    m.bonds.length.toLocaleString() + '</b> bonds · <b>' + m.groups + '</b> ' + (m.groups === 1 ? 'group' : 'groups') +
+    (m.hub && m.hub.deg ? ' · most bonded <b>' + esc(cards[m.hub.row].n) + '</b>' : '');
+  $('molreach').style.display = m.source.card != null ? '' : 'none';
+  document.querySelectorAll('#molbar .seg').forEach(seg => { const want = String(seg.dataset.c === 'k' ? m.k : m.source.reach);
+    seg.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === want)); });
+  $('moltau').value = m.tau; $('moltauv').textContent = m.tau.toFixed(3).replace(/0$/, '');
+}
+function closeMol() {
+  if (!mol) return;
+  mol.sim.stop(); mol = null; document.body.classList.remove('drilled'); hideTip();
+  molCanvas.dataset.rows = molCanvas.dataset.bonds = ''; dirty = true;
+}
+$('molbar').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || !mol) return;
+  if (b.id === 'molback') return closeMol();
+  const c = b.parentNode.dataset.c;
+  if (c === 'k') { mol.k = +b.dataset.v; bond(); syncMolbar(); }
+  if (c === 'reach') drill({ card: mol.source.card, reach: +b.dataset.v }, mol.title);
+});
+$('moltau').addEventListener('input', e => { if (!mol) return; mol.tau = +e.target.value; bond(); syncMolbar(); });
+$('drill').onclick = () => { if (looking >= 0) drillCard(looking); };
+
+// The molecule's own view: it fits itself to the free part of the window until you move it.
+const molZoom = d3.zoom().scaleExtent([0.2, 8]).on('zoom', e => { if (!mol) return; mol.T = e.transform; if (e.sourceEvent) mol.touched = true; molDirty = true; });
+d3.select(molCanvas).call(molZoom).on('dblclick.zoom', null);
+const mx = n => mol.T.applyX(n.x), my = n => mol.T.applyY(n.y);
+function fitMol() {
+  const m = mol, v = view(); let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+  m.nodes.forEach(n => { x0 = Math.min(x0, n.x); x1 = Math.max(x1, n.x); y0 = Math.min(y0, n.y); y1 = Math.max(y1, n.y); });
+  const top = 96, bottom = $('molbar').offsetHeight + 56, w = v.x1 - v.x0 - 190, h = v.y1 - v.y0 - top - bottom;
+  const k = Math.min(2.2, w / Math.max(x1 - x0, 60), h / Math.max(y1 - y0, 60));
+  m.T = d3.zoomIdentity.translate((v.x0 + v.x1) / 2 - 20, v.y0 + top + h / 2).scale(k).translate(-(x0 + x1) / 2, -(y0 + y1) / 2);
+  molCanvas.__zoom = m.T; m.fitted = true;
+}
+function drawMol() {
+  const m = mol; if (!m.fitted && !m.touched) fitMol();
+  mctx.setTransform(DPR, 0, 0, DPR, 0, 0); mctx.clearRect(0, 0, W, H);
+  const hot = m.hover >= 0 ? m.hover : looking !== selected ? m.nodes.findIndex(n => n.row === looking) : -1, near = new Set();
+  // bonds: the more alike, the brighter and thicker
+  mctx.strokeStyle = '#e3c56b';
+  m.bonds.forEach(b => { const a = m.nodes[b.source], c = m.nodes[b.target], mine = hot === b.source || hot === b.target;
+    if (mine) { near.add(b.source); near.add(b.target); }
+    const t = Math.max(0, Math.min(1, (b.s - 0.85) / 0.14));
+    mctx.globalAlpha = mine ? 0.95 : hot >= 0 ? 0.14 : 0.22 + t * 0.5; mctx.lineWidth = mine ? 1.8 : 0.7 + t * 1.3;
+    mctx.beginPath(); mctx.moveTo(mx(a), my(a)); mctx.lineTo(mx(c), my(c)); mctx.stroke(); });
+  // atoms: the card's star, as on the sky
+  mctx.globalCompositeOperation = 'lighter';
+  m.nodes.forEach(n => { const d = cards[n.row], r = (5 + d.pop * 7) * Math.min(1.5, Math.max(0.7, m.T.k)), s = r * 4.2;
+    mctx.globalAlpha = hot >= 0 && !near.has(n.i) && n.i !== hot ? 0.35 : 1;
+    mctx.drawImage(sprite(d.col), mx(n) - s / 2, my(n) - s / 2, s, s); });
+  mctx.globalCompositeOperation = 'source-over'; mctx.globalAlpha = 1;
+  // rings: where you stand, and what you are looking at
+  m.nodes.forEach(n => { if (n.row !== selected && n.row !== looking) return;
+    mctx.strokeStyle = n.row === selected ? '#e3c56b' : '#efe6cf'; mctx.lineWidth = 1; mctx.beginPath(); mctx.arc(mx(n), my(n), 13, 0, 6.283); mctx.stroke(); });
+  // names: the hot card and what it is bonded to first, then the most bonded, wherever there is room
+  const placed = [], byWeight = m.nodes.slice().sort((p, q) => (q.i === hot) - (p.i === hot) || near.has(q.i) - near.has(p.i) || (q.row === selected) - (p.row === selected) || q.deg - p.deg || cards[q.row].pop - cards[p.row].pop);
+  mctx.textAlign = 'left'; mctx.textBaseline = 'middle'; mctx.shadowColor = '#000'; mctx.shadowBlur = 8;
+  byWeight.forEach(n => { const x = mx(n) + 11, y = my(n), big = n.i === hot || n.row === selected;
+    if (x < -40 || y < 70 || x > W || y > H) return;
+    if (!big && placed.some(p => Math.abs(p[1] - y) < 16 && Math.abs(p[0] - x) < 120)) return;
+    placed.push([x, y]);
+    mctx.font = (big ? '20px ' : '15px ') + 'Instrument Serif, Georgia, serif';
+    mctx.fillStyle = n.row === selected ? '#e3c56b' : '#efe6cf'; mctx.globalAlpha = hot >= 0 && !near.has(n.i) && n.i !== hot ? 0.3 : big ? 1 : 0.85;
+    mctx.fillText(cards[n.row].n, x, y); });
+  mctx.shadowBlur = 0; mctx.globalAlpha = 1;
+}
+(function molLoop() { if (mol && molDirty) { molDirty = false; drawMol(); } requestAnimationFrame(molLoop); })();
+function molPick(x, y) { let best = -1, bd = 20 * 20;
+  mol.nodes.forEach(n => { const d = (mx(n) - x) ** 2 + (my(n) - y) ** 2; if (d < bd) { bd = d; best = n.i; } }); return best; }
+// In the molecule as on the sky: the pointer shows a card, a click looks at it, a second click travels.
+molCanvas.addEventListener('pointermove', e => { if (!mol || e.pointerType !== 'mouse') return;
+  const h = molPick(e.clientX, e.clientY); if (h !== mol.hover) { mol.hover = h; molDirty = true; }
+  molCanvas.style.cursor = h >= 0 ? 'pointer' : 'grab';
+  h >= 0 && mol.nodes[h].row !== looking ? showTip(mol.nodes[h].row, e.clientX, e.clientY) : hideTip(); });
+molCanvas.addEventListener('mouseleave', () => { if (mol) { mol.hover = -1; molDirty = true; } hideTip(); });
+let molDown = null;
+molCanvas.addEventListener('pointerdown', e => { molDown = [e.clientX, e.clientY]; });
+molCanvas.addEventListener('pointerup', e => { if (!mol || !molDown || Math.hypot(e.clientX - molDown[0], e.clientY - molDown[1]) > 6) return;
+  const h = molPick(e.clientX, e.clientY); if (h < 0) { if (looking !== selected) look(selected); molDirty = true; return; }
+  const row = mol.nodes[h].row;
+  if (selected < 0) { molKeep = true; select(row); molKeep = false; }       // nothing stood on yet: stand here, stay in the figure
+  else if (row === looking && row !== selected) arrive(row);                 // a second click travels, and leaves the figure
+  else lookInMol(row);
+  molDirty = true; });
+function lookInMol(row) { looking = row; hideTip(); ghost = []; show(row); if (row !== selected) $('drawer').querySelector('.scroll').scrollTop = 0; }
+
 // ── routes ──────────────────────────────────────────────────────────────
 // THE WAY BETWEEN TWO CARDS is the shortest chain in which each card reads like the next: a walk
 // along "reads alike" lines, taken in either direction. Every card can reach every other this way;
@@ -844,6 +1061,7 @@ function showTheWay() {
 }
 function back() { if (trail.length < 2) return; trail.pop(); select(trail[trail.length - 1].row, true); }
 function deselect() {
+  if (mol) closeMol();
   selected = looking = -1; lit = []; web = []; ghost = []; $('drawer').classList.remove('on', 'tall'); document.body.classList.remove('held'); dirty = true;
   address();
 }
@@ -1087,6 +1305,8 @@ addEventListener('keydown', e => {
   if (e.key === '/') { e.preventDefault(); q.focus(); }
   if (e.key === 'f') togglePanel();
   if (e.key === 'Escape' && $('fpanel').classList.contains('on')) return togglePanel(false);
+  if (e.key === 'Escape' && mol) return looking !== selected ? look(selected) : closeMol();
+  if (e.key === 'd' && selected >= 0 && !mol) drillCard(selected);
   if (e.key === 'Escape') looking !== selected ? look(selected) : selected >= 0 ? deselect() : home();
   if (selected >= 0 && (e.key === 'ArrowDown' || e.key === 'ArrowUp') && lit.length) {   // look round the constellation
     e.preventDefault(); const at = lit.findIndex(l => l.row === looking), step = e.key === 'ArrowDown' ? 1 : -1;

@@ -853,6 +853,8 @@ REGIONS_ABILITY_PATH = DATA_DIR / "regions_ability.json"
 SKY_PATH = DATA_DIR / "sky_ability.json"
 # The public viewer's card file (export/viewer_cards.py): the six fields it draws.
 VIEWER_CARDS_PATH = DATA_DIR / "viewer_cards.json"
+#: The public viewer's embedding: the function space as int8, for bonds inside any set of cards.
+VIEWER_EMBEDDING_PATH = DATA_DIR / "viewer_embedding.bin"
 SKY_BLEND = 0.8          # 0 = PaCMAP's own shape, 1 = a perfectly even ellipse
 SKY_ASPECT = 1.5         # the target ellipse's width over its height: a wide screen
 SKY_ITERS = 400          # slides; the layout stops changing visibly well before this
