@@ -92,11 +92,12 @@ The viewer is live at **https://seanmacrae.com/manamap/**. Checked from outside 
   every address on manamap.seanmacrae.com to https://seanmacrae.com/manamap/ (301). The
   record still names `macrae.github.io` as its target; nothing reaches it.
 
+- **http redirects to https.** "Always Use HTTPS" was switched on for the whole zone on
+  2026-12-10 (SSL/TLS, Edge Certificates), on Sean's word. Checked: every http address on
+  the apex, `www` and the old subdomain ends at its https address with no loop.
+
 Still open:
 
-- **http is served, not redirected.** `http://seanmacrae.com/manamap/` answers 200. "Always
-  Use HTTPS" is a zone setting that covers the whole domain, so it is Sean's call with the
-  portfolio.
 - **A private preview.** The site's requirements want staging behind a sign-in. Cloudflare
   Access on the Worker's preview URLs is a dashboard step for Sean.
 
