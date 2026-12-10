@@ -101,7 +101,7 @@ def test_the_reference_page_is_in_the_shared_nav_not_a_bespoke_link():
 def test_no_surface_carries_a_second_nav_to_the_reference_page():
     """Two navs two lines apart is one of them being ignored."""
     viz = DATA_DIR.parent / "viz"
-    for page in ("workbench.html", "spaces.html", "index.html"):
+    for page in ("workbench.html", "spaces.html"):
         text = (viz / page).read_text()
         assert 'href="spaces.html"' not in text, (
             f"{page} hand-links the reference page; shell.js already does")

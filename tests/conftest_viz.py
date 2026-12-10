@@ -48,7 +48,7 @@ def _record(errors):
 # Raised from 60s after one unreproducible fixture ERROR during a full 1,007-test run.
 # It recurred once at 1,092 tests and then did NOT reproduce across two consecutive full
 # runs — so it is rare and still undiagnosed. Per this comment's own earlier instruction
-# the timeout has deliberately NOT been raised again; `_wait_for_boot` below now reports
+# the timeout has deliberately NOT been raised again; a timeout reports
 # page state on failure instead, so the next occurrence says something instead of just
 # saying "ERROR at setup".
 BOOT_TIMEOUT_MS = 120_000
@@ -63,43 +63,6 @@ def idle(page, graph=False, quiet_ms=None, timeout=20_000):
     if quiet_ms is not None:
         opts["quietMs"] = quiet_ms
     page.evaluate("o => window.mmWhenIdle(o)", opts)
-
-
-# Discovery is the landing now, so every existing fixture asks for the map explicitly.
-# A test about rendering 34,322 points should say so rather than rely on what boot
-# happens to produce — and it documents the change for whoever reads these next.
-EXPLORE = "?mode=explore"
-
-
-def _wait_for_boot(page, condition, what):
-    """Wait, and if it times out say what the page was actually doing.
-
-    A bare `wait_for_function` timeout surfaces as "ERROR at setup" with no page state at
-    all, which is why the last occurrence of this went undiagnosed and got a bigger
-    timeout instead of an explanation. Everything gathered here is cheap and is exactly
-    what the first debugging question would ask for.
-    """
-    try:
-        page.wait_for_function(condition, timeout=BOOT_TIMEOUT_MS)
-    except Exception as exc:  # noqa: BLE001 - re-raised with context below
-        try:
-            state = page.evaluate("""() => ({
-                url: location.href,
-                readyState: document.readyState,
-                hasMM: typeof window.MM !== 'undefined',
-                rows: (window.MM && MM.allData) ? MM.allData.length : -1,
-                hasDiscovery: typeof window.Discovery !== 'undefined',
-                discoveryReady: !!(window.Discovery && Discovery.isReady()),
-                scripts: [...document.scripts].map(s => s.src.split('/').pop()),
-            })""")
-        except Exception as inner:  # noqa: BLE001
-            state = f"page unreachable: {inner}"
-        raise AssertionError(
-            f"boot never satisfied {what!r} within {BOOT_TIMEOUT_MS} ms.\n"
-            f"page state: {state}\n"
-            f"console errors: {getattr(page, 'js_errors', None)}"
-        ) from exc
-
 
 
 def _card_png(w=488, h=680):

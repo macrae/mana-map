@@ -744,7 +744,6 @@ def browser():
 # Discovery is the landing now, so every existing fixture asks for the map explicitly.
 # A test about rendering 34,322 points should say so rather than rely on what boot
 # happens to produce — and it documents the change for whoever reads these next.
-EXPLORE = "?mode=explore"
 
 
 

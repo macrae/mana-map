@@ -2114,7 +2114,7 @@ def main(args=None):
     base = f"http://{HOST}:{port}"
     print(f"manamap serve — {httpd.server_address[0]}:{httpd.server_address[1]}")
     print(f"  workbench  {base}/viz/workbench.html")
-    print(f"  atlas      {base}/viz/index.html")
+    print(f"  map        {base}/viz/map.html")
     print(f"  api        {base}/api/   ({len(ENDPOINTS)} commands, local only)")
     print("\n  The deployed site has no /api — Build shows its static half there,")
     print("  and says so rather than failing quietly.")

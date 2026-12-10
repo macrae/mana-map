@@ -80,8 +80,6 @@ def main(args):
         if ref["unresolved"]:
             print(f"  not in the corpus: {', '.join(ref['unresolved'][:5])}")
         print(f"  wrote {ref['path']}")
-        print(f"  open  http://localhost:8000/viz/index.html?ref={ref['slug']}")
-        print("  then Keep the cards you want — they go to your library.")
         return
 
     # stdout is the answer; the progress went to stderr on the way here.

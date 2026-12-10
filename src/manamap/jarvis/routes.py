@@ -182,10 +182,10 @@ ROUTES['proxies'] = Route(
 ROUTES['watch'] = Route(
     key='watch',
     says='**What he\'s watching** ("show me the candidates")',
-    does='`manamap pilot watch <slug> list`, plus the review grid: `viz/index.html?mode=build&deck=<slug>`, then pick the set. Marks made there land in `watchlist.json`.',
+    does='`manamap pilot watch <slug> list`; a verdict is `watch <slug> mark <SET> "<card>" <verdict>`. Marks land in `watchlist.json`.',
     tier='S',
     patterns=('\\bcandidates\\b', '\\bwatch ?list\\b', '\\bwatching\\b'),
-    plan=('watch <slug> list', 'viz/index.html?mode=build&deck=<slug>'),
+    plan=('watch <slug> list', 'watch <slug> mark <SET> "<card>" <verdict>'),
     agents=(),
     never=(),
 )

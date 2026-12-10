@@ -150,7 +150,7 @@ def main(space=None):
         print(f"\n  Skipping ability projection ({ABILITY_EMBEDDINGS_PATH} not found)")
 
     print(f"\nTo view: python -m http.server 8000")
-    print(f"  Then open http://localhost:8000/viz/index.html")
+    print(f"  Then open http://localhost:8000/viz/map.html")
 
 
 if __name__ == "__main__":
