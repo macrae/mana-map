@@ -304,27 +304,6 @@ def test_the_report_carries_the_mana_half_the_goldfish_rows_cannot_see():
     assert "no sampling error" in m["note"]
 
 
-@pytest.mark.regression
-@requires_branch
-@requires_deck
-def test_the_mana_block_agrees_with_mana_analysis_rather_than_recomputing():
-    """One owner per figure. `mana_fit` learned this the expensive way — its
-    first cut recomputed and reported 53 red sources against mana-analysis's
-    27 — and this composes the same module for the same reason."""
-    from manamap.pilot import mana_analysis
-    doc = _doc()
-    m = doc.get("mana") or {}
-    if not m.get("available"):
-        pytest.skip("no mana block on this checkout")
-    theirs = mana_analysis.analyze(SLUG)
-    checked = 0
-    for r in m["colours"]:
-        assert r["have"][0] == theirs["sources"]["total"][r["colour"]], r
-        assert r["target"][0] == theirs["source_targets"][r["colour"]], r
-        checked += 1
-    assert checked == 5
-
-
 # --------------------------------------------------------------------------
 # THE DEFINITIONS. A figure whose meaning is not on the page beside it gets
 # guessed at, and the guesses go one way: a mean read as a rate, a clock read

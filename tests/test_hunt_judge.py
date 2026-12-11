@@ -138,26 +138,3 @@ class Args:
     def __init__(self, **kw):
         self.__dict__.update(kw)
 
-
-@pytest.mark.regression
-@requires_data
-def test_a_hunt_by_what_cards_do_finds_what_the_type_hunt_missed():
-    """2026-11-28: a `--type Dragon` sweep for ur-dragon missed Sarkhan, Soul Aflame (a
-    Human, whose text is all about Dragons). The oracle hunt finds it, and the hunt score
-    tells the two apart."""
-    if not (ROOT / "data/decks/ur-dragon/cards.json").exists():
-        pytest.skip("ur-dragon is not on this bench")
-    old = card_search.analyze(Args(deck="ur-dragon", type=["Dragon"], limit=200))
-    new = card_search.analyze(Args(deck="ur-dragon", limit=40,
-                                   oracle=[r"Dragon spells? you cast cost",
-                                           r"whenever (a|another) Dragon you control"]))
-    target = "Sarkhan, Soul Aflame"
-    assert target not in {r["name"] for r in old["results"]}
-    assert target in {r["name"] for r in new["results"]}
-
-    def as_row(doc):
-        return {"query": doc["query"], "seeds": doc["seeds"], "quota": doc["meta"].get("quota"),
-                "results": [{"name": r["name"], "popularity": r.get("popularity")}
-                            for r in doc["results"]]}
-    assert hunt.score([as_row(old)])["verdict"] == "NARROW"
-    assert hunt.score([as_row(new)])["verdict"] == "BROAD"

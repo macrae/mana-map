@@ -1,0 +1,128 @@
+{
+  "targets": [
+    {
+      "label": "Ramp or fixing drawn",
+      "need": [
+        {
+          "any_of": [
+            "Arcane Signet",
+            "Atzocan Seer",
+            "Drover of the Mighty",
+            "Faeburrow Elder",
+            "Hulking Raptor",
+            "Intrepid Paleontologist",
+            "Ixalli's Lorekeeper",
+            "Knight of the Stampede",
+            "Nature's Lore",
+            "Otepec Huntmaster",
+            "Regal Behemoth",
+            "Selvala, Heart of the Wilds",
+            "Skyshroud Claim",
+            "Sol Ring",
+            "Three Visits"
+          ]
+        }
+      ],
+      "required": true,
+      "_required_note": "Marked 2026-09-20 on the engine model's recommendation: among DRAWN components it is the only thing the deck cannot function without, because everything else is a payoff that matters only once Gishath connects, and Gishath himself is in the command zone and so can never be a target. CAUTION, carried from the model: the group assembles at 0.910, so the split it creates is near-degenerate, and this repo deleted the engine-lift measure precisely because a figure split by an AUTHORED flag is not evidence. Read it as a declaration of what matters, not as a lift."
+    },
+    {
+      "label": "Cost reducer or cheat-into-play drawn",
+      "need": [
+        {
+          "any_of": [
+            "Huatli, Poet of Unity // Roar of the Fifth People",
+            "Knight of the Stampede",
+            "Natural Order",
+            "Otepec Huntmaster",
+            "Urza's Incubator"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Dinosaur payoff drawn (per-dino trigger engine)",
+      "need": [
+        {
+          "any_of": [
+            "Curious Altisaur",
+            "Garruk's Uprising",
+            "Pantlaza, Sun-Favored",
+            "Quartzwood Crasher",
+            "Regisaur Alpha",
+            "Roaming Throne"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "The Gishath connection kit (haste or evasion for the 7/6)",
+      "need": [
+        {
+          "any_of": [
+            "Berserkers' Onslaught",
+            "Kessig Wolf Run",
+            "Knight of the Stampede",
+            "Otepec Huntmaster",
+            "Overwhelming Stampede",
+            "Palani's Hatcher",
+            "Regisaur Alpha"
+          ]
+        }
+      ],
+      "route": "the connection"
+    },
+    {
+      "label": "Enrage engine drawn",
+      "need": [
+        {
+          "any_of": [
+            "Wrathful Raptors"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Protection held for the board",
+      "need": [
+        {
+          "any_of": [
+            "Akroma's Will",
+            "Heroic Intervention",
+            "Flawless Maneuver",
+            "Boros Charm",
+            "Eerie Interlude"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "THE ONE-SIDED APOCALYPSE (stack 004): Blasphemous Act + Temple Altisaur",
+      "need": [
+        {
+          "any_of": [
+            "Blasphemous Act"
+          ]
+        },
+        {
+          "any_of": [
+            "Temple Altisaur"
+          ]
+        }
+      ],
+      "route": "one-sided wipe"
+    }
+  ],
+  "model_combat": true,
+  "model_treasures": true,
+  "_note_2026_09_11": "Paper list v1.0.0 checked in: departed cards dropped from every any_of group; Knight of the Stampede joins the cost-reducer group; model_combat and model_treasures declared ON for the tuning pass (33 combat cards and Bonehoard Dracosaur were DARK).",
+  "model_draw": true,
+  "model_commander_combat_reveal": {
+    "type": "Dinosaur",
+    "connects_per_attack": 0.7,
+    "source": "sim/sythis-enchantress-vs-jarad-graveyard-vs-abaddon-n40-432faa65 (V3, 40 games): Gishath assigned to attack 60 times, the reveal trigger resolved 42 times = 0.70 per attack, read 2026-09-11 from the logs' `Combat: … assigned … to attack` and `Resolve Stack: Whenever Gishath` lines"
+  },
+  "_route_note": "Routes marked 2026-09-21. `required` alone left `engine.any_route_by_turn` present with no rate cell, which fails validate-diagnostic — the figure needs at least one ROUTE to count as a union. The two marked are the deck's real alternative kills: the one-sided wipe (stack 004, Blasphemous Act plus Temple Altisaur) and the connection kit that gets the 7/6 through so the reveal fires at all.",
+  "_jurassic_v1_note": "REPAIRED 2026-11-06 after jurassic-v1 merged as v1.2.0, by oracle text: the cut names removed from every group (Descendants' Path, Belbe's Portal, Monster Manual, Rogue's Passage, Trapjaw Tyrant and the rest). Ramp: Atzocan Seer, Drover of the Mighty, Faeburrow Elder, Intrepid Paleontologist, Ixalli's Lorekeeper (Dinosaur-only mana), Three Visits. Cheat-into-play: Natural Order. Dinosaur payoff: Roaming Throne (a Dinosaur's triggers twice). Connection kit: Palani's Hatcher (other Dinosaurs have haste), Berserkers' Onslaught (attackers double strike). In no group: Devil Dinosaur (a lord plus hexproof), Rydia's Return (pump or regrowth), Thrashing Brontodon and Tranquil Frillback (answers). The enrage group keeps Wrathful Raptors alone, since Trapjaw Tyrant left.",
+  "_chimil_v1_note": "2026-11-27 (study 001): branch chimil-v1 stages Chimil, the Inner Sun for Worldly Tutor. Worldly was named in no target group; Chimil joins none (its discover hits any nonland card of mana value 5 or less)."
+}

@@ -115,7 +115,9 @@ def test_merge_recomputes_the_skeleton_and_takes_prose_only(deck, monkeypatch):
 
 
 @pytest.mark.slow
-def test_every_tracked_findings_file_passes_its_gate_and_matches_a_fresh_skeleton():
+def test_every_tracked_findings_file_passes_its_gate():
+    """Well formed, not fresh: whether a committed file is CURRENT is the nightly
+    rebuild's question (2026-12-10), never a local test's."""
     files = sorted((ROOT / "data" / "decks").glob("*/sim_findings.json"))
     assert files, "no tracked sim_findings.json — the registry would name an artifact nothing writes"
     for f in files:
@@ -123,10 +125,3 @@ def test_every_tracked_findings_file_passes_its_gate_and_matches_a_fresh_skeleto
         doc = json.loads(f.read_text(encoding="utf-8"))
         errs, _ = vsf.validate(doc, slug)
         assert errs == [], (slug, errs)
-        fresh = pf.skeleton(slug)
-        for rid, run in doc["runs"].items():
-            assert rid in fresh["runs"], (slug, rid, "a run in the file that the records no longer hold")
-            got = [{k: v for k, v in x.items()} for x in fresh["runs"][rid]["findings"]
-                   if x["kind"] not in ("board_shape",)]
-            want = [x for x in run["findings"] if x["kind"] not in ("board_shape",)]
-            assert got == want, (slug, rid, "the skeleton on disk is stale — `sim-findings <slug> --write`")

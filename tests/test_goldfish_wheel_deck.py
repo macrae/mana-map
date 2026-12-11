@@ -859,11 +859,11 @@ def test_call_the_spirit_dragons_wins_with_five_dragons_one_per_colour():
     (2026-11-27). On ur-dragon with Call and black and white Dragons added, the win is ready in
     some games by turn ten; put the bug back -- the matching never reaches five -- and it never
     is. The matching is what makes a five-colour Dragon fill one colour, not five."""
-    import copy
     import re as _re
-    from manamap.pilot import card_pool, common
+    from manamap.pilot import card_pool
+    from kit import hosts
     o, P = card_pool.corpus_oracle(), card_pool.load_pool()
-    d = copy.deepcopy(common.load_deck_cards("ur-dragon"))
+    d = hosts.host("dragons")[0]
     cut = [c for c in d["cards"] if c["name"] in (
         "Boros Charm", "Chaos Warp", "Deflecting Swat", "Flawless Maneuver", "Crux of Fate")]
     adds = ["Call the Spirit Dragons", "Changeling Outcast", "Mirror Entity",
@@ -875,8 +875,7 @@ def test_call_the_spirit_dragons_wins_with_five_dragons_one_per_colour():
                   "mana_cost": P[n]["mana_cost"], "cmc": P[n]["cmc"], "colors": cols,
                   "color_identity": cols, "power": P[n].get("power"),
                   "toughness": P[n].get("toughness")})
-    clock = goldfish.run("ur-dragon", doc=d, iterations=1500, seed=7, quiet=True,
-                         _band=False)["metrics"]["clock"]
+    clock = hosts.run("dragons", d, iterations=1500)["metrics"]["clock"]
     assert clock["spirit_dragons_ready_by_turn"]["10"] > 0.01
     assert clock["kill_source_by_turn_10"].get("spirit_dragons", 0) > 0
 
@@ -1049,17 +1048,17 @@ def test_chimil_discovers_five_at_every_end_step():
     six-mana artifact by turn ten; put the bug back -- no end-step discover -- and the arms match
     (neither is cast)."""
     import copy
-    from manamap.pilot import card_pool, common
+    from manamap.pilot import card_pool
+    from kit import hosts
     ch = card_pool.corpus_oracle()["Chimil, the Inner Sun"]
-    base = common.load_deck_cards("gishath")
+    base = hosts.host("dinos")[0]
 
     def damage_by_10(text):
         d = copy.deepcopy(base)
         c = next(c for c in d["cards"] if c["name"] == "Worldly Tutor")
         c.update({"name": "Chimil", "oracle_text": text, "type_line": "Legendary Artifact",
                   "mana_cost": "{6}", "cmc": 6.0, "colors": [], "power": None, "toughness": None})
-        return goldfish.run("gishath", doc=d, iterations=3000, seed=7, quiet=True,
-                            _band=False)["metrics"]["combat"]["mean_damage_by_turn"]["10"]
+        return hosts.run("dinos", d, iterations=3000)["metrics"]["combat"]["mean_damage_by_turn"]["10"]
     assert damage_by_10(ch) > damage_by_10("") + 1
 
 
@@ -1381,11 +1380,11 @@ def test_a_land_ramp_spell_puts_a_land_onto_the_battlefield():
     """2026-11-28 (ur-dragon: Farseek, Nature's Lore, Skyshroud Claim read as nothing). Six copies of
     Rampant Growth on ur-dragon make more mana by turn five than six blanks at the same cost; put the
     bug back -- no land-ramp reader -- and they match."""
-    import copy
-    from manamap.pilot import card_pool, common
+    from manamap.pilot import card_pool
+    from kit import hosts
 
     def mana_t5(text):
-        d = copy.deepcopy(common.load_deck_cards("ur-dragon"))
+        d = hosts.host("dragons")[0]
         k = 0
         for c in d["cards"]:
             tl = c.get("type_line") or ""
@@ -1395,8 +1394,7 @@ def test_a_land_ramp_spell_puts_a_land_onto_the_battlefield():
                           "mana_cost": "{1}{G}", "cmc": 2, "colors": ["G"], "power": None,
                           "toughness": None, "layout": "normal"})
         assert k == 6
-        return goldfish.run("ur-dragon", doc=d, iterations=1500, seed=7, quiet=True,
-                            _band=False)["metrics"]["mean_available_mana_by_turn"]["5"]
+        return hosts.run("dragons", d, iterations=1500)["metrics"]["mean_available_mana_by_turn"]["5"]
     assert mana_t5(card_pool.corpus_oracle()["Rampant Growth"]) > mana_t5("Scry 1.") + 0.5
 
 
@@ -1450,11 +1448,11 @@ def test_sneak_attack_puts_a_creature_it_cannot_cast_in_with_haste():
     value 12) in ur-dragon, Sneak Attack as printed deals more damage by turn ten than the same slot
     blank; put the bug back -- no Sneak Attack reader -- and they match. Stated policy: only a
     creature next turn's mana cannot cast, {R} held before the main phase."""
-    import copy
-    from manamap.pilot import card_pool, common
+    from manamap.pilot import card_pool
+    from kit import hosts
 
     def dmg(sneak_text):
-        d = copy.deepcopy(common.load_deck_cards("ur-dragon"))
+        d = hosts.host("dragons")[0]
         k = 0
         for c in d["cards"]:
             if c["name"] == "Sneak Attack":
@@ -1473,8 +1471,7 @@ def test_sneak_attack_puts_a_creature_it_cannot_cast_in_with_haste():
                               "type_line": "Enchantment", "mana_cost": "{3}{R}", "cmc": 4,
                               "colors": ["R"], "power": None, "toughness": None, "layout": "normal"})
         assert k == 11
-        return goldfish.run("ur-dragon", doc=d, iterations=1500, seed=7, quiet=True,
-                            _band=False)["metrics"]["combat"]["mean_damage_by_turn"]["10"]
+        return hosts.run("dragons", d, iterations=1500)["metrics"]["combat"]["mean_damage_by_turn"]["10"]
     assert dmg(card_pool.corpus_oracle()["Sneak Attack"]) > dmg("Scry 1.") + 2
 
 
@@ -1483,11 +1480,11 @@ def test_sneak_attack_puts_a_creature_it_cannot_cast_in_with_haste():
 def test_breaching_dragonstorm_casts_a_free_spell_on_entry():
     """2026-11-28 (ur-dragon): Breaching Dragonstorm read as nothing. Six copies deal more damage by
     turn ten than six blank enchantments (64.1 vs 61.4); put the bug back and they match."""
-    import copy
-    from manamap.pilot import card_pool, common
+    from manamap.pilot import card_pool
+    from kit import hosts
 
     def dmg(text):
-        d = copy.deepcopy(common.load_deck_cards("ur-dragon"))
+        d = hosts.host("dragons")[0]
         k = 0
         for c in d["cards"]:
             if c["name"] == "Breaching Dragonstorm":
@@ -1501,8 +1498,7 @@ def test_breaching_dragonstorm_casts_a_free_spell_on_entry():
                           "mana_cost": "{4}{R}", "cmc": 5, "colors": ["R"], "power": None,
                           "toughness": None, "layout": "normal"})
         assert k == 5
-        return goldfish.run("ur-dragon", doc=d, iterations=1500, seed=7, quiet=True,
-                            _band=False)["metrics"]["combat"]["mean_damage_by_turn"]["10"]
+        return hosts.run("dragons", d, iterations=1500)["metrics"]["combat"]["mean_damage_by_turn"]["10"]
     assert dmg(card_pool.corpus_oracle()["Breaching Dragonstorm"]) > dmg("Scry 1.") + 1.5
 
 

@@ -223,21 +223,24 @@ def test_pricing_a_deck_correctly_moves_what_it_casts_and_not_what_it_draws(monk
     # spell takes a land out of the library, a draw spell draws, Breaching Dragonstorm exiles to a hit, and both are cast when the mana allows -- an
     # honest change to later draws that would hide a leak, not show one. ur-dragon declared
     # `model_draw` that day, so its declaration is read here with the draw channel off.
-    import json as _json
-    from manamap.config import DATA_DIR
     real_classify = goldfish.classify
     patch_model(monkeypatch, "classify",
                 lambda card, **kw: (lambda p: dict(p, tutor=False, land_ramp=None,
                                                    engine=dict(p["engine"], etb_discover_cap=0)))(
                     real_classify(card, **kw)))
-    _doc = _json.loads((DATA_DIR / "decks" / "ur-dragon" / "goldfish_targets.json").read_text())
+    # A FROZEN LIST AND ITS DECLARATION (2026-12-10): on the pilot's ur-dragon this failed
+    # the day v1.4.0 changed the list and the declaration, with no code moved.
+    from kit import hosts
+    _cards, _doc = hosts.host("dragons")
     _doc["model_draw"] = False
-    with_red = goldfish.run("ur-dragon", iterations=400, seed=7, quiet=True, _targets_doc=_doc)
+    with_red = goldfish.run("dragons", doc=_cards, iterations=400, seed=7, quiet=True,
+                            _targets_doc=_doc, _band=False)
     # Re-run with every reduction stripped: same seed, same shuffle, and the
     # ONLY difference is what things cost.
     real = goldfish.cost_reduction
     patch_model(monkeypatch, "cost_reduction", lambda *a, **k: None)
-    without = goldfish.run("ur-dragon", iterations=400, seed=7, quiet=True, _targets_doc=_doc)
+    without = goldfish.run("dragons", doc=_cards, iterations=400, seed=7, quiet=True,
+                           _targets_doc=_doc, _band=False)
 
     a = {t["label"]: t["assembled_rate"] for t in without["metrics"]["targets"]}
     b = {t["label"]: t["assembled_rate"] for t in with_red["metrics"]["targets"]}

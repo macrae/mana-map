@@ -87,7 +87,9 @@ def test_the_rebuild_pool_writes_the_serial_runs_bytes(tmp_path):
             stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True))
     files = {}
     for side, (data, proc) in runs.items():
-        out, err = proc.communicate(timeout=300)
+        # 108 s alone; over 300 s beside the rest of `make full` on eight cores (2026-12-10).
+        # The limit is there to stop a hang, never to time the machine.
+        out, err = proc.communicate(timeout=900)
         assert proc.returncode == 0, f"{side} rebuild failed:\n{err[-3000:]}"
         line = [ln for ln in out.splitlines() if ln.startswith("RESULT ")]
         assert line, f"{side}: no result\n{out[-2000:]}\n{err[-2000:]}"

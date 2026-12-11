@@ -145,8 +145,10 @@ def test_a_magnitude_axis_separates_cards_a_membership_axis_cannot(tmp_path):
     thrown away (PLAN.md, the 2026-08-27 issue), so the subject is the pinned
     list and the removals are asserted to have actually happened.
     """
-    from manamap.pilot.common import load_deck_cards
-    doc = load_deck_cards("ur-dragon")
+    # A FROZEN LIST (2026-12-10). This read the pilot's ur-dragon, and v1.4.0 cut four of
+    # the five cards below, so the test failed on a release that changed no code.
+    from kit import hosts
+    doc, declared = hosts.host("dragons")
     held = {c["name"] for c in doc["cards"]}
     names = [n for n in ("Goldspan Dragon", "Old Gnawbone", "Rapacious Dragon",
                          "Smothering Tithe", "Atsushi, the Blazing Sky")
@@ -158,7 +160,8 @@ def test_a_magnitude_axis_separates_cards_a_membership_axis_cannot(tmp_path):
         d2["cards"] = [c for c in d2["cards"] if c["name"] != name]
         # A REMOVAL THAT REMOVED NOTHING IS NOT A MEASUREMENT.
         assert len(d2["cards"]) < len(doc["cards"]), f"{name} was not removed"
-        r = diagnostic.run_on(d2, "ur-dragon", iterations=1500, quiet=True)
+        r = diagnostic.run_on(d2, "ur-dragon", iterations=1500, quiet=True,
+                              targets=declared["targets"])
         got.append(r["output"]["hoard_by_turn"]["10"]["rate"])
     assert len(set(got)) > 1, f"every removal read alike: {got}"
 
