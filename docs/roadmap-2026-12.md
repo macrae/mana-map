@@ -269,6 +269,7 @@ need it.
 - The evolution timeline (11.3, a stretch; the data exists).
 - Epic 8's chat and inline cards.
 - A hardware server.
+- **Jarvis in the background (7, 6.5, 8.2; approved 2026-12-11, the January build):** research threads on a rented Linux box, a run log with tokens, a hand-written allowance in place of the per-run ask, and threads, activity, queue and metrics panels on the board. The design and its build order are in `docs/jarvis-background.md`.
 
 **The cut line if days slip.** P1–P3 are the critical path: they are the demo. P4's slices
 drop in this order:
