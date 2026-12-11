@@ -27,35 +27,60 @@ import pytest
 FIXTURES = Path(__file__).resolve().parent.parent / "fixtures" / "decks"
 SLUG = "fixture-wheels"      # a 100-card Commander deck, on the bench (no paper lock)
 SIXTY = "fixture-sixty"      # a 60-card Modern list: the goldfish is not modelled for it
+BRANCH = "tune-v1"           # an open branch on SLUG: one swap staged and measured
+SWAP = ("Arcane Signet", "Mind Stone")
 GAMES = 300          # enough for every figure to exist; no test may assert its value
 
 _BUILD = """
-import json, sys
+import hashlib, json, sys
+from pathlib import Path
 from manamap import cli
 from manamap.pilot import goldfish
 from manamap.pilot.common import deck_dir
-slug, sixty, games = sys.argv[1], sys.argv[2], int(sys.argv[3])
-doc = goldfish.run(slug, iterations=games, seed=7, quiet=True, _band=False)
-with open(deck_dir(slug) / "goldfish_metrics.json", "w") as f:
-    json.dump(doc, f, indent=2, sort_keys=True, ensure_ascii=False); f.write("\\n")
-for argv in (["pilot", "mana-analysis", slug], ["pilot", "deck-info", slug, "--write"],
-             ["pilot", "mana-analysis", sixty], ["pilot", "deck-info", sixty, "--write"],
-             ["pilot", "build-index"]):
-    sys.argv = ["manamap", *argv]
+slug, sixty, games, branch, out, into, card = sys.argv[1:8]
+games = int(games)
+
+def pilot(*argv):
+    sys.argv = ["manamap", "pilot", *argv]
     try:
         cli.main()
     except SystemExit as e:
         if e.code not in (None, 0):
             raise
+
+doc = goldfish.run(slug, iterations=games, seed=7, quiet=True, _band=False)
+with open(deck_dir(slug) / "goldfish_metrics.json", "w") as f:
+    json.dump(doc, f, indent=2, sort_keys=True, ensure_ascii=False); f.write("\\n")
+pilot("mana-analysis", slug)
+pilot("mana-analysis", sixty)
+
+# THE BRANCH: opened and staged by the real commands. Its cards.json is the deck's with
+# the one card swapped for a frozen record, because fetching a card needs the network.
+pilot("deck-branch", slug, "new", branch, "--kind", "upgrade",
+      "--why", "a second rock that draws", "--intent", "more cards late")
+pilot("deck-branch", slug, "stage", branch, "--out", out, "--in", into, "--why", "draws a card late")
+home = deck_dir(slug, branch)
+cards = json.loads((deck_dir(slug) / "cards.json").read_text())
+record = json.loads(Path(card).read_text())
+cards["cards"] = [record if c["name"] == out else c for c in cards["cards"]]
+cards["decklist_sha256"] = hashlib.sha256((home / "decklist.txt").read_bytes()).hexdigest()
+(home / "cards.json").write_text(json.dumps(cards))
+pilot("net-change", slug, "--branch", branch, "--iterations", str(games), "--write")
+
+pilot("deck-info", slug, "--write")
+pilot("deck-info", sixty, "--write")
+pilot("build-index")
 """
 
 
 def build(root: Path, games: int = GAMES) -> Path:
     """Copy the fixture decks into `root/decks` and build their derived files there."""
     shutil.copytree(FIXTURES, root / "decks")
+    shutil.copy(FIXTURES.parent / "card_roles.json", root / "card_roles.json")
     env = dict(os.environ, MANAMAP_DATA_DIR=str(root), MANAMAP_NO_DAEMON="1",
                MANAMAP_NET_OFFLINE="1")
-    proc = subprocess.run([sys.executable, "-c", _BUILD, SLUG, SIXTY, str(games)], env=env,
+    proc = subprocess.run([sys.executable, "-c", _BUILD, SLUG, SIXTY, str(games), BRANCH, *SWAP,
+                           str(FIXTURES.parent / "cards" / "mind-stone.json")], env=env,
                           capture_output=True, text=True)
     assert proc.returncode == 0, f"the fixture bench did not build:\n{proc.stdout}\n{proc.stderr}"
     return root

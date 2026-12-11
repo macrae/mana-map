@@ -15,7 +15,10 @@ OUT, IN = "Arcane Signet", "Mind Stone"
 
 @pytest.fixture
 def loop(bench_copy, monkeypatch):
-    return Loop(bench_copy, monkeypatch, corpus={IN, "Wheel of Misfortune"})
+    """The bench's open branch already holds a study, so every count is from `loop.before`."""
+    loop = Loop(bench_copy, monkeypatch, corpus={IN, "Wheel of Misfortune"})
+    loop.before = len(loop.studies())
+    return loop
 
 
 def test_a_swap_question_goes_from_his_words_to_a_recorded_call(loop):
@@ -32,13 +35,13 @@ def test_a_swap_question_goes_from_his_words_to_a_recorded_call(loop):
     assert kept["call"]["decision"] == "approve" and kept["call"]["decided_by"] == ["pilot"]
     assert [c["agent"] for c in kept["contributions"]] == ["card-judge"]
     assert kept["facts"], "the study carries the facts it was decided on"
-    assert len(loop.studies()) == 1
+    assert len(loop.studies()) == loop.before + 1
 
 
 def test_a_reply_that_is_not_a_judgment_is_refused_and_nothing_is_kept(loop):
     with pytest.raises(Refused):
         loop.judge(reply("card-judge.not-json"))
-    assert loop.studies() == []
+    assert len(loop.studies()) == loop.before
 
 
 def test_a_judgment_that_beats_one_of_his_keeps_is_refused(loop):
@@ -56,9 +59,9 @@ def test_the_goldfish_alone_can_never_make_the_call(loop):
     loop.record(study, "card-judge", loop.judge(reply("card-judge.sound")))
     with pytest.raises(Refused):
         loop.call(study, "approve", ["goldfish"], "the numbers say so")
-    assert loop.studies() == [], "a refused call writes no study"
+    assert len(loop.studies()) == loop.before, "a refused call writes no study"
     loop.call(study, "approve", ["pilot"], "my call")
-    assert len(loop.studies()) == 1
+    assert len(loop.studies()) == loop.before + 1
 
 
 def test_a_hunt_is_scored_on_breadth_and_hands_the_judge_an_unranked_pool(loop):

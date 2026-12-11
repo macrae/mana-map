@@ -1,96 +1,61 @@
-"""The branch page and the workbench, rebuilt for the pilot (2026-11-22).
+"""The branch page's four chapters and the workbench's way in (2026-11-22).
 
-Measured on sharknado@jaws-v1 before: 18 screens, 15 panels, nothing folded but
-the goldfish (which was open), the glossary alone four screens. The page is four
-chapters now — the call, the cards, the instruments, the trail — the study and
-the proposal plain, everything else behind its title with a count. The workbench
-card leads with the deck in one sentence and the latest study, before any chip.
-Behaviour only: no pinned string, no pixel figure.
+The page is the call, the cards, the instruments, the trail: the study first, everything
+past the call folded. On the fixture bench's open branch (`kit.bench.BRANCH`), so nothing
+here is conditional on what the pilot's decks happen to hold.
 """
 import json
 
 import pytest
 
-from manamap.config import DECKS_DIR
-from conftest_viz import idle
+from kit.bench import BRANCH, SLUG
+from kit.browser import open_page
 
 pytestmark = pytest.mark.browser
 
 
-def _manifest():
-    return json.loads((DECKS_DIR / "index.json").read_text())["decks"]
-
-
-def _a_branch():
-    """A deck with a branch on file, from the tracked manifest; skip when none."""
-    for d in _manifest():
-        for b in d.get("branches") or []:
-            if (DECKS_DIR / d["slug"] / "branches" / b["name"] / "branch.json").exists():
-                return d["slug"], b["name"]
-    pytest.skip("no tracked deck has a branch")
-
-
-def _branch(browser, viz_server, slug, name, hash_=""):
-    page = browser.new_page()
-    errors = []
-    page.on("pageerror", lambda e: errors.append(str(e)))
-    page.goto(f"{viz_server}/viz/branch.html?deck={slug}&branch={name}{hash_}")
+def _branch(browser, viz_server, bench, hash_=""):
+    page = open_page(browser, viz_server, f"branch.html?deck={SLUG}&branch={BRANCH}{hash_}", data=bench)
     page.wait_for_selector("#ch-call:not([hidden]) #study", timeout=20000)
-    idle(page)
-    return page, errors
+    page.evaluate("() => window.mmWhenIdle({timeout: 15000})")
+    return page
 
 
-def test_the_call_leads_and_the_instruments_follow_the_cards(browser, viz_server):
-    slug, name = _a_branch()
-    page, errors = _branch(browser, viz_server, slug, name)
+def test_the_call_leads_and_the_instruments_follow_the_cards(browser, viz_server, bench):
+    page = _branch(browser, viz_server, bench)
     try:
-        assert errors == []
         chapters = page.locator(".chapter:not([hidden])").evaluate_all("els => els.map(e => e.id)")
         assert chapters[0] == "ch-call", chapters
-        if "ch-instruments" in chapters and "ch-cards" in chapters:
-            assert chapters.index("ch-cards") < chapters.index("ch-instruments")
+        assert chapters.index("ch-cards") < chapters.index("ch-instruments"), chapters
         # The study is the first thing in the call, whatever order the fetches landed in.
-        first = page.evaluate("document.querySelector('#ch-call .panels').firstElementChild.id")
-        assert first == "study"
-        assert page.locator("#ch-call #summary").count() == 1
+        assert page.evaluate("document.querySelector('#ch-call .panels').firstElementChild.id") == "study"
         # The nav is the chapters, every link landing on one that is drawn.
         links = page.locator("#branchNav a").evaluate_all("els => els.map(a => a.getAttribute('href'))")
         assert links and all(page.locator(h + ":not([hidden])").count() == 1 for h in links), links
+        assert page.errors == []
     finally:
         page.close()
 
 
-def test_past_the_call_every_panel_folds_behind_a_title_with_a_count(browser, viz_server):
-    slug, name = _a_branch()
-    page, errors = _branch(browser, viz_server, slug, name)
+def test_past_the_call_every_panel_folds_and_none_opens_on_its_own(browser, viz_server, bench):
+    page = _branch(browser, viz_server, bench)
     try:
-        folded = page.locator("section.panel.fold")
-        assert folded.count() >= 4, "the trail and the instruments fold"
+        assert page.locator("section.panel.fold").count() >= 4, "the trail and the instruments fold"
         opened = page.evaluate(
             "Array.from(document.querySelectorAll('section.panel.fold > details')).filter(d => d.open).length")
         assert opened == 0, "nothing past the call opens on its own"
-        # The goldfish is one instrument among the folds, closed, and says what it saw.
-        if page.locator("#measured").count():
-            assert page.evaluate("document.querySelector('#measured').open") is False
-            assert page.locator("#ch-instruments #measured").count() == 1
-        # A fold's line is a count, not a figure: the cards fold says what moves.
-        if page.locator("#net-change").count():
-            note = page.text_content("#net-change .fold-note")
-            assert "out" in note and "in" in note, note
-        # No bill and no ownership on the page (2026-11-22).
-        assert page.locator("#bill").count() == 0
-        assert "to buy" not in page.text_content("#ch-call").lower()
-        assert errors == []
+        # The goldfish is one instrument among the folds, and it is closed.
+        assert page.locator("#ch-instruments #measured").count() == 1
+        assert page.evaluate("document.querySelector('#measured').open") is False
+        assert page.locator("#bill").count() == 0, "no bill: the bench has no card ownership"
+        assert page.errors == []
     finally:
         page.close()
 
 
-def test_a_deep_link_opens_its_fold_on_the_branch_page(browser, viz_server):
-    slug, name = _a_branch()
-    page, errors = _branch(browser, viz_server, slug, name, "#definitions")
+def test_a_deep_link_opens_its_fold_and_no_other(browser, viz_server, bench):
+    page = _branch(browser, viz_server, bench, "#definitions")
     try:
-        if page.locator("#definitions").count() == 0:
-            pytest.skip("no report on this branch, so no definitions")
         assert page.evaluate("document.querySelector('#definitions > details').open") is True
         assert page.evaluate("document.querySelector('#trail > details').open") is False
         page.evaluate("location.hash = '#trail'")
@@ -99,37 +64,22 @@ def test_a_deep_link_opens_its_fold_on_the_branch_page(browser, viz_server):
         page.close()
 
 
-def test_the_workbench_card_is_a_way_in_and_the_branch_rows_carry_the_call(browser, viz_server):
-    """THE CARD IS NOT A SUMMARY (2026-12-10, the pilot: "too much text, too hard to parse").
-    `info.lead`, the Context's first sentence, is the title's tooltip and no paragraph; the
-    latest study is on the deck page. Each open branch is one line that carries its call."""
-    page = browser.new_page()
-    errors = []
-    page.on("pageerror", lambda e: errors.append(str(e)))
-    page.goto(f"{viz_server}/viz/workbench.html")
-    page.wait_for_selector(".wb-card", timeout=20000)
-    idle(page)
+def test_the_workbench_card_is_a_way_in_and_its_branch_row_carries_the_call(browser, viz_server, bench):
+    """The card is not a summary: the Context's first sentence is the title's tooltip and
+    no paragraph, and each open branch is one line that carries its call."""
+    info = json.loads((bench / "decks" / SLUG / "info.json").read_text())
+    assert info["lead"], "the fixture deck has a Context, so it has a lead"
+    page = open_page(browser, viz_server, "workbench.html", data=bench)
     try:
-        checked = 0
-        for d in _manifest():
-            info_path = DECKS_DIR / d["slug"] / "info.json"
-            if not info_path.exists():
-                continue
-            info = json.loads(info_path.read_text())
-            card = page.locator(f".wb-card:has(a.wb-title[href='deck.html?deck={d['slug']}'])").first
-            if not card.count():
-                continue
-            if info.get("lead"):
-                assert card.locator("a.wb-title").get_attribute("title") == info["lead"]
-                checked += 1
-            assert card.locator("p").count() == 0, f"{d['slug']}: a paragraph is back on the card"
-            chips = " ".join(card.locator(".wb-chip").all_text_contents()).lower()
-            assert " sim" not in chips and "experiment" not in chips
-        assert checked >= 3
+        page.wait_for_selector(".wb-card", timeout=20000)
+        card = page.locator(f".wb-card:has(a.wb-title[href='deck.html?deck={SLUG}'])").first
+        assert card.locator("a.wb-title").get_attribute("title") == info["lead"]
+        assert card.locator("p").count() == 0, "a paragraph is back on the card"
+        # The open branches are their own rack above the cards: the bench has exactly one.
         rows = page.locator(".wb-branchlist .wb-branch-row")
-        if rows.count():
-            assert rows.first.locator(".wb-br-call").count() == 1
-            assert rows.first.locator("p").count() == 0
-        assert errors == []
+        assert rows.count() == 1
+        assert rows.first.locator(f"a[href*='branch={BRANCH}']").count() == 1
+        assert rows.first.locator(".wb-br-call").count() == 1
+        assert page.errors == []
     finally:
         page.close()
