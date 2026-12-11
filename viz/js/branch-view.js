@@ -68,8 +68,11 @@
   /* AN ABSENT SECTION MUST SAY WHAT IT IS AND HOW TO GET IT. A branch with no
    * report is indistinguishable from a broken page otherwise — the defect the
    * dossier's `todo` block already exists to prevent. */
-  function absent(title, what, how) {
-    return '<section class="panel absent"><h2>' + esc(title) + '</h2>' +
+  /* `why` names WHICH absence this is (`data-absent`): no such branch, a report that
+   * would not parse, or a branch nobody has measured. Three different things to do,
+   * so a test (and a reader of the DOM) can tell them apart without the words. */
+  function absent(title, what, how, why) {
+    return '<section class="panel absent"' + (why ? ' data-absent="' + esc(why) + '"' : '') + '><h2>' + esc(title) + '</h2>' +
            '<p class="ev">' + esc(what) + '</p>' +
            (how ? '<pre class="cmd">' + esc(how) + '</pre>' : '') + '</section>';
   }
@@ -1467,7 +1470,7 @@
           document.getElementById('panels').innerHTML = absent(
             'No such branch',
             'Nothing is tracked at ' + base + '.',
-            'manamap pilot deck-branch ' + slug + ' list');
+            'manamap pilot deck-branch ' + slug + ' list', 'no-branch');
           return;
         }
         // THE SUMMARY, NOT THE AUTOMATIC NOTE. `meta.why` on a branch opened by
@@ -1481,7 +1484,7 @@
         document.getElementById('objective').innerHTML = proposalPanel(meta, slug, name);
         var unread = failed ? absent('The report could not be read',
           'A net_change.json exists but did not load (' + failed + '). This is not an unmeasured branch; re-running only replaces the file.',
-          'manamap pilot net-change ' + slug + ' --branch ' + name + ' --write') : '';
+          'manamap pilot net-change ' + slug + ' --branch ' + name + ' --write', 'unreadable') : '';
         document.getElementById('panels').innerHTML = summaryPanel(meta, nc, slug, name) + (nc
           ? (tablePanel(nc, meta) + blindSpotsPanel(nc) + manaPanel(nc) +
              forgePanel(nc) + netChangePanel(meta, nc) +
@@ -1491,7 +1494,7 @@
               'The goldfish',
               'No goldfish report yet. The study is the decision; the goldfish, when run, ' +
               'is one instrument among its facts.',
-              'manamap pilot net-change ' + slug + ' --branch ' + name + ' --write'))) +
+              'manamap pilot net-change ' + slug + ' --branch ' + name + ' --write', 'unmeasured'))) +
             '<div id="slotEvidence"></div>' + trailPanel(meta) + benchPanel(meta, slug, name) +
             '<div id="slotActions"></div>');
         arrange();
