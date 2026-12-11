@@ -701,7 +701,11 @@ window.DeckEdit = (function () {
       }
       return '<li class="de-row">' + label + btn('remove', '×', { i: i, cls: 'de-x', title: 'Take out of the tray' }) + '</li>';
     }).join('') + '</ul>';
-    out += '<p class="de-balance">' + esc(balanceLine()) + '</p>';
+    /* The counts and whether the list would be whole, as attributes: what a test reads. */
+    var bal = balance(), sp = spec();
+    var whole = bal.after == null ? '' : ((sp.exact ? bal.after === sp.size : bal.after >= sp.size) ? '1' : '0');
+    out += '<p class="de-balance" data-out="' + bal.outs + '" data-in="' + bal.ins + '" data-whole="' + whole + '">' +
+      esc(balanceLine()) + '</p>';
     out += askChangeHtml();
     return out;
   }
