@@ -9,7 +9,7 @@ import copy
 from manamap.pilot import goldfish
 from manamap.pilot.goldfish_profiles import engine_profile
 
-from conftest import requires_deck
+from conftest import requires_deck, requires_dump
 
 OSTEO = {"name": "Cheerful Osteomancer // Raise Dead", "mana_cost": "{3}{B} // {B}",
          "type_line": "Creature — Orc Warlock // Sorcery",
@@ -50,6 +50,7 @@ def _with_osteo(live):
 
 @pytest.mark.regression
 @requires_deck
+@requires_dump
 def test_a_prepared_raise_dead_returns_creature_cards_and_only_the_live_card_does():
     on, off = _with_osteo(True), _with_osteo(False)
     assert on.get("mean_regrown_by_prepared", 0) > 0.02, on

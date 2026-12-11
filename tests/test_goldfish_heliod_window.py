@@ -18,7 +18,7 @@ from manamap.pilot.common import deck_file
 from manamap.pilot.goldfish import DeclarationError
 from manamap.pilot.goldfish_profiles import window_profile
 
-from conftest import requires_deck
+from conftest import requires_deck, requires_corpus
 
 
 def _c(name, text, type_line, cmc=1, mana_cost="{1}"):
@@ -159,6 +159,7 @@ def test_a_fractional_fruition_rate_is_sampled_not_a_crash(monkeypatch):
 
 @pytest.mark.regression
 @requires_deck
+@requires_corpus
 def test_the_engine_s_output_is_measured_and_its_opponent_draw_payoffs_pay(monkeypatch):
     """The group-hug engine is reported per turn after the flip, and the window's forced draws
     pay "whenever an opponent draws" payoffs. PROVED BY REMOVING THEM: blank Consecrated

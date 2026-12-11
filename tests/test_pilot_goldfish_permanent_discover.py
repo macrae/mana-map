@@ -9,7 +9,7 @@ import pytest
 from manamap.pilot import goldfish
 from manamap.pilot.goldfish_profiles import engine_profile
 
-from conftest import requires_deck
+from conftest import requires_deck, requires_corpus
 
 CARNOSAUR = ("Trample\nWhen this creature enters, discover 5.\n{2}{R}, Discard this card: It deals 3 "
              "damage to target creature or planeswalker.")
@@ -87,6 +87,7 @@ def test_an_entry_and_pantlaza_discover_off_the_deck_s_own_dinosaurs():
 
 @pytest.mark.regression
 @requires_deck
+@requires_corpus
 def test_curator_discovers_again():
     """Curator in for Knight of the Stampede on both arms; only its line differs."""
     live = _swap_in(_chimil(), "Knight of the Stampede", "Curator of Sun's Creation")
@@ -97,6 +98,7 @@ def test_curator_discovers_again():
 
 @pytest.mark.regression
 @requires_deck
+@requires_corpus
 def test_a_cave_is_sacrificed_for_a_discover_on_spare_mana():
     """Hidden Nursery in for a Forest on both arms; the blanked arm is a tapped Forest."""
     live = _swap_in(_chimil(), "Forest", "Hidden Nursery")
