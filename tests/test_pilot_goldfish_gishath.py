@@ -159,6 +159,7 @@ def test_the_reveal_is_typed():
     assert wrong_type["commander_reveal"]["mean_bodies"] == 0
 
 
+@pytest.mark.regression
 @requires_deck
 def test_a_declaration_without_a_rate_or_source_is_refused():
     doc = json.load(open("data/decks/gishath/goldfish_targets.json"))
@@ -172,6 +173,7 @@ def test_a_declaration_without_a_rate_or_source_is_refused():
         goldfish.run("gishath", quiet=True, iterations=10, _targets_doc=bad)
 
 
+@pytest.mark.regression
 @requires_deck
 def test_gishath_reads_its_own_trigger_and_it_is_worth_something():
     """Prove by re-introducing the gap: the declared reveal removed, the
@@ -209,6 +211,7 @@ def test_a_land_mana_bonus_doubles_land_mana_next_turn():
 # ── 4. The second batch: typed entry triggers, casts that fire things, a
 #      spell that hits for power, a tutor onto the battlefield ─────────────
 
+@pytest.mark.regression
 @requires_data
 def test_a_typed_entry_trigger_names_its_type_and_a_generic_one_does_not():
     tempest = goldfish.combat_profile(_card("Dragon Tempest",
@@ -305,6 +308,7 @@ def _sim(cards, model_draw=False, iterations=200, seed=9):
     return goldfish.aggregate(rs, [], 10, False, True, model_draw)
 
 
+@pytest.mark.regression
 @requires_data
 def test_a_typed_trigger_does_not_fire_on_the_wrong_type():
     tempest = dict(_card("Tempest", "Whenever a Dragon you control enters, it deals 3 "

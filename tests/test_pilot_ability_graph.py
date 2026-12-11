@@ -196,6 +196,7 @@ def test_a_card_with_no_script_falls_back_to_the_goldfish_reader_and_says_so():
     assert cov["readers"] == {"forge": 0, "goldfish": 1, "none": 1}
 
 
+@pytest.mark.regression
 @pytest.mark.skipif(not __import__("manamap.sim.forge_cards", fromlist=["x"]).installed(),
                     reason="Forge is not installed at FORGE_HOME")
 def test_every_registry_forge_name_is_a_name_the_shipped_archive_uses():

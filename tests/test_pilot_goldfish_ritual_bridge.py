@@ -48,6 +48,7 @@ def _hands(deck, monkeypatch, blind, **kw):
             ["hand_size_by_turn"] for _ in range(200)]
 
 
+@pytest.mark.regression
 @requires_data
 def test_a_ritual_is_not_spent_on_a_wheel_the_policy_holds(monkeypatch):
     deck = _deck(("Seething Song", 20), ("Reforge the Soul", 20))
@@ -57,6 +58,7 @@ def test_a_ritual_is_not_spent_on_a_wheel_the_policy_holds(monkeypatch):
     assert read == blind, "a ritual was spent to afford a wheel the policy holds"
 
 
+@pytest.mark.regression
 @requires_data
 def test_a_ritual_is_not_spent_on_a_card_whose_colours_cannot_be_paid(monkeypatch):
     deck = _deck(("Seething Song", 20), ("Air Elemental", 20))
@@ -65,6 +67,7 @@ def test_a_ritual_is_not_spent_on_a_card_whose_colours_cannot_be_paid(monkeypatc
     assert read == blind, "a ritual was spent on a blue card with no blue source"
 
 
+@pytest.mark.regression
 @requires_data
 def test_the_control_a_ritual_still_bridges_to_a_card_it_can_buy(monkeypatch):
     """The other half, or the two tests above pass on a loop that never casts a

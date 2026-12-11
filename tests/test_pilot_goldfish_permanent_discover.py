@@ -74,6 +74,7 @@ def _swap_in(doc, out, card):
     return doc
 
 
+@pytest.mark.regression
 @requires_deck
 def test_an_entry_and_pantlaza_discover_off_the_deck_s_own_dinosaurs():
     """chimil-v1 runs Trumpeting Carnosaur and Pantlaza. Blank both: the discovers fall."""
@@ -84,6 +85,7 @@ def test_an_entry_and_pantlaza_discover_off_the_deck_s_own_dinosaurs():
     assert _discovers(live) > _discovers(off) + 0.2, (_discovers(live), _discovers(off))
 
 
+@pytest.mark.regression
 @requires_deck
 def test_curator_discovers_again():
     """Curator in for Knight of the Stampede on both arms; only its line differs."""
@@ -93,6 +95,7 @@ def test_curator_discovers_again():
     assert _discovers(live) > _discovers(off) + 0.05, (_discovers(live), _discovers(off))
 
 
+@pytest.mark.regression
 @requires_deck
 def test_a_cave_is_sacrificed_for_a_discover_on_spare_mana():
     """Hidden Nursery in for a Forest on both arms; the blanked arm is a tapped Forest."""

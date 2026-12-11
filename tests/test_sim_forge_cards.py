@@ -17,6 +17,7 @@ pytestmark = pytest.mark.skipif(not forge_cards.installed(),
                                 reason="Forge is not installed at FORGE_HOME")
 
 
+@pytest.mark.regression
 def test_the_flags_come_out_of_the_installed_engine():
     """Read from cardsfolder.zip under FORGE_HOME, so it cannot drift from the
     engine actually playing the games."""
@@ -25,6 +26,7 @@ def test_the_flags_come_out_of_the_installed_engine():
     assert forge_cards.ai_flag("Sol Ring") is None
 
 
+@pytest.mark.regression
 def test_a_double_faced_card_matches_on_either_face():
     """Forge names the file by both faces and a decklist names one. The same
     seam `_is_commander` and `deck_branch._canonical` already close."""
@@ -32,10 +34,12 @@ def test_a_double_faced_card_matches_on_either_face():
     assert forge_cards.ai_flag("Swan Song // Nonexistent") == "All"
 
 
+@pytest.mark.regression
 def test_an_unknown_card_is_absent_rather_than_flagged():
     assert forge_cards.ai_flag("Not A Real Card At All") is None
 
 
+@pytest.mark.regression
 def test_a_script_filed_under_a_misspelled_or_two_faced_name_is_still_found():
     """THE LOOKUP, NOT THE CARD (2026-10-21). Forge files Fallaji Archaeologist as
     `fallaji_archeologist.txt` and Ojer Axonil under both faces; the filename
@@ -49,6 +53,7 @@ def test_a_script_filed_under_a_misspelled_or_two_faced_name_is_still_found():
     assert forge_cards.script("Sol Ring"), "the plain path still works"
 
 
+@pytest.mark.regression
 def test_an_opponent_seat_gets_mana_values_from_the_corpus():
     """A seat with no cards.json used to read `{}`, which switched off
     held-while-castable for every opponent; the corpus answers by name now."""

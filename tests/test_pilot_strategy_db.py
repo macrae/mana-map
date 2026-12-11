@@ -96,6 +96,7 @@ def test_oversize_warning():
 # ── Data-gated: real strategy DB ─────────────────────────────────────────
 
 
+@pytest.mark.regression
 @requires_strategy
 def test_real_db_known_sections_exist():
     from manamap.pilot.common import load_strategy_db
@@ -105,6 +106,7 @@ def test_real_db_known_sections_exist():
         assert expected in sections
 
 
+@pytest.mark.regression
 @requires_strategy
 def test_real_db_aligned_and_normalized():
     from manamap.pilot.common import load_strategy_db
@@ -115,6 +117,7 @@ def test_real_db_aligned_and_normalized():
     assert np.allclose(norms, 1.0, atol=1e-3)
 
 
+@pytest.mark.regression
 @requires_strategy
 def test_real_db_all_ids_valid_and_sourced():
     from manamap.pilot.common import load_strategy_db

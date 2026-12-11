@@ -235,17 +235,20 @@ class TestGeneratedRoles:
         with open(CARD_ROLES_PATH) as f:
             return json.load(f)
 
+    @pytest.mark.regression
     def test_meets_coverage_floor(self):
         meta = self._doc()["meta"]
         assert meta["coverage"] >= ROLE_COVERAGE_TARGET, (
             f"role coverage regressed to {meta['coverage']:.1%}"
         )
 
+    @pytest.mark.regression
     def test_meets_specific_coverage_floor(self):
         """Guards against 'classify every creature as a body and call it done'."""
         meta = self._doc()["meta"]
         assert meta["specific_coverage"] >= ROLE_SPECIFIC_COVERAGE_TARGET
 
+    @pytest.mark.regression
     def test_known_cards_land_in_the_right_buckets(self):
         roles = self._doc()["roles"]
         assert "ramp:rock" in roles["Sol Ring"]

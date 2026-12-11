@@ -30,6 +30,7 @@ def _profile(name, type_line="Creature", text=None):
 
 # ── the channel exists at all ─────────────────────────────────────────────
 
+@pytest.mark.regression
 @requires_data
 def test_the_enchantress_is_read():
     """The bug: this was `unmodelled` with cast_draw 0. Re-introduce it by
@@ -51,6 +52,7 @@ def test_it_was_never_the_optional_wording():
 
 # ── the type gate, in both directions ─────────────────────────────────────
 
+@pytest.mark.regression
 @pytest.mark.parametrize("name,gate", [
     ("Mesa Enchantress", "Enchantment"),
     ("Argothian Enchantress", "Enchantment"),
@@ -64,6 +66,7 @@ def test_the_modelled_gates_carry_the_right_type(name, gate):
     assert _profile(name)["cast_draw_gate"] == gate
 
 
+@pytest.mark.regression
 @pytest.mark.parametrize("name", [
     "Whirlwind of Thought",          # "noncreature" — this model casts few
     "Reki, the History of Kamigawa",  # "legendary" — type line does not settle it
@@ -79,6 +82,7 @@ def test_a_gate_this_model_cannot_evaluate_is_refused_not_guessed(name):
     assert got["cast_draw_gate"] is None
 
 
+@pytest.mark.regression
 @requires_data
 def test_an_enchantress_does_not_draw_off_a_creature():
     """The gate is checked against the CAST card's type line at the fire site.
@@ -88,6 +92,7 @@ def test_an_enchantress_does_not_draw_off_a_creature():
     assert gate in "Legendary Enchantment — Shrine"
 
 
+@pytest.mark.regression
 @requires_data
 def test_beast_whisperer_does_not_draw_off_an_enchantment():
     gate = _profile("Beast Whisperer")["cast_draw_gate"]
@@ -98,6 +103,7 @@ def test_beast_whisperer_does_not_draw_off_an_enchantment():
 # ── the predicate, in the same commit as the channel ──────────────────────
 
 
+@pytest.mark.regression
 @requires_data
 def test_the_sweep_still_covers_what_the_comment_claims():
     """The comment says 23 of 68 modelled. If a set prints more, this fails and

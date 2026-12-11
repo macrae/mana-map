@@ -143,6 +143,7 @@ def test_duplicate_ids_are_rejected():
 
 # ── the tracked artifact ──────────────────────────────────────────────────
 
+@pytest.mark.regression
 @pytest.mark.skipif(not (DECKS_DIR / "yawgmoth-swarm" / "pending.json").exists(),
                     reason="requires the tracked decks")
 def test_yawgmoths_queued_land_swap_summarises_against_the_deck():
@@ -176,6 +177,7 @@ def test_yawgmoths_queued_land_swap_summarises_against_the_deck():
             f"{entry.get('id')} moves no card in either direction")
 
 
+@pytest.mark.regression
 @pytest.mark.skipif(not DECKS_DIR.exists(), reason="requires the tracked decks")
 def test_every_tracked_pending_file_validates():
     """A queue that fails its own validator is worse than no queue.

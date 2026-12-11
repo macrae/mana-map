@@ -52,6 +52,7 @@ def _brief(**over):
 
 # ── the entry criterion: it fires on none of the real briefs ────────────────
 
+@pytest.mark.regression
 @requires_data
 @requires_deck
 @pytest.mark.parametrize("path", sorted(glob.glob(str(ROOT / "data/decks/*/brief.json"))))
@@ -68,6 +69,7 @@ def test_every_brief_on_disk_passes(path):
     assert errors == [], f"{slug}: {errors}"
 
 
+@pytest.mark.regression
 @requires_data
 @requires_deck
 def test_the_fleet_is_not_empty():

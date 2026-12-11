@@ -44,6 +44,7 @@ def _card(name, oracle="", type_line="Creature — Human", quantity=1, **kw):
 
 # ── The citation contract ────────────────────────────────────────────────
 
+@pytest.mark.regression
 @requires_strategy
 def test_every_axis_quote_is_verbatim():
     """Every table a format can be audited against, not only Commander's."""
@@ -84,6 +85,7 @@ def test_the_by_format_table_covers_every_known_format():
     assert DECK_AXIS_TARGETS_BY_FORMAT["commander"] is DECK_AXIS_TARGETS
 
 
+@pytest.mark.regression
 @requires_strategy
 def test_archetype_and_engine_citations_are_verbatim():
     sections, _, _ = load_strategy_db()
@@ -406,6 +408,7 @@ def test_known_archetype_carries_its_citation():
 
 # ── Integration ──────────────────────────────────────────────────────────
 
+@pytest.mark.regression
 @requires_deck
 @requires_roles
 def test_audit_is_deterministic():
@@ -415,6 +418,7 @@ def test_audit_is_deterministic():
     assert first == second
 
 
+@pytest.mark.regression
 @requires_deck
 @requires_roles
 def test_audit_emits_every_axis_with_a_source():
@@ -429,6 +433,7 @@ def test_audit_emits_every_axis_with_a_source():
         assert axis["measured"]["how"], f"{axis['axis']} does not say how it measured"
 
 
+@pytest.mark.regression
 @requires_deck
 @requires_roles
 def test_audit_reports_freshness_against_the_current_decklist():
@@ -525,6 +530,7 @@ def test_a_search_effect_with_no_target_in_its_own_deck_is_reported():
         "a Forest satisfies 'Mountain or Forest'"
 
 
+@pytest.mark.regression
 @requires_deck
 def test_the_dead_search_check_stays_quiet_across_the_fleet():
     """A check that fires on correct data is worse than no check, and two earlier

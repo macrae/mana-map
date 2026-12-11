@@ -77,6 +77,7 @@ def test_the_corpus_sweep_is_locked():
     assert (inf, tox, ping) == (46, 46, 1), (inf, tox, ping)
 
 
+@pytest.mark.regression
 @requires_data
 @requires_deck
 def test_an_infect_deck_wins_on_poison_and_a_plain_deck_never_does(monkeypatch):
@@ -92,6 +93,7 @@ def test_an_infect_deck_wins_on_poison_and_a_plain_deck_never_does(monkeypatch):
     assert off["mean_kill_turn"] > c["mean_kill_turn"]
 
 
+@pytest.mark.regression
 @requires_data
 @requires_deck
 def test_a_deck_with_no_poison_source_reads_zero_not_absent():

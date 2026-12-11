@@ -139,6 +139,7 @@ def test_a_v1_file_is_refused_with_the_migration_command(synthetic_deck):  # noq
     assert len(errs) == 1 and "v1" in errs[0] and f"engine-graph {SLUG} --write" in errs[0]
 
 
+@pytest.mark.regression
 @pytest.mark.skipif(not __import__("manamap.sim.forge_cards", fromlist=["x"]).installed(),
                     reason="the record is read from Forge's card scripts")
 def test_every_tracked_engine_json_matches_a_fresh_run():

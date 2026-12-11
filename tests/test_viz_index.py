@@ -103,11 +103,13 @@ def index():
 # ── the binary decodes at all ───────────────────────────────────────────
 
 
+@pytest.mark.regression
 def test_header_is_wellformed(table):
     assert table["version"] == NEIGHBOURS_FORMAT_VERSION
     assert table["lo"] < table["hi"], "similarity range must be non-degenerate"
 
 
+@pytest.mark.regression
 def test_uint16_blocks_are_two_aligned(monkeypatch):
     """A misaligned `Uint16Array` view throws in JS at page load, far from the cause.
 
@@ -154,6 +156,7 @@ def test_uint16_blocks_are_two_aligned(monkeypatch):
     assert decode(blob)["sim_idx"].tolist() == [[0x0101] * ks] * n
 
 
+@pytest.mark.regression
 def test_row_ids_fit_the_sentinel(table):
     """34,322 < 65,535, which is what makes uint16 ids and 0xFFFF-as-empty safe."""
     assert table["n"] < NEIGHBOURS_NONE
@@ -164,6 +167,7 @@ def test_row_ids_fit_the_sentinel(table):
 # ── it says what the embeddings say ─────────────────────────────────────
 
 
+@pytest.mark.regression
 @requires_data
 def test_similar_neighbours_match_the_live_embeddings(table):
     """The round-trip. Anything else here is bookkeeping; this is the artifact."""
@@ -175,6 +179,7 @@ def test_similar_neighbours_match_the_live_embeddings(table):
         assert stored == expected, f"row {row} disagrees with the live embeddings"
 
 
+@pytest.mark.regression
 @requires_data
 def test_stored_order_is_descending_by_true_similarity(table):
     """The pre-sorted guarantee, checked against real cosines rather than the
@@ -195,6 +200,7 @@ def test_stored_order_is_descending_by_true_similarity(table):
             f"row {row} is not pre-sorted (beyond fp tie tolerance)"
 
 
+@pytest.mark.regression
 @requires_data
 def test_quantised_similarity_is_accurate_enough_for_edge_length(table):
     """uint8 over the header's range. Used for edge length only; the tolerance is
@@ -212,6 +218,7 @@ def test_quantised_similarity_is_accurate_enough_for_edge_length(table):
     assert worst < 0.01, f"quantisation error {worst:.5f} is too large for edge length"
 
 
+@pytest.mark.regression
 @requires_data
 def test_digest_matches_the_live_embeddings(table):
     """Staleness alarm.
@@ -229,6 +236,7 @@ def test_digest_matches_the_live_embeddings(table):
 # ── counts describe reality, so the UI can promise honestly ─────────────
 
 
+@pytest.mark.regression
 def test_counts_agree_with_the_slots(table):
     for name, key, k in (("similar", "sim_idx", NEIGHBOURS_K_SIMILAR),
                          ("synergy", "syn_idx", NEIGHBOURS_K_SYNERGY),
@@ -238,6 +246,7 @@ def test_counts_agree_with_the_slots(table):
         assert np.array_equal(filled, table["counts"][:, col]), f"{name} counts lie"
 
 
+@pytest.mark.regression
 def test_relation_coverage_matches_the_source_graphs(table):
     """The numbers the UI has to be honest about: everything has similar, three
     quarters have synergy, a fifth have an obsolescence entry, and a quarter have
@@ -251,6 +260,7 @@ def test_relation_coverage_matches_the_source_graphs(table):
     assert 0.20 < only_similar < 0.28
 
 
+@pytest.mark.regression
 def test_synergy_is_a_capped_list_not_a_ranking(table):
     """Every card with any synergy has exactly 10 (min = median = max). The UI must
     not imply the first partner is the best one — the graph is rule-based."""
@@ -261,6 +271,7 @@ def test_synergy_is_a_capped_list_not_a_ranking(table):
 # ── viz_index ───────────────────────────────────────────────────────────
 
 
+@pytest.mark.regression
 def test_viz_index_is_row_aligned(index):
     """Fifth member of the index invariant. Positional, like everything else."""
     import pandas as pd
@@ -271,6 +282,7 @@ def test_viz_index_is_row_aligned(index):
     assert [r["n"] for r in index[-200:]] == names[-200:]
 
 
+@pytest.mark.regression
 def test_viz_index_carries_what_the_landing_needs(index):
     """Enough to pick, filter and colour — and no oracle text, because the Scryfall
     card image already shows it and a local copy is weight nobody sees."""
@@ -281,6 +293,7 @@ def test_viz_index_carries_what_the_landing_needs(index):
     assert not any("o" in r or "t" in r for r in index[:500]), "oracle text leaked in"
 
 
+@pytest.mark.regression
 def test_viz_index_supports_the_coarse_filters(index):
     """Type, colour and CMC are the filters the landing offers, so all three must be
     populated rather than mostly blank."""
@@ -289,12 +302,14 @@ def test_viz_index_supports_the_coarse_filters(index):
     assert sum(1 for r in index if r["m"] > 0) > 25000
 
 
+@pytest.mark.regression
 def test_every_card_carries_its_set_code(index):
     """The set filter's key. A blank one is a card no set filter can ever show."""
     blank = [r["n"] for r in index if not r.get("e")]
     assert not blank, blank[:10]
 
 
+@pytest.mark.regression
 def test_first_release_is_the_cards_not_the_printings(index):
     """`f` must be the FIRST printing. Sol Ring's corpus printing is a 2026
     Commander reprint; if `f` followed the printing, a "first printed after 2026"
@@ -312,6 +327,7 @@ def sets():
         return json.load(fh)
 
 
+@pytest.mark.regression
 def test_every_set_code_resolves_and_the_counts_agree(index, sets):
     """The alignment check for this pair: `sets.json` is regenerated with
     `viz_index.json`, so a code it cannot label or a count that disagrees means
@@ -323,6 +339,7 @@ def test_every_set_code_resolves_and_the_counts_agree(index, sets):
     assert {code: v["count"] for code, v in sets.items()} == dict(counts)
 
 
+@pytest.mark.regression
 def test_sets_are_listed_newest_first(sets):
     """The picker takes the keys in order, so "show me the new set" is the top row."""
     dates = [v["released_at"] for v in sets.values()]
@@ -337,6 +354,7 @@ def flags():
         return json.load(fh)
 
 
+@pytest.mark.regression
 def test_game_changers_agree_with_the_pilots_reading(flags):
     """The browser's list and `card_pool.card_flags()` must name the SAME cards:
     the bracket engine and the page read one `game_changer` column two ways, and
@@ -350,6 +368,7 @@ def test_game_changers_agree_with_the_pilots_reading(flags):
     assert_corpus_count(len(pilot), 53, "game changers")
 
 
+@pytest.mark.regression
 def test_banned_lists_agree_with_the_pilots_legality(flags):
     """`card_pool.legality` keys front faces too (decklists carry them), so the
     comparison is on the full-name keys the corpus itself carries — the form
@@ -372,6 +391,7 @@ def test_banned_lists_agree_with_the_pilots_legality(flags):
     assert_corpus_count(flags["counts"]["banned"]["commander"], 83, "banned in Commander")
 
 
+@pytest.mark.regression
 def test_flags_describe_this_corpus(flags):
     """`counts.cards` is the row count of `cards.csv`, so a stale file — one
     built before a corpus refresh — reads as stale rather than as fewer bans."""
@@ -382,6 +402,7 @@ def test_flags_describe_this_corpus(flags):
     assert set(flags) == {"as_of", "game_changers", "banned", "counts"}
 
 
+@pytest.mark.regression
 def test_boot_payload_stays_small():
     """The whole point. If this regresses, discovery has stopped being cheaper than
     the thing it replaced."""
@@ -395,6 +416,7 @@ def test_boot_payload_stays_small():
 # ── synergy reasons ─────────────────────────────────────────────────────
 
 
+@pytest.mark.regression
 def test_the_reason_vocabulary_travels_with_the_file(table):
     """A code is useless without the codebook, and a third fetch would be friction —
     so the vocabulary rides in the file's spare header bytes."""
@@ -404,6 +426,7 @@ def test_the_reason_vocabulary_travels_with_the_file(table):
     assert len(table["vocab"]) < NEIGHBOURS_NO_REASON, "reasons no longer fit a uint8"
 
 
+@pytest.mark.regression
 def test_every_synergy_slot_carries_a_reason(table):
     """A filled synergy slot without a reason would be an edge the graph cannot
     explain, which is the entire point of the block."""
@@ -416,12 +439,14 @@ def test_every_synergy_slot_carries_a_reason(table):
     assert reasons.max() < len(table["vocab"]), "a reason code points outside the vocabulary"
 
 
+@pytest.mark.regression
 def test_empty_synergy_slots_have_no_reason(table):
     """The sentinel has to mean what it says, or a reader will label a phantom edge."""
     empty = table["syn_idx"] == NEIGHBOURS_NONE
     assert (table["syn_reason"][empty] == NEIGHBOURS_NO_REASON).all()
 
 
+@pytest.mark.regression
 @requires_data
 def test_reasons_match_the_synergy_graph(table):
     """Round-trip against the source. The block stores the FIRST reason per partner;
@@ -464,6 +489,7 @@ SCRYFALL_SET_TYPES = {
 }
 
 
+@pytest.mark.regression
 def test_build_sets_carries_the_set_type_of_its_printings():
     """Driven through the real builder: the lens reads `set_type` off sets.json."""
     import pandas as pd
@@ -484,6 +510,7 @@ def test_build_sets_carries_the_set_type_of_its_printings():
     assert sets["slz"]["set_type"] == "box"
 
 
+@pytest.mark.regression
 def test_every_set_carries_a_scryfall_set_type(sets):
     """`LENS_SET_TYPES` in mana-map.js picks the new set by this field, so every set
     must carry one Scryfall knows, and at least one release-class set must exist for

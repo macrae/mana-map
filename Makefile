@@ -29,7 +29,7 @@ PORT    ?= 8000
 PYTHON310 ?= python3.10
 
 .DEFAULT_GOAL := help
-.PHONY: jarvis nightly-install nightly-uninstall site deploy deploy-preview site-check help setup smoke impact-map regression-scoped test test-unit-isolated regression integration prepush prepush-full check-deck test-all test-browser test-fresh test-report serve artifacts clean check demo docs-sizes jobs reap
+.PHONY: jarvis nightly-install nightly-uninstall site deploy deploy-preview site-check help setup test full check-deck test-browser test-report serve artifacts clean demo docs-sizes jobs reap
 
 help:  ## Show this help
 	@grep -hE '^[a-z-]+:.*?## ' $(MAKEFILE_LIST) \
@@ -67,130 +67,57 @@ setup: $(VENV)  ## Create .venv and install everything, in the order that works
 # did not check.
 PYTEST_ARGS ?=
 
-# ── THE THREE TIERS (docs/testing.md; `tests/conftest.py` assigns them) ─────────
-# unit: no tracked data, ~1 min, the inner loop. regression: the tracked fleet and
-# corpus, every producer re-run. integration: a real browser, Forge, and the pages
-# rebuilding byte-identically. `prepush` runs the tiers the diff can break (below).
-test:  ## THE UNIT TIER: no tracked data, ~1 min — the inner loop (a bare pytest)
+# ── THE THREE COMMANDS (docs/testing.md) ────────────────────────────────────────
+# A test is fast unless its own mark says otherwise (`tests/conftest.py`). Nothing
+# chooses a subset for you: no change areas, no coverage map, no pass cache.
+#
+#   make test          every fast test: no real deck, no corpus. Before every commit.
+#   make full          before a push: the preflight, then the fast tests and the ones
+#                      that read the real decks and the corpus.
+#   make test-browser  the pages in a real browser.
+test:  ## FAST: every test that needs no real deck or corpus. Before every commit.
 	$(PYTEST) $(PYTEST_ARGS)
 
-# THE COMMIT GATE (2026-11-21). The long tier went red three times in one day on
-# things a minute finds: composed status files behind their inputs, derived deck
-# artifacts left stale by a swap, a gate failing on one deck. Those two preflights
-# run first and the unit tier after; the regression tier runs ONCE per push batch
-# (`make prepush`), never per commit. Under three minutes on eight cores.
-precommit:  ## THE COMMIT GATE: the core + the unit tests the change reaches (~25 s); restamp --check is the prepush preflight's
-	$(PY) -m manamap.check_scope precommit
-
-impact-map:  ## Rebuild the measured test-impact map (the unit tier under per-test coverage, ~2 min)
-	rm -f .pytest_cache/manamap/.coverage-impact*
-	COVERAGE_FILE=.pytest_cache/manamap/.coverage-impact $(PYTEST) --no-test-cache --cov=manamap \
-		--cov-context=test --cov-report= $(PYTEST_ARGS)
-	$(PY) -m manamap.test_impact --build .pytest_cache/manamap/.coverage-impact
-
-# The proof that the unit tier IS one: the same tests against an EMPTY data dir.
-# A unit test that fails or skips here reads tracked data and must be marked
-# `regression` (tests/test_tiers.py holds the classifier to its rules).
-test-unit-isolated:  ## The unit tier against an EMPTY data dir — proves it reads no tracked data
-	@tmp=$$(mktemp -d) && MANAMAP_DATA_DIR=$$tmp $(PYTEST) --no-test-cache -p no:cacheprovider $(PYTEST_ARGS); \
-		rc=$$?; rm -rf $$tmp; exit $$rc
-
-# Two steps: everything parallel, then the fleet regen ALONE — it writes the tracked
-# decks in place (snapshotted and restored), so nothing else may read them meanwhile.
-REGRESSION_PARALLEL := -m "regression and not regen"
-REGRESSION_SERIAL := -m regen -n0
-regression:  ## THE REGRESSION TIER: the tracked fleet + corpus, every producer re-run
-	$(PYTEST) $(REGRESSION_PARALLEL) $(PYTEST_ARGS)
-	$(PYTEST) $(REGRESSION_SERIAL) $(PYTEST_ARGS)
-
-# What `make prepush` runs: the parallel half alone. The fleet regen (~7-15 min,
-# serial) belongs to `make regression` and `prepush-full` (2026-10-09, cycle time).
-# CI does NOT run it — the test is `requires_data` and skips there; CI's determinism
-# gate is `make artifacts` + `git diff --exit-code` (docs/testing.md, 2026-10-21). The
-# model-stamp equality test rides the same `regen` marker since 2026-10-21, so a
-# model edit in the pilot's loop never reds the push: an older stamp is a state.
-smoke:  ## THE CORE: the must-never-break contracts (tests/core_contracts.py), ~20 s
-	$(PYTEST) -m "core and unit" $(PYTEST_ARGS)
-
-regression-scoped:  ## the regression tier, no regen, per-deck loops only for changed + representative decks (CI per push)
-	$(PYTEST) $(REGRESSION_PARALLEL) -k "$$($(PY) -m manamap.check_scope keyword)" $(PYTEST_ARGS)
-
-regression-prepush:  ## the regression tier WITHOUT the fleet regen (CI runs that on every push)
-	$(PYTEST) $(REGRESSION_PARALLEL) $(PYTEST_ARGS)
-
-integration:  ## THE INTEGRATION TIER: browser + Forge + the pages rebuild byte-identically
-	$(MAKE) test-browser
-	$(PYTEST) -m "integration and not browser" -n0 $(PYTEST_ARGS)
-	$(MAKE) artifacts
-	git diff --exit-code -- data/decks/ data/fleet/
-
-# SCOPED BY THE DIFF (src/manamap/check_scope.py): every TRACKED changed path lands
-# in an area — docs, decks, data, viz, agents, plugin, python — and the plan is the
-# union of the tiers those areas can break: docs -> the doc guards; a deck -> its
-# own checks; viz -> unit + browser; python -> unit + isolated + regression; the
-# harness itself (this file, pyproject, conftest, config.py, CI) or an unrecognised
-# path -> everything. Regression and browser run side by side when both are in.
-# An untracked file is never a reason. CI runs the full suite on every push.
-# Both held awake (`KEEPAWAKE`, below): a laptop that slept mid-browser-tier
-# stalled a prepush at 21% and failed it on timeouts (2026-10-10).
-prepush:  ## Before every push — the tiers the diff can break, by area (docs/testing.md)
-	$(KEEPAWAKE) $(PY) -m manamap.check_scope prepush
-
-# The escape hatch: everything, whatever the diff says. The same runner as `prepush`
-# so the regression tier and the browser suite still share the wall clock.
-prepush-full:  ## unit + its isolation proof + regression + browser, unconditionally
-	$(KEEPAWAKE) $(PY) -m manamap.check_scope full
-
-SLUG ?=
-check-deck:  ## A deck's own checks while iterating on a list: make check-deck SLUG=edgar-vampires
-	@test -n "$(SLUG)" || { echo "usage: make check-deck SLUG=<deck>"; exit 2; }
-	$(PY) -m manamap.check_scope deck $(SLUG)
-
-test-fresh:  ## unit + regression with nothing served from the cache — trust this one
-	$(PYTEST) --no-test-cache
-	$(PYTEST) --no-test-cache $(REGRESSION_PARALLEL)
-	$(PYTEST) --no-test-cache $(REGRESSION_SERIAL)
-
-# THE MEASURED REPORT (docs/testing.md). unit and regression, nothing from the
-# cache, under coverage, each recorded with `--record-run`; a failing tier still
-# records (its exit status is in the report) and `record` then exits non-zero.
-# Coverage costs time, so these walls compare only with other `test-report` walls.
-REPORT_RAW := .pytest_cache/suite-report
-# A MEASURED RUN MUST NOT SLEEP. The first report under the three tiers ran on a
-# laptop that idled into sleep at 13:27 and crawled through DarkWakes for 1h50m —
-# every wall and per-test duration would have counted the sleep. `caffeinate -i`
-# (macOS) holds the machine awake for exactly the command it wraps; elsewhere it
-# expands to nothing.
+# `not regen`: the fleet regen rewrites the tracked decks in place and runs alone
+# (`.venv/bin/pytest -m regen -n0`); the nightly CI run is where it is asked.
 KEEPAWAKE := $(if $(shell command -v caffeinate 2>/dev/null),caffeinate -i,)
-# DEFAULT: the unit tier alone, ~1-2 min — a report is something to ask for, not
-# wait on. FULL=1 adds the regression tier (both steps, ~25 min): run that in the
-# background when the baseline itself is the question.
+SLOW := -m "regression and not regen"
+full:  ## BEFORE A PUSH: the preflight, the fast tests, then the real decks and the corpus
+	$(PY) -m manamap.preflight
+	$(KEEPAWAKE) $(PYTEST) $(PYTEST_ARGS)
+	$(KEEPAWAKE) $(PYTEST) $(SLOW) $(PYTEST_ARGS)
+
+BROWSER_WORKERS ?= 4
+test-browser:  ## BROWSER: the pages driven in a real Chromium (needs `make setup`)
+	$(KEEPAWAKE) $(PYTEST) -m "browser" -n $(BROWSER_WORKERS)
+
+# Not a fourth way to run the suite: one deck's own files checked while its list moves.
+SLUG ?=
+DECK_TESTS := tests/test_pilot_tracked_artifacts_validate.py tests/test_pilot_artifact_freshness.py \
+	tests/test_pilot_deck_branch.py tests/test_pilot_validate_branch.py tests/test_pilot_deck_manifest.py \
+	tests/test_pilot_deck_versions.py tests/test_pilot_deck_status.py tests/test_pilot_deck_info.py \
+	tests/test_pilot_commit_protocol.py
+check-deck:  ## One deck's own checks while iterating on its list: make check-deck SLUG=edgar-vampires
+	@test -n "$(SLUG)" || { echo "usage: make check-deck SLUG=<deck>"; exit 2; }
+	$(PYTEST) -o addopts= -q -n auto -m "not regen" -k "$(SLUG) or not ($(shell ls data/decks | grep -v '\.' | tr '\n' ' ' | sed 's/ *$$//; s/ / or /g'))" $(DECK_TESTS)
+
+# THE MEASURED REPORT (docs/testing.md): the fast tests under coverage, every test
+# recorded; a failing run still records and `record` then exits non-zero. Coverage
+# costs time, so these walls compare only with other `test-report` walls. Held awake:
+# a laptop that slept mid-run once counted the sleep in every duration. FULL=1 adds
+# the slow tests (~25 min).
+REPORT_RAW := .pytest_cache/suite-report
 COV := COVERAGE_FILE=$(REPORT_RAW)/.coverage
-test-report:  ## The unit tier uncached + coverage -> data/test_reports/ (~2 min); FULL=1 adds regression
+test-report:  ## The fast tests under coverage -> data/test_reports/ (~3 min); FULL=1 adds the slow ones
 	rm -rf $(REPORT_RAW) && mkdir -p $(REPORT_RAW)
-	-$(COV) $(KEEPAWAKE) $(PYTEST) --no-test-cache --record-run=$(REPORT_RAW)/unit.json \
+	-$(COV) $(KEEPAWAKE) $(PYTEST) --record-run=$(REPORT_RAW)/unit.json \
 		--cov=manamap --cov-report=json:$(REPORT_RAW)/coverage-unit.json
 ifdef FULL
-	-$(COV) $(KEEPAWAKE) $(PYTEST) --no-test-cache $(REGRESSION_PARALLEL) \
-		--record-run=$(REPORT_RAW)/regression.json --cov=manamap --cov-append --cov-report=
-	-$(COV) $(KEEPAWAKE) $(PYTEST) --no-test-cache $(REGRESSION_SERIAL) \
-		--record-run=$(REPORT_RAW)/regression.regen.json \
-		--cov=manamap --cov-append --cov-report=json:$(REPORT_RAW)/coverage.json
+	-$(COV) $(KEEPAWAKE) $(PYTEST) $(SLOW) \
+		--record-run=$(REPORT_RAW)/regression.json --cov=manamap --cov-append \
+		--cov-report=json:$(REPORT_RAW)/coverage.json
 endif
 	$(PY) -m manamap.suite_report record $(REPORT_RAW)
-
-# BROWSER_WORKERS: four Chromiums alone; `prepush` passes 2 when the suite shares
-# the machine with the regression tier's `-n auto` (src/manamap/check_scope.py).
-BROWSER_WORKERS ?= 4
-test-browser:  ## The playwright suite: the behaviour core per page + the feature files (~2.5 min; needs `make setup`)
-	$(PYTEST) -m "browser" -n $(BROWSER_WORKERS)
-# The serial phase (`-m "browser and serial_only" -n0`) is gone (2026-11-22): its one test
-# was a wall-clock render budget, cut with the rest of the timing tests in the behaviour
-# core, and an empty selection exits 5. A new wall-clock test does not belong here.
-
-test-all: test-fresh test-unit-isolated integration  ## Every tier, uncached — what CI runs across its jobs
-
-check: prepush  ## Alias for `make prepush` — what to run before opening a PR
 
 serve:  ## Serve the map, the deck pages and the handbooks (PORT=8000 by default)
 	@echo "  bench     http://localhost:$(PORT)/viz/workbench.html   <- start here"

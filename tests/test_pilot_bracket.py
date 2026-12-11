@@ -293,12 +293,14 @@ class TestGoblinStorm:
             [c["name"] for c in cards if c.get("is_commander")],
         )
 
+    @pytest.mark.regression
     def test_floor_is_driven_by_the_verified_infinite(self):
         report = self._report()
         assert report["floor"] == 4
         pairs = {frozenset(c["cards"]) for c in report["two_card_infinites"]}
         assert frozenset({"Storm-Kiln Artist", "Haze of Rage"}) in pairs
 
+    @pytest.mark.regression
     def test_krenko_lines_are_excluded_not_counted(self):
         report = self._report()
         excluded = {frozenset(c["cards"]) for c in report["excluded_commander_assumption"]}
@@ -306,6 +308,7 @@ class TestGoblinStorm:
         contained = {frozenset(c["cards"]) for c in report["two_card_infinites"]}
         assert not any("Krenko, Mob Boss" in cards for cards in contained)
 
+    @pytest.mark.regression
     def test_deck_has_no_game_changers_or_land_denial(self):
         report = self._report()
         assert report["game_changers"] == []

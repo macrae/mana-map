@@ -25,6 +25,7 @@ def _prof(name):
     return goldfish.cast_token_profile({"name": name, "oracle_text": text})
 
 
+@pytest.mark.regression
 @requires_data
 def test_a_card_type_gate_is_read():
     """The bug. Re-introduce it by dropping `_CAST_TOKEN_TYPE_GATES` and this
@@ -35,6 +36,7 @@ def test_a_card_type_gate_is_read():
     assert got["power"] == 4 and got["bodies"] == 1
 
 
+@pytest.mark.regression
 @requires_data
 def test_the_commanders_subtype_gate_still_works():
     """Edgar Markov's eminence is the original caller and must not regress."""
@@ -43,6 +45,7 @@ def test_the_commanders_subtype_gate_still_works():
     assert got["subtype"] == "Vampire"
 
 
+@pytest.mark.regression
 @requires_data
 def test_a_token_this_model_cannot_size_is_floored_and_flagged():
     """Hallowed Haunting's token is 'equal to the number of SPIRITS you control'
@@ -55,6 +58,7 @@ def test_a_token_this_model_cannot_size_is_floored_and_flagged():
     assert got["scales"] is True, "and the understatement must be flagged"
 
 
+@pytest.mark.regression
 @requires_data
 def test_a_card_with_no_such_trigger_returns_none():
     assert _prof("Archon of Sun's Grace") is None    # constellation, not cast
@@ -73,6 +77,7 @@ def test_the_type_gates_are_the_same_four_as_the_draw_channel():
 # ── it must actually be cast, and actually fire ───────────────────────────
 
 
+@pytest.mark.regression
 @requires_data
 def test_the_sweep_still_finds_the_two_enchantment_gated_cards():
     """If a set prints a third, this fails and the family gets re-read."""

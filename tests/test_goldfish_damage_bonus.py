@@ -6,6 +6,8 @@ ping becomes three a discard, so a seven-card wheel is 21 to each opponent, and
 the model priced it at nothing.
 """
 
+import pytest
+
 import copy
 
 from conftest import requires_data, requires_deck
@@ -19,6 +21,7 @@ def _card(name):
     return {"name": name, "oracle_text": text, "type_line": ""}
 
 
+@pytest.mark.regression
 @requires_data
 def test_the_scopes_are_read():
     assert goldfish.damage_bonus(_card("Torbran, Thane of Red Fell")) == {"amount": 2, "scope": "red"}
@@ -26,6 +29,7 @@ def test_the_scopes_are_read():
     assert goldfish.damage_bonus(_card("Tor Wauki the Younger")) == {"amount": 1, "scope": "noncombat"}
 
 
+@pytest.mark.regression
 @requires_data
 def test_what_this_model_cannot_buy_is_refused():
     # A Class's level 3 and a Room's locked door grant nothing until bought.
@@ -47,6 +51,7 @@ def test_a_bonus_applies_to_damage_and_never_to_life_loss():
     assert goldfish.bonus_for(blue_pinger, [(1, "noncombat")], combat=True) == 0
 
 
+@pytest.mark.regression
 @requires_data
 def test_magmakin_is_one_instance_per_batch():
     """It was invisible: "deals that much damage to each opponent" had no
@@ -58,6 +63,7 @@ def test_magmakin_is_one_instance_per_batch():
     assert goldfish.event_payoffs(_card("Brallin, Skyshark Rider"))["per_discard_batch"] is False
 
 
+@pytest.mark.regression
 @requires_data
 @requires_deck
 def test_torbran_turns_brallins_ping_into_three():
@@ -96,6 +102,7 @@ def test_torbran_turns_brallins_ping_into_three():
     assert torbran > vanilla * 1.5, (vanilla, torbran)
 
 
+@pytest.mark.regression
 @requires_data
 @requires_deck
 def test_torbran_boosts_red_attackers_too():

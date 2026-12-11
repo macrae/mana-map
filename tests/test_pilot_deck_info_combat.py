@@ -59,12 +59,14 @@ def _as_deck_dir(tmp_path, doc):
     return tmp_path
 
 
+@pytest.mark.regression
 @requires_deck
 def test_the_producer_emits_a_combat_block_at_all(combat_metrics):
     assert combat_metrics["metrics"].get("combat"), (
         "model_combat produced no combat block — the rest of this file is vacuous")
 
 
+@pytest.mark.regression
 @requires_deck
 def test_every_key_deck_info_reaches_for_resolves(combat_metrics, tmp_path):
     """The bug, stated as a test: the consumer asked for three keys that the
@@ -86,6 +88,7 @@ def test_every_key_deck_info_reaches_for_resolves(combat_metrics, tmp_path):
     assert isinstance(combat["kill_turn_histogram"], dict)
 
 
+@pytest.mark.regression
 @requires_deck
 def test_the_never_key_is_named_from_the_artifact_not_hardcoded(combat_metrics, tmp_path):
     """The old key was `never_by_turn_10_pct`. GOLDFISH_MAX_TURN is a config
@@ -98,6 +101,7 @@ def test_the_never_key_is_named_from_the_artifact_not_hardcoded(combat_metrics, 
         "a combat key still hardcodes turn 10")
 
 
+@pytest.mark.regression
 @requires_deck
 def test_no_combat_block_when_the_flag_is_off(tmp_path):
     """Absent, not zeroed — the opt-in contract's whole point. Every tracked
@@ -120,6 +124,7 @@ def test_no_combat_block_when_the_flag_is_off(tmp_path):
 
 # ── Stale measurements must be marked ────────────────────────────────────────
 
+@pytest.mark.regression
 @requires_deck
 def test_a_simulation_run_on_an_older_list_is_marked_stale():
     """A run record stamps every seat's decklist sha, so a measurement made
@@ -138,6 +143,7 @@ def test_a_simulation_run_on_an_older_list_is_marked_stale():
                             != deck_info._current_sha("edgar-vampires"))
 
 
+@pytest.mark.regression
 @requires_deck
 def test_an_experiment_is_stale_only_when_NEITHER_arm_is_current():
     """An A/B compares two lists. It is still about this deck while one of them

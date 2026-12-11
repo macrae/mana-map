@@ -8,6 +8,8 @@ EVENTS for Marauding Blight-Priest; it now counts Shabraz's too, and Archangel
 spends them.
 """
 
+import pytest
+
 import copy
 
 from conftest import requires_data, requires_deck
@@ -21,6 +23,7 @@ def _card(name):
     return {"name": name, "oracle_text": text}
 
 
+@pytest.mark.regression
 @requires_data
 def test_the_gain_and_its_payoffs_are_read():
     assert goldfish.event_payoffs(_card("Shabraz, the Skyshark"))["per_draw_gain"] == 1
@@ -30,6 +33,7 @@ def test_the_gain_and_its_payoffs_are_read():
     assert goldfish.event_payoffs(_card("Brallin, Skyshark Rider"))["per_discard_gain"] == 0
 
 
+@pytest.mark.regression
 @requires_data
 def test_once_a_turn_and_paid_shapes_are_not_read_as_per_event():
     # "that many … once each turn" and a paid draw are named, not guessed.
@@ -37,6 +41,7 @@ def test_once_a_turn_and_paid_shapes_are_not_read_as_per_event():
     assert para["gain_team_counters"] == 0 and para["gain_self_counter"] == 0
 
 
+@pytest.mark.regression
 @requires_data
 @requires_deck
 def test_every_draw_is_a_gain_event_that_grows_the_board():

@@ -10,6 +10,8 @@ wanted "your … draw"), and no channel priced a permanent that deals damage at
 the start of the opponent's step. Both were staged on torbran-v1 as INVISIBLE.
 """
 
+import pytest
+
 import copy
 
 from conftest import requires_data, requires_deck
@@ -23,6 +25,7 @@ def _card(name, type_line="Enchantment"):
     return {"name": name, "oracle_text": text, "type_line": type_line}
 
 
+@pytest.mark.regression
 @requires_data
 def test_that_much_damage_at_any_target_is_one_per_card_in_one_batch():
     e = goldfish.event_payoffs(_card("Spider-Man, New Champion", "Legendary Creature"))
@@ -34,6 +37,7 @@ def test_that_much_damage_at_any_target_is_one_per_card_in_one_batch():
     assert b["per_discard_damage"] == 1 and b["per_discard_batch"] is False
 
 
+@pytest.mark.regression
 @requires_data
 def test_a_symmetric_step_draw_is_our_recurring_draw_and_their_extra_draw():
     """The 2026-10-18 sweep: 11 corpus cards say "each player's <step>, that player
@@ -64,6 +68,7 @@ def test_a_symmetric_step_draw_is_our_recurring_draw_and_their_extra_draw():
     assert goldfish.draw_profile(_card("Grafted Skullcap", "Artifact"))["recurring_draw"] == 0
 
 
+@pytest.mark.regression
 @requires_data
 def test_damage_at_the_start_of_their_step_reads_with_its_hand_condition():
     """19 corpus cards; only an unconditional one, or one whose only condition is
@@ -78,6 +83,7 @@ def test_damage_at_the_start_of_their_step_reads_with_its_hand_condition():
         assert goldfish.event_payoffs(_card(name))["per_opponent_turn_damage"] == 0, name
 
 
+@pytest.mark.regression
 @requires_data
 @requires_deck
 def test_the_turn_damage_lands_on_the_clock_and_the_seven_card_condition_waits_for_a_wheel(

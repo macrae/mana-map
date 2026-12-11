@@ -60,6 +60,7 @@ def sandbox(tmp_path, monkeypatch):
     return tmp_path
 
 
+@pytest.mark.regression
 @requires_deck
 def test_a_deck_against_itself_is_a_no_op(sandbox, paper):
     d = check_in.analyze(SLUG, paper)
@@ -68,6 +69,7 @@ def test_a_deck_against_itself_is_a_no_op(sandbox, paper):
     assert d["cards"] == 100
 
 
+@pytest.mark.regression
 @requires_deck
 def test_the_diff_is_in_copies_and_names_the_cards(sandbox, paper):
     """Counting entries instead of copies is the mistake this repo has published
@@ -79,6 +81,7 @@ def test_the_diff_is_in_copies_and_names_the_cards(sandbox, paper):
     assert d["unchanged"] == 99
 
 
+@pytest.mark.regression
 @requires_deck
 @requires_data
 def test_a_card_written_twice_is_refused(sandbox, paper):
@@ -90,6 +93,7 @@ def test_a_card_written_twice_is_refused(sandbox, paper):
     assert any("Akroma's Will" in b for b in d["blocking"])
 
 
+@pytest.mark.regression
 @requires_deck
 def test_basics_may_repeat(sandbox, paper):
     """A deck legitimately holds many Swamps; singleton does not bind them."""
@@ -99,12 +103,14 @@ def test_basics_may_repeat(sandbox, paper):
     assert not any("more than once" in b for b in d["blocking"]), d["blocking"]
 
 
+@pytest.mark.regression
 @requires_deck
 def test_the_wrong_card_count_is_refused(sandbox, paper):
     d = check_in.analyze(SLUG, paper.replace("1 Anguished Unmaking\n", ""))
     assert any("expected exactly 100" in b for b in d["blocking"])
 
 
+@pytest.mark.regression
 @requires_deck
 def test_a_maybeboard_on_a_commander_list_is_dropped_with_a_warning(sandbox, paper):
     """A Moxfield export of a Commander deck routinely carries a Maybeboard,
@@ -123,6 +129,7 @@ def test_a_maybeboard_on_a_commander_list_is_dropped_with_a_warning(sandbox, pap
     assert d["add"] == {} and d["pull"] == {}
 
 
+@pytest.mark.regression
 @requires_deck
 @requires_data
 def test_a_misremembered_name_is_refused(sandbox, paper):
@@ -132,6 +139,7 @@ def test_a_misremembered_name_is_refused(sandbox, paper):
     assert any("no card in the corpus" in b for b in d["blocking"])
 
 
+@pytest.mark.regression
 @requires_deck
 def test_a_list_with_no_commander_is_refused(sandbox, paper):
     text = "\n".join(l for l in paper.split("\n")
@@ -140,6 +148,7 @@ def test_a_list_with_no_commander_is_refused(sandbox, paper):
     assert any("no commander" in b for b in d["blocking"])
 
 
+@pytest.mark.regression
 @requires_deck
 @requires_data
 def test_a_changed_commander_warns_rather_than_refuses(sandbox, paper):
@@ -150,6 +159,7 @@ def test_a_changed_commander_warns_rather_than_refuses(sandbox, paper):
     assert not any("commander" in b for b in d["blocking"]), d["blocking"]
 
 
+@pytest.mark.regression
 @requires_deck
 def test_nothing_is_written_on_a_dry_run(sandbox, paper):
     before = (sandbox / "decklist.txt").read_text()
@@ -157,6 +167,7 @@ def test_nothing_is_written_on_a_dry_run(sandbox, paper):
     assert (sandbox / "decklist.txt").read_text() == before
 
 
+@pytest.mark.regression
 @requires_deck
 def test_apply_writes_a_canonical_list_that_round_trips(sandbox, paper):
     entries = parse_decklist(paper.replace("1 Anguished Unmaking\n", "1 Sol Ring\n"))
@@ -166,6 +177,7 @@ def test_apply_writes_a_canonical_list_that_round_trips(sandbox, paper):
     assert again["cards"] == 100
 
 
+@pytest.mark.regression
 @requires_deck
 def test_apply_preserves_printings_and_foils(sandbox, paper):
     """`fetch-deck` resolves exact printings from these; dropping them silently
@@ -176,12 +188,14 @@ def test_apply_preserves_printings_and_foils(sandbox, paper):
     assert "(M3C) 165" in written
 
 
+@pytest.mark.regression
 @requires_deck
 def test_apply_keeps_a_backup_of_what_it_replaced(sandbox, paper):
     check_in.apply(SLUG, parse_decklist(paper), run_chain=False)
     assert (sandbox / "decklist.txt.bak").exists()
 
 
+@pytest.mark.regression
 @requires_deck
 def test_reformatting_alone_cannot_manufacture_a_version(sandbox, paper):
     """`deck-history` and `deck-version` compare PARSED entries, so the canonical

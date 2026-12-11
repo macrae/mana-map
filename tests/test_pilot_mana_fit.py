@@ -15,6 +15,7 @@ from manamap.pilot import mana_fit
 SLUG = "ur-dragon"
 
 
+@pytest.mark.regression
 @requires_data
 @requires_deck
 def test_it_composes_mana_analysis_rather_than_recomputing_it():
@@ -40,6 +41,7 @@ def test_it_composes_mana_analysis_rather_than_recomputing_it():
     assert ours["lands"] == theirs["lands"]["total"]
 
 
+@pytest.mark.regression
 @requires_data
 @requires_deck
 def test_the_gap_is_have_minus_target_and_carries_its_sign():
@@ -54,6 +56,7 @@ def test_the_gap_is_have_minus_target_and_carries_its_sign():
     assert not (set(got["short"]) & set(got["over"])), "a colour is one or the other"
 
 
+@pytest.mark.regression
 @requires_data
 @requires_deck
 def test_it_only_proposes_cards_that_cover_a_colour_the_list_is_short_of():
@@ -68,6 +71,7 @@ def test_it_only_proposes_cards_that_cover_a_colour_the_list_is_short_of():
     assert checked >= 5, "no proposals at all on a deck with a known shortfall"
 
 
+@pytest.mark.regression
 @requires_data
 @requires_deck
 def test_a_card_already_in_the_list_is_never_proposed():
@@ -81,6 +85,7 @@ def test_a_card_already_in_the_list_is_never_proposed():
             assert r["name"] not in held, r["name"]
 
 
+@pytest.mark.regression
 @requires_data
 @requires_deck
 def test_more_colours_covered_outranks_fewer_and_untapped_outranks_tapped():
@@ -97,6 +102,7 @@ def test_more_colours_covered_outranks_fewer_and_untapped_outranks_tapped():
         assert r["score"] == pytest.approx(expected)
 
 
+@pytest.mark.regression
 @requires_data
 @requires_deck
 def test_a_proposal_carries_no_ownership_column():
@@ -112,6 +118,7 @@ def test_a_proposal_carries_no_ownership_column():
     assert checked >= 3
 
 
+@pytest.mark.regression
 @requires_data
 @requires_deck
 def test_a_land_feeding_a_short_colour_is_never_a_cut_however_slow_it_is():
@@ -124,6 +131,7 @@ def test_a_land_feeding_a_short_colour_is_never_a_cut_however_slow_it_is():
         assert r["why"]
 
 
+@pytest.mark.regression
 @requires_data
 @requires_deck
 def test_a_splash_names_itself_because_its_target_is_the_loudest_number():
@@ -140,6 +148,7 @@ def test_a_splash_names_itself_because_its_target_is_the_loudest_number():
         assert any("SPLASH" in n for n in doc["notes"])
 
 
+@pytest.mark.regression
 @requires_data
 @requires_deck
 def test_the_notes_refuse_to_be_read_as_a_measurement():
@@ -150,6 +159,7 @@ def test_the_notes_refuse_to_be_read_as_a_measurement():
     assert "hypergeometric" in blob.lower()
 
 
+@pytest.mark.regression
 @requires_data
 @requires_deck
 def test_it_renders_without_throwing_on_a_deck_and_on_a_branch():
@@ -163,6 +173,7 @@ def test_it_renders_without_throwing_on_a_deck_and_on_a_branch():
 
 # ── the reminder-text defect this pass found ─────────────────────────────
 
+@pytest.mark.regression
 @requires_data
 def test_reminder_text_is_not_this_cards_own_ability():
     """PROSPEROUS INNKEEPER HAS NO MANA ABILITY AT ALL. It creates a Treasure,
@@ -203,6 +214,7 @@ def test_reminder_text_is_not_this_cards_own_ability():
              oracle_text=o.get("Sol Ring", ""))) == "ramp:rock"
 
 
+@pytest.mark.regression
 @requires_data
 def test_the_reminder_fix_is_scoped_to_the_cards_the_sweep_found():
     """A PATTERN SHIPS WITH ITS SWEEP. If this count moves, something else now
@@ -232,6 +244,7 @@ def test_the_reminder_fix_is_scoped_to_the_cards_the_sweep_found():
         f"means the parser changed and the tail needs reading again.")
 
 
+@pytest.mark.regression
 @requires_data
 def test_a_land_is_credited_only_with_mana_it_can_actually_make():
     """THE COLOUR-IDENTITY FALLBACK IS GONE, and the set it was presumed to
@@ -264,6 +277,7 @@ def test_a_land_is_credited_only_with_mana_it_can_actually_make():
     assert colours("Birds of Paradise") == set("WUBRG")
 
 
+@pytest.mark.regression
 @requires_data
 def test_the_fallback_removal_is_measured_not_assumed():
     """A REMOVAL SHIPS WITH ITS SWEEP, same rule as a widening. If any land ever

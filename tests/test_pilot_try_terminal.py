@@ -1,9 +1,12 @@
 """The report a pilot reads off `manamap pilot try`, driven end to end."""
+
+import pytest
 from argparse import Namespace
 
 from conftest import requires_data, requires_deck
 
 
+@pytest.mark.regression
 @requires_data
 @requires_deck
 def test_the_terminal_report_renders(capsys):

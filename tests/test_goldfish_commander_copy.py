@@ -122,6 +122,7 @@ def test_a_plural_target_you_dont_control_is_not_fodder():
         "Singular", "Target creature you don't control gains haste. Draw a card."))
 
 
+@pytest.mark.regression
 @requires_data
 def test_the_hate_mirage_sweep_is_pinned():
     """THE SWEEP, PINNED. Old vs new over the 2026-10-11 corpus (34,888 names):
@@ -183,6 +184,7 @@ def test_a_draw_bought_with_a_discard_is_still_not_credited():
 # ── the declaration ──
 
 
+@pytest.mark.regression
 @requires_data
 @requires_deck
 def test_the_flag_is_refused_on_a_commander_without_the_ability():
@@ -213,6 +215,7 @@ def test_the_flag_is_refused_on_a_commander_without_the_ability():
                      iterations=30, seed=1, quiet=True, _band=False)
 
 
+@pytest.mark.regression
 @requires_data
 @requires_deck
 def test_the_copies_multiply_the_draw_and_the_flag_is_what_does_it():
@@ -259,6 +262,7 @@ def test_the_copies_multiply_the_draw_and_the_flag_is_what_does_it():
         f"the lift is inside the noise of a 2,000-game run: {off} -> {on}")
 
 
+@pytest.mark.regression
 @requires_data
 @requires_deck
 def test_the_copy_does_not_fire_before_the_commander_is_out():
@@ -306,6 +310,7 @@ def test_the_copy_does_not_fire_before_the_commander_is_out():
         f"the commander was never cast, so nothing may be copied: {off} -> {on}")
 
 
+@pytest.mark.regression
 @requires_data
 @requires_deck
 def test_a_lone_commander_multiplies_by_nothing():
@@ -319,6 +324,7 @@ def test_a_lone_commander_multiplies_by_nothing():
         "the copy count must exclude the commander herself")
 
 
+@pytest.mark.regression
 @requires_data
 @requires_deck
 def test_only_fodder_is_copied_and_nothing_else_is():
@@ -549,6 +555,7 @@ def test_each_of_the_three_channels_actually_fires():
             f"read and never acted on")
 
 
+@pytest.mark.regression
 @requires_data
 @requires_deck
 def test_storm_copies_count_the_spells_cast_BEFORE_it():

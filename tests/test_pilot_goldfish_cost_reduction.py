@@ -171,6 +171,7 @@ def test_subtypes_come_from_after_the_dash():
 
 # ── against the real deck ────────────────────────────────────────────────
 
+@pytest.mark.regression
 @requires_data
 @requires_deck
 def test_a_reducer_that_is_neither_rock_nor_body_still_gets_cast():
@@ -190,6 +191,7 @@ def test_a_reducer_that_is_neither_rock_nor_body_still_gets_cast():
         assert not c["is_land"]
 
 
+@pytest.mark.regression
 @requires_data
 @requires_deck
 def test_the_commander_zone_reducer_is_read_from_the_commander():
@@ -205,6 +207,7 @@ def test_the_commander_zone_reducer_is_read_from_the_commander():
     assert not any(c["name"] == "The Ur-Dragon" for c in lib)
 
 
+@pytest.mark.regression
 @requires_data
 @requires_deck
 def test_pricing_a_deck_correctly_moves_what_it_casts_and_not_what_it_draws(monkeypatch):
@@ -251,6 +254,7 @@ def test_pricing_a_deck_correctly_moves_what_it_casts_and_not_what_it_draws(monk
             > without["metrics"]["mean_bodies_by_turn"]["5"])
 
 
+@pytest.mark.regression
 @requires_data
 @requires_deck
 def test_a_deck_with_no_reducer_is_byte_identical():
@@ -268,6 +272,7 @@ def test_a_deck_with_no_reducer_is_byte_identical():
 
 # ── a dork whose output is the board ─────────────────────────────────────
 
+@pytest.mark.regression
 @requires_data
 def test_a_scaling_dork_is_seen_at_all():
     """`_TAP_ADD_RE` wants `{T}: Add <symbols>`. Bloom Tender and Faeburrow
@@ -307,6 +312,7 @@ def test_the_other_tap_abilities_the_sweep_found_stay_excluded(name, why):
     assert not got["scales_with_colors"], why
 
 
+@pytest.mark.regression
 @requires_data
 def test_the_widening_caught_two_cards_and_not_a_family():
     """A PATTERN SHIPS WITH ITS SWEEP. If this count moves, something else now
@@ -317,6 +323,7 @@ def test_the_widening_caught_two_cards_and_not_a_family():
     assert sorted(hits) == ["Bloom Tender", "Faeburrow Elder"], hits
 
 
+@pytest.mark.regression
 @requires_data
 def test_a_scaling_dork_is_priced_from_the_board_and_never_overstated():
     """SNAPSHOT AT CAST, conservative end. It counts the colours on the board
@@ -422,6 +429,7 @@ def test_a_changeling_takes_the_commanders_discount():
     assert goldfish.reduced_cost(coloured, [(1, "Dragon", True)]) == 1
 
 
+@pytest.mark.regression
 @requires_data
 def test_a_changeling_does_not_vote_on_the_decks_chosen_type():
     """A card that is all 383 creature types would add one to every count, and
@@ -434,6 +442,7 @@ def test_a_changeling_does_not_vote_on_the_decks_chosen_type():
     assert goldfish.chosen_type_for(deck) == "Dragon"
 
 
+@pytest.mark.regression
 @requires_data
 def test_the_changeling_sweep_is_scoped():
     """A PATTERN SHIPS WITH ITS SWEEP. Changelings are a closed, small set; if

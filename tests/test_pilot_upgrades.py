@@ -87,6 +87,7 @@ def test_the_pre_repair_key_still_parses():
 # against the real fleet
 # --------------------------------------------------------------------------
 
+@pytest.mark.regression
 @requires_data
 @requires_deck
 def test_every_row_carries_both_sides():
@@ -106,6 +107,7 @@ def test_every_row_carries_both_sides():
     assert checked >= 10, "the fixture deck stopped producing comparisons"
 
 
+@pytest.mark.regression
 @requires_data
 @requires_deck
 def test_the_floor_is_a_floor_and_is_reported():
@@ -117,6 +119,7 @@ def test_the_floor_is_a_floor_and_is_reported():
     assert all(r["strength"] <= upgrades.MAX_STRENGTH_IN_DATA for r in doc["swaps"])
 
 
+@pytest.mark.regression
 @requires_data
 @requires_deck
 def test_a_replacement_is_never_a_card_already_in_the_list():
@@ -129,6 +132,7 @@ def test_a_replacement_is_never_a_card_already_in_the_list():
         assert r["out"] in held, "the anchor is a card you actually run"
 
 
+@pytest.mark.regression
 @requires_data
 @requires_deck
 def test_a_replacement_is_inside_the_commanders_identity():
@@ -145,6 +149,7 @@ def test_a_replacement_is_inside_the_commanders_identity():
     assert checked >= 10
 
 
+@pytest.mark.regression
 @requires_data
 @requires_deck
 def test_a_row_says_what_the_card_does_and_nothing_about_where_it_comes_from():
@@ -161,6 +166,7 @@ def test_a_row_says_what_the_card_does_and_nothing_about_where_it_comes_from():
         upgrades.propose(SLUG, limit=5, owned_only=True)
 
 
+@pytest.mark.regression
 @requires_data
 @requires_deck
 def test_a_pile_card_with_no_comparison_is_reported_not_dropped():
@@ -176,6 +182,7 @@ def test_a_pile_card_with_no_comparison_is_reported_not_dropped():
     assert upgrades.propose(SLUG, limit=5)["pool_unmatched"] is None
 
 
+@pytest.mark.regression
 @requires_data
 @requires_deck
 def test_a_truncated_list_says_so():
@@ -187,6 +194,7 @@ def test_a_truncated_list_says_so():
                for r in doc["swaps"])
 
 
+@pytest.mark.regression
 @requires_data
 @requires_deck
 def test_the_notes_name_the_traps_and_refuse_to_be_read_as_verdicts():
@@ -198,6 +206,7 @@ def test_the_notes_name_the_traps_and_refuse_to_be_read_as_verdicts():
     assert str(upgrades.MAX_STRENGTH_IN_DATA) in blob
 
 
+@pytest.mark.regression
 @requires_data
 @requires_deck
 def test_the_flags_fire_on_the_fleet_at_the_rate_they_were_measured_at():
@@ -216,6 +225,7 @@ def test_the_flags_fire_on_the_fleet_at_the_rate_they_were_measured_at():
     assert 0 < combat < seen * 0.25, f"{combat}/{seen} newly combat-gated"
 
 
+@pytest.mark.regression
 @requires_branch
 @requires_data
 @requires_deck
@@ -231,6 +241,7 @@ def test_it_runs_against_a_branch_and_reads_the_branchs_own_list():
     assert checked >= 5
 
 
+@pytest.mark.regression
 @requires_data
 @requires_deck
 def test_the_notes_say_this_is_efficiency_and_not_impact():
@@ -247,6 +258,7 @@ def test_the_notes_say_this_is_efficiency_and_not_impact():
     assert "table-warper" in blob, "a single card CAN register; some do"
 
 
+@pytest.mark.regression
 @requires_data
 @requires_deck
 def test_the_index_does_not_propose_game_changers():

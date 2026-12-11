@@ -62,6 +62,7 @@ def _front(name):
     return (name or "").split(" // ")[0].strip().lower()
 
 
+@pytest.mark.regression
 @requires_deck
 def test_no_live_run_used_the_wrong_commander():
     """The whole fleet, every run `list_runs` can still see."""
@@ -91,6 +92,7 @@ def test_no_live_run_used_the_wrong_commander():
           "non-recursively, so a subdirectory hides them from every consumer.")
 
 
+@pytest.mark.regression
 @requires_deck
 def test_the_quarantine_is_a_real_quarantine():
     """A directory only quarantines if the discovery path cannot see into it."""
@@ -105,6 +107,7 @@ def test_the_quarantine_is_a_real_quarantine():
     assert not (quarantined & live), "a quarantined run is still being listed"
 
 
+@pytest.mark.regression
 @requires_deck
 def test_the_quarantine_says_why_it_exists():
     """A directory of moved files with no explanation gets restored by the next

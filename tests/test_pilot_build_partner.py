@@ -36,6 +36,7 @@ def test_both_commanders_render_and_both_are_counted():
         "Shabraz, the Skyshark", "Brallin, Skyshark Rider", "Windfall", "Island", "Island"]
 
 
+@pytest.mark.regression
 @requires_data
 def test_a_partner_without_the_ability_is_refused():
     """Two legendaries is not a pair; the rule that allows the second is Partner."""
@@ -50,6 +51,7 @@ def test_a_partner_without_the_ability_is_refused():
     assert build_deck.resolve_partner(df, {}, shabraz) is None
 
 
+@pytest.mark.regression
 @requires_deck
 def test_sharknado_is_a_jeskai_98_plus_two():
     plan = json.load(open(config.DECKS_DIR / "sharknado" / "build_plan.json"))

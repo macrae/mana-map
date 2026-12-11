@@ -47,6 +47,7 @@ def test_a_deck_with_no_lock_or_no_history_gets_no_block(monkeypatch):
     assert deck_info.drift_lines("x", 8) == []
 
 
+@pytest.mark.regression
 @requires_deck
 def test_the_real_dossier_computes_a_drift_without_touching_the_file():
     """End to end on a deck that HAS drift, and the lock is unchanged after."""

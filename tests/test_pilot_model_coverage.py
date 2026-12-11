@@ -433,6 +433,7 @@ def test_a_cascade_card_is_read_always_and_cast():
     assert mc.never_cast(_bare_profile(), {})
 
 
+@pytest.mark.regression
 @requires_data
 def test_an_unread_replacement_on_a_counted_resource_is_partial():
     """Torbran and Lae'zel read SEEN for months while the line that was the
@@ -486,6 +487,7 @@ _WHEELS = {"model_combat": True, "model_draw": True, "model_discard": True,
            "model_treasures": True, "model_drain": True, "model_hand_limit": True}
 
 
+@pytest.mark.regression
 @requires_data
 def test_an_equipment_hit_is_reported_as_read_where_it_is_cast():
     """FIRESHRIEKER AND MASK OF MEMORY READ INVISIBLE on sharknado while `_engine_permanent`
@@ -506,6 +508,7 @@ def test_an_equipment_hit_is_reported_as_read_where_it_is_cast():
         assert not mc.never_cast(profile, _WHEELS), key
 
 
+@pytest.mark.regression
 @requires_data
 def test_a_wheel_paid_for_with_its_own_body_is_not_dark_on_sacrifice():
     """Magus of the Wheel read DARK on sharknado's sacrifice channel. Its "Sacrifice this
@@ -519,6 +522,7 @@ def test_a_wheel_paid_for_with_its_own_body_is_not_dark_on_sacrifice():
     assert "sacrifice" in spore["possible"], spore
 
 
+@pytest.mark.regression
 @requires_data
 def test_a_flashback_wheel_is_read_by_the_wheel_path_not_recursion():
     """Echo of Eons read DARK on recursion: flashback's reminder text matches the Hogaak
@@ -532,6 +536,7 @@ def test_a_flashback_wheel_is_read_by_the_wheel_path_not_recursion():
     assert dup["state"] == "partial" and "Flashback" in dup["unread"], dup
 
 
+@pytest.mark.regression
 @requires_data
 def test_no_maximum_hand_size_is_read_cast_and_its_redirect_named():
     """Library of Leng read INVISIBLE on jaws-v1 while the draw loop cast it under

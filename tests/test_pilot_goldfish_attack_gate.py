@@ -48,6 +48,7 @@ def test_a_transformed_back_face_is_not_the_creature_that_entered():
     assert g["kind"] == "never"     # read on the FRONT face only
 
 
+@pytest.mark.regression
 @requires_data
 @requires_deck
 def test_switching_the_gate_off_gives_back_kefnets_phantom_swings(monkeypatch):
@@ -126,6 +127,7 @@ def test_the_tithe_and_the_splendor_are_read_and_the_replacement_is_not():
     assert gp.treasure_profile(hull)[1] == "unmodelled"
 
 
+@pytest.mark.regression
 @requires_data
 @requires_deck
 def test_an_opponent_who_always_pays_the_tithe_costs_the_deck_its_mana(monkeypatch):
@@ -165,6 +167,7 @@ def test_the_rituals_are_read_and_the_costly_ones_refused():
     assert r("Lightning Bolt", "Lightning Bolt deals 3 damage to any target.") is None
 
 
+@pytest.mark.regression
 @requires_data
 @requires_deck
 def test_a_ritual_is_cast_when_it_is_the_difference(monkeypatch):

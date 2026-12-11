@@ -421,6 +421,7 @@ def test_strategy_db_rebuild_does_not_invalidate(deck, monkeypatch):
 # ── Data-gated smoke ─────────────────────────────────────────────────────
 
 
+@pytest.mark.regression
 @requires_deck
 def test_real_deck_routines_resolve():
     """Every routine whose inputs a hand-built deck has must resolve cleanly.
@@ -473,6 +474,7 @@ def _run(args):
     return 0, buf.getvalue()
 
 
+@pytest.mark.regression
 @requires_deck
 def test_scan_reports_every_applicable_routine_despite_an_inapplicable_one():
     """A hand-built deck has no brief.json and never will.
@@ -489,6 +491,7 @@ def test_scan_reports_every_applicable_routine_despite_an_inapplicable_one():
     assert "stack:001" in out
 
 
+@pytest.mark.regression
 @requires_deck
 def test_scan_exit_code_ignores_inapplicable_routines():
     """N/A is neither a hit nor a miss — it must not force a spawn signal.
@@ -504,6 +507,7 @@ def test_scan_exit_code_ignores_inapplicable_routines():
     assert code != 2
 
 
+@pytest.mark.regression
 @requires_deck
 def test_explicit_routine_with_a_missing_input_still_exits_2():
     """Asked directly about a routine, a missing input is still 'stop, fix it'."""
@@ -511,6 +515,7 @@ def test_explicit_routine_with_a_missing_input_still_exits_2():
     assert code == 2
 
 
+@pytest.mark.regression
 @requires_deck
 def test_scan_json_separates_applicable_from_not():
     code, out = _run(_Args("goblin-storm", as_json=True))

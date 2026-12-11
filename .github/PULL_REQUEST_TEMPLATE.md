@@ -13,9 +13,8 @@
 
 ---
 
-- [ ] `make prepush` passes (the tiers the diff can break, by area; CI runs them all)
-- [ ] `make test-fresh` passes, if you touched anything the test cache covers
-      (the artifact/manual freshness tests, the tracked-artifact validators)
+- [ ] `make full` passes (the preflight, the fast tests, the slow ones)
+- [ ] `make test-browser` passes, if you touched anything under `viz/`
 
 **Only if your change touches these:**
 

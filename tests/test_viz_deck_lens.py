@@ -40,6 +40,7 @@ NOT_YET_IN_CORPUS = {
 }
 
 
+@pytest.mark.regression
 @requires_data
 @requires_deck
 def test_every_deck_card_resolves_on_the_map():
@@ -68,6 +69,7 @@ def test_every_deck_card_resolves_on_the_map():
     assert not unmatched, f"deck cards absent from viewer_cards.json: {unmatched}"
 
 
+@pytest.mark.regression
 @requires_data
 @requires_deck
 def test_every_deck_names_a_commander_the_map_knows():

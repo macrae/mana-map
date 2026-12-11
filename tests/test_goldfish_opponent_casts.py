@@ -7,6 +7,8 @@ was refused whole because an unbudgeted read is seven free cards a wheel; it now
 pays from the mana left at the end of the turn.
 """
 
+import pytest
+
 import copy
 
 from conftest import requires_data, requires_deck
@@ -27,6 +29,7 @@ def _ev(name):
     return goldfish.event_payoffs({"name": name, "oracle_text": text})
 
 
+@pytest.mark.regression
 @requires_data
 def test_both_are_read():
     rs = _ev("Rhystic Study")
@@ -37,6 +40,7 @@ def test_both_are_read():
     assert me["per_opponent_draw_our_draw"] == 0
 
 
+@pytest.mark.regression
 @requires_data
 @requires_deck
 def test_rhystic_study_draws_in_a_game():

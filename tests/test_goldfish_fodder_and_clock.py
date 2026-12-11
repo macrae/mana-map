@@ -66,6 +66,7 @@ def test_the_outlet_mana_reads_from_the_text(text, mana):
     assert sac_mana_profile({"oracle_text": text}) == mana
 
 
+@pytest.mark.regression
 @requires_data
 def test_the_corpus_sweep_is_three_cards():
     from manamap.pilot import card_pool
@@ -136,6 +137,7 @@ def test_the_attack_never_exceeds_the_damage_it_is_part_of():
 
 # ── on the deck it was built for ──────────────────────────────────────────────
 
+@pytest.mark.regression
 @requires_deck
 def test_edgar_reports_its_fodder_and_its_clock():
     d = goldfish.run("edgar-vampires", iterations=800, seed=7, quiet=True, _band=False,
@@ -151,6 +153,7 @@ def test_edgar_reports_its_fodder_and_its_clock():
         assert r["sac_mana_by_turn"][-1] <= 2 * r["sacrifices_by_turn"][-1]
 
 
+@pytest.mark.regression
 @requires_deck
 def test_a_combo_line_is_whole_at_least_as_often_as_it_kills():
     from manamap.pilot.common import deck_dir

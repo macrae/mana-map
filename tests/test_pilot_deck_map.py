@@ -146,6 +146,7 @@ def test_fallback_names_are_unique_within_a_level():
 # ── Against the real corpus ─────────────────────────────────────────────
 
 
+@pytest.mark.regression
 @requires_data
 def test_a_real_deck_reproduces_byte_for_byte():
     """The end-to-end property: `deck-map` twice on one deck is the same artifact.

@@ -123,7 +123,7 @@ def _coverage_rollup(path):
 
 
 def _merge_raw(paths):
-    """One tier measured in several pytest runs (`make regression` is a parallel
+    """One tier measured in several pytest runs (the slow tests used to be a parallel
     run and then the fleet regen alone) -> one raw run: walls add, tests union,
     the worst exit status stands."""
     raws = [json.loads(p.read_text()) for p in paths]

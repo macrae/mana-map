@@ -48,6 +48,7 @@ def test_feeds_resolves_the_thinnest_component_and_refuses_without_a_record(synt
     assert "DIES" in cs.deck_produced_events(engine) and "LIFE_LOSS" in cs.deck_produced_events(engine)
 
 
+@pytest.mark.regression
 @pytest.mark.skipif(not __import__("manamap.sim.forge_cards", fromlist=["x"]).installed(),
                     reason="the scan reads Forge's card scripts")
 def test_the_live_scan_admits_only_producers_of_the_event():

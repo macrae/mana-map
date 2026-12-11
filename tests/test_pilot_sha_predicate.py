@@ -111,6 +111,7 @@ def test_a_truncated_sha_still_matches():
     assert not common.sha_matches(full, full[:4])
 
 
+@pytest.mark.regression
 @requires_deck
 def test_every_caller_agrees_on_the_real_fleet():
     """The consolidation is a no-op on tracked data, asserted rather than
@@ -142,6 +143,7 @@ def test_count_copies_and_expand_copies_answer_the_same_question():
     assert common.count_copies(cards) == len(common.expand_copies(cards)) == 13
 
 
+@pytest.mark.regression
 @requires_data
 def test_an_entry_without_a_quantity_counts_as_one():
     """THE DEFAULT WAS THE WHOLE DEFECT.
@@ -167,6 +169,7 @@ def test_an_entry_without_a_quantity_counts_as_one():
         f"{errors}")
 
 
+@pytest.mark.regression
 @requires_deck
 def test_the_sum_sites_agree_with_the_expansion_on_the_real_fleet():
     """Swept before landing: routing the sum sites through one function is a

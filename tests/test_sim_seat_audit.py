@@ -103,6 +103,7 @@ def test_the_gate_refuses_without_an_audit_under_this_harness_and_anyway_stamps(
                                     "harness": {"overrides": "ov-now"}, "anyway": False}
 
 
+@pytest.mark.regression
 @requires_deck
 def test_the_standard_table_reads_every_seat_from_sharknados_run():
     """The committed V6 run (logs on disk): four seats, each with its commander
@@ -255,6 +256,7 @@ def test_an_engine_list_is_a_form_and_says_why(tmp_path, monkeypatch):
         pods.load("p")
 
 
+@pytest.mark.regression
 @requires_deck
 def test_every_engine_card_a_pod_names_is_in_that_seats_list_and_pods_agree():
     """An engine card the list does not hold reads as `cast 0, not held, not never`: a

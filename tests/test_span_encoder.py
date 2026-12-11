@@ -180,6 +180,7 @@ def test_pooling_is_magnitude_independent(cache):
 # ── the corpus, and the cache's guards ──────────────────────────────────
 
 
+@pytest.mark.regression
 @pytest.mark.skipif(not RAW_JSON_PATH.exists(), reason="raw dump not downloaded")
 def test_every_corpus_card_is_in_the_raw_dump():
     """The join that everything else rests on. A card missing from the dump would
@@ -194,6 +195,7 @@ def test_every_corpus_card_is_in_the_raw_dump():
     assert missing == [], f"{len(missing)} cards absent from the dump"
 
 
+@pytest.mark.regression
 @pytest.mark.skipif(not RAW_JSON_PATH.exists(), reason="raw dump not downloaded")
 def test_the_dump_restores_ability_structure_the_csv_lost():
     import pandas as pd

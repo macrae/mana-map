@@ -78,7 +78,7 @@ class Recorder:
         self.path.parent.mkdir(parents=True, exist_ok=True)
         payload = {
             "markexpr": self.config.getoption("markexpr") or "",
-            "no_test_cache": bool(self.config.getoption("--no-test-cache", False)),
+            "no_test_cache": True,      # the pass cache is gone (2026-12-10): every run is uncached
             "instrumented": bool(self.config.pluginmanager.hasplugin("_cov")
                                  and self.config.getoption("cov_source", None)),
             "exitstatus": int(exitstatus),

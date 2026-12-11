@@ -60,6 +60,7 @@ def test_it_looks_under_both_sim_and_experiments(tmp_path, monkeypatch):
     progress.main(args)          # finds the experiments tree; must not raise
 
 
+@pytest.mark.regression
 @pytest.mark.parametrize("slug,expected", [
     ("zur-enchantress@drain-v2", "zur-enchantress-drain-v2"),
     ("heliod", "heliod"),

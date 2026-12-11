@@ -99,6 +99,7 @@ def _xp(doc, monkeypatch=None, blank=None, n=1500):
     return m["commander_recursion"]["mean_experience_by_turn"]["8"]
 
 
+@pytest.mark.regression
 @requires_deck
 @pytest.mark.parametrize("add,cut,blank", [
     ("Hangarback Walker", "Tergrid, God of Fright // Tergrid's Lantern", {"dies_on_entry": False}),

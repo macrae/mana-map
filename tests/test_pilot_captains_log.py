@@ -37,6 +37,7 @@ STARDATES = [
 ]
 
 
+@pytest.mark.regression
 @pytest.mark.parametrize("slug,eid,at,want_sd,want_night", STARDATES)
 def test_the_stardate_and_the_night_are_what_the_table_says(slug, eid, at,
                                                             want_sd, want_night):
@@ -105,6 +106,7 @@ def test_the_year_rolls_by_a_thousand():
 
 # ---------------------------------------------------------------- the skeleton
 
+@pytest.mark.regression
 @requires_deck
 def test_every_logged_game_reaches_exactly_one_night():
     """THE RAW NOTES STAY REACHABLE, checked as arithmetic.
@@ -131,6 +133,7 @@ def test_every_logged_game_reaches_exactly_one_night():
     assert checked >= 10, "the fleet's eleven logged games should all be checked"
 
 
+@pytest.mark.regression
 @requires_deck
 def test_the_night_places_itself_in_an_evening_that_spans_decks():
     """The pilot flies a DIFFERENT DECK each game, so a night is a fleet-wide
@@ -147,6 +150,7 @@ def test_the_night_places_itself_in_an_evening_that_spans_decks():
     assert cl.nights("goblin-storm")["2026-09-01"]["position_in_evening"]["after"] is None
 
 
+@pytest.mark.regression
 @requires_deck
 def test_the_skeleton_carries_the_version_and_the_cause_it_was_filed_under():
     n = cl.nights("ur-dragon")["2026-09-01"]
@@ -155,6 +159,7 @@ def test_the_skeleton_carries_the_version_and_the_cause_it_was_filed_under():
     assert n["games"][0]["result"] == "loss"
 
 
+@pytest.mark.regression
 @requires_deck
 def test_a_deck_that_has_never_been_played_has_no_nights():
     """Absent means absent — not an empty log with a stardate on it."""
@@ -395,6 +400,7 @@ def test_the_style_checks_that_cannot_be_proved_harmless_only_report(fake_deck):
     assert "jargon" not in joined, "the jargon list should be gone"
 
 
+@pytest.mark.regression
 @requires_deck
 def test_the_printer_runs_on_a_real_log():
     """NOTHING EXERCISED `main`, so a rename broke the command in silence.

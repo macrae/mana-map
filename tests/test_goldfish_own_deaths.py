@@ -83,6 +83,7 @@ def _xp(monkeypatch=None, blank=None, n=1500, doc=None):
     return m["commander_recursion"]["mean_experience_by_turn"]["10"], m
 
 
+@pytest.mark.regression
 @requires_deck
 @pytest.mark.parametrize("shape,blank", [
     ("self-sacrifice", {"self_sac": False}),
@@ -99,6 +100,7 @@ def test_each_death_source_pays_experience(monkeypatch, shape, blank):
     assert on > off, (shape, on, off)
 
 
+@pytest.mark.regression
 @requires_deck
 def test_the_clamp_draws_on_the_death(monkeypatch):
     _, on = _xp()
@@ -148,6 +150,7 @@ def _xp_with(monkeypatch, swaps, blank=None, n=1500):
     return m["commander_recursion"]["mean_experience_by_turn"]["10"]
 
 
+@pytest.mark.regression
 @requires_deck
 @requires_dump
 @pytest.mark.parametrize("card,blank", [
@@ -220,6 +223,7 @@ def _routes(monkeypatch=None, blank=None, n=1500):
     return [route for r in out for _mv, _t, route in r["big_arrivals"]]
 
 
+@pytest.mark.regression
 @requires_deck
 def test_a_reanimation_spell_brings_a_big_body_back(monkeypatch):
     """PROVED BY REMOVING THE SHAPE: with no card read as a reanimator, no arrival is."""
@@ -230,6 +234,7 @@ def test_a_reanimation_spell_brings_a_big_body_back(monkeypatch):
     assert off.count("reanimate") == 0
 
 
+@pytest.mark.regression
 @requires_deck
 def test_the_recursion_rows_are_absent_on_a_deck_without_meren():
     from manamap.pilot import diagnostic
@@ -259,6 +264,7 @@ def test_the_loader_shapes_read_from_the_text():
     assert lore["to_yard_tap"], "a tap loader loads every turn, not once"
 
 
+@pytest.mark.regression
 @requires_deck
 def test_survival_puts_creatures_in_the_graveyard_for_meren(monkeypatch):
     """PROVED BY REMOVING THE SHAPE: without the discard tutor read, Meren's end step finds
@@ -283,6 +289,7 @@ def test_hogaak_and_mazirek_read_from_the_text():
     assert maz["sac_team_counter"]
 
 
+@pytest.mark.regression
 @requires_deck
 def test_hogaak_is_cast_by_convoke_and_delve_not_mana(monkeypatch):
     """Under the rule Hogaak lands on turns the mana could not pay seven; read as an ordinary
@@ -317,6 +324,7 @@ def test_hogaak_is_cast_by_convoke_and_delve_not_mana(monkeypatch):
     assert low(ruled) > low(free) + 0.2, (low(ruled), low(free))
 
 
+@pytest.mark.regression
 @requires_deck
 def test_mazirek_grows_the_board_on_every_sacrifice(monkeypatch):
     """PROVED BY REMOVING THE TRIGGER: the same games, a smaller board by turn ten."""
@@ -346,6 +354,7 @@ def test_the_x_team_pumps_read_from_the_text():
     assert stamp == {"when": "spell", "x": "greatest_power"}
 
 
+@pytest.mark.regression
 @requires_deck
 def test_craterhoof_pumps_the_team(monkeypatch):
     """PROVED BY REMOVING THE PUMP: the same games, less damage by turn ten."""
@@ -418,6 +427,7 @@ def _have():
     return decklist_names(SLUG)
 
 
+@pytest.mark.regression
 @requires_deck
 @requires_dump
 @pytest.mark.parametrize("card,blank", [
@@ -432,6 +442,7 @@ def test_each_experience_source_pays(monkeypatch, card, blank):
     assert _xp_exp(monkeypatch, swaps) > _xp_exp(monkeypatch, swaps, blank), card
 
 
+@pytest.mark.regression
 @requires_deck
 def test_the_economy_is_inert_without_merens_declaration():
     """Gated on `model_commander_recursion`: a deck without it plays the games it played."""
@@ -441,6 +452,7 @@ def test_the_economy_is_inert_without_merens_declaration():
     assert "commander_recursion" not in m
 
 
+@pytest.mark.regression
 @requires_deck
 @requires_dump
 def test_earthbend_adds_damage(monkeypatch):
@@ -462,6 +474,7 @@ def test_earthbend_adds_damage(monkeypatch):
 
 # ── an assembled infinite ends the game (`model_combos`, 2026-11-09) ─────────────────────
 
+@pytest.mark.regression
 @requires_deck
 def test_an_assembled_infinite_with_a_finisher_is_a_kill(monkeypatch):
     """The lines are Spellbook's; a line whose pieces are on the battlefield and which can

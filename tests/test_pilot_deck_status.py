@@ -21,6 +21,7 @@ from manamap.pilot.deck_status import STAGES, VALIDATED, status
 from conftest import requires_deck
 
 
+@pytest.mark.regression
 @requires_deck
 def test_every_gated_artifact_is_reported_even_without_a_lifecycle_stage():
     staged = {row[1] for row in STAGES}
@@ -35,6 +36,7 @@ def test_every_gated_artifact_is_reported_even_without_a_lifecycle_stage():
                     f"{slug}: {artifact} has a gate but deck-status never runs it")
 
 
+@pytest.mark.regression
 @requires_deck
 def test_a_gate_row_is_not_counted_as_a_lifecycle_stage():
     """A deck with MORE evidence must not read as less finished. Before this, the

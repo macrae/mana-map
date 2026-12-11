@@ -107,6 +107,7 @@ def test_a_missing_handoff_names_the_agent_to_spawn(deck):
     assert "pilot-notes" in str(e.value)
 
 
+@pytest.mark.regression
 @requires_deck
 def test_merging_a_real_decks_handoff_reproduces_the_tracked_artifact(
         tmp_path, monkeypatch):

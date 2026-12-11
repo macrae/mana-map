@@ -38,6 +38,7 @@ def test_a_partner_is_held_only_by_the_commanders_it_waits_for():
     assert "then cast it last" in pp.render(_hold(1))[0]
 
 
+@pytest.mark.regression
 @requires_deck
 def test_a_threshold_of_zero_still_casts_the_partner_last(monkeypatch):
     """Zero commanders is no wait, but the hold still moves the cast to the late slot,
@@ -47,6 +48,7 @@ def test_a_threshold_of_zero_still_casts_the_partner_last(monkeypatch):
     assert late["partner"]["mean_cast_turn"] >= free["partner"]["mean_cast_turn"]
 
 
+@pytest.mark.regression
 @requires_deck
 def test_a_held_partner_waits_for_the_first_commander(monkeypatch):
     """PROVED BY IGNORING THE HOLD: without it Brallin lands around turn 3.7, a full turn
@@ -55,6 +57,7 @@ def test_a_held_partner_waits_for_the_first_commander(monkeypatch):
     assert m["partner"]["mean_cast_turn"] > m["commander"]["mean_cast_turn"]
 
 
+@pytest.mark.regression
 @requires_deck
 def test_holding_the_partner_speeds_the_first_commanders_clock(monkeypatch):
     """The point of the rule: the mana Brallin took on turns three to five goes to the

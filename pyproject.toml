@@ -75,12 +75,10 @@ testpaths = ["tests"]
 #                                   worker startup outweighs the split there)
 #   pytest -m browser -n 4          the viz suite
 #   pytest -m ""                    literally everything, the old default
-#   pytest --no-test-cache          nothing served from the cache (see conftest)
 #
-# THE THREE TIERS (2026-10-05; `tests/conftest.py` assigns them from what a test
-# touches): a bare `pytest` is `unit`, the inner loop. `make regression` reads the
-# tracked fleet and corpus; `make integration` drives a browser, Forge and the
-# published pages. `make prepush` is unit + regression, which is what CI gates on.
+# THE TIERS come from a test's OWN MARKS and nothing else (`tests/conftest.py`): a bare
+# `pytest` is every fast test (`unit`). `make full` adds the tests marked `regression`
+# (the real decks, the corpus); `make test-browser` runs the ones marked `browser`.
 #
 # `--dist worksteal`: an idle worker takes queued tests off a busy one. Under the
 # default `load` the heavy parametrized tests of one file land side by side on
@@ -88,16 +86,13 @@ testpaths = ["tests"]
 # six workers idle for the last ~15 minutes.
 addopts = "-q -m unit -n auto --dist worksteal"
 markers = [
-    "unit: no tracked data, no outside system - the inner loop (assigned in conftest)",
-    "regression: reads the tracked fleet or corpus, or re-runs a producer (assigned in conftest)",
-    "integration: a real browser, the Forge engine, or the network (assigned in conftest)",
+    "unit: fast, no real deck or corpus (added in conftest to every test with no slower mark)",
+    "regression: reads the pilot's real decks or the corpus, or is slow. WRITE THIS ON THE TEST.",
+    "integration: a real browser, the Forge engine, or the network (added from browser/forge/network)",
     "network: reaches an outside service (Scryfall, EDHREC); integration tier",
-    # THE CORE (2026-11-22): the contracts this bench may never break, listed with the
-    # rule each guards in tests/core_contracts.py and marked at collection. `make smoke`.
-    "core: a must-never-break contract (tests/core_contracts.py); always unit tier",
     # The one test that runs `manamap pilot regen` over the whole fleet, IN PLACE.
-    # It must not share the machine's decks with a parallel run, so `make
-    # regression` runs it alone after the rest (`-m regen -n0`).
+    # It must not share the machine's decks with a parallel run, so it runs
+    # alone (`pytest -m regen -n0`), never inside `make full`.
     "regen: regenerates the fleet in place; run alone, after the parallel regression run",
     # Browser tests. They boot a real Chromium against a real server and assert on what
     # rendered — the only tests here that can catch a viz regression. Excluded from the

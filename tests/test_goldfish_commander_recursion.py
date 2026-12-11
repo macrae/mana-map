@@ -35,6 +35,7 @@ def _run(targets, n=1500):
                         _targets_doc=targets)["metrics"]
 
 
+@pytest.mark.regression
 @requires_deck
 def test_the_declaration_is_checked_against_the_commanders_text():
     t = json.loads(deck_file("sharknado", "goldfish_targets.json").read_text())
@@ -44,6 +45,7 @@ def test_the_declaration_is_checked_against_the_commanders_text():
                      _targets_doc=t)
 
 
+@pytest.mark.regression
 @requires_deck
 def test_absent_when_not_declared():
     t = _targets()
@@ -51,6 +53,7 @@ def test_absent_when_not_declared():
     assert "commander_recursion" not in _run(t, 200)
 
 
+@pytest.mark.regression
 @requires_deck
 def test_meren_returns_creatures_and_her_sacrifices_count():
     """PROVED BY REMOVING THE DECLARATION: no experience, no returns, and the sacrifices
@@ -66,6 +69,7 @@ def test_meren_returns_creatures_and_her_sacrifices_count():
     assert on["mean_sacrifices_by_turn"]["10"] > off["mean_sacrifices_by_turn"]["10"]
 
 
+@pytest.mark.regression
 @requires_deck
 def test_the_aggressive_policy_sacrifices_more():
     one = _run(_targets(model_commander_recursion={"sacrifice": "one_fodder_per_turn"}))

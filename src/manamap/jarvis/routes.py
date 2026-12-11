@@ -197,7 +197,7 @@ ROUTES['edit'] = Route(
     patterns=('\\bmake the swap\\b', '\\bsave (that|it|this) as a version\\b', '\\bsave-version\\b', '\\bstage\\b', '\\bapply (the|that|it)\\b'),
     plan=('edit <slug> (bench) or deck-branch stage (sleeved), OUT list read back first', 'save-version <slug> --note "…"'),
     agents=(),
-    never=('regen --fleet', 'make artifacts', 'make prepush', 'a Keeper pass mid-iteration', 'a Forge run'),
+    never=('regen --fleet', 'make artifacts', 'make full', 'a Keeper pass mid-iteration', 'a Forge run'),
 )
 ROUTES['rating'] = Route(
     key='rating',

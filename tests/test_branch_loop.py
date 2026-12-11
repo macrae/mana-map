@@ -38,6 +38,7 @@ def sandbox(tmp_path, monkeypatch):
 
 # ── 4.4 kinds, 4.7 intent ───────────────────────────────────────────────────
 
+@pytest.mark.regression
 @requires_deck
 def test_a_branch_kind_is_one_of_four(sandbox):
     text = (sandbox / SLUG / "decklist.txt").read_text()
@@ -48,6 +49,7 @@ def test_a_branch_kind_is_one_of_four(sandbox):
     assert (doc["kind"], doc["intent"], doc["from_log"]) == ("package", "make it faster", "007")
 
 
+@pytest.mark.regression
 @requires_data
 @requires_deck
 def test_a_prompt_only_branch_opens_an_investigation(sandbox, capsys):
@@ -65,6 +67,7 @@ def test_a_prompt_only_branch_opens_an_investigation(sandbox, capsys):
 
 # ── 4.5 the build card ──────────────────────────────────────────────────────
 
+@pytest.mark.regression
 @requires_data
 @requires_deck
 def test_the_build_card_reads_a_real_deck():
@@ -74,6 +77,7 @@ def test_the_build_card_reads_a_real_deck():
     assert "BUILD CARD" in build_card.format_card(c)
 
 
+@pytest.mark.regression
 @requires_data
 @requires_deck
 def test_a_game_changer_past_the_cap_is_refused_at_stage(sandbox, monkeypatch):
@@ -184,6 +188,7 @@ def test_the_history_gate_refuses_a_hand_edit(tmp_path, monkeypatch, capsys):
     assert "never hand-edit" in capsys.readouterr().out
 
 
+@pytest.mark.regression
 @requires_deck
 def test_every_tracked_history_is_what_its_branches_render():
     from manamap import config

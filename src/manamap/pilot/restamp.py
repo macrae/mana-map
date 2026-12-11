@@ -11,7 +11,7 @@ freshness tests said so only at the end of the regression tier.
     manamap pilot restamp            # rewrite them all (seconds per deck)
     manamap pilot restamp --check    # report what is behind, write nothing (exit 1)
 
-`check_scope` runs `--check` FIRST, before any tier, so a stale stamp fails in about a
+`make full`'s preflight (`manamap.preflight`) runs `--check` FIRST, before any test, so a stale stamp fails in about a
 minute with the one command that fixes it. The targets are exactly the freshness
 test's (`targets`, which that test imports): live decks and their OPEN branches;
 retired decks and decided branches are history and are never rewritten.

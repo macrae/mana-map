@@ -208,6 +208,7 @@ def test_the_limits_state_the_pod_confound_and_the_clustering():
     assert "cluster" in joined.lower()
 
 
+@pytest.mark.regression
 @requires_deck
 def test_it_runs_on_real_logs_when_they_are_here():
     """Logs are gitignored, so this skips everywhere they are not."""

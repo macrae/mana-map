@@ -242,6 +242,7 @@ def test_misspelled_card_fails_loudly(monkeypatch, tmp_path):
 # ── validate_deck unit checks ──
 
 
+@pytest.mark.regression
 @requires_data
 def test_validate_deck_catches_violations():
     doc = {"cards": [
@@ -261,6 +262,7 @@ def test_validate_deck_catches_violations():
 # ── check 2: real deck (data-gated until decklist pasted) ──
 
 
+@pytest.mark.regression
 @requires_data
 @requires_deck
 def test_real_deck_is_100_with_commander():
@@ -490,6 +492,7 @@ def test_single_faced_card_colors_still_come_from_the_top_level():
     assert card["colors"] == DEFAULT_PRINTING["colors"]
 
 
+@pytest.mark.regression
 @requires_deck
 def test_real_deck_dfc_colors_agree_with_cards_csv():
     """The two sources must not disagree — they share get_colors by construction."""

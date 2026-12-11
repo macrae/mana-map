@@ -59,6 +59,7 @@ def test_the_block_validates_and_absent_means_absent():
     assert ix.from_logs([], "x", DOC, roles=None) is not None or ix._roles() is None
 
 
+@pytest.mark.regression
 @requires_deck
 def test_sharknados_logs_yield_an_interaction_block():
     from manamap.config import DECKS_DIR

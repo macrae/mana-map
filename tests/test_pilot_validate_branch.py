@@ -191,6 +191,7 @@ def test_the_slug_and_the_directory_must_agree():
     assert any("the directory is" in e for e in errors)
 
 
+@pytest.mark.regression
 @requires_branch
 @requires_deck
 def test_every_tracked_branch_passes_its_own_gate():

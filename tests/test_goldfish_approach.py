@@ -5,6 +5,8 @@ The pilot: "how fast do we play approach of the second sun?" -- unopposed. Under
 cast seventh from the top, wins on the second cast from hand, and a tutor takes it first.
 """
 
+import pytest
+
 import json
 
 from manamap.pilot import goldfish, model_coverage
@@ -41,6 +43,7 @@ def test_coverage_reads_it_on_its_channel_and_the_cast_loop_only_where_declared(
     assert model_coverage.never_cast(dict(prof), {}) is True
 
 
+@pytest.mark.regression
 @requires_deck
 def test_heliod_wins_by_approach_only_with_the_channel_declared():
     """PROVED BY SWITCHING IT OFF: with the flag the deck wins some games by Approach and

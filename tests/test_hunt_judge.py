@@ -139,6 +139,7 @@ class Args:
         self.__dict__.update(kw)
 
 
+@pytest.mark.regression
 @requires_data
 def test_a_hunt_by_what_cards_do_finds_what_the_type_hunt_missed():
     """2026-11-28: a `--type Dragon` sweep for ur-dragon missed Sarkhan, Soul Aflame (a

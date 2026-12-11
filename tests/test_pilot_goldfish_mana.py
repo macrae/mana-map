@@ -88,6 +88,7 @@ def test_restricted_mana_is_counted_but_named():
     assert any("Throne of Eldraine" in n for n in named), named
 
 
+@pytest.mark.regression
 @pytest.mark.parametrize("slug", ["sisay", "ur-dragon", "hapatra"])
 def test_the_fleets_rocks_are_actually_visible_now(slug):
     """A regression floor, per deck, because the failure was silent: the model

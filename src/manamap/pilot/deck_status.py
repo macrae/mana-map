@@ -693,7 +693,7 @@ def fleet(live=False):
 
     `live` (2026-11-21) skips the decks `regen.is_retired` skips — broken down,
     retired, superseded — whose artifacts are a record nothing regenerates. That
-    is the view `make precommit` takes: a gate red on history is a gate nobody
+    is the view `make full`'s preflight takes: a gate red on history is a gate nobody
     reads, which the tracked-artifact test learned first."""
     from manamap.config import DECKS_DIR
     from manamap.pilot.validate_pending import summarise
@@ -762,7 +762,7 @@ def _fleet_main(args):
     print("\n  FLEET FILES")
     for artifact, ok, detail in files:
         print(f"  {'OK  ' if ok else 'FAIL'} {artifact:24} {detail}")
-    # STALE IS A STATE, INVALID IS A DEFECT. The live view (`make precommit`) reds only
+    # STALE IS A STATE, INVALID IS A DEFECT. The live view (the preflight) reds only
     # on a gate that fails: a strategic frame or an engine model written for an older
     # list is agent work waiting for a spawn — "a scheduling decision that should be
     # visible in the tree rather than a red suite everyone learns to scroll past"

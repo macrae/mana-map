@@ -6,6 +6,8 @@ infinites on Heliod b3-v1 produce near-infinite mana and infinite card draw -- a
 something to spend it on: Walking Ballista, or Approach of the Second Sun cast twice.
 """
 
+import pytest
+
 import json
 
 from manamap.pilot import goldfish
@@ -57,6 +59,7 @@ def test_walking_ballista_reads_as_a_mana_sink_that_kills():
                              "Artifact Creature — Construct"))["x_pinger"]
 
 
+@pytest.mark.regression
 @requires_deck
 def test_the_tithe_infinites_end_games_only_with_the_combo_channel_on():
     """PROVED BY SWITCHING IT OFF: b3-v1 assembles a Tithe line and kills by combo with the

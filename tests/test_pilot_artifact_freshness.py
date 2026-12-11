@@ -26,7 +26,7 @@ from manamap.pilot import (
     bracket, deck_combos, deck_info, diagnostic, goldfish, mana_analysis,
     net_change)
 
-from conftest import module_closure, requires_deck, requires_data
+from conftest import requires_deck, requires_data
 
 # ── The code half of the key: DERIVED, never hand-traced ────────────────────
 #
@@ -50,9 +50,6 @@ from conftest import module_closure, requires_deck, requires_data
 # Measured 2026-09-12: 60 of 182 files, so `sven/`, `training/`, `export/`,
 # `cli.py`, the eval harnesses and the frozen magazine renderer no longer
 # invalidate a goldfish run.
-CODE = module_closure(bracket, deck_combos, deck_info, diagnostic, goldfish,
-                      mana_analysis, net_change)
-
 # ── The data half: WIDER for the two artifacts that read OTHER DECKS ─────────
 #
 # #49. `info.json` and `net_change.json` both embed, per card, which other decks
@@ -109,10 +106,11 @@ def _roundtrip(target, artifact, rerun, tmp_path):
     return fresh, json.loads(backup.read_text())
 
 
+@pytest.mark.regression
 @requires_deck
 @requires_data
 @pytest.mark.parametrize("target", _slugs("bracket_report.json"), ids=_id)
-def test_bracket_report_matches_a_fresh_run(target, tmp_path, unchanged):
+def test_bracket_report_matches_a_fresh_run(target, tmp_path):
     """The one artifact with no stamp of its own.
 
     `--target` adds `target`/`within_target`/`cut_candidates`, so the rerun has
@@ -123,8 +121,6 @@ def test_bracket_report_matches_a_fresh_run(target, tmp_path, unchanged):
     slug, branch = target
     root = DECKS_DIR / slug / ("branches/" + branch if branch else "")
     # Bracket also reads three global artifacts outside the deck directory.
-    unchanged(*CODE, root, OUTPUT_CSV_PATH, CARD_ROLES_PATH,
-              COMBO_DETAILS_PATH)
     tracked = json.loads((root / "bracket_report.json").read_text())
     # NOT `target` — that is this test's parametrize argument now, and shadowing
     # it handed `_roundtrip` an int. Two meanings of one word in one scope.
@@ -142,17 +138,17 @@ def test_bracket_report_matches_a_fresh_run(target, tmp_path, unchanged):
         f"{f' --target {bracket_target}' if bracket_target else ''}` and commit it.")
 
 
+@pytest.mark.regression
 @requires_deck
 @requires_data
 @pytest.mark.parametrize("target", _slugs("combos.json"), ids=_id)
-def test_combos_matches_a_fresh_run(target, tmp_path, unchanged):
+def test_combos_matches_a_fresh_run(target, tmp_path):
     """The combo report stamps its list, but a stamp cannot see a change to
     `deck_combos.py` or a Spellbook refresh — only recomputation can. It reads
     the combo file AND the corpus (legality and identity for the near misses),
     so both are in the key."""
     slug, branch = target
     root = DECKS_DIR / slug / ("branches/" + branch if branch else "")
-    unchanged(*CODE, root, COMBO_DETAILS_PATH, OUTPUT_CSV_PATH)
 
     def rerun():
         deck_combos.main(type("Args", (), {"slug": slug, "branch": branch,
@@ -164,6 +160,7 @@ def test_combos_matches_a_fresh_run(target, tmp_path, unchanged):
         f"{f' --branch {branch}' if branch else ''} --write` and commit it.")
 
 
+@pytest.mark.regression
 @requires_deck
 @pytest.mark.parametrize("target", _slugs("combos.json"), ids=_id)
 def test_the_bracket_report_counts_the_lines_the_combo_report_lists(target):
@@ -188,7 +185,7 @@ def test_the_bracket_report_counts_the_lines_the_combo_report_lists(target):
 @pytest.mark.regen
 @requires_data
 @requires_deck
-def test_the_fleet_regenerates_byte_identically(unchanged):
+def test_the_fleet_regenerates_byte_identically():
     """goldfish_metrics, net_change, diagnostic and benchmark — every deck and
     branch — must equal what `manamap pilot regen` writes today. Seeded and
     deterministic, so a difference is a real change in the model or a list,
@@ -215,7 +212,6 @@ def test_the_fleet_regenerates_byte_identically(unchanged):
 
     from manamap.pilot import benchmark, regen
 
-    unchanged(*module_closure(regen, benchmark), *CODE, *CROSS_DECK)
     root = DECKS_DIR.parent.parent
     # data/fleet too (2026-10-18): the fleet stage runs last and writes outside
     # data/decks, so the restore must cover it or a test run leaves it dirty.
@@ -239,14 +235,14 @@ def test_the_fleet_regenerates_byte_identically(unchanged):
         + "\n  ".join(stale))
 
 
+@pytest.mark.regression
 @requires_deck
 @pytest.mark.parametrize("target", _slugs("mana_analysis.json"), ids=_id)
-def test_mana_analysis_matches_a_fresh_run(target, tmp_path, unchanged):
+def test_mana_analysis_matches_a_fresh_run(target, tmp_path):
     """Run AFTER goldfish in the real pipeline — it embeds goldfish figures —
     but the tracked copies are consistent, so order does not matter here."""
     slug, branch = target
     root = DECKS_DIR / slug / ("branches/" + branch if branch else "")
-    unchanged(*CODE, root)
 
     def rerun():
         mana_analysis.main(type("Args", (), {"slug": slug, "branch": branch})())
@@ -278,10 +274,11 @@ def test_the_net_change_gate_says_so_when_it_has_nothing_to_gate():
         "something wrote one where it does not belong")
 
 
+@pytest.mark.regression
 @requires_data
 @requires_deck
 @pytest.mark.parametrize("target", _slugs("info.json"), ids=_id)
-def test_info_json_matches_a_fresh_run(target, tmp_path, unchanged):
+def test_info_json_matches_a_fresh_run(target, tmp_path):
     """`info.json` is what the deck page fetches, and it is the only COMMITTED
     artifact composed from every other one — status, bracket, goldfish, engine,
     audit, diagnosis, sim, experiments, prescriptions and the derived `next`.
@@ -296,8 +293,6 @@ def test_info_json_matches_a_fresh_run(target, tmp_path, unchanged):
     """
     slug, branch = target
     root = DECKS_DIR / slug / ("branches/" + branch if branch else "")
-    unchanged(*CODE, *CROSS_DECK, root, OUTPUT_CSV_PATH, CARD_ROLES_PATH,
-              COMBO_DETAILS_PATH)
 
     def rerun():
         deck_info.main(type("Args", (), {"slug": slug, "branch": branch, "write": True})())
@@ -308,6 +303,7 @@ def test_info_json_matches_a_fresh_run(target, tmp_path, unchanged):
         f"and commit it.")
 
 
+@pytest.mark.regression
 @requires_deck
 @pytest.mark.parametrize("target", _slugs("info.json"), ids=_id)
 def test_info_json_never_carries_a_version_block(target):
@@ -342,9 +338,10 @@ def _head():
         return "no-git"
 
 
+@pytest.mark.regression
 @requires_deck
 @pytest.mark.parametrize("target", _slugs("versions.json"), ids=_id)
-def test_versions_json_matches_a_fresh_run(target, tmp_path, unchanged, monkeypatch):
+def test_versions_json_matches_a_fresh_run(target, tmp_path, monkeypatch):
     """`versions.json` IS THE RAP SHEET, and it was gitignored until 2026-09-02.
 
     The old argument: a version row carries the sha and date of the commit that
@@ -366,7 +363,6 @@ def test_versions_json_matches_a_fresh_run(target, tmp_path, unchanged, monkeypa
     from manamap.pilot import deck_versions
 
     slug, _branch = target
-    unchanged(*CODE, DECKS_DIR / slug, _head())
 
     def rerun():
         deck_versions.main(type("Args", (), {
@@ -381,6 +377,7 @@ def test_versions_json_matches_a_fresh_run(target, tmp_path, unchanged, monkeypa
         f"version's sha is not knowable inside the commit that creates it.")
 
 
+@pytest.mark.regression
 @requires_deck
 def test_every_deck_with_a_decklist_has_a_tracked_version_list():
     """THE RAP SHEET RENDERED ITS EMPTY STATE IN PRODUCTION.
@@ -411,6 +408,7 @@ def test_every_deck_with_a_decklist_has_a_tracked_version_list():
     assert len(want) >= 5
 
 
+@pytest.mark.regression
 @pytest.mark.skipif(not __import__("manamap.config", fromlist=["x"]).FLEET_ANALYTICS_PATH.exists(),
                     reason="no tracked fleet file")  # also what makes this the regression tier
 def test_the_fleet_file_matches_a_fresh_run():

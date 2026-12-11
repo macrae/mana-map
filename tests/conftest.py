@@ -3,7 +3,6 @@
 import contextlib
 import functools
 import os
-import hashlib
 import http.server
 import socket
 import threading
@@ -196,286 +195,41 @@ def data_dir():
     return config.DATA_DIR
 
 
-# ── The regenerate-and-compare cache ────────────────────────────────────
-#
-# Four test files do the same thing: recompute an artifact from files in this
-# repo and assert it matches the tracked copy. `test_pilot_artifact_freshness`
-# alone re-runs 90,000 seeded goldfish games — 20.5 s, every run, to re-derive
-# nine files that only change when someone edits a decklist or the simulator.
-# That work is a PURE FUNCTION of files on disk, so if no input moved, the answer
-# cannot have.
-#
-# **This repo's standing rule is: never record a pass to make a board green.** A
-# test cache is that rule's exact shape one level down, so five properties keep it
-# from becoming somewhere false confidence can live:
-#
-#   1. The key covers the SOURCE of the code under test, not only its data. Edit
-#      `goldfish.py` and all nine deck cases re-run.
-#   2. Recorded only on PASS (`pytest_runtest_makereport` below). A failing test
-#      never seeds the cache, so a red run cannot be cached green.
-#   3. Stored in `.pytest_cache/`, which is gitignored. It cannot be committed,
-#      pushed or pulled — a hit can never travel to another machine, and CI checks
-#      out fresh and therefore runs everything with no flag required.
-#   4. `--no-test-cache` forces full execution. Use it before trusting a release.
-#   5. Hits are COUNTED AND PRINTED. A twelve-second run that says nothing about
-#      what it skipped is the failure mode; this one says `27 cached`.
-#
-# It deliberately does NOT try to discover inputs automatically. A test names the
-# files it depends on, because a wrong automatic answer here is invisible.
-
-_UNCHANGED_KEYS = {}                 # nodeid -> key, pending a passing result
-_CACHE_PREFIX = "manamap/unchanged"
-CACHED_SKIP = "cached: unchanged since the last passing run"
-
 # `--record-run PATH`: the raw input to `manamap.suite_report` (docs/testing.md,
 # "The measured report"). Inert unless the option is given.
 pytest_plugins = ["report_plugin", "kit.bench"]
 
 
-# ── THE THREE TIERS (2026-10-05) ────────────────────────────────────────
+# ── THE TIERS: decided by a test's own marks, and by nothing else (2026-12-10) ──
 #
-# Every test is exactly one of `unit`, `regression` or `integration`, decided HERE
-# from what it touches — never by hand on 4,000 tests, and never by timing, which
-# flaps. An explicit `@pytest.mark.<tier>` (or a module `pytestmark`) wins.
+# A test is FAST unless it says otherwise. It says otherwise with a mark:
 #
-#   integration  an outside system: a real browser, the Forge engine, the network.
-#   regression   the tracked fleet or corpus: a data gate (every `skipif` here is
-#                one — `requires_*`, `needs_*`), a fixture that reads real
-#                artifacts, the regenerate-and-compare cache, or `slow`/`fleet`.
-#   unit         everything else: inline data, no tracked artifact. Proven, not
-#                assumed: `make test-unit-isolated` runs the tier against an EMPTY
-#                data dir, and a unit test that fails there is mis-tiered.
+#   regression   it reads the pilot's real decks or the card corpus, or it is slow
+#                (`regression`, `slow`, `fleet`, `regen`). Runs in `make full`.
+#   integration  it needs an outside system: `browser`, `forge`, `network`.
+#
+# The tier used to be GUESSED from what a test touched (any `skipif`, a fixture's name),
+# which nobody could predict from reading a test. Now the mark on the test is the answer:
+# a test that needs real data carries `@pytest.mark.regression` beside its `requires_*`.
+# The three names below are added from those marks so `-m unit` (the default run),
+# `-m regression` and `-m integration` keep working.
 TIERS = ("unit", "regression", "integration")
-_INTEGRATION_MARKS = {"browser", "forge", "network"}
-_REGRESSION_MARKS = {"slow", "fleet"}
-#: Fixtures whose value IS tracked data (or the cache that compares against it).
-DATA_FIXTURES = {"unchanged", "data_dir", "deck", "slug", "corpus", "paper",
-                 "engine", "rulings_dir"}
+_INTEGRATION_MARKS = {"integration", "browser", "forge", "network"}
+_REGRESSION_MARKS = {"regression", "slow", "fleet", "regen"}
 
 
 def tier_of(item):
-    """The tier a collected test belongs to (see the block above)."""
     names = {m.name for m in item.iter_markers()}
-    explicit = names & set(TIERS)
-    if explicit:
-        assert len(explicit) == 1, f"{item.nodeid} is marked {sorted(explicit)}"
-        return explicit.pop()
     if names & _INTEGRATION_MARKS:
         return "integration"
-    if names & _REGRESSION_MARKS or "skipif" in names:
-        return "regression"
-    if any(_is_shared_data_fixture(item, name)
-           for name in DATA_FIXTURES & set(getattr(item, "fixturenames", ()))):
+    if names & _REGRESSION_MARKS:
         return "regression"
     return "unit"
 
 
-def _is_shared_data_fixture(item, name):
-    """Is `name` THIS conftest's data fixture, or a test file's own fixture that only
-    shares the name? Matched by name alone, a test module's synthetic `deck` (a deck
-    built in `tmp_path`) was tiered regression — `test_pilot_study.py`'s goldfish-is-
-    never-the-sole-decider rule ran only in the slow tier for it (2026-11-22). The
-    resolved definition decides; an unresolvable one stays regression (safe)."""
-    defs = (getattr(getattr(item, "_fixtureinfo", None), "name2fixturedefs", None) or {}).get(name)
-    if not defs:
-        return True
-    module = getattr(defs[-1].func, "__module__", "") or ""
-    # A `@parametrize("slug", <the fleet>)` argument is pytest's own pseudo-fixture:
-    # the name still means "a tracked deck", so it stays regression.
-    if module.startswith("_pytest"):
-        return True
-    return module == "conftest" or module.endswith(".conftest") or module.startswith("conftest")
-
-
-@pytest.hookimpl(tryfirst=True)
-def _core_key(item):
-    """`<file>::<function>` — the form `core_contracts.CORE` is written in; a
-    parametrized case is matched by its function, every case included."""
-    return f"{item.path.name}::{getattr(item, 'originalname', None) or item.name}"
-
-
 def pytest_collection_modifyitems(config, items):
-    # tryfirst: the tier (and `core`) must be on the item before `-m` deselects anything.
-    from core_contracts import CORE
     for item in items:
         item.add_marker(getattr(pytest.mark, tier_of(item)))
-        if _core_key(item) in CORE:
-            item.add_marker(pytest.mark.core)
-
-
-def pytest_addoption(parser):
-    parser.addoption(
-        "--no-test-cache", action="store_true", default=False,
-        help="ignore the regenerate-and-compare cache; run every test for real.")
-
-
-# Directory contents that can never change a deterministic artifact, and that
-# change constantly. `.agent-out/` is gitignored agent scratch; `.agent-cache.json`
-# moves whenever anyone runs `cache-record`.
-_DIGEST_SKIP_DIRS = {"__pycache__", ".agent-out", ".pytest_cache"}
-_DIGEST_SKIP_FILES = {".agent-cache.json", ".DS_Store"}
-_TREE_MEMO = {}
-_FILE_MEMO = {}
-
-
-def _file_digest(path):
-    """sha256 of one file, memoised on `(mtime_ns, size)` for the run.
-
-    Necessary rather than tidy: the validator cases name `synergy_graph.json`
-    (27 MB) and `combo_details.json` (25 MB), and 63 parametrized cases each
-    hashing 60 MB would cost more than the tests they are meant to skip. Same
-    `(mtime_ns, size)` discipline as `pilot/common.load_json_memo`.
-    """
-    try:
-        stat = path.stat()
-    except OSError:
-        return "absent"
-    sig = (stat.st_mtime_ns, stat.st_size)
-    hit = _FILE_MEMO.get(path)
-    if hit is not None and hit[0] == sig:
-        return hit[1]
-    digest = hashlib.sha256(path.read_bytes()).hexdigest()
-    _FILE_MEMO[path] = (sig, digest)
-    return digest
-
-
-def _tree_digest(directory):
-    """A key over every file under `directory`, memoised per run.
-
-    THE MEMO HAS NO SIGNATURE CHECK, unlike `_file_digest`'s `(mtime_ns, size)`,
-    and that is an assumption rather than an oversight: **a tree named as an
-    input must not change during a run.** It holds today because the only tests
-    that rewrite tracked artifacts (`test_pilot_artifact_freshness._roundtrip`)
-    restore them from a backup before the next case reads them, and because
-    `unchanged()` takes its key at the START of a test, before any rewrite.
-
-    If a test ever leaves a named tree changed, every later digest of that tree
-    in the same process is stale and the cache records a key for a state that no
-    longer exists. Clear `_TREE_MEMO` if you write such a test.
-    """
-    hit = _TREE_MEMO.get(directory)
-    if hit is not None:
-        return hit
-    sha = hashlib.sha256()
-    for path in sorted(directory.rglob("*")):
-        if not path.is_file():
-            continue
-        if set(path.parts) & _DIGEST_SKIP_DIRS or path.name in _DIGEST_SKIP_FILES:
-            continue
-        sha.update(path.relative_to(directory).as_posix().encode())
-        sha.update(path.read_bytes())
-    digest = sha.hexdigest()
-    _TREE_MEMO[directory] = digest
-    return digest
-
-
-def _module_file(dotted):
-    """`manamap.pilot.goldfish` -> its file, or None if it is not ours."""
-    if not (dotted == "manamap" or dotted.startswith("manamap.")):
-        return None
-    rel = dotted.split(".")[1:]
-    base = SRC.joinpath(*rel) if rel else SRC
-    for candidate in (base.with_suffix(".py"), base / "__init__.py"):
-        if candidate.is_file():
-            return candidate
-    return None
-
-
-def _imports_in(path, package):
-    """Every `manamap.*` module this FILE imports, at any depth.
-
-    `ast.walk`, not a scan of the module body: this package imports lazily
-    almost everywhere — `pipeline.STEPS`, `registry`'s dispatch, and ~40
-    function-local `from manamap.config import …` — and a closure that only saw
-    top-level imports would miss most of the graph, which is the failure mode
-    this whole mechanism has to avoid.
-    """
-    import ast
-
-    try:
-        tree = ast.parse(path.read_text(encoding="utf-8"))
-    except (OSError, SyntaxError):              # pragma: no cover - defensive
-        return set()
-    out = set()
-    for node in ast.walk(tree):
-        if isinstance(node, ast.Import):
-            out.update(alias.name for alias in node.names)
-        elif isinstance(node, ast.ImportFrom):
-            if node.level:                      # `from . import x`, `from .x import y`
-                parts = package.split(".")
-                base = ".".join(parts[:len(parts) - node.level + 1])
-                dotted = f"{base}.{node.module}" if node.module else base
-            else:
-                dotted = node.module or ""
-            out.add(dotted)
-            out.update(f"{dotted}.{alias.name}" for alias in node.names)
-    return {d for d in out if d == "manamap" or d.startswith("manamap.")}
-
-
-def module_closure(*modules):
-    """Every file under `src/manamap/` that these modules can reach, transitively.
-
-    WHY THIS EXISTS. Three test files keyed the regenerate-and-compare cache on
-    `SRC` — the whole source tree — so an edit anywhere under `src/manamap/`
-    re-ran 279 heavy freshness cases, most of them 10,000-game goldfish runs.
-
-    WHY IT IS DERIVED AND NOT A LIST. The version before `SRC` DID name the
-    inputs by hand, and its comment asserted the closure was "checked rather
-    than assumed". It was wrong in NINE modules across three subpackages, and
-    the failure of a missed edge is not a red test — it is a stale PASS. So the
-    closure is computed from the syntax tree, and two controls in
-    `tests/test_conftest_cache.py` hold it to reality: one asserts it covers
-    every `manamap.*` module a real producer run actually imports, and one
-    re-introduces the bug by touching a transitive dependency.
-
-    `config.py` is always included: it is the one module every producer reads
-    and the one whose constants change behaviour without an import edge moving.
-    """
-    seen, queue = set(), []
-    for module in modules:
-        path = Path(getattr(module, "__file__", "") or "")
-        if path.is_file():
-            queue.append((path, getattr(module, "__name__", "manamap")))
-    always = _module_file("manamap.config")
-    if always:
-        queue.append((always, "manamap.config"))
-
-    while queue:
-        path, package = queue.pop()
-        if path in seen:
-            continue
-        seen.add(path)
-        for dotted in _imports_in(path, package):
-            found = _module_file(dotted)
-            if found and found not in seen:
-                queue.append((found, dotted))
-    return tuple(sorted(seen))
-
-
-def _digest(paths):
-    """One key over every named file, or every file under a named directory.
-
-    Directories are accepted, and are how the callers stay HONEST rather than
-    clever. Naming a producer's exact inputs means tracing its transitive imports
-    by hand, and a missed edge does not fail — it silently serves a stale pass,
-    which is the one outcome this cache must never have. `src/manamap/pilot` in
-    one argument over-invalidates (any pilot edit re-runs every freshness case)
-    and cannot be wrong. Over-invalidation costs 20 s during pilot work, which is
-    exactly when you want those tests running anyway.
-    """
-    sha = hashlib.sha256()
-    for path in paths:
-        path = Path(path)
-        sha.update(str(path).encode())
-        if path.is_dir():
-            sha.update(_tree_digest(path).encode())
-        else:
-            sha.update(_file_digest(path).encode())
-    return sha.hexdigest()
-
-
-def _cache_key(nodeid):
-    return f"{_CACHE_PREFIX}/{nodeid.replace('/', '__').replace('::', '--')}"
 
 
 def simulator_source():
@@ -615,72 +369,6 @@ def declares_nothing(monkeypatch, *modules):
     for module in real:
         monkeypatch.setattr(module, "deck_file", blind(module))
     return sorted(m.__name__ for m in real)
-
-
-def _cache_of(config):
-    """pytest's cache, or None when the cacheprovider plugin is not loaded.
-
-    `getattr`, not `config.cache` plus a `None` check — the check WAS there and
-    it was one line too late. With `-p no:cacheprovider` the attribute does not
-    exist at all, so reading it raised `AttributeError: 'Config' object has no
-    attribute 'cache'` before anything could look at the value, and every one of
-    the ~500 `unchanged` cases died on collection-clean, run-broken. Running
-    without the plugin is a normal thing to want (a fresh, no-side-effects run),
-    and `make test-fresh` should not be the only way to get it.
-
-    No cache means no hit and no record, which is exactly `--no-test-cache`.
-    """
-    return getattr(config, "cache", None)
-
-
-@pytest.fixture
-def unchanged(request):
-    """Skip when every named input is byte-identical to the last passing run.
-
-    Call it FIRST in a test, with every file the test's answer depends on —
-    the inputs, the expected artifact, and the module that produces it:
-
-        unchanged(deck / "cards.json", SRC / "pilot/goldfish.py",
-                  SRC / "config.py", deck / "goldfish_metrics.json")
-
-    Naming too many files costs a needless re-run. Naming too few is the real
-    error and the reason this is explicit: the test would then pass from cache
-    after a change it was written to catch.
-    """
-    def check(*paths):
-        key = _digest(paths)
-        if request.config.getoption("--no-test-cache"):
-            return
-        cache = _cache_of(request.config)
-        if cache is not None and cache.get(_cache_key(request.node.nodeid), None) == key:
-            pytest.skip(CACHED_SKIP)
-        _UNCHANGED_KEYS[request.node.nodeid] = key
-    return check
-
-
-@pytest.hookimpl(hookwrapper=True)
-def pytest_runtest_makereport(item, call):
-    """Record a key only once the test has actually passed."""
-    outcome = yield
-    report = outcome.get_result()
-    if report.when != "call":
-        return
-    key = _UNCHANGED_KEYS.pop(item.nodeid, None)
-    if key is None or not report.passed:
-        return
-    cache = _cache_of(item.config)
-    if cache is not None:
-        cache.set(_cache_key(item.nodeid), key)
-
-
-def pytest_terminal_summary(terminalreporter):
-    """Say how many tests were served from the cache — never let it be silent."""
-    cached = sum(1 for rep in terminalreporter.stats.get("skipped", [])
-                 if CACHED_SKIP in str(getattr(rep, "longrepr", "")))
-    if cached:
-        terminalreporter.write_line(
-            f"{cached} test(s) served from the regenerate-and-compare cache "
-            f"(unchanged inputs). `--no-test-cache` runs them for real.")
 
 
 # ── Browser fixtures ────────────────────────────────────────────────────

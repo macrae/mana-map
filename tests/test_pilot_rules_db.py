@@ -1,5 +1,7 @@
 """Tests for the comprehensive-rules chunker and rules DB (pilot subsystem)."""
 
+import pytest
+
 
 from manamap.pilot.build_rules_db import build_embed_text, kebab_term, parse_rules
 from manamap.pilot.common import RULE_ID_RE, load_rules_db
@@ -114,6 +116,7 @@ def test_embed_text_has_context_prefix():
 # ── Data-gated: real rules DB ──
 
 
+@pytest.mark.regression
 @requires_rules
 def test_real_db_known_rules_present():
     rules, order, embeddings = load_rules_db()
@@ -123,6 +126,7 @@ def test_real_db_known_rules_present():
     assert len(order) == embeddings.shape[0]
 
 
+@pytest.mark.regression
 @requires_rules
 def test_real_db_all_ids_valid():
     rules, _, _ = load_rules_db()

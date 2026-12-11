@@ -88,7 +88,8 @@ src/manamap/          # the Python package (pip install -e ".[dev]")
                       #   card -> prompt -> OpenAI art at 626:457), polish.py (frame, masked frame
                       #   polish with protected pixels pasted back, QA, print render). One-way: the
                       #   studio reads card_pool; nothing else imports the studio (test_studio.py)
-tests/                # two tiers; counts and runtimes ONLY in docs/testing.md
+tests/                # fast unless a test's own mark says otherwise; kit/ holds the fixture bench,
+                      #   the browser kit and the model-free agent loop (docs/testing.md)
 data/                 # artifacts; mostly gitignored, viz-served files tracked
   decks/<slug>/       #   one deck: decklist, cards.json, measurements, branches/, log
   pods/ opponents/    #   the named Forge tables and their seats (standard-v3 default)
@@ -191,16 +192,11 @@ manamap pilot sim-scenario <slug> <run> --game G --turn T --stack   # a board ->
 # /jarvis — THE ENTRY POINT (PRD v2): context-keeper writes CONTEXT.md, data-analyst computes (<30 s)
 # /incubate — feedback -> incubation-pod proposes, challenger argues once -> data/queue.jsonl (`manamap pilot queue`)
 
-make test                     # the UNIT tier: no tracked data, ~1 min (runtimes: docs/testing.md)
-make regression               # the tracked fleet + corpus, every producer re-run
-make integration              # browser + Forge + the pages rebuilt byte-identically
-make smoke                    # THE CORE: the must-never-break contracts (tests/core_contracts.py), ~20 s
-make precommit                # per commit: the core + the unit tests the change reaches (manamap.test_impact)
-make prepush                  # per push, BY AREA: python = the core + the tests it reaches (1-4 min); full nightly in CI
-make impact-map               # rebuild the measured test-impact map (~2 min) after a large refactor
+make test                     # FAST: every test that needs no real deck or corpus. Before every commit.
+make full                     # BEFORE A PUSH: the preflight, the fast tests, then the real decks and the corpus
 make check-deck SLUG=<slug>   # a deck's own checks while iterating on its list (~1 min)
-make test-browser             # playwright; local only
-make test-report              # unit tier + coverage, ~2 min -> data/test_reports/ (FULL=1: + regression)
+make test-browser             # BROWSER: the pages in a real Chromium
+make test-report              # the fast tests + coverage -> data/test_reports/ (FULL=1: + the slow ones)
 .venv/bin/pytest -n0 -k NAME  # one test
 
 manamap serve                 # viz + a LOCAL /api, and a WARM WORKER: read-only `manamap
@@ -267,7 +263,7 @@ previous full-length digest is kept verbatim at the end of `docs/gotchas-bench.m
 - **A creature that may not attack does not attack** — Defender and "can't attack unless" gate it (`attack_gate`); Kefnet was a free 5/5 flyer every turn. → `docs/simulation.md`
 - **A flag the model sets is a claim the model must ACT ON** (`tests/test_metric_hygiene.py`).
 - **A one-turn grant is not a permanent doubler; a channel placed where it cannot fire is not a channel.** → `docs/gotchas-bench.md`
-- **A model change stales the fleet's STAMP, and that is a state, not a rebuild** (2026-10-21). `meta.model_version` hashes all five simulator files BYTE FOR BYTE (the four goldfish files and `pilot_policy.py`). Locally an older stamp is reported — `deck-status` says OLDER MODEL, the workbench shows a chip — and no test reds on it in `make prepush`; re-read the deck you are iterating with `regen --slug <slug>`; the fleet catches up with `regen --fleet` at a release or on the pilot's word; `make artifacts` is release-time only. A merged or rejected branch is never re-measured. → `docs/gotchas-bench.md`
+- **A model change stales the fleet's STAMP, and that is a state, not a rebuild** (2026-10-21). `meta.model_version` hashes all five simulator files BYTE FOR BYTE (the four goldfish files and `pilot_policy.py`). Locally an older stamp is reported — `deck-status` says OLDER MODEL, the workbench shows a chip — and no test reds on it in `make full`; re-read the deck you are iterating with `regen --slug <slug>`; the fleet catches up with `regen --fleet` at a release or on the pilot's word; `make artifacts` is release-time only. A merged or rejected branch is never re-measured. → `docs/gotchas-bench.md`
 - **The goldfish cannot rank two lands that make the same colours**; `mana-analysis` and `mana-fit` are the evidence for a land swap. → `docs/gotchas-bench.md`
 - **Adding a metric requires re-running the independence check** (`pytest -m fleet`; one pair is over the line today — known-issues 9b).
 
@@ -291,10 +287,10 @@ previous full-length digest is kept verbatim at the end of `docs/gotchas-bench.m
 
 ### Tests
 
+- **A test calls production code with an input it builds itself and checks what the code did (2026-12-10).** It never greps source, docs or charters, compares wording to a sentence, pins a hash or a figure, re-runs a producer over a real deck to compare bytes, or tests the tooling. A test that needs a deck uses the fixture bench (`tests/kit/bench.py`). A test's tier is the mark written on it: `@pytest.mark.regression` beside any `requires_*`. → `docs/testing.md`
 - **A test that re-derives the rule is testing itself.** Drive the production function and prove the test by re-introducing the bug. → `docs/testing.md`
 - **Assert behaviour, not a pinned simulated figure**; a corpus count is a band (`assert_corpus_count`). → `docs/testing.md`
 - **A loop over a possibly-empty collection needs `assert checked >= N`.**
-- **A cache key missing an input serves a PASS the code never earned.** → `docs/testing.md`
 - **Never edit source while the suite or `regen` is running** — the run reads a mix of both.
 - **One heavy job at a time; a stopped task is not a dead tree.** A PreToolUse hook (`manamap.jobs`) refuses a suite, retrain, regen or Forge run beside another — subagents included; `make jobs` lists, `make reap` kills orphans after a `TaskStop` (2026-10-29: load 47, `train-ability` 8 h instead of ~4 min). → `docs/testing.md`
 
@@ -340,7 +336,7 @@ archived deck is read-only until `deck-state revive`.
 - **The deck manifest is generated**: `manamap pilot build-index` writes `data/decks/index.json`, which every page fetches; a test asserts it matches the artifacts.
 - **The fleet artifact is generated and carries no score**: `manamap pilot fleet-analytics --write` writes `data/fleet/analytics.json` (the last step of `make artifacts` and of `regen`): every live deck's figures with interval, N, source and sha, per-bracket bands over the SLEEVED decks at three or more, placements, comparisons. The fleet is the sleeved decks: a bench deck keeps a row and joins no group, and no page draws it (the fleet page was removed 2026-12-10; `manamap pilot rating --all` prints the leaderboard). `validate-fleet-analytics` refuses a composite number; the rating is ★ and lives per sleeved deck.
 - **`mana_analysis.json` is tracked and staleness-tested**: run `manamap pilot mana-analysis <slug>` AFTER `goldfish`, since it embeds goldfish figures.
-- **CI** (`.github/workflows/test.yml`) runs the unit tier, its isolation proof and the regression tier on every push and PR, then `make artifacts` and `git diff --exit-code -- data/decks/ data/fleet/` — the determinism claim asserted from outside the code. An `integration` job runs the browser suite on every push; Forge stays local. A weekly `corpus-gates` job downloads the corpus (the network leg) and runs the gates a push cannot reach.
+- **CI** (`.github/workflows/test.yml`) runs the fast tests, the same tests against an empty data folder, and the slow tests on every push and PR. **Nightly** it adds the fleet regen and `make artifacts` with `git diff --exit-code -- data/decks/ data/fleet/` — the one place the suite asks whether the real decks' committed files are current. An `integration` job runs the browser suite on every push; Forge stays local. A weekly `corpus-gates` job downloads the corpus (the network leg) and runs the gates a push cannot reach.
 
 ## Pointers
 

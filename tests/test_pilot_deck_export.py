@@ -59,6 +59,7 @@ def _key(entries):
                   for e in entries)
 
 
+@pytest.mark.regression
 @pytest.mark.parametrize("slug,text", [("cdeck", CMDR), ("sdeck", SIXTY)])
 def test_the_moxfield_form_round_trips_to_the_decks_own_entries(decks, slug, text):
     out, label = deck_export.export(slug, fmt="moxfield")

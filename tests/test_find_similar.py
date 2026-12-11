@@ -43,6 +43,7 @@ def projection():
 # ── Data integrity tests ──
 
 
+@pytest.mark.regression
 def test_embeddings_bin_matches_npy(embeddings_npy, embeddings_bin):
     """embeddings.bin must be a faithful Float32 export of embeddings.npy."""
     assert embeddings_bin.shape == embeddings_npy.shape, (
@@ -51,6 +52,7 @@ def test_embeddings_bin_matches_npy(embeddings_npy, embeddings_bin):
     np.testing.assert_allclose(embeddings_bin, embeddings_npy.astype(np.float32), atol=1e-6)
 
 
+@pytest.mark.regression
 def test_projection_count_matches_embeddings(embeddings_npy, projection):
     """projection_2d.json must have the same number of cards as embeddings."""
     assert len(projection) == embeddings_npy.shape[0], (
@@ -58,6 +60,7 @@ def test_projection_count_matches_embeddings(embeddings_npy, projection):
     )
 
 
+@pytest.mark.regression
 def test_embeddings_are_l2_normalized(embeddings_npy):
     """Model output embeddings should be L2-normalized (norm ≈ 1)."""
     norms = np.linalg.norm(embeddings_npy, axis=1)
@@ -78,12 +81,14 @@ def cosine_similarity(a, b):
     return dot / (norm_a * norm_b)
 
 
+@pytest.mark.regression
 def test_cosine_similarity_identical_vectors():
     """Identical vectors should have cosine similarity of 1."""
     v = np.random.randn(EMBED_DIM).astype(np.float32)
     assert abs(cosine_similarity(v, v) - 1.0) < 1e-6
 
 
+@pytest.mark.regression
 def test_cosine_similarity_orthogonal_vectors():
     """Orthogonal vectors should have cosine similarity of 0."""
     a = np.zeros(EMBED_DIM, dtype=np.float32)
@@ -93,12 +98,14 @@ def test_cosine_similarity_orthogonal_vectors():
     assert abs(cosine_similarity(a, b)) < 1e-6
 
 
+@pytest.mark.regression
 def test_cosine_similarity_opposite_vectors():
     """Opposite vectors should have cosine similarity of -1."""
     v = np.random.randn(EMBED_DIM).astype(np.float32)
     assert abs(cosine_similarity(v, -v) + 1.0) < 1e-6
 
 
+@pytest.mark.regression
 def test_cosine_similarity_on_real_embeddings(embeddings_bin):
     """Cosine similarity on actual card embeddings should be in [-1, 1]."""
     for _ in range(100):
@@ -155,6 +162,7 @@ def find_similar_128d(ref_idx, embeddings, top_k=20):
     return _top_k_excluding_self(sims, ref_idx, top_k, descending=True)
 
 
+@pytest.mark.regression
 def test_2d_vs_128d_differ_for_sample_cards(embeddings_bin, projection):
     """128D cosine similarity top-20 must differ from 2D Euclidean top-20
     for at least some cards — proving the embedding method adds value."""
@@ -175,6 +183,7 @@ def test_2d_vs_128d_differ_for_sample_cards(embeddings_bin, projection):
     )
 
 
+@pytest.mark.regression
 def test_128d_vs_2d_overlap_statistics(embeddings_bin, projection):
     """Measure how much 2D and 128D top-20 overlap across many cards.
     We expect partial overlap (PaCMAP preserves SOME structure) but not 100%."""
@@ -199,6 +208,7 @@ def test_128d_vs_2d_overlap_statistics(embeddings_bin, projection):
           f"mean={mean_overlap:.1f}/20, min={min(overlaps)}, max={max(overlaps)}")
 
 
+@pytest.mark.regression
 def test_128d_selects_different_cards_than_2d(embeddings_bin, projection):
     """The 128D method should select meaningfully different cards than 2D —
     on average at least 5 of the top-20 should differ.
@@ -223,6 +233,7 @@ def test_128d_selects_different_cards_than_2d(embeddings_bin, projection):
 # ── JS/binary format consistency ──
 
 
+@pytest.mark.regression
 def test_embeddings_bin_is_raw_float32(embeddings_npy):
     """embeddings.bin should be raw Float32 with no header (JS reads it directly)."""
     raw = EMBEDDINGS_BIN_PATH.read_bytes()
@@ -240,6 +251,7 @@ def test_embeddings_bin_is_raw_float32(embeddings_npy):
     )
 
 
+@pytest.mark.regression
 def test_js_index_alignment(embeddings_bin, projection):
     """Card indices in projection_2d.json must align with embeddings.bin rows.
     Verify by checking that the 'n' (name) field exists and index count matches."""

@@ -78,6 +78,7 @@ MANIFEST_KEYS = {
 }
 
 
+@pytest.mark.regression
 @requires_deck
 def test_manifest_carries_the_fields_the_dossier_reads():
     path = DECKS_DIR / "index.json"
@@ -87,6 +88,7 @@ def test_manifest_carries_the_fields_the_dossier_reads():
         assert MANIFEST_KEYS <= set(deck) <= MANIFEST_KEYS | OPTIONAL_KEYS, deck["slug"]
 
 
+@pytest.mark.regression
 @requires_deck
 def test_the_manifest_names_every_directory_a_browser_cannot_list():
     """`stacks/` was named here from the start for exactly this reason, and four
@@ -107,6 +109,7 @@ def test_the_manifest_names_every_directory_a_browser_cannot_list():
                 assert (DECKS_DIR / slug / subdir / name).exists(), f"{slug}: {name}"
 
 
+@pytest.mark.regression
 @requires_deck
 def test_presence_flags_match_the_files_on_disk():
     """`has` exists so the page knows whether to fetch at all. `getJSON` swallows a
@@ -135,6 +138,7 @@ def test_the_manifest_is_byte_deterministic():
     assert json.dumps(a, sort_keys=True) == json.dumps(b, sort_keys=True)
 
 
+@pytest.mark.regression
 @requires_deck
 def test_tracked_manifest_matches_the_artifacts_on_disk():
     path = DECKS_DIR / "index.json"
@@ -170,6 +174,7 @@ def test_tracked_manifest_matches_the_artifacts_on_disk():
         assert len(deck["stack_files"]) == deck["verified"], slug
 
 
+@pytest.mark.regression
 @requires_deck
 def test_every_entry_carries_the_stage_promote_reports():
     """The pickers file a deck by `stage` and never re-derive it, so the tracked
@@ -237,6 +242,7 @@ def test_every_entry_carries_its_format_and_a_60_card_deck_has_no_commander(tmp_
                               "started": by["draft"]["started"]}]
 
 
+@pytest.mark.regression
 @requires_deck
 def test_every_entry_lists_every_name_and_face_in_its_list():
     """`cards` (2026-10-20, MANIFEST_VERSION 12) is the Atlas pill's whole

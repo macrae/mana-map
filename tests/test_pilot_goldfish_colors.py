@@ -57,6 +57,7 @@ def test_the_most_constrained_pip_is_assigned_first():
     assert goldfish.can_pay(goldfish.cast_pips("{W}{U}"), [F("W"), F("WU")]) is True
 
 
+@pytest.mark.regression
 @requires_deck
 def test_a_mono_colour_deck_is_barely_affected_and_a_five_colour_one_is():
     """The property that makes this a fix rather than a change."""
@@ -68,6 +69,7 @@ def test_a_mono_colour_deck_is_barely_affected_and_a_five_colour_one_is():
     assert five[1] < five[0], f"five-colour deck did not move: {five}"
 
 
+@pytest.mark.regression
 @requires_deck
 def test_the_simulation_agrees_with_the_closed_form_about_which_decks_are_screwed():
     """THE FIRST EXTERNAL VALIDATION IN THIS SUITE.
@@ -115,6 +117,7 @@ def test_the_simulation_agrees_with_the_closed_form_about_which_decks_are_screwe
         f"One of them is now wrong about colour and this test cannot say which.")
 
 
+@pytest.mark.regression
 @requires_deck
 def test_colour_never_makes_a_deck_faster():
     """A one-directional check: refusing casts can only slow a deck down. If any

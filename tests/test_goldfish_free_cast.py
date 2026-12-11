@@ -110,6 +110,7 @@ CASCADE_CORPUS = sorted([
     "Violent Outburst", "Volcanic Torrent"])
 
 
+@pytest.mark.regression
 @requires_data
 def test_the_cascade_sweep_is_pinned():
     """If a set adds a cascade card, or the matcher widens, read the diff."""

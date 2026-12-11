@@ -181,6 +181,7 @@ def test_a_statistic_is_the_librarys_own_value():
     assert tuple(payload["result"]) == stats.wilson_bounds(27, 120)
 
 
+@pytest.mark.regression
 @requires_deck
 def test_the_second_call_about_a_deck_is_served_from_the_first_ones_reads():
     """One session outlives a single question, which is the reason the server is

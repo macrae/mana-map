@@ -4,6 +4,8 @@ The traps this module reports are the ones that actually cost tokens on real dec
 so the tests assert on the traps, not just on the plumbing.
 """
 
+import pytest
+
 import json
 
 
@@ -185,12 +187,14 @@ def test_notes_report_the_synergy_edge_count_rather_than_a_verdict():
 
 # ── Real decks ───────────────────────────────────────────────────────────
 
+@pytest.mark.regression
 @requires_deck
 def test_real_deck_is_deterministic():
     """Same input, same output — this is a view, so it must never drift."""
     assert df.analyze("goblin-storm") == df.analyze("goblin-storm")
 
 
+@pytest.mark.regression
 @requires_deck
 def test_real_deck_counts_reconcile_to_the_decklist():
     facts = df.analyze("goblin-storm")
@@ -200,6 +204,7 @@ def test_real_deck_counts_reconcile_to_the_decklist():
     assert counts["legendary"] + counts["nonlegendary"] == counts["entries"]
 
 
+@pytest.mark.regression
 @requires_deck
 def test_sisay_reproduces_the_figures_derived_by_hand():
     """Vol. 003 was written off these numbers; the command must agree with it."""

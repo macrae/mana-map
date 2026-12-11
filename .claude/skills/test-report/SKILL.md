@@ -16,7 +16,7 @@ only judge and write — the same split as `sim-findings` and `sim-debrief`.
    answer to "how are the tests". `make test-report FULL=1` adds regression (~25 min
    under coverage): run it in the BACKGROUND, only when the baseline itself is the
    question, and tell the user the ETA up front; the `job-band` mod shows it live
-   (`.progress/`). Both run `--no-test-cache`, under coverage and `caffeinate`. Do not edit
+   (`.progress/`). Both run under coverage and `caffeinate`. Do not edit
    anything under `src/` or `tests/` while it runs. A failing tier still records —
    `record` writes the report and exits non-zero, so a red run is a report too.
 3. **Render the docs block** — after a FULL report only: `.venv/bin/python -m

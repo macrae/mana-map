@@ -416,6 +416,7 @@ def test_searches_that_are_not_at_will_battlefield_fetches_are_excluded():
     assert land_colors(death, pool=[_CRYPT]) == {"W"}, "keeps its own {W}, gains nothing"
 
 
+@pytest.mark.regression
 @requires_data
 def test_no_corpus_fetch_produces_a_colour_without_a_pool():
     """THE BYTE-IDENTICAL GUARANTEE, over the real corpus.
@@ -549,6 +550,7 @@ def test_land_classes_stops_calling_it_an_untapped_dual_without_basics():
     assert "untapped-dual" in land_classes(_BASTION, pool=nonbasic + [_basic("U", "Island")])
 
 
+@pytest.mark.regression
 @requires_data
 def test_the_basic_gate_fires_on_exactly_the_cycle_across_the_corpus():
     """The sweep, asserted. Ten corpus lands mention controlling a basic land

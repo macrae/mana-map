@@ -26,6 +26,7 @@ def _decks_with_info():
     return sorted(p.parent.name for p in DECKS_DIR.glob("*/info.json"))
 
 
+@pytest.mark.regression
 @requires_deck
 def test_every_dossier_agrees_with_the_ladder_about_its_rung():
     """The artifact the page fetches, against the predicate the CLI prints."""
@@ -39,6 +40,7 @@ def test_every_dossier_agrees_with_the_ladder_about_its_rung():
     assert checked >= 5, f"only {checked} dossiers checked"
 
 
+@pytest.mark.regression
 @requires_data
 @requires_deck
 def test_the_gate_count_matches_what_promote_would_print():

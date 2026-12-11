@@ -68,6 +68,7 @@ def test_the_payoffs_are_read_per_event():
     assert goldfish.has_event_payoff(_ev("Whenever you discard a card, draw a card.")) is True
 
 
+@pytest.mark.regression
 @requires_data
 def test_the_corpus_sweep_is_locked():
     wheels = loots = disc = draw = second = 0
@@ -129,6 +130,7 @@ def test_the_corpus_sweep_is_locked():
 WHEELS, LOOTS, DISC, DRAW, SECOND = (35, 68, 16, 28, 20)
 
 
+@pytest.mark.regression
 @requires_data
 @requires_deck
 def test_sharknado_wheels_and_the_partner_is_cast(monkeypatch):
@@ -172,6 +174,7 @@ def test_scry_then_draw_and_upkeep_reveal_are_draw():
     assert d["recurring_draw"] == 1
 
 
+@pytest.mark.regression
 @requires_data
 def test_the_two_draw_shapes_are_locked_to_the_corpus():
     scry = reveal = 0
@@ -210,6 +213,7 @@ def _perm(name, type_line="Creature — Wizard", text=None, mana_cost="{1}{U}{U}
                                   "type_line": type_line, "mana_cost": mana_cost})
 
 
+@pytest.mark.regression
 @requires_data
 def test_the_repeatable_wheel_is_read_as_repeatable():
     """THE CARD THE CHANNEL EXISTS FOR. Re-introduce the bug by deleting the
@@ -226,6 +230,7 @@ def test_the_repeatable_wheel_is_read_as_repeatable():
     assert got["wheel_draws"] == 0
 
 
+@pytest.mark.regression
 @requires_data
 def test_a_cost_that_eats_its_own_source_is_one_shot():
     """Magus of the Wheel is `{1}{R}, {T}, Sacrifice this creature` and Whirlpool
@@ -244,6 +249,7 @@ def test_a_cost_that_eats_its_own_source_is_one_shot():
     assert whirl["activated_wheel_sacs_self"] is True
 
 
+@pytest.mark.regression
 @requires_data
 def test_an_ability_activated_from_a_zone_this_model_lacks_is_refused():
     """Runehorn Hellkite's wheel costs `{5}{R}, Exile this card from your
@@ -256,6 +262,7 @@ def test_an_ability_activated_from_a_zone_this_model_lacks_is_refused():
     assert got["unmodelled"] == "Runehorn Hellkite"
 
 
+@pytest.mark.regression
 @requires_data
 @pytest.mark.parametrize("name,type_line", [
     # THE JARS EXILE A HAND, they do not discard it, so `_WHEEL_RE` never
@@ -280,6 +287,7 @@ def test_a_spell_wheel_is_not_also_an_activated_one():
     assert spell["wheel_draws"] == 7 and spell["activated_wheel"] == 0
 
 
+@pytest.mark.regression
 @requires_data
 def test_the_activated_corpus_sweep_is_locked():
     """WIDENING A PATTERN NEEDS A CORPUS SWEEP IN THE SAME COMMIT. 34,814 cards
@@ -382,6 +390,7 @@ def test_the_archivist_wheels_every_turn_and_the_model_measures_it():
         f"blinding {checked} activated wheel(s) cost only {lost:.2f} cards by turn ten")
 
 
+@pytest.mark.regression
 @requires_data
 @requires_deck
 def test_a_repeatable_wheel_beats_the_same_card_made_one_shot():
@@ -519,6 +528,7 @@ def test_a_trigger_on_an_opponent_CASTING_stays_unread():
     assert got["per_opponent_draw_damage"] == 0
 
 
+@pytest.mark.regression
 @requires_data
 def test_the_opponent_draw_sweep_is_locked():
     """WIDENING A PATTERN NEEDS A CORPUS SWEEP IN THE SAME COMMIT. 34,814 cards
@@ -766,6 +776,7 @@ def test_an_ability_that_cannot_be_paid_twice_is_not_repeatable():
     assert loot["activated_draw_once"] is True
 
 
+@pytest.mark.regression
 @requires_data
 def test_no_card_is_paid_for_on_both_activated_channels():
     """A wheel IS a draw, and a card read on both would be paid for twice —
@@ -861,6 +872,7 @@ def test_a_card_that_plainly_makes_blood_is_never_scored_as_having_none():
                   "you do, put a +1/+1 counter on this creature.") == (0, None)
 
 
+@pytest.mark.regression
 @requires_data
 def test_the_blood_corpus_sweep_is_locked():
     """WIDENING A PATTERN NEEDS A CORPUS SWEEP IN THE SAME COMMIT. 44 cards in
@@ -915,6 +927,7 @@ def test_model_coverage_knows_both_channels():
 # ── The draw doubler ──────────────────────────────────────────────────────
 
 
+@pytest.mark.regression
 @requires_data
 def test_a_draw_doubler_is_read_and_the_draw_step_is_the_exception():
     """"If you would draw a card EXCEPT THE FIRST ONE YOU DRAW IN EACH OF YOUR
@@ -943,6 +956,7 @@ def test_a_draw_doubler_is_read_and_the_draw_step_is_the_exception():
     assert mult("Sol Ring")["draw_multiplier"] == 1
 
 
+@pytest.mark.regression
 @requires_data
 def test_the_draw_doubler_sweep_is_locked():
     """WIDENING A PATTERN NEEDS A CORPUS SWEEP IN THE SAME COMMIT. Eight cards
@@ -962,6 +976,7 @@ def test_the_draw_doubler_sweep_is_locked():
         assert hellbent not in hits, f"{hellbent} doubles only while hellbent"
 
 
+@pytest.mark.regression
 @requires_data
 def test_a_blood_count_is_read_as_a_word_or_a_digit():
     """The count alternation stopped at "four" and accepted no digits, which is
@@ -1038,6 +1053,7 @@ def test_reminder_text_is_not_the_cards_own_discard_payoff():
     assert unstripped["per_discard_damage"] == 1
 
 
+@pytest.mark.regression
 @requires_data
 def test_the_reminder_strip_changes_exactly_the_three_it_should():
     """WIDENING OR NARROWING A MATCHER NEEDS A CORPUS SWEEP IN THE SAME COMMIT.

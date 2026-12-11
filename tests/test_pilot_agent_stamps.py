@@ -136,6 +136,7 @@ def test_install_stamps_and_keeps_the_previous_copy(tmp_path, monkeypatch):
     assert prev["thesis"] == "old"
 
 
+@pytest.mark.regression
 @requires_deck
 def test_no_agent_artifact_names_a_card_the_deck_does_not_run():
     """THE FAILURE ITSELF, held at rest on the fleet.
@@ -181,6 +182,7 @@ def test_no_agent_artifact_names_a_card_the_deck_does_not_run():
 
 # ── the ✓ tier, which rots without any citation becoming wrong ──────────
 
+@pytest.mark.regression
 @requires_rules
 def test_a_finished_stack_is_checked_against_the_deck_it_claims_to_be_from(tmp_path):
     """A CHECK THAT EXISTS AND IS UNREACHABLE IS NOT A CHECK.
@@ -274,6 +276,7 @@ def test_a_finished_stack_is_checked_against_the_deck_it_claims_to_be_from(tmp_p
         f"from --scenario-only again.\nstdout: {out.stdout}\nstderr: {out.stderr}")
 
 
+@pytest.mark.regression
 @requires_rules
 def test_the_stale_stack_warning_never_fails_the_gate():
     """A FINISHED ARTIFACT IS FINISHED WORK.
@@ -299,6 +302,7 @@ def test_the_stale_stack_warning_never_fails_the_gate():
     assert "FAIL" not in out.stdout
 
 
+@pytest.mark.regression
 @requires_rules
 def test_withholding_a_stack_is_the_answer_to_the_warning_not_a_second_one():
     """A DECISION ALREADY TAKEN MUST NOT KEEP WARNING.

@@ -117,6 +117,7 @@ def test_the_aggregate_carries_medians_and_its_own_limits():
     assert str(parse.WIPE_MIN_PERMANENTS) in r["definition"]
 
 
+@pytest.mark.regression
 @requires_deck
 def test_against_the_real_pod_run_the_instrument_is_shown_to_work():
     """THE CONTROL THAT MAKES THE FINDING A FINDING. edgar-vampires scores 0
@@ -268,6 +269,7 @@ def test_the_aggregate_publishes_the_counter_channel():
     assert s["proliferate_events"]["mean"] == 1
 
 
+@pytest.mark.regression
 @requires_deck
 def test_against_the_real_run_the_pilot_out_counters_the_pod():
     """THE CONTROL. A channel that reports the same number for every seat is
@@ -295,6 +297,7 @@ def test_against_the_real_run_the_pilot_out_counters_the_pod():
 
 # ── The AI is part of the instrument ──────────────────────────────────────
 
+@pytest.mark.regression
 @requires_deck
 def test_the_run_id_carries_a_non_default_pilot():
     """A SILENT OVERWRITE, and the same class as filing a branch measurement
@@ -358,6 +361,7 @@ def test_profiles_are_positional_and_match_the_deck_order():
     assert profs[0] == "Cautious", "our seat is first in both lists"
 
 
+@pytest.mark.regression
 @requires_deck
 def test_the_standard_pod_is_experimental_and_old_records_still_mean_what_they_said():
     """CHANGED 2026-08-30 after measuring it. The Default AI misplays a token

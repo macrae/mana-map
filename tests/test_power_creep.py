@@ -510,6 +510,7 @@ def test_the_strength_ranks_the_documented_failures_below_a_clean_pair():
         assert 0.0 <= score <= 1.0
 
 
+@pytest.mark.regression
 @requires_data
 def test_the_index_publishes_a_degree_and_it_separates():
     """The score must rank the pairs with a detectable problem BELOW the rest,

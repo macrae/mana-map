@@ -109,6 +109,7 @@ def test_a_mana_only_land_is_furniture_like_a_basic():
     assert not vgt._is_mana_only_land(spell), "only LANDS take this escape"
 
 
+@pytest.mark.regression
 @requires_deck
 def test_heliod_primary_win_line_is_declared():
     """The regression this module exists for, and the deck it was written on has
@@ -160,6 +161,7 @@ def test_heliod_primary_win_line_is_declared():
     assert not any(WIN in e for e in vgt.validate(doc, "heliod", base))
 
 
+@pytest.mark.regression
 @requires_deck
 def test_a_commander_is_never_reported_as_an_omission():
     """Commanders sit on every board and say nothing about the engine.

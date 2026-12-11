@@ -7,6 +7,8 @@ Interloper as +0.022 damage@T10, a GAIN for cutting the lord. Swept on the corpu
 are colour-, token-, commander- and condition-scoped subjects, and anything inside
 a trigger, an activation or "until end of turn".
 """
+
+import pytest
 from conftest import requires_data, requires_deck
 
 from manamap.pilot import goldfish_profiles as gp
@@ -55,6 +57,7 @@ def test_a_type_matches_its_plural_and_a_phrase_matches_whole():
     assert not gp.lord_applies(spawn, "Creature — Eldrazi Drone")
 
 
+@pytest.mark.regression
 @requires_data
 @requires_deck
 def test_blinding_the_lords_gives_back_the_phantom_gain(monkeypatch):

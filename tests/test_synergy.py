@@ -1,5 +1,7 @@
 """Tests for synergy detection (synergy.py)."""
 
+import pytest
+
 import json
 from unittest.mock import patch
 
@@ -347,6 +349,7 @@ class TestBuildPlayability:
         assert build_playability(df, ["Top"], {"Top": 0})[0] < 1.0
 
 
+@pytest.mark.regression
 @requires_data
 def test_synergy_partners_are_playable():
     """The ranking gate.

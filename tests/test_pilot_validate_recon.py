@@ -81,6 +81,7 @@ def test_as_of_must_be_a_real_date_because_recon_is_perishable():
     assert any("not an ISO date" in e for e in errs)
 
 
+@pytest.mark.regression
 @requires_data
 @requires_deck
 def test_a_card_outside_the_identity_or_the_corpus_fails():
@@ -92,6 +93,7 @@ def test_a_card_outside_the_identity_or_the_corpus_fails():
     assert any("not in cards.csv" in e for e in errs)
 
 
+@pytest.mark.regression
 @requires_data
 def test_a_double_faced_card_named_by_its_front_face_resolves():
     """`load_pool` keys only on the joined `"A // B"` form, so a recon naming
@@ -105,6 +107,7 @@ def test_a_double_faced_card_named_by_its_front_face_resolves():
         assert validate_recon._resolve(pool, name) is not None, name
 
 
+@pytest.mark.regression
 @requires_data
 @requires_deck
 def test_a_card_since_added_to_the_99_is_a_WARN_and_never_an_error():

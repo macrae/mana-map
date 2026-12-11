@@ -120,6 +120,7 @@ def test_a_split_card_is_refused_because_its_cmc_is_both_halves():
     assert p["x_draw_multiplier"] == 0
 
 
+@pytest.mark.regression
 @requires_data
 def test_the_whole_family_is_read_and_every_skip_is_deliberate():
     """THE SWEEP, held as a test. 33 X-cost instants and sorceries in the corpus
@@ -154,6 +155,7 @@ def test_the_whole_family_is_read_and_every_skip_is_deliberate():
 
 # ── 2. The channel, driven through the simulation ─────────────────────────
 
+@pytest.mark.regression
 @requires_data
 @requires_deck
 def test_the_channel_carries_a_deck_that_is_built_out_of_it(monkeypatch):
@@ -200,6 +202,7 @@ def test_the_channel_carries_a_deck_that_is_built_out_of_it(monkeypatch):
         f"not firing and every other test in this file proves only the parser")
 
 
+@pytest.mark.regression
 @requires_data
 @requires_deck
 def test_casting_last_does_not_starve_the_board(monkeypatch):
@@ -223,6 +226,7 @@ def test_casting_last_does_not_starve_the_board(monkeypatch):
             >= off["combat"]["mean_board_power_by_turn"]["6"])
 
 
+@pytest.mark.regression
 @requires_data
 @requires_deck
 def test_the_floor_stops_the_model_burning_the_card_for_nothing(monkeypatch):

@@ -105,6 +105,7 @@ def test_tocasias_welcome_reads_with_its_gate():
 
 # ── 6. The corpus, locked ──────────────────────────────────────────────────
 
+@pytest.mark.regression
 @requires_data
 def test_the_sweeps_are_locked():
     """Widening a pattern needs a corpus sweep in the same commit: the death

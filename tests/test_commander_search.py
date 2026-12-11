@@ -29,6 +29,7 @@ def corpus():
 # ── One implementation, not two ────────────────────────────────────────────
 
 
+@pytest.mark.regression
 def test_the_eval_scores_with_the_product_code():
     """The eval measures the product, so it must not own a second centroid.
 
@@ -48,6 +49,7 @@ def test_the_eval_scores_with_the_product_code():
 # ── What goes into a centroid ──────────────────────────────────────────────
 
 
+@pytest.mark.regression
 def test_basics_are_dropped_and_utility_lands_are_kept(corpus):
     """§6.1 step 2. Basics would pull every centroid toward one point; Command
     Tower carries real signal about what a deck is doing."""
@@ -58,6 +60,7 @@ def test_basics_are_dropped_and_utility_lands_are_kept(corpus):
     assert missing == []
 
 
+@pytest.mark.regression
 def test_an_unresolved_name_is_reported_not_silently_dropped(corpus):
     """A seed that half-resolves and says nothing produces a confident ranking
     over a query the user did not ask."""
@@ -66,6 +69,7 @@ def test_an_unresolved_name_is_reported_not_silently_dropped(corpus):
     assert missing == ["Not A Real Card"]
 
 
+@pytest.mark.regression
 def test_a_duplicate_name_counts_once(corpus):
     """A centroid is a mean; listing a card twice would weight it twice and let
     a repeated name quietly steer the ranking."""
@@ -76,6 +80,7 @@ def test_a_duplicate_name_counts_once(corpus):
 # ── Identity, which chooses the whole candidate pool ───────────────────────
 
 
+@pytest.mark.regression
 def test_identity_is_the_union_of_the_seed(corpus):
     """DERIVED, never authored — one black card makes a seed black-inclusive,
     because a deck holding it would be."""
@@ -83,6 +88,7 @@ def test_identity_is_the_union_of_the_seed(corpus):
     assert cs.seed_identity(rows, corpus) == frozenset("wub")
 
 
+@pytest.mark.regression
 def test_identity_codes_are_wubrg_ordered():
     """`ub` and `bu` are not the same URL, so the order is not cosmetic."""
     assert cs.identity_code(frozenset("ub")) == "ub"
@@ -91,6 +97,7 @@ def test_identity_codes_are_wubrg_ordered():
     assert cs.identity_code(frozenset()) == "colorless"
 
 
+@pytest.mark.regression
 def test_comma_separated_identities_parse(corpus):
     """`cards.csv` stores `"B, G"`. Reading that as one token is a bug this repo
     has already shipped once — `--identity GU` matched only colourless cards."""
@@ -100,6 +107,7 @@ def test_comma_separated_identities_parse(corpus):
     assert corpus.identities[row] == frozenset("bg")
 
 
+@pytest.mark.regression
 def test_three_colour_identities_get_their_edhrec_name():
     """EDHREC 403s on `wur` and answers on `jeskai`. Every other arity takes a
     colour code — probed, not assumed — so this mapping covers exactly ten."""
@@ -125,6 +133,7 @@ def _fake_edhrec(monkeypatch, corpus, decks):
                                       "cards": [(n, 1) for n in decks[name]]})
 
 
+@pytest.mark.regression
 def test_the_closest_deck_ranks_first(monkeypatch, corpus):
     """End to end with the network faked: a candidate whose deck IS the seed
     must outrank one built from unrelated cards."""
@@ -137,6 +146,7 @@ def test_the_closest_deck_ranks_first(monkeypatch, corpus):
     assert out["results"][0]["score"] > out["results"][1]["score"]
 
 
+@pytest.mark.regression
 def test_the_result_carries_the_caveat_and_the_shared_cards(monkeypatch, corpus):
     """§6.3: the UI must invite inspection rather than assert a match. The
     shared-card list is what makes inspection possible without a second query,
@@ -148,6 +158,7 @@ def test_the_result_carries_the_caveat_and_the_shared_cards(monkeypatch, corpus)
     assert set(out["results"][0]["shared"]) >= {"Sol Ring", "Command Tower"}
 
 
+@pytest.mark.regression
 def test_an_empty_seed_refuses_rather_than_ranking_nothing(corpus):
     with pytest.raises(SystemExit):
         cs.search(["Not A Real Card"], corpus=corpus)
@@ -156,6 +167,7 @@ def test_an_empty_seed_refuses_rather_than_ranking_nothing(corpus):
 # ── Type control ───────────────────────────────────────────────────────────
 
 
+@pytest.mark.regression
 def test_type_control_never_empties_a_reference(corpus):
     """A deck holding none of the seed's types stays rankable — badly, which is
     informative — instead of dropping out of the denominator silently."""
@@ -165,6 +177,7 @@ def test_type_control_never_empties_a_reference(corpus):
     assert picked
 
 
+@pytest.mark.regression
 def test_composition_sums_to_one(corpus):
     rows, _ = corpus.rows(["Sol Ring", "Swords to Plowshares", "Llanowar Elves"])
     comp = cs.composition(rows, corpus.types)
@@ -174,6 +187,7 @@ def test_composition_sums_to_one(corpus):
 # ── The default space is a measurement, and it should be hard to change ────
 
 
+@pytest.mark.regression
 def test_the_default_space_is_text_and_says_why():
     """Not a convenience. The trained space measures 0.410 top-1 against the
     frozen text baseline's 0.584 over ten held-out draws, ranges not

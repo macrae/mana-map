@@ -31,6 +31,7 @@ def _deck(tmp_path, monkeypatch, slug="t", cards=None, commander="Cmd"):
     return base
 
 
+@pytest.mark.regression
 def test_the_broad_threshold_is_above_every_group_anyone_has_authored():
     """MEASURED, not chosen — and the check it replaced was measured away.
 
@@ -70,6 +71,7 @@ def test_the_broad_threshold_is_above_every_group_anyone_has_authored():
         "deleted may be worth revisiting, with numbers")
 
 
+@pytest.mark.regression
 def test_a_scaffold_never_overwrites_an_authored_file(tmp_path, monkeypatch):
     """An authored declaration is the one thing here no command can rebuild."""
     base = _deck(tmp_path, monkeypatch)
@@ -83,6 +85,7 @@ def test_a_scaffold_never_overwrites_an_authored_file(tmp_path, monkeypatch):
     assert "no command can rebuild" in str(exc.value)
 
 
+@pytest.mark.regression
 def test_a_scaffold_may_be_redrawn_with_force(tmp_path, monkeypatch):
     """`--force` exists for a draft nobody has touched, and says so."""
     base = _deck(tmp_path, monkeypatch)
@@ -94,6 +97,7 @@ def test_a_scaffold_may_be_redrawn_with_force(tmp_path, monkeypatch):
     assert "still a scaffold" in str(exc.value)
 
 
+@pytest.mark.regression
 def test_the_draft_marks_itself_and_names_each_group_s_source(tmp_path, monkeypatch):
     """`scaffolded` is what keeps an unedited draft visible, and `_from` is what
     lets a reader tell a real combo line from a role bucket at a glance."""
@@ -119,6 +123,7 @@ def test_the_draft_marks_itself_and_names_each_group_s_source(tmp_path, monkeypa
         assert target["_from"] == "combo_details" or target["_from"].startswith("role:")
 
 
+@pytest.mark.regression
 def test_a_combo_line_becomes_one_leg_per_card(tmp_path, monkeypatch):
     """The schema represents a combo exactly: `need` is an AND of ORs, so a line
     wanting A and B is two legs of one card — not one group of two, which would
@@ -143,6 +148,7 @@ def test_a_combo_line_becomes_one_leg_per_card(tmp_path, monkeypatch):
         assert all(len(leg["any_of"]) == 1 for leg in line["need"])
 
 
+@pytest.mark.regression
 def test_the_commander_is_never_a_target(tmp_path, monkeypatch):
     """It is on every board from turn one, so it says nothing about what a draw
     assembles — the same exclusion `validate_goldfish_targets` makes."""
@@ -165,6 +171,7 @@ def test_the_commander_is_never_a_target(tmp_path, monkeypatch):
             assert commander not in leg["any_of"], target["label"]
 
 
+@pytest.mark.regression
 def test_a_scaffold_declares_no_win_line(tmp_path, monkeypatch):
     """THE defect this whole area exists to catch: heliod's Hullbreaker Horror
     and ur-dragon's Aggravated Assault are each named in two passing stacks and

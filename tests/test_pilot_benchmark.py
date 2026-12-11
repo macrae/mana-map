@@ -16,6 +16,7 @@ from manamap.pilot import benchmark
 pytestmark = requires_deck
 
 
+@pytest.mark.regression
 def test_the_harness_is_frozen_and_versioned():
     """A score computed under a different configuration is not comparable to one
     that is not, so the configuration travels with the record and carries a
@@ -30,6 +31,7 @@ def test_the_harness_is_frozen_and_versioned():
         "uncontrolled aggregation §9.2 forbids")
 
 
+@pytest.mark.regression
 def test_it_overrides_the_decks_own_declaration(tmp_path, monkeypatch):
     """OF TWELVE DECKS WITH A 99, EXACTLY ONE opts into combat.
 
@@ -58,6 +60,7 @@ def test_it_overrides_the_decks_own_declaration(tmp_path, monkeypatch):
     assert seen["iterations"] == benchmark.HARNESS["iterations"]
 
 
+@pytest.mark.regression
 def test_no_aggregate_score_is_published():
     """§14.1 is OPEN, and the fleet run says leave it open.
 
@@ -80,6 +83,7 @@ def test_no_aggregate_score_is_published():
         assert doc["limits"], "a record with no stated limits"
 
 
+@pytest.mark.regression
 def test_every_record_states_that_it_is_not_a_win_rate():
     """There is no pod, no opponent and no interaction. `simulate` measures a
     table; this measures a deck. Shown side by side with nothing said, the
@@ -95,6 +99,7 @@ def test_every_record_states_that_it_is_not_a_win_rate():
         assert "no pod" in limits or "no opponent" in limits, path.parent.name
 
 
+@pytest.mark.regression
 @requires_deck
 def test_consistency_is_not_speed_wearing_another_name():
     """MEASURED AND REPLACED. The first version took the spread of the kill-turn
@@ -120,6 +125,7 @@ def test_consistency_is_not_speed_wearing_another_name():
         f"same thing again, which is what the kill-turn version did at 0.78")
 
 
+@pytest.mark.regression
 def test_a_benchmark_run_leaves_the_decks_own_goldfish_untouched():
     """The benchmark runs its own configuration; a deck's tracked metrics must
     never move because a benchmark ran.

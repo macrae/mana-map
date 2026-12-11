@@ -133,6 +133,7 @@ def test_the_gates_tighten_going_up():
         "a requirement is checked at the rung that first needs it, once"
 
 
+@pytest.mark.regression
 @requires_deck
 def test_a_real_deck_reports_a_gate_row_for_every_requirement():
     rows = promote.gate("zur-enchantress", SLEEVED)
@@ -143,6 +144,7 @@ def test_a_real_deck_reports_a_gate_row_for_every_requirement():
         assert row["label"] and row["why"]
 
 
+@pytest.mark.regression
 @requires_deck
 def test_blockers_are_the_rows_that_are_not_present():
     """`present` is the only passing state — STALE and INVALID are not."""
@@ -168,6 +170,7 @@ def test_every_gate_row_names_a_file_and_none_asks_about_a_box():
 
 # ── a dead deck is not on the ladder ────────────────────────────────────────
 
+@pytest.mark.regression
 @requires_deck
 def test_an_archived_deck_does_not_move_between_environments():
     """A deck in a pile is not in an environment; it is history."""
@@ -178,12 +181,14 @@ def test_an_archived_deck_does_not_move_between_environments():
     assert "revive" in str(exc.value)
 
 
+@pytest.mark.regression
 @requires_deck
 def test_a_sleeved_deck_reports_sleeved():
     assert promote.stage("edgar-vampires") == SLEEVED
     assert deck_versions.paper("edgar-vampires")
 
 
+@pytest.mark.regression
 @requires_deck
 def test_regen_already_sweeps_exactly_the_sleeved_decks():
     """The ladder needed no change here, and that is worth asserting.
@@ -282,6 +287,7 @@ def test_a_stored_stage_beside_a_paper_lock_is_an_error():
     assert any("paper lock is present" in e for e in errors)
 
 
+@pytest.mark.regression
 @requires_deck
 def test_every_tracked_versions_file_still_passes_its_gate():
     """The entry criterion: a check must not fire on correct data."""

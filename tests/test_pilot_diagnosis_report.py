@@ -5,6 +5,8 @@ two views of the same artifact drift. It reads the committed JSON and nothing
 else, so these tests are about ordering, escaping and honesty, not arithmetic.
 """
 
+import pytest
+
 import json
 
 from manamap.pilot import diagnosis_report as dr
@@ -140,6 +142,7 @@ def test_render_is_deterministic():
     assert dr.render(doc) == dr.render(json.loads(json.dumps(doc)))
 
 
+@pytest.mark.regression
 @requires_deck
 def test_renders_the_real_yawgmoth_diagnosis():
     from manamap.pilot.common import deck_dir, load_json

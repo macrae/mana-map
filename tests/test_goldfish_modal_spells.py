@@ -7,6 +7,8 @@ Big Score's draw was refused for its discard cost, and every wheel — even
 "discard YOUR hand" — refilled the opponent.
 """
 
+import pytest
+
 import copy
 
 from conftest import requires_data, requires_deck
@@ -21,6 +23,7 @@ def _card(name, type_line):
             "mana_cost": "{2}{R}"}
 
 
+@pytest.mark.regression
 @requires_data
 def test_modal_and_targeted_wheels_are_read_and_who_they_hit():
     cd = goldfish.draw_profile(_card("Collective Defiance", "Sorcery"))
@@ -33,6 +36,7 @@ def test_modal_and_targeted_wheels_are_read_and_who_they_hit():
     assert hex_["wheel_draws"] == -1 and hex_["wheel_shuffles"] is True   # exile: no discard
 
 
+@pytest.mark.regression
 @requires_data
 def test_a_discard_cost_is_payable_and_a_sacrifice_is_not():
     bs = goldfish.draw_profile(_card("Big Score", "Instant"))
@@ -43,6 +47,7 @@ def test_a_discard_cost_is_payable_and_a_sacrifice_is_not():
     assert bi["spell_draw"] == 3 and bi["spell_each_player_draws"] == 3
 
 
+@pytest.mark.regression
 @requires_data
 def test_face_damage_and_the_choose_one_rule():
     assert goldfish.spell_face_damage(_card("Lava Spike", "Sorcery — Arcane"))["amount"] == 3
@@ -55,6 +60,7 @@ def test_face_damage_and_the_choose_one_rule():
     assert goldfish.spell_face_damage(_card("Cathartic Pyre", "Instant"))["kind"] is None
 
 
+@pytest.mark.regression
 @requires_data
 @requires_deck
 def test_collective_defiance_deals_and_wheels_in_a_game():

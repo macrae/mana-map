@@ -111,6 +111,7 @@ def test_json_and_print_agree_on_the_same_dict(bare_deck, capsys):
     assert "INFODECK — " in text and "NEXT" in text
 
 
+@pytest.mark.regression
 @requires_deck
 def test_a_real_deck_composes_every_panel():
     """DOES THE DOSSIER COMPOSE — not, is the deck in good shape.

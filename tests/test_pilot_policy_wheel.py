@@ -67,6 +67,7 @@ def test_the_thresholds_flatten_and_render():
 
 # ------------------------------------------------------------------ the control
 
+@pytest.mark.regression
 @requires_deck
 def test_a_hold_of_zero_is_byte_identical_to_no_policy(monkeypatch):
     """THE A/A. A hold is an AND-gate layered on the built-in rule, so a declared
@@ -90,6 +91,7 @@ def test_a_hold_of_zero_is_byte_identical_to_no_policy(monkeypatch):
 
 # ------------------------------------------------------------------ the hold
 
+@pytest.mark.regression
 @requires_deck
 def test_held_until_a_commander_no_wheel_resolves_before_one(monkeypatch):
     """With `commanders_out >= 1`, every wheel that fires has a commander out, and
@@ -107,6 +109,7 @@ def test_held_until_a_commander_no_wheel_resolves_before_one(monkeypatch):
         assert r["first_wheel_turn"] >= first_cmd
 
 
+@pytest.mark.regression
 @requires_deck
 def test_the_activated_wheel_obeys_the_same_hold(monkeypatch):
     """Jace's Archivist is the second door. Blind the spell wheels so only the
@@ -135,6 +138,7 @@ def test_the_activated_wheel_obeys_the_same_hold(monkeypatch):
 
 # ------------------------------------------------------------------ the observers
 
+@pytest.mark.regression
 @requires_deck
 def test_the_wheel_observers_are_consistent_per_game(monkeypatch):
     """`wheels_cast_by_turn` is cumulative; the first wheel is where the count
@@ -154,6 +158,7 @@ def test_the_wheel_observers_are_consistent_per_game(monkeypatch):
             assert 0 <= r["wheels_with_payoff"] <= s[-1]
 
 
+@pytest.mark.regression
 @requires_deck
 def test_under_the_hold_the_clog_rises_and_the_payoff_share_is_total(monkeypatch):
     """The point of the policy, read off the model: holding wheels for a commander
@@ -222,6 +227,7 @@ def test_a_finisher_needs_a_commander_not_merely_a_payoff():
 
 # ------------------------------------------------------------------ the clog
 
+@pytest.mark.regression
 @requires_deck
 def test_dead_wheels_fall_when_wheels_leave_the_list(monkeypatch):
     """Two wheel spells become a Mountain and the clog at turn five falls.
@@ -308,6 +314,7 @@ def test_a_hand_of_one_body_and_four_wheels_fails_the_rule_but_is_still_kept():
     assert gl.keep_rule_passes([land, land, land, rock, land, land, land], rule), "ramp counts"
 
 
+@pytest.mark.regression
 @requires_deck
 def test_the_keep_rule_is_reported_and_never_enforced(monkeypatch):
     """With a keep rule the per-game mulligans are byte-identical to without,
@@ -330,6 +337,7 @@ def test_the_keep_rule_is_reported_and_never_enforced(monkeypatch):
 
 # ------------------------------------------------------------------ the diagnostic
 
+@pytest.mark.regression
 @requires_deck
 def test_the_diagnostic_carries_the_wheels_block_and_validates():
     from manamap.pilot import diagnostic

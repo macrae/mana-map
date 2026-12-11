@@ -82,6 +82,7 @@ def corpus():
     return df
 
 
+@pytest.mark.regression
 @requires_data
 @pytest.mark.parametrize("name,year", [
     ("Sol Ring", "1993"), ("Lightning Bolt", "1993"), ("Counterspell", "1993"),
@@ -94,6 +95,7 @@ def test_old_cards_resolve_to_their_real_first_printing(corpus, name, year):
     assert str(row["first_released_at"]).startswith(year), (name, row.to_dict())
 
 
+@pytest.mark.regression
 @requires_data
 def test_no_card_first_existed_after_its_own_printing(corpus):
     """The invariant that catches the whole class rather than six examples: the
@@ -104,6 +106,7 @@ def test_no_card_first_existed_after_its_own_printing(corpus):
     assert bad.empty, bad.head(10).to_dict("records")
 
 
+@pytest.mark.regression
 @requires_data
 def test_almost_every_card_resolves(corpus):
     """Absent is allowed (it is never guessed), but it must be rare — a broad gap
@@ -112,6 +115,7 @@ def test_almost_every_card_resolves(corpus):
     assert missing <= len(corpus) * 0.001, f"{missing} cards with no first date"
 
 
+@pytest.mark.regression
 @requires_data
 def test_the_reduction_is_on_disk_for_extract():
     assert FIRST_PRINTINGS_PATH.exists(), "run `manamap download`"

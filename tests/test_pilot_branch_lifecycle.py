@@ -113,6 +113,7 @@ def probe(sandbox):
     return name
 
 
+@pytest.mark.regression
 @requires_deck
 def test_a_commit_records_one_exact_list_and_refuses_a_repeat(probe):
     """A commit names one 99. Committing an unchanged list twice would make the
@@ -126,6 +127,7 @@ def test_a_commit_records_one_exact_list_and_refuses_a_repeat(probe):
         deck_branch.commit(SLUG, probe, "   ")
 
 
+@pytest.mark.regression
 @requires_deck
 def test_merge_records_that_it_landed(probe):
     """Without this the branch survives untouched, `diff` reads +0 -0 forever,
@@ -141,6 +143,7 @@ def test_merge_records_that_it_landed(probe):
     assert "into_version_before" in doc["merged"]
 
 
+@pytest.mark.regression
 @requires_deck
 def test_merging_an_identical_list_leaves_the_deck_byte_identical(probe, sandbox):
     """THE CONTROL. The probe IS the deck, so a merge must be a no-op — if the
@@ -156,6 +159,7 @@ def test_merging_an_identical_list_leaves_the_deck_byte_identical(probe, sandbox
     assert not path.with_suffix(".txt.bak").exists(), "an identical merge rewrote the list"
 
 
+@pytest.mark.regression
 @requires_deck
 def test_deleting_an_unmerged_branch_is_refused(probe):
     """A branch holds measurements that cost real time — a 100-game Forge run is
@@ -167,6 +171,7 @@ def test_deleting_an_unmerged_branch_is_refused(probe):
     assert deck_branch.delete(SLUG, probe)["deleted"]
 
 
+@pytest.mark.regression
 @requires_deck
 def test_a_v1_branch_still_loads_and_says_it_cannot_be_graded():
     """The upgrade direction that matters: our own older data must not be
@@ -213,6 +218,7 @@ ABSENT = "Llanowar Elves"
 
 # ── staging: the swap is the unit ────────────────────────────────────────
 
+@pytest.mark.regression
 @requires_deck
 def test_a_swap_is_one_edit_that_says_what_it_displaced(probe):
     """A card added and a card cut are two edits a reader has to pair up by
@@ -238,6 +244,7 @@ def test_a_swap_is_one_edit_that_says_what_it_displaced(probe):
     assert row["strength"] == 0.71, "the provenance of the swap, not a claim"
 
 
+@pytest.mark.regression
 @requires_deck
 def test_staging_writes_through_the_check_in_refusals(probe):
     """Editing decklist.txt directly skips singleton, size, commander and the
@@ -254,6 +261,7 @@ def test_staging_writes_through_the_check_in_refusals(probe):
     assert "nothing to swap out" in str(e.value)
 
 
+@pytest.mark.regression
 @requires_deck
 def test_a_basic_already_in_the_list_is_one_more_copy_not_a_duplicate(probe):
     """The out side has decremented a basic's quantity since the tool shipped;
@@ -279,6 +287,7 @@ def test_a_basic_already_in_the_list_is_one_more_copy_not_a_duplicate(probe):
     assert out not in {e["name"] for e in after}
 
 
+@pytest.mark.regression
 @requires_deck
 def test_the_commander_is_not_swappable(probe):
     """Changing it is a different deck, not a swap — the identity, the whole
@@ -290,6 +299,7 @@ def test_the_commander_is_not_swappable(probe):
     assert "COMMANDER" in str(e.value)
 
 
+@pytest.mark.regression
 @requires_deck
 def test_a_staged_swap_can_be_put_back(probe):
     """A staging area you cannot back out of is a decision, not a draft."""
@@ -307,6 +317,7 @@ def test_a_staged_swap_can_be_put_back(probe):
     assert "Nothing staged" in str(e.value)
 
 
+@pytest.mark.regression
 @requires_deck
 def test_staging_never_touches_the_decks_own_list(probe):
     """The branched-write rule, on a new writer. Three instances of a branched
@@ -641,6 +652,7 @@ def test_deck_status_exposes_what_merge_reads_from_it():
     assert callable(deck_status.status)
 
 
+@pytest.mark.regression
 @requires_deck
 def test_the_stale_rows_merge_reports_are_shaped_the_way_it_reads_them():
     from manamap.pilot import deck_status
@@ -808,6 +820,7 @@ def test_log_shows_the_staged_swaps_unstage_points_at():
                 f"{slug}/{branch}: a staged swap names only one side")
 
 
+@pytest.mark.regression
 @requires_deck
 def test_a_basic_land_cut_is_counted_even_though_its_name_survives(probe):
     """`diff` compared NAME PRESENCE, so a card whose count merely moved was in
@@ -854,6 +867,7 @@ def test_a_basic_land_cut_is_counted_even_though_its_name_survives(probe):
     assert len(d["out"]) == 0 and d["out_copies"] == 1
 
 
+@pytest.mark.regression
 @requires_deck
 def test_every_branch_in_the_repo_balances_copies():
     """The fleet invariant, asserted over real committed branches rather than a

@@ -44,32 +44,7 @@ from manamap.pilot import (
 
 from manamap.pilot import deck_branch
 
-from conftest import is_retired, module_closure, requires_branch, requires_deck
-
-# Everything a validator in GATED can read. The CODE half is DERIVED from the
-# validators themselves — `module_closure` walks their syntax trees, so a change
-# to a module none of them reaches no longer re-runs 165 cases. It replaced
-# `(SRC,)`, and before that a hand-traced list that was wrong in nine modules;
-# `tests/test_conftest_cache.py` holds the derivation to reality.
-#
-# The rest is the tracked global artifacts the deck validators reach for — role
-# tags, the two graphs, the combo records, the corpus and the strategy doc. Listed
-# rather than digesting `data/`, which is 326 MB and mostly irrelevant.
-#: EVERY validator this file drives, as MODULES — the closure's roots, DERIVED from
-#: `deck_status.VALIDATED`, the registry `GATED` below is built from too.
-#:
-#: It was a hand-written tuple of thirteen, and the registry held twenty-five: the
-#: other twelve (validate_branch, brief, captains_log, debrief, decisions,
-#: deck_versions, diagnostic, log_causes, net_change, poh_procedures, protected,
-#: recon, sim_findings) were outside the key, so an edit to one of them was served
-#: a cached PASS it never earned (found 2026-10-05). Derived, the two cannot drift.
-#: `validate_prescription` is a driver of diagnosis checks with no artifact row.
-_VALIDATORS = tuple(sorted({importlib.import_module(dotted) for dotted in VALIDATED.values()}
-                           | {validate_prescription}, key=lambda m: m.__name__))
-
-INPUTS = (*module_closure(*_VALIDATORS), CARD_ROLES_PATH, COMBO_DETAILS_PATH,
-          OBSOLESCENCE_INDEX_PATH, OUTPUT_CSV_PATH, STRATEGY_DOC_PATH,
-          SYNERGY_GRAPH_PATH)
+from conftest import is_retired, requires_branch, requires_deck
 
 # artifact filename -> module exposing main(args) taking a slug.
 #
@@ -85,15 +60,6 @@ INPUTS = (*module_closure(*_VALIDATORS), CARD_ROLES_PATH, COMBO_DETAILS_PATH,
 # no `STAGES` row for `deck-status` to hang a verdict on.
 GATED = {name: importlib.import_module(dotted)
          for name, dotted in VALIDATED.items()}
-
-
-def test_the_cache_key_covers_every_registered_validator():
-    """THE KEY IS THE REGISTRY. A validator module outside `INPUTS` is a cached pass
-    the test never earned — twelve were, until 2026-10-05."""
-    roots = {m.__file__ for m in _VALIDATORS}
-    for dotted in VALIDATED.values():
-        path = importlib.import_module(dotted).__file__
-        assert path in roots and any(str(i) == path for i in INPUTS), dotted
 
 
 def test_the_test_does_not_know_about_a_gate_the_status_command_lacks():
@@ -238,9 +204,10 @@ STALE_XFAIL = {
 }
 
 
+@pytest.mark.regression
 @requires_deck
 @pytest.mark.parametrize("case", _cases(), ids=_case_id)
-def test_tracked_artifact_passes_its_validator(case, capsys, unchanged, request):
+def test_tracked_artifact_passes_its_validator(case, capsys, request):
     """A tracked artifact that fails its own gate is a published error."""
     slug, branch, artifact = case
     if not branch and f"{slug}/{artifact}" in STALE_XFAIL:
@@ -254,7 +221,6 @@ def test_tracked_artifact_passes_its_validator(case, capsys, unchanged, request)
         from manamap.sim import forge_cards
         if forge_cards.cardsfolder_digest() is None:
             pytest.skip("requires Forge's card scripts (`manamap pilot forge-install`)")
-    unchanged(*INPUTS, DECKS_DIR / slug)
     try:
         GATED[artifact].main(
             type("Args", (), {"slug": slug, "branch": branch})())
@@ -264,6 +230,7 @@ def test_tracked_artifact_passes_its_validator(case, capsys, unchanged, request)
                         f"{capsys.readouterr().out}")
 
 
+@pytest.mark.regression
 @requires_branch
 def test_every_branch_artifact_a_validator_can_reach_is_gated():
     """NON-EMPTY GUARD, and a real one — the branch cases exist to catch a class
@@ -303,10 +270,10 @@ def _deck_slugs():
                   if d.is_dir() and (d / "stacks").is_dir())
 
 
+@pytest.mark.regression
 @requires_deck
 @pytest.mark.parametrize("slug", _deck_slugs())
-def test_every_tracked_stack_and_decision_passes_the_citation_contract(slug, capsys,
-                                                                       unchanged):
+def test_every_tracked_stack_and_decision_passes_the_citation_contract(slug, capsys):
     """`validate-stack` over a whole deck — 56 stacks and 18 decisions, ungated.
 
     The map above is keyed by artifact FILENAME, which is why this one is
@@ -320,7 +287,6 @@ def test_every_tracked_stack_and_decision_passes_the_citation_contract(slug, cap
     """
     if not STRATEGY_INDEX_PATH.exists():
         pytest.skip("requires the strategy DB (run `manamap pilot build-strategy-db`)")
-    unchanged(*INPUTS, DECKS_DIR / slug)
     try:
         validate_stack.main(type("Args", (), {"slug": slug, "stack": None,
                                               "scenario_only": False})())
@@ -337,13 +303,13 @@ def _prescription_slugs():
                   if d.is_dir() and (d / "prescriptions").is_dir())
 
 
+@pytest.mark.regression
 @requires_deck
 @pytest.mark.parametrize("slug", _prescription_slugs())
-def test_every_tracked_prescription_passes_its_validator(slug, capsys, unchanged):
+def test_every_tracked_prescription_passes_its_validator(slug, capsys):
     """`validate-prescription` over a whole deck. Keyed by directory like stacks, so
     it cannot ride the filename map; a stale one (older decklist) is form-checked
     only by design — prescriptions accumulate and history is not an error."""
-    unchanged(*INPUTS, DECKS_DIR / slug)
     try:
         validate_prescription.main(type("Args", (), {"slug": slug, "id": None})())
     except SystemExit as exit_:
@@ -359,14 +325,14 @@ def _sim_slugs():
                   if d.is_dir() and (d / "sim").is_dir() and list((d / "sim").glob("*.json")))
 
 
+@pytest.mark.regression
 @requires_deck
 @pytest.mark.parametrize("slug", _sim_slugs())
-def test_every_tracked_simulation_run_passes_its_validator(slug, capsys, unchanged):
+def test_every_tracked_simulation_run_passes_its_validator(slug, capsys):
     """`validate-sim` over a deck's runs: form always; analysis re-derived from the logs
     where they exist (gitignored, so only where the run was made). A sampled artifact
     cannot be replayed, but its parser can be re-run — that is the whole check."""
     from manamap.sim import validate_sim
-    unchanged(*INPUTS, DECKS_DIR / slug / "sim")
     try:
         validate_sim.main(type("Args", (), {"slug": slug})())
     except SystemExit as exit_:

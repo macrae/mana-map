@@ -28,11 +28,13 @@ def _profile(name):
          "mana_cost": "{2}{W}{W}", "cmc": 4})
 
 
+@pytest.mark.regression
 @requires_data
 def test_the_conditional_form_carries_its_threshold():
     assert _profile("Starfield of Nyx")["mass_animate_threshold"] == 5
 
 
+@pytest.mark.regression
 @requires_data
 def test_the_unconditional_form_is_read_at_all():
     """The bug: this returned 0, the same value as a card with no such ability.
@@ -43,6 +45,7 @@ def test_the_unconditional_form_is_read_at_all():
     assert _profile("Opalescence")["mass_animate_threshold"] == 1
 
 
+@pytest.mark.regression
 @requires_data
 def test_unconditional_reads_as_always_on_and_never_as_absent():
     """1 rather than 0, because the consumer gates on truthiness first and then
@@ -52,6 +55,7 @@ def test_unconditional_reads_as_always_on_and_never_as_absent():
     assert got <= 1, "an unconditional effect must not impose a real threshold"
 
 
+@pytest.mark.regression
 @requires_data
 def test_a_flat_power_animator_is_deliberately_not_matched():
     """Bello makes a 4/4, not a body whose power is its mana value. Matching it
@@ -59,6 +63,7 @@ def test_a_flat_power_animator_is_deliberately_not_matched():
     assert _profile("Bello, Bard of the Brambles")["mass_animate_threshold"] == 0
 
 
+@pytest.mark.regression
 @requires_data
 def test_the_sweep_still_returns_exactly_these_two():
     """The comment above the pattern claims two cards in the corpus. If a set
@@ -73,6 +78,7 @@ def test_the_sweep_still_returns_exactly_these_two():
     assert hits == {"Opalescence", "Starfield of Nyx"}, sorted(hits)
 
 
+@pytest.mark.regression
 @pytest.mark.parametrize("name,expected", [
     ("Starfield of Nyx", 5),
     ("Opalescence", 1),

@@ -80,6 +80,7 @@ def test_the_block_aggregates_and_validates_and_absent_means_absent(monkeypatch)
     assert any("kept seven is NOT in the log" in l for l in block["limits"])
 
 
+@pytest.mark.regression
 @requires_deck
 def test_sharknados_telemetry_logs_yield_wheel_timing_for_both_partners():
     """The committed V6 run's logs: the deck's wheels are read by name and both

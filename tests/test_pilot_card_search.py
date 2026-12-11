@@ -23,6 +23,7 @@ class Args:
             setattr(self, k, v)
 
 
+@pytest.mark.regression
 @requires_data
 def test_identity_is_a_subset_filter_not_an_equality_one():
     """A GU deck may play a mono-blue or colourless card. Filtering on equality
@@ -35,6 +36,7 @@ def test_identity_is_a_subset_filter_not_an_equality_one():
         "a subset filter must admit colourless and mono-coloured cards"
 
 
+@pytest.mark.regression
 @requires_data
 def test_commander_illegal_cards_are_dropped_and_counted():
     """Legality is a filter, not a note — but the count is reported, so a caller
@@ -45,6 +47,7 @@ def test_commander_illegal_cards_are_dropped_and_counted():
     assert all("Conspiracy" not in r["type_line"] for r in rows)
 
 
+@pytest.mark.regression
 @requires_data
 def test_a_60_card_deck_searches_its_own_format_not_commander():
     """`--deck elves` is a Modern deck. Selvala, Heart of the Wilds is legal in
@@ -61,6 +64,7 @@ def test_a_60_card_deck_searches_its_own_format_not_commander():
     assert mmeta["format"] == "modern" and mmeta["illegal_skipped"] > 0
 
 
+@pytest.mark.regression
 @requires_data
 def test_truncation_is_stated_never_silent():
     """A silently cut list reads as 'that is all of them', which is the one claim
@@ -70,6 +74,7 @@ def test_truncation_is_stated_never_silent():
     assert meta["truncated"] == meta["matched"] - 5 > 0
 
 
+@pytest.mark.regression
 @requires_data
 def test_any_versus_all_across_several_oracle_patterns():
     """ANY is the default because several phrasings of one question are
@@ -83,6 +88,7 @@ def test_any_versus_all_across_several_oracle_patterns():
         assert len(r["matched"]) == 2
 
 
+@pytest.mark.regression
 @requires_data
 def test_unranked_cards_sort_last_but_are_not_dropped():
     """The ordering, and the premise MEASURED rather than assumed.
@@ -119,6 +125,7 @@ def test_unranked_cards_sort_last_but_are_not_dropped():
         "a legal card with no EDHREC rank was dropped from the result set")
 
 
+@pytest.mark.regression
 @requires_data
 @requires_deck
 def test_deck_scoping_derives_identity_and_excludes_what_you_already_have():
@@ -150,6 +157,7 @@ def test_deck_scoping_derives_identity_and_excludes_what_you_already_have():
     assert "Mystic Remora" not in names
 
 
+@pytest.mark.regression
 @requires_data
 @requires_deck
 def test_include_in_deck_turns_the_exclusion_off():
@@ -165,6 +173,7 @@ def test_include_in_deck_turns_the_exclusion_off():
     assert {r["name"] for r in in_deck["results"]} == {"Rhystic Study", "Mystic Remora"}
 
 
+@pytest.mark.regression
 @requires_data
 @requires_deck
 def test_identity_may_not_override_a_deck_because_it_is_derived():
@@ -174,6 +183,7 @@ def test_identity_may_not_override_a_deck_because_it_is_derived():
         card_search.analyze(Args(deck="zur-enchantress", identity="WUBRG"))
 
 
+@pytest.mark.regression
 @requires_data
 def test_game_changers_can_be_excluded_because_they_force_bracket_4():
     with_gc, _ = card_search.search(identity={"U"}, oracle=[r"\bdraw\b"], limit=500)
@@ -183,6 +193,7 @@ def test_game_changers_can_be_excluded_because_they_force_bracket_4():
     assert not any(r["game_changer"] for r in without)
 
 
+@pytest.mark.regression
 @requires_data
 def test_the_search_that_motivated_this_command_still_answers():
     """Simic has exactly two extra-combat effects and it is why kianne's win
@@ -217,6 +228,7 @@ def test_the_compact_identity_form_is_parsed_as_LETTERS_not_one_token():
         card_search.parse_identity_arg("GX")
 
 
+@pytest.mark.regression
 @requires_data
 def test_the_regression_the_identity_bug_actually_caused():
     """Simic has exactly two 'additional combat phase' cards. Before the fix this
@@ -226,6 +238,7 @@ def test_the_regression_the_identity_bug_actually_caused():
     assert {"Genji Glove", "Illusionist's Gambit"} <= {r["name"] for r in rows}
 
 
+@pytest.mark.regression
 @requires_data
 def test_a_row_carries_no_ownership_claim():
     """The bench stopped knowing what anyone holds on 2026-11-22. A search row
@@ -290,6 +303,7 @@ def test_per_cast_damage_and_magecraft_are_distinct_channels():
     assert s == ["magecraft"]
 
 
+@pytest.mark.regression
 @requires_data
 def test_the_channel_filter_and_the_unmodelled_filter_are_complements():
     from manamap.pilot.card_search import search

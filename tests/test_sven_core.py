@@ -71,6 +71,7 @@ def test_an_unknown_tool_names_what_does_exist():
 
 # ── the fact cache ────────────────────────────────────────────────────────
 
+@pytest.mark.regression
 @requires_deck
 def test_the_fact_cache_returns_the_same_bytes_and_says_it_cached():
     facts = cache.FactCache()
@@ -81,6 +82,7 @@ def test_the_fact_cache_returns_the_same_bytes_and_says_it_cached():
     assert facts.stats()["hits"] == 1
 
 
+@pytest.mark.regression
 @requires_deck
 def test_the_fact_cache_re_runs_when_the_deck_changes(tmp_path, monkeypatch):
     """The property that makes it safe. A cache that cannot notice a changed
@@ -145,6 +147,7 @@ def test_churn_that_must_not_invalidate_is_skipped(tmp_path):
 
 # ── the answer cache ──────────────────────────────────────────────────────
 
+@pytest.mark.regression
 @requires_deck
 def test_a_volatile_command_makes_the_turn_uncacheable():
     """`sim-progress` reads logs the signature deliberately skips, so its answer
@@ -223,6 +226,7 @@ def test_every_advertised_tool_can_actually_be_called():
     assert checked >= 6
 
 
+@pytest.mark.regression
 @requires_deck
 def test_the_pilots_shorthand_resolves_to_a_deck():
     """"zur" is what a person says. The first time this tool was reachable, Sven
@@ -233,6 +237,7 @@ def test_the_pilots_shorthand_resolves_to_a_deck():
     assert tools.resolve_slug("heliod") == "heliod"
 
 
+@pytest.mark.regression
 @requires_deck
 def test_an_ambiguous_shorthand_is_refused_rather_than_guessed():
     """The wrong deck's figures are indistinguishable from the right deck's
@@ -241,12 +246,14 @@ def test_an_ambiguous_shorthand_is_refused_rather_than_guessed():
         tools.resolve_slug("")            # matches everything
 
 
+@pytest.mark.regression
 @requires_deck
 def test_an_unknown_deck_lists_the_ones_that_exist():
     with pytest.raises(ValueError, match="On the bench"):
         tools.resolve_slug("no-such-deck-anywhere")
 
 
+@pytest.mark.regression
 @requires_deck
 def test_a_dependency_walk_never_decides_a_deck_does_not_exist():
     """`deck_dir` RAISES for an unknown slug — correct for a command, wrong for
@@ -257,6 +264,7 @@ def test_a_dependency_walk_never_decides_a_deck_does_not_exist():
     assert paths, "an unknown slug should fall back to the decks tree, not raise"
 
 
+@pytest.mark.regression
 @requires_deck
 def test_the_shorthand_is_resolved_before_the_dependencies_are_recorded():
     """Otherwise the answer is keyed on the pilot's wording rather than on the
@@ -270,6 +278,7 @@ def test_the_shorthand_is_resolved_before_the_dependencies_are_recorded():
 
 # ── the comparison the model must not do itself ───────────────────────────
 
+@pytest.mark.regression
 @requires_deck
 def test_a_win_rate_arrives_with_its_comparisons_already_computed():
     """ASKED WHETHER 25.2% WAS GOOD, THE MODEL SAID "well below functional in a
@@ -290,6 +299,7 @@ def test_a_win_rate_arrives_with_its_comparisons_already_computed():
             "the interval must be ON THE DIFFERENCE, not two marginal intervals")
 
 
+@pytest.mark.regression
 @requires_deck
 def test_each_comparison_carries_a_sentence_rather_than_a_boolean():
     """Handed `excludes_zero: false`, the model wrote "the interval is
@@ -327,6 +337,7 @@ def test_a_deck_with_no_simulation_gets_no_comparison():
 
 # ── what a tool must never leave for the model to fill in ─────────────────
 
+@pytest.mark.regression
 @requires_deck
 def test_a_deck_state_names_its_own_commander():
     """Sven could not catch six wrong-commander runs because he was never told
@@ -366,6 +377,7 @@ def test_a_run_piloted_by_the_wrong_commander_is_flagged_not_left_to_notice(monk
     assert "never be mixed into a comparison" in got["runs_warning"]
 
 
+@pytest.mark.regression
 @requires_deck
 def test_the_fleet_currently_has_no_wrong_commander_runs():
     """The state this repo should stay in. `test_sim_commander_integrity.py`
@@ -374,6 +386,7 @@ def test_the_fleet_currently_has_no_wrong_commander_runs():
         "runs_with_the_wrong_commander")
 
 
+@pytest.mark.regression
 @requires_deck
 def test_a_clean_deck_is_not_warned_about():
     """A validator that fires on correct data is worse than none."""
@@ -382,6 +395,7 @@ def test_a_clean_deck_is_not_warned_about():
     assert "WARNING" not in sim
 
 
+@pytest.mark.regression
 @requires_deck
 def test_a_banded_deck_says_it_has_no_single_number():
     """Quoting one end of a band as the figure is the mistake twenty-four zur
@@ -393,6 +407,7 @@ def test_a_banded_deck_says_it_has_no_single_number():
         "a deck that declares nothing must carry no band — absent means absent")
 
 
+@pytest.mark.regression
 @requires_deck
 def test_every_payload_says_what_it_does_not_cover():
     """THE ANTI-INVENTION CONTRACT. Asked what was next for zur, the model wrote

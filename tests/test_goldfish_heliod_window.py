@@ -76,6 +76,7 @@ def test_the_window_cards_are_read_and_cast_only_where_heliod_is_declared():
     assert model_coverage.CHANNELS["flash_window"] == "model_commander_flash_discount"
 
 
+@pytest.mark.regression
 @requires_deck
 def test_the_declaration_refuses_a_commander_that_is_not_heliod():
     t = json.loads(deck_file("meren-recursion", "goldfish_targets.json").read_text())
@@ -84,6 +85,7 @@ def test_the_declaration_refuses_a_commander_that_is_not_heliod():
                      _targets_doc=dict(t, model_commander_flash_discount=True))
 
 
+@pytest.mark.regression
 @requires_deck
 def test_heliod_flips_and_wins_faster_in_the_window_than_without_it():
     """PROVED BY SWITCHING IT OFF: with the declaration Heliod flips, nearly every Approach win
@@ -117,6 +119,7 @@ def test_the_target_player_draws_read_as_an_opponent_made_to_draw():
     assert window_profile(SKEINS)["target_draw"] is None
 
 
+@pytest.mark.regression
 @requires_deck
 def test_the_discount_on_their_step_is_measured_after_the_flip_and_absent_before():
     m = goldfish.run("heliod", iterations=1500, seed=7, quiet=True, _band=False,
@@ -131,6 +134,7 @@ def test_the_discount_on_their_step_is_measured_after_the_flip_and_absent_before
             assert all(x is None for x in r["window_base_by_turn"][:r["heliod_flip_turn"] - 1])
 
 
+@pytest.mark.regression
 @requires_deck
 def test_tithe_pays_treasure_off_the_window_s_forced_draws(monkeypatch):
     """PAIRED: the same games with Tithe always paid out against never paid out -- the
@@ -143,6 +147,7 @@ def test_tithe_pays_treasure_off_the_window_s_forced_draws(monkeypatch):
     assert always["approach"]["win_by_turn"]["10"] > never["approach"]["win_by_turn"]["10"]
 
 
+@pytest.mark.regression
 @requires_deck
 def test_a_fractional_fruition_rate_is_sampled_not_a_crash(monkeypatch):
     """OPPONENT_CASTS_PER_TURN is 1.264 (measured); a fractional Forced Fruition rate is one
@@ -152,6 +157,7 @@ def test_a_fractional_fruition_rate_is_sampled_not_a_crash(monkeypatch):
     assert m["metrics"]["approach"]["win_by_turn"]["10"] > 0
 
 
+@pytest.mark.regression
 @requires_deck
 def test_the_engine_s_output_is_measured_and_its_opponent_draw_payoffs_pay(monkeypatch):
     """The group-hug engine is reported per turn after the flip, and the window's forced draws
@@ -183,6 +189,7 @@ def test_the_engine_s_output_is_measured_and_its_opponent_draw_payoffs_pay(monke
     assert off["heliod_window"]["engine_drawn_by_turn"]["10"] < h["engine_drawn_by_turn"]["10"]
 
 
+@pytest.mark.regression
 @requires_deck
 def test_life_kills_are_split_by_source_and_never_exceed_the_life_kills():
     doc = goldfish.run("heliod", branch="b3-v1", iterations=1500, seed=7, quiet=True,
@@ -193,6 +200,7 @@ def test_life_kills_are_split_by_source_and_never_exceed_the_life_kills():
     assert abs(sum(src.values()) - life / len(doc["_results"])) < 0.002
 
 
+@pytest.mark.regression
 @requires_deck
 def test_the_crawlers_drain_in_the_window_and_go_when_their_payoffs_go(monkeypatch):
     """PROVED BY REMOVING THEM: blank the per-draw damage (Psychosis Crawler) and the
@@ -232,6 +240,7 @@ def test_the_three_new_shapes_read_from_the_text():
                                  "Instant", 2, "{U}{U}"))["self_bounce"]
 
 
+@pytest.mark.regression
 @requires_deck
 def test_bouncing_our_own_approach_wins_and_goes_when_the_reading_goes(monkeypatch):
     """PROVED BY REMOVING IT: Venser in b3-v1 bounces the first Approach back to hand for the

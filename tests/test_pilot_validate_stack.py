@@ -204,6 +204,7 @@ def test_decision_requires_board_and_question():
 # ── Golden artifacts: every committed scenario must hold the contract and pass ──
 
 
+@pytest.mark.regression
 @requires_deck
 @requires_rules
 def test_all_committed_stacks_validate_and_pass():
@@ -300,6 +301,7 @@ def test_preflight_warns_on_the_outlier_board_shape():
     assert any("opponent_a..d" in w for w in warnings)
 
 
+@pytest.mark.regression
 @requires_deck
 def test_every_committed_scenario_preflights_without_errors():
     """The corpus predates these rules and must not be blocked by them."""
@@ -322,6 +324,7 @@ def test_every_committed_scenario_preflights_without_errors():
     assert checked >= 40
 
 
+@pytest.mark.regression
 @requires_deck
 def test_unknown_cards_separates_a_real_card_from_a_typo():
     """Three outcomes, graded against the CORPUS rather than a zone.
@@ -364,6 +367,7 @@ def test_unknown_cards_separates_a_real_card_from_a_typo():
     assert errors, "a name no Magic card bears must be an error"
 
 
+@pytest.mark.regression
 @requires_deck
 def test_a_dfc_front_face_counts_as_the_card_the_deck_runs():
     """`cards.json` stores "A // B"; a scenario names the front face.

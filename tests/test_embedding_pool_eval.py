@@ -205,6 +205,7 @@ def test_the_verdict_never_calls_an_overlapping_interval_a_finding():
 # ── theme: the second relation ──
 
 
+@pytest.mark.regression
 @requires_data
 def test_theme_groups_are_objective_and_independent_of_training_supervision():
     """Issue #12's constraint: an eval mined from roles or tags measures only
@@ -226,6 +227,7 @@ def test_theme_groups_are_objective_and_independent_of_training_supervision():
         assert tribe not in forbidden, f"{tribe} is training supervision, not a theme"
 
 
+@pytest.mark.regression
 @requires_data
 def test_a_tribe_nobody_builds_is_not_a_theme_group():
     """The EDHREC gate is what stops this being 'shares a word in the type line'.
@@ -245,6 +247,7 @@ def test_a_tribe_nobody_builds_is_not_a_theme_group():
         "with no EDHREC cache it must report NOTHING, not a different relation"
 
 
+@pytest.mark.regression
 @requires_data
 def test_the_theme_split_does_not_move_when_the_corpus_does():
     """Split is a hash of the tribe NAME, not of row indices, so a corpus refresh
@@ -345,6 +348,7 @@ def test_the_worst_pair_is_reported_first():
     assert out["pairs"][0]["cards"] == ["C", "D"], "worst first"
 
 
+@pytest.mark.regression
 @requires_data
 def test_every_accepted_pair_resolves_and_a_rejected_one_keeps_its_reason():
     """The golden set's rule, applied here: a hand-edited file against a
@@ -369,6 +373,7 @@ def test_every_accepted_pair_resolves_and_a_rejected_one_keeps_its_reason():
                 f"{pair['cards']} was rejected with no reason recorded"
 
 
+@pytest.mark.regression
 @requires_data
 def test_the_arm_reports_and_no_space_currently_passes_it():
     """The baseline the replacement architecture has to beat, recorded as a

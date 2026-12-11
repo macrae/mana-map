@@ -2,6 +2,8 @@
 returns a creature card from the graveyard to hand -- Cheerful Osteomancer // Raise Dead. The
 reader is held to a corpus of one; the behaviour is PAIRED (the same hundred on the same seeds,
 the card live against the card with its prepare line blanked) and proved by removing the hook."""
+
+import pytest
 import copy
 
 from manamap.pilot import goldfish
@@ -46,6 +48,7 @@ def _with_osteo(live):
                         _band=False)["metrics"]["commander_recursion"]
 
 
+@pytest.mark.regression
 @requires_deck
 def test_a_prepared_raise_dead_returns_creature_cards_and_only_the_live_card_does():
     on, off = _with_osteo(True), _with_osteo(False)

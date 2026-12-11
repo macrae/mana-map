@@ -25,6 +25,7 @@ def test_entries_counts_copies():
     assert dh._entries("Deck:\n22 Swamp\n")["Swamp"] == 22
 
 
+@pytest.mark.regression
 @requires_deck
 def test_history_reports_ins_and_outs_per_revision():
     changes = dh.history("yawgmoth-swarm")
@@ -39,6 +40,7 @@ def test_history_reports_ins_and_outs_per_revision():
             assert rev["in"] or rev["out"] or rev["quantity_changes"]
 
 
+@pytest.mark.regression
 @requires_deck
 def test_history_is_oldest_first():
     changes = dh.history("yawgmoth-swarm")
@@ -47,6 +49,7 @@ def test_history_is_oldest_first():
     assert changes[0]["date"] <= changes[-1]["date"]
 
 
+@pytest.mark.regression
 @requires_deck
 def test_pending_is_a_swap_and_carries_no_ownership_claim():
     """Until 2026-11-22 a pending swap derived an `acquisition` (owned or
@@ -64,6 +67,7 @@ def test_pending_is_a_swap_and_carries_no_ownership_claim():
     assert "[owned" not in text and "[buy" not in text
 
 
+@pytest.mark.regression
 @requires_deck
 def test_pending_marks_swaps_with_no_cut():
     prop = dh.pending("yawgmoth-swarm")
@@ -72,6 +76,7 @@ def test_pending_marks_swaps_with_no_cut():
     assert all("out" in p for p in prop)
 
 
+@pytest.mark.regression
 @requires_deck
 def test_analyze_always_explains_its_reason_field():
     """`reason` is a commit subject, not an authored rationale. Say so."""

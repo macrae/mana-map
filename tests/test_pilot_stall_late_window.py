@@ -123,6 +123,7 @@ def test_the_pooled_rate_says_its_own_denominator():
     assert "FLOOR" in late["basis"], "the hand is read after the model spends its mana"
 
 
+@pytest.mark.regression
 @requires_deck
 def test_the_real_deck_contradicts_the_aggregate_and_agrees_with_the_pilot():
     """The finding itself, asserted against the tracked artifact.

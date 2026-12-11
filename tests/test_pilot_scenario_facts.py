@@ -137,6 +137,7 @@ def test_tokens_are_not_reported_as_missing_cards():
 # ── Against the real committed decks ─────────────────────────────────────
 
 
+@pytest.mark.regression
 @requires_deck
 def test_runs_on_every_committed_deck_with_stacks():
     from manamap.config import DECKS_DIR
@@ -185,6 +186,7 @@ def test_prose_always_beats_the_card_database():
     assert spent["creature_bodies"] == []
 
 
+@pytest.mark.regression
 @requires_deck
 def test_a_god_is_not_promoted_on_its_type_line_alone():
     """Purphoros is a Legendary Enchantment Creature whose own text says he "isn't a
@@ -201,6 +203,7 @@ def test_a_god_is_not_promoted_on_its_type_line_alone():
     assert "Purphoros, God of the Forge" not in cr
 
 
+@pytest.mark.regression
 @requires_deck
 def test_the_fleet_no_longer_miscounts_its_boards():
     """The measurable form of the bug: 46 creatures filed as non-creatures before,
@@ -300,6 +303,7 @@ def test_the_whole_deck_view_omits_rulings_and_the_stack_view_carries_them(monke
     assert sum("download-rulings" in n for n in one["notes"]) == 1
 
 
+@pytest.mark.regression
 @requires_data
 @requires_rulings
 @requires_deck

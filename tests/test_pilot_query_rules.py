@@ -7,6 +7,7 @@ from manamap.pilot.query_rules import lookup, query
 from conftest import requires_rules
 
 
+@pytest.mark.regression
 @requires_rules
 def test_storm_query_returns_702_40():
     results = query("storm", k=8)
@@ -14,6 +15,7 @@ def test_storm_query_returns_702_40():
     assert any(i.startswith("702.40") or i == "glossary:storm" for i in ids), ids
 
 
+@pytest.mark.regression
 @requires_rules
 def test_query_scores_descending():
     results = query("counter target spell", k=5)
@@ -21,6 +23,7 @@ def test_query_scores_descending():
     assert scores == sorted(scores, reverse=True)
 
 
+@pytest.mark.regression
 @requires_rules
 def test_exact_lookup():
     rule = lookup("702.40a")
@@ -29,6 +32,7 @@ def test_exact_lookup():
     assert rule["text"]
 
 
+@pytest.mark.regression
 @requires_rules
 def test_lookup_miss_raises_with_suggestion():
     # "601" is a section header, not a rule chunk — the miss must suggest 601.x rules.
@@ -38,6 +42,7 @@ def test_lookup_miss_raises_with_suggestion():
     assert "601" in message and "Did you mean" in message
 
 
+@pytest.mark.regression
 @requires_rules
 def test_lookup_total_miss():
     with pytest.raises(KeyError):

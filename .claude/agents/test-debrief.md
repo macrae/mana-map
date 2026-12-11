@@ -40,7 +40,7 @@ edit nothing and run no test.
    now disagrees with the report. If it does, return the corrected rows as a unified
    diff for the orchestrator to apply. Never touch the generated block — code owns it.
 7. **Open questions** — anything the findings cannot settle, routed: a flaky test to
-   `make test-fresh` twice, a coverage hole to a named test file, a slow file to
+   `make test` twice, a coverage hole to a named test file, a slow file to
    `--durations=30`.
 
 ## Hard rules

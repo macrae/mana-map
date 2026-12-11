@@ -66,6 +66,7 @@ def test_an_unknown_deck_is_not_a_staleness_verdict():
     assert model_staleness.note("no-such-deck-here", {}) == ''
 
 
+@pytest.mark.regression
 @requires_deck
 def test_every_tracked_goldfish_carries_the_stamp():
     stamped = 0
@@ -103,6 +104,7 @@ def test_the_fleet_is_stamped_with_the_model_that_is_running():
         f"Re-run `manamap pilot goldfish <slug>` for each.")
 
 
+@pytest.mark.regression
 @requires_data
 @requires_deck
 def test_prose_written_against_an_older_model_is_REPORTED_not_failed(monkeypatch):

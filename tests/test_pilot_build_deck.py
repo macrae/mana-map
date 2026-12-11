@@ -410,6 +410,7 @@ def test_must_include_outside_the_pool_is_rejected():
 # Reads the POOL through `card_pool`, which is the only reader of the
 # gitignored `cards.csv` — so this needs the corpus, not just a deck. It was
 # ungated and failed on a fresh clone.
+@pytest.mark.regression
 @requires_data
 def test_pool_files_are_parsed_by_the_shared_pool_reader(tmp_path):
     """A pool built from and a pool validated against (`validate_build` reads the
@@ -420,6 +421,7 @@ def test_pool_files_are_parsed_by_the_shared_pool_reader(tmp_path):
     assert pool == {"Hapatra, Vizier of Poisons", "Blood Artist"}
 
 
+@pytest.mark.regression
 @requires_data
 def test_an_unresolvable_pool_card_is_rejected_not_ignored(tmp_path):
     lst = tmp_path / "box.txt"
@@ -622,6 +624,7 @@ def test_curve_bucket_folds_the_tail_at_eight():
 KINNAN_PLAN = pathlib.Path(__file__).parent / "fixtures" / "kinnan_build_plan.json"
 
 
+@pytest.mark.regression
 @requires_data
 @requires_deck
 def test_a_built_deck_has_a_TOP_END(tmp_path):
@@ -655,6 +658,7 @@ def test_a_built_deck_has_a_TOP_END(tmp_path):
     assert max(curve) >= 6, "something expensive to ramp INTO"
 
 
+@pytest.mark.regression
 @requires_data
 @requires_deck
 def test_a_built_deck_completes_a_combo_line_it_half_holds():
@@ -744,6 +748,7 @@ def test_a_colourless_must_include_is_legal_WITH_THE_CORPUS_CELL_SHAPE():
     assert keep == ["Darksteel Citadel"]
 
 
+@pytest.mark.regression
 @requires_data
 def test_the_real_corpus_really_does_store_colourless_identity_as_nan():
     """The premise of the test above, proved against cards.csv rather than assumed.

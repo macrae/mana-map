@@ -36,6 +36,7 @@ def pool():
         pytest.skip("no frozen commander pool — `manamap eval-commander-search --refresh`")
 
 
+@pytest.mark.regression
 def test_the_pool_is_frozen_and_says_why(pool):
     """Ground truth that moves cannot tell a model change from a metagame change."""
     import json
@@ -45,6 +46,7 @@ def test_the_pool_is_frozen_and_says_why(pool):
     assert "frozen" in blob or "fetched once" in blob
 
 
+@pytest.mark.regression
 def test_basic_lands_are_excluded_but_utility_lands_are_not(corpus):
     """§6.1 step 2. Basics carry no signal and would drag every centroid toward
     one point; specialty lands carry real signal and must survive."""
@@ -56,6 +58,7 @@ def test_basic_lands_are_excluded_but_utility_lands_are_not(corpus):
     assert corpus_obj.by_name.get("Island") not in rows
 
 
+@pytest.mark.regression
 def test_an_artifact_creature_counts_as_a_creature():
     """Composition control needs ONE type per card, and the order is a judgement:
     a body is a body first, and a land that also does something is a land."""
@@ -67,6 +70,7 @@ def test_an_artifact_creature_counts_as_a_creature():
 # ── The leak, which is the failure that would invalidate the whole result ──
 
 
+@pytest.mark.regression
 def test_the_seed_is_held_out_of_its_own_reference(corpus, pool):
     """WITHOUT the hold-out, the true commander contains its own query.
 
@@ -92,6 +96,7 @@ def test_the_seed_is_held_out_of_its_own_reference(corpus, pool):
     assert m["mrr"] < 0.25, f"random vectors scored MRR={m['mrr']:.3f}"
 
 
+@pytest.mark.regression
 def test_a_real_embedding_beats_random_by_a_wide_margin(corpus, pool):
     """The other half of the pair: the eval must be able to SEE signal.
 
@@ -112,6 +117,7 @@ def test_a_real_embedding_beats_random_by_a_wide_margin(corpus, pool):
 # ── Type control: an improvement, or a claim? ──────────────────────────────
 
 
+@pytest.mark.regression
 def test_type_control_is_measured_rather_than_assumed(corpus, pool):
     """§6.1 step 6 argues the reference centroid must be restricted to the seed's
     type composition, or the ranking measures deck COMPOSITION rather than deck
@@ -142,6 +148,7 @@ def test_type_control_is_measured_rather_than_assumed(corpus, pool):
         f"re-arguing, not re-fitting.")
 
 
+@pytest.mark.regression
 def test_type_control_never_returns_an_empty_reference(corpus):
     """A deck with none of the seed's types must still be rankable — badly, but
     rankable. Returning nothing would drop candidates from the pool silently and
@@ -152,6 +159,7 @@ def test_type_control_never_returns_an_empty_reference(corpus):
     assert picked, "an all-creature deck against an all-instant seed returned nothing"
 
 
+@pytest.mark.regression
 def test_the_text_baseline_still_beats_the_trained_space(corpus, pool):
     """The finding that reorders the build, asserted so a retrain has to move it.
 

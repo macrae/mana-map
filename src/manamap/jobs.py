@@ -1,7 +1,7 @@
 """One heavy job at a time, and nothing left behind.
 
 Session 0ada19cc (2026-10-23 -> 10-29) took the Mac to a load average of 47 on eight
-cores: `make prepush` (the regression tier's `-n auto` beside the browser suite's
+cores: `make full` (the regression tier's `-n auto` beside the browser suite's
 four Chromiums) ran from the main thread and from subagents AT ONCE, while a retrain
 whose `train-ability` normally takes ~4 min crawled for 8 h behind them. And a
 stopped background task is not a dead process tree: `TaskStop` ended the shell, and
@@ -33,15 +33,14 @@ OVERRIDE = "MANAMAP_ALLOW_CONCURRENT=1"
 
 # The make targets that start a suite or a fleet-wide rebuild.
 _MAKE_TARGETS = re.compile(
-    r"^(?:prepush(?:-full)?|test(?:-unit-isolated|-browser|-fresh|-report|-all)?"
-    r"|regression(?:-prepush)?|integration|check|manuals|demo)$")
+    r"^(?:full|test(?:-browser|-report)?|manuals|demo)$")
 # The card pipeline's compute steps, and the pilot's long runs.
 _PIPELINE = {"run", "train", "train-ability", "train-vae", "embed", "reduce", "export",
              "synergy", "power-creep", "cluster-regions", "eval-embeddings",
              "eval-obsolescence", "vae-cache", "span-cache", "project-space"}
 _PILOT = {"regen", "simulate", "experiment", "scenario-ab"}
-# The prepush runner and the pipeline module, run as `python -m`.
-_MODULES = {"manamap.check_scope", "manamap.pipeline"}
+# The pipeline module, run as `python -m`.
+_MODULES = {"manamap.pipeline"}
 # A pytest run that fans out. `-n0` / `-n 0` is one process: a single test, not a job.
 _SERIAL = re.compile(r"(?:^|\s)-n\s*0(?:\s|$)|-p\s+no:xdist")
 # xdist's workers: execnet bootstraps each one with this line, and nothing else.
@@ -56,7 +55,7 @@ _PREFIXES = {"time", "nohup", "exec", "caffeinate", "env", "command", "do", "the
 
 def _is_heavy_argv(argv: list[str]) -> bool:
     """Is this argv — a program and its arguments — a heavy job? Judged by the
-    program at command position, never by words elsewhere: `grep "make prepush"`,
+    program at command position, never by words elsewhere: `grep "make full"`,
     `tail -f prepush.log` and a commit message naming `manamap run` are not jobs."""
     while argv and (re.match(r"^[A-Za-z_][A-Za-z0-9_]*=", argv[0]) or argv[0] in _PREFIXES
                     or argv[0].startswith("-")):
@@ -90,7 +89,7 @@ def _is_heavy_argv(argv: list[str]) -> bool:
 
 def is_heavy_command(cmd: str) -> bool:
     """Would this Bash command start a heavy job? Judged per shell segment, so
-    `pytest -n0 one; pytest` is heavy and `cd repo && make prepush` is too."""
+    `pytest -n0 one; pytest` is heavy and `cd repo && make full` is too."""
     for seg in re.split(r"&&|\|\||;|\||\n|\(|\)|`|\$\(", cmd):
         if _is_heavy_argv(seg.split()):
             return True
@@ -99,7 +98,7 @@ def is_heavy_command(cmd: str) -> bool:
 
 def classify(command: str) -> str | None:
     """What a RUNNING process is: heavy / worker / browser / server, or None.
-    The shell wrapping a `make prepush` is not a second job: only the argv's own
+    The shell wrapping a `make full` is not a second job: only the argv's own
     program counts, and the `make` beside the shell is the job."""
     if _WORKER in command:
         return "worker"

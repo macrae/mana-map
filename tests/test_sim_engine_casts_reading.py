@@ -68,6 +68,7 @@ def test_render_names_the_verdict():
     assert any("Windfall (discarded x3)" in l for l in lines)
 
 
+@pytest.mark.regression
 @requires_deck
 def test_the_day_it_was_built_for():
     """sharknado@recon-v1, 60 games at standard-v3: the wheels were never cast,

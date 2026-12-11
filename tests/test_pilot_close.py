@@ -11,6 +11,7 @@ from conftest import ROOT
 SLUG, BRANCH = "ur-dragon", A_BRANCH
 
 
+@pytest.mark.regression
 @requires_deck
 def test_the_component_defaults_to_the_diagnostics_own_bottleneck():
     """Read it, never recompute it. `diagnostic.engine()` owns that figure and a
@@ -23,6 +24,7 @@ def test_the_component_defaults_to_the_diagnostics_own_bottleneck():
             == diag["engine"]["bottleneck"]["label"])
 
 
+@pytest.mark.regression
 @requires_deck
 def test_naming_a_component_matches_the_shortest_hit():
     """Longest-first is the `_named_axis` rule: `interaction` and
@@ -36,6 +38,7 @@ def test_naming_a_component_matches_the_shortest_hit():
     assert "declares" in str(e.value)
 
 
+@pytest.mark.regression
 @requires_deck
 def test_the_signature_is_the_rarest_shared_role_not_the_commonest():
     """MEASURED BEFORE IT SHIPPED.
@@ -63,6 +66,7 @@ def test_the_signature_is_the_rarest_shared_role_not_the_commonest():
     assert sig["total"] < 5000, sig["total"]
 
 
+@pytest.mark.regression
 @requires_data
 def test_the_broad_signature_guard_is_rederived_from_the_fleet():
     """So the constant cannot outlive its evidence — the `BROAD_GROUP` pattern.
@@ -112,6 +116,7 @@ def test_the_broad_signature_guard_is_rederived_from_the_fleet():
         f"rate it is firing on correct data, which is worse than no guard")
 
 
+@pytest.mark.regression
 @requires_deck
 def test_the_two_routes_disagree_and_the_overlap_is_marked():
     """ROUTE-DISAGREEMENT CONTROL. If they agreed everywhere one is redundant
@@ -133,6 +138,7 @@ def test_the_two_routes_disagree_and_the_overlap_is_marked():
         assert set(got["both_routes"]) == a & b
 
 
+@pytest.mark.regression
 @requires_deck
 def test_it_never_offers_a_card_the_deck_already_holds_or_cannot_play():
     got = close.close(SLUG, limit=20)
@@ -148,6 +154,7 @@ def test_it_never_offers_a_card_the_deck_already_holds_or_cannot_play():
         assert pool[name]["legal"], name
 
 
+@pytest.mark.regression
 @requires_deck
 def test_the_function_route_degrades_rather_than_raising(monkeypatch):
     """FRESH-CLONE CONTROL. `embeddings_ability.npy` is gitignored, so this

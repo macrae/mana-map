@@ -206,6 +206,7 @@ def _extra(m, t="8"):
 _SPELLS = {"Brainstorm", "Brainsurge"}
 
 
+@pytest.mark.regression
 @requires_deck
 @requires_dump
 @pytest.mark.parametrize("name,old,new,keep,t", [
@@ -233,6 +234,7 @@ def test_each_draw_is_a_draw_the_deck_makes(doc, name, old, new, keep, t):
     assert _extra(_run(d), t) > _extra(_run(_strike(d, name, old, new)), t)
 
 
+@pytest.mark.regression
 @requires_deck
 @requires_dump
 def test_a_combat_draw_grows_shabraz(doc):
@@ -263,6 +265,7 @@ def test_a_combat_draw_grows_shabraz(doc):
     assert ctr(a) - ctr(b) >= 0.5 * gained
 
 
+@pytest.mark.regression
 @requires_deck
 @requires_dump
 def test_an_equipment_draws_only_once_it_is_equipped(doc):
@@ -273,6 +276,7 @@ def test_an_equipment_draws_only_once_it_is_equipped(doc):
     assert _extra(_run(d)) > _extra(_run(dear))
 
 
+@pytest.mark.regression
 @requires_deck
 @requires_dump
 def test_put_back_leaves_two_fewer_in_hand(doc):
@@ -317,6 +321,7 @@ def _lethal10(m):
     return m["commander_lethal"]["games_by_turn"]["10"]
 
 
+@pytest.mark.regression
 @requires_deck
 @requires_dump
 def test_the_kit_rides_on_the_commander(kit_doc):
@@ -341,6 +346,7 @@ def test_magecraft_draw_is_read():
     assert not draw_is_unread(em, model_discard=True, model_combat=True, model_deaths=False)
 
 
+@pytest.mark.regression
 @requires_deck
 @requires_dump
 def test_magecraft_draws_on_every_spell():
@@ -383,6 +389,7 @@ def test_reconfigure_is_an_equip_cost():
     assert blades["equip_double_strike"] and blades["equip_cost"] == 2
 
 
+@pytest.mark.regression
 @requires_deck
 @requires_dump
 def test_an_equipment_creature_is_equipped_too():
@@ -397,6 +404,7 @@ def test_an_equipment_creature_is_equipped_too():
     assert _lethal10(_run(d, 3000)) > _lethal10(_run(vig, 3000))
 
 
+@pytest.mark.regression
 @requires_deck
 @requires_dump
 def test_the_commander_is_equipped_before_the_turns_spells():

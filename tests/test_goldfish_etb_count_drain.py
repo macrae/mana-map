@@ -10,6 +10,8 @@ Proved by re-introducing the bug: delete the `_ETB_DRAIN_EQUAL_COUNT_RE` branch 
 `drain_profile` and `test_the_entry_drain_scales_with_the_vampires` reads the same drain
 for both arms.
 """
+
+import pytest
 import random
 
 from manamap.pilot import goldfish, model_coverage
@@ -64,6 +66,7 @@ def test_the_entry_drain_scales_with_the_vampires():
     assert vampires > humans * 1.5, (vampires, humans)
 
 
+@pytest.mark.regression
 @requires_data
 def test_the_corpus_sweep_is_one_card():
     from manamap.pilot import card_pool

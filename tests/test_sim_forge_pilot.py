@@ -404,6 +404,7 @@ def test_the_sweep_reads_an_open_branchs_add_and_never_a_decided_one(tmp_path, m
     assert not any("@" in s for s, _n, _s in fp.unflag_candidates()), "the fleet gate stays on live decks"
 
 
+@pytest.mark.regression
 @pytest.mark.skipif(not __import__("manamap.sim.forge_cards", fromlist=["installed"]).installed(),
                     reason="needs the Forge card scripts")
 def test_no_live_deck_carries_a_removedeck_all_card_the_list_does_not_unflag():

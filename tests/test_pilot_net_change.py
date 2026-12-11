@@ -24,6 +24,7 @@ def _doc():
     return json.loads(path.read_text())
 
 
+@pytest.mark.regression
 @requires_branch
 @requires_deck
 def test_every_row_is_consistent_with_its_own_minimum_detectable_difference():
@@ -48,6 +49,7 @@ def test_every_row_is_consistent_with_its_own_minimum_detectable_difference():
     assert checked >= 5, "a report with almost no rows decides nothing"
 
 
+@pytest.mark.regression
 @requires_branch
 @requires_deck
 def test_an_underpowered_forge_run_says_so():
@@ -210,6 +212,7 @@ def test_the_real_table_is_named_beside_the_verdict_and_never_folded_into_it():
     assert any("cannot separate" in n for n in got["notes"])
 
 
+@pytest.mark.regression
 @requires_branch
 @requires_deck
 def test_the_report_that_stopped_a_purchase_still_stops_it():
@@ -258,6 +261,7 @@ def test_a_table_where_nothing_moved_says_so():
     assert not any("Nothing moved" in n for n in quiet["notes"])
 
 
+@pytest.mark.regression
 @requires_branch
 @requires_deck
 def test_the_report_carries_the_mana_half_the_goldfish_rows_cannot_see():
@@ -300,6 +304,7 @@ def test_the_report_carries_the_mana_half_the_goldfish_rows_cannot_see():
     assert "no sampling error" in m["note"]
 
 
+@pytest.mark.regression
 @requires_branch
 @requires_deck
 def test_the_mana_block_agrees_with_mana_analysis_rather_than_recomputing():
@@ -450,6 +455,7 @@ def test_the_reward_block_only_carries_rows_that_beat_their_own_mde():
 # THE CHANGE and the blind spots, against the real branch
 # --------------------------------------------------------------------------
 
+@pytest.mark.regression
 @requires_data
 @requires_branch
 @requires_deck
@@ -473,6 +479,7 @@ def test_the_report_names_the_swaps_rather_than_counting_them():
     assert paired >= 1, "no row is a pair at all — the `why` provenance is lost"
 
 
+@pytest.mark.regression
 @requires_data
 @requires_branch
 @requires_deck
@@ -495,6 +502,7 @@ def test_a_land_swap_is_filed_apart_from_a_spell_swap():
     assert checked >= 2
 
 
+@pytest.mark.regression
 @requires_data
 @requires_branch
 @requires_deck
@@ -526,6 +534,7 @@ def test_the_deleted_figure_leaves_its_reason_behind():
     assert "-0.036" in net_change.__doc__ and "+0.014" in net_change.__doc__
 
 
+@pytest.mark.regression
 @requires_branch
 @requires_deck
 def test_no_written_report_still_carries_the_deleted_block():
@@ -539,6 +548,7 @@ def test_no_written_report_still_carries_the_deleted_block():
 # card_diff — the merge-request view of a branch
 # --------------------------------------------------------------------------
 
+@pytest.mark.regression
 @requires_data
 @requires_branch
 @requires_deck
@@ -565,6 +575,7 @@ def test_the_diff_is_derived_from_the_LISTS_and_not_from_the_staged_swaps():
         assert keys == sorted(keys), "stable, and ordered the way it is read"
 
 
+@pytest.mark.regression
 @requires_data
 @requires_branch
 @requires_deck
@@ -582,6 +593,7 @@ def test_the_diff_counts_NAMES_and_says_so_beside_the_deck_size():
         assert isinstance(d[k], int) and d[k] > 0, k
 
 
+@pytest.mark.regression
 @requires_data
 @requires_branch
 @requires_deck
@@ -598,6 +610,7 @@ def test_every_row_carries_what_the_renderer_needs():
     assert all("state" not in r for r in d["out"] + d["in"])
 
 
+@pytest.mark.regression
 @requires_data
 @requires_branch
 @requires_deck
@@ -624,6 +637,7 @@ def test_a_staged_swap_pairs_BOTH_ways_and_the_reason_is_recoverable():
     assert checked >= 1
 
 
+@pytest.mark.regression
 @requires_data
 @requires_branch
 @requires_deck
@@ -638,6 +652,7 @@ def test_how_much_of_the_branch_nobody_argued_for_is_COUNTED():
     assert u["out"] + u["in"] <= d["counts"]["out"] + d["counts"]["in"]
 
 
+@pytest.mark.regression
 @requires_branch
 @requires_deck
 def test_the_written_report_carries_the_diff():
@@ -647,6 +662,7 @@ def test_the_written_report_carries_the_diff():
     assert d["out"] and d["in"] and d["counts"]["out"] >= 1
 
 
+@pytest.mark.regression
 @requires_data
 @requires_branch
 @requires_deck
@@ -672,6 +688,7 @@ def test_the_two_sides_of_the_diff_BALANCE_in_copies():
         assert c["out_copies"] == c["in_copies"]
 
 
+@pytest.mark.regression
 @requires_data
 @requires_branch
 @requires_deck
@@ -696,6 +713,7 @@ def test_a_copy_count_that_moved_is_reported_as_a_change():
         -r["delta"] for r in d["changed"] if r["delta"] < 0) == d["counts"]["out_copies"]
 
 
+@pytest.mark.regression
 @requires_data
 @requires_branch
 @requires_deck
@@ -710,6 +728,7 @@ def test_every_row_carries_its_own_copy_count():
     assert checked >= 10
 
 
+@pytest.mark.regression
 @requires_data
 def test_card_diff_survives_a_cut_DFC(monkeypatch):
     """`card_diff` reads `deck_branch.diff` for WHICH cards moved and its own
@@ -953,6 +972,7 @@ def test_changes_reports_the_NET_diff_not_the_staging_log():
         assert c["staged_count"] >= c["count"]
 
 
+@pytest.mark.regression
 @requires_branch
 @requires_deck
 def test_the_header_counts_what_is_coming_in_and_not_how_many_rows_it_took():
@@ -1157,6 +1177,7 @@ def test_a_rate_measured_on_another_list_says_so_before_it_says_the_rate():
         "the rate is printed before the warning that it is for another list")
 
 
+@pytest.mark.regression
 @requires_deck
 def test_a_branch_never_declares_a_model_channel_its_deck_does_not():
     """TWO LISTS UNDER TWO SIMULATORS ARE NOT AN A/B.

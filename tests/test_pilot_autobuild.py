@@ -242,6 +242,7 @@ def test_the_flags_never_speak_of_a_box():
 
 # ── the brief is authored, and a build may not overwrite one ────────────────
 
+@pytest.mark.regression
 @requires_deck
 def test_a_build_refuses_to_reshape_a_brief_that_already_exists():
     """`--bracket 4` against an existing brief is a refusal, not a silent no-op.
@@ -259,6 +260,7 @@ def test_a_build_refuses_to_reshape_a_brief_that_already_exists():
     assert "already exists" in str(exc.value)
 
 
+@pytest.mark.regression
 @requires_deck
 def test_an_existing_brief_is_read_unchanged_when_no_flag_would_reshape_it():
     from types import SimpleNamespace

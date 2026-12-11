@@ -106,6 +106,7 @@ def sandbox(tmp_path, monkeypatch):
     return decks
 
 
+@pytest.mark.regression
 @requires_deck
 def test_a_branch_opened_with_no_objective_is_valid_and_net_change_reads_its_profile(
         sandbox, monkeypatch, capsys):

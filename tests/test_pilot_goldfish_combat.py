@@ -333,6 +333,7 @@ def test_a_multiplier_is_no_longer_reported_as_unreadable():
     assert got["unreadable"] is None
 
 
+@pytest.mark.regression
 @requires_deck
 def test_multipliers_stack_multiplicatively_because_the_rules_do():
     """Double the power, swing twice, then double the damage dealt is EIGHT
@@ -453,6 +454,7 @@ def test_the_etb_sweep_is_scoped():
         f"lookahead (71 before it).")
 
 
+@pytest.mark.regression
 @requires_deck
 def test_the_payoffs_move_the_damage_they_are_played_for():
     """Driven through the simulator. Removing the three declared payoffs must
@@ -471,6 +473,7 @@ def test_the_payoffs_move_the_damage_they_are_played_for():
     assert a > b, f"cutting all three payoffs did not lower damage ({a} vs {b})"
 
 
+@pytest.mark.regression
 @requires_deck
 def test_the_commander_is_on_the_battlefield_and_swings(monkeypatch):
     """It used to be cast and dropped — a flag and a mana sink. A 10/10 flier
@@ -507,6 +510,7 @@ def test_the_commander_is_on_the_battlefield_and_swings(monkeypatch):
 # feed one key, `team_haste`, read at the attack step against the type line and
 # flying that ride beside each body.
 
+@pytest.mark.regression
 @pytest.mark.parametrize("name,text,type_line,expect", [
     ("Fervor", "Creatures you control have haste.", "Enchantment", "all"),
     ("Temur Ascendancy", "Creatures you control have haste.\nWhenever a creature "
@@ -568,6 +572,7 @@ def test_own_haste_is_the_keyword_not_a_mention(text, own):
     assert goldfish.combat_profile(_card("X", text))["haste"] is own
 
 
+@pytest.mark.regression
 @requires_data
 def test_the_team_haste_sweep_is_locked():
     """Every card the four shapes match, by who is granted; re-derived from the
@@ -631,6 +636,7 @@ def _haste_run(grant_text, iterations=200):
     return goldfish.aggregate(results, [], 10, False, True)["combat"]
 
 
+@pytest.mark.regression
 @requires_data
 def test_a_granted_creature_swings_the_turn_it_lands():
     """Driven through the simulator with the enabler's text as the only
@@ -658,6 +664,7 @@ def test_a_granted_creature_swings_the_turn_it_lands():
     assert goblins["mean_damage_by_turn"]["4"] == dmg_a["4"], (goblins["mean_damage_by_turn"]["4"], dmg_a["4"])
 
 
+@pytest.mark.regression
 @requires_deck
 def test_ur_dragon_reads_its_two_grants_and_they_are_worth_something(monkeypatch):
     """Prove by re-introducing the gap: blind `team_haste` and the two grants
@@ -742,6 +749,7 @@ def test_a_one_turn_double_strike_grant_is_not_a_permanent_multiplier():
                 "double that damage to that permanent or player instead.", "Enchantment")
 
 
+@pytest.mark.regression
 @requires_data
 def test_the_permanent_multiplier_sweep_is_locked():
     """WIDENING OR NARROWING A PATTERN NEEDS A CORPUS SWEEP IN THE SAME COMMIT.
@@ -930,6 +938,7 @@ def test_kindred_charge_stays_excluded():
     assert not goldfish_profiles.copy_fodder(charge)
 
 
+@pytest.mark.regression
 @requires_data
 def test_the_strive_widening_caught_twinflame_and_not_a_family():
     """THE SWEEP, PINNED. Old vs new over the 2026-10-10 corpus (34,964 cards):

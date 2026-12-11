@@ -779,17 +779,15 @@ cache-busters stripped.
 ## Testing
 
 ```bash
-make test          # UNIT: no tracked data, ~1 min — what you run all day
-make regression    # REGRESSION: the tracked fleet + corpus, every producer re-run
-make integration   # INTEGRATION: a real browser, Forge, the pages rebuilt byte-identically
-make prepush       # before a push: the tiers the diff can break, by area (docs/testing.md). CI runs it all.
-make test-report   # measure the unit tier: counts, time, coverage (FULL=1 adds regression)
+make test          # FAST: every test that needs no real deck or corpus. Before every commit.
+make full          # BEFORE A PUSH: the preflight, the fast tests, then the real decks and the corpus
+make test-browser  # BROWSER: the pages driven in a real Chromium
+make test-report   # measure the fast tests: counts, time, coverage (FULL=1 adds the slow ones)
 ```
 
-**Counts and runtimes live in `docs/testing.md` and nowhere else**, with the markers, the
-eight skip conditions, the regenerate-and-compare cache and the rules for writing a test.
-A fresh clone skips what it cannot build and says which command would enable it, so skips
-there are expected; `make test-fresh` is the one to trust before a PR.
+**Counts and runtimes live in `docs/testing.md` and nowhere else**, with what a test is
+here, the kit the tests share and the eight skip conditions. A fresh clone skips what it
+cannot build and says which command would enable it, so skips there are expected.
 
 ## Landmines
 

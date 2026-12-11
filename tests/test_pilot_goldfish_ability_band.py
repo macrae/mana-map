@@ -49,6 +49,7 @@ def _declaring_decks():
 
 # ── 1. The document, where one is declared ────────────────────────────────
 
+@pytest.mark.regression
 @requires_data
 @requires_deck
 def test_a_declared_ability_gets_both_ends_and_the_rows_are_not_empty():
@@ -77,6 +78,7 @@ def test_a_declared_ability_gets_both_ends_and_the_rows_are_not_empty():
     assert checked >= 1
 
 
+@pytest.mark.regression
 @requires_data
 @requires_deck
 def test_a_deck_declaring_nothing_has_no_band_at_all():
@@ -98,6 +100,7 @@ def test_a_deck_declaring_nothing_has_no_band_at_all():
 
 # ── 2. The floor runs the SAME MODEL, minus one ability ───────────────────
 
+@pytest.mark.regression
 @requires_data
 @requires_deck
 def test_supplying_the_decks_own_declaration_changes_nothing():
@@ -124,6 +127,7 @@ def test_supplying_the_decks_own_declaration_changes_nothing():
     assert checked >= 1
 
 
+@pytest.mark.regression
 @requires_data
 @requires_deck
 def test_stripping_the_ability_moves_the_deck_and_only_downwards():
@@ -151,6 +155,7 @@ def test_stripping_the_ability_moves_the_deck_and_only_downwards():
 
 # ── 3. The bindings that were latent ──────────────────────────────────────
 
+@pytest.mark.regression
 @requires_data
 @requires_deck
 def test_a_declaration_less_document_does_not_raise():
@@ -163,6 +168,7 @@ def test_a_declaration_less_document_does_not_raise():
 
 # ── 4. Cost: the floor run is a SECOND full simulation ────────────────────
 
+@pytest.mark.regression
 @requires_data
 @requires_deck
 def test_the_looping_callers_do_not_pay_for_a_floor_they_discard():

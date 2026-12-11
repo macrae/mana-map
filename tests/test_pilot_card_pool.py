@@ -18,6 +18,7 @@ from manamap.pilot import card_pool
 from conftest import requires_data
 
 
+@pytest.mark.regression
 @requires_data
 def test_the_pandas_pool_matches_the_csv_reader_it_replaced():
     """Field-by-field over all 33,540 cards — the port's real gate.
@@ -38,6 +39,7 @@ def test_the_pandas_pool_matches_the_csv_reader_it_replaced():
         f"{len(mismatches)} field(s) differ, e.g. {mismatches[:3]}")
 
 
+@pytest.mark.regression
 @requires_data
 def test_a_blank_cell_stays_empty_not_the_string_nan():
     """The specific hazard, pinned separately so a regression names itself."""
@@ -48,6 +50,7 @@ def test_a_blank_cell_stays_empty_not_the_string_nan():
         "a pandas NaN reached a string field — blank cells must read as ''")
 
 
+@pytest.mark.regression
 @requires_data
 def test_the_union_covers_every_column_its_consumers_read():
     """`build_deck` reaches columns through `commander.to_dict()`, so the
@@ -61,6 +64,7 @@ def test_the_union_covers_every_column_its_consumers_read():
         assert column in frame.columns, f"{column} dropped from the union"
 
 
+@pytest.mark.regression
 @requires_data
 def test_the_views_agree_with_the_frame():
     """Each derived view is built by zipping columns rather than `itertuples`,
@@ -80,6 +84,7 @@ def test_the_views_agree_with_the_frame():
         assert front in names, "a DFC's front face must resolve"
 
 
+@pytest.mark.regression
 @requires_data
 def test_one_parse_serves_every_view(monkeypatch):
     """The property the consolidation exists for.

@@ -16,7 +16,7 @@ git log --oneline <last_report.sha>..HEAD                      # what moved sinc
 git diff --stat <last_report.sha> -- tests/ src/               # which tests and modules
 ```
 
-Read `docs/testing.md` ("The tiers", "The cache", "The measured report") once if you
+Read `docs/testing.md` ("What changed on 2026-12-10", "The slow tests and the real decks", "The measured report") once if you
 have not, so a tier, a marker and the cache mean what the suite means by them.
 
 ## The verdict

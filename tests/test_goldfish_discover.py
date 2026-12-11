@@ -64,6 +64,7 @@ def test_discover_n_reads_a_fixed_n_on_a_spell_only():
                          "Instant")) == 0
 
 
+@pytest.mark.regression
 @requires_data
 def test_the_discover_sweep_is_pinned():
     """CORPUS SWEEP 2026-10-11 (34,888 names): 21 cards say "discover <N>", and

@@ -73,6 +73,7 @@ def test_the_opponents_copy_is_not_ours():
     assert cc.verdict(c).startswith("NOT DRAWN")
 
 
+@pytest.mark.regression
 @requires_corpus
 @requires_deck
 @pytest.mark.skipif(not (config.DECKS_DIR / "edgar-vampires" / "cards.json").exists(), reason="requires edgar-vampires")
@@ -95,6 +96,7 @@ from manamap.sim import forge_cards as _fc
 needs_forge = pytest.mark.skipif(not _fc.installed(), reason="requires a Forge install (card scripts)")
 
 
+@pytest.mark.regression
 @needs_forge
 def test_the_diagnosis_names_the_known_classes_on_the_real_scripts():
     """Each class was found after a night of games: Vish Kal and Deluge (X priced before

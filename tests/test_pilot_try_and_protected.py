@@ -31,6 +31,7 @@ def _some_other_card(slug):
                 and "Land" not in e["name"])
 
 
+@pytest.mark.regression
 @requires_edgar_keep
 def test_the_keep_list_validates_on_the_real_deck():
     doc = json.loads((config.DECKS_DIR / EDGAR / "protected.json").read_text())
@@ -38,6 +39,7 @@ def test_the_keep_list_validates_on_the_real_deck():
     assert VISH in protected.names(EDGAR)
 
 
+@pytest.mark.regression
 @requires_edgar_keep
 def test_the_validator_fails_the_broken_shapes():
     bad = {"cards": [{"name": "Not A Real Card", "why": "x"},
@@ -53,6 +55,7 @@ def test_the_validator_fails_the_broken_shapes():
     assert validate_protected.validate(EDGAR, {"cards": []})
 
 
+@pytest.mark.regression
 @requires_edgar_keep
 def test_a_protected_cut_is_refused_by_the_swap_arithmetic(monkeypatch):
     entries = deck_branch._parsed(EDGAR)
@@ -65,6 +68,7 @@ def test_a_protected_cut_is_refused_by_the_swap_arithmetic(monkeypatch):
     assert VISH not in {e["name"] for e in staged}
 
 
+@pytest.mark.regression
 @requires_edgar_keep
 @requires_data
 def test_try_refuses_a_protected_cut_before_measuring_anything(monkeypatch):
@@ -76,6 +80,7 @@ def test_try_refuses_a_protected_cut_before_measuring_anything(monkeypatch):
     assert calls == [], "a refused swap must cost nothing"
 
 
+@pytest.mark.regression
 @requires_edgar_keep
 def test_opening_a_branch_without_the_card_is_refused(tmp_path, monkeypatch):
     text = (config.DECKS_DIR / EDGAR / "decklist.txt").read_text(encoding="utf-8")
@@ -88,6 +93,7 @@ def test_opening_a_branch_without_the_card_is_refused(tmp_path, monkeypatch):
     assert not (tmp_path / "keep-test").exists(), "a refused branch must not be created"
 
 
+@pytest.mark.regression
 @requires_edgar_keep
 def test_propose_and_merge_refuse_a_branch_that_cuts_it(monkeypatch):
     monkeypatch.setattr(deck_branch, "diff", lambda slug, branch: {"out": [VISH], "add": ["X"]})
@@ -132,6 +138,7 @@ def _a_fresh_branch_with_swaps():
     return None
 
 
+@pytest.mark.regression
 @requires_data
 @requires_deck
 def test_try_measures_exactly_what_a_staged_and_fetched_branch_measures():
@@ -158,6 +165,7 @@ def test_try_measures_exactly_what_a_staged_and_fetched_branch_measures():
     assert held["mana"] == staged["mana"]
 
 
+@pytest.mark.regression
 @requires_data
 def test_a_new_card_is_shaped_exactly_like_a_fetched_one():
     """The dump-built record must carry the line breaks and P/T the goldfish reads."""
@@ -168,6 +176,7 @@ def test_a_new_card_is_shaped_exactly_like_a_fetched_one():
     assert try_swap.corpus_card("Definitely Not A Card Name") is None
 
 
+@pytest.mark.regression
 @requires_data
 @requires_deck
 def test_a_list_against_itself_pairs_to_exactly_zero_and_two_seeds_make_no_call():
@@ -193,6 +202,7 @@ def test_align_keeps_shared_cards_in_their_slots():
     assert [c["name"] for c in diagnostic.align(base, cand)] == ["A", "Z", "C", "D"]
 
 
+@pytest.mark.regression
 @pytest.mark.skipif(not (config.DECKS_DIR / "meren-recursion" / "cards.json").exists(),
                     reason="requires meren-recursion")
 @requires_data

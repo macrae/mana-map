@@ -12,6 +12,8 @@ jaws-v1 did something the model never read:
 Every test compares two decks on the same seeds, one with the reading's text and one without,
 and each was proved red by putting its bug back (named in the test).
 """
+
+import pytest
 import random
 
 from manamap.pilot import goldfish
@@ -370,6 +372,7 @@ def test_qala_pumps_the_other_attackers_by_her_own_counters():
     assert pump > flat + 5, (pump, flat)
 
 
+@pytest.mark.regression
 @requires_tracked('ur-dragon', corpus=True)
 def test_rain_of_riches_cascades_the_first_treasure_paid_spell():
     """Rain of Riches gives the turn's first Treasure-paid spell cascade, and a pilot spends a
@@ -392,6 +395,7 @@ def test_rain_of_riches_cascades_the_first_treasure_paid_spell():
     assert sum(g["cascades"] for g in without) == 0
 
 
+@pytest.mark.regression
 @requires_tracked('sharknado', branch='jaws-v1', corpus=True)
 def test_iron_man_aims_his_draw_counters_at_the_commander():
     """Iron Man, Armored Avenger: "Whenever you draw a card, put a +1/+1 counter on target
@@ -434,6 +438,7 @@ def test_iron_man_aims_his_draw_counters_at_the_commander():
     assert aimed > selfish + 0.02, (aimed, selfish)
 
 
+@pytest.mark.regression
 @requires_tracked('sharknado', branch='jaws-v1', corpus=True)
 def test_living_laser_copies_itself_per_card_discarded_this_turn():
     """Living Laser: on attack, a hasty copy per card discarded THIS turn, tapped and attacking.
@@ -462,6 +467,7 @@ def test_living_laser_copies_itself_per_card_discarded_this_turn():
     assert damage_by_10(laser) > damage_by_10("Haste") + 20
 
 
+@pytest.mark.regression
 @requires_tracked('sharknado', branch='jaws-v1', corpus=True)
 def test_thor_pings_for_each_noncreature_spells_mana_value():
     """Thor, God of Thunder: whenever you cast a noncreature spell, damage equal to its mana value,
@@ -496,6 +502,7 @@ def test_thor_pings_for_each_noncreature_spells_mana_value():
     assert damage_by_10(thor) > damage_by_10(no_ping) + 3
 
 
+@pytest.mark.regression
 @requires_tracked('sharknado', branch='jaws-v1', corpus=True)
 def test_thor_hands_back_a_spell_from_the_graveyard_on_entry():
     """Thor's other half: on entry, an instant or sorcery from the graveyard to play until the end
@@ -535,6 +542,7 @@ def test_thor_hands_back_a_spell_from_the_graveyard_on_entry():
     assert wheels_by_10(entry_only) > wheels_by_10("Flying") + 0.05
 
 
+@pytest.mark.regression
 @requires_tracked('sharknado', branch='jaws-v1', corpus=True)
 def test_league_guildmage_copies_a_wheel_so_it_resolves_twice():
     """League Guildmage: "{X}{R}, {T}: Copy target instant or sorcery spell you control with mana
@@ -576,6 +584,7 @@ def test_league_guildmage_copies_a_wheel_so_it_resolves_twice():
     assert wheels_by_10(gm) > wheels_by_10(draw_only) + 0.05
 
 
+@pytest.mark.regression
 @requires_tracked('sharknado', branch='jaws-v1', corpus=True)
 def test_professor_zei_sacrifices_to_bring_back_a_wheel():
     """Professor Zei: "{1}, {T}, Sacrifice Professor Zei: Return target instant or sorcery card
@@ -617,6 +626,7 @@ def test_professor_zei_sacrifices_to_bring_back_a_wheel():
     assert wheels_by_10(zei) > wheels_by_10(loot_only) + 0.05
 
 
+@pytest.mark.regression
 @requires_tracked('ur-dragon', corpus=True)
 def test_search_for_glory_reads_its_whole_list_and_the_seriema_is_a_tutor():
     """The tutor reader (2026-11-26). Search for Glory's "a snow permanent card, a legendary card,
@@ -639,6 +649,7 @@ def test_search_for_glory_reads_its_whole_list_and_the_seriema_is_a_tutor():
     assert not is_tutor(card("Imperial Recruiter", "Creature — Human Advisor"))
 
 
+@pytest.mark.regression
 @requires_tracked('sharknado', branch='jaws-v1', corpus=True)
 def test_a_tutor_first_rule_changes_what_the_tutor_takes(monkeypatch):
     """`pilot_policy` verb `tutor_first` (2026-11-26, sharknado's "jaws-first"): six Search for
@@ -675,6 +686,7 @@ def test_a_tutor_first_rule_changes_what_the_tutor_takes(monkeypatch):
     assert abs(damage_by_10(("Jaws, Relentless Predator",)) - damage_by_10(())) > 3
 
 
+@pytest.mark.regression
 @requires_tracked('sharknado', branch='jaws-v1', corpus=True)
 def test_whirlpool_warrior_redraws_your_hand_when_it_enters():
     """Whirlpool Warrior: "When this creature enters, shuffle the cards from your hand into your
@@ -706,6 +718,7 @@ def test_whirlpool_warrior_redraws_your_hand_when_it_enters():
     assert extra_by_8(ww) > extra_by_8(sac_only) + 2
 
 
+@pytest.mark.regression
 @requires_tracked('heliod', branch='b3-v1', corpus=True)
 def test_torrential_gearhulk_recasts_a_tutor_for_approach():
     """Torrential Gearhulk: "When this creature enters, you may cast target instant card from your
@@ -731,6 +744,7 @@ def test_torrential_gearhulk_recasts_a_tutor_for_approach():
     assert approach_rate(gh) > approach_rate("Flash") + 0.02
 
 
+@pytest.mark.regression
 @requires_tracked('sharknado', branch='jaws-v1', corpus=True)
 def test_cephalid_broker_loots_two_for_the_player_it_targets():
     """Cephalid Broker: "{T}: Target player draws two cards, then discards two cards." The loot
@@ -761,6 +775,7 @@ def test_cephalid_broker_loots_two_for_the_player_it_targets():
     assert extra_by_8(cb) > extra_by_8("") + 0.5
 
 
+@pytest.mark.regression
 @requires_tracked('sharknado', branch='jaws-v1', corpus=True)
 def test_clever_impersonator_enters_as_a_copy_of_a_permanent():
     """Clever Impersonator: "You may have this creature enter as a copy of any nonland permanent
@@ -790,6 +805,7 @@ def test_clever_impersonator_enters_as_a_copy_of_a_permanent():
     assert hoard_by_10(ci) > hoard_by_10("") + 3
 
 
+@pytest.mark.regression
 @requires_tracked('sharknado', branch='jaws-v1', corpus=True)
 def test_a_lone_doubling_lands_on_the_commanders_swing():
     """Dragonclaw Strike: "Double the power and toughness of target creature you control until end
@@ -819,6 +835,7 @@ def test_a_lone_doubling_lands_on_the_commanders_swing():
     assert damage_by_10(dc) > damage_by_10("Scry 1.") + 10
 
 
+@pytest.mark.regression
 @requires_tracked('ur-dragon', corpus=True)
 def test_a_two_or_colour_symbol_costs_one_coloured_mana():
     """{2/G}{2/U}{2/R} (Dragonclaw Strike) is mana value six, but a deck that makes the colours
@@ -835,6 +852,7 @@ def test_a_two_or_colour_symbol_costs_one_coloured_mana():
     assert sorted("".join(sorted(x)) for x in c["pips"]) == ["G", "R", "U"]
 
 
+@pytest.mark.regression
 @requires_tracked('ur-dragon', corpus=True)
 def test_call_the_spirit_dragons_wins_with_five_dragons_one_per_colour():
     """Call the Spirit Dragons: at our upkeep, five DIFFERENT Dragons, one of each colour, wins
@@ -863,6 +881,7 @@ def test_call_the_spirit_dragons_wins_with_five_dragons_one_per_colour():
     assert clock["kill_source_by_turn_10"].get("spirit_dragons", 0) > 0
 
 
+@pytest.mark.regression
 @requires_tracked('ur-dragon', corpus=True)
 def test_a_coloured_reducer_takes_pips_off_the_spells_it_names():
     """Morophon, the Boundless: "Spells of the chosen type you cast cost {W}{U}{B}{R}{G} less to
@@ -903,6 +922,7 @@ def test_a_coloured_reducer_takes_pips_off_the_spells_it_names():
     assert board_by_6(red) > board_by_6("") + 0.5
 
 
+@pytest.mark.regression
 @requires_tracked('ur-dragon', corpus=True)
 def test_dragon_colour_coverage_rises_with_a_black_dragon():
     """`model_dragon_colours` (2026-11-27, ur-dragon): each upkeep, how many of the five colours
@@ -929,6 +949,7 @@ def test_dragon_colour_coverage_rises_with_a_black_dragon():
     assert with_ > without + 0.02
 
 
+@pytest.mark.regression
 @requires_tracked('ur-dragon', corpus=True)
 def test_call_the_spirit_dragons_reads_as_seen_not_invisible():
     """`model-coverage` called Call the Spirit Dragons INVISIBLE after its win was taught, so `try`
@@ -941,6 +962,7 @@ def test_call_the_spirit_dragons_reads_as_seen_not_invisible():
     assert "spirit_dragons" in mc.channels_for(pr)
 
 
+@pytest.mark.regression
 @requires_tracked('heliod', branch='b3-v1')
 def test_a_draw_the_size_of_the_hand_draws_the_hand():
     """Live Long and Prosper (pasted by the pilot 2026-11-27; not in the corpus yet): "Draw cards
@@ -970,6 +992,7 @@ def test_a_draw_the_size_of_the_hand_draws_the_hand():
     assert extra_by_10(t) > extra_by_10("Scry 1.") + 2
 
 
+@pytest.mark.regression
 @requires_tracked('edgar-vampires', branch='threat-v1', corpus=True)
 def test_mobilize_tokens_attack_and_die_into_the_drains():
     """Mobilize 2 (Bone-Cairn Butcher, 2026-11-27): two tapped and attacking 1/1 Warriors on each
@@ -995,6 +1018,7 @@ def test_mobilize_tokens_attack_and_die_into_the_drains():
     assert drain_by_10(bcb) > drain_by_10("") + 3
 
 
+@pytest.mark.regression
 @requires_tracked('sharknado', branch='jaws-v1', corpus=True)
 def test_ocelot_pride_copies_the_turns_tokens_with_the_citys_blessing():
     """Ocelot Pride (2026-11-27): an end-step Cat on a life-gain turn, then -- with the city's
@@ -1017,6 +1041,7 @@ def test_ocelot_pride_copies_the_turns_tokens_with_the_citys_blessing():
     assert hoard_by_10(op) > hoard_by_10("First strike, lifelink") + 1
 
 
+@pytest.mark.regression
 @requires_tracked('gishath', corpus=True)
 def test_chimil_discovers_five_at_every_end_step():
     """Chimil, the Inner Sun (2026-11-27): "At the beginning of your end step, discover 5." It read
@@ -1038,6 +1063,7 @@ def test_chimil_discovers_five_at_every_end_step():
     assert damage_by_10(ch) > damage_by_10("") + 1
 
 
+@pytest.mark.regression
 @requires_tracked('ur-dragon', corpus=True)
 def test_chimil_reads_as_seen_not_invisible():
     """`model-coverage` called Chimil INVISIBLE after its end-step discover was taught, so `try`
@@ -1051,6 +1077,7 @@ def test_chimil_reads_as_seen_not_invisible():
     assert not mc.never_cast(pr, {"model_combat": True, "model_draw": True})
 
 
+@pytest.mark.regression
 @requires_tracked('ur-dragon', corpus=True)
 def test_an_inline_bullet_starts_a_ritual_mode():
     """Jeska's Will (2026-11-27): the corpus writes its modes inline ("... instead. • Add {R} for
@@ -1066,6 +1093,7 @@ def test_an_inline_bullet_starts_a_ritual_mode():
     assert r["impulse"] == 3
 
 
+@pytest.mark.regression
 @requires_tracked('gishath', branch='chimil-v1')
 def test_overwhelming_stampede_pumps_the_team_by_the_greatest_power():
     """Overwhelming Stampede (2026-11-27): "creatures you control gain trample and get +X/+X, where
@@ -1085,6 +1113,7 @@ def test_overwhelming_stampede_pumps_the_team_by_the_greatest_power():
     assert damage_by_10(False) > damage_by_10(True) + 2
 
 
+@pytest.mark.regression
 @requires_tracked('gishath', branch='chimil-v1', corpus=True)
 def test_an_extra_land_drop_casts_the_commander_sooner():
     """Wayward Swordtooth (2026-11-27): "You may play an additional land on each of your turns."
@@ -1112,6 +1141,7 @@ def test_an_extra_land_drop_casts_the_commander_sooner():
     assert cast_by_6(sw) > cast_by_6(no_land) + 0.01
 
 
+@pytest.mark.regression
 @requires_tracked('sharknado', branch='jaws-v1', corpus=True)
 def test_ominous_seas_makes_a_kraken_per_eight_cards_drawn():
     """Ominous Seas (2026-11-27): a foreshadow counter per card drawn; remove eight for an 8/8 Kraken.
@@ -1142,6 +1172,7 @@ def test_ominous_seas_makes_a_kraken_per_eight_cards_drawn():
     cyc_p = power_by_8("Cycling {2} ({2}, Discard this card: Draw a card.)")
     assert cyc_p + 2 < seas_p < cyc_p * 1.5
 
+@pytest.mark.regression
 @requires_tracked('edgar-vampires', branch='threat-v1', corpus=True)
 def test_belladonna_pays_life_then_a_card_then_counters_on_token_entries():
     """Belladonna Took (2026-11-27): the turn's first token entering gains a life, the second draws a
@@ -1185,6 +1216,7 @@ def _token_enchantment_board(text, cost, cmc):
                         _band=False)["metrics"]["combat"]["mean_board_power_by_turn"]["8"]
 
 
+@pytest.mark.regression
 @requires_tracked('sharknado', branch='jaws-v1')
 def test_a_token_anthem_grows_the_tokens():
     """Intangible Virtue (2026-11-27): "Creature tokens you control get +1/+1". It read as nothing.
@@ -1195,6 +1227,7 @@ def test_a_token_anthem_grows_the_tokens():
     assert _token_enchantment_board(plus5, "{1}{W}", 2.0) > _token_enchantment_board(plus1, "{1}{W}", 2.0) + 3
 
 
+@pytest.mark.regression
 @requires_tracked('sharknado', branch='jaws-v1', corpus=True)
 def test_divine_visitation_replaces_the_tokens_with_angels():
     """Divine Visitation (2026-11-27): creature tokens are created as 4/4 flying Angels instead. It read
@@ -1208,6 +1241,7 @@ def test_divine_visitation_replaces_the_tokens_with_angels():
     assert _token_enchantment_board(dv, "{3}{W}{W}", 5.0) > _token_enchantment_board(small, "{3}{W}{W}", 5.0) + 1
 
 
+@pytest.mark.regression
 @requires_tracked('ur-dragon', corpus=True)
 def test_legions_landing_makes_its_front_face_token():
     """Legion's Landing (2026-11-27): a transform card whose back face is a land counted ZERO bodies,
@@ -1224,6 +1258,7 @@ def test_legions_landing_makes_its_front_face_token():
         assert c["bodies"] == want, (n, c["bodies"])
 
 
+@pytest.mark.regression
 @requires_tracked('ur-dragon', corpus=True)
 def test_divine_visitations_replacement_is_not_reported_unread():
     """`try` reported Divine Visitation's replacement sentence as "engine text unread" after it was
@@ -1236,6 +1271,7 @@ def test_divine_visitations_replacement_is_not_reported_unread():
     assert mc.unread_replacement(card, gl.classify(card)) is None
 
 
+@pytest.mark.regression
 @requires_tracked('ur-dragon')
 def test_an_open_branchs_add_does_not_strand_the_declaration():
     """2026-11-28: ur-dragon's declaration names Utvara Hellkite (utvara-v1's add) in two groups, and
@@ -1268,6 +1304,7 @@ def _ur_dragon_rocks(text):
                         _band=False)["metrics"]["mean_available_mana_by_turn"]
 
 
+@pytest.mark.regression
 @requires_tracked('ur-dragon', corpus=True)
 def test_mox_jasper_makes_mana_only_once_a_dragon_is_out():
     """Mox Jasper (2026-11-28): "Activate only if you control a Dragon" read as a free Arcane Signet
@@ -1306,6 +1343,7 @@ def _colour_bottleneck(tutor_text):
                         _targets_doc=tdoc)["metrics"]["clock"]["spirit_dragons_ready_by_turn"]
 
 
+@pytest.mark.regression
 @requires_tracked('ur-dragon', corpus=True)
 def test_a_tutor_finds_the_missing_colour_for_call_the_spirit_dragons():
     """The pilot (2026-11-28): "if we have 3 colors on the board and call of the spirit dragon, we
@@ -1337,6 +1375,7 @@ def test_the_dragon_colour_rows_read_only_on_a_deck_that_declares_them():
     assert dg.PER_GAME[("dragons", "five_colour_by_turn", "10")]({"kill_turn": 3}) is None
 
 
+@pytest.mark.regression
 @requires_tracked('ur-dragon', corpus=True)
 def test_a_land_ramp_spell_puts_a_land_onto_the_battlefield():
     """2026-11-28 (ur-dragon: Farseek, Nature's Lore, Skyshroud Claim read as nothing). Six copies of
@@ -1361,6 +1400,7 @@ def test_a_land_ramp_spell_puts_a_land_onto_the_battlefield():
     assert mana_t5(card_pool.corpus_oracle()["Rampant Growth"]) > mana_t5("Scry 1.") + 0.5
 
 
+@pytest.mark.regression
 @requires_tracked('ur-dragon', corpus=True)
 def test_the_land_ramp_reader_counts_what_each_shape_fetches():
     from manamap.pilot import card_pool, goldfish_profiles as gp
@@ -1374,6 +1414,7 @@ def test_the_land_ramp_reader_counts_what_each_shape_fetches():
     assert gp.land_ramp({"oracle_text": o["Sol Ring"], "type_line": p["Sol Ring"]["type_line"]}) is None
 
 
+@pytest.mark.regression
 @requires_tracked('ur-dragon', corpus=True)
 def test_panharmonicon_fires_each_entry_trigger_again():
     """2026-11-28 (ur-dragon): Panharmonicon read as nothing. Six copies on ur-dragon (Scourge of
@@ -1402,6 +1443,7 @@ def test_panharmonicon_fires_each_entry_trigger_again():
     assert dmg(card_pool.corpus_oracle()["Panharmonicon"]) > dmg("Scry 1.") + 5
 
 
+@pytest.mark.regression
 @requires_tracked('ur-dragon', corpus=True)
 def test_sneak_attack_puts_a_creature_it_cannot_cast_in_with_haste():
     """2026-11-28 (ur-dragon): Sneak Attack read as nothing. With six 10/10s no one can cast (mana
@@ -1436,6 +1478,7 @@ def test_sneak_attack_puts_a_creature_it_cannot_cast_in_with_haste():
     assert dmg(card_pool.corpus_oracle()["Sneak Attack"]) > dmg("Scry 1.") + 2
 
 
+@pytest.mark.regression
 @requires_tracked('ur-dragon', corpus=True)
 def test_breaching_dragonstorm_casts_a_free_spell_on_entry():
     """2026-11-28 (ur-dragon): Breaching Dragonstorm read as nothing. Six copies deal more damage by
@@ -1463,6 +1506,7 @@ def test_breaching_dragonstorm_casts_a_free_spell_on_entry():
     assert dmg(card_pool.corpus_oracle()["Breaching Dragonstorm"]) > dmg("Scry 1.") + 1.5
 
 
+@pytest.mark.regression
 @requires_tracked('ur-dragon', branch='spirit-v1', corpus=True)
 def test_tiamat_fetches_dragons_to_hand_when_cast():
     """2026-11-28 (ur-dragon): Tiamat's "search your library for up to five Dragon cards ... put them
@@ -1511,6 +1555,7 @@ def test_a_watched_card_the_list_and_the_corpus_lack_is_absent_not_a_crash(monke
     assert "watched_card" not in clock and "watched_castable_by_turn" not in clock
 
 
+@pytest.mark.regression
 @requires_tracked('ur-dragon', corpus=True)
 def test_the_watched_card_is_castable_when_the_mana_pays_it():
     """2026-11-28, the pilot: "measure the speed/turn by which tiamat becomes castable... don't worry

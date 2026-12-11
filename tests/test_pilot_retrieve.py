@@ -49,6 +49,7 @@ def _old_rules_query(text, k):
 
 # ── the collapse ──────────────────────────────────────────────────────────
 
+@pytest.mark.regression
 @requires_data
 @requires_rules
 def test_the_delegation_is_byte_identical():
@@ -64,6 +65,7 @@ def test_the_delegation_is_byte_identical():
     assert checked == 4
 
 
+@pytest.mark.regression
 @requires_data
 @requires_rules
 def test_the_old_modules_keep_their_tuple_shapes():
@@ -78,6 +80,7 @@ def test_the_old_modules_keep_their_tuple_shapes():
     assert 0.0 <= score <= 1.0
 
 
+@pytest.mark.regression
 @requires_data
 @requires_rules
 def test_a_lookup_miss_keeps_its_wording():
@@ -143,6 +146,7 @@ def test_the_embedded_string_carries_the_title():
 
 # ── the built indexes ─────────────────────────────────────────────────────
 
+@pytest.mark.regression
 @requires_data
 @requires_docs
 def test_the_docs_index_answers_a_question_about_this_repo():
@@ -153,6 +157,7 @@ def test_the_docs_index_answers_a_question_about_this_repo():
         f"expected a gotchas/prd/known-issues hit, got {sources}")
 
 
+@pytest.mark.regression
 @requires_data
 @requires_docs
 def test_every_stored_chunk_can_be_fetched_by_its_own_id():
@@ -165,6 +170,7 @@ def test_every_stored_chunk_can_be_fetched_by_its_own_id():
     assert checked >= 3
 
 
+@pytest.mark.regression
 @requires_data
 @requires_docs
 def test_the_index_and_its_embeddings_agree():

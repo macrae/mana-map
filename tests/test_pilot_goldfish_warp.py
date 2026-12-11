@@ -103,6 +103,7 @@ def _extra(d, t="8", n=1500):
     return m["mean_extra_cards_drawn_by_turn"][t]
 
 
+@pytest.mark.regression
 @requires_deck
 @requires_dump
 def test_a_hit_under_starwinder_draws_that_many(doc):
@@ -111,6 +112,7 @@ def test_a_hit_under_starwinder_draws_that_many(doc):
     assert _extra(doc) > _extra(struck) + 0.5
 
 
+@pytest.mark.regression
 @requires_deck
 @requires_dump
 def test_warp_puts_it_on_the_table_before_seven_mana(doc):

@@ -9,6 +9,8 @@ death and is not read.
 Proved by re-introducing the bug: make `life_loss_mult *= 2` a no-op and
 `test_bloodletter_doubles_the_drain_and_the_damage` fails.
 """
+
+import pytest
 import random
 
 from manamap.pilot import goldfish, model_coverage
@@ -60,6 +62,7 @@ def test_bloodletter_doubles_the_drain_and_the_damage():
     assert dmg_with > dmg_without * 1.3, (dmg_with, dmg_without)
 
 
+@pytest.mark.regression
 @requires_data
 def test_the_corpus_sweep_is_one_card():
     from manamap.pilot import card_pool

@@ -9,6 +9,8 @@ and why the report prints them on one line.
 Every test here drives the production functions, and each one names the bug it was
 written for so the bug can be re-introduced to prove the test fails.
 """
+
+import pytest
 import re
 
 from conftest import requires_data, requires_deck
@@ -24,6 +26,7 @@ pytestmark = [requires_data]
 
 # ── trigger_events ────────────────────────────────────────────────────────────
 
+@pytest.mark.regression
 def test_the_compound_subject_fires_both_self_and_other():
     """BUG: "whenever THIS CREATURE OR ANOTHER CREATURE dies" read as no_trigger.
 
@@ -52,6 +55,7 @@ def test_the_compound_subject_fires_both_self_and_other():
     assert checked >= 3, f"only {checked} of the three cards were present"
 
 
+@pytest.mark.regression
 def test_a_one_shot_entry_is_not_a_recurring_one():
     """BUG: a one-shot ETB and a recurring trigger read the same, and cost a slot.
 
@@ -74,6 +78,7 @@ def test_a_one_shot_entry_is_not_a_recurring_one():
         f"Corpse Knight fires on OTHERS entering, all game: {knight}")
 
 
+@pytest.mark.regression
 def test_the_token_event_exists_because_the_sweep_found_it():
     """BUG: Mirkwood Bats read no_trigger.
 
@@ -89,6 +94,7 @@ def test_the_token_event_exists_because_the_sweep_found_it():
     assert "no_trigger" not in events, events
 
 
+@pytest.mark.regression
 def test_no_trigger_is_the_absence_of_an_event_and_never_an_event():
     """BUG: two instants both reading no_trigger were called the SAME EVENT.
 
@@ -109,6 +115,7 @@ def test_no_trigger_is_the_absence_of_an_event_and_never_an_event():
         assert "no_trigger" not in events, (name, events)
 
 
+@pytest.mark.regression
 def test_the_event_patterns_travel_with_the_artifact():
     """A reader must be able to ask "why is this row enters.other" from the FILE.
 
@@ -122,6 +129,7 @@ def test_the_event_patterns_travel_with_the_artifact():
 
 # ── function_overlap ──────────────────────────────────────────────────────────
 
+@pytest.mark.regression
 def test_function_overlap_names_the_card_you_already_own():
     """The column's whole purpose, on the slot it would have caught.
 
@@ -138,6 +146,7 @@ def test_function_overlap_names_the_card_you_already_own():
         f"colour and type and would answer a different question: {got}")
 
 
+@pytest.mark.regression
 def test_function_overlap_discriminates_rather_than_saying_everything_is_similar():
     """BUG guard: a column that reads high for everything carries no information.
 
@@ -150,12 +159,14 @@ def test_function_overlap_discriminates_rather_than_saying_everything_is_similar
     assert near["cosine"] - far["cosine"] > 0.25, (near, far)
 
 
+@pytest.mark.regression
 def test_function_overlap_is_ABSENT_not_zero_when_it_cannot_be_measured():
     """Absent means absent. A 0.0 cosine reads as a measured dissimilarity."""
     assert cs.function_overlap("Zulaport Cutthroat", set()) is None
     assert cs.function_overlap("Not A Real Card At All", {"Blood Artist"}) is None
 
 
+@pytest.mark.regression
 @requires_deck
 def test_a_scanned_row_carries_both_columns():
     """The row contract, driven through `scan` rather than asserted about it."""
@@ -172,6 +183,7 @@ def test_a_scanned_row_carries_both_columns():
         "a new column ships with the limit that stops it being over-read")
 
 
+@pytest.mark.regression
 def test_the_report_withholds_a_verdict_on_two_one_shots():
     """BUG: the report called two instants a duplicate because both read no_trigger.
 

@@ -186,6 +186,7 @@ def test_a_branch_run_measured_the_branch_and_not_the_deck(branch_artifacts_rest
             f"{'the deck' if got == deck_sha else 'something else'}: {got}")
 
 
+@pytest.mark.regression
 @needs_branch
 def test_reads_fall_back_to_the_deck_but_writes_do_not():
     """A branch inherits AUTHORED inputs and owns its MEASUREMENTS.
@@ -209,6 +210,7 @@ def test_reads_fall_back_to_the_deck_but_writes_do_not():
     assert measured.parent.name == BRANCH, measured
 
 
+@pytest.mark.regression
 @needs_branch
 def test_a_branch_is_a_legal_deck_or_it_is_not_a_branch():
     """`new` reuses check_in's refusals, so a branch that could never become a
@@ -228,6 +230,7 @@ def test_deck_dir_refuses_an_unknown_branch():
     assert "deck-branch" in str(e.value), "the error does not say how to list branches"
 
 
+@pytest.mark.regression
 @needs_branch
 def test_the_branch_reaches_info_json_and_the_next_line():
     """A branch nobody can see is a branch nobody acts on.
@@ -351,6 +354,7 @@ def test_every_membership_axis_is_a_real_axis():
         assert axis in candidates.OBJECTIVE_AXES, axis
 
 
+@pytest.mark.regression
 @requires_branch
 def test_no_tracked_branch_is_still_graded_on_an_authored_axis():
     """The guard stops a NEW one; this catches an old one that predates it.
@@ -404,6 +408,7 @@ def test_superseded_is_deliberately_not_apart():
     assert UNPLAYABLE_STATUSES == frozenset({"broken-down", "retired"})
 
 
+@pytest.mark.regression
 @requires_data
 @requires_deck
 def test_a_live_branch_still_reaches_the_next_line():

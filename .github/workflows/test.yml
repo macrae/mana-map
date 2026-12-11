@@ -1,23 +1,16 @@
 name: tests
 
-# THE THREE TIERS (docs/testing.md). `test` runs unit (+ its isolation proof) and
-# regression on every push and PR — the gate. `integration` runs the browser suite
-# in its own job (since 2026-10-05; it used to be local-only): a chromium download
-# and real rendering, so it is separate and its two workers stay at the suite's own
-# -n 4 / serial split. Forge has no engine here and stays local. The network leg is
+# docs/testing.md. `test` runs the fast tests (and the same tests against an empty data
+# folder) and the slow tests on every push and PR. `integration` runs the browser suite
+# in its own job. Forge has no engine here and stays local. The network leg is
 # `corpus-gates`, weekly: the Scryfall download is the outside service.
-#
-# There is no cache flag here and none is needed. The regenerate-and-compare
-# cache lives in `.pytest_cache/`, which is gitignored, so a fresh checkout has
-# an empty one and CI runs every test for real by construction.
 
 on:
   push:
     branches: [main]
   pull_request:
-  # NIGHTLY (2026-11-22): the full system — the whole regression tier with the fleet
-  # regen, every deck. A push runs the minimum path (the representative decks, no
-  # regen). The corpus job stays weekly, on its own Monday cron.
+  # NIGHTLY: everything a push runs, plus the fleet regen and the rebuild-and-diff of
+  # every generated file. The corpus job stays weekly, on its own Monday cron.
   schedule:
     - cron: "0 6 * * 1"
     - cron: "0 7 * * *"
@@ -97,56 +90,34 @@ jobs:
           manamap pilot download-rules
           manamap pilot build-rules-db
 
-      - name: Test (unit tier)
-        # `make test`, NOT a bare pytest — CI must exercise the entry point
-        # CONTRIBUTING tells people to use, or the Makefile is the one thing
-        # nothing checks. It was, and `make manuals` broke on the first run
-        # because it assumed a `.venv` that CI never creates.
-        #
-        # The unit tier: no tracked data, about a minute. `-n auto` is already
-        # the default in pyproject.
-        #
-        # `-rs` PRINTS THE SKIP REASONS, because "CI is green" used to mean
-        # "everything ran" and it did not: the corpus (`data/cards.csv`,
-        # `data/embeddings.npy`) is gitignored and needs a 600 MB Scryfall
-        # download, so the tests that need it still cannot run here. What CI
-        # cannot check, it must at least NAME — see the scheduled job below.
+      # THE THREE COMMANDS (docs/testing.md, 2026-12-10). Nothing here chooses a subset
+      # from the diff any more: every push runs every fast test and every slow one.
+      - name: The fast tests
         run: make test PYTEST_ARGS=-rs
 
-      - name: The unit tier reads no tracked data
-        # The same tests against an EMPTY data dir. A failure here is a test that
-        # reads the fleet without saying so — mark it `regression`.
-        run: make test-unit-isolated
+      # The proof that a fast test reads no real deck and no corpus: the same tests
+      # against an EMPTY data folder. One that fails here needs `@pytest.mark.regression`.
+      - name: The fast tests read no tracked data
+        run: |
+          tmp=$(mktemp -d)
+          MANAMAP_DATA_DIR=$tmp python -m pytest -p no:cacheprovider
 
-      - name: Test (regression tier, the decks this push moved + the representatives)
-        # The minimum path: every regression test, but the per-deck fleet loops (a
-        # fresh net-change per branch, 100-350 s each) only for the decks the push
-        # moved and `check_scope.REPRESENTATIVE_DECKS`; no fleet regen.
-        if: github.event_name == 'push' || github.event_name == 'pull_request'
-        run: make regression-scoped PYTEST_ARGS=-rs
+      - name: The slow tests (the real decks; most corpus gates skip here)
+        run: python -m pytest -m "regression and not regen" -rs
 
-      - name: Test (regression tier, the whole fleet with the regen — nightly)
-        # The tracked fleet and corpus: every artifact validator, the 10,000-game
-        # producers re-run per deck and branch, the constants calibrated across
-        # the fleet. What needs the corpus skips (`-rs` names it) and the weekly
-        # job below runs it for real.
+      # NIGHTLY ONLY (the pilot's decision, 2026-12-10): the fleet rebuilt in place, then
+      # every generated file rebuilt and compared with what is committed. This is the one
+      # place the suite still asks "are the real decks' files current".
+      - name: The fleet regen, alone (nightly)
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-        run: make regression PYTEST_ARGS=-rs
+        run: python -m pytest -m regen -n0 -rs
 
-      - name: The version lists, the manifest and the fleet artifact must still rebuild byte-identically
-        # Cheap (9 s) and it is the project's central determinism claim, so it
-        # is worth asserting outside the suite that also asserts it.
-        #
-        # `data/decks/` IN FULL, not just `index.json`. `make artifacts` (was `make manuals`, whose
-        # handbook pages were retired 2026-11-22) also
-        # regenerates every `versions.json` — a git walk, tracked since
-        # 2026-09-02 — and a gate that rebuilds a file without comparing it is a
-        # gate that cannot fail. Satisfiable only because a commit never carries
-        # both a decklist and its version list, which
-        # `tests/test_pilot_commit_protocol.py` enforces directly.
+      - name: The generated files still rebuild byte-identically (nightly)
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: |
           make artifacts
           git diff --exit-code -- data/decks/ data/fleet/
+
 
   # ── THE INTEGRATION TIER: the pages, in a real browser ────────────────────
   #
@@ -229,4 +200,5 @@ jobs:
       - name: Every gate, including the ones a push cannot reach
         run: |
           make test PYTEST_ARGS=-rs
-          make regression PYTEST_ARGS=-rs
+          python -m pytest -m "regression and not regen" -rs
+          python -m pytest -m regen -n0 -rs

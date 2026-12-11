@@ -9,6 +9,8 @@ clause (Teysa Karlov, Drivnod, Carnage Dominus); The Masamune's narrower grant i
 Proved by re-introducing the bug: set `death_trigger_mult` back to a constant 1 and
 `test_teysa_doubles_the_death_drain` fails, the two arms reading the same drain.
 """
+
+import pytest
 import random
 
 from manamap.pilot import goldfish, model_coverage
@@ -70,6 +72,7 @@ def test_teysa_doubles_the_death_drain():
     assert with_teysa > without * 1.3, (with_teysa, without)
 
 
+@pytest.mark.regression
 @requires_data
 def test_the_corpus_sweep_is_two_cards():
     from manamap.pilot import card_pool

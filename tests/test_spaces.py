@@ -103,6 +103,7 @@ def test_every_space_explains_itself():
         assert space.label, slug
 
 
+@pytest.mark.regression
 @pytest.mark.skipif(not spaces.get("cardbert").exists(),
                     reason="cardbert matrix not built")
 def test_load_returns_unit_rows():
@@ -114,6 +115,7 @@ def test_load_returns_unit_rows():
     assert np.allclose(norms, 1.0, atol=1e-5)
 
 
+@pytest.mark.regression
 @pytest.mark.skipif(not spaces.get("function").exists(),
                     reason="function matrix not built")
 def test_browsable_spaces_agree_on_row_count():
@@ -128,6 +130,7 @@ def test_browsable_spaces_agree_on_row_count():
 # ── the tracked viz artifacts ───────────────────────────────────────────
 
 
+@pytest.mark.regression
 @pytest.mark.parametrize("slug", sorted(spaces.BROWSABLE))
 def test_a_browsable_space_ships_all_four_artifacts(slug):
     """GitHub Pages serves `data/` as static files and a browser cannot run the
@@ -142,6 +145,7 @@ def test_a_browsable_space_ships_all_four_artifacts(slug):
         assert path.exists(), f"{slug} is missing {kind} ({path.name})"
 
 
+@pytest.mark.regression
 @pytest.mark.parametrize("slug", sorted(spaces.BROWSABLE))
 def test_the_shipped_binary_is_unit_norm_and_the_right_length(slug):
     """The .bin is HEADERLESS — nothing in it records rows or dims, so a
@@ -164,6 +168,7 @@ def test_the_shipped_binary_is_unit_norm_and_the_right_length(slug):
     assert np.allclose(np.linalg.norm(matrix, axis=1), 1.0, atol=1e-4)
 
 
+@pytest.mark.regression
 @pytest.mark.parametrize("slug", sorted(spaces.BROWSABLE))
 def test_neighbours_carry_the_digest_of_their_own_matrix(slug):
     """A neighbours file built from a DIFFERENT matrix than the .bin beside it
@@ -184,6 +189,7 @@ def test_neighbours_carry_the_digest_of_their_own_matrix(slug):
         f"{slug}/neighbours was built from a different matrix than {space.npy.name}")
 
 
+@pytest.mark.regression
 @pytest.mark.parametrize("slug", sorted(spaces.BROWSABLE))
 def test_the_served_outclassed_by_block_matches_the_obsolescence_index(slug):
     """THE BUTTON'S COUNT AND THE LIST UNDER IT MUST BE ONE ANSWER.

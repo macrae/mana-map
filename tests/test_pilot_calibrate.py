@@ -33,6 +33,7 @@ def test_a_deck_below_the_game_threshold_is_excluded_not_downweighted():
         assert row["games"] >= calibrate.MIN_GAMES, row
 
 
+@pytest.mark.regression
 @requires_deck
 def test_it_correlates_our_decks_and_never_the_pod():
     """An opponent seat is a fetched EDHREC average list with no goldfish

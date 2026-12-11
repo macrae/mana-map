@@ -253,6 +253,7 @@ def test_the_drain_channels_move_the_clock(monkeypatch):
         f"never read")
 
 
+@pytest.mark.regression
 @requires_data
 @requires_deck
 def test_a_deck_that_has_not_opted_into_draw_has_no_draw_series():
@@ -282,6 +283,7 @@ def test_a_deck_that_has_not_opted_into_draw_has_no_draw_series():
     assert off["meta"]["card_advantage"]["modelled"] == 0
 
 
+@pytest.mark.regression
 @requires_data
 @requires_deck
 def test_the_draw_model_draws_and_says_what_it_could_not_read():
@@ -299,6 +301,7 @@ def test_the_draw_model_draws_and_says_what_it_could_not_read():
 
 # ── 4. Held-up interaction ────────────────────────────────────────────────
 
+@pytest.mark.regression
 @requires_data
 @requires_deck
 def test_castable_interaction_can_never_exceed_interaction_in_hand():
@@ -313,6 +316,7 @@ def test_castable_interaction_can_never_exceed_interaction_in_hand():
     assert checked >= 8
 
 
+@pytest.mark.regression
 @requires_data
 @requires_deck
 def test_the_suite_it_counted_is_named():
@@ -332,6 +336,7 @@ def test_the_suite_it_counted_is_named():
         assert card in named, f"{card} is in the list but not in the counted suite"
 
 
+@pytest.mark.regression
 @requires_data
 @requires_deck
 def test_the_stricter_keep_threshold_is_reported_beside_the_loose_one():
@@ -344,6 +349,7 @@ def test_the_stricter_keep_threshold_is_reported_beside_the_loose_one():
 
 # ── 5. Two bugs the first cut shipped, and the conditions that expose them ──
 
+@pytest.mark.regression
 @requires_data
 @requires_deck
 def test_an_arrival_draw_engine_does_not_see_its_own_arrival(monkeypatch):
@@ -379,6 +385,7 @@ def test_an_arrival_draw_engine_does_not_see_its_own_arrival(monkeypatch):
         "arrival channel is not firing at all and this test proves nothing")
 
 
+@pytest.mark.regression
 @requires_data
 @requires_deck
 def test_the_arrival_channel_does_not_secretly_require_the_combat_model():
@@ -412,6 +419,7 @@ def test_the_arrival_channel_does_not_secretly_require_the_combat_model():
         f"leaking through a flag it should not depend on")
 
 
+@pytest.mark.regression
 @requires_data
 @requires_deck
 def test_the_held_up_series_names_the_moment_it_is_measured_at():
@@ -526,6 +534,7 @@ def test_an_untyped_cast_trigger_is_left_unmodelled_rather_than_fired_on_all():
         "Whenever you cast a spell, create a 1/1 white Soldier creature token."}) is None
 
 
+@pytest.mark.regression
 @requires_data
 @requires_deck
 def test_eminence_tokens_actually_reach_the_battlefield(monkeypatch):
@@ -587,6 +596,7 @@ def test_a_death_trigger_it_cannot_price_is_NAMED_not_zeroed():
     assert p["unreadable"] == "Elenda, the Dusk Rose"
 
 
+@pytest.mark.regression
 @requires_data
 @requires_deck
 def test_the_sacrifice_engine_is_opt_in_and_fires_when_it_is_on():
@@ -598,6 +608,7 @@ def test_the_sacrifice_engine_is_opt_in_and_fires_when_it_is_on():
     assert "mean_sacrifices_by_turn" in on["metrics"]
 
 
+@pytest.mark.regression
 @requires_data
 @requires_deck
 def test_the_runaway_guard_holds():
@@ -689,6 +700,7 @@ def test_a_token_doubler_is_permanent_and_is_exactly_twice(name, text, expect):
     assert goldfish.token_doubler({"oracle_text": text}) is expect
 
 
+@pytest.mark.regression
 @requires_data
 @requires_deck
 def test_the_doublers_actually_double_the_tokens_that_fight(monkeypatch):

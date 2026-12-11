@@ -33,6 +33,7 @@ from manamap import serve
 
 from conftest import requires_data
 
+@pytest.mark.regression
 @requires_data
 def test_cli_runs_a_read_only_command_and_returns_its_stdout():
     """The point of the endpoint: a warm process answers what a cold one

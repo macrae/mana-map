@@ -96,6 +96,7 @@ def test_an_absent_declaration_gives_an_absent_figure_never_a_zero():
     assert "rate" not in str(got.get("online_by_turn", ""))
 
 
+@pytest.mark.regression
 @needs_deck
 def test_a_declaration_about_another_deck_is_refused():
     """A branch inherits the deck's declaration, which is right for a swap and
@@ -110,6 +111,7 @@ def test_a_declaration_about_another_deck_is_refused():
     assert "does not describe this list" in got["why"]
 
 
+@pytest.mark.regression
 @needs_deck
 def test_a_stall_is_a_turn_with_nothing_castable():
     """NOT a turn with nothing cast. The goldfish is a resource model — it never
@@ -130,6 +132,7 @@ def test_a_stall_is_a_turn_with_nothing_castable():
     assert got["from_turn"] > 1, "the headline includes turn one, which is structural"
 
 
+@pytest.mark.regression
 @needs_deck
 def test_the_mde_switches_method_rather_than_overflowing():
     """`stats.mde_proportion` walks an EXACT binomial grid — right at twenty
@@ -143,6 +146,7 @@ def test_the_mde_switches_method_rather_than_overflowing():
     assert big < 0.05, f"10k games should see well under 5 points, got {big}"
 
 
+@pytest.mark.regression
 @requires_data
 @needs_deck
 def test_a_candidate_sweep_marks_what_it_cannot_detect():
@@ -157,6 +161,7 @@ def test_a_candidate_sweep_marks_what_it_cannot_detect():
             assert "in_declaration" in r
 
 
+@pytest.mark.regression
 @requires_data
 @needs_deck
 def test_the_sweep_never_cuts_a_card_the_declaration_names():
@@ -172,6 +177,7 @@ def test_the_sweep_never_cuts_a_card_the_declaration_names():
     assert not (cuts & declared), f"the sweep cut a declared card: {cuts & declared}"
 
 
+@pytest.mark.regression
 @requires_data
 @needs_deck
 def test_a_truncated_pool_says_so():
@@ -271,6 +277,7 @@ def test_the_mana_readings_are_still_one_measurement():
         f"claiming they are one measurement is no longer true")
 
 
+@pytest.mark.regression
 @needs_deck
 def test_an_override_reaches_the_simulation_not_just_the_report():
     """`--as` asks a hypothetical: if this card counted toward that component,
@@ -373,6 +380,7 @@ def test_the_reading_knows_which_direction_is_better():
     assert row["kind"] == "gain"
 
 
+@pytest.mark.regression
 @requires_branch
 @needs_deck
 def test_a_source_is_blind_only_if_every_channel_is_blind():

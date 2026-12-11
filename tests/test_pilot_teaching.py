@@ -38,6 +38,7 @@ def test_the_validator_refuses_a_misspelt_purpose():
     assert not any("purpose" in e for e in good)
 
 
+@pytest.mark.regression
 @pytest.mark.skipif(not (config.DECKS_DIR / "index.json").exists(), reason="no tracked manifest")
 def test_only_the_five_teach_decks_carry_the_purpose():
     manifest = json.loads((config.DECKS_DIR / "index.json").read_text(encoding="utf-8"))
@@ -46,6 +47,7 @@ def test_only_the_five_teach_decks_carry_the_purpose():
     assert all(d["purpose"] == "teaching" for d in manifest["decks"] if "purpose" in d)
 
 
+@pytest.mark.regression
 @pytest.mark.skipif(not (config.DECKS_DIR / "index.json").exists(), reason="no tracked manifest")
 @pytest.mark.parametrize("slug", TEACH)
 def test_a_teach_deck_stays_editable_out_of_the_fleet_and_unnagged(slug):
@@ -56,6 +58,7 @@ def test_a_teach_deck_stays_editable_out_of_the_fleet_and_unnagged(slug):
     assert not any("not marked as built in paper" in n for n in info["next"])
 
 
+@pytest.mark.regression
 @pytest.mark.skipif(not (config.DECKS_DIR / "index.json").exists(), reason="no tracked manifest")
 def test_a_deck_with_no_purpose_is_still_asked_about_paper():
     manifest = json.loads((config.DECKS_DIR / "index.json").read_text(encoding="utf-8"))

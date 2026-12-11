@@ -14,6 +14,7 @@ def dump():
     return CS.load_dump()
 
 
+@pytest.mark.regression
 def test_produced_mana_is_always_a_list_even_when_the_card_makes_none(dump):
     """Scryfall OMITS the key for the 32,190 cards that make no mana; it never
     writes an empty list. `load_dump` normalises that, because "produces nothing"
@@ -23,6 +24,7 @@ def test_produced_mana_is_always_a_list_even_when_the_card_makes_none(dump):
     assert len(empty) > 20_000, "the non-producers should dominate"
 
 
+@pytest.mark.regression
 def test_a_known_five_colour_source_reports_five_colours(dump):
     import pandas as pd
 
@@ -33,6 +35,7 @@ def test_a_known_five_colour_source_reports_five_colours(dump):
     assert set(CS.enrich(tower, dump)["produced_mana"]) == set("WUBRG")
 
 
+@pytest.mark.regression
 def test_enrich_returns_a_copy_and_does_not_mutate_the_row(dump):
     """Mutating the caller's row would make the enrichment order-dependent and
     invisible, which is how the flattened-oracle bug survived as long as it did."""
@@ -49,6 +52,7 @@ def test_enrich_returns_a_copy_and_does_not_mutate_the_row(dump):
     assert "produced_mana" in out and "produced_mana" not in row
 
 
+@pytest.mark.regression
 def test_enrich_restores_the_newlines_the_csv_flattened(dump):
     import pandas as pd
 
@@ -62,11 +66,13 @@ def test_enrich_restores_the_newlines_the_csv_flattened(dump):
     assert rich > 1000, f"only {rich} enriched cards have a newline"
 
 
+@pytest.mark.regression
 def test_a_corpus_the_dump_does_not_cover_is_refused(dump):
     with pytest.raises(SystemExit, match="absent from"):
         CS.enriched([{"oracle_id": "not-a-real-id", "name": "Ghost"}], dump)
 
 
+@pytest.mark.regression
 def test_every_corpus_card_is_covered(dump):
     import pandas as pd
 
@@ -77,6 +83,7 @@ def test_every_corpus_card_is_covered(dump):
     assert missing == [], f"{len(missing)} cards absent from the dump"
 
 
+@pytest.mark.regression
 def test_a_card_stops_saying_its_own_name():
     """12.6% of cards say their own name in their own rules text, so the `name`
     slot and an ability slot share a literal string and the model can learn the
@@ -86,6 +93,7 @@ def test_a_card_stops_saying_its_own_name():
     assert CS.redact_name("Shock deals 2 damage.", "Shock") == "~ deals 2 damage."
 
 
+@pytest.mark.regression
 def test_a_possessive_keeps_its_s():
     """The first cut ended the match at a word boundary, so `Eluge's power` kept
     the name in full — the very leak this exists to close."""
@@ -93,6 +101,7 @@ def test_a_possessive_keeps_its_s():
         == "~'s power is 3."
 
 
+@pytest.mark.regression
 def test_the_longest_name_part_goes_first():
     """Otherwise the full name is left as a half-redacted `~, Sweettooth Scourge`."""
     out = CS.redact_name("Greta, Sweettooth Scourge enters. Greta attacks.",
@@ -100,6 +109,7 @@ def test_the_longest_name_part_goes_first():
     assert out == "~ enters. ~ attacks."
 
 
+@pytest.mark.regression
 def test_redaction_splits_on_commas_and_never_on_spaces():
     """A card named `Food Fight` must not redact the word Food out of "create a
     Food token" — that is somebody else's game object."""
@@ -107,6 +117,7 @@ def test_redaction_splits_on_commas_and_never_on_spaces():
     assert CS.redact_name("Food Fight deals damage.", "Food Fight") == "~ deals damage."
 
 
+@pytest.mark.regression
 def test_a_very_short_name_is_left_alone():
     """Below four characters the odds of colliding with ordinary rules
     vocabulary outrun the benefit."""
@@ -114,6 +125,7 @@ def test_a_very_short_name_is_left_alone():
         == "Add one mana of any color."
 
 
+@pytest.mark.regression
 def test_redaction_does_not_touch_other_cards_names():
     assert CS.redact_name("Whenever Sol Ring enters", "Arcane Signet") \
         == "Whenever Sol Ring enters"

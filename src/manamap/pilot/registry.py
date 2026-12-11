@@ -605,7 +605,7 @@ def add_pilot_parser(subparsers):
                              help="Every deck, one row each, plus fleet totals")
             cmd.add_argument("--live", action="store_true",
                              help="--all: only the live decks (skip broken-down, retired, superseded), "
-                                  "the view `make precommit` gates on")
+                                  "the view `make full`'s preflight gates on")
         if name == "validate-pending":
             cmd.add_argument("--json", action="store_true", dest="as_json")
         if name == "card-value":

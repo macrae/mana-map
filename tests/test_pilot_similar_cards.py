@@ -139,6 +139,7 @@ def test_misaligned_embeddings_are_a_refusal(tiny_corpus, monkeypatch):
         sc.similar(["Wheel"])
 
 
+@pytest.mark.regression
 @requires_data
 def test_the_real_corpus_puts_a_wheel_near_a_wheel():
     rows, meta = sc.similar(["Windfall"], identity={"U", "R"}, limit=15)

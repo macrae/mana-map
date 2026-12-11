@@ -63,6 +63,7 @@ def test_a_decklist_file_goes_through_the_one_parser(tmp_path):
 # ── The role budget the style asks for ─────────────────────────────────────
 
 
+@pytest.mark.regression
 @requires_data
 def test_a_style_shapes_the_budget_and_says_so():
     """`DECK_ROLE_BUDGET` is one flat budget for every deck and its own comment
@@ -84,6 +85,7 @@ def test_a_style_shapes_the_budget_and_says_so():
         "sized against that total")
 
 
+@pytest.mark.regression
 @requires_data
 def test_lands_do_not_get_counted_into_the_spell_budget():
     """A bug in the first version. `role_group` has no land line, so every
@@ -103,6 +105,7 @@ def test_lands_do_not_get_counted_into_the_spell_budget():
         f"counted into the spell pool again")
 
 
+@pytest.mark.regression
 @requires_data
 def test_an_unfetchable_style_falls_back_with_a_reason():
     """A theme that cannot be read must not stop a build: the flat budget is

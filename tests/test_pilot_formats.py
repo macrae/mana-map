@@ -82,6 +82,7 @@ def test_pendragon_is_deliberately_absent():
     assert "pendragon" not in formats.FORMATS
 
 
+@pytest.mark.regression
 @requires_data
 def test_validate_deck_enforces_the_spec_it_is_given():
     """A second format must work by passing a parameter, not by editing rules."""
@@ -104,6 +105,7 @@ def test_validate_deck_enforces_the_spec_it_is_given():
     assert any("expected exactly 100" in e for e in errors)
 
 
+@pytest.mark.regression
 @requires_data
 def test_basics_are_exempt_from_singleton_only_when_the_spec_says_so():
     doc = {"cards": [{"name": "Forest", "quantity": 30,
@@ -142,6 +144,7 @@ def test_constructed_has_no_commander_and_no_identity(key):
     assert spec.library_size == 60, "no commander leaves the whole deck in the library"
 
 
+@pytest.mark.regression
 @requires_data
 def test_pauper_is_not_commons_only(caplog):
     """MEASURED, and it contradicts the PRD.
@@ -166,6 +169,7 @@ def test_pauper_is_not_commons_only(caplog):
     assert status.get(odd.name.iloc[0]) == "legal"
 
 
+@pytest.mark.regression
 @requires_data
 def test_legality_is_checked_at_all_and_names_the_reason(bare_deck_cards=None):
     """NOTHING checked this before.
@@ -190,6 +194,7 @@ def test_legality_is_checked_at_all_and_names_the_reason(bare_deck_cards=None):
     assert "Lightning Bolt" not in joined, "a Modern staple was reported illegal"
 
 
+@pytest.mark.regression
 @requires_data
 def test_a_promo_printing_cannot_make_a_staple_illegal():
     """FIRST PRINTING DOES NOT WIN for legality, and this is why.
@@ -206,6 +211,7 @@ def test_a_promo_printing_cannot_make_a_staple_illegal():
     assert status.get("Savage Lands") == "legal"
 
 
+@pytest.mark.regression
 @requires_data
 def test_the_combining_rule_is_measured_not_guessed():
     """Across the corpus, 16 names disagree between printings and EVERY

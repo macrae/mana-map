@@ -6,6 +6,8 @@ discard is its own counter event, so "that many plus one" doubles the pair's
 growth, and the model priced it at nothing.
 """
 
+import pytest
+
 import copy
 
 from conftest import requires_data, requires_deck
@@ -19,6 +21,7 @@ def _mod(name):
     return goldfish.counter_mod({"name": name, "oracle_text": text})
 
 
+@pytest.mark.regression
 @requires_data
 def test_the_two_shapes_are_read():
     assert _mod("Lae'zel, Vlaakith's Champion") == {"plus": 1, "times": 1}
@@ -27,6 +30,7 @@ def test_the_two_shapes_are_read():
     assert _mod("Vorinclex, Monstrous Raider") == {"plus": 0, "times": 2}
 
 
+@pytest.mark.regression
 @requires_data
 def test_what_is_not_ours_or_not_general_is_refused():
     # Zabaz's +1 applies to modular triggers only.
@@ -42,6 +46,7 @@ def test_add_before_multiply_and_zero_stays_zero():
     assert goldfish.apply_counter_mod(0, 1, 2) == 0      # no event, nothing to replace
 
 
+@pytest.mark.regression
 @requires_data
 @requires_deck
 def test_laezel_grows_the_commanders_in_a_game():

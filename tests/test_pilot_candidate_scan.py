@@ -29,6 +29,7 @@ def _rows(doc, dim):
     return {r["name"]: r for r in doc["dimensions"][dim]["candidates"]}
 
 
+@pytest.mark.regression
 def test_a_card_in_the_99_and_a_game_changer_never_appear(doc):
     """The two exclusions that waste a reader's time or break the bracket."""
     from manamap.pilot.card_search import deck_names
@@ -42,6 +43,7 @@ def test_a_card_in_the_99_and_a_game_changer_never_appear(doc):
     assert doc["excluded"]["in_99"] >= 90
 
 
+@pytest.mark.regression
 def test_converters_are_admitted_flagged_and_sorted_last_not_ranked_or_dropped(doc):
     """The bug this guards: a converter ranked by EDHREC like any drain — Exquisite Blood
     sits near the top of every drain list and is the one card bracket 3 forbids here."""
@@ -70,6 +72,7 @@ def test_converters_are_admitted_flagged_and_sorted_last_not_ranked_or_dropped(d
     assert z["flags"] == {"death_drain": True, "converter": None} and "wincon:drain" in z["matched"]["roles"]
 
 
+@pytest.mark.regression
 def test_death_draw_splits_on_the_word_nontoken(doc):
     """No source makes the distinction; the row does. Harvester of Souls and High-Society
     Hunter miss every eminence token; Species Specialist and Liliana's Standard Bearer do not.
@@ -95,6 +98,7 @@ def test_death_draw_splits_on_the_word_nontoken(doc):
     assert oracle_only, "no card admitted by its oracle text alone"
 
 
+@pytest.mark.regression
 def test_the_threat_dimension_reads_printed_power_and_keywords(doc):
     threat = _rows(doc, "threat")
     # Vein Ripper joined the 99, so it is (rightly) no longer a candidate;
@@ -107,6 +111,7 @@ def test_the_threat_dimension_reads_printed_power_and_keywords(doc):
     assert all(r["power"] is not None and r["power"] >= cs.THREAT_MIN_POWER for r in threat.values())
 
 
+@pytest.mark.regression
 def test_every_row_names_what_admitted_it_and_the_sort_is_edhrec_rank(doc):
     from manamap.pilot.card_search import UNRANKED
     checked = 0
@@ -122,6 +127,7 @@ def test_every_row_names_what_admitted_it_and_the_sort_is_edhrec_rank(doc):
     assert checked > 500
 
 
+@pytest.mark.regression
 def test_the_validator_passes_the_real_scan_and_fails_the_broken_shapes(doc):
     errors, warns = vcs.validate("edgar-vampires", doc)
     assert errors == [], errors

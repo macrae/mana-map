@@ -196,6 +196,7 @@ def test_pool_printings_keeps_the_pinned_printing_and_the_first_one_wins(tmp_pat
 # ── One parse per process ────────────────────────────────────────────────
 
 
+@pytest.mark.regression
 @requires_data
 def test_load_cards_is_memoized(monkeypatch):
     """A build that named a pool scanned the 24 MB CSV twice — once here and once
@@ -215,6 +216,7 @@ def test_load_cards_is_memoized(monkeypatch):
     assert first is second, "callers must share one parse"
 
 
+@pytest.mark.regression
 @requires_data
 def test_load_cards_reparses_when_the_file_changes():
     """Keyed on (mtime_ns, size), so a regenerated cards.csv is picked up.
