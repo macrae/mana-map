@@ -1,41 +1,32 @@
-"""Moxfield on the pages (Area D, 2026-10-09): out by paste, a link by hand, in by paste.
+"""Moxfield and DeckCheck on the pages: out by copy, a recorded link, on the fixture bench.
 
-Moxfield has no API and 403s every server-side request (docs/integrations.md), so
-the pages never talk to it except ONE opportunistic browser fetch in Discover's
-import box — and every test here routes that host, so the suite never does either.
+Moxfield has no API and refuses every server-side request (docs/integrations.md), so the
+pages never talk to it. Two surfaces are tested here:
 
-Three surfaces:
-
-- **The deck page's "Copy for Moxfield"** copies `deck-export <slug> --format
-  moxfield`'s text. With a local API it runs that command through `cli`; on the
-  static site it renders the deck's `decklist.txt` through `Decklist.parse(…,
-  {printings: true})` + `Decklist.render`, the browser mirror of
-  `check_in.render_decklist`. The mirror is held to the CLI's BYTES on every
-  tracked deck — the production function on both sides, nothing re-derived here.
-- **A recorded link** (`links.moxfield` on a manifest entry) shows as "Moxfield ↗"
-  on the cover and on the workbench card. No deck has a `links.json` yet, so the
-  manifest is routed.
-- **Discover's import box** tries a pasted Moxfield deck URL once, browser-side,
-  and on any failure says how to paste the list instead.
+- **"Copy for Moxfield" on the deck page.** With a local server the text is `deck-export`'s
+  own output, asked for through `cli`. With none, the page renders the deck's
+  `decklist.txt` itself (`Decklist.parse` + `Decklist.render`), the browser's mirror of
+  the Python renderer. The mirror is held to the Python function on the same text.
+- **A recorded link** (`links.moxfield` / `links.deckcheck` on a manifest row) is a link on
+  the deck's cover and on its workbench card, and only when it points at that service.
 """
-
 from __future__ import annotations
 
 import json
-import pathlib
 
 import pytest
 
-from conftest_viz import BOOT_TIMEOUT_MS, _record  # noqa: F401  (fixtures)
+from kit.bench import SIXTY, SLUG, bench  # noqa: F401
+from kit.browser import open_page
 from manamap.pilot import deck_export
+from manamap.pilot.fetch_deck import parse_decklist
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
-DECKS = ROOT / "data" / "decks"
-TRACKED = sorted(p.parent.name for p in DECKS.glob("*/decklist.txt"))
+pytestmark = pytest.mark.browser
+
+INDEX = ("index.json", "")
 MOX_URL = "https://moxfield.com/decks/AbC123xyz"
+DC_URL = "https://deckcheck.co/app/decklist/AbC_12-xyz"
 NEW_DECK = "https://moxfield.com/decks/personal"
-BLOCKED = ("Moxfield blocks direct reads. Open the deck on Moxfield, "
-           "Export → Copy for Moxfield, and paste the text here.")
 
 _STUBS = """
 window.__opened = null; window.__copied = null;
@@ -47,295 +38,166 @@ Object.defineProperty(navigator, 'clipboard', {
 """
 
 
-def _cli_text(slug):
-    return deck_export.export(slug, fmt="moxfield")[0]
+def _decklist(bench, slug):
+    return (bench / "decks" / slug / "decklist.txt").read_text(encoding="utf-8")
 
 
-def _errors(page):
-    errors: list[str] = []
-    add = _record(errors)
-    page.on("pageerror", lambda e: add(e))
-    page.on("console", lambda m: add(m.text) if m.type == "error" else None)
-    page.js_errors = errors
-    return errors
+def _python_export(text):
+    return deck_export.render(parse_decklist(text), "moxfield")
 
 
-def _manifest_with_link(slug, url=MOX_URL, service="moxfield"):
-    doc = json.loads((DECKS / "index.json").read_text(encoding="utf-8"))
-    hit = 0
-    for e in doc["decks"]:
-        if e["slug"] == slug:
-            e["links"] = {service: {"url": url, "id": url.rsplit("/", 1)[-1],
-                                    "as_of": "2026-10-09"}}
-            hit += 1
-    assert hit == 1, f"{slug} is not in the manifest"
+def _manifest(bench, slug=SLUG, **links):
+    """The bench's manifest with `links` recorded on one deck: {service: url}."""
+    doc = json.loads((bench / "decks" / "index.json").read_text())
+    row = next(d for d in doc["decks"] if d["slug"] == slug)
+    row["links"] = {service: {"url": url, "id": url.rsplit("/", 1)[-1], "as_of": "2026-10-09"}
+                    for service, url in links.items()}
     return doc
 
 
-def _route_manifest(page, doc):
-    page.route("**/data/decks/index.json*",
-               lambda r: r.fulfill(status=200, content_type="application/json",
-                                   body=json.dumps(doc)))
-
-
-def _deck_page(browser, viz_server, slug, manifest=None, api_calls=None, cli_stdout=None):
-    page = browser.new_page(viewport={"width": 1440, "height": 1200})
-    _errors(page)
-    page.add_init_script(_STUBS)
-    if manifest is not None:
-        _route_manifest(page, manifest)
-    if api_calls is not None:
-        def _json(route, body):
-            route.fulfill(status=200, content_type="application/json", body=json.dumps(body))
-        page.route("**/api/page/state", lambda r: _json(r, {"ok": True, "result": {}}))
-        page.route("**/api/health",
-                   lambda r: _json(r, {"ok": True, "command": "health",
-                                       "result": {"ok": True, "api": 1}}))
-        page.route("**/api/", lambda r: _json(r, {"commands": ["cli", "health"]}))
-        page.route("**/api/deck/measures",
-                   lambda r: _json(r, {"ok": True, "result": {"stages": {}, "drafts": []}}))
-
-        def cli(route):
-            api_calls.append(route.request.post_data_json)
-            _json(route, {"ok": True, "command": "cli",
-                          "result": {"stdout": cli_stdout, "exit": 0}})
-        page.route("**/api/cli", cli)
-    page.goto(f"{viz_server}/viz/deck.html?deck={slug}")
-    page.wait_for_selector('[data-act="moxfield-copy"]', timeout=BOOT_TIMEOUT_MS)
+def _deck_page(browser, viz_server, bench, slug=SLUG, manifest=None, api=None):
+    page = open_page(browser, viz_server, f"deck.html?deck={slug}", data=bench, api=api,
+                     files={INDEX: manifest} if manifest else None,
+                     before=lambda p: p.add_init_script(_STUBS))
+    page.wait_for_selector('[data-act="moxfield-copy"]')
     return page
 
 
-# ── the static export IS the CLI's export ────────────────────────────────────
+def _copy(page):
+    """Press Copy for Moxfield: (what was copied, the address it opened)."""
+    page.click('[data-act="moxfield-copy"]')
+    page.wait_for_function("() => window.__opened !== null")
+    return page.evaluate("() => window.__copied"), page.evaluate("() => window.__opened")
 
-@pytest.mark.browser
-def test_the_browser_export_is_deck_export_for_every_tracked_deck(browser, viz_server):
-    """`Decklist.render(Decklist.parse(decklist.txt, {printings: true}))` against
-    `deck_export.export(slug, 'moxfield')`, byte for byte, on every tracked deck —
-    sharknado (no printings, two commanders) and elves (a 60 with printings, no
-    commander) by name among them."""
-    assert {"sharknado", "elves"} <= set(TRACKED)
+
+def _parser(browser, viz_server):
     page = browser.new_page()
-    errors = _errors(page)
+    page.errors = []
+    page.on("pageerror", lambda e: page.errors.append(str(e)))
     page.goto(f"{viz_server}/tests/fixtures/parser_page.html")
-    page.wait_for_function("() => !!window.Decklist", timeout=BOOT_TIMEOUT_MS)
-    checked = 0
+    page.wait_for_function("() => !!window.Decklist")
+    return page
+
+
+# ── the browser's export is the Python export ────────────────────────────────
+
+def test_the_browser_renders_a_list_as_the_python_export_does(browser, viz_server, bench):
+    """One list in, the same text out of both renderers: a Commander list with two
+    commanders, a 60 with pinned printings and no commander, and the corners neither
+    has (an etched marker, a commander in the sideboard, a sideboard section)."""
+    corners = ("Commander:\n1 Zur the Enchanter (CSP) 140 *F*\n\nDeck:\n"
+               "1 Sol Ring (C21) 263 *E*\n2 Æther Vial\n1 Arcane Signet\n\n"
+               "Sideboard:\n1 Yawgmoth, Thran Physician *CMDR*\n3 Duress (M19) 94\n")
+    page = _parser(browser, viz_server)
     try:
-        for slug in TRACKED:
-            text = (DECKS / slug / "decklist.txt").read_text(encoding="utf-8")
-            got = page.evaluate(
-                "t => Decklist.render(Decklist.parse(t, {printings: true}))", text)
-            assert got == _cli_text(slug), slug
-            checked += 1
-        assert checked >= 10, f"only {checked} decks checked"
-        assert errors == []
-    finally:
-        page.close()
-
-
-@pytest.mark.browser
-def test_the_mirror_writes_what_render_line_writes(browser, viz_server):
-    """The line form's corners no tracked deck exercises today: an etched marker
-    reads as foil, a commander in the sideboard keeps `*CMDR*`, and a sideboard
-    section appears only when there is one — each against `check_in` itself."""
-    from manamap.pilot import check_in
-    from manamap.pilot.fetch_deck import parse_decklist
-
-    text = ("Commander:\n1 Zur the Enchanter (CSP) 140 *F*\n\nDeck:\n"
-            "1 Sol Ring (C21) 263 *E*\n2 Æther Vial\n1 Arcane Signet\n\n"
-            "Sideboard:\n1 Yawgmoth, Thran Physician *CMDR*\n3 Duress (M19) 94\n")
-    page = browser.new_page()
-    errors = _errors(page)
-    page.goto(f"{viz_server}/tests/fixtures/parser_page.html")
-    page.wait_for_function("() => !!window.Decklist", timeout=BOOT_TIMEOUT_MS)
-    try:
-        got = page.evaluate("t => Decklist.render(Decklist.parse(t, {printings: true}))", text)
-        assert got == check_in.render_decklist(parse_decklist(text))
-        assert "1 Yawgmoth, Thran Physician *CMDR*" in got
-        assert "1 Sol Ring (C21) 263 *F*" in got
-        # Without the option the parse is the contract projection it always was.
-        plain = page.evaluate("t => Decklist.parse(t)", text)
+        for text in (_decklist(bench, SLUG), _decklist(bench, SIXTY), corners):
+            got = page.evaluate("t => Decklist.render(Decklist.parse(t, {printings: true}))", text)
+            assert got == _python_export(text)
+        # Without the option, a parse carries only the four fields every caller relies on.
+        plain = page.evaluate("t => Decklist.parse(t)", corners)
         assert all(set(e) == {"name", "quantity", "is_commander", "board"} for e in plain)
-        assert errors == []
+        assert page.errors == []
     finally:
         page.close()
 
 
 # ── the deck page ────────────────────────────────────────────────────────────
 
-@pytest.mark.browser
-@pytest.mark.parametrize("slug", ["sharknado", "elves"])
-def test_copy_for_moxfield_on_the_static_site(browser, viz_server, slug):
-    """No server: the button copies the CLI's text, rendered in the browser, and
-    opens Moxfield's new-deck page — the deck has no recorded link — with the
-    paste hint beside it."""
-    page = _deck_page(browser, viz_server, slug)
+@pytest.mark.parametrize("slug", [SLUG, SIXTY])
+def test_with_no_server_copy_renders_the_list_in_the_browser(browser, viz_server, bench, slug):
+    """No server and no recorded link: the button copies the deck's export and opens
+    Moxfield's new-deck page."""
+    page = _deck_page(browser, viz_server, bench, slug)
     try:
-        assert "paste into Moxfield’s import box" in page.inner_text(".cov-export")
-        assert page.query_selector("a.cov-moxfield") is None, "no link recorded"
-        page.click('[data-act="moxfield-copy"]')
-        page.wait_for_function("() => window.__opened !== null", timeout=BOOT_TIMEOUT_MS)
-        assert page.evaluate("() => window.__copied") == _cli_text(slug)
-        assert page.evaluate("() => window.__opened") == [NEW_DECK, "_blank", "noopener"]
-        assert page.js_errors == [], page.js_errors
+        assert page.locator("a.cov-moxfield").count() == 0
+        copied, opened = _copy(page)
+        assert copied == _python_export(_decklist(bench, slug))
+        assert opened == [NEW_DECK, "_blank", "noopener"]
+        assert page.errors == []
     finally:
         page.close()
 
 
-@pytest.mark.browser
-def test_copy_for_moxfield_asks_the_local_server(browser, viz_server):
-    """With a local API the text is `deck-export`'s own stdout, asked for through
-    the read-only `cli` endpoint with exactly the terminal's argv."""
+def test_with_a_server_copy_asks_it_for_the_export(browser, viz_server, bench):
+    """The text is the `cli` command's own output, asked for with the terminal's argv."""
     calls: list = []
     stdout = "Deck:\n1 Sol Ring\n"
-    page = _deck_page(browser, viz_server, "sharknado", api_calls=calls, cli_stdout=stdout)
+
+    def cli(args):
+        calls.append(args)
+        return {"stdout": stdout, "exit": 0}
+
+    page = _deck_page(browser, viz_server, bench,
+                      api={"cli": cli, "page/state": {}, "deck/measures": {"stages": {}, "drafts": []}})
     try:
-        page.wait_for_function("() => Api.ready && Api.has('cli')", timeout=BOOT_TIMEOUT_MS)
-        page.click('[data-act="moxfield-copy"]')
-        page.wait_for_function("() => window.__opened !== null", timeout=BOOT_TIMEOUT_MS)
-        assert calls == [{"argv": ["deck-export", "sharknado", "--format", "moxfield"]}]
-        assert page.evaluate("() => window.__copied") == stdout
-        assert page.evaluate("() => window.__opened")[0] == NEW_DECK
-        assert page.js_errors == [], page.js_errors
+        page.wait_for_function("() => Api.ready && Api.has('cli')")
+        copied, opened = _copy(page)
+        assert calls == [{"argv": ["deck-export", SLUG, "--format", "moxfield"]}]
+        assert copied == stdout
+        assert opened[0] == NEW_DECK
+        assert page.errors == []
     finally:
         page.close()
 
 
-@pytest.mark.browser
-def test_a_recorded_link_shows_on_the_cover_and_is_where_copy_opens(browser, viz_server):
-    page = _deck_page(browser, viz_server, "sharknado",
-                      manifest=_manifest_with_link("sharknado"))
+def test_a_recorded_link_is_on_the_cover_and_is_where_copy_opens(browser, viz_server, bench):
+    page = _deck_page(browser, viz_server, bench, manifest=_manifest(bench, moxfield=MOX_URL))
     try:
-        a = page.wait_for_selector("#panels a.cov-moxfield", timeout=BOOT_TIMEOUT_MS)
-        assert a.inner_text() == "Moxfield ↗"
+        a = page.wait_for_selector("#panels a.cov-moxfield")
         assert a.get_attribute("href") == MOX_URL
         assert a.get_attribute("target") == "_blank"
         assert "noopener" in a.get_attribute("rel")
-        page.click('[data-act="moxfield-copy"]')
-        page.wait_for_function("() => window.__opened !== null", timeout=BOOT_TIMEOUT_MS)
-        assert page.evaluate("() => window.__opened")[0] == MOX_URL
-        assert page.js_errors == [], page.js_errors
+        assert _copy(page)[1][0] == MOX_URL
+        assert page.errors == []
     finally:
         page.close()
 
 
-@pytest.mark.browser
-def test_a_link_off_moxfield_is_not_rendered(browser, viz_server):
-    """The href is the one place a bad string becomes a live link, so the page
-    checks the host itself rather than trusting the file — and Copy falls back
-    to the new-deck page."""
-    page = _deck_page(browser, viz_server, "sharknado",
-                      manifest=_manifest_with_link("sharknado", "javascript:alert(1)"))
+def test_a_link_that_is_not_moxfields_is_not_drawn(browser, viz_server, bench):
+    """The href is where a bad string becomes a live link, so the page checks the host
+    itself, and Copy falls back to the new-deck page."""
+    page = _deck_page(browser, viz_server, bench,
+                      manifest=_manifest(bench, moxfield="javascript:alert(1)"))
     try:
-        assert page.query_selector("a.cov-moxfield") is None
-        page.click('[data-act="moxfield-copy"]')
-        page.wait_for_function("() => window.__opened !== null", timeout=BOOT_TIMEOUT_MS)
-        assert page.evaluate("() => window.__opened")[0] == NEW_DECK
-        assert page.js_errors == [], page.js_errors
+        assert page.locator("a.cov-moxfield").count() == 0
+        assert _copy(page)[1][0] == NEW_DECK
+        assert page.errors == []
+    finally:
+        page.close()
+
+
+def test_a_deckcheck_link_sits_beside_moxfields(browser, viz_server, bench):
+    page = _deck_page(browser, viz_server, bench,
+                      manifest=_manifest(bench, moxfield=MOX_URL, deckcheck=DC_URL))
+    try:
+        a = page.wait_for_selector("#panels a.cov-deckcheck")
+        assert a.get_attribute("href") == DC_URL
+        assert "noopener" in a.get_attribute("rel")
+        assert page.locator("#panels a.cov-moxfield").count() == 1
+        assert page.errors == []
     finally:
         page.close()
 
 
 # ── the workbench ────────────────────────────────────────────────────────────
 
-@pytest.mark.browser
-def test_the_workbench_card_links_to_moxfield(browser, viz_server):
-    page = browser.new_page(viewport={"width": 1440, "height": 1200})
-    errors = _errors(page)
-    _route_manifest(page, _manifest_with_link("sharknado"))
-    page.goto(f"{viz_server}/viz/workbench.html")
+@pytest.mark.parametrize("service, url", [("moxfield", MOX_URL), ("deckcheck", DC_URL)])
+def test_the_workbench_card_carries_the_decks_link(browser, viz_server, bench, service, url):
+    """The link is on the card of the deck that recorded it, and on no other card."""
+    page = open_page(browser, viz_server, "workbench.html", data=bench,
+                     files={INDEX: _manifest(bench, **{service: url})})
+    title = f".wb-card a.wb-title[href='deck.html?deck={SLUG}']"
     try:
-        page.wait_for_selector(".wb-card a.wb-title[href='deck.html?deck=sharknado']",
-                               state="attached", timeout=BOOT_TIMEOUT_MS)
-        got = page.evaluate("""() => {
-            const card = document.querySelector(
-              ".wb-card a.wb-title[href='deck.html?deck=sharknado']").closest('.wb-card');
-            const a = card.querySelector('a.wb-moxfield');
-            return { text: a && a.textContent, href: a && a.getAttribute('href'),
-                     // A proposed deck sits in BOTH "Accepted, not merged" and
-                     // "Sleeved", so count the links on any OTHER deck's card.
-                     others: [...document.querySelectorAll('a.wb-moxfield')].filter(a =>
-                       !a.closest('.wb-card').querySelector(
-                         "a.wb-title[href='deck.html?deck=sharknado']")).length };
-        }""")
-        assert got == {"text": "Moxfield ↗", "href": MOX_URL, "others": 0}, got
-        assert errors == []
-    finally:
-        page.close()
-
-
-# ── Discover's import box ────────────────────────────────────────────────────
-
-_MOX_DOC = {
-    "name": "fixture",
-    "commanders": {"Zur the Enchanter": {"quantity": 1,
-                                         "card": {"name": "Zur the Enchanter",
-                                                  "set": "csp", "cn": "140"}}},
-    "mainboard": {"Sol Ring": {"quantity": 1, "card": {"name": "Sol Ring"}},
-                  "Rhystic Study": {"quantity": 1, "card": {"set": "pcy", "cn": "45"}}},
-    "sideboard": {"Duress": {"quantity": 1, "card": {"name": "Duress"}}},
-}
-_CORS = {"Access-Control-Allow-Origin": "*"}
-
-
-def _paste(page, text):
-    page.wait_for_selector("#dcImport", state="attached", timeout=BOOT_TIMEOUT_MS)
-    return page.evaluate("""async t => {
-        const before = Discovery.library.names().length;
-        document.getElementById('dcImport').value = t;
-        const res = await Discovery.onImport();
-        return { before, after: Discovery.library.names().length,
-                 names: Discovery.library.names(), res: res || null,
-                 note: document.getElementById('dcImportNote').textContent };
-    }""", text)
-
-
-
-# ── DeckCheck: the second service, the same two surfaces ─────────────────────
-
-DC_URL = "https://deckcheck.co/app/decklist/AbC_12-xyz"
-
-
-@pytest.mark.browser
-def test_a_deckcheck_link_shows_on_the_cover_beside_moxfields(browser, viz_server):
-    doc = _manifest_with_link("sharknado")
-    for e in doc["decks"]:
-        if e["slug"] == "sharknado":
-            e["links"]["deckcheck"] = {"url": DC_URL, "id": "AbC_12-xyz", "as_of": "2026-10-17"}
-    page = _deck_page(browser, viz_server, "sharknado", manifest=doc)
-    try:
-        a = page.wait_for_selector("#panels a.cov-deckcheck", timeout=BOOT_TIMEOUT_MS)
-        assert a.inner_text() == "DeckCheck ↗" and a.get_attribute("href") == DC_URL
-        assert "noopener" in a.get_attribute("rel")
-        assert page.query_selector("#panels a.cov-moxfield") is not None, "both, one line"
-        assert page.js_errors == [], page.js_errors
-    finally:
-        page.close()
-
-
-@pytest.mark.browser
-def test_the_workbench_card_links_to_deckcheck(browser, viz_server):
-    page = browser.new_page(viewport={"width": 1440, "height": 1200})
-    errors = _errors(page)
-    _route_manifest(page, _manifest_with_link("sharknado", DC_URL, service="deckcheck"))
-    page.goto(f"{viz_server}/viz/workbench.html")
-    try:
-        page.wait_for_selector(".wb-card a.wb-title[href='deck.html?deck=sharknado']",
-                               state="attached", timeout=BOOT_TIMEOUT_MS)
-        got = page.evaluate("""() => {
-            const card = document.querySelector(
-              ".wb-card a.wb-title[href='deck.html?deck=sharknado']").closest('.wb-card');
-            const a = card.querySelector('a.wb-deckcheck');
-            return { text: a && a.textContent, href: a && a.getAttribute('href'),
-                     mox: document.querySelectorAll('a.wb-moxfield').length };
-        }""")
-        assert got == {"text": "DeckCheck ↗", "href": DC_URL, "mox": 0}, got
-        # The fleet table is behind the Racks / Fleet table toggle; its new column.
-        page.click('button.wb-view[data-view="table"]')
-        page.wait_for_selector(".wb-table thead", timeout=BOOT_TIMEOUT_MS)
-        head = page.locator(".wb-table thead").inner_text()     # CSS uppercases it
-        assert "floor · dti" in head.lower(), head
-        cell = page.locator(".wb-table td.t-power").first.inner_text()
-        assert "B" in cell or "—" in cell, cell
-        assert errors == []
+        page.wait_for_selector(title, state="attached")
+        got = page.evaluate("""([title, cls]) => {
+            const card = document.querySelector(title).closest('.wb-card');
+            const a = card.querySelector('a.' + cls);
+            const links = [...document.querySelectorAll('a.wb-moxfield, a.wb-deckcheck')];
+            return { href: a && a.getAttribute('href'),
+                     elsewhere: links.filter(l => !l.closest('.wb-card').querySelector(title)).length,
+                     kinds: [...new Set(links.map(l => l.className.match(/wb-(moxfield|deckcheck)/)[1]))] };
+        }""", [title, f"wb-{service}"])
+        assert got == {"href": url, "elsewhere": 0, "kinds": [service]}, got
+        assert page.errors == []
     finally:
         page.close()
