@@ -148,8 +148,6 @@ def test_on_a_phone_a_tap_looks_and_the_button_travels(phone):
     assert not phone.is_visible("#tip"), "a hover card showed for a finger"
     phone.tap("#travel")
     assert _state(phone)["stand"] == target
-    phone.tap("#back")
-    assert _state(phone)["stand"] == CARD
     assert phone.errors == []
 
 
@@ -233,9 +231,7 @@ def test_a_link_to_a_card_wins_over_the_card_of_the_day(browser, viz_server):
     page.close()
 
 
-# ── the way between two cards ───────────────────────────────────────────
-
-FAR = "Llanowar Elves"
+# ── looking and travelling ──────────────────────────────────────────────
 
 
 def _reads_alike_graph():
@@ -258,87 +254,37 @@ def _reads_alike_graph():
     return {name: i for i, name in enumerate(names)}, links
 
 
-def _hops(links, start, goal):
-    from collections import deque
-    seen, queue = {start: 0}, deque([start])
-    while queue:
-        u = queue.popleft()
-        if u == goal:
-            return seen[u]
-        for v in links[u]:
-            if v not in seen:
-                seen[v] = seen[u] + 1
-                queue.append(v)
-    return None
-
-
 def _trail(page):
     return page.evaluate("document.getElementById('sky').dataset.trail").split("|")
 
 
-def _search(page, name):
-    page.click("#q")
-    page.keyboard.type(name)
-    page.wait_for_function("document.querySelectorAll('#hits button').length > 0")
-    page.keyboard.press("Enter")
-    page.wait_for_function("n => document.getElementById('name').textContent === n", arg=name)
-
-
-def test_the_way_is_a_shortest_chain_in_which_each_card_reads_like_the_next(viewer):
-    _search(viewer, FAR)
-    assert _trail(viewer) == [CARD, FAR], "a search is a jump until the way is asked for"
-    viewer.click("#way")
-    way = _trail(viewer)
-    assert way[0] == CARD and way[-1] == FAR and len(way) > 2
-    rows, links = _reads_alike_graph()
-    for a, b in zip(way, way[1:]):
-        assert rows[b] in links[rows[a]], f"{a} -> {b} is not a reads-alike line"
-    assert len(way) - 1 == _hops(links, rows[CARD], rows[FAR]), "there is a shorter way"
-    assert _state(viewer)["stand"] == FAR
-    assert not viewer.is_visible("#way"), "the way is shown; there is no jump left to replace"
-    # The route is a path like any other: it can be walked back a card at a time.
-    viewer.keyboard.press("Backspace")
-    assert _state(viewer)["stand"] == way[-2]
-    assert viewer.errors == []
-
-
 def _look_at_a_far_star(page):
-    """Zoom out until the sky is dense, then click it: some card no line leads to."""
+    """Zoom out until the sky is dense, then click it: some card that is not a neighbour."""
+    near = set(page.locator("#list button[data-row] .nm").all_text_contents()) | {CARD}
     page.mouse.move(420, 450)
     page.mouse.wheel(0, 3000)
     _settle(page)
     for x, y in ((420, 450), (520, 380), (360, 520), (600, 470), (300, 420)):
         page.mouse.click(x, y)
-        if page.is_visible("#walk"):
+        if page.is_visible("#travel") and page.inner_text("#name") not in near:
             return page.inner_text("#name")
         page.keyboard.press("Escape") if page.is_visible("#travel") else None
-    raise AssertionError("no click on the sky found a card to walk to")
+    raise AssertionError("no click on the sky found a card that is not a neighbour")
 
 
-def test_a_neighbour_is_travelled_to_and_a_far_card_is_walked_to_or_jumped_to(viewer):
-    """Looking at a card, the main button goes along the line when one leads there, and by
-    the route when none does; the jump is still offered."""
+def test_looking_offers_travel_and_stay_and_travel_goes_straight_there(viewer):
+    """Looking at any card, near or far, the drawer offers to travel there or stay.
+    Travelling to a far card goes straight to it: one new place in the log."""
     viewer.click("#list button[data-row]:nth-child(2)")
-    assert viewer.is_visible("#travel") and not viewer.is_visible("#walk")
-    viewer.keyboard.press("Escape")
+    assert viewer.locator("#via button").count() == 2 and viewer.is_visible("#travel") and viewer.is_visible("#stay")
+    viewer.click("#stay")
+    assert _state(viewer)["name"] == CARD
     far = _look_at_a_far_star(viewer)
-    assert far != CARD and viewer.is_visible("#jump")
-    assert _trail(viewer) == [CARD], "looking moved the path"
-    viewer.click("#walk")
-    way = _trail(viewer)
-    rows, links = _reads_alike_graph()
-    assert way[0] == CARD and way[-1] == far
-    assert len(way) - 1 == _hops(links, rows[CARD], rows[far])
-    for a, b in zip(way, way[1:]):
-        assert rows[b] in links[rows[a]], f"{a} -> {b} is not a reads-alike line"
+    assert _trail(viewer) == [CARD], "looking moved you"
+    viewer.click("#travel")
+    assert _trail(viewer) == [CARD, far] and _state(viewer)["stand"] == far
+    assert not viewer.is_visible("#via button"), "standing on a card, the drawer offers no step back"
     assert viewer.errors == []
-
-
-def test_jump_goes_straight_there(viewer):
-    far = _look_at_a_far_star(viewer)
-    viewer.click("#jump")
-    assert _trail(viewer) == [CARD, far]
-    assert viewer.is_visible("#way"), "a jump can still be replaced by the way"
 
 
 # ── filters ─────────────────────────────────────────────────────────────
@@ -488,35 +434,6 @@ def test_a_clicked_combo_is_the_figure_drawn(viewer):
     assert viewer.evaluate("document.querySelector('#list .combo.on').dataset.c") == str(at)
     assert viewer.inner_text("#name") == CARD and _trail(viewer) == [CARD], "drawing a combo moved you"
     assert viewer.errors == []
-
-
-def test_among_equally_short_ways_the_one_with_the_shortest_steps_is_taken(viewer):
-    import json
-
-    import numpy as np
-
-    from manamap import config
-    _search(viewer, FAR)
-    viewer.click("#way")
-    way = _trail(viewer)
-    rows, links = _reads_alike_graph()
-    xy = np.array(json.loads(config.SKY_PATH.read_text(encoding="utf-8"))["xy"]).reshape(-1, 2)
-    step = lambda a, b: float(((xy[a] - xy[b]) ** 2).sum())                     # noqa: E731
-    took = sum(step(rows[a], rows[b]) for a, b in zip(way, way[1:]))
-    # The least possible, by levels out from the far end.
-    goal, level, frontier = rows[FAR], {rows[FAR]: 0}, [rows[FAR]]
-    best = {goal: 0.0}
-    while rows[CARD] not in level:
-        nxt = []
-        for u in frontier:
-            for v in links[u]:
-                if v not in level:
-                    level[v] = level[u] + 1
-                    nxt.append(v)
-        for v in nxt:
-            best[v] = min(step(v, u) + best[u] for u in links[v] if level.get(u) == level[v] - 1)
-        frontier = nxt
-    assert took <= best[rows[CARD]] * 1.0001, f"a kinder way exists: {took:.1f} against {best[rows[CARD]]:.1f}"
 
 
 def test_the_hover_card_is_as_large_as_the_drawer_card_and_clear_of_the_drawer(viewer):

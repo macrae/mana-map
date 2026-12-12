@@ -9,7 +9,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mana Map</title>
-<meta name="description" content="A map of about 35,000 Magic: The Gathering cards, placed by a neural network so that cards that do similar things sit near each other. Search, follow links, walk a path between two cards, explore combos.">
+<meta name="description" content="A map of about 35,000 Magic: The Gathering cards, placed by a neural network so that cards that do similar things sit near each other. Search, follow links from card to card, explore combos.">
 <link rel="canonical" href="https://seanmacrae.com/manamap/">
 <link href="fonts/fonts.css" rel="stylesheet">
 <style>
@@ -164,7 +164,7 @@ body.drilled #molbar{display:block}
 #via .acts{display:flex;gap:8px;margin-top:9px}
 #via button{border:1px solid var(--rule);border-radius:999px;padding:7px 13px;white-space:nowrap;transition:border-color .2s,color .2s}
 #via button:hover{border-color:rgba(227,197,107,.6)}
-#via #travel,#via #walk{color:#000;background:var(--gold);border-color:var(--gold)}
+#via #travel{color:#000;background:var(--gold);border-color:var(--gold)}
 #via kbd,#keys kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--rule);border-radius:4px;padding:0 4px;margin-left:6px;opacity:.7}
 #list button.look{padding-left:8px;box-shadow:inset 2px 0 0 var(--gold)}
 #keys{margin:22px 0 0;color:var(--faint);line-height:2}
@@ -261,7 +261,7 @@ body.drilled #molbar{display:block}
     <button class="x" data-close aria-label="Close">×</button>
     <h2>Mana <i style="color:var(--gold)">Map</i></h2>
     <p>About 35,000 Magic: The Gathering cards, placed by a neural network so that cards that do similar things sit near each other. Each star is a card. The brighter the star, the more the card is played.</p>
-    <p>You arrive on the card of the day. Click a card to stand on it and see what it is drawn with. Click a neighbour to look at it; click it again to travel there. Search for any other card and the map can show the way to it: a chain of cards, each reading like the next. The filter button in the search bar narrows the sky by colour, type and cost. On the Combos tab, click a combo to see its pieces joined on the sky. Drill in takes a set of cards off the sky and draws it as one figure, with a bond between any two that read alike: a card and its neighbours, a filter, a search, a release (search its name), or the path you have walked. Inside a figure the bonds can be switched between reads alike, plays with and combos. Your path is drawn behind you and forgotten when you leave.</p>
+    <p>You arrive on the whole sky. Click a card to stand on it and see what it is drawn with. Click a neighbour to look at it; click it again to travel there. Search for any other card to go straight to it. The filter button in the search bar narrows the sky by colour, type and cost. On the Combos tab, click a combo to see its pieces joined on the sky. Drill in takes a set of cards off the sky and draws it as one figure, with a bond between any two that read alike: a card and its neighbours, a filter, a search, a release (search its name), or the places you have been. Inside a figure the bonds can be switched between reads alike, plays with and combos. The places you have been are listed at the foot of the page and forgotten when you leave.</p>
     <h3 class="caps">How it was made · AI-assisted</h3>
     <p>Made by Sean MacRae with coding agents (Claude, from Anthropic). The idea, the direction and the judgement are his; the agents wrote the code.</p>
     <h3 class="caps">Where the cards come from</h3>
@@ -321,7 +321,7 @@ body.drilled #molbar{display:block}
       <button class="caps" data-rel="combo">Combos<em></em></button>
     </div>
     <div id="list"></div>
-    <div id="keys" class="caps"><kbd>↑</kbd><kbd>↓</kbd>look around &nbsp; <kbd>↵</kbd>travel &nbsp; <kbd>⌫</kbd>step back &nbsp; <kbd>esc</kbd>let go</div>
+    <div id="keys" class="caps"><kbd>↑</kbd><kbd>↓</kbd>look around &nbsp; <kbd>↵</kbd>travel &nbsp; <kbd>esc</kbd>let go</div>
   </div>
 </aside>
 
@@ -713,7 +713,7 @@ canvas.addEventListener('click', e => {
   const h = pick(e.clientX, e.clientY);
   if (h < 0) { if (looking !== selected) look(selected); else if (selected >= 0) deselect(); return; }
   if (selected < 0) select(h);                       // nothing held: stand here
-  else if (h === looking && h !== selected) arrive(h);   // a second click on what you are looking at: go there
+  else if (h === looking && h !== selected) select(h);   // a second click on what you are looking at: go there
   else look(h);                                      // otherwise only look; the constellation stays put
 });
 canvas.addEventListener('dblclick', e => { const h = pick(e.clientX, e.clientY); if (h >= 0 && h !== selected) select(h); });
@@ -742,27 +742,19 @@ function show(row) {
   art.style.display = d.im ? '' : 'none'; if (d.im) art.src = IMG(d, 'normal'); art.alt = d.n;
   const via = $('via'), here = cards[selected];
   if (row !== selected) {
-    const how = VIA[viaOf(row)], way = how ? null : route(selected, row), steps = way ? way.length - 1 : 0;
-    // A card a line leads to: travel. A card further off: walk the chain of look-alikes to it, or jump.
-    via.innerHTML = 'Looking from <b>' + esc(here.n) + '</b>' + (how ? ' · ' + how : way ? ' · ' + steps + ' steps away' : ' · no way found') +
-      '<div class="acts">' + (how ? '<button id="travel" class="caps">Travel here<kbd>↵</kbd></button>'
-        : (way ? '<button id="walk" class="caps">Walk there<kbd>↵</kbd></button>' : '') + '<button id="jump" class="caps">Jump</button>') +
+    const how = VIA[viaOf(row)];
+    via.innerHTML = 'Looking from <b>' + esc(here.n) + '</b>' + (how ? ' · ' + how : '') +
+      '<div class="acts"><button id="travel" class="caps">Travel here<kbd>↵</kbd></button>' +
       '<button id="stay" class="caps">Stay<kbd>esc</kbd></button></div>';
     via.classList.add('on');
   } else if (row === dayRow && trail.length <= 1) {
     via.innerHTML = 'Card of the day · <b>' + esc(DAY_SAYS) + '</b>'; via.classList.add('on');
-  } else if (trail.length > 1) {
-    const step = trail[trail.length - 1], from = cards[trail[trail.length - 2].row];
-    via.innerHTML = 'Step ' + trail.length + ' · came from <b>' + esc(from.n) + '</b>' + (VIA[step.via] ? ' · ' + VIA[step.via] : ' · a jump') +
-      '<div class="acts">' + (step.via === 'jump' ? '<button id="way" class="caps">Show the way</button>' : '') +
-      '<button id="back" class="caps">Step back<kbd>⌫</kbd></button></div>';
-    via.classList.add('on');
   } else via.classList.remove('on');
   $('list').querySelectorAll('[data-row]').forEach(b => b.classList.toggle('look', +b.dataset.row === row && row !== selected));
   const at = $('list').querySelector('.look'); if (at) at.scrollIntoView({ block: 'nearest' });
 }
 $('via').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
-  b.id === 'travel' || b.id === 'walk' ? arrive(looking) : b.id === 'jump' ? select(looking) : b.id === 'stay' ? look(selected) : b.id === 'way' ? showTheWay() : back(); });
+  b.id === 'travel' ? select(looking) : look(selected); });
 // Look at a card without leaving. Its own lines show faintly, so you can see where it would lead.
 function look(row) {
   if (selected < 0) return select(row);
@@ -1077,7 +1069,7 @@ molCanvas.addEventListener('pointerup', e => { if (!mol || !molDown || Math.hypo
   const h = molPick(e.clientX, e.clientY); if (h < 0) { if (looking !== selected) look(selected); molDirty = true; return; }
   const row = mol.nodes[h].row;
   if (selected < 0) { molKeep = true; select(row); molKeep = false; }       // nothing stood on yet: stand here, stay in the figure
-  else if (row === looking && row !== selected) arrive(row);                 // a second click travels, and leaves the figure
+  else if (row === looking && row !== selected) select(row);                 // a second click travels, and leaves the figure
   else lookInMol(row);
   molDirty = true; });
 function lookInMol(row) { looking = row; hideTip(); ghost = []; show(row); if (row !== selected) $('drawer').querySelector('.scroll').scrollTop = 0; }
@@ -1088,65 +1080,6 @@ function lookInMol(row) { looking = row; hideTip(); ghost = []; show(row); if (r
 // two well-known cards are usually about eight steps apart. Found by a breadth-first search over
 // the neighbour table already loaded: nothing is fetched, and it takes a few milliseconds.
 const TRAIL_MAX = 48;
-const LEAP = 9;                    // a step longer than this (the sky is 48 wide) is drawn as an arc
-let rev = null;                    // who lists each card as a neighbour: offsets, then rows
-function reverseLinks() {
-  const n = cards.length, k = nb.ks, at = new Int32Array(n + 1);
-  for (let i = 0; i < n * k; i++) { const t = nb.sim[i]; if (t !== 0xFFFF) at[t + 1]++; }
-  for (let i = 0; i < n; i++) at[i + 1] += at[i];
-  const rows = new Int32Array(at[n]), fill = at.slice(0, n);
-  for (let i = 0; i < n; i++) for (let j = 0; j < k; j++) { const t = nb.sim[i * k + j]; if (t !== 0xFFFF) rows[fill[t]++] = i; }
-  return { at, rows };
-}
-let lastWay = null;
-function route(from, to) {
-  if (lastWay && lastWay.from === from && lastWay.to === to) return lastWay.rows;
-  rev = rev || reverseLinks();
-  const n = cards.length, k = nb.ks, level = new Int32Array(n).fill(-1), queue = new Int32Array(n);
-  let head = 0, tail = 0, rows = null;
-  // Searched from the far end: `level` is how many steps a card is from `to`.
-  level[to] = 0; queue[tail++] = to;
-  while (head < tail && !(level[from] >= 0 && level[queue[head]] >= level[from])) {
-    const u = queue[head++];
-    for (let j = 0; j < k; j++) { const v = nb.sim[u * k + j]; if (v !== 0xFFFF && level[v] < 0) { level[v] = level[u] + 1; queue[tail++] = v; } }
-    for (let j = rev.at[u]; j < rev.at[u + 1]; j++) { const v = rev.rows[j]; if (level[v] < 0) { level[v] = level[u] + 1; queue[tail++] = v; } }
-  }
-  if (level[from] >= 0) {
-    // Many routes are equally short. Take the one that keeps its steps short on the sky (least sum
-    // of squared step lengths), so it leaps across the map as little as its length allows.
-    const cost = new Float64Array(n), next = new Int32Array(n).fill(-1);
-    const weigh = (v, u) => { if (level[u] !== level[v] - 1) return;
-      const dx = cards[v].x - cards[u].x, dy = cards[v].y - cards[u].y, c = dx * dx + dy * dy + cost[u];
-      if (next[v] < 0 || c < cost[v]) { cost[v] = c; next[v] = u; } };
-    for (let i = 1; i < tail; i++) { const v = queue[i]; if (level[v] > level[from]) break;      // the queue is in level order
-      for (let j = 0; j < k; j++) { const u = nb.sim[v * k + j]; if (u !== 0xFFFF) weigh(v, u); }
-      for (let j = rev.at[v]; j < rev.at[v + 1]; j++) weigh(v, rev.rows[j]); }
-    rows = [from]; while (rows[rows.length - 1] !== to) rows.push(next[rows[rows.length - 1]]);
-  }
-  lastWay = { from, to, rows };
-  return rows;
-}
-// Walk a route: every card on it joins the path, drawn one step after another, and you stand at its end.
-function walk(rows) {
-  const t0 = performance.now();
-  rows.slice(1).forEach((row, j) => trail.push({ row, via: 'similar', born: REDUCED ? 0 : t0 + 250 + j * 170 }));
-  while (trail.length > TRAIL_MAX) trail.shift();
-  select(rows[rows.length - 1], true);
-  frameRows(rows.concat(lit.slice(0, 4).map(l => l.row)), 1500);
-}
-// Go to the card you are looking at: along its line if one leads there, by the route if not.
-function arrive(row) {
-  if (selected < 0 || viaOf(row) !== 'jump') return select(row);
-  const rows = route(selected, row);
-  rows ? walk(rows) : select(row);
-}
-// You jumped here (a search, a far click). Replace the jump with the walk from where you were.
-function showTheWay() {
-  if (trail.length < 2 || trail[trail.length - 1].via !== 'jump') return;
-  const rows = route(trail[trail.length - 2].row, trail[trail.length - 1].row);
-  if (!rows) return;
-  trail.pop(); walk(rows);
-}
 function back() { if (trail.length < 2) return; trail.pop(); select(trail[trail.length - 1].row, true); }
 function deselect() {
   if (mol) closeMol();
@@ -1174,7 +1107,7 @@ document.querySelector('.tabs').addEventListener('click', e => { const b = e.tar
 $('list').addEventListener('click', e => { const b = e.target.closest('[data-row]'), c = e.target.closest('.combo');
   if (c) setCombo(+c.dataset.c, !b);
   if (!b) return;
-  const row = +b.dataset.row; row === looking && row !== selected ? arrive(row) : look(row); });
+  const row = +b.dataset.row; row === looking && row !== selected ? select(row) : look(row); });
 $('list').addEventListener('mouseleave', () => { hover = -1; hoverCombo = -1; hideTip(); dirty = true; });
 $('list').addEventListener('mouseover', e => { const b = e.target.closest('[data-row]'), c = e.target.closest('.combo');
   hover = b ? +b.dataset.row : -1; hoverCombo = c ? +c.dataset.c : -1; dirty = true;
@@ -1414,7 +1347,7 @@ addEventListener('keydown', e => {
     const next = at < 0 ? (step > 0 ? 0 : lit.length - 1) : at + step;
     look(next < 0 || next >= lit.length ? selected : lit[next].row);
   }
-  if (e.key === 'Enter' && looking >= 0 && looking !== selected) arrive(looking);
+  if (e.key === 'Enter' && looking >= 0 && looking !== selected) select(looking);
   if (e.key === 'Backspace') { e.preventDefault(); back(); }
   if (e.key === ' ') { e.preventDefault(); lucky(); }
 });
