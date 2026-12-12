@@ -19,9 +19,9 @@ import json
 
 from manamap.pilot.common import load_deck_cards
 
-NOT_RUNNABLE = ("the goldfish cannot land this hit yet: nothing a card registers in the "
-                "model leaves the battlefield or the stack (an engine registered on arrival "
-                "is never unregistered), so it would read as a deck that shrugs the hit off")
+NOT_RUNNABLE = ("the goldfish cannot land this hit yet: it has no way to make one NAMED card "
+                "leave the battlefield or the stack, and a hit run as something smaller would "
+                "read as a deck that shrugs it off")
 
 
 def label(st):
@@ -109,6 +109,11 @@ def text(out):
             lines.append(f"    what the hit took: {ld['what']} — mean {ld['mean']}, median "
                          f"{ld['median']}, min {ld['min']}, max {ld['max']}; nothing to take "
                          f"in {ld['empty_share']:.0%} of games")
+            if "commander_share" in ld:
+                lines.append(f"    of those, creature cards {ld['cards_mean']} and tokens "
+                             f"{ld['tokens_mean']} a game; the commander was out and went "
+                             f"with them in {ld['commander_share']:.0%} of games (two more "
+                             f"to recast); nothing is cast in response")
         elif "landed_share" in ld:
             line = f"    what the hit did: {ld['what']} in {ld['landed_share']:.0%} of games"
             if ld.get("turn"):

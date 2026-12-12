@@ -108,13 +108,15 @@ from manamap.pilot.goldfish_library import (X_DRAW_MIN, _target_met, keep_rule_p
                                             keepable)
 
 
-#: THE SCRIPTED HITS THIS MODEL CAN TAKE (2026-12-12). A wipe, removal of one permanent and a
-#: counterspell all need a permanent or a spell to LEAVE, and nothing a CARD registers in
-#: this model is ever unregistered. Until it can be, those kinds are declared per deck and
-#: reported as not runnable; running one as a removal of bodies alone would leave every
-#: engine working and read as a deck that shrugs the hit off. The COMMANDER can leave: what
-#: it registers goes through one door (`_commander_arrives`) and is undone in the hit.
-STRESS_RUNNABLE = frozenset({"graveyard_exile", "commander_removal"})
+#: THE SCRIPTED HITS THIS MODEL CAN TAKE (2026-12-12). Removal of one chosen permanent and a
+#: counterspell need a NAMED card or spell to leave, and the model cannot do that yet: those
+#: kinds are declared per deck and reported as not runnable. The COMMANDER can leave: what
+#: it registers goes through one door (`_commander_arrives`) and is undone in the hit. A
+#: WIPE can land: while one is declared every creature card's arrival is bracketed and what
+#: it registered is kept as its ledger (`_led_open`), so the wipe removes the bodies AND
+#: what they were doing. Removing the bodies alone would leave every engine working and
+#: read as a deck that shrugs the hit off.
+STRESS_RUNNABLE = frozenset({"graveyard_exile", "commander_removal", "wipe"})
 
 
 def simulate_once(rng, library, commander_cmc, targets, max_turn,
@@ -251,6 +253,13 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
     sneak_attacks = [0]           # Sneak Attacks on the battlefield (2026-11-28)
     dragon_rebuys = []            # Breaching Dragonstorm: back to hand when a Dragon enters
     token_replace = [None]
+    # WHO SET EACH SWITCH (2026-12-12). A flag, a best-of and a first-writer cannot be undone
+    # when one source leaves, so each keeps its sources beside it: a count for a flag, the
+    # values for a best-of. Nothing reads these but the scripted wipe, which recomputes the
+    # switch from what is left.
+    latch_src = {"free_sac": 0, "attack_enabler": 0, "hand_limit": 0, "discard_top": 0,
+                 "costed_outlet": 0, "sac_mana": [], "mass_animate": [], "krang": [],
+                 "token_replace": [], "lifelink_types": []}
     token_ladder_resolved = [0]
     # OMINOUS SEAS (2026-11-27): each engine's counter count, one dict per permanent out.
     draw_counter_engines = []
@@ -540,6 +549,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             battlefield[:] = [((e[0] + _ta,) + tuple(e[1:])) if e[4] else e for e in battlefield]
         if card["engine"]["token_replace"]:
             token_replace[0] = card["engine"]["token_replace"]
+            latch_src["token_replace"].append(card["engine"]["token_replace"])
         if card["engine"]["draw_counter_token"]:
             draw_counter_engines.append(dict(card["engine"]["draw_counter_token"], n=0))
         if commander_recursion:
@@ -968,6 +978,13 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
     commander_tax = 0
     commander_first_turn = None
     commander_slot = None         # its entry among the nonland permanents' pips
+    # A SCRIPTED WIPE: the creature cards and the tokens it took, the drain its deaths paid
+    # (carried into the turn it lands before), and the partner's own tax and first cast.
+    stress_wipe_cards = None
+    stress_wipe_tokens = None
+    stress_carry = None
+    partner_tax = 0
+    partner_first_turn = None
     experience = 0
     experience_by_turn = []
     recursion_to_battlefield = 0
@@ -1199,6 +1216,80 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             return False
         return sum(1 for col in "WUBRG" if _try(col, set()))
 
+    # WHAT EACH CREATURE REGISTERED, so a wipe can take it back (2026-12-12). Nothing a card
+    # registers was ever unregistered; a wipe that removed the bodies alone would leave every
+    # engine working. So while a wipe is declared, each creature card's arrival is bracketed:
+    # the registries are measured before and after, and the difference is that card's ledger.
+    # A card resolved inside another's arrival (a discover, a cascade) suspends the outer
+    # ledger, so a noncreature permanent is never charged to the creature that found it.
+    # Off unless a wipe is declared: a clean game does none of this.
+    LED_LISTS = {"dragon_rebuys": dragon_rebuys, "draw_counter_engines": draw_counter_engines, "prolif_activators": prolif_activators, "earthbenders": earthbenders, "permanents_in_play": permanents_in_play, "first_main_engines": first_main_engines, "costed_sac_engines": costed_sac_engines, "blood_arrival_types": blood_arrival_types, "paid_arrival_engines": paid_arrival_engines, "cast_engines": cast_engines, "draw_pumps": draw_pumps, "equip_haste_costs": equip_haste_costs, "loyalty_looters": loyalty_looters, "damage_bonuses": damage_bonuses, "end_step_discovers": end_step_discovers, "bought_draws": bought_draws, "spell_regrowers": spell_regrowers, "spell_copiers": spell_copiers, "wheel_engines": wheel_engines, "reductions": reductions, "pip_reductions": pip_reductions, "ocelot_engines": ocelot_engines, "cast_token_engines": cast_token_engines, "drain_permanents": drain_permanents, "own_counter_pumps": own_counter_pumps, "enchantment_token_engines": enchantment_token_engines, "etb_engines": etb_engines, "pending_gods": pending_gods, "extra_combat_costs": extra_combat_costs, "combat_engines": combat_engines, "equipment_out": equipment_out, "draw_engines": draw_engines, "death_engines": death_engines, "consolidators": consolidators, "death_drains": death_drains, "opponent_death_gains": opponent_death_gains, "opponent_death_replacers": opponent_death_replacers, "per_type_watchers": per_type_watchers, "per_cast_engines": per_cast_engines, "magecraft_engines": magecraft_engines, "haste_grants": haste_grants, "team_anthem_on_type": team_anthem_on_type, "treasure_engines": treasure_engines, "prepared_regrows": prepared_regrows, "gated_rocks": gated_rocks, "cast_damage_engines": cast_damage_engines, "static_anthems": static_anthems, "commander_event_objs": commander_event_objs, "battlefield_pips": battlefield_pips, "event_payoff_permanents": event_payoff_permanents, "artifact_sac_payoff_permanents": artifact_sac_payoff_permanents,
+                 "sac_mana": latch_src["sac_mana"], "mass_animate": latch_src["mass_animate"],
+                 "krang": latch_src["krang"], "token_replace": latch_src["token_replace"],
+                 "lifelink_types": latch_src["lifelink_types"],
+                 "clamps": own_deaths["clamps"], "tap_loaders": own_deaths["tap_loaders"],
+                 "upkeep_reanimators": own_deaths["upkeep_reanimators"],
+                 "discard_tutors": own_deaths["discard_tutors"], "makers": own_deaths["makers"]}
+    LED_NAMES = tuple(LED_LISTS)
+    LATCH_INTS = ("free_sac", "attack_enabler", "hand_limit", "discard_top", "costed_outlet")
+    led_on = any(_s.get("kind") == "wipe" for _s in stress)
+    led_stack = []                # [card, snapshot or None while suspended, depth, creature?]
+    creature_ledgers = []
+
+    def _led_snap():
+        return ([len(LED_LISTS[_n]) for _n in LED_NAMES],
+                (counter_plus, extra_land_drops[0], token_ladders[0], etb_doublers[0], sneak_attacks[0], token_anthem[0], player_plus, landfall_experience, landfall_proliferate, activation_discount, end_step_wheels, lifelink_power, extra_combat_free, death_trigger_mult, team_anthem, treasure_bonus, discover_doublers, dino_discover_engines, treasure_cascade_grants, rock_production, land_mana_bonus, strike_sources, own_deaths["sac_counters"]),
+                (counter_times, player_times, draw_multiplier, mult_any, mult_creature, mult_combat, mult_noncombat, team_power_mult, token_multiplier, life_loss_mult, treasure_multiplier),
+                [latch_src[_k] for _k in LATCH_INTS],
+                [id(_x) for _x in sources])
+
+    def _led_store(a):
+        b = _led_snap()
+        lists = [(_n, LED_LISTS[_n][_la:]) for _n, _la in zip(LED_NAMES, a[0])
+                 if len(LED_LISTS[_n]) > _la]
+        adds = tuple(_y - _x for _x, _y in zip(a[1], b[1]))
+        muls = tuple((_y // _x) if _x else 1 for _x, _y in zip(a[2], b[2]))
+        latch = [_y - _x for _x, _y in zip(a[3], b[3])]
+        srcs = []
+        if len(b[4]) > len(a[4]):      # mana it added; a gated land's entry moves, never counts
+            _gated = {id(_r["now"]) for _r in gated_lands}
+            _was = {}
+            for _i in a[4]:
+                _was[_i] = _was.get(_i, 0) + 1
+            _now = {}
+            for _x in sources:
+                _now.setdefault(id(_x), [_x, 0])[1] += 1
+            srcs = [(_o, _c - _was.get(_i, 0)) for _i, (_o, _c) in _now.items()
+                    if _i not in _gated and _c > _was.get(_i, 0)]
+        if lists or srcs or any(adds) or any(latch) or any(_m != 1 for _m in muls):
+            creature_ledgers.append((lists, adds, muls, latch, srcs))
+
+    def _led_open(card, force=False):
+        if not led_on:
+            return
+        creature = force or (card is not None and "Creature" in (card.get("type_line") or ""))
+        top = led_stack[-1] if led_stack else None
+        if top is not None and creature and not force and top[3] and top[0] is card:
+            top[2] += 1               # the same card, one door inside another: one ledger
+            return
+        if top is not None and top[3] and top[1] is not None:
+            _led_store(top[1])
+            top[1] = None
+        led_stack.append([card, _led_snap() if creature else None, 0, creature])
+
+    def _led_close():
+        if not led_on:
+            return
+        top = led_stack[-1]
+        if top[2]:
+            top[2] -= 1
+            return
+        led_stack.pop()
+        if top[3]:
+            _led_store(top[1])
+        if led_stack and led_stack[-1][3]:
+            led_stack[-1][1] = _led_snap()
+
     for turn in range(1, max_turn + 1):
         # A SCRIPTED HIT (2026-12-12), landed since our last turn. GRAVEYARD EXILE: every card
         # the model holds in our graveyard is gone -- the creature cards (kept only under a
@@ -1219,76 +1310,80 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             # registered through `_commander_arrives` is undone here, so the recast registers
             # it once. The first commander only; a partner stays. Commander damage already
             # dealt stays dealt (CR 903.10a); experience stays.
-            elif (_st.get("kind") == "commander_removal" and turn >= _st.get("turn", 1)
-                  and stress_removed_turn is None and commander_turn is not None
-                  and commander_turn < turn):
+            # A WIPE takes the commander with the board it cleared at the end of last turn.
+            elif (((_st.get("kind") == "commander_removal" and turn >= _st.get("turn", 1)
+                    and stress_removed_turn is None)
+                   or (_st.get("kind") == "wipe" and turn == _st.get("turn")))
+                  and commander_turn is not None and commander_turn < turn):
                 stress_removed_turn = turn
                 commander_turn = None
                 commander_tax += 2
                 heliod_flip_turn = None
-                _si = next((i for i, _p in enumerate(battlefield_pips)
-                            if _p is commander_slot), None)
-                if _si is not None:
-                    for _l in (battlefield_pips, battlefield_types, battlefield_mv,
+                _hc_si = next((i for i, _hc_p in enumerate(battlefield_pips)
+                            if _hc_p is commander_slot), None)
+                if _hc_si is not None:
+                    for _hc_l in (battlefield_pips, battlefield_types, battlefield_mv,
                                battlefield_rooms):
-                        del _l[_si]
-                    _ai = {j - (j > _si) for j in animated_idx if j != _si}
+                        del _hc_l[_hc_si]
+                    _hc_ai = {j - (j > _hc_si) for j in animated_idx if j != _hc_si}
                     animated_idx.clear()
-                    animated_idx.update(_ai)
-                if commander_grants_lifelink_to:
-                    lifelink_granted_types.discard(commander_grants_lifelink_to)
-                _cp, _cv, _cd = commander_combat, commander_event, commander_damage
-                if _cd and _cd["bonus"]["amount"]:
-                    _bt = (_cd["bonus"]["amount"], _cd["bonus"]["scope"])
-                    if _bt in damage_bonuses:
-                        damage_bonuses.remove(_bt)
-                if model_combat and _cp and _cp["team_haste"] and _cp["team_haste"] in haste_grants:
-                    haste_grants.remove(_cp["team_haste"])
-                if model_combat and _cp and _cp["is_creature"]:
-                    _ri = next((i for i, _e in enumerate(battlefield)
-                                if len(_e) > 12 and _e[12]
-                                and _e[12].get("commander") == id(_cp)), None)
-                    if _ri is not None:        # its row, and the counters and pumps baked into it
-                        del battlefield[_ri]
-                        del creature_types[_ri]
-                        del creature_flying[_ri]
-                    _times, _scope = _cp["team_damage_multiplier"], _cp["team_damage_scope"]
-                    if _times > 1:             # the mirror of `_register_damage_scale`
-                        if _scope == "strike":
+                    animated_idx.update(_hc_ai)
+                if commander_grants_lifelink_to in latch_src["lifelink_types"]:
+                    latch_src["lifelink_types"].remove(commander_grants_lifelink_to)
+                    if commander_grants_lifelink_to not in latch_src["lifelink_types"]:
+                        lifelink_granted_types.discard(commander_grants_lifelink_to)
+                _hc_cp, _hc_cv, _hc_cd = commander_combat, commander_event, commander_damage
+                if _hc_cd and _hc_cd["bonus"]["amount"]:
+                    _hc_bt = (_hc_cd["bonus"]["amount"], _hc_cd["bonus"]["scope"])
+                    if _hc_bt in damage_bonuses:
+                        damage_bonuses.remove(_hc_bt)
+                if model_combat and _hc_cp and _hc_cp["team_haste"] and _hc_cp["team_haste"] in haste_grants:
+                    haste_grants.remove(_hc_cp["team_haste"])
+                if model_combat and _hc_cp and _hc_cp["is_creature"]:
+                    _hc_ri = next((i for i, _hc_e in enumerate(battlefield)
+                                if len(_hc_e) > 12 and _hc_e[12]
+                                and _hc_e[12].get("commander") == id(_hc_cp)), None)
+                    if _hc_ri is not None:        # its row, and the counters and pumps baked into it
+                        del battlefield[_hc_ri]
+                        del creature_types[_hc_ri]
+                        del creature_flying[_hc_ri]
+                    _hc_times, _hc_scope = _hc_cp["team_damage_multiplier"], _hc_cp["team_damage_scope"]
+                    if _hc_times > 1:             # the mirror of `_register_damage_scale`
+                        if _hc_scope == "strike":
                             strike_sources -= 1
                             team_double_strike = strike_sources > 0
-                        elif _scope == "power":
-                            team_power_mult //= _times
-                        elif _scope == "any":
-                            mult_any //= _times
-                        elif _scope == "creature":
-                            mult_creature //= _times
-                        elif _scope == "combat":
-                            mult_combat //= _times
-                        elif _scope == "noncombat":
-                            mult_noncombat //= _times
-                    for _ci, _ce0 in enumerate(combat_engines):
-                        if _ce0 is _cp:
-                            del combat_engines[_ci]
+                        elif _hc_scope == "power":
+                            team_power_mult //= _hc_times
+                        elif _hc_scope == "any":
+                            mult_any //= _hc_times
+                        elif _hc_scope == "creature":
+                            mult_creature //= _hc_times
+                        elif _hc_scope == "combat":
+                            mult_combat //= _hc_times
+                        elif _hc_scope == "noncombat":
+                            mult_noncombat //= _hc_times
+                    for _hc_ci, _hc_ce0 in enumerate(combat_engines):
+                        if _hc_ce0 is _hc_cp:
+                            del combat_engines[_hc_ci]
                             break
-                    if _cp["extra_combat_free"]:
+                    if _hc_cp["extra_combat_free"]:
                         extra_combat_free -= 1
-                    if _cp["extra_combat_cost"] is not None \
-                            and _cp["extra_combat_cost"] in extra_combat_costs:
-                        extra_combat_costs.remove(_cp["extra_combat_cost"])
+                    if _hc_cp["extra_combat_cost"] is not None \
+                            and _hc_cp["extra_combat_cost"] in extra_combat_costs:
+                        extra_combat_costs.remove(_hc_cp["extra_combat_cost"])
                     # Equipment on it falls off, to be equipped again at its cost.
-                    for _ek in [k for k, v in equip_on.items() if v == id(_cp)]:
-                        del equip_on[_ek]
-                        equipped_engines.discard(_ek)
-                if model_discard and has_event_payoff(_cv):
-                    _pi = next((i for i, _e in enumerate(event_payoff_permanents)
-                                if _e is _cv), None)
-                    if _pi is not None:        # its payoff, and the counters that rode on it
-                        counter_power -= event_arrivals[_pi]["counters"]
-                        del event_payoff_permanents[_pi]
-                        del event_arrivals[_pi]
-                    commander_event_objs[:] = [c for c in commander_event_objs if c is not _cv]
-                    commander_counters -= commander_counter_of.pop(id(_cv), 0)
+                    for _hc_ek in [k for k, v in equip_on.items() if v == id(_hc_cp)]:
+                        del equip_on[_hc_ek]
+                        equipped_engines.discard(_hc_ek)
+                if model_discard and has_event_payoff(_hc_cv):
+                    _hc_pi = next((i for i, _hc_e in enumerate(event_payoff_permanents)
+                                if _hc_e is _hc_cv), None)
+                    if _hc_pi is not None:        # its payoff, and the counters that rode on it
+                        counter_power -= event_arrivals[_hc_pi]["counters"]
+                        del event_payoff_permanents[_hc_pi]
+                        del event_arrivals[_hc_pi]
+                    commander_event_objs[:] = [c for c in commander_event_objs if c is not _hc_cv]
+                    commander_counters -= commander_counter_of.pop(id(_hc_cv), 0)
         # A PUMP LASTS ONE TURN. `team_anthem` is permanent and a pump must
         # never join it: a one-turn grant read as a permanent one is this
         # file's documented trap (a saga back face read as a damage doubler,
@@ -1319,6 +1414,10 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
         deaths_drained = 0      # LIFE LOSS from OUR creatures dying, this turn
         deaths_damaged = 0      # DAMAGE from OUR creatures dying, this turn
         deaths_gained = 0       # life from THEIRS dying, this turn
+        if stress_carry:        # what a wipe's deaths paid, between our turns
+            deaths_drained += stress_carry[0]
+            deaths_damaged += stress_carry[1]
+            stress_carry = None
         etb_drained = 0         # one-shot and per-type drain, this turn
         etb_gained = 0
         # LIFE GAINED ON OUR DRAWS AND DISCARDS (Shabraz: one a card drawn),
@@ -1385,6 +1484,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             own_deaths["landfall_turn"] = turn       # Bloodghast (2026-11-07)
             if played.get("no_max_hand"):
                 hand_limit_off = True
+                latch_src["hand_limit"] += 1
             # TRACKED UNCONDITIONALLY. `sources` was maintained only under
             # `model_colors`, and a colour-scaling producer READS it to size its
             # own output — so the flag was not a constraint at all. See the note
@@ -2059,24 +2159,34 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                 equip_on[id(_eng)] = _target
 
         def _cast_partner():
+            _led_open(None, force=True)
+            try:
+                return _cast_partner_in()
+            finally:
+                _led_close()
+
+        def _cast_partner_in():
             """THE PARTNER, through the commanders' door, if the mana is there. One home for
             both slots: on its own curve after the first commander, or last in the main phase
             when the pilot's policy holds it (`hold_until.partner`)."""
-            nonlocal partner_turn
+            nonlocal partner_turn, partner_first_turn
             if not partner or partner_turn is not None or not spend(
                     reduced_cost({"is_commander": True, "is_creature": True,
                                   "subtypes": partner.get("subtypes", frozenset()),
                                   "cmc": partner["cmc"], "pips": partner["pips"]},
-                                 reductions, chosen_type),
+                                 reductions, chosen_type) + partner_tax,
                     partner["pips"]):
                 return False
             partner_turn = turn
+            if partner_first_turn is None:
+                partner_first_turn = turn
             battlefield_pips.append(partner["pips"] or [])
             battlefield_types.append(partner.get("type_line") or "")
             battlefield_mv.append(partner["cmc"])
             battlefield_rooms.append(None)
             if partner.get("grants_lifelink_to"):
                 lifelink_granted_types.add(partner["grants_lifelink_to"])
+                latch_src["lifelink_types"].append(partner["grants_lifelink_to"])
             _commander_arrives(partner["combat"], partner.get("event"), partner.get("damage"))
             return True
 
@@ -2246,6 +2356,13 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             draw_n(held)
 
         def _note_cast(card, from_yard=False):
+            _led_open(card)
+            try:
+                return _note_cast_in(card, from_yard)
+            finally:
+                _led_close()
+
+        def _note_cast_in(card, from_yard=False):
             """EVERY cast goes through here: the card leaves hand, the spell
             count moves, and the cast-triggered payoffs fire.
 
@@ -2261,8 +2378,12 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             hand.remove(card)
             if card.get("no_max_hand"):
                 hand_limit_off = True
+                latch_src["hand_limit"] += 1
             if card["discard_to_top"] and model_discard:
                 discard_to_top = True
+                latch_src["discard_top"] += 1
+            if card["draw_trigger_doubler"]:
+                latch_src["krang"].append(turn)
             if card["draw_trigger_doubler"] and krang_turn is None:
                 krang_turn = turn
             spells_cast_this_turn += 1
@@ -2423,6 +2544,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                 turn_pump += _pump_x(od["team_pump_x"]["x"])
             if model_sacrifice and card["sac_outlet"] == "costed":
                 own_deaths["costed_outlet"] = True
+                latch_src["costed_outlet"] += 1
             if enters and od.get("self_edict") and (model_sacrifice or model_deaths
                                                     or commander_recursion):
                 own_deaths["pending_edicts"] += 1
@@ -2462,6 +2584,13 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                                                          arrived=turn))
 
         def _free_creature_enters(card):
+            _led_open(card)
+            try:
+                return _free_creature_enters_in(card)
+            finally:
+                _led_close()
+
+        def _free_creature_enters_in(card):
             """A CREATURE PUT ONTO THE BATTLEFIELD WITHOUT BEING CAST (the
             declared reveal). The same door and the same registrations as a
             cast body, minus what a cast is: no cast-triggered tokens, no
@@ -2496,6 +2625,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                 lifelink_power += combat["power"]
             if card["drain"]["grants_lifelink_to"]:
                 lifelink_granted_types.add(card["drain"]["grants_lifelink_to"])
+                latch_src["lifelink_types"].append(card["drain"]["grants_lifelink_to"])
             if model_combat and is_etb_engine(combat):
                 etb_engines.append(combat)
             if combat["is_creature"]:
@@ -3018,6 +3148,13 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                     flat_pump += single
 
         def _resolve_body(card):
+            _led_open(card)
+            try:
+                return _resolve_body_in(card)
+            finally:
+                _led_close()
+
+        def _resolve_body_in(card):
             """THE BODIES LOOP'S RESOLUTION, after the cast: every registration
             a cast permanent makes. The free cast enters through here rather than
             `_free_creature_enters`, because a CAST fires what a put-onto does
@@ -3182,6 +3319,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                 if card["drain"]["grants_lifelink_to"]:
                     lifelink_granted_types.add(
                         card["drain"]["grants_lifelink_to"])
+                    latch_src["lifelink_types"].append(card["drain"]["grants_lifelink_to"])
             if model_combat and combat["enchantment_token_bodies"]:
                 enchantment_token_engines.append(combat)
             if model_combat:
@@ -3272,6 +3410,8 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                 if card["sac_outlet"] == "free":
                     free_sac_outlet = True
                     sac_mana_per = max(sac_mana_per, card["sac_mana"])
+                    latch_src["free_sac"] += 1
+                    latch_src["sac_mana"].append(card["sac_mana"])
                     if card["sac_consolidate"]:
                         consolidators.append(card["name"])
             own_deaths["route"] = "cast"
@@ -3289,6 +3429,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                     opponent_death_replacers.append(card["death"]["opp_death_token"])
             if card["attack_enabler"]:
                 attack_enabler_out = True
+                latch_src["attack_enabler"] += 1
             if card["combat"]["mass_animate_threshold"]:
                 # THE EASIEST THRESHOLD WINS, not the last one drawn. Two
                 # cards in the corpus mass-animate and they do it
@@ -3299,6 +3440,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                 # what a plain assignment did, silently, whenever Starfield
                 # happened to resolve second.
                 _mat = card["combat"]["mass_animate_threshold"]
+                latch_src["mass_animate"].append(_mat)
                 mass_animate_threshold = (
                     _mat if not mass_animate_threshold
                     else min(mass_animate_threshold, _mat))
@@ -3444,6 +3586,13 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             return route
 
         def _free_cast(card, route):
+            _led_open(card)
+            try:
+                return _free_cast_in(card, route)
+            finally:
+                _led_close()
+
+        def _free_cast_in(card, route):
             """Cast `card` without paying, through `route`. The card is put in
             hand first so `_note_cast` — the ONE place a card leaves hand on a
             cast — removes it, counts it and fires what a cast fires."""
@@ -3613,6 +3762,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             # profile already is.
             if commander_grants_lifelink_to:
                 lifelink_granted_types.add(commander_grants_lifelink_to)
+                latch_src["lifelink_types"].append(commander_grants_lifelink_to)
             _cast_triggers(commander_cmc, commander_card.get("type_line") or "",
                            commander_combat["power"] if commander_combat else 0,
                            bool(commander_combat and commander_combat["is_creature"]))
@@ -4164,6 +4314,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                 if card not in hand:      # a free cast's discard took it
                     continue
                 if spend(reduced_cost(card, reductions, chosen_type, pip_reductions), reduced_pips(card, pip_reductions, chosen_type)):
+                    _led_open(card)     # a mana creature has no row; its mana still leaves
                     if card["reduces"]:
                         reductions.append(card["reduces"])
                     # A LAND-MANA BONUS IS A ROCK THAT PAYS PER LAND, from next turn.
@@ -4215,6 +4366,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                     # and this door never told anyone. Spent at the end of the main phase.
                     _register_wheel(card)
                     _register_statics(card)
+                    _led_close()
 
             # Cast tutors before bodies: a tutor is a setup spell, and it competes
             # for the same mana. Previously tutors had bodies=0 and produces=0, so
@@ -4914,6 +5066,8 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                         if card["sac_outlet"] == "free":
                             free_sac_outlet = True
                             sac_mana_per = max(sac_mana_per, card["sac_mana"])
+                            latch_src["free_sac"] += 1
+                            latch_src["sac_mana"].append(card["sac_mana"])
                             if card["sac_consolidate"]:
                                 consolidators.append(card["name"])
                     _register_own_death(card, enters=False)
@@ -4928,6 +5082,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                             opponent_death_replacers.append(card["death"]["opp_death_token"])
                     if card["attack_enabler"]:
                         attack_enabler_out = True
+                        latch_src["attack_enabler"] += 1
                     if card["combat"]["mass_animate_threshold"]:
                         # THE EASIEST THRESHOLD WINS, not the last one drawn. Two
                         # cards in the corpus mass-animate and they do it
@@ -4938,6 +5093,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                         # what a plain assignment did, silently, whenever Starfield
                         # happened to resolve second.
                         _mat = card["combat"]["mass_animate_threshold"]
+                        latch_src["mass_animate"].append(_mat)
                         mass_animate_threshold = (
                             _mat if not mass_animate_threshold
                             else min(mass_animate_threshold, _mat))
@@ -7713,9 +7869,140 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             if target_turns_unassisted[i] is None and _target_met(target, seen, commander_cast):
                 target_turns_unassisted[i] = turn
 
+        # A SCRIPTED WIPE, before our next turn (2026-12-12): every creature we control is
+        # destroyed between this turn and the next. It is landed here, after this turn's series
+        # are written, because every helper a death needs is bound here. In order: the bodies
+        # leave (every token, every creature card; a row that is neither is a god or an
+        # animated enchantment and stays, a stated limit), their deaths pay while the engines
+        # are still registered (they see each other die), then each creature card's ledger is
+        # undone and every switch is recomputed from the sources left. The commanders go to
+        # the command zone, the first through the removal at the top of the next turn. Nothing
+        # is cast in response: this is the cost when the wipe RESOLVES.
+        for _st in stress:
+            if _st.get("kind") != "wipe" or _st.get("turn") != turn + 1:
+                continue
+            _wp_goes = [bool(_wp_e[4] or (len(_wp_e) > 12 and _wp_e[12]))
+                        for _wp_e in battlefield]
+            _wp_dead = [_wp_e for _wp_e, _wp_g in zip(battlefield, _wp_goes) if _wp_g]
+            _wp_cmdr = [_wp_e for _wp_e in _wp_dead
+                        if not _wp_e[4] and _wp_e[12].get("commander") is not None]
+            _wp_ntok = sum(1 for _wp_e in _wp_dead if _wp_e[4])
+            _wp_ncard = len(_wp_dead) - _wp_ntok - len(_wp_cmdr)
+            stress_wipe_tokens = _wp_ntok
+            stress_wipe_cards = _wp_ncard
+            for _wp_lst in (battlefield, creature_types, creature_flying):
+                _wp_lst[:] = [_wp_x for _wp_x, _wp_g in zip(_wp_lst, _wp_goes) if not _wp_g]
+            _wp_d0, _wp_g0 = deaths_drained, deaths_damaged
+            death_once_used = set()
+            if _wp_ntok:
+                _deaths_after_combat(_wp_ntok, True)
+            if _wp_ncard:
+                _deaths_after_combat(_wp_ncard, False)
+            stress_carry = (deaths_drained - _wp_d0, deaths_damaged - _wp_g0)
+            for _wp_ll, _wp_la, _wp_lm, _wp_lt, _wp_ls in creature_ledgers:
+                for _wp_nm, _wp_items in _wp_ll:
+                    _wp_lst = LED_LISTS[_wp_nm]
+                    for _wp_it in _wp_items:
+                        _wp_ix = next((i for i, _wp_x in enumerate(_wp_lst) if _wp_x is _wp_it), None)
+                        if _wp_ix is None:
+                            _wp_ix = next((i for i, _wp_x in enumerate(_wp_lst) if _wp_x == _wp_it), None)
+                        if _wp_ix is None:
+                            continue
+                        del _wp_lst[_wp_ix]
+                        if _wp_nm == "battlefield_pips":
+                            del battlefield_types[_wp_ix]
+                            del battlefield_mv[_wp_ix]
+                            del battlefield_rooms[_wp_ix]
+                            _wp_ai = {j - (j > _wp_ix) for j in animated_idx if j != _wp_ix}
+                            animated_idx.clear()
+                            animated_idx.update(_wp_ai)
+                        elif _wp_nm == "event_payoff_permanents":
+                            counter_power -= event_arrivals[_wp_ix]["counters"]
+                            del event_arrivals[_wp_ix]
+                        elif _wp_nm == "artifact_sac_payoff_permanents":
+                            del artifact_sac_arrivals[_wp_ix]
+                        elif _wp_nm == "own_counter_pumps":
+                            own_counters.pop(id(_wp_it[1]), None)
+                        elif _wp_nm == "gated_rocks" and _wp_it[3]:
+                            rock_production -= _wp_it[1]      # it had switched on since
+                            for _ in range(_wp_it[1]):
+                                _wp_sx = next((i for i, _wp_x in enumerate(sources)
+                                            if _wp_x is _wp_it[2]), None)
+                                if _wp_sx is not None:
+                                    del sources[_wp_sx]
+                counter_plus -= _wp_la[0]
+                extra_land_drops[0] -= _wp_la[1]
+                token_ladders[0] -= _wp_la[2]
+                etb_doublers[0] -= _wp_la[3]
+                sneak_attacks[0] -= _wp_la[4]
+                token_anthem[0] -= _wp_la[5]
+                player_plus -= _wp_la[6]
+                landfall_experience -= _wp_la[7]
+                landfall_proliferate -= _wp_la[8]
+                activation_discount -= _wp_la[9]
+                end_step_wheels -= _wp_la[10]
+                lifelink_power -= _wp_la[11]
+                extra_combat_free -= _wp_la[12]
+                death_trigger_mult -= _wp_la[13]
+                team_anthem -= _wp_la[14]
+                treasure_bonus -= _wp_la[15]
+                discover_doublers -= _wp_la[16]
+                dino_discover_engines -= _wp_la[17]
+                treasure_cascade_grants -= _wp_la[18]
+                rock_production -= _wp_la[19]
+                land_mana_bonus -= _wp_la[20]
+                strike_sources -= _wp_la[21]
+                own_deaths["sac_counters"] -= _wp_la[22]
+                counter_times //= _wp_lm[0]
+                player_times //= _wp_lm[1]
+                draw_multiplier //= _wp_lm[2]
+                mult_any //= _wp_lm[3]
+                mult_creature //= _wp_lm[4]
+                mult_combat //= _wp_lm[5]
+                mult_noncombat //= _wp_lm[6]
+                team_power_mult //= _wp_lm[7]
+                token_multiplier //= _wp_lm[8]
+                life_loss_mult //= _wp_lm[9]
+                treasure_multiplier //= _wp_lm[10]
+                for _wp_k, _wp_v in zip(LATCH_INTS, _wp_lt):
+                    latch_src[_wp_k] -= _wp_v
+                for _wp_obj, _wp_n in _wp_ls:
+                    for _ in range(_wp_n):
+                        _wp_sx = next((i for i, _wp_x in enumerate(sources) if _wp_x is _wp_obj), None)
+                        if _wp_sx is not None:
+                            del sources[_wp_sx]
+            del creature_ledgers[:]
+            free_sac_outlet = latch_src["free_sac"] > 0
+            sac_mana_per = max(latch_src["sac_mana"], default=0)
+            attack_enabler_out = latch_src["attack_enabler"] > 0
+            mass_animate_threshold = min(latch_src["mass_animate"], default=0)
+            hand_limit_off = latch_src["hand_limit"] > 0
+            discard_to_top = latch_src["discard_top"] > 0
+            krang_turn = min(latch_src["krang"], default=None)
+            own_deaths["costed_outlet"] = latch_src["costed_outlet"] > 0
+            token_replace[0] = (latch_src["token_replace"][-1]
+                                if latch_src["token_replace"] else None)
+            lifelink_granted_types.clear()
+            lifelink_granted_types.update(latch_src["lifelink_types"])
+            team_double_strike = strike_sources > 0
+            bodies_cum = 0
+            _refresh_gated_lands()
+            if partner and partner_turn is not None:
+                partner_turn = None
+                partner_tax += 2
+                commander_counters -= commander_counter_of.pop(id(partner.get("event")), 0)
+            for _wp_e in _wp_dead:
+                if _wp_e in _wp_cmdr:
+                    continue
+                _wp_c = _wp_e[12].get("card") if len(_wp_e) > 12 and _wp_e[12] else None
+                if commander_recursion and _wp_c and not _wp_e[4]:
+                    yard_creatures.append(_wp_c)
+                _body_died(_wp_e)
+
     return {
         **({"stress_exiled": stress_exiled, "stress_removed_turn": stress_removed_turn,
-            "stress_recast_turn": stress_recast_turn} if stress else {}),
+            "stress_recast_turn": stress_recast_turn, "stress_wipe_cards": stress_wipe_cards,
+            "stress_wipe_tokens": stress_wipe_tokens} if stress else {}),
         "first_seven_lands": first_seven_lands,
         "kept_hand_lands": kept_hand_lands,
         "keep_can_act_by_t3": keep_can_act_by_t3,
@@ -7748,7 +8035,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
         "drawn_extra_by_turn": drawn_extra_by_turn,
         "discarded_by_turn": discarded_by_turn,
         "event_damage_by_turn": event_damage_by_turn,
-        "partner_turn": partner_turn,
+        "partner_turn": partner_first_turn,
         # The wheels' timing: observed at the fire sites, decided on by nothing.
         # ABSENT (None) off the discard channel: no wheel is modelled there, and
         # a series of zeros would read as "never wheels".

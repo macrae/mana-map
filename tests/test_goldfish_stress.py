@@ -3,7 +3,8 @@
 The pilot: "ways to measure some aspect of counter spells, removal, interaction". A deck
 declares the hits it must take (`goldfish_targets.json`'s `stress`); `manamap pilot stress`
 plays each and reads its cost on the deck's own profile rows. The first hit the model can
-land is a graveyard exile; a kind it cannot land yet is named, never run as something less.
+land was a graveyard exile, then removal of the commander, then a wipe; a kind it cannot land
+yet is named, never run as something less.
 """
 
 import json
@@ -63,10 +64,11 @@ def test_a_game_that_takes_no_hit_is_the_game_it_always_was():
 
 
 def test_a_kind_the_model_cannot_land_changes_no_game():
-    """A wipe is declared, not run: every kind outside STRESS_RUNNABLE leaves the game alone."""
-    assert {"graveyard_exile", "commander_removal"} <= STRESS_RUNNABLE
-    assert "wipe" not in STRESS_RUNNABLE
-    assert _without_the_count(_games([{"kind": "wipe", "turn": 3}])) == _games()
+    """A counterspell is declared, not run: a kind outside STRESS_RUNNABLE leaves the game
+    alone."""
+    assert {"graveyard_exile", "commander_removal", "wipe"} <= STRESS_RUNNABLE
+    assert "counterspell" not in STRESS_RUNNABLE
+    assert _without_the_count(_games([{"kind": "counterspell", "target": "Echo"}])) == _games()
 
 
 def _stress(data, *argv):
@@ -91,16 +93,19 @@ def test_the_command_reads_each_hit_on_the_decks_own_rows(bench_copy):
                    {"name": "commander damage", "why": "w", "row": None, "gap": "no row"}],
              guardrails=[{"row": "mulliganed", "why": "w"}],
              stress=[{"kind": "graveyard_exile", "turn": 5, "why": "the wheels come back"},
+                     {"kind": "counterspell", "target": "Windfall", "why": "the engine"},
                      {"kind": "wipe", "turn": 6, "why": "wide board"}])
     out = json.loads(_stress(bench_copy, "--json"))
-    exile, wipe = out["tests"]
+    exile, spell, wipe = out["tests"]
     assert exile["runnable"] and exile["landed"]["max"] > 0
     assert [(r["tier"], r["row"]) for r in exile["rows"]] == [
         ("primary", "extra cards by T8"), ("guardrail", "mulliganed")]
     cards, mull = exile["rows"]
     assert round(cards["branch"] - cards["champion"], 4) == cards["delta"]   # hit minus clean
     assert mull["delta"] == 0                        # the mulligan is over before turn 5
-    assert wipe["runnable"] is False and "leaves" in wipe["why"] and "rows" not in wipe
+    assert spell["runnable"] is False and spell["why"] and "rows" not in spell
+    assert wipe["runnable"] and [r["row"] for r in wipe["rows"]] == [r["row"] for r in exile["rows"]]
+    assert {"cards_mean", "tokens_mean", "commander_share"} <= set(wipe["landed"])
     assert out["blind"] == ["commander damage"]
     said = _stress(bench_copy)
     assert "NOT RUNNABLE" in said and "AUTHORED" in said and "BLIND" in said
@@ -170,3 +175,83 @@ def test_the_commanders_counters_leave_with_it():
 
 def test_a_removal_that_never_lands_changes_no_game():
     assert _without_the_count(_boss_games(hits=_removal(99))) == _boss_games()
+
+
+# ── A wipe ──────────────────────────────────────────────────────────────────
+
+def _pinger_games(type_line, hits=(), iterations=200, **body):
+    """Eight pingers and four wheels, and a commander nobody can afford: the event damage is
+    the pingers' alone, and a 0/1 body deals none of its own."""
+    library, _ = goldfish.build_library({"cards": [
+        _c("Echo", WHEEL, 3, "Sorcery", quantity=4),
+        dict(_c("Pinger", PING, 1, type_line, quantity=8), **body),
+        _c("Wastes", "({T}: Add {C}.)", 0, "Basic Land", quantity=87)]})
+    rng = random.Random(7)
+    return [goldfish.simulate_once(rng, library, 99, [], 10, model_draw=True,
+                                   model_discard=True, model_combat=True, stress=tuple(hits))
+            for _ in range(iterations)]
+
+
+WIPE = [{"kind": "wipe", "turn": 6}]
+
+
+def test_a_wipe_takes_the_creatures_and_what_they_were_doing():
+    """PROVED RED by leaving the ledgers in place: the bodies go and every pinger keeps
+    pinging, so the hit reads as free."""
+    body = {"power": "0", "toughness": "1"}
+    clean = _pinger_games("Creature — Shaman", **body)
+    hit = _pinger_games("Creature — Shaman", WIPE, **body)
+    assert sum(g["stress_wipe_cards"] for g in hit) > 0
+    for c, h in zip(clean, hit):
+        assert h["event_damage_by_turn"][:5] == c["event_damage_by_turn"][:5]   # before it
+    after = [sum(sum(g["event_damage_by_turn"][5:]) for g in games) for games in (clean, hit)]
+    assert 0 < after[1] < after[0]            # the ones cast afterwards still ping
+
+
+def test_a_wipe_leaves_what_is_not_a_creature():
+    """The same deck with the pingers as artifacts: nothing dies and no game moves. PROVED
+    RED by clearing every discard payoff at the wipe, whatever it sits on."""
+    hit = _pinger_games("Artifact", WIPE)
+    assert all(g["stress_wipe_cards"] == 0 and g["stress_wipe_tokens"] == 0 for g in hit)
+    assert _without_the_count(hit) == _pinger_games("Artifact")
+
+
+DIES = "Whenever this creature or another creature you control dies, each opponent loses 1 life."
+
+
+def _artist_games(hits=None):
+    doc = {"cards": [dict(_c("Boss", "", 9, "Legendary Creature — Shark"),
+                          power="3", toughness="3", is_commander=True),
+                     dict(_c("Artist", DIES, 2, "Creature — Vampire", quantity=30),
+                          power="1", toughness="1"),
+                     _c("Wastes", "({T}: Add {C}.)", 0, "Basic Land", quantity=69)]}
+    flags = {"model_combat": True, "model_draw": True, "model_discard": True,
+             "model_sacrifice": True, "model_drain": True, "targets": []}
+    return goldfish.run("x", iterations=40, seed=3, quiet=True, _band=False, doc=doc,
+                        _targets_doc=flags, with_results=True, stress=hits)["_results"]
+
+
+def test_the_deaths_pay_before_the_engines_leave():
+    """Creatures that drain when a creature dies see each other die, and the drain lands on
+    the turn the wipe came before. PROVED RED two ways: by undoing the ledgers before the
+    deaths are paid, and by dropping what the deaths paid at the top of the next turn."""
+    clean, hit = _artist_games(), _artist_games(WIPE)
+    assert all(not any(g["drain_by_turn"]) for g in clean)
+    for c, g in zip(clean, hit):
+        took = g["stress_wipe_cards"]
+        assert took > 0 and g["board_power_by_turn"][4] == took         # each a 1/1
+        assert g["drain_by_turn"][5] == took
+        assert not any(g["drain_by_turn"][:5]) and not any(g["drain_by_turn"][6:])
+        # THE BODIES ARE GONE (proved red by leaving the rows): the same casts, less the dead
+        assert [a - b for a, b in zip(c["board_power_by_turn"][5:],
+                                      g["board_power_by_turn"][5:])] == [took] * 5
+
+
+def test_a_wipe_takes_the_commander_with_the_board():
+    """PROVED RED by leaving the commander out of the wipe: it keeps swinging."""
+    clean, hit = _boss_games(), _boss_games(hits=[{"kind": "wipe", "turn": 5}])
+    for c, h in zip(clean, hit):
+        assert h["stress_removed_turn"] == h["stress_recast_turn"] == 5   # four mana, five lands
+        assert h["stress_wipe_cards"] == 0                                 # counted apart
+        lost = [a - b for a, b in zip(c["total_damage_by_turn"], h["total_damage_by_turn"])]
+        assert lost[4] == 3 and sum(lost) == 3                             # one summoning-sick turn

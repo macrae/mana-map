@@ -1007,6 +1007,17 @@ def _stress_landed(rows, stress):
         return {"what": "cards exiled from our graveyard", "mean": round(sum(took) / n, 2),
                 "median": took[n // 2], "min": took[0], "max": took[-1],
                 "empty_share": round(sum(1 for t in took if not t) / n, 4)}
+    if kind == "wipe":
+        took = sorted((r.get("stress_wipe_cards") or 0) + (r.get("stress_wipe_tokens") or 0)
+                      for r in rows)
+        cards = sum(r.get("stress_wipe_cards") or 0 for r in rows)
+        tokens = sum(r.get("stress_wipe_tokens") or 0 for r in rows)
+        return {"what": "creatures destroyed", "mean": round(sum(took) / n, 2),
+                "median": took[n // 2], "min": took[0], "max": took[-1],
+                "empty_share": round(sum(1 for t in took if not t) / n, 4),
+                "cards_mean": round(cards / n, 2), "tokens_mean": round(tokens / n, 2),
+                "commander_share": round(sum(1 for r in rows
+                                             if r.get("stress_removed_turn") is not None) / n, 4)}
     if kind == "commander_removal":
         hit = sorted(r["stress_removed_turn"] for r in rows
                      if r.get("stress_removed_turn") is not None)
