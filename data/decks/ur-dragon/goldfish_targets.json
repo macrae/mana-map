@@ -235,35 +235,32 @@
   "castable_watch": "Tiamat",
   "_castable_watch_note": "2026-11-28, the pilot: \"measure the speed/turn by which tiamat becomes castable... with discounts from Ur and other spells... land drops, missed land turns, mana fixing, and how fast we can ramp into casting tiamat (don't worry about if we have tiamat or not... there are tutors\". Read whether or not Tiamat is in the list (from the corpus when it is not).",
   "_spirit_v1_merge_note": "REPAIRED 2026-12-10 after spirit-v1 merged as v1.4.0, by oracle text. Every name the 99 no longer runs is removed from every group: Dragonlord's Servant, Herald's Horn, Delighted Halfling, Skyshroud Claim, Steel Hellkite, Thunderbreak Regent, Transcendent Dragon, Utvara Hellkite (its branch was rejected), Mithril Coat, Atsushi, Gadrak, Old Gnawbone. Placed: Scaled Nurturer and Talisman of Creativity in both ramp legs, Mox Jasper in the second ramp leg as well; Tiamat and Oros, the Avenger in both castable-Dragon legs; Rivaz of the Claw in the Dragon-restricted mana group (two mana, Dragon creature spells only); Call the Spirit Dragons in the protection group (Dragons have indestructible; it took Mithril Coat's job in the pilot's words, study 023). CORRECTION: Oros, the Avenger removed from the Treasure-source group, where it was placed beside Atsushi; it makes no Treasure. In no group: Worldly Tutor, Eladamri's Call, and the four lands other than Haven. Two labels still carry old wording (the protection label names Mithril Coat; the Treasure label says six) and are left as they are, because a label is the metric's key.",
-  "_profile_note": "DRAFT 2026-12-12: drafted by the strategist from the log and the Context; the pilot has not reviewed it. Stress turns are authored conditions, not measured rates.",
+  "_profile_note": "DRAFT 2026-12-12, second pass: reshaped on the pilot's rule that the primary is the gate cleared by T4 or T5 and the win it sets up comes second. Gates were picked by measurement in the goldfish (no blockers, so a board gate reads generously); the pilot has not reviewed them. Stress turns are authored conditions, not measured rates.",
   "kpis": [
     {
-      "name": "the early kill",
+      "name": "the gate: a mana ahead",
       "tier": "primary",
-      "row": "killed by T6",
-      "why": "The best game was a turn-six-or-seven steamroll, too fast to answer.",
-      "source": "log 007; Context summary"
+      "row": "a mana ahead on T5",
+      "why": "Six or more mana on turn five kills by T8 89% of the time against 63%.",
+      "source": "gate measurement 2026-12-12: 3,000 goldfish games, win rate with the gate cleared against not"
+    },
+    {
+      "name": "the win it sets up",
+      "row": "killed by T8",
+      "why": "The turn-six-or-seven steamroll, read a turn late enough to count most of them.",
+      "source": "gate measurement 2026-12-12: 3,000 goldfish games, win rate with the gate cleared against not"
     },
     {
       "name": "board when the Dragons land",
-      "tier": "secondary",
       "row": "board power @T6",
       "why": "A board of flying Dragons nobody could deal with is the kill.",
-      "source": "log 007"
-    },
-    {
-      "name": "Treasure",
-      "tier": "secondary",
-      "row": "hoard @T6",
-      "why": "The Treasure plan pays for the big turn.",
-      "source": "Context: the treasure plan; log 004"
+      "source": "log"
     },
     {
       "name": "Call the Spirit Dragons",
-      "tier": "secondary",
       "row": "Call the Spirit Dragons ready by T10",
       "why": "v1.4.0's second route, which keeps the Dragons alive through wipes.",
-      "source": "study 017; Context summary"
+      "source": "v1.4.0"
     }
   ],
   "guardrails": [

@@ -1857,6 +1857,89 @@ def compare_readings(a, b):
     return table
 
 
+#: THE GATE ROWS (2026-12-12), read like `ROWS` and kept OUT of the family: a deck's profile
+#: names one as its primary (the early condition that sets up the win) and the win beside
+#: it. They are not among the sixteen, so no report's Holm correction moves; each is graded
+#: on its own paired interval and its MDE.
+GATE_ROWS = (
+    ("commander out by T4", "gate", "commander_out_by_turn", "4", +1),
+    ("commander out by T5", "gate", "commander_out_by_turn", "5", +1),
+    ("4+ power on board by T4", "gate", "board_four_by_turn", "4", +1),
+    ("4+ power on board by T5", "gate", "board_four_by_turn", "5", +1),
+    ("a mana ahead on T4", "gate", "mana_ahead_by_turn", "4", +1),
+    ("a mana ahead on T5", "gate", "mana_ahead_by_turn", "5", +1),
+    ("killed by T8", "output", "kill_by_turn", "8", +1),
+    ("commander lethal by T8", "gate", "commander_lethal_by_turn", "8", +1),
+)
+_GATE_WHY = ("The pilot (2026-12-12): \"T10 is a long time... there is a gate that we need to "
+             "clear by T4 or T5 for most decks, and it is the gate that sets up the T8 -- T10 "
+             "WIN\".")
+#: Their definitions, kept apart from `METRICS` (which is the family's, row for row).
+GATE_METRICS = {
+    **{f"commander out by T{_t}": {
+        "unit": "rate", "scale": "against the games themselves",
+        "what": f"The share of games in which the (first) commander had been cast by the end "
+                f"of turn {_t}.", "why": _GATE_WHY} for _t in (4, 5)},
+    **{f"4+ power on board by T{_t}": {
+        "unit": "rate", "scale": "against the games themselves",
+        "what": f"The share of games with four or more power of creatures on the battlefield "
+                f"at the end of turn {_t}. No blockers and no removal: the board is never "
+                f"contested, so this is the deck's own development and nothing more.",
+        "why": _GATE_WHY} for _t in (4, 5)},
+    **{f"a mana ahead on T{_t}": {
+        "unit": "rate", "scale": "against the games themselves",
+        "what": f"The share of games with at least {_t + 1} mana available on turn {_t}: "
+                f"every land drop made and one accelerant beyond them, or two.",
+        "why": _GATE_WHY} for _t in (4, 5)},
+    "killed by T8": {
+        "unit": "rate", "scale": "a CLOCK against one unblocking opponent, never a win rate",
+        "what": "The share of games in which one seat at 40 life was dead by the end of turn "
+                "8, by any route the model reads.",
+        "why": "The win the gate sets up, read early enough to move."},
+    "commander lethal by T8": {
+        "unit": "rate", "scale": "a CLOCK against one unblocking opponent, never a win rate",
+        "what": "The share of games in which one commander had dealt 21 combat damage to one "
+                "seat by the end of turn 8.",
+        "why": "Commander damage is how two of the decks say they win."},
+}
+
+
+def gate_rows(a, b):
+    """The gate rows read on two readings, each on its own paired interval. Not part of
+    the family: `role` is `gate`, and no Holm correction is applied across them."""
+    from manamap.pilot import diagnostic
+    out = []
+    for label, blk, key, turn, want in GATE_ROWS:
+        ca, cb = _cell(a, blk, key, turn), _cell(b, blk, key, turn)
+        if not (ca and cb):
+            continue
+        delta = round(cb["rate"] - ca["rate"], 4)
+        pr = _paired(a, b, blk, key, turn)
+        if pr:
+            diff, z, mde = pr
+        else:
+            mde = max(diagnostic.mde(ca), diagnostic.mde(cb))
+            diff, z = _row_difference(ca, cb)
+        spec = GATE_METRICS[label]
+        clears = abs(delta) > mde and bool(diff and diff.get("excludes_zero"))
+        row = {"measure": label, "champion": ca["rate"], "branch": cb["rate"], "delta": delta,
+               "mde": round(mde, 4), "ci95_diff": diff.get("ci95") if diff else None,
+               "excludes_zero": diff.get("excludes_zero") if diff else None,
+               "method": diff.get("method") if diff else None,
+               "z": round(z, 3) if z is not None else None, "role": "gate",
+               "what": spec["what"], "why_we_care": spec["why"], "unit": spec["unit"],
+               "scale": spec["scale"], "better_is": "higher" if want > 0 else "lower",
+               "verdict": (("better" if (delta > 0) == (want > 0) else "worse")
+                           if clears else "noise")}
+        out.append(row)
+    return out
+
+
+def all_rows():
+    """{label: (label, block, key, turn, want)} for the family and the gate rows."""
+    return {r[0]: r for r in ROWS + GATE_ROWS}
+
+
 def build(slug, branch, iterations=None, seed=None):
     from manamap import console
     from manamap.pilot import candidates, diagnostic, goldfish
@@ -1981,6 +2064,8 @@ def build(slug, branch, iterations=None, seed=None):
                         "derived": [
             {"name": n, "what": w, "why": y} for n, w, y in DERIVED]},
         "table": table,
+        # THE GATE ROWS (2026-12-12), beside the family and never in it.
+        "gates": gate_rows(a, b),
         "mana": mana(slug, branch),
         "forge": forge_block,
         "limits": [
@@ -2975,7 +3060,8 @@ def kpi_lines(doc):
     first = prof.get("primary")
     primary_row = first.get("row") if first else (rows[0][0] if rows else None)
     primary_blind = first.get("name") if first and not first.get("row") else None
-    table = {r.get("measure"): r for r in doc.get("table") or [] if isinstance(r, dict)}
+    table = {r.get("measure"): r for r in (doc.get("table") or []) + (doc.get("gates") or [])
+             if isinstance(r, dict)}
     src = "declared" if declared else "default rows — no KPIs declared"
     lines = [f"  THE DECK'S KPIs ({src}) — directional: no opponent, no interaction"]
     for label, name in rows:

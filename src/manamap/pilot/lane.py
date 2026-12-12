@@ -104,9 +104,9 @@ def profile(slug):
 
 
 def estimate(slug, n_in, rows, reading):
-    from manamap.pilot.net_change import ROWS, _cell
+    from manamap.pilot.net_change import _cell, all_rows
     from manamap.sim import stats
-    spec = {r[0]: r for r in ROWS}
+    spec = all_rows()
     out = []
     for label, kpi in rows:
         r = spec.get(label)

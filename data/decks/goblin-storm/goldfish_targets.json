@@ -66,35 +66,32 @@
  },
  "_v111_note": "EDITED 2026-10-20 after matron-v1 merged (v1.1.1): Battle Hymn removed from the ritual leg; Goblin Matron is a tutor to hand, which the goldfish does not price, so it joins no group.",
  "_storm_tune_v1_note": "REPAIRED 2026-10-27 after storm-tune-v1 merged as v1.2.0, by oracle text: Beetleback Chief and Seething Song removed. Accelerate and Ancestral Anger ('target creature ...; draw a card') join the Zada cantrip group — cast on Zada alone they target only Zada. Battle Hymn ('add {R} for each creature you control') replaces Seething Song as a ritual. Heat Shimmer and Molten Duplication copy creatures and are in no group; the interaction and protection adds are in no group.",
- "_profile_note": "DRAFT 2026-12-12: drafted by the strategist from the log and the Context; the pilot has not reviewed it. Stress turns are authored conditions, not measured rates.",
+ "_profile_note": "DRAFT 2026-12-12, second pass: reshaped on the pilot's rule that the primary is the gate cleared by T4 or T5 and the win it sets up comes second. Gates were picked by measurement in the goldfish (no blockers, so a board gate reads generously); the pilot has not reviewed them. Stress turns are authored conditions, not measured rates.",
  "kpis": [
   {
-   "name": "the clock",
+   "name": "the gate: goblins before Zada",
    "tier": "primary",
-   "row": "killed by T6",
-   "why": "The deck wins in one storm turn and the pilot says its clock is one to two turns too slow.",
-   "source": "log 004, 005"
+   "row": "4+ power on board by T4",
+   "why": "Four power of goblins by turn four kills by T8 66% of the time against 16%; 'Zada with a cantrip drawn' separated nothing (47% against 48%).",
+   "source": "gate measurement 2026-12-12: 3,000 goldfish games, win rate with the gate cleared against not"
   },
   {
-   "name": "wide before Zada",
-   "tier": "secondary",
-   "row": "board power @T6",
-   "why": "Goblin bodies are what Zada multiplies.",
-   "source": "log 004"
+   "name": "the win it sets up",
+   "row": "killed by T8",
+   "why": "The storm turn, inside the window the pilot wants.",
+   "source": "gate measurement 2026-12-12: 3,000 goldfish games, win rate with the gate cleared against not"
+  },
+  {
+   "name": "the clock",
+   "row": "killed by T6",
+   "why": "The pilot says the clock is one to two turns too slow.",
+   "source": "log"
   },
   {
    "name": "mana for the big turn",
-   "tier": "secondary",
    "row": "hoard @T6",
    "why": "Treasure and rituals pay for the storm turn.",
-   "source": "log 004; Context: the ramp is the swarm"
-  },
-  {
-   "name": "cards off the copies",
-   "tier": "secondary",
-   "row": "extra cards by T8",
-   "why": "The draws from copied cantrips chain the spells into the kill.",
-   "source": "log 003, 005"
+   "source": "Context"
   }
  ],
  "guardrails": [

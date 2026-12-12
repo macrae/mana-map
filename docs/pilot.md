@@ -627,6 +627,13 @@ manamap pilot validate-goldfish-targets <slug>  # the DECLARATION itself: cards 
                                         #   row); `stress` is up to three scripted hits {kind, why}
                                         #   with a `turn` (wipe, commander_removal, graveyard_exile)
                                         #   or a `target` (counterspell, permanent_removal).
+                                        #   THE PRIMARY IS THE GATE (the pilot, 2026-12-12: "there is
+                                        #   a gate that we need to clear by T4 or T5 ... that sets up
+                                        #   the T8 -- T10 WIN"): a KPI row may be one of
+                                        #   `net_change.GATE_ROWS` (commander out by T4/T5, 4+ power
+                                        #   on board by T4/T5, a mana ahead on T4/T5, killed by T8,
+                                        #   commander lethal by T8), read beside the sixteen-row
+                                        #   family and never in it (`gates` in net_change.json).
                                         #   `net-change` leads with PRIMARY, secondary, then which
                                         #   GUARDRAILS fell; `deck-branch round` reads a fallen
                                         #   guardrail as FIX. Reported, never refused.

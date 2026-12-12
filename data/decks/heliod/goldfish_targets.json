@@ -190,32 +190,29 @@
   "_impersonator_note_2026_11_27": "2026-11-27 (study 008, the pilot: 'stage it for mirrormade in heliod'): Clever Impersonator for Mirrormade on b3-v1. The Tithe line is now Faerie Mastermind + Smothering Tithe + Clever Impersonator (Spellbook 184-4682-4753, bracket 3); Mirrormade stays named here for the sleeved list. The goldfish copies our own permanents only. Later 2026-11-27 (study 009, 'stage kitten for loran'): Displacer Kitten for Loran of the Third Path on b3-v1 -- protection by blink (the goldfish cannot read it; it also cannot see Teferi, Time Raveler, so the Kitten + T3feri + Sol Ring line never fires in it). Loran stays named in its groups for the sleeved list. Revised the same day (study 010, 'Loran back in, kitten for An Offer'): Loran stays -- Kitten blinks her for repeatable artifact or enchantment removal -- and An Offer You Can't Refuse is the cut; An Offer stays named in its groups for the sleeved list.",
   "_v200_note_2026_12_01": "b3-v1 merged as v2.0.0: cuts removed from every group (An Offer You Can't Refuse, Archangel of Tithes, Braingeyser, Consecrated Sphinx, Decanter of Endless Water, Drift of Phantasms, Fierce Guardianship, Hangarback Walker, Horn of Greed, Kami of the Crescent Moon, Kefnet the Mindful, Kwain, Itinerant Meddler, Mystic Remora, Secure the Wastes, Skyscribing, Swan Song, Teferi's Protection, Temple Bell, Thought Vessel); adds placed by oracle text — Forced Fruition is a table draw engine (opponents draw seven); Fellwar Stone a rock toward the flip; Bard doubles our non-first draws (asymmetric engine); Pact of Negation, Remand and Silence cheap interaction; Blue Sun's Zenith and Folio of Fancies X sinks; Solve the Equation and Personal Tutor find Approach; Clever Concealment, Dawn's Truce and Spellskite protect Heliod. Vision Skeins and Windfall are one-shot symmetric draws, not engines; Triskaidekaphile is its own win, not a tutor; lands, Kitten, Impersonator, Venser, Teferi, Top, Scroll Rack, Lantern, Austere Command and Winds of Abandon earn no group.",
   "_teferi_note_2026_12_01": "Teferi, Time Raveler placed in 'Heliod protected, or a flash grant that does not need him': his +1 lets sorceries be cast as though they had flash without Heliod, and his static keeps opponents off instant-speed answers in the Approach window (stacks 007, 010). Added after validate-goldfish-targets flagged him in two checker-passed stacks and no target.",
-  "_profile_note": "DRAFT 2026-12-12: drafted by the strategist from the log and the Context; the pilot has not reviewed it. Stress turns are authored conditions, not measured rates.",
+  "_profile_note": "DRAFT 2026-12-12, second pass: reshaped on the pilot's rule that the primary is the gate cleared by T4 or T5 and the win it sets up comes second. Gates were picked by measurement in the goldfish (no blockers, so a board gate reads generously); the pilot has not reviewed them. Stress turns are authored conditions, not measured rates.",
   "kpis": [
     {
-      "name": "the win lands",
+      "name": "the gate: Heliod down early",
       "tier": "primary",
+      "row": "commander out by T4",
+      "why": "Heliod out by turn four kills by T10 70% of the time against 50%. With a one-sided card engine drawn too it is 76% against 58%, and that pairing has no row yet.",
+      "source": "gate measurement 2026-12-12: 3,000 goldfish games, win rate with the gate cleared against not"
+    },
+    {
+      "name": "the win it sets up",
       "row": "killed by T10",
-      "why": "The deck is built around one win, Approach of the Second Sun cast twice, around turn eight; this row counts every win the goldfish reads (Approach, Triskaidekaphile, combat), so it is wider than Approach alone.",
-      "source": "Context summary; log 003, 004"
+      "why": "Approach twice around turn eight; this row counts every win the goldfish reads, so it is wider than Approach alone.",
+      "source": "Context"
     },
     {
       "name": "digging to Approach",
-      "tier": "secondary",
       "row": "cards seen by T5",
       "why": "Four tutors and the dig exist to find one card.",
-      "source": "log 002"
-    },
-    {
-      "name": "the table's draws as fuel",
-      "tier": "secondary",
-      "row": "extra cards by T8",
-      "why": "Card draw feeds Heliod's discount, the Treasure and the draw-to-13 win.",
-      "source": "log 004"
+      "source": "Context"
     },
     {
       "name": "Treasure for the second cast",
-      "tier": "secondary",
       "row": "hoard @T10",
       "why": "The second Approach in game 004 was paid for by Smothering Tithe.",
       "source": "log 004"

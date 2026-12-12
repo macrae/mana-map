@@ -794,6 +794,41 @@ def fodder(rows):
     }
 
 
+GATE_TURNS = ("4", "5")
+
+
+def gate(rows):
+    """THE GATE (2026-12-12). The pilot: "T10 is a long time... there is a gate that we need
+    to clear by T4 or T5 for most decks, and it is the gate that sets up the T8 -- T10 WIN".
+    Each figure is the share of games that had cleared one early condition by turn four
+    and by turn five. A series the deck's channels do not produce is left out, never zero."""
+    n = len(rows)
+    if not n:
+        return None
+    out = {}
+    if any(r.get("commander_turn") is not None for r in rows):
+        out["commander_out_by_turn"] = {
+            t: _rate(sum(PER_GAME[("gate", "commander_out_by_turn", t)](r) for r in rows), n)
+            for t in GATE_TURNS}
+    if all(r.get("board_power_by_turn") for r in rows):
+        out["board_four_by_turn"] = {
+            t: _rate(sum(PER_GAME[("gate", "board_four_by_turn", t)](r) for r in rows), n)
+            for t in GATE_TURNS}
+    if all(r.get("mana_by_turn") for r in rows):
+        out["mana_ahead_by_turn"] = {
+            t: _rate(sum(PER_GAME[("gate", "mana_ahead_by_turn", t)](r) for r in rows), n)
+            for t in GATE_TURNS}
+    if any(r.get("commander_lethal_turn") is not None for r in rows):
+        out["commander_lethal_by_turn"] = {
+            "8": _rate(sum(PER_GAME[("gate", "commander_lethal_by_turn", "8")](r)
+                           for r in rows), n)}
+    if not out:
+        return None
+    out["basis"] = ("the share of games that had cleared the condition by the END of that "
+                    "turn of ours; no opponent, no blocker, no removal")
+    return out
+
+
 def clock(rows):
     """ACTION AT A DISTANCE (2026-11-24): the life the opponent lost to anything but the
     attack, the games won that way, and the turn a combo line first had every piece out.
@@ -886,6 +921,21 @@ PER_GAME = {
         lambda r: 1 if r.get("kill_turn") is not None and r["kill_turn"] <= 6 else 0,
     ("output", "kill_by_turn", "10"):
         lambda r: 1 if r.get("kill_turn") is not None and r["kill_turn"] <= 10 else 0,
+    # THE GATE AND THE WIN IT SETS UP (2026-12-12): `net_change.GATE_ROWS`, outside the family.
+    ("output", "kill_by_turn", "8"):
+        lambda r: 1 if r.get("kill_turn") is not None and r["kill_turn"] <= 8 else 0,
+    **{("gate", "commander_out_by_turn", _t): (lambda r, _n=int(_t): 1 if r.get("commander_turn")
+                                               is not None and r["commander_turn"] <= _n else 0)
+       for _t in ("4", "5")},
+    **{("gate", "board_four_by_turn", _t): (lambda r, _n=int(_t): None if not r.get(
+        "board_power_by_turn") else (1 if r["board_power_by_turn"][_n - 1] >= 4 else 0))
+       for _t in ("4", "5")},
+    **{("gate", "mana_ahead_by_turn", _t): (lambda r, _n=int(_t): None if not r.get(
+        "mana_by_turn") else (1 if r["mana_by_turn"][_n - 1] >= _n + 1 else 0))
+       for _t in ("4", "5")},
+    ("gate", "commander_lethal_by_turn", "8"):
+        lambda r: 1 if r.get("commander_lethal_turn") is not None
+        and r["commander_lethal_turn"] <= 8 else 0,
     ("stall", "two_in_a_row", None): _two_stalls,
     ("mana", "missed_land_drop_by_five", None):
         lambda r: 0 if all((r.get("land_hits") or [])[:5]) else 1,
@@ -1106,6 +1156,7 @@ def run_on(doc, slug, branch=None, iterations=None, seed=None, quiet=False,
         # ABSENT unless the deck declares `model_sacrifice` (Edgar's thesis, 2026-11-24).
         **({"fodder": _f} if (_f := fodder(rows)) else {}),
         **({"clock": _k} if (_k := clock(rows)) else {}),
+        **({"gate": _g} if (_g := gate(rows)) else {}),
         # ABSENT unless the deck declares `model_dragon_colours` (2026-11-28).
         **({"dragons": _d} if (_d := dragons(rows)) else {}),
         # ABSENT unless the deck declares `castable_watch` (2026-11-28).

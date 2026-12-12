@@ -100,6 +100,14 @@ primary and secondary KPIs and its guardrails). `manamap pilot stress <slug>` pl
 clean games and the same games taking one hit, and reads the paired difference on the
 deck's own profile rows. A hit with a `turn` lands before that turn of ours begins.
 
+A profile leads with **the gate**: the pilot's rule (2026-12-12) is that a T10 outcome is
+too coarse and the primary is the condition cleared by turn four or five that sets up the
+T8 to T10 win. The gate rows (`net_change.GATE_ROWS`: commander out, 4+ power on board, a
+mana ahead, each by T4 and T5; killed by T8; commander lethal by T8) are shares of games,
+read from the reading's `gate` block, each on its own paired interval and outside the
+sixteen-row family. A hit that lands after the gate's turn cannot move it; its cost shows
+on the win beside it. The board gate has no blockers against it and reads generously.
+
 The hit is authored. "Graveyard exile before turn 4" is a condition the pilot chose, so
 the result is how the deck takes that hit, never how often a table deals it; the report
 also prints what the hit actually took, because a hit that found an empty graveyard cost

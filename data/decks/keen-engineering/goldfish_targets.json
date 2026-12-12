@@ -122,35 +122,32 @@
  ],
  "model_discard": true,
  "_edits_note": "EDITED 2026-10-19 after the engine loop (deck-engineer finding, verified against cards.json): the artifact counts in _note corrected; Adaptive Omnitool and Forsaken Monument added to the PAYOFF group (Omnitool scales with the count; Monument is a FLAT +2/+2 on colourless creatures — seventeen of the twenty-four artifact creatures — not a count scaler); Master Transmuter removed from THE KILL's body leg (a 1/2 that cheats a body in, not a body); Adaptive Omnitool added to THE KILL's connector leg; six draw sources the DRAW group omitted added (Aether Spellbomb, Hedron Archive, Mind Stone, Shimmer Dragon, Soul-Guide Lantern, Thopter Fabricator).",
- "_profile_note": "DRAFT 2026-12-12: drafted by the strategist from the log and the Context; the pilot has not reviewed it. Stress turns are authored conditions, not measured rates.",
+ "_profile_note": "DRAFT 2026-12-12, second pass: reshaped on the pilot's rule that the primary is the gate cleared by T4 or T5 and the win it sets up comes second. Gates were picked by measurement in the goldfish (no blockers, so a board gate reads generously); the pilot has not reviewed them. Stress turns are authored conditions, not measured rates.",
  "kpis": [
   {
-   "name": "the wide artifact board connects",
+   "name": "the gate: a board by five",
    "tier": "primary",
-   "row": "damage @T10",
-   "why": "The deck wins by going wide with Thopters and scaling them; a floor, since Sai's Thopters are not modelled.",
-   "source": "targets note; Context: finish"
+   "row": "4+ power on board by T5",
+   "why": "Four power out by turn five kills by T10 87% of the time against 45%. A floor: Sai's Thopters are not modelled.",
+   "source": "gate measurement 2026-12-12: 3,000 goldfish games, win rate with the gate cleared against not"
   },
   {
-   "name": "the board by turn six",
-   "tier": "secondary",
-   "row": "board power @T6",
-   "why": "The turn-six board feeds the turn-ten damage.",
-   "source": "Context: middle; log 001"
+   "name": "the win it sets up",
+   "row": "killed by T10",
+   "why": "The deck rarely kills by T8 (7% of games), so the win is read at ten.",
+   "source": "gate measurement 2026-12-12: 3,000 goldfish games, win rate with the gate cleared against not"
   },
   {
    "name": "card flow",
-   "tier": "secondary",
    "row": "extra cards by T8",
    "why": "The draw engines refill the hand once the cheap fuel is spent.",
-   "source": "Context: middle"
+   "source": "Context"
   },
   {
    "name": "answers on curve",
-   "tier": "secondary",
    "row": "interaction affordable @T6",
    "why": "Counterspell, Propaganda and Aetherize hold the table off while the board builds.",
-   "source": "Context: protection"
+   "source": "Context"
   }
  ],
  "guardrails": [

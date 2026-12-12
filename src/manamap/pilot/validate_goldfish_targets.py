@@ -447,8 +447,8 @@ def _validate_kpis(doc, reading=None):
     if not isinstance(kpis, list) or not kpis:
         return ["kpis must be a non-empty list — leave the key out rather than "
                 "declare an empty one"]
-    from manamap.pilot.net_change import ROWS, _cell
-    rows = {r[0]: r for r in ROWS}
+    from manamap.pilot.net_change import _cell, all_rows
+    rows = all_rows()
     errors = []
     if len(kpis) > KPI_MAX:
         errors.append(f"kpis: {len(kpis)} declared — at most {KPI_MAX}. A KPI is one "
@@ -492,6 +492,8 @@ def _validate_kpis(doc, reading=None):
         seen.add(row)
         if reading is not None:
             _, blk, key, turn, _ = rows[row]
+            if blk == "gate" and "gate" not in reading:
+                continue           # a reading taken before the gate rows existed cannot say
             if not _cell(reading, blk, key, turn):
                 errors.append(
                     f"{tag}: row {row!r} is not in this deck's goldfish reading — its "
