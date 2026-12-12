@@ -108,13 +108,13 @@ from manamap.pilot.goldfish_library import (X_DRAW_MIN, _target_met, keep_rule_p
                                             keepable)
 
 
-#: THE SCRIPTED HITS THIS MODEL CAN TAKE (2026-12-12). A wipe, removal on the commander or
-#: on one permanent, and a counterspell all need a permanent or a spell to LEAVE, and
-#: nothing in this model leaves: an engine registered on arrival is never unregistered.
-#: Until it can, those kinds are declared per deck and reported as not runnable; running
-#: one as a removal of bodies alone would leave every engine working and read as a deck
-#: that shrugs the hit off.
-STRESS_RUNNABLE = frozenset({"graveyard_exile"})
+#: THE SCRIPTED HITS THIS MODEL CAN TAKE (2026-12-12). A wipe, removal of one permanent and a
+#: counterspell all need a permanent or a spell to LEAVE, and nothing a CARD registers in
+#: this model is ever unregistered. Until it can be, those kinds are declared per deck and
+#: reported as not runnable; running one as a removal of bodies alone would leave every
+#: engine working and read as a deck that shrugs the hit off. The COMMANDER can leave: what
+#: it registers goes through one door (`_commander_arrives`) and is undone in the hit.
+STRESS_RUNNABLE = frozenset({"graveyard_exile", "commander_removal"})
 
 
 def simulate_once(rng, library, commander_cmc, targets, max_turn,
@@ -263,16 +263,18 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
     mult_combat = 1           # "combat damage"
     mult_noncombat = 1        # "noncombat damage" (Solphim)
     team_double_strike = False
+    strike_sources = 0            # how many standing sources grant it, so one can leave
     team_power_mult = 1
 
     def _register_damage_scale(cb):
         """ONE DOOR FOR A STANDING DOUBLER, at every site a permanent arrives."""
         nonlocal mult_any, mult_creature, mult_combat, mult_noncombat
-        nonlocal team_double_strike, team_power_mult
+        nonlocal team_double_strike, team_power_mult, strike_sources
         times, scope = cb["team_damage_multiplier"], cb["team_damage_scope"]
         if times <= 1:
             return
         if scope == "strike":
+            strike_sources += 1
             team_double_strike = True
         elif scope == "power":
             team_power_mult *= times
@@ -958,6 +960,14 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
     # experience, and what her end step returned. Absent unless declared.
     yard_creatures = []
     stress_exiled = 0             # cards a scripted graveyard exile took
+    # A SCRIPTED REMOVAL OF THE COMMANDER (2026-12-12): the turn it landed, the turn the
+    # commander came back, the tax a recast pays, and the first turn it was ever cast (what
+    # the result reports, so a removal cannot make the commander look late).
+    stress_removed_turn = None
+    stress_recast_turn = None
+    commander_tax = 0
+    commander_first_turn = None
+    commander_slot = None         # its entry among the nonland permanents' pips
     experience = 0
     experience_by_turn = []
     recursion_to_battlefield = 0
@@ -1202,6 +1212,83 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                 flashback_yard.clear()
                 granted_flashback.clear()
                 yard_spells = 0
+            # REMOVAL OF THE COMMANDER, from that turn on: it lands on the first turn of ours
+            # that finds the commander out since an earlier turn (a table holds its removal
+            # for it), once a game. The commander goes to the command zone: no death trigger
+            # (an exile, the common case), two more mana on the next cast, and everything it
+            # registered through `_commander_arrives` is undone here, so the recast registers
+            # it once. The first commander only; a partner stays. Commander damage already
+            # dealt stays dealt (CR 903.10a); experience stays.
+            elif (_st.get("kind") == "commander_removal" and turn >= _st.get("turn", 1)
+                  and stress_removed_turn is None and commander_turn is not None
+                  and commander_turn < turn):
+                stress_removed_turn = turn
+                commander_turn = None
+                commander_tax += 2
+                heliod_flip_turn = None
+                _si = next((i for i, _p in enumerate(battlefield_pips)
+                            if _p is commander_slot), None)
+                if _si is not None:
+                    for _l in (battlefield_pips, battlefield_types, battlefield_mv,
+                               battlefield_rooms):
+                        del _l[_si]
+                    _ai = {j - (j > _si) for j in animated_idx if j != _si}
+                    animated_idx.clear()
+                    animated_idx.update(_ai)
+                if commander_grants_lifelink_to:
+                    lifelink_granted_types.discard(commander_grants_lifelink_to)
+                _cp, _cv, _cd = commander_combat, commander_event, commander_damage
+                if _cd and _cd["bonus"]["amount"]:
+                    _bt = (_cd["bonus"]["amount"], _cd["bonus"]["scope"])
+                    if _bt in damage_bonuses:
+                        damage_bonuses.remove(_bt)
+                if model_combat and _cp and _cp["team_haste"] and _cp["team_haste"] in haste_grants:
+                    haste_grants.remove(_cp["team_haste"])
+                if model_combat and _cp and _cp["is_creature"]:
+                    _ri = next((i for i, _e in enumerate(battlefield)
+                                if len(_e) > 12 and _e[12]
+                                and _e[12].get("commander") == id(_cp)), None)
+                    if _ri is not None:        # its row, and the counters and pumps baked into it
+                        del battlefield[_ri]
+                        del creature_types[_ri]
+                        del creature_flying[_ri]
+                    _times, _scope = _cp["team_damage_multiplier"], _cp["team_damage_scope"]
+                    if _times > 1:             # the mirror of `_register_damage_scale`
+                        if _scope == "strike":
+                            strike_sources -= 1
+                            team_double_strike = strike_sources > 0
+                        elif _scope == "power":
+                            team_power_mult //= _times
+                        elif _scope == "any":
+                            mult_any //= _times
+                        elif _scope == "creature":
+                            mult_creature //= _times
+                        elif _scope == "combat":
+                            mult_combat //= _times
+                        elif _scope == "noncombat":
+                            mult_noncombat //= _times
+                    for _ci, _ce0 in enumerate(combat_engines):
+                        if _ce0 is _cp:
+                            del combat_engines[_ci]
+                            break
+                    if _cp["extra_combat_free"]:
+                        extra_combat_free -= 1
+                    if _cp["extra_combat_cost"] is not None \
+                            and _cp["extra_combat_cost"] in extra_combat_costs:
+                        extra_combat_costs.remove(_cp["extra_combat_cost"])
+                    # Equipment on it falls off, to be equipped again at its cost.
+                    for _ek in [k for k, v in equip_on.items() if v == id(_cp)]:
+                        del equip_on[_ek]
+                        equipped_engines.discard(_ek)
+                if model_discard and has_event_payoff(_cv):
+                    _pi = next((i for i, _e in enumerate(event_payoff_permanents)
+                                if _e is _cv), None)
+                    if _pi is not None:        # its payoff, and the counters that rode on it
+                        counter_power -= event_arrivals[_pi]["counters"]
+                        del event_payoff_permanents[_pi]
+                        del event_arrivals[_pi]
+                    commander_event_objs[:] = [c for c in commander_event_objs if c is not _cv]
+                    commander_counters -= commander_counter_of.pop(id(_cv), 0)
         # A PUMP LASTS ONE TURN. `team_anthem` is permanent and a pump must
         # never join it: a one-turn grant read as a permanent one is this
         # file's documented trap (a saga back face read as a damage doubler,
@@ -3481,8 +3568,8 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                       and not (c["draw"]["wheel_draws"]
                                and not _wheel_castable(_nonlands - 1))]
             if commander_turn is None:
-                _wants.append((reduced_cost(commander_card, reductions, chosen_type),
-                               commander_pips))
+                _wants.append((reduced_cost(commander_card, reductions, chosen_type)
+                               + commander_tax, commander_pips))
             _rit_src = ([frozenset(_best["ritual"]["colors"])] * _y
                         if _best["ritual"]["colors"] else [])
             if not any(_avail < w_ <= _avail + _net
@@ -3506,12 +3593,17 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
         # Dragonlord's Servant takes {1} off The Ur-Dragon like any other Dragon
         # spell, and a nine-drop commander is exactly where that matters.
         if commander_turn is None and spend(
-                reduced_cost(commander_card, reductions, chosen_type),
+                reduced_cost(commander_card, reductions, chosen_type) + commander_tax,
                 commander_pips):
             commander_turn = turn
+            if commander_first_turn is None:
+                commander_first_turn = turn
+            elif stress_removed_turn is not None and stress_recast_turn is None:
+                stress_recast_turn = turn
             # The commander is a nonland permanent and its own pips count
             # toward devotion — Zur is {1}{W}{U}{B}, one each of three colours.
-            battlefield_pips.append(commander_pips or [])
+            commander_slot = list(commander_pips or [])
+            battlefield_pips.append(commander_slot)
             battlefield_types.append(commander_card.get("type_line") or "")
             battlefield_mv.append(commander_cmc)
             battlefield_rooms.append(None)
@@ -5081,7 +5173,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                 return False
             _next = (lands_in_play * (1 + land_mana_bonus) + rock_production + treasures
                      + (1 if any(c["is_land"] for c in hand) else 0))
-            if commander_turn is None and commander_cmc <= _next:
+            if commander_turn is None and commander_cmc + commander_tax <= _next:
                 return True
             return any(not c["is_land"] and not c["draw"]["wheel_draws"]
                        and reduced_cost(c, reductions, chosen_type) <= _next for c in hand)
@@ -7622,7 +7714,8 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                 target_turns_unassisted[i] = turn
 
     return {
-        **({"stress_exiled": stress_exiled} if stress else {}),
+        **({"stress_exiled": stress_exiled, "stress_removed_turn": stress_removed_turn,
+            "stress_recast_turn": stress_recast_turn} if stress else {}),
         "first_seven_lands": first_seven_lands,
         "kept_hand_lands": kept_hand_lands,
         "keep_can_act_by_t3": keep_can_act_by_t3,
@@ -7641,7 +7734,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
         "stall_by_turn": stall_by_turn,
         "hand_size_by_turn": hand_size_by_turn,
         "mana_by_turn": mana_by_turn,
-        "commander_turn": commander_turn,
+        "commander_turn": commander_first_turn,
         "commander_counters_by_turn": commander_counters_by_turn,
         "commander_lethal_turn": commander_lethal_turn,
         "commander_first_counter_delays": sorted(commander_first_counter.values()),

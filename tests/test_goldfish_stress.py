@@ -41,7 +41,7 @@ def _games(hits=(), iterations=400):
 
 
 def _without_the_count(games):
-    return [{k: v for k, v in g.items() if k != "stress_exiled"} for g in games]
+    return [{k: v for k, v in g.items() if not k.startswith("stress_")} for g in games]
 
 
 def test_a_graveyard_exile_takes_the_wheels_waiting_there():
@@ -64,6 +64,7 @@ def test_a_game_that_takes_no_hit_is_the_game_it_always_was():
 
 def test_a_kind_the_model_cannot_land_changes_no_game():
     """A wipe is declared, not run: every kind outside STRESS_RUNNABLE leaves the game alone."""
+    assert {"graveyard_exile", "commander_removal"} <= STRESS_RUNNABLE
     assert "wipe" not in STRESS_RUNNABLE
     assert _without_the_count(_games([{"kind": "wipe", "turn": 3}])) == _games()
 
@@ -114,3 +115,58 @@ def test_the_label_says_when_and_what():
     assert stress.label({"kind": "graveyard_exile", "turn": 4}) == "graveyard exile before turn 4"
     assert stress.label({"kind": "counterspell", "target": "Wheel of Fortune"}) == \
         "counterspell on Wheel of Fortune"
+
+
+# ── Removal of the commander ────────────────────────────────────────────────
+
+COUNTERS = "Whenever you draw a card, put a +1/+1 counter on this creature."
+
+
+def _boss_games(text="", hits=None):
+    """A 3/3 commander for two in a deck of nothing but lands: it is cast on turn two and
+    swings from turn three, so every turn's damage is the commander's alone."""
+    doc = {"cards": [dict(_c("Boss", text, 2, "Legendary Creature — Shark"),
+                          power="3", toughness="3", is_commander=True),
+                     _c("Wastes", "({T}: Add {C}.)", 0, "Basic Land", quantity=99)]}
+    flags = {"model_combat": True, "model_draw": True, "model_discard": True, "targets": []}
+    return goldfish.run("x", iterations=40, seed=3, quiet=True, _band=False, doc=doc,
+                        _targets_doc=flags, with_results=True, stress=hits)["_results"]
+
+
+def _removal(turn):
+    return [{"kind": "commander_removal", "turn": turn}]
+
+
+def test_a_removed_commander_costs_two_more_and_misses_its_swings():
+    """PROVED RED three ways: without the tax it is back on turn three; with its row left
+    on the battlefield it never misses a swing; with `commander_turn` left set it is never
+    recast."""
+    clean, hit = _boss_games(), _boss_games(hits=_removal(3))
+    for c, h in zip(clean, hit):
+        assert h["stress_removed_turn"] == 3
+        assert h["stress_recast_turn"] == 4          # two lands more than the first cast
+        assert h["commander_turn"] == c["commander_turn"] == 2   # the FIRST cast is reported
+        lost = [a - b for a, b in zip(c["total_damage_by_turn"], h["total_damage_by_turn"])]
+        assert lost[2] == lost[3] == 3 and sum(lost) == 6        # turns three and four
+
+
+def test_the_removal_waits_for_a_commander_that_has_been_out_a_turn():
+    """Declared from turn two, it cannot land on the turn the commander is cast."""
+    for h in _boss_games(hits=_removal(2)):
+        assert h["commander_turn"] == 2 and h["stress_removed_turn"] == 3
+
+
+def test_the_commanders_counters_leave_with_it():
+    """PROVED RED by leaving its payoff registered: the counters keep growing on a
+    commander that is in the command zone, and the recast registers it twice."""
+    clean, hit = _boss_games(COUNTERS), _boss_games(COUNTERS, hits=_removal(6))
+    for c, h in zip(clean, hit):
+        assert c["commander_counters_by_turn"][5] > 0
+        assert h["commander_counters_by_turn"][5] == 0           # gone on turn six
+        after = h["commander_counters_by_turn"][5:]
+        assert all(b - a == 1 for a, b in zip(after, after[1:]))  # one a draw, once
+        assert h["total_damage_by_turn"][5] == 0                 # recast, summoning sick
+
+
+def test_a_removal_that_never_lands_changes_no_game():
+    assert _without_the_count(_boss_games(hits=_removal(99))) == _boss_games()

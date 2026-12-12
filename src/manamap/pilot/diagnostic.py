@@ -995,16 +995,34 @@ def run(slug, branch=None, iterations=None, seed=None, quiet=False, keep_games=F
                   iterations=iterations, seed=seed, quiet=quiet, keep_games=keep_games)
 
 
-def _stress_landed(rows):
-    """What a scripted hit actually took, per game (2026-12-12): a hit that found
-    nothing to take cost nothing, and the reader has to see how often that was."""
-    took = sorted(r.get("stress_exiled") or 0 for r in rows)
-    if not took:
+def _stress_landed(rows, stress):
+    """What a scripted hit actually did, per game (2026-12-12): a hit that found nothing
+    to take cost nothing, and the reader has to see how often that was."""
+    n = len(rows)
+    if not n or not stress:
         return None
-    n = len(took)
-    return {"what": "cards exiled from our graveyard", "mean": round(sum(took) / n, 2),
-            "median": took[n // 2], "min": took[0], "max": took[-1],
-            "empty_share": round(sum(1 for t in took if not t) / n, 4)}
+    kind = stress[0].get("kind")
+    if kind == "graveyard_exile":
+        took = sorted(r.get("stress_exiled") or 0 for r in rows)
+        return {"what": "cards exiled from our graveyard", "mean": round(sum(took) / n, 2),
+                "median": took[n // 2], "min": took[0], "max": took[-1],
+                "empty_share": round(sum(1 for t in took if not t) / n, 4)}
+    if kind == "commander_removal":
+        hit = sorted(r["stress_removed_turn"] for r in rows
+                     if r.get("stress_removed_turn") is not None)
+        back = sorted(r["stress_recast_turn"] - r["stress_removed_turn"] for r in rows
+                      if r.get("stress_recast_turn") is not None)
+        out = {"what": "the commander removed", "landed_share": round(len(hit) / n, 4),
+               "recast_share": round(len(back) / len(hit), 4) if hit else None}
+        if hit:
+            out["turn"] = {"mean": round(sum(hit) / len(hit), 2), "median": hit[len(hit) // 2],
+                           "min": hit[0], "max": hit[-1]}
+        if back:
+            out["turns_to_recast"] = {"mean": round(sum(back) / len(back), 2),
+                                      "median": back[len(back) // 2], "min": back[0],
+                                      "max": back[-1]}
+        return out
+    return None
 
 
 def run_on(doc, slug, branch=None, iterations=None, seed=None, quiet=False,
@@ -1070,7 +1088,7 @@ def run_on(doc, slug, branch=None, iterations=None, seed=None, quiet=False,
         # Per-game values for paired comparison — only on request, so the
         # tracked diagnostic.json never carries ten thousand numbers per row.
         **({"_games": per_game(rows)} if keep_games else {}),
-        **({"stress": _stress_landed(rows)} if stress else {}),
+        **({"stress": _stress_landed(rows, stress)} if stress else {}),
         "limits": [
             "No pod, no opponent and no interaction: this measures a DECK, not "
             "a table. It is not a win rate.",

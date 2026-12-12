@@ -19,15 +19,16 @@ import json
 
 from manamap.pilot.common import load_deck_cards
 
-NOT_RUNNABLE = ("the goldfish cannot land this hit yet: nothing in the model leaves the "
-                "battlefield or the stack (an engine registered on arrival is never "
-                "unregistered), so it would read as a deck that shrugs the hit off")
+NOT_RUNNABLE = ("the goldfish cannot land this hit yet: nothing a card registers in the "
+                "model leaves the battlefield or the stack (an engine registered on arrival "
+                "is never unregistered), so it would read as a deck that shrugs the hit off")
 
 
 def label(st):
     kind = (st.get("kind") or "?").replace("_", " ")
     if st.get("turn"):
-        kind += f" before turn {st['turn']}"
+        kind += (f" from turn {st['turn']}" if st.get("kind") == "commander_removal"
+                 else f" before turn {st['turn']}")
     if st.get("target"):
         kind += f" on {st['target']}"
     return kind
@@ -104,10 +105,24 @@ def text(out):
             lines.append(f"    NOT RUNNABLE — {t['why']}")
             continue
         ld = t.get("landed") or {}
-        if ld:
+        if "empty_share" in ld:
             lines.append(f"    what the hit took: {ld['what']} — mean {ld['mean']}, median "
                          f"{ld['median']}, min {ld['min']}, max {ld['max']}; nothing to take "
                          f"in {ld['empty_share']:.0%} of games")
+        elif "landed_share" in ld:
+            line = f"    what the hit did: {ld['what']} in {ld['landed_share']:.0%} of games"
+            if ld.get("turn"):
+                at = ld["turn"]
+                line += (f", on turn {at['median']} at the median (mean {at['mean']}, "
+                         f"{at['min']} to {at['max']})")
+            lines.append(line)
+            if ld.get("turns_to_recast"):
+                b = ld["turns_to_recast"]
+                lines.append(f"    recast in {ld['recast_share']:.0%} of those games, "
+                             f"{b['median']} turn(s) later at the median (mean {b['mean']}, "
+                             f"{b['min']} to {b['max']}), paying two more")
+            elif ld.get("landed_share"):
+                lines.append("    never recast by the last turn")
         lines.append(f"    {'':<10} {'row':<32} {'clean':>8} {'hit':>8} {'cost':>9}   read")
         for r in t["rows"]:
             if r.get("absent"):

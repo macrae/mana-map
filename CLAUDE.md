@@ -157,8 +157,8 @@ manamap pilot model-coverage <slug>         # what the goldfish cannot see: seen
 manamap pilot stress <slug>                 # the deck's declared stress tests: one scripted hit on the same
                               # seeds, its paired cost on the primary, secondary and guardrail rows
                               # (`kpis` tiers, `guardrails`, `stress` in goldfish_targets.json). Runnable
-                              # today: graveyard_exile; a wipe, removal and a counterspell are declared
-                              # and named NOT RUNNABLE until the goldfish can make a permanent leave
+                              # today: graveyard_exile, commander_removal; a wipe, removal of a permanent and
+                              # a counterspell are declared and named NOT RUNNABLE until a card can leave
 manamap pilot refresher <slug>              # before a game night: what changed since the last logged game
 manamap pilot findings                      # what the nightly run found (new sets, unread games,
                               # queue items waiting, outclassed pairs), each with the command that acts

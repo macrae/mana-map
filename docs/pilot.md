@@ -637,8 +637,9 @@ manamap pilot stress <slug> [--branch B] [--kind K] [--iterations N] [--json]
                                         #   what the hit actually took (mean, median, min, max, the
                                         #   share of games it found nothing). The hit is AUTHORED:
                                         #   how the deck takes it, never how often a table deals it.
-                                        #   RUNNABLE today: graveyard_exile. A wipe, removal and a
-                                        #   counterspell need a permanent or spell to LEAVE, which
+                                        #   RUNNABLE today: graveyard_exile, commander_removal (the
+                                        #   recast pays two more). A wipe, removal of a permanent and
+                                        #   a counterspell need a card or spell to LEAVE, which
                                         #   the goldfish cannot model yet: named NOT RUNNABLE,
                                         #   never run as something smaller. Nothing is written.
 manamap pilot mana-analysis <slug>      # the mana audit, deterministic — run AFTER goldfish (embeds its figures)

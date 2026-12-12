@@ -108,7 +108,8 @@ nothing.
 | kind | runnable | what it does, or why not |
 |---|---|---|
 | `graveyard_exile` | yes | every card the model holds in our graveyard is gone: the creature cards (kept only under a commander-recursion declaration), the instants and sorceries, every flashback. One-shot, not a Rest in Peace that stays. The model under-fills a graveyard (no self-mill reader), so the hit is a floor on a deck that mills itself |
-| `wipe`, `commander_removal`, `permanent_removal` | no | nothing in the model leaves the battlefield: an engine registered on arrival is never unregistered, and the commander is "out" from the turn it is cast for the rest of the game. Removing the bodies alone would leave every engine working |
+| `commander_removal` | yes | from the declared turn on, the first turn of ours that finds the commander out since an earlier turn, once a game: it goes to the command zone (no death trigger), the next cast costs two more, and everything it registered through `_commander_arrives` is undone (its row and the counters on it, its payoff, its haste and damage grants, its extra combat, the Equipment on it), so the recast registers it once. The first commander only; a partner stays. Commander damage already dealt stays; experience stays. The report says how often it landed, when, and how soon it was recast |
+| `wipe`, `permanent_removal` | no | nothing a CARD registers in the model is unregistered: about a hundred registries, a third of them anonymous counters, products and latches (audited 2026-12-12). Removing the bodies alone would leave every engine working |
 | `counterspell` | no | every cast site resolves its own spell after the one cast door (`_note_cast`), so there is no single place a spell can be cast and not resolve |
 
 `goldfish_turn.STRESS_RUNNABLE` is the list; a kind outside it changes no game.
