@@ -191,10 +191,22 @@ def _arrive(browser, viz_server, query=""):
     return page, got
 
 
-def test_a_bare_address_arrives_on_the_card_of_the_day_and_stays_bare(browser, viz_server):
-    page, (name, search, via) = _arrive(browser, viz_server)
-    assert name and "card of the day" in via.lower()
-    assert search == "", "the address was rewritten, so a bookmark would pin today's card for ever"
+def test_a_bare_address_opens_on_the_whole_sky_and_today_gives_the_days_card(browser, viz_server):
+    """No card in the address: nothing is selected and the address stays bare. Today
+    goes to the day's card, the same one each time it is asked, without pinning it in
+    the address."""
+    page = browser.new_page(viewport={"width": 1440, "height": 900}, **STILL)
+    page.route("**://*.scryfall.io/**", lambda route: route.abort())
+    page.goto(f"{viz_server}/viz/viewer/index.html")
+    page.wait_for_function("document.getElementById('boot').classList.contains('out')")
+    _settle(page)
+    assert page.evaluate("document.body.classList.contains('held')") is False
+    assert page.evaluate("document.getElementById('drawer').classList.contains('on')") is False
+    assert page.evaluate("location.search") == ""
+    page.click("#today")
+    page.wait_for_selector("#list button[data-row]")
+    name = page.inner_text("#name")
+    assert name and page.evaluate("location.search") == ""
     # Wander off, then ask for it again.
     page.click("#list button[data-row]:nth-child(2)")
     page.keyboard.press("Enter")
@@ -447,16 +459,14 @@ def test_copy_link_copies_the_card_in_the_drawer_with_the_filter(browser, viz_se
     ctx.close()
 
 
-def test_plays_with_keeps_the_card_large_enough_to_read(viewer):
-    """Partners sit all over the sky. Framing every one of them shrank the card to a dot
-    (zoom 0.95 on this card); the near two thirds are framed instead."""
+@pytest.mark.parametrize("relation", ["similar", "synergy"])
+def test_the_view_fits_everything_the_card_is_drawn_with(viewer, relation):
+    """Standing on a card, the whole figure is in view, however far its partners sit:
+    the view zooms out to fit them and none is left off the edge."""
+    viewer.click(f"[data-rel={relation}]")
     _settle(viewer)
-    near = float(viewer.evaluate("document.getElementById('sky').dataset.zoom"))
-    viewer.click("[data-rel=synergy]")
-    _settle(viewer)
-    wide = float(viewer.evaluate("document.getElementById('sky').dataset.zoom"))
-    assert wide >= 1.2, f"plays-with zoomed out to {wide}"
-    assert wide < near, "the fixture card's partners are not spread; pick another"
+    assert viewer.locator("#list button[data-row]").count() >= 6, "the fixture card has too few partners"
+    assert viewer.evaluate("document.getElementById('sky').dataset.off") == "0"
 
 
 def test_a_clicked_combo_is_the_figure_drawn(viewer):

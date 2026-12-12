@@ -87,7 +87,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 #fpanel #fdrill:hover{border-color:rgba(227,197,107,.6)}
 #hits button.act{color:var(--gold)}
 #hits button.act .ty{color:var(--dim)}
-#trail button.drillpath{color:var(--gold);border-right:1px solid var(--rule);margin-right:6px;padding-right:12px}
+#trail button.drillpath{color:var(--dim);border-right:1px solid var(--rule);margin-right:6px;padding-right:10px}
 
 /* controls */
 #ctl{position:fixed;left:28px;bottom:32px;display:flex;gap:8px;z-index:4}
@@ -95,11 +95,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 #ctl button:hover{border-color:rgba(227,197,107,.5);transform:translateY(-1px)}
 #ctl button:active{transform:scale(.97)}
 
-/* the trail: the path you have walked, in memory only */
-#trail{position:fixed;left:520px;bottom:32px;display:flex;gap:0;align-items:center;justify-content:flex-end;max-width:calc(100vw - 520px - 392px);overflow:hidden;z-index:4;border-radius:999px;padding:0 6px;opacity:0;transition:opacity .3s}
-#trail.on{opacity:1}
-#trail button{padding:9px 10px;white-space:nowrap;color:var(--dim);font-family:var(--serif);font-size:15px}
-#trail button:last-child{color:var(--ink)}
+/* the trail: the places you have been, as a quiet line of text; in memory only */
+#trail{position:fixed;left:520px;bottom:38px;display:flex;gap:0;align-items:center;justify-content:flex-end;max-width:calc(100vw - 520px - 392px);overflow:hidden;z-index:4;padding:0;opacity:0;transition:opacity .3s;background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+#trail.on{opacity:.8}
+#trail button{padding:4px 5px;white-space:nowrap;color:var(--faint);font-family:var(--mono);font-size:10.5px}
+#trail button:last-child{color:var(--dim)}
 #trail button:hover{color:var(--gold)}
 #trail span{color:var(--faint)}
 
@@ -445,7 +445,7 @@ Promise.all([
   const wanted = want ? rowOfLink(want) : -1;
   const drilled = new URLSearchParams(location.search).get('d');      // read now: standing on a card rewrites the address
   const drilledKind = new URLSearchParams(location.search).get('b'), drilledName = new URLSearchParams(location.search).get('dn');
-  setTimeout(() => { wanted >= 0 ? select(wanted) : today(); if (drilled) drillLink(drilled, drilledKind, drilledName); }, REDUCED ? 0 : 500);
+  setTimeout(() => { if (wanted >= 0) select(wanted); else if (askedDay) today(); if (drilled) drillLink(drilled, drilledKind, drilledName); }, REDUCED ? 0 : 500);
   requestAnimationFrame(frame);
 });
 
@@ -495,14 +495,6 @@ function frameRows(rows, ms) {
   rows.forEach(r => { const d = cards[r]; x0 = Math.min(x0, d.x); x1 = Math.max(x1, d.x); y0 = Math.min(y0, d.y); y1 = Math.max(y1, d.y); });
   flyTo((x0 + x1) / 2, (y0 + y1) / 2, Math.max(x1 - x0, y1 - y0, 0.5) * 1.25, ms);
 }
-// Frame a card with the NEAR part of what it is drawn with: the closest two thirds, at least six.
-// "Plays with" partners sit all over the sky, and framing every one of them shrank the card to a
-// dot; the far ones run to the edge of the view, where their names are printed.
-function frameNear(anchor, rows, also, ms) {
-  const a = cards[anchor], by = rows.map(r => [Math.hypot(cards[r].x - a.x, cards[r].y - a.y), r]).sort((p, q) => p[0] - q[0]);
-  const keep = by.slice(0, Math.max(6, Math.ceil(by.length * 0.66))).map(p => p[1]);
-  frameRows(keep.concat(anchor, also || []), ms);
-}
 
 // ── drawing ─────────────────────────────────────────────────────────────
 const sprites = {};
@@ -545,7 +537,7 @@ function draw(now) {
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   ctx.globalCompositeOperation = 'source-over';
   ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
-  const k = T.k, focus = selected >= 0 && !mol, litSet = focus ? new Set(lit.map(l => l.row).concat(selected, looking, trail.map(t => t.row))) : null;
+  const k = T.k, focus = selected >= 0 && !mol, litSet = focus ? new Set(lit.map(l => l.row).concat(selected, looking)) : null;
   const zoomed = Math.min(1, Math.log2(k + 1) / 5);
 
   ctx.globalCompositeOperation = 'lighter';
@@ -594,8 +586,6 @@ function draw(now) {
   });
   ctx.globalAlpha = 1;
 
-  // The path walked: one line through every card you have stood on, oldest faintest. A step along
-  // a drawn line is solid in that line's colour; a jump (search, a far click) is dotted.
   const placed = [];                      // where a name already sits, so the next one does not print over it
   // A name goes to the right of its star; to the left when it would run off the view; above when neither fits.
   const V = view(), put = (text, x, y, gap) => { const w = ctx.measureText(text).width;
@@ -603,33 +593,6 @@ function draw(now) {
     else if (x - gap - w > V.x0 + 6) { ctx.textAlign = 'right'; ctx.fillText(text, x - gap, y); ctx.textAlign = 'left'; }
     else ctx.fillText(text, Math.max(V.x0 + 6, V.x1 - 6 - w), y - gap - 8); };      // fits on neither side: above, pulled in from the edge
   const off = (x, y) => x < V.x0 || x > V.x1 || y < V.y0 || y > V.y1;
-  if (trail.length > 1) {
-    ctx.lineWidth = 1.6; ctx.font = 'italic 15px Instrument Serif, Georgia, serif'; ctx.textAlign = 'left';
-    for (let i = 1; i < trail.length; i++) {
-      if (trail[i].born > now) break;                 // a route being walked: its later steps are not drawn yet
-      const a = cards[trail[i - 1].row], b = cards[trail[i].row], via = trail[i].via, age = trail.length - 1 - i;
-      const ax = sx(a), ay = sy(a), bx = sx(b), by = sy(b);
-      ctx.globalAlpha = Math.max(0.3, 0.7 - age * 0.05);
-      ctx.strokeStyle = via === 'synergy' ? '#6fd0c8' : via === 'jump' ? '#8d8672' : via === 'combo' ? '#efe6cf' : '#e3c56b';
-      ctx.setLineDash(via === 'jump' ? [2, 7] : []);
-      // A step between cards that read alike but sit far apart is a LEAP: drawn as an arc, so a
-      // long crossing reads as one stride and not as a line through everything under it.
-      const leap = via !== 'jump' && Math.hypot(b.x - a.x, b.y - a.y) > LEAP, bow = leap ? 0.16 : 0;
-      const qx = (ax + bx) / 2 - (by - ay) * bow, qy = (ay + by) / 2 + (bx - ax) * bow;
-      ctx.beginPath(); ctx.moveTo(ax, ay); leap ? ctx.quadraticCurveTo(qx, qy, bx, by) : ctx.lineTo(bx, by); ctx.stroke(); ctx.setLineDash([]);
-      // a chevron at the middle says which way you went
-      const mx = (ax + bx) / 2 - (by - ay) * bow / 2, my = (ay + by) / 2 + (bx - ax) * bow / 2, an = Math.atan2(by - ay, bx - ax);
-      if (Math.hypot(bx - ax, by - ay) > 46) { ctx.beginPath();
-        ctx.moveTo(mx - 6 * Math.cos(an - .5), my - 6 * Math.sin(an - .5)); ctx.lineTo(mx, my);
-        ctx.lineTo(mx - 6 * Math.cos(an + .5), my - 6 * Math.sin(an + .5)); ctx.stroke(); }
-      ctx.fillStyle = '#000'; ctx.beginPath(); ctx.arc(ax, ay, 4, 0, 6.283); ctx.fill(); ctx.stroke();
-      if (!lit.some(l => l.row === a.i) && a.i !== looking && !placed.some(p => Math.abs(p[1] - (ay - 9)) < 15 && Math.abs(p[0] - (ax + 9)) < 130)) {
-        placed.push([ax + 9, ay - 9]); ctx.fillStyle = '#efe6cf'; ctx.shadowColor = '#000'; ctx.shadowBlur = 8;
-        put(a.n, ax, ay - 9, 9); ctx.shadowBlur = 0; }
-    }
-    ctx.globalAlpha = 1;
-  }
-
   // The constellation: the selected card, lines to what it is drawn with, names beside them.
   if (focus) {
     const s = cards[selected], x0 = sx(s), y0 = sy(s), ink = rel === 'synergy' ? '#6fd0c8' : rel === 'combo' ? '#efe6cf' : '#e3c56b';
@@ -640,12 +603,11 @@ function draw(now) {
       const d = cards[l.row]; ctx.globalAlpha = fig ? 0.13 : Math.max(0.2, 0.5 - j * 0.02);
       ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(sx(d), sy(d)); ctx.stroke();
     });
-    // The web among the neighbours, kept quiet so the spokes and names stay readable: at rest only
-    // the mutual bonds show, as a trace; the neighbour under the pointer (or looked at) brings up
-    // all of its own. The full figure is one click away in Drill in.
+    // The web among the neighbours: every bond is drawn, the mutual ones stronger, so the card
+    // and what it is drawn with read as one connected figure and not a burst of spokes. The
+    // neighbour under the pointer (or looked at) brings its own bonds up.
     if (!fig) web.forEach(w => { const a = cards[w.a], b = cards[w.b], mine = hover === w.a || hover === w.b || (looking !== selected && (looking === w.a || looking === w.b));
-      if (!mine && !w.both) return;
-      ctx.globalAlpha = mine ? 0.6 : 0.09; ctx.lineWidth = mine ? 1 : 0.6;
+      ctx.globalAlpha = mine ? 0.75 : w.both ? 0.36 : 0.18; ctx.lineWidth = mine ? 1.2 : 0.8;
       ctx.beginPath(); ctx.moveTo(sx(a), sy(a)); ctx.lineTo(sx(b), sy(b)); ctx.stroke(); });
     ctx.lineWidth = 1;
     ctx.globalAlpha = 1; ctx.strokeStyle = ink;
@@ -680,6 +642,7 @@ function draw(now) {
     });
     ctx.globalAlpha = 1; ctx.font = '24px Instrument Serif, Georgia, serif'; ctx.fillStyle = ink;
     put(s.n, x0, y0, 20); ctx.shadowBlur = 0;
+    canvas.dataset.off = lit.filter(l => off(sx(cards[l.row]), sy(cards[l.row]))).length;     // drawn cards outside the view, for tests to read
     // Looking at another card: a double ring on it, and faint lines to where IT would lead.
     if (looking >= 0 && looking !== selected) {
       const L = cards[looking], lx = sx(L), ly = sy(L);
@@ -1203,7 +1166,7 @@ function setRel(r, keep) {
     return '<button data-row="' + l.row + '"' + (pass && !pass[l.row] ? ' class="out"' : '') + '><span class="pip" style="background:' + d.col + '"></span><span class="nm">' + esc(d.n) +
       '</span><span class="why">' + esc(l.why || (d.t || '').split(' — ')[0]) + '</span></button>'; }).join('')
     : '<div class="none">Nothing drawn for this card here.</div>';
-  frameNear(selected, lit.map(l => l.row), keep >= 0 ? [keep] : []); dirty = true;
+  frameRows(lit.map(l => l.row).concat(selected, keep >= 0 ? [keep] : [])); dirty = true;      // fit the whole figure, however wide
 }
 document.querySelector('.tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setRel(b.dataset.rel); });
 // In the list, as on the sky: one click looks, a second click (or a double click) travels.
