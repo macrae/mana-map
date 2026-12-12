@@ -234,5 +234,72 @@
   "_model_draw_note": "2026-11-28, the pilot: \"make sure the goldfish metrics are measuring the right thing too... card draw\". The draw channel was off, so Roiling Dragonstorm, Sunbaked Canyon and Garruk's Uprising read DARK and no extra-cards row was printed. On, every draw the model reads is counted.",
   "castable_watch": "Tiamat",
   "_castable_watch_note": "2026-11-28, the pilot: \"measure the speed/turn by which tiamat becomes castable... with discounts from Ur and other spells... land drops, missed land turns, mana fixing, and how fast we can ramp into casting tiamat (don't worry about if we have tiamat or not... there are tutors\". Read whether or not Tiamat is in the list (from the corpus when it is not).",
-  "_spirit_v1_merge_note": "REPAIRED 2026-12-10 after spirit-v1 merged as v1.4.0, by oracle text. Every name the 99 no longer runs is removed from every group: Dragonlord's Servant, Herald's Horn, Delighted Halfling, Skyshroud Claim, Steel Hellkite, Thunderbreak Regent, Transcendent Dragon, Utvara Hellkite (its branch was rejected), Mithril Coat, Atsushi, Gadrak, Old Gnawbone. Placed: Scaled Nurturer and Talisman of Creativity in both ramp legs, Mox Jasper in the second ramp leg as well; Tiamat and Oros, the Avenger in both castable-Dragon legs; Rivaz of the Claw in the Dragon-restricted mana group (two mana, Dragon creature spells only); Call the Spirit Dragons in the protection group (Dragons have indestructible; it took Mithril Coat's job in the pilot's words, study 023). CORRECTION: Oros, the Avenger removed from the Treasure-source group, where it was placed beside Atsushi; it makes no Treasure. In no group: Worldly Tutor, Eladamri's Call, and the four lands other than Haven. Two labels still carry old wording (the protection label names Mithril Coat; the Treasure label says six) and are left as they are, because a label is the metric's key."
+  "_spirit_v1_merge_note": "REPAIRED 2026-12-10 after spirit-v1 merged as v1.4.0, by oracle text. Every name the 99 no longer runs is removed from every group: Dragonlord's Servant, Herald's Horn, Delighted Halfling, Skyshroud Claim, Steel Hellkite, Thunderbreak Regent, Transcendent Dragon, Utvara Hellkite (its branch was rejected), Mithril Coat, Atsushi, Gadrak, Old Gnawbone. Placed: Scaled Nurturer and Talisman of Creativity in both ramp legs, Mox Jasper in the second ramp leg as well; Tiamat and Oros, the Avenger in both castable-Dragon legs; Rivaz of the Claw in the Dragon-restricted mana group (two mana, Dragon creature spells only); Call the Spirit Dragons in the protection group (Dragons have indestructible; it took Mithril Coat's job in the pilot's words, study 023). CORRECTION: Oros, the Avenger removed from the Treasure-source group, where it was placed beside Atsushi; it makes no Treasure. In no group: Worldly Tutor, Eladamri's Call, and the four lands other than Haven. Two labels still carry old wording (the protection label names Mithril Coat; the Treasure label says six) and are left as they are, because a label is the metric's key.",
+  "_profile_note": "DRAFT 2026-12-12: drafted by the strategist from the log and the Context; the pilot has not reviewed it. Stress turns are authored conditions, not measured rates.",
+  "kpis": [
+    {
+      "name": "the early kill",
+      "tier": "primary",
+      "row": "killed by T6",
+      "why": "The best game was a turn-six-or-seven steamroll, too fast to answer.",
+      "source": "log 007; Context summary"
+    },
+    {
+      "name": "board when the Dragons land",
+      "tier": "secondary",
+      "row": "board power @T6",
+      "why": "A board of flying Dragons nobody could deal with is the kill.",
+      "source": "log 007"
+    },
+    {
+      "name": "Treasure",
+      "tier": "secondary",
+      "row": "hoard @T6",
+      "why": "The Treasure plan pays for the big turn.",
+      "source": "Context: the treasure plan; log 004"
+    },
+    {
+      "name": "Call the Spirit Dragons",
+      "tier": "secondary",
+      "row": "Call the Spirit Dragons ready by T10",
+      "why": "v1.4.0's second route, which keeps the Dragons alive through wipes.",
+      "source": "study 017; Context summary"
+    }
+  ],
+  "guardrails": [
+    {
+      "row": "missed drop by T5",
+      "why": "Three to five lands behind the curve is the most repeated loss.",
+      "source": "log 001, 002"
+    },
+    {
+      "row": "mulliganed",
+      "why": "Shipping bad keeps was the named fix.",
+      "source": "log 005, 006"
+    },
+    {
+      "row": "stall, 2 in a row",
+      "why": "Cards stuck uncastable in hand lost games 005 and 006.",
+      "source": "log 005, 006"
+    },
+    {
+      "row": "interaction affordable @T6",
+      "why": "'I cut protection and counters for speed, and it showed.'",
+      "source": "log 003"
+    }
+  ],
+  "stress": [
+    {
+      "kind": "commander_removal",
+      "turn": 6,
+      "why": "Removal on the commander or the cost reducer decided games 002 and 006.",
+      "source": "log 002, 006"
+    },
+    {
+      "kind": "wipe",
+      "turn": 6,
+      "why": "Repeated creature wipes took the board apart; Call is the answer.",
+      "source": "log 002, 003"
+    }
+  ]
 }

@@ -283,3 +283,46 @@ def test_the_net_change_report_leads_with_the_decks_kpis(monkeypatch):
     assert "speed: damage @T10" in text and "+4.000" in text
     assert "the clock: killed by T6" in text and "not in this report" in text
     assert "commander damage: no goldfish row — BLIND" in text
+
+
+def test_the_report_says_which_kpi_is_primary_and_which_guardrail_fell(monkeypatch):
+    from manamap.pilot import lane, net_change
+    monkeypatch.setattr(lane, "kpi_rows", lambda slug: (
+        [("damage @T10", "speed"), ("extra cards by T8", "cards")], [], True))
+    monkeypatch.setattr(lane, "profile", lambda slug: {
+        "guardrails": ["mulliganed", "missed drop by T5"]})
+    doc = {"slug": "d", "table": [
+        {"measure": "damage @T10", "delta": 4.0, "mde": 2.0, "verdict": "better"},
+        {"measure": "extra cards by T8", "delta": 0.1, "mde": 0.2, "verdict": "noise"},
+        {"measure": "mulliganed", "delta": 0.03, "mde": 0.01, "verdict": "worse"},
+        {"measure": "missed drop by T5", "delta": 0.0, "mde": 0.01, "verdict": "noise"}]}
+    lines = net_change.kpi_lines(doc)
+    primary = next(l for l in lines if "damage @T10" in l)
+    second = next(l for l in lines if "extra cards by T8" in l)
+    assert "PRIMARY" in primary and "PRIMARY" not in second
+    assert any("1 of 2 fell" in l for l in lines)
+    assert next(l for l in lines if "mulliganed" in l).rstrip().endswith("FELL")
+    assert next(l for l in lines if "missed drop by T5" in l).rstrip().endswith("held")
+
+
+def test_a_fallen_guardrail_makes_the_round_a_fix_even_when_the_kpis_rose():
+    r = _round(1, dmg=(5, 2, "better"))
+    r["guardrails_fell"] = ["mulliganed"]
+    a = branch_loop.assess([r])
+    assert a["status"] == "FIX" and "guardrail" in a["why"] and "mulliganed" in a["why"]
+    r["guardrails_fell"] = []
+    assert branch_loop.assess([r])["status"] == "CLEAR WIN"
+
+
+def test_a_blind_primary_keeps_the_word_and_no_measured_row_borrows_it(monkeypatch):
+    from manamap.pilot import lane, net_change
+    monkeypatch.setattr(lane, "kpi_rows", lambda slug: (
+        [("extra cards by T8", "cards")], ["commander damage"], True))
+    monkeypatch.setattr(lane, "profile", lambda slug: {
+        "primary": {"name": "commander damage", "row": None}, "guardrails": []})
+    doc = {"slug": "d", "table": [
+        {"measure": "extra cards by T8", "delta": 0.1, "mde": 0.2, "verdict": "noise"}]}
+    lines = net_change.kpi_lines(doc)
+    assert "secondary" in next(l for l in lines if "extra cards by T8" in l)
+    blind = next(l for l in lines if "commander damage" in l)
+    assert "PRIMARY" in blind and "BLIND" in blind

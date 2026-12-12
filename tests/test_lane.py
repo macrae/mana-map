@@ -158,3 +158,22 @@ def test_the_synthesis_template_names_every_step():
 
 def test_the_judge_may_decide_and_contribute():
     assert "card-judge" in study.DECIDED_BY and "card-judge" in study.AGENTS
+
+
+def test_the_primary_kpi_leads_and_the_profile_names_the_guardrails(deck):
+    path, _ = deck
+    (path / "goldfish_targets.json").write_text(json.dumps({
+        "kpis": [{"name": "cards", "why": "w", "row": "extra cards by T8"},
+                 {"name": "speed", "why": "w", "row": "damage @T10", "tier": "primary"}],
+        "guardrails": [{"row": "mulliganed", "why": "w"}],
+        "stress": [{"kind": "wipe", "turn": 6, "why": "w"}]}))
+    rows, _, declared = lane.kpi_rows("d")
+    assert declared and [r for r, _ in rows] == ["damage @T10", "extra cards by T8"]
+    prof = lane.profile("d")
+    assert prof["primary"]["name"] == "speed"
+    assert [k["name"] for k in prof["secondary"]] == ["cards"]
+    assert prof["guardrails"] == ["mulliganed"] and prof["stress"][0]["kind"] == "wipe"
+
+
+def test_a_deck_with_no_kpis_has_no_primary(deck):
+    assert lane.profile("d")["primary"] is None

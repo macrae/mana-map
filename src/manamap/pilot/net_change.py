@@ -2956,26 +2956,50 @@ def _print_ledger(doc):
 
 
 def kpi_lines(doc):
-    """THE DECK'S KPIs FIRST (roadmap 4.6, 2026-12-09): the few rows the deck wins by —
-    its declared `kpis`, else lane's default rows — read off this report's own table,
-    labelled directional. Print only: the artifact is unchanged."""
+    """THE DECK'S PROFILE FIRST (roadmap 4.6, 2026-12-09; tiers and guardrails
+    2026-12-12): the primary KPI, the secondary ones, then the guardrails, each read
+    off this report's own table and labelled directional. With no KPIs declared, lane's
+    default rows. A guardrail that fell is SAID; nothing here refuses. Print only: the
+    artifact is unchanged."""
     from manamap.pilot import lane
     try:
         rows, blind, declared = lane.kpi_rows(doc["slug"])
     except Exception:                                   # noqa: BLE001 — no deck dir: nothing to lead with
         return []
+    try:
+        prof = lane.profile(doc["slug"]) if declared else {}
+    except Exception:                                   # noqa: BLE001 — no deck dir: no profile to read
+        prof = {}
+    rails = prof.get("guardrails") or []
+    # The primary is the declared one; a BLIND primary has no row, so no row wears the word.
+    first = prof.get("primary")
+    primary_row = first.get("row") if first else (rows[0][0] if rows else None)
+    primary_blind = first.get("name") if first and not first.get("row") else None
     table = {r.get("measure"): r for r in doc.get("table") or [] if isinstance(r, dict)}
     src = "declared" if declared else "default rows — no KPIs declared"
     lines = [f"  THE DECK'S KPIs ({src}) — directional: no opponent, no interaction"]
     for label, name in rows:
         r = table.get(label)
+        tier = ("PRIMARY    " if label == primary_row else "secondary  ") if declared else ""
         tag = f"{name}: " if name else ""
         if not r or r.get("delta") is None:
-            lines.append(f"    {tag}{label:<30} not in this report")
+            lines.append(f"    {tier}{tag}{label:<30} not in this report")
             continue
-        lines.append(f"    {tag}{label:<30} {r['delta']:+.3f}  (MDE {r.get('mde')})  {r.get('verdict')}")
+        lines.append(f"    {tier}{tag}{label:<30} {r['delta']:+.3f}  (MDE {r.get('mde')})  {r.get('verdict')}")
     for b in blind:
-        lines.append(f"    {b}: no goldfish row — BLIND, argued in words (never 'no change')")
+        tier = "PRIMARY    " if b == primary_blind else ""
+        lines.append(f"    {tier}{b}: no goldfish row — BLIND, argued in words (never 'no change')")
+    if rails:
+        fell = [g for g in rails if (table.get(g) or {}).get("verdict") == "worse"]
+        lines.append(f"  GUARDRAILS — {len(fell)} of {len(rails)} fell" if fell
+                     else f"  GUARDRAILS — all {len(rails)} held")
+        for g in rails:
+            r = table.get(g)
+            if not r or r.get("delta") is None:
+                lines.append(f"    {g:<30} not in this report")
+                continue
+            lines.append(f"    {g:<30} {r['delta']:+.3f}  (MDE {r.get('mde')})  "
+                         + ("FELL" if r.get("verdict") == "worse" else "held"))
     return lines
 
 

@@ -84,9 +84,23 @@ def kpi_rows(slug):
     kpis = [k for k in doc.get("kpis") or [] if isinstance(k, dict)]
     if not kpis:
         return [(r, None) for r in DEFAULT_ROWS], [], False
+    kpis = sorted(kpis, key=lambda k: k.get("tier") != "primary")   # the primary leads
     rows = [(k["row"], k.get("name")) for k in kpis if k.get("row")]
     blind = [k.get("name") for k in kpis if not k.get("row")]
     return rows, blind, True
+
+
+def profile(slug):
+    """The deck's declared profile: `primary` (the KPI the deck wins by: the one tiered
+    primary, else the first), `secondary`, `guardrails` (row labels) and `stress`.
+    `primary` is None when no KPIs are declared."""
+    doc = load_json(deck_dir(slug) / "goldfish_targets.json") or {}
+    kpis = sorted((k for k in doc.get("kpis") or [] if isinstance(k, dict)),
+                  key=lambda k: k.get("tier") != "primary")
+    return {"primary": kpis[0] if kpis else None, "secondary": kpis[1:],
+            "guardrails": [g["row"] for g in doc.get("guardrails") or []
+                           if isinstance(g, dict) and g.get("row")],
+            "stress": [s for s in doc.get("stress") or [] if isinstance(s, dict)]}
 
 
 def estimate(slug, n_in, rows, reading):

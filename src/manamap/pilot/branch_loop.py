@@ -51,7 +51,11 @@ def reading(slug, branch, sha):
                        if r else None)
     profile = {v: sum(1 for r in table.values() if r.get("verdict") == v)
                for v in ("better", "worse", "noise")}
-    return {"kpis": kpis, "kpi_blind": blind, "kpis_declared": declared, "profile": profile}
+    from manamap.pilot import lane
+    rails = lane.profile(slug)["guardrails"] if declared else []
+    fell = sorted(g for g in rails if (table.get(g) or {}).get("verdict") == "worse")
+    return {"kpis": kpis, "kpi_blind": blind, "kpis_declared": declared, "profile": profile,
+            "guardrails_fell": fell}
 
 
 def moved(prev, cur):
@@ -74,8 +78,11 @@ def assess(rounds, kind=None, cap=ROUND_CAP, flat_rounds=FLAT_ROUNDS):
     kpis = {k: v for k, v in (last.get("kpis") or {}).items() if v}
     fell = sorted(k for k, v in kpis.items() if v.get("verdict") == "worse")
     rose = sorted(k for k, v in kpis.items() if v.get("verdict") == "better")
+    rails = sorted(last.get("guardrails_fell") or [])
     if fell:
         status, why = "FIX", "fell against the sleeved list: " + ", ".join(fell)
+    elif rails:
+        status, why = "FIX", "a guardrail fell against the sleeved list: " + ", ".join(rails)
     elif rose:
         status, why = "CLEAR WIN", "every KPI flat or better; better: " + ", ".join(rose)
     else:
@@ -119,7 +126,8 @@ def record(slug, branch, note=None):
     r = reading(slug, branch, sha)
     entry = {"n": len(rounds) + 1, "at": datetime.date.today().isoformat(),
              "decklist_sha256": sha, "staged": len(doc.get("staged") or []),
-             "kpis": r["kpis"], "profile": r["profile"], "note": (note or "").strip()}
+             "kpis": r["kpis"], "profile": r["profile"],
+             "guardrails_fell": r.get("guardrails_fell") or [], "note": (note or "").strip()}
     rounds.append(entry)
     a = assess(rounds, kind=doc.get("kind"))
     entry["status"] = a["status"]

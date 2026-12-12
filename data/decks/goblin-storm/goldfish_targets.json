@@ -65,5 +65,72 @@
   "source": "forge run sythis-enchantress-vs-jarad-graveyard-vs-abaddon-n100-ef47e836-s14467126-podExperimental-c600 (standard-v3, 2026-09-26): 75 games with our seat, 253 own creature deaths and 566 opponent creature deaths over 717 own turns"
  },
  "_v111_note": "EDITED 2026-10-20 after matron-v1 merged (v1.1.1): Battle Hymn removed from the ritual leg; Goblin Matron is a tutor to hand, which the goldfish does not price, so it joins no group.",
- "_storm_tune_v1_note": "REPAIRED 2026-10-27 after storm-tune-v1 merged as v1.2.0, by oracle text: Beetleback Chief and Seething Song removed. Accelerate and Ancestral Anger ('target creature ...; draw a card') join the Zada cantrip group — cast on Zada alone they target only Zada. Battle Hymn ('add {R} for each creature you control') replaces Seething Song as a ritual. Heat Shimmer and Molten Duplication copy creatures and are in no group; the interaction and protection adds are in no group."
+ "_storm_tune_v1_note": "REPAIRED 2026-10-27 after storm-tune-v1 merged as v1.2.0, by oracle text: Beetleback Chief and Seething Song removed. Accelerate and Ancestral Anger ('target creature ...; draw a card') join the Zada cantrip group — cast on Zada alone they target only Zada. Battle Hymn ('add {R} for each creature you control') replaces Seething Song as a ritual. Heat Shimmer and Molten Duplication copy creatures and are in no group; the interaction and protection adds are in no group.",
+ "_profile_note": "DRAFT 2026-12-12: drafted by the strategist from the log and the Context; the pilot has not reviewed it. Stress turns are authored conditions, not measured rates.",
+ "kpis": [
+  {
+   "name": "the clock",
+   "tier": "primary",
+   "row": "killed by T6",
+   "why": "The deck wins in one storm turn and the pilot says its clock is one to two turns too slow.",
+   "source": "log 004, 005"
+  },
+  {
+   "name": "wide before Zada",
+   "tier": "secondary",
+   "row": "board power @T6",
+   "why": "Goblin bodies are what Zada multiplies.",
+   "source": "log 004"
+  },
+  {
+   "name": "mana for the big turn",
+   "tier": "secondary",
+   "row": "hoard @T6",
+   "why": "Treasure and rituals pay for the storm turn.",
+   "source": "log 004; Context: the ramp is the swarm"
+  },
+  {
+   "name": "cards off the copies",
+   "tier": "secondary",
+   "row": "extra cards by T8",
+   "why": "The draws from copied cantrips chain the spells into the kill.",
+   "source": "log 003, 005"
+  }
+ ],
+ "guardrails": [
+  {
+   "row": "hand can act by T3",
+   "why": "The first two losses were dead hands.",
+   "source": "log 001, 002"
+  },
+  {
+   "row": "stall, 2 in a row",
+   "why": "The deck fizzles when copy spells have nothing to target.",
+   "source": "log 001, 004"
+  },
+  {
+   "row": "missed drop by T5",
+   "why": "Zada on turn four with a wide board is the plan.",
+   "source": "log 004"
+  },
+  {
+   "row": "interaction affordable @T6",
+   "why": "Abrade, Deflecting Swat and Untimely Malfunction decided games.",
+   "source": "log 003, 005"
+  }
+ ],
+ "stress": [
+  {
+   "kind": "commander_removal",
+   "turn": 5,
+   "why": "Every spell needs Zada alive and she may never have shroud.",
+   "source": "log 003; Context"
+  },
+  {
+   "kind": "wipe",
+   "turn": 5,
+   "why": "The small goblins that copy spells kept dying to pings and fights.",
+   "source": "log 005"
+  }
+ ]
 }

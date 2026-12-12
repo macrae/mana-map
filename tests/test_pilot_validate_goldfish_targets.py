@@ -597,3 +597,64 @@ def test_validate_runs_the_kpi_check(tmp_path, monkeypatch):
     doc = {**_doc(["Sol Ring"]), "kpis": [_kpi("wheels", "finisher wheel by T8")]}
     errors = vgt.validate(doc, "x", tmp_path, notes=[])
     assert any("not in this deck's goldfish reading" in e for e in errors)
+
+
+# ── The profile: tiers, guardrails, stress tests (2026-12-12) ────────────
+
+_WIDE = {"steam": {"extra_cards_by_turn": {"8": {"rate": 0.4, "n": 100}}},
+         "mana": {"mulliganed": {"rate": 0.2, "n": 100}}}
+
+
+def test_a_deck_has_one_primary_kpi():
+    two = {"kpis": [_kpi("a", "extra cards by T8", tier="primary"),
+                    _kpi("b", None, gap="g", tier="primary")]}
+    assert any("ONE primary" in e for e in vgt._validate_kpis(two, _WIDE))
+    none = {"kpis": [_kpi("a", "extra cards by T8", tier="secondary")]}
+    assert any("none is primary" in e for e in vgt._validate_kpis(none, _WIDE))
+    odd = {"kpis": [_kpi("a", "extra cards by T8", tier="main")]}
+    assert any("tier" in e for e in vgt._validate_kpis(odd, _WIDE))
+    ok = {"kpis": [_kpi("a", "extra cards by T8", tier="primary"),
+                   _kpi("b", None, gap="g", tier="secondary")]}
+    assert vgt._validate_kpis(ok, _WIDE) == []
+
+
+def test_a_guardrail_is_a_row_the_deck_reads_and_not_a_kpi():
+    ok = {"kpis": [_kpi("a", "extra cards by T8")],
+          "guardrails": [{"row": "mulliganed", "why": "mana must hold"}]}
+    assert vgt._validate_guardrails(ok, _WIDE) == []
+    both = {"kpis": [_kpi("a", "extra cards by T8")],
+            "guardrails": [{"row": "extra cards by T8", "why": "w"}]}
+    assert any("already a KPI" in e for e in vgt._validate_guardrails(both, _WIDE))
+    dark = {"guardrails": [{"row": "stall, 2 in a row", "why": "w"}]}
+    assert any("guards nothing" in e for e in vgt._validate_guardrails(dark, _WIDE))
+    assert any("not a net-change row" in e for e in
+               vgt._validate_guardrails({"guardrails": [{"row": "vibes", "why": "w"}]}, _WIDE))
+    assert any("why is empty" in e for e in
+               vgt._validate_guardrails({"guardrails": [{"row": "mulliganed"}]}, _WIDE))
+
+
+def test_a_stress_test_names_its_turn_or_its_target():
+    ok = {"stress": [{"kind": "wipe", "turn": 6, "why": "wiped in three games"},
+                     {"kind": "counterspell", "target": "Wheel of Fortune", "why": "w"}]}
+    assert vgt._validate_stress(ok) == []
+    assert any("turn" in e for e in vgt._validate_stress(
+        {"stress": [{"kind": "wipe", "why": "w"}]}))
+    assert any("target" in e for e in vgt._validate_stress(
+        {"stress": [{"kind": "counterspell", "turn": 4, "why": "w"}]}))
+    assert any("kind" in e for e in vgt._validate_stress(
+        {"stress": [{"kind": "mill", "turn": 4, "why": "w"}]}))
+    assert any("twice" in e for e in vgt._validate_stress(
+        {"stress": [{"kind": "wipe", "turn": 6, "why": "w"}] * 2}))
+    many = {"stress": [{"kind": "wipe", "turn": t, "why": "w"} for t in range(3, 8)]}
+    assert any("at most" in e for e in vgt._validate_stress(many))
+
+
+def test_validate_runs_the_guardrail_and_stress_checks(tmp_path, monkeypatch):
+    """Driven through `validate`, the production entry: a bad profile fails the file."""
+    (tmp_path / "diagnostic.json").write_text(json.dumps(_WIDE))
+    monkeypatch.setattr(vgt, "load_deck_cards",
+                        lambda *a, **k: (_ for _ in ()).throw(FileNotFoundError("no")))
+    doc = {**_doc(["Sol Ring"]), "guardrails": [{"row": "vibes", "why": "w"}],
+           "stress": [{"kind": "wipe", "why": "w"}]}
+    errors = vgt.validate(doc, "x", tmp_path, notes=[])
+    assert any("guardrails[0]" in e for e in errors) and any("stress[0]" in e for e in errors)

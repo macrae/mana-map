@@ -403,6 +403,17 @@ def _validate_win_line_coverage(doc, slug, main_names, commander_names, base,
 #: The backlog says "three or four"; one is allowed so a deck can start small.
 KPI_MAX = 4
 
+#: THE DECK'S PROFILE (2026-12-12, the pilot: "primary and secondary KPI + guardrails
+#: and ways to measure ... counter spells, removal, interaction"). One KPI is the
+#: primary (with no tier written, the first); the rest are secondary. Guardrails are
+#: rows a change must not make worse. Stress tests are the hits the deck must take.
+KPI_TIERS = ("primary", "secondary")
+GUARDRAIL_MAX = 4
+STRESS_MAX = 3
+#: kind -> what it must name: the turn it lands, or the card (or kind of card) it hits.
+STRESS_KINDS = {"wipe": "turn", "commander_removal": "turn", "graveyard_exile": "turn",
+                "counterspell": "target", "permanent_removal": "target"}
+
 
 def _kpi_reading(base):
     """The deck's last goldfish reading (`diagnostic.json`), or None when there is none."""
@@ -442,6 +453,13 @@ def _validate_kpis(doc, reading=None):
     if len(kpis) > KPI_MAX:
         errors.append(f"kpis: {len(kpis)} declared — at most {KPI_MAX}. A KPI is one "
                       f"of the few things the deck wins by, not every row")
+    primaries = sum(1 for k in kpis if isinstance(k, dict) and k.get("tier") == "primary")
+    if primaries > 1:
+        errors.append(f"kpis: {primaries} are tier primary — a deck has ONE primary KPI, "
+                      f"the thing it wins by; the rest are secondary")
+    elif not primaries and any(isinstance(k, dict) and k.get("tier") for k in kpis):
+        errors.append("kpis: tiers are declared and none is primary — name the one "
+                      "the deck wins by")
     seen = set()
     for i, kpi in enumerate(kpis):
         if not isinstance(kpi, dict):
@@ -453,6 +471,9 @@ def _validate_kpis(doc, reading=None):
             errors.append(f"kpis[{i}]: name is empty")
         if not str(kpi.get("why") or "").strip():
             errors.append(f"{tag}: why is empty — a KPI says how it ties to the win")
+        tier = kpi.get("tier")
+        if tier is not None and tier not in KPI_TIERS:
+            errors.append(f"{tag}: tier {tier!r} is not one of {', '.join(KPI_TIERS)}")
         if "row" not in kpi:
             errors.append(f"{tag}: row is missing — name a net-change row, or null "
                           f"with a gap if the goldfish has none")
@@ -476,6 +497,88 @@ def _validate_kpis(doc, reading=None):
                     f"{tag}: row {row!r} is not in this deck's goldfish reading — its "
                     f"channel is off, so the KPI would read as absent and look like "
                     f"no change. Turn the channel on, or declare row null with a gap")
+    return errors
+
+
+def _validate_guardrails(doc, reading=None):
+    """A guardrail is a row a change must not make worse: `{"row", "why"}`, a
+    net-change row this deck's reading holds and that is not already a KPI. It is
+    reported when it falls; it refuses nothing (an instrument reports, never rules)."""
+    rails = doc.get("guardrails")
+    if rails is None:
+        return []
+    if not isinstance(rails, list) or not rails:
+        return ["guardrails must be a non-empty list — leave the key out rather than "
+                "declare an empty one"]
+    from manamap.pilot.net_change import ROWS, _cell
+    rows = {r[0]: r for r in ROWS}
+    kpi_rows = {k.get("row") for k in doc.get("kpis") or [] if isinstance(k, dict)}
+    errors = []
+    if len(rails) > GUARDRAIL_MAX:
+        errors.append(f"guardrails: {len(rails)} declared — at most {GUARDRAIL_MAX}")
+    seen = set()
+    for i, rail in enumerate(rails):
+        if not isinstance(rail, dict):
+            errors.append(f"guardrails[{i}]: must be an object with row and why")
+            continue
+        row = rail.get("row")
+        tag = f"guardrails[{i}] ({row or '?'})"
+        if not str(rail.get("why") or "").strip():
+            errors.append(f"{tag}: why is empty — say what falls apart if this row drops")
+        if row not in rows:
+            errors.append(f"{tag}: row {row!r} is not a net-change row")
+            continue
+        if row in kpi_rows:
+            errors.append(f"{tag}: row {row!r} is already a KPI — a row is one or the other")
+        if row in seen:
+            errors.append(f"{tag}: row {row!r} is already another guardrail")
+        seen.add(row)
+        if reading is not None:
+            _, blk, key, turn, _ = rows[row]
+            if not _cell(reading, blk, key, turn):
+                errors.append(f"{tag}: row {row!r} is not in this deck's goldfish reading — "
+                              f"a guardrail that reads as absent guards nothing")
+    return errors
+
+
+def _validate_stress(doc):
+    """The stress tests a deck declares: scripted hits it must take well. Each is
+    `{"kind", "why"}` plus a `turn` (a wipe, commander removal, graveyard exile) or a
+    `target` (a counterspell's key spell, a removed permanent). The hit is AUTHORED:
+    its turn is a condition the pilot chose, never a rate the table was measured at."""
+    stress = doc.get("stress")
+    if stress is None:
+        return []
+    if not isinstance(stress, list) or not stress:
+        return ["stress must be a non-empty list — leave the key out rather than "
+                "declare an empty one"]
+    errors = []
+    if len(stress) > STRESS_MAX:
+        errors.append(f"stress: {len(stress)} declared — at most {STRESS_MAX}")
+    seen = set()
+    for i, st in enumerate(stress):
+        if not isinstance(st, dict):
+            errors.append(f"stress[{i}]: must be an object with kind and why")
+            continue
+        kind = st.get("kind")
+        tag = f"stress[{i}] ({kind or '?'})"
+        if kind not in STRESS_KINDS:
+            errors.append(f"{tag}: kind is not one of {', '.join(STRESS_KINDS)}")
+            continue
+        if not str(st.get("why") or "").strip():
+            errors.append(f"{tag}: why is empty — say which games or which plan make "
+                          f"this hit matter")
+        needs = STRESS_KINDS[kind]
+        if needs == "turn":
+            turn = st.get("turn")
+            if isinstance(turn, bool) or not isinstance(turn, int) or not 1 <= turn <= 10:
+                errors.append(f"{tag}: turn must be a whole turn from 1 to 10")
+        elif not str(st.get("target") or "").strip():
+            errors.append(f"{tag}: target is empty — name the spell or permanent it hits")
+        key = (kind, st.get("turn") if needs == "turn" else st.get("target"))
+        if key in seen:
+            errors.append(f"{tag}: declared twice")
+        seen.add(key)
     return errors
 
 
@@ -505,7 +608,10 @@ def validate(doc, slug, base, branch=None, notes=None):
     errors = _validate_shape(doc)
     if errors:
         return errors                      # shape first; the rest would cascade
-    errors += _validate_kpis(doc, _kpi_reading(base))
+    reading = _kpi_reading(base)
+    errors += _validate_kpis(doc, reading)
+    errors += _validate_guardrails(doc, reading)
+    errors += _validate_stress(doc)
 
     try:
         deck_doc = load_deck_cards(slug, branch)
@@ -617,7 +723,9 @@ def main(args):
     else:
         kpi_note = (f"\n     KPIs: {len(read)} read ({', '.join(read) or 'none'})"
                     + (f"; BLIND to {len(blind)} ({', '.join(blind)}) — a change to "
-                       f"these is unmeasured, never 'no change'" if blind else ""))
+                       f"these is unmeasured, never 'no change'" if blind else "")
+                    + f"\n     guardrails: {len(doc.get('guardrails') or [])}"
+                    + f" · stress tests declared: {len(doc.get('stress') or [])}")
 
     headline = "OK  " if not notes else "PARTIAL"
     note_block = "".join("\n     " + n for n in notes)

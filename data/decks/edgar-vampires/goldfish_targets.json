@@ -240,5 +240,72 @@
   "model_combos": true,
   "_model_combos_note": "2026-11-11: Spellbook's infinite lines contained in the list end the game when assembled with a finisher (threat-v1: Oathsworn Vampire + Ashnod's Altar + Pitiless Plunderer + Blood Artist). V7 contains none, so V7's figures move only by model_treasures.",
   "_v4_thesis_note": "RE-DECLARED 2026-11-24 around the pilot's thesis: \"tokens into value... the tokens are the fodder for the engine... life gain, life drain, card draw, removal, protection\", and \"Crossway Troublemakers giving all vampires deathtouch and ways to convert fodder vampires to consolidate into other creatures is also part of what this deck does\". Groups by job, by oracle text, across the sleeved list and the open threat-v1 (a name in an open branch is not stranded): fodder (castable Vampires, token makers), the converter (sacrifice outlets), value (drain on a death; drain on an arrival or attack; lifelink across the swarm; gain-to-loss; draw), CONSOLIDATE (new: Vish Kal, Kalitas, Edgar, Ancient Bloodlord, Elenda, Yahenni), the drain doubler widened from Sanctum Seeker alone to every drain source, THE LOOP (new, stack 013, four cards: bracket 3), and mana, removal and protection read as DRAWN only. RETIRED: 'A Vampire lord or anthem drawn (the combat plan)' -- Captivating Vampire left on threat-v1, Sanctum Seeker is a drain now, and the pilot's rule is that flat anthems are too slow. 'An answer to a noncreature permanent drawn' folded into the removal group. Labels kept verbatim where a group survives: generated files cite them by string. Crossway's DEATHTOUCH is invisible here (no blockers); its lifelink is read. 2026-11-24 (study 014): Susurian Voidborn joins the death-drain group and the drain doubler's sources. 2026-11-24 (study 016): Reassembling Skeleton out for Markov Purifier; the loop's recursive body is now the group above alone. Purifier joins no group (its draw is read from its text). 2026-11-28 (study 019): Markov Purifier out for Belladonna Took on threat-v1; she joins no group (her life, card and counters are read from her text, off creature-token entries).",
-  "_v310_note_2026_12_01": "threat-v1 merged as v3.1.0: cuts removed from every group (Akroma's Will, Clavileño, First of the Blessed, Cordial Vampire, Deflecting Swat, Flawless Maneuver, Grim Haruspex, Midnight Reaper, Olivia's Wrath, Path to Exile, Preacher of the Schism, Rakdos Signet, Susurian Voidborn, Talisman of Conviction, Talisman of Hierarchy, Talisman of Indulgence, Vein Ripper, Yahenni, Undying Partisan); Trouble in Pairs (draws off opponents' second card, second spell, two-creature attacks; study 022) and Belladonna Took (draws on the second token arrival each turn) placed under the draw engine; the three new duals earn no group; the other adds were placed as they were staged."
+  "_v310_note_2026_12_01": "threat-v1 merged as v3.1.0: cuts removed from every group (Akroma's Will, Clavileño, First of the Blessed, Cordial Vampire, Deflecting Swat, Flawless Maneuver, Grim Haruspex, Midnight Reaper, Olivia's Wrath, Path to Exile, Preacher of the Schism, Rakdos Signet, Susurian Voidborn, Talisman of Conviction, Talisman of Hierarchy, Talisman of Indulgence, Vein Ripper, Yahenni, Undying Partisan); Trouble in Pairs (draws off opponents' second card, second spell, two-creature attacks; study 022) and Belladonna Took (draws on the second token arrival each turn) placed under the draw engine; the three new duals earn no group; the other adds were placed as they were staged.",
+  "_profile_note": "DRAFT 2026-12-12: drafted by the strategist from the log and the Context; the pilot has not reviewed it. Stress turns are authored conditions, not measured rates.",
+  "kpis": [
+    {
+      "name": "drain",
+      "tier": "primary",
+      "row": "life lost outside combat @T10",
+      "why": "The kill is mostly a pile of drain triggers; the pilot wants the deck 'enforcing non-combat damage'.",
+      "source": "log 007; Context summary"
+    },
+    {
+      "name": "fodder into value",
+      "tier": "secondary",
+      "row": "tokens converted by T8",
+      "why": "The Vampires and tokens are the fuel the converters turn into drain.",
+      "source": "log 007"
+    },
+    {
+      "name": "life gain",
+      "tier": "secondary",
+      "row": "life gained by T8",
+      "why": "Life gain is one of the deck's four words and kept the pilot alive in the win.",
+      "source": "log 008"
+    },
+    {
+      "name": "card flow",
+      "tier": "secondary",
+      "row": "extra cards by T8",
+      "why": "The most repeated complaint is running dry by turn eight to ten.",
+      "source": "log 006; study 022"
+    }
+  ],
+  "guardrails": [
+    {
+      "row": "cards in hand @T8",
+      "why": "The empty hand at turn eight is the failure the draw package exists to stop.",
+      "source": "log 006; Context open question"
+    },
+    {
+      "row": "mulliganed",
+      "why": "A two-land keep after a mulligan was a named mistake.",
+      "source": "log 002"
+    },
+    {
+      "row": "missed drop by T5",
+      "why": "The plan needs its land drops on curve.",
+      "source": "Context: the soft start"
+    },
+    {
+      "row": "interaction affordable @T6",
+      "why": "Protection and removal must be castable by the turn the table swings.",
+      "source": "Context: protection that needs no commander"
+    }
+  ],
+  "stress": [
+    {
+      "kind": "wipe",
+      "turn": 6,
+      "why": "Wipes ended games 001, 002 and 006: 'eating board wipe after board wipe'.",
+      "source": "log 006"
+    },
+    {
+      "kind": "commander_removal",
+      "turn": 6,
+      "why": "Edgar is the table's first target and costs six to bring back.",
+      "source": "log 001"
+    }
+  ]
 }

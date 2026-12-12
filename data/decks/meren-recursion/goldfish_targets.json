@@ -217,5 +217,78 @@
   "_recursion_note_2026_11_06": "Meren's experience and end-step return, declared 2026-11-06 and checked against her text. The pilot half is a stated policy: with a free outlet and Meren out, the smallest non-token fodder creature (not a payoff, engine or outlet) is sacrificed after combat; the end step returns the highest mana value creature card within her experience to the battlefield, otherwise the highest to hand.",
   "model_combos": true,
   "_combos_note": "2026-11-09: the seven three-card infinites (Hogaak + Thrinax/Korozda + an altar or outlet; Ozox + both altars) end the game when assembled with a finisher (a mill/damage line, Meathook out for infinite deaths, Craterhoof in hand for infinite mana); tutors fetch the missing piece.",
-  "_note_2026_11_23": "Re-authored 2026-11-23 on the pilot's word (the V30 diagnosis's open question 2): the drain-plan groups of 2026-09-17 (Starscape Cleric, the single-target drain, the Blood Artist core trio) and the cut cards they named are retired; every name below is in the V30 99. The old 2026-09-17 `_note` is kept as history."
+  "_note_2026_11_23": "Re-authored 2026-11-23 on the pilot's word (the V30 diagnosis's open question 2): the drain-plan groups of 2026-09-17 (Starscape Cleric, the single-target drain, the Blood Artist core trio) and the cut cards they named are retired; every name below is in the V30 99. The old 2026-09-17 `_note` is kept as history.",
+  "_profile_note": "DRAFT 2026-12-12: drafted by the strategist from the log and the Context; the pilot has not reviewed it. Stress turns are authored conditions, not measured rates.",
+  "kpis": [
+    {
+      "name": "big bodies early",
+      "tier": "primary",
+      "row": "turns saved on big bodies",
+      "why": "The deck exists to put its fattest creatures into play turns ahead of their cost.",
+      "source": "Context summary; log 001"
+    },
+    {
+      "name": "experience on time",
+      "tier": "secondary",
+      "row": "experience @T7",
+      "why": "Meren returns bigger cards only as the counters catch up.",
+      "source": "log 001"
+    },
+    {
+      "name": "deaths into tokens",
+      "tier": "secondary",
+      "row": "tokens converted by T8",
+      "why": "Sacrifice outlets are part of the engine.",
+      "source": "Context V23"
+    },
+    {
+      "name": "drain route",
+      "tier": "secondary",
+      "row": "life lost outside combat @T10",
+      "why": "Kokusho, Jarad and the Cutthroat win when combat is blocked.",
+      "source": "Context: the end-step loop"
+    }
+  ],
+  "guardrails": [
+    {
+      "row": "missed drop by T5",
+      "why": "The first game was lost mana starved, missing several land drops.",
+      "source": "log 001"
+    },
+    {
+      "row": "extra cards by T8",
+      "why": "The pilot said there was not enough card draw.",
+      "source": "log 001"
+    },
+    {
+      "row": "stall, 2 in a row",
+      "why": "A dead turn stops the end-step loop and the yard fill.",
+      "source": "Context"
+    },
+    {
+      "row": "interaction affordable @T6",
+      "why": "The deck keeps its answers for when the engine turns on.",
+      "source": "log 001; Context"
+    }
+  ],
+  "stress": [
+    {
+      "kind": "graveyard_exile",
+      "turn": 4,
+      "why": "Graveyard hate is the deck's biggest exposure; the plan is to play from the yard.",
+      "source": "Context; V26"
+    },
+    {
+      "kind": "commander_removal",
+      "turn": 5,
+      "why": "Meren is the engine; Tamiyo's Safekeeping saved her once.",
+      "source": "log 001"
+    },
+    {
+      "kind": "wipe",
+      "turn": 6,
+      "why": "Oliver's table wipes, and the engine creatures die to a sweep.",
+      "source": "log 001"
+    }
+  ]
 }
