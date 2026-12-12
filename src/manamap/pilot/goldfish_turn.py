@@ -108,6 +108,15 @@ from manamap.pilot.goldfish_library import (X_DRAW_MIN, _target_met, keep_rule_p
                                             keepable)
 
 
+#: THE SCRIPTED HITS THIS MODEL CAN TAKE (2026-12-12). A wipe, removal on the commander or
+#: on one permanent, and a counterspell all need a permanent or a spell to LEAVE, and
+#: nothing in this model leaves: an engine registered on arrival is never unregistered.
+#: Until it can, those kinds are declared per deck and reported as not runnable; running
+#: one as a removal of bodies alone would leave every engine working and read as a deck
+#: that shrugs the hit off.
+STRESS_RUNNABLE = frozenset({"graveyard_exile"})
+
+
 def simulate_once(rng, library, commander_cmc, targets, max_turn,
                   model_treasures=False, model_combat=False, model_draw=False,
                   model_sacrifice=False, model_drain=False, model_deaths=None,
@@ -124,8 +133,14 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                   tutor_first=(),
                   commander_recursion=None, combo_lines=None, model_approach=False,
                   track_dragon_colours=False, castable_watch=None,
-                  commander_flash_discount=None):
+                  commander_flash_discount=None, stress=()):
     """One goldfish iteration. Returns a per-iteration result dict.
+
+    `stress` is the scripted hits this game takes (`goldfish_targets.json`'s `stress`,
+    2026-12-12), each a dict with a `kind`. A hit with a `turn` lands BEFORE that turn
+    of ours begins, as if an opponent did it since our last one. Only the kinds in
+    `STRESS_RUNNABLE` do anything; with none given the game is byte-for-byte the one
+    it always was.
 
     `partner` is the second commander of a Partner pair as
     `{cmc, pips, combat, event, grants_lifelink_to}`; it is cast on its own
@@ -942,6 +957,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
     # MEREN (2026-11-06, `model_commander_recursion`): the creature cards in the graveyard, her
     # experience, and what her end step returned. Absent unless declared.
     yard_creatures = []
+    stress_exiled = 0             # cards a scripted graveyard exile took
     experience = 0
     experience_by_turn = []
     recursion_to_battlefield = 0
@@ -1174,6 +1190,18 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
         return sum(1 for col in "WUBRG" if _try(col, set()))
 
     for turn in range(1, max_turn + 1):
+        # A SCRIPTED HIT (2026-12-12), landed since our last turn. GRAVEYARD EXILE: every card
+        # the model holds in our graveyard is gone -- the creature cards (kept only under a
+        # commander-recursion declaration), the instants and sorceries, and with them every
+        # flashback. Nothing on the battlefield moves.
+        for _st in stress:
+            if _st.get("kind") == "graveyard_exile" and _st.get("turn") == turn:
+                stress_exiled += len(yard_creatures) + yard_spells
+                yard_creatures.clear()
+                yard_spell_cards.clear()
+                flashback_yard.clear()
+                granted_flashback.clear()
+                yard_spells = 0
         # A PUMP LASTS ONE TURN. `team_anthem` is permanent and a pump must
         # never join it: a one-turn grant read as a permanent one is this
         # file's documented trap (a saga back face read as a damage doubler,
@@ -7594,6 +7622,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                 target_turns_unassisted[i] = turn
 
     return {
+        **({"stress_exiled": stress_exiled} if stress else {}),
         "first_seven_lands": first_seven_lands,
         "kept_hand_lands": kept_hand_lands,
         "keep_can_act_by_t3": keep_can_act_by_t3,

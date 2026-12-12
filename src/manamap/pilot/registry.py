@@ -120,6 +120,11 @@ PILOT_STEPS = [
      "judgment (rules of thumb, no sim), a package -> the goldfish as one unit, an overhaul "
      "-> forge-deferred; the games each KPI row would need for the ceiling lift, the "
      "coverage, and why. A study keeps it as a fact"),
+    ("stress", "manamap.pilot.stress",
+     "THE DECK'S STRESS TESTS, RUN (2026-12-12): each declared scripted hit played on the "
+     "same seeds as the clean games, its paired cost on the primary, secondary and "
+     "guardrail rows. An authored hit: how the deck takes it, never how often. A kind the "
+     "goldfish cannot land yet is named NOT RUNNABLE, never run as something smaller"),
     ("hunt", "manamap.pilot.hunt",
      "THE HUNT, SCORED ON BREADTH (card-scout's card-searches logged under --hunt NAME): "
      "phrasings, type-only queries, the off-path share, the quota — BROAD or NARROW with "
@@ -425,7 +430,7 @@ _DECK_COMMANDS = {
     "cache-status", "cache-record", "cache-clear", "cache-rebless",
     "cache-snapshot", "cache-rerecord",
     "artist-credits",
-    "model-coverage", "resource-scan", "lane", "hunt", "history", "validate-history", "validate-judgment",
+    "model-coverage", "resource-scan", "lane", "stress", "hunt", "history", "validate-history", "validate-judgment",
     "bracket-check", "deck-combos", "validate-deck-combos", "build-deck", "validate-build", "deck-facts", "deck-audit", "deck-map", "deck-status", "engine-facts", "engine-graph", "validate-engine", "merge-deck-map", "validate-deck-map", "deck-history",
     "mana-analysis", "validate-strategic-frame", "scaffold-targets",
     "validate-diagnosis", "validate-goldfish-targets",
@@ -1661,6 +1666,11 @@ def add_pilot_parser(subparsers):
             cmd.add_argument("--card", default=None, help="show / pin: a card name")
             cmd.add_argument("--checker", default=None, help="record: who checked")
             cmd.add_argument("--model", dest="agent_model", default=None)
+            cmd.add_argument("--json", action="store_true", dest="as_json")
+        if name == "stress":
+            cmd.add_argument("--branch", default=None)
+            cmd.add_argument("--kind", default=None, help="run only this kind of hit")
+            cmd.add_argument("--iterations", type=int, default=None)
             cmd.add_argument("--json", action="store_true", dest="as_json")
         if name == "history":
             cmd.add_argument("--write", action="store_true",

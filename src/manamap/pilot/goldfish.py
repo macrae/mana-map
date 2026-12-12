@@ -1447,7 +1447,7 @@ def run(slug, iterations=None, seed=None, max_turn=None,
         model_treasures=None, model_combat=None, model_draw=None,
         model_sacrifice=None, with_results=False, branch=None, model_discard=None,
         doc=None, quiet=False, targets_override=None, model_colors=None,
-        _band=True, _targets_doc=None):
+        _band=True, _targets_doc=None, stress=None):
     """Run the goldfish simulation for a deck. Returns the metrics document.
 
     `model_treasures` and `model_combat` default to None, meaning READ THE
@@ -2003,7 +2003,8 @@ def run(slug, iterations=None, seed=None, max_turn=None,
                               track_dragon_colours=bool(targets_doc.get("model_dragon_colours")),
                               model_approach=bool(targets_doc.get("model_approach")),
                               castable_watch=_castable_watch,
-                              commander_flash_discount=commander_flash_discount))
+                              commander_flash_discount=commander_flash_discount,
+                              stress=tuple(stress or ())))
             t.advance()
 
     _metrics = aggregate(results, targets, max_turn, model_treasures,

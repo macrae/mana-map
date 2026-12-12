@@ -620,6 +620,27 @@ manamap pilot validate-goldfish-targets <slug>  # the DECLARATION itself: cards 
                                         #   deck's diagnostic.json reads, or null + `gap` (a DECLARED
                                         #   blind spot). Every run says which KPIs are read and
                                         #   which are BLIND, or that none are declared.
+                                        #   + THE PROFILE (2026-12-12): one KPI is `"tier": "primary"`
+                                        #   (the thing the deck wins by; with no tier written, the
+                                        #   first), the rest secondary; `guardrails` is up to four
+                                        #   {row, why} a change must not make worse (never a KPI's
+                                        #   row); `stress` is up to three scripted hits {kind, why}
+                                        #   with a `turn` (wipe, commander_removal, graveyard_exile)
+                                        #   or a `target` (counterspell, permanent_removal).
+                                        #   `net-change` leads with PRIMARY, secondary, then which
+                                        #   GUARDRAILS fell; `deck-branch round` reads a fallen
+                                        #   guardrail as FIX. Reported, never refused.
+manamap pilot stress <slug> [--branch B] [--kind K] [--iterations N] [--json]
+                                        # THE STRESS TESTS, RUN (2026-12-12): each declared hit
+                                        #   played on the same seeds as the clean games; its paired
+                                        #   cost on the primary, secondary and guardrail rows, and
+                                        #   what the hit actually took (mean, median, min, max, the
+                                        #   share of games it found nothing). The hit is AUTHORED:
+                                        #   how the deck takes it, never how often a table deals it.
+                                        #   RUNNABLE today: graveyard_exile. A wipe, removal and a
+                                        #   counterspell need a permanent or spell to LEAVE, which
+                                        #   the goldfish cannot model yet: named NOT RUNNABLE,
+                                        #   never run as something smaller. Nothing is written.
 manamap pilot mana-analysis <slug>      # the mana audit, deterministic — run AFTER goldfish (embeds its figures)
 manamap pilot scenario-facts <slug> [--stack NNN]  # the deterministic brief for ONE scenario
 manamap pilot validate-tutor-guide <slug>   # every fetch target is in this deck

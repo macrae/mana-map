@@ -93,6 +93,26 @@ structural: no blockers, no removal, no interaction. Its verdict on board QUALIT
 evidence — a go-wide refactor it preferred lost 31/400 to 50/400 in Forge because 1/1
 tokens do not connect. That is what a Forge probe is for.
 
+### Stress tests: one scripted hit on the same seeds (2026-12-12)
+
+A deck declares the hits it must take (`stress` in `goldfish_targets.json`, beside its
+primary and secondary KPIs and its guardrails). `manamap pilot stress <slug>` plays the
+clean games and the same games taking one hit, and reads the paired difference on the
+deck's own profile rows. A hit with a `turn` lands before that turn of ours begins.
+
+The hit is authored. "Graveyard exile before turn 4" is a condition the pilot chose, so
+the result is how the deck takes that hit, never how often a table deals it; the report
+also prints what the hit actually took, because a hit that found an empty graveyard cost
+nothing.
+
+| kind | runnable | what it does, or why not |
+|---|---|---|
+| `graveyard_exile` | yes | every card the model holds in our graveyard is gone: the creature cards (kept only under a commander-recursion declaration), the instants and sorceries, every flashback. One-shot, not a Rest in Peace that stays. The model under-fills a graveyard (no self-mill reader), so the hit is a floor on a deck that mills itself |
+| `wipe`, `commander_removal`, `permanent_removal` | no | nothing in the model leaves the battlefield: an engine registered on arrival is never unregistered, and the commander is "out" from the turn it is cast for the rest of the game. Removing the bodies alone would leave every engine working |
+| `counterspell` | no | every cast site resolves its own spell after the one cast door (`_note_cast`), so there is no single place a spell can be cast and not resolve |
+
+`goldfish_turn.STRESS_RUNNABLE` is the list; a kind outside it changes no game.
+
 ## Forge is the probe
 
 `forge-cast-check <slug> --card "<name>"` asks the one question Forge answers better than

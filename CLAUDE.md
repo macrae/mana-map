@@ -154,6 +154,11 @@ manamap pilot card-search --deck <slug> --oracle REGEX     # mine the corpus
 manamap pilot prices <slug> [--branch B] --write            # the list's prices as DATED evidence (prices.json)
 manamap pilot scan-candidates <slug> [--dimension …] --write  # one pass along the deck's axes
 manamap pilot model-coverage <slug>         # what the goldfish cannot see: seen / DARK / invisible
+manamap pilot stress <slug>                 # the deck's declared stress tests: one scripted hit on the same
+                              # seeds, its paired cost on the primary, secondary and guardrail rows
+                              # (`kpis` tiers, `guardrails`, `stress` in goldfish_targets.json). Runnable
+                              # today: graveyard_exile; a wipe, removal and a counterspell are declared
+                              # and named NOT RUNNABLE until the goldfish can make a permanent leave
 manamap pilot refresher <slug>              # before a game night: what changed since the last logged game
 manamap pilot findings                      # what the nightly run found (new sets, unread games,
                               # queue items waiting, outclassed pairs), each with the command that acts

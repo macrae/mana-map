@@ -995,8 +995,20 @@ def run(slug, branch=None, iterations=None, seed=None, quiet=False, keep_games=F
                   iterations=iterations, seed=seed, quiet=quiet, keep_games=keep_games)
 
 
+def _stress_landed(rows):
+    """What a scripted hit actually took, per game (2026-12-12): a hit that found
+    nothing to take cost nothing, and the reader has to see how often that was."""
+    took = sorted(r.get("stress_exiled") or 0 for r in rows)
+    if not took:
+        return None
+    n = len(took)
+    return {"what": "cards exiled from our graveyard", "mean": round(sum(took) / n, 2),
+            "median": took[n // 2], "min": took[0], "max": took[-1],
+            "empty_share": round(sum(1 for t in took if not t) / n, 4)}
+
+
 def run_on(doc, slug, branch=None, iterations=None, seed=None, quiet=False,
-           targets=None, keep_games=False):
+           targets=None, keep_games=False, stress=None):
     """The same reading, taken on a list that need not be on disk.
 
     This is what lets a candidate be judged by SUBSTITUTION — put the card in,
@@ -1018,7 +1030,7 @@ def run_on(doc, slug, branch=None, iterations=None, seed=None, quiet=False,
                        # The band is shaped for the goldfish's own metrics
                        # document, not this one; `deck_branch.champion_reading`
                        # asks for it explicitly, once, where it changes a choice.
-                       _band=False,
+                       _band=False, stress=stress,
                        iterations=iterations or HARNESS["iterations"],
                        seed=seed if seed is not None else HARNESS["seed"],
                        max_turn=HARNESS["max_turn"])
@@ -1058,6 +1070,7 @@ def run_on(doc, slug, branch=None, iterations=None, seed=None, quiet=False,
         # Per-game values for paired comparison — only on request, so the
         # tracked diagnostic.json never carries ten thousand numbers per row.
         **({"_games": per_game(rows)} if keep_games else {}),
+        **({"stress": _stress_landed(rows)} if stress else {}),
         "limits": [
             "No pod, no opponent and no interaction: this measures a DECK, not "
             "a table. It is not a win rate.",
