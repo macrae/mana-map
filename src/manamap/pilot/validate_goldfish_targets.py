@@ -573,8 +573,13 @@ def _validate_stress(doc):
             turn = st.get("turn")
             if isinstance(turn, bool) or not isinstance(turn, int) or not 1 <= turn <= 10:
                 errors.append(f"{tag}: turn must be a whole turn from 1 to 10")
-        elif not str(st.get("target") or "").strip():
-            errors.append(f"{tag}: target is empty — name the spell or permanent it hits")
+        else:
+            if not str(st.get("target") or "").strip():
+                errors.append(f"{tag}: target is empty — name the spell or permanent it hits")
+            turn = st.get("turn")      # optional: the hit waits until this turn
+            if turn is not None and (isinstance(turn, bool) or not isinstance(turn, int)
+                                     or not 1 <= turn <= 10):
+                errors.append(f"{tag}: turn, when given, must be a whole turn from 1 to 10")
         key = (kind, st.get("turn") if needs == "turn" else st.get("target"))
         if key in seen:
             errors.append(f"{tag}: declared twice")

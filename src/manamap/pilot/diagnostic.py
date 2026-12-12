@@ -1033,6 +1033,21 @@ def _stress_landed(rows, stress):
                                       "median": back[len(back) // 2], "min": back[0],
                                       "max": back[-1]}
         return out
+    if kind in ("permanent_removal", "counterspell"):
+        key, what, flag = (("stress_perm_removed_turn", "removed (exiled) once it had been out "
+                            "a turn", "stress_unbracketed") if kind == "permanent_removal" else
+                           ("stress_countered_turn", "countered on its first cast",
+                            "stress_counter_missed"))
+        hit = sorted(r[key] for r in rows if r.get(key) is not None)
+        out = {"what": f"{stress[0].get('target')} {what}",
+               "landed_share": round(len(hit) / n, 4),
+               # games the model could not land the hit faithfully in: any at all and the
+               # report names the test NOT RUNNABLE for this card
+               "unfaithful_share": round(sum(1 for r in rows if r.get(flag)) / n, 4)}
+        if hit:
+            out["turn"] = {"mean": round(sum(hit) / len(hit), 2), "median": hit[len(hit) // 2],
+                           "min": hit[0], "max": hit[-1]}
+        return out
     return None
 
 

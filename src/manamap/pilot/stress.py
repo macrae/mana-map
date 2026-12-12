@@ -19,15 +19,42 @@ import json
 
 from manamap.pilot.common import load_deck_cards
 
-NOT_RUNNABLE = ("the goldfish cannot land this hit yet: it has no way to make one NAMED card "
-                "leave the battlefield or the stack, and a hit run as something smaller would "
-                "read as a deck that shrugs it off")
+NOT_RUNNABLE = ("the goldfish cannot land this kind of hit, and a hit run as something "
+                "smaller would read as a deck that shrugs it off")
+#: kind -> why a game of it could not be landed faithfully (`unfaithful_share` above zero)
+UNFAITHFUL = {
+    "permanent_removal": "{target} was cast at a place in the model that keeps no record of "
+                         "what it set up, so removing it would leave its effects running "
+                         "({share:.1%} of games)",
+    "counterspell": "the model resolves {target} at a cast site that cannot take a counter "
+                    "yet, so the spell would have resolved anyway ({share:.1%} of games)",
+}
+
+
+def target_problem(st, doc):
+    """Why a hit that names a card cannot be aimed at this list, or None."""
+    kind, target = st.get("kind"), st.get("target")
+    if kind not in ("permanent_removal", "counterspell"):
+        return None
+    card = next((c for c in doc.get("cards") or [] if c.get("name") == target), None)
+    if card is None:
+        return f"{target} is not in this list"
+    tl = card.get("type_line") or ""
+    if "Land" in tl.split("—")[0]:
+        return f"{target} is a land: it is not cast, and the model never loses a land"
+    if kind == "permanent_removal":
+        if card.get("is_commander"):
+            return f"{target} is the commander: declare commander_removal, which pays the tax"
+        if "Instant" in tl or "Sorcery" in tl:
+            return f"{target} is not a permanent: declare a counterspell on it"
+    return None
 
 
 def label(st):
     kind = (st.get("kind") or "?").replace("_", " ")
     if st.get("turn"):
-        kind += (f" from turn {st['turn']}" if st.get("kind") == "commander_removal"
+        kind += (f" from turn {st['turn']}"
+                 if st.get("kind") in ("commander_removal", "permanent_removal", "counterspell")
                  else f" before turn {st['turn']}")
     if st.get("target"):
         kind += f" on {st['target']}"
@@ -68,12 +95,21 @@ def run(slug, branch=None, iterations=None, seed=None, only=None):
         if st.get("kind") not in STRESS_RUNNABLE:
             test.update(runnable=False, why=NOT_RUNNABLE)
             continue
+        problem = target_problem(st, doc)
+        if problem:
+            test.update(runnable=False, why=problem)
+            continue
         if base is None:
             base = diagnostic.run_on(doc, slug, branch=branch, iterations=iterations,
                                      seed=seed, quiet=True, keep_games=True)
             out["harness"] = base["harness"]
         hit = diagnostic.run_on(doc, slug, branch=branch, iterations=iterations, seed=seed,
                                 quiet=True, keep_games=True, stress=[st])
+        landed = hit.get("stress") or {}
+        if landed.get("unfaithful_share"):
+            test.update(runnable=False, why=UNFAITHFUL[st["kind"]].format(
+                target=st.get("target"), share=landed["unfaithful_share"]))
+            continue
         table = {r["measure"]: r for r in net_change.compare_readings(base, hit)}
         test.update(runnable=True, landed=hit.get("stress"), rows=[
             {"tier": tier, "row": row,
@@ -126,8 +162,17 @@ def text(out):
                 lines.append(f"    recast in {ld['recast_share']:.0%} of those games, "
                              f"{b['median']} turn(s) later at the median (mean {b['mean']}, "
                              f"{b['min']} to {b['max']}), paying two more")
-            elif ld.get("landed_share"):
+            elif ld.get("landed_share") and t["hit"].get("kind") == "commander_removal":
                 lines.append("    never recast by the last turn")
+            if "landed_share" in ld and not ld["landed_share"]:
+                lines.append("    THE HIT NEVER LANDED: the model never had it to hit in these "
+                             "games, so the rows below show no cost for that reason alone")
+            if t["hit"].get("kind") == "permanent_removal":
+                lines.append("    an exile: no death trigger; what it had already made stays; "
+                             "nothing is cast in response")
+            elif t["hit"].get("kind") == "counterspell":
+                lines.append("    the cast still counts and the mana is spent; the card goes to "
+                             "the graveyard; nothing is cast in response")
         lines.append(f"    {'':<10} {'row':<32} {'clean':>8} {'hit':>8} {'cost':>9}   read")
         for r in t["rows"]:
             if r.get("absent"):

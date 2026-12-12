@@ -639,9 +639,16 @@ manamap pilot stress <slug> [--branch B] [--kind K] [--iterations N] [--json]
                                         #   how the deck takes it, never how often a table deals it.
                                         #   RUNNABLE today: graveyard_exile, commander_removal (the
                                         #   recast pays two more), wipe (every creature and what it
-                                        #   was doing; nothing cast in response). Removal of one
-                                        #   NAMED permanent and a counterspell are named NOT RUNNABLE,
-                                        #   never run as something smaller. Nothing is written.
+                                        #   was doing; nothing cast in response), permanent_removal
+                                        #   (one NAMED permanent, exiled once it has been out a turn,
+                                        #   with everything it set up) and counterspell (one NAMED
+                                        #   spell's first cast: it counts and does not resolve).
+                                        #   The two that name a card are runnable CARD BY CARD: a
+                                        #   target the model cannot hit faithfully (today, any
+                                        #   counterspell target but Approach of the Second Sun) is
+                                        #   named NOT RUNNABLE with the reason, never run as
+                                        #   something smaller. `turn` is optional on both.
+                                        #   Nothing is written.
 manamap pilot mana-analysis <slug>      # the mana audit, deterministic — run AFTER goldfish (embeds its figures)
 manamap pilot scenario-facts <slug> [--stack NNN]  # the deterministic brief for ONE scenario
 manamap pilot validate-tutor-guide <slug>   # every fetch target is in this deck

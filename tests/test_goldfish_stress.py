@@ -3,8 +3,9 @@
 The pilot: "ways to measure some aspect of counter spells, removal, interaction". A deck
 declares the hits it must take (`goldfish_targets.json`'s `stress`); `manamap pilot stress`
 plays each and reads its cost on the deck's own profile rows. The first hit the model can
-land was a graveyard exile, then removal of the commander, then a wipe; a kind it cannot land
-yet is named, never run as something less.
+land was a graveyard exile, then removal of the commander, then a wipe, then removal of one
+named permanent and a counterspell on one named spell; a hit it cannot land faithfully on a
+given card is named, never run as something less.
 """
 
 import json
@@ -63,12 +64,16 @@ def test_a_game_that_takes_no_hit_is_the_game_it_always_was():
     assert _without_the_count(late) == clean
 
 
-def test_a_kind_the_model_cannot_land_changes_no_game():
-    """A counterspell is declared, not run: a kind outside STRESS_RUNNABLE leaves the game
-    alone."""
-    assert {"graveyard_exile", "commander_removal", "wipe"} <= STRESS_RUNNABLE
-    assert "counterspell" not in STRESS_RUNNABLE
-    assert _without_the_count(_games([{"kind": "counterspell", "target": "Echo"}])) == _games()
+def test_a_counter_the_cast_site_cannot_take_is_flagged_and_changes_no_game():
+    """The wheel is resolved by a site that does not ask whether it was countered: the game
+    says so, and is otherwise the game it was. PROVED RED by never raising the flag."""
+    assert {"graveyard_exile", "commander_removal", "wipe", "permanent_removal",
+            "counterspell"} <= STRESS_RUNNABLE
+    hit = _games([{"kind": "counterspell", "target": "Echo"}])
+    assert any(g["stress_counter_missed"] for g in hit)
+    assert all(g["stress_counter_missed"] for g in hit if g["stress_countered_turn"])
+    assert _without_the_count(hit) == _games()
+    assert _without_the_count(_games([{"kind": "bolt from the blue"}])) == _games()
 
 
 def _stress(data, *argv):
@@ -120,6 +125,8 @@ def test_the_label_says_when_and_what():
     assert stress.label({"kind": "graveyard_exile", "turn": 4}) == "graveyard exile before turn 4"
     assert stress.label({"kind": "counterspell", "target": "Wheel of Fortune"}) == \
         "counterspell on Wheel of Fortune"
+    assert stress.label({"kind": "permanent_removal", "turn": 6, "target": "Altar"}) == \
+        "permanent removal from turn 6 on Altar"
 
 
 # ── Removal of the commander ────────────────────────────────────────────────
@@ -255,3 +262,129 @@ def test_a_wipe_takes_the_commander_with_the_board():
         assert h["stress_wipe_cards"] == 0                                 # counted apart
         lost = [a - b for a, b in zip(c["total_damage_by_turn"], h["total_damage_by_turn"])]
         assert lost[4] == 3 and sum(lost) == 3                             # one summoning-sick turn
+
+
+# ── Removal of one named permanent ──────────────────────────────────────────
+
+def _named_pinger_games(hits=(), iterations=400):
+    """Twelve pingers, each its own card, and four wheels: one of them can be named."""
+    library, _ = goldfish.build_library({"cards": [
+        _c("Echo", WHEEL, 3, "Sorcery", quantity=4),
+        *[_c(f"Pinger {i}", PING, 1, "Artifact") for i in range(12)],
+        _c("Wastes", "({T}: Add {C}.)", 0, "Basic Land", quantity=83)]})
+    rng = random.Random(7)
+    return [goldfish.simulate_once(rng, library, 99, [], 10, model_draw=True,
+                                   model_discard=True, model_combat=True, stress=tuple(hits))
+            for _ in range(iterations)]
+
+
+def test_a_removed_permanent_stops_doing_what_it_did():
+    """PROVED RED by removing the card and leaving its ledger: the artifact is gone and
+    keeps pinging. A game that never cast it is the game it was."""
+    hits = [{"kind": "permanent_removal", "turn": 4, "target": "Pinger 0"}]
+    clean, hit = _named_pinger_games(), _named_pinger_games(hits)
+    landed = fell = 0
+    for c, h in zip(clean, hit):
+        assert not h["stress_unbracketed"]
+        at = h["stress_perm_removed_turn"]
+        if at is None:
+            assert _without_the_count([h]) == [c]
+            continue
+        landed += 1
+        assert at >= 4
+        assert h["event_damage_by_turn"][:at - 1] == c["event_damage_by_turn"][:at - 1]
+        assert sum(h["event_damage_by_turn"]) <= sum(c["event_damage_by_turn"])
+        fell += sum(h["event_damage_by_turn"]) < sum(c["event_damage_by_turn"])
+    assert landed >= 20 and fell >= 20      # a game with no later discard loses nothing
+
+
+def _named_artist_games(hits=None):
+    doc = {"cards": [dict(_c("Boss", "", 9, "Legendary Creature — Shark"),
+                          power="3", toughness="3", is_commander=True),
+                     *[dict(_c(f"Artist {i}", DIES, 2, "Creature — Vampire"),
+                            power="1", toughness="1") for i in range(30)],
+                     _c("Wastes", "({T}: Add {C}.)", 0, "Basic Land", quantity=69)]}
+    flags = {"model_combat": True, "model_draw": True, "model_discard": True,
+             "model_sacrifice": True, "model_drain": True, "targets": []}
+    return goldfish.run("x", iterations=200, seed=3, quiet=True, _band=False, doc=doc,
+                        _targets_doc=flags, with_results=True, stress=hits)["_results"]
+
+
+def test_a_removed_creature_leaves_without_dying():
+    """An exile: the body goes and no death is paid. PROVED RED by leaving its row on the
+    battlefield."""
+    hits = [{"kind": "permanent_removal", "turn": 5, "target": "Artist 0"}]
+    clean, hit = _named_artist_games(), _named_artist_games(hits)
+    landed = 0
+    for c, h in zip(clean, hit):
+        assert not any(h["drain_by_turn"])
+        at = h["stress_perm_removed_turn"]
+        if at is None:
+            continue
+        landed += 1
+        lost = [a - b for a, b in zip(c["board_power_by_turn"], h["board_power_by_turn"])]
+        assert lost[:at - 1] == [0] * (at - 1) and lost[at - 1:] == [1] * (11 - at)
+    assert landed >= 20
+
+
+def test_a_hit_aimed_at_the_wrong_card_says_why():
+    doc = {"cards": [dict(_c("Boss", "", 2, "Legendary Creature — Shark"), is_commander=True),
+                     _c("Echo", WHEEL, 3, "Sorcery"), _c("Pinger", PING, 1, "Artifact"),
+                     _c("Wastes", "", 0, "Basic Land")]}
+    aim = lambda kind, target: stress.target_problem({"kind": kind, "target": target}, doc)  # noqa: E731
+    assert aim("permanent_removal", "Pinger") is None and aim("counterspell", "Echo") is None
+    assert "not in this list" in aim("permanent_removal", "Sol Ring")
+    assert "commander_removal" in aim("permanent_removal", "Boss")
+    assert "counterspell" in aim("permanent_removal", "Echo")
+    assert "land" in aim("counterspell", "Wastes")
+    assert stress.target_problem({"kind": "wipe", "turn": 5}, doc) is None
+
+
+# ── A counterspell ──────────────────────────────────────────────────────────
+
+SUN = ("If this spell was cast from your hand and you've cast another spell named Approach of "
+       "the Second Sun this game, you win the game. Otherwise, put Approach of the Second Sun "
+       "into its owner's library seventh from the top and you gain 7 life.")
+
+
+def _sun_games(hits=(), iterations=200):
+    """Thirty copies for five mana: the first is cast on turn five, the second wins on six."""
+    library, _ = goldfish.build_library({"cards": [
+        _c("Approach of the Second Sun", SUN, 5, "Sorcery", quantity=30),
+        _c("Wastes", "({T}: Add {C}.)", 0, "Basic Land", quantity=69)]})
+    rng = random.Random(7)
+    return [goldfish.simulate_once(rng, library, 99, [], 10, model_approach=True,
+                                   stress=tuple(hits)) for _ in range(iterations)]
+
+
+def _counter(**when):
+    return [dict({"kind": "counterspell", "target": "Approach of the Second Sun"}, **when)]
+
+
+def test_a_countered_spell_was_still_cast():
+    """The first cast is countered and counts: the second copy wins on the turn it would
+    have. PROVED RED by not counting the countered cast: the win needs a third copy."""
+    clean, hit = _sun_games(), _sun_games(_counter())
+    wins = 0
+    for c, h in zip(clean, hit):
+        assert not h["stress_counter_missed"]
+        assert h["stress_countered_turn"] == c["approach_first_turn"]
+        if c["approach_win_turn"] is not None:
+            wins += 1
+            assert h["approach_win_turn"] == c["approach_win_turn"]
+    assert wins >= 50
+
+
+def test_a_countered_spell_does_not_resolve():
+    """Held until turn six, the counter lands on the cast that would have won. PROVED RED
+    by letting the site resolve it: the game is won on the countered cast."""
+    clean, hit = _sun_games(), _sun_games(_counter(turn=6))
+    checked = 0
+    for c, h in zip(clean, hit):
+        if c["approach_first_turn"] is None or c["approach_win_turn"] is None \
+                or not c["approach_first_turn"] < 6 <= c["approach_win_turn"]:
+            continue
+        checked += 1
+        assert h["stress_countered_turn"] == c["approach_win_turn"]
+        assert h["approach_win_turn"] is None or h["approach_win_turn"] > c["approach_win_turn"]
+    assert checked >= 50

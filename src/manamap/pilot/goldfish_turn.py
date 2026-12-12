@@ -108,15 +108,20 @@ from manamap.pilot.goldfish_library import (X_DRAW_MIN, _target_met, keep_rule_p
                                             keepable)
 
 
-#: THE SCRIPTED HITS THIS MODEL CAN TAKE (2026-12-12). Removal of one chosen permanent and a
-#: counterspell need a NAMED card or spell to leave, and the model cannot do that yet: those
-#: kinds are declared per deck and reported as not runnable. The COMMANDER can leave: what
+#: THE SCRIPTED HITS THIS MODEL CAN TAKE (2026-12-12). The COMMANDER can leave: what
 #: it registers goes through one door (`_commander_arrives`) and is undone in the hit. A
 #: WIPE can land: while one is declared every creature card's arrival is bracketed and what
 #: it registered is kept as its ledger (`_led_open`), so the wipe removes the bodies AND
 #: what they were doing. Removing the bodies alone would leave every engine working and
-#: read as a deck that shrugs the hit off.
-STRESS_RUNNABLE = frozenset({"graveyard_exile", "commander_removal", "wipe"})
+#: read as a deck that shrugs the hit off. ONE NAMED PERMANENT can leave the same way: its
+#: arrivals are bracketed and its ledger undone, and a game that cast it at a site with no
+#: bracket says so (`stress_unbracketed`), which the report reads as NOT RUNNABLE for that
+#: card. A COUNTERSPELL lands on a named spell's first cast from the declared turn: the cast
+#: counts (the mana is spent, cast triggers fire, the card goes to the graveyard) and nothing
+#: resolves. Only a cast site that asks `_countered` can take one; a target cast anywhere
+#: else is flagged (`stress_counter_missed`) and reported NOT RUNNABLE, never run as a miss.
+STRESS_RUNNABLE = frozenset({"graveyard_exile", "commander_removal", "wipe",
+                             "permanent_removal", "counterspell"})
 
 
 def simulate_once(rng, library, commander_cmc, targets, max_turn,
@@ -983,6 +988,20 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
     stress_wipe_cards = None
     stress_wipe_tokens = None
     stress_carry = None
+    # ONE NAMED PERMANENT REMOVED, and A COUNTERSPELL on one named spell: the turn the
+    # permanent first arrived, the turn it left, whether any cast of it went through a site
+    # that keeps no ledger; the turn the counter landed, the cast it is waiting to stop, and
+    # whether a site resolved the spell without asking.
+    perm_targets = frozenset(_s.get("target") for _s in stress
+                             if _s.get("kind") == "permanent_removal")
+    counter_hit = next((_s for _s in stress if _s.get("kind") == "counterspell"), None)
+    stress_perm_out_turn = None
+    stress_perm_removed_turn = None
+    stress_perm_rowed = False     # it has had a body on the battlefield
+    stress_unbracketed = False
+    stress_countered_turn = None
+    stress_counter_missed = False
+    counter_live = None
     partner_tax = 0
     partner_first_turn = None
     experience = 0
@@ -1232,8 +1251,9 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                  "discard_tutors": own_deaths["discard_tutors"], "makers": own_deaths["makers"]}
     LED_NAMES = tuple(LED_LISTS)
     LATCH_INTS = ("free_sac", "attack_enabler", "hand_limit", "discard_top", "costed_outlet")
-    led_on = any(_s.get("kind") == "wipe" for _s in stress)
-    led_stack = []                # [card, snapshot or None while suspended, depth, creature?]
+    wipe_on = any(_s.get("kind") == "wipe" for _s in stress)
+    led_on = wipe_on or bool(perm_targets)
+    led_stack = []                # [card, snapshot or None while suspended, depth, kept?, wipe takes it?]
     creature_ledgers = []
 
     def _led_snap():
@@ -1243,7 +1263,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                 [latch_src[_k] for _k in LATCH_INTS],
                 [id(_x) for _x in sources])
 
-    def _led_store(a):
+    def _led_store(a, card=None, wiped=True):
         b = _led_snap()
         lists = [(_n, LED_LISTS[_n][_la:]) for _n, _la in zip(LED_NAMES, a[0])
                  if len(LED_LISTS[_n]) > _la]
@@ -1262,20 +1282,45 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             srcs = [(_o, _c - _was.get(_i, 0)) for _i, (_o, _c) in _now.items()
                     if _i not in _gated and _c > _was.get(_i, 0)]
         if lists or srcs or any(adds) or any(latch) or any(_m != 1 for _m in muls):
-            creature_ledgers.append((lists, adds, muls, latch, srcs))
+            creature_ledgers.append((lists, adds, muls, latch, srcs, card, wiped))
 
-    def _led_open(card, force=False):
+    def _led_open(card, force=False, arrive=True):
+        nonlocal stress_perm_out_turn
         if not led_on:
             return
-        creature = force or (card is not None and "Creature" in (card.get("type_line") or ""))
+        wiped = wipe_on and (force or (card is not None
+                                       and "Creature" in (card.get("type_line") or "")))
+        named = card is not None and card.get("name") in perm_targets
+        if named and arrive and stress_perm_out_turn is None:
+            stress_perm_out_turn = turn
+        creature = wiped or named
         top = led_stack[-1] if led_stack else None
         if top is not None and creature and not force and top[3] and top[0] is card:
             top[2] += 1               # the same card, one door inside another: one ledger
             return
         if top is not None and top[3] and top[1] is not None:
-            _led_store(top[1])
+            _led_store(top[1], top[0], top[4])
             top[1] = None
-        led_stack.append([card, _led_snap() if creature else None, 0, creature])
+        led_stack.append([card, _led_snap() if creature else None, 0, creature, wiped])
+
+    def _led_iter(card, key):
+        """One pass of an inline cast loop: whatever this card registers before the loop
+        moves on is its ledger. Opening it is not an arrival; the cast is (`_note_cast`)."""
+        if not led_on:
+            return
+        if led_stack and led_stack[-1][0] is card and len(led_stack[-1]) > 5 \
+                and led_stack[-1][5] == key:
+            return                    # the same card again (a list that names it twice)
+        _led_iter_end(key)
+        _n = len(led_stack)
+        _led_open(card, arrive=False)
+        if len(led_stack) > _n:
+            led_stack[-1].append(key)
+
+    def _led_iter_end(key):
+        if led_on and led_stack and len(led_stack[-1]) > 5 and led_stack[-1][5] == key:
+            led_stack[-1][2] = 0
+            _led_close()
 
     def _led_close():
         if not led_on:
@@ -1286,7 +1331,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             return
         led_stack.pop()
         if top[3]:
-            _led_store(top[1])
+            _led_store(top[1], top[0], top[4])
         if led_stack and led_stack[-1][3]:
             led_stack[-1][1] = _led_snap()
 
@@ -2356,11 +2401,36 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             draw_n(held)
 
         def _note_cast(card, from_yard=False):
+            nonlocal stress_unbracketed, stress_countered_turn, stress_counter_missed
+            nonlocal counter_live
+            if counter_live is not None:      # the last site resolved a countered spell
+                stress_counter_missed = True
+                counter_live = None
+            # A NAMED PERMANENT THAT IS NOT A CREATURE registers inline at its cast site: if
+            # that site opened no ledger for it, what it registers there cannot be undone.
+            if perm_targets and card.get("name") in perm_targets \
+                    and "Creature" not in (card.get("type_line") or "") \
+                    and not (led_stack and led_stack[-1][0] is card):
+                stress_unbracketed = True
             _led_open(card)
             try:
                 return _note_cast_in(card, from_yard)
             finally:
                 _led_close()
+                if counter_hit is not None and stress_countered_turn is None \
+                        and card.get("name") == counter_hit.get("target") \
+                        and turn >= counter_hit.get("turn", 1):
+                    stress_countered_turn = turn
+                    counter_live = card
+
+        def _countered(card):
+            """Whether the cast just noted was countered: the site skips everything the
+            spell would have done on resolving. Asked once, straight after `_note_cast`."""
+            nonlocal counter_live
+            if counter_live is card:
+                counter_live = None
+                return True
+            return False
 
         def _note_cast_in(card, from_yard=False):
             """EVERY cast goes through here: the card leaves hand, the spell
@@ -3849,6 +3919,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             for card in [c for c in hand if (c["window"]["static_extra"] or c["window"]["fruition"]
                                             or c["window"]["folio"] or c["window"]["scroll_rack"])
                          and not c["is_land"]]:
+                _led_iter(card, 1)
                 if spend(reduced_cost(card, reductions, chosen_type, pip_reductions), reduced_pips(card, pip_reductions, chosen_type)):
                     _note_cast(card)
                     battlefield_pips.append(card["pips"])
@@ -3856,6 +3927,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                     battlefield_mv.append(card["cmc"])
                     battlefield_rooms.append(None)
                     _register_statics(card)
+            _led_iter_end(1)
             # HOLD FOR THE WINDOW (the pilot's call, 2026-11-23): once Heliod is flipped and
             # Approach is in hand or a line can reach it this cycle, the main phase casts nothing
             # that costs mana; it waits for the last opponent's end step.
@@ -4023,10 +4095,13 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
         # away a good hand every turn from turn four, forever, and reports it
         # as card advantage. `_fire_engine_wheels` below is the loop.
 
-        def _combo_finishes(ln):
+        def _combo_finishes(ln, landing=False):
             """Whether an assembled line ends the game: it mills, damages or drains by itself;
             it makes infinite deaths with a death-drain payoff out (The Meathook Massacre); or
-            it makes infinite mana with an X team pump in hand to cast (Craterhoof)."""
+            it makes infinite mana with an X team pump in hand to cast (Craterhoof).
+            `landing` is the kill site asking: a scripted counterspell waiting on Approach
+            lands on the line's first cast of it, and that route does not finish."""
+            nonlocal stress_countered_turn, approach_first_turn, yard_spells
             _p = " | ".join(ln["produces"]).lower()
             if any(f in _p for f in ("infinite mill", "infinite damage", "infinite lifeloss",
                                      "infinite life loss")):
@@ -4044,7 +4119,20 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                 return True
             if model_approach and "infinite card draw" in _p and "mana" in _p \
                     and any(c["approach"] for c in hand + deck):
-                return True
+                _ap_c = next(c for c in hand + deck if c["approach"])
+                if not (landing and counter_hit is not None and stress_countered_turn is None
+                        and _ap_c.get("name") == counter_hit.get("target")
+                        and turn >= counter_hit.get("turn", 1)):
+                    return True
+                stress_countered_turn = turn
+                for _ap_l in (hand, deck):
+                    _ap_i = next((i for i, c in enumerate(_ap_l) if c is _ap_c), None)
+                    if _ap_i is not None:
+                        del _ap_l[_ap_i]
+                yard_spells += 1
+                yard_spell_cards.append(_ap_c)
+                if approach_first_turn is None:
+                    approach_first_turn = turn
             return "infinite" in _p and "mana" in _p and any(
                 (c.get("own_death") or {}).get("team_pump_x") for c in hand)
 
@@ -4232,11 +4320,13 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             for card in sorted((c for c in hand if c["reduces"] and c["bodies"] == 0
                                 and c["produces"] == 0),
                                key=lambda c: c["cmc"]):
+                _led_iter(card, 2)
                 if card not in hand:      # a free cast's discard took it
                     continue
                 if spend(reduced_cost(card, reductions, chosen_type, pip_reductions), reduced_pips(card, pip_reductions, chosen_type)):
                     reductions.append(card["reduces"])
                     _note_cast(card)
+            _led_iter_end(2)
 
             # AN ETB PAYOFF THAT IS NOT A BODY falls through every other loop —
             # Dragon Tempest is an enchantment with `bodies` 0 and `produces` 0, so
@@ -4267,6 +4357,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                                              # Chandra's Ignition needs a body to aim.
                                              c["combat"]["spell_damage_greatest_power"] and battlefield))),
                                    key=lambda c: c["cmc"]):
+                    _led_iter(card, 3)
                     if card not in hand:      # a free cast's discard took it
                         continue
                     if spend(reduced_cost(card, reductions, chosen_type, pip_reductions), reduced_pips(card, pip_reductions, chosen_type)):
@@ -4285,10 +4376,12 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                         _note_cast(card)
                         _register_wheel(card)
                         _register_statics(card)
+                _led_iter_end(3)
 
             # LAND-RAMP SPELLS (2026-11-28), cheapest first, beside the rocks: each land it finds
             # enters (tapped, so it pays from next turn) or goes to hand.
             for card in sorted((c for c in hand if c["land_ramp"]), key=lambda c: c["cmc"]):
+                _led_iter(card, 4)
                 if card not in hand:
                     continue
                 if not any(c["is_land"] for c in deck):
@@ -4308,9 +4401,11 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                             break
                         hand.append(_got)
                     _note_cast(card)
+            _led_iter_end(4)
             # Cast rocks cheapest-first; they produce starting next turn.
             for card in sorted((c for c in hand if c["produces"] > 0 or c["land_mana_bonus"]),
                                key=lambda c: c["cmc"]):
+                _led_iter(card, 5)
                 if card not in hand:      # a free cast's discard took it
                     continue
                 if spend(reduced_cost(card, reductions, chosen_type, pip_reductions), reduced_pips(card, pip_reductions, chosen_type)):
@@ -4367,6 +4462,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                     _register_wheel(card)
                     _register_statics(card)
                     _led_close()
+            _led_iter_end(5)
 
             # Cast tutors before bodies: a tutor is a setup spell, and it competes
             # for the same mana. Previously tutors had bodies=0 and produces=0, so
@@ -4376,6 +4472,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                             and "Creature" not in (c.get("type_line") or ""))
             for card in sorted((c for c in hand if c["tutor"] or _loader_spell(c)),
                                key=lambda c: c.get("tutor_cmc") or c["cmc"]):
+                _led_iter(card, 6)
                 if card not in hand:      # a free cast's discard took it
                     continue
                 # ENTOMB AND BURIED ALIVE PUT THE CARD IN THE GRAVEYARD (2026-11-07), under
@@ -4447,6 +4544,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                         deck.insert(0, _got)
                     else:
                         hand.append(_got)
+            _led_iter_end(6)
 
             # SURVIVAL OF THE FITTEST AND FAUNA SHAMAN (2026-11-07): a stated policy -- discard the
             # biggest creature card in hand (into the graveyard, for the reanimation below and
@@ -4496,6 +4594,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                 for card in sorted((c for c in hand if (c.get("yard") or {}).get("reanimate")
                                     and "Creature" not in (c.get("type_line") or "")),
                                    key=lambda c: c["cmc"]):
+                    _led_iter(card, 7)
                     _yd = card["yard"]
                     _fits = [c for c in yard_creatures
                              if (_yd.get("reanimate_max_mv") is None
@@ -4533,6 +4632,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                         _enter_by(_tgt, "reanimate")
                         if card["yard"]["temporary"]:
                             own_deaths["temp"].append(_tgt)
+                _led_iter_end(7)
 
             # A permanent that grants an ADDITIONAL COMBAT PHASE is neither a rock,
             # a tutor nor a body, so the resource-only loop never cast it at all --
@@ -4545,6 +4645,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                                     and (c["combat"]["extra_combat_cost"] is not None
                                          or c["combat"]["extra_combat_free"])),
                                    key=lambda c: c["cmc"]):
+                    _led_iter(card, 8)
                     if card not in hand:      # a free cast's discard took it
                         continue
                     if spend(card["cmc"], card["pips"]):
@@ -4555,6 +4656,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                             extra_combat_costs.append(card["combat"]["extra_combat_cost"])
                         else:
                             extra_combat_free += 1
+                _led_iter_end(8)
 
             # A TREASURE MULTIPLIER IS NEITHER A ROCK, A TUTOR NOR A BODY — the
             # same hole Aggravated Assault fell through two loops up. `bodies` is
@@ -4571,6 +4673,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                                     and not c["tutor"]
                                     and (c["treasure_doubler"] or c["treasure_bonus"])),
                                    key=lambda c: c["cmc"]):
+                    _led_iter(card, 9)
                     if card not in hand:      # a free cast's discard took it
                         continue
                     if not spend(card["cmc"], card["pips"]):
@@ -4582,6 +4685,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                         treasure_multiplier *= 2
                     if card["treasure_bonus"]:
                         treasure_bonus += 1
+                _led_iter_end(9)
 
             # A DRAW SPELL IS NEITHER A ROCK, A TUTOR, A BODY NOR AN ETB PAYOFF —
             # the fifth card to fall through every loop here, after Aggravated
@@ -4675,6 +4779,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                     # THE LOOP WALKS A SNAPSHOT OF THE HAND, and a wheel cast two
                     # iterations ago emptied it: a card that has since been
                     # discarded is not here to cast.
+                    _led_iter(card, 10)
                     if card not in hand:
                         continue
                     # A LOOT WAITS FOR A PAYOFF, unless it is digging (2026-11-04). A spell whose
@@ -4698,6 +4803,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                         continue
                     _note_cast(card)
                     _resolve_draw(card)
+                _led_iter_end(10)
 
             # A SPELL THAT COSTS A BODY (2026-11-24, Deadly Dispute, Village Rites). A STATED
             # POLICY: cast only with a creature token to pay, a summoning-sick one first (it could
@@ -4706,6 +4812,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             if model_sacrifice:
                 for card in sorted((c for c in hand if c["sac_cost_spell"] and not c["is_land"]),
                                    key=lambda c: reduced_cost(c, reductions, chosen_type)):
+                    _led_iter(card, 11)
                     _toks = [i for i, e in enumerate(battlefield) if e[4]]
                     if card not in hand or not _toks:
                         continue
@@ -4726,6 +4833,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                         draw_n(card["sac_cost_spell"]["draw"])
                     if model_treasures:
                         treasures += card["sac_cost_spell"]["treasure"]
+                _led_iter_end(11)
 
             # DISCOVER, THE FLOOR. A discover spell is not a body, a draw, a pump or
             # a storm card, so until this loop it fell through every loop above and
@@ -4742,12 +4850,14 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             # a floor, and labelled one in docs/simulation.md.
             for card in sorted((c for c in hand if c["discover_n"]),
                                key=lambda c: -reduced_cost(c, reductions, chosen_type)):
+                _led_iter(card, 12)
                 if card not in hand:
                     continue
                 if not spend(reduced_cost(card, reductions, chosen_type, pip_reductions), reduced_pips(card, pip_reductions, chosen_type)):
                     continue
                 _note_cast(card)
                 _resolve_discover(card)
+            _led_iter_end(12)
 
             # STORM. A copy for each spell cast BEFORE it this turn — so the spell
             # count IS the card, and until this commit there was no count to read.
@@ -4763,6 +4873,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             # Storm-Kiln Artist turns a five-copy Grapeshot into five more Treasures.
             for card in sorted((c for c in hand if c["spell_count"]["storm"]),
                                key=lambda c: -reduced_cost(c, reductions, chosen_type)):
+                _led_iter(card, 13)
                 if card not in hand:
                     continue
                 sc = card["spell_count"]
@@ -4773,6 +4884,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                 copies = spells_cast_this_turn      # the count BEFORE this cast
                 _note_cast(card)                    # ...which this then increments
                 _resolve_storm(card, copies)
+            _led_iter_end(13)
 
             # A PUMP SPELL IS NOT A BODY, A DRAW, A TUTOR OR A ROCK — so it fell
             # through every loop above, which is why Haze of Rage and every other
@@ -4787,12 +4899,14 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             if model_combat and battlefield:
                 for card in sorted((c for c in hand if _pump_castable(c)),
                                    key=lambda c: -reduced_cost(c, reductions, chosen_type)):
+                    _led_iter(card, 14)
                     if card not in hand:
                         continue
                     if not spend(reduced_cost(card, reductions, chosen_type, pip_reductions), reduced_pips(card, pip_reductions, chosen_type)):
                         continue
                     _note_cast(card)
                     _resolve_pump(card)
+                _led_iter_end(14)
 
             # A PERMANENT THAT ONLY DRAINS WAS NEVER CAST AT ALL.
             #
@@ -4977,6 +5091,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                     or model_discard or model_combat:
                 for card in sorted((c for c in hand if _engine_permanent(c)),
                                    key=lambda c: reduced_cost(c, reductions, chosen_type)):
+                    _led_iter(card, 15)
                     if card not in hand:      # a free cast's discard took it
                         continue
                     if not spend(reduced_cost(card, reductions, chosen_type, pip_reductions),
@@ -5151,6 +5266,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                         combat_engines.append(cb_)
                     if model_combat and cb_["equip_cost"] is not None:
                         equipment_out.append(cb_)
+                _led_iter_end(15)
 
             # A NONCREATURE ANTHEM IS CAST WHEN THERE IS A BOARD FOR IT, taught in the
             # same commit as the channel (the never-cast class, a ninth time): it
@@ -5161,6 +5277,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                                     and not c["combat"]["is_creature"]
                                     and c["combat"]["static_lord"]),
                                    key=lambda c: reduced_cost(c, reductions, chosen_type)):
+                    _led_iter(card, 16)
                     if card not in hand:      # a free cast's discard took it
                         continue
                     if not spend(reduced_cost(card, reductions, chosen_type, pip_reductions), reduced_pips(card, pip_reductions, chosen_type)):
@@ -5175,6 +5292,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                     static_anthems.append(card["combat"]["static_lord"])
                     _register_wheel(card)
                     _register_statics(card)
+                _led_iter_end(16)
 
             # Spend what's left on bodies, cheapest-first. Never a spell no mana may pay for
             # (Hogaak: convoke and delve, cast after combat below).
@@ -5184,9 +5302,14 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             # no counterspell, no discard, no "can't win" piece at the table.
             if model_approach and kill_turn is None:
                 for card in [c for c in hand if c["approach"]]:
+                    _led_iter(card, 17)
                     if not spend(reduced_cost(card, reductions, chosen_type, pip_reductions), reduced_pips(card, pip_reductions, chosen_type)):
                         continue
                     _note_cast(card)
+                    if _countered(card):      # the cast counted; it is in the graveyard
+                        if approach_first_turn is None:
+                            approach_first_turn = turn
+                        continue
                     if approach_first_turn is not None:
                         approach_win_turn = turn
                         kill_turn, kill_by = turn, "approach"
@@ -5202,11 +5325,14 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                         hand.append(card)            # back in hand: the first cast counted
                         if spend(reduced_cost(card, reductions, chosen_type, pip_reductions), reduced_pips(card, pip_reductions, chosen_type)):
                             _note_cast(card)
+                            if _countered(card):
+                                continue
                             approach_win_turn = turn
                             kill_turn, kill_by = turn, "approach"
                             break
                         continue
                     deck.insert(min(6, len(deck)), card)
+                _led_iter_end(17)
             # A body that dies as it enters is held until Meren is out (2026-11-23): before her,
             # its death pays nothing. Mirrored in `model_coverage.never_cast`'s note.
             for card in sorted((c for c in hand if c["bodies"] > 0
@@ -5214,6 +5340,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                                 and not (commander_recursion and commander_turn is None
                                          and (c.get("own_death") or {}).get("dies_on_entry"))),
                                key=lambda c: reduced_cost(c, reductions, chosen_type)):
+                _led_iter(card, 18)
                 if card not in hand:      # a free cast's discard took it
                     continue
                 if spend(reduced_cost(card, reductions, chosen_type, pip_reductions), reduced_pips(card, pip_reductions, chosen_type)):
@@ -5234,9 +5361,11 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                     _note_cast(card)
                     _resolve_body(card)
                     warped_this_turn.append(card)
+            _led_iter_end(18)
             # A WARPED CARD IN EXILE IS CAST FOR ITS MANA COST on a later turn (CR 702.185a), when
             # the mana pays for it -- a 7/7 that stays this time.
             for card in list(warp_exile):
+                _led_iter(card, 19)
                 if spend(reduced_cost(card, reductions, chosen_type, pip_reductions),
                          reduced_pips(card, pip_reductions, chosen_type)):
                     warp_exile.remove(card)
@@ -5244,6 +5373,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                     bodies_cum += card["creature_bodies"] if model_combat else card["bodies"]
                     _note_cast(card)
                     _resolve_body(card)
+            _led_iter_end(19)
 
             # CASCADE, CAST FOR THE CASCADE. A cascade card that is a body, a pump
             # or anything else a loop above selects was cast there, and its
@@ -5262,6 +5392,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             # battlefield's parallel lists like the anthem loop's.
             for card in sorted((c for c in hand if c["cascade"] and not c["is_land"]),
                                key=lambda c: -reduced_cost(c, reductions, chosen_type)):
+                _led_iter(card, 20)
                 if card not in hand:
                     continue
                 if not spend(reduced_cost(card, reductions, chosen_type, pip_reductions), reduced_pips(card, pip_reductions, chosen_type)):
@@ -5282,6 +5413,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                         enchantments_entered += 1
                     _register_wheel(card)
                     _register_statics(card)
+            _led_iter_end(20)
 
 
         def _can_tap(name):
@@ -5343,6 +5475,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             _regrow_wheel()
             for card in sorted((c for c in hand if not c["is_land"] and c["draw"]["wheel_draws"]),
                                key=lambda c: reduced_cost(c, reductions, chosen_type)):
+                _led_iter(card, 21)
                 if card not in hand:
                     continue
                 if not _wheel_castable(sum(1 for c in hand if not c["is_land"]) - 1):
@@ -5352,12 +5485,14 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                 _note_cast(card)
                 _copy_spell(card)
                 _resolve_draw(card)
+            _led_iter_end(21)
             # A WHEEL IN THE GRAVEYARD IS A WHEEL (Shattered Perception), a loot a loot (Faithless
             # Looting), 2026-11-04. The gates are the same; the card goes to exile, so `_note_cast`
             # does not put it back. Other flashback spells are not cast from there: a floor.
             for card in sorted((c for c in flashback_yard
                                 if c["draw"]["wheel_draws"] or c["draw"]["spell_draw"]),
                                key=lambda c: c["engine"]["flashback"]["cost"]):
+                _led_iter(card, 22)
                 if card["draw"]["wheel_draws"]:
                     if not _wheel_castable(sum(1 for c in hand if not c["is_land"])):
                         continue
@@ -5376,6 +5511,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                 if card["draw"]["wheel_draws"]:
                     _copy_spell(card)
                 _resolve_draw(card)
+            _led_iter_end(22)
 
         def _regrow_wheel():
             """PROFESSOR ZEI (2026-11-26): "{1}, {T}, Sacrifice ~: Return target instant or sorcery
@@ -5828,12 +5964,14 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
         if model_combat:
             for card in sorted((c for c in hand if _is_burn(c)),
                                key=lambda c: reduced_cost(c, reductions, chosen_type)):
+                _led_iter(card, 23)
                 if card not in hand:
                     continue
                 if not spend(reduced_cost(card, reductions, chosen_type, pip_reductions), reduced_pips(card, pip_reductions, chosen_type)):
                     continue
                 _note_cast(card)
                 _face_spell(card, len(hand))
+            _led_iter_end(23)
         # OUR DRAWS ON THEIR TURNS (2026-10-11), drawn BEFORE the payoffs read
         # this turn's draws, so Shabraz and every per-draw payoff are paid for
         # them. Rhystic Study: each opponent casts OPPONENT_CASTS_PER_TURN
@@ -6058,6 +6196,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                 for card in sorted((c for c in hand if not c["is_land"]
                                     and c["combat"]["spell_team_double_strike"]),
                                    key=lambda c: reduced_cost(c, reductions, chosen_type)):
+                    _led_iter(card, 24)
                     if turn_double_strike or team_double_strike:
                         break
                     if card not in hand or not spend(reduced_cost(card, reductions, chosen_type, pip_reductions),
@@ -6065,6 +6204,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                         continue
                     _note_cast(card)
                     turn_double_strike = True
+                _led_iter_end(24)
                 _by_power = sorted((i for i in _ready if battlefield[i][3] <= 1),
                                    key=lambda i: -_attack_worth(i))
                 if not (turn_double_strike or team_double_strike):
@@ -6379,6 +6519,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                                  if x["combat"]["spell_untap"]
                                  and not x["is_land"]),
                                 key=lambda x: reduced_cost(x, reductions, chosen_type)):
+                    _led_iter(c, 25)
                     if not spend(reduced_cost(c, reductions, chosen_type, pip_reductions), reduced_pips(c, pip_reductions, chosen_type)):
                         continue
                     _note_cast(c)
@@ -6391,6 +6532,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                         if _e[7] and (_all or _i == 0):
                             battlefield[_i] = _e[:7] + (False,) + _e[8:]
                     return True
+                _led_iter_end(25)
                 return False
 
             dealt = 0
@@ -6792,6 +6934,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                 for card in [c for c in hand if (c.get("own_death") or {}).get("no_mana")] + [
                         c for c in yard_creatures if (c.get("own_death") or {}).get("no_mana")
                         and c["own_death"].get("cast_from_yard")]:
+                    _led_iter(card, 26)
                     _in_yard = card in yard_creatures
                     _cv = sum(1 for e in battlefield if e[1] == turn)
                     _yard = len(yard_creatures) + yard_spells - (1 if _in_yard else 0)
@@ -6809,6 +6952,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                     _note_cast(card, from_yard=_in_yard)
                     bodies_cum += card["creature_bodies"] if model_combat else card["bodies"]
                     _resolve_body(card)
+                _led_iter_end(26)
                 # EVERY TOKEN GOES TO THE OUTLET with Meren out: each one is a counter. A token
                 # that sacrifices itself (Spawn, Scion) is its own outlet, so it goes with no
                 # altar out too (2026-11-23); the {C} it makes is not counted, a floor.
@@ -7084,7 +7228,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                     # (Plunderer, Altar, Skeleton); a kill also needs its finisher out.
                     if combo_assembled_turn is None:
                         combo_assembled_turn = turn
-                    if _combo_finishes(_ln):
+                    if _combo_finishes(_ln, True):
                         kill_turn, kill_by, combo_win = turn, "combo", _ln["id"]
                         break
             if kill_turn is None and (opponent_life <= 0
@@ -7627,6 +7771,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                     return
                 if approach_first_turn is not None:      # seventh down: Dig sees it exactly
                     for _dg in [c for c in hand if c["window"]["dig"]]:
+                        _led_iter(_dg, 27)
                         _i = _ap_index()
                         _delve = min(int(_dg["cmc"]) - len(_dg["pips"] or []),
                                      yard_spells + len(yard_creatures)) if _dg["window"]["delve"] else 0
@@ -7635,12 +7780,14 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                             _note_cast(_dg)
                             hand.append(deck.pop(_i))
                             return
+                    _led_iter_end(27)
                 if _grab_from_top():
                     return
                 for _tu in sorted((c for c in hand if c["tutor"]
                                    and tutor_reaches(c["tutor_filter"], "Sorcery")),
                                   key=lambda c: ({"hand": 0, "top": 1, "third": 2}.get(
                                       c["window"]["tutor_dest"], 3), c["cmc"])):
+                    _led_iter(_tu, 28)
                     if not _wcast(_tu):
                         continue
                     _note_cast(_tu)
@@ -7652,10 +7799,12 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                         deck.insert(0 if _dest == "top" else min(2, len(deck)), _ap)
                         _grab_from_top()
                     return
+                _led_iter_end(28)
                 # NO TUTOR REACHES IT: a target-player X draw aimed at US digs for it, with the
                 # mana left (Stroke of Genius, Blue Sun's Zenith; Mathemagics' 2^X).
                 for _sd in sorted((c for c in hand if c["window"]["target_draw"] in ("x", "pow2")),
                                   key=lambda c: c["window"]["target_draw"] != "pow2"):
+                    _led_iter(_sd, 29)
                     _p = len(_sd["pips"] or [])
                     _spare = _w["m"] + _w["t"] - _p + _disc() - (int(_sd["cmc"]) - _p)
                     _x = (min(_spare // 2, 7) if _sd["window"]["target_draw"] == "pow2"
@@ -7666,6 +7815,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                         draw_n(min(2 ** _x, len(deck)) if _sd["window"]["target_draw"] == "pow2"
                                else _x)
                         return
+                _led_iter_end(29)
 
             def _force_draws(need):
                 """Opponents' draws until Approach costs only its {W}, the most discount per mana
@@ -7676,6 +7826,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                 def _seats_x():
                     return max(0, -(-(need - _disc()) // GOLDFISH_OPPONENTS))
                 for _vs in [c for c in hand if c["window"]["spell_each_draw"]]:
+                    _led_iter(_vs, 30)
                     if _disc() >= need:
                         return
                     if _worth(_wcost(_vs), _vs["window"]["spell_each_draw"] * GOLDFISH_OPPONENTS) \
@@ -7683,19 +7834,23 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                         _note_cast(_vs)
                         _they_draw(_vs["window"]["spell_each_draw"], _all)
                         draw_n(_vs["window"]["spell_each_draw"])
+                _led_iter_end(30)
                 for _xs in [c for c in hand if c["draw"]["x_draw_each_player"]]:
+                    _led_iter(_xs, 31)
                     _x = _seats_x()
                     if _x and _worth(_wcost(_xs, _x), _x * GOLDFISH_OPPONENTS) \
                             and _wcast(_xs, _x):
                         _note_cast(_xs)
                         _they_draw(_x, _all)
                         draw_n(_x)
+                _led_iter_end(31)
                 for _fo in [c for c in permanents_in_play if c["window"]["folio"]]:
                     _x = _seats_x()
                     if _x and _worth(2 * _x, _x * GOLDFISH_OPPONENTS) and _wpay(2 * _x):
                         _they_draw(_x, _all)
                         draw_n(_x)
                 for _mm in [c for c in hand if c["window"]["target_draw"] == "pow2"]:
+                    _led_iter(_mm, 32)
                     _left = need - _disc()
                     if _left <= 0:
                         return
@@ -7703,19 +7858,24 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                     if _worth(_wcost(_mm, 2 * _x), 2 ** _x) and _wcast(_mm, 2 * _x):
                         _note_cast(_mm)
                         _they_draw(2 ** _x, [0])
+                _led_iter_end(32)
                 for _ch in [c for c in hand if isinstance(c["window"]["target_draw"], int)
                             and c["window"]["target_draw"]]:
+                    _led_iter(_ch, 33)
                     if _disc() >= need:
                         return
                     if _worth(_wcost(_ch), _ch["window"]["target_draw"]) and _wcast(_ch):
                         _note_cast(_ch)
                         _they_draw(_ch["window"]["target_draw"], [0])
+                _led_iter_end(33)
                 for _ts in [c for c in hand if c["window"]["target_draw"] == "x"]:
+                    _led_iter(_ts, 34)
                     _left = need - _disc()
                     if _left > 0 and _worth(_wcost(_ts, _left), _left) \
                             and _wcast(_ts, _left):
                         _note_cast(_ts)
                         _they_draw(_left, [0])
+                _led_iter_end(34)
 
             # THE CRAWLER KILL FIRST (2026-11-23): with a per-draw damage payoff out (Psychosis
             # Crawler), an X draw aimed at us that would take the tracked seat to 0 is cast
@@ -7724,6 +7884,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             if _per_draw and kill_turn is None:
                 for _sd in sorted((c for c in hand if c["window"]["target_draw"] in ("x", "pow2")),
                                   key=lambda c: c["window"]["target_draw"] != "pow2"):
+                    _led_iter(_sd, 35)
                     _p = len(_sd["pips"] or [])
                     _spare = _w["m"] + _w["t"] - _p + _disc() \
                         - (reduced_cost(_sd, reductions, chosen_type) - _p)
@@ -7736,6 +7897,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                         window_engine["max_x"] = max(window_engine["max_x"], _x)
                         draw_n(_cards)
                         break
+                _led_iter_end(35)
             if model_approach and kill_turn is None:
                 for _pass in range(2):
                     _find()
@@ -7746,6 +7908,10 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                     if not _wcast(_ap):
                         break
                     _note_cast(_ap)
+                    if _countered(_ap):       # the cast counted; it is in the graveyard
+                        if approach_first_turn is None:
+                            approach_first_turn = turn
+                        continue
                     if approach_first_turn is not None:
                         approach_win_turn = turn
                         kill_turn, kill_by = turn, "approach"
@@ -7776,11 +7942,14 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                 if _table_draws_pay():
                     _half = (_w["m"] + _w["t"]) // 2
                     for _vs in [c for c in hand if c["window"]["spell_each_draw"]]:
+                        _led_iter(_vs, 36)
                         if _wcast(_vs):
                             _note_cast(_vs)
                             _they_draw(_vs["window"]["spell_each_draw"], range(GOLDFISH_OPPONENTS))
                             draw_n(_vs["window"]["spell_each_draw"])
+                    _led_iter_end(36)
                     for _xs in [c for c in hand if c["draw"]["x_draw_each_player"]]:
+                        _led_iter(_xs, 37)
                         _p = len(_xs["pips"] or [])
                         _x = max(0, min(_half, _w["m"] + _w["t"]) - _p + _disc()
                                  - (reduced_cost(_xs, reductions, chosen_type) - _p))
@@ -7789,6 +7958,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                             window_engine["max_x"] = max(window_engine["max_x"], _x)
                             _they_draw(_x, range(GOLDFISH_OPPONENTS))
                             draw_n(_x)
+                    _led_iter_end(37)
                     for _fo in [c for c in permanents_in_play if c["window"]["folio"]]:
                         _x = min(_half, _w["m"] + _w["t"]) // 2
                         if _x and _wpay(2 * _x):
@@ -7797,6 +7967,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                             draw_n(_x)
                 for _sd in sorted((c for c in hand if c["window"]["target_draw"] in ("x", "pow2")),
                                   key=lambda c: c["window"]["target_draw"] != "pow2"):
+                    _led_iter(_sd, 38)
                     _p = len(_sd["pips"] or [])
                     _spare = _w["m"] + _w["t"] - _p + _disc() \
                         - (reduced_cost(_sd, reductions, chosen_type) - _p)
@@ -7806,6 +7977,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                         _note_cast(_sd)
                         window_engine["max_x"] = max(window_engine["max_x"], _x)
                         draw_n(min(2 ** _x, len(deck)) if _pow else _x)
+                _led_iter_end(38)
                 # TRISKAIDEKAPHILE OUT: draw to EXACTLY thirteen for the win at our upkeep -- a
                 # target-player X draw sized to the gap, else its own {3}{U} a card (2026-11-23).
                 if any(len(e) > 12 and e[12] and ((e[12].get("card") or {}).get("window") or {})
@@ -7820,20 +7992,24 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                 # WALKING BALLISTA AS THE SINK (2026-11-23): every mana left, discounted, into X;
                 # each counter is a point of damage to the tracked seat -- {X}{X} is two a counter.
                 for _bl in [c for c in hand if c["window"]["x_pinger"] and c["window"]["x_count"]]:
+                    _led_iter(_bl, 39)
                     _per = _bl["window"]["x_count"]
                     _x = (_w["m"] + _w["t"] + _disc()) // _per
                     if _x >= 2 and _wcast(_bl, _per * _x):
                         _note_cast(_bl)
                         window_engine["max_x"] = max(window_engine["max_x"], _x)
                         _w["dmg"] += _x
+                _led_iter_end(39)
                 for _cr in sorted((c for c in hand if c["bodies"] > 0 and not c["is_land"]
                                    and "Creature" in (c["type_line"] or "")
                                    and not (c.get("own_death") or {}).get("no_mana")),
                                   key=lambda c: -int(c["cmc"])):
+                    _led_iter(_cr, 40)
                     if _cr in hand and _wcast(_cr):
                         bodies_cum += _cr["creature_bodies"] if model_combat else _cr["bodies"]
                         _note_cast(_cr)
                         _resolve_body(_cr)
+                _led_iter_end(40)
             # OUR DRAWS ON THEIR TURN pay the per-draw damage (Psychosis Crawler), and the life
             # the table lost this window is taken off the tracked seat.
             _our = drawn_extra - _w["drawn0"]
@@ -7878,9 +8054,41 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
         # undone and every switch is recomputed from the sources left. The commanders go to
         # the command zone, the first through the removal at the top of the next turn. Nothing
         # is cast in response: this is the cost when the wipe RESOLVES.
+        while led_stack:              # a loop a helper returned out of: nothing is arriving now
+            led_stack[-1][2] = 0
+            _led_close()
+        _wp_todo = []
+        _wp_wiped = False
         for _st in stress:
+            # ONE NAMED PERMANENT, REMOVED (2026-12-12): from the declared turn, the first of
+            # our turns that finds it out since an earlier one, once a game. An exile: no
+            # death trigger, nothing to the graveyard. Its row goes if it has one (tokens it
+            # made stay), and every ledger its arrivals kept is undone below. THE HIT WAITS FOR
+            # A CARD THAT IS NOT ON THE BATTLEFIELD: one back in the hand or the library (a
+            # Dragonstorm, Sensei's Top), one in the graveyard (fodder Meren has not returned
+            # yet, an Omen cast as its spell), a creature whose body has died.
+            if _st.get("kind") == "permanent_removal" and stress_perm_removed_turn is None \
+                    and stress_perm_out_turn is not None:
+                _wp_keep = [not (not _wp_e[4] and len(_wp_e) > 12 and _wp_e[12]
+                                 and (_wp_e[12].get("card") or {}).get("name") == _st["target"])
+                            for _wp_e in battlefield]
+                if not all(_wp_keep):
+                    stress_perm_rowed = True
+                if turn + 1 < _st.get("turn", 1) or turn >= max_turn \
+                        or (stress_perm_rowed and all(_wp_keep)) \
+                        or any(_wp_c.get("name") == _st["target"] for _wp_z in
+                               (hand, deck, yard_creatures, yard_spell_cards) for _wp_c in _wp_z):
+                    continue
+                stress_perm_removed_turn = turn + 1
+                for _wp_lst in (battlefield, creature_types, creature_flying):
+                    _wp_lst[:] = [_wp_x for _wp_x, _wp_g in zip(_wp_lst, _wp_keep) if _wp_g]
+                _wp_todo += [_wp_l for _wp_l in creature_ledgers
+                             if _wp_l[5] is not None and _wp_l[5].get("name") == _st["target"]
+                             and not any(_wp_l is _wp_t for _wp_t in _wp_todo)]
+                continue
             if _st.get("kind") != "wipe" or _st.get("turn") != turn + 1:
                 continue
+            _wp_wiped = True
             _wp_goes = [bool(_wp_e[4] or (len(_wp_e) > 12 and _wp_e[12]))
                         for _wp_e in battlefield]
             _wp_dead = [_wp_e for _wp_e, _wp_g in zip(battlefield, _wp_goes) if _wp_g]
@@ -7899,7 +8107,10 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             if _wp_ncard:
                 _deaths_after_combat(_wp_ncard, False)
             stress_carry = (deaths_drained - _wp_d0, deaths_damaged - _wp_g0)
-            for _wp_ll, _wp_la, _wp_lm, _wp_lt, _wp_ls in creature_ledgers:
+            _wp_todo += [_wp_l for _wp_l in creature_ledgers
+                         if _wp_l[6] and not any(_wp_l is _wp_t for _wp_t in _wp_todo)]
+        if _wp_todo:
+            for _wp_ll, _wp_la, _wp_lm, _wp_lt, _wp_ls, _wp_lc, _wp_lw in _wp_todo:
                 for _wp_nm, _wp_items in _wp_ll:
                     _wp_lst = LED_LISTS[_wp_nm]
                     for _wp_it in _wp_items:
@@ -7971,7 +8182,8 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                         _wp_sx = next((i for i, _wp_x in enumerate(sources) if _wp_x is _wp_obj), None)
                         if _wp_sx is not None:
                             del sources[_wp_sx]
-            del creature_ledgers[:]
+            creature_ledgers[:] = [_wp_l for _wp_l in creature_ledgers
+                                   if not any(_wp_l is _wp_t for _wp_t in _wp_todo)]
             free_sac_outlet = latch_src["free_sac"] > 0
             sac_mana_per = max(latch_src["sac_mana"], default=0)
             attack_enabler_out = latch_src["attack_enabler"] > 0
@@ -7985,8 +8197,9 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             lifelink_granted_types.clear()
             lifelink_granted_types.update(latch_src["lifelink_types"])
             team_double_strike = strike_sources > 0
-            bodies_cum = 0
             _refresh_gated_lands()
+        if _wp_wiped:
+            bodies_cum = 0
             if partner and partner_turn is not None:
                 partner_turn = None
                 partner_tax += 2
@@ -8002,7 +8215,12 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
     return {
         **({"stress_exiled": stress_exiled, "stress_removed_turn": stress_removed_turn,
             "stress_recast_turn": stress_recast_turn, "stress_wipe_cards": stress_wipe_cards,
-            "stress_wipe_tokens": stress_wipe_tokens} if stress else {}),
+            "stress_wipe_tokens": stress_wipe_tokens,
+            "stress_perm_removed_turn": stress_perm_removed_turn,
+            "stress_unbracketed": stress_unbracketed,
+            "stress_countered_turn": stress_countered_turn,
+            "stress_counter_missed": stress_counter_missed or counter_live is not None}
+           if stress else {}),
         "first_seven_lands": first_seven_lands,
         "kept_hand_lands": kept_hand_lands,
         "keep_can_act_by_t3": keep_can_act_by_t3,
