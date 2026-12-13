@@ -67,8 +67,8 @@
       + (rt.absent ? '<p class="jb-dim">absent: ' + esc(rt.absent) + '</p>'
         : '<table class="jb-table"><tbody>' + rows.map(function (r) {
             return '<tr data-gf-route="' + esc(r.row) + '"><td>' + esc(r.row) + '</td>'
-              + (r.absent ? '<td colspan="3" class="jb-dim">absent: ' + esc(r.absent) + '</td>'
-                : '<td class="jb-forest-cell">' + C.dot(r, 'rate', 1) + '</td><td>' + interval(r) + '</td><td>'
+              + (r.absent ? '<td colspan="2" class="jb-dim">absent: ' + esc(r.absent) + '</td>'
+                : '<td class="jb-forest-cell">' + C.dot(r, 'rate', 1) + '</td><td>'
                   + (r.curve ? C.curve(r.curve, { spark: true, mark: r.turn, unit: 'rate' }) : '') + '</td>')
               + '</tr>'; }).join('') + '</tbody></table>'
           + (altSay ? '<p class="jb-dim">The third route by T10, by clock, as shares of all games: ' + altSay + '.</p>' : ''))
