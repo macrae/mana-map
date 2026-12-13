@@ -512,9 +512,10 @@
     "read": "The two kinds of game are 43 points apart on kills by turn seven, a difference between them and not proof that the cast causes the kill (G-79543ab5-03). A wipe before turn six costs most: it clears every creature, the mana dorks and Dragonspeaker Shaman included. The gate falls from 44% to 31% (G-79543ab5-22) and kills by turn seven from 51% to 9% (G-79543ab5-23). Commander removal costs less: kills by turn seven fall from 51% to 40% (G-79543ab5-15).",
     "points": [
       {
-        "text": "Commander removal cannot move the gate: the gate counts the first cast and the hit lands on a later turn, so 44% stays 44%. It does cost the turn-six answer, 48% to 42%, and the wipe costs that row the same.",
+        "text": "Commander removal cannot move the gate: the gate counts the first cast and the hit lands on a later turn, so 44% stays 44%. With an answer in hand on turn six, it is affordable 48% of the time, 42% after either hit.",
         "cites": [
           "G-79543ab5-14",
+          "G-79543ab5-13",
           "G-79543ab5-21",
           "G-79543ab5-29"
         ]
@@ -566,15 +567,9 @@
     "findings_sha256": "831efaff9dde1ebe7d54a419d5238f19cee8bc3bb29ccd8fe3eaae5162d6c82d"
   },
   "review": {
-    "verdict": "revise",
-    "prose_sha256": "b662fcb5b52d365bf288387ca2030d6569efcf83364971e7a2ca9dd9e5d845a6",
-    "objections": [
-      {
-        "where": "points[0]",
-        "problem": "'It does cost the turn-six answer, 48% to 42%' coins a name the page does not use and drops the denominator: the row is 'interaction affordable @T6', a conditional rate over the 8,516 games that held an answer on turn six (the share where it could also be paid for), not a share of all games and not 'the answer' itself. Say what the 48% is of: with an answer in hand on turn six, it is affordable in 48% of those games, 42% after either hit.",
-        "finding": "G-79543ab5-21"
-      }
-    ],
+    "verdict": "pass",
+    "prose_sha256": "daead553c80df578348720e5c16670a11fde3b8d34777a3091b1d4353e5d11ba",
+    "objections": [],
     "rounds": null
   }
 }
