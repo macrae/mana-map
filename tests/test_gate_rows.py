@@ -32,12 +32,9 @@ def test_a_series_the_deck_does_not_produce_is_absent_not_zero():
     assert set(g["sets_up"]) == {"mana_ahead_by_turn"}
     # No commander damage in these games: that win is left out, and nobody was a mana
     # ahead on four, so the cleared side has no games and is left out too.
-    assert g["sets_up"]["mana_ahead_by_turn"]["4"] == {
-        "output.kill_by_turn@8": {"missed": {"rate": 1.0, "ci95": g["sets_up"][
-            "mana_ahead_by_turn"]["4"]["output.kill_by_turn@8"]["missed"]["ci95"], "n": 1}},
-        "output.kill_by_turn@10": {"missed": g["sets_up"]["mana_ahead_by_turn"]["4"][
-            "output.kill_by_turn@10"]["missed"]}}
-
+    four = g["sets_up"]["mana_ahead_by_turn"]["4"]
+    assert set(four) == {"output.kill_by_turn@7", "output.kill_by_turn@8", "output.kill_by_turn@10"}
+    assert all(set(cell) == {"missed"} and cell["missed"]["n"] == 1 for cell in four.values())
 
 def test_the_gate_is_read_at_every_turn_and_against_the_win_it_sets_up():
     """PROVED RED by reading the win over all games on both sides."""
@@ -95,7 +92,7 @@ def test_a_gate_row_is_a_kpi_the_deck_can_declare():
     no_commander = _reading([{"commander_turn": None, "mana_by_turn": [1] * 10, "kill_turn": 5}])
     assert "not in this deck's goldfish reading" in _validate_kpis(
         _kpi("commander out by T4"), no_commander)[0]
-    assert "not a net-change row" in _validate_kpis(_kpi("commander out by T7"))[0]
+    assert "not a net-change row" in _validate_kpis(_kpi("commander out by T9"))[0]
 
 
 def _own(**kw):
@@ -149,3 +146,21 @@ def test_a_declared_gate_is_early_short_and_written_in_what_the_deck_has():
     assert any("needs a `gate`" in e for e in _validate_kpis(
         _kpi("the deck's own gate"), {"gate": {"basis": "x"}}))
     assert _validate_kpis(dict(_kpi("the deck's own gate"), **good), {"gate": {"basis": "x"}}) == []
+
+
+def test_damage_outside_combat_is_all_the_damage_less_the_attack():
+    """PROVED RED by reading the attack's own damage as the figure."""
+    def game(total, combat):
+        return dict(_game(), damage_by_turn=[total] * 10, combat_only_by_turn=[combat] * 10)
+    assert diagnostic._noncombat(game(12, 9), 8) == 3
+    assert diagnostic.PER_GAME[("output", "noncombat_damage_by_turn", "8")](game(12, 9)) == 3
+    assert diagnostic._noncombat(_game(), 8) is None           # no split kept: absent, not 0
+    rows = {r[0]: r for r in net_change.GATE_ROWS}
+    assert rows["damage outside combat by T8"][1:4] == ("output", "noncombat_damage_by_turn", "8")
+    assert net_change.GATE_METRICS["damage outside combat by T8"]["unit"] == "mean"
+    late = [_game(commander=6, kill=7), _game(commander=7, kill=8), _game(commander=None)]
+    assert [diagnostic.PER_GAME[("gate", "commander_out_by_turn", t)](late[1]) for t in ("6", "7")] == [0, 1]
+    assert [diagnostic.PER_GAME[("output", "kill_by_turn", "7")](g) for g in late] == [1, 0, 0]
+    diagnostic.mark_declared_gate(late, {"all": [{"commander_by": 6}]}, [])
+    win = diagnostic.gate(late, {"all": [{"commander_by": 6}]})["sets_up"]["declared"]["-"]
+    assert win["output.kill_by_turn@7"]["cleared"]["rate"] == 1.0

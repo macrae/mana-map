@@ -122,6 +122,12 @@ each deck's games on the win gap, raw and with land drops and mulligans held equ
 halves; "power on board" was set aside where a setup condition did as well, because with
 no blockers it is the kill clock read early.
 
+Three more rows sit beside the gate rows for a deck whose commander is slow or whose T8
+figure is at its ceiling (2026-12-12, Ur-Dragon): **commander out by T6 / T7**, **killed by
+T7**, and **damage outside combat by T8**, which is all the damage less what the attack
+dealt (`output.noncombat_damage_by_turn`; present where the model keeps both series). The
+last is a mean over a skewed sample: on Ur-Dragon half the games deal none.
+
 The hit is authored. "Graveyard exile before turn 4" is a condition the pilot chose, so
 the result is how the deck takes that hit, never how often a table deals it; the report
 also prints what the hit actually took, because a hit that found an empty graveyard cost

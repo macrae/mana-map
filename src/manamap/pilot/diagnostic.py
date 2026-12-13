@@ -674,6 +674,15 @@ def output(got):
                     if r.get("kill_turn") is not None and r["kill_turn"] <= t)
             kills[str(t)] = _rate(k, len(rows))
         out["kill_by_turn"] = kills
+    # DAMAGE OUTSIDE COMBAT (2026-12-12; the pilot on Ur-Dragon: "Dragons are fireballing
+    # basically"): the damage dealt by entering, triggering and activated sources, which is
+    # all the damage less what the attack dealt. Present only where both series are.
+    if rows and all(r.get("damage_by_turn") and r.get("combat_only_by_turn") for r in rows):
+        burn = {str(t): _mean_cell([v for r in rows
+                                    if (v := _noncombat(r, t)) is not None])
+                for t in range(1, HARNESS["max_turn"] + 1)}
+        if all(burn.values()):
+            out["noncombat_damage_by_turn"] = burn
     if not out:
         return {"available": False,
                 "why": "no magnitude series — this deck opts into neither "
@@ -685,6 +694,15 @@ def output(got):
                     "a mean over a skewed sample describes no single game, so "
                     "read a difference rather than a level")
     return out
+
+
+def _noncombat(r, turn):
+    """Damage dealt outside the attack by the end of `turn`, or None when this game
+    kept no such split."""
+    a, b = r.get("damage_by_turn") or [], r.get("combat_only_by_turn") or []
+    if len(a) < turn or len(b) < turn:
+        return None
+    return a[turn - 1] - b[turn - 1]
 
 
 def _at(field, t):
@@ -799,7 +817,8 @@ GATE_TURNS = ("4", "5")
 #: the two turns above.
 GATE_CURVE = tuple(str(t) for t in range(1, HARNESS["max_turn"] + 1))
 #: The wins a gate is read against: `block.key@turn`, each a PER_GAME key.
-GATE_WINS = (("output", "kill_by_turn", "8"), ("output", "kill_by_turn", "10"),
+GATE_WINS = (("output", "kill_by_turn", "7"), ("output", "kill_by_turn", "8"),
+             ("output", "kill_by_turn", "10"),
              ("gate", "commander_lethal_by_turn", "8"))
 
 
@@ -1047,6 +1066,13 @@ PER_GAME = {
        for _k, _f in _GATE_FN.items() if _k != "commander_lethal_by_turn" for _t in GATE_TURNS},
     ("gate", "commander_lethal_by_turn", "8"):
         lambda r: _GATE_FN["commander_lethal_by_turn"](r, 8),
+    # A slow commander and a saturated T8 (2026-12-12, Ur-Dragon): the cast read later,
+    # the kill read earlier, and the damage that is not the attack.
+    ("gate", "commander_out_by_turn", "6"): lambda r: _GATE_FN["commander_out_by_turn"](r, 6),
+    ("gate", "commander_out_by_turn", "7"): lambda r: _GATE_FN["commander_out_by_turn"](r, 7),
+    ("output", "kill_by_turn", "7"):
+        lambda r: 1 if r.get("kill_turn") is not None and r["kill_turn"] <= 7 else 0,
+    ("output", "noncombat_damage_by_turn", "8"): lambda r: _noncombat(r, 8),
     ("gate", "declared", None): lambda r: r.get("gate_declared"),
     ("stall", "two_in_a_row", None): _two_stalls,
     ("mana", "missed_land_drop_by_five", None):

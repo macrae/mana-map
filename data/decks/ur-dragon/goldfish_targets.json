@@ -235,32 +235,32 @@
   "castable_watch": "Tiamat",
   "_castable_watch_note": "2026-11-28, the pilot: \"measure the speed/turn by which tiamat becomes castable... with discounts from Ur and other spells... land drops, missed land turns, mana fixing, and how fast we can ramp into casting tiamat (don't worry about if we have tiamat or not... there are tutors\". Read whether or not Tiamat is in the list (from the corpus when it is not).",
   "_spirit_v1_merge_note": "REPAIRED 2026-12-10 after spirit-v1 merged as v1.4.0, by oracle text. Every name the 99 no longer runs is removed from every group: Dragonlord's Servant, Herald's Horn, Delighted Halfling, Skyshroud Claim, Steel Hellkite, Thunderbreak Regent, Transcendent Dragon, Utvara Hellkite (its branch was rejected), Mithril Coat, Atsushi, Gadrak, Old Gnawbone. Placed: Scaled Nurturer and Talisman of Creativity in both ramp legs, Mox Jasper in the second ramp leg as well; Tiamat and Oros, the Avenger in both castable-Dragon legs; Rivaz of the Claw in the Dragon-restricted mana group (two mana, Dragon creature spells only); Call the Spirit Dragons in the protection group (Dragons have indestructible; it took Mithril Coat's job in the pilot's words, study 023). CORRECTION: Oros, the Avenger removed from the Treasure-source group, where it was placed beside Atsushi; it makes no Treasure. In no group: Worldly Tutor, Eladamri's Call, and the four lands other than Haven. Two labels still carry old wording (the protection label names Mithril Coat; the Treasure label says six) and are left as they are, because a label is the metric's key.",
-  "_profile_note": "DRAFT 2026-12-12, second pass: reshaped on the pilot's rule that the primary is the gate cleared by T4 or T5 and the win it sets up comes second. Gates were picked by measurement in the goldfish (no blockers, so a board gate reads generously); the pilot has not reviewed them. Stress turns are authored conditions, not measured rates.",
+  "_profile_note": "DRAFT 2026-12-12, third pass: gate, win and KPIs rewritten on the pilot's words about this deck (ramp, speed to The Ur-Dragon, Dragons as fireballs, Call the Spirit Dragons). Unreviewed.",
   "kpis": [
     {
-      "name": "the gate: a mana ahead",
+      "name": "the gate: The Ur-Dragon out by six",
       "tier": "primary",
-      "row": "a mana ahead on T5",
-      "why": "Six or more mana on turn five kills by T8 89% of the time against 63%.",
-      "source": "gate measurement 2026-12-12: 3,000 goldfish games, win rate with the gate cleared against not"
+      "row": "the deck's own gate",
+      "why": "The Ur-Dragon cast by turn six: 45% of games, killing by T7 75% of the time against 31% (42 points with land drops and mulligans held equal). The pilot: 'mana-ramp... combined with speed to get the Ur Dragon out', and one mana ahead 'sounds kind of weak'. Seven mana on turn five clears 38% and separates less (72% against 38%).",
+      "source": "gate search 2026-12-12, 6,000 games; the pilot's words the same day"
     },
     {
       "name": "the win it sets up",
-      "row": "killed by T8",
-      "why": "The turn-six-or-seven steamroll, read a turn late enough to count most of them.",
-      "source": "gate measurement 2026-12-12: 3,000 goldfish games, win rate with the gate cleared against not"
+      "row": "killed by T7",
+      "why": "Killed by T8 reads 79% and has little room to move; by T7 it is 51%.",
+      "source": "gate search 2026-12-12, 6,000 games; the pilot's words the same day"
     },
     {
-      "name": "board when the Dragons land",
-      "row": "board power @T6",
-      "why": "A board of flying Dragons nobody could deal with is the kill.",
-      "source": "log"
+      "name": "Dragons as fireballs",
+      "row": "damage outside combat by T8",
+      "why": "The pilot: damage 'through attacking, ETB's, activated abilities... Dragons are fireballing basically'. In the model this is 15% of the damage by T8 and half the games deal none.",
+      "source": "gate search 2026-12-12, 6,000 games; the pilot's words the same day"
     },
     {
       "name": "Call the Spirit Dragons",
       "row": "Call the Spirit Dragons ready by T10",
-      "why": "v1.4.0's second route, which keeps the Dragons alive through wipes.",
-      "source": "v1.4.0"
+      "why": "v1.4.0's second route: Call out with five colours of Dragon. It reads 9.5% by T10. The counters it places each upkeep are not modelled yet.",
+      "source": "v1.4.0; the pilot 2026-12-12"
     }
   ],
   "guardrails": [
@@ -298,5 +298,15 @@
       "why": "Repeated creature wipes took the board apart; Call is the answer.",
       "source": "log 002, 003"
     }
-  ]
+  ],
+  "gate": {
+    "name": "The Ur-Dragon out by six",
+    "why": "The Ur-Dragon cast by turn six: 45% of games, killing by T7 75% of the time against 31% (42 points with land drops and mulligans held equal). The pilot: 'mana-ramp... combined with speed to get the Ur Dragon out', and one mana ahead 'sounds kind of weak'. Seven mana on turn five clears 38% and separates less (72% against 38%).",
+    "all": [
+      {
+        "commander_by": 6
+      }
+    ],
+    "source": "gate search 2026-12-12, 6,000 games; the pilot's words the same day"
+  }
 }

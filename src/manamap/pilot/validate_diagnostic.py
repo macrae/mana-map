@@ -43,7 +43,7 @@ RATE_BLOCKS = (("stall", "by_turn"), ("stall", "two_in_a_row"),
                # The gate (2026-12-12): each present only where its series is.
                ("gate", "commander_out_by_turn"), ("gate", "board_four_by_turn"),
                ("gate", "mana_ahead_by_turn"), ("gate", "commander_lethal_by_turn"),
-               ("gate", "declared"),
+               ("gate", "declared"), ("output", "noncombat_damage_by_turn"),
                # The wheels' timing (2026-10-21), present only on a deck that
                # opts into `model_discard`; the pilot's keep rule, only on a
                # deck whose policy writes one.

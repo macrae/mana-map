@@ -1870,6 +1870,10 @@ GATE_ROWS = (
     ("a mana ahead on T5", "gate", "mana_ahead_by_turn", "5", +1),
     ("killed by T8", "output", "kill_by_turn", "8", +1),
     ("commander lethal by T8", "gate", "commander_lethal_by_turn", "8", +1),
+    ("commander out by T6", "gate", "commander_out_by_turn", "6", +1),
+    ("commander out by T7", "gate", "commander_out_by_turn", "7", +1),
+    ("killed by T7", "output", "kill_by_turn", "7", +1),
+    ("damage outside combat by T8", "output", "noncombat_damage_by_turn", "8", +1),
     # A deck's own gate, written in its `goldfish_targets.json` (`gate`): present only
     # on a deck that declares one.
     ("the deck's own gate", "gate", "declared", None, +1),
@@ -1894,6 +1898,23 @@ GATE_METRICS = {
         "what": f"The share of games with at least {_t + 1} mana available on turn {_t}: "
                 f"every land drop made and one accelerant beyond them, or two.",
         "why": _GATE_WHY} for _t in (4, 5)},
+    **{f"commander out by T{_t}": {
+        "unit": "rate", "scale": "against the games themselves",
+        "what": f"The share of games in which the (first) commander had been cast by the end "
+                f"of turn {_t}. For a commander that costs too much to be out by five.",
+        "why": _GATE_WHY} for _t in (6, 7)},
+    "killed by T7": {
+        "unit": "rate", "scale": "a CLOCK against one unblocking opponent, never a win rate",
+        "what": "The share of games in which one seat at 40 life was dead by the end of turn "
+                "7, by any route the model reads. For a deck whose T8 figure is near its "
+                "ceiling and can no longer move.",
+        "why": "The win the gate sets up, read early enough to move."},
+    "damage outside combat by T8": {
+        "unit": "mean", "scale": "damage to one seat, with no blocker and nothing removed",
+        "what": "Mean damage dealt by the end of turn 8 by anything but the attack: entering, "
+                "triggered and activated sources. All the damage less what combat dealt. A mean "
+                "over a skewed sample: many games deal none.",
+        "why": "The pilot on Ur-Dragon (2026-12-12): \"Dragons are fireballing basically\"."},
     "the deck's own gate": {
         "unit": "rate", "scale": "against the games themselves",
         "what": "The share of games in which every condition the deck declares as its gate "
