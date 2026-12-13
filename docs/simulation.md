@@ -128,6 +128,28 @@ the turn, after the one-turn copies leave. A gate that means "on the table" read
 On 6,000 games standing separated the win better than made on every deck it was tried on
 (Goblin Storm, Meren, Edgar); the declared gates are the pilot's and were left as written.
 
+**The jobs the 2026-12-13 reads named as unread** were taught in one release:
+- **Cards gained** (`cards_gained_by_turn`, the row "cards gained by T8", kept outside the
+  family): every extra draw, plus every card a discover, a cascade, an Etali exile or a
+  commander's reveal took from our library without a draw (cast free, put in hand or put
+  onto the battlefield). On Gishath it read 9.5 by T8 where draws alone read 4.9.
+- **Symmetric draw permanents** (Heliod): Howling Mine's "if this artifact is untapped" holds
+  in a goldfish; The Second Doctor's "each player may draw" is read as every player drawing;
+  Loran's "You and target opponent each draw" is a draw for us and one seat; Folio of
+  Fancies' and Bruce Banner's `{X}{X}` buys the largest X the untapped mana pays, never
+  below `X_DRAW_MIN`. A corpus sweep moved seven cards, read one by one.
+- **Self-mill** (`mill_profile`, Meren): a permanent's own ETB, death, upkeep or attack
+  trigger that mills or surveils, read only under `model_commander_recursion`, the one
+  channel that reads the graveyard. A surveil is a stated policy: creature cards go to the
+  yard, the rest stay on top. A reveal or mill that may keep a land (Satyr Wayfinder, Six)
+  puts the first land in hand, a card gained. 182 corpus cards, read one by one; a granted
+  ability in quotes, another creature's trigger and a back face are not read.
+- **Creatures that come back by themselves** on a deck that does not read the graveyard
+  (Edgar): a wiped Bloodghast returns on a turn a land entered, a Reassembling Skeleton for
+  its cost, and Oathsworn Vampire is cast for its mana cost on a turn we gained life
+  (`stress_returned`). Only the scripted wipe names the cards that died, so this is read
+  under a wipe; the deaths `model_deaths` counts as a rate return nothing.
+
 Three more rows sit beside the gate rows for a deck whose commander is slow or whose T8
 figure is at its ceiling (2026-12-12, Ur-Dragon): **commander out by T6 / T7**, **killed by
 T7**, and **damage outside combat by T8**, which is all the damage less what the attack

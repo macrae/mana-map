@@ -518,6 +518,11 @@ def steam(rows, got):
         "extra_cards_by_turn": (
             {str(t + 1): _mean_cell([r["drawn_extra_by_turn"][t] for r in rows])
              for t in T} if opted else None),
+        # CARDS GAINED (2026-12-13): the extra draws and the cards a discover, a cascade or
+        # a reveal gave from our own library without a draw.
+        "cards_gained_by_turn": (
+            {str(t + 1): _mean_cell([r["cards_gained_by_turn"][t] for r in rows])
+             for t in T} if opted and "cards_gained_by_turn" in rows[0] else None),
         "extra_cards_unavailable": None if opted else (
             "this deck does not opt into `model_draw` in goldfish_targets.json, "
             "so every draw beyond the one-a-turn draw step is unmodelled. That "
@@ -1128,6 +1133,7 @@ PER_GAME = {
         lambda r: 0 if all((r.get("land_hits") or [])[:5]) else 1,
     ("mana", "mulliganed", None): lambda r: 1 if r.get("mulligans") else 0,
     ("steam", "extra_cards_by_turn", "8"): _at("drawn_extra_by_turn", 7),
+    ("steam", "cards_gained_by_turn", "8"): _at("cards_gained_by_turn", 7),
     ("steam", "keep_can_act_by_t3", None): lambda r: 1 if r.get("keep_can_act_by_t3") else 0,
     # The pilot's keep rule: None on a deck with no rule, so the paired reading
     # is absent there rather than a column of zeros.

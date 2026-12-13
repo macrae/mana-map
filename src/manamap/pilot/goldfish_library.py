@@ -34,6 +34,7 @@ from manamap.pilot.common import (
 
 from manamap.pilot.goldfish_profiles import (
     answer_profile,
+    mill_profile,
     no_max_hand,
     discard_to_top,
     draw_trigger_doubler,
@@ -282,6 +283,7 @@ def classify(card, pool=None):
         "convoke": bool(re.search(r"(?:^|\n|\s)Convoke\b", card.get("oracle_text") or "")),
         # What it answers when a stress test is run answered (2026-12-13): "wipe", "target".
         "answers": answer_profile(card),
+        "mill": mill_profile(card),
         # Costed sacrifices that drain or draw, Anje's Blood, Mentor's paid draw (2026-11-24).
         "costed_sac": costed_sac_profile(card),
         "blood_arrival": blood_arrival_profile(card),

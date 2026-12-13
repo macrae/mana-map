@@ -144,8 +144,12 @@ _ETB_DRAW_RE = re.compile(
     r"(a|one|two|three|four|five) cards?", re.I)
 _RECURRING_DRAW_RE = re.compile(
     r"at the beginning of (?P<whose>your|each player's) (?:upkeep|draw step|end step)[^.]{0,80}?,? "
-    r"(?P<who>you |that player |each player |each opponent )?draws? "
+    r"(?P<who>you |that player |each player |each opponent )?(?:may )?draws? "
     r"(?P<n>a|one|two|three|an additional|two additional) cards?", re.I)
+#: A CONDITION A GOLDFISH ALWAYS MEETS (2026-12-13): nothing taps Howling Mine or its kin,
+#: so "if this artifact is untapped" holds every turn and is not a reason to refuse.
+_UNTAPPED_SELF_RE = re.compile(
+    r"\bif (?:this|it) (?:artifact|permanent|creature|enchantment)? ?is untapped,\s*", re.I)
 #: Anchored to a SENTENCE START, and the SUBJECT decides whose draw it is
 #: (2026-10-18, corpus sweep of 35 newly matched cards read one by one):
 #:   "your <step>, (you) draw"          -> ours            (Phyrexian Arena, Midnight Oil)
@@ -808,7 +812,8 @@ _DRAW_DOUBLER_RE = re.compile(
 #: ("Two target players each draw") were unparsed, so the deck's draw-into-Tithe line was
 #: invisible. "A card FOR EACH" is refused here: a count this reader does not have.
 _ACTIVATED_DRAW_RE = re.compile(
-    r"(?P<who>each player |two target players each |target player )?draws? (a|one|two|three|four|X) cards?"
+    r"(?P<who>each player |two target players each |target player |you and target opponent each )?"
+    r"draws? (a|one|two|three|four|X) cards?"
     r"(?! for each)", re.I)
 #: A CONDITION ON THE ACTIVATION. "Attacking" is one a goldfish can check (Glint-Horn);
 #: anything else is refused and named, or the land door would read Arch of Orazca as a
@@ -869,7 +874,12 @@ def activated_draw(text):
         # REFUSED AND NAMED, never priced at zero. See `_ACTIVATED_UNPRICEABLE_RE`:
         # energy and {X} both read as FREE through `_activation_mana`, which turns
         # a six-energy draw-three and an X-cost draw engine into gifts.
-        if _ACTIVATED_UNPRICEABLE_RE.search(cost):
+        # AN {X} THAT IS THE DRAW (2026-12-13, Folio of Fancies: "{X}{X}, {T}: Each player
+        # draws X cards") is priced: X is bought with what the turn left. Any other {X} or
+        # energy stays refused.
+        _x_draw = (drew.group(2).upper() == "X" and "{E}" not in cost.upper()
+                   and "{X}" in cost.upper())
+        if _ACTIVATED_UNPRICEABLE_RE.search(cost) and not _x_draw:
             return cost, drew, "an unpriceable cost"
         _only = _ACTIVATE_ONLY_IF_RE.match(rest[rest.find(".", drew.end()) + 1:]) \
             if "." in rest[drew.end():] else None
@@ -2196,12 +2206,18 @@ _RETURN_LANDFALL_RE = re.compile(
     r"whenever a land you control enters, (?:you may )?return this card from your graveyard"
     r" to the battlefield", re.IGNORECASE)
 _RECUR_WORDS = {"a": 1, "an": 1, "one": 1, "two": 2, "three": 3, "four": 4}
+#: OATHSWORN VAMPIRE (2026-12-13): cast again from the graveyard on a turn we gained life. The
+#: one corpus card with this condition; "if a creature died this turn" (Ebondeath, Undead
+#: Sprinter) is a different condition and stays unread.
+_CAST_IF_GAINED_RE = re.compile(
+    r"you may cast this card from your graveyard if you gained life this turn", re.IGNORECASE)
 
 
 def recurring_body_profile(card):
     """What this card adds to the board every turn, or how it comes back (see above)."""
     text = card.get("oracle_text", "") or ""
-    out = {"upkeep": None, "end_step": None, "return_cost": None, "return_landfall": False}
+    out = {"upkeep": None, "end_step": None, "return_cost": None, "return_landfall": False,
+           "cast_if_gained": False}
     m = _UPKEEP_TOKEN_RE.search(text)
     if m:
         out["upkeep"] = {"each": m.group(1).lower() == "each", "only_if_none": bool(m.group(2)),
@@ -2217,6 +2233,7 @@ def recurring_body_profile(card):
             out["return_cost"] = sum(int(t) if t.isdigit() else 1
                                      for t in re.findall(r"\{([^}]+)\}", m.group(1)))
         out["return_landfall"] = bool(_RETURN_LANDFALL_RE.search(text))
+        out["cast_if_gained"] = bool(_CAST_IF_GAINED_RE.search(text))
     return out
 
 
@@ -2931,7 +2948,7 @@ def draw_profile(card):
            # 2026-11-04: whether the OPPONENTS draw too ("each" = every seat, "two" = the
            # one you target beside yourself), whether it costs {T}, and whether it may
            # only be used by an attacker.
-           "activated_draw_players": None, "activated_draw_taps": False,
+           "activated_draw_players": None, "activated_draw_taps": False, "activated_draw_x": 0,
            "activated_draw_needs_attack": False,
            # A "greatest number" wheel takes the bigger of the two hands; a "that many"
            # wheel gives each player their own count back.
@@ -3045,6 +3062,8 @@ def draw_profile(card):
                                          else None if _who.startswith("target player")
                                          else "two" if _who else None)
         out["activated_draw_taps"] = "{T}" in _cost.upper()
+        # {X} per X drawn, bought from what the turn left (Folio of Fancies, 2026-12-13).
+        out["activated_draw_x"] = _cost.upper().count("{X}") if _word == "x" else 0
         out["activated_draw_needs_attack"] = bool(
             _ATTACKING_RE.search(_REMINDER_RE.sub(" ", text)[text.index(_cost) if _cost in text else 0:]))
         out["activated_draw_cost"] = _activation_mana(_cost)
@@ -3170,8 +3189,12 @@ def draw_profile(card):
             and not _counter_arrival:
         out["etb_draw"] = _DRAW_WORDS[etb.group(1).lower()]
     rec = _RECURRING_DRAW_RE.search(text)
-    if rec and not _DRAW_CONDITIONAL_RE.search(rec.group(0)) \
-            and not re.search(r"\bmay\b", rec.group(0), re.I) \
+    # "EACH PLAYER MAY DRAW" (The Second Doctor, 2026-12-13) is read as every player drawing:
+    # the pilot does, and the table is assumed to take the card (AUTHORED). Any other "may"
+    # stays unread.
+    _rg = _UNTAPPED_SELF_RE.sub("", rec.group(0)) if rec else ""
+    if rec and not _DRAW_CONDITIONAL_RE.search(_rg) \
+            and not re.search(r"\bmay\b", re.sub(r"each player may draw", "", _rg, flags=re.I), re.I) \
             and not re.match(r"\s*,\s*then discards?\b", text[rec.end():rec.end() + 24], re.I) \
             and not re.search(r"discard your hand", text, re.I) \
             and not re.search(r"\bLevel \d\b", text):      # a Class level is bought, never free
@@ -6689,3 +6712,59 @@ def answer_profile(card):
     if _ANSWER_TARGET_RE.search(text):
         return frozenset({"target"})
     return frozenset()
+
+
+#: SELF-MILL (2026-12-13): a permanent that puts the top of our own library into our graveyard
+#: on a trigger of its own -- Stitcher's Supplier, Satyr Wayfinder, Six, Nyx Weaver, Twilight
+#: Diviner, Unshakable Tail, Underground Mortuary. Read only where a channel reads the
+#: graveyard (`model_commander_recursion`); everywhere else the yard is dark.
+#: The SUBJECT must be the card itself ("this creature", "this land", its own name): "whenever
+#: another creature enters" is a different card. "Each player mills", "target player mills"
+#: and an instant or sorcery's mill are not read; nor is an ability in quotes, which the card
+#: GRANTS (Candlestick's equipped creature, Falcon's Redwing token).
+_SELF_MILL_RE = re.compile(
+    r"\b(?P<trig>when(?:ever)? (?P<subj>[^.,\n]{1,40}?) "
+    r"(?P<ev>enters or dies|enters or attacks|enters and at the beginning of your upkeep"
+    r"|enters|dies|attacks)"
+    r"|at the beginning of your upkeep),\s*"
+    r"(?:(?P<eff>mill|surveil) (?P<n>a|one|two|three|four|five|six|seven|eight|nine|ten|\d+)(?: cards?)?"
+    r"|reveal the top (?P<rn>two|three|four|five|six|\d+) cards of your library\.\s*"
+    r"you may put an? (?P<rkeep>land|creature) card from among them into your hand\.\s*"
+    r"put the rest into your graveyard)"
+    r"(?P<keep>\.\s*you may put a land card from among them into your hand)?", re.I)
+_MILL_WORDS = {"a": 1, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6,
+               "seven": 7, "eight": 8, "nine": 9, "ten": 10}
+
+
+def mill_profile(card):
+    """Each self-mill trigger on the card: a list of {"when", "n", "surveil", "keep"}.
+
+    `when` is "etb", "dies", "upkeep" or "attack"; `surveil` marks a look the pilot sorts
+    (POLICY, AUTHORED: a creature card goes to the yard, anything else stays on top); `keep`
+    is the one card type a reveal or a mill may put in hand instead ("land", "creature")."""
+    # the FRONT face only: Egon's Throne of Death mills, Egon does not
+    text = re.split(r"\s//\s", card.get("oracle_text") or "")[0]
+    text = re.sub(r'["\u201c][^"\u201d]*["\u201d]', " ", text)
+    tl = (card.get("type_line") or "").split("//")[0]
+    if not any(t in tl for t in ("Creature", "Artifact", "Enchantment", "Land", "Planeswalker")):
+        return []
+    name = (card.get("name") or "").split(" // ")[0]
+    short = name.split(",")[0]
+    out = []
+    for m in _SELF_MILL_RE.finditer(text):
+        subj = (m.group("subj") or "").strip()
+        if m.group("trig").lower().startswith("when") and not (
+                subj.lower().startswith("this ") or subj in (name, short)):
+            continue
+        ev = (m.group("ev") or "upkeep").lower()
+        whens = {"enters or dies": ["etb", "dies"], "enters": ["etb"], "dies": ["dies"],
+                 "attacks": ["attack"], "upkeep": ["upkeep"], "enters or attacks": ["etb", "attack"],
+                 "enters and at the beginning of your upkeep": ["etb", "upkeep"]}[ev]
+        word = (m.group("n") or m.group("rn")).lower()
+        n = int(word) if word.isdigit() else _MILL_WORDS[word]
+        keep = (m.group("rkeep") or ("land" if m.group("keep") else None))
+        keep = keep.lower() if keep else None
+        for w in whens:
+            out.append({"when": w, "n": n,
+                        "surveil": (m.group("eff") or "").lower() == "surveil", "keep": keep})
+    return out

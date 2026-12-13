@@ -898,6 +898,11 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
     free_cast_depth_hits = 0      # hits the depth guard refused
     discover_to_hand = 0          # discover hits this model cannot resolve now
     cascades = 0                  # cascade triggers resolved
+    # CARDS GAINED (2026-12-13): cards our own library gave us that were not drawn -- a
+    # discover or cascade hit cast free or put in hand, an Etali hit cast, a revealed
+    # creature put onto the battlefield -- read beside `drawn_extra` as `cards_gained`.
+    gained_free = 0
+    cards_gained_by_turn = []
     bodies_cum_bump = [0]         # tokens spawned by an ETB payoff, counted once
     commander_card = {"is_commander": True, "is_creature": True,
                       "subtypes": commander_subtypes, "cmc": commander_cmc,
@@ -1020,6 +1025,13 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
     # MEREN (2026-11-06, `model_commander_recursion`): the creature cards in the graveyard, her
     # experience, and what her end step returned. Absent unless declared.
     yard_creatures = []
+    # CREATURES THAT COME BACK BY THEMSELVES (2026-12-13), on a deck that does not read the
+    # graveyard: a wiped Bloodghast, Reassembling Skeleton or Oathsworn Vampire waits here, and
+    # comes back on a later turn when its own condition is met. Meren's declaration reads them
+    # from `yard_creatures` instead.
+    returners = []
+    returned_from_yard = 0
+    gained_this_turn = 0
     stress_exiled = 0             # cards a scripted graveyard exile took
     # A SCRIPTED REMOVAL OF THE COMMANDER (2026-12-12): the turn it landed, the turn the
     # commander came back, the tax a recast pays, and the first turn it was ever cast (what
@@ -1070,6 +1082,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
     partner_first_turn = None
     experience = 0
     experience_by_turn = []
+    yard_creatures_by_turn = []   # creature cards in our graveyard at each end of turn (Meren)
     recursion_to_battlefield = 0
     # (mana value, turn) of EVERY creature Meren's end step put onto the battlefield, a
     # body cast or reanimated earlier included (2026-11-23): `big_arrivals` keeps only each
@@ -1095,6 +1108,9 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                   "route": "free", "arrivals": {}, "temp": [], "upkeep_reanimators": [],
                   # discard-a-creature tutors in play (Survival, Fauna Shaman)
                   "discard_tutors": [], "tap_loaders": [],
+                  # SELF-MILL (2026-12-13): (card, trigger, arrived) for the upkeep and attack
+                  # triggers, and the land drops' ETB mills waiting for the main phase
+                  "upkeep_mills": [], "attack_mills": [], "land_mills": [], "milled": 0,
                   # Mazireks in play, and the sacrifices made this turn (2026-11-07)
                   "sac_counters": 0, "sacs": 0}
     attach_used = set()           # Embercleave's free attach, spent once
@@ -1324,6 +1340,8 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                  "lifelink_types": latch_src["lifelink_types"],
                  "clamps": own_deaths["clamps"], "tap_loaders": own_deaths["tap_loaders"],
                  "upkeep_reanimators": own_deaths["upkeep_reanimators"],
+                 "upkeep_mills": own_deaths["upkeep_mills"],
+                 "attack_mills": own_deaths["attack_mills"],
                  "discard_tutors": own_deaths["discard_tutors"], "makers": own_deaths["makers"]}
     LED_NAMES = tuple(LED_LISTS)
     LATCH_INTS = ("free_sac", "attack_enabler", "hand_limit", "discard_top", "costed_outlet")
@@ -1626,6 +1644,9 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             played = hand.pop(land_index)
             lands_in_play += 1
             own_deaths["landfall_turn"] = turn       # Bloodghast (2026-11-07)
+            if commander_recursion:
+                own_deaths["land_mills"].extend(m for m in played.get("mill") or ()
+                                                if m["when"] == "etb")
             if played.get("no_max_hand"):
                 hand_limit_off = True
                 latch_src["hand_limit"] += 1
@@ -1800,7 +1821,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             follows the declared reveal's, and is the only place this reading
             touches the rng: a deck without Discover never gets here.
             """
-            nonlocal discover_to_hand, cards_to_hand, curator_used
+            nonlocal discover_to_hand, cards_to_hand, curator_used, gained_free
             skipped = []
             hit = None
             while deck:
@@ -1810,6 +1831,8 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                     break
                 skipped.append(c)
             route = _free_cast_route(hit) if hit is not None else None
+            if hit is not None:
+                gained_free += 1
             if hit is not None and route is None:
                 hand.append(hit)
                 seen.add(hit["name"])
@@ -1874,10 +1897,11 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                 cards_to_hand += 1
                 prepared_regrown += 1
 
-        def _to_yard(cards):
+        def _to_yard(cards, discarded=True):
             """WHAT A DISCARD LEAVES BEHIND (2026-11-04): spells for Rielle, flashback cards to
             cast again, and the tapped Treasure Mary Read and Anne Bonny make for an Island,
-            Pirate or Vehicle card. The tokens arrive through the doublers like any other."""
+            Pirate or Vehicle card. The tokens arrive through the doublers like any other.
+            A MILL (`discarded=False`) files the same cards and pays no discard payoff."""
             nonlocal yard_spells, tapped_treasures
             for c in cards:
                 tl = c.get("type_line") or ""
@@ -1888,10 +1912,54 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                     yard_spell_cards.append(c)
                     if c["engine"]["flashback"]:
                         flashback_yard.append(c)
-                if model_treasures:
+                if model_treasures and discarded:
                     for _e in event_payoff_permanents:
                         if any(w in tl for w in _e["per_discard_typed_treasure"]):
                             tapped_treasures += (1 + treasure_bonus) * treasure_multiplier
+
+        def _self_mill(m):
+            """SELF-MILL (2026-12-13, `mill_profile`), read only under `model_commander_recursion`,
+            the one channel that reads the graveyard. A mill takes the top n; a reveal or a mill
+            that may keep one (Satyr Wayfinder, Six) puts the first card of that type in hand --
+            a card gained, not drawn. A SURVEIL IS A STATED POLICY (AUTHORED): of the top n, the
+            creature cards go to the graveyard for Meren and the rest stay on top in order."""
+            nonlocal cards_to_hand, gained_free
+            if not commander_recursion:
+                return
+            top = deck[:m["n"]]
+            if m["surveil"]:
+                gone = [c for c in top if "Creature" in (c.get("type_line") or "")]
+            else:
+                gone = list(top)
+                if m["keep"]:
+                    _k = next((c for c in gone if (m["keep"] == "land" and c["is_land"])
+                               or m["keep"].title() in (c.get("type_line") or "")), None)
+                    if _k is not None:
+                        gone.remove(_k)
+                        deck.remove(_k)
+                        hand.append(_k)
+                        seen.add(_k["name"])
+                        cards_to_hand += 1
+                        gained_free += 1
+            for c in gone:
+                deck.remove(c)
+            own_deaths["milled"] += len(gone)
+            _to_yard(gone, discarded=False)
+
+        def _died_to_yard(c):
+            """A creature card of ours died: it is in the graveyard, and a "when this dies,
+            mill" (Stitcher's Supplier) fires."""
+            yard_creatures.append(c)
+            for m in c.get("mill") or ():
+                if m["when"] == "dies":
+                    _self_mill(m)
+
+        def _on_board(c):
+            """Whether this card is still on the battlefield: a creature by its row; any other
+            permanent is assumed to stay (nothing in a goldfish removes it)."""
+            if "Creature" not in (c.get("type_line") or ""):
+                return True
+            return any(len(e) > 12 and e[12] and e[12].get("card") is c for e in battlefield)
 
         def discard_n(n, everything=False, shuffled=False, which=None):
             """Put n cards from hand into the yard. AUTHORED POLICY, stated in
@@ -2723,6 +2791,11 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                 own_deaths["clamps"].append(od["clamp"])
             if enters and commander_recursion:
                 _record_arrival(card, own_deaths["route"])
+                for _m in card.get("mill") or ():
+                    if _m["when"] == "etb":
+                        _self_mill(_m)
+                    elif _m["when"] in ("upkeep", "attack"):
+                        own_deaths[_m["when"] + "_mills"].append((card, _m, turn))
                 _yd = card.get("yard") or {}
                 # Vile Entomber's ETB: the card goes to the graveyard, not to hand. A tap loader
                 # (Oriq Loremage) loads every turn from the next one instead.
@@ -3803,7 +3876,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             can resolve it; every exiled card not cast goes to the bottom in a
             random order. The shuffle is the only rng use, and only a card
             with cascade gets here."""
-            nonlocal cascades
+            nonlocal cascades, gained_free
             cascades += 1
             skipped = []
             hit = None
@@ -3816,6 +3889,8 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             route = _free_cast_route(hit) if hit is not None else None
             if hit is not None and route is None:
                 skipped.append(hit)
+            if route is not None:
+                gained_free += 1
             rng.shuffle(skipped)
             deck.extend(skipped)
             if route is not None:
@@ -3825,6 +3900,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             """ETALI'S OUR-LIBRARY HALF (`etb_exile_cast_each`): exile from the top until a nonland
             card and cast it free when the dispatcher can resolve it. Nothing goes back: the lands
             passed and an unresolvable hit stay exiled, as the card says."""
+            nonlocal gained_free
             hit = None
             while deck:
                 c = deck.pop(0)
@@ -3836,6 +3912,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             seen.add(hit["name"])
             route = _free_cast_route(hit)
             if route is not None:
+                gained_free += 1
                 _free_cast(hit, route)
 
         # ── RITUALS (2026-10-05) ────────────────────────────────────────────
@@ -4623,7 +4700,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                         # through the one helper (Natural Order, Savage Order, Eldritch Evolution).
                         if commander_recursion and len(_e) > 12 and _e[12] and _e[12].get("card") \
                                 and not _e[4]:
-                            yard_creatures.append(_e[12]["card"])
+                            _died_to_yard(_e[12]["card"])
                         _deaths_after_combat(1, bool(_e[4]))
                     deck.remove(_pick)
                     _enter_by(_pick, "tutor")
@@ -4650,6 +4727,16 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             # Meren) and fetch the biggest one left in the library. Survival as often as there
             # is mana (three times at most), a Shaman once, it taps.
             if commander_recursion:
+                # SELF-MILL THAT WAITS (2026-12-13): a land's ETB mill, and the upkeep mills of
+                # permanents here since before this turn, settled once in the main phase.
+                for _m in own_deaths["land_mills"]:
+                    _self_mill(_m)
+                own_deaths["land_mills"].clear()
+                if own_deaths.get("_upkeep_milled") != turn:
+                    own_deaths["_upkeep_milled"] = turn
+                    for _c, _m, _arr in own_deaths["upkeep_mills"]:
+                        if _arr < turn and _on_board(_c):
+                            _self_mill(_m)
                 # ORIQ LOREMAGE: a creature card into the graveyard every turn after it arrived.
                 for _arr in own_deaths["tap_loaders"]:
                     if _arr < turn:
@@ -4724,7 +4811,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                         creature_flying.pop(_victim)
                         own_deaths["sacs"] += 1
                         if not _ve[4] and len(_ve) > 12 and _ve[12] and _ve[12].get("card"):
-                            yard_creatures.append(_ve[12]["card"])
+                            _died_to_yard(_ve[12]["card"])
                         _deaths_after_combat(1, bool(_ve[4]))
                     for _tgt in _tgts:
                         yard_creatures.remove(_tgt)
@@ -5859,6 +5946,15 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                     and not _loot_ok() and not blood:
                 return False
             _cost = _act_cost(_dp["activated_draw_cost"])
+            # X IS BOUGHT WITH WHAT THE TURN LEFT (2026-12-13, Folio of Fancies' {X}{X}): the
+            # largest X the untapped mana pays, and not below `X_DRAW_MIN`, the floor every X
+            # draw in this model keeps (an X of one is a card for two mana and a seat's card).
+            _n_draw = _dp["activated_draw"]
+            if _dp.get("activated_draw_x"):
+                _n_draw = (pool - _cost) // _dp["activated_draw_x"]
+                if _n_draw < X_DRAW_MIN:
+                    return False
+                _cost += _n_draw * _dp["activated_draw_x"]
             # A ROCK OR A LAND THAT EATS ITSELF (Mind Stone, Fiery Islet): only once the deck
             # has the mana to spare and nothing in hand wants it (ROCK_SAC_MIN_MANA, AUTHORED),
             # and it must be untapped, so its own mana is not in the pool that pays.
@@ -5901,13 +5997,13 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                     battlefield[_row] = _e[:7] + (True,) + _e[8:]
             if _dp["activated_draw_discards"]:
                 discard_n(_dp["activated_draw_discards"])
-            draw_n(_dp["activated_draw"])
+            draw_n(_n_draw)
             if _players == "each":
-                opponent_draws_this_turn += _dp["activated_draw"]
-                opponent_activated_draws += _dp["activated_draw"]
+                opponent_draws_this_turn += _n_draw
+                opponent_activated_draws += _n_draw
             elif _players == "two":
                 # "Two target players": ourselves and one seat, and that seat is one draw.
-                opponent_one_seat_draws += _dp["activated_draw"]
+                opponent_one_seat_draws += _n_draw
             if _players:
                 _tax_opponent_draws()
             if _dp["activated_draw_sacs_self"] and not _de["is_creature"]:
@@ -6684,6 +6780,11 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                     _e = battlefield[_i]
                     battlefield[_i] = _e[:7] + (True,) + _e[8:]
                 poisoned += swing_poison + ping_poison
+                # A MILL ON ITS OWN ATTACK (Six, 2026-12-13): only when that creature swung.
+                for _c, _m, _arr in own_deaths["attack_mills"]:
+                    if any(len(battlefield[i]) > 12 and battlefield[i][12]
+                           and battlefield[i][12].get("card") is _c for i in _able):
+                        _self_mill(_m)
                 for engine in combat_engines:
                     # AN EQUIPMENT ONLY TRIGGERS ON A CREATURE IT IS ATTACHED TO, and its equip
                     # was paid before the attack (2026-11-06). Sokka needs company.
@@ -6763,6 +6864,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                         if commander_reveal["type"] in _tl and "Creature" in _tl:
                             _free_creature_enters(_c)
                             reveal_bodies += 1
+                            gained_free += 1
                         else:
                             _rest.append(_c)
                     rng.shuffle(_rest)
@@ -6916,7 +7018,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                     del battlefield[_i]
                     del creature_types[_i]
                     del creature_flying[_i]
-                    yard_creatures.append(_card)
+                    _died_to_yard(_card)
                     sacrifices += 1
                     own_deaths["sacs"] += 1
                     _deaths_after_combat(1, is_token=False)   # pays her experience counter
@@ -6931,7 +7033,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                 _body_died(_e)
                 _c = (_e[12].get("card") if len(_e) > 12 and _e[12] else None)
                 if commander_recursion and _c and not _e[4]:
-                    yard_creatures.append(_c)
+                    _died_to_yard(_c)
                 _deaths_after_combat(1, bool(_e[4]))
 
             def _expendable(i):
@@ -7576,6 +7678,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                                   if d["scales_with"] in tl))
 
             gain_total = gain_events = 0
+            gained_this_turn = 0
             for d in drain_permanents:
                 # EERIE FIRES ON AN UNLOCK AND CONSTELLATION DOES NOT. Both read
                 # "whenever an enchantment you control enters"; only Eerie adds
@@ -7637,6 +7740,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             # THE LIFE WE GAINED, cumulative (2026-11-24): every gain event this turn, lifelink
             # included -- the half of the pilot's "life gain, life drain" nothing reported.
             life_gained += gain_total
+            gained_this_turn = gain_total
             life_gained_by_turn.append(life_gained)
             # COUNTERS ON A GAIN EVENT (Archangel of Thune, Ajani's Pridemate),
             # through the counter replacements like every other counter event.
@@ -8157,11 +8261,13 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
         sac_mana_by_turn.append(sac_mana)
         consolidated_by_turn.append(consolidated)
         experience_by_turn.append(experience)
+        yard_creatures_by_turn.append(len(yard_creatures))
         # THE SAME FIX FOR THE DRAW SERIES (2026-10-19): it was appended before
         # combat, so every draw made in the sacrifice sweep, on an attack or on
         # a death landed one turn late and turn ten's were never recorded —
         # the defect #34 fixed for `sacrifices_by_turn`, one series over.
         drawn_extra_by_turn.append(drawn_extra)
+        cards_gained_by_turn.append(drawn_extra + gained_free)
 
         # A TUTOR FILLS ONLY WHAT IT CAN REACH (2026-11-04): Idyllic Tutor filled a wheel group.
         tutors = [f for t, f in tutor_ready_turns if t <= turn]
@@ -8182,6 +8288,23 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
         # undone and every switch is recomputed from the sources left. The commanders go to
         # the command zone, the first through the removal at the top of the next turn. Nothing
         # is cast in response: this is the cost when the wipe RESOLVES.
+        # THE RETURNERS (2026-12-13): after the turn's mana and its life gain are known, each
+        # comes back on its own condition -- Bloodghast on a turn a land entered, a cost paid
+        # from what the turn left, Oathsworn cast for its mana cost on a turn we gained life.
+        for _rt in list(returners):
+            _rc = _rt["recurring"]
+            if _rc["return_landfall"]:
+                if own_deaths["landfall_turn"] != turn:
+                    continue
+            elif _rc["return_cost"]:
+                if not spend(_rc["return_cost"]):
+                    continue
+            elif _rc["cast_if_gained"]:
+                if gained_this_turn <= 0 or not spend(_rt["cmc"], _rt["pips"]):
+                    continue
+            returners.remove(_rt)
+            returned_from_yard += 1
+            _free_creature_enters(_rt)
         while led_stack:              # a loop a helper returned out of: nothing is arriving now
             led_stack[-1][2] = 0
             _led_close()
@@ -8348,13 +8471,18 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                     continue
                 _wp_c = _wp_e[12].get("card") if len(_wp_e) > 12 and _wp_e[12] else None
                 if commander_recursion and _wp_c and not _wp_e[4]:
-                    yard_creatures.append(_wp_c)
+                    _died_to_yard(_wp_c)
+                elif _wp_c and not _wp_e[4] and any(
+                        (_wp_c.get("recurring") or {}).get(k)
+                        for k in ("return_landfall", "return_cost", "cast_if_gained")):
+                    returners.append(_wp_c)
                 _body_died(_wp_e)
 
     return {
         **({"stress_exiled": stress_exiled, "stress_removed_turn": stress_removed_turn,
             "stress_recast_turn": stress_recast_turn, "stress_wipe_cards": stress_wipe_cards,
             "stress_wipe_tokens": stress_wipe_tokens,
+            "stress_returned": returned_from_yard,
             "stress_perm_removed_turn": stress_perm_removed_turn,
             "stress_unbracketed": stress_unbracketed,
             "stress_countered_turn": stress_countered_turn,
@@ -8373,6 +8501,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
         "free_cast_depth_hits": free_cast_depth_hits,
         "discover_to_hand": discover_to_hand,
         "cascades": cascades,
+        "cards_gained_by_turn": cards_gained_by_turn,
         "reveal_fired": reveal_fired,
         "reveal_bodies": reveal_bodies,
         "tutor_enabled_turns": tutor_enabled_turns,
@@ -8433,7 +8562,9 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             "recursion_to_battlefield": recursion_to_battlefield,
             "meren_returns": meren_returns,
             "recursion_to_hand": recursion_to_hand,
-            "prepared_regrown": prepared_regrown} if commander_recursion else {}),
+            "prepared_regrown": prepared_regrown,
+            "yard_creatures_by_turn": yard_creatures_by_turn,
+            "self_milled": own_deaths["milled"]} if commander_recursion else {}),
         "sac_cap_hits": sac_cap_hits,
         "interaction_in_hand_by_turn": interaction_in_hand_by_turn,
         "interaction_castable_by_turn": interaction_castable_by_turn,

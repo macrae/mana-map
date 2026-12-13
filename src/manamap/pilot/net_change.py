@@ -1879,6 +1879,9 @@ GATE_ROWS = (
     # A deck's own gate, written in its `goldfish_targets.json` (`gate`): present only
     # on a deck that declares one.
     ("the deck's own gate", "gate", "declared", None, +1),
+    # CARDS GAINED (2026-12-13): the extra draws plus what a discover, a cascade or a
+    # reveal took from our library without a draw.
+    ("cards gained by T8", "steam", "cards_gained_by_turn", "8", +1),
     # THE KILL BY ROUTE (2026-12-13): the kill at the turn a profile's win is read on, split
     # into its three routes (`diagnostic.KILL_ROUTES`); the three add up to the kill.
     *((f"killed by T{_t}: {_name}", "output", f"kill_{_rt}_by_turn", str(_t), +1)
@@ -1959,6 +1962,13 @@ GATE_METRICS = {
            ("a combo or own clock", "by a clock of its own rather than life: a combo line, "
                                     "Approach of the Second Sun, Call the Spirit Dragons, "
                                     "poison or another alternate win the model reads"))},
+    "cards gained by T8": {
+        "unit": "mean", "scale": "cards over one-a-turn draws, per game",
+        "what": "Mean cards our own library gave us by the end of turn 8 beyond the draw step: "
+                "every extra draw, and every card a discover, a cascade, an Etali exile or the "
+                "commander's reveal cast free, put in hand or put onto the battlefield.",
+        "why": "The 2026-12-13 reads: 'extra cards by T8' counts only draws, so a deck that "
+               "gains its cards by discover and reveal (Gishath) reads as running dry."},
     "killed by T8": {
         "unit": "rate", "scale": "a CLOCK against one unblocking opponent, never a win rate",
         "what": "The share of games in which one seat at 40 life was dead by the end of turn "

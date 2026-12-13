@@ -190,3 +190,15 @@ def test_a_deck_without_discover_is_bit_identical():
     now = goldfish.run("heliod", iterations=committed["meta"]["iterations"],
                        quiet=True)
     assert now["metrics"] == committed["metrics"]
+
+
+def test_a_discovered_card_is_a_card_gained():
+    """Not a draw, and still a card the library gave (2026-12-13): `cards_gained_by_turn`
+    counts it where `drawn_extra_by_turn` cannot. PROVED RED by leaving the discover hit
+    out of the count: the two series read the same in every game."""
+    games = _run(_deck(discover=True), iterations=100)
+    assert all(g["cards_gained_by_turn"][t] >= g["drawn_extra_by_turn"][t]
+               for g in games for t in range(10))
+    assert sum(1 for g in games if g["cards_gained_by_turn"][9] > g["drawn_extra_by_turn"][9]) >= 50
+    control = _run(_deck(discover=False), iterations=100)
+    assert all(g["cards_gained_by_turn"] == g["drawn_extra_by_turn"] for g in control)
