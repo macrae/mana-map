@@ -1,0 +1,843 @@
+{
+  "slug": "heliod",
+  "stamp": {
+    "decklist_sha256": "af955bed48de85e0ef83e88b102edba4eb6ee759eca13a1cf47c9b9cac13c37a",
+    "model_version": "3b7e4d5d16d3",
+    "iterations": 10000
+  },
+  "findings": [
+    {
+      "id": "G-585f4896-01",
+      "kind": "kpi",
+      "row": "the deck's own gate",
+      "name": "the gate: Heliod down with the win in reach",
+      "tier": "primary",
+      "unit": "rate",
+      "better_is": "higher",
+      "rate": 0.4162,
+      "ci95": [
+        0.4066,
+        0.4259
+      ],
+      "n": 10000,
+      "text": "the deck's own gate: 42% (95% interval 41% to 43%, 10000 games; higher is better)"
+    },
+    {
+      "id": "G-585f4896-02",
+      "kind": "gate_part",
+      "row": "the deck's own gate",
+      "condition": "commander out by T5",
+      "rate": 0.857,
+      "ci95": [
+        0.85,
+        0.8637
+      ],
+      "n": 10000,
+      "text": "gate condition 'commander out by T5' alone: 86%"
+    },
+    {
+      "id": "G-585f4896-03",
+      "kind": "gate_part",
+      "row": "the deck's own gate",
+      "condition": "Win condition access (Approach, or a tutor that can actually find a sorcery) by T5",
+      "rate": 0.508,
+      "ci95": [
+        0.4982,
+        0.5178
+      ],
+      "n": 10000,
+      "text": "gate condition 'Win condition access (Approach, or a tutor that can actually find a sorcery) by T5' alone: 51%"
+    },
+    {
+      "id": "G-585f4896-04",
+      "kind": "sets_up",
+      "gate": "the deck's own gate",
+      "win": "killed by T10",
+      "cleared": {
+        "rate": 0.7898,
+        "ci95": [
+          0.7771,
+          0.8019
+        ],
+        "n": 4162
+      },
+      "missed": {
+        "rate": 0.5447,
+        "ci95": [
+          0.5319,
+          0.5574
+        ],
+        "n": 5838
+      },
+      "gap": 0.2451,
+      "text": "killed by T10 when the deck's own gate was cleared: 79% of 4162 games; when missed: 54% of 5838; 25 points apart. A difference between two kinds of game, not an effect."
+    },
+    {
+      "id": "G-585f4896-05",
+      "kind": "kpi",
+      "row": "killed by T10",
+      "name": "the win it sets up",
+      "tier": "secondary",
+      "unit": "rate",
+      "better_is": "higher",
+      "rate": 0.6467,
+      "ci95": [
+        0.6373,
+        0.656
+      ],
+      "n": 10000,
+      "text": "killed by T10: 65% (95% interval 64% to 66%, 10000 games; higher is better)"
+    },
+    {
+      "id": "G-585f4896-06",
+      "kind": "curve",
+      "row": "killed by T10",
+      "by_turn": {
+        "1": 0.0,
+        "2": 0.0,
+        "3": 0.0,
+        "4": 0.0005,
+        "5": 0.0057,
+        "6": 0.0345,
+        "7": 0.1071,
+        "8": 0.2683,
+        "9": 0.4706,
+        "10": 0.6467
+      },
+      "text": "killed by T10, the same series at every turn: T1 0%, T2 0%, T3 0%, T4 0%, T5 1%, T6 3%, T7 11%, T8 27%, T9 47%, T10 65%"
+    },
+    {
+      "id": "G-585f4896-07",
+      "kind": "kpi",
+      "row": "cards seen by T5",
+      "name": "digging to Approach",
+      "tier": "secondary",
+      "unit": "mean",
+      "better_is": "higher",
+      "rate": 13.198,
+      "ci95": [
+        13.1535,
+        13.2425
+      ],
+      "n": 10000,
+      "text": "cards seen by T5: 13.2 (95% interval 13.2 to 13.2, 10000 games; higher is better)"
+    },
+    {
+      "id": "G-585f4896-08",
+      "kind": "curve",
+      "row": "cards seen by T5",
+      "by_turn": {
+        "1": 8.0125,
+        "2": 9.2021,
+        "3": 10.5446,
+        "4": 11.8162,
+        "5": 13.198,
+        "6": 15.023,
+        "7": 17.7499,
+        "8": 21.467,
+        "9": 26.2818,
+        "10": 32.2271
+      },
+      "text": "cards seen by T5, the same series at every turn: T1 8.0, T2 9.2, T3 10.5, T4 11.8, T5 13.2, T6 15.0, T7 17.7, T8 21.5, T9 26.3, T10 32.2"
+    },
+    {
+      "id": "G-585f4896-09",
+      "kind": "kpi",
+      "row": "hoard @T10",
+      "name": "Treasure for the second cast",
+      "tier": "secondary",
+      "unit": "mean",
+      "better_is": "higher",
+      "rate": 3.0775,
+      "ci95": [
+        2.4616,
+        3.6934
+      ],
+      "n": 10000,
+      "text": "hoard @T10: 3.1 (95% interval 2.5 to 3.7, 10000 games; higher is better)"
+    },
+    {
+      "id": "G-585f4896-10",
+      "kind": "curve",
+      "row": "hoard @T10",
+      "by_turn": {
+        "1": 0.0,
+        "2": 0.0007,
+        "3": 0.0064,
+        "4": 0.0194,
+        "5": 0.0477,
+        "6": 0.1252,
+        "7": 0.3053,
+        "8": 0.6204,
+        "9": 1.3146,
+        "10": 3.0775
+      },
+      "text": "hoard @T10, the same series at every turn: T1 0.0, T2 0.0, T3 0.0, T4 0.0, T5 0.0, T6 0.1, T7 0.3, T8 0.6, T9 1.3, T10 3.1"
+    },
+    {
+      "id": "G-585f4896-11",
+      "kind": "guardrail",
+      "row": "hand can act by T3",
+      "name": "hand can act by T3",
+      "tier": "guardrail",
+      "unit": "rate",
+      "better_is": "higher",
+      "rate": 0.9795,
+      "ci95": [
+        0.9765,
+        0.9821
+      ],
+      "n": 10000,
+      "text": "hand can act by T3: 98% (95% interval 98% to 98%, 10000 games; higher is better)"
+    },
+    {
+      "id": "G-585f4896-12",
+      "kind": "guardrail",
+      "row": "missed drop by T5",
+      "name": "missed drop by T5",
+      "tier": "guardrail",
+      "unit": "rate",
+      "better_is": "lower",
+      "rate": 0.4488,
+      "ci95": [
+        0.4391,
+        0.4586
+      ],
+      "n": 10000,
+      "text": "missed drop by T5: 45% (95% interval 44% to 46%, 10000 games; lower is better)"
+    },
+    {
+      "id": "G-585f4896-13",
+      "kind": "guardrail",
+      "row": "interaction affordable @T6",
+      "name": "interaction affordable @T6",
+      "tier": "guardrail",
+      "unit": "rate",
+      "better_is": "higher",
+      "rate": 0.4018,
+      "ci95": [
+        0.3917,
+        0.4119
+      ],
+      "n": 9125,
+      "text": "interaction affordable @T6: 40% (95% interval 39% to 41%, 9125 games; higher is better)"
+    },
+    {
+      "id": "G-585f4896-14",
+      "kind": "guardrail",
+      "row": "mulliganed",
+      "name": "mulliganed",
+      "tier": "guardrail",
+      "unit": "rate",
+      "better_is": "lower",
+      "rate": 0.2309,
+      "ci95": [
+        0.2227,
+        0.2393
+      ],
+      "n": 10000,
+      "text": "mulliganed: 23% (95% interval 22% to 24%, 10000 games; lower is better)"
+    },
+    {
+      "id": "G-585f4896-15",
+      "kind": "stress_did",
+      "label": "commander removal from turn 5",
+      "did": {
+        "landed_share": 0.9805,
+        "recast_share": 0.9608,
+        "turn": {
+          "max": 10,
+          "mean": 5.47,
+          "median": 5,
+          "min": 5
+        },
+        "turns_to_recast": {
+          "max": 5,
+          "mean": 1.12,
+          "median": 1,
+          "min": 0
+        },
+        "what": "the commander removed"
+      },
+      "stale": false,
+      "text": "stress 'commander removal from turn 5', what it did: landed in 98% of games; the commander was recast in 96% of the games it was removed; on turn 5 at the median"
+    },
+    {
+      "id": "G-585f4896-16",
+      "kind": "stress",
+      "label": "commander removal from turn 5",
+      "row": "the deck's own gate",
+      "unit": "rate",
+      "clean": 0.4162,
+      "changed": 0.416,
+      "delta": -0.0002,
+      "ci95_diff": [
+        -0.0028,
+        0.0024
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.9805,
+      "text": "stress 'commander removal from turn 5' on the deck's own gate: 42% to 42%, paired, reads noise; it landed in 98% of games"
+    },
+    {
+      "id": "G-585f4896-17",
+      "kind": "stress",
+      "label": "commander removal from turn 5",
+      "row": "killed by T10",
+      "unit": "rate",
+      "clean": 0.6467,
+      "changed": 0.4667,
+      "delta": -0.18,
+      "ci95_diff": [
+        -0.1886,
+        -0.1714
+      ],
+      "verdict": "worse",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.9805,
+      "text": "stress 'commander removal from turn 5' on killed by T10: 65% to 47%, paired, reads worse; it landed in 98% of games"
+    },
+    {
+      "id": "G-585f4896-18",
+      "kind": "stress",
+      "label": "commander removal from turn 5",
+      "row": "cards seen by T5",
+      "unit": "mean",
+      "clean": 13.198,
+      "changed": 13.4771,
+      "delta": 0.2791,
+      "ci95_diff": [
+        0.2531,
+        0.3051
+      ],
+      "verdict": "better",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.9805,
+      "text": "stress 'commander removal from turn 5' on cards seen by T5: 13.2 to 13.5, paired, reads better; it landed in 98% of games"
+    },
+    {
+      "id": "G-585f4896-19",
+      "kind": "stress",
+      "label": "commander removal from turn 5",
+      "row": "hoard @T10",
+      "unit": "mean",
+      "clean": 3.0775,
+      "changed": 1.3982,
+      "delta": -1.6793,
+      "ci95_diff": [
+        -2.2088,
+        -1.1498
+      ],
+      "verdict": "worse",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.9805,
+      "text": "stress 'commander removal from turn 5' on hoard @T10: 3.1 to 1.4, paired, reads worse; it landed in 98% of games"
+    },
+    {
+      "id": "G-585f4896-20",
+      "kind": "stress",
+      "label": "commander removal from turn 5",
+      "row": "hand can act by T3",
+      "unit": "rate",
+      "clean": 0.9795,
+      "changed": 0.9795,
+      "delta": 0.0,
+      "ci95_diff": [
+        0.0,
+        0.0
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.9805,
+      "text": "stress 'commander removal from turn 5' on hand can act by T3: 98% to 98%, paired, reads noise; it landed in 98% of games"
+    },
+    {
+      "id": "G-585f4896-21",
+      "kind": "stress",
+      "label": "commander removal from turn 5",
+      "row": "missed drop by T5",
+      "unit": "rate",
+      "clean": 0.4488,
+      "changed": 0.4488,
+      "delta": 0.0,
+      "ci95_diff": [
+        0.0,
+        0.0
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.9805,
+      "text": "stress 'commander removal from turn 5' on missed drop by T5: 45% to 45%, paired, reads noise; it landed in 98% of games"
+    },
+    {
+      "id": "G-585f4896-22",
+      "kind": "stress",
+      "label": "commander removal from turn 5",
+      "row": "interaction affordable @T6",
+      "unit": "rate",
+      "clean": 0.4018,
+      "changed": 0.3749,
+      "delta": -0.0269,
+      "ci95_diff": [
+        -0.041,
+        -0.0127
+      ],
+      "verdict": "worse",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.9805,
+      "text": "stress 'commander removal from turn 5' on interaction affordable @T6: 40% to 37%, paired, reads worse; it landed in 98% of games"
+    },
+    {
+      "id": "G-585f4896-23",
+      "kind": "stress",
+      "label": "commander removal from turn 5",
+      "row": "mulliganed",
+      "unit": "rate",
+      "clean": 0.2309,
+      "changed": 0.2309,
+      "delta": 0.0,
+      "ci95_diff": [
+        0.0,
+        0.0
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.9805,
+      "text": "stress 'commander removal from turn 5' on mulliganed: 23% to 23%, paired, reads noise; it landed in 98% of games"
+    },
+    {
+      "id": "G-585f4896-24",
+      "kind": "stress_did",
+      "label": "counterspell on Approach of the Second Sun",
+      "did": {
+        "landed_share": 0.6954,
+        "turn": {
+          "max": 10,
+          "mean": 7.38,
+          "median": 7,
+          "min": 4
+        },
+        "unfaithful_share": 0.0,
+        "what": "Approach of the Second Sun countered on its first cast"
+      },
+      "stale": false,
+      "text": "stress 'counterspell on Approach of the Second Sun', what it did: landed in 70% of games; could not be played faithfully in 0% of games; on turn 7 at the median"
+    },
+    {
+      "id": "G-585f4896-25",
+      "kind": "stress",
+      "label": "counterspell on Approach of the Second Sun",
+      "row": "the deck's own gate",
+      "unit": "rate",
+      "clean": 0.4162,
+      "changed": 0.4162,
+      "delta": 0.0,
+      "ci95_diff": [
+        0.0,
+        0.0
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.6954,
+      "text": "stress 'counterspell on Approach of the Second Sun' on the deck's own gate: 42% to 42%, paired, reads noise; it landed in 70% of games"
+    },
+    {
+      "id": "G-585f4896-26",
+      "kind": "stress",
+      "label": "counterspell on Approach of the Second Sun",
+      "row": "killed by T10",
+      "unit": "rate",
+      "clean": 0.6467,
+      "changed": 0.318,
+      "delta": -0.3287,
+      "ci95_diff": [
+        -0.3379,
+        -0.3195
+      ],
+      "verdict": "worse",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.6954,
+      "text": "stress 'counterspell on Approach of the Second Sun' on killed by T10: 65% to 32%, paired, reads worse; it landed in 70% of games"
+    },
+    {
+      "id": "G-585f4896-27",
+      "kind": "stress",
+      "label": "counterspell on Approach of the Second Sun",
+      "row": "cards seen by T5",
+      "unit": "mean",
+      "clean": 13.198,
+      "changed": 13.2002,
+      "delta": 0.0022,
+      "ci95_diff": [
+        -0.001,
+        0.0054
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.6954,
+      "text": "stress 'counterspell on Approach of the Second Sun' on cards seen by T5: 13.2 to 13.2, paired, reads noise; it landed in 70% of games"
+    },
+    {
+      "id": "G-585f4896-28",
+      "kind": "stress",
+      "label": "counterspell on Approach of the Second Sun",
+      "row": "hoard @T10",
+      "unit": "mean",
+      "clean": 3.0775,
+      "changed": 3.8684,
+      "delta": 0.7909,
+      "ci95_diff": [
+        0.3656,
+        1.2162
+      ],
+      "verdict": "better",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.6954,
+      "text": "stress 'counterspell on Approach of the Second Sun' on hoard @T10: 3.1 to 3.9, paired, reads better; it landed in 70% of games"
+    },
+    {
+      "id": "G-585f4896-29",
+      "kind": "stress",
+      "label": "counterspell on Approach of the Second Sun",
+      "row": "hand can act by T3",
+      "unit": "rate",
+      "clean": 0.9795,
+      "changed": 0.9795,
+      "delta": 0.0,
+      "ci95_diff": [
+        0.0,
+        0.0
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.6954,
+      "text": "stress 'counterspell on Approach of the Second Sun' on hand can act by T3: 98% to 98%, paired, reads noise; it landed in 70% of games"
+    },
+    {
+      "id": "G-585f4896-30",
+      "kind": "stress",
+      "label": "counterspell on Approach of the Second Sun",
+      "row": "missed drop by T5",
+      "unit": "rate",
+      "clean": 0.4488,
+      "changed": 0.4488,
+      "delta": 0.0,
+      "ci95_diff": [
+        0.0,
+        0.0
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.6954,
+      "text": "stress 'counterspell on Approach of the Second Sun' on missed drop by T5: 45% to 45%, paired, reads noise; it landed in 70% of games"
+    },
+    {
+      "id": "G-585f4896-31",
+      "kind": "stress",
+      "label": "counterspell on Approach of the Second Sun",
+      "row": "interaction affordable @T6",
+      "unit": "rate",
+      "clean": 0.4018,
+      "changed": 0.4089,
+      "delta": 0.0071,
+      "ci95_diff": [
+        -0.0071,
+        0.0213
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.6954,
+      "text": "stress 'counterspell on Approach of the Second Sun' on interaction affordable @T6: 40% to 41%, paired, reads noise; it landed in 70% of games"
+    },
+    {
+      "id": "G-585f4896-32",
+      "kind": "stress",
+      "label": "counterspell on Approach of the Second Sun",
+      "row": "mulliganed",
+      "unit": "rate",
+      "clean": 0.2309,
+      "changed": 0.2309,
+      "delta": 0.0,
+      "ci95_diff": [
+        0.0,
+        0.0
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.6954,
+      "text": "stress 'counterspell on Approach of the Second Sun' on mulliganed: 23% to 23%, paired, reads noise; it landed in 70% of games"
+    },
+    {
+      "id": "G-585f4896-33",
+      "kind": "stress_did",
+      "label": "wipe before turn 5",
+      "did": {
+        "cards_mean": 0.42,
+        "commander_share": 0.7552,
+        "empty_share": 0.6445,
+        "max": 4,
+        "mean": 0.42,
+        "median": 0,
+        "min": 0,
+        "tokens_mean": 0.0,
+        "what": "creatures destroyed"
+      },
+      "stale": false,
+      "text": "stress 'wipe before turn 5', what it did: took nothing, the commander aside, in 64% of games; took the commander in 76% of games; creatures destroyed, not counting the commander: median 0, mean 0.42, most 4"
+    },
+    {
+      "id": "G-585f4896-34",
+      "kind": "stress",
+      "label": "wipe before turn 5",
+      "row": "the deck's own gate",
+      "unit": "rate",
+      "clean": 0.4162,
+      "changed": 0.4143,
+      "delta": -0.0019,
+      "ci95_diff": [
+        -0.0046,
+        0.0008
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "text": "stress 'wipe before turn 5' on the deck's own gate: 42% to 41%, paired, reads noise"
+    },
+    {
+      "id": "G-585f4896-35",
+      "kind": "stress",
+      "label": "wipe before turn 5",
+      "row": "killed by T10",
+      "unit": "rate",
+      "clean": 0.6467,
+      "changed": 0.462,
+      "delta": -0.1847,
+      "ci95_diff": [
+        -0.1931,
+        -0.1763
+      ],
+      "verdict": "worse",
+      "iterations": 10000,
+      "stale": false,
+      "text": "stress 'wipe before turn 5' on killed by T10: 65% to 46%, paired, reads worse"
+    },
+    {
+      "id": "G-585f4896-36",
+      "kind": "stress",
+      "label": "wipe before turn 5",
+      "row": "cards seen by T5",
+      "unit": "mean",
+      "clean": 13.198,
+      "changed": 13.3952,
+      "delta": 0.1972,
+      "ci95_diff": [
+        0.1708,
+        0.2236
+      ],
+      "verdict": "better",
+      "iterations": 10000,
+      "stale": false,
+      "text": "stress 'wipe before turn 5' on cards seen by T5: 13.2 to 13.4, paired, reads better"
+    },
+    {
+      "id": "G-585f4896-37",
+      "kind": "stress",
+      "label": "wipe before turn 5",
+      "row": "hoard @T10",
+      "unit": "mean",
+      "clean": 3.0775,
+      "changed": 1.5009,
+      "delta": -1.5766,
+      "ci95_diff": [
+        -2.0976,
+        -1.0556
+      ],
+      "verdict": "worse",
+      "iterations": 10000,
+      "stale": false,
+      "text": "stress 'wipe before turn 5' on hoard @T10: 3.1 to 1.5, paired, reads worse"
+    },
+    {
+      "id": "G-585f4896-38",
+      "kind": "stress",
+      "label": "wipe before turn 5",
+      "row": "hand can act by T3",
+      "unit": "rate",
+      "clean": 0.9795,
+      "changed": 0.9795,
+      "delta": 0.0,
+      "ci95_diff": [
+        0.0,
+        0.0
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "text": "stress 'wipe before turn 5' on hand can act by T3: 98% to 98%, paired, reads noise"
+    },
+    {
+      "id": "G-585f4896-39",
+      "kind": "stress",
+      "label": "wipe before turn 5",
+      "row": "missed drop by T5",
+      "unit": "rate",
+      "clean": 0.4488,
+      "changed": 0.4488,
+      "delta": 0.0,
+      "ci95_diff": [
+        0.0,
+        0.0
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "text": "stress 'wipe before turn 5' on missed drop by T5: 45% to 45%, paired, reads noise"
+    },
+    {
+      "id": "G-585f4896-40",
+      "kind": "stress",
+      "label": "wipe before turn 5",
+      "row": "interaction affordable @T6",
+      "unit": "rate",
+      "clean": 0.4018,
+      "changed": 0.3648,
+      "delta": -0.037,
+      "ci95_diff": [
+        -0.0511,
+        -0.0228
+      ],
+      "verdict": "worse",
+      "iterations": 10000,
+      "stale": false,
+      "text": "stress 'wipe before turn 5' on interaction affordable @T6: 40% to 36%, paired, reads worse"
+    },
+    {
+      "id": "G-585f4896-41",
+      "kind": "stress",
+      "label": "wipe before turn 5",
+      "row": "mulliganed",
+      "unit": "rate",
+      "clean": 0.2309,
+      "changed": 0.2309,
+      "delta": 0.0,
+      "ci95_diff": [
+        0.0,
+        0.0
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "text": "stress 'wipe before turn 5' on mulliganed: 23% to 23%, paired, reads noise"
+    }
+  ],
+  "findings_sha256": "2eb6e80b9a5ddd37d382c7a609383f129469d1ad13f6e9cd56535c1ff52fdd86",
+  "prose": {
+    "headline": "Heliod is on time and Approach is not: both by five in 42%. Counter Approach, the heaviest hit, and 32% still kill by ten.",
+    "headline_cites": [
+      "G-585f4896-01",
+      "G-585f4896-02",
+      "G-585f4896-03",
+      "G-585f4896-17",
+      "G-585f4896-26",
+      "G-585f4896-35"
+    ],
+    "sections": [
+      {
+        "title": "Heliod is early, Approach is not",
+        "body": "The gate asks for two things by turn five: Heliod on the table, and Approach or one of its four tutors drawn. Heliod does his part in 86% of games. Approach is the coin flip, in reach in 51%, which is why both together land under half. Finding one card takes cards, and by five the goldfish has seen about thirteen. Treat that as a floor: the model does not read Howling Mine, Folio of Fancies, The Second Doctor or Loran as draw, so a real Mine digs deeper.",
+        "cites": [
+          "G-585f4896-01",
+          "G-585f4896-02",
+          "G-585f4896-03",
+          "G-585f4896-07",
+          "G-585f4896-08"
+        ]
+      },
+      {
+        "title": "Late, not lost, and no slack",
+        "body": "Missing the gate is not missing the game. With both pieces by five the goldfish kills by turn ten in 79% of games; without, 54%. Two kinds of game, not proof the tutor did it, but more than half the misses still get there. What both kinds share is the clock. The profile wants Approach twice around turn eight, and only 27% of games have killed by then. Most of the killing happens on nine and ten, so this deck has no turn to give away.",
+        "cites": [
+          "G-585f4896-04",
+          "G-585f4896-05",
+          "G-585f4896-06"
+        ]
+      },
+      {
+        "title": "Removal reads as one lost turn",
+        "body": "Which is what removal takes. Remove Heliod on five and the goldfish recasts him almost every time, taxed and unflipped. The kill by ten drops to 47%, where the untouched deck stands on nine. The inference, since the page cannot split late from lost: the discount turn slides one back, and the Tithe Treasure with it, from 3.1 to 1.4. The early wipe is the same hit: it only catches a Heliod already out, three games in four, usually takes nothing else, and ends in about the same place.",
+        "cites": [
+          "G-585f4896-06",
+          "G-585f4896-15",
+          "G-585f4896-17",
+          "G-585f4896-19",
+          "G-585f4896-33",
+          "G-585f4896-35",
+          "G-585f4896-37"
+        ]
+      },
+      {
+        "title": "What is left without Approach",
+        "body": "The counter hits hardest. Approach is countered in 70% of games and the kill by ten falls to 32%. In the model a countered Approach stays in the graveyard, so those kills came by the model's other routes: combat, a forced draw, Triskaidekaphile, a Tithe infinite. That is the deck without Approach, not a share of its normal kills. Inference from outside this page: much is likely unblocked attacks. It cuts both ways: no Silence or Mystic Sanctuary holds it down, an empty board props it up.",
+        "cites": [
+          "G-585f4896-24",
+          "G-585f4896-26"
+        ]
+      }
+    ],
+    "open_questions": [
+      {
+        "question": "Under the counter, how do the surviving kills split between combat, the forced draw, Triskaidekaphile and the infinites, and how much of the combat share survives a table that blocks?",
+        "settled_by": "model",
+        "cites": [
+          "G-585f4896-26"
+        ]
+      },
+      {
+        "question": "A named blind spot: Howling Mine, Folio of Fancies, The Second Doctor and Loran have no draw channel. Read as draw, how far above 51% does Approach in reach by five go?",
+        "settled_by": "model",
+        "cites": [
+          "G-585f4896-03",
+          "G-585f4896-07"
+        ]
+      },
+      {
+        "question": "Heliod is early and the kill is late. Would more ways to find Approach by five pull kills forward from nine and ten, or is the clock set by mana for two casts?",
+        "settled_by": "thesis",
+        "cites": [
+          "G-585f4896-02",
+          "G-585f4896-03",
+          "G-585f4896-06"
+        ]
+      }
+    ]
+  },
+  "written_for": {
+    "decklist_sha256": "af955bed48de85e0ef83e88b102edba4eb6ee759eca13a1cf47c9b9cac13c37a",
+    "model_version": "3b7e4d5d16d3",
+    "iterations": 10000,
+    "findings_sha256": "2eb6e80b9a5ddd37d382c7a609383f129469d1ad13f6e9cd56535c1ff52fdd86"
+  },
+  "review": {
+    "verdict": "pass",
+    "prose_sha256": "dcbcb6136791b7a43812989e8c139b936bb28ae987b80cac71f9cbc839f9b62d",
+    "objections": [],
+    "rounds": null
+  }
+}
