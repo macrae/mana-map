@@ -669,6 +669,10 @@ manamap pilot experiments <slug> [--json] [--rows]
                                         #   nothing; `validate-experiments` gates its form).
                                         #   `try` prints the gate rows under the family's.
                                         #   Separate runs' lifts do not add.
+manamap pilot experiments <slug> --snapshot
+                                        # append the pinned list's profile figures as a `baseline`
+                                        #   line, once per list and model: the only record of these
+                                        #   figures across versions (the goldfish page draws it)
 manamap pilot thesis <slug> open "<question>" [--name ID] [--row "<goldfish row>"]
 manamap pilot thesis <slug> close <id> --state kept|dropped --why "<the pilot's reason>"
                                         # A THESIS is an idea about how the deck is built or

@@ -287,11 +287,41 @@ def dashboard(slug=None):
         "guardrails": [_profile_row(reading, "guardrail", row, why=why)
                        for row, why in _guard_whys(slug, prof["guardrails"])],
         "stress": hits,
+        "history": [ln for ln in lines(slug) if ln.get("type") == "baseline"],
         "experiments": {
             "theses": [{k: t.get(k) for k in ("id", "question", "state", "row", "why", "runs")}
                        for t in out["theses"]],
             "runs": [{k: r.get(k) for k in keep} for r in runs]},
     }
+
+
+def snapshot(slug):
+    """Append the pinned list's profile figures as a `baseline` line: the reading on disk,
+    its list, its model, the version that list is. Skipped (None) when the same list on
+    the same model is already there, so asking twice writes once. This is the only
+    record of these figures across versions; it starts the day it is first asked for."""
+    reading = load_json(deck_dir(slug) / "diagnostic.json") or {}
+    if not reading:
+        raise ValueError(f"{slug} has no goldfish reading to snapshot")
+    key = (reading.get("decklist_sha256"), reading.get("model_version"))
+    if any(ln.get("type") == "baseline"
+           and (ln.get("decklist_sha256"), ln.get("model_version")) == key for ln in lines(slug)):
+        return None
+    d = dashboard(slug)
+    if d.get("absent"):
+        raise ValueError(d["absent"])
+    version = None
+    try:
+        from manamap.pilot import deck_versions
+        version = next((v.get("version") for v in deck_versions.versions(slug)
+                        if v.get("decklist_sha256") == key[0] and v.get("version")), None)
+    except (Exception, SystemExit):              # noqa: BLE001 - a deck with no versions
+        pass
+    return _append(slug, {
+        "type": "baseline", "at": _now(), "decklist_sha256": key[0], "model_version": key[1],
+        "iterations": d["reading"]["iterations"], "version": version,
+        "rows": [{k: r.get(k) for k in ("tier", "row", "rate", "ci95", "n")}
+                 for r in d["kpis"] + d["guardrails"] if r.get("row") and "rate" in r]})
 
 
 def _attach_sets_up(reading, rows):
@@ -369,6 +399,15 @@ def main(args):
     if getattr(args, "rows", False):
         from manamap.pilot.net_change import all_rows
         print("\n".join(all_rows()))
+        return
+    if getattr(args, "snapshot", False):
+        try:
+            line = snapshot(args.slug)
+        except ValueError as exc:
+            raise SystemExit(f"experiments: {exc}")
+        print(f"snapshot: {len(line['rows'])} row(s) of {args.slug} at list "
+              f"{str(line['decklist_sha256'])[:8]}, model {line['model_version']}" if line else
+              "snapshot: this list on this model is already in the log; nothing written")
         return
     out = summary(args.slug)
     print(json.dumps(out, indent=1) if getattr(args, "as_json", False) else text(out))

@@ -45,8 +45,17 @@ def validate(slug):
                 if r.get("delta") is not None and r.get("mde") is None:
                     errors.append(f"{tag}: run #{ln.get('n')} row {r.get('row')!r} has a "
                                   f"difference and not what the run could resolve")
+        elif kind == "baseline":
+            if not ln.get("decklist_sha256") or not ln.get("model_version"):
+                errors.append(f"{tag}: a baseline does not say which list or which model")
+            if not ln.get("rows"):
+                errors.append(f"{tag}: a baseline holds no rows")
+            for r in ln.get("rows") or []:
+                if r.get("rate") is None or len(r.get("ci95") or []) != 2 or not r.get("n"):
+                    errors.append(f"{tag}: baseline row {r.get('row')!r} needs its figure, "
+                                  f"its interval and its games")
         else:
-            errors.append(f"{tag}: type {kind!r} is neither a thesis nor a run")
+            errors.append(f"{tag}: type {kind!r} is not a thesis, a run or a baseline")
     return errors
 
 

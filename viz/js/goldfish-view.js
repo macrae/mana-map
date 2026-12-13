@@ -122,6 +122,34 @@
       + '</section>';
   }
 
+  // ── Across versions: each snapshot of the pinned list, oldest first ──
+  function history(snaps, heads) {
+    if (!snaps.length) {
+      return '<section class="jb-panel jb-wide" id="gfHistory"><h2>Across versions</h2><p class="jb-dim">No snapshot yet. <code>manamap pilot experiments '
+        + esc(doc.slug) + ' --snapshot</code> records the pinned list\'s figures; one line per list and model.</p></section>';
+    }
+    const tops = heads.map(function (h) {
+      let m = 0;
+      snaps.forEach(function (s) { (s.rows || []).forEach(function (r) { if (r.row === h.row) m = Math.max(m, r.ci95 ? r.ci95[1] : r.rate); }); });
+      return m;
+    });
+    let model = null;
+    return '<section class="jb-panel jb-wide" id="gfHistory"><h2>Across versions <span class="jb-count">' + snaps.length
+      + ' snapshot' + (snaps.length === 1 ? '' : 's') + '; figures on different models are not comparable</span></h2>'
+      + '<table class="jb-table"><thead><tr><th>when</th><th>version</th><th>list</th><th>model</th>'
+      + heads.map(function (h) { return '<th>' + esc(h.row) + '</th>'; }).join('') + '<th>games</th></tr></thead><tbody>'
+      + snaps.map(function (s) {
+          const changed = model !== null && model !== s.model_version;
+          model = s.model_version;
+          return '<tr data-gf-snap="' + esc(short(s.decklist_sha256)) + '"' + (changed ? ' class="gf-new-model"' : '') + '><td class="jb-dim">' + esc(String(s.at || '').slice(0, 10)) + '</td><td>'
+            + esc(s.version || '–') + '</td><td class="jb-dim">' + esc(short(s.decklist_sha256)) + '</td><td class="jb-dim">' + esc(short(s.model_version))
+            + (changed ? ' <span class="jb-chip jb-stale">model changed</span>' : '') + '</td>'
+            + heads.map(function (h, i) {
+                return '<td class="jb-forest-cell">' + C.dot((s.rows || []).find(function (r) { return r.row === h.row; }), h.unit, tops[i]) + '</td>'; }).join('')
+            + '<td class="jb-dim">' + (s.iterations || '–') + '</td></tr>'; }).join('')
+      + '</tbody></table></section>';
+  }
+
   function definitions(rows) {
     const seen = {};
     const items = rows.filter(function (r) { return r.row && r.what && !seen[r.row] && (seen[r.row] = 1); });
@@ -148,6 +176,7 @@
     $('gfPage').innerHTML =
       '<section class="gf-head">' + kpis.slice(0, 2).map(function (k) { return kpi(k, true); }).join('') + '</section>'
       + (kpis.length > 2 ? '<section class="gf-rest">' + kpis.slice(2).map(function (k) { return kpi(k, false); }).join('') + '</section>' : '')
+      + history(d.history || [], heads)
       + guardrails(d.guardrails || [])
       + stress(d.stress || [], heads)
       + experiments(d.experiments || { theses: [], runs: [] }, all, heads)

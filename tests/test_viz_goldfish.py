@@ -48,6 +48,14 @@ def _deck(slug):
                          rows=[_row(GATE, 0.0, "noise"), _row(WIN, -.39, "worse")])},
             {"label": "counterspell on Approach", "why": "the stack", "run": None,
              "absent": "no run logged"}],
+        "history": [
+            {"type": "baseline", "at": "2026-12-01T10:00:00", "version": "v1.0.0", "iterations": 10000,
+             "decklist_sha256": "a" * 64, "model_version": "m0",
+             "rows": [{"tier": "primary", "row": GATE, **_cell(.35, 10000)}]},
+            {"type": "baseline", "at": "2026-12-12T10:00:00", "version": "v1.1.0", "iterations": 10000,
+             "decklist_sha256": "b" * 64, "model_version": "m1",
+             "rows": [{"tier": "primary", "row": GATE, **_cell(.41, 10000)},
+                      {"tier": "secondary", "row": WIN, **_cell(.57, 10000)}]}],
         "experiments": {
             "theses": [{"id": "wide", "question": "What if it went wide?", "state": "open",
                         "row": None, "why": None, "runs": 1}],
@@ -127,6 +135,22 @@ def test_a_deck_with_no_profile_says_so_and_the_switcher_still_works(browser, vi
         assert page.locator("[data-gf-deck]").count() == 2
         page.click("[data-gf-deck='alpha']")
         page.wait_for_function("() => document.querySelectorAll('[data-gf-kpi]').length === 3")
+        assert page.errors == []
+    finally:
+        page.close()
+
+
+def test_each_snapshot_is_a_line_and_a_change_of_model_is_marked(browser, viz_server):
+    """PROVED RED by drawing a row a snapshot did not hold as a figure."""
+    page = _open(browser, viz_server, "?deck=alpha")
+    try:
+        assert page.locator("[data-gf-snap]").count() == 2
+        first = page.locator("[data-gf-snap='aaaaaaaa']")
+        assert "v1.0.0" in first.inner_text() and "35.0%" in first.inner_text()
+        assert "not read" in first.inner_text() and first.locator("svg.gf-dot").count() == 1
+        second = page.locator("[data-gf-snap='bbbbbbbb']")
+        assert "model changed" in second.inner_text() and "model changed" not in first.inner_text()
+        assert second.locator("svg.gf-dot").count() == 2
         assert page.errors == []
     finally:
         page.close()

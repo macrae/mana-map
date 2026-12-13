@@ -99,5 +99,20 @@ window.GfCharts = (function () {
       + fig(r.branch, rate ? 'rate' : 'mean') + '</b></span>';
   }
 
-  return { esc: esc, fig: fig, dfig: dfig, forest: forest, curve: curve, pair: pair };
+  /* One figure with its interval on the row's own scale (a share on 0..100%, a mean on
+   * 0..`top`): for a column of the same row read at different times. */
+  function dot(c, unit, top) {
+    if (!c || c.rate == null) return '<span class="jb-dim">not read</span>';
+    const W = 150, H = 14, rate = isRate(c.rate, unit), max = rate ? 1 : (top || c.rate || 1);
+    const x = function (v) { return 4 + (Math.min(v, max) / max) * (W - 8); };
+    const ci = c.ci95 || [c.rate, c.rate];
+    return '<svg class="gf-dot" width="' + W + '" height="' + H + '">'
+      + '<line class="gf-axis" x1="4" x2="' + (W - 4) + '" y1="' + H / 2 + '" y2="' + H / 2 + '"/>'
+      + '<line class="jb-ci" x1="' + x(ci[0]).toFixed(1) + '" x2="' + x(ci[1]).toFixed(1) + '" y1="' + H / 2 + '" y2="' + H / 2 + '"/>'
+      + '<circle cx="' + x(c.rate).toFixed(1) + '" cy="' + H / 2 + '" r="3"/></svg>'
+      + '<span class="gf-pair-say"><b>' + fig(c.rate, rate ? 'rate' : 'mean') + '</b> <span class="jb-dim">' + fig(ci[0], rate ? 'rate' : 'mean')
+      + ' to ' + fig(ci[1], rate ? 'rate' : 'mean') + '</span></span>';
+  }
+
+  return { esc: esc, fig: fig, dfig: dfig, forest: forest, curve: curve, pair: pair, dot: dot };
 })();

@@ -2598,7 +2598,9 @@ the gate was cleared against when it was missed (`diagnostic.gate`'s `sets_up`, 
 own count); the other KPIs the same way;
 guardrails as a table with direction and a small by-turn line (no pass or fail: no threshold is
 declared); each declared hit, clean against hit on the gate and the win, with the share of games
-it landed in; the theses and every logged run as a forest plot whose two columns can be set to
+it landed in; each `--snapshot` of the pinned list as a line (version, list, model, the gate and the win, a
+change of model marked: there is no history before the first snapshot); the theses and every
+logged run as a forest plot whose two columns can be set to
 any profile row; the rows' definitions, folded. The page computes nothing, an absent figure is
 shown absent with its reason, a run on an older model is marked, and nothing is summed. Every
 deck card on the workbench links to it. `tests/test_viz_goldfish.py`.

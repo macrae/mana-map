@@ -227,3 +227,28 @@ def test_the_dashboard_is_the_profile_joined_to_the_reading_and_the_log(bench_co
     sets = out["gated"]["sets_up"]
     assert (sets["win"], sets["cleared"]["rate"], sets["missed"]["rate"]) == ("killed by T8", .8, .3)
     assert [p["turn"] for p in out["gated"]["curve"]] == ["4", "5"]
+
+
+def test_a_snapshot_is_written_once_per_list_and_model(bench_copy):
+    """PROVED RED by appending on every ask."""
+    _declare(bench_copy)
+    root = bench_copy / "decks" / SLUG
+    cell = {"rate": 3.0, "ci95": [2.9, 3.1], "n": 300}
+    reading = {"slug": SLUG, "model_version": "m1", "decklist_sha256": "x",
+               "harness": {"iterations": 300}, "steam": {"extra_cards_by_turn": {"8": cell}}}
+    (root / "diagnostic.json").write_text(json.dumps(reading))
+    assert "1 row(s)" in _pilot(bench_copy, "experiments", SLUG, "--snapshot")
+    assert "nothing written" in _pilot(bench_copy, "experiments", SLUG, "--snapshot")
+    (root / "diagnostic.json").write_text(json.dumps(dict(reading, model_version="m2")))
+    _pilot(bench_copy, "experiments", SLUG, "--snapshot")
+    snaps = _log(bench_copy)
+    assert [(s["type"], s["model_version"], s["decklist_sha256"]) for s in snaps] == [
+        ("baseline", "m1", "x"), ("baseline", "m2", "x")]
+    # The gate is not in this reading: it is left out of the snapshot, never written as 0.
+    assert snaps[0]["rows"] == [{"tier": "secondary", "row": "extra cards by T8", **cell}]
+    assert "OK" in _pilot(bench_copy, "validate-experiments", SLUG)
+    assert "no runs logged" in _pilot(bench_copy, "experiments", SLUG)
+    (root / "goldfish_log.jsonl").write_text(json.dumps(
+        {"type": "baseline", "decklist_sha256": "x", "model_version": "m",
+         "rows": [{"row": "killed by T8", "rate": .5}]}) + "\n")
+    assert "its interval" in _pilot(bench_copy, "validate-experiments", SLUG, ok=False)

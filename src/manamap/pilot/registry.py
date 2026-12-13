@@ -1705,6 +1705,9 @@ def add_pilot_parser(subparsers):
         if name == "experiments":
             cmd.add_argument("--json", action="store_true", dest="as_json")
             cmd.add_argument("--rows", action="store_true", help="list every goldfish row")
+            cmd.add_argument("--snapshot", action="store_true",
+                             help="append the pinned list's profile figures to the log as a "
+                                  "baseline (once per list and model): the record across versions")
         if name == "thesis":
             cmd.add_argument("action", nargs="?", default="list", choices=["open", "close", "list"])
             cmd.add_argument("text", nargs="?", default=None,

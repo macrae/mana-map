@@ -1379,7 +1379,7 @@ CLI_READONLY = frozenset({
 #: `--write` flag later and nobody will remember this file.
 _CLI_WRITE_ATTRS = ("write", "force", "apply", "record", "anyway", "stage",
                     # `try --thesis` / `--log` (2026-12-12) append to goldfish_log.jsonl.
-                    "thesis", "log",
+                    "thesis", "log", "snapshot",
                     # `page-state --clear-ask` (2026-10-28): it removes the pending
                     # page ask, so it runs in the terminal, never over the API/MCP.
                     "clear_ask")
