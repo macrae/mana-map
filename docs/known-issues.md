@@ -1920,3 +1920,16 @@ or its open questions.
 A stress test's page figures also carry two things worth knowing: a wipe's creature counts
 and its "took nothing" share leave the commander out (the finding now says so), and a
 countered Approach stays in the graveyard, so the counter test reads the deck with no Approach.
+
+## 32. Ur-Dragon's goldfish is not reproducible between processes (2026-12-13)
+
+Two `regen --slug ur-dragon --only diagnose` runs on the same list and model stamp read one
+game in 10,000 differently: the stall rows at T8 and T9 and the T8 hand size move by 0.0001.
+Within one process the paired comparisons are unaffected (both arms share the process's hash
+seed), so `try`, `net-change` and `stress` still pair. Across processes a reading is not
+byte-identical, which breaks the nightly `git diff --exit-code` check for this deck and makes
+an A/A across two runs read a hair off zero. The likely cause is an iteration over a set of
+strings (Python randomises string hashing per process) in a path only Ur-Dragon reaches,
+plausibly Call the Spirit Dragons' colour matching (2026-12-12). The other seven profiled decks
+read byte-identical on a re-read the same day. A fix is a simulator change: it goes in the
+next model release.
