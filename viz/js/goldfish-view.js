@@ -27,7 +27,11 @@
       ? '<p class="jb-dim gf-absent">absent: ' + esc(k.absent) + '</p>'
       : '<div class="gf-fig' + (big ? ' gf-big' : '') + '"><b>' + C.fig(k.rate, k.unit) + '</b>'
         + ' <span class="jb-dim">' + interval(k) + ' · ' + (k.n || '–') + ' games</span></div>'
-        + (k.curve ? C.curve(k.curve, { mark: k.turn, unit: k.unit, big: big }) : '<p class="jb-dim">one figure a game: no turn to draw it by</p>');
+        + (k.curve ? C.curve(k.curve, { mark: k.turn, unit: k.unit, big: big })
+           : k.parts ? '<table class="jb-table gf-parts"><tbody>' + k.parts.map(function (p) {
+               return '<tr data-gf-part><td>' + esc(p.label) + '</td><td class="jb-forest-cell">' + C.dot(p, 'rate') + '</td></tr>'; }).join('')
+             + '</tbody></table><p class="jb-dim">the gate is every condition at once</p>'
+           : '<p class="jb-dim">one figure a game: no turn to draw it by</p>');
     const s = k.sets_up;
     const sets = s ? '<div class="gf-sets" data-gf-sets><span class="jb-dim">' + esc(s.win) + ' when the gate was</span> cleared <b>'
       + C.fig(s.cleared.rate, 'rate') + '</b> <span class="jb-dim">(' + C.fig(s.cleared.ci95[0], 'rate') + ' to ' + C.fig(s.cleared.ci95[1], 'rate') + ', '

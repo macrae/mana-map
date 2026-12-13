@@ -241,13 +241,13 @@
   "_model_combos_note": "2026-11-11: Spellbook's infinite lines contained in the list end the game when assembled with a finisher (threat-v1: Oathsworn Vampire + Ashnod's Altar + Pitiless Plunderer + Blood Artist). V7 contains none, so V7's figures move only by model_treasures.",
   "_v4_thesis_note": "RE-DECLARED 2026-11-24 around the pilot's thesis: \"tokens into value... the tokens are the fodder for the engine... life gain, life drain, card draw, removal, protection\", and \"Crossway Troublemakers giving all vampires deathtouch and ways to convert fodder vampires to consolidate into other creatures is also part of what this deck does\". Groups by job, by oracle text, across the sleeved list and the open threat-v1 (a name in an open branch is not stranded): fodder (castable Vampires, token makers), the converter (sacrifice outlets), value (drain on a death; drain on an arrival or attack; lifelink across the swarm; gain-to-loss; draw), CONSOLIDATE (new: Vish Kal, Kalitas, Edgar, Ancient Bloodlord, Elenda, Yahenni), the drain doubler widened from Sanctum Seeker alone to every drain source, THE LOOP (new, stack 013, four cards: bracket 3), and mana, removal and protection read as DRAWN only. RETIRED: 'A Vampire lord or anthem drawn (the combat plan)' -- Captivating Vampire left on threat-v1, Sanctum Seeker is a drain now, and the pilot's rule is that flat anthems are too slow. 'An answer to a noncreature permanent drawn' folded into the removal group. Labels kept verbatim where a group survives: generated files cite them by string. Crossway's DEATHTOUCH is invisible here (no blockers); its lifelink is read. 2026-11-24 (study 014): Susurian Voidborn joins the death-drain group and the drain doubler's sources. 2026-11-24 (study 016): Reassembling Skeleton out for Markov Purifier; the loop's recursive body is now the group above alone. Purifier joins no group (its draw is read from its text). 2026-11-28 (study 019): Markov Purifier out for Belladonna Took on threat-v1; she joins no group (her life, card and counters are read from her text, off creature-token entries).",
   "_v310_note_2026_12_01": "threat-v1 merged as v3.1.0: cuts removed from every group (Akroma's Will, Clavileño, First of the Blessed, Cordial Vampire, Deflecting Swat, Flawless Maneuver, Grim Haruspex, Midnight Reaper, Olivia's Wrath, Path to Exile, Preacher of the Schism, Rakdos Signet, Susurian Voidborn, Talisman of Conviction, Talisman of Hierarchy, Talisman of Indulgence, Vein Ripper, Yahenni, Undying Partisan); Trouble in Pairs (draws off opponents' second card, second spell, two-creature attacks; study 022) and Belladonna Took (draws on the second token arrival each turn) placed under the draw engine; the three new duals earn no group; the other adds were placed as they were staged.",
-  "_profile_note": "DRAFT 2026-12-12, second pass: reshaped on the pilot's rule that the primary is the gate cleared by T4 or T5 and the win it sets up comes second. Gates were picked by measurement in the goldfish (no blockers, so a board gate reads generously); the pilot has not reviewed them. Stress turns are authored conditions, not measured rates.",
+  "_profile_note": "DRAFT 2026-12-12, third pass: the gate is now the deck's own, written in `gate` as setup conditions by turn four or five and picked by a search over each deck's games (win gap raw and with land drops and mulligans held equal, on two halves). The pilot approved the earlier gates, win turns and KPIs; these gates are unreviewed.",
   "kpis": [
     {
-      "name": "the gate: Vampires on the table",
+      "name": "the gate: eminence has fired twice",
       "tier": "primary",
-      "row": "4+ power on board by T4",
-      "why": "Games with four power out by turn four go on to kill by T8 77% of the time against 30%; Edgar himself is out by T5 in under a third of games and separates wins weakly.",
+      "row": "the deck's own gate",
+      "why": "Two Vampire tokens made by turn five: 68% of games, and they kill by T8 74% of the time against 23% (51 points with land drops and mulligans held equal). It replaces '4+ power on board', which with no blockers is the kill clock read early.",
       "source": "gate measurement 2026-12-12: 3,000 goldfish games, win rate with the gate cleared against not"
     },
     {
@@ -304,5 +304,17 @@
       "why": "Edgar is the table's first target and costs six to bring back.",
       "source": "log 001"
     }
-  ]
+  ],
+  "gate": {
+    "name": "eminence has fired twice",
+    "why": "Two Vampire tokens made by turn five: 68% of games, and they kill by T8 74% of the time against 23% (51 points with land drops and mulligans held equal). It replaces '4+ power on board', which with no blockers is the kill clock read early.",
+    "all": [
+      {
+        "series": "tokens_made_by_turn",
+        "turn": 5,
+        "min": 2
+      }
+    ],
+    "source": "gate search 2026-12-12, 6,000 games"
+  }
 }

@@ -1,133 +1,150 @@
 {
- "targets": [
-  {
-   "label": "Zada online with a cantrip drawn",
-   "commander": true,
-   "need": [
+  "targets": [
     {
-     "any_of": [
-      "Crimson Wisps",
-      "Expedite",
-      "Renegade Tactics",
-      "Ancestors' Aid",
-      "Fists of Flame",
-      "Wild Ride",
-      "Accelerate",
-      "Ancestral Anger"
-     ]
-    }
-   ]
-  },
-  {
-   "label": "Early token maker drawn",
-   "need": [
-    {
-     "any_of": [
-      "Dragon Fodder",
-      "Krenko's Command",
-      "Mogg War Marshal",
-      "Skirk Prospector",
-      "Searslicer Goblin",
-      "Legion Warboss",
-      "Goblin Instigator"
-     ]
-    }
-   ]
-  },
-  {
-   "label": "Storm payoff plus ritual drawn",
-   "need": [
-    {
-     "any_of": [
-      "Grapeshot",
-      "Empty the Warrens"
-     ]
+      "label": "Zada online with a cantrip drawn",
+      "commander": true,
+      "need": [
+        {
+          "any_of": [
+            "Crimson Wisps",
+            "Expedite",
+            "Renegade Tactics",
+            "Ancestors' Aid",
+            "Fists of Flame",
+            "Wild Ride",
+            "Accelerate",
+            "Ancestral Anger"
+          ]
+        }
+      ]
     },
     {
-     "any_of": [
-      "Brightstone Ritual",
-      "Battle Hymn"
-     ]
+      "label": "Early token maker drawn",
+      "need": [
+        {
+          "any_of": [
+            "Dragon Fodder",
+            "Krenko's Command",
+            "Mogg War Marshal",
+            "Skirk Prospector",
+            "Searslicer Goblin",
+            "Legion Warboss",
+            "Goblin Instigator"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Storm payoff plus ritual drawn",
+      "need": [
+        {
+          "any_of": [
+            "Grapeshot",
+            "Empty the Warrens"
+          ]
+        },
+        {
+          "any_of": [
+            "Brightstone Ritual",
+            "Battle Hymn"
+          ]
+        }
+      ]
     }
-   ]
+  ],
+  "model_draw": true,
+  "model_combat": true,
+  "model_commander_copy": true,
+  "model_treasures": true,
+  "model_sacrifice": true,
+  "model_discard": true,
+  "model_drain": true,
+  "model_deaths": {
+    "own_per_turn": 0.3529,
+    "opponent_per_turn": 0.7894,
+    "source": "forge run sythis-enchantress-vs-jarad-graveyard-vs-abaddon-n100-ef47e836-s14467126-podExperimental-c600 (standard-v3, 2026-09-26): 75 games with our seat, 253 own creature deaths and 566 opponent creature deaths over 717 own turns"
+  },
+  "_v111_note": "EDITED 2026-10-20 after matron-v1 merged (v1.1.1): Battle Hymn removed from the ritual leg; Goblin Matron is a tutor to hand, which the goldfish does not price, so it joins no group.",
+  "_storm_tune_v1_note": "REPAIRED 2026-10-27 after storm-tune-v1 merged as v1.2.0, by oracle text: Beetleback Chief and Seething Song removed. Accelerate and Ancestral Anger ('target creature ...; draw a card') join the Zada cantrip group — cast on Zada alone they target only Zada. Battle Hymn ('add {R} for each creature you control') replaces Seething Song as a ritual. Heat Shimmer and Molten Duplication copy creatures and are in no group; the interaction and protection adds are in no group.",
+  "_profile_note": "DRAFT 2026-12-12, third pass: the gate is now the deck's own, written in `gate` as setup conditions by turn four or five and picked by a search over each deck's games (win gap raw and with land drops and mulligans held equal, on two halves). The pilot approved the earlier gates, win turns and KPIs; these gates are unreviewed.",
+  "kpis": [
+    {
+      "name": "the gate: goblins out and Zada castable",
+      "tier": "primary",
+      "row": "the deck's own gate",
+      "why": "Two bodies and four mana on turn four: 44% of games, killing by T8 74% of the time against 27% (48 points with land drops and mulligans held equal). 'Zada with a cantrip drawn' separated nothing.",
+      "source": "gate measurement 2026-12-12: 3,000 goldfish games, win rate with the gate cleared against not"
+    },
+    {
+      "name": "the win it sets up",
+      "row": "killed by T8",
+      "why": "The storm turn, inside the window the pilot wants.",
+      "source": "gate measurement 2026-12-12: 3,000 goldfish games, win rate with the gate cleared against not"
+    },
+    {
+      "name": "the clock",
+      "row": "killed by T6",
+      "why": "The pilot says the clock is one to two turns too slow.",
+      "source": "log"
+    },
+    {
+      "name": "mana for the big turn",
+      "row": "hoard @T6",
+      "why": "Treasure and rituals pay for the storm turn.",
+      "source": "Context"
+    }
+  ],
+  "guardrails": [
+    {
+      "row": "hand can act by T3",
+      "why": "The first two losses were dead hands.",
+      "source": "log 001, 002"
+    },
+    {
+      "row": "stall, 2 in a row",
+      "why": "The deck fizzles when copy spells have nothing to target.",
+      "source": "log 001, 004"
+    },
+    {
+      "row": "missed drop by T5",
+      "why": "Zada on turn four with a wide board is the plan.",
+      "source": "log 004"
+    },
+    {
+      "row": "interaction affordable @T6",
+      "why": "Abrade, Deflecting Swat and Untimely Malfunction decided games.",
+      "source": "log 003, 005"
+    }
+  ],
+  "stress": [
+    {
+      "kind": "commander_removal",
+      "turn": 5,
+      "why": "Every spell needs Zada alive and she may never have shroud.",
+      "source": "log 003; Context"
+    },
+    {
+      "kind": "wipe",
+      "turn": 5,
+      "why": "The small goblins that copy spells kept dying to pings and fights.",
+      "source": "log 005"
+    }
+  ],
+  "gate": {
+    "name": "goblins out and Zada castable",
+    "why": "Two bodies and four mana on turn four: 44% of games, killing by T8 74% of the time against 27% (48 points with land drops and mulligans held equal). 'Zada with a cantrip drawn' separated nothing.",
+    "all": [
+      {
+        "series": "bodies_by_turn",
+        "turn": 4,
+        "min": 2
+      },
+      {
+        "series": "mana_by_turn",
+        "turn": 4,
+        "min": 4
+      }
+    ],
+    "source": "gate search 2026-12-12, 6,000 games"
   }
- ],
- "model_draw": true,
- "model_combat": true,
- "model_commander_copy": true,
- "model_treasures": true,
- "model_sacrifice": true,
- "model_discard": true,
- "model_drain": true,
- "model_deaths": {
-  "own_per_turn": 0.3529,
-  "opponent_per_turn": 0.7894,
-  "source": "forge run sythis-enchantress-vs-jarad-graveyard-vs-abaddon-n100-ef47e836-s14467126-podExperimental-c600 (standard-v3, 2026-09-26): 75 games with our seat, 253 own creature deaths and 566 opponent creature deaths over 717 own turns"
- },
- "_v111_note": "EDITED 2026-10-20 after matron-v1 merged (v1.1.1): Battle Hymn removed from the ritual leg; Goblin Matron is a tutor to hand, which the goldfish does not price, so it joins no group.",
- "_storm_tune_v1_note": "REPAIRED 2026-10-27 after storm-tune-v1 merged as v1.2.0, by oracle text: Beetleback Chief and Seething Song removed. Accelerate and Ancestral Anger ('target creature ...; draw a card') join the Zada cantrip group — cast on Zada alone they target only Zada. Battle Hymn ('add {R} for each creature you control') replaces Seething Song as a ritual. Heat Shimmer and Molten Duplication copy creatures and are in no group; the interaction and protection adds are in no group.",
- "_profile_note": "DRAFT 2026-12-12, second pass: reshaped on the pilot's rule that the primary is the gate cleared by T4 or T5 and the win it sets up comes second. Gates were picked by measurement in the goldfish (no blockers, so a board gate reads generously); the pilot has not reviewed them. Stress turns are authored conditions, not measured rates.",
- "kpis": [
-  {
-   "name": "the gate: goblins before Zada",
-   "tier": "primary",
-   "row": "4+ power on board by T4",
-   "why": "Four power of goblins by turn four kills by T8 66% of the time against 16%; 'Zada with a cantrip drawn' separated nothing (47% against 48%).",
-   "source": "gate measurement 2026-12-12: 3,000 goldfish games, win rate with the gate cleared against not"
-  },
-  {
-   "name": "the win it sets up",
-   "row": "killed by T8",
-   "why": "The storm turn, inside the window the pilot wants.",
-   "source": "gate measurement 2026-12-12: 3,000 goldfish games, win rate with the gate cleared against not"
-  },
-  {
-   "name": "the clock",
-   "row": "killed by T6",
-   "why": "The pilot says the clock is one to two turns too slow.",
-   "source": "log"
-  },
-  {
-   "name": "mana for the big turn",
-   "row": "hoard @T6",
-   "why": "Treasure and rituals pay for the storm turn.",
-   "source": "Context"
-  }
- ],
- "guardrails": [
-  {
-   "row": "hand can act by T3",
-   "why": "The first two losses were dead hands.",
-   "source": "log 001, 002"
-  },
-  {
-   "row": "stall, 2 in a row",
-   "why": "The deck fizzles when copy spells have nothing to target.",
-   "source": "log 001, 004"
-  },
-  {
-   "row": "missed drop by T5",
-   "why": "Zada on turn four with a wide board is the plan.",
-   "source": "log 004"
-  },
-  {
-   "row": "interaction affordable @T6",
-   "why": "Abrade, Deflecting Swat and Untimely Malfunction decided games.",
-   "source": "log 003, 005"
-  }
- ],
- "stress": [
-  {
-   "kind": "commander_removal",
-   "turn": 5,
-   "why": "Every spell needs Zada alive and she may never have shroud.",
-   "source": "log 003; Context"
-  },
-  {
-   "kind": "wipe",
-   "turn": 5,
-   "why": "The small goblins that copy spells kept dying to pings and fights.",
-   "source": "log 005"
-  }
- ]
 }

@@ -154,3 +154,27 @@ def test_each_snapshot_is_a_line_and_a_change_of_model_is_marked(browser, viz_se
         assert page.errors == []
     finally:
         page.close()
+
+
+def test_a_decks_own_gate_shows_each_condition_instead_of_a_curve(browser, viz_server):
+    """PROVED RED by leaving the conditions out."""
+    def api(args):
+        d = _deck("alpha")
+        d["kpis"][0] = {"tier": "primary", "name": "the gate: fodder", "row": "the deck's own gate",
+                        "why": "w", "unit": "rate", "better_is": "higher", "what": "every condition",
+                        "turn": None, **_cell(.58), "parts": [
+                            {"label": "commander out by T5", **_cell(.86)},
+                            {"label": "bodies 3+ on T5", **_cell(.67)}]}
+        return d
+    page = open_page(browser, viz_server, "goldfish.html?deck=alpha",
+                     viewport={"width": 1440, "height": 1200}, api={"goldfish": api})
+    try:
+        page.wait_for_function("() => window.GoldfishPage && GoldfishPage.data", timeout=15_000)
+        gate = page.locator("[data-gf-kpi=\"the deck's own gate\"]")
+        assert "58.0%" in gate.inner_text() and gate.locator("svg.gf-curve").count() == 0
+        parts = gate.locator("[data-gf-part]")
+        assert parts.count() == 2 and "86.0%" in parts.nth(0).inner_text()
+        assert "bodies 3+ on T5" in parts.nth(1).inner_text()
+        assert page.errors == []
+    finally:
+        page.close()

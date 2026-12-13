@@ -494,6 +494,12 @@ def _validate_kpis(doc, reading=None):
             _, blk, key, turn, _ = rows[row]
             if blk == "gate" and "gate" not in reading:
                 continue           # a reading taken before the gate rows existed cannot say
+            if key == "declared" and not doc.get("gate"):
+                errors.append(f"{tag}: row {row!r} needs a `gate` in this file — the "
+                              f"conditions the deck must have met by turn four or five")
+                continue
+            if key == "declared" and "declared" not in reading["gate"]:
+                continue           # declared since the reading was taken: regen will say
             if not _cell(reading, blk, key, turn):
                 errors.append(
                     f"{tag}: row {row!r} is not in this deck's goldfish reading — its "
@@ -540,6 +546,63 @@ def _validate_guardrails(doc, reading=None):
             if not _cell(reading, blk, key, turn):
                 errors.append(f"{tag}: row {row!r} is not in this deck's goldfish reading — "
                               f"a guardrail that reads as absent guards nothing")
+    return errors
+
+
+GATE_MAX_CONDITIONS = 3
+GATE_LAST_TURN = 6
+
+
+def _validate_gate(doc):
+    """The deck's own gate: `{"name", "why", "all": [condition, …]}`, every condition one
+    of `{"series", "turn", "min"}`, `{"commander_by"}` or `{"group", "by"}`. A gate is
+    EARLY (by turn six at the latest) and SHORT (three conditions at most): it is the
+    setup that the win follows from, not the win described again."""
+    gate = doc.get("gate")
+    if gate is None:
+        return []
+    if not isinstance(gate, dict):
+        return ["gate must be an object with name, why and all"]
+    from manamap.pilot.diagnostic import GATE_SERIES
+    errors = []
+    for key in ("name", "why"):
+        if not str(gate.get(key) or "").strip():
+            errors.append(f"gate: {key} is empty")
+    conds = gate.get("all")
+    if not isinstance(conds, list) or not conds:
+        return errors + ["gate: all must be a non-empty list of conditions"]
+    if len(conds) > GATE_MAX_CONDITIONS:
+        errors.append(f"gate: {len(conds)} conditions — at most {GATE_MAX_CONDITIONS}; a "
+                      f"gate with many conditions is a hand, not a gate")
+    labels = {t.get("label") for t in doc.get("targets") or [] if isinstance(t, dict)}
+
+    def turn_ok(t):
+        return isinstance(t, int) and not isinstance(t, bool) and 1 <= t <= GATE_LAST_TURN
+
+    for i, c in enumerate(conds):
+        tag = f"gate.all[{i}]"
+        if not isinstance(c, dict):
+            errors.append(f"{tag}: must be an object")
+        elif "series" in c:
+            if c["series"] not in GATE_SERIES:
+                errors.append(f"{tag}: series {c['series']!r} is not one a gate may read "
+                              f"({', '.join(GATE_SERIES)})")
+            if not turn_ok(c.get("turn")):
+                errors.append(f"{tag}: turn must be 1 to {GATE_LAST_TURN} — a gate is early")
+            if not isinstance(c.get("min"), (int, float)) or isinstance(c.get("min"), bool) \
+                    or c["min"] <= 0:
+                errors.append(f"{tag}: min must be a number above zero")
+        elif "commander_by" in c:
+            if not turn_ok(c["commander_by"]):
+                errors.append(f"{tag}: commander_by must be 1 to {GATE_LAST_TURN}")
+        elif "group" in c:
+            if c["group"] not in labels:
+                errors.append(f"{tag}: group {c['group']!r} is not the label of a target "
+                              f"in this file")
+            if not turn_ok(c.get("by")):
+                errors.append(f"{tag}: by must be 1 to {GATE_LAST_TURN}")
+        else:
+            errors.append(f"{tag}: a condition names a series, commander_by or a group")
     return errors
 
 
@@ -619,6 +682,7 @@ def validate(doc, slug, base, branch=None, notes=None):
     errors += _validate_kpis(doc, reading)
     errors += _validate_guardrails(doc, reading)
     errors += _validate_stress(doc)
+    errors += _validate_gate(doc)
 
     try:
         deck_doc = load_deck_cards(slug, branch)

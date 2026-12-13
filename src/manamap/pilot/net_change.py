@@ -1870,6 +1870,9 @@ GATE_ROWS = (
     ("a mana ahead on T5", "gate", "mana_ahead_by_turn", "5", +1),
     ("killed by T8", "output", "kill_by_turn", "8", +1),
     ("commander lethal by T8", "gate", "commander_lethal_by_turn", "8", +1),
+    # A deck's own gate, written in its `goldfish_targets.json` (`gate`): present only
+    # on a deck that declares one.
+    ("the deck's own gate", "gate", "declared", None, +1),
 )
 _GATE_WHY = ("The pilot (2026-12-12): \"T10 is a long time... there is a gate that we need to "
              "clear by T4 or T5 for most decks, and it is the gate that sets up the T8 -- T10 "
@@ -1891,6 +1894,12 @@ GATE_METRICS = {
         "what": f"The share of games with at least {_t + 1} mana available on turn {_t}: "
                 f"every land drop made and one accelerant beyond them, or two.",
         "why": _GATE_WHY} for _t in (4, 5)},
+    "the deck's own gate": {
+        "unit": "rate", "scale": "against the games themselves",
+        "what": "The share of games in which every condition the deck declares as its gate "
+                "(`gate` in goldfish_targets.json) held. The conditions are setup the pilot "
+                "builds toward by turn four or five; the report that prints the row lists them.",
+        "why": _GATE_WHY},
     "killed by T8": {
         "unit": "rate", "scale": "a CLOCK against one unblocking opponent, never a win rate",
         "what": "The share of games in which one seat at 40 life was dead by the end of turn "

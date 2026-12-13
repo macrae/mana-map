@@ -838,7 +838,80 @@ def _sets_up(rows, key):
     return out
 
 
-def gate(rows):
+#: The per-game series a deck may write its own gate in (`goldfish_targets.json` `gate`).
+#: Setup the pilot builds toward; nothing here is damage dealt.
+GATE_SERIES = ("board_power_by_turn", "bodies_by_turn", "mana_by_turn", "drawn_extra_by_turn",
+               "tokens_made_by_turn", "sacrifices_by_turn", "experience_by_turn",
+               "life_gained_by_turn", "drain_by_turn", "treasures_by_turn",
+               "cards_seen_by_turn", "commander_counters_by_turn", "hand_size_by_turn")
+DECLARED = "the deck's own gate"
+
+
+def condition_label(c):
+    """One condition of a declared gate in words."""
+    if "series" in c:
+        return (f"{c['series'].replace('_by_turn', '').replace('_', ' ')} {c['min']}+ "
+                f"on T{c['turn']}")
+    if "commander_by" in c:
+        return f"commander out by T{c['commander_by']}"
+    return f"{c.get('group')} by T{c.get('by')}"
+
+
+def _condition(c, r, labels):
+    """One condition on one game: 1, 0, or None when this game cannot answer it (the
+    deck's channels do not produce the series, or the group is not declared)."""
+    if "series" in c:
+        s = r.get(c["series"])
+        if not isinstance(s, list) or len(s) < c["turn"]:
+            return None
+        return 1 if s[c["turn"] - 1] >= c["min"] else 0
+    if "commander_by" in c:
+        return 1 if r.get("commander_turn") is not None and r["commander_turn"] <= c["commander_by"] else 0
+    if c.get("group") not in labels:
+        return None
+    t = (r.get("target_turns") or [])[labels.index(c["group"])]
+    return 1 if t is not None and t <= c["by"] else 0
+
+
+def mark_declared_gate(rows, spec, targets):
+    """Write each game's answer to the deck's own gate onto the game (`gate_declared`,
+    and `gate_parts`, one answer per condition): every condition held, 1; any failed, 0;
+    any unanswerable, None, so the gate reads absent and never as a deck that missed it."""
+    conds = [c for c in (spec or {}).get("all") or [] if isinstance(c, dict)]
+    if not conds:
+        return
+    labels = [t.get("label") for t in targets or []]
+    for r in rows:
+        parts = [_condition(c, r, labels) for c in conds]
+        r["gate_parts"] = parts
+        r["gate_declared"] = None if any(p is None for p in parts) else int(all(parts))
+
+
+def _declared(rows, spec):
+    """The declared gate's own cell, each condition's share, and the win when it was
+    cleared against when it was missed. None when any game could not answer it."""
+    if not rows or any(r.get("gate_declared") is None for r in rows):
+        return None
+    n = len(rows)
+    conds = [c for c in spec.get("all") or [] if isinstance(c, dict)]
+    per = {}
+    for blk, wkey, wt in GATE_WINS:
+        if blk == "gate" and not any(r.get("commander_lethal_turn") is not None for r in rows):
+            continue
+        win = PER_GAME[(blk, wkey, wt)]
+        cell = {side: _rate(sum(win(r) for r in games), len(games))
+                for side, games in (("cleared", [r for r in rows if r["gate_declared"]]),
+                                    ("missed", [r for r in rows if not r["gate_declared"]]))
+                if games}
+        if cell:
+            per[f"{blk}.{wkey}@{wt}"] = cell
+    return {"cell": _rate(sum(r["gate_declared"] for r in rows), n), "sets_up": per,
+            "parts": [{"label": condition_label(c),
+                       **_rate(sum(r["gate_parts"][i] for r in rows), n)}
+                      for i, c in enumerate(conds)]}
+
+
+def gate(rows, spec=None):
     """THE GATE (2026-12-12). The pilot: "T10 is a long time... there is a gate that we need
     to clear by T4 or T5 for most decks, and it is the gate that sets up the T8 -- T10 WIN".
     Each figure is the share of games that had cleared one early condition by the end of a
@@ -861,6 +934,11 @@ def gate(rows):
         out["commander_lethal_by_turn"] = {
             t: _rate(sum(_GATE_FN["commander_lethal_by_turn"](r, int(t)) for r in rows), n)
             for t in GATE_CURVE}
+    own = _declared(rows, spec) if spec else None
+    if own:
+        out["declared"] = own["cell"]
+        out["declared_parts"] = own["parts"]
+        sets["declared"] = {"-": own["sets_up"]}
     if not out:
         return None
     if sets:
@@ -969,6 +1047,7 @@ PER_GAME = {
        for _k, _f in _GATE_FN.items() if _k != "commander_lethal_by_turn" for _t in GATE_TURNS},
     ("gate", "commander_lethal_by_turn", "8"):
         lambda r: _GATE_FN["commander_lethal_by_turn"](r, 8),
+    ("gate", "declared", None): lambda r: r.get("gate_declared"),
     ("stall", "two_in_a_row", None): _two_stalls,
     ("mana", "missed_land_drop_by_five", None):
         lambda r: 0 if all((r.get("land_hits") or [])[:5]) else 1,
@@ -1162,6 +1241,10 @@ def run_on(doc, slug, branch=None, iterations=None, seed=None, quiet=False,
                        seed=seed if seed is not None else HARNESS["seed"],
                        max_turn=HARNESS["max_turn"])
     rows = got.get("_results") or []
+    # THE DECK'S OWN GATE is read from the DECK's declaration on every arm, so a branch
+    # and its deck are judged by one condition (never the branch's own copy).
+    gate_spec = (load_json(deck_file(slug, "goldfish_targets.json")) or {}).get("gate")
+    mark_declared_gate(rows, gate_spec, targets)
     names = {c["name"] for c in doc.get("cards", [])}
     missing = declaration_fits(targets, names, in_flight=_open_branch_adds(slug, branch))
     return {
@@ -1189,7 +1272,7 @@ def run_on(doc, slug, branch=None, iterations=None, seed=None, quiet=False,
         # ABSENT unless the deck declares `model_sacrifice` (Edgar's thesis, 2026-11-24).
         **({"fodder": _f} if (_f := fodder(rows)) else {}),
         **({"clock": _k} if (_k := clock(rows)) else {}),
-        **({"gate": _g} if (_g := gate(rows)) else {}),
+        **({"gate": _g} if (_g := gate(rows, gate_spec)) else {}),
         # ABSENT unless the deck declares `model_dragon_colours` (2026-11-28).
         **({"dragons": _d} if (_d := dragons(rows)) else {}),
         # ABSENT unless the deck declares `castable_watch` (2026-11-28).

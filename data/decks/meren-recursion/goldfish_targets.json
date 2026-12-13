@@ -218,13 +218,13 @@
   "model_combos": true,
   "_combos_note": "2026-11-09: the seven three-card infinites (Hogaak + Thrinax/Korozda + an altar or outlet; Ozox + both altars) end the game when assembled with a finisher (a mill/damage line, Meathook out for infinite deaths, Craterhoof in hand for infinite mana); tutors fetch the missing piece.",
   "_note_2026_11_23": "Re-authored 2026-11-23 on the pilot's word (the V30 diagnosis's open question 2): the drain-plan groups of 2026-09-17 (Starscape Cleric, the single-target drain, the Blood Artist core trio) and the cut cards they named are retired; every name below is in the V30 99. The old 2026-09-17 `_note` is kept as history.",
-  "_profile_note": "DRAFT 2026-12-12, second pass: reshaped on the pilot's rule that the primary is the gate cleared by T4 or T5 and the win it sets up comes second. Gates were picked by measurement in the goldfish (no blockers, so a board gate reads generously); the pilot has not reviewed them. Stress turns are authored conditions, not measured rates.",
+  "_profile_note": "DRAFT 2026-12-12, third pass: the gate is now the deck's own, written in `gate` as setup conditions by turn four or five and picked by a search over each deck's games (win gap raw and with land drops and mulligans held equal, on two halves). The pilot approved the earlier gates, win turns and KPIs; these gates are unreviewed.",
   "kpis": [
     {
-      "name": "the gate: Meren and a body",
+      "name": "the gate: Meren with fodder",
       "tier": "primary",
-      "row": "4+ power on board by T4",
-      "why": "Four power out by turn four (Meren and one more body) goes on to kill by T8 69% of the time against 17%. Experience and the graveyard were not tested as gates.",
+      "row": "the deck's own gate",
+      "why": "Meren out by turn five with three bodies on the table: 58% of games, killing by T8 73% of the time against 22% (53 points with land drops and mulligans held equal). Experience and the graveyard did not separate as well by turn five.",
       "source": "gate measurement 2026-12-12: 3,000 goldfish games, win rate with the gate cleared against not"
     },
     {
@@ -287,5 +287,20 @@
       "why": "Oliver's table wipes, and the engine creatures die to a sweep.",
       "source": "log 001"
     }
-  ]
+  ],
+  "gate": {
+    "name": "Meren with fodder",
+    "why": "Meren out by turn five with three bodies on the table: 58% of games, killing by T8 73% of the time against 22% (53 points with land drops and mulligans held equal). Experience and the graveyard did not separate as well by turn five.",
+    "all": [
+      {
+        "commander_by": 5
+      },
+      {
+        "series": "bodies_by_turn",
+        "turn": 5,
+        "min": 3
+      }
+    ],
+    "source": "gate search 2026-12-12, 6,000 games"
+  }
 }

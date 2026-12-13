@@ -274,6 +274,9 @@ def dashboard(slug=None):
     rows = [_profile_row(reading, "primary" if i == 0 else "secondary", k.get("row"),
                          k.get("name"), k.get("why")) for i, k in enumerate(kpis)]
     _attach_sets_up(reading, rows)
+    if rows[0].get("row") == "the deck's own gate":
+        # The declared gate has no single turn to draw by; its conditions are shown instead.
+        rows[0]["parts"] = (reading.get("gate") or {}).get("declared_parts")
     return {
         "slug": slug, "decks": decks,
         "reading": {
@@ -334,8 +337,8 @@ def _attach_sets_up(reading, rows):
         return
     _, gblk, gkey, gturn, _ = all_rows()[rows[0]["row"]]
     _, wblk, wkey, wturn, _ = all_rows()[rows[1]["row"]]
-    cell = ((((reading.get("gate") or {}).get("sets_up") or {}).get(gkey) or {}).get(gturn)
-            or {}).get(f"{wblk}.{wkey}@{wturn}") if gblk == "gate" else None
+    cell = ((((reading.get("gate") or {}).get("sets_up") or {}).get(gkey) or {}).get(
+        gturn if gturn is not None else "-") or {}).get(f"{wblk}.{wkey}@{wturn}") if gblk == "gate" else None
     if cell and cell.get("cleared") and cell.get("missed"):
         rows[0]["sets_up"] = {"win": rows[1]["row"], **cell}
 

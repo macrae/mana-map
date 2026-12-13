@@ -198,13 +198,13 @@
   "_shabraz_v1_note": "2026-11-10, shabraz-v1 merged as v3.0.0: the cuts left every group; the three new draw-sevens and Will of the Jeskai (discard and draw five) joined the wheel groups; Boros Signet, Fellwar Stone and Talisman of Conviction joined ramp; Swiftfoot Boots, Shelter and Slip Out the Back joined protection; Archmage Emeritus, Enduring Curiosity, Esper Sentinel and Valeria Richards joined the draw engines. Two groups held only cut cards and are gone with the plan they measured: Glint-Horn Buccaneer alone, and the wheel-burn target's per-discard damage half (Glint-Horn, Psychosis Crawler, Razorkin Needlehead).",
   "_vision_v1_note": "2026-11-25, re-declared around the pilot's vision (study 006): 'land the shark, make it big through card draw, give humans flying, make treasure, wheel and do big damage with a flying shark, take a person or two out with commander damage' and 'blood or treasure... just artifacts to sac... wheels to find jaws'. Dropped: the damage-amplifier group (Torbran, Gratuitous Violence, Fiery Emancipation -- the old ping plan), the discard-converted and per-draw-board groups (one card each). New makers, Humans, Sharks and spells join their groups as they are staged. 2026-11-25 (study 007): Big Score joins the artifact token makers. 2026-11-25 (study 010): The Queen of Dale for Prince Imrahil among the Humans on curve (her recruit trigger is not read: no opponents cast spells). 2026-11-25 (study 012): Monument to Endurance joins the artifact token makers (Esper Sentinel stays named for the sleeved list). 2026-11-25 (study 014): Irencrag Pyromancer for Voracious Greatshark among the answers. 2026-11-25 (study 013): Conspiracy Theorist takes the Greatshark slot among the Humans on curve; Pyromancer out pending his own cut. 2026-11-25 (study 015): Irencrag Pyromancer for Time Reversal, among the answers and the Humans on curve (Time Reversal stays named for the sleeved list). 2026-11-25 (study 016): Longshot, Rebel Bowman for Reforge the Soul (Reforge stays named for the sleeved list); its noncreature discount is not read by the goldfish, nor is Valeria's. 2026-11-25 (study 017): the A-table pool's five answers (Counterspell, Mana Drain, Venser, Delayed Blast Fireball, Banishing Light) join the answers; the cut cards stay named for the sleeved list. 2026-11-25 (study 019): Ragavan for Magus of the Wheel, among the artifact token makers (Magus stays named for the sleeved list). 2026-11-25 (study 023): Krang, the All-Powerful for Archmage Emeritus; a 'Krang drawn' group measures how fast the deck finds him. 2026-11-25 (study 032): Fiery Emancipation for Gratuitous Violence -- the pilot's reframed goal (early pressure on every seat) brings the multiplier back; both stay in the red-amplifier group, which still measures the sleeved list's Violence. 2026-11-26 (study 039): Magus of the Wheel back for Valeria Richards -- Magus already sits in the wheel groups and Valeria among the draw engines, both named for the sleeved list. 2026-11-27 (study 047): Generous Plunderer for Talisman of Progress -- Plunderer joins the artifact token makers beside Big Score; Talisman stays named in Ramp for the sleeved list. 2026-11-27 (study 048): Ocelot Pride for Azorius Signet -- Ocelot joins the artifact token makers (it copies the turn's Treasure and Blood with the city's blessing); Azorius Signet stays named in Ramp for the sleeved list.",
   "_v310_note_2026_12_02": "jaws-v1 merged as v3.1.0: cuts removed from every group (Archmage Emeritus, Azorius Signet, Boros Signet, Brotherhood Regalia, Echo of Eons, Esper Sentinel, Fireshrieker, Gratuitous Violence, Mind Stone, Negate, Reforge the Soul, Stubborn Denial, Talisman of Progress, Time Reversal, Torbran, Thane of Red Fell, Valeria Richards, Precocious, Winds of Change). Longshot, Rebel Bowman joins the on-curve Humans if three mana or less. Cascade Bluffs and Temple of Epiphany are lands; Library of Leng is a discard filter, not a draw engine — no group. Gratuitous Violence and Torbran left, so the amplifier group is Fiery Emancipation alone (relabelled: the pilot, 2026-12-02, 'the double multiplier is gone, we now have a triple multiplier').",
-  "_profile_note": "DRAFT 2026-12-12, second pass: reshaped on the pilot's rule that the primary is the gate cleared by T4 or T5 and the win it sets up comes second. Gates were picked by measurement in the goldfish (no blockers, so a board gate reads generously); the pilot has not reviewed them. Stress turns are authored conditions, not measured rates.",
+  "_profile_note": "DRAFT 2026-12-12, third pass: the gate is now the deck's own, written in `gate` as setup conditions by turn four or five and picked by a search over each deck's games (win gap raw and with land drops and mulligans held equal, on two halves). The pilot approved the earlier gates, win turns and KPIs; these gates are unreviewed.",
   "kpis": [
     {
-      "name": "the gate: Shabraz lands",
+      "name": "the gate: Shabraz out and drawing",
       "tier": "primary",
-      "row": "commander out by T5",
-      "why": "Shabraz out by turn five kills by T8 in 99% of games against 68%.",
+      "row": "the deck's own gate",
+      "why": "Shabraz out by turn five with an extra card already drawn: 68% of games, commander lethal by T8 99% of the time against 80% (12 points with land drops and mulligans held equal). The win row is near its ceiling, so this gate separates little until a harder win is read.",
       "source": "gate measurement 2026-12-12: 3,000 goldfish games, win rate with the gate cleared against not"
     },
     {
@@ -261,5 +261,20 @@
       "why": "Game 004 held the commanders back for fear of a wipe.",
       "source": "log 004, 008"
     }
-  ]
+  ],
+  "gate": {
+    "name": "Shabraz out and drawing",
+    "why": "Shabraz out by turn five with an extra card already drawn: 68% of games, commander lethal by T8 99% of the time against 80% (12 points with land drops and mulligans held equal). The win row is near its ceiling, so this gate separates little until a harder win is read.",
+    "all": [
+      {
+        "commander_by": 5
+      },
+      {
+        "series": "drawn_extra_by_turn",
+        "turn": 5,
+        "min": 1
+      }
+    ],
+    "source": "gate search 2026-12-12, 6,000 games"
+  }
 }

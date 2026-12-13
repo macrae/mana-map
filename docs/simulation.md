@@ -108,6 +108,20 @@ read from the reading's `gate` block, each on its own paired interval and outsid
 sixteen-row family. A hit that lands after the gate's turn cannot move it; its cost shows
 on the win beside it. The board gate has no blockers against it and reads generously.
 
+**A deck writes its own gate** (2026-12-12): `gate` in `goldfish_targets.json` is
+`{"name", "why", "all": [condition, …]}`, at most three conditions, each by turn six at the
+latest: `{"series", "turn", "min"}` over a per-game series that is setup rather than damage
+(`diagnostic.GATE_SERIES`: bodies, tokens made, mana, extra cards drawn, experience, …),
+`{"commander_by": T}`, or `{"group": "<a target's label>", "by": T}`. A game clears it when
+every condition holds; a game that cannot answer one (the deck's channels do not produce
+the series) makes the gate absent, never missed. The row is "the deck's own gate"; the
+reading also carries each condition's own share and the win when the gate was cleared
+against when it was missed. It is always read from the DECK's declaration, so a branch
+and its deck are judged by one condition. The gates in use were picked by a search over
+each deck's games on the win gap, raw and with land drops and mulligans held equal, on two
+halves; "power on board" was set aside where a setup condition did as well, because with
+no blockers it is the kill clock read early.
+
 The hit is authored. "Graveyard exile before turn 4" is a condition the pilot chose, so
 the result is how the deck takes that hit, never how often a table deals it; the report
 also prints what the hit actually took, because a hit that found an empty graveyard cost

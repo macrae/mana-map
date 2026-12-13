@@ -96,3 +96,56 @@ def test_a_gate_row_is_a_kpi_the_deck_can_declare():
     assert "not in this deck's goldfish reading" in _validate_kpis(
         _kpi("commander out by T4"), no_commander)[0]
     assert "not a net-change row" in _validate_kpis(_kpi("commander out by T7"))[0]
+
+
+def _own(**kw):
+    return {"gate": {"name": "the board", "why": "sets up the win", "all": kw.pop("all")}, **kw}
+
+
+def test_a_decks_own_gate_is_every_condition_held_and_absent_when_unanswerable():
+    """PROVED RED by clearing the gate when any one condition held."""
+    spec = {"all": [{"series": "tokens_made_by_turn", "turn": 5, "min": 2},
+                    {"commander_by": 5}, {"group": "a payoff drawn", "by": 4}]}
+    targets = [{"label": "ramp drawn"}, {"label": "a payoff drawn"}]
+
+    def game(tokens, commander, payoff, kill):
+        return dict(_game(commander=commander, kill=kill),
+                    tokens_made_by_turn=[0, 0, 0, 0, tokens] + [9] * 5, target_turns=[1, payoff])
+    rows = [game(2, 4, 3, 7) for _ in range(30)] + [game(2, 4, 6, 9) for _ in range(20)] \
+        + [game(1, 4, 3, None) for _ in range(30)] + [game(3, None, 2, 8) for _ in range(20)]
+    diagnostic.mark_declared_gate(rows, spec, targets)
+    g = diagnostic.gate(rows, spec)
+    assert (g["declared"]["rate"], g["declared"]["n"]) == (0.3, 100)
+    assert [(p["label"], p["rate"]) for p in g["declared_parts"]] == [
+        ("tokens made 2+ on T5", 0.7), ("commander out by T5", 0.8), ("a payoff drawn by T4", 0.8)]
+    win = g["sets_up"]["declared"]["-"]["output.kill_by_turn@8"]
+    assert (win["cleared"]["rate"], win["cleared"]["n"]) == (1.0, 30)
+    assert (win["missed"]["rate"], win["missed"]["n"]) == (round(20 / 70, 4), 70)
+    assert diagnostic.PER_GAME[("gate", "declared", None)](rows[0]) == 1
+    # A deck whose games do not produce the series, or that names no such group: the
+    # gate is absent, never a deck that missed it every game.
+    for bad in ({"all": [{"series": "experience_by_turn", "turn": 5, "min": 1}]},
+                {"all": [{"group": "nothing by that name", "by": 4}]}):
+        again = [dict(r) for r in rows]
+        diagnostic.mark_declared_gate(again, bad, targets)
+        assert "declared" not in diagnostic.gate(again, bad)
+    assert "declared" not in diagnostic.gate([_game() for _ in range(5)])      # none declared
+
+
+def test_a_declared_gate_is_early_short_and_written_in_what_the_deck_has():
+    """PROVED RED by accepting a condition on turn nine."""
+    from manamap.pilot.validate_goldfish_targets import _validate_gate
+    good = _own(all=[{"series": "bodies_by_turn", "turn": 5, "min": 3}, {"commander_by": 5},
+                     {"group": "ramp", "by": 4}], targets=[{"label": "ramp"}])
+    assert _validate_gate(good) == [] and _validate_gate({}) == []
+    for all_, said in (
+            ([{"series": "bodies_by_turn", "turn": 9, "min": 3}], "a gate is early"),
+            ([{"series": "damage_by_turn", "turn": 4, "min": 3}], "not one a gate may read"),
+            ([{"series": "bodies_by_turn", "turn": 4, "min": 0}], "above zero"),
+            ([{"group": "no such group", "by": 4}], "not the label of a target"),
+            ([{"commander_by": 5}] * 4, "at most 3"),
+            ([{"kills": 1}], "a condition names")):
+        assert any(said in e for e in _validate_gate(_own(all=all_, targets=[{"label": "ramp"}]))), said
+    assert any("needs a `gate`" in e for e in _validate_kpis(
+        _kpi("the deck's own gate"), {"gate": {"basis": "x"}}))
+    assert _validate_kpis(dict(_kpi("the deck's own gate"), **good), {"gate": {"basis": "x"}}) == []
