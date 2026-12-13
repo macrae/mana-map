@@ -32,7 +32,8 @@ def _deck(slug):
         "kpis": [
             {"tier": "primary", "name": "the gate", "row": GATE, "why": "sets up the win",
              "unit": "rate", "better_is": "higher", "what": "four power out", "turn": "4",
-             **_cell(.41), "curve": [{"turn": str(t), **_cell(t / 10)} for t in range(1, 11)]},
+             **_cell(.41), "curve": [{"turn": str(t), **_cell(t / 10)} for t in range(1, 11)],
+             "sets_up": {"win": WIN, "cleared": _cell(.77, 2300), "missed": _cell(.30, 1700)}},
             {"tier": "secondary", "name": "the win", "row": WIN, "why": "w", "unit": "rate",
              "better_is": "higher", "what": "dead by eight", "turn": "8",
              "absent": "not in the reading on disk"},
@@ -84,6 +85,9 @@ def test_the_page_draws_one_decks_profile_as_the_server_sent_it(browser, viz_ser
         assert "41.0%" in gate.inner_text()
         assert gate.locator("svg.gf-curve").get_attribute("data-points") == "10"
         assert gate.locator("circle.gf-mark").count() == 1
+        sets = gate.locator("[data-gf-sets]").inner_text()
+        assert "77.0%" in sets and "30.0%" in sets and "2300 games" in sets
+        assert page.locator("[data-gf-sets]").count() == 1
         win = page.locator(f"[data-gf-kpi='{WIN}']")
         assert "absent" in win.inner_text() and "%" not in win.inner_text()
         assert win.locator("svg").count() == 0

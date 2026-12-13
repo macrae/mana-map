@@ -28,7 +28,32 @@ def test_a_gate_is_the_share_of_games_that_cleared_it_by_that_turn():
 def test_a_series_the_deck_does_not_produce_is_absent_not_zero():
     rows = [{"commander_turn": None, "mana_by_turn": [1, 2, 3, 4, 5] + [9] * 5, "kill_turn": 7}]
     g = diagnostic.gate(rows)
-    assert set(g) == {"mana_ahead_by_turn", "basis"}
+    assert set(g) == {"mana_ahead_by_turn", "sets_up", "basis"}
+    assert set(g["sets_up"]) == {"mana_ahead_by_turn"}
+    # No commander damage in these games: that win is left out, and nobody was a mana
+    # ahead on four, so the cleared side has no games and is left out too.
+    assert g["sets_up"]["mana_ahead_by_turn"]["4"] == {
+        "output.kill_by_turn@8": {"missed": {"rate": 1.0, "ci95": g["sets_up"][
+            "mana_ahead_by_turn"]["4"]["output.kill_by_turn@8"]["missed"]["ci95"], "n": 1}},
+        "output.kill_by_turn@10": {"missed": g["sets_up"]["mana_ahead_by_turn"]["4"][
+            "output.kill_by_turn@10"]["missed"]}}
+
+
+def test_the_gate_is_read_at_every_turn_and_against_the_win_it_sets_up():
+    """PROVED RED by reading the win over all games on both sides."""
+    won = [_game(commander=3, power=5, kill=7) for _ in range(30)]
+    late = [_game(commander=3, power=5, kill=10) for _ in range(10)]
+    lost = [_game(commander=6, power=1, kill=None) for _ in range(40)] \
+        + [_game(commander=6, power=1, kill=8) for _ in range(20)]
+    g = diagnostic.gate(won + late + lost)
+    assert sorted(g["board_four_by_turn"], key=int) == [str(t) for t in range(1, 11)]
+    assert [g["commander_out_by_turn"][t]["rate"] for t in ("2", "3", "6")] == [0.0, 0.4, 1.0]
+    cell = g["sets_up"]["board_four_by_turn"]["4"]
+    eight, ten = cell["output.kill_by_turn@8"], cell["output.kill_by_turn@10"]
+    assert (eight["cleared"]["rate"], eight["cleared"]["n"]) == (0.75, 40)
+    assert (eight["missed"]["rate"], eight["missed"]["n"]) == (round(20 / 60, 4), 60)
+    assert ten["cleared"]["rate"] == 1.0 and len(ten["missed"]["ci95"]) == 2
+    assert "gate.commander_lethal_by_turn@8" not in cell      # nobody dealt commander damage
 
 
 def _reading(games):

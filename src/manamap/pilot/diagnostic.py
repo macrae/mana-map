@@ -795,35 +795,76 @@ def fodder(rows):
 
 
 GATE_TURNS = ("4", "5")
+#: The gate series are read at every turn (the page draws them as a curve); the ROWS are
+#: the two turns above.
+GATE_CURVE = tuple(str(t) for t in range(1, HARNESS["max_turn"] + 1))
+#: The wins a gate is read against: `block.key@turn`, each a PER_GAME key.
+GATE_WINS = (("output", "kill_by_turn", "8"), ("output", "kill_by_turn", "10"),
+             ("gate", "commander_lethal_by_turn", "8"))
+
+
+#: Each gate series as one function of a game and a turn. PER_GAME holds only the turns
+#: that are ROWS (it is kept per game for pairing); the curve reads these directly.
+_GATE_FN = {
+    "commander_out_by_turn": lambda r, n: 1 if r.get("commander_turn") is not None
+    and r["commander_turn"] <= n else 0,
+    "board_four_by_turn": lambda r, n: None if not r.get("board_power_by_turn")
+    else (1 if r["board_power_by_turn"][n - 1] >= 4 else 0),
+    "mana_ahead_by_turn": lambda r, n: None if not r.get("mana_by_turn")
+    else (1 if r["mana_by_turn"][n - 1] >= n + 1 else 0),
+    "commander_lethal_by_turn": lambda r, n: 1 if r.get("commander_lethal_turn") is not None
+    and r["commander_lethal_turn"] <= n else 0,
+}
+
+
+def _sets_up(rows, key):
+    """A gate at T4 and T5 against each win: the win's rate among the games that cleared
+    the gate and among those that missed it, each on its own count. A side with no games
+    is left out, never zero."""
+    out = {}
+    for t in GATE_TURNS:
+        cleared = [r for r in rows if _GATE_FN[key](r, int(t))]
+        missed = [r for r in rows if not _GATE_FN[key](r, int(t))]
+        per = {}
+        for blk, wkey, wt in GATE_WINS:
+            if blk == "gate" and not any(r.get("commander_lethal_turn") is not None for r in rows):
+                continue
+            win = PER_GAME[(blk, wkey, wt)]
+            cell = {side: _rate(sum(win(r) for r in games), len(games))
+                    for side, games in (("cleared", cleared), ("missed", missed)) if games}
+            if cell:
+                per[f"{blk}.{wkey}@{wt}"] = cell
+        out[t] = per
+    return out
 
 
 def gate(rows):
     """THE GATE (2026-12-12). The pilot: "T10 is a long time... there is a gate that we need
     to clear by T4 or T5 for most decks, and it is the gate that sets up the T8 -- T10 WIN".
-    Each figure is the share of games that had cleared one early condition by turn four
-    and by turn five. A series the deck's channels do not produce is left out, never zero."""
+    Each figure is the share of games that had cleared one early condition by the end of a
+    turn, at every turn; `sets_up` is the win's rate when the gate was cleared against
+    when it was missed. A series the deck's channels do not produce is left out, never zero."""
     n = len(rows)
     if not n:
         return None
-    out = {}
-    if any(r.get("commander_turn") is not None for r in rows):
-        out["commander_out_by_turn"] = {
-            t: _rate(sum(PER_GAME[("gate", "commander_out_by_turn", t)](r) for r in rows), n)
-            for t in GATE_TURNS}
-    if all(r.get("board_power_by_turn") for r in rows):
-        out["board_four_by_turn"] = {
-            t: _rate(sum(PER_GAME[("gate", "board_four_by_turn", t)](r) for r in rows), n)
-            for t in GATE_TURNS}
-    if all(r.get("mana_by_turn") for r in rows):
-        out["mana_ahead_by_turn"] = {
-            t: _rate(sum(PER_GAME[("gate", "mana_ahead_by_turn", t)](r) for r in rows), n)
-            for t in GATE_TURNS}
+    out, sets = {}, {}
+    have = {"commander_out_by_turn": any(r.get("commander_turn") is not None for r in rows),
+            "board_four_by_turn": all(r.get("board_power_by_turn") for r in rows),
+            "mana_ahead_by_turn": all(r.get("mana_by_turn") for r in rows)}
+    for key, ok in have.items():
+        if not ok:
+            continue
+        out[key] = {t: _rate(sum(_GATE_FN[key](r, int(t)) for r in rows), n)
+                    for t in GATE_CURVE}
+        sets[key] = _sets_up(rows, key)
     if any(r.get("commander_lethal_turn") is not None for r in rows):
         out["commander_lethal_by_turn"] = {
-            "8": _rate(sum(PER_GAME[("gate", "commander_lethal_by_turn", "8")](r)
-                           for r in rows), n)}
+            t: _rate(sum(_GATE_FN["commander_lethal_by_turn"](r, int(t)) for r in rows), n)
+            for t in GATE_CURVE}
     if not out:
         return None
+    if sets:
+        out["sets_up"] = sets
     out["basis"] = ("the share of games that had cleared the condition by the END of that "
                     "turn of ours; no opponent, no blocker, no removal")
     return out
@@ -924,18 +965,10 @@ PER_GAME = {
     # THE GATE AND THE WIN IT SETS UP (2026-12-12): `net_change.GATE_ROWS`, outside the family.
     ("output", "kill_by_turn", "8"):
         lambda r: 1 if r.get("kill_turn") is not None and r["kill_turn"] <= 8 else 0,
-    **{("gate", "commander_out_by_turn", _t): (lambda r, _n=int(_t): 1 if r.get("commander_turn")
-                                               is not None and r["commander_turn"] <= _n else 0)
-       for _t in ("4", "5")},
-    **{("gate", "board_four_by_turn", _t): (lambda r, _n=int(_t): None if not r.get(
-        "board_power_by_turn") else (1 if r["board_power_by_turn"][_n - 1] >= 4 else 0))
-       for _t in ("4", "5")},
-    **{("gate", "mana_ahead_by_turn", _t): (lambda r, _n=int(_t): None if not r.get(
-        "mana_by_turn") else (1 if r["mana_by_turn"][_n - 1] >= _n + 1 else 0))
-       for _t in ("4", "5")},
+    **{("gate", _k, _t): (lambda r, _f=_f, _n=int(_t): _f(r, _n))
+       for _k, _f in _GATE_FN.items() if _k != "commander_lethal_by_turn" for _t in GATE_TURNS},
     ("gate", "commander_lethal_by_turn", "8"):
-        lambda r: 1 if r.get("commander_lethal_turn") is not None
-        and r["commander_lethal_turn"] <= 8 else 0,
+        lambda r: _GATE_FN["commander_lethal_by_turn"](r, 8),
     ("stall", "two_in_a_row", None): _two_stalls,
     ("mana", "missed_land_drop_by_five", None):
         lambda r: 0 if all((r.get("land_hits") or [])[:5]) else 1,

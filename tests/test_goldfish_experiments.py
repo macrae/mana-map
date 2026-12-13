@@ -170,11 +170,29 @@ cell = lambda r: {"rate": r, "ci95": [r - .1, r + .1], "n": 300}
     "slug": slug, "model_version": "old", "decklist_sha256": "x", "harness": {"iterations": 300},
     "steam": {"extra_cards_by_turn": {str(t): cell(t / 2) for t in range(1, 11)}},
     "mana": {"mulliganed": cell(.2)}}))
+first = experiments.dashboard(slug)
+two = lambda: {"cleared": cell(.8), "missed": cell(.3)}
+(deck_dir(slug) / "diagnostic.json").write_text(json.dumps({
+    "slug": slug, "model_version": "old", "decklist_sha256": "x", "harness": {"iterations": 300},
+    "steam": {"extra_cards_by_turn": {str(t): cell(t / 2) for t in range(1, 11)}},
+    "mana": {"mulliganed": cell(.2)},
+    "gate": {"mana_ahead_by_turn": {"4": cell(.3), "5": cell(.5)}, "sets_up": {
+        "mana_ahead_by_turn": {"5": {"output.kill_by_turn@8": two()},
+                               "4": {"steam.extra_cards_by_turn@8": two()}}}}}))
+doc["kpis"][1] = {"name": "win", "why": "w", "row": "killed by T8"}
+path.write_text(json.dumps(doc))
+gated = experiments.dashboard(slug)["kpis"][0]
+doc["kpis"][1] = {"name": "cards", "why": "w", "row": "extra cards by T8"}
+path.write_text(json.dumps(doc))
+(deck_dir(slug) / "diagnostic.json").write_text(json.dumps({
+    "slug": slug, "model_version": "old", "decklist_sha256": "x", "harness": {"iterations": 300},
+    "steam": {"extra_cards_by_turn": {str(t): cell(t / 2) for t in range(1, 11)}},
+    "mana": {"mulliganed": cell(.2)}}))
 row = {"tier": "primary", "row": "extra cards by T8", "champion": 4, "branch": 3, "delta": -1,
        "mde": .2, "ci95_diff": [-1.2, -.8], "verdict": "worse"}
 experiments.record(slug, "stress", "x", doc["stress"][0], [row],
                    {"harness": {"iterations": 300}, "model_version": "old"}, landed={"landed_share": .9})
-print(json.dumps({"before": before, "after": experiments.dashboard(slug),
+print(json.dumps({"before": before, "after": experiments.dashboard(slug), "gated": gated,
                   "list": experiments.dashboard()}))
 """
 
@@ -203,3 +221,9 @@ def test_the_dashboard_is_the_profile_joined_to_the_reading_and_the_log(bench_co
     assert removal["run"] is None and "not in this list" in removal["absent"]
     assert d["reading"]["stale_model"] and d["reading"]["stale_list"]
     assert [r["n"] for r in d["experiments"]["runs"]] == [1]
+    # The gate's own KPI carries the next KPI's rate when cleared and when missed, and
+    # only for the win the profile names (T5 against killed by T8; the T4 cell is another).
+    assert "sets_up" not in gate and "sets_up" not in cards
+    sets = out["gated"]["sets_up"]
+    assert (sets["win"], sets["cleared"]["rate"], sets["missed"]["rate"]) == ("killed by T8", .8, .3)
+    assert [p["turn"] for p in out["gated"]["curve"]] == ["4", "5"]

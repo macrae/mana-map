@@ -271,6 +271,9 @@ def dashboard(slug=None):
                                           f"{slug}` writes one"))
         hits.append(item)
     kpis = [prof["primary"]] + prof["secondary"]
+    rows = [_profile_row(reading, "primary" if i == 0 else "secondary", k.get("row"),
+                         k.get("name"), k.get("why")) for i, k in enumerate(kpis)]
+    _attach_sets_up(reading, rows)
     return {
         "slug": slug, "decks": decks,
         "reading": {
@@ -280,8 +283,7 @@ def dashboard(slug=None):
             "stale_model": bool(reading) and reading.get("model_version") != goldfish.model_version(),
             "stale_list": bool(reading) and bool(cards.get("decklist_sha256"))
                           and reading.get("decklist_sha256") != cards.get("decklist_sha256")},
-        "kpis": [_profile_row(reading, "primary" if i == 0 else "secondary", k.get("row"),
-                              k.get("name"), k.get("why")) for i, k in enumerate(kpis)],
+        "kpis": rows,
         "guardrails": [_profile_row(reading, "guardrail", row, why=why)
                        for row, why in _guard_whys(slug, prof["guardrails"])],
         "stress": hits,
@@ -290,6 +292,22 @@ def dashboard(slug=None):
                        for t in out["theses"]],
             "runs": [{k: r.get(k) for k in keep} for r in runs]},
     }
+
+
+def _attach_sets_up(reading, rows):
+    """THE GATE SETS UP THE WIN: on the primary row, the next KPI's rate among the games
+    that cleared the gate and among those that missed it (`diagnostic.gate`'s `sets_up`).
+    Present only when the primary is a gate series and the next KPI is a win it is read
+    against; otherwise nothing is attached."""
+    from manamap.pilot.net_change import all_rows
+    if len(rows) < 2 or not rows[0].get("row") or not rows[1].get("row"):
+        return
+    _, gblk, gkey, gturn, _ = all_rows()[rows[0]["row"]]
+    _, wblk, wkey, wturn, _ = all_rows()[rows[1]["row"]]
+    cell = ((((reading.get("gate") or {}).get("sets_up") or {}).get(gkey) or {}).get(gturn)
+            or {}).get(f"{wblk}.{wkey}@{wturn}") if gblk == "gate" else None
+    if cell and cell.get("cleared") and cell.get("missed"):
+        rows[0]["sets_up"] = {"win": rows[1]["row"], **cell}
 
 
 def _guard_whys(slug, rows):

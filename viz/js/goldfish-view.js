@@ -28,7 +28,12 @@
       : '<div class="gf-fig' + (big ? ' gf-big' : '') + '"><b>' + C.fig(k.rate, k.unit) + '</b>'
         + ' <span class="jb-dim">' + interval(k) + ' · ' + (k.n || '–') + ' games</span></div>'
         + (k.curve ? C.curve(k.curve, { mark: k.turn, unit: k.unit, big: big }) : '<p class="jb-dim">one figure a game: no turn to draw it by</p>');
-    return '<div class="gf-kpi' + (big ? ' gf-kpi-big' : '') + '" data-gf-kpi="' + esc(k.row || k.name) + '">' + head + body
+    const s = k.sets_up;
+    const sets = s ? '<div class="gf-sets" data-gf-sets><span class="jb-dim">' + esc(s.win) + ' when the gate was</span> cleared <b>'
+      + C.fig(s.cleared.rate, 'rate') + '</b> <span class="jb-dim">(' + C.fig(s.cleared.ci95[0], 'rate') + ' to ' + C.fig(s.cleared.ci95[1], 'rate') + ', '
+      + s.cleared.n + ' games)</span> · missed <b>' + C.fig(s.missed.rate, 'rate') + '</b> <span class="jb-dim">(' + C.fig(s.missed.ci95[0], 'rate')
+      + ' to ' + C.fig(s.missed.ci95[1], 'rate') + ', ' + s.missed.n + ' games)</span></div>' : '';
+    return '<div class="gf-kpi' + (big ? ' gf-kpi-big' : '') + '" data-gf-kpi="' + esc(k.row || k.name) + '">' + head + body + sets
       + (k.why ? '<p class="gf-why">' + esc(k.why) + '</p>' : '') + '</div>';
   }
 

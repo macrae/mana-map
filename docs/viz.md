@@ -2593,7 +2593,9 @@ the server binds to 127.0.0.1 and must stay there. Tests: `tests/test_term.py`,
 `gf-charts.js`, `css/goldfish.css`) is one deck's declared profile on one screen, from one read,
 `/api/goldfish?slug=` (`experiments.dashboard`); with no deck named it opens the first that
 declares a profile. Top to bottom: the gate and the win it sets up, each with its interval and
-its row by turn (interval band, the KPI's own turn marked); the other KPIs the same way;
+its row by turn (interval band, the KPI's own turn marked), and on the gate the win's rate when
+the gate was cleared against when it was missed (`diagnostic.gate`'s `sets_up`, each side on its
+own count); the other KPIs the same way;
 guardrails as a table with direction and a small by-turn line (no pass or fail: no threshold is
 declared); each declared hit, clean against hit on the gate and the win, with the share of games
 it landed in; the theses and every logged run as a forest plot whose two columns can be set to
