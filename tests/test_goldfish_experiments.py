@@ -8,6 +8,7 @@ import subprocess
 import sys
 
 from kit.bench import SLUG, bench, bench_copy  # noqa: F401 — fixtures
+from manamap.pilot import net_change
 
 
 def _pilot(data, *argv, ok=True):
@@ -145,7 +146,8 @@ def test_a_measured_branch_is_one_run_only_when_asked(bench_copy):
     _opened, run = _log(bench_copy)
     assert (run["kind"], run["branch"], run["thesis"]) == ("net-change", BRANCH, "rocks")
     assert run["iterations"] == 300 and run["model_version"] and run["decklist_sha256"]
-    assert {r["row"] for r in run["rows"]} == {"a mana ahead on T5", "extra cards by T8"}
+    assert {r["row"] for r in run["rows"]} == {"a mana ahead on T5", "extra cards by T8",
+                                               *net_change.ROUTE_LABELS["8"]}
     assert all(r["delta"] is not None and r["mde"] is not None for r in run["rows"])
     assert "branch " + BRANCH in _pilot(bench_copy, "experiments", SLUG)
 
@@ -305,3 +307,36 @@ def test_the_all_decks_view_reads_each_deck_on_its_own_rows_and_shares_only_what
     assert "mulliganed" not in shared and "the deck's own gate" not in shared
     per = out["series"]["output.kill_by_turn"]
     assert [p["turn"] for p in per[SLUG]] == [str(t) for t in range(1, 9)]
+
+
+_TABLE = """
+import json, sys
+from manamap.pilot import deck_notes, experiments
+slug = sys.argv[1]
+games = [("win", {"gate_cleared": 1, "game_turns": 8, "wiped_turn": 0}),
+         ("win", {"gate_cleared": 1, "game_turns": 9, "wiped_turn": 6}),
+         ("loss", {"gate_cleared": 1, "game_turns": 11, "wiped_turn": 5}),
+         ("loss", {"gate_cleared": 0, "game_turns": 7}),
+         ("loss", {}),
+         (None, {"gate_cleared": 1})]                 # a note, not a game
+for result, marks in games:
+    e = deck_notes.append_entry(slug, "a game", result=result)
+    if marks:
+        deck_notes.set_marks(slug, e["id"], marks)
+print(json.dumps(experiments._table(slug)))
+"""
+
+
+def test_the_table_reads_the_pilots_marks_beside_the_goldfish(bench_copy):
+    """PROVED RED by counting the gate on every marked note, game or not."""
+    proc = subprocess.run([sys.executable, "-c", _TABLE, SLUG], capture_output=True, text=True,
+                          env=dict(os.environ, MANAMAP_DATA_DIR=str(bench_copy), MANAMAP_NO_DAEMON="1"))
+    assert proc.returncode == 0, proc.stderr
+    out = json.loads(proc.stdout.splitlines()[-1])
+    assert (out["games"], out["marked"]) == (5, 4)
+    cleared, missed = out["gate"]["cleared"], out["gate"]["missed"]
+    assert (cleared["won"], cleared["games"], cleared["rate"]) == (2, 3, 0.6667)
+    assert cleared["ci95"][0] < .6667 < cleared["ci95"][1]
+    assert (missed["won"], missed["games"]) == (0, 1)
+    assert out["wiped_turn"] == {"marked": 3, "happened": 2, "median": 6, "min": 5, "max": 6}
+    assert out["game_turns"]["median"] == 9 and "commander_removed_turn" not in out

@@ -1879,7 +1879,17 @@ GATE_ROWS = (
     # A deck's own gate, written in its `goldfish_targets.json` (`gate`): present only
     # on a deck that declares one.
     ("the deck's own gate", "gate", "declared", None, +1),
+    # THE KILL BY ROUTE (2026-12-13): the kill at the turn a profile's win is read on, split
+    # into its three routes (`diagnostic.KILL_ROUTES`); the three add up to the kill.
+    *((f"killed by T{_t}: {_name}", "output", f"kill_{_rt}_by_turn", str(_t), +1)
+      for _t in (7, 8, 10) for _rt, _name in (("combat", "in combat"),
+                                                ("noncombat", "outside combat"),
+                                                ("alt", "a combo or own clock"))),
 )
+#: route row label -> its three siblings at that turn, in order
+ROUTE_LABELS = {_t: [f"killed by T{_t}: {_n}" for _n in ("in combat", "outside combat",
+                                                          "a combo or own clock")]
+                for _t in ("7", "8", "10")}
 _GATE_WHY = ("The pilot (2026-12-12): \"T10 is a long time... there is a gate that we need to "
              "clear by T4 or T5 for most decks, and it is the gate that sets up the T8 -- T10 "
              "WIN\".")
@@ -1934,6 +1944,21 @@ GATE_METRICS = {
                 "(`gate` in goldfish_targets.json) held. The conditions are setup the pilot "
                 "builds toward by turn four or five; the report that prints the row lists them.",
         "why": _GATE_WHY},
+    **{f"killed by T{_t}: {_n}": {
+        "unit": "rate", "scale": "a CLOCK against one unblocking opponent, never a win rate",
+        "what": f"The share of games in which one seat at 40 life was dead by the end of turn "
+                f"{_t}, {_how}. The three routes add up to the kill by T{_t}.",
+        "why": "The pilot (2026-12-13): review the goldfish's measurement. Against an opponent "
+               "who never blocks, a combat kill reads generously; the split says how much of "
+               "the clock rests on that."}
+       for _t in (7, 8, 10) for _n, _how in (
+           ("in combat", "where the attack dealt at least as much as everything else by the "
+                         "kill turn; no blocker ever stood in front of it"),
+           ("outside combat", "where drains, pings, burn and triggers dealt more than the "
+                              "attack by the kill turn"),
+           ("a combo or own clock", "by a clock of its own rather than life: a combo line, "
+                                    "Approach of the Second Sun, Call the Spirit Dragons, "
+                                    "poison or another alternate win the model reads"))},
     "killed by T8": {
         "unit": "rate", "scale": "a CLOCK against one unblocking opponent, never a win rate",
         "what": "The share of games in which one seat at 40 life was dead by the end of turn "

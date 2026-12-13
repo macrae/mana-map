@@ -392,7 +392,8 @@ def marks_summary(entries, sidecar):
         if not vals:
             continue
         cell = {"n": len(vals), "min": min(vals), "max": max(vals)}
-        if key in ("commander_turn", "both_turn", "first_wheel_turn"):
+        if key in ("commander_turn", "both_turn", "first_wheel_turn", "wiped_turn",
+                   "commander_removed_turn"):
             hit = [v for v in vals if v > 0]
             cell["never"] = len(vals) - len(hit)
             cell["mean"] = round(sum(hit) / len(hit), 2) if hit else None

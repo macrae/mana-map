@@ -142,6 +142,13 @@ def findings(dash):
                             f"T{c['turn']} {_fig(c, r.get('unit'))}" for c in r["curve"])})
     for r in dash.get("guardrails") or []:
         out.append(_row_finding("guardrail", r))
+    routes = dash.get("routes") or {}
+    for r in routes.get("rows") or []:
+        out.append(_row_finding("route", r))
+    if routes.get("alt_sources"):
+        out.append({"kind": "route_alt", "sources": routes["alt_sources"],
+                    "text": "the third route by T10, by clock, as shares of all games: " + ", ".join(
+                        f"{k} {_pct(v)}" for k, v in routes["alt_sources"].items())})
     for s in dash.get("stress") or []:
         if not s.get("run"):
             out.append({"kind": "stress_absent", "label": s["label"],

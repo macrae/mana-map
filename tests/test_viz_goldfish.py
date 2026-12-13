@@ -21,6 +21,8 @@ def _row(name, d, verdict, base=.5):
 
 
 GATE, WIN, HAND = "4+ power on board by T4", "killed by T8", "mulliganed"
+ROUTES = ["killed by T8: in combat", "killed by T8: outside combat",
+          "killed by T8: a combo or own clock"]
 
 
 def _deck(slug):
@@ -45,9 +47,20 @@ def _deck(slug):
         "stress": [
             {"label": "wipe before turn 6", "why": "wipes ended games",
              "run": dict(run, n=2, kind="stress", stale=True, landed={"landed_share": .93},
-                         rows=[_row(GATE, 0.0, "noise"), _row(WIN, -.39, "worse")])},
+                         rows=[_row(GATE, 0.0, "noise"), _row(WIN, -.39, "worse"),
+                               _row(ROUTES[0], -.3, "worse", base=.45)]),
+             "sweep": [{"turn": t, "n": 2 + t, "stale": False, "landed": None,
+                        "rows": [_row(WIN, -t / 20, "worse")]} for t in (4, 5, 6, 7)]},
             {"label": "counterspell on Approach", "why": "the stack", "run": None,
              "absent": "no run logged"}],
+        "routes": {"rows": [{"tier": "route", "row": r, "unit": "rate", "turn": "8", **_cell(v)}
+                            for r, v in zip(ROUTES, (.45, .10, .02))],
+                   "alt_sources": {"approach": .02}},
+        "table": {"games": 6, "on_this_list": 2, "marked": 4,
+                  "gate": {"cleared": {"games": 3, "won": 2, **_cell(.6667, 3)},
+                           "missed": {"games": 0}},
+                  "game_turns": {"marked": 4, "happened": 4, "median": 9, "min": 7, "max": 11},
+                  "wiped_turn": {"marked": 3, "happened": 2, "median": 6, "min": 5, "max": 6}},
         "history": [
             {"type": "baseline", "at": "2026-12-01T10:00:00", "version": "v1.0.0", "iterations": 10000,
              "decklist_sha256": "a" * 64, "model_version": "m0",
@@ -83,6 +96,7 @@ def _fleet():
                          "sets_up": {"win": WIN, "cleared": _cell(.75, 4400), "missed": _cell(.28, 5600)}},
                 "win": {"tier": "secondary", "name": "the win it sets up", "row": WIN, "unit": "rate", **_cell(win)},
                 "others": [], "profile_rows": [GATE, WIN] if slug == "alpha" else [GATE],
+                "routes": [{"row": r, **_cell(v)} for r, v in zip(ROUTES, (win - .1, .1, 0.0))],
                 "hits": [_hit("wipe", "wipe before turn 6", 0.0, -.40),
                          _hit("counterspell", "counterspell on Approach", 0.0, -.33, .7)],
                 "read": ({"headline": slug + " leads with its gate.", "current": True, "reviewed": slug != "beta",
@@ -157,6 +171,29 @@ def test_hits_and_runs_are_read_on_the_gate_and_the_win_and_any_row_can_be_picke
         page.select_option("[data-gf-pick='1']", HAND)     # the second column: a guardrail
         page.wait_for_function("() => document.querySelectorAll(\"[data-gf-run='1'] svg.jb-forest\").length === 2")
         assert page.locator("[data-gf-run='1'] svg.jb-worse").count() == 1
+        assert page.errors == []
+    finally:
+        page.close()
+
+
+def test_how_it_wins_the_sweep_and_the_table_are_drawn_as_sent(browser, viz_server):
+    """PROVED RED by drawing the sweep's declared turn unmarked."""
+    page = _open(browser, viz_server, "?deck=alpha")
+    try:
+        assert page.locator("#gfRoutes [data-gf-route]").count() == 3
+        combat = page.locator(f"[data-gf-route='{ROUTES[0]}']").inner_text()
+        assert "45.0%" in combat
+        assert "approach 2.0%" in page.locator("#gfRoutes").inner_text()
+        hit_route = page.locator(f"[data-gf-hit='wipe before turn 6'] [data-gf-hit-route='{ROUTES[0]}']")
+        assert "45.0% → 15.0%" in hit_route.inner_text()
+        sweep = page.locator("[data-gf-sweep='wipe before turn 6']")
+        assert sweep.locator("[data-gf-sweep-turn]").count() == 8          # four turns, gate and win
+        assert sweep.locator(".gf-sweep-mark").count() == 2               # turn 6, on both rows
+        assert sweep.locator(".gf-sweep-mark").first.get_attribute("data-gf-sweep-turn") == "6"
+        table = page.locator("#gfTable").inner_text()
+        assert "2 of 3" in table and "no game marked" in table and "turn 9 at the median" in table
+        assert "2 of 3 marked games, turn 6" in table and "not marked yet" in table
+        assert "77.0% and 30.0%" in table                                  # the goldfish beside it
         assert page.errors == []
     finally:
         page.close()
@@ -282,6 +319,8 @@ def test_with_no_deck_every_deck_is_read_side_by_side_and_a_tab_drills_in(browse
         assert [g.inner_text().split(" ")[0] for g in plans.locator(".gf-fl-group").all()] == ["B2", "B3"]
         alpha = plans.locator("[data-gf-fleet-deck='alpha']")
         assert "44.0%" in alpha.inner_text() and "57.0%" in alpha.inner_text()
+        assert "killed by T8 — in combat 47.0% · outside combat 10.0% · a combo or own clock 0.0%" in \
+            alpha.locator("[data-gf-routes]").inner_text()
         split = alpha.locator("[data-gf-split]").inner_text()
         assert "75.0%" in split and "4400 games" in split and "28.0%" in split and "5600 games" in split
         assert "read not reviewed" in plans.locator("[data-gf-fleet-deck='beta']").inner_text()

@@ -35,11 +35,13 @@ window.GoldfishFleet = (function () {
   };
   // The gate is named by the pilot's words for it; the win by the row it is read on, since
   // every profile calls its win "the win it sets up".
-  const kpiCell = function (k, byRow) {
+  const kpiCell = function (k, byRow, routes) {
     if (!k) return '<td class="jb-dim">–</td>';
     const say = byRow ? (k.row || k.name) : String(k.name || k.row).replace(/^the gate:\s*/, '');
+    const how = routes ? C.routes(routes) : '';
     return '<td><div class="gf-fl-row">' + esc(say) + '</div>'
-      + (k.absent ? '<span class="jb-dim">absent: ' + esc(k.absent) + '</span>' : C.dot(k, k.unit)) + '</td>';
+      + (k.absent ? '<span class="jb-dim">absent: ' + esc(k.absent) + '</span>' : C.dot(k, k.unit))
+      + (how ? '<div class="jb-dim">' + how + '</div>' : '') + '</td>';
   };
   // The gate's split: the win in the games that cleared the gate and in those that missed
   // it, each on its own count. (The share that cleared is the gate's own figure, beside it.)
@@ -61,7 +63,7 @@ window.GoldfishFleet = (function () {
                 if (r.absent) return '<tr data-gf-fleet-deck="' + esc(r.slug) + '"><td>' + link(r.slug) + '</td><td colspan="3" class="jb-dim">' + esc(r.absent) + '</td></tr>';
                 const read = r.read || {};
                 return '<tr data-gf-fleet-deck="' + esc(r.slug) + '"><td>' + link(r.slug) + '<div>' + chips(r) + '</div></td>'
-                  + kpiCell(r.gate) + splitCell(r.gate) + kpiCell(r.win, true) + '</tr>'
+                  + kpiCell(r.gate) + splitCell(r.gate) + kpiCell(r.win, true, r.routes) + '</tr>'
                   + (read.headline ? '<tr class="gf-fl-said"><td></td><td colspan="3">' + esc(read.headline) + '</td></tr>' : '');
               }).join('');
         }).join('')

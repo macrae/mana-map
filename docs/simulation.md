@@ -135,6 +135,22 @@ that runs Call: **Call the Spirit Dragons out by T8** and **Call's counters plac
 (`dragons.call_out_by_turn`, `dragons.call_counters_by_turn`). Nothing removes a Dragon in
 a goldfish, so the counter figure is a ceiling.
 
+**The kill by route (2026-12-13).** Every reading splits the kill three ways at every turn
+(`output.kill_{combat,noncombat,alt}_by_turn`, `diagnostic.KILL_ROUTES`): **in combat** when the
+attack dealt at least as much as everything else by the kill turn (`goldfish.kill_source`),
+**outside combat** when drains, pings and triggers dealt more, and **a combo or own clock** for a
+combo line, Approach, Call the Spirit Dragons, poison or Trisk (`kill_alt_sources` names which, by
+T10). The three partition the kill, so each is measured wherever the kill is. Rows `killed by
+T{7,8,10}: in combat / outside combat / a combo or own clock` sit outside the family like the gate
+rows, and every stress run reads the three at the turn the deck's win is read on. The first
+reading: at T10, Sharknado's kills were 99.5% combat, Gishath's 94%, Ur-Dragon's 94.5%,
+Edgar's 75.7% of 85.1%, Heliod's 51.5% of 65% Approach (2,000 games each, 2026-12-13). Since
+nobody blocks in the goldfish, a deck whose kill is all combat has the clock most in question.
+
+**A hit at every turn (`stress --sweep 4-8`, 2026-12-13).** The declared turn is one point; the
+sweep runs the same hit at each turn of the range, one paired run per turn, all logged, and the
+goldfish page draws the cost on the gate and the win by the turn the hit lands.
+
 The hit is authored. "Graveyard exile before turn 4" is a condition the pilot chose, so
 the result is how the deck takes that hit, never how often a table deals it; the report
 also prints what the hit actually took, because a hit that found an empty graveyard cost

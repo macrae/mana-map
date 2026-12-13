@@ -291,7 +291,12 @@ manamap pilot deck-notes <slug> cause <id> --cause <code>   # how one logged gam
 manamap pilot deck-notes <slug> mark <id> --mark KEY=N …   # THE PILOT'S COUNTS for one logged game (2026-10-21):
                                         #   config.PILOT_MARK_KEYS — commander_turn, both_turn,
                                         #   first_wheel_turn (0 = never), wheel_with_commander (1/0),
-                                        #   kept_wheels, kept_bodies, commander_removed, game_turns.
+                                        #   kept_wheels, kept_bodies, commander_removed, game_turns,
+                                        #   and (2026-12-13, the goldfish against the table)
+                                        #   gate_cleared (1/0: the gate the goldfish page names),
+                                        #   wiped_turn and commander_removed_turn (0 = never). The
+                                        #   goldfish page's "At the table" sets them beside the
+                                        #   goldfish's own split, n on every figure, nothing tested.
                                         #   A sidecar (log_marks.json) like the cause; later marks
                                         #   merge over earlier ones; summarised in info.json's
                                         #   record.marks with n/min/max/never beside each mean and
@@ -637,7 +642,7 @@ manamap pilot validate-goldfish-targets <slug>  # the DECLARATION itself: cards 
                                         #   `net-change` leads with PRIMARY, secondary, then which
                                         #   GUARDRAILS fell; `deck-branch round` reads a fallen
                                         #   guardrail as FIX. Reported, never refused.
-manamap pilot stress <slug> [--branch B] [--kind K] [--iterations N] [--json]
+manamap pilot stress <slug> [--branch B] [--kind K] [--iterations N] [--sweep 4-8] [--json]
                                         # THE STRESS TESTS, RUN (2026-12-12): each declared hit
                                         #   played on the same seeds as the clean games; its paired
                                         #   cost on the primary, secondary and guardrail rows, and
@@ -655,7 +660,12 @@ manamap pilot stress <slug> [--branch B] [--kind K] [--iterations N] [--json]
                                         #   counterspell target but Approach of the Second Sun) is
                                         #   named NOT RUNNABLE with the reason, never run as
                                         #   something smaller. `turn` is optional on both.
-                                        #   Nothing is written.
+                                        #   Each hit is also read on the kill split by route at
+                                        #   the win's turn (tier `route`, 2026-12-13). `--sweep
+                                        #   4-8` runs each hit at every one of those turns instead
+                                        #   of its declared one, one paired run a turn; the page
+                                        #   draws the cost on the gate and the win by turn.
+                                        #   Each run is logged (goldfish_log.jsonl) unless --no-log.
 manamap pilot experiments <slug> [--json] [--rows]
                                         # THE GOLDFISH EXPERIMENT LOG (2026-12-12): the pinned
                                         #   list's figure on each profile row (absent with the

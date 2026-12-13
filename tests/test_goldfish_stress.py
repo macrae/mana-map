@@ -14,7 +14,9 @@ import random
 import subprocess
 import sys
 
-from manamap.pilot import goldfish, stress
+import pytest
+
+from manamap.pilot import goldfish, net_change, stress
 from manamap.pilot.goldfish_turn import STRESS_RUNNABLE
 
 from kit.bench import SLUG, bench, bench_copy  # noqa: F401 — fixtures
@@ -103,9 +105,11 @@ def test_the_command_reads_each_hit_on_the_decks_own_rows(bench_copy):
     out = json.loads(_stress(bench_copy, "--json"))
     exile, spell, wipe = out["tests"]
     assert exile["runnable"] and exile["landed"]["max"] > 0
+    # the deck's win has no row, so its kill is split by route at T8
     assert [(r["tier"], r["row"]) for r in exile["rows"]] == [
-        ("primary", "extra cards by T8"), ("guardrail", "mulliganed")]
-    cards, mull = exile["rows"]
+        ("primary", "extra cards by T8"), ("guardrail", "mulliganed")] + [
+        ("route", r) for r in net_change.ROUTE_LABELS["8"]]
+    cards, mull = exile["rows"][:2]
     assert round(cards["branch"] - cards["champion"], 4) == cards["delta"]   # hit minus clean
     assert mull["delta"] == 0                        # the mulligan is over before turn 5
     assert spell["runnable"] is False and spell["why"] and "rows" not in spell
@@ -114,6 +118,29 @@ def test_the_command_reads_each_hit_on_the_decks_own_rows(bench_copy):
     assert out["blind"] == ["commander damage"]
     said = _stress(bench_copy)
     assert "NOT RUNNABLE" in said and "AUTHORED" in said and "BLIND" in said
+
+
+def test_a_sweep_runs_each_hit_at_every_turn_and_the_page_reads_it_by_turn(bench_copy):
+    """PROVED RED by sweeping the hit at its declared turn only."""
+    _declare(bench_copy,
+             kpis=[{"name": "cards", "tier": "primary", "why": "w", "row": "extra cards by T8"},
+                   {"name": "win", "why": "w", "row": "killed by T10"}],
+             stress=[{"kind": "graveyard_exile", "turn": 5, "why": "the wheels come back"}])
+    out = json.loads(_stress(bench_copy, "--json", "--sweep", "3-6"))
+    assert [t["hit"]["turn"] for t in out["tests"]] == [3, 4, 5, 6]
+    assert [t["label"] for t in out["tests"]][0] == "graveyard exile before turn 3"
+    assert [r["row"] for r in out["tests"][0]["rows"]][-3:] == net_change.ROUTE_LABELS["10"]
+    env = dict(os.environ, MANAMAP_DATA_DIR=str(bench_copy), MANAMAP_NO_DAEMON="1")
+    proc = subprocess.run([sys.executable, "-c", "import json; from manamap.pilot import experiments; "
+                           f"print(json.dumps(experiments.dashboard({SLUG!r}, read=False)['stress']))"],
+                          env=env, capture_output=True, text=True)
+    assert proc.returncode == 0, proc.stderr
+    (hit,) = json.loads(proc.stdout)
+    assert [w["turn"] for w in hit["sweep"]] == [3, 4, 5, 6]
+    assert hit["run"]["label"] == "graveyard exile before turn 5"     # the declared turn's run
+    with pytest.raises(ValueError):
+        stress.parse_turns("1-4")
+    assert stress.parse_turns("4,8,6") == [4, 6, 8]
 
 
 def test_a_deck_that_declares_no_hit_is_told_so(bench_copy):

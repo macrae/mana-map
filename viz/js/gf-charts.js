@@ -179,5 +179,15 @@ window.GfCharts = (function () {
     return out + '</svg>';
   }
 
-  return { esc: esc, fig: fig, dfig: dfig, forest: forest, curve: curve, pair: pair, dot: dot, funnel: funnel, overlay: overlay };
+  // The kill by route at one turn (2026-12-13): "killed by T8 — in combat 75.7% · outside
+  // combat 9.4% · a combo or own clock 0.0%". The rows come from the server in that order.
+  function routes(rows) {
+    const got = (rows || []).filter(function (r) { return r && !r.absent && r.rate != null; });
+    if (!got.length) return '';
+    const head = String(got[0].row).split(':')[0];
+    return '<span class="gf-routes" data-gf-routes>' + esc(head) + ' — ' + got.map(function (r) {
+      return esc(String(r.row).split(': ')[1] || r.row) + ' <b>' + fig(r.rate, 'rate') + '</b>'; }).join(' · ') + '</span>';
+  }
+
+  return { esc: esc, fig: fig, dfig: dfig, forest: forest, curve: curve, pair: pair, dot: dot, funnel: funnel, overlay: overlay, routes: routes };
 })();

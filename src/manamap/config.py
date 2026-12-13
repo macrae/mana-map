@@ -2025,6 +2025,13 @@ PILOT_MARK_KEYS = {
     "kept_bodies": ("creatures and ramp pieces in the kept seven", 0, 7),
     "commander_removed": ("times a commander left the battlefield to an opponent's card", 0, 20),
     "game_turns": ("the game's length in your own turns", 1, 40),
+    # THE GOLDFISH AGAINST THE TABLE (2026-12-13): the gate the deck's goldfish page
+    # names, and the two hits every profile declares, as they happened at a real table.
+    "gate_cleared": ("1 if the deck's gate (as its goldfish page names it) was met by "
+                     "its turn, else 0", 0, 1),
+    "wiped_turn": ("the turn of yours a board wipe first took your creatures (0 = never)", 0, 30),
+    "commander_removed_turn": ("the turn of yours a commander first left to an opponent's "
+                               "card (0 = never)", 0, 30),
 }
 
 # ── THE FLEET ARTIFACT (2026-10-18) ───────────────────────────────────────

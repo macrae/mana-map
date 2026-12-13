@@ -57,8 +57,52 @@
       + '</tbody></table></section>';
   }
 
+  // ── How it wins: the kill at the win's turn, split by route ─────────
+  function routes(rt) {
+    if (!rt) return '';
+    const rows = rt.rows || [];
+    const alt = rt.alt_sources || {};
+    const altSay = Object.keys(alt).map(function (k) { return esc(k.replace(/_/g, ' ')) + ' ' + C.fig(alt[k], 'rate'); }).join(', ');
+    return '<section class="jb-panel jb-wide" id="gfRoutes"><h2>How it wins <span class="jb-count">the kill, split by what dealt it; the three add up to the kill, and nobody blocks</span></h2>'
+      + (rt.absent ? '<p class="jb-dim">absent: ' + esc(rt.absent) + '</p>'
+        : '<table class="jb-table"><tbody>' + rows.map(function (r) {
+            return '<tr data-gf-route="' + esc(r.row) + '"><td>' + esc(r.row) + '</td>'
+              + (r.absent ? '<td colspan="3" class="jb-dim">absent: ' + esc(r.absent) + '</td>'
+                : '<td class="jb-forest-cell">' + C.dot(r, 'rate', 1) + '</td><td>' + interval(r) + '</td><td>'
+                  + (r.curve ? C.curve(r.curve, { spark: true, mark: r.turn, unit: 'rate' }) : '') + '</td>')
+              + '</tr>'; }).join('') + '</tbody></table>'
+          + (altSay ? '<p class="jb-dim">The third route by T10, by clock, as shares of all games: ' + altSay + '.</p>' : ''))
+      + '</section>';
+  }
+
+  // ── At the table: the pilot's marks on his logged games, beside the goldfish ──
+  function table(tb, gateK) {
+    if (!tb) return '';
+    const say = function (c) {
+      return c && c.games ? '<b>' + c.won + ' of ' + c.games + '</b> <span class="jb-dim">(' + C.fig(c.ci95[0], 'rate') + ' to ' + C.fig(c.ci95[1], 'rate') + ')</span>'
+        : '<span class="jb-dim">no game marked</span>';
+    };
+    const turns = function (key, what) {
+      const c = tb[key];
+      if (!c) return '<li class="jb-dim">' + what + ': not marked yet</li>';
+      return '<li>' + what + ': ' + (key === 'game_turns' ? '' : c.happened + ' of ' + c.marked + ' marked games')
+        + (c.median != null ? (key === 'game_turns' ? 'turn ' : ', turn ') + c.median + ' at the median (' + c.min + ' to ' + c.max + ')' : '') + '</li>';
+    };
+    const s = gateK && gateK.sets_up;
+    const gate = tb.gate
+      ? '<p data-gf-table-gate>Won when the gate was cleared: ' + say(tb.gate.cleared) + ' · when missed: ' + say(tb.gate.missed)
+        + (s ? '<br><span class="jb-dim">The goldfish, for the same split: ' + C.fig(s.cleared.rate, 'rate') + ' and ' + C.fig(s.missed.rate, 'rate')
+          + ' (' + esc(s.win) + ' against one opponent who never blocks; a table win is a different thing)</span>' : '') + '</p>'
+      : '<p class="jb-dim">No game carries <code>gate_cleared</code> yet.</p>';
+    return '<section class="jb-panel jb-wide" id="gfTable"><h2>At the table <span class="jb-count">' + tb.games + ' logged games, '
+      + tb.marked + ' with marks; a handful of games is a handful, so nothing here is tested</span></h2>'
+      + gate + '<ul class="gf-table-turns">' + turns('game_turns', 'the game ended') + turns('wiped_turn', 'a wipe took the board')
+      + turns('commander_removed_turn', 'the commander was removed') + '</ul>'
+      + '<p class="jb-dim">Mark a game: <code>manamap pilot deck-notes ' + esc(doc.slug) + ' mark &lt;id&gt; --mark gate_cleared=1 --mark game_turns=9 --mark wiped_turn=6 --mark commander_removed_turn=0</code></p></section>';
+  }
+
   // ── Under pressure: each declared hit, clean against hit ────────────
-  function stress(tests, heads) {
+  function stress(tests, heads, routeRows) {
     if (!tests.length) return '';
     const line = function (t) {
       const run = t.run;
@@ -72,13 +116,40 @@
               const r = cell(h.row);
               return '<td class="jb-forest-cell">' + C.pair(r, h.unit) + (r ? '<div class="jb-dim">' + C.dfig(r.delta, r.champion, h.unit)
                 + (r.ci95_diff ? ', ' + C.dfig(r.ci95_diff[0], r.champion, h.unit) + ' to ' + C.dfig(r.ci95_diff[1], r.champion, h.unit) : '') + '</div>' : '') + '</td>'; }).join('')
+              + '<td class="gf-hit-routes">' + hitRoutes(run) + '</td>'
               + '<td class="jb-dim">' + landed + '</td><td class="jb-dim">' + (run.iterations || '–') + '</td>'
-            : '<td colspan="' + (heads.length + 2) + '" class="jb-dim">' + esc(t.absent) + '</td>')
-        + '</tr>';
+            : '<td colspan="' + (heads.length + 3) + '" class="jb-dim">' + esc(t.absent) + '</td>')
+        + '</tr>' + sweep(t);
+    };
+    // The same hit at other turns (`stress --sweep`): its cost on the gate and the win by
+    // the turn it lands, the declared turn marked. Each turn is its own paired run.
+    const sweep = function (t) {
+      if (!t.sweep) return '';
+      const one = function (h) {
+        return '<div class="gf-sweep-row"><span class="jb-dim">' + esc(h.row) + ':</span> ' + t.sweep.map(function (w) {
+          const r = (w.rows || []).find(function (x) { return x.row === h.row && x.delta != null; });
+          const mark = w.turn === declaredTurn(t) ? ' gf-sweep-mark' : '';
+          return '<span class="gf-sweep-cell' + mark + '" data-gf-sweep-turn="' + w.turn + '">T' + w.turn + ' '
+            + (r ? '<b>' + C.dfig(r.delta, r.champion, h.unit) + '</b>' + (r.ci95_diff ? ' <span class="jb-dim">(' + C.dfig(r.ci95_diff[0], r.champion, h.unit)
+              + ' to ' + C.dfig(r.ci95_diff[1], r.champion, h.unit) + ')</span>' : '') : '<span class="jb-dim">–</span>')
+            + (w.stale ? ' <span class="jb-chip jb-stale">older model</span>' : '') + '</span>'; }).join(' · ') + '</div>';
+      };
+      return '<tr class="gf-sweep" data-gf-sweep="' + esc(t.label) + '"><td class="jb-dim">the same hit by the turn it lands</td><td colspan="'
+        + (heads.length + 3) + '">' + heads.map(one).join('') + '</td></tr>';
+    };
+    const declaredTurn = function (t) { const m = /turn (\d+)/.exec(t.label || ''); return m ? +m[1] : null; };
+    // The kill by route, clean against hit: which route the hit takes away.
+    const hitRoutes = function (run) {
+      return (routeRows || []).map(function (rr) {
+        const r = (run.rows || []).find(function (x) { return x.row === rr.row && x.delta != null; });
+        return r ? '<div data-gf-hit-route="' + esc(rr.row) + '">' + esc(String(rr.row).split(': ')[1] || rr.row) + ' '
+          + C.fig(r.champion, 'rate') + ' → ' + C.fig(r.branch, 'rate') + '</div>' : ''; }).join('')
+        || '<span class="jb-dim">not read on this run</span>';
     };
     return '<section class="jb-panel jb-wide" id="gfStress"><h2>Under pressure <span class="jb-count">one scripted hit on the same seeds; nothing is cast in response</span></h2>'
       + '<table class="jb-table"><thead><tr><th>the hit</th>'
       + heads.map(function (h) { return '<th>' + esc(h.row) + '<br><span class="jb-dim">clean ○ against hit ●</span></th>'; }).join('')
+      + '<th>' + esc(routeRows && routeRows.length ? String(routeRows[0].row).split(':')[0] : 'the kill') + ', by route<br><span class="jb-dim">clean → hit</span></th>'
       + '<th>landed in</th><th>games</th></tr></thead><tbody>' + tests.map(line).join('') + '</tbody></table></section>';
   }
 
@@ -210,7 +281,9 @@
       + (kpis.length > 2 ? '<section class="gf-rest">' + kpis.slice(2).map(function (k) { return kpi(k, false); }).join('') + '</section>' : '')
       + history(d.history || [], heads)
       + guardrails(d.guardrails || [])
-      + stress(d.stress || [], heads)
+      + routes(d.routes)
+      + table(d.table, kpis[0])
+      + stress(d.stress || [], heads, (d.routes || {}).rows || [])
       + experiments(d.experiments || { theses: [], runs: [] }, all, heads)
       + definitions(all);
   }

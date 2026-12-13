@@ -237,6 +237,65 @@ def _profile_row(reading, tier, row, name=None, why=None):
     return item
 
 
+def _sweep(runs, st):
+    """A declared hit's runs at other turns (`stress --sweep`), the latest per turn, in
+    turn order: [{turn, n, stale, landed, rows}]. None under two turns."""
+    same = {k: v for k, v in st.items() if k != "turn"}
+    per = {}
+    for r in runs:
+        ch = r.get("change") or {}
+        if r.get("kind") == "stress" and isinstance(ch.get("turn"), int) \
+                and {k: v for k, v in ch.items() if k != "turn"} == same:
+            per[ch["turn"]] = r
+    if len(per) < 2:
+        return None
+    return [{"turn": t, "n": r["n"], "stale": r.get("stale"), "landed": r.get("landed"),
+             "rows": r.get("rows")} for t, r in sorted(per.items())]
+
+
+def _table(slug, sha=None):
+    """THE GOLDFISH AGAINST THE TABLE (2026-12-13): the pilot's own marks on his logged
+    games (`deck-notes … --mark gate_cleared=1 --mark game_turns=9 --mark wiped_turn=6`)
+    set beside the goldfish's figures. Wins when the gate was cleared and when it was
+    missed, each on its own count with its interval; the turn the game ended; how often
+    and when a wipe or a commander removal came. A handful of games is a handful: n rides
+    on every figure, and nothing here is compared for significance."""
+    from manamap.pilot import deck_notes
+    from manamap.pilot.diagnostic import _rate
+    entries = [e for e in deck_notes.read_log(slug) if e.get("result")]
+    side = deck_notes.marks(slug)
+    mk = lambda e: (side.get(e["id"]) or {}).get("marks") or {}
+    out = {"games": len(entries),
+           "on_this_list": sum(1 for e in entries if sha and e.get("decklist_sha256") == sha),
+           "marked": sum(1 for e in entries if mk(e))}
+    gated = [e for e in entries if isinstance(mk(e).get("gate_cleared"), int)]
+    if gated:
+        split = {}
+        for side_, v in (("cleared", 1), ("missed", 0)):
+            g = [e for e in gated if mk(e)["gate_cleared"] == v]
+            split[side_] = ({"games": len(g), "won": sum(1 for e in g if e["result"] == "win"),
+                             **_rate(sum(1 for e in g if e["result"] == "win"), len(g))}
+                            if g else {"games": 0})
+        out["gate"] = split
+    for key in ("game_turns", "wiped_turn", "commander_removed_turn"):
+        vals = sorted(mk(e)[key] for e in entries if isinstance(mk(e).get(key), int))
+        if not vals:
+            continue
+        hit = [v for v in vals if v > 0] if key != "game_turns" else vals
+        out[key] = {"marked": len(vals), "happened": len(hit),
+                    **({"median": hit[len(hit) // 2], "min": hit[0], "max": hit[-1]} if hit else {})}
+    return out
+
+
+def _routes(reading, slug, prof):
+    from manamap.pilot import stress
+    rows = [_profile_row(reading, "route", r) for r in stress.route_rows(slug, prof)]
+    if all(r.get("absent") for r in rows):
+        return {"absent": rows[0]["absent"], "rows": []}
+    return {"rows": rows,
+            "alt_sources": (reading.get("output") or {}).get("kill_alt_sources") or {}}
+
+
 def dashboard(slug=None, read=True):
     """THE GOLDFISH PAGE'S ONE READ (2026-12-12): a deck's declared profile joined to the
     reading on disk and to its log. KPIs and guardrails with their figure, interval,
@@ -263,6 +322,9 @@ def dashboard(slug=None, read=True):
                 "source": st.get("source")}
         mine = [r for r in runs if r.get("kind") == "stress" and r.get("change") == st]
         problem = stress.target_problem(st, cards)
+        sweep = _sweep(runs, st)
+        if sweep:
+            item["sweep"] = sweep
         if mine:
             item["run"] = {k: mine[-1].get(k) for k in keep}
         else:
@@ -289,7 +351,10 @@ def dashboard(slug=None, read=True):
         "kpis": rows,
         "guardrails": [_profile_row(reading, "guardrail", row, why=why)
                        for row, why in _guard_whys(slug, prof["guardrails"])],
+        # How the win is reached (2026-12-13): the kill at the win's turn, by route.
+        "routes": _routes(reading, slug, prof),
         "stress": hits,
+        "table": _table(slug, reading.get("decklist_sha256")),
         "history": [ln for ln in lines(slug) if ln.get("type") == "baseline"],
         "experiments": {
             "theses": [{k: t.get(k) for k in ("id", "question", "state", "row", "why", "runs")}
@@ -349,7 +414,12 @@ def fleet(decks=None):
             else:
                 item.update(stale=run.get("stale"), iterations=run.get("iterations"),
                             landed_share=(run.get("landed") or {}).get("landed_share"),
-                            gate=_hit_cell(run, gate_row), win=_hit_cell(run, win_row))
+                            sweep=[{"turn": w["turn"], "stale": w.get("stale"),
+                                    "gate": _hit_cell(w, gate_row), "win": _hit_cell(w, win_row)}
+                                   for w in h.get("sweep") or []] or None,
+                            gate=_hit_cell(run, gate_row), win=_hit_cell(run, win_row),
+                            routes={r["row"]: c for r in d["routes"]["rows"]
+                                    if (c := _hit_cell(run, r["row"]))})
             hits.append(item)
         read = gf_read.page_block(slug, d)
         out.append({
@@ -357,7 +427,10 @@ def fleet(decks=None):
             "bracket": {"group": group, "basis": basis, "target": br.get("target"),
                         "floor": br.get("floor")},
             "reading": d["reading"], "gate": kpis[0], "win": kpis[1] if len(kpis) > 1 else None,
-            "others": kpis[2:], "profile_rows": [k.get("row") for k in d["kpis"] + d["guardrails"]
+            "others": kpis[2:],
+            "routes": [{k: r.get(k) for k in ("row", "rate", "ci95", "n", "absent")}
+                       for r in d["routes"]["rows"]],
+            "profile_rows": [k.get("row") for k in d["kpis"] + d["guardrails"]
                                                  if k.get("row")],
             "hits": hits,
             "read": ({"absent": read["absent"]} if read.get("absent") else

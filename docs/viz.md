@@ -2600,8 +2600,14 @@ the gate was cleared against when it was missed (`diagnostic.gate`'s `sets_up`, 
 own count), drawn as two bars (`GfCharts.funnel`: length is that side's share of games, the
 filled part the share of them that went on to win); the other KPIs the same way;
 guardrails as a table with direction and a small by-turn line (no pass or fail: no threshold is
-declared); each declared hit, clean against hit on the gate and the win, with the share of games
-it landed in; each `--snapshot` of the pinned list as a line (version, list, model, the gate and the win, a
+declared); **how it wins** (2026-12-13), the kill at the win's turn split into combat, outside
+combat, and a combo or a clock of its own (they add up to the kill; nobody blocks, so the combat
+share is how much of the clock rests on that); **at the table**, the pilot's own marks on his
+logged games (`gate_cleared`, `game_turns`, `wiped_turn`, `commander_removed_turn`) beside the
+goldfish's split, n on every figure and nothing tested; each declared hit, clean against hit on
+the gate and the win and on each route of the kill, with the share of games it landed in, and
+under it, when `stress --sweep` has run, the same hit's cost by the turn it lands (the declared
+turn underlined); each `--snapshot` of the pinned list as a line (version, list, model, the gate and the win, a
 change of model marked: there is no history before the first snapshot); the theses and every
 logged run as a forest plot whose two columns can be set to
 any profile row; the rows' definitions, folded. The page computes nothing, an absent figure is

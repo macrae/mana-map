@@ -61,6 +61,16 @@ def label(st):
     return kind
 
 
+def route_rows(slug, prof=None):
+    """The kill split by route at the turn the deck's win is read on (2026-12-13): T7, T8
+    or T10 from its first secondary KPI, T8 when that row has no such turn."""
+    from manamap.pilot import lane, net_change
+    prof = prof or lane.profile(slug)
+    win = (prof["secondary"][0].get("row") if prof["secondary"] else None) or ""
+    turn = (net_change.all_rows().get(win) or (None,) * 4)[3]
+    return net_change.ROUTE_LABELS.get(turn if turn in net_change.ROUTE_LABELS else "8")
+
+
 def profile_rows(slug):
     """[(tier, row label)] the hit is read on: primary, secondaries, guardrails. A KPI
     with no row is skipped here and named by the caller as blind."""
@@ -71,15 +81,37 @@ def profile_rows(slug):
         rows.append(("primary", prof["primary"]["row"]))
     rows += [("secondary", k["row"]) for k in prof["secondary"] if k.get("row")]
     rows += [("guardrail", g) for g in prof["guardrails"]]
+    rows += [("route", r) for r in route_rows(slug, prof) if r not in [x for _, x in rows]]
     blind = [k.get("name") for k in ([prof["primary"]] if prof["primary"] else [])
              + prof["secondary"] if not k.get("row")]
     return rows, blind, prof["stress"]
 
 
+def sweep_of(st, turns):
+    """The declared hit moved to each turn (2026-12-13): when in the game the deck is
+    most exposed, instead of the one turn the profile names."""
+    return [{**st, "turn": t} for t in turns]
+
+
+def parse_turns(text):
+    """'4-8' or '4,6,8' -> [4, 5, 6, 7, 8] / [4, 6, 8]; refuses a turn outside 2..10."""
+    if not text:
+        return None
+    if "-" in text:
+        lo, hi = (int(x) for x in text.split("-", 1))
+        turns = list(range(lo, hi + 1))
+    else:
+        turns = sorted({int(x) for x in text.split(",")})
+    if not turns or turns[0] < 2 or turns[-1] > 10:
+        raise ValueError(f"--sweep {text!r}: turns run from 2 to 10")
+    return turns
+
+
 def run(slug, branch=None, iterations=None, seed=None, only=None, thesis=None, group=None,
-        log=False):
+        log=False, turns=None):
     """Every declared stress test for a deck: the paired cost of each runnable hit on
-    the deck's profile rows, and each kind that cannot run yet with the reason."""
+    the deck's profile rows, and each kind that cannot run yet with the reason. With
+    `turns`, each hit is run at every one of those turns instead of its declared one."""
     from manamap.pilot import diagnostic, net_change
     from manamap.pilot.goldfish_turn import STRESS_RUNNABLE
     rows, blind, declared = profile_rows(slug)
@@ -93,6 +125,9 @@ def run(slug, branch=None, iterations=None, seed=None, only=None, thesis=None, g
     out = {"slug": slug, "branch": branch, "blind": blind, "tests": []}
     if not declared:
         return out
+    if turns:
+        declared = [x for st in declared for x in sweep_of(st, turns)]
+        out["sweep"] = turns
     doc = load_deck_cards(slug, branch)
     base = None
     for st in declared:
@@ -202,7 +237,8 @@ def main(args):
         out = run(args.slug, branch=getattr(args, "branch", None),
                   iterations=getattr(args, "iterations", None), only=getattr(args, "kind", None),
                   thesis=getattr(args, "thesis", None), group=getattr(args, "group", None),
-                  log=not getattr(args, "no_log", False))
+                  log=not getattr(args, "no_log", False),
+                  turns=parse_turns(getattr(args, "sweep", None)))
     except ValueError as exc:
         raise SystemExit(f"stress: {exc}")
     print(json.dumps(out, indent=1) if getattr(args, "as_json", False) else text(out))

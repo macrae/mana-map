@@ -49,6 +49,7 @@ rate published without one is what this repo refuses everywhere else.
 import json
 import math
 import statistics
+from collections import Counter
 
 from manamap.pilot.common import deck_dir, deck_file, load_json
 from manamap.sim import stats as st
@@ -674,6 +675,18 @@ def output(got):
                     if r.get("kill_turn") is not None and r["kill_turn"] <= t)
             kills[str(t)] = _rate(k, len(rows))
         out["kill_by_turn"] = kills
+        # THE KILL BY ROUTE (2026-12-13): the same kills split three ways, a partition of
+        # the row above, so each part is measured wherever the whole is (a zero is a
+        # measured zero). Combat against an opponent who never blocks reads generously;
+        # the split says how much of the clock rests on that.
+        for route in KILL_ROUTES:
+            out[f"kill_{route}_by_turn"] = {
+                str(t): _rate(sum(_kill_route(r, t, route) for r in rows), len(rows))
+                for t in range(1, HARNESS["max_turn"] + 1)}
+        alt = Counter(_route_source(r) for r in rows if _kill_route(r, HARNESS["max_turn"], "alt"))
+        if alt:
+            # which clocks the third route is, by T10, as shares of all games
+            out["kill_alt_sources"] = {k: round(v / len(rows), 4) for k, v in sorted(alt.items())}
     # DAMAGE OUTSIDE COMBAT (2026-12-12; the pilot on Ur-Dragon: "Dragons are fireballing
     # basically"): the damage dealt by entering, triggering and activated sources, which is
     # all the damage less what the attack dealt. Present only where both series are.
@@ -694,6 +707,27 @@ def output(got):
                     "a mean over a skewed sample describes no single game, so "
                     "read a difference rather than a level")
     return out
+
+
+#: The three routes a kill takes (`goldfish.kill_source`): the attack dealt at least as much
+#: as everything else; everything else dealt more; or a clock of its own (a combo line,
+#: Approach, Call the Spirit Dragons, poison, ...).
+KILL_ROUTES = ("combat", "noncombat", "alt")
+
+
+def _route_source(r):
+    """`goldfish.kill_source`; a won game that records no clock was won on life."""
+    from manamap.pilot.goldfish import kill_source
+    return kill_source(r if r.get("kill_by") else {**r, "kill_by": "life"})
+
+
+def _kill_route(r, turn, route):
+    """1 when the game was won by `turn` by `route`, else 0."""
+    if r.get("kill_turn") is None or r["kill_turn"] > turn:
+        return 0
+    src = _route_source(r)
+    return int(src == route if route in ("combat", "noncombat")
+               else src not in ("combat", "noncombat"))
 
 
 def _noncombat(r, turn):
@@ -813,6 +847,8 @@ def fodder(rows):
 
 
 GATE_TURNS = ("4", "5")
+#: The turns a profile's win is read on, and so the turns its kill is split by route at.
+ROUTE_TURNS = ("7", "8", "10")
 #: The gate series are read at every turn (the page draws them as a curve); the ROWS are
 #: the two turns above.
 GATE_CURVE = tuple(str(t) for t in range(1, HARNESS["max_turn"] + 1))
@@ -1083,6 +1119,9 @@ PER_GAME = {
     ("output", "kill_by_turn", "7"):
         lambda r: 1 if r.get("kill_turn") is not None and r["kill_turn"] <= 7 else 0,
     ("output", "noncombat_damage_by_turn", "8"): lambda r: _noncombat(r, 8),
+    # The kill by route (2026-12-13), at each turn a profile's win is read on.
+    **{("output", f"kill_{_rt}_by_turn", _t): (lambda r, _rt=_rt, _n=int(_t): _kill_route(r, _n, _rt))
+       for _rt in KILL_ROUTES for _t in ROUTE_TURNS},
     ("gate", "declared", None): lambda r: r.get("gate_declared"),
     ("stall", "two_in_a_row", None): _two_stalls,
     ("mana", "missed_land_drop_by_five", None):
