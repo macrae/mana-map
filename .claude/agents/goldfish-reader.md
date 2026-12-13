@@ -36,6 +36,11 @@ cat data/decks/<slug>/goldfish_targets.json            # kpis, gate, guardrails,
 .venv/bin/manamap pilot experiments <slug>             # theses and logged runs
 ```
 
+**Never run `stress`, `try`, `net-change`, `regen` or `goldfish`.** They re-measure, and `stress` appends to the
+tracked log, which changes the findings under the prose (2026-12-12: a review ran `stress`
+and the read it was reviewing stopped being current). The findings are the brief; if one
+looks wrong, say so in your summary.
+
 If `goldfish-read` says there is nothing to read, stop and say so. If the page's reading
 is on an older model or list (the dashboard says so), say that in your summary.
 

@@ -23,6 +23,11 @@ cat data/decks/<slug>/goldfish_targets.json             # the profile and the pi
 .venv/bin/manamap pilot model-coverage <slug>
 ```
 
+**Never run `stress`, `try`, `net-change`, `regen` or `goldfish`.** They re-measure, and `stress` appends to the
+tracked log, which changes the findings under the prose (2026-12-12: a review ran `stress`
+and the read it was reviewing stopped being current). The findings are the brief; if one
+looks wrong, say so in your summary.
+
 Then, sentence by sentence:
 
 1. **Does the cited finding say that?** A number can be the finding's and the sentence

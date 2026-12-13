@@ -1,0 +1,580 @@
+{
+  "slug": "ur-dragon",
+  "stamp": {
+    "decklist_sha256": "62c20be3485b8c5e2e9e23c2c935befcce5fbd91bdb5f05c7b231b40e711577a",
+    "model_version": "3b7e4d5d16d3",
+    "iterations": 10000
+  },
+  "findings": [
+    {
+      "id": "G-79543ab5-01",
+      "kind": "kpi",
+      "row": "the deck's own gate",
+      "name": "the gate: The Ur-Dragon out by six",
+      "tier": "primary",
+      "unit": "rate",
+      "better_is": "higher",
+      "rate": 0.4439,
+      "ci95": [
+        0.4342,
+        0.4537
+      ],
+      "n": 10000,
+      "text": "the deck's own gate: 44% (95% interval 43% to 45%, 10000 games; higher is better)"
+    },
+    {
+      "id": "G-79543ab5-02",
+      "kind": "gate_part",
+      "row": "the deck's own gate",
+      "condition": "commander out by T6",
+      "rate": 0.4439,
+      "ci95": [
+        0.4342,
+        0.4537
+      ],
+      "n": 10000,
+      "text": "gate condition 'commander out by T6' alone: 44%"
+    },
+    {
+      "id": "G-79543ab5-03",
+      "kind": "sets_up",
+      "gate": "the deck's own gate",
+      "win": "killed by T7",
+      "cleared": {
+        "rate": 0.7526,
+        "ci95": [
+          0.7397,
+          0.7651
+        ],
+        "n": 4439
+      },
+      "missed": {
+        "rate": 0.3203,
+        "ci95": [
+          0.3081,
+          0.3326
+        ],
+        "n": 5561
+      },
+      "gap": 0.4323,
+      "text": "killed by T7 when the deck's own gate was cleared: 75% of 4439 games; when missed: 32% of 5561; 43 points apart. A difference between two kinds of game, not an effect."
+    },
+    {
+      "id": "G-79543ab5-04",
+      "kind": "kpi",
+      "row": "killed by T7",
+      "name": "the win it sets up",
+      "tier": "secondary",
+      "unit": "rate",
+      "better_is": "higher",
+      "rate": 0.5122,
+      "ci95": [
+        0.5024,
+        0.522
+      ],
+      "n": 10000,
+      "text": "killed by T7: 51% (95% interval 50% to 52%, 10000 games; higher is better)"
+    },
+    {
+      "id": "G-79543ab5-05",
+      "kind": "curve",
+      "row": "killed by T7",
+      "by_turn": {
+        "1": 0.0,
+        "2": 0.0,
+        "3": 0.0,
+        "4": 0.0009,
+        "5": 0.0256,
+        "6": 0.1818,
+        "7": 0.5122,
+        "8": 0.7936,
+        "9": 0.9166,
+        "10": 0.9681
+      },
+      "text": "killed by T7, the same series at every turn: T1 0%, T2 0%, T3 0%, T4 0%, T5 3%, T6 18%, T7 51%, T8 79%, T9 92%, T10 97%"
+    },
+    {
+      "id": "G-79543ab5-06",
+      "kind": "kpi",
+      "row": "damage outside combat by T8",
+      "name": "Dragons as fireballs",
+      "tier": "secondary",
+      "unit": "mean",
+      "better_is": "higher",
+      "rate": 6.6425,
+      "ci95": [
+        6.2339,
+        7.0511
+      ],
+      "n": 10000,
+      "text": "damage outside combat by T8: 6.6 (95% interval 6.2 to 7.1, 10000 games; higher is better)"
+    },
+    {
+      "id": "G-79543ab5-07",
+      "kind": "curve",
+      "row": "damage outside combat by T8",
+      "by_turn": {
+        "1": 0.0,
+        "2": 0.0011,
+        "3": 0.0632,
+        "4": 0.3244,
+        "5": 0.8885,
+        "6": 1.9799,
+        "7": 3.7281,
+        "8": 6.6425,
+        "9": 11.478,
+        "10": 20.2718
+      },
+      "text": "damage outside combat by T8, the same series at every turn: T1 0.0, T2 0.0, T3 0.1, T4 0.3, T5 0.9, T6 2.0, T7 3.7, T8 6.6, T9 11.5, T10 20.3"
+    },
+    {
+      "id": "G-79543ab5-08",
+      "kind": "kpi",
+      "row": "Call's counters placed by T10",
+      "name": "Call the Spirit Dragons",
+      "tier": "secondary",
+      "unit": "mean",
+      "better_is": "higher",
+      "rate": 2.2048,
+      "ci95": [
+        2.108,
+        2.3016
+      ],
+      "n": 10000,
+      "text": "Call's counters placed by T10: 2.2 (95% interval 2.1 to 2.3, 10000 games; higher is better)"
+    },
+    {
+      "id": "G-79543ab5-09",
+      "kind": "curve",
+      "row": "Call's counters placed by T10",
+      "by_turn": {
+        "1": 0.0,
+        "2": 0.0,
+        "3": 0.0,
+        "4": 0.001,
+        "5": 0.0125,
+        "6": 0.0875,
+        "7": 0.3,
+        "8": 0.7126,
+        "9": 1.3515,
+        "10": 2.2048
+      },
+      "text": "Call's counters placed by T10, the same series at every turn: T1 0.0, T2 0.0, T3 0.0, T4 0.0, T5 0.0, T6 0.1, T7 0.3, T8 0.7, T9 1.4, T10 2.2"
+    },
+    {
+      "id": "G-79543ab5-10",
+      "kind": "guardrail",
+      "row": "missed drop by T5",
+      "name": "missed drop by T5",
+      "tier": "guardrail",
+      "unit": "rate",
+      "better_is": "lower",
+      "rate": 0.4794,
+      "ci95": [
+        0.4696,
+        0.4892
+      ],
+      "n": 10000,
+      "text": "missed drop by T5: 48% (95% interval 47% to 49%, 10000 games; lower is better)"
+    },
+    {
+      "id": "G-79543ab5-11",
+      "kind": "guardrail",
+      "row": "mulliganed",
+      "name": "mulliganed",
+      "tier": "guardrail",
+      "unit": "rate",
+      "better_is": "lower",
+      "rate": 0.2197,
+      "ci95": [
+        0.2117,
+        0.2279
+      ],
+      "n": 10000,
+      "text": "mulliganed: 22% (95% interval 21% to 23%, 10000 games; lower is better)"
+    },
+    {
+      "id": "G-79543ab5-12",
+      "kind": "guardrail",
+      "row": "stall, 2 in a row",
+      "name": "stall, 2 in a row",
+      "tier": "guardrail",
+      "unit": "rate",
+      "better_is": "lower",
+      "rate": 0.1323,
+      "ci95": [
+        0.1258,
+        0.1391
+      ],
+      "n": 10000,
+      "text": "stall, 2 in a row: 13% (95% interval 13% to 14%, 10000 games; lower is better)"
+    },
+    {
+      "id": "G-79543ab5-13",
+      "kind": "guardrail",
+      "row": "interaction affordable @T6",
+      "name": "interaction affordable @T6",
+      "tier": "guardrail",
+      "unit": "rate",
+      "better_is": "higher",
+      "rate": 0.4765,
+      "ci95": [
+        0.4659,
+        0.4871
+      ],
+      "n": 8516,
+      "text": "interaction affordable @T6: 48% (95% interval 47% to 49%, 8516 games; higher is better)"
+    },
+    {
+      "id": "G-79543ab5-14",
+      "kind": "stress",
+      "label": "commander removal from turn 6",
+      "row": "the deck's own gate",
+      "clean": 0.4439,
+      "changed": 0.4439,
+      "delta": 0.0,
+      "ci95_diff": [
+        0.0,
+        0.0
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.8324,
+      "text": "stress 'commander removal from turn 6' on the deck's own gate: 44% to 44%, paired, reads noise; it landed in 83% of games"
+    },
+    {
+      "id": "G-79543ab5-15",
+      "kind": "stress",
+      "label": "commander removal from turn 6",
+      "row": "killed by T7",
+      "clean": 0.5122,
+      "changed": 0.3982,
+      "delta": -0.114,
+      "ci95_diff": [
+        -0.1202,
+        -0.1078
+      ],
+      "verdict": "worse",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.8324,
+      "text": "stress 'commander removal from turn 6' on killed by T7: 51% to 40%, paired, reads worse; it landed in 83% of games"
+    },
+    {
+      "id": "G-79543ab5-16",
+      "kind": "stress",
+      "label": "commander removal from turn 6",
+      "row": "damage outside combat by T8",
+      "clean": 6.6425,
+      "changed": 5.13,
+      "delta": -1.5125,
+      "ci95_diff": [
+        -1.7762,
+        -1.2488
+      ],
+      "verdict": "worse",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.8324,
+      "text": "stress 'commander removal from turn 6' on damage outside combat by T8: 6.6 to 5.1, paired, reads worse; it landed in 83% of games"
+    },
+    {
+      "id": "G-79543ab5-17",
+      "kind": "stress",
+      "label": "commander removal from turn 6",
+      "row": "Call's counters placed by T10",
+      "clean": 2.2045,
+      "changed": 1.5746,
+      "delta": -0.6299,
+      "ci95_diff": [
+        -0.6616,
+        -0.5982
+      ],
+      "verdict": "worse",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.8324,
+      "text": "stress 'commander removal from turn 6' on Call's counters placed by T10: 2.2 to 1.6, paired, reads worse; it landed in 83% of games"
+    },
+    {
+      "id": "G-79543ab5-18",
+      "kind": "stress",
+      "label": "commander removal from turn 6",
+      "row": "missed drop by T5",
+      "clean": 0.4794,
+      "changed": 0.4794,
+      "delta": 0.0,
+      "ci95_diff": [
+        0.0,
+        0.0
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.8324,
+      "text": "stress 'commander removal from turn 6' on missed drop by T5: 48% to 48%, paired, reads noise; it landed in 83% of games"
+    },
+    {
+      "id": "G-79543ab5-19",
+      "kind": "stress",
+      "label": "commander removal from turn 6",
+      "row": "mulliganed",
+      "clean": 0.2197,
+      "changed": 0.2197,
+      "delta": 0.0,
+      "ci95_diff": [
+        0.0,
+        0.0
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.8324,
+      "text": "stress 'commander removal from turn 6' on mulliganed: 22% to 22%, paired, reads noise; it landed in 83% of games"
+    },
+    {
+      "id": "G-79543ab5-20",
+      "kind": "stress",
+      "label": "commander removal from turn 6",
+      "row": "stall, 2 in a row",
+      "clean": 0.1324,
+      "changed": 0.1178,
+      "delta": -0.0146,
+      "ci95_diff": [
+        -0.017,
+        -0.0122
+      ],
+      "verdict": "better",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.8324,
+      "text": "stress 'commander removal from turn 6' on stall, 2 in a row: 13% to 12%, paired, reads better; it landed in 83% of games"
+    },
+    {
+      "id": "G-79543ab5-21",
+      "kind": "stress",
+      "label": "commander removal from turn 6",
+      "row": "interaction affordable @T6",
+      "clean": 0.4765,
+      "changed": 0.423,
+      "delta": -0.0535,
+      "ci95_diff": [
+        -0.0684,
+        -0.0386
+      ],
+      "verdict": "worse",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.8324,
+      "text": "stress 'commander removal from turn 6' on interaction affordable @T6: 48% to 42%, paired, reads worse; it landed in 83% of games"
+    },
+    {
+      "id": "G-79543ab5-22",
+      "kind": "stress",
+      "label": "wipe before turn 6",
+      "row": "the deck's own gate",
+      "clean": 0.4439,
+      "changed": 0.3087,
+      "delta": -0.1352,
+      "ci95_diff": [
+        -0.1419,
+        -0.1285
+      ],
+      "verdict": "worse",
+      "iterations": 10000,
+      "stale": false,
+      "text": "stress 'wipe before turn 6' on the deck's own gate: 44% to 31%, paired, reads worse"
+    },
+    {
+      "id": "G-79543ab5-23",
+      "kind": "stress",
+      "label": "wipe before turn 6",
+      "row": "killed by T7",
+      "clean": 0.5122,
+      "changed": 0.0885,
+      "delta": -0.4237,
+      "ci95_diff": [
+        -0.4334,
+        -0.414
+      ],
+      "verdict": "worse",
+      "iterations": 10000,
+      "stale": false,
+      "text": "stress 'wipe before turn 6' on killed by T7: 51% to 9%, paired, reads worse"
+    },
+    {
+      "id": "G-79543ab5-24",
+      "kind": "stress",
+      "label": "wipe before turn 6",
+      "row": "damage outside combat by T8",
+      "clean": 6.6425,
+      "changed": 2.0052,
+      "delta": -4.6373,
+      "ci95_diff": [
+        -5.0194,
+        -4.2552
+      ],
+      "verdict": "worse",
+      "iterations": 10000,
+      "stale": false,
+      "text": "stress 'wipe before turn 6' on damage outside combat by T8: 6.6 to 2.0, paired, reads worse"
+    },
+    {
+      "id": "G-79543ab5-25",
+      "kind": "stress",
+      "label": "wipe before turn 6",
+      "row": "Call's counters placed by T10",
+      "clean": 2.2045,
+      "changed": 1.0269,
+      "delta": -1.1776,
+      "ci95_diff": [
+        -1.2404,
+        -1.1148
+      ],
+      "verdict": "worse",
+      "iterations": 10000,
+      "stale": false,
+      "text": "stress 'wipe before turn 6' on Call's counters placed by T10: 2.2 to 1.0, paired, reads worse"
+    },
+    {
+      "id": "G-79543ab5-26",
+      "kind": "stress",
+      "label": "wipe before turn 6",
+      "row": "missed drop by T5",
+      "clean": 0.4794,
+      "changed": 0.4794,
+      "delta": 0.0,
+      "ci95_diff": [
+        0.0,
+        0.0
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "text": "stress 'wipe before turn 6' on missed drop by T5: 48% to 48%, paired, reads noise"
+    },
+    {
+      "id": "G-79543ab5-27",
+      "kind": "stress",
+      "label": "wipe before turn 6",
+      "row": "mulliganed",
+      "clean": 0.2197,
+      "changed": 0.2197,
+      "delta": 0.0,
+      "ci95_diff": [
+        0.0,
+        0.0
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "text": "stress 'wipe before turn 6' on mulliganed: 22% to 22%, paired, reads noise"
+    },
+    {
+      "id": "G-79543ab5-28",
+      "kind": "stress",
+      "label": "wipe before turn 6",
+      "row": "stall, 2 in a row",
+      "clean": 0.1324,
+      "changed": 0.1201,
+      "delta": -0.0123,
+      "ci95_diff": [
+        -0.0153,
+        -0.0093
+      ],
+      "verdict": "better",
+      "iterations": 10000,
+      "stale": false,
+      "text": "stress 'wipe before turn 6' on stall, 2 in a row: 13% to 12%, paired, reads better"
+    },
+    {
+      "id": "G-79543ab5-29",
+      "kind": "stress",
+      "label": "wipe before turn 6",
+      "row": "interaction affordable @T6",
+      "clean": 0.4765,
+      "changed": 0.4246,
+      "delta": -0.0519,
+      "ci95_diff": [
+        -0.0668,
+        -0.037
+      ],
+      "verdict": "worse",
+      "iterations": 10000,
+      "stale": false,
+      "text": "stress 'wipe before turn 6' on interaction affordable @T6: 48% to 42%, paired, reads worse"
+    }
+  ],
+  "findings_sha256": "831efaff9dde1ebe7d54a419d5238f19cee8bc3bb29ccd8fe3eaae5162d6c82d",
+  "prose": {
+    "headline": "The Ur-Dragon is out by turn six in 44% of games (G-79543ab5-01); those games kill by turn seven 75% of the time, the rest 32% (G-79543ab5-03).",
+    "read": "The two kinds of game are 43 points apart on kills by turn seven, a difference between them and not proof that the cast causes the kill (G-79543ab5-03). A wipe before turn six costs most: it clears every creature, the mana dorks and Dragonspeaker Shaman included. The gate falls from 44% to 31% (G-79543ab5-22) and kills by turn seven from 51% to 9% (G-79543ab5-23). Commander removal costs less: kills by turn seven fall from 51% to 40% (G-79543ab5-15).",
+    "points": [
+      {
+        "text": "Commander removal cannot move the gate: the gate counts the first cast and the hit lands on a later turn, so 44% stays 44%. It does cost the turn-six answer, 48% to 42%, and the wipe costs that row the same.",
+        "cites": [
+          "G-79543ab5-14",
+          "G-79543ab5-21",
+          "G-79543ab5-29"
+        ]
+      },
+      {
+        "text": "Dragons as fireballs come late on the instrument: 3.7 damage outside combat by T7, 6.6 by T8, 20.3 by T10. That row is a floor: the model does not read Neriv doubling damage from a creature that entered this turn.",
+        "cites": [
+          "G-79543ab5-07",
+          "G-79543ab5-06"
+        ]
+      },
+      {
+        "text": "Call's counters fall from 2.2 to 1.0 under the wipe, but this test cannot show Call doing its job. The model does not read its indestructible, and the hit lands before Call has placed a counter.",
+        "cites": [
+          "G-79543ab5-25",
+          "G-79543ab5-09"
+        ]
+      }
+    ],
+    "open_questions": [
+      {
+        "question": "The scripted wipe ignores Call's indestructible and never casts Heroic Intervention, Flawless Maneuver or Teferi's Protection in response. Can the model hold a protection piece for the wipe, so 51% to 9% reads the deck's answer and not its absence?",
+        "settled_by": "model",
+        "cites": [
+          "G-79543ab5-23"
+        ]
+      },
+      {
+        "question": "The log names removal on the cost reducer beside removal on the commander, and only the second is declared. What does removing Urza's Incubator or Dragonspeaker Shaman cost the gate, which commander removal cannot touch?",
+        "settled_by": "stress",
+        "cites": [
+          "G-79543ab5-14"
+        ]
+      },
+      {
+        "question": "A land drop is missed by turn five in 48% of games and the gate clears in 44%. If the mana were shaped to ramp harder than one ahead, does the gate move, and do kills by turn seven follow?",
+        "settled_by": "thesis",
+        "cites": [
+          "G-79543ab5-10",
+          "G-79543ab5-01"
+        ]
+      }
+    ]
+  },
+  "written_for": {
+    "decklist_sha256": "62c20be3485b8c5e2e9e23c2c935befcce5fbd91bdb5f05c7b231b40e711577a",
+    "model_version": "3b7e4d5d16d3",
+    "iterations": 10000,
+    "findings_sha256": "831efaff9dde1ebe7d54a419d5238f19cee8bc3bb29ccd8fe3eaae5162d6c82d"
+  },
+  "review": {
+    "verdict": "revise",
+    "prose_sha256": "b662fcb5b52d365bf288387ca2030d6569efcf83364971e7a2ca9dd9e5d845a6",
+    "objections": [
+      {
+        "where": "points[0]",
+        "problem": "'It does cost the turn-six answer, 48% to 42%' coins a name the page does not use and drops the denominator: the row is 'interaction affordable @T6', a conditional rate over the 8,516 games that held an answer on turn six (the share where it could also be paid for), not a share of all games and not 'the answer' itself. Say what the 48% is of: with an answer in hand on turn six, it is affordable in 48% of those games, 42% after either hit.",
+        "finding": "G-79543ab5-21"
+      }
+    ],
+    "rounds": null
+  }
+}
