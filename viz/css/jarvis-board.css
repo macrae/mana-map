@@ -56,3 +56,21 @@
 .jb-job { flex-wrap: nowrap; }
 .jb-job .jb-label { white-space: nowrap; }
 .jb-job .jb-dim { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+
+/* Goldfish panel (2026-12-12) */
+.jb-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.jb-tab { font-family: var(--mono); font-size: 0.72rem; padding: 2px 8px; background: none; color: var(--ink-soft); border: 1px solid var(--rule); border-radius: 3px; cursor: pointer; }
+.jb-tab.is-on { color: var(--phosphor); border-color: var(--phosphor); }
+.jb-base { margin-bottom: 12px; }
+.jb-base b { color: var(--phosphor); }
+.jb-thesis td { padding-top: 10px; border-bottom: 1px solid var(--rule); font-family: var(--sans, inherit); font-size: 0.8rem; }
+.jb-chip.jb-kept { color: #7fd483; } .jb-chip.jb-dropped { color: #e08a8a; } .jb-chip.jb-open { color: var(--phosphor); }
+.jb-forest-cell { white-space: nowrap; }
+.jb-forest { vertical-align: middle; margin-right: 6px; }
+.jb-forest .jb-zero { stroke: var(--rule); }
+.jb-forest .jb-ci { stroke: var(--ink-soft); stroke-width: 1.5; }
+.jb-forest circle { fill: var(--ink-soft); }
+.jb-forest.jb-better .jb-ci { stroke: #7fd483; } .jb-forest.jb-better circle { fill: #7fd483; }
+.jb-forest.jb-worse .jb-ci { stroke: #e08a8a; } .jb-forest.jb-worse circle { fill: #e08a8a; }
+.jb-lift { color: var(--ink-soft); } .jb-lift.jb-better { color: #7fd483; } .jb-lift.jb-worse { color: #e08a8a; }
+.jb-stale-run td { opacity: 0.6; }

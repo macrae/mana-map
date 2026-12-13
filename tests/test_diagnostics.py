@@ -3,6 +3,7 @@ import json
 
 from manamap import diagnostics, site
 from manamap.jarvis import routes as jroutes
+from kit.bench import bench, bench_copy  # noqa: F401 — fixtures
 
 
 def _job(directory, stem, **kw):
@@ -81,3 +82,44 @@ def test_the_board_never_ships_on_the_public_site():
     shipped = {dest for _, dest in site.plan()}
     assert shipped, "the site plans nothing"
     assert not [dest for dest in shipped if "jarvis" in dest], "the board would be published"
+
+
+_GOLDFISH = """
+import json, sys
+from manamap import diagnostics
+from manamap.pilot import experiments
+from manamap.pilot.common import deck_dir
+slug = sys.argv[1]
+before = diagnostics.goldfish([slug])
+path = deck_dir(slug) / "goldfish_targets.json"
+doc = json.loads(path.read_text())
+doc["kpis"] = [{"name": "gate", "tier": "primary", "why": "w", "row": "a mana ahead on T5"}]
+path.write_text(json.dumps(doc))
+experiments.open_thesis(slug, "Fewer rocks?", name="rocks")
+row = {"tier": "primary", "row": "a mana ahead on T5", "champion": .5, "branch": .4,
+       "delta": -.1, "mde": .05, "ci95_diff": [-.15, -.05], "verdict": "worse"}
+reading = {"harness": {"iterations": 300, "seed": 1}, "model_version": "m"}
+experiments.record(slug, "try", "A -> B", {}, [row], reading, thesis="rocks", group="g")
+experiments.record(slug, "stress", "a wipe", {}, [row], reading)
+print(json.dumps({"before": before, "after": diagnostics.goldfish([slug])}))
+"""
+
+
+def test_the_goldfish_block_is_the_pinned_rows_and_each_logged_run(bench_copy):
+    """A deck with no declared profile is left out; one with a profile carries its pinned
+    rows and every run, tagged or not. PROVED RED by dropping the untagged runs."""
+    import os
+    import subprocess
+    import sys
+    from kit.bench import SLUG
+    proc = subprocess.run([sys.executable, "-c", _GOLDFISH, SLUG], capture_output=True, text=True,
+                          env=dict(os.environ, MANAMAP_DATA_DIR=str(bench_copy), MANAMAP_NO_DAEMON="1"))
+    assert proc.returncode == 0, proc.stderr
+    out = json.loads(proc.stdout.splitlines()[-1])
+    assert "absent" in out["before"]
+    (deck,) = out["after"]["decks"]
+    assert [b["row"] for b in deck["baseline"]] == ["a mana ahead on T5"]
+    assert [(r["n"], r["thesis"], r["group"]) for r in deck["runs"]] == [
+        (1, "rocks", "g"), (2, None, None)]
+    assert deck["runs"][0]["rows"][0]["ci95_diff"] == [-.15, -.05]
+    assert [(t["id"], t["state"], t["runs"]) for t in deck["theses"]] == [("rocks", "open", 1)]

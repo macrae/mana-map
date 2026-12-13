@@ -37,7 +37,33 @@ def _board(tmp_path):
     return {"at": now, "jobs": diagnostics.jobs(directory=jobs, now=now),
             "routes": diagnostics.route_graph(),
             "sla": {"absent": "no timed run yet"}, "latency": {"absent": "none logged yet"},
-            "findings": diagnostics.findings(found)}
+            "findings": diagnostics.findings(found), "goldfish": _goldfish()}
+
+
+def _goldfish():
+    """Two decks: one with a thesis, a run under it and a hit under none; one with no runs
+    and a gate the reading on disk does not hold."""
+    def row(name, d, lo, hi, verdict):
+        return {"tier": "primary", "row": name, "champion": .5, "branch": .5 + d, "delta": d,
+                "mde": .03, "ci95_diff": [lo, hi], "verdict": verdict}
+    run = {"at": "2026-12-12", "branch": None, "iterations": 4000, "stale": False}
+    return {"decks": [
+        {"slug": "alpha",
+         "baseline": [{"tier": "primary", "name": "gate", "row": "4+ power on board by T4",
+                       "rate": .41, "ci95": [.40, .42], "n": 10000},
+                      {"tier": "secondary", "name": "win", "row": "killed by T8",
+                       "rate": .57, "ci95": [.56, .58], "n": 10000}],
+         "theses": [{"id": "wide", "question": "What if it went wide?", "state": "open",
+                     "row": None, "why": None, "runs": 1}],
+         "runs": [dict(run, n=1, kind="try", label="A -> B", thesis="wide", group="tokens",
+                       rows=[row("4+ power on board by T4", .05, .02, .08, "better"),
+                             row("killed by T8", .01, -.02, .04, "noise")]),
+                  dict(run, n=2, kind="stress", label="a wipe before T5", thesis=None, group=None,
+                       stale=True, rows=[row("killed by T8", -.39, -.41, -.37, "worse")])]},
+        {"slug": "beta",
+         "baseline": [{"tier": "primary", "name": "gate", "row": "a mana ahead on T5",
+                       "absent": "not in the reading on disk"}],
+         "theses": [], "runs": []}]}
 
 
 def test_the_board_draws_what_the_server_read(browser, viz_server, tmp_path):
@@ -68,6 +94,31 @@ def test_without_a_server_the_board_says_it_is_local_only(browser, viz_server):
     try:
         page.wait_for_function("() => !document.getElementById('jbAbsent').hidden", timeout=15_000)
         assert page.locator("#jbBoard").is_hidden()
+        assert page.errors == []
+    finally:
+        page.close()
+
+
+def test_the_goldfish_panel_draws_the_pinned_rows_and_every_run(browser, viz_server, tmp_path):
+    """A figure the server did not send is shown absent with its reason, a row a run did
+    not read says so, and choosing a deck swaps the panel. PROVED RED by drawing an absent
+    figure as 0."""
+    doc = _board(tmp_path)
+    page = _open(browser, viz_server, doc)
+    try:
+        page.wait_for_function("() => document.querySelectorAll('[data-gf-run]').length === 2", timeout=15_000)
+        assert page.locator("[data-gf-deck]").count() == 2
+        assert page.locator("[data-gf-base]").count() == 2
+        assert page.locator("[data-gf-thesis='wide']").count() == 1
+        assert page.locator("[data-gf-run='1'] svg.jb-forest").count() == 2
+        assert page.locator("[data-gf-run='1'] svg.jb-better").count() == 1
+        hit = page.locator("[data-gf-run='2']")       # read on the win row only
+        assert hit.locator("svg.jb-worse").count() == 1 and "not read" in hit.inner_text()
+        assert "older model" in hit.inner_text()
+        page.click("[data-gf-deck='beta']")
+        page.wait_for_function("() => document.querySelectorAll('[data-gf-run]').length === 0")
+        gate = page.locator("[data-gf-base]").inner_text()
+        assert "absent" in gate and "0" not in gate.replace("T5", "")
         assert page.errors == []
     finally:
         page.close()

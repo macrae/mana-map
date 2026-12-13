@@ -13,6 +13,7 @@
   let timer = null;
   let hoverRoute = null;
   let last = null;
+  let gfDeck = null;
 
   const esc = function (s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -152,6 +153,87 @@
       + '%) took longer than the first-response target. Submit to first chunk, logged by the job band.</p>';
   }
 
+  // ── Goldfish: the pinned list, then every logged run's lift ─────────
+  /* One deck at a time. The pinned list's figure on each profile row with its interval,
+   * then a forest plot: one line per logged run, its paired difference and 95% interval
+   * on the deck's gate (the primary) and on the win it sets up (the next KPI), on one
+   * scale per column with zero marked. A run the instrument could not resolve is grey. */
+  const fig = function (v) { return v == null ? '–' : (Math.abs(v) < 1.5 ? (100 * v).toFixed(1) + '%' : v.toFixed(2)); };
+  const dfig = function (v, ref) {
+    if (v == null) return '–';
+    return (v > 0 ? '+' : '') + (Math.abs(ref) < 1.5 ? (100 * v).toFixed(1) + ' pts' : v.toFixed(2));
+  };
+  function forest(r, span) {
+    const W = 150, H = 14, x = function (v) { return W / 2 + (v / span) * (W / 2 - 4); };
+    if (!r || r.delta == null) return '<span class="jb-dim">not read</span>';
+    const ci = r.ci95_diff || [r.delta, r.delta];
+    return '<svg class="jb-forest jb-' + esc(r.verdict || 'noise') + '" width="' + W + '" height="' + H + '">'
+      + '<line class="jb-zero" x1="' + W / 2 + '" x2="' + W / 2 + '" y1="0" y2="' + H + '"/>'
+      + '<line class="jb-ci" x1="' + x(ci[0]).toFixed(1) + '" x2="' + x(ci[1]).toFixed(1) + '" y1="' + H / 2 + '" y2="' + H / 2 + '"/>'
+      + '<circle cx="' + x(r.delta).toFixed(1) + '" cy="' + H / 2 + '" r="3"/></svg>'
+      + '<span class="jb-lift jb-' + esc(r.verdict || 'noise') + '">' + dfig(r.delta, r.champion) + '</span>';
+  }
+  function renderGoldfish(doc) {
+    const el = document.getElementById('jbGoldfish');
+    if (!doc || absent(doc)) {
+      el.innerHTML = '<h2>Goldfish</h2><p class="jb-dim">' + esc(doc ? doc.absent : 'this server predates the panel — restart `manamap serve`') + '</p>';
+      return;
+    }
+    const deck = doc.decks.find(function (d) { return d.slug === gfDeck; }) || doc.decks[0];
+    gfDeck = deck.slug;
+    const tabs = doc.decks.map(function (d) {
+      return '<button type="button" class="jb-tab' + (d.slug === deck.slug ? ' is-on' : '') + '" data-gf-deck="' + esc(d.slug) + '">'
+        + esc(d.slug) + (d.runs.length ? ' <span class="jb-count">' + d.runs.length + '</span>' : '') + '</button>'; }).join('');
+    const base = '<table class="jb-table jb-base"><thead><tr><th></th><th>the pinned list</th><th>figure</th><th>95% interval</th><th>games</th></tr></thead><tbody>'
+      + deck.baseline.map(function (b) {
+          const a = b.absent;
+          return '<tr data-gf-base="' + esc(b.row || b.name) + '"><td class="jb-dim">' + esc(b.tier) + '</td><td>' + esc(b.row || b.name) + '</td>'
+            + (a ? '<td colspan="3" class="jb-dim">absent: ' + esc(a) + '</td>'
+                 : '<td><b>' + fig(b.rate) + '</b></td><td>' + (b.ci95 ? fig(b.ci95[0]) + ' to ' + fig(b.ci95[1]) : '–')
+                   + '</td><td class="jb-dim">' + (b.n || '–') + '</td>') + '</tr>'; }).join('')
+      + '</tbody></table>';
+    const cols = deck.baseline.filter(function (b) { return b.row; }).slice(0, 2).map(function (b) { return b.row; });
+    const cell = function (run, row) { return (run.rows || []).find(function (r) { return r.row === row && r.delta != null; }); };
+    const spans = cols.map(function (row) {
+      let m = 0;
+      deck.runs.forEach(function (run) {
+        const r = cell(run, row);
+        if (r) (r.ci95_diff || [r.delta]).concat([r.delta]).forEach(function (v) { m = Math.max(m, Math.abs(v)); });
+      });
+      return m || 1;
+    });
+    const line = function (run) {
+      return '<tr class="jb-run' + (run.stale ? ' jb-stale-run' : '') + '" data-gf-run="' + run.n + '"><td class="jb-dim">#' + run.n + ' ' + esc(run.kind) + '</td>'
+        + '<td>' + esc(run.label) + (run.group ? ' <span class="jb-chip">' + esc(run.group) + '</span>' : '')
+        + (run.stale ? ' <span class="jb-chip jb-stale">older model</span>' : '') + '</td>'
+        + cols.map(function (row, i) { return '<td class="jb-forest-cell">' + forest(cell(run, row), spans[i]) + '</td>'; }).join('')
+        + '<td class="jb-dim">' + (run.iterations || '–') + '</td></tr>';
+    };
+    const block = function (title, runs, key) {
+      if (!runs.length) return '';
+      return '<tr class="jb-thesis" data-gf-thesis="' + esc(key) + '"><td colspan="' + (3 + cols.length) + '">' + title + '</td></tr>' + runs.map(line).join('');
+    };
+    const body = deck.theses.map(function (t) {
+      const mine = deck.runs.filter(function (r) { return r.thesis === t.id; });
+      return block('<b>' + esc(t.question) + '</b> <span class="jb-chip jb-' + esc(t.state) + '">' + esc(t.state) + '</span>'
+        + (t.row ? ' <span class="jb-dim">expects to move: ' + esc(t.row) + '</span>' : '')
+        + (t.why ? ' <span class="jb-dim">— ' + esc(t.why) + '</span>' : '')
+        + (mine.length ? '' : ' <span class="jb-dim">no runs yet</span>'), mine, t.id)
+        || '<tr class="jb-thesis" data-gf-thesis="' + esc(t.id) + '"><td colspan="' + (3 + cols.length) + '"><b>' + esc(t.question)
+           + '</b> <span class="jb-chip">' + esc(t.state) + '</span> <span class="jb-dim">no runs yet</span></td></tr>';
+    }).join('') + block('<span class="jb-dim">No thesis: hits and cards tried against the plan as it is</span>',
+                        deck.runs.filter(function (r) { return !r.thesis; }), '');
+    const runs = deck.runs.length
+      ? '<table class="jb-table jb-runs"><thead><tr><th></th><th>run: clean list against the change</th>'
+        + cols.map(function (c) { return '<th>' + esc(c) + '<br><span class="jb-dim">difference, 95% interval, 0 at centre</span></th>'; }).join('')
+        + '<th>games</th></tr></thead><tbody>' + body + '</tbody></table>'
+        + '<p class="jb-dim">Each run is its own paired comparison; separate runs do not add. Grey: the run could not tell it from zero.</p>'
+      : '<p class="jb-dim">No runs logged for this deck. <code>manamap pilot stress ' + esc(deck.slug)
+        + '</code> writes one per hit; <code>try … --thesis ID</code> or <code>--log</code> writes a swap.</p>';
+    el.innerHTML = '<h2>Goldfish <span class="jb-count">one instrument\'s log; a study decides</span></h2>'
+      + '<div class="jb-tabs">' + tabs + '</div>' + base + runs;
+  }
+
   // ── The loop ────────────────────────────────────────────────────────
   function render(doc) {
     last = doc;
@@ -161,6 +243,7 @@
       + ' · every ' + POLL_MS / 1000 + ' s while this tab is open';
     renderJobs(doc.jobs);
     renderFindings(doc.findings);
+    renderGoldfish(doc.goldfish);
     renderRoutes(doc.routes, doc.sla);
     renderSla(doc.sla);
     renderLatency(doc.latency);
@@ -190,6 +273,10 @@
     const g = e.target.closest && e.target.closest('.jb-route');
     const id = g ? g.getAttribute('data-route') : null;
     if (id !== hoverRoute) { hoverRoute = id; if (last) renderRoutes(last.routes, last.sla); }
+  });
+  document.addEventListener('click', function (e) {
+    const b = e.target.closest && e.target.closest('[data-gf-deck]');
+    if (b) { gfDeck = b.getAttribute('data-gf-deck'); if (last) renderGoldfish(last.goldfish); }
   });
   document.addEventListener('visibilitychange', function () { if (!document.hidden) poll(); });
 

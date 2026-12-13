@@ -2592,6 +2592,12 @@ the server binds to 127.0.0.1 and must stay there. Tests: `tests/test_term.py`,
 `viz/jarvis.html` reads one thing, `/api/diagnostics` (`src/manamap/diagnostics.py`, served by
 `manamap serve`, polled every 3 s while the tab is visible), and computes nothing:
 
+- **Goldfish** (2026-12-12, `diagnostics.goldfish()` over `pilot/experiments.py`): one deck at a
+  time. The pinned list's figure on each profile row with its interval (absent with the reason when
+  the reading on disk does not hold it), then one line per run in `goldfish_log.jsonl`, grouped
+  under its thesis: the paired difference and its 95% interval on the gate and on the win, drawn
+  on one scale per column with zero at the centre. Grey means the run could not resolve it; a run
+  on an older model is marked. Separate runs do not add, and the panel sums nothing.
 - **Jobs**: the `.progress/` job tree the band draws, children nested under `parent`, and a running
   job whose heartbeat is older than 30 s shown as **stale** (a dead process or a machine that slept).
 - **Findings**: what the nightly run left open (`data/findings.json`), each with the command that acts.

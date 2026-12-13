@@ -115,6 +115,33 @@ def findings(path=None):
                             key=lambda v: (v["kind"] or "", v["deck"] or "", v["key"]))}
 
 
+def goldfish(slugs=None):
+    """THE GOLDFISH PANEL (2026-12-12): per deck with a declared profile, the pinned
+    list's figure on each profile row and every logged run with its paired lift
+    (`pilot/experiments.py`). One instrument's log; nothing here ranks or decides."""
+    from manamap.pilot import experiments, fleet_analytics, lane
+    from manamap.pilot.common import deck_is_apart
+    if slugs is None:
+        slugs = [s for s in fleet_analytics.live_slugs() if not deck_is_apart(s)]
+    decks = []
+    for slug in slugs:
+        if not lane.profile(slug)["primary"]:
+            continue
+        out = experiments.summary(slug)
+        runs = [dict(r, thesis_state=t["state"]) for t in out["theses"]
+                for g in t["groups"] for r in g["runs"]] + out["untagged"]
+        decks.append({
+            "slug": slug, "baseline": out["baseline"]["rows"],
+            "theses": [{k: t.get(k) for k in ("id", "question", "state", "row", "why", "runs")}
+                       for t in out["theses"]],
+            "runs": [{k: r.get(k) for k in ("n", "at", "kind", "label", "thesis", "group",
+                                            "branch", "iterations", "stale", "rows")}
+                     for r in sorted(runs, key=lambda r: r["n"])]})
+    if not decks:
+        return {"absent": "no deck declares a profile (kpis in goldfish_targets.json)"}
+    return {"decks": decks}
+
+
 def board(now=None):
     runs = sla_report.rows()
     sla = sla_report.summary(runs) if runs else {"absent": "no agent with an sla_s target "
@@ -127,4 +154,5 @@ def board(now=None):
         "sla": sla,
         "latency": lat if lat else {"absent": "no first-response times logged yet"},
         "findings": findings(),
+        "goldfish": goldfish(),
     }
