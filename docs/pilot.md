@@ -663,8 +663,12 @@ manamap pilot experiments <slug> [--json] [--rows]
                                         #   then every logged run under its thesis and group:
                                         #   lift, interval, what the run could resolve. Reads
                                         #   `goldfish_log.jsonl` (append-only; `stress` writes a
-                                        #   run per hit unless `--no-log`; `validate-experiments`
-                                        #   gates its form). Separate runs' lifts do not add.
+                                        #   run per hit unless `--no-log`; `try` and `net-change
+                                        #   --write` write one only with `--thesis ID` or `--log`,
+                                        #   so a bare try stays silent and a regen appends
+                                        #   nothing; `validate-experiments` gates its form).
+                                        #   `try` prints the gate rows under the family's.
+                                        #   Separate runs' lifts do not add.
 manamap pilot thesis <slug> open "<question>" [--name ID] [--row "<goldfish row>"]
 manamap pilot thesis <slug> close <id> --state kept|dropped --why "<the pilot's reason>"
                                         # A THESIS is an idea about how the deck is built or

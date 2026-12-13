@@ -904,6 +904,12 @@ def add_pilot_parser(subparsers):
                              help="try the swaps on a branch's list instead of the deck's")
             cmd.add_argument("--each", action="store_true",
                              help="also measure every swap alone, to see which one moves what")
+            cmd.add_argument("--thesis", default=None, metavar="ID",
+                             help="log this run in goldfish_log.jsonl under an open thesis")
+            cmd.add_argument("--group", default=None, metavar="NAME",
+                             help="a named set of changes under the thesis")
+            cmd.add_argument("--log", action="store_true",
+                             help="log this run with no thesis (a card tried for the plan as it is)")
             cmd.add_argument("--stage", default=None, metavar="NAME",
                              help="after the screen, write the swaps to this branch (opened if new); "
                                   "needs --why")
@@ -957,6 +963,12 @@ def add_pilot_parser(subparsers):
             cmd.add_argument("--seed", type=int, default=None)
             cmd.add_argument("--write", action="store_true",
                              help="write net_change.json beside the branch")
+            cmd.add_argument("--thesis", default=None, metavar="ID",
+                             help="with --write: log the branch as a run under an open thesis")
+            cmd.add_argument("--group", default=None, metavar="NAME",
+                             help="a named set of changes under the thesis")
+            cmd.add_argument("--log", action="store_true",
+                             help="with --write: log the branch as a run with no thesis")
             cmd.add_argument("--full", action="store_true",
                              help="add the long definitions, every automatic note, "
                                   "the ledger and where each card is")

@@ -109,3 +109,42 @@ def test_the_gate_refuses_a_log_that_is_not_what_the_commands_write(bench_copy):
         {"row": "killed by T8", "delta": 0.1}]}) + "\n")
     said = _pilot(bench_copy, "validate-experiments", SLUG, ok=False)
     assert "how many games" in said and "could resolve" in said
+
+
+def test_a_card_tried_under_a_thesis_is_a_run_with_the_gate_rows(bench_copy):
+    """`try` logs only when asked (`--thesis` or `--log`): a bare try writes nothing.
+    PROVED RED by leaving the gate rows out of what `try` keeps."""
+    from kit.bench import SWAP
+    _declare(bench_copy)
+    swap = ("try", SLUG, "--out", SWAP[0], "--in", "Island", "--iterations", "300", "--blind-ok")
+    _pilot(bench_copy, *swap)
+    assert _log(bench_copy) == []
+    _pilot(bench_copy, "thesis", SLUG, "open", "Fewer rocks, more cards?", "--name", "rocks")
+    said = _pilot(bench_copy, *swap, "--thesis", "rocks", "--group", "signets out")
+    assert "THE GATE AND THE WIN" in said and "logged as run #1" in said
+    _pilot(bench_copy, *swap, "--log")
+    _opened, tagged, bare = _log(bench_copy)
+    assert (tagged["kind"], tagged["thesis"], tagged["group"]) == ("try", "rocks", "signets out")
+    assert tagged["change"] == {"swaps": [{"out": SWAP[0], "in": "Island"}]}
+    gate = next(r for r in tagged["rows"] if r["row"] == "a mana ahead on T5")
+    assert gate["tier"] == "primary" and gate["mde"] is not None and gate["delta"] is not None
+    assert bare["thesis"] is None and bare["n"] == 2
+    assert "OK" in _pilot(bench_copy, "validate-experiments", SLUG)
+
+
+def test_a_measured_branch_is_one_run_only_when_asked(bench_copy):
+    """A regen re-reads an open branch; it must not append a run each time. PROVED RED
+    by logging on every `--write`."""
+    from kit.bench import BRANCH
+    _declare(bench_copy)
+    measure = ("net-change", SLUG, "--branch", BRANCH, "--iterations", "300", "--write")
+    _pilot(bench_copy, *measure)
+    assert _log(bench_copy) == []
+    _pilot(bench_copy, "thesis", SLUG, "open", "Fewer rocks?", "--name", "rocks")
+    _pilot(bench_copy, *measure, "--thesis", "rocks")
+    _opened, run = _log(bench_copy)
+    assert (run["kind"], run["branch"], run["thesis"]) == ("net-change", BRANCH, "rocks")
+    assert run["iterations"] == 300 and run["model_version"] and run["decklist_sha256"]
+    assert {r["row"] for r in run["rows"]} == {"a mana ahead on T5", "extra cards by T8"}
+    assert all(r["delta"] is not None and r["mde"] is not None for r in run["rows"])
+    assert "branch " + BRANCH in _pilot(bench_copy, "experiments", SLUG)

@@ -129,6 +129,20 @@ def record(slug, kind, label, change, rows, reading, branch=None, thesis=None, g
         "rows": [{k: r.get(k) for k in ROW_KEYS if k in r} for r in rows]})
 
 
+def profile_rows_of(slug, table, thesis=None):
+    """The deck's profile rows (and the thesis's own row beside them) read off one run's
+    rows, `{measure: row}`: what a logged run keeps. A row the run did not read is absent."""
+    from manamap.pilot import stress
+    rows, _blind, _declared = stress.profile_rows(slug)
+    own = (theses(slug).get(thesis) or {}).get("row") if thesis else None
+    if own and own not in [row for _, row in rows]:
+        rows = rows + [("thesis", own)]
+    return [{"tier": tier, "row": row,
+             **({k: table[row][k] for k in ("champion", "branch", "delta", "mde", "ci95_diff",
+                                            "verdict")} if row in table else {"absent": True})}
+            for tier, row in rows]
+
+
 def baseline(slug):
     """The pinned list's own figure on each profile row, from the reading on disk. A row
     the reading does not hold is absent with the reason, never a zero."""

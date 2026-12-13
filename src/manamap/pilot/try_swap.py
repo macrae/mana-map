@@ -366,19 +366,29 @@ def candidate_key(slug, branch, iterations, seed, p):
 
 
 def compare(slug, branch, doc, p, iterations, seed):
-    """`(table, champion_cached, candidate_cached)` — the paired rows, the
-    candidate's cached in `data/cache/try/` on `candidate_key`."""
+    """`(table, champion_cached, candidate_cached)` — the family's paired rows."""
+    table, _gates, cached, cand = compare_all(slug, branch, doc, p, iterations, seed)
+    return table, cached, cand
+
+
+def compare_all(slug, branch, doc, p, iterations, seed):
+    """`(table, gates, champion_cached, candidate_cached)` — the family's paired rows and
+    the gate rows beside them (`net_change.gate_rows`), the candidate's cached in
+    `data/cache/try/` on `candidate_key`."""
     from manamap.pilot import diagnostic, net_change
     a, cached = champion_reading(slug, branch, iterations, seed)
     path = CACHE / f"{slug}-edit-{candidate_key(slug, branch, iterations, seed, p)}.json"
     if path.exists():
-        return json.loads(path.read_text()), cached, True
+        got = json.loads(path.read_text())
+        if isinstance(got, dict):
+            return got["table"], got["gates"], cached, True
     b = diagnostic.run_on(doc, slug, branch=branch, iterations=iterations, seed=seed,
                           quiet=True, keep_games=True)
-    table = net_change.compare_readings(a, b)
+    got = json.loads(json.dumps({"table": net_change.compare_readings(a, b),
+                                 "gates": net_change.gate_rows(a, b)}, default=str))
     CACHE.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(table, default=str))
-    return json.loads(json.dumps(table, default=str)), cached, False
+    path.write_text(json.dumps(got))
+    return got["table"], got["gates"], cached, False
 
 
 def authored_rate_notes(base_doc, doc):
@@ -451,9 +461,9 @@ def run(slug, swaps=None, branch=None, iterations=None, seed=None, each=False, o
     # not another run.
     withheld = bool(blind) and not blind_ok
     if withheld:
-        table, cached = [], False
+        table, gates, cached = [], [], False
     else:
-        table, cached, _cand_cached = compare(slug, branch, doc, p, it, sd)
+        table, gates, cached, _cand_cached = compare_all(slug, branch, doc, p, it, sd)
     call, better, worse, trust = verdict(table, blind)
     if withheld:
         call = "blind"
@@ -491,7 +501,7 @@ def run(slug, swaps=None, branch=None, iterations=None, seed=None, each=False, o
                            + "; `manamap pilot resource-scan " + slug + "` for the engine view")
     return {"slug": slug, "branch": branch, "swaps": rows, "cards": cards,
             "forge_run": forge_run, "warnings": warnings, "mana": mana,
-            "table": table, "per_swap": per_swap,
+            "table": table, "gates": gates, "per_swap": per_swap,
             "verdict": {"call": call, "better": better, "worse": worse, "trust": trust,
                         "raise": raise_trust},
             "withheld": withheld,
@@ -701,6 +711,22 @@ def coverage_text(r):
             + (" (" + "; ".join(bits) + ")" if bits else "") + ". " + card_dossier.ASTERISK)
 
 
+def log_run(slug, r, thesis=None, group=None):
+    """One `try` as a run in the deck's goldfish log: the swaps, and the deck's profile
+    rows (the thesis's own row beside them) off this run's table. A withheld read logs
+    nothing: there are no rows to keep."""
+    from manamap.pilot import experiments
+    if r.get("withheld"):
+        return None
+    table = {t["measure"]: t for t in (r.get("table") or []) + (r.get("gates") or [])}
+    kept = experiments.profile_rows_of(slug, table, thesis)
+    swaps = [{"out": s.get("out"), "in": s.get("in")} for s in r.get("swaps") or []]
+    label = "; ".join(f"{s['out'] or '(add)'} -> {s['in'] or '(cut)'}" for s in swaps) or "edit"
+    a, _ = champion_reading(slug, r.get("branch"), r["harness"]["iterations"], r["harness"]["seed"])
+    return experiments.record(slug, "try", label, {"swaps": swaps}, kept, a,
+                              branch=r.get("branch"), thesis=thesis, group=group)
+
+
 def render(r):
     from manamap.pilot import card_dossier, net_change
     L = []
@@ -762,6 +788,13 @@ def render(r):
         w(f"  GOLDFISH   {net_change.profile_count(r['table'])}; now -> swapped, "
           "interval on the difference, Holm across the rows")
         L.extend(net_change.profile_lines(r["table"], indent="    "))
+        if r.get("gates"):
+            w("    THE GATE AND THE WIN — beside the family, each on its own interval")
+            for g in r["gates"]:
+                read = net_change.READ_WORD[g["verdict"]]
+                w(f"      {g['measure']:<26} {g['champion']:.3f} -> {g['branch']:.3f}  "
+                  f"{g['delta']:+.3f}  {read}"
+                  + (f" (resolves {g['mde']})" if g["verdict"] == "noise" else ""))
     blind = [c for c in r["cards"] if c["state"] != "seen" or c.get("engine_unread")]
     if blind and not r.get("withheld"):
         w("    these rows cannot see: " + "; ".join(
@@ -840,6 +873,12 @@ def main(args):
         print(json.dumps(r, indent=1, default=str))
     else:
         print(render(r))
+    if getattr(args, "thesis", None) or getattr(args, "log", False):
+        logged = log_run(args.slug, r, thesis=getattr(args, "thesis", None),
+                         group=getattr(args, "group", None))
+        if not getattr(args, "json", False):
+            print(f"\n  logged as run #{logged['n']} in goldfish_log.jsonl"
+                  if logged else "\n  not logged: the rows were withheld (a blind card)")
     if name:
         stage(args.slug, name, swaps, why.strip(), base_branch=getattr(args, "branch", None),
               instrument=instrument_line(r))

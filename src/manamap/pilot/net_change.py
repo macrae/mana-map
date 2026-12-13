@@ -2137,6 +2137,24 @@ def main(args):
         out.write_text(json.dumps(doc, indent=1, sort_keys=True) + "\n",
                        encoding="utf-8")
         print(f"\n  Wrote {out}", file=aside)
+        if getattr(args, "thesis", None) or getattr(args, "log", False):
+            # THE BRANCH AS ONE RUN in the deck's goldfish log (2026-12-12): asked for,
+            # never automatic, so a regen that re-reads the branch does not append one.
+            from manamap.pilot import experiments
+            table = {r["measure"]: r for r in (doc.get("table") or []) + (doc.get("gates") or [])}
+            thesis = getattr(args, "thesis", None)
+            try:
+                run = experiments.record(
+                    args.slug, "net-change", f"branch {branch}", {"branch": branch},
+                    experiments.profile_rows_of(args.slug, table, thesis),
+                    {"harness": doc.get("harness") or {},
+                     "model_version": (doc.get("harness") or {}).get("model_version"),
+                     "decklist_sha256": (load_json(deck_dir(args.slug) / "cards.json")
+                                         or {}).get("decklist_sha256")},
+                    branch=branch, thesis=thesis, group=getattr(args, "group", None))
+            except ValueError as exc:
+                raise SystemExit(f"net-change: {exc}")
+            print(f"  logged as run #{run['n']} in goldfish_log.jsonl", file=aside)
 
 
 #: The states a recommendation may be in: five DESCRIPTIVE reads of what the
