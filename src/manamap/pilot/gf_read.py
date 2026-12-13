@@ -62,18 +62,30 @@ def _row_finding(kind, r):
 def _landed_text(rec):
     """What the hit actually did, as the run recorded it: whatever keys that kind keeps."""
     said = []
-    for key, label in (("landed_share", "landed in {} of games"), ("empty_share", "found nothing to take in {} of games"),
+    for key, label in (("landed_share", "landed in {} of games"), ("empty_share", "took nothing, the commander aside, in {} of games"),
                        ("commander_share", "took the commander in {} of games"),
                        ("recast_share", "the commander was recast in {} of the games it was removed"),
                        ("unfaithful_share", "could not be played faithfully in {} of games")):
         if rec.get(key) is not None:
             said.append(label.format(_pct(rec[key])))
     if rec.get("median") is not None:
-        said.append(f"{rec.get('what', 'taken')}: median {rec['median']}, mean {rec.get('mean')}, "
-                    f"most {rec.get('max')}")
+        said.append(f"{rec.get('what', 'taken')}"
+                    + (", not counting the commander" if "commander_share" in rec else "")
+                    + f": median {rec['median']}, mean {rec.get('mean')}, most {rec.get('max')}")
     if isinstance(rec.get("turn"), dict):
         said.append(f"on turn {rec['turn'].get('median')} at the median")
     return "; ".join(said)
+
+
+def _unit_of(name, row):
+    """A row's unit from the registry that defines it: a mean under one (a hoard of 0.84
+    Treasures) is not a share. Only a row the registry does not know falls back to its size."""
+    from manamap.pilot import net_change
+    meta = net_change.METRICS.get(name) or net_change.GATE_METRICS.get(name) or {}
+    if meta.get("unit"):
+        return "rate" if meta["unit"] == "rate" else "mean"
+    return "rate" if abs(row.get("champion") or 0) <= 1 and abs(row.get("branch") or 0) <= 1 \
+        else "mean"
 
 
 def _run_findings(run):
@@ -89,11 +101,10 @@ def _run_findings(run):
     for row in run.get("rows") or []:
         if row.get("delta") is None:
             continue
-        unit = "rate" if abs(row.get("champion") or 0) <= 1 and abs(row.get("branch") or 0) <= 1 \
-            else "mean"
+        unit = _unit_of(row["row"], row)
         show = (lambda v: _pct(v)) if unit == "rate" else (lambda v: f"{v:.1f}")
         out.append({
-            "kind": run["kind"], "label": run["label"], "row": row["row"],
+            "kind": run["kind"], "label": run["label"], "row": row["row"], "unit": unit,
             "clean": row["champion"], "changed": row["branch"], "delta": row["delta"],
             "ci95_diff": row.get("ci95_diff"), "verdict": row.get("verdict"),
             "iterations": run.get("iterations"), "stale": bool(run.get("stale")),

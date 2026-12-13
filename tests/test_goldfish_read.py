@@ -148,3 +148,13 @@ def test_a_merge_takes_the_prose_alone_and_new_prose_is_unreviewed(tmp_path, mon
     with pytest.raises(SystemExit):                       # a review of prose for another reading
         monkeypatch.setattr(gr, "skeleton", lambda slug, dash=None: {**skel, "findings_sha256": "e" * 64})
         gr.merge("x", verifier=True)
+
+
+def test_a_mean_under_one_is_not_read_as_a_share():
+    """PROVED RED by taking the unit from the size of the figure: a hoard of 0.84 Treasures
+    was printed as 84%."""
+    run = {"kind": "stress", "label": "a hit", "rows": [
+        {"row": "hoard @T6", "champion": .84, "branch": .39, "delta": -.45, "verdict": "worse"},
+        {"row": "killed by T8", "champion": .57, "branch": .17, "delta": -.40, "verdict": "worse"}]}
+    hoard, kill = gr._run_findings(run)
+    assert (hoard["unit"], kill["unit"]) == ("mean", "rate")
