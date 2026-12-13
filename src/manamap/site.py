@@ -64,7 +64,7 @@ FORBIDDEN = (
      "keeps something in the visitor's browser"),
     (re.compile(r"\.\./"), "reaches outside the site's folder"),
     (re.compile(r"data/(decks|fleet|pods|opponents|queue|outclassed)\b"), "reads the pilot's bench data"),
-    (re.compile(r"\b(workbench|deck|branch|fleet|library|jarvis|spaces)\.html"),
+    (re.compile(r"\b(workbench|deck|branch|fleet|library|jarvis|goldfish|spaces)\.html"),
      "links to a private page"),
 )
 URL = re.compile(r"https?://([A-Za-z0-9.-]+)")

@@ -148,3 +148,58 @@ def test_a_measured_branch_is_one_run_only_when_asked(bench_copy):
     assert {r["row"] for r in run["rows"]} == {"a mana ahead on T5", "extra cards by T8"}
     assert all(r["delta"] is not None and r["mde"] is not None for r in run["rows"])
     assert "branch " + BRANCH in _pilot(bench_copy, "experiments", SLUG)
+
+
+_DASH = """
+import json, sys
+from manamap.pilot import experiments, stress
+from manamap.pilot.common import deck_dir
+slug = sys.argv[1]
+before = experiments.dashboard(slug)
+path = deck_dir(slug) / "goldfish_targets.json"
+doc = json.loads(path.read_text())
+doc.update(kpis=[{"name": "gate", "tier": "primary", "why": "w", "row": "a mana ahead on T5"},
+                 {"name": "cards", "why": "w", "row": "extra cards by T8"},
+                 {"name": "commander damage", "why": "w", "row": None}],
+           guardrails=[{"row": "mulliganed", "why": "bad keeps"}],
+           stress=[{"kind": "graveyard_exile", "turn": 5, "why": "yard"},
+                   {"kind": "permanent_removal", "target": "Not A Card", "why": "x"}])
+path.write_text(json.dumps(doc))
+cell = lambda r: {"rate": r, "ci95": [r - .1, r + .1], "n": 300}
+(deck_dir(slug) / "diagnostic.json").write_text(json.dumps({
+    "slug": slug, "model_version": "old", "decklist_sha256": "x", "harness": {"iterations": 300},
+    "steam": {"extra_cards_by_turn": {str(t): cell(t / 2) for t in range(1, 11)}},
+    "mana": {"mulliganed": cell(.2)}}))
+row = {"tier": "primary", "row": "extra cards by T8", "champion": 4, "branch": 3, "delta": -1,
+       "mde": .2, "ci95_diff": [-1.2, -.8], "verdict": "worse"}
+experiments.record(slug, "stress", "x", doc["stress"][0], [row],
+                   {"harness": {"iterations": 300}, "model_version": "old"}, landed={"landed_share": .9})
+print(json.dumps({"before": before, "after": experiments.dashboard(slug),
+                  "list": experiments.dashboard()}))
+"""
+
+
+def test_the_dashboard_is_the_profile_joined_to_the_reading_and_the_log(bench_copy):
+    """PROVED RED by reading a row the reading lacks as a figure, and by joining a hit to
+    a run of another hit."""
+    proc = subprocess.run([sys.executable, "-c", _DASH, SLUG], capture_output=True, text=True,
+                          env=dict(os.environ, MANAMAP_DATA_DIR=str(bench_copy), MANAMAP_NO_DAEMON="1"))
+    assert proc.returncode == 0, proc.stderr
+    out = json.loads(proc.stdout.splitlines()[-1])
+    assert "absent" in out["before"] and "kpis" not in out["before"]
+    assert out["list"]["decks"] == [SLUG]
+    d = out["after"]
+    gate, cards, blind = d["kpis"]
+    assert gate["tier"] == "primary" and "rate" not in gate and "regen" in gate["absent"]
+    assert (cards["rate"], cards["ci95"], cards["turn"]) == (4.0, [3.9, 4.1], "8")
+    assert [p["turn"] for p in cards["curve"]] == [str(t) for t in range(1, 11)]
+    assert cards["better_is"] == "higher" and cards["what"] and cards["unit"]
+    assert "rate" not in blind and "blind" in blind["absent"]
+    (guard,) = d["guardrails"]
+    assert (guard["rate"], guard["better_is"], guard["why"]) == (.2, "lower", "bad keeps")
+    assert "curve" not in guard                      # one figure a game
+    exile, removal = d["stress"]
+    assert exile["run"]["landed"] == {"landed_share": .9} and exile["run"]["rows"][0]["delta"] == -1
+    assert removal["run"] is None and "not in this list" in removal["absent"]
+    assert d["reading"]["stale_model"] and d["reading"]["stale_list"]
+    assert [r["n"] for r in d["experiments"]["runs"]] == [1]

@@ -158,21 +158,7 @@
    * then a forest plot: one line per logged run, its paired difference and 95% interval
    * on the deck's gate (the primary) and on the win it sets up (the next KPI), on one
    * scale per column with zero marked. A run the instrument could not resolve is grey. */
-  const fig = function (v) { return v == null ? '–' : (Math.abs(v) < 1.5 ? (100 * v).toFixed(1) + '%' : v.toFixed(2)); };
-  const dfig = function (v, ref) {
-    if (v == null) return '–';
-    return (v > 0 ? '+' : '') + (Math.abs(ref) < 1.5 ? (100 * v).toFixed(1) + ' pts' : v.toFixed(2));
-  };
-  function forest(r, span) {
-    const W = 150, H = 14, x = function (v) { return W / 2 + (v / span) * (W / 2 - 4); };
-    if (!r || r.delta == null) return '<span class="jb-dim">not read</span>';
-    const ci = r.ci95_diff || [r.delta, r.delta];
-    return '<svg class="jb-forest jb-' + esc(r.verdict || 'noise') + '" width="' + W + '" height="' + H + '">'
-      + '<line class="jb-zero" x1="' + W / 2 + '" x2="' + W / 2 + '" y1="0" y2="' + H + '"/>'
-      + '<line class="jb-ci" x1="' + x(ci[0]).toFixed(1) + '" x2="' + x(ci[1]).toFixed(1) + '" y1="' + H / 2 + '" y2="' + H / 2 + '"/>'
-      + '<circle cx="' + x(r.delta).toFixed(1) + '" cy="' + H / 2 + '" r="3"/></svg>'
-      + '<span class="jb-lift jb-' + esc(r.verdict || 'noise') + '">' + dfig(r.delta, r.champion) + '</span>';
-  }
+  const fig = GfCharts.fig, forest = GfCharts.forest;
   function renderGoldfish(doc) {
     const el = document.getElementById('jbGoldfish');
     if (!doc || absent(doc)) {

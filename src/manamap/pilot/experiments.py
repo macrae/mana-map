@@ -198,6 +198,106 @@ def summary(slug):
             "untagged": [r for r in runs if not r.get("thesis")], "runs": len(runs)}
 
 
+def profiled(slugs=None):
+    """Every live deck that declares a profile, sorted."""
+    from manamap.pilot import fleet_analytics, lane
+    from manamap.pilot.common import deck_is_apart
+    if slugs is None:
+        slugs = [s for s in fleet_analytics.live_slugs() if not deck_is_apart(s)]
+    return [s for s in slugs if lane.profile(s)["primary"]]
+
+
+def _profile_row(reading, tier, row, name=None, why=None):
+    """One profile row for the page: its definition and direction from the registry, the
+    cell at its own turn (absent with the reason, never a zero), and the same row at
+    every turn the reading holds."""
+    from manamap.pilot.net_change import GATE_METRICS, METRICS, _cell, all_rows
+    item = {"tier": tier, "name": name or row, "row": row, "why": why}
+    if not row:
+        item["absent"] = "no goldfish row reads it (a declared blind spot)"
+        return item
+    _, blk, key, turn, want = all_rows()[row]
+    meta = METRICS.get(row) or GATE_METRICS.get(row) or {}
+    item.update(unit=meta.get("unit"), what=meta.get("what"), turn=turn,
+                better_is="higher" if want > 0 else "lower")
+    cell = _cell(reading, blk, key, turn) if reading else None
+    if not cell:
+        item["absent"] = ("not in the reading on disk — refresh it with `manamap pilot regen "
+                          f"--slug {reading.get('slug') or '<slug>'}`" if reading
+                          else "the deck has no goldfish reading")
+        return item
+    item.update(rate=cell["rate"], ci95=cell.get("ci95"), n=cell.get("n"))
+    by_turn = (reading.get(blk) or {}).get(key) if turn is not None else None
+    if isinstance(by_turn, dict):
+        curve = [{"turn": t, "rate": c["rate"], "ci95": c.get("ci95")}
+                 for t, c in sorted(by_turn.items(), key=lambda kv: int(kv[0]))
+                 if isinstance(c, dict) and "rate" in c]
+        if len(curve) > 1:
+            item["curve"] = curve
+    return item
+
+
+def dashboard(slug=None):
+    """THE GOLDFISH PAGE'S ONE READ (2026-12-12): a deck's declared profile joined to the
+    reading on disk and to its log. KPIs and guardrails with their figure, interval,
+    direction, definition and by-turn curve; each declared hit with its latest logged
+    run; the theses and every run. With no slug: the decks that declare a profile."""
+    from manamap.pilot import goldfish, lane, stress
+    decks = profiled()
+    if not slug:
+        return {"decks": decks}
+    prof = lane.profile(slug)
+    if not prof["primary"]:
+        return {"slug": slug, "decks": decks,
+                "absent": f"{slug} declares no profile (kpis in goldfish_targets.json)"}
+    reading = load_json(deck_dir(slug) / "diagnostic.json") or {}
+    cards = load_json(deck_dir(slug) / "cards.json") or {}
+    out = summary(slug)
+    runs = sorted([r for t in out["theses"] for g in t["groups"] for r in g["runs"]]
+                  + out["untagged"], key=lambda r: r["n"])
+    keep = ("n", "at", "kind", "label", "thesis", "group", "branch", "iterations", "stale",
+            "landed", "rows")
+    hits = []
+    for st in prof["stress"]:
+        item = {"label": stress.label(st), "kind": st.get("kind"), "why": st.get("why"),
+                "source": st.get("source")}
+        mine = [r for r in runs if r.get("kind") == "stress" and r.get("change") == st]
+        problem = stress.target_problem(st, cards)
+        if mine:
+            item["run"] = {k: mine[-1].get(k) for k in keep}
+        else:
+            item.update(run=None, absent=(f"not runnable: {problem}" if problem else
+                                          "no run logged — `manamap pilot stress "
+                                          f"{slug}` writes one"))
+        hits.append(item)
+    kpis = [prof["primary"]] + prof["secondary"]
+    return {
+        "slug": slug, "decks": decks,
+        "reading": {
+            "decklist_sha256": reading.get("decklist_sha256"),
+            "model_version": reading.get("model_version"),
+            "iterations": (reading.get("harness") or {}).get("iterations"),
+            "stale_model": bool(reading) and reading.get("model_version") != goldfish.model_version(),
+            "stale_list": bool(reading) and bool(cards.get("decklist_sha256"))
+                          and reading.get("decklist_sha256") != cards.get("decklist_sha256")},
+        "kpis": [_profile_row(reading, "primary" if i == 0 else "secondary", k.get("row"),
+                              k.get("name"), k.get("why")) for i, k in enumerate(kpis)],
+        "guardrails": [_profile_row(reading, "guardrail", row, why=why)
+                       for row, why in _guard_whys(slug, prof["guardrails"])],
+        "stress": hits,
+        "experiments": {
+            "theses": [{k: t.get(k) for k in ("id", "question", "state", "row", "why", "runs")}
+                       for t in out["theses"]],
+            "runs": [{k: r.get(k) for k in keep} for r in runs]},
+    }
+
+
+def _guard_whys(slug, rows):
+    doc = load_json(deck_dir(slug) / "goldfish_targets.json") or {}
+    why = {g.get("row"): g.get("why") for g in doc.get("guardrails") or [] if isinstance(g, dict)}
+    return [(row, why.get(row)) for row in rows]
+
+
 def _fig(v):
     return "—" if v is None else f"{v:.3f}"
 

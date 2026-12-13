@@ -2589,10 +2589,23 @@ permission mode: anything that can reach `/api` on this machine can type into it
 the server binds to 127.0.0.1 and must stay there. Tests: `tests/test_term.py`,
 `tests/test_viz_jarvis_term.py` (a harmless shell stands in for `claude`).
 
+**The goldfish page** (`viz/goldfish.html?deck=<slug>`, 2026-12-12, local only; `goldfish-view.js`,
+`gf-charts.js`, `css/goldfish.css`) is one deck's declared profile on one screen, from one read,
+`/api/goldfish?slug=` (`experiments.dashboard`); with no deck named it opens the first that
+declares a profile. Top to bottom: the gate and the win it sets up, each with its interval and
+its row by turn (interval band, the KPI's own turn marked); the other KPIs the same way;
+guardrails as a table with direction and a small by-turn line (no pass or fail: no threshold is
+declared); each declared hit, clean against hit on the gate and the win, with the share of games
+it landed in; the theses and every logged run as a forest plot whose two columns can be set to
+any profile row; the rows' definitions, folded. The page computes nothing, an absent figure is
+shown absent with its reason, a run on an older model is marked, and nothing is summed. Every
+deck card on the workbench links to it. `tests/test_viz_goldfish.py`.
+
 `viz/jarvis.html` reads one thing, `/api/diagnostics` (`src/manamap/diagnostics.py`, served by
 `manamap serve`, polled every 3 s while the tab is visible), and computes nothing:
 
-- **Goldfish** (2026-12-12, `diagnostics.goldfish()` over `pilot/experiments.py`): one deck at a
+- **Goldfish, the short version** of `viz/goldfish.html` (below): one deck at a time.
+  (2026-12-12, `diagnostics.goldfish()` over `pilot/experiments.py`): one deck at a
   time. The pinned list's figure on each profile row with its interval (absent with the reason when
   the reading on disk does not hold it), then one line per run in `goldfish_log.jsonl`, grouped
   under its thesis: the paired difference and its 95% interval on the gate and on the win, drawn

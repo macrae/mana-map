@@ -1837,7 +1837,7 @@ GETTABLE = frozenset({
     "health", "cli", "formats", "decks", "commanders", "archetypes",
     "commander-search", "card-search", "card-names", "branch/upgrades",
     "agents", "job", "deck/measures", "printings", "deck/edit/history",
-    "branch/axes", "diagnostics",
+    "branch/axes", "diagnostics", "goldfish",
 })
 # `deck/state` is deliberately NOT here even though its read form mutates
 # nothing: with no `action` it reports, with one it moves the deck, and a verb
@@ -1923,6 +1923,10 @@ ENDPOINTS = {
     "branch/axes": (_branch_axes, {"slug": _str}),
     # The diagnostics board (viz/jarvis.html, local only): jobs, routes, SLA, findings.
     "diagnostics": (lambda: __import__("manamap.diagnostics", fromlist=["board"]).board(), {}),
+    # THE GOLDFISH PAGE'S ONE READ (2026-12-12): a deck's profile, reading and log; no
+    # slug lists the decks that declare a profile. Read-only.
+    "goldfish": (lambda slug=None: __import__(
+        "manamap.pilot.experiments", fromlist=["dashboard"]).dashboard(slug), {"slug": _str}),
     # THE JARVIS TERMINAL (2026-12-10): one real `claude` session in a pty, shown by
     # viz/jarvis.html. The command is fixed in `manamap.term`; a caller types into the
     # session and can never choose what runs. None of these is GETTABLE.

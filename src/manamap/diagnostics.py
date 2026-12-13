@@ -119,14 +119,9 @@ def goldfish(slugs=None):
     """THE GOLDFISH PANEL (2026-12-12): per deck with a declared profile, the pinned
     list's figure on each profile row and every logged run with its paired lift
     (`pilot/experiments.py`). One instrument's log; nothing here ranks or decides."""
-    from manamap.pilot import experiments, fleet_analytics, lane
-    from manamap.pilot.common import deck_is_apart
-    if slugs is None:
-        slugs = [s for s in fleet_analytics.live_slugs() if not deck_is_apart(s)]
+    from manamap.pilot import experiments
     decks = []
-    for slug in slugs:
-        if not lane.profile(slug)["primary"]:
-            continue
+    for slug in experiments.profiled(slugs):
         out = experiments.summary(slug)
         runs = [dict(r, thesis_state=t["state"]) for t in out["theses"]
                 for g in t["groups"] for r in g["runs"]] + out["untagged"]

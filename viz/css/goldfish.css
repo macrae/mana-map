@@ -1,0 +1,35 @@
+/* The goldfish page (2026-12-12) — viz/goldfish.html, local only. Rides on tokens.css
+ * and the Jarvis board's panel, table and chip classes. */
+#gfDecks { margin: 14px 0 4px; }
+#gfDecks .jb-tab { text-decoration: none; }
+.gf-head, .gf-rest { display: grid; gap: 14px; margin-top: 14px; }
+.gf-head { grid-template-columns: 1fr 1fr; }
+.gf-rest { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+@media (max-width: 900px) { .gf-head { grid-template-columns: 1fr; } }
+.gf-kpi { background: var(--panel); border: 1px solid var(--rule); border-radius: 4px; padding: 10px 14px 12px; }
+.gf-kpi-big { border-color: var(--phosphor); }
+.gf-kpi-name { font-size: 0.8rem; color: var(--ink-soft); }
+.gf-kpi-row { font-size: 0.95rem; color: var(--ink); margin: 2px 0 6px; }
+.gf-fig { font-family: var(--mono); font-size: 0.78rem; margin-bottom: 6px; }
+.gf-fig b { color: var(--phosphor); font-size: 1.3rem; }
+.gf-big b { font-size: 2rem; }
+.gf-why { color: var(--ink-soft); font-size: 0.78rem; margin: 6px 0 0; max-width: 60ch; }
+.gf-absent { margin: 8px 0; }
+.gf-curve { display: block; overflow: visible; }
+.gf-spark { display: inline-block; vertical-align: middle; }
+.gf-line { fill: none; stroke: var(--ink); stroke-width: 1.4; }
+.gf-band { fill: var(--ink-soft); opacity: 0.22; }
+.gf-axis { stroke: var(--rule); }
+.gf-mark { fill: var(--phosphor); }
+.gf-tick { font-family: var(--mono); font-size: 8px; fill: var(--ink-soft); }
+.gf-mark-t { fill: var(--phosphor); }
+.gf-pair { vertical-align: middle; margin-right: 6px; }
+.gf-pair circle { fill: var(--ink-soft); }
+.gf-pair .gf-clean { fill: none; stroke: var(--ink-soft); stroke-width: 1.2; }
+.gf-pair.jb-worse circle:not(.gf-clean) { fill: #e08a8a; } .gf-pair.jb-better circle:not(.gf-clean) { fill: #7fd483; }
+.gf-pair.jb-worse .jb-ci { stroke: #e08a8a; } .gf-pair.jb-better .jb-ci { stroke: #7fd483; }
+.gf-pair-say { font-family: var(--mono); }
+.gf-pick { background: var(--panel); color: var(--ink); border: 1px solid var(--rule); font-family: var(--mono); font-size: 0.72rem; }
+#gfDefs summary { cursor: pointer; color: var(--phosphor); font-size: 0.95rem; }
+#gfDefs dt { font-family: var(--mono); font-size: 0.75rem; margin-top: 8px; }
+#gfDefs dd { margin: 2px 0 0; color: var(--ink-soft); font-size: 0.78rem; max-width: 90ch; }

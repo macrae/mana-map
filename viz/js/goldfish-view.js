@@ -1,0 +1,187 @@
+/* THE GOLDFISH PAGE (2026-12-12) — viz/goldfish.html?deck=<slug>, local only.
+ *
+ * One read per deck, `/api/goldfish?slug=` (pilot/experiments.py `dashboard`): the
+ * deck's declared profile joined to the reading on disk and to its experiment log. This
+ * page COMPUTES NOTHING: every figure, interval, direction and definition is the
+ * server's. A figure the server did not send is drawn absent with its reason.
+ */
+(function () {
+  'use strict';
+  const C = window.GfCharts, esc = C.esc;
+  let doc = null;
+  let col = null;           // the experiment table's chosen rows (labels), null = gate and win
+
+  const $ = function (id) { return document.getElementById(id); };
+  const slugNow = function () { return new URLSearchParams(location.search).get('deck'); };
+  const short = function (s) { return s ? String(s).slice(0, 8) : '–'; };
+  const better = function (k) { return k.better_is ? '<span class="jb-dim">' + esc(k.better_is) + ' is better</span>' : ''; };
+  const interval = function (k) {
+    return k.ci95 ? C.fig(k.ci95[0], k.unit) + ' to ' + C.fig(k.ci95[1], k.unit) : '–';
+  };
+
+  // ── A KPI: the figure, its interval, the row by turn ────────────────
+  function kpi(k, big) {
+    const head = '<div class="gf-kpi-name">' + esc(k.name || k.row) + ' <span class="jb-chip">' + esc(k.tier) + '</span></div>'
+      + '<div class="gf-kpi-row">' + esc(k.row || 'no goldfish row reads it') + '</div>';
+    const body = k.absent
+      ? '<p class="jb-dim gf-absent">absent: ' + esc(k.absent) + '</p>'
+      : '<div class="gf-fig' + (big ? ' gf-big' : '') + '"><b>' + C.fig(k.rate, k.unit) + '</b>'
+        + ' <span class="jb-dim">' + interval(k) + ' · ' + (k.n || '–') + ' games</span></div>'
+        + (k.curve ? C.curve(k.curve, { mark: k.turn, unit: k.unit, big: big }) : '<p class="jb-dim">one figure a game: no turn to draw it by</p>');
+    return '<div class="gf-kpi' + (big ? ' gf-kpi-big' : '') + '" data-gf-kpi="' + esc(k.row || k.name) + '">' + head + body
+      + (k.why ? '<p class="gf-why">' + esc(k.why) + '</p>' : '') + '</div>';
+  }
+
+  // ── Guardrails: a table, no pass or fail (no threshold is declared) ──
+  function guardrails(rows) {
+    if (!rows.length) return '';
+    return '<section class="jb-panel jb-wide" id="gfGuard"><h2>Guardrails <span class="jb-count">what a change must not break; no threshold is declared, so nothing here passes or fails</span></h2>'
+      + '<table class="jb-table"><thead><tr><th>row</th><th>figure</th><th>95% interval</th><th>by turn</th><th></th><th>why it is watched</th></tr></thead><tbody>'
+      + rows.map(function (g) {
+          return '<tr data-gf-guard="' + esc(g.row) + '"><td>' + esc(g.row) + '</td>'
+            + (g.absent ? '<td colspan="3" class="jb-dim">absent: ' + esc(g.absent) + '</td>'
+                        : '<td><b>' + C.fig(g.rate, g.unit) + '</b></td><td>' + interval(g) + '</td><td>'
+                          + (g.curve ? C.curve(g.curve, { spark: true, mark: g.turn, unit: g.unit }) : '') + '</td>')
+            + '<td>' + better(g) + '</td><td class="jb-dim">' + esc(g.why || '') + '</td></tr>'; }).join('')
+      + '</tbody></table></section>';
+  }
+
+  // ── Under pressure: each declared hit, clean against hit ────────────
+  function stress(tests, heads) {
+    if (!tests.length) return '';
+    const line = function (t) {
+      const run = t.run;
+      const cell = function (row) { return run && (run.rows || []).find(function (r) { return r.row === row && r.delta != null; }); };
+      const landed = run && run.landed && run.landed.landed_share != null
+        ? Math.round(100 * run.landed.landed_share) + '% of games' : '–';
+      return '<tr data-gf-hit="' + esc(t.label) + '"><td>' + esc(t.label)
+        + (run && run.stale ? ' <span class="jb-chip jb-stale">older model</span>' : '')
+        + '<div class="jb-dim">' + esc(t.why || '') + '</div></td>'
+        + (run ? heads.map(function (h) {
+              const r = cell(h.row);
+              return '<td class="jb-forest-cell">' + C.pair(r, h.unit) + (r ? '<div class="jb-dim">' + C.dfig(r.delta, r.champion, h.unit)
+                + (r.ci95_diff ? ', ' + C.dfig(r.ci95_diff[0], r.champion, h.unit) + ' to ' + C.dfig(r.ci95_diff[1], r.champion, h.unit) : '') + '</div>' : '') + '</td>'; }).join('')
+              + '<td class="jb-dim">' + landed + '</td><td class="jb-dim">' + (run.iterations || '–') + '</td>'
+            : '<td colspan="' + (heads.length + 2) + '" class="jb-dim">' + esc(t.absent) + '</td>')
+        + '</tr>';
+    };
+    return '<section class="jb-panel jb-wide" id="gfStress"><h2>Under pressure <span class="jb-count">one scripted hit on the same seeds; nothing is cast in response</span></h2>'
+      + '<table class="jb-table"><thead><tr><th>the hit</th>'
+      + heads.map(function (h) { return '<th>' + esc(h.row) + '<br><span class="jb-dim">clean ○ against hit ●</span></th>'; }).join('')
+      + '<th>landed in</th><th>games</th></tr></thead><tbody>' + tests.map(line).join('') + '</tbody></table></section>';
+  }
+
+  // ── Experiments: theses, and every run's lift on the chosen rows ────
+  function experiments(ex, rows, heads) {
+    const cols = (col || heads.map(function (h) { return h.row; })).slice(0, 2);
+    const unit = function (row) { const k = rows.find(function (r) { return r.row === row; }); return k && k.unit; };
+    const cell = function (run, row) { return (run.rows || []).find(function (r) { return r.row === row && r.delta != null; }); };
+    const spans = cols.map(function (row) {
+      let m = 0;
+      ex.runs.forEach(function (run) {
+        const r = cell(run, row);
+        if (r) (r.ci95_diff || []).concat([r.delta]).forEach(function (v) { m = Math.max(m, Math.abs(v)); });
+      });
+      return m || 1;
+    });
+    const picker = function (i) {
+      return '<select class="gf-pick" data-gf-pick="' + i + '">' + rows.filter(function (r) { return r.row; }).map(function (r) {
+        return '<option' + (r.row === cols[i] ? ' selected' : '') + '>' + esc(r.row) + '</option>'; }).join('') + '</select>';
+    };
+    const line = function (run) {
+      return '<tr class="jb-run' + (run.stale ? ' jb-stale-run' : '') + '" data-gf-run="' + run.n + '"><td class="jb-dim">#' + run.n + ' ' + esc(run.kind) + '</td>'
+        + '<td>' + esc(run.label) + (run.group ? ' <span class="jb-chip">' + esc(run.group) + '</span>' : '')
+        + (run.stale ? ' <span class="jb-chip jb-stale">older model</span>' : '') + '</td>'
+        + cols.map(function (row, i) { return '<td class="jb-forest-cell">' + C.forest(cell(run, row), spans[i], unit(row)) + '</td>'; }).join('')
+        + '<td class="jb-dim">' + (run.iterations || '–') + '</td></tr>';
+    };
+    const wide = 3 + cols.length;
+    const body = ex.theses.map(function (t) {
+      const mine = ex.runs.filter(function (r) { return r.thesis === t.id; });
+      return '<tr class="jb-thesis" data-gf-thesis="' + esc(t.id) + '"><td colspan="' + wide + '"><b>' + esc(t.question) + '</b> <span class="jb-chip jb-'
+        + esc(t.state) + '">' + esc(t.state) + '</span>'
+        + (t.row ? ' <span class="jb-dim">expects to move: ' + esc(t.row) + '</span>' : '')
+        + (t.why ? ' <span class="jb-dim">— ' + esc(t.why) + '</span>' : '')
+        + (mine.length ? '' : ' <span class="jb-dim">no runs yet</span>') + '</td></tr>' + mine.map(line).join('');
+    }).join('');
+    const loose = ex.runs.filter(function (r) { return !r.thesis; });
+    const rest = loose.length ? '<tr class="jb-thesis" data-gf-thesis=""><td colspan="' + wide
+      + '"><span class="jb-dim">No thesis: hits and cards tried against the plan as it is</span></td></tr>' + loose.map(line).join('') : '';
+    return '<section class="jb-panel jb-wide" id="gfRuns"><h2>Experiments <span class="jb-count">' + ex.runs.length + ' logged; each its own paired comparison, and separate runs do not add</span></h2>'
+      + (ex.runs.length || ex.theses.length
+        ? '<table class="jb-table jb-runs"><thead><tr><th></th><th>run: the clean list against the change</th>'
+          + cols.map(function (c, i) { return '<th>' + picker(i) + '<br><span class="jb-dim">difference, 95% interval, 0 at centre</span></th>'; }).join('')
+          + '<th>games</th></tr></thead><tbody>' + body + rest + '</tbody></table>'
+          + '<p class="jb-dim">Grey: the run could not tell it from zero.</p>'
+        : '<p class="jb-dim">Nothing logged. <code>manamap pilot stress ' + esc(doc.slug) + '</code> writes a run per hit; <code>try … --thesis ID</code> or <code>--log</code> writes a swap.</p>')
+      + '</section>';
+  }
+
+  function definitions(rows) {
+    const seen = {};
+    const items = rows.filter(function (r) { return r.row && r.what && !seen[r.row] && (seen[r.row] = 1); });
+    if (!items.length) return '';
+    return '<details class="jb-panel jb-wide" id="gfDefs"><summary>What each row counts <span class="jb-count">' + items.length + '</span></summary><dl>'
+      + items.map(function (r) { return '<dt>' + esc(r.row) + '</dt><dd>' + esc(r.what) + '</dd>'; }).join('') + '</dl></details>';
+  }
+
+  function render() {
+    const d = doc;
+    $('gfDecks').innerHTML = (d.decks || []).map(function (s) {
+      return '<a class="jb-tab' + (s === d.slug ? ' is-on' : '') + '" data-gf-deck="' + esc(s) + '" href="goldfish.html?deck=' + encodeURIComponent(s) + '">' + esc(s) + '</a>'; }).join('');
+    if (d.absent) {
+      $('gfAt').textContent = d.slug || '';
+      $('gfPage').innerHTML = '<p class="jb-absent">' + esc(d.absent) + '</p>';
+      return;
+    }
+    const r = d.reading || {};
+    $('gfAt').innerHTML = esc(d.slug) + ' · list ' + esc(short(r.decklist_sha256)) + ' · ' + (r.iterations || '–') + ' games · model ' + esc(short(r.model_version))
+      + (r.stale_model ? ' <span class="jb-chip jb-stale" id="gfStaleModel">read on an older model</span>' : '')
+      + (r.stale_list ? ' <span class="jb-chip jb-stale" id="gfStaleList">read on an older list</span>' : '');
+    const kpis = d.kpis || [], heads = kpis.filter(function (k) { return k.row; }).slice(0, 2);
+    const all = kpis.concat(d.guardrails || []);
+    $('gfPage').innerHTML =
+      '<section class="gf-head">' + kpis.slice(0, 2).map(function (k) { return kpi(k, true); }).join('') + '</section>'
+      + (kpis.length > 2 ? '<section class="gf-rest">' + kpis.slice(2).map(function (k) { return kpi(k, false); }).join('') + '</section>' : '')
+      + guardrails(d.guardrails || [])
+      + stress(d.stress || [], heads)
+      + experiments(d.experiments || { theses: [], runs: [] }, all, heads)
+      + definitions(all);
+  }
+
+  function showAbsent(msg) {
+    $('gfAbsent').hidden = false;
+    $('gfAbsent').innerHTML = '<p><b>This page is local only.</b> It reads each deck\'s goldfish profile through <code>manamap serve</code>.</p>'
+      + '<p class="jb-dim">' + esc(msg) + '</p>';
+    $('gfAt').textContent = 'not connected';
+  }
+
+  function load() {
+    const slug = slugNow();
+    return Api.call('goldfish', slug ? { slug: slug } : {}).then(function (d) {
+      // No deck named: go to the first that declares a profile.
+      if (!slug && d.decks && d.decks.length && !d.kpis) return Api.call('goldfish', { slug: d.decks[0] });
+      return d;
+    }).then(function (d) { doc = d; col = null; render(); })
+      .catch(function (e) { showAbsent(e.message); });
+  }
+
+  document.addEventListener('change', function (e) {
+    const s = e.target.closest && e.target.closest('[data-gf-pick]');
+    if (!s || !doc) return;
+    const heads = (doc.kpis || []).filter(function (k) { return k.row; }).slice(0, 2).map(function (k) { return k.row; });
+    col = (col || heads).slice();
+    col[+s.getAttribute('data-gf-pick')] = s.value;
+    render();
+  });
+
+  Api.probe().then(function (ok) {
+    if (!ok || !Api.has('goldfish')) {
+      showAbsent(ok ? 'this server predates the page — restart `manamap serve`' : (Api.reason || 'no local server — run `manamap serve`'));
+      return;
+    }
+    load();
+  });
+
+  window.GoldfishPage = { get data() { return doc; } };
+})();

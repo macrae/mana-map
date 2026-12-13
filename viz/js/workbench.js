@@ -456,6 +456,7 @@
       + (info && info.lead ? ' title="' + esc(info.lead) + '"' : '') + '>' + title + '</a></h3>';
     var links = '<nav class="wb-links">'
       + '<a href="map.html?deck=' + slug + '">On the map</a>'
+      + '<a class="wb-goldfish" href="goldfish.html?deck=' + slug + '">Goldfish</a>'
       + moxfieldLink(e) + deckcheckLink(e)
       + actions(e)
       + '</nav>';

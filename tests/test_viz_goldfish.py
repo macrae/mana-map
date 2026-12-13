@@ -1,0 +1,128 @@
+"""Browser behaviour: the goldfish page (viz/goldfish.html?deck=<slug>, local only).
+
+The static test server has no API, so `/api/goldfish` is answered here with a document of
+the shape `experiments.dashboard` returns. The page must draw what it holds, compute
+nothing, and show an absent figure as absent.
+"""
+from __future__ import annotations
+import pytest
+from kit.browser import open_page
+
+pytestmark = pytest.mark.browser
+
+
+def _cell(rate, n=4000):
+    return {"rate": rate, "ci95": [rate - .01, rate + .01], "n": n}
+
+
+def _row(name, d, verdict, base=.5):
+    return {"tier": "primary", "row": name, "champion": base, "branch": base + d, "delta": d,
+            "mde": .03, "ci95_diff": [d - .02, d + .02], "verdict": verdict}
+
+
+GATE, WIN, HAND = "4+ power on board by T4", "killed by T8", "mulliganed"
+
+
+def _deck(slug):
+    run = {"at": "2026-12-12", "branch": None, "iterations": 4000, "group": None}
+    return {
+        "slug": slug, "decks": ["alpha", "beta"],
+        "reading": {"decklist_sha256": "a" * 64, "model_version": "m1", "iterations": 10000,
+                    "stale_model": True, "stale_list": False},
+        "kpis": [
+            {"tier": "primary", "name": "the gate", "row": GATE, "why": "sets up the win",
+             "unit": "rate", "better_is": "higher", "what": "four power out", "turn": "4",
+             **_cell(.41), "curve": [{"turn": str(t), **_cell(t / 10)} for t in range(1, 11)]},
+            {"tier": "secondary", "name": "the win", "row": WIN, "why": "w", "unit": "rate",
+             "better_is": "higher", "what": "dead by eight", "turn": "8",
+             "absent": "not in the reading on disk"},
+            {"tier": "secondary", "name": "commander damage", "row": None, "why": "w",
+             "absent": "no goldfish row reads it"}],
+        "guardrails": [
+            {"tier": "guardrail", "row": HAND, "why": "a bad keep", "unit": "rate",
+             "better_is": "lower", "what": "took a mulligan", "turn": None, **_cell(.22)}],
+        "stress": [
+            {"label": "wipe before turn 6", "why": "wipes ended games",
+             "run": dict(run, n=2, kind="stress", stale=True, landed={"landed_share": .93},
+                         rows=[_row(GATE, 0.0, "noise"), _row(WIN, -.39, "worse")])},
+            {"label": "counterspell on Approach", "why": "the stack", "run": None,
+             "absent": "no run logged"}],
+        "experiments": {
+            "theses": [{"id": "wide", "question": "What if it went wide?", "state": "open",
+                        "row": None, "why": None, "runs": 1}],
+            "runs": [dict(run, n=1, kind="try", label="A -> B", thesis="wide", group="tokens",
+                          stale=False, rows=[_row(GATE, .05, "better"), _row(HAND, .02, "worse")]),
+                     dict(run, n=2, kind="stress", label="wipe before turn 6", thesis=None,
+                          stale=True, rows=[_row(WIN, -.39, "worse")])]},
+    }
+
+
+def _api(args):
+    slug = (args or {}).get("slug")
+    if not slug:
+        return {"decks": ["alpha", "beta"]}
+    if slug == "beta":
+        return {"slug": "beta", "decks": ["alpha", "beta"],
+                "absent": "beta declares no profile"}
+    return _deck(slug)
+
+
+def _open(browser, viz_server, query=""):
+    page = open_page(browser, viz_server, "goldfish.html" + query,
+                     viewport={"width": 1440, "height": 1200}, api={"goldfish": _api})
+    page.wait_for_function("() => window.GoldfishPage && GoldfishPage.data", timeout=15_000)
+    return page
+
+
+def test_the_page_draws_one_decks_profile_as_the_server_sent_it(browser, viz_server):
+    """PROVED RED by drawing an absent KPI as a figure of zero."""
+    page = _open(browser, viz_server)          # no deck named: the first profiled deck
+    try:
+        assert page.evaluate("() => GoldfishPage.data.slug") == "alpha"
+        assert page.locator("[data-gf-kpi]").count() == 3
+        gate = page.locator(f"[data-gf-kpi='{GATE}']")
+        assert "41.0%" in gate.inner_text()
+        assert gate.locator("svg.gf-curve").get_attribute("data-points") == "10"
+        assert gate.locator("circle.gf-mark").count() == 1
+        win = page.locator(f"[data-gf-kpi='{WIN}']")
+        assert "absent" in win.inner_text() and "%" not in win.inner_text()
+        assert win.locator("svg").count() == 0
+        guard = page.locator(f"[data-gf-guard='{HAND}']")
+        assert "22.0%" in guard.inner_text() and "lower is better" in guard.inner_text()
+        assert guard.locator("svg").count() == 0          # one figure a game: no curve
+        assert page.locator("#gfStaleModel").count() == 1 and page.locator("#gfStaleList").count() == 0
+        assert page.errors == []
+    finally:
+        page.close()
+
+
+def test_hits_and_runs_are_read_on_the_gate_and_the_win_and_any_row_can_be_picked(browser, viz_server):
+    """PROVED RED by ignoring the row picker."""
+    page = _open(browser, viz_server, "?deck=alpha")
+    try:
+        hit = page.locator("[data-gf-hit='wipe before turn 6']")
+        assert hit.locator("svg.gf-pair").count() == 2 and hit.locator("svg.jb-worse").count() == 1
+        assert "93% of games" in hit.inner_text() and "older model" in hit.inner_text()
+        assert "no run logged" in page.locator("[data-gf-hit='counterspell on Approach']").inner_text()
+        tried = page.locator("[data-gf-run='1']")
+        assert tried.locator("svg.jb-better").count() == 1 and "not read" in tried.inner_text()
+        assert page.locator("[data-gf-thesis='wide']").count() == 1
+        page.select_option("[data-gf-pick='1']", HAND)     # the second column: a guardrail
+        page.wait_for_function("() => document.querySelectorAll(\"[data-gf-run='1'] svg.jb-forest\").length === 2")
+        assert page.locator("[data-gf-run='1'] svg.jb-worse").count() == 1
+        assert page.errors == []
+    finally:
+        page.close()
+
+
+def test_a_deck_with_no_profile_says_so_and_the_switcher_still_works(browser, viz_server):
+    page = _open(browser, viz_server, "?deck=beta")
+    try:
+        assert "declares no profile" in page.locator("#gfPage").inner_text()
+        assert page.locator("[data-gf-kpi]").count() == 0
+        assert page.locator("[data-gf-deck]").count() == 2
+        page.click("[data-gf-deck='alpha']")
+        page.wait_for_function("() => document.querySelectorAll('[data-gf-kpi]').length === 3")
+        assert page.errors == []
+    finally:
+        page.close()

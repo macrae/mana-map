@@ -74,6 +74,10 @@ window.Shell = (function () {
     // verb: the place you read the pile you are about to cut.
     { id: 'curate', href: 'library.html', label: 'Curate',
       hint: 'read the library across piles, and prune it' },
+    // LOCAL ONLY (2026-12-12): one deck's goldfish profile, by turn, under its declared
+    // hits and across its logged experiments. Reads `manamap serve`.
+    { id: 'goldfish', href: 'goldfish.html', label: 'Goldfish', local: true,
+      hint: 'local only: a deck\'s gate, win, guardrails, stress tests and experiments' },
     // LOCAL ONLY (roadmap Epic 8): the diagnostics board reads `manamap serve`, and
     // the public site never ships it, so the link shows only on this machine.
     { id: 'jarvis', href: 'jarvis.html', label: 'Jarvis', appendix: true, local: true,
@@ -546,6 +550,7 @@ window.Shell = (function () {
     if (file === 'spaces.html') return 'spaces';
     if (file === 'library.html') return 'curate';
     if (file === 'jarvis.html') return 'jarvis';
+    if (file === 'goldfish.html') return 'goldfish';
     return 'other';
   }
 

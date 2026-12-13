@@ -1,0 +1,103 @@
+/* GOLDFISH CHARTS (2026-12-12): the three small SVG marks the goldfish page and the
+ * Jarvis board's panel share. Each draws exactly the figures it is handed: a point with
+ * its interval, a by-turn line with its interval band, two points joined. Nothing here
+ * computes a statistic. */
+window.GfCharts = (function () {
+  'use strict';
+  const esc = function (s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  };
+  /* A share prints as a percentage, a mean as a number. `unit` is the registry's
+   * ("rate" | "mean"); without one, a value under 1.5 is read as a share. */
+  const isRate = function (v, unit) { return unit ? unit === 'rate' : Math.abs(v) < 1.5; };
+  const fig = function (v, unit) {
+    if (v == null) return '–';
+    return isRate(v, unit) ? (100 * v).toFixed(1) + '%' : v.toFixed(2);
+  };
+  const dfig = function (v, ref, unit) {
+    if (v == null) return '–';
+    return (v > 0 ? '+' : '') + (isRate(ref == null ? v : ref, unit) ? (100 * v).toFixed(1) + ' pts' : v.toFixed(2));
+  };
+
+  /* One run on one row: zero at the centre, the 95% interval as a line, the paired
+   * difference as a dot. `span` is the column's half-width in the row's own units. */
+  function forest(r, span, unit) {
+    const W = 150, H = 14, x = function (v) { return W / 2 + (v / span) * (W / 2 - 4); };
+    if (!r || r.delta == null) return '<span class="jb-dim">not read</span>';
+    const ci = r.ci95_diff || [r.delta, r.delta];
+    return '<svg class="jb-forest jb-' + esc(r.verdict || 'noise') + '" width="' + W + '" height="' + H + '">'
+      + '<line class="jb-zero" x1="' + W / 2 + '" x2="' + W / 2 + '" y1="0" y2="' + H + '"/>'
+      + '<line class="jb-ci" x1="' + x(ci[0]).toFixed(1) + '" x2="' + x(ci[1]).toFixed(1) + '" y1="' + H / 2 + '" y2="' + H / 2 + '"/>'
+      + '<circle cx="' + x(r.delta).toFixed(1) + '" cy="' + H / 2 + '" r="3"/></svg>'
+      + '<span class="jb-lift jb-' + esc(r.verdict || 'noise') + '">' + dfig(r.delta, r.champion, unit) + '</span>';
+  }
+
+  /* A row by turn: `points` = [{turn, rate, ci95}], the line through every turn the
+   * server sent, its interval as a band, the row's own turn marked. `o.spark` draws the
+   * line alone, small, for a table cell. A share is drawn on 0..100%. */
+  function curve(points, o) {
+    o = o || {};
+    if (!points || !points.length) return '';
+    const W = o.spark ? 90 : (o.big ? 420 : 240), H = o.spark ? 18 : (o.big ? 120 : 84);
+    const padL = o.spark ? 1 : 4, padR = o.spark ? 1 : 30, padT = o.spark ? 2 : 6, padB = o.spark ? 2 : 14;
+    const turns = points.map(function (p) { return +p.turn; });
+    const t0 = Math.min.apply(null, turns), t1 = Math.max.apply(null, turns);
+    let top = 0;
+    points.forEach(function (p) { top = Math.max(top, p.rate, p.ci95 ? p.ci95[1] : 0); });
+    const rate = o.unit ? o.unit === 'rate' : top <= 1;
+    const yMax = rate ? 1 : (top || 1);
+    const x = function (t) { return padL + (t1 === t0 ? 0.5 : (t - t0) / (t1 - t0)) * (W - padL - padR); };
+    const y = function (v) { return padT + (1 - Math.min(v, yMax) / yMax) * (H - padT - padB); };
+    const xy = function (t, v) { return x(t).toFixed(1) + ',' + y(v).toFixed(1); };
+    const line = points.map(function (p) { return xy(+p.turn, p.rate); }).join(' ');
+    let out = '<svg class="gf-curve' + (o.spark ? ' gf-spark' : '') + '" width="' + W + '" height="' + H
+      + '" data-points="' + points.length + '">';
+    if (!o.spark) {
+      const band = points.filter(function (p) { return p.ci95; });
+      if (band.length > 1) {
+        out += '<polygon class="gf-band" points="'
+          + band.map(function (p) { return xy(+p.turn, p.ci95[1]); }).join(' ') + ' '
+          + band.slice().reverse().map(function (p) { return xy(+p.turn, p.ci95[0]); }).join(' ') + '"/>';
+      }
+      out += '<line class="gf-axis" x1="' + padL + '" x2="' + (W - padR) + '" y1="' + (H - padB) + '" y2="' + (H - padB) + '"/>';
+      // The end ticks give way to the marked turn's own label when they would collide.
+      const far = function (t) { return o.mark == null || Math.abs(x(t) - x(+o.mark)) > 22; };
+      out += (far(t0) ? '<text class="gf-tick" x="' + x(t0) + '" y="' + (H - 2) + '">T' + t0 + '</text>' : '')
+        + (far(t1) ? '<text class="gf-tick" text-anchor="end" x="' + x(t1) + '" y="' + (H - 2) + '">T' + t1 + '</text>' : '');
+    }
+    out += '<polyline class="gf-line" points="' + line + '"/>';
+    const at = points.find(function (p) { return o.mark != null && +p.turn === +o.mark; });
+    if (at) {
+      out += '<circle class="gf-mark" cx="' + x(+at.turn).toFixed(1) + '" cy="' + y(at.rate).toFixed(1) + '" r="' + (o.spark ? 2 : 3.2) + '"/>';
+      if (!o.spark) {
+        out += '<text class="gf-tick gf-mark-t" text-anchor="middle" x="' + x(+at.turn).toFixed(1) + '" y="' + (H - 2) + '">T' + at.turn + '</text>';
+      }
+    }
+    if (!o.spark) {
+      const last = points[points.length - 1];
+      out += '<text class="gf-tick" x="' + (W - padR + 3) + '" y="' + (y(last.rate) + 3).toFixed(1) + '">' + fig(last.rate, rate ? 'rate' : 'mean') + '</text>';
+    }
+    return out + '</svg>';
+  }
+
+  /* Clean against hit on one row: both on the row's own scale (a share on 0..100%),
+   * joined; the hollow dot is the clean list, the filled one the list under the hit. */
+  function pair(r, unit, top) {
+    if (!r || r.delta == null) return '<span class="jb-dim">not read</span>';
+    const W = 150, H = 14;
+    const rate = isRate(Math.max(r.champion, r.branch), unit);
+    const max = rate ? 1 : (top || Math.max(r.champion, r.branch) || 1);
+    const x = function (v) { return 4 + (Math.min(v, max) / max) * (W - 8); };
+    return '<svg class="gf-pair jb-' + esc(r.verdict || 'noise') + '" width="' + W + '" height="' + H + '">'
+      + '<line class="gf-axis" x1="4" x2="' + (W - 4) + '" y1="' + H / 2 + '" y2="' + H / 2 + '"/>'
+      + '<line class="jb-ci" x1="' + x(r.champion).toFixed(1) + '" x2="' + x(r.branch).toFixed(1) + '" y1="' + H / 2 + '" y2="' + H / 2 + '"/>'
+      + '<circle class="gf-clean" cx="' + x(r.champion).toFixed(1) + '" cy="' + H / 2 + '" r="3"/>'
+      + '<circle cx="' + x(r.branch).toFixed(1) + '" cy="' + H / 2 + '" r="3"/></svg>'
+      + '<span class="gf-pair-say">' + fig(r.champion, rate ? 'rate' : 'mean') + ' → <b class="jb-lift jb-' + esc(r.verdict || 'noise') + '">'
+      + fig(r.branch, rate ? 'rate' : 'mean') + '</b></span>';
+  }
+
+  return { esc: esc, fig: fig, dfig: dfig, forest: forest, curve: curve, pair: pair };
+})();
