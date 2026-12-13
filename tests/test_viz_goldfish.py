@@ -50,7 +50,13 @@ def _deck(slug):
                          rows=[_row(GATE, 0.0, "noise"), _row(WIN, -.39, "worse"),
                                _row(ROUTES[0], -.3, "worse", base=.45)]),
              "sweep": [{"turn": t, "n": 2 + t, "stale": False, "landed": None,
-                        "rows": [_row(WIN, -t / 20, "worse")]} for t in (4, 5, 6, 7)]},
+                        "rows": [_row(WIN, -t / 20, "worse")]} for t in (4, 5, 6, 7)],
+             "answered": {"left": {"n": 9, "stale": False, "landed": {"answered_share": .04},
+                                   "rows": [_row(WIN, -.36, "worse")]},
+                          "held": None}},
+            {"label": "blockers from turn 5", "why": "nothing blocks", "standard": True,
+             "run": dict(run, n=3, kind="stress", stale=False, landed={"landed_share": .99},
+                         rows=[_row(WIN, -.2, "worse")])},
             {"label": "counterspell on Approach", "why": "the stack", "run": None,
              "absent": "no run logged"}],
         "routes": {"rows": [{"tier": "route", "row": r, "unit": "rate", "turn": "8", **_cell(v)}
@@ -97,7 +103,12 @@ def _fleet():
                 "win": {"tier": "secondary", "name": "the win it sets up", "row": WIN, "unit": "rate", **_cell(win)},
                 "others": [], "profile_rows": [GATE, WIN] if slug == "alpha" else [GATE],
                 "routes": [{"row": r, **_cell(v)} for r, v in zip(ROUTES, (win - .1, .1, 0.0))],
-                "hits": [_hit("wipe", "wipe before turn 6", 0.0, -.40),
+                "hits": [dict(_hit("wipe", "wipe before turn 6", 0.0, -.40),
+                              answered={"left": {"share": .04, "stale": False, "gate": None,
+                                                 "win": _row(WIN, -.36, "worse")},
+                                        "held": {"share": .11, "stale": False, "gate": None,
+                                                 "win": _row(WIN, -.30, "worse")}}),
+                         _hit("blockers", "blockers from turn 5", 0.0, -.20),
                          _hit("counterspell", "counterspell on Approach", 0.0, -.33, .7)],
                 "read": ({"headline": slug + " leads with its gate.", "current": True, "reviewed": slug != "beta",
                           "open_questions": [{"question": "What if it went wide?", "settled_by": "thesis"},
@@ -348,6 +359,27 @@ def test_with_no_deck_every_deck_is_read_side_by_side_and_a_tab_drills_in(browse
         assert page.evaluate("() => window.__same") == 1 and "deck=alpha" in page.url
         page.go_back()
         page.wait_for_function("() => GoldfishPage.data.fleet === true")
+        assert page.errors == []
+    finally:
+        page.close()
+
+
+def test_a_hit_answered_and_the_blocker_every_deck_takes_are_drawn_as_sent(browser, viz_server):
+    """PROVED RED by leaving the answered runs out of the stress table."""
+    page = _open(browser, viz_server, "?deck=alpha")
+    try:
+        ans = page.locator("[data-gf-answer='wipe before turn 6']")
+        left = ans.locator("[data-gf-answered='left']").inner_text()
+        assert "4.0%" in left and "-36.0 pts" in left
+        assert "no run logged" in ans.inner_text()                      # held: absent, not zero
+        assert page.locator("[data-gf-hit='blockers from turn 5'] [data-gf-standard]").count() == 1
+        assert page.locator("[data-gf-answer]").count() == 1            # only the hit that has them
+        page.goto(page.url.split("?")[0])
+        page.wait_for_function("() => GoldfishPage.data && GoldfishPage.data.fleet === true")
+        row = page.locator("#gfFleetStress [data-gf-fleet-deck='alpha']")
+        assert row.locator("[data-gf-fleet-hit='blockers']").count() == 1
+        said = row.locator("[data-gf-fleet-answered]").inner_text()
+        assert "-36.0 pts" in said and "-30.0 pts" in said and "11.0%" in said
         assert page.errors == []
     finally:
         page.close()

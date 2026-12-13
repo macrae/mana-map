@@ -1721,6 +1721,9 @@ def add_pilot_parser(subparsers):
             cmd.add_argument("--sweep", default=None, metavar="TURNS",
                              help="run each hit at every one of these turns instead of its "
                                   "declared one: '4-8' or '4,6,8' (the page draws the cost by turn)")
+            cmd.add_argument("--unanswered", action="store_true",
+                             help="skip the answered runs (each wipe and removal is also run "
+                                  "answered, from what the turn left and when held up)")
         if name == "experiments":
             cmd.add_argument("--json", action="store_true", dest="as_json")
             cmd.add_argument("--rows", action="store_true", help="list every goldfish row")

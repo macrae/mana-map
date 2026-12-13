@@ -43,7 +43,12 @@ def test_a_run_is_logged_under_its_thesis_and_read_on_the_thesis_row(bench_copy)
            "--group", "yard hate")
     _pilot(bench_copy, "stress", SLUG, "--iterations", "300")
     _pilot(bench_copy, "stress", SLUG, "--iterations", "300", "--no-log")
-    opened, tagged, bare = _log(bench_copy)
+    opened, *runs = _log(bench_copy)
+    # each stress run logs the declared hit and the blocker every deck takes
+    assert sorted({r["label"] for r in runs}) == ["blockers from turn 5",
+                                                  "graveyard exile before turn 5"]
+    exile = [r for r in runs if r["label"].startswith("graveyard")]
+    tagged, bare = exile
     assert opened["type"] == "thesis" and opened["id"] == "wheel-win"
     assert (tagged["thesis"], tagged["group"], tagged["n"]) == ("wheel-win", "yard hate", 1)
     assert tagged["iterations"] == 300 and tagged["model_version"] and tagged["decklist_sha256"]
@@ -54,7 +59,7 @@ def test_a_run_is_logged_under_its_thesis_and_read_on_the_thesis_row(bench_copy)
     out = json.loads(_pilot(bench_copy, "experiments", SLUG, "--json"))
     assert [t["id"] for t in out["theses"]] == ["wheel-win"]
     assert out["theses"][0]["groups"][0]["name"] == "yard hate"
-    assert [r["n"] for r in out["untagged"]] == [2]
+    assert [r["n"] for r in out["untagged"]] == [3, 4]
     said = _pilot(bench_copy, "experiments", SLUG)
     assert "THESIS wheel-win (open)" in said and "GROUP yard hate" in said
     assert "OK" in _pilot(bench_copy, "validate-experiments", SLUG)
@@ -218,7 +223,9 @@ def test_the_dashboard_is_the_profile_joined_to_the_reading_and_the_log(bench_co
     (guard,) = d["guardrails"]
     assert (guard["rate"], guard["better_is"], guard["why"]) == (.2, "lower", "bad keeps")
     assert "curve" not in guard                      # one figure a game
-    exile, removal = d["stress"]
+    exile, removal, blockers = d["stress"]
+    assert blockers["standard"] and blockers["kind"] == "blockers" and blockers["run"] is None
+    assert not exile["standard"]
     assert exile["run"]["landed"] == {"landed_share": .9} and exile["run"]["rows"][0]["delta"] == -1
     assert removal["run"] is None and "not in this list" in removal["absent"]
     assert d["reading"]["stale_model"] and d["reading"]["stale_list"]
@@ -298,7 +305,8 @@ def test_the_all_decks_view_reads_each_deck_on_its_own_rows_and_shares_only_what
     assert (one["gate"]["rate"], one["win"]["rate"]) == (.4, .5)
     assert (two["gate"]["rate"], two["win"]["rate"]) == (.6, .7)
     assert one["bracket"]["group"] and "sleeved" in one
-    (hit,) = one["hits"]
+    hit, blk = one["hits"]
+    assert blk["kind"] == "blockers" and "absent" in blk
     assert hit["landed_share"] == .9 and hit["win"]["delta"] == -.3 and hit["gate"]["delta"] == 0.0
     assert "absent" in two["hits"][0] and "win" not in two["hits"][0]
     shared = {s["row"]: s for s in out["shared"]}

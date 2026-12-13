@@ -1238,6 +1238,18 @@ def _stress_landed(rows, stress):
     n = len(rows)
     if not n or not stress:
         return None
+    out = _stress_landed_kind(rows, stress)
+    if out is not None and stress[0].get("answered"):
+        from collections import Counter as _C
+        by = _C(r["stress_answered_by"] for r in rows if r.get("stress_answered_by"))
+        out["answered_share"] = round(sum(1 for r in rows
+                                          if r.get("stress_answered_turn") is not None) / n, 4)
+        out["answered_by"] = [[name, k] for name, k in sorted(by.items(), key=lambda x: (-x[1], x[0]))]
+    return out
+
+
+def _stress_landed_kind(rows, stress):
+    n = len(rows)
     kind = stress[0].get("kind")
     if kind == "graveyard_exile":
         took = sorted(r.get("stress_exiled") or 0 for r in rows)
@@ -1255,6 +1267,14 @@ def _stress_landed(rows, stress):
                 "cards_mean": round(cards / n, 2), "tokens_mean": round(tokens / n, 2),
                 "commander_share": round(sum(1 for r in rows
                                              if r.get("stress_removed_turn") is not None) / n, 4)}
+    if kind == "blockers":
+        blocks = sorted(r.get("stress_blocks") or 0 for r in rows)
+        dmg = sum(r.get("stress_blocked_damage") or 0 for r in rows)
+        return {"what": "our biggest attacker chump-blocked, once a turn",
+                "landed_share": round(sum(1 for b in blocks if b) / n, 4),
+                "blocks": {"mean": round(sum(blocks) / n, 2), "median": blocks[n // 2],
+                           "min": blocks[0], "max": blocks[-1]},
+                "damage_absorbed_mean": round(dmg / n, 1)}
     if kind == "commander_removal":
         hit = sorted(r["stress_removed_turn"] for r in rows
                      if r.get("stress_removed_turn") is not None)

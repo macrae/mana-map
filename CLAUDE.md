@@ -159,9 +159,11 @@ manamap pilot stress <slug>                 # the deck's declared stress tests: 
                               # (`kpis` tiers, `guardrails`, `stress` in goldfish_targets.json). Runnable
                               # today: graveyard_exile, commander_removal, wipe, permanent_removal (one named
                               # permanent), counterspell (one named spell; today only Approach's cast sites
-                              # can take it). Nothing is cast in response; a target the model cannot hit
+                              # can take it). Unanswered unless the run says answered; a target the model cannot hit
                               # faithfully is named NOT RUNNABLE with the reason. `--sweep 4-8` runs each
-                              # hit at every turn in the range (when is the deck most exposed)
+                              # hit at every turn in the range (when is the deck most exposed). Every deck
+                              # also takes a BLOCKER (one chump a turn from T5), and each wipe and removal
+                              # is run answered too: from what the turn left, and held up (a ceiling)
 manamap pilot experiments <slug>            # the goldfish experiment log: the pinned list's gate and win, then
                               # every logged run by thesis and group (`goldfish_log.jsonl`, append-only;
                               # `stress` writes one per hit; `try` and `net-change --write` only with

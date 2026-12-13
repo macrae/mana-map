@@ -119,7 +119,17 @@ window.GoldfishFleet = (function () {
   // ── 3. Under pressure: each declared hit on the deck's own win (or gate) ──
   function pressure(rows) {
     const live = rows.filter(function (r) { return !r.absent; });
-    const kinds = [{ kind: 'wipe', say: 'a wipe' }, { kind: 'commander_removal', say: 'commander removal' }];
+    const kinds = [{ kind: 'wipe', say: 'a wipe' }, { kind: 'commander_removal', say: 'commander removal' },
+                   { kind: 'blockers', say: 'a blocker each turn' }];
+    const ans = function (h, k) {
+      if (!h.answered) return '';
+      return '<div class="jb-dim" data-gf-fleet-answered>answered: ' + ['left', 'held'].map(function (m) {
+        const a = h.answered[m];
+        const c = a && a[state.on];
+        return (m === 'left' ? 'from what was left ' : 'held up ')
+          + (c && c.delta != null ? C.dfig(c.delta, c.champion, k && k.unit) : '–')
+          + (a && a.share != null ? ' (' + C.fig(a.share, 'rate') + ')' : ''); }).join(' · ') + '</div>';
+    };
     const cell = function (h, r) {
       if (!h) return '<td class="jb-dim">not declared</td>';
       const k = state.on === 'gate' ? r.gate : r.win, c = h[state.on];
@@ -127,12 +137,12 @@ window.GoldfishFleet = (function () {
       return '<td class="jb-forest-cell" data-gf-fleet-hit="' + esc(h.kind) + '"><div class="jb-dim">' + esc(h.label)
         + (h.stale ? ' <span class="jb-chip jb-stale">older model</span>' : '') + '</div>'
         + (c ? C.pair(c, k && k.unit) : '<span class="jb-dim">the run did not read it</span>')
-        + (h.landed_share != null ? '<div class="jb-dim">landed in ' + C.fig(h.landed_share, 'rate') + ' of games</div>' : '') + '</td>';
+        + (h.landed_share != null ? '<div class="jb-dim">landed in ' + C.fig(h.landed_share, 'rate') + ' of games</div>' : '') + ans(h, k) + '</td>';
     };
     const toggle = '<span class="gf-fl-on">read on <button class="jb-tab' + (state.on === 'win' ? ' is-on' : '') + '" data-gf-on="win">its win</button>'
       + '<button class="jb-tab' + (state.on === 'gate' ? ' is-on' : '') + '" data-gf-on="gate">its gate</button></span>';
     return '<section class="jb-panel jb-wide" id="gfFleetStress"><h2>Under pressure <span class="jb-count">'
-      + 'one scripted hit on the same seeds, read on the deck\'s own row; nothing is cast in response, and each hit lands on its own turn</span></h2>'
+      + 'one scripted hit on the same seeds, read on the deck\'s own row; unanswered unless it says answered, and each hit lands on its own turn</span></h2>'
       + toggle + '<table class="jb-table"><thead><tr><th>deck</th>'
       + kinds.map(function (k) { return '<th>' + esc(k.say) + '<br><span class="jb-dim">clean ○ against hit ●</span></th>'; }).join('')
       + '<th>its own hits</th></tr></thead><tbody>'

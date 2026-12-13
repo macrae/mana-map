@@ -157,6 +157,26 @@ nobody blocks in the goldfish, a deck whose kill is all combat has the clock mos
 sweep runs the same hit at each turn of the range, one paired run per turn, all logged, and the
 goldfish page draws the cost on the gate and the win by the turn the hit lands.
 
+**A blocker, on every deck (2026-12-13).** Nothing blocks in the goldfish, so every profiled
+deck takes one standard hit beside its own: from turn five, one chump a turn on our biggest
+attacker in the first combat. Its attack triggers fire; it deals no damage to the player and no
+commander damage, except what its own printed trample carries over a 1/1. Trample another card
+grants is not read, so that attacker is stopped: a floor on a deck that grants trample. It is
+the first measure of board quality the goldfish has, and like every hit it is authored: how
+much of the clock rests on nothing blocking, never how often a table blocks. First read (2,000
+games): one chump a turn takes Sharknado's commander kill by T8 from 93% to 31%, Edgar's kill by
+T8 from 57% to 38%, and Heliod's kill by T10 from 65% to 62%.
+
+**A hit answered (2026-12-13).** Each wipe, commander removal and permanent removal also runs
+twice more: answered when an answer is in hand and affordable from what the turn left untapped,
+and when held up (all the deck's mana, the turn's mana a pilot would hold back not charged).
+Unanswered is the floor and held up the ceiling. An answer is an instant or flash spell
+(`goldfish_profiles.answer_profile`, corpus sweep 2026-12-13: 319 board answers, 64 one-target
+answers): creatures or permanents made indestructible, phased out, or the spell countered answer
+both; hexproof, indestructible, shroud or protection on one target, or the spell redirected,
+answer a removal. The answer is spent and the hit is not dealt again. Battlefield answers
+(Selfless Spirit, Swiftfoot Boots, Lightning Greaves) are not read.
+
 The hit is authored. "Graveyard exile before turn 4" is a condition the pilot chose, so
 the result is how the deck takes that hit, never how often a table deals it; the report
 also prints what the hit actually took, because a hit that found an empty graveyard cost

@@ -412,7 +412,7 @@ GUARDRAIL_MAX = 4
 STRESS_MAX = 3
 #: kind -> what it must name: the turn it lands, or the card (or kind of card) it hits.
 STRESS_KINDS = {"wipe": "turn", "commander_removal": "turn", "graveyard_exile": "turn",
-                "counterspell": "target", "permanent_removal": "target"}
+                "counterspell": "target", "permanent_removal": "target", "blockers": "turn"}
 
 
 def _kpi_reading(base):

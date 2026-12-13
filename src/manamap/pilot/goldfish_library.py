@@ -33,6 +33,7 @@ from manamap.pilot.common import (
     deck_dir, deck_file, front_field, load_deck_cards)
 
 from manamap.pilot.goldfish_profiles import (
+    answer_profile,
     no_max_hand,
     discard_to_top,
     draw_trigger_doubler,
@@ -279,6 +280,8 @@ def classify(card, pool=None):
         # CONVOKE (2026-11-24): each creature tapped pays {1} -- Lethal Scheme, Clever
         # Concealment. Read by the interaction-affordable check, summoning-sick bodies included.
         "convoke": bool(re.search(r"(?:^|\n|\s)Convoke\b", card.get("oracle_text") or "")),
+        # What it answers when a stress test is run answered (2026-12-13): "wipe", "target".
+        "answers": answer_profile(card),
         # Costed sacrifices that drain or draw, Anje's Blood, Mentor's paid draw (2026-11-24).
         "costed_sac": costed_sac_profile(card),
         "blood_arrival": blood_arrival_profile(card),

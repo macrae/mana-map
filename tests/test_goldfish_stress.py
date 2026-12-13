@@ -103,7 +103,13 @@ def test_the_command_reads_each_hit_on_the_decks_own_rows(bench_copy):
                      {"kind": "counterspell", "target": "Windfall", "why": "the engine"},
                      {"kind": "wipe", "turn": 6, "why": "wide board"}])
     out = json.loads(_stress(bench_copy, "--json"))
-    exile, spell, wipe = out["tests"]
+    by = {t["label"]: t for t in out["tests"]}
+    exile, spell, wipe = (by["graveyard exile before turn 5"], by["counterspell on Windfall"],
+                          by["wipe before turn 6"])
+    assert by["blockers from turn 5"]["runnable"]              # the hit every deck takes
+    for m in ("left", "held"):                                 # the wipe, answered
+        ans = [t for t in out["tests"] if t["hit"].get("answered") == m]
+        assert len(ans) == 1 and ans[0]["hit"]["kind"] == "wipe"
     assert exile["runnable"] and exile["landed"]["max"] > 0
     # the deck's win has no row, so its kill is split by route at T8
     assert [(r["tier"], r["row"]) for r in exile["rows"]] == [
@@ -127,7 +133,9 @@ def test_a_sweep_runs_each_hit_at_every_turn_and_the_page_reads_it_by_turn(bench
                    {"name": "win", "why": "w", "row": "killed by T10"}],
              stress=[{"kind": "graveyard_exile", "turn": 5, "why": "the wheels come back"}])
     out = json.loads(_stress(bench_copy, "--json", "--sweep", "3-6"))
-    assert [t["hit"]["turn"] for t in out["tests"]] == [3, 4, 5, 6]
+    assert [t["hit"]["turn"] for t in out["tests"]
+            if t["hit"]["kind"] == "graveyard_exile"] == [3, 4, 5, 6]
+    assert not any(t["hit"].get("answered") for t in out["tests"])   # a sweep is unanswered
     assert [t["label"] for t in out["tests"]][0] == "graveyard exile before turn 3"
     assert [r["row"] for r in out["tests"][0]["rows"]][-3:] == net_change.ROUTE_LABELS["10"]
     env = dict(os.environ, MANAMAP_DATA_DIR=str(bench_copy), MANAMAP_NO_DAEMON="1")
@@ -135,7 +143,8 @@ def test_a_sweep_runs_each_hit_at_every_turn_and_the_page_reads_it_by_turn(bench
                            f"print(json.dumps(experiments.dashboard({SLUG!r}, read=False)['stress']))"],
                           env=env, capture_output=True, text=True)
     assert proc.returncode == 0, proc.stderr
-    (hit,) = json.loads(proc.stdout)
+    hit, blk = json.loads(proc.stdout)
+    assert blk["standard"] and [w["turn"] for w in blk["sweep"]] == [3, 4, 5, 6]
     assert [w["turn"] for w in hit["sweep"]] == [3, 4, 5, 6]
     assert hit["run"]["label"] == "graveyard exile before turn 5"     # the declared turn's run
     with pytest.raises(ValueError):
@@ -145,7 +154,7 @@ def test_a_sweep_runs_each_hit_at_every_turn_and_the_page_reads_it_by_turn(bench
 
 def test_a_deck_that_declares_no_hit_is_told_so(bench_copy):
     out = json.loads(_stress(bench_copy, "--json"))
-    assert out["tests"] == []
+    assert [t["hit"]["kind"] for t in out["tests"]] == ["blockers"]   # the standard one only
 
 
 def test_the_label_says_when_and_what():
@@ -442,3 +451,80 @@ def test_what_is_standing_is_the_board_at_the_end_of_the_turn_not_the_bodies_mad
     spec = {"all": [{"series": "standing_by_turn", "turn": 5, "min": 1}]}
     diagnostic.mark_declared_gate(games, spec, [])
     assert {g["gate_declared"] for g in games} == {0, 1}
+
+
+# ── A blocker, and a hit answered (2026-12-13) ────────────────────────────────────
+
+def _blockers(turn):
+    return [{"kind": "blockers", "turn": turn}]
+
+
+def test_a_blocker_takes_the_biggest_attackers_damage_from_its_turn_on():
+    """One chump a turn on the commander, the only attacker: no damage and no commander
+    damage from turn four. PROVED RED by leaving the blocked attacker's damage in the swing."""
+    clean, hit = _boss_games(), _boss_games(hits=_blockers(4))
+    for c, h in zip(clean, hit):
+        assert h["total_damage_by_turn"][:3] == c["total_damage_by_turn"][:3]
+        assert c["total_damage_by_turn"][3] == 3 and sum(h["total_damage_by_turn"][3:]) == 0
+        assert h["stress_blocks"] == 7
+        assert c["commander_lethal_turn"] is not None and h["commander_lethal_turn"] is None
+
+
+def test_a_trampler_carries_its_damage_over_the_chump():
+    """Its own trample: two of its three through a 1/1, commander damage included. PROVED
+    RED by reading trample as stopped like any attacker."""
+    clean, hit = _boss_games("Trample"), _boss_games("Trample", hits=_blockers(4))
+    for c, h in zip(clean, hit):
+        assert c["total_damage_by_turn"][3] == 3 and h["total_damage_by_turn"][3] == 2
+        assert h["stress_blocked_damage"] == 7
+
+
+def test_a_blocker_that_never_comes_changes_no_game():
+    assert _without_the_count(_boss_games(hits=_blockers(99))) == _boss_games()
+
+
+SHIELD = "Permanents you control gain hexproof and indestructible until end of turn."
+
+
+def _shielded_games(hits):
+    """The 3/3 commander, and an instant that protects the board in hand from the start."""
+    doc = {"cards": [dict(_c("Boss", "", 2, "Legendary Creature — Shark"),
+                          power="3", toughness="3", is_commander=True),
+                     _c("Shield", SHIELD, 2, "Instant", quantity=40),
+                     _c("Wastes", "({T}: Add {C}.)", 0, "Basic Land", quantity=59)]}
+    flags = {"model_combat": True, "model_draw": True, "model_discard": True, "targets": []}
+    return goldfish.run("x", iterations=40, seed=3, quiet=True, _band=False, doc=doc,
+                        _targets_doc=flags, with_results=True, stress=hits)["_results"]
+
+
+@pytest.mark.parametrize("kind", ["commander_removal", "wipe"])
+def test_an_answer_in_hand_stops_the_hit_and_is_spent(kind):
+    """The removal or the wipe meets a Heroic Intervention the untapped mana pays for: the
+    commander stays and swings, the answer leaves the hand, and the hit does not come back.
+    PROVED RED by ignoring `answered`: every game loses its swings as unanswered."""
+    hit = [{"kind": kind, "turn": 4}]
+    clean, bare = _shielded_games(None), _shielded_games(hit)
+    answered = _shielded_games([{**hit[0], "answered": "left"}])
+    checked = 0
+    for c, b, a in zip(clean, bare, answered):
+        if a["stress_answered_turn"] is None:
+            continue
+        checked += 1
+        assert a["stress_answered_by"] == "Shield"
+        assert a["stress_removed_turn"] is None
+        assert sum(a["total_damage_by_turn"]) > sum(b["total_damage_by_turn"])
+        assert a["total_damage_by_turn"] == c["total_damage_by_turn"]
+    assert checked >= 20
+
+
+def test_an_answered_hit_on_a_list_with_no_answer_says_why():
+    doc = {"cards": [_c("Wastes", "({T}: Add {C}.)", 0, "Basic Land", quantity=99),
+                     dict(_c("Plowshare", "Exile target creature.", 1, "Instant"))]}
+    why = stress.answer_problem({"kind": "wipe", "answered": "held"}, doc)
+    assert why and "answers a wipe" in why
+    assert stress.answer_problem({"kind": "wipe", "answered": "held"},
+                                 {"cards": [_c("Shield", SHIELD, 2, "Instant")]}) is None
+    assert [s.get("answered") for s in stress.answered_of({"kind": "wipe", "turn": 6})] \
+        == [None, "left", "held"]
+    assert stress.answered_of({"kind": "graveyard_exile", "turn": 4}) \
+        == [{"kind": "graveyard_exile", "turn": 4}]

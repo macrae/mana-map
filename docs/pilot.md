@@ -642,7 +642,7 @@ manamap pilot validate-goldfish-targets <slug>  # the DECLARATION itself: cards 
                                         #   `net-change` leads with PRIMARY, secondary, then which
                                         #   GUARDRAILS fell; `deck-branch round` reads a fallen
                                         #   guardrail as FIX. Reported, never refused.
-manamap pilot stress <slug> [--branch B] [--kind K] [--iterations N] [--sweep 4-8] [--json]
+manamap pilot stress <slug> [--branch B] [--kind K] [--iterations N] [--sweep 4-8] [--unanswered] [--json]
                                         # THE STRESS TESTS, RUN (2026-12-12): each declared hit
                                         #   played on the same seeds as the clean games; its paired
                                         #   cost on the primary, secondary and guardrail rows, and
@@ -665,6 +665,22 @@ manamap pilot stress <slug> [--branch B] [--kind K] [--iterations N] [--sweep 4-
                                         #   4-8` runs each hit at every one of those turns instead
                                         #   of its declared one, one paired run a turn; the page
                                         #   draws the cost on the gate and the win by turn.
+                                        #   BLOCKERS (2026-12-13): one chump a turn on the biggest
+                                        #   attacker from turn five, asked of EVERY profiled deck
+                                        #   (`stress.STANDARD`; a deck may declare its own turn, and
+                                        #   it does not count against the three). The attack
+                                        #   triggers fire; its damage and commander damage do not;
+                                        #   its own printed trample carries the damage over a 1/1.
+                                        #   ANSWERED (2026-12-13): each wipe, commander removal and
+                                        #   permanent removal is also run answered, from what the
+                                        #   turn left untapped and when held up (all its mana, the
+                                        #   held mana not charged: a ceiling). An answer is an
+                                        #   instant or flash spell in hand (`answer_profile`): the
+                                        #   board made indestructible or phased out, the spell
+                                        #   countered, or one target protected or the spell
+                                        #   redirected. A list with no answer says so. Battlefield
+                                        #   answers (Selfless Spirit, Boots, Greaves) are not read.
+                                        #   `--unanswered` skips them; a sweep never runs them.
                                         #   Each run is logged (goldfish_log.jsonl) unless --no-log.
 manamap pilot experiments <slug> [--json] [--rows]
                                         # THE GOLDFISH EXPERIMENT LOG (2026-12-12): the pinned

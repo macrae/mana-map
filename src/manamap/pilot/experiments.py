@@ -317,14 +317,20 @@ def dashboard(slug=None, read=True):
     keep = ("n", "at", "kind", "label", "thesis", "group", "branch", "iterations", "stale",
             "landed", "rows")
     hits = []
-    for st in prof["stress"]:
+    for st in stress.hits_of(prof):
         item = {"label": stress.label(st), "kind": st.get("kind"), "why": st.get("why"),
-                "source": st.get("source")}
+                "source": st.get("source"), "standard": bool(st.get("standard"))}
         mine = [r for r in runs if r.get("kind") == "stress" and r.get("change") == st]
         problem = stress.target_problem(st, cards)
         sweep = _sweep(runs, st)
         if sweep:
             item["sweep"] = sweep
+        # THE SAME HIT, ANSWERED (2026-12-13): from what the turn left, and held up.
+        ans = {m: [r for r in runs if r.get("kind") == "stress"
+                   and r.get("change") == {**st, "answered": m}] for m in stress.ANSWER_MODES}
+        if any(ans.values()):
+            item["answered"] = {m: ({k: rs[-1].get(k) for k in keep} if rs else None)
+                                for m, rs in ans.items()}
         if mine:
             item["run"] = {k: mine[-1].get(k) for k in keep}
         else:
@@ -419,7 +425,12 @@ def fleet(decks=None):
                                    for w in h.get("sweep") or []] or None,
                             gate=_hit_cell(run, gate_row), win=_hit_cell(run, win_row),
                             routes={r["row"]: c for r in d["routes"]["rows"]
-                                    if (c := _hit_cell(run, r["row"]))})
+                                    if (c := _hit_cell(run, r["row"]))},
+                            answered={m: {"share": (a.get("landed") or {}).get("answered_share"),
+                                          "stale": a.get("stale"),
+                                          "gate": _hit_cell(a, gate_row),
+                                          "win": _hit_cell(a, win_row)}
+                                      for m, a in (h.get("answered") or {}).items() if a} or None)
             hits.append(item)
         read = gf_read.page_block(slug, d)
         out.append({

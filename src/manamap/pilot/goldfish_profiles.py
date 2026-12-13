@@ -5143,6 +5143,8 @@ _POWER_YARD_SPELLS_RE = re.compile(
     r"gets \+1/\+0 for each instant and sorcery card in your graveyard", re.I)
 _PROWESS_RE = re.compile(_KEYWORD_NOT_GRANTED + r"\bprowess\b", re.I)
 _VIGILANCE_RE = re.compile(_KEYWORD_NOT_GRANTED + r"\bvigilance\b", re.I)
+#: Its own trample (2026-12-13), read only where something blocks: a stress test's chump.
+_TRAMPLE_RE = re.compile(_KEYWORD_NOT_GRANTED + r"\btrample\b", re.I)
 
 
 def power_scales(card):
@@ -5559,6 +5561,7 @@ def combat_profile(card):
         "power_scales": power_scales(card) if is_creature else None,
         "prowess": is_creature and bool(_PROWESS_RE.search(_REMINDER_RE.sub(" ", text))),
         "vigilance": is_creature and bool(_VIGILANCE_RE.search(_REMINDER_RE.sub(" ", text))),
+        "trample": is_creature and bool(_TRAMPLE_RE.search(_REMINDER_RE.sub(" ", text))),
         # POISON, see the regexes above. `infect` turns this creature's damage
         # into counters; `toxic` adds N counters per connect; the ping is a
         # per-attacker trigger on some OTHER permanent, credited to the attacker.
@@ -6651,3 +6654,38 @@ def devotion_of(pips_lists, colours):
     return sum(1 for pips in pips_lists for pip in pips if pip & colours)
 
 
+
+
+# ── ANSWERS TO A SCRIPTED HIT (2026-12-13) ──────────────────────────────────────────
+#: What a spell in hand can answer when a stress test is run ANSWERED: "wipe" (the whole
+#: board), "target" (one permanent: the commander, a named permanent). An instant, or a
+#: spell with flash, only: the hit lands on an opponent's turn.
+#: BOARD: the team made indestructible, everything phased out, the spell countered.
+_ANSWER_BOARD_RE = re.compile(
+    r"(?<!target )\b(?:creatures|permanents|nonland permanents) you control (?:gain|have)\b[^.]*?\bindestructible\b"
+    r"|\b(?:all|any number of (?:other )?target) (?:nonland |other )?(?:permanents|creatures) you control phase out\b"
+    r"|\bcounter target (?:spell|noncreature spell|instant or sorcery spell|sorcery spell)\b", re.I)
+#: ONE PERMANENT: hexproof, indestructible, shroud or protection on one target or the team,
+#: a phase-out of one target, or the removal redirected.
+_ANSWER_TARGET_RE = re.compile(
+    r"\btarget (?:creature|permanent|nonland permanent|artifact or creature|legendary creature)s?"
+    r"(?: you control)? gains?\b[^.]*?\b(?:hexproof|indestructible|shroud|protection from)\b"
+    r"|\b(?:creatures|permanents) you control gain hexproof\b"
+    r"|\btarget (?:creature|permanent|nonland permanent)(?: you control)?[^.]*\. (?:It|That creature) phases out\b"
+    r"|\bchoose new targets for target spell\b", re.I)
+
+
+def answer_profile(card):
+    """The kinds of scripted hit this card answers when it is in hand: a frozenset of
+    "wipe" and "target". A board answer also answers one target."""
+    text = card.get("oracle_text") or ""
+    tl = card.get("type_line") or ""
+    if "Land" in tl.split("—")[0]:
+        return frozenset()
+    if "Instant" not in tl and not re.search(r"(?:^|\n)Flash\b", text):
+        return frozenset()
+    if _ANSWER_BOARD_RE.search(text):
+        return frozenset({"wipe", "target"})
+    if _ANSWER_TARGET_RE.search(text):
+        return frozenset({"target"})
+    return frozenset()

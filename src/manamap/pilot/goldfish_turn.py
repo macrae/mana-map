@@ -134,7 +134,7 @@ def fetch_score(colors, have):
 
 
 STRESS_RUNNABLE = frozenset({"graveyard_exile", "commander_removal", "wipe",
-                             "permanent_removal", "counterspell"})
+                             "permanent_removal", "counterspell", "blockers"})
 
 
 def simulate_once(rng, library, commander_cmc, targets, max_turn,
@@ -788,6 +788,39 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
     def _cmd_out():
         return (commander_turn is not None) + (partner_turn is not None)
 
+    def _answer(kind, mode):
+        """The answer in hand to a hit of `kind` ("wipe", "target") the mana could cast: a
+        free one first (Flawless Maneuver, Deflecting Swat with a commander out), then the
+        cheapest. None when there is none."""
+        if mode not in _answer_mana:
+            return None
+        left = _answer_mana[mode] + treasures
+        best = None
+        for c in hand:
+            if kind not in (c.get("answers") or ()):
+                continue
+            free = c["engine"]["free_with_commander"] and _cmd_out() >= 1
+            if not (free or c["cmc"] <= left
+                    or (c["convoke"] and c["cmc"] <= left + len(battlefield))):
+                continue
+            key = (0 if free else 1, c["cmc"])
+            if best is None or key < best[0]:
+                best = (key, c)
+        return best[1] if best else None
+
+    def _spend_answer(c, mode):
+        """Cast the answer on the opponent's turn: out of hand into the graveyard, any of its
+        cost the untapped mana does not cover paid in Treasures."""
+        nonlocal treasures, yard_spells, stress_answered_by
+        hand.remove(c)
+        if not (c["engine"]["free_with_commander"] and _cmd_out() >= 1):
+            treasures -= min(treasures, max(0, int(c["cmc"]) - _answer_mana[mode]))
+        tl = c.get("type_line") or ""
+        if "Instant" in tl or "Sorcery" in tl:
+            yard_spells += 1
+            yard_spell_cards.append(c)
+        stress_answered_by = c["name"]
+
     def _wheel_payoffs():
         """WHAT A WHEEL CASHES IN: a discard or draw payoff, or a tax on the table's draws. A
         Smothering Tithe is no `event` payoff, so with one out and no commander the wheel it
@@ -1015,6 +1048,24 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
     stress_countered_turn = None
     stress_counter_missed = False
     counter_live = None
+    # AN ANSWERED HIT (2026-12-13): a hit declared `"answered": "left"` or `"held"` is
+    # stopped when an answer is in hand (`answer_profile`: an instant or flash spell that
+    # protects the board, protects one target, or counters the spell) and affordable:
+    # "left" from what our last turn left untapped, "held" from all the deck's mana, an
+    # upper bound that does not charge the turn's mana a pilot holds back for it. The
+    # answer is spent; the hit, once answered, is not dealt again.
+    stress_answered_turn = None
+    stress_answered_by = None
+    # A BLOCKER (2026-12-13): from the declared turn, on each of our turns one blocker takes
+    # our biggest attacker in the first combat. A chump: it attacked, so its attack triggers
+    # fire, and it deals no damage to the player, commander damage included. One a turn, as
+    # if one creature a turn were left back on the table; never how often a table blocks.
+    blocker_from = next((_s.get("turn", 1) for _s in stress if _s.get("kind") == "blockers"), None)
+    stress_blocks = 0
+    stress_blocked_damage = 0
+    #: the toughness of the chump (authored): a trampler's damage over it gets through
+    BLOCKER_TOUGHNESS = 1
+    _answer_mana = {"left": 0, "held": 0}
     partner_tax = 0
     partner_first_turn = None
     experience = 0
@@ -1381,9 +1432,17 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             # it once. The first commander only; a partner stays. Commander damage already
             # dealt stays dealt (CR 903.10a); experience stays.
             # A WIPE takes the commander with the board it cleared at the end of last turn.
+            elif (_st.get("kind") == "commander_removal" and _st.get("answered")
+                  and turn >= _st.get("turn", 1) and stress_removed_turn is None
+                  and stress_answered_turn is None
+                  and commander_turn is not None and commander_turn < turn
+                  and _answer("target", _st["answered"]) is not None):
+                _spend_answer(_answer("target", _st["answered"]), _st["answered"])
+                stress_answered_turn = turn
             elif (((_st.get("kind") == "commander_removal" and turn >= _st.get("turn", 1)
-                    and stress_removed_turn is None)
-                   or (_st.get("kind") == "wipe" and turn == _st.get("turn")))
+                    and stress_removed_turn is None and stress_answered_turn is None)
+                   or (_st.get("kind") == "wipe" and turn == _st.get("turn")
+                       and stress_answered_turn != turn))
                   and commander_turn is not None and commander_turn < turn):
                 stress_removed_turn = turn
                 commander_turn = None
@@ -6402,12 +6461,32 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                             + _eq_pow.get(_cmdr_of(i), 0)) * _power_mult)
                           * _strikes(i), battlefield[i][5])
                          for i in _able]
+            _blk_i = None
+            _blk_tr = False
+            if blocker_from is not None and turn >= blocker_from and attackers:
+                _bk = max(range(len(attackers)), key=lambda k: attackers[k][0])
+                if attackers[_bk][0] > 0:
+                    _blk_i = _able[_bk]
+                    # ITS OWN TRAMPLE carries the damage over the chump's toughness through;
+                    # trample another card grants is not read, so that attacker is stopped.
+                    _inf = battlefield[_blk_i][12] if len(battlefield[_blk_i]) > 12 else None
+                    _cid = _inf.get("commander") if _inf else None
+                    _bcp = next((_c for _c in (commander_combat, (partner or {}).get("combat"))
+                                 if _c is not None and id(_c) == _cid), None) if _cid else None
+                    _bcard = (_inf or {}).get("card") if _inf else None
+                    _blk_tr = bool((_bcp or {}).get("trample")
+                                   or ((_bcard or {}).get("combat") or {}).get("trample"))
+                    _thru = max(0, attackers[_bk][0] - BLOCKER_TOUGHNESS) if _blk_tr else 0
+                    stress_blocks += 1
+                    stress_blocked_damage += attackers[_bk][0] - _thru
+                    attackers[_bk] = (_thru, (attackers[_bk][1][0], 0))
             # TWO CLOCKS FROM ONE SWING. An infect attacker's damage is poison
             # (702.90b) and never touches the life total; a toxic attacker
             # deals its damage AND adds N counters on connecting, which with
             # no blockers is every attack. Double strike rides in `mult` for
             # both, as printed.
-            swing = sum(d for d, pz in attackers if not pz[0]) + _combat_bonus(_able)
+            swing = (sum(d for d, pz in attackers if not pz[0])
+                     + _combat_bonus([i for i in _able if i != _blk_i]))
             # QALA'S PUMP (2026-11-25): when she attacks, every OTHER attacker gets +X power, X her
             # own counters -- the commander's hit below included. A floor: her counters from this
             # turn's gains land after combat, like every life-gain counter here.
@@ -6459,6 +6538,8 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                      ((partner or {}).get("damage") or {}).get("source"))):
                 if not _cp or not _cp["is_creature"] or _t0 is None or (turn <= _t0 and not _cp["haste"]):
                     continue
+                if _blk_i is not None and _cmdr_of(_blk_i) == id(_cp) and not _blk_tr:
+                    continue                      # blocked: no commander damage this turn
                 # A STRIKE IS A DAMAGE INSTANCE, so Torbran's +2 on red Brallin is per strike and
                 # before the doublers (2026-11-04): this read 21 two swings late on his deck.
                 _strk = 2 if (_cp["double_strike"] or team_double_strike or turn_double_strike
@@ -6482,6 +6563,8 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                 if id(_cp) in _eq_ds and not (team_double_strike or turn_double_strike) \
                         and attackers:
                     swing += commander_counter_of.get(id(_ce), 0) * _power_mult
+                if _blk_i is not None and _cmdr_of(_blk_i) == id(_cp):
+                    _hit = max(0, _hit - BLOCKER_TOUGHNESS)     # it trampled over the chump
                 commander_damage_of[id(_cp)] = commander_damage_of.get(id(_cp), 0) + _hit
                 if commander_lethal_turn is None and commander_damage_of[id(_cp)] >= 21:
                     commander_lethal_turn = turn
@@ -8104,6 +8187,9 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             _led_close()
         _wp_todo = []
         _wp_wiped = False
+        if stress:
+            _answer_mana["left"] = pool
+            _answer_mana["held"] = lands_in_play * (1 + land_mana_bonus) + rock_production
         for _st in stress:
             # ONE NAMED PERMANENT, REMOVED (2026-12-12): from the declared turn, the first of
             # our turns that finds it out since an earlier one, once a game. An exile: no
@@ -8113,7 +8199,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             # Dragonstorm, Sensei's Top), one in the graveyard (fodder Meren has not returned
             # yet, an Omen cast as its spell), a creature whose body has died.
             if _st.get("kind") == "permanent_removal" and stress_perm_removed_turn is None \
-                    and stress_perm_out_turn is not None:
+                    and stress_perm_out_turn is not None and stress_answered_turn is None:
                 _wp_keep = [not (not _wp_e[4] and len(_wp_e) > 12 and _wp_e[12]
                                  and (_wp_e[12].get("card") or {}).get("name") == _st["target"])
                             for _wp_e in battlefield]
@@ -8124,6 +8210,10 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                         or any(_wp_c.get("name") == _st["target"] for _wp_z in
                                (hand, deck, yard_creatures, yard_spell_cards) for _wp_c in _wp_z):
                     continue
+                if _st.get("answered") and _answer("target", _st["answered"]) is not None:
+                    _spend_answer(_answer("target", _st["answered"]), _st["answered"])
+                    stress_answered_turn = turn + 1
+                    continue
                 stress_perm_removed_turn = turn + 1
                 for _wp_lst in (battlefield, creature_types, creature_flying):
                     _wp_lst[:] = [_wp_x for _wp_x, _wp_g in zip(_wp_lst, _wp_keep) if _wp_g]
@@ -8132,6 +8222,10 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                              and not any(_wp_l is _wp_t for _wp_t in _wp_todo)]
                 continue
             if _st.get("kind") != "wipe" or _st.get("turn") != turn + 1:
+                continue
+            if _st.get("answered") and _answer("wipe", _st["answered"]) is not None:
+                _spend_answer(_answer("wipe", _st["answered"]), _st["answered"])
+                stress_answered_turn = turn + 1
                 continue
             _wp_wiped = True
             _wp_goes = [bool(_wp_e[4] or (len(_wp_e) > 12 and _wp_e[12]))
@@ -8264,7 +8358,10 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             "stress_perm_removed_turn": stress_perm_removed_turn,
             "stress_unbracketed": stress_unbracketed,
             "stress_countered_turn": stress_countered_turn,
-            "stress_counter_missed": stress_counter_missed or counter_live is not None}
+            "stress_counter_missed": stress_counter_missed or counter_live is not None,
+            "stress_answered_turn": stress_answered_turn,
+            "stress_blocks": stress_blocks, "stress_blocked_damage": stress_blocked_damage,
+            "stress_answered_by": stress_answered_by}
            if stress else {}),
         "first_seven_lands": first_seven_lands,
         "kept_hand_lands": kept_hand_lands,

@@ -110,6 +110,7 @@
       const landed = run && run.landed && run.landed.landed_share != null
         ? Math.round(100 * run.landed.landed_share) + '% of games' : '–';
       return '<tr data-gf-hit="' + esc(t.label) + '"><td>' + esc(t.label)
+        + (t.standard ? ' <span class="jb-chip" data-gf-standard>every deck</span>' : '')
         + (run && run.stale ? ' <span class="jb-chip jb-stale">older model</span>' : '')
         + '<div class="jb-dim">' + esc(t.why || '') + '</div></td>'
         + (run ? heads.map(function (h) {
@@ -119,7 +120,27 @@
               + '<td class="gf-hit-routes">' + hitRoutes(run) + '</td>'
               + '<td class="jb-dim">' + landed + '</td><td class="jb-dim">' + (run.iterations || '–') + '</td>'
             : '<td colspan="' + (heads.length + 3) + '" class="jb-dim">' + esc(t.absent) + '</td>')
-        + '</tr>' + sweep(t);
+        + '</tr>' + sweep(t) + answered(t);
+    };
+    // The same hit answered (2026-12-13): an answer in hand stops it, from what the turn left
+    // untapped and when held up. Unanswered is the floor; held up is a ceiling.
+    const MODES = { left: 'answered from what the turn left', held: 'answered when held up' };
+    const answered = function (t) {
+      if (!t.answered) return '';
+      const one = function (m) {
+        const a = t.answered[m];
+        if (!a) return '<div class="jb-dim">' + MODES[m] + ': no run logged</div>';
+        const share = a.landed && a.landed.answered_share != null ? C.fig(a.landed.answered_share, 'rate') : '–';
+        return '<div class="gf-answer-row" data-gf-answered="' + m + '"><span class="jb-dim">' + MODES[m] + ' (in ' + share + ' of games):</span> '
+          + heads.map(function (h) {
+              const r = (a.rows || []).find(function (x) { return x.row === h.row && x.delta != null; });
+              return esc(h.row) + ' ' + (r ? '<b>' + C.dfig(r.delta, r.champion, h.unit) + '</b>'
+                + (r.ci95_diff ? ' <span class="jb-dim">(' + C.dfig(r.ci95_diff[0], r.champion, h.unit) + ' to ' + C.dfig(r.ci95_diff[1], r.champion, h.unit) + ')</span>' : '')
+                : '<span class="jb-dim">–</span>'); }).join(' · ')
+          + (a.stale ? ' <span class="jb-chip jb-stale">older model</span>' : '') + '</div>';
+      };
+      return '<tr class="gf-answered" data-gf-answer="' + esc(t.label) + '"><td class="jb-dim">the same hit, answered</td><td colspan="'
+        + (heads.length + 3) + '">' + ['left', 'held'].map(one).join('') + '</td></tr>';
     };
     // The same hit at other turns (`stress --sweep`): its cost on the gate and the win by
     // the turn it lands, the declared turn marked. Each turn is its own paired run.
@@ -146,7 +167,7 @@
           + C.fig(r.champion, 'rate') + ' → ' + C.fig(r.branch, 'rate') + '</div>' : ''; }).join('')
         || '<span class="jb-dim">not read on this run</span>';
     };
-    return '<section class="jb-panel jb-wide" id="gfStress"><h2>Under pressure <span class="jb-count">one scripted hit on the same seeds; nothing is cast in response</span></h2>'
+    return '<section class="jb-panel jb-wide" id="gfStress"><h2>Under pressure <span class="jb-count">one scripted hit on the same seeds; nothing is cast in response unless the row says answered</span></h2>'
       + '<table class="jb-table"><thead><tr><th>the hit</th>'
       + heads.map(function (h) { return '<th>' + esc(h.row) + '<br><span class="jb-dim">clean ○ against hit ●</span></th>'; }).join('')
       + '<th>' + esc(routeRows && routeRows.length ? String(routeRows[0].row).split(':')[0] : 'the kill') + ', by route<br><span class="jb-dim">clean → hit</span></th>'

@@ -31,6 +31,49 @@ UNFAITHFUL = {
 }
 
 
+#: THE HIT EVERY PROFILED DECK TAKES (2026-12-13). Nothing blocks in the goldfish, on any
+#: deck, so how much of each clock rests on that is asked of all of them, beside the hits
+#: a deck declares (it does not count against their three). A deck that declares its own
+#: `blockers` hit is read at its own turn instead.
+STANDARD = ({"kind": "blockers", "turn": 5,
+             "why": "Nothing blocks in the goldfish: how much of the clock rests on that, one "
+                    "chump a turn on the biggest attacker from turn five",
+             "source": "the goldfish's own blind spot, asked of every deck (2026-12-13)",
+             "standard": True},)
+
+
+def hits_of(prof):
+    """The deck's declared hits, then the standard ones it does not declare itself."""
+    own = list(prof.get("stress") or [])
+    kinds = {s.get("kind") for s in own}
+    return own + [dict(s) for s in STANDARD if s["kind"] not in kinds]
+
+
+#: The hits an answer in hand can stop, and the kind of answer each needs (2026-12-13).
+ANSWER_KIND = {"wipe": "wipe", "commander_removal": "target", "permanent_removal": "target"}
+ANSWER_MODES = {"left": "answered with what the turn left untapped",
+                "held": "answered when held up (all its mana; holding it up is not charged)"}
+NO_ANSWER = ("no card in this list answers {what} from hand (an instant or flash spell); "
+             "Selfless Spirit, Swiftfoot Boots and Lightning Greaves answer from the "
+             "battlefield and are not read yet")
+
+
+def answer_problem(st, doc):
+    """Why an answered hit cannot run on this list: it holds no answer to it. None if it can."""
+    from manamap.pilot.goldfish_profiles import answer_profile
+    need = ANSWER_KIND.get(st.get("kind"))
+    if any(need in answer_profile(c) for c in doc.get("cards") or [] if not c.get("is_commander")):
+        return None
+    return NO_ANSWER.format(what="a wipe" if need == "wipe" else "a removal spell")
+
+
+def answered_of(st):
+    """The declared hit, and beside it the same hit answered both ways."""
+    if st.get("kind") not in ANSWER_KIND or st.get("answered"):
+        return [st]
+    return [st] + [{**st, "answered": m} for m in ANSWER_MODES]
+
+
 def target_problem(st, doc):
     """Why a hit that names a card cannot be aimed at this list, or None."""
     kind, target = st.get("kind"), st.get("target")
@@ -54,10 +97,13 @@ def label(st):
     kind = (st.get("kind") or "?").replace("_", " ")
     if st.get("turn"):
         kind += (f" from turn {st['turn']}"
-                 if st.get("kind") in ("commander_removal", "permanent_removal", "counterspell")
+                 if st.get("kind") in ("commander_removal", "permanent_removal", "counterspell",
+                                       "blockers")
                  else f" before turn {st['turn']}")
     if st.get("target"):
         kind += f" on {st['target']}"
+    if st.get("answered"):
+        kind += ", " + ANSWER_MODES.get(st["answered"], "answered")
     return kind
 
 
@@ -84,7 +130,7 @@ def profile_rows(slug):
     rows += [("route", r) for r in route_rows(slug, prof) if r not in [x for _, x in rows]]
     blind = [k.get("name") for k in ([prof["primary"]] if prof["primary"] else [])
              + prof["secondary"] if not k.get("row")]
-    return rows, blind, prof["stress"]
+    return rows, blind, hits_of(prof)
 
 
 def sweep_of(st, turns):
@@ -108,7 +154,7 @@ def parse_turns(text):
 
 
 def run(slug, branch=None, iterations=None, seed=None, only=None, thesis=None, group=None,
-        log=False, turns=None):
+        log=False, turns=None, answered=True):
     """Every declared stress test for a deck: the paired cost of each runnable hit on
     the deck's profile rows, and each kind that cannot run yet with the reason. With
     `turns`, each hit is run at every one of those turns instead of its declared one."""
@@ -128,6 +174,8 @@ def run(slug, branch=None, iterations=None, seed=None, only=None, thesis=None, g
     if turns:
         declared = [x for st in declared for x in sweep_of(st, turns)]
         out["sweep"] = turns
+    elif answered:
+        declared = [x for st in declared for x in answered_of(st)]
     doc = load_deck_cards(slug, branch)
     base = None
     for st in declared:
@@ -136,7 +184,8 @@ def run(slug, branch=None, iterations=None, seed=None, only=None, thesis=None, g
         if st.get("kind") not in STRESS_RUNNABLE:
             test.update(runnable=False, why=NOT_RUNNABLE)
             continue
-        problem = target_problem(st, doc)
+        problem = target_problem(st, doc) or (answer_problem(st, doc) if st.get("answered")
+                                              else None)
         if problem:
             test.update(runnable=False, why=problem)
             continue
@@ -195,7 +244,8 @@ def text(out):
                 lines.append(f"    of those, creature cards {ld['cards_mean']} and tokens "
                              f"{ld['tokens_mean']} a game; the commander was out and went "
                              f"with them in {ld['commander_share']:.0%} of games (two more "
-                             f"to recast); nothing is cast in response")
+                             f"to recast)" + ("" if t["hit"].get("answered")
+                                                else "; nothing is cast in response"))
         elif "landed_share" in ld:
             line = f"    what the hit did: {ld['what']} in {ld['landed_share']:.0%} of games"
             if ld.get("turn"):
@@ -213,12 +263,21 @@ def text(out):
             if "landed_share" in ld and not ld["landed_share"]:
                 lines.append("    THE HIT NEVER LANDED: the model never had it to hit in these "
                              "games, so the rows below show no cost for that reason alone")
+            if ld.get("blocks"):
+                b = ld["blocks"]
+                lines.append(f"    blocks a game: mean {b['mean']}, median {b['median']}, "
+                             f"{b['min']} to {b['max']}; {ld['damage_absorbed_mean']} damage "
+                             "absorbed a game; attack triggers still fire")
             if t["hit"].get("kind") == "permanent_removal":
-                lines.append("    an exile: no death trigger; what it had already made stays; "
-                             "nothing is cast in response")
+                lines.append("    an exile: no death trigger; what it had already made stays"
+                             + ("" if t["hit"].get("answered") else "; nothing is cast in response"))
             elif t["hit"].get("kind") == "counterspell":
                 lines.append("    the cast still counts and the mana is spent; the card goes to "
                              "the graveyard; nothing is cast in response")
+        if ld.get("answered_share") is not None:
+            by = ", ".join(f"{n} {k}" for n, k in (ld.get("answered_by") or [])[:4])
+            lines.append(f"    answered in {ld['answered_share']:.0%} of games"
+                         + (f" ({by})" if by else "") + "; in the rest the hit landed")
         lines.append(f"    {'':<10} {'row':<32} {'clean':>8} {'hit':>8} {'cost':>9}   read")
         for r in t["rows"]:
             if r.get("absent"):
@@ -238,7 +297,8 @@ def main(args):
                   iterations=getattr(args, "iterations", None), only=getattr(args, "kind", None),
                   thesis=getattr(args, "thesis", None), group=getattr(args, "group", None),
                   log=not getattr(args, "no_log", False),
-                  turns=parse_turns(getattr(args, "sweep", None)))
+                  turns=parse_turns(getattr(args, "sweep", None)),
+                  answered=not getattr(args, "unanswered", False))
     except ValueError as exc:
         raise SystemExit(f"stress: {exc}")
     print(json.dumps(out, indent=1) if getattr(args, "as_json", False) else text(out))
