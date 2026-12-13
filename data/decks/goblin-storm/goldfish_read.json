@@ -1,0 +1,667 @@
+{
+  "slug": "goblin-storm",
+  "stamp": {
+    "decklist_sha256": "f9e829330210bc77d9ffc7e68d3cdaed7902c024e461e154093ce8fc6d2bcf4d",
+    "model_version": "3b7e4d5d16d3",
+    "iterations": 10000
+  },
+  "findings": [
+    {
+      "id": "G-e86a52cc-01",
+      "kind": "kpi",
+      "row": "the deck's own gate",
+      "name": "the gate: goblins out and Zada castable",
+      "tier": "primary",
+      "unit": "rate",
+      "better_is": "higher",
+      "rate": 0.4401,
+      "ci95": [
+        0.4304,
+        0.4499
+      ],
+      "n": 10000,
+      "text": "the deck's own gate: 44% (95% interval 43% to 45%, 10000 games; higher is better)"
+    },
+    {
+      "id": "G-e86a52cc-02",
+      "kind": "gate_part",
+      "row": "the deck's own gate",
+      "condition": "bodies 2+ on T4",
+      "rate": 0.5578,
+      "ci95": [
+        0.548,
+        0.5675
+      ],
+      "n": 10000,
+      "text": "gate condition 'bodies 2+ on T4' alone: 56%"
+    },
+    {
+      "id": "G-e86a52cc-03",
+      "kind": "gate_part",
+      "row": "the deck's own gate",
+      "condition": "mana 4+ on T4",
+      "rate": 0.8262,
+      "ci95": [
+        0.8186,
+        0.8335
+      ],
+      "n": 10000,
+      "text": "gate condition 'mana 4+ on T4' alone: 83%"
+    },
+    {
+      "id": "G-e86a52cc-04",
+      "kind": "sets_up",
+      "gate": "the deck's own gate",
+      "win": "killed by T8",
+      "cleared": {
+        "rate": 0.7421,
+        "ci95": [
+          0.729,
+          0.7548
+        ],
+        "n": 4401
+      },
+      "missed": {
+        "rate": 0.2768,
+        "ci95": [
+          0.2653,
+          0.2887
+        ],
+        "n": 5599
+      },
+      "gap": 0.4653,
+      "text": "killed by T8 when the deck's own gate was cleared: 74% of 4401 games; when missed: 28% of 5599; 47 points apart. A difference between two kinds of game, not an effect."
+    },
+    {
+      "id": "G-e86a52cc-05",
+      "kind": "kpi",
+      "row": "killed by T8",
+      "name": "the win it sets up",
+      "tier": "secondary",
+      "unit": "rate",
+      "better_is": "higher",
+      "rate": 0.4816,
+      "ci95": [
+        0.4718,
+        0.4914
+      ],
+      "n": 10000,
+      "text": "killed by T8: 48% (95% interval 47% to 49%, 10000 games; higher is better)"
+    },
+    {
+      "id": "G-e86a52cc-06",
+      "kind": "curve",
+      "row": "killed by T8",
+      "by_turn": {
+        "1": 0.0,
+        "2": 0.0,
+        "3": 0.0,
+        "4": 0.0003,
+        "5": 0.006,
+        "6": 0.0533,
+        "7": 0.224,
+        "8": 0.4816,
+        "9": 0.7085,
+        "10": 0.8482
+      },
+      "text": "killed by T8, the same series at every turn: T1 0%, T2 0%, T3 0%, T4 0%, T5 1%, T6 5%, T7 22%, T8 48%, T9 71%, T10 85%"
+    },
+    {
+      "id": "G-e86a52cc-07",
+      "kind": "kpi",
+      "row": "killed by T6",
+      "name": "the clock",
+      "tier": "secondary",
+      "unit": "rate",
+      "better_is": "higher",
+      "rate": 0.0533,
+      "ci95": [
+        0.0491,
+        0.0579
+      ],
+      "n": 10000,
+      "text": "killed by T6: 5% (95% interval 5% to 6%, 10000 games; higher is better)"
+    },
+    {
+      "id": "G-e86a52cc-08",
+      "kind": "curve",
+      "row": "killed by T6",
+      "by_turn": {
+        "1": 0.0,
+        "2": 0.0,
+        "3": 0.0,
+        "4": 0.0003,
+        "5": 0.006,
+        "6": 0.0533,
+        "7": 0.224,
+        "8": 0.4816,
+        "9": 0.7085,
+        "10": 0.8482
+      },
+      "text": "killed by T6, the same series at every turn: T1 0%, T2 0%, T3 0%, T4 0%, T5 1%, T6 5%, T7 22%, T8 48%, T9 71%, T10 85%"
+    },
+    {
+      "id": "G-e86a52cc-09",
+      "kind": "kpi",
+      "row": "hoard @T6",
+      "name": "mana for the big turn",
+      "tier": "secondary",
+      "unit": "mean",
+      "better_is": "higher",
+      "rate": 0.8444,
+      "ci95": [
+        0.3572,
+        1.3316
+      ],
+      "n": 10000,
+      "text": "hoard @T6: 0.8 (95% interval 0.4 to 1.3, 10000 games; higher is better)"
+    },
+    {
+      "id": "G-e86a52cc-10",
+      "kind": "curve",
+      "row": "hoard @T6",
+      "by_turn": {
+        "1": 0.0,
+        "2": 0.0499,
+        "3": 0.0629,
+        "4": 0.0831,
+        "5": 0.2048,
+        "6": 0.8444,
+        "7": 3.7869,
+        "8": 8.4813,
+        "9": 19.9059,
+        "10": 38.161
+      },
+      "text": "hoard @T6, the same series at every turn: T1 0.0, T2 0.0, T3 0.1, T4 0.1, T5 0.2, T6 0.8, T7 3.8, T8 8.5, T9 19.9, T10 38.2"
+    },
+    {
+      "id": "G-e86a52cc-11",
+      "kind": "guardrail",
+      "row": "hand can act by T3",
+      "name": "hand can act by T3",
+      "tier": "guardrail",
+      "unit": "rate",
+      "better_is": "higher",
+      "rate": 0.9951,
+      "ci95": [
+        0.9935,
+        0.9963
+      ],
+      "n": 10000,
+      "text": "hand can act by T3: 100% (95% interval 99% to 100%, 10000 games; higher is better)"
+    },
+    {
+      "id": "G-e86a52cc-12",
+      "kind": "guardrail",
+      "row": "stall, 2 in a row",
+      "name": "stall, 2 in a row",
+      "tier": "guardrail",
+      "unit": "rate",
+      "better_is": "lower",
+      "rate": 0.2464,
+      "ci95": [
+        0.2381,
+        0.2549
+      ],
+      "n": 10000,
+      "text": "stall, 2 in a row: 25% (95% interval 24% to 25%, 10000 games; lower is better)"
+    },
+    {
+      "id": "G-e86a52cc-13",
+      "kind": "guardrail",
+      "row": "missed drop by T5",
+      "name": "missed drop by T5",
+      "tier": "guardrail",
+      "unit": "rate",
+      "better_is": "lower",
+      "rate": 0.3652,
+      "ci95": [
+        0.3558,
+        0.3747
+      ],
+      "n": 10000,
+      "text": "missed drop by T5: 37% (95% interval 36% to 37%, 10000 games; lower is better)"
+    },
+    {
+      "id": "G-e86a52cc-14",
+      "kind": "guardrail",
+      "row": "interaction affordable @T6",
+      "name": "interaction affordable @T6",
+      "tier": "guardrail",
+      "unit": "rate",
+      "better_is": "higher",
+      "rate": 0.3749,
+      "ci95": [
+        0.3634,
+        0.3865
+      ],
+      "n": 6770,
+      "text": "interaction affordable @T6: 37% (95% interval 36% to 39%, 6770 games; higher is better)"
+    },
+    {
+      "id": "G-e86a52cc-15",
+      "kind": "stress_did",
+      "label": "commander removal from turn 5",
+      "did": {
+        "landed_share": 0.9927,
+        "recast_share": 0.9366,
+        "turn": {
+          "max": 10,
+          "mean": 5.3,
+          "median": 5,
+          "min": 5
+        },
+        "turns_to_recast": {
+          "max": 5,
+          "mean": 1.39,
+          "median": 1,
+          "min": 0
+        },
+        "what": "the commander removed"
+      },
+      "stale": false,
+      "text": "stress 'commander removal from turn 5', what it did: landed in 99% of games; the commander was recast in 94% of the games it was removed; on turn 5 at the median"
+    },
+    {
+      "id": "G-e86a52cc-16",
+      "kind": "stress",
+      "label": "commander removal from turn 5",
+      "row": "the deck's own gate",
+      "unit": "rate",
+      "clean": 0.4401,
+      "changed": 0.4401,
+      "delta": 0.0,
+      "ci95_diff": [
+        0.0,
+        0.0
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.9927,
+      "text": "stress 'commander removal from turn 5' on the deck's own gate: 44% to 44%, paired, reads noise; it landed in 99% of games"
+    },
+    {
+      "id": "G-e86a52cc-17",
+      "kind": "stress",
+      "label": "commander removal from turn 5",
+      "row": "killed by T8",
+      "unit": "rate",
+      "clean": 0.4816,
+      "changed": 0.2498,
+      "delta": -0.2318,
+      "ci95_diff": [
+        -0.2408,
+        -0.2228
+      ],
+      "verdict": "worse",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.9927,
+      "text": "stress 'commander removal from turn 5' on killed by T8: 48% to 25%, paired, reads worse; it landed in 99% of games"
+    },
+    {
+      "id": "G-e86a52cc-18",
+      "kind": "stress",
+      "label": "commander removal from turn 5",
+      "row": "killed by T6",
+      "unit": "rate",
+      "clean": 0.0533,
+      "changed": 0.0136,
+      "delta": -0.0397,
+      "ci95_diff": [
+        -0.0435,
+        -0.0359
+      ],
+      "verdict": "worse",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.9927,
+      "text": "stress 'commander removal from turn 5' on killed by T6: 5% to 1%, paired, reads worse; it landed in 99% of games"
+    },
+    {
+      "id": "G-e86a52cc-19",
+      "kind": "stress",
+      "label": "commander removal from turn 5",
+      "row": "hoard @T6",
+      "unit": "mean",
+      "clean": 0.8444,
+      "changed": 0.3884,
+      "delta": -0.456,
+      "ci95_diff": [
+        -0.7731,
+        -0.1389
+      ],
+      "verdict": "worse",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.9927,
+      "text": "stress 'commander removal from turn 5' on hoard @T6: 0.8 to 0.4, paired, reads worse; it landed in 99% of games"
+    },
+    {
+      "id": "G-e86a52cc-20",
+      "kind": "stress",
+      "label": "commander removal from turn 5",
+      "row": "hand can act by T3",
+      "unit": "rate",
+      "clean": 0.9951,
+      "changed": 0.9951,
+      "delta": 0.0,
+      "ci95_diff": [
+        0.0,
+        0.0
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.9927,
+      "text": "stress 'commander removal from turn 5' on hand can act by T3: 100% to 100%, paired, reads noise; it landed in 99% of games"
+    },
+    {
+      "id": "G-e86a52cc-21",
+      "kind": "stress",
+      "label": "commander removal from turn 5",
+      "row": "stall, 2 in a row",
+      "unit": "rate",
+      "clean": 0.2464,
+      "changed": 0.2117,
+      "delta": -0.0347,
+      "ci95_diff": [
+        -0.0401,
+        -0.0293
+      ],
+      "verdict": "better",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.9927,
+      "text": "stress 'commander removal from turn 5' on stall, 2 in a row: 25% to 21%, paired, reads better; it landed in 99% of games"
+    },
+    {
+      "id": "G-e86a52cc-22",
+      "kind": "stress",
+      "label": "commander removal from turn 5",
+      "row": "missed drop by T5",
+      "unit": "rate",
+      "clean": 0.3652,
+      "changed": 0.3652,
+      "delta": 0.0,
+      "ci95_diff": [
+        0.0,
+        0.0
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.9927,
+      "text": "stress 'commander removal from turn 5' on missed drop by T5: 37% to 37%, paired, reads noise; it landed in 99% of games"
+    },
+    {
+      "id": "G-e86a52cc-23",
+      "kind": "stress",
+      "label": "commander removal from turn 5",
+      "row": "interaction affordable @T6",
+      "unit": "rate",
+      "clean": 0.3749,
+      "changed": 0.1847,
+      "delta": -0.1902,
+      "ci95_diff": [
+        -0.2047,
+        -0.1756
+      ],
+      "verdict": "worse",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.9927,
+      "text": "stress 'commander removal from turn 5' on interaction affordable @T6: 37% to 18%, paired, reads worse; it landed in 99% of games"
+    },
+    {
+      "id": "G-e86a52cc-24",
+      "kind": "stress_did",
+      "label": "wipe before turn 5",
+      "did": {
+        "cards_mean": 0.34,
+        "commander_share": 0.851,
+        "empty_share": 0.5976,
+        "max": 12,
+        "mean": 0.69,
+        "median": 0,
+        "min": 0,
+        "tokens_mean": 0.36,
+        "what": "creatures destroyed"
+      },
+      "stale": false,
+      "text": "stress 'wipe before turn 5', what it did: took nothing, the commander aside, in 60% of games; took the commander in 85% of games; creatures destroyed, not counting the commander: median 0, mean 0.69, most 12"
+    },
+    {
+      "id": "G-e86a52cc-25",
+      "kind": "stress",
+      "label": "wipe before turn 5",
+      "row": "the deck's own gate",
+      "unit": "rate",
+      "clean": 0.4401,
+      "changed": 0.4401,
+      "delta": 0.0,
+      "ci95_diff": [
+        0.0,
+        0.0
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "text": "stress 'wipe before turn 5' on the deck's own gate: 44% to 44%, paired, reads noise"
+    },
+    {
+      "id": "G-e86a52cc-26",
+      "kind": "stress",
+      "label": "wipe before turn 5",
+      "row": "killed by T8",
+      "unit": "rate",
+      "clean": 0.4816,
+      "changed": 0.1423,
+      "delta": -0.3393,
+      "ci95_diff": [
+        -0.3492,
+        -0.3294
+      ],
+      "verdict": "worse",
+      "iterations": 10000,
+      "stale": false,
+      "text": "stress 'wipe before turn 5' on killed by T8: 48% to 14%, paired, reads worse"
+    },
+    {
+      "id": "G-e86a52cc-27",
+      "kind": "stress",
+      "label": "wipe before turn 5",
+      "row": "killed by T6",
+      "unit": "rate",
+      "clean": 0.0533,
+      "changed": 0.0012,
+      "delta": -0.0521,
+      "ci95_diff": [
+        -0.0565,
+        -0.0477
+      ],
+      "verdict": "worse",
+      "iterations": 10000,
+      "stale": false,
+      "text": "stress 'wipe before turn 5' on killed by T6: 5% to 0%, paired, reads worse"
+    },
+    {
+      "id": "G-e86a52cc-28",
+      "kind": "stress",
+      "label": "wipe before turn 5",
+      "row": "hoard @T6",
+      "unit": "mean",
+      "clean": 0.8444,
+      "changed": 0.1452,
+      "delta": -0.6992,
+      "ci95_diff": [
+        -1.1861,
+        -0.2123
+      ],
+      "verdict": "worse",
+      "iterations": 10000,
+      "stale": false,
+      "text": "stress 'wipe before turn 5' on hoard @T6: 0.8 to 0.1, paired, reads worse"
+    },
+    {
+      "id": "G-e86a52cc-29",
+      "kind": "stress",
+      "label": "wipe before turn 5",
+      "row": "hand can act by T3",
+      "unit": "rate",
+      "clean": 0.9951,
+      "changed": 0.9951,
+      "delta": 0.0,
+      "ci95_diff": [
+        0.0,
+        0.0
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "text": "stress 'wipe before turn 5' on hand can act by T3: 100% to 100%, paired, reads noise"
+    },
+    {
+      "id": "G-e86a52cc-30",
+      "kind": "stress",
+      "label": "wipe before turn 5",
+      "row": "stall, 2 in a row",
+      "unit": "rate",
+      "clean": 0.2464,
+      "changed": 0.2178,
+      "delta": -0.0286,
+      "ci95_diff": [
+        -0.0338,
+        -0.0234
+      ],
+      "verdict": "better",
+      "iterations": 10000,
+      "stale": false,
+      "text": "stress 'wipe before turn 5' on stall, 2 in a row: 25% to 22%, paired, reads better"
+    },
+    {
+      "id": "G-e86a52cc-31",
+      "kind": "stress",
+      "label": "wipe before turn 5",
+      "row": "missed drop by T5",
+      "unit": "rate",
+      "clean": 0.3652,
+      "changed": 0.3652,
+      "delta": 0.0,
+      "ci95_diff": [
+        0.0,
+        0.0
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "text": "stress 'wipe before turn 5' on missed drop by T5: 37% to 37%, paired, reads noise"
+    },
+    {
+      "id": "G-e86a52cc-32",
+      "kind": "stress",
+      "label": "wipe before turn 5",
+      "row": "interaction affordable @T6",
+      "unit": "rate",
+      "clean": 0.3749,
+      "changed": 0.1912,
+      "delta": -0.1837,
+      "ci95_diff": [
+        -0.1983,
+        -0.169
+      ],
+      "verdict": "worse",
+      "iterations": 10000,
+      "stale": false,
+      "text": "stress 'wipe before turn 5' on interaction affordable @T6: 37% to 19%, paired, reads worse"
+    }
+  ],
+  "findings_sha256": "3c3397fa316cc21f16bcbfec11c2005cc09edd5ba0747481af88cf4f95e046b5",
+  "prose": {
+    "headline": "Both halves on four, it kills by eight three games in four, one in four without; a wipe before five leaves 14% where 48% stood.",
+    "headline_cites": [
+      "G-e86a52cc-04",
+      "G-e86a52cc-26"
+    ],
+    "sections": [
+      {
+        "title": "Goblins made, not goblins standing",
+        "body": "The plan is bodies first, spells second: small goblins early, so Zada lands on four with something to copy onto. The gate checks that turn in two halves, and the goblin half needs careful reading. It is a running count of creatures made by turn four, Zada not included. It is not the board. Two have been made in 56% of games and four mana is there in 83%, so goblins are the short half far more often than mana. Both together: 44%.",
+        "cites": [
+          "G-e86a52cc-01",
+          "G-e86a52cc-02",
+          "G-e86a52cc-03"
+        ]
+      },
+      {
+        "title": "Treasure compounds from turn seven",
+        "body": "Clear both halves and the deck kills by turn eight three games in four; miss, about one in four. That is two kinds of game, not proof the goblins did it: a draw with both is a good draw. It fits how the deck pays. The ramp is the swarm: Treasure is near nothing through six, about four on seven, then roughly doubles each turn through ten. The kill follows: 5% by six, 22% by seven, 71% by nine. So everything rides on reaching those turns with Zada out.",
+        "cites": [
+          "G-e86a52cc-04",
+          "G-e86a52cc-06",
+          "G-e86a52cc-10"
+        ]
+      },
+      {
+        "title": "Zada is most of the bill",
+        "body": "So one hit before those turns is expensive. Kill Zada on turn five and she is back nearly every game, two mana dearer and usually a turn later; the kill by eight falls from 48% to 25%. The wipe at the end of turn four leaves 14%, and it is mostly the same hit: Zada in most games and, at the median, no other creature. Zada alone covers at most about two thirds of the wipe's cost, since removal takes her in nearly every game and the wipe in fewer.",
+        "cites": [
+          "G-e86a52cc-15",
+          "G-e86a52cc-17",
+          "G-e86a52cc-24",
+          "G-e86a52cc-26"
+        ]
+      },
+      {
+        "title": "What neither hit tests",
+        "body": "Nothing is cast in response, so Deflecting Swat never turns the removal aside, and Plaza of Heroes, which can make Zada indestructible under a wipe, is read as a land. Swat is at least part of one row: it is free only while Zada is out, and answers castable on six halve when she dies. The dearer recast eats mana too, and nothing splits the two. The wipe is one sweep before the swarm exists. The Purphoros game was pings every cycle on an assembled engine, which nothing here tests.",
+        "cites": [
+          "G-e86a52cc-17",
+          "G-e86a52cc-23",
+          "G-e86a52cc-24",
+          "G-e86a52cc-26"
+        ]
+      }
+    ],
+    "open_questions": [
+      {
+        "question": "Where do the goblins made by turn four go before the wipe counts them, and would a gate on goblins still standing beside Zada separate the kill by eight better?",
+        "settled_by": "model",
+        "cites": [
+          "G-e86a52cc-02",
+          "G-e86a52cc-24"
+        ]
+      },
+      {
+        "question": "The pilot's two levers, set against each other: wide before Zada, or Zada faster with a payoff to accelerate off her. Which one moves the kill by eight?",
+        "settled_by": "thesis",
+        "cites": [
+          "G-e86a52cc-02",
+          "G-e86a52cc-03",
+          "G-e86a52cc-04"
+        ]
+      },
+      {
+        "question": "What does a recurring hit cost once the engine is assembled, small goblins dying every cycle as they did to Purphoros, rather than one sweep before the swarm exists?",
+        "settled_by": "stress",
+        "cites": [
+          "G-e86a52cc-24",
+          "G-e86a52cc-26"
+        ]
+      }
+    ]
+  },
+  "written_for": {
+    "decklist_sha256": "f9e829330210bc77d9ffc7e68d3cdaed7902c024e461e154093ce8fc6d2bcf4d",
+    "model_version": "3b7e4d5d16d3",
+    "iterations": 10000,
+    "findings_sha256": "3c3397fa316cc21f16bcbfec11c2005cc09edd5ba0747481af88cf4f95e046b5"
+  },
+  "review": {
+    "verdict": "pass",
+    "prose_sha256": "f4bd512dab41816123acfe0e5925cbefb058e0ce704389be0f81e067aab77b77",
+    "objections": [],
+    "rounds": null
+  }
+}

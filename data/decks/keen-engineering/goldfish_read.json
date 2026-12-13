@@ -1,0 +1,654 @@
+{
+  "slug": "keen-engineering",
+  "stamp": {
+    "decklist_sha256": "63568a51718f441ab13d92eec6e8b4143b298b85dbd60a10f6bfe98fef8fe576",
+    "model_version": "3b7e4d5d16d3",
+    "iterations": 10000
+  },
+  "findings": [
+    {
+      "id": "G-b5519c64-01",
+      "kind": "kpi",
+      "row": "4+ power on board by T5",
+      "name": "the gate: a board by five",
+      "tier": "primary",
+      "unit": "rate",
+      "better_is": "higher",
+      "rate": 0.4076,
+      "ci95": [
+        0.398,
+        0.4173
+      ],
+      "n": 10000,
+      "text": "4+ power on board by T5: 41% (95% interval 40% to 42%, 10000 games; higher is better)"
+    },
+    {
+      "id": "G-b5519c64-02",
+      "kind": "sets_up",
+      "gate": "4+ power on board by T5",
+      "win": "killed by T10",
+      "cleared": {
+        "rate": 0.8793,
+        "ci95": [
+          0.8689,
+          0.8889
+        ],
+        "n": 4076
+      },
+      "missed": {
+        "rate": 0.461,
+        "ci95": [
+          0.4483,
+          0.4737
+        ],
+        "n": 5924
+      },
+      "gap": 0.4183,
+      "text": "killed by T10 when 4+ power on board by T5 was cleared: 88% of 4076 games; when missed: 46% of 5924; 42 points apart. A difference between two kinds of game, not an effect."
+    },
+    {
+      "id": "G-b5519c64-03",
+      "kind": "curve",
+      "row": "4+ power on board by T5",
+      "by_turn": {
+        "1": 0.0,
+        "2": 0.0,
+        "3": 0.0062,
+        "4": 0.1274,
+        "5": 0.4076,
+        "6": 0.6951,
+        "7": 0.8587,
+        "8": 0.9351,
+        "9": 0.9695,
+        "10": 0.9822
+      },
+      "text": "4+ power on board by T5, the same series at every turn: T1 0%, T2 0%, T3 1%, T4 13%, T5 41%, T6 70%, T7 86%, T8 94%, T9 97%, T10 98%"
+    },
+    {
+      "id": "G-b5519c64-04",
+      "kind": "kpi",
+      "row": "killed by T10",
+      "name": "the win it sets up",
+      "tier": "secondary",
+      "unit": "rate",
+      "better_is": "higher",
+      "rate": 0.6315,
+      "ci95": [
+        0.622,
+        0.6409
+      ],
+      "n": 10000,
+      "text": "killed by T10: 63% (95% interval 62% to 64%, 10000 games; higher is better)"
+    },
+    {
+      "id": "G-b5519c64-05",
+      "kind": "curve",
+      "row": "killed by T10",
+      "by_turn": {
+        "1": 0.0,
+        "2": 0.0,
+        "3": 0.0,
+        "4": 0.0,
+        "5": 0.0,
+        "6": 0.0001,
+        "7": 0.0052,
+        "8": 0.0711,
+        "9": 0.3179,
+        "10": 0.6315
+      },
+      "text": "killed by T10, the same series at every turn: T1 0%, T2 0%, T3 0%, T4 0%, T5 0%, T6 0%, T7 1%, T8 7%, T9 32%, T10 63%"
+    },
+    {
+      "id": "G-b5519c64-06",
+      "kind": "kpi",
+      "row": "extra cards by T8",
+      "name": "card flow",
+      "tier": "secondary",
+      "unit": "mean",
+      "better_is": "higher",
+      "rate": 2.8335,
+      "ci95": [
+        2.7737,
+        2.8933
+      ],
+      "n": 10000,
+      "text": "extra cards by T8: 2.8 (95% interval 2.8 to 2.9, 10000 games; higher is better)"
+    },
+    {
+      "id": "G-b5519c64-07",
+      "kind": "curve",
+      "row": "extra cards by T8",
+      "by_turn": {
+        "1": 0.0375,
+        "2": 0.1882,
+        "3": 0.2555,
+        "4": 0.4186,
+        "5": 0.7084,
+        "6": 1.2391,
+        "7": 1.9639,
+        "8": 2.8335,
+        "9": 3.8517,
+        "10": 4.9891
+      },
+      "text": "extra cards by T8, the same series at every turn: T1 0.0, T2 0.2, T3 0.3, T4 0.4, T5 0.7, T6 1.2, T7 2.0, T8 2.8, T9 3.9, T10 5.0"
+    },
+    {
+      "id": "G-b5519c64-08",
+      "kind": "kpi",
+      "row": "interaction affordable @T6",
+      "name": "answers on curve",
+      "tier": "secondary",
+      "unit": "rate",
+      "better_is": "higher",
+      "rate": 0.2341,
+      "ci95": [
+        0.2247,
+        0.2437
+      ],
+      "n": 7562,
+      "text": "interaction affordable @T6: 23% (95% interval 22% to 24%, 7562 games; higher is better)"
+    },
+    {
+      "id": "G-b5519c64-09",
+      "kind": "curve",
+      "row": "interaction affordable @T6",
+      "by_turn": {
+        "1": 0.0,
+        "2": 0.0796,
+        "3": 0.0143,
+        "4": 0.085,
+        "5": 0.1594,
+        "6": 0.2341,
+        "7": 0.3212,
+        "8": 0.3978,
+        "9": 0.4708,
+        "10": 0.5424
+      },
+      "text": "interaction affordable @T6, the same series at every turn: T1 0%, T2 8%, T3 1%, T4 8%, T5 16%, T6 23%, T7 32%, T8 40%, T9 47%, T10 54%"
+    },
+    {
+      "id": "G-b5519c64-10",
+      "kind": "guardrail",
+      "row": "missed drop by T5",
+      "name": "missed drop by T5",
+      "tier": "guardrail",
+      "unit": "rate",
+      "better_is": "lower",
+      "rate": 0.3312,
+      "ci95": [
+        0.322,
+        0.3405
+      ],
+      "n": 10000,
+      "text": "missed drop by T5: 33% (95% interval 32% to 34%, 10000 games; lower is better)"
+    },
+    {
+      "id": "G-b5519c64-11",
+      "kind": "guardrail",
+      "row": "hand can act by T3",
+      "name": "hand can act by T3",
+      "tier": "guardrail",
+      "unit": "rate",
+      "better_is": "higher",
+      "rate": 0.8872,
+      "ci95": [
+        0.8809,
+        0.8933
+      ],
+      "n": 10000,
+      "text": "hand can act by T3: 89% (95% interval 88% to 89%, 10000 games; higher is better)"
+    },
+    {
+      "id": "G-b5519c64-12",
+      "kind": "guardrail",
+      "row": "stall, 2 in a row",
+      "name": "stall, 2 in a row",
+      "tier": "guardrail",
+      "unit": "rate",
+      "better_is": "lower",
+      "rate": 0.089,
+      "ci95": [
+        0.0836,
+        0.0947
+      ],
+      "n": 10000,
+      "text": "stall, 2 in a row: 9% (95% interval 8% to 9%, 10000 games; lower is better)"
+    },
+    {
+      "id": "G-b5519c64-13",
+      "kind": "guardrail",
+      "row": "mulliganed",
+      "name": "mulliganed",
+      "tier": "guardrail",
+      "unit": "rate",
+      "better_is": "lower",
+      "rate": 0.1661,
+      "ci95": [
+        0.1589,
+        0.1735
+      ],
+      "n": 10000,
+      "text": "mulliganed: 17% (95% interval 16% to 17%, 10000 games; lower is better)"
+    },
+    {
+      "id": "G-b5519c64-14",
+      "kind": "stress_did",
+      "label": "commander removal from turn 4",
+      "did": {
+        "landed_share": 0.9994,
+        "recast_share": 0.9973,
+        "turn": {
+          "max": 10,
+          "mean": 4.05,
+          "median": 4,
+          "min": 4
+        },
+        "turns_to_recast": {
+          "max": 6,
+          "mean": 0.83,
+          "median": 1,
+          "min": 0
+        },
+        "what": "the commander removed"
+      },
+      "stale": false,
+      "text": "stress 'commander removal from turn 4', what it did: landed in 100% of games; the commander was recast in 100% of the games it was removed; on turn 4 at the median"
+    },
+    {
+      "id": "G-b5519c64-15",
+      "kind": "stress",
+      "label": "commander removal from turn 4",
+      "row": "4+ power on board by T5",
+      "unit": "rate",
+      "clean": 0.4076,
+      "changed": 0.157,
+      "delta": -0.2506,
+      "ci95_diff": [
+        -0.2591,
+        -0.2421
+      ],
+      "verdict": "worse",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.9994,
+      "text": "stress 'commander removal from turn 4' on 4+ power on board by T5: 41% to 16%, paired, reads worse; it landed in 100% of games"
+    },
+    {
+      "id": "G-b5519c64-16",
+      "kind": "stress",
+      "label": "commander removal from turn 4",
+      "row": "killed by T10",
+      "unit": "rate",
+      "clean": 0.6315,
+      "changed": 0.3988,
+      "delta": -0.2327,
+      "ci95_diff": [
+        -0.241,
+        -0.2244
+      ],
+      "verdict": "worse",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.9994,
+      "text": "stress 'commander removal from turn 4' on killed by T10: 63% to 40%, paired, reads worse; it landed in 100% of games"
+    },
+    {
+      "id": "G-b5519c64-17",
+      "kind": "stress",
+      "label": "commander removal from turn 4",
+      "row": "extra cards by T8",
+      "unit": "mean",
+      "clean": 2.8335,
+      "changed": 2.2675,
+      "delta": -0.566,
+      "ci95_diff": [
+        -0.595,
+        -0.537
+      ],
+      "verdict": "worse",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.9994,
+      "text": "stress 'commander removal from turn 4' on extra cards by T8: 2.8 to 2.3, paired, reads worse; it landed in 100% of games"
+    },
+    {
+      "id": "G-b5519c64-18",
+      "kind": "stress",
+      "label": "commander removal from turn 4",
+      "row": "interaction affordable @T6",
+      "unit": "rate",
+      "clean": 0.2341,
+      "changed": 0.1644,
+      "delta": -0.0697,
+      "ci95_diff": [
+        -0.0822,
+        -0.0572
+      ],
+      "verdict": "worse",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.9994,
+      "text": "stress 'commander removal from turn 4' on interaction affordable @T6: 23% to 16%, paired, reads worse; it landed in 100% of games"
+    },
+    {
+      "id": "G-b5519c64-19",
+      "kind": "stress",
+      "label": "commander removal from turn 4",
+      "row": "missed drop by T5",
+      "unit": "rate",
+      "clean": 0.3312,
+      "changed": 0.3334,
+      "delta": 0.0022,
+      "ci95_diff": [
+        0.0005,
+        0.0039
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.9994,
+      "text": "stress 'commander removal from turn 4' on missed drop by T5: 33% to 33%, paired, reads noise; it landed in 100% of games"
+    },
+    {
+      "id": "G-b5519c64-20",
+      "kind": "stress",
+      "label": "commander removal from turn 4",
+      "row": "hand can act by T3",
+      "unit": "rate",
+      "clean": 0.8872,
+      "changed": 0.8872,
+      "delta": 0.0,
+      "ci95_diff": [
+        0.0,
+        0.0
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.9994,
+      "text": "stress 'commander removal from turn 4' on hand can act by T3: 89% to 89%, paired, reads noise; it landed in 100% of games"
+    },
+    {
+      "id": "G-b5519c64-21",
+      "kind": "stress",
+      "label": "commander removal from turn 4",
+      "row": "stall, 2 in a row",
+      "unit": "rate",
+      "clean": 0.089,
+      "changed": 0.0767,
+      "delta": -0.0123,
+      "ci95_diff": [
+        -0.0149,
+        -0.0097
+      ],
+      "verdict": "better",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.9994,
+      "text": "stress 'commander removal from turn 4' on stall, 2 in a row: 9% to 8%, paired, reads better; it landed in 100% of games"
+    },
+    {
+      "id": "G-b5519c64-22",
+      "kind": "stress",
+      "label": "commander removal from turn 4",
+      "row": "mulliganed",
+      "unit": "rate",
+      "clean": 0.1661,
+      "changed": 0.1661,
+      "delta": 0.0,
+      "ci95_diff": [
+        0.0,
+        0.0
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.9994,
+      "text": "stress 'commander removal from turn 4' on mulliganed: 17% to 17%, paired, reads noise; it landed in 100% of games"
+    },
+    {
+      "id": "G-b5519c64-23",
+      "kind": "stress_did",
+      "label": "wipe before turn 6",
+      "did": {
+        "cards_mean": 1.14,
+        "commander_share": 0.9936,
+        "empty_share": 0.1648,
+        "max": 9,
+        "mean": 1.56,
+        "median": 1,
+        "min": 0,
+        "tokens_mean": 0.42,
+        "what": "creatures destroyed"
+      },
+      "stale": false,
+      "text": "stress 'wipe before turn 6', what it did: took nothing, the commander aside, in 16% of games; took the commander in 99% of games; creatures destroyed, not counting the commander: median 1, mean 1.56, most 9"
+    },
+    {
+      "id": "G-b5519c64-24",
+      "kind": "stress",
+      "label": "wipe before turn 6",
+      "row": "4+ power on board by T5",
+      "unit": "rate",
+      "clean": 0.4076,
+      "changed": 0.4076,
+      "delta": 0.0,
+      "ci95_diff": [
+        0.0,
+        0.0
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "text": "stress 'wipe before turn 6' on 4+ power on board by T5: 41% to 41%, paired, reads noise"
+    },
+    {
+      "id": "G-b5519c64-25",
+      "kind": "stress",
+      "label": "wipe before turn 6",
+      "row": "killed by T10",
+      "unit": "rate",
+      "clean": 0.6315,
+      "changed": 0.0674,
+      "delta": -0.5641,
+      "ci95_diff": [
+        -0.5738,
+        -0.5544
+      ],
+      "verdict": "worse",
+      "iterations": 10000,
+      "stale": false,
+      "text": "stress 'wipe before turn 6' on killed by T10: 63% to 7%, paired, reads worse"
+    },
+    {
+      "id": "G-b5519c64-26",
+      "kind": "stress",
+      "label": "wipe before turn 6",
+      "row": "extra cards by T8",
+      "unit": "mean",
+      "clean": 2.8335,
+      "changed": 1.7893,
+      "delta": -1.0442,
+      "ci95_diff": [
+        -1.0802,
+        -1.0082
+      ],
+      "verdict": "worse",
+      "iterations": 10000,
+      "stale": false,
+      "text": "stress 'wipe before turn 6' on extra cards by T8: 2.8 to 1.8, paired, reads worse"
+    },
+    {
+      "id": "G-b5519c64-27",
+      "kind": "stress",
+      "label": "wipe before turn 6",
+      "row": "interaction affordable @T6",
+      "unit": "rate",
+      "clean": 0.2341,
+      "changed": 0.0986,
+      "delta": -0.1355,
+      "ci95_diff": [
+        -0.147,
+        -0.124
+      ],
+      "verdict": "worse",
+      "iterations": 10000,
+      "stale": false,
+      "text": "stress 'wipe before turn 6' on interaction affordable @T6: 23% to 10%, paired, reads worse"
+    },
+    {
+      "id": "G-b5519c64-28",
+      "kind": "stress",
+      "label": "wipe before turn 6",
+      "row": "missed drop by T5",
+      "unit": "rate",
+      "clean": 0.3312,
+      "changed": 0.3312,
+      "delta": 0.0,
+      "ci95_diff": [
+        0.0,
+        0.0
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "text": "stress 'wipe before turn 6' on missed drop by T5: 33% to 33%, paired, reads noise"
+    },
+    {
+      "id": "G-b5519c64-29",
+      "kind": "stress",
+      "label": "wipe before turn 6",
+      "row": "hand can act by T3",
+      "unit": "rate",
+      "clean": 0.8872,
+      "changed": 0.8872,
+      "delta": 0.0,
+      "ci95_diff": [
+        0.0,
+        0.0
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "text": "stress 'wipe before turn 6' on hand can act by T3: 89% to 89%, paired, reads noise"
+    },
+    {
+      "id": "G-b5519c64-30",
+      "kind": "stress",
+      "label": "wipe before turn 6",
+      "row": "stall, 2 in a row",
+      "unit": "rate",
+      "clean": 0.089,
+      "changed": 0.0805,
+      "delta": -0.0085,
+      "ci95_diff": [
+        -0.0113,
+        -0.0057
+      ],
+      "verdict": "better",
+      "iterations": 10000,
+      "stale": false,
+      "text": "stress 'wipe before turn 6' on stall, 2 in a row: 9% to 8%, paired, reads better"
+    },
+    {
+      "id": "G-b5519c64-31",
+      "kind": "stress",
+      "label": "wipe before turn 6",
+      "row": "mulliganed",
+      "unit": "rate",
+      "clean": 0.1661,
+      "changed": 0.1661,
+      "delta": 0.0,
+      "ci95_diff": [
+        0.0,
+        0.0
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "text": "stress 'wipe before turn 6' on mulliganed: 17% to 17%, paired, reads noise"
+    }
+  ],
+  "findings_sha256": "8715607d3f19f9576573e4527a3bee35a6f57f192b7b590517fb02d7fcc0c12a",
+  "prose": {
+    "headline": "The goldfish casts Sai but his trigger never fires, so 41% board by five and 63% kill by ten describe the deck without its engine.",
+    "headline_cites": [
+      "G-b5519c64-01",
+      "G-b5519c64-04"
+    ],
+    "sections": [
+      {
+        "title": "Sai without his own Thopters",
+        "body": "The plan is Sai on three, then every cheap artifact behind him is a Thopter. The opening does its part: nine hands in ten can act by three. But here Sai is only a body. His own trigger never fires, so four power by turn five must come from the cards: a Myr, a Whirler Rogue with its two Thopters, a Master of Etherium. That happens 41% of the time. At the table Sai and a few cheap artifacts get most of the way alone: read it as a floor.",
+        "cites": [
+          "G-b5519c64-01",
+          "G-b5519c64-11"
+        ]
+      },
+      {
+        "title": "The clock of the cards alone",
+        "body": "Games with four power out by five kill by ten 88% of the time; the rest, 46%. Two kinds of game, not proof the board did it; a guess: early bodies come with mana and a payoff. The catch is timing: 7% of games kill by turn eight, most kills land on nine or ten, and over a third of games have none by ten. That is the cards' own clock: no Thopters from Sai, nobody blocking, no spare turn. Your game was slow for another reason: wide boards.",
+        "cites": [
+          "G-b5519c64-02",
+          "G-b5519c64-05"
+        ]
+      },
+      {
+        "title": "Hits push kills past turn ten",
+        "body": "Kill Sai on four and he always comes back, but the board by five falls to 16% and the kill by ten to 40%. An inference: the recast is paid with the mana that would have been a body. The wipe before six takes Sai and, at the median, one other creature. Small, yet kills by ten drop to 7%. Not games lost: the page stops at ten. A second inference: the untouched deck mostly kills on nine and ten, so a board rebuilt from six runs out of turns.",
+        "cites": [
+          "G-b5519c64-05",
+          "G-b5519c64-14",
+          "G-b5519c64-15",
+          "G-b5519c64-16",
+          "G-b5519c64-23",
+          "G-b5519c64-25"
+        ]
+      },
+      {
+        "title": "What the page leaves out",
+        "body": "Two gaps pull opposite ways. Without Sai's Thopters, every board, damage and card figure runs low; his sacrifice-for-a-card is unread. Without blockers every attacker connects, unlike the game you lost: stalled on the ground, no trample, the ways past being flyers and Whirler Rogue. So 63% by ten is neither floor nor forecast. The hits inherit both, and a third: nothing is cast in response. Counterspell and Negate never meet the removal or the wipe.",
+        "cites": [
+          "G-b5519c64-04"
+        ]
+      }
+    ],
+    "open_questions": [
+      {
+        "question": "With Sai's trigger firing, a Thopter for every artifact spell while he is out, where do the board by five and the kill by ten land?",
+        "settled_by": "model",
+        "cites": [
+          "G-b5519c64-01",
+          "G-b5519c64-04"
+        ]
+      },
+      {
+        "question": "Once Sai's Thopters are modelled, how many kills does the wipe still push past turn ten? It would take more creatures, but a recast Sai rebuilds on every artifact after it.",
+        "settled_by": "model",
+        "cites": [
+          "G-b5519c64-23",
+          "G-b5519c64-25"
+        ]
+      },
+      {
+        "question": "Does the Thopter crowd get through in the air before the table's wide boards get big? Log 001 stalled on the ground, and the goldfish has no blockers to ask.",
+        "settled_by": "games",
+        "cites": [
+          "G-b5519c64-04"
+        ]
+      }
+    ]
+  },
+  "written_for": {
+    "decklist_sha256": "63568a51718f441ab13d92eec6e8b4143b298b85dbd60a10f6bfe98fef8fe576",
+    "model_version": "3b7e4d5d16d3",
+    "iterations": 10000,
+    "findings_sha256": "8715607d3f19f9576573e4527a3bee35a6f57f192b7b590517fb02d7fcc0c12a"
+  },
+  "review": {
+    "verdict": "pass",
+    "prose_sha256": "bc4045ec40d30cb49f2cd15c984ff3e4c699bf84c57c85625ae49ca0887f71d6",
+    "objections": [],
+    "rounds": null
+  }
+}
