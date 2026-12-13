@@ -1921,6 +1921,13 @@ def paid_arrival_draw_profile(card):
 _SELF_DEATH_TOKENS_RE = re.compile(
     r"when (?:this creature|[A-Z][\w' ,-]{2,30}?) dies, create (X|a|an|one|two|three|\d+) "
     r"(\d+)/(\d+) [a-z ]*?([A-Z][a-z]+) creature tokens?", re.I)
+#: A NAMED TOKEN (2026-12-13, Ozox, the Clattering King: "When Ozox dies, create Jumblebones, a
+#: legendary 2/1 black Skeleton creature token with ... "When Jumblebones leaves the battlefield,
+#: return target card named Ozox, the Clattering King from your graveyard to your hand.""): one
+#: token, and whether it brings its maker back to hand.
+_SELF_DEATH_NAMED_TOKEN_RE = re.compile(
+    r"when (?:this creature|[A-Z][\w' ,-]{2,30}?) dies, create ([A-Z][\w'-]+(?: [A-Z][\w'-]+)*), "
+    r"an? (?:legendary )?(\d+)/(\d+) [a-z ]*?([A-Z][a-z]+) creature token", re.I)
 _GROWS_ON_DEATH_RE = re.compile(
     r"whenever (?:another|a) creature dies, put a \+1/\+1 counter on (?:this creature|[A-Z][\w' ,-]{2,30}?)\.",
     re.I)
@@ -1928,9 +1935,22 @@ _GROWS_ON_DEATH_RE = re.compile(
 
 def self_death_tokens_profile(card):
     """{n ("X" = its power), power, toughness, type} for the tokens it leaves, or None."""
-    m = _SELF_DEATH_TOKENS_RE.search(card.get("oracle_text", "") or "")
+    text = card.get("oracle_text", "") or ""
+    m = _SELF_DEATH_TOKENS_RE.search(text)
     if not m:
-        return None
+        nm = _SELF_DEATH_NAMED_TOKEN_RE.search(text)
+        if not nm:
+            return None
+        name = (card.get("name") or "").split(" // ")[0]
+        _typ = nm.group(4)
+        if _typ.lower() in ("artifact", "enchantment"):     # "Goblin Golem artifact creature"
+            _w = re.findall(r"[A-Z][a-z]+", nm.group(0)[:nm.start(4) - nm.start(0)])
+            _typ = _w[-1] if _w else _typ
+        return {"n": 1, "power": int(nm.group(2)), "toughness": int(nm.group(3)),
+                "type": _typ, "named": nm.group(1),
+                "returns_self": bool(name) and re.search(
+                    r"return target card named " + re.escape(name)
+                    + r" from your graveyard to your hand", text, re.I) is not None}
     w = m.group(1)
     n = "X" if w.upper() == "X" else (int(w) if w.isdigit() else _NUMBER_WORDS.get(w.lower(), 1))
     return {"n": n, "power": int(m.group(2)), "toughness": int(m.group(3)), "type": m.group(4)}

@@ -1770,7 +1770,15 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             """A CREATURE THAT LEAVES TOKENS WHEN IT DIES (2026-11-24): Elenda's X, her power as
             she died; Carrier Thrall's Scion. Typed, so a count of the type sees them; Elenda's
             tokens' lifelink is not read (a floor)."""
-            _bc = entry[12].get("card") if len(entry) > 12 and entry[12] else None
+            _info = entry[12] if len(entry) > 12 and entry[12] else None
+            # JUMBLEBONES LEAVES (2026-12-13): the card it names comes back from the graveyard
+            # to hand, where a graveyard is read (Meren's declaration).
+            _back = _info.get("returns") if _info else None
+            if _back is not None and any(c is _back for c in yard_creatures):
+                yard_creatures.remove(_back)
+                hand.append(_back)
+                seen.add(_back["name"])
+            _bc = _info.get("card") if _info else None
             _sd = _bc["self_death_tokens"] if _bc else None
             if not _sd:
                 return
@@ -1778,7 +1786,11 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             for _ in range(_n * token_multiplier):
                 creature_entered(_sd["power"], turn, False, 1, is_token=True,
                                  toughness=_sd["toughness"],
-                                 type_line="Token Creature — " + _sd["type"])
+                                 is_legendary=bool(_sd.get("named")),
+                                 type_line="Token Creature — " + _sd["type"],
+                                 info=({"name": _sd["named"], "scales": None, "prowess": 0,
+                                        "vigilance": False, "returns": _bc}
+                                       if _sd.get("returns_self") else None))
 
         def draw_n(n):
             """Take n off the top. The deck running out is a real outcome and

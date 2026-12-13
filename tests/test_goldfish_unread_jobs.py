@@ -147,3 +147,33 @@ def test_oathsworn_is_read_and_waits_for_a_gain():
                                                           "Creature — Vampire Knight"))
     assert prof["cast_if_gained"] and not prof["return_landfall"]
     assert not any(g["stress_returned"] for g in _wiped(OATH))
+
+
+OZOX = ('Ozox can\'t block.\nWhen Ozox dies, create Jumblebones, a legendary 2/1 black Skeleton '
+        'creature token with "Jumblebones can\'t block" and "When Jumblebones leaves the '
+        'battlefield, return target card named Ozox, the Clattering King from your graveyard to '
+        'your hand."')
+
+
+def _two_wipes(text, iterations=150):
+    library, _ = goldfish.build_library({"cards": [
+        _card("Ozox, the Clattering King", text, 3, "Legendary Creature — Skeleton",
+              quantity=30, power="3", toughness="2"),
+        _card("Wastes", "({T}: Add {C}.)", 0, "Basic Land", quantity=69)]})
+    rng = random.Random(13)
+    return [goldfish.simulate_once(rng, library, 99, [], 10, model_combat=True,
+                                   commander_recursion={"sacrifice": "one_fodder_per_turn"},
+                                   stress=[{"kind": "wipe", "turn": 5}, {"kind": "wipe", "turn": 7}])
+            for _ in range(iterations)]
+
+
+def test_jumblebones_brings_ozox_back_to_hand():
+    """Ozox's named token is read, and when it dies the Ozox in the graveyard goes to hand.
+    PROVED RED by leaving the return out of `_body_died`: the yard keeps every Ozox."""
+    prof = goldfish_profiles.self_death_tokens_profile(
+        _card("Ozox, the Clattering King", OZOX, 3, "Legendary Creature — Skeleton"))
+    assert (prof["named"], prof["type"], prof["returns_self"]) == ("Jumblebones", "Skeleton", True)
+    back = _two_wipes(OZOX)
+    stay = _two_wipes(OZOX.split(" and \"When Jumblebones")[0] + '."')
+    yard = lambda games: sum(g["yard_creatures_by_turn"][6] for g in games)
+    assert yard(back) < yard(stay), (yard(back), yard(stay))

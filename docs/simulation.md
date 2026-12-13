@@ -149,6 +149,10 @@ On 6,000 games standing separated the win better than made on every deck it was 
   its cost, and Oathsworn Vampire is cast for its mana cost on a turn we gained life
   (`stress_returned`). Only the scripted wipe names the cards that died, so this is read
   under a wipe; the deaths `model_deaths` counts as a rate return nothing.
+- **A named death token** (Ozox's Jumblebones, Tuktuk the Returned): one legendary token of the
+  stated size; where the graveyard is read, a token that says "return target card named <its
+  maker> from your graveyard to your hand" brings that card back to hand when it dies. Found by
+  the 2026-12-13 Meren re-diagnosis's skeptic: the model had read Ozox as a plain 3/2.
 
 Three more rows sit beside the gate rows for a deck whose commander is slow or whose T8
 figure is at its ceiling (2026-12-12, Ur-Dragon): **commander out by T6 / T7**, **killed by
