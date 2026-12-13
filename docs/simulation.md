@@ -128,6 +128,13 @@ T7**, and **damage outside combat by T8**, which is all the damage less what the
 dealt (`output.noncombat_damage_by_turn`; present where the model keeps both series). The
 last is a mean over a skewed sample: on Ur-Dragon half the games deal none.
 
+**Call the Spirit Dragons places its counters (2026-12-12).** At each upkeep with Call out,
+one +1/+1 counter a colour goes on the Dragon the colour matching assigns it (a commander is
+counted and not grown); five in one upkeep is the win, as before. Two rows read it on a list
+that runs Call: **Call the Spirit Dragons out by T8** and **Call's counters placed by T10**
+(`dragons.call_out_by_turn`, `dragons.call_counters_by_turn`). Nothing removes a Dragon in
+a goldfish, so the counter figure is a ceiling.
+
 The hit is authored. "Graveyard exile before turn 4" is a condition the pilot chose, so
 the result is how the deck takes that hit, never how often a table deals it; the report
 also prints what the hit actually took, because a hit that found an empty graveyard cost

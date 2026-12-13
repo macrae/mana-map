@@ -1017,6 +1017,13 @@ def dragons(rows):
             str(t): _rate(sum(1 for r in rows if r["spirit_ready_turn"] is not None
                               and r["spirit_ready_turn"] <= t), n) for t in T}}
            if "spirit_ready_turn" in rows[0] else {}),
+        # CALL'S OTHER HALF (2026-12-12): the enchantment on the battlefield as a turn's
+        # upkeep began (drawn or tutored, then cast), and the +1/+1 counters it has placed.
+        **({"call_out_by_turn": {
+            str(t): _rate(sum(1 for r in rows if r["call_out_by_turn"][t - 1]), n) for t in T},
+            "call_counters_by_turn": {
+            str(t): _mean_cell([r["call_counters_by_turn"][t - 1] for r in rows]) for t in T}}
+           if "call_counters_by_turn" in rows[0] else {}),
         "basis": ("a colour counts when a DIFFERENT Dragon we control covers it (a bipartite "
                   "matching): gold Dragons by their pips, a changeling as a Dragon, the commander "
                   "once it is out. The goldfish has no removal, so a Dragon never leaves."),
@@ -1068,6 +1075,9 @@ PER_GAME = {
         lambda r: _GATE_FN["commander_lethal_by_turn"](r, 8),
     # A slow commander and a saturated T8 (2026-12-12, Ur-Dragon): the cast read later,
     # the kill read earlier, and the damage that is not the attack.
+    ("dragons", "call_out_by_turn", "8"):
+        lambda r: (1 if r["call_out_by_turn"][7] else 0) if "call_out_by_turn" in r else None,
+    ("dragons", "call_counters_by_turn", "10"): _at("call_counters_by_turn", 9),
     ("gate", "commander_out_by_turn", "6"): lambda r: _GATE_FN["commander_out_by_turn"](r, 6),
     ("gate", "commander_out_by_turn", "7"): lambda r: _GATE_FN["commander_out_by_turn"](r, 7),
     ("output", "kill_by_turn", "7"):

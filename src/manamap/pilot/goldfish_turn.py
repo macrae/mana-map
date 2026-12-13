@@ -1054,6 +1054,9 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
     castable_turn = None          # the watched card's first payable turn (`castable_watch`)
     # `model_dragon_colours`: the best colour cover by Dragons so far, one entry per turn.
     dragon_colours_by_turn = []
+    call_counters = 0                 # +1/+1 counters Call the Spirit Dragons has placed
+    call_counters_by_turn = []        # cumulative, at each upkeep
+    call_out_by_turn = []             # Call on the battlefield as that turn's upkeep began
     _dragon_colours_best = 0
     # APPROACH OF THE SECOND SUN (`model_approach`, 2026-11-23): the turn of the first cast
     # (it went seventh from the top) and of the second (from hand: the game is won).
@@ -1205,24 +1208,29 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                 return True
         return False
 
-    def _spirit_dragons_match(extra=()):
+    def _spirit_dragons_match(extra=(), who=None):
         """How many of the five colours can each go to a DIFFERENT Dragon we control (a
         bipartite matching). Board Dragons by their own types or a changeling's subtypes;
         the commander and partner by their type lines, coloured by their pips. A token with
         no recorded colour fills nothing: a floor. `extra` adds colour sets (a tutor asking
-        what a Dragon in hand, or one more from the library, would fill)."""
+        what a Dragon in hand, or one more from the library, would fill). `who`, a list,
+        is filled with the battlefield row of each matched Dragon (None for one that has no
+        row: a commander, an `extra`), which is who Call's counters go on."""
         slots = list(extra)
+        rows_of = [None] * len(slots)
         for _i, _e in enumerate(battlefield):
             _card = (_e[12] or {}).get("card") if len(_e) > 12 and _e[12] else None
             _dr = (_card is not None and "Dragon" in _card["subtypes"]) \
                 or "Dragon" in (creature_types[_i] or "")
             if _dr:
                 slots.append(frozenset(_e[11]) & frozenset("WUBRG"))
+                rows_of.append(_i)
         for _ct, _t0, _pp in ((commander_card, commander_turn, commander_pips),
                               (partner, partner_turn, (partner or {}).get("pips"))):
             if _ct and _t0 is not None and ("Dragon" in (_ct.get("subtypes") or ())
                                             or "Dragon" in (_ct.get("type_line") or "")):
                 slots.append(frozenset().union(*(_pp or [frozenset()])) & frozenset("WUBRG"))
+                rows_of.append(None)
         owner = {}
 
         def _try(col, seen_):
@@ -1233,7 +1241,10 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                         owner[_k] = col
                         return True
             return False
-        return sum(1 for col in "WUBRG" if _try(col, set()))
+        _n = sum(1 for col in "WUBRG" if _try(col, set()))
+        if who is not None:
+            who.extend(rows_of[_k] for _k in owner)
+        return _n
 
     # WHAT EACH CREATURE REGISTERED, so a wipe can take it back (2026-12-12). Nothing a card
     # registers was ever unregistered; a wipe that removed the bodies alone would leave every
@@ -1502,12 +1513,27 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
         if track_dragon_colours:
             _dragon_colours_best = max(_dragon_colours_best, _spirit_dragons_match())
             dragon_colours_by_turn.append(_dragon_colours_best)
-        if spirit_deck and any(c["engine"]["spirit_dragons_win"] for c in permanents_in_play) \
-                and _spirit_dragons_match() >= 5:
-            if spirit_ready_turn is None:
-                spirit_ready_turn = turn
-            if kill_turn is None:
-                kill_turn, kill_by = turn, "spirit_dragons"
+        if spirit_deck:
+            # ITS OTHER HALF (2026-12-12, the pilot: "how many +1/+1 counters are placed at
+            # upkeep"): "for each color, put a +1/+1 counter on a Dragon you control of that
+            # color". One counter a colour matched, on the Dragon the matching gave it; a
+            # matched Dragon with no row here (the commander) is counted and not grown.
+            _call_out = any(c["engine"]["spirit_dragons_win"] for c in permanents_in_play)
+            if _call_out:
+                _who = []
+                _placed = _spirit_dragons_match(who=_who)
+                call_counters += _placed
+                for _row in _who:
+                    if _row is not None:
+                        _e = battlefield[_row]
+                        battlefield[_row] = (_e[0] + 1,) + tuple(_e[1:6]) + (_e[6] + 1,) + tuple(_e[7:])
+                if _placed >= 5:
+                    if spirit_ready_turn is None:
+                        spirit_ready_turn = turn
+                    if kill_turn is None:
+                        kill_turn, kill_by = turn, "spirit_dragons"
+            call_out_by_turn.append(_call_out)
+            call_counters_by_turn.append(call_counters)
         if deck:
             drawn = deck.pop(0)
             hand.append(drawn)
@@ -8282,6 +8308,8 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
         **({"castable_turn": castable_turn, "castable_watch": castable_watch["name"]}
            if castable_watch is not None else {}),
         **({"dragon_colours_by_turn": dragon_colours_by_turn} if track_dragon_colours else {}),
+        **({"call_counters_by_turn": call_counters_by_turn,
+            "call_out_by_turn": call_out_by_turn} if spirit_deck else {}),
         **({"experience_by_turn": experience_by_turn,
             # (mana value, turn, route) of the first arrival of each big body (2026-11-07)
             "big_arrivals": list(own_deaths["arrivals"].values()),

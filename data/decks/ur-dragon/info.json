@@ -6576,103 +6576,103 @@
           "n": 10000
         },
         "8": {
-          "rate": 0.0653,
+          "rate": 0.0654,
           "ci95": [
-            0.0606,
-            0.0703
+            0.0607,
+            0.0704
           ],
           "n": 10000
         },
         "9": {
-          "rate": 0.0649,
+          "rate": 0.0647,
           "ci95": [
-            0.0602,
-            0.0699
+            0.06,
+            0.0697
           ],
           "n": 10000
         },
         "10": {
-          "rate": 0.0606,
+          "rate": 0.0605,
           "ci95": [
-            0.0561,
-            0.0654
+            0.056,
+            0.0653
           ],
           "n": 10000
         }
       },
       "two_in_a_row": {
-        "rate": 0.1325,
+        "rate": 0.1323,
         "ci95": [
-          0.126,
-          0.1393
+          0.1258,
+          0.1391
         ],
         "n": 10000
       },
       "fleet": "worse than any tracked deck",
       "from_turn": 2,
       "cause": {
-        "stall_turns": 6943,
-        "hand_empty": 2341,
+        "stall_turns": 6941,
+        "hand_empty": 2339,
         "mana_short": 4602
       },
       "late": {
         "from_turn": 7,
-        "stall_turns": 2518,
-        "hand_empty": 2018,
+        "stall_turns": 2516,
+        "hand_empty": 2016,
         "mana_short": 500,
         "stall_rate": {
-          "rate": 0.063,
+          "rate": 0.0629,
           "ci95": [
             0.0606,
-            0.0654
+            0.0653
           ],
           "n": 40000
         },
         "vs_floor": {
           "from_turn": 5,
           "floor_rate": 0.0377,
-          "diff": 0.0253,
+          "diff": 0.0252,
           "ci95": [
-            0.0207,
-            0.0296
+            0.0206,
+            0.0295
           ],
           "excludes_zero": true
         },
         "hand_size": {
           "7": {
-            "rate": 3.6856,
+            "rate": 3.6857,
             "ci95": [
-              3.6398,
-              3.7314
+              3.6399,
+              3.7315
             ],
-            "sd": 2.3352,
+            "sd": 2.3351,
             "n": 10000
           },
           "8": {
-            "rate": 3.758,
+            "rate": 3.7586,
             "ci95": [
-              3.7067,
-              3.8093
+              3.7073,
+              3.8099
             ],
-            "sd": 2.617,
+            "sd": 2.6174,
             "n": 10000
           },
           "9": {
-            "rate": 3.9193,
+            "rate": 3.9203,
             "ci95": [
-              3.8619,
-              3.9767
+              3.8629,
+              3.9777
             ],
-            "sd": 2.93,
+            "sd": 2.9301,
             "n": 10000
           },
           "10": {
-            "rate": 4.0145,
+            "rate": 4.0166,
             "ci95": [
-              3.9505,
-              4.0785
+              3.9526,
+              4.0806
             ],
-            "sd": 3.2642,
+            "sd": 3.2647,
             "n": 10000
           }
         },
@@ -6708,7 +6708,7 @@
         "7": 8.329,
         "8": 9.202,
         "9": 10.11,
-        "10": 11.052
+        "10": 11.051
       },
       "fleet": "above the fleet median",
       "correlated": "missed-drop-by-five, the all-turn drop rate and the mulligan rate move together across the fleet (r = +0.96 to +0.99): they are one measurement seen three ways, all driven by land count. Read them as one signal.",
@@ -7105,15 +7105,15 @@
         "bodies_by_turn": {
           "value": {
             "1": 0.0,
-            "10": 8.268,
+            "10": 8.269,
             "2": 0.072,
             "3": 0.329,
             "4": 0.841,
             "5": 1.619,
             "6": 2.537,
             "7": 3.642,
-            "8": 4.923,
-            "9": 6.418
+            "8": 4.924,
+            "9": 6.419
           },
           "tier": "data",
           "weight": "detail",
@@ -7139,13 +7139,13 @@
         },
         "kill_distribution": {
           "value": {
-            "10": 531,
+            "10": 520,
             "4": 1,
-            "5": 219,
-            "6": 1606,
-            "7": 3300,
-            "8": 2689,
-            "9": 1305
+            "5": 220,
+            "6": 1615,
+            "7": 3330,
+            "8": 2714,
+            "9": 1270
           },
           "tier": "data",
           "weight": "detail",
@@ -7210,20 +7210,20 @@
       }
     ],
     "combat": {
-      "mean_kill_turn": 7.502,
+      "mean_kill_turn": 7.492,
       "median_kill_turn": 7,
       "kill_by_turn_6_pct": 18,
-      "kill_by_turn_8_pct": 78,
+      "kill_by_turn_8_pct": 79,
       "max_turn": 10,
-      "no_kill_by_max_turn_pct": 4,
+      "no_kill_by_max_turn_pct": 3,
       "kill_turn_histogram": {
-        "10": 531,
+        "10": 520,
         "4": 1,
-        "5": 219,
-        "6": 1606,
-        "7": 3300,
-        "8": 2689,
-        "9": 1305
+        "5": 220,
+        "6": 1615,
+        "7": 3330,
+        "8": 2714,
+        "9": 1270
       }
     }
   },

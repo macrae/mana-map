@@ -1571,3 +1571,41 @@ def test_the_watched_card_is_castable_when_the_mana_pays_it():
     sol, tiamat = by_turn("Sol Ring"), by_turn("Tiamat")
     assert sol["1"] > 0.9
     assert tiamat["4"] < tiamat["8"] and tiamat["8"] > 0.5
+
+
+@pytest.mark.regression
+@requires_tracked('ur-dragon', corpus=True)
+def test_call_the_spirit_dragons_places_a_counter_a_colour_each_upkeep():
+    """The pilot (2026-12-12): "how many +1/+1 counters are placed at upkeep?" Call's win was
+    modelled and its counters were not. With Call and Dragons of the missing colours added,
+    counters are placed, never more than five an upkeep, and a list without Call keeps no
+    such series. PROVED RED by placing none."""
+    import re as _re
+    from manamap.pilot import card_pool, diagnostic as dg
+    from kit import hosts
+    o, P = card_pool.corpus_oracle(), card_pool.load_pool()
+    d = hosts.host("dragons")[0]
+    plain = hosts.run("dragons", d, iterations=50, with_results=True)["_results"]
+    assert "call_counters_by_turn" not in plain[0]
+    assert "call_counters_by_turn" not in (dg.dragons(plain) or {})
+    cut = [c for c in d["cards"] if c["name"] in (
+        "Boros Charm", "Chaos Warp", "Deflecting Swat", "Flawless Maneuver", "Crux of Fate")]
+    adds = ["Call the Spirit Dragons", "Changeling Outcast", "Mirror Entity",
+            "Shadrix Silverquill", "Scion of the Ur-Dragon"]
+    for c, n in zip(cut, adds):
+        cols = sorted(set(_re.findall(r"[WUBRG]", P[n]["mana_cost"])))
+        c.update({"name": n, "oracle_text": o[n], "type_line": P[n]["type_line"],
+                  "mana_cost": P[n]["mana_cost"], "cmc": P[n]["cmc"], "colors": cols,
+                  "color_identity": cols, "power": P[n].get("power"),
+                  "toughness": P[n].get("toughness")})
+    games = hosts.run("dragons", d, iterations=1500, with_results=True)["_results"]
+    out = [g for g in games if g["call_out_by_turn"][-1]]
+    assert len(out) >= 50
+    assert sum(g["call_counters_by_turn"][-1] for g in out) / len(out) > 2
+    for g in games:
+        steps = [b - a for a, b in zip([0] + g["call_counters_by_turn"], g["call_counters_by_turn"])]
+        assert all(0 <= s <= 5 for s in steps)
+        assert all(s == 0 for s, on in zip(steps, g["call_out_by_turn"]) if not on)
+    block = dg.dragons(games)
+    assert block["call_counters_by_turn"]["10"]["rate"] > block["call_counters_by_turn"]["6"]["rate"]
+    assert 0 < block["call_out_by_turn"]["10"]["rate"] < 1

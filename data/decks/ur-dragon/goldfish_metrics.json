@@ -92,12 +92,12 @@
       "LIFE LOSS ON ARRIVAL COUNTS AS DAMAGE. 'Each opponent loses 1 life' (Corpse Knight) and 'deals 1 damage to each opponent' (Impact Tremors) are the same event, the same cadence and the same number against one opponent at 40 life, and only the second was priced until 2026-08-28. They are NOT the same in the rules — lifelink, damage prevention and 'whenever an opponent loses life' all separate them — and this model has none of those. Nine corpus cards read through this channel, plus Mirkwood Bats through a token-creation channel of its own.",
       "DEATH-TRIGGERED DRAIN FIRES ONLY ON THE DEATHS THIS MODEL PRODUCES. Blood Artist, Cruel Celebrant, Zulaport Cutthroat, Bastion of Remembrance, Vraan and Vein Ripper key on a creature DYING, and a death happens here in three places and nowhere else: a free sacrifice outlet converting tokens (`model_sacrifice`), a one-turn copy leaving at the end step, and the per-turn rate read off a Forge run (`model_deaths`). No blockers and no removal, so a deck with neither channel on has no deaths and the contribution is ABSENT, not zero; a deck whose kill runs through them is understated by however much that line is worth. `simulate` against a real pod is where that number lives."
     ],
-    "model_version": "1c5bf4d5e7a6",
+    "model_version": "3b7e4d5d16d3",
     "restricted_mana_counted_as_free": [
       "Rivaz of the Claw (2)"
     ],
     "seed": 42,
-    "targets_sha256": "7998026fd1eb6fd867787441bb5076012af9dc76b8488971e5c24560de53b5a2",
+    "targets_sha256": "21c6d2dec53bb0c25fd18df093923371c579bed83d1db8ebf97b6c933d34c47b",
     "treasure_sources_not_modelled": [
       "Black Market Connections",
       "Ganax, Astral Hunter",
@@ -120,9 +120,9 @@
         "9": 0.337
       },
       "kill_source_by_turn_10": {
-        "combat": 0.937,
-        "noncombat": 0.019,
-        "spirit_dragons": 0.009
+        "combat": 0.942,
+        "noncombat": 0.018,
+        "spirit_dragons": 0.007
       },
       "mean_dragon_colours_by_turn": {
         "1": 0.0,
@@ -138,7 +138,7 @@
       },
       "mean_noncombat_life_by_turn": {
         "1": 0.0,
-        "10": 47.058,
+        "10": 47.065,
         "2": 0.002,
         "3": 0.073,
         "4": 0.402,
@@ -146,7 +146,7 @@
         "6": 3.285,
         "7": 7.004,
         "8": 13.538,
-        "9": 25.124
+        "9": 25.129
       },
       "spirit_dragons_ready_by_turn": {
         "1": 0.0,
@@ -179,50 +179,50 @@
       "kill_by_poison_rate": 0.0,
       "kill_by_turn_rate": {
         "1": 0.0,
-        "10": 0.965,
+        "10": 0.967,
         "2": 0.0,
         "3": 0.0,
         "4": 0.0,
         "5": 0.022,
-        "6": 0.183,
-        "7": 0.513,
-        "8": 0.781,
-        "9": 0.912
+        "6": 0.184,
+        "7": 0.517,
+        "8": 0.788,
+        "9": 0.915
       },
       "kill_turn_histogram": {
-        "10": 531,
+        "10": 520,
         "4": 1,
-        "5": 219,
-        "6": 1606,
-        "7": 3300,
-        "8": 2689,
-        "9": 1305
+        "5": 220,
+        "6": 1615,
+        "7": 3330,
+        "8": 2714,
+        "9": 1270
       },
       "mean_board_power_by_turn": {
         "1": 0.0,
-        "10": 44.931,
+        "10": 46.628,
         "2": 0.151,
         "3": 0.937,
-        "4": 3.692,
-        "5": 8.146,
-        "6": 14.177,
-        "7": 21.094,
-        "8": 28.576,
-        "9": 36.78
+        "4": 3.693,
+        "5": 8.157,
+        "6": 14.245,
+        "7": 21.317,
+        "8": 29.104,
+        "9": 37.801
       },
       "mean_damage_by_turn": {
         "1": 0.0,
-        "10": 103.638,
+        "10": 106.729,
         "2": 0.019,
         "3": 0.433,
         "4": 2.131,
-        "5": 6.837,
-        "6": 14.938,
-        "7": 26.891,
-        "8": 43.626,
-        "9": 67.288
+        "5": 6.85,
+        "6": 15.027,
+        "7": 27.207,
+        "8": 44.422,
+        "9": 68.98
       },
-      "mean_kill_turn": 7.502,
+      "mean_kill_turn": 7.492,
       "mean_poison_by_turn": {
         "1": 0.0,
         "10": 0.0,
@@ -236,7 +236,7 @@
         "9": 0.0
       },
       "median_kill_turn": 7,
-      "no_kill_by_max_turn_rate": 0.035
+      "no_kill_by_max_turn_rate": 0.033
     },
     "commander": {
       "cast_by_turn_6_rate": 0.435,
@@ -315,15 +315,15 @@
     },
     "mean_bodies_by_turn": {
       "1": 0.0,
-      "10": 8.268,
+      "10": 8.269,
       "2": 0.072,
       "3": 0.329,
       "4": 0.841,
       "5": 1.619,
       "6": 2.537,
       "7": 3.642,
-      "8": 4.923,
-      "9": 6.418
+      "8": 4.924,
+      "9": 6.419
     },
     "mean_extra_cards_drawn_by_turn": {
       "1": 0.0,

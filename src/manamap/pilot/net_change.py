@@ -1874,6 +1874,8 @@ GATE_ROWS = (
     ("commander out by T7", "gate", "commander_out_by_turn", "7", +1),
     ("killed by T7", "output", "kill_by_turn", "7", +1),
     ("damage outside combat by T8", "output", "noncombat_damage_by_turn", "8", +1),
+    ("Call the Spirit Dragons out by T8", "dragons", "call_out_by_turn", "8", +1),
+    ("Call's counters placed by T10", "dragons", "call_counters_by_turn", "10", +1),
     # A deck's own gate, written in its `goldfish_targets.json` (`gate`): present only
     # on a deck that declares one.
     ("the deck's own gate", "gate", "declared", None, +1),
@@ -1915,6 +1917,17 @@ GATE_METRICS = {
                 "triggered and activated sources. All the damage less what combat dealt. A mean "
                 "over a skewed sample: many games deal none.",
         "why": "The pilot on Ur-Dragon (2026-12-12): \"Dragons are fireballing basically\"."},
+    "Call the Spirit Dragons out by T8": {
+        "unit": "rate", "scale": "against the games themselves",
+        "what": "The share of games with Call the Spirit Dragons on the battlefield as turn "
+                "eight's upkeep began: drawn or tutored, then cast. Only on a list that runs it.",
+        "why": "The pilot (2026-12-12): a Call metric 'combining tutor, with casting dragons'."},
+    "Call's counters placed by T10": {
+        "unit": "mean", "scale": "counters over all games, most of which never see Call",
+        "what": "Mean +1/+1 counters Call the Spirit Dragons has placed through turn ten's "
+                "upkeep: one a colour each upkeep, on a different Dragon of that colour. Five "
+                "in one upkeep is its win. Nothing removes a Dragon here, so this is a ceiling.",
+        "why": "The pilot (2026-12-12): 'how many +1/+1 counters are placed at upkeep'."},
     "the deck's own gate": {
         "unit": "rate", "scale": "against the games themselves",
         "what": "The share of games in which every condition the deck declares as its gate "
