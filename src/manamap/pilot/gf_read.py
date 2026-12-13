@@ -59,9 +59,33 @@ def _row_finding(kind, r):
                          f"{r['n']} games; {r.get('better_is')} is better)"}
 
 
+def _landed_text(rec):
+    """What the hit actually did, as the run recorded it: whatever keys that kind keeps."""
+    said = []
+    for key, label in (("landed_share", "landed in {} of games"), ("empty_share", "found nothing to take in {} of games"),
+                       ("commander_share", "took the commander in {} of games"),
+                       ("recast_share", "the commander was recast in {} of the games it was removed"),
+                       ("unfaithful_share", "could not be played faithfully in {} of games")):
+        if rec.get(key) is not None:
+            said.append(label.format(_pct(rec[key])))
+    if rec.get("median") is not None:
+        said.append(f"{rec.get('what', 'taken')}: median {rec['median']}, mean {rec.get('mean')}, "
+                    f"most {rec.get('max')}")
+    if isinstance(rec.get("turn"), dict):
+        said.append(f"on turn {rec['turn'].get('median')} at the median")
+    return "; ".join(said)
+
+
 def _run_findings(run):
     out = []
-    landed = (run.get("landed") or {}).get("landed_share")
+    rec = run.get("landed") or {}
+    landed = rec.get("landed_share")
+    if rec:
+        # WHAT THE HIT DID (2026-12-12): a review found a read explaining a wipe's cost with
+        # no finding saying what the wipe destroyed. The run records it; it is a finding.
+        out.append({"kind": f"{run['kind']}_did", "label": run["label"], "did": rec,
+                    "stale": bool(run.get("stale")),
+                    "text": f"{run['kind']} '{run['label']}', what it did: {_landed_text(rec)}"})
     for row in run.get("rows") or []:
         if row.get("delta") is None:
             continue

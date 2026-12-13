@@ -55,9 +55,9 @@ def _prose(**over):
                  "body": "Cleared, the deck kills by turn seven 75% of the time against 32%.",
                  "cites": ["G-0000000a-03"]},
                 {"title": "What breaks it",
-                 "body": "A wipe takes the kill from 51% to 8%.", "cites": ["G-0000000a-08"]}],
+                 "body": "A wipe takes the kill from 51% to 8%.", "cites": ["G-0000000a-09"]}],
             "open_questions": [{"question": "Does the deck rebuild after the wipe?",
-                                "settled_by": "stress", "cites": ["G-0000000a-08"]}],
+                                "settled_by": "stress", "cites": ["G-0000000a-09"]}],
             **over}
 
 
@@ -78,6 +78,8 @@ def test_the_page_becomes_findings_and_an_absent_figure_stays_absent():
     (su,) = by_kind["sets_up"]
     assert (su["cleared"]["rate"], su["missed"]["rate"], su["gap"]) == (.75, .32, .43)
     assert by_kind["curve"][0]["by_turn"]["7"] == .35
+    (did,) = by_kind["stress_did"]                    # what the hit did is a finding too
+    assert did["did"] == {"landed_share": .9} and did["label"] == "wipe before turn 6"
     (hit,) = by_kind["stress"]
     assert (hit["clean"], hit["changed"], hit["delta"], hit["landed_share"]) == (.51, .08, -.43, .9)
     assert by_kind["stress_absent"][0]["absent"] == "X is not in this list"
