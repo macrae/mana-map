@@ -1,4 +1,5 @@
-/* THE GOLDFISH PAGE (2026-12-12) — viz/goldfish.html?deck=<slug>, local only.
+/* THE GOLDFISH PAGE (2026-12-12) — viz/goldfish.html?deck=<slug>, local only; with no
+ * deck, every profiled deck side by side (goldfish-fleet.js, 2026-12-13).
  *
  * One read per deck, `/api/goldfish?slug=` (pilot/experiments.py `dashboard`): the
  * deck's declared profile joined to the reading on disk and to its experiment log. This
@@ -185,8 +186,14 @@
 
   function render() {
     const d = doc;
-    $('gfDecks').innerHTML = (d.decks || []).map(function (s) {
+    $('gfDecks').innerHTML = '<a class="jb-tab' + (d.fleet ? ' is-on' : '') + '" data-gf-deck="" href="goldfish.html">All decks</a>'
+      + (d.decks || []).map(function (s) {
       return '<a class="jb-tab' + (s === d.slug ? ' is-on' : '') + '" data-gf-deck="' + esc(s) + '" href="goldfish.html?deck=' + encodeURIComponent(s) + '">' + esc(s) + '</a>'; }).join('');
+    if (d.fleet) {
+      $('gfAt').innerHTML = window.GoldfishFleet.header(d);
+      $('gfPage').innerHTML = window.GoldfishFleet.render(d);
+      return;
+    }
     if (d.absent) {
       $('gfAt').textContent = d.slug || '';
       $('gfPage').innerHTML = '<p class="jb-absent">' + esc(d.absent) + '</p>';
@@ -215,18 +222,30 @@
     $('gfAt').textContent = 'not connected';
   }
 
+  // No deck named: every profiled deck side by side (goldfish-fleet.js).
   function load() {
     const slug = slugNow();
-    return Api.call('goldfish', slug ? { slug: slug } : {}).then(function (d) {
-      // No deck named: go to the first that declares a profile.
-      if (!slug && d.decks && d.decks.length && !d.kpis) return Api.call('goldfish', { slug: d.decks[0] });
-      return d;
-    }).then(function (d) { doc = d; col = null; render(); })
+    return Api.call('goldfish', slug ? { slug: slug } : {})
+      .then(function (d) { doc = d; col = null; render(); window.scrollTo(0, 0); })
       .catch(function (e) { showAbsent(e.message); });
   }
 
+  // A deck tab or a deck's name moves between the views without reloading the page;
+  // the address stays the one to share, and Back returns to the view before.
+  document.addEventListener('click', function (e) {
+    const a = e.target.closest && e.target.closest('[data-gf-deck], [data-gf-open]');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    e.preventDefault();
+    const slug = a.getAttribute('data-gf-deck') != null ? a.getAttribute('data-gf-deck') : a.getAttribute('data-gf-open');
+    window.history.pushState(null, '', 'goldfish.html' + (slug ? '?deck=' + encodeURIComponent(slug) : ''));
+    load();
+  });
+  window.addEventListener('popstate', load);
+  window.GoldfishFleet.bind(function () { if (doc && doc.fleet) render(); });
+
   document.addEventListener('change', function (e) {
     const s = e.target.closest && e.target.closest('[data-gf-pick]');
+    if (doc && doc.fleet) return;
     if (!s || !doc) return;
     const heads = (doc.kpis || []).filter(function (k) { return k.row; }).slice(0, 2).map(function (k) { return k.row; });
     col = (col || heads).slice();

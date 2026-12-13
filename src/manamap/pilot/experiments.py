@@ -245,7 +245,7 @@ def dashboard(slug=None, read=True):
     from manamap.pilot import goldfish, lane, stress
     decks = profiled()
     if not slug:
-        return {"decks": decks}
+        return fleet(decks)
     prof = lane.profile(slug)
     if not prof["primary"]:
         return {"slug": slug, "decks": decks,
@@ -302,6 +302,98 @@ def dashboard(slug=None, read=True):
         from manamap.pilot import gf_read
         doc["read"] = gf_read.page_block(slug, doc)
     return doc
+
+
+#: The figures a deck's row in the all-decks view keeps of each KPI.
+_KPI_KEYS = ("tier", "name", "row", "unit", "turn", "better_is", "rate", "ci95", "n", "absent",
+             "sets_up", "parts")
+
+
+def _hit_cell(run, row):
+    """A logged hit's paired row, or None when the run did not read it."""
+    return next((r for r in (run or {}).get("rows") or []
+                 if r.get("row") == row and r.get("delta") is not None), None)
+
+
+def fleet(decks=None):
+    """THE ALL-DECKS VIEW (2026-12-13): every profiled deck side by side, read from the
+    same files as each deck's page. Per deck: its bracket, whether it is sleeved, its own
+    gate and win with the gate's cleared/missed split, every declared hit read on that
+    gate and win, and its read's headline and open questions. Then every goldfish row two
+    or more decks hold, each deck's cell and by-turn series, for reading one row across
+    the decks. Nothing is summed, scored or ranked: each figure is the deck's own, with
+    its interval, and an absent one says why."""
+    from manamap.pilot import fleet_analytics, goldfish, gf_read, regen
+    from manamap.pilot.net_change import GATE_METRICS, METRICS, _cell, all_rows
+    decks = profiled() if decks is None else decks
+    model = goldfish.model_version()
+    rows_meta = all_rows()
+    out, readings = [], {}
+    for slug in decks:
+        d = dashboard(slug, read=False)
+        if d.get("absent"):
+            out.append({"slug": slug, "absent": d["absent"]})
+            continue
+        readings[slug] = load_json(deck_dir(slug) / "diagnostic.json") or {}
+        br = load_json(deck_dir(slug) / "bracket_report.json") or {}
+        group, basis = fleet_analytics._group({"target": br.get("target"), "floor": br.get("floor")})
+        kpis = [{k: v for k, v in k.items() if k in _KPI_KEYS} for k in d["kpis"]]
+        gate_row = kpis[0].get("row")
+        win_row = kpis[1].get("row") if len(kpis) > 1 else None
+        hits = []
+        for h in d["stress"]:
+            run = h.get("run")
+            item = {"kind": h["kind"], "label": h["label"]}
+            if not run:
+                item["absent"] = h.get("absent")
+            else:
+                item.update(stale=run.get("stale"), iterations=run.get("iterations"),
+                            landed_share=(run.get("landed") or {}).get("landed_share"),
+                            gate=_hit_cell(run, gate_row), win=_hit_cell(run, win_row))
+            hits.append(item)
+        read = gf_read.page_block(slug, d)
+        out.append({
+            "slug": slug, "sleeved": bool(regen.is_pinned(slug)),
+            "bracket": {"group": group, "basis": basis, "target": br.get("target"),
+                        "floor": br.get("floor")},
+            "reading": d["reading"], "gate": kpis[0], "win": kpis[1] if len(kpis) > 1 else None,
+            "others": kpis[2:], "profile_rows": [k.get("row") for k in d["kpis"] + d["guardrails"]
+                                                 if k.get("row")],
+            "hits": hits,
+            "read": ({"absent": read["absent"]} if read.get("absent") else
+                     {"headline": read["prose"].get("headline"), "current": read["current"],
+                      "reviewed": read["reviewed"],
+                      "open_questions": [{k: q.get(k) for k in ("question", "settled_by")}
+                                         for q in read["prose"].get("open_questions") or []]})})
+    # Every row two or more decks hold: the cell at its own turn, and the series it is a
+    # turn of, once per series.
+    shared, series = [], {}
+    for name, (_, blk, key, turn, want) in rows_meta.items():
+        if blk == "gate" and key == "declared":
+            continue                                   # each deck's own gate is its own
+        cells = {s: c for s in readings if (c := _cell(readings[s], blk, key, turn))}
+        if len(cells) < 2:
+            continue
+        meta = METRICS.get(name) or GATE_METRICS.get(name) or {}
+        sid = f"{blk}.{key}"
+        shared.append({"row": name, "series": sid if turn is not None else None, "turn": turn,
+                       "unit": meta.get("unit"), "what": meta.get("what"),
+                       "better_is": "higher" if want > 0 else "lower",
+                       "cells": {s: {k: c.get(k) for k in ("rate", "ci95", "n")}
+                                 for s, c in cells.items()}})
+        if turn is not None and sid not in series:
+            per = {}
+            for s, rd in readings.items():
+                by = (rd.get(blk) or {}).get(key)
+                if isinstance(by, dict):
+                    pts = [{"turn": t, "rate": c["rate"], "ci95": c.get("ci95")}
+                           for t, c in sorted(by.items(), key=lambda kv: int(kv[0]))
+                           if isinstance(c, dict) and "rate" in c]
+                    if len(pts) > 1:
+                        per[s] = pts
+            series[sid] = per
+    return {"fleet": True, "decks": decks, "model_version": model, "rows": out,
+            "shared": shared, "series": series}
 
 
 def snapshot(slug):

@@ -134,5 +134,50 @@ window.GfCharts = (function () {
       + esc(s.win) + ' when the gate was cleared and when it was missed">' + row('cleared', s.cleared, 0) + row('missed', s.missed, 1) + '</svg>';
   }
 
-  return { esc: esc, fig: fig, dfig: dfig, forest: forest, curve: curve, pair: pair, dot: dot, funnel: funnel };
+  /* One row by turn for several decks (2026-12-13): `lines` = [{id, label, points}], each
+   * the line through every turn the server sent for that deck, all on one scale (a share
+   * on 0..100%). No bands: eight overlapping bands read as fog; each deck's interval is in
+   * the table beside it. The row's own turn is a vertical rule; each line is labelled at
+   * its last point; `data-gf-line` lets the table beside it light one line up. */
+  function overlay(lines, o) {
+    o = o || {};
+    lines = (lines || []).filter(function (l) { return l.points && l.points.length > 1; });
+    if (!lines.length) return '<p class="jb-dim">no deck holds this row by turn</p>';
+    const W = 560, H = 220, padL = 34, padR = 128, padT = 8, padB = 18;
+    let t0 = Infinity, t1 = -Infinity, top = 0;
+    lines.forEach(function (l) {
+      l.points.forEach(function (p) { t0 = Math.min(t0, +p.turn); t1 = Math.max(t1, +p.turn); top = Math.max(top, p.rate); });
+    });
+    const rate = o.unit ? o.unit === 'rate' : top <= 1;
+    const yMax = rate ? 1 : (top || 1);
+    const x = function (t) { return padL + (t1 === t0 ? 0.5 : (t - t0) / (t1 - t0)) * (W - padL - padR); };
+    const y = function (v) { return padT + (1 - Math.min(v, yMax) / yMax) * (H - padT - padB); };
+    let out = '<svg class="gf-ov" width="' + W + '" height="' + H + '" data-lines="' + lines.length + '">';
+    [0, 0.5, 1].forEach(function (f) {
+      const v = f * yMax;
+      out += '<line class="gf-grid" x1="' + padL + '" x2="' + (W - padR) + '" y1="' + y(v).toFixed(1) + '" y2="' + y(v).toFixed(1) + '"/>'
+        + '<text class="gf-tick" text-anchor="end" x="' + (padL - 4) + '" y="' + (y(v) + 3).toFixed(1) + '">' + fig(v, rate ? 'rate' : 'mean').replace('.0%', '%') + '</text>';
+    });
+    for (let t = t0; t <= t1; t++) {
+      out += '<text class="gf-tick' + (o.mark != null && +o.mark === t ? ' gf-mark-t' : '') + '" text-anchor="middle" x="' + x(t).toFixed(1) + '" y="' + (H - 4) + '">T' + t + '</text>';
+    }
+    if (o.mark != null) {
+      out += '<line class="gf-mark-rule" x1="' + x(+o.mark).toFixed(1) + '" x2="' + x(+o.mark).toFixed(1) + '" y1="' + padT + '" y2="' + (H - padB) + '"/>';
+    }
+    // Labels at the right edge, nudged apart so two decks ending close do not overprint.
+    const ends = lines.map(function (l) { const p = l.points[l.points.length - 1]; return { id: l.id, label: l.label, v: p.rate, y: y(p.rate) }; })
+      .sort(function (a, b) { return a.y - b.y; });
+    for (let i = 1; i < ends.length; i++) ends[i].y = Math.max(ends[i].y, ends[i - 1].y + 11);
+    lines.forEach(function (l) {
+      out += '<polyline class="gf-ov-line" data-gf-line="' + esc(l.id) + '" points="'
+        + l.points.map(function (p) { return x(+p.turn).toFixed(1) + ',' + y(p.rate).toFixed(1); }).join(' ') + '"/>';
+    });
+    ends.forEach(function (e) {
+      out += '<text class="gf-ov-label" data-gf-line="' + esc(e.id) + '" x="' + (W - padR + 6) + '" y="' + (e.y + 3).toFixed(1) + '">'
+        + esc(e.label) + ' ' + fig(e.v, rate ? 'rate' : 'mean') + '</text>';
+    });
+    return out + '</svg>';
+  }
+
+  return { esc: esc, fig: fig, dfig: dfig, forest: forest, curve: curve, pair: pair, dot: dot, funnel: funnel, overlay: overlay };
 })();

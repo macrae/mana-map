@@ -2591,8 +2591,7 @@ the server binds to 127.0.0.1 and must stay there. Tests: `tests/test_term.py`,
 
 **The goldfish page** (`viz/goldfish.html?deck=<slug>`, 2026-12-12, local only; `goldfish-view.js`,
 `gf-charts.js`, `css/goldfish.css`) is one deck's declared profile on one screen, from one read,
-`/api/goldfish?slug=` (`experiments.dashboard`); with no deck named it opens the first that
-declares a profile. Top to bottom: **the read** when one is written (`goldfish_read.json`,
+`/api/goldfish?slug=` (`experiments.dashboard`). Top to bottom: **the read** when one is written (`goldfish_read.json`,
 the agent's headline, two to four titled sections that follow one line of thought, and routed
 questions; the findings each rests on are shown on hover, never in the sentence; a chip says "not reviewed" or "written for an older
 reading"; nothing is drawn when there is none); the gate and the win it sets up, each with its interval and
@@ -2608,6 +2607,23 @@ logged run as a forest plot whose two columns can be set to
 any profile row; the rows' definitions, folded. The page computes nothing, an absent figure is
 shown absent with its reason, a run on an older model is marked, and nothing is summed. Every
 deck card on the workbench links to it. `tests/test_viz_goldfish.py`.
+
+**With no deck named it is every profiled deck side by side** (2026-12-13; `goldfish-fleet.js`,
+one read, `/api/goldfish` with no slug, `experiments.fleet`). Tabs run "All decks" then each deck;
+a tab or a deck's name drills in without a reload (`history.pushState`, Back returns), and the
+address is the one to share. Four panels, decks grouped by bracket (`fleet_analytics._group`),
+the only grouping a comparison is drawn in: **each deck's plan**, its own gate and its own win
+with their intervals, the win in the games that cleared the gate and in those that missed it,
+and its read's headline with a chip when the read is missing, old or unreviewed (the rows differ
+deck to deck, so the table is read across, never down); **one row across the decks**, a picker
+over every goldfish row two or more decks hold (the declared gate is never one), each deck's
+figure with its interval, better first within its bracket, and the row by turn for every deck on
+one chart (`GfCharts.overlay`, no bands; a deck's line lights up from its table row); **under
+pressure**, the wipe and the commander removal every profile declares, and each deck's own hits,
+clean against hit on its own win or, toggled, its own gate, each at its own turn; and **still
+open**, every read's routed questions grouped by what would settle them. Nothing is summed,
+scored or ranked: no composite, no rank number. `experiments.fleet` reads the same files as each
+deck's page. `tests/test_goldfish_experiments.py`, `tests/test_viz_goldfish.py`.
 
 `viz/jarvis.html` reads one thing, `/api/diagnostics` (`src/manamap/diagnostics.py`, served by
 `manamap serve`, polled every 3 s while the tab is visible), and computes nothing:

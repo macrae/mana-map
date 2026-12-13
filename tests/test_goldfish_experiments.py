@@ -252,3 +252,56 @@ def test_a_snapshot_is_written_once_per_list_and_model(bench_copy):
         {"type": "baseline", "decklist_sha256": "x", "model_version": "m",
          "rows": [{"row": "killed by T8", "rate": .5}]}) + "\n")
     assert "its interval" in _pilot(bench_copy, "validate-experiments", SLUG, ok=False)
+
+
+_FLEET = """
+import json, shutil, sys
+from manamap.pilot import experiments
+from manamap.pilot.common import deck_dir
+slug, other = sys.argv[1], sys.argv[1] + "-two"
+shutil.copytree(deck_dir(slug), deck_dir(slug).parent / other)
+cell = lambda r: {"rate": r, "ci95": [r - .1, r + .1], "n": 300}
+for s, kill, gate in ((slug, .5, .4), (other, .7, .6)):
+    path = deck_dir(s) / "goldfish_targets.json"
+    doc = json.loads(path.read_text())
+    doc.update(kpis=[{"name": "gate", "tier": "primary", "why": "w", "row": "a mana ahead on T5"},
+                     {"name": "win", "why": "w", "row": "killed by T8"}],
+               guardrails=[{"row": "mulliganed", "why": "w"}],
+               stress=[{"kind": "graveyard_exile", "turn": 5, "why": "yard"}])
+    path.write_text(json.dumps(doc))
+    reading = {"slug": s, "model_version": "old", "decklist_sha256": "x", "harness": {"iterations": 300},
+               "output": {"kill_by_turn": {str(t): cell(kill * t / 8) for t in range(1, 9)}},
+               "gate": {"mana_ahead_by_turn": {"5": cell(gate)}, "declared": cell(gate)}}
+    if s == slug:                                      # one deck alone holds this row
+        reading["mana"] = {"mulliganed": cell(.2)}
+    (deck_dir(s) / "diagnostic.json").write_text(json.dumps(reading))
+row = lambda name, d: {"row": name, "champion": .5, "branch": .5 + d, "delta": d, "mde": .05,
+                       "ci95_diff": [d - .02, d + .02], "verdict": "worse"}
+experiments.record(slug, "stress", "x", json.loads((deck_dir(slug) / "goldfish_targets.json").read_text())["stress"][0],
+                   [row("a mana ahead on T5", 0.0), row("killed by T8", -.3)],
+                   {"harness": {"iterations": 300}, "model_version": "old"}, landed={"landed_share": .9})
+print(json.dumps(experiments.fleet([slug, other])))
+"""
+
+
+def test_the_all_decks_view_reads_each_deck_on_its_own_rows_and_shares_only_what_two_hold(bench_copy):
+    """PROVED RED by sharing a row one deck alone holds, by sharing the declared gate, and
+    by reading a hit on a row other than the deck's own win."""
+    proc = subprocess.run([sys.executable, "-c", _FLEET, SLUG], capture_output=True, text=True,
+                          env=dict(os.environ, MANAMAP_DATA_DIR=str(bench_copy), MANAMAP_NO_DAEMON="1"))
+    assert proc.returncode == 0, proc.stderr
+    out = json.loads(proc.stdout.splitlines()[-1])
+    assert out["fleet"] and [r["slug"] for r in out["rows"]] == [SLUG, SLUG + "-two"]
+    one, two = out["rows"]
+    assert (one["gate"]["rate"], one["win"]["rate"]) == (.4, .5)
+    assert (two["gate"]["rate"], two["win"]["rate"]) == (.6, .7)
+    assert one["bracket"]["group"] and "sleeved" in one
+    (hit,) = one["hits"]
+    assert hit["landed_share"] == .9 and hit["win"]["delta"] == -.3 and hit["gate"]["delta"] == 0.0
+    assert "absent" in two["hits"][0] and "win" not in two["hits"][0]
+    shared = {s["row"]: s for s in out["shared"]}
+    assert set(shared["killed by T8"]["cells"]) == {SLUG, SLUG + "-two"}
+    assert shared["killed by T8"]["series"] == "output.kill_by_turn" and shared["killed by T8"]["better_is"] == "higher"
+    assert "mulliganed" not in shared and "the deck's own gate" not in shared
+    per = out["series"]["output.kill_by_turn"]
+    assert [p["turn"] for p in per[SLUG]] == [str(t) for t in range(1, 9)]

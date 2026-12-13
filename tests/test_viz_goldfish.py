@@ -66,10 +66,45 @@ def _deck(slug):
     }
 
 
+def _hit(kind, label, gate_d, win_d, landed=None):
+    return {"kind": kind, "label": label, "stale": False, "iterations": 10000, "landed_share": landed,
+            "gate": _row(GATE, gate_d, "noise" if not gate_d else "worse"),
+            "win": _row(WIN, win_d, "worse")}
+
+
+def _fleet():
+    """The shape `experiments.fleet` returns: two decks in B3 and one in B2; gamma's
+    reading lacks the shared row's cell."""
+    def deck(slug, group, gate, win, read=True):
+        return {"slug": slug, "sleeved": slug != "gamma",
+                "bracket": {"group": group, "basis": "target"},
+                "reading": {"stale_model": slug == "gamma", "stale_list": False},
+                "gate": {"tier": "primary", "name": "the gate: two goblins", "row": GATE, "unit": "rate", **_cell(gate),
+                         "sets_up": {"win": WIN, "cleared": _cell(.75, 4400), "missed": _cell(.28, 5600)}},
+                "win": {"tier": "secondary", "name": "the win it sets up", "row": WIN, "unit": "rate", **_cell(win)},
+                "others": [], "profile_rows": [GATE, WIN] if slug == "alpha" else [GATE],
+                "hits": [_hit("wipe", "wipe before turn 6", 0.0, -.40),
+                         _hit("counterspell", "counterspell on Approach", 0.0, -.33, .7)],
+                "read": ({"headline": slug + " leads with its gate.", "current": True, "reviewed": slug != "beta",
+                          "open_questions": [{"question": "What if it went wide?", "settled_by": "thesis"},
+                                             {"question": "Does the model see " + slug + "?", "settled_by": "model"}]}
+                         if read else {"absent": "no read written for this deck"})}
+    curve = lambda top: [{"turn": str(t), "rate": top * t / 10, "ci95": None} for t in range(1, 11)]
+    return {"fleet": True, "decks": ["alpha", "beta", "gamma"], "model_version": "m1",
+            "rows": [deck("alpha", "B3", .44, .57), deck("beta", "B3", .36, .79),
+                     deck("gamma", "B2", .41, .07, read=False)],
+            "shared": [{"row": WIN, "series": "output.kill_by_turn", "turn": "8", "unit": "rate",
+                        "what": "dead by eight", "better_is": "higher",
+                        "cells": {"alpha": _cell(.57), "beta": _cell(.79), "gamma": _cell(.07)}},
+                       {"row": HAND, "series": None, "turn": None, "unit": "rate", "what": "took a mulligan",
+                        "better_is": "lower", "cells": {"alpha": _cell(.2), "beta": _cell(.1)}}],
+            "series": {"output.kill_by_turn": {"alpha": curve(.6), "beta": curve(.8), "gamma": curve(.1)}}}
+
+
 def _api(args):
     slug = (args or {}).get("slug")
     if not slug:
-        return {"decks": ["alpha", "beta"]}
+        return _fleet()
     if slug == "beta":
         return {"slug": "beta", "decks": ["alpha", "beta"],
                 "absent": "beta declares no profile"}
@@ -85,7 +120,7 @@ def _open(browser, viz_server, query=""):
 
 def test_the_page_draws_one_decks_profile_as_the_server_sent_it(browser, viz_server):
     """PROVED RED by drawing an absent KPI as a figure of zero."""
-    page = _open(browser, viz_server)          # no deck named: the first profiled deck
+    page = _open(browser, viz_server, "?deck=alpha")
     try:
         assert page.evaluate("() => GoldfishPage.data.slug") == "alpha"
         assert page.locator("[data-gf-kpi]").count() == 3
@@ -132,7 +167,7 @@ def test_a_deck_with_no_profile_says_so_and_the_switcher_still_works(browser, vi
     try:
         assert "declares no profile" in page.locator("#gfPage").inner_text()
         assert page.locator("[data-gf-kpi]").count() == 0
-        assert page.locator("[data-gf-deck]").count() == 2
+        assert page.locator("[data-gf-deck]").count() == 3      # all decks, then each
         page.click("[data-gf-deck='alpha']")
         page.wait_for_function("() => document.querySelectorAll('[data-gf-kpi]').length === 3")
         assert page.errors == []
@@ -232,6 +267,48 @@ def test_no_read_draws_nothing_and_the_funnel_is_as_long_as_its_share_of_games(b
         assert bars.count() == 2
         cleared, missed = (float(bars.nth(i).get_attribute("width")) for i in range(2))
         assert cleared / missed == pytest.approx(2300 / 1700, rel=.01)   # the games on each side
+        assert page.errors == []
+    finally:
+        page.close()
+
+
+def test_with_no_deck_every_deck_is_read_side_by_side_and_a_tab_drills_in(browser, viz_server):
+    """PROVED RED by sorting a lower-is-better row with the higher figure first, by drawing
+    a deck the row is not read for as a zero, and by reloading the page on a tab."""
+    page = _open(browser, viz_server)
+    try:
+        assert page.evaluate("() => GoldfishPage.data.fleet") is True
+        plans = page.locator("#gfFleetPlans")
+        assert [g.inner_text().split(" ")[0] for g in plans.locator(".gf-fl-group").all()] == ["B2", "B3"]
+        alpha = plans.locator("[data-gf-fleet-deck='alpha']")
+        assert "44.0%" in alpha.inner_text() and "57.0%" in alpha.inner_text()
+        split = alpha.locator("[data-gf-split]").inner_text()
+        assert "75.0%" in split and "4400 games" in split and "28.0%" in split and "5600 games" in split
+        assert "read not reviewed" in plans.locator("[data-gf-fleet-deck='beta']").inner_text()
+        assert "no read" in plans.locator("[data-gf-fleet-deck='gamma']").inner_text()
+        assert plans.locator(".gf-fl-said").count() == 2
+        bench = page.locator("#gfBench")
+        assert bench.locator("svg.gf-ov").get_attribute("data-lines") == "3"
+        order = lambda: page.eval_on_selector_all("#gfBench [data-gf-bench-deck]", "els => els.map(e => e.dataset.gfBenchDeck)")
+        assert order() == ["gamma", "beta", "alpha"]          # B2, then B3 higher first
+        page.select_option("#gfBenchPick", HAND)
+        page.wait_for_function("() => !document.querySelector('#gfBench svg.gf-ov')")
+        assert order() == ["gamma", "beta", "alpha"]           # lower is better: 10% before 20%
+        assert "not in its reading" in bench.locator("[data-gf-bench-deck='gamma']").inner_text()
+        assert "%" not in bench.locator("[data-gf-bench-deck='gamma']").inner_text()
+        hits = page.locator("#gfFleetStress [data-gf-fleet-deck='alpha']")
+        assert "50.0% → 10.0%" in hits.inner_text() and "counterspell on Approach" in hits.inner_text()
+        page.click("[data-gf-on='gate']")
+        page.wait_for_function("() => document.querySelector(\"#gfFleetStress [data-gf-fleet-deck='alpha']\").innerText.includes('on ' + %r)" % GATE)
+        opened = page.locator("#gfFleetOpen")
+        assert opened.locator("[data-gf-settled='model'] li").count() == 2
+        assert opened.locator("[data-gf-settled='thesis'] li").count() == 2
+        page.evaluate("() => { window.__same = 1; }")
+        page.click("#gfFleetPlans [data-gf-open='alpha']")
+        page.wait_for_function("() => document.querySelectorAll('[data-gf-kpi]').length === 3")
+        assert page.evaluate("() => window.__same") == 1 and "deck=alpha" in page.url
+        page.go_back()
+        page.wait_for_function("() => GoldfishPage.data.fleet === true")
         assert page.errors == []
     finally:
         page.close()
