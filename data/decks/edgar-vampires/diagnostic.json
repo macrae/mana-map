@@ -8,7 +8,7 @@
   "max_turn": 10
  },
  "decklist_sha256": "950e63a1ae0f35f953af09b6c4b1ab7059a24824194880516eec9758c4cb5f75",
- "model_version": "112c3a86ce7c",
+ "model_version": "1c5bf4d5e7a6",
  "stall": {
   "by_turn": {
    "1": {
@@ -1282,6 +1282,73 @@
    }
   },
   "basis": "non-combat = every point of life lost that was not the attack: drains, death and arrival triggers, pings. A non-combat kill is a life kill where those out-dealt the attacks, or a combo. The attacks meet no blockers."
+ },
+ "gate": {
+  "commander_out_by_turn": {
+   "4": {
+    "rate": 0.1382,
+    "ci95": [
+     0.1316,
+     0.1451
+    ],
+    "n": 10000
+   },
+   "5": {
+    "rate": 0.2964,
+    "ci95": [
+     0.2875,
+     0.3054
+    ],
+    "n": 10000
+   }
+  },
+  "board_four_by_turn": {
+   "4": {
+    "rate": 0.5803,
+    "ci95": [
+     0.5706,
+     0.5899
+    ],
+    "n": 10000
+   },
+   "5": {
+    "rate": 0.6938,
+    "ci95": [
+     0.6847,
+     0.7028
+    ],
+    "n": 10000
+   }
+  },
+  "mana_ahead_by_turn": {
+   "4": {
+    "rate": 0.2079,
+    "ci95": [
+     0.2001,
+     0.216
+    ],
+    "n": 10000
+   },
+   "5": {
+    "rate": 0.1832,
+    "ci95": [
+     0.1757,
+     0.1909
+    ],
+    "n": 10000
+   }
+  },
+  "commander_lethal_by_turn": {
+   "8": {
+    "rate": 0.0111,
+    "ci95": [
+     0.0092,
+     0.0133
+    ],
+    "n": 10000
+   }
+  },
+  "basis": "the share of games that had cleared the condition by the END of that turn of ours; no opponent, no blocker, no removal"
  },
  "output": {
   "hoard_by_turn": {

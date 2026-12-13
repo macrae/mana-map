@@ -64,7 +64,7 @@
       "ARRIVAL DRAW IS SMALLER WITHOUT `model_combat`, and legitimately so. The channel rides the one door onto the battlefield, which `model_combat` also uses to spawn token copies and ETB-payoff tokens — those are real additional arrivals that do not exist in the resource-only model. Measured on edgar-vampires: 1.264 extra cards by turn ten with both flags against 1.106 with draw alone. Before 2026-08-28 the gap was 1.264 against 0.323, because every call to that door sat inside `if model_combat:` and a draw-only deck silently lost three quarters of its arrival draws.",
       "HELD-UP INTERACTION is reported as two series and both are FLOORS. This model casts everything it can afford every turn, so `interaction_castable` is what a pilot developing at full speed has left over, not what a pilot choosing to hold up two mana would have. A low figure is therefore a real finding and a high one is unambiguous good news.",
       "Tutors are modeled as wildcards: a CAST tutor that fetches to hand or the top — including a TYPED one (Worldly Tutor, Sarkhan's Triumph), which the old literal 'a card' match missed entirely — fills ONE missing any_of group. Consumed once, mana paid, and a tutor that puts the card on top of the library costs a turn. An ACTIVATED, ETB or death-triggered tutor does not count, because this model only knows 'drawn and affordable'; nor does a land fetch, which is ramp and has no channel here yet. Reported as the *_assisted figures; the unassisted figures beside them exclude tutors entirely.",
-      "DISCOVER, always on. An instant or sorcery with 'Discover N' is cast like any spell (storm, magecraft and per-cast damage see it), and each resolution — plus one per Zada copy — walks to the first nonland card with mana value N or less and CASTS IT FREE when it has a free door: a ritual, a draw spell, a discover spell, a storm spell, a pump or token copy (with a board, under model_combat), or a body. Any other hit goes to HAND and is cast later at full cost — a floor. The rest go to the bottom in a random order. A permanent's discover (the Hidden lands, an ETB, a death) and discover X are not read.",
+      "DISCOVER, always on. An instant or sorcery with 'Discover N' is cast like any spell (storm, magecraft and per-cast damage see it), and each resolution — plus one per Zada copy — walks to the first nonland card with mana value N or less and CASTS IT FREE when it has a free door: a ritual, a draw spell, a discover spell, a storm spell, a pump or token copy (with a board, under model_combat), or a body. Any other hit goes to HAND and is cast later at full cost — a floor. The rest go to the bottom in a random order. A PERMANENT'S DISCOVER since 2026-12-08: an entry's ('When this creature enters, [if you cast it,] discover N', on a cast and on Gishath's put-onto), Pantlaza's (a Dinosaur's entry, X = its toughness, once a turn), Curator of Sun's Creation's (discover again, once a turn) and a Hidden Cave's (sacrificed after combat on spare mana, ROCK_SAC_MIN_MANA, authored). A death's discover (Dinosaur Egg), an attack's or a hit's, and every other discover X are not read.",
       "CASCADE, always on, the card's OWN keyword only (grants are not read). Every cast — paid, free or a cascade hit's own — walks to the first nonland card with mana value STRICTLY LESS and casts it free through the same doors as Discover; a hit with no free door goes to the bottom with the rest, in a random order (a floor). Copies never cascade. A cascade card no other loop casts is cast late in the main phase for the cascade alone, so it adds nothing to that turn's storm count.",
       "A FREE-CAST CHAIN IS CAPPED at FREE_CAST_DEPTH_LIMIT nested free casts (8); a hit past it takes the not-cast path. The depth reached and the refusals are reported in metrics.free_cast.",
       "MAGECRAFT FIRES ON EVERY COPY ('cast or copy'): one event per Zada copy of a spell, at every copy site (draw, pump, untap, storm, discover), counted once per spell however many arms the spell has.",
@@ -100,56 +100,76 @@
       "TREASURE OFF THEIR DRAWS RESTS ON AN AUTHORED RATE. Smothering Tithe makes a Treasure per opponent draw unless that opponent pays {2}; how often a table pays is not measurable here, so TITHE_PAY_RATE (0.5, config.py) decides each draw. Every Tithe figure is conditional on it, and `try` says so when a list relies on it.",
       "DISCARD: A WHEEL THAT DRAWS 'CARDS EQUAL TO THE GREATEST NUMBER A PLAYER DISCARDED' IS A FLOOR HERE, AND THE FLOOR IS LOW. This model has no opponents holding cards, so Jace's Archivist and Windfall draw what OUR hand held -- and the gate only lets them fire when our hand is thin, which is exactly the board on which a real table pays them seven. The figure is not corrected, because the correction would be an authored opponent hand size driving a headline; read it as a lower bound and settle the question in Forge."
     ],
-    "model_version": "ac1f8a6f777f",
+    "model_version": "1c5bf4d5e7a6",
     "seed": 42,
-    "targets_sha256": "0c5181bedb56bda22f90c9c7f6b0ffadaca8315e001cea55062faf269f43136a"
+    "targets_sha256": "b54858d43b94d55870033892228a94bc9d46e43c2fbe9818c495a329f6ebb18e"
   },
   "metrics": {
+    "clock": {
+      "basis": "shares of ALL games, summing to the kill rate by turn 10. A life kill is 'combat' when the attacks dealt at least as much as everything else by the kill turn, else 'noncombat'; combo, approach, trisk and poison are their own clocks. Combat here is into an empty board.",
+      "kill_source_by_turn_10": {
+        "combat": 0.621,
+        "noncombat": 0.005
+      },
+      "mean_noncombat_life_by_turn": {
+        "1": 0.0,
+        "10": 5.467,
+        "2": 0.0,
+        "3": 0.009,
+        "4": 0.109,
+        "5": 0.48,
+        "6": 1.085,
+        "7": 1.895,
+        "8": 2.899,
+        "9": 4.083
+      }
+    },
     "combat": {
       "kill_by_poison_rate": 0.0,
       "kill_by_turn_rate": {
         "1": 0.0,
-        "10": 0.596,
+        "10": 0.627,
         "2": 0.0,
         "3": 0.0,
         "4": 0.0,
         "5": 0.0,
         "6": 0.0,
-        "7": 0.003,
-        "8": 0.055,
-        "9": 0.268
+        "7": 0.006,
+        "8": 0.071,
+        "9": 0.305
       },
       "kill_turn_histogram": {
-        "10": 3280,
-        "7": 31,
-        "8": 518,
-        "9": 2133
+        "10": 3211,
+        "6": 1,
+        "7": 59,
+        "8": 647,
+        "9": 2348
       },
       "mean_board_power_by_turn": {
         "1": 0.0,
-        "10": 14.416,
+        "10": 15.041,
         "2": 0.204,
-        "3": 1.153,
-        "4": 1.851,
-        "5": 3.168,
-        "6": 5.053,
-        "7": 7.179,
-        "8": 9.428,
-        "9": 11.819
+        "3": 1.156,
+        "4": 1.897,
+        "5": 3.302,
+        "6": 5.292,
+        "7": 7.525,
+        "8": 9.886,
+        "9": 12.363
       },
       "mean_damage_by_turn": {
         "1": 0.0,
-        "10": 12.601,
+        "10": 13.169,
         "2": 0.0,
         "3": 0.211,
-        "4": 1.219,
-        "5": 2.119,
-        "6": 3.558,
-        "7": 5.52,
-        "8": 7.721,
-        "9": 10.089
+        "4": 1.228,
+        "5": 2.176,
+        "6": 3.691,
+        "7": 5.766,
+        "8": 8.077,
+        "9": 10.555
       },
-      "mean_kill_turn": 9.453,
+      "mean_kill_turn": 9.39,
       "mean_poison_by_turn": {
         "1": 0.0,
         "10": 0.0,
@@ -163,7 +183,7 @@
         "9": 0.0
       },
       "median_kill_turn": 10,
-      "no_kill_by_max_turn_rate": 0.404
+      "no_kill_by_max_turn_rate": 0.373
     },
     "commander": {
       "cast_by_turn_6_rate": 0.996,
@@ -171,15 +191,15 @@
         "10": 2,
         "2": 739,
         "3": 8962,
-        "4": 159,
-        "5": 70,
+        "4": 164,
+        "5": 67,
         "6": 31,
-        "7": 24,
-        "8": 9,
+        "7": 23,
+        "8": 8,
         "9": 2,
         "not_by_max_turn": 2
       },
-      "mean_cast_turn": 2.982,
+      "mean_cast_turn": 2.981,
       "median_cast_turn": 3
     },
     "discard": {
@@ -196,21 +216,21 @@
         "9": 0.0
       },
       "first_right_card_turn": {
-        "mean": 6.195,
+        "mean": 6.13,
         "median": 6.0,
-        "n": 5614
+        "n": 5640
       },
       "mean_cards_discarded_by_turn": {
         "1": 0.039,
-        "10": 0.39,
+        "10": 0.397,
         "2": 0.069,
         "3": 0.077,
         "4": 0.108,
-        "5": 0.144,
-        "6": 0.197,
-        "7": 0.244,
-        "8": 0.291,
-        "9": 0.338
+        "5": 0.147,
+        "6": 0.2,
+        "7": 0.247,
+        "8": 0.294,
+        "9": 0.342
       },
       "mean_commander_counters_by_turn": {
         "1": 0.0,
@@ -226,15 +246,15 @@
       },
       "mean_cumulative_event_damage_by_turn": {
         "1": 0.0,
-        "10": 2.654,
+        "10": 2.758,
         "2": 0.0,
         "3": 0.002,
-        "4": 0.041,
-        "5": 0.166,
-        "6": 0.409,
-        "7": 0.783,
-        "8": 1.284,
-        "9": 1.902
+        "4": 0.044,
+        "5": 0.177,
+        "6": 0.433,
+        "7": 0.821,
+        "8": 1.342,
+        "9": 1.979
       },
       "mean_dead_wheels_in_hand_by_turn": {
         "1": 0.0,
@@ -250,31 +270,43 @@
       },
       "mean_event_damage_by_turn": {
         "1": 0.0,
-        "10": 0.752,
+        "10": 0.778,
         "2": 0.0,
         "3": 0.002,
-        "4": 0.039,
-        "5": 0.126,
-        "6": 0.243,
-        "7": 0.373,
-        "8": 0.501,
-        "9": 0.618
+        "4": 0.042,
+        "5": 0.133,
+        "6": 0.255,
+        "7": 0.388,
+        "8": 0.521,
+        "9": 0.638
       },
       "mean_first_wheel_turn": {
         "mean": null,
         "n": 0
       },
+      "mean_opponent_cards_given_by_turn": {
+        "1": 0.0,
+        "10": 0.749,
+        "2": 0.0,
+        "3": 0.0,
+        "4": 0.002,
+        "5": 0.041,
+        "6": 0.129,
+        "7": 0.253,
+        "8": 0.401,
+        "9": 0.567
+      },
       "mean_total_damage_by_turn": {
         "1": 0.0,
-        "10": 13.353,
+        "10": 13.947,
         "2": 0.0,
         "3": 0.213,
-        "4": 1.258,
-        "5": 2.245,
-        "6": 3.801,
-        "7": 5.893,
-        "8": 8.222,
-        "9": 10.707
+        "4": 1.27,
+        "5": 2.31,
+        "6": 3.946,
+        "7": 6.154,
+        "8": 8.598,
+        "9": 11.192
       },
       "mean_wheels_cast_by_turn": {
         "1": 0.0,
@@ -309,76 +341,76 @@
     },
     "interaction_castable_by_turn": {
       "1": 0.0,
-      "10": 0.395,
+      "10": 0.41,
       "2": 0.061,
       "3": 0.013,
-      "4": 0.071,
-      "5": 0.125,
+      "4": 0.069,
+      "5": 0.122,
       "6": 0.176,
-      "7": 0.23,
-      "8": 0.29,
-      "9": 0.343
+      "7": 0.234,
+      "8": 0.299,
+      "9": 0.355
     },
     "interaction_in_hand_by_turn": {
       "1": 0.681,
-      "10": 0.768,
+      "10": 0.762,
       "2": 0.73,
       "3": 0.772,
-      "4": 0.792,
-      "5": 0.779,
-      "6": 0.763,
-      "7": 0.756,
-      "8": 0.753,
-      "9": 0.757
+      "4": 0.791,
+      "5": 0.777,
+      "6": 0.756,
+      "7": 0.748,
+      "8": 0.744,
+      "9": 0.749
     },
     "iterations": 10000,
     "land_drop_hit_rate_by_turn": {
       "1": 1.0,
-      "10": 0.656,
+      "10": 0.662,
       "2": 0.999,
       "3": 0.935,
-      "4": 0.84,
+      "4": 0.839,
       "5": 0.751,
-      "6": 0.679,
-      "7": 0.646,
-      "8": 0.641,
-      "9": 0.651
+      "6": 0.681,
+      "7": 0.65,
+      "8": 0.647,
+      "9": 0.654
     },
     "mean_available_mana_by_turn": {
       "1": 1.0,
-      "10": 10.185,
+      "10": 10.217,
       "2": 2.147,
       "3": 3.439,
-      "4": 4.354,
-      "5": 5.743,
-      "6": 6.727,
-      "7": 7.566,
-      "8": 8.411,
-      "9": 9.292
+      "4": 4.357,
+      "5": 5.749,
+      "6": 6.732,
+      "7": 7.578,
+      "8": 8.428,
+      "9": 9.316
     },
     "mean_bodies_by_turn": {
       "1": 0.0,
-      "10": 6.647,
+      "10": 6.878,
       "2": 0.13,
-      "3": 0.172,
-      "4": 0.673,
-      "5": 1.5,
-      "6": 2.508,
-      "7": 3.518,
-      "8": 4.528,
-      "9": 5.563
+      "3": 0.173,
+      "4": 0.696,
+      "5": 1.562,
+      "6": 2.607,
+      "7": 3.654,
+      "8": 4.702,
+      "9": 5.769
     },
     "mean_extra_cards_drawn_by_turn": {
       "1": 0.039,
-      "10": 4.78,
+      "10": 4.943,
       "2": 0.199,
-      "3": 0.26,
-      "4": 0.411,
-      "5": 0.664,
-      "6": 1.149,
-      "7": 1.835,
-      "8": 2.681,
-      "9": 3.659
+      "3": 0.259,
+      "4": 0.41,
+      "5": 0.68,
+      "6": 1.19,
+      "7": 1.901,
+      "8": 2.768,
+      "9": 3.785
     },
     "opening_hand": {
       "first_seven_land_histogram": {
@@ -415,13 +447,13 @@
         "mean_turn_assisted": 2.539
       },
       {
-        "assembled_rate": 0.894,
-        "assembled_rate_assisted": 0.894,
-        "by_turn_6_rate": 0.766,
-        "by_turn_6_rate_assisted": 0.766,
+        "assembled_rate": 0.896,
+        "assembled_rate_assisted": 0.896,
+        "by_turn_6_rate": 0.768,
+        "by_turn_6_rate_assisted": 0.768,
         "label": "AN ARTIFACT-COUNT PAYOFF drawn — the board becomes power or cards: an anthem, a counter engine, or a draw-per-artifact",
-        "mean_turn": 2.792,
-        "mean_turn_assisted": 2.792
+        "mean_turn": 2.797,
+        "mean_turn_assisted": 2.797
       },
       {
         "assembled_rate": 0.981,
@@ -429,26 +461,26 @@
         "by_turn_6_rate": 0.953,
         "by_turn_6_rate_assisted": 0.953,
         "label": "A DRAW ENGINE OR REFILL drawn — the deck's own draw: affinity cantrips, Thirst, Pull, the Tome, the Logbook, the Eye, the Crawlers",
-        "mean_turn": 1.538,
-        "mean_turn_assisted": 1.538
+        "mean_turn": 1.537,
+        "mean_turn_assisted": 1.537
       },
       {
-        "assembled_rate": 0.671,
-        "assembled_rate_assisted": 0.671,
-        "by_turn_6_rate": 0.423,
-        "by_turn_6_rate_assisted": 0.423,
+        "assembled_rate": 0.674,
+        "assembled_rate_assisted": 0.674,
+        "by_turn_6_rate": 0.425,
+        "by_turn_6_rate_assisted": 0.425,
         "label": "THE KILL — a big artifact body on the board AND a way to scale or connect it: an artifact-count anthem, a counter engine, or Whirler Rogue's unblockable",
-        "mean_turn": 4.918,
-        "mean_turn_assisted": 4.918
+        "mean_turn": 4.922,
+        "mean_turn_assisted": 4.922
       },
       {
-        "assembled_rate": 0.949,
-        "assembled_rate_assisted": 0.949,
-        "by_turn_6_rate": 0.85,
-        "by_turn_6_rate_assisted": 0.85,
+        "assembled_rate": 0.951,
+        "assembled_rate_assisted": 0.951,
+        "by_turn_6_rate": 0.851,
+        "by_turn_6_rate_assisted": 0.851,
         "label": "AN ANSWER drawn — a counter, a bounce, the Disk, All Is Dust, or a removal body",
-        "mean_turn": 2.378,
-        "mean_turn_assisted": 2.378
+        "mean_turn": 2.386,
+        "mean_turn_assisted": 2.386
       }
     ]
   }

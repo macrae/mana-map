@@ -8,7 +8,7 @@
   "max_turn": 10
  },
  "decklist_sha256": "62c20be3485b8c5e2e9e23c2c935befcce5fbd91bdb5f05c7b231b40e711577a",
- "model_version": "334734143ae5",
+ "model_version": "1c5bf4d5e7a6",
  "stall": {
   "by_turn": {
    "1": {
@@ -743,6 +743,73 @@
    "n": 10000
   },
   "basis": "`castable` is the mana left at the END OF THE MAIN PHASE \u2014 the moment the decision is made, before combat. Extra combat phases are paid for after it and attack triggers add mana after it, so on a deck with Aggravated Assault this float is larger than what survives the turn. It is also a FLOOR against the spending policy: the model casts everything it can afford every turn, so a pilot choosing to hold up two mana would score higher. A low figure is a real finding; a high one is unambiguous good news."
+ },
+ "gate": {
+  "commander_out_by_turn": {
+   "4": {
+    "rate": 0.1044,
+    "ci95": [
+     0.0986,
+     0.1105
+    ],
+    "n": 10000
+   },
+   "5": {
+    "rate": 0.2466,
+    "ci95": [
+     0.2383,
+     0.2551
+    ],
+    "n": 10000
+   }
+  },
+  "board_four_by_turn": {
+   "4": {
+    "rate": 0.4135,
+    "ci95": [
+     0.4039,
+     0.4232
+    ],
+    "n": 10000
+   },
+   "5": {
+    "rate": 0.7193,
+    "ci95": [
+     0.7104,
+     0.728
+    ],
+    "n": 10000
+   }
+  },
+  "mana_ahead_by_turn": {
+   "4": {
+    "rate": 0.5686,
+    "ci95": [
+     0.5589,
+     0.5783
+    ],
+    "n": 10000
+   },
+   "5": {
+    "rate": 0.6078,
+    "ci95": [
+     0.5982,
+     0.6173
+    ],
+    "n": 10000
+   }
+  },
+  "commander_lethal_by_turn": {
+   "8": {
+    "rate": 0.3324,
+    "ci95": [
+     0.3232,
+     0.3417
+    ],
+    "n": 10000
+   }
+  },
+  "basis": "the share of games that had cleared the condition by the END of that turn of ours; no opponent, no blocker, no removal"
  },
  "dragons": {
   "colours_by_turn": {
