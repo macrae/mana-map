@@ -1201,6 +1201,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
     combat_only_by_turn = []      # the attack alone, index-aligned with `damage_by_turn`
     total_damage_by_turn = []
     board_power_by_turn = []
+    standing_by_turn = []          # creatures on the battlefield at the end of each turn
     target_turns = [None] * len(targets)
     target_turns_unassisted = [None] * len(targets)
     tutor_ready_turns = []
@@ -7243,6 +7244,11 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             # THE COUNTERS ARE ON THE BOARD (2026-11-04). `counter_power` was folded into the swing
             # and left out of here, so a 3/3 with twenty counters read as three: "Total power on
             # the battlefield" meant printed power. A prowess pump has worn off by now.
+            # WHAT IS STANDING (2026-12-13): the creatures on the battlefield at the end of the
+            # turn, tokens included, after the one-turn copies have left. `bodies_by_turn` counts
+            # the bodies MADE since the last wipe, and a body sacrificed or dead still counts
+            # there; a gate that says "on the table" reads this one.
+            standing_by_turn.append(len(battlefield))
             board_power_by_turn.append(
                 sum(p for p, *_ in battlefield)
                 + team_anthem * len(battlefield)
@@ -8341,6 +8347,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
         "damage_by_turn": damage_by_turn,
         "total_damage_by_turn": total_damage_by_turn,
         "board_power_by_turn": board_power_by_turn,
+        "standing_by_turn": standing_by_turn,
         "kill_turn": kill_turn,
         "poison_by_turn": poison_by_turn,
         "kill_by": kill_by,

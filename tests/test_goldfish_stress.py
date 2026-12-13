@@ -415,3 +415,30 @@ def test_a_countered_spell_does_not_resolve():
         assert h["stress_countered_turn"] == c["approach_win_turn"]
         assert h["approach_win_turn"] is None or h["approach_win_turn"] > c["approach_win_turn"]
     assert checked >= 50
+
+
+
+COPY = ("Create a token that's a copy of target artifact or creature you control, except it's "
+        "an artifact in addition to its other types. It gains haste until end of turn. "
+        "Sacrifice it at the beginning of the next end step.")
+
+
+def test_what_is_standing_is_the_board_at_the_end_of_the_turn_not_the_bodies_made():
+    """The gate series a deck may write "on the table" in (2026-12-13). A one-turn copy is
+    a body made and is gone by the end step. PROVED RED by appending the bodies made
+    instead: every game reads the copies as still standing."""
+    from manamap.pilot import diagnostic
+    library, _ = goldfish.build_library({"cards": [
+        dict(_c("Bear", "", 2, "Creature — Bear", quantity=10), power="2", toughness="2"),
+        _c("Molten Copy", COPY, 2, "Sorcery", quantity=12),
+        _c("Wastes", "({T}: Add {C}.)", 0, "Basic Land", quantity=77)]})
+    rng = random.Random(7)
+    games = [goldfish.simulate_once(rng, library, 99, [], 10, model_combat=True)
+             for _ in range(200)]
+    assert all(len(g["standing_by_turn"]) == 10 for g in games)
+    fewer = sum(1 for g in games if any(s < b for s, b in zip(g["standing_by_turn"],
+                                                              g["bodies_by_turn"])))
+    assert fewer >= 100
+    spec = {"all": [{"series": "standing_by_turn", "turn": 5, "min": 1}]}
+    diagnostic.mark_declared_gate(games, spec, [])
+    assert {g["gate_declared"] for g in games} == {0, 1}

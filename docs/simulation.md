@@ -111,7 +111,8 @@ on the win beside it. The board gate has no blockers against it and reads genero
 **A deck writes its own gate** (2026-12-12): `gate` in `goldfish_targets.json` is
 `{"name", "why", "all": [condition, …]}`, at most three conditions, each by turn six at the
 latest: `{"series", "turn", "min"}` over a per-game series that is setup rather than damage
-(`diagnostic.GATE_SERIES`: bodies, tokens made, mana, extra cards drawn, experience, …),
+(`diagnostic.GATE_SERIES`: bodies made, creatures standing, tokens made, mana, extra cards
+drawn, experience, …),
 `{"commander_by": T}`, or `{"group": "<a target's label>", "by": T}`. A game clears it when
 every condition holds; a game that cannot answer one (the deck's channels do not produce
 the series) makes the gate absent, never missed. The row is "the deck's own gate"; the
@@ -120,7 +121,12 @@ against when it was missed. It is always read from the DECK's declaration, so a 
 and its deck are judged by one condition. The gates in use were picked by a search over
 each deck's games on the win gap, raw and with land drops and mulligans held equal, on two
 halves; "power on board" was set aside where a setup condition did as well, because with
-no blockers it is the kill clock read early.
+no blockers it is the kill clock read early. **Bodies made is not what is standing**
+(2026-12-13): `bodies_by_turn` counts every body made since the last wipe, a one-turn copy and a
+sacrificed body included; `standing_by_turn` is the creatures on the battlefield at the end of
+the turn, after the one-turn copies leave. A gate that means "on the table" reads the second.
+On 6,000 games standing separated the win better than made on every deck it was tried on
+(Goblin Storm, Meren, Edgar); the declared gates are the pilot's and were left as written.
 
 Three more rows sit beside the gate rows for a deck whose commander is slow or whose T8
 figure is at its ceiling (2026-12-12, Ur-Dragon): **commander out by T6 / T7**, **killed by

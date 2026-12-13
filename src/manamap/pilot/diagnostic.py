@@ -895,7 +895,7 @@ def _sets_up(rows, key):
 
 #: The per-game series a deck may write its own gate in (`goldfish_targets.json` `gate`).
 #: Setup the pilot builds toward; nothing here is damage dealt.
-GATE_SERIES = ("board_power_by_turn", "bodies_by_turn", "mana_by_turn", "drawn_extra_by_turn",
+GATE_SERIES = ("board_power_by_turn", "bodies_by_turn", "standing_by_turn", "mana_by_turn", "drawn_extra_by_turn",
                "tokens_made_by_turn", "sacrifices_by_turn", "experience_by_turn",
                "life_gained_by_turn", "drain_by_turn", "treasures_by_turn",
                "cards_seen_by_turn", "commander_counters_by_turn", "hand_size_by_turn")
