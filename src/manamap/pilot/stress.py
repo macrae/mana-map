@@ -76,12 +76,18 @@ def profile_rows(slug):
     return rows, blind, prof["stress"]
 
 
-def run(slug, branch=None, iterations=None, seed=None, only=None):
+def run(slug, branch=None, iterations=None, seed=None, only=None, thesis=None, group=None,
+        log=False):
     """Every declared stress test for a deck: the paired cost of each runnable hit on
     the deck's profile rows, and each kind that cannot run yet with the reason."""
     from manamap.pilot import diagnostic, net_change
     from manamap.pilot.goldfish_turn import STRESS_RUNNABLE
     rows, blind, declared = profile_rows(slug)
+    if thesis:                       # the thesis's own row is read beside the deck's
+        from manamap.pilot import experiments
+        own = (experiments.theses(slug).get(thesis) or {}).get("row")
+        if own and own not in [r for _, r in rows]:
+            rows = rows + [("thesis", own)]
     if only:
         declared = [s for s in declared if s.get("kind") == only]
     out = {"slug": slug, "branch": branch, "blind": blind, "tests": []}
@@ -118,6 +124,10 @@ def run(slug, branch=None, iterations=None, seed=None, only=None):
                                             "ci95_diff", "verdict")}
                 if row in table else {"absent": True})}
             for tier, row in rows])
+        if log:
+            from manamap.pilot import experiments
+            experiments.record(slug, "stress", test["label"], st, test["rows"], base,
+                               branch=branch, thesis=thesis, group=group, landed=landed)
     return out
 
 
@@ -188,6 +198,11 @@ def text(out):
 
 
 def main(args):
-    out = run(args.slug, branch=getattr(args, "branch", None),
-              iterations=getattr(args, "iterations", None), only=getattr(args, "kind", None))
+    try:
+        out = run(args.slug, branch=getattr(args, "branch", None),
+                  iterations=getattr(args, "iterations", None), only=getattr(args, "kind", None),
+                  thesis=getattr(args, "thesis", None), group=getattr(args, "group", None),
+                  log=not getattr(args, "no_log", False))
+    except ValueError as exc:
+        raise SystemExit(f"stress: {exc}")
     print(json.dumps(out, indent=1) if getattr(args, "as_json", False) else text(out))

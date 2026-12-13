@@ -161,6 +161,10 @@ manamap pilot stress <slug>                 # the deck's declared stress tests: 
                               # permanent), counterspell (one named spell; today only Approach's cast sites
                               # can take it). Nothing is cast in response; a target the model cannot hit
                               # faithfully is named NOT RUNNABLE with the reason
+manamap pilot experiments <slug>            # the goldfish experiment log: the pinned list's gate and win, then
+                              # every logged run by thesis and group (`goldfish_log.jsonl`, append-only;
+                              # `stress` writes one per hit). `thesis <slug> open "<question>" --row R`
+                              # names an idea about how the deck operates; runs take `--thesis ID`
 manamap pilot refresher <slug>              # before a game night: what changed since the last logged game
 manamap pilot findings                      # what the nightly run found (new sets, unread games,
                               # queue items waiting, outclassed pairs), each with the command that acts

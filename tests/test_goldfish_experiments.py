@@ -1,0 +1,111 @@
+"""The goldfish experiment log (2026-12-12): one append-only file per deck, a run under an
+optional thesis and group, and the pinned list's figures beside them. A thesis is an idea
+about how the deck operates, opened with a question and closed with the pilot's reason."""
+
+import json
+import os
+import subprocess
+import sys
+
+from kit.bench import SLUG, bench, bench_copy  # noqa: F401 — fixtures
+
+
+def _pilot(data, *argv, ok=True):
+    env = dict(os.environ, MANAMAP_DATA_DIR=str(data), MANAMAP_NO_DAEMON="1",
+               MANAMAP_NET_OFFLINE="1")
+    proc = subprocess.run([sys.executable, "-m", "manamap.cli", "pilot", *argv], env=env,
+                          capture_output=True, text=True)
+    assert (proc.returncode == 0) == ok, proc.stdout + proc.stderr
+    return proc.stdout + proc.stderr
+
+
+def _declare(data):
+    path = data / "decks" / SLUG / "goldfish_targets.json"
+    doc = json.loads(path.read_text())
+    doc.update(kpis=[{"name": "gate", "tier": "primary", "why": "w", "row": "a mana ahead on T5"},
+                     {"name": "cards", "why": "w", "row": "extra cards by T8"}],
+               stress=[{"kind": "graveyard_exile", "turn": 5, "why": "the wheels come back"}])
+    path.write_text(json.dumps(doc))
+
+
+def _log(data):
+    path = data / "decks" / SLUG / "goldfish_log.jsonl"
+    return [json.loads(ln) for ln in path.read_text().splitlines()] if path.exists() else []
+
+
+def test_a_run_is_logged_under_its_thesis_and_read_on_the_thesis_row(bench_copy):
+    """PROVED RED by dropping the thesis's own row from the run."""
+    _declare(bench_copy)
+    _pilot(bench_copy, "thesis", SLUG, "open", "What if the wheels were the win?",
+           "--name", "wheel-win", "--row", "killed by T8")
+    _pilot(bench_copy, "stress", SLUG, "--iterations", "300", "--thesis", "wheel-win",
+           "--group", "yard hate")
+    _pilot(bench_copy, "stress", SLUG, "--iterations", "300")
+    _pilot(bench_copy, "stress", SLUG, "--iterations", "300", "--no-log")
+    opened, tagged, bare = _log(bench_copy)
+    assert opened["type"] == "thesis" and opened["id"] == "wheel-win"
+    assert (tagged["thesis"], tagged["group"], tagged["n"]) == ("wheel-win", "yard hate", 1)
+    assert tagged["iterations"] == 300 and tagged["model_version"] and tagged["decklist_sha256"]
+    rows = {r["row"]: r for r in tagged["rows"]}
+    assert rows["killed by T8"]["tier"] == "thesis"
+    assert all(r["mde"] is not None and r["ci95_diff"] is not None for r in tagged["rows"])
+    assert bare["thesis"] is None and "killed by T8" not in {r["row"] for r in bare["rows"]}
+    out = json.loads(_pilot(bench_copy, "experiments", SLUG, "--json"))
+    assert [t["id"] for t in out["theses"]] == ["wheel-win"]
+    assert out["theses"][0]["groups"][0]["name"] == "yard hate"
+    assert [r["n"] for r in out["untagged"]] == [2]
+    said = _pilot(bench_copy, "experiments", SLUG)
+    assert "THESIS wheel-win (open)" in said and "GROUP yard hate" in said
+    assert "OK" in _pilot(bench_copy, "validate-experiments", SLUG)
+
+
+def test_the_pinned_list_has_a_figure_or_a_reason(bench_copy):
+    """A row the reading holds has its figure and interval; one it does not, and a KPI with
+    no row, are absent with the reason. PROVED RED by reading an absent cell as zero."""
+    _declare(bench_copy)
+    path = bench_copy / "decks" / SLUG / "goldfish_targets.json"
+    doc = json.loads(path.read_text())
+    doc["kpis"].append({"name": "commander damage", "why": "w", "row": None, "gap": "no row"})
+    path.write_text(json.dumps(doc))
+    (bench_copy / "decks" / SLUG / "diagnostic.json").write_text(json.dumps({
+        "model_version": "m", "steam": {"extra_cards_by_turn": {
+            "8": {"rate": 3.0, "ci95": [2.9, 3.1], "n": 300}}}}))
+    base = json.loads(_pilot(bench_copy, "experiments", SLUG, "--json"))["baseline"]["rows"]
+    cards = next(b for b in base if b["row"] == "extra cards by T8")
+    assert (cards["tier"], cards["rate"], cards["ci95"], cards["n"]) == (
+        "secondary", 3.0, [2.9, 3.1], 300)
+    gate = next(b for b in base if b["row"] == "a mana ahead on T5")
+    assert gate["tier"] == "primary" and "rate" not in gate and "regen" in gate["absent"]
+    blind = next(b for b in base if b["name"] == "commander damage")
+    assert "rate" not in blind and "blind" in blind["absent"]
+
+
+def test_a_thesis_is_opened_once_and_closed_with_a_reason(bench_copy):
+    """PROVED RED by letting a closed thesis take a run."""
+    _declare(bench_copy)
+    _pilot(bench_copy, "thesis", SLUG, "open", "More protection?")
+    assert "already exists" in _pilot(bench_copy, "thesis", SLUG, "open", "More protection?", ok=False)
+    assert "not a goldfish row" in _pilot(bench_copy, "thesis", SLUG, "open", "Faster?",
+                                          "--row", "vibes by T3", ok=False)
+    assert "say why" in _pilot(bench_copy, "thesis", SLUG, "close", "more-protection",
+                               "--state", "dropped", ok=False)
+    _pilot(bench_copy, "thesis", SLUG, "close", "more-protection", "--state", "dropped",
+           "--why", "it never came up")
+    assert "dropped" in _pilot(bench_copy, "thesis", SLUG, "list")
+    assert "takes no new runs" in _pilot(bench_copy, "stress", SLUG, "--iterations", "300",
+                                         "--thesis", "more-protection", ok=False)
+    assert "no thesis" in _pilot(bench_copy, "stress", SLUG, "--iterations", "300",
+                                 "--thesis", "nope", ok=False)
+    assert [ln["type"] for ln in _log(bench_copy)] == ["thesis", "thesis"]
+
+
+def test_the_gate_refuses_a_log_that_is_not_what_the_commands_write(bench_copy):
+    """PROVED RED by making the validator accept a run under a thesis nobody opened."""
+    path = bench_copy / "decks" / SLUG / "goldfish_log.jsonl"
+    path.write_text(json.dumps({"type": "run", "n": 1, "thesis": "ghost", "iterations": 300,
+                                "model_version": "m", "rows": []}) + "\n")
+    assert "was not open" in _pilot(bench_copy, "validate-experiments", SLUG, ok=False)
+    path.write_text(json.dumps({"type": "run", "n": 1, "thesis": None, "rows": [
+        {"row": "killed by T8", "delta": 0.1}]}) + "\n")
+    said = _pilot(bench_copy, "validate-experiments", SLUG, ok=False)
+    assert "how many games" in said and "could resolve" in said

@@ -656,6 +656,22 @@ manamap pilot stress <slug> [--branch B] [--kind K] [--iterations N] [--json]
                                         #   named NOT RUNNABLE with the reason, never run as
                                         #   something smaller. `turn` is optional on both.
                                         #   Nothing is written.
+manamap pilot experiments <slug> [--json] [--rows]
+                                        # THE GOLDFISH EXPERIMENT LOG (2026-12-12): the pinned
+                                        #   list's figure on each profile row (absent with the
+                                        #   reason when the reading on disk does not hold it),
+                                        #   then every logged run under its thesis and group:
+                                        #   lift, interval, what the run could resolve. Reads
+                                        #   `goldfish_log.jsonl` (append-only; `stress` writes a
+                                        #   run per hit unless `--no-log`; `validate-experiments`
+                                        #   gates its form). Separate runs' lifts do not add.
+manamap pilot thesis <slug> open "<question>" [--name ID] [--row "<goldfish row>"]
+manamap pilot thesis <slug> close <id> --state kept|dropped --why "<the pilot's reason>"
+                                        # A THESIS is an idea about how the deck is built or
+                                        #   operates ("what if Call the Spirit Dragons was a
+                                        #   wincon"), never a better card for the plan it has.
+                                        #   `--row` is the row it expects to move; a run made
+                                        #   with `--thesis ID [--group NAME]` is read on it too.
 manamap pilot mana-analysis <slug>      # the mana audit, deterministic — run AFTER goldfish (embeds its figures)
 manamap pilot scenario-facts <slug> [--stack NNN]  # the deterministic brief for ONE scenario
 manamap pilot validate-tutor-guide <slug>   # every fetch target is in this deck

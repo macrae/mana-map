@@ -473,6 +473,7 @@ VALIDATED = {
     # nothing checked. A typo'd `theme` still produces a legal 99; it is just
     # built to the wrong shape, and says so only in `role_budget_grounding`.
     "brief.json": "manamap.pilot.validate_brief",
+    "goldfish_log.jsonl": "manamap.pilot.validate_experiments",
     "cards.json": "manamap.pilot.validate_deck",
     "deck_map.json": "manamap.pilot.validate_deck_map",
     "deck_recon.json": "manamap.pilot.validate_recon",

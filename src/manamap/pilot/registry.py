@@ -120,6 +120,17 @@ PILOT_STEPS = [
      "judgment (rules of thumb, no sim), a package -> the goldfish as one unit, an overhaul "
      "-> forge-deferred; the games each KPI row would need for the ceiling lift, the "
      "coverage, and why. A study keeps it as a fact"),
+    ("experiments", "manamap.pilot.experiments",
+     "THE GOLDFISH EXPERIMENT LOG (2026-12-12): the pinned list's figure on each profile "
+     "row, then every logged run under its thesis and group with its paired lift, its "
+     "interval and what the run could resolve. An instrument's log; a study decides"),
+    ("thesis", "manamap.pilot.thesis",
+     "A THESIS: an idea about how the deck is built or operates (\"what if Call the Spirit "
+     "Dragons was a wincon\"), opened with a question and the row it expects to move, "
+     "closed kept or dropped with the pilot's reason. Runs name it with --thesis"),
+    ("validate-experiments", "manamap.pilot.validate_experiments",
+     "goldfish_log.jsonl is well formed: every run names an open thesis or none, and says "
+     "its games, its model and what it could resolve"),
     ("stress", "manamap.pilot.stress",
      "THE DECK'S STRESS TESTS, RUN (2026-12-12): each declared scripted hit played on the "
      "same seeds as the clean games, its paired cost on the primary, secondary and "
@@ -430,7 +441,8 @@ _DECK_COMMANDS = {
     "cache-status", "cache-record", "cache-clear", "cache-rebless",
     "cache-snapshot", "cache-rerecord",
     "artist-credits",
-    "model-coverage", "resource-scan", "lane", "stress", "hunt", "history", "validate-history", "validate-judgment",
+    "model-coverage", "resource-scan", "lane", "stress", "experiments", "thesis",
+    "validate-experiments", "hunt", "history", "validate-history", "validate-judgment",
     "bracket-check", "deck-combos", "validate-deck-combos", "build-deck", "validate-build", "deck-facts", "deck-audit", "deck-map", "deck-status", "engine-facts", "engine-graph", "validate-engine", "merge-deck-map", "validate-deck-map", "deck-history",
     "mana-analysis", "validate-strategic-frame", "scaffold-targets",
     "validate-diagnosis", "validate-goldfish-targets",
@@ -1672,6 +1684,23 @@ def add_pilot_parser(subparsers):
             cmd.add_argument("--kind", default=None, help="run only this kind of hit")
             cmd.add_argument("--iterations", type=int, default=None)
             cmd.add_argument("--json", action="store_true", dest="as_json")
+            cmd.add_argument("--thesis", default=None, metavar="ID",
+                             help="log each run under this open thesis")
+            cmd.add_argument("--group", default=None, metavar="NAME",
+                             help="a named set of changes under the thesis")
+            cmd.add_argument("--no-log", action="store_true", dest="no_log",
+                             help="do not append the runs to goldfish_log.jsonl")
+        if name == "experiments":
+            cmd.add_argument("--json", action="store_true", dest="as_json")
+            cmd.add_argument("--rows", action="store_true", help="list every goldfish row")
+        if name == "thesis":
+            cmd.add_argument("action", nargs="?", default="list", choices=["open", "close", "list"])
+            cmd.add_argument("text", nargs="?", default=None,
+                             help="open: the question; close: the thesis id")
+            cmd.add_argument("--name", default=None, help="open: a short id (else from the question)")
+            cmd.add_argument("--row", default=None, help="open: the goldfish row it expects to move")
+            cmd.add_argument("--state", default=None, choices=["kept", "dropped"])
+            cmd.add_argument("--why", default=None, help="close: the pilot's reason")
         if name == "history":
             cmd.add_argument("--write", action="store_true",
                              help="write data/decks/<slug>/CHANGELOG.md (else print it)")
