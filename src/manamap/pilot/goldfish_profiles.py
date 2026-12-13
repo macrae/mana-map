@@ -6023,28 +6023,35 @@ def can_pay(pips, sources, wildcards=0):
 
     `pips` is a list of colour-sets (one per pip), `sources` one colour-set per
     untapped producer, `wildcards` the Treasures, which make any colour.
-    GREEDY, MOST-CONSTRAINED PIP FIRST, and each pip takes the source with the
-    FEWEST colours that can pay it — the standard assignment heuristic, exact at
-    these sizes (a Commander cost is a handful of pips against a dozen sources).
+    AN EXACT MATCHING (2026-12-13): the most pips the sources can pay, one source a
+    pip (augmenting paths), and the rest from Treasures. It replaced a greedy
+    most-constrained-first pass whose answer could turn on the ORDER of pips that tie,
+    and that order came from string-hashed sets: Ur-Dragon read two games in 10,000
+    differently from one process to the next (known-issues 32). A maximum matching
+    has one size whatever the order.
     """
     if not pips:
         return True
-    used = [False] * len(sources)
-    def supply(pip):
-        return sum(1 for c in sources if c & pip)
-    for pip in sorted(pips, key=supply):
-        best = -1
+    if len(pips) > len(sources) + wildcards:
+        return False
+    owner = [-1] * len(sources)          # source -> the pip it pays
+
+    def _augment(p, seen):
         for i, c in enumerate(sources):
-            if used[i] or not (c & pip):
+            if i in seen or not (c & pips[p]):
                 continue
-            if best < 0 or len(c) < len(sources[best]):
-                best = i
-        if best >= 0:
-            used[best] = True
-        elif wildcards > 0:
-            wildcards -= 1
-        else:
-            return False
+            seen.add(i)
+            if owner[i] < 0 or _augment(owner[i], seen):
+                owner[i] = p
+                return True
+        return False
+
+    unpaid = 0
+    for p in range(len(pips)):
+        if not _augment(p, set()):
+            unpaid += 1
+            if unpaid > wildcards:
+                return False
     return True
 
 

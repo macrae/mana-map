@@ -1923,6 +1923,11 @@ countered Approach stays in the graveyard, so the counter test reads the deck wi
 
 ## 32. Ur-Dragon's goldfish is not reproducible between processes (2026-12-13)
 
+**FIXED 2026-12-13** (the model release that followed). Two places rounded in the order a
+string-hashed set iterated: `can_pay`'s greedy assignment (now an exact matching) and the ramp
+fetch's float score (`goldfish_turn.fetch_score`, now in fractions). Ur-Dragon reads
+byte-identical at 10,000 games under three hash seeds. The record below is kept as found.
+
 Two `regen --slug ur-dragon --only diagnose` runs on the same list and model stamp read one
 game in 10,000 differently: the stall rows at T8 and T9 and the T8 hand size move by 0.0001.
 Within one process the paired comparisons are unaffected (both arms share the process's hash

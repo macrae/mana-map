@@ -51,6 +51,7 @@ THE BATTLEFIELD ENTRY is an 11-tuple: power, arrived, haste, mult, is_token,
 rewrite of an entry keeps `_e[8:]`, so a new field rides through every site.
 """
 
+from fractions import Fraction
 import contextlib
 import json
 import pathlib
@@ -120,6 +121,18 @@ from manamap.pilot.goldfish_library import (X_DRAW_MIN, _target_met, keep_rule_p
 #: counts (the mana is spent, cast triggers fire, the card goes to the graveyard) and nothing
 #: resolves. Only a cast site that asks `_countered` can take one; a target cast anywhere
 #: else is flagged (`stress_counter_missed`) and reported NOT RUNNABLE, never run as a miss.
+def fetch_score(colors, have):
+    """How well a land a ramp spell could fetch covers the colours the board is short of:
+    one over (one plus the sources of it) for each of its colours (a stated policy).
+
+    EXACT, in fractions (2026-12-13): a float sum over a colour SET rounds in the order
+    the set iterates, which Python's string hashing changes per process, so a G/U and a
+    B/R/G land that tie were picked differently run to run (known-issues 32). A tie now
+    goes to the first in library order in every process.
+    """
+    return sum((Fraction(1, 1 + have[col]) for col in colors if col in have), Fraction(0))
+
+
 STRESS_RUNNABLE = frozenset({"graveyard_exile", "commander_removal", "wipe",
                              "permanent_removal", "counterspell"})
 
@@ -4310,8 +4323,8 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             if not _fit:
                 return None
             _have = {col: sum(1 for s_ in sources if col in s_) for col in "WUBRG"}
-            _pick = max(_fit, key=lambda c: (sum(1.0 / (1 + _have[col]) for col in (c["colors"] or ())
-                                                 if col in _have), len(c["colors"] or ())))
+            _pick = max(_fit, key=lambda c: (fetch_score(c["colors"] or (), _have),
+                                             len(c["colors"] or ())))
             deck.remove(_pick)
             return _pick
 

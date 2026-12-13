@@ -57,6 +57,25 @@ def test_the_most_constrained_pip_is_assigned_first():
     assert goldfish.can_pay(goldfish.cast_pips("{W}{U}"), [F("W"), F("WU")]) is True
 
 
+
+def test_whether_a_cost_is_payable_does_not_turn_on_the_order_of_its_pips():
+    """Known-issues 32: the pips' order came from string-hashed sets, so a greedy
+    assignment read one game differently from one process to the next. {W/U}{U/B}{R}
+    off a BR, an RW and a BU source is payable (R off BR, W off RW, U off BU) in
+    every order the pips can arrive in."""
+    import itertools
+    pips = goldfish.cast_pips("{W/U}{U/B}{R}")
+    sources = [F("BR"), F("RW"), F("BU")]
+    checked = 0
+    for order in itertools.permutations(pips):
+        for src in itertools.permutations(sources):
+            assert goldfish.can_pay(list(order), list(src)) is True
+            checked += 1
+    assert checked == 36
+    assert goldfish.can_pay(pips, [F("BR"), F("RW")], 0) is False
+    assert goldfish.can_pay(pips, [F("BR"), F("RW")], 1) is True
+
+
 @pytest.mark.regression
 @requires_deck
 def test_a_mono_colour_deck_is_barely_affected_and_a_five_colour_one_is():
@@ -133,3 +152,16 @@ def test_colour_never_makes_a_deck_faster():
         assert (b["metrics"]["commander"]["cast_by_turn_6_rate"]
                 <= a["metrics"]["commander"]["cast_by_turn_6_rate"] + 0.01), slug
     assert checked == 3
+
+
+def test_two_lands_a_ramp_spell_could_fetch_tie_whatever_order_their_colours_iterate():
+    """Known-issues 32: the score was a float sum over a colour set, so a G/U and a B/R/G
+    land that tie were rated a last bit apart in one iteration order and equal in another,
+    and the land fetched changed from one process to the next."""
+    import itertools
+    from manamap.pilot.goldfish_turn import fetch_score
+    have = {"W": 0, "U": 0, "B": 1, "R": 1, "G": 5}
+    scores = {fetch_score(list(order), have)
+              for land in (("G", "U"), ("B", "G", "R"))
+              for order in itertools.permutations(land)}
+    assert len(scores) == 1
