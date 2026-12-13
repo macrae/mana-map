@@ -178,3 +178,54 @@ def test_a_decks_own_gate_shows_each_condition_instead_of_a_curve(browser, viz_s
         assert page.errors == []
     finally:
         page.close()
+
+
+def _with_read(**state):
+    def api(args):
+        d = _deck("alpha")
+        d["read"] = {"prose": {
+            "headline": "Four power is out by turn four in under half of games (G-0000000a-01).",
+            "read": "Those games go on to win far more often (G-0000000a-03).",
+            "points": [{"text": "A wipe costs the win most.", "cites": ["G-0000000a-08"]}],
+            "open_questions": [{"question": "Does it rebuild?", "settled_by": "stress",
+                                "cites": ["G-0000000a-08"]}]},
+            "findings": {"G-0000000a-01": "the gate: 41%", "G-0000000a-08": "wipe on the win"},
+            "current": True, "reviewed": True, **state}
+        return d
+    return api
+
+
+@pytest.mark.parametrize("state, chip", [
+    ({}, None), ({"reviewed": False}, "#gfReadUnreviewed"),
+    ({"current": False, "reviewed": False}, "#gfReadStale")])
+def test_the_read_leads_the_page_and_says_when_it_is_old_or_unreviewed(browser, viz_server, state, chip):
+    """PROVED RED by showing a read written for an older reading with no mark."""
+    page = open_page(browser, viz_server, "goldfish.html?deck=alpha",
+                     viewport={"width": 1440, "height": 1200}, api={"goldfish": _with_read(**state)})
+    try:
+        page.wait_for_function("() => window.GoldfishPage && GoldfishPage.data", timeout=15_000)
+        read = page.locator("#gfRead")
+        said = read.inner_text()
+        assert "Four power is out by turn four" in said and "G-0000000a" not in said
+        assert read.locator("[data-gf-point]").count() == 1
+        assert "stress" in read.locator("[data-gf-open]").inner_text()
+        assert page.locator("#gfPage > *").first.get_attribute("id") == "gfRead"
+        for sel in ("#gfReadUnreviewed", "#gfReadStale"):
+            assert page.locator(sel).count() == (1 if sel == chip else 0)
+        assert page.errors == []
+    finally:
+        page.close()
+
+
+def test_no_read_draws_nothing_and_the_funnel_is_as_long_as_its_share_of_games(browser, viz_server):
+    """PROVED RED by drawing both bars the same length."""
+    page = _open(browser, viz_server, "?deck=alpha")
+    try:
+        assert page.locator("#gfRead").count() == 0
+        bars = page.locator(f'[data-gf-kpi="{GATE}"] .gf-funnel [data-gf-fun]')
+        assert bars.count() == 2
+        cleared, missed = (float(bars.nth(i).get_attribute("width")) for i in range(2))
+        assert cleared / missed == pytest.approx(2300 / 1700, rel=.01)   # the games on each side
+        assert page.errors == []
+    finally:
+        page.close()

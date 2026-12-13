@@ -237,7 +237,7 @@ def _profile_row(reading, tier, row, name=None, why=None):
     return item
 
 
-def dashboard(slug=None):
+def dashboard(slug=None, read=True):
     """THE GOLDFISH PAGE'S ONE READ (2026-12-12): a deck's declared profile joined to the
     reading on disk and to its log. KPIs and guardrails with their figure, interval,
     direction, definition and by-turn curve; each declared hit with its latest logged
@@ -277,7 +277,7 @@ def dashboard(slug=None):
     if rows[0].get("row") == "the deck's own gate":
         # The declared gate has no single turn to draw by; its conditions are shown instead.
         rows[0]["parts"] = (reading.get("gate") or {}).get("declared_parts")
-    return {
+    doc = {
         "slug": slug, "decks": decks,
         "reading": {
             "decklist_sha256": reading.get("decklist_sha256"),
@@ -296,6 +296,12 @@ def dashboard(slug=None):
                        for t in out["theses"]],
             "runs": [{k: r.get(k) for k in keep} for r in runs]},
     }
+    if read:
+        # THE READ (2026-12-12): the agent's commentary over these same figures, with
+        # whether it was written for them and whether the skeptic passed it.
+        from manamap.pilot import gf_read
+        doc["read"] = gf_read.page_block(slug, doc)
+    return doc
 
 
 def snapshot(slug):

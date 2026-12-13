@@ -2592,10 +2592,14 @@ the server binds to 127.0.0.1 and must stay there. Tests: `tests/test_term.py`,
 **The goldfish page** (`viz/goldfish.html?deck=<slug>`, 2026-12-12, local only; `goldfish-view.js`,
 `gf-charts.js`, `css/goldfish.css`) is one deck's declared profile on one screen, from one read,
 `/api/goldfish?slug=` (`experiments.dashboard`); with no deck named it opens the first that
-declares a profile. Top to bottom: the gate and the win it sets up, each with its interval and
+declares a profile. Top to bottom: **the read** when one is written (`goldfish_read.json`,
+the agent's headline, read, points and routed questions; the finding ids it cites are kept
+out of the sentence and shown on hover; a chip says "not reviewed" or "written for an older
+reading"; nothing is drawn when there is none); the gate and the win it sets up, each with its interval and
 its row by turn (interval band, the KPI's own turn marked), and on the gate the win's rate when
 the gate was cleared against when it was missed (`diagnostic.gate`'s `sets_up`, each side on its
-own count); the other KPIs the same way;
+own count), drawn as two bars (`GfCharts.funnel`: length is that side's share of games, the
+filled part the share of them that went on to win); the other KPIs the same way;
 guardrails as a table with direction and a small by-turn line (no pass or fail: no threshold is
 declared); each declared hit, clean against hit on the gate and the win, with the share of games
 it landed in; each `--snapshot` of the pinned list as a line (version, list, model, the gate and the win, a

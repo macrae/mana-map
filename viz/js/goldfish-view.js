@@ -33,7 +33,8 @@
              + '</tbody></table><p class="jb-dim">the gate is every condition at once</p>'
            : '<p class="jb-dim">one figure a game: no turn to draw it by</p>');
     const s = k.sets_up;
-    const sets = s ? '<div class="gf-sets" data-gf-sets><span class="jb-dim">' + esc(s.win) + ' when the gate was</span> cleared <b>'
+    const sets = s ? '<div class="gf-sets" data-gf-sets><div class="jb-dim">' + esc(s.win) + ', by whether the gate was cleared (bar length: share of games; filled: went on to win)</div>'
+      + C.funnel(s) + '<span class="jb-dim">' + esc(s.win) + ' when the gate was</span> cleared <b>'
       + C.fig(s.cleared.rate, 'rate') + '</b> <span class="jb-dim">(' + C.fig(s.cleared.ci95[0], 'rate') + ' to ' + C.fig(s.cleared.ci95[1], 'rate') + ', '
       + s.cleared.n + ' games)</span> · missed <b>' + C.fig(s.missed.rate, 'rate') + '</b> <span class="jb-dim">(' + C.fig(s.missed.ci95[0], 'rate')
       + ' to ' + C.fig(s.missed.ci95[1], 'rate') + ', ' + s.missed.n + ' games)</span></div>' : '';
@@ -154,6 +155,28 @@
       + '</tbody></table></section>';
   }
 
+  // ── The read: an agent's commentary over these figures, with its state ──
+  // The finding ids the prose cites are kept out of the sentence and shown on hover.
+  const FID = /\s*\(?\bG-[0-9a-f]{8}-\d{2}\b(?:,\s*G-[0-9a-f]{8}-\d{2}\b)*\)?/g;
+  function said(text, findings, cites) {
+    const ids = (String(text || '').match(/G-[0-9a-f]{8}-\d{2}/g) || []).concat(cites || []);
+    const tip = ids.map(function (id) { return (findings || {})[id]; }).filter(Boolean).join(' · ');
+    return '<span' + (tip ? ' title="' + esc(tip) + '"' : '') + '>' + esc(String(text || '').replace(FID, '').replace(/\s+([.,;])/g, '$1')) + '</span>';
+  }
+  function theRead(r) {
+    if (!r || !r.prose) return '';
+    const p = r.prose, f = r.findings;
+    const state = !r.current ? '<span class="jb-chip jb-stale" id="gfReadStale">written for an older reading</span>'
+      : !r.reviewed ? '<span class="jb-chip jb-stale" id="gfReadUnreviewed">not reviewed</span>' : '';
+    return '<section class="gf-read" id="gfRead"><p class="gf-read-head">' + said(p.headline, f) + ' ' + state + '</p>'
+      + '<p class="gf-read-body">' + said(p.read, f) + '</p>'
+      + ((p.points || []).length ? '<ul class="gf-read-points">' + p.points.map(function (x) {
+          return '<li data-gf-point>' + said(x.text, f, x.cites) + '</li>'; }).join('') + '</ul>' : '')
+      + ((p.open_questions || []).length ? '<ul class="gf-read-open">' + p.open_questions.map(function (q) {
+          return '<li data-gf-open>' + said(q.question, f, q.cites) + ' <span class="jb-chip">' + esc(q.settled_by) + '</span></li>'; }).join('') + '</ul>' : '')
+      + '<p class="jb-dim gf-read-by">Written by an agent over this page\'s figures; one instrument\'s reading, and a study decides.</p></section>';
+  }
+
   function definitions(rows) {
     const seen = {};
     const items = rows.filter(function (r) { return r.row && r.what && !seen[r.row] && (seen[r.row] = 1); });
@@ -177,8 +200,8 @@
       + (r.stale_list ? ' <span class="jb-chip jb-stale" id="gfStaleList">read on an older list</span>' : '');
     const kpis = d.kpis || [], heads = kpis.filter(function (k) { return k.row; }).slice(0, 2);
     const all = kpis.concat(d.guardrails || []);
-    $('gfPage').innerHTML =
-      '<section class="gf-head">' + kpis.slice(0, 2).map(function (k) { return kpi(k, true); }).join('') + '</section>'
+    $('gfPage').innerHTML = theRead(d.read)
+      + '<section class="gf-head">' + kpis.slice(0, 2).map(function (k) { return kpi(k, true); }).join('') + '</section>'
       + (kpis.length > 2 ? '<section class="gf-rest">' + kpis.slice(2).map(function (k) { return kpi(k, false); }).join('') + '</section>' : '')
       + history(d.history || [], heads)
       + guardrails(d.guardrails || [])

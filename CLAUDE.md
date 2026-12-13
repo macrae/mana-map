@@ -166,6 +166,8 @@ manamap pilot experiments <slug>            # the goldfish experiment log: the p
                               # `stress` writes one per hit; `try` and `net-change --write` only with
                               # `--thesis ID` or `--log`). `thesis <slug> open "<question>" --row R`
                               # names an idea about how the deck operates
+manamap pilot goldfish-read <slug>          # the goldfish page as findings with ids, and the agent-written read over
+                              # them (`goldfish_read.json`; reviewed / not reviewed / written for an older reading)
 manamap pilot refresher <slug>              # before a game night: what changed since the last logged game
 manamap pilot findings                      # what the nightly run found (new sets, unread games,
                               # queue items waiting, outclassed pairs), each with the command that acts
@@ -198,6 +200,7 @@ manamap pilot sim-scenario <slug> <run> --game G --turn T --stack   # a board ->
 # /engine-reading /build-deck /debrief /captains-log /sim-debrief /poh-procedures
 # /write-manual /research-strategy /refresh-corpus /test-report (pre/post-test agents) /print-proxies
 # /rate-deck /rate-fleet — the rating loop (deck-rater ⇄ rating-skeptic): ★ coaching over ◆ inputs, within a bracket
+# /goldfish-read — the agent commentary at the top of a deck's goldfish page (goldfish-reader ⇄ goldfish-read-skeptic): cites only the page's findings, quotes only their figures; on the pilot's word
 # /branch-loop — an open branch carried round by round: hunt, judge, lane, pitch, stage on yes, re-measure, `deck-branch round` (stopping rule); never merges
 # /outclassed-drain — the outclassed-by queue, N pairs: the checker rules each against docs/outclassed-rubric.md; the viewer shows only passes
 # /release-branch — a sleeved deck's branch into the sleeves: measure, propose, merge, Keeper, commit, tag + paper, DeckCheck, re-rate

@@ -673,6 +673,27 @@ manamap pilot experiments <slug> --snapshot
                                         # append the pinned list's profile figures as a `baseline`
                                         #   line, once per list and model: the only record of these
                                         #   figures across versions (the goldfish page draws it)
+manamap pilot goldfish-read <slug> [--write] [--json]
+                                        # THE GOLDFISH READ (2026-12-12): the goldfish page as
+                                        #   FINDINGS with ids (`G-<sha8>-NN`: each KPI, gate
+                                        #   condition, gate-to-win split, curve, guardrail and
+                                        #   logged hit or swap, with its figures), then the
+                                        #   agent-written read over them and its state:
+                                        #   reviewed / not reviewed / written for an older
+                                        #   reading. `goldfish_read.json` is tracked; the
+                                        #   findings are recomputed on every write and only
+                                        #   whitelisted prose is kept. `/goldfish-read` runs the
+                                        #   loop (reader, then skeptic), on the pilot's word.
+manamap pilot merge-goldfish-read <slug> [--verifier]
+                                        # take the reader's prose, or the skeptic's verdict on
+                                        #   the prose already merged. Refused before the write:
+                                        #   a number that is not in a finding the sentence cites,
+                                        #   a citation that is not a finding, a headline or read
+                                        #   that cites nothing, anything over its word limit.
+                                        #   New prose drops the old verdict.
+manamap pilot validate-goldfish-read <slug>
+                                        # the same contract on the tracked file. Freshness is a
+                                        #   state the page shows, never a failure.
 manamap pilot thesis <slug> open "<question>" [--name ID] [--row "<goldfish row>"]
 manamap pilot thesis <slug> close <id> --state kept|dropped --why "<the pilot's reason>"
                                         # A THESIS is an idea about how the deck is built or

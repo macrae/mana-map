@@ -114,5 +114,25 @@ window.GfCharts = (function () {
       + ' to ' + fig(ci[1], rate ? 'rate' : 'mean') + '</span></span>';
   }
 
-  return { esc: esc, fig: fig, dfig: dfig, forest: forest, curve: curve, pair: pair, dot: dot };
+  /* The gate and the win it sets up: two bars, one for the games that cleared the gate
+   * and one for those that missed it. Each bar's LENGTH is its share of all games; the
+   * filled part is the share of those games that went on to win. `s` = {win, cleared,
+   * missed}, each a cell {rate, ci95, n}. Nothing is computed but the two shares of n. */
+  function funnel(s) {
+    if (!s || !s.cleared || !s.missed) return '';
+    const total = s.cleared.n + s.missed.n;
+    if (!total) return '';
+    const W = 300, H = 14, gap = 20;
+    const row = function (label, c, i) {
+      const share = c.n / total, w = share * W, y = i * (H + gap) + 12;
+      return '<text class="gf-tick gf-fun-label" x="0" y="' + (y - 3) + '">' + esc(label) + ' · ' + fig(share, 'rate') + ' of games</text>'
+        + '<rect class="gf-fun-all" data-gf-fun="' + esc(label) + '" x="0" y="' + y + '" width="' + w.toFixed(1) + '" height="' + H + '"/>'
+        + '<rect class="gf-fun-win" x="0" y="' + y + '" width="' + (w * c.rate).toFixed(1) + '" height="' + H + '"/>'
+        + '<text class="gf-fun-say" x="' + (w + 6).toFixed(1) + '" y="' + (y + H - 3) + '">' + fig(c.rate, 'rate') + '</text>';
+    };
+    return '<svg class="gf-funnel" width="' + (W + 50) + '" height="' + (2 * (H + gap) + 2) + '" role="img" aria-label="'
+      + esc(s.win) + ' when the gate was cleared and when it was missed">' + row('cleared', s.cleared, 0) + row('missed', s.missed, 1) + '</svg>';
+  }
+
+  return { esc: esc, fig: fig, dfig: dfig, forest: forest, curve: curve, pair: pair, dot: dot, funnel: funnel };
 })();

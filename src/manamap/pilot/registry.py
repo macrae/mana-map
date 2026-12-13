@@ -131,6 +131,15 @@ PILOT_STEPS = [
     ("validate-experiments", "manamap.pilot.validate_experiments",
      "goldfish_log.jsonl is well formed: every run names an open thesis or none, and says "
      "its games, its model and what it could resolve"),
+    ("goldfish-read", "manamap.pilot.gf_read",
+     "THE GOLDFISH READ'S SKELETON (2026-12-12): the deck's goldfish page as findings with ids "
+     "and figures, and the agent-written read over them with its state (reviewed / not "
+     "reviewed / written for an older reading); `--write` refreshes goldfish_read.json"),
+    ("merge-goldfish-read", "manamap.pilot.merge_goldfish_read",
+     "Recompute the findings and take the goldfish-reader's PROSE (or, --verifier, the "
+     "skeptic's verdict); refuses prose whose numbers are not a cited finding's"),
+    ("validate-goldfish-read", "manamap.pilot.validate_goldfish_read",
+     "Gate goldfish_read.json: every citation resolves and every number is a cited finding's"),
     ("stress", "manamap.pilot.stress",
      "THE DECK'S STRESS TESTS, RUN (2026-12-12): each declared scripted hit played on the "
      "same seeds as the clean games, its paired cost on the primary, secondary and "
@@ -442,7 +451,7 @@ _DECK_COMMANDS = {
     "cache-snapshot", "cache-rerecord",
     "artist-credits",
     "model-coverage", "resource-scan", "lane", "stress", "experiments", "thesis",
-    "validate-experiments", "hunt", "history", "validate-history", "validate-judgment",
+    "validate-experiments", "goldfish-read", "merge-goldfish-read", "validate-goldfish-read", "hunt", "history", "validate-history", "validate-judgment",
     "bracket-check", "deck-combos", "validate-deck-combos", "build-deck", "validate-build", "deck-facts", "deck-audit", "deck-map", "deck-status", "engine-facts", "engine-graph", "validate-engine", "merge-deck-map", "validate-deck-map", "deck-history",
     "mana-analysis", "validate-strategic-frame", "scaffold-targets",
     "validate-diagnosis", "validate-goldfish-targets",
@@ -1136,6 +1145,13 @@ def add_pilot_parser(subparsers):
             cmd.add_argument("--calibrate", action="store_true",
                              help="Spearman(score, pilot win rate | survey power | DTI) with calibrate's refusal")
             cmd.add_argument("--json", action="store_true", dest="as_json")
+        if name == "goldfish-read":
+            cmd.add_argument("--write", action="store_true",
+                             help="write goldfish_read.json (the prose carried forward, untouched)")
+            cmd.add_argument("--json", action="store_true", dest="as_json")
+        if name == "merge-goldfish-read":
+            cmd.add_argument("--verifier", action="store_true",
+                             help="merge the skeptic's verdict on the prose already merged")
         if name == "merge-rating":
             cmd.add_argument("--verifier", action="store_true",
                              help="merge the rating-skeptic's verdict instead of the rater's judgment")
