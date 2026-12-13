@@ -1890,3 +1890,33 @@ the `/analyze-engine` skill still produced the v1 shape — agent-placed stages 
 with `from`/`to`/`via` — which `validate-engine` refuses. Resolved: `/engine-reading` replaces
 the skill (step 0 `engine-graph --write`; the engineer writes only `reading`; the critic attacks
 the reading against the graph), both charters rewritten. Kept as a record of the gap.
+
+## 31. What the eight goldfish reads found in the instrument itself (2026-12-13)
+
+Writing and reviewing the reads (`goldfish_read.json`) for the eight profiled decks turned up
+six things about the goldfish and its pages. None is fixed; each read says so in its prose
+or its open questions.
+
+- **Sai's own trigger never fires (keen-engineering).** `cast_token_profile` parses "cast an
+  artifact spell: create a Thopter", but the commander's profile is used only on the eminence
+  path in `goldfish_turn.py`, which matches a creature SUBTYPE, and the commander is never
+  added to `cast_token_engines`. Other cards in the 99 do make Thopters. `model-coverage`
+  lists Sai as seen with nothing dark. Keen's page is the deck without its commander's engine.
+- **Bloodghast and Oathsworn Vampire returning is not read (edgar-vampires).**
+  `model-coverage` hints "set it true" for `model_commander_recursion`, which is Meren's
+  engine and raises a `DeclarationError` on any other commander. The hint is wrong.
+- **`extra cards by T8` does not count a discovered card (gishath).** `_discover` puts the
+  card into play or hand without a draw, so Chimil, the Nursery, the Egg and Etali are not
+  in the card-flow row.
+- **`bodies N+ on TN` is a running count of creatures MADE** (`bodies_cum`), the commander
+  not counted. Goblin Storm clears "two bodies on four" in games where a wipe at the end of
+  that turn finds no creature beside Zada. Meren's profile says "on the table" for the same row.
+- **Self-mill is unread (meren-recursion)**: Wayfinder, Supplier, Six and Nyx Weaver fill no
+  graveyard in the model, so the reanimation figures and the graveyard-exile hit are floors.
+  `model-coverage` lists them as seen.
+- **Table-wide draw is unread (heliod)**: Howling Mine, Folio of Fancies, The Second Doctor
+  and Loran have no draw channel.
+
+A stress test's page figures also carry two things worth knowing: a wipe's creature counts
+and its "took nothing" share leave the commander out (the finding now says so), and a
+countered Approach stays in the graveyard, so the counter test reads the deck with no Approach.
