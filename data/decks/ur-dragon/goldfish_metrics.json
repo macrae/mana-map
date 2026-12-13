@@ -92,7 +92,7 @@
       "LIFE LOSS ON ARRIVAL COUNTS AS DAMAGE. 'Each opponent loses 1 life' (Corpse Knight) and 'deals 1 damage to each opponent' (Impact Tremors) are the same event, the same cadence and the same number against one opponent at 40 life, and only the second was priced until 2026-08-28. They are NOT the same in the rules — lifelink, damage prevention and 'whenever an opponent loses life' all separate them — and this model has none of those. Nine corpus cards read through this channel, plus Mirkwood Bats through a token-creation channel of its own.",
       "DEATH-TRIGGERED DRAIN FIRES ONLY ON THE DEATHS THIS MODEL PRODUCES. Blood Artist, Cruel Celebrant, Zulaport Cutthroat, Bastion of Remembrance, Vraan and Vein Ripper key on a creature DYING, and a death happens here in three places and nowhere else: a free sacrifice outlet converting tokens (`model_sacrifice`), a one-turn copy leaving at the end step, and the per-turn rate read off a Forge run (`model_deaths`). No blockers and no removal, so a deck with neither channel on has no deaths and the contribution is ABSENT, not zero; a deck whose kill runs through them is understated by however much that line is worth. `simulate` against a real pod is where that number lives."
     ],
-    "model_version": "3b7e4d5d16d3",
+    "model_version": "f251333fd70f",
     "restricted_mana_counted_as_free": [
       "Rivaz of the Claw (2)"
     ],
@@ -145,7 +145,7 @@
         "5": 1.296,
         "6": 3.285,
         "7": 7.004,
-        "8": 13.538,
+        "8": 13.541,
         "9": 25.129
       },
       "spirit_dragons_ready_by_turn": {
@@ -163,17 +163,17 @@
       "watched_card": "Tiamat",
       "watched_castable_by_turn": {
         "1": 0.0,
-        "10": 0.959,
+        "10": 0.96,
         "2": 0.0,
         "3": 0.047,
         "4": 0.243,
-        "5": 0.55,
-        "6": 0.738,
+        "5": 0.551,
+        "6": 0.739,
         "7": 0.836,
         "8": 0.898,
         "9": 0.937
       },
-      "watched_mean_first_castable_turn": 5.571
+      "watched_mean_first_castable_turn": 5.569
     },
     "combat": {
       "kill_by_poison_rate": 0.0,
@@ -208,19 +208,19 @@
         "6": 14.245,
         "7": 21.317,
         "8": 29.104,
-        "9": 37.801
+        "9": 37.8
       },
       "mean_damage_by_turn": {
         "1": 0.0,
-        "10": 106.729,
+        "10": 106.728,
         "2": 0.019,
         "3": 0.433,
         "4": 2.131,
         "5": 6.85,
         "6": 15.027,
-        "7": 27.207,
-        "8": 44.422,
-        "9": 68.98
+        "7": 27.206,
+        "8": 44.426,
+        "9": 68.976
       },
       "mean_kill_turn": 7.492,
       "mean_poison_by_turn": {
@@ -247,9 +247,9 @@
         "5": 1337,
         "6": 1949,
         "7": 1746,
-        "8": 1328,
+        "8": 1327,
         "9": 910,
-        "not_by_max_turn": 1069
+        "not_by_max_turn": 1070
       },
       "mean_cast_turn": 6.669,
       "median_cast_turn": 7
@@ -303,7 +303,7 @@
     },
     "mean_available_mana_by_turn": {
       "1": 0.999,
-      "10": 11.051,
+      "10": 11.05,
       "2": 2.228,
       "3": 3.701,
       "4": 5.215,
@@ -311,7 +311,7 @@
       "6": 7.462,
       "7": 8.329,
       "8": 9.211,
-      "9": 10.115
+      "9": 10.114
     },
     "mean_bodies_by_turn": {
       "1": 0.0,
@@ -418,7 +418,7 @@
       {
         "assembled_rate": 0.504,
         "assembled_rate_assisted": 0.677,
-        "by_turn_6_rate": 0.363,
+        "by_turn_6_rate": 0.362,
         "by_turn_6_rate_assisted": 0.509,
         "label": "Dragon-restricted mana drawn (counts for nothing in mana_analysis, everything for casting a Dragon)",
         "mean_turn": 3.976,
@@ -482,7 +482,7 @@
         "4": 0.181,
         "5": 0.334,
         "6": 0.51,
-        "7": 0.751,
+        "7": 0.75,
         "8": 1.072,
         "9": 1.464
       }

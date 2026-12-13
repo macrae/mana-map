@@ -99,7 +99,7 @@
       "LIFE LOSS ON ARRIVAL COUNTS AS DAMAGE. 'Each opponent loses 1 life' (Corpse Knight) and 'deals 1 damage to each opponent' (Impact Tremors) are the same event, the same cadence and the same number against one opponent at 40 life, and only the second was priced until 2026-08-28. They are NOT the same in the rules — lifelink, damage prevention and 'whenever an opponent loses life' all separate them — and this model has none of those. Nine corpus cards read through this channel, plus Mirkwood Bats through a token-creation channel of its own.",
       "DEATH-TRIGGERED DRAIN FIRES ONLY ON THE DEATHS THIS MODEL PRODUCES. Blood Artist, Cruel Celebrant, Zulaport Cutthroat, Bastion of Remembrance, Vraan and Vein Ripper key on a creature DYING, and a death happens here in three places and nowhere else: a free sacrifice outlet converting tokens (`model_sacrifice`), a one-turn copy leaving at the end step, and the per-turn rate read off a Forge run (`model_deaths`). No blockers and no removal, so a deck with neither channel on has no deaths and the contribution is ABSENT, not zero; a deck whose kill runs through them is understated by however much that line is worth. `simulate` against a real pod is where that number lives."
     ],
-    "model_version": "3b7e4d5d16d3",
+    "model_version": "f251333fd70f",
     "pilot_policy": {
       "rules": [
         "sac-pref"
@@ -135,27 +135,27 @@
       },
       "mean_life_gained_by_turn": {
         "1": 0.0,
-        "10": 23.015,
+        "10": 23.005,
         "2": 0.085,
         "3": 0.335,
         "4": 0.775,
         "5": 1.616,
         "6": 2.766,
         "7": 4.755,
-        "8": 8.349,
-        "9": 13.966
+        "8": 8.346,
+        "9": 13.961
       },
       "mean_noncombat_life_by_turn": {
         "1": 0.0,
-        "10": 31.976,
+        "10": 31.959,
         "2": 0.053,
         "3": 0.682,
         "4": 1.627,
         "5": 3.123,
-        "6": 4.979,
-        "7": 7.893,
-        "8": 12.855,
-        "9": 18.978
+        "6": 4.98,
+        "7": 7.894,
+        "8": 12.851,
+        "9": 18.969
       }
     },
     "combat": {
@@ -181,33 +181,33 @@
         "4": 1,
         "5": 118,
         "6": 876,
-        "7": 2354,
-        "8": 2281,
+        "7": 2353,
+        "8": 2282,
         "9": 1460
       },
       "mean_board_power_by_turn": {
         "1": 0.232,
-        "10": 31.011,
+        "10": 31.007,
         "2": 1.386,
         "3": 2.829,
         "4": 4.33,
-        "5": 6.153,
+        "5": 6.152,
         "6": 9.453,
-        "7": 12.888,
-        "8": 17.305,
-        "9": 22.603
+        "7": 12.886,
+        "8": 17.303,
+        "9": 22.6
       },
       "mean_damage_by_turn": {
         "1": 0.0,
-        "10": 35.977,
+        "10": 35.969,
         "2": 0.247,
         "3": 1.534,
-        "4": 2.845,
-        "5": 4.482,
-        "6": 8.149,
-        "7": 11.272,
-        "8": 16.708,
-        "9": 24.113
+        "4": 2.846,
+        "5": 4.48,
+        "6": 8.148,
+        "7": 11.271,
+        "8": 16.703,
+        "9": 24.107
       },
       "mean_kill_turn": 7.955,
       "mean_poison_by_turn": {
@@ -230,41 +230,41 @@
       "cast_turn_histogram": {
         "10": 444,
         "3": 128,
-        "4": 1209,
-        "5": 1526,
+        "4": 1211,
+        "5": 1524,
         "6": 3139,
         "7": 1195,
         "8": 921,
         "9": 641,
         "not_by_max_turn": 797
       },
-      "mean_cast_turn": 6.262,
+      "mean_cast_turn": 6.261,
       "median_cast_turn": 6
     },
     "drain": {
       "mean_cumulative_drain_by_turn": {
         "1": 0.0,
-        "10": 23.52,
+        "10": 23.502,
         "2": 0.038,
         "3": 0.594,
         "4": 1.404,
         "5": 2.66,
         "6": 4.144,
         "7": 6.355,
-        "8": 10.084,
-        "9": 14.069
+        "8": 10.079,
+        "9": 14.059
       },
       "mean_drain_by_turn": {
         "1": 0.0,
-        "10": 9.451,
+        "10": 9.443,
         "2": 0.038,
         "3": 0.556,
         "4": 0.81,
         "5": 1.256,
         "6": 1.483,
         "7": 2.211,
-        "8": 3.729,
-        "9": 3.985
+        "8": 3.725,
+        "9": 3.98
       },
       "share_of_games_draining_by_turn_10": 0.93
     },
@@ -323,7 +323,7 @@
         "10": 7.889,
         "2": 0.474,
         "3": 0.934,
-        "4": 1.504,
+        "4": 1.503,
         "5": 2.212,
         "6": 2.876,
         "7": 3.829,
@@ -385,7 +385,7 @@
       "10": 8.774,
       "2": 1.111,
       "3": 2.189,
-      "4": 2.625,
+      "4": 2.624,
       "5": 3.137,
       "6": 3.463,
       "7": 4.284,
@@ -402,7 +402,7 @@
       "6": 1.183,
       "7": 1.906,
       "8": 2.896,
-      "9": 4.108
+      "9": 4.107
     },
     "mean_sacrifices_by_turn": {
       "1": 0.0,

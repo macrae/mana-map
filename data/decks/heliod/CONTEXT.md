@@ -84,7 +84,7 @@ Goldfish, 10,000 seeded games, measured on v2.0.0 (V13), 2026-12-01. Each group 
 
 - share of seeded games where the commander was CAST by turn six: **92%**
 - MEDIAN turn the goldfish kills on, not the mean: **turn 9**
-- mean turn the commander is first cast: **turn 4.222**
+- mean turn the commander is first cast: **turn 4.226**
 - Table draw engine online (opponents are drawing): **73%**
 - Heliod plus the mana to flip him ({3}{U/P} on top of {2}{W}{W}): **54%**
 - Psychosis Crawler or Scrawling Crawler drawn (a body that scales with our own draw, and drains beside it): **28%**

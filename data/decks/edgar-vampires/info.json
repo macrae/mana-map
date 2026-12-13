@@ -18,7 +18,9 @@
     "of": 19,
     "stale": [],
     "older_model": [],
-    "invalid": [],
+    "invalid": [
+      "CONTEXT.md"
+    ],
     "verified": true,
     "missing": [],
     "todo": []
@@ -10976,18 +10978,18 @@
           "n": 10000
         },
         "3": {
-          "rate": 0.1225,
+          "rate": 0.1226,
           "ci95": [
-            0.1162,
-            0.1291
+            0.1163,
+            0.1292
           ],
           "n": 10000
         },
         "4": {
-          "rate": 0.0504,
+          "rate": 0.0503,
           "ci95": [
-            0.0463,
-            0.0549
+            0.0462,
+            0.0548
           ],
           "n": 10000
         },
@@ -11041,10 +11043,10 @@
         }
       },
       "two_in_a_row": {
-        "rate": 0.167,
+        "rate": 0.1671,
         "ci95": [
-          0.1598,
-          0.1744
+          0.1599,
+          0.1745
         ],
         "n": 10000
       },
@@ -11080,12 +11082,12 @@
         },
         "hand_size": {
           "7": {
-            "rate": 4.2062,
+            "rate": 4.2061,
             "ci95": [
-              4.1617,
-              4.2507
+              4.1616,
+              4.2506
             ],
-            "sd": 2.2723,
+            "sd": 2.2724,
             "n": 10000
           },
           "8": {
@@ -11424,7 +11426,7 @@
           "source": "goldfish_metrics.json"
         },
         "commander_mean_turn": {
-          "value": 6.262,
+          "value": 6.261,
           "tier": "data",
           "weight": "body",
           "definition": "mean turn the commander is first cast",
@@ -11654,7 +11656,7 @@
             "10": 8.774,
             "2": 1.111,
             "3": 2.189,
-            "4": 2.625,
+            "4": 2.624,
             "5": 3.137,
             "6": 3.463,
             "7": 4.284,
@@ -11689,8 +11691,8 @@
             "4": 1,
             "5": 118,
             "6": 876,
-            "7": 2354,
-            "8": 2281,
+            "7": 2353,
+            "8": 2282,
             "9": 1460
           },
           "tier": "data",
@@ -11707,7 +11709,7 @@
   "goldfish": {
     "seed": 42,
     "iterations": 10000,
-    "commander_mean_cast_turn": 6.262,
+    "commander_mean_cast_turn": 6.261,
     "commander_cast_by_turn_6_pct": 60,
     "targets": [
       {
@@ -11779,8 +11781,8 @@
         "4": 1,
         "5": 118,
         "6": 876,
-        "7": 2354,
-        "8": 2281,
+        "7": 2353,
+        "8": 2282,
         "9": 1460
       }
     }
@@ -12185,6 +12187,7 @@
     ]
   },
   "next": [
+    "1 artifact(s) fail their own gate (CONTEXT.md) — `deck-status edgar-vampires` names them; fix before anything else reads them",
     "1 logged game(s) not yet debriefed (007) — `/debrief edgar-vampires`",
     "open questions routed: diagnose ×11, goldfish ×5, parser ×1, research-strategy ×7, resolve-stack ×7"
   ],

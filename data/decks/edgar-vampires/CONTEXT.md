@@ -128,7 +128,7 @@ Goldfish, 10,000 seeded games, measured on v3.1.0 (V8), 2026-12-01. Each group b
 
 - share of seeded games where the commander was CAST by turn six: **60%**
 - MEDIAN turn the goldfish kills on, not the mean: **turn 8**
-- mean turn the commander is first cast: **turn 6.262**
+- mean turn the commander is first cast: **turn 6.261**
 - A castable Vampire drawn — the eminence trigger every kill proof opens on: **82%**
 - A token multiplier or extra token-maker drawn: **44%**
 - A free sacrifice outlet drawn (bloodline's new engine): **53%**

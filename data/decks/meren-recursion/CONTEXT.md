@@ -177,25 +177,25 @@ Thirty-five lands, four of them plain Swamps. Mostly untapped duals and fetches 
 - **The goldfish — one instrument.** It reads 89 of 97 distinct cards (1 DARK, 7 invisible); no blockers, no removal, no opponents. Its figures below are inputs to a study, never the call.
 Goldfish, 10,000 seeded games, measured on v1.0.0 (V34), 2026-11-29. Each group below is the share of games that have DRAWN it by turn six. No blockers and no removal: read board quality with care.
 
-- share of seeded games where the commander was CAST by turn six: **91%**
+- share of seeded games where the commander was CAST by turn six: **92%**
 - MEDIAN turn the goldfish kills on, not the mean: **turn 8**
-- mean turn the commander is first cast: **turn 4.292**
-- A FREE SACRIFICE OUTLET drawn — no mana per use; every experience counter is a death, and the deck has no other way to make one on demand: **75%**
-- A REPEATABLE FODDER ENGINE drawn — a body every turn (or a body that returns itself); what the outlet eats while Meren is out: **65%**
-- THE EXPERIENCE ENGINE drawn — a free outlet AND a repeatable fodder engine; the pair that puts a counter on Meren every turn: **48%**
-- AN EXPERIENCE MULTIPLIER drawn — more counters per event or counters without a death (Constrictor, Toph, proliferate): **53%**
+- mean turn the commander is first cast: **turn 4.265**
+- A FREE SACRIFICE OUTLET drawn — no mana per use; every experience counter is a death, and the deck has no other way to make one on demand: **77%**
+- A REPEATABLE FODDER ENGINE drawn — a body every turn (or a body that returns itself); what the outlet eats while Meren is out: **68%**
+- THE EXPERIENCE ENGINE drawn — a free outlet AND a repeatable fodder engine; the pair that puts a counter on Meren every turn: **51%**
+- AN EXPERIENCE MULTIPLIER drawn — more counters per event or counters without a death (Constrictor, Toph, proliferate): **56%**
 - A YARD LOADER drawn — a fatty in the graveyard for Meren (or a reanimation spell) to return: **70%**
-- CHEAP REANIMATION drawn — a fatty to the battlefield without waiting on experience: **34%**
-- THE EARLY FATTY LINE drawn — a yard loader AND cheap reanimation; the turn-three-to-five fatty that does not use experience: **23%**
-- A TABLE-WIDE DEATH DRAIN drawn — 'each opponent loses' on our deaths (Kokusho on its own): **39%**
-- A TUTOR drawn — finds the missing half of the experience engine: **44%**
-- RAMP drawn — an accelerant of any kind: **36%**
-- REMOVAL drawn — a spell or a returning body that answers a permanent: **79%**
+- CHEAP REANIMATION drawn — a fatty to the battlefield without waiting on experience: **35%**
+- THE EARLY FATTY LINE drawn — a yard loader AND cheap reanimation; the turn-three-to-five fatty that does not use experience: **24%**
+- A TABLE-WIDE DEATH DRAIN drawn — 'each opponent loses' on our deaths (Kokusho on its own): **41%**
+- A TUTOR drawn — finds the missing half of the experience engine: **47%**
+- RAMP drawn — an accelerant of any kind: **37%**
+- REMOVAL drawn — a spell or a returning body that answers a permanent: **81%**
 - A SACRIFICE TAX drawn — Grave Pact, which turns our deaths into the table's: **13%**
 - share of opening sevens the model would keep: **81%**
-- Engine online by turn 5: **54%** (95% CI 53%–55%) — healthy
-- A win route assembled by turn 6: **70%** (95% CI 69%–71%)
-- A win route assembled by turn 8: **81%** (95% CI 80%–81%)
+- Engine online by turn 5: **56%** (95% CI 55%–57%) — healthy
+- A win route assembled by turn 6: **72%** (95% CI 71%–73%)
+- A win route assembled by turn 8: **83%** (95% CI 83%–84%)
 - Colour on curve (lands + rocks): B 90%, G 93%
 <!-- /ctx:gen numbers -->
 
