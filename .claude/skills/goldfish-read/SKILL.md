@@ -7,7 +7,8 @@ description: Write the agent commentary at the top of a deck's goldfish page —
 
 The goldfish page (`viz/goldfish.html?deck=<slug>`) shows figures; this writes the short
 commentary above them. The findings are computed from the same dashboard the page draws;
-the prose may cite only those and quote only their figures; the page shows the read with
+the prose is a headline and two to four titled sections that follow one line of thought,
+may cite only those findings and quote only their figures, a few at most; the page shows the read with
 its state (reviewed, not reviewed, or written for an older reading).
 
 **It costs tokens:** per deck, one `goldfish-reader` run and one `goldfish-read-skeptic`

@@ -48,14 +48,22 @@ def _doc(prose=None):
 
 
 def _prose(**over):
-    return {"headline": "The gate is cleared in 44% of games (G-0000000a-01).",
-            "read": "Cleared, the deck kills by turn seven 75% of the time against 32% "
-                    "(G-0000000a-03), 43 points apart.",
-            "points": [{"text": "A wipe takes the kill from 51% to 8%, an 43 point drop.",
-                        "cites": ["G-0000000a-08"]}],
+    return {"headline": "The gate is cleared in under half of games, and those are the games that win early.",
+            "headline_cites": ["G-0000000a-01"],
+            "sections": [
+                {"title": "What the gate buys",
+                 "body": "Cleared, the deck kills by turn seven 75% of the time against 32%.",
+                 "cites": ["G-0000000a-03"]},
+                {"title": "What breaks it",
+                 "body": "A wipe takes the kill from 51% to 8%.", "cites": ["G-0000000a-08"]}],
             "open_questions": [{"question": "Does the deck rebuild after the wipe?",
                                 "settled_by": "stress", "cites": ["G-0000000a-08"]}],
             **over}
+
+
+def _sec(body, cites=("G-0000000a-01",), title="A thought"):
+    return [{"title": title, "body": body, "cites": list(cites)},
+            {"title": "Another", "body": "Nothing with a figure.", "cites": ["G-0000000a-01"]}]
 
 
 def test_the_page_becomes_findings_and_an_absent_figure_stays_absent():
@@ -82,14 +90,16 @@ def test_prose_that_holds_to_its_findings_passes():
 
 
 @pytest.mark.parametrize("change", [
-    {"headline": "The gate is cleared in 61% of games (G-0000000a-01)."},
-    {"headline": "The gate is cleared in 44% of games."},
-    {"read": "Cleared, it kills 75% of the time (G-0000000a-99)."},
-    {"points": [{"text": "A wipe is bad.", "cites": []}]},
-    {"points": [{"text": "The kill falls to 8%.", "cites": ["G-0000000a-01"]}]},
-    {"open_questions": [{"question": "Why?", "settled_by": "vibes",
-                          "cites": ["G-0000000a-01"]}]},
-    {"headline": " ".join(["word"] * 40) + " (G-0000000a-01)"},
+    {"sections": _sec("The gate is cleared in 61% of games.")},                 # not the finding's
+    {"sections": _sec("The kill falls to 8%.")},                                # another finding's
+    {"sections": _sec("Cleared in 44%.", cites=["G-0000000a-99"])},             # no such finding
+    {"sections": _sec("It reads 44%, between 42% and 46%, over 1000 games.")},  # a recital
+    {"sections": _sec("Cleared in 44% of games (G-0000000a-01).")},             # an id in the sentence
+    {"sections": _sec("Fine.", title="The 44% gate")},                          # a figure in a title
+    {"sections": _sec("Fine.")[:1]},                                            # one thought is not a read
+    {"sections": _sec(" ".join(["word"] * 120))},
+    {"headline": "It wins 44% of 1000 games in 51% of them.", "headline_cites": ["G-0000000a-01", "G-0000000a-04"]},
+    {"open_questions": [{"question": "Why?", "settled_by": "vibes", "cites": ["G-0000000a-01"]}]},
     {"verdict": "cut the wipe"},
 ])
 def test_prose_that_leaves_its_findings_is_refused(change):
@@ -97,8 +107,8 @@ def test_prose_that_leaves_its_findings_is_refused(change):
     assert gr.validate(_doc(_prose(**change)))
 
 
-def test_a_thousands_comma_and_a_finding_id_are_not_figures():
-    prose = _prose(headline="Over 1,000 games the gate is cleared in 44% (G-0000000a-01).")
+def test_a_thousands_comma_is_one_figure():
+    prose = _prose(headline="Over 1,000 games the gate is cleared in 44%.")
     assert gr.validate(_doc(prose)) == []
 
 
@@ -126,10 +136,13 @@ def test_a_merge_takes_the_prose_alone_and_new_prose_is_unreviewed(tmp_path, mon
     _, doc = gr.merge("x")
     assert "review" not in doc and not gr.reviewed(doc)
     before = (tmp_path / gr.ARTIFACT).read_text()
-    (out / gr.AGENT_FILE).write_text(json.dumps({"prose": _prose(headline="It wins 99% (G-0000000a-01).")}))
+    (out / gr.AGENT_FILE).write_text(json.dumps({"prose": _prose(headline="It wins 99%.")}))
     with pytest.raises(SystemExit):
         gr.merge("x")
     assert (tmp_path / gr.ARTIFACT).read_text() == before
+    # Prose in the shape before sections is not carried forward: it cannot be shown.
+    old = {"prose": {"headline": "h", "read": "r"}, "written_for": {"findings_sha256": "f" * 64}}
+    assert "prose" not in gr.with_prose(skel, old)
     with pytest.raises(SystemExit):                       # a review of prose for another reading
         monkeypatch.setattr(gr, "skeleton", lambda slug, dash=None: {**skel, "findings_sha256": "e" * 64})
         gr.merge("x", verifier=True)

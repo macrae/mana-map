@@ -688,8 +688,10 @@ manamap pilot merge-goldfish-read <slug> [--verifier]
                                         # take the reader's prose, or the skeptic's verdict on
                                         #   the prose already merged. Refused before the write:
                                         #   a number that is not in a finding the sentence cites,
-                                        #   a citation that is not a finding, a headline or read
-                                        #   that cites nothing, anything over its word limit.
+                                        #   a citation that is not a finding, an id inside a sentence,
+                                        #   more figures than the budget (2 in the headline, 3 a
+                                        #   section: an argument, not a recital), fewer than two
+                                        #   or more than four sections, anything over its words.
                                         #   New prose drops the old verdict.
 manamap pilot validate-goldfish-read <slug>
                                         # the same contract on the tracked file. Freshness is a

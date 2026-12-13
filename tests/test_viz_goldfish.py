@@ -184,9 +184,13 @@ def _with_read(**state):
     def api(args):
         d = _deck("alpha")
         d["read"] = {"prose": {
-            "headline": "Four power is out by turn four in under half of games (G-0000000a-01).",
-            "read": "Those games go on to win far more often (G-0000000a-03).",
-            "points": [{"text": "A wipe costs the win most.", "cites": ["G-0000000a-08"]}],
+            "headline": "Four power is out by turn four in under half of games.",
+            "headline_cites": ["G-0000000a-01"],
+            "sections": [
+                {"title": "What the gate buys", "body": "Those games go on to win far more often.",
+                 "cites": ["G-0000000a-03"]},
+                {"title": "What breaks it", "body": "A wipe costs the win most.",
+                 "cites": ["G-0000000a-08"]}],
             "open_questions": [{"question": "Does it rebuild?", "settled_by": "stress",
                                 "cites": ["G-0000000a-08"]}]},
             "findings": {"G-0000000a-01": "the gate: 41%", "G-0000000a-08": "wipe on the win"},
@@ -207,7 +211,9 @@ def test_the_read_leads_the_page_and_says_when_it_is_old_or_unreviewed(browser, 
         read = page.locator("#gfRead")
         said = read.inner_text()
         assert "Four power is out by turn four" in said and "G-0000000a" not in said
-        assert read.locator("[data-gf-point]").count() == 1
+        secs = read.locator("[data-gf-sec]")
+        assert secs.count() == 2 and "What breaks it" in secs.nth(1).inner_text().replace("WHAT BREAKS IT", "What breaks it")
+        assert "wipe on the win" in secs.nth(1).locator("span[title]").get_attribute("title")
         assert "stress" in read.locator("[data-gf-open]").inner_text()
         assert page.locator("#gfPage > *").first.get_attribute("id") == "gfRead"
         for sel in ("#gfReadUnreviewed", "#gfReadStale"):

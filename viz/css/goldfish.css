@@ -44,9 +44,10 @@
 .gf-fun-win { fill: var(--phosphor); }
 .gf-fun-say { font-family: var(--mono); font-size: 10px; fill: var(--ink); }
 .gf-fun-label { font-size: 9px; }
-.gf-read { margin-top: 14px; max-width: 78ch; }
-.gf-read-head { font-size: 1.15rem; color: var(--ink); margin: 0 0 6px; line-height: 1.35; }
-.gf-read-body { color: var(--ink); margin: 0 0 6px; font-size: 0.9rem; line-height: 1.5; }
-.gf-read-points, .gf-read-open { margin: 4px 0; padding-left: 18px; font-size: 0.85rem; color: var(--ink); }
-.gf-read-open { color: var(--ink-soft); list-style: "? "; }
+.gf-read { margin-top: 14px; }
+.gf-read-head { font-size: 1.2rem; color: var(--ink); margin: 0 0 10px; line-height: 1.35; max-width: 70ch; }
+.gf-read-secs { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 6px 28px; }
+.gf-read-sec h3, .gf-read-open h3 { font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--phosphor); margin: 6px 0 2px; font-weight: 600; }
+.gf-read-sec p { color: var(--ink); margin: 0 0 6px; font-size: 0.9rem; line-height: 1.5; max-width: 62ch; }
+.gf-read-open ul { margin: 2px 0; padding-left: 18px; font-size: 0.85rem; color: var(--ink-soft); max-width: 90ch; }
 .gf-read-by { font-size: 0.72rem; margin: 6px 0 0; }

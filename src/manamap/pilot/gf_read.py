@@ -21,13 +21,16 @@ from manamap.pilot.common import canonical_json, deck_dir, load_json
 ARTIFACT = "goldfish_read.json"
 AGENT_FILE = "goldfish-read.json"
 SKEPTIC_FILE = "goldfish-read-skeptic.json"
-PROSE_KEYS = ("headline", "read", "points", "open_questions")
+PROSE_KEYS = ("headline", "headline_cites", "sections", "open_questions")
 #: Where an open question goes. `thesis`: open one and run a `try`; `stress`: declare a
 #: hit; `model`: the goldfish cannot read it, fix the blind spot; `games`: only the table
 #: can say; `study`: a decision record; `unsettled`: nothing here can.
 SETTLED_BY = ("thesis", "stress", "model", "games", "study", "unsettled")
-MAX_WORDS = {"headline": 30, "read": 90, "point": 45, "question": 40}
-MAX_POINTS, MAX_QUESTIONS = 4, 3
+MAX_WORDS = {"headline": 25, "title": 6, "section": 90, "question": 35}
+#: A NUMBER BUDGET (2026-12-12, the pilot on the first read: "reciting stats... dry af").
+#: The figures are on the page under the read; the read is the argument over them.
+MAX_NUMBERS = {"headline": 2, "section": 3, "question": 1}
+MIN_SECTIONS, MAX_SECTIONS, MAX_QUESTIONS = 2, 4, 3
 VERDICTS = ("pass", "revise")
 
 _NUM = re.compile(r"(?<![\w.])(\d+(?:\.\d+)?)%?(?![\w.])")
@@ -148,9 +151,11 @@ def with_prose(skel, old):
     """The fresh skeleton carrying the tracked file's prose and review, untouched. Whether
     that prose is still CURRENT is derived (`current`), never stored."""
     doc = dict(skel)
-    for k in ("prose", "written_for", "review"):
-        if old and old.get(k):
-            doc[k] = old[k]
+    # Prose in an older shape (before sections, 2026-12-12) is not carried: it cannot be shown.
+    if old and old.get("prose") and set(old["prose"]) <= set(PROSE_KEYS):
+        for k in ("prose", "written_for", "review"):
+            if old.get(k):
+                doc[k] = old[k]
     return doc
 
 
@@ -181,10 +186,10 @@ def page_block(slug, dash=None):
     """What the goldfish page shows: the tracked prose and whether it is current and
     reviewed. Absent when nobody has written one."""
     doc = read(slug)
-    if not doc or not doc.get("prose"):
+    live = with_prose(skeleton(slug, dash), doc) if doc else {}
+    if not live.get("prose"):
         return {"absent": "no read written for this deck (`/goldfish-read`)"}
-    live = with_prose(skeleton(slug, dash), doc)
-    return {"prose": doc["prose"], "current": current(live), "reviewed": reviewed(live),
+    return {"prose": live["prose"], "current": current(live), "reviewed": reviewed(live),
             "findings": {f["id"]: f["text"] for f in doc.get("findings") or []}}
 
 
@@ -243,36 +248,39 @@ def validate(doc):
     unknown = set(prose) - set(PROSE_KEYS)
     if unknown:
         errors.append(f"prose carries {sorted(unknown)}; only {PROSE_KEYS}")
-    for k in ("headline", "read"):
-        if not (prose.get(k) or "").strip():
-            errors.append(f"prose.{k} is required")
-        elif _words(prose[k]) > MAX_WORDS[k]:
-            errors.append(f"prose.{k} is {_words(prose[k])} words; at most {MAX_WORDS[k]}")
-    if len(prose.get("points") or []) > MAX_POINTS:
-        errors.append(f"{len(prose['points'])} points; at most {MAX_POINTS}")
+    if not (prose.get("headline") or "").strip():
+        errors.append("prose.headline is required")
+    secs = prose.get("sections") or []
+    if not MIN_SECTIONS <= len(secs) <= MAX_SECTIONS:
+        errors.append(f"{len(secs)} sections; {MIN_SECTIONS} to {MAX_SECTIONS}, each one "
+                      f"thought with a title")
     if len(prose.get("open_questions") or []) > MAX_QUESTIONS:
         errors.append(f"{len(prose['open_questions'])} open questions; at most {MAX_QUESTIONS}")
-    items = [("headline", prose.get("headline") or "", None),
-             ("read", prose.get("read") or "", None)]
-    for i, p in enumerate(prose.get("points") or []):
-        if not (p.get("cites") or []):
-            errors.append(f"points[{i}] cites nothing: a claim with no finding behind it")
-        if _words(p.get("text")) > MAX_WORDS["point"]:
-            errors.append(f"points[{i}] is {_words(p.get('text'))} words; at most "
-                          f"{MAX_WORDS['point']}")
-        items.append((f"points[{i}]", p.get("text") or "", p.get("cites") or []))
+    # (label, text, cites, word limit, number budget)
+    items = [("headline", prose.get("headline") or "", prose.get("headline_cites") or [],
+              MAX_WORDS["headline"], MAX_NUMBERS["headline"])]
+    for i, sec in enumerate(secs):
+        if not (sec.get("title") or "").strip() or not (sec.get("body") or "").strip():
+            errors.append(f"sections[{i}] needs a title and a body")
+        items.append((f"sections[{i}].title", sec.get("title") or "", sec.get("cites") or [],
+                      MAX_WORDS["title"], 0))
+        items.append((f"sections[{i}]", sec.get("body") or "", sec.get("cites") or [],
+                      MAX_WORDS["section"], MAX_NUMBERS["section"]))
     for i, q in enumerate(prose.get("open_questions") or []):
         if q.get("settled_by") not in SETTLED_BY:
             errors.append(f"open_questions[{i}].settled_by {q.get('settled_by')!r} is not one "
                           f"of {SETTLED_BY}")
-        if _words(q.get("question")) > MAX_WORDS["question"]:
-            errors.append(f"open_questions[{i}] is {_words(q.get('question'))} words; at most "
-                          f"{MAX_WORDS['question']}")
-        items.append((f"open_questions[{i}]", q.get("question") or "", q.get("cites") or []))
-    for label, text, cites in items:
-        cited = set(cites or []) | set(_FID.findall(text))
-        if label in ("headline", "read") and not cited:
-            errors.append(f"prose.{label} cites no finding")
+        items.append((f"open_questions[{i}]", q.get("question") or "", q.get("cites") or [],
+                      MAX_WORDS["question"], MAX_NUMBERS["question"]))
+    if not any(c for _, _, c, _, _ in items):
+        errors.append("the read cites no finding at all")
+    for label, text, cites, words, budget in items:
+        if _words(text) > words:
+            errors.append(f"{label} is {_words(text)} words; at most {words}")
+        if _FID.search(text):
+            errors.append(f"{label}: a finding id inside the sentence; ids go in `cites`, the "
+                          f"prose is for reading")
+        cited = set(cites or [])
         missing = sorted(c for c in cited if c not in fs)
         if missing:
             errors.append(f"{label}: cites {missing}, not a finding of this reading")
@@ -280,7 +288,11 @@ def validate(doc):
         for c in cited:
             if c in fs:
                 allowed |= numbers_in(fs[c])
-        for m in _NUM.finditer(_THOUSANDS.sub("", _FID.sub("", text))):
+        nums = list(_NUM.finditer(_THOUSANDS.sub("", text)))
+        if len(nums) > budget:
+            errors.append(f"{label} quotes {len(nums)} figures; at most {budget}. The figures "
+                          f"are on the page; the read says what they mean")
+        for m in nums:
             if round(float(m.group(1)), 4) not in allowed:
                 errors.append(f"{label}: the number {m.group(0)} is not in any finding it "
                               f"cites; every figure in the prose is the reading's")
@@ -341,9 +353,10 @@ def text(doc):
     if doc.get("prose"):
         state = "reviewed" if reviewed(doc) else "current, NOT REVIEWED" if current(doc) \
             else "WRITTEN FOR AN OLDER READING"
-        out += ["", f"  THE READ ({state})", f"    {doc['prose'].get('headline')}",
-                f"    {doc['prose'].get('read')}"]
-        out += [f"    - {p['text']}" for p in doc["prose"].get("points") or []]
+        out += ["", f"  THE READ ({state})", f"    {doc['prose'].get('headline')}"]
+        for sec in doc["prose"].get("sections") or []:
+            out += ["", f"    {sec.get('title', '').upper()}", f"    {sec.get('body')}"]
+        out.append("")
         out += [f"    ? {q['question']}  [{q['settled_by']}]"
                 for q in doc["prose"].get("open_questions") or []]
     else:

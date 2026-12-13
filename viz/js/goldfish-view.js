@@ -156,24 +156,22 @@
   }
 
   // ── The read: an agent's commentary over these figures, with its state ──
-  // The finding ids the prose cites are kept out of the sentence and shown on hover.
-  const FID = /\s*\(?\bG-[0-9a-f]{8}-\d{2}\b(?:,\s*G-[0-9a-f]{8}-\d{2}\b)*\)?/g;
+  // A headline, then two to four titled thoughts in the order of an argument. The
+  // findings each one rests on are shown on hover, never in the sentence.
   function said(text, findings, cites) {
-    const ids = (String(text || '').match(/G-[0-9a-f]{8}-\d{2}/g) || []).concat(cites || []);
-    const tip = ids.map(function (id) { return (findings || {})[id]; }).filter(Boolean).join(' · ');
-    return '<span' + (tip ? ' title="' + esc(tip) + '"' : '') + '>' + esc(String(text || '').replace(FID, '').replace(/\s+([.,;])/g, '$1')) + '</span>';
+    const tip = (cites || []).map(function (id) { return (findings || {})[id]; }).filter(Boolean).join(' · ');
+    return '<span' + (tip ? ' title="' + esc(tip) + '"' : '') + '>' + esc(text) + '</span>';
   }
   function theRead(r) {
     if (!r || !r.prose) return '';
     const p = r.prose, f = r.findings;
     const state = !r.current ? '<span class="jb-chip jb-stale" id="gfReadStale">written for an older reading</span>'
       : !r.reviewed ? '<span class="jb-chip jb-stale" id="gfReadUnreviewed">not reviewed</span>' : '';
-    return '<section class="gf-read" id="gfRead"><p class="gf-read-head">' + said(p.headline, f) + ' ' + state + '</p>'
-      + '<p class="gf-read-body">' + said(p.read, f) + '</p>'
-      + ((p.points || []).length ? '<ul class="gf-read-points">' + p.points.map(function (x) {
-          return '<li data-gf-point>' + said(x.text, f, x.cites) + '</li>'; }).join('') + '</ul>' : '')
-      + ((p.open_questions || []).length ? '<ul class="gf-read-open">' + p.open_questions.map(function (q) {
-          return '<li data-gf-open>' + said(q.question, f, q.cites) + ' <span class="jb-chip">' + esc(q.settled_by) + '</span></li>'; }).join('') + '</ul>' : '')
+    return '<section class="gf-read" id="gfRead"><p class="gf-read-head">' + said(p.headline, f, p.headline_cites) + ' ' + state + '</p>'
+      + '<div class="gf-read-secs">' + (p.sections || []).map(function (x) {
+          return '<div class="gf-read-sec" data-gf-sec><h3>' + esc(x.title) + '</h3><p>' + said(x.body, f, x.cites) + '</p></div>'; }).join('') + '</div>'
+      + ((p.open_questions || []).length ? '<div class="gf-read-open"><h3>Still open</h3><ul>' + p.open_questions.map(function (q) {
+          return '<li data-gf-open>' + said(q.question, f, q.cites) + ' <span class="jb-chip">' + esc(q.settled_by) + '</span></li>'; }).join('') + '</ul></div>' : '')
       + '<p class="jb-dim gf-read-by">Written by an agent over this page\'s figures; one instrument\'s reading, and a study decides.</p></section>';
   }
 

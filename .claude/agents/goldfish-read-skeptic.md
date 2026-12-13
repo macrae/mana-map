@@ -30,6 +30,14 @@ looks wrong, say so in your summary.
 
 Then, sentence by sentence:
 
+0. **Is it an argument or a recital?** Read the sections in order, as Sean will. He called
+   the first version of this read "dry af": "needs some organization, a grouping of
+   thoughts and more logical stream of thought rather than reciting stats". Object when:
+   the sections could be reordered with no loss; a section is a list of figures with
+   verbs between them; a sentence says a figure moved without saying what happened in
+   the game to move it; a title names a metric and not a thought; it uses the page's row
+   labels where a card or a play would do; it would bore a pilot who knows the deck.
+   This objection outranks the rest: a read that is accurate and dull is a `revise`.
 1. **Does the cited finding say that?** A number can be the finding's and the sentence
    still wrong: the direction reversed, a rate described as a count, a paired difference
    described as a level, "cleared" and "missed" swapped, a hit's figure given as the clean
@@ -57,7 +65,7 @@ Then, sentence by sentence:
 
 `pass` only when you have no objection that would change a sentence. Do not pass a read
 to end the loop; a `revise` is the loop working. Each objection: `where` (`headline`,
-`read`, `points[1]`, `open_questions[0]`), `problem` (one sentence, precise enough to
+`sections[1]`, `open_questions[0]`, or `whole` for the line of thought), `problem` (one sentence, precise enough to
 act on), and `finding` (the id that shows it) where there is one.
 
 ## Returning your output
@@ -67,7 +75,7 @@ Write `data/decks/<slug>/.agent-out/goldfish-read-skeptic.json`:
 ```json
 {"verdict": "revise",
  "objections": [
-   {"where": "read", "problem": "Says clearing the gate 'produces' the turn-seven kill; the finding is a split between two kinds of game.", "finding": "G-1a2b3c4d-03"},
+   {"where": "sections[1]", "problem": "Says clearing the gate 'produces' the turn-seven kill; the finding is a split between two kinds of game.", "finding": "G-1a2b3c4d-03"},
    {"where": "headline", "problem": "Leads with the mulligan rate; the largest thing on the page is the wipe taking the kill by turn seven from 51% to 8%.", "finding": "G-1a2b3c4d-23"}]}
 ```
 
