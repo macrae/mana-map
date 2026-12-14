@@ -2627,3 +2627,11 @@ is the cards LISTED in it, so an old set is partial. The layout is a drawing of 
 measurement. On a phone the bar sits at the top and the sheet drops to a third. Tests:
 `tests/test_viz_viewer_behaviour.py` holds every graph the page draws to one computed in Python from
 the same files.
+
+**Your list (2026-12-14).** `+ List` on a card keeps it on a list held in the tab's `sessionStorage`
+(`manamap-list`, names only): no account, nothing sent anywhere, gone when the tab closes; it survives a
+reload. "Your list" (bottom left) opens it: each card travels there or comes off, "Drill in" draws the
+list as a figure, and "Download CSV" saves `mana-map-list-<date>.csv` (`name,mana_cost,type_line,set`,
+name first). The CSV is how a list leaves the public page: the bench reads it into a branch with
+`manamap pilot deck-branch <slug> pile <branch> --csv <file>`. `site.audit` allows `sessionStorage`
+and still refuses `localStorage`, IndexedDB and cookies (what outlives the tab).

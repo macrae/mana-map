@@ -1089,6 +1089,9 @@ def add_pilot_parser(subparsers):
                              help="pile: a card to add (repeatable) / override: the card / cut: the card")
             cmd.add_argument("--source", dest="pile_source", default=None,
                              help="pile: where the cards came from (a pile, a hunt, the pilot)")
+            cmd.add_argument("--csv", default=None, metavar="FILE",
+                             help="pile: every card in a list CSV (the map's Download CSV, or any CSV "
+                                  "with a `name` column)")
             cmd.add_argument("--accept", action="store_true", help="override: take the card")
             cmd.add_argument("--decline", action="store_true", help="override: leave it in the pile")
             cmd.add_argument("--title", default=None,

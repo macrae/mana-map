@@ -75,6 +75,7 @@ import json
 import hashlib
 import re
 import shutil
+from pathlib import Path
 
 from manamap.pilot import check_in
 from manamap.pilot import common as _common
@@ -745,6 +746,34 @@ def add_to_pile(slug, branch, names, source, at=None):
             added.append(n)
     _write_meta(slug, branch, doc)
     return added
+
+
+def read_card_csv(path):
+    """The card names in a list CSV — the map's "Download CSV" (`name,mana_cost,type_line,set`),
+    or any CSV whose header has a `name` column; a file with no header is read by its first
+    column. Returns `(names, unknown)`: names in file order, deduplicated, and the ones the
+    corpus does not hold (kept out of the pile and reported). With no corpus every name passes.
+    """
+    import csv as _csv
+
+    from manamap.pilot import card_pool
+    text = Path(path).read_text(encoding="utf-8-sig")
+    rows = [r for r in _csv.reader(text.splitlines()) if r and any(c.strip() for c in r)]
+    if not rows:
+        return [], []
+    head = [c.strip().lower() for c in rows[0]]
+    col = head.index("name") if "name" in head else head.index("card") if "card" in head else None
+    body = rows[1:] if col is not None else rows
+    col = col or 0
+    known = card_pool.corpus_names()
+    names, unknown, seen = [], [], set()
+    for r in body:
+        n = r[col].strip() if col < len(r) else ""
+        if not n or n in seen:
+            continue
+        seen.add(n)
+        (names if known is None or n in known else unknown).append(n)
+    return names, unknown
 
 
 def override(slug, branch, card, call, why, out=None):
@@ -2057,7 +2086,15 @@ def _dispatch(args):
                   f"`deck-branch {slug} stage {branch} --out \"{got['out']}\" --in \"<card>\"`")
         return
     if action == "pile":
-        cards = getattr(args, "card", None) or []
+        cards = list(getattr(args, "card", None) or [])
+        csv_path = getattr(args, "csv", None)
+        if csv_path:
+            got_names, unknown = read_card_csv(csv_path)
+            cards += got_names
+            for n in unknown:
+                print(f"  not a card the corpus knows, left out: {n}")
+            if not getattr(args, "pile_source", None):
+                args.pile_source = f"csv {Path(csv_path).name}"
         if cards:
             added = add_to_pile(slug, branch, cards, getattr(args, "pile_source", None) or "pilot")
             print(f"{slug}/{branch}: {len(added)} card(s) added to the pile"

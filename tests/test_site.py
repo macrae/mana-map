@@ -53,6 +53,7 @@ def test_a_clean_page_passes_the_audit(tmp_path):
     ("fetch('/api/decks')", "local API"),
     ("localStorage.setItem('seen', 1)", "visitor's browser"),
     ("document.cookie = 'a=1'", "visitor's browser"),
+    ("indexedDB.open('x')", "visitor's browser"),
     ("fetch('../data/decks/index.json')", "outside the site's folder"),
     ("fetch('data/decks/edgar/info.json')", "bench data"),
     ("fetch('data/fleet/analytics.json')", "bench data"),
@@ -67,6 +68,13 @@ def test_the_audit_names_each_way_across_the_boundary(tmp_path, planted, says):
     dist, planned = _site(tmp_path, CLEAN + planted)
     found = site.audit(dist, planned)
     assert len(found) >= 1 and any(says in line for line in found), found
+
+
+def test_a_list_kept_in_the_tab_crosses_no_boundary(tmp_path):
+    """sessionStorage is the viewer's "your list" (2026-12-14): it lives in the tab and goes
+    with it, so the audit lets it through while it refuses what outlives the tab."""
+    dist, planned = _site(tmp_path, CLEAN + "sessionStorage.setItem('manamap-list', '[]')")
+    assert site.audit(dist, planned) == []
 
 
 @pytest.mark.parametrize("words, what", site.REQUIRED)

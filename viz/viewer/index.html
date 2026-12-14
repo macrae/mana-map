@@ -91,12 +91,32 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 
 /* controls */
 #ctl{position:fixed;left:28px;bottom:32px;display:flex;gap:8px;z-index:4}
+/* YOUR LIST (2026-12-14): cards kept in this tab only (sessionStorage), downloaded as a CSV. No account, no server. */
+#listbtn b{color:var(--gold);font-weight:500;margin-left:6px}
+#listbtn b:empty{display:none}
+#mylist{position:fixed;left:28px;bottom:84px;width:340px;max-height:min(60vh,520px);border-radius:14px;z-index:5;padding:14px 16px 12px;display:none;flex-direction:column}
+#mylist.on{display:flex}
+#mylist h2{font-family:var(--serif);font-weight:400;font-size:22px;margin:0 0 2px}
+#mylist .say{color:var(--dim);font-size:11px;margin:0 0 10px}
+#mylist ol{list-style:none;margin:0;padding:0;overflow:auto;flex:1 1 auto;border-top:1px solid var(--rule)}
+#mylist li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--rule)}
+#mylist li button.go{color:var(--ink);text-align:left;flex:1 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#mylist li button.go:hover{color:var(--gold)}
+#mylist li button.rm{color:var(--faint);padding:0 4px}
+#mylist li button.rm:hover{color:var(--ink)}
+#mylist .foot{display:flex;gap:8px;align-items:center;padding-top:10px}
+#mylist .foot button{border:1px solid var(--rule);border-radius:999px;padding:5px 11px;color:var(--dim)}
+#mylist .foot button:hover{color:var(--gold);border-color:rgba(227,197,107,.6)}
+#mylist .foot #lclear{border:0;text-decoration:underline;margin-left:auto;padding:5px 0}
+#keep{flex:none;color:var(--dim);border:1px solid var(--rule);border-radius:999px;padding:5px 11px;transition:border-color .2s,color .2s}
+#keep:hover{color:var(--gold);border-color:rgba(227,197,107,.6)}
+#keep.on{color:var(--gold);border-color:rgba(227,197,107,.6)}
 #ctl button{border-radius:999px;padding:9px 16px;transition:transform .15s var(--ease),border-color .2s}
 #ctl button:hover{border-color:rgba(227,197,107,.5);transform:translateY(-1px)}
 #ctl button:active{transform:scale(.97)}
 
 /* the trail: the places you have been, as a quiet line of text; in memory only */
-#trail{position:fixed;left:520px;bottom:38px;display:flex;gap:0;align-items:center;justify-content:flex-end;max-width:calc(100vw - 520px - 392px);overflow:hidden;z-index:4;padding:0;opacity:0;transition:opacity .3s;background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+#trail{position:fixed;left:640px;bottom:38px;display:flex;gap:0;align-items:center;justify-content:flex-end;max-width:calc(100vw - 640px - 392px);overflow:hidden;z-index:4;padding:0;opacity:0;transition:opacity .3s;background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
 #trail.on{opacity:.8}
 #trail button{padding:4px 5px;white-space:nowrap;color:var(--faint);font-family:var(--mono);font-size:10.5px}
 #trail button:last-child{color:var(--dim)}
@@ -125,7 +145,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 body.drilled #sky{transform:scale(.8);opacity:.3;filter:blur(1.5px);pointer-events:none}
 #mol{display:none;z-index:2;cursor:grab}
 body.drilled #mol{display:block}
-body.drilled #ctl,body.drilled #trail,body.drilled #count{display:none}
+body.drilled #ctl,body.drilled #trail,body.drilled #count,body.drilled #mylist{display:none}
 #molbar{position:fixed;left:28px;bottom:28px;z-index:4;border-radius:14px;padding:13px 16px 12px;display:none;max-width:min(640px,calc(100vw - 440px))}
 body.drilled #molbar{display:block}
 #molbar h2{font-family:var(--serif);font-weight:400;font-size:22px;line-height:1.1;margin:0 0 4px;color:var(--ink)}
@@ -218,7 +238,7 @@ body.drilled #molbar{display:block}
   /* THE FIGURE ON A PHONE: its bar takes the search bar's place at the top, the controls run in one
      row that scrolls sideways, and the sheet drops to a third so the figure has the middle. */
   body.drilled #search,body.drilled #made,body.drilled #hits,body.drilled #filt{display:none}
-  #meta{flex-wrap:wrap;gap:8px}                     /* two buttons beside the region's name run off a narrow sheet */
+  #meta{flex-wrap:wrap;gap:8px} #meta .acts{flex:1 1 100%;flex-wrap:wrap}                     /* two buttons beside the region's name run off a narrow sheet */
   #molbar{left:10px;right:10px;top:44px;bottom:auto;max-width:none;padding:10px 12px 8px}
   #molbar h2{font-size:18px;margin-right:132px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   #molbar #molstat{font-size:9px;line-height:1.5}
@@ -261,7 +281,7 @@ body.drilled #molbar{display:block}
     <button class="x" data-close aria-label="Close">×</button>
     <h2>Mana <i style="color:var(--gold)">Map</i></h2>
     <p>About 35,000 Magic: The Gathering cards, placed by a neural network so that cards that do similar things sit near each other. Each star is a card. The brighter the star, the more the card is played.</p>
-    <p>You arrive on the whole sky. Click a card to stand on it and see what it is drawn with. Click a neighbour to look at it; click it again to travel there. Search for any other card to go straight to it. The filter button in the search bar narrows the sky by colour, type and cost. On the Combos tab, click a combo to see its pieces joined on the sky. Drill in takes a set of cards off the sky and draws it as one figure, with a bond between any two that read alike: a card and its neighbours, a filter, a search, a release (search its name), or the places you have been. Inside a figure the bonds can be switched between reads alike, plays with and combos. The places you have been are listed at the foot of the page and forgotten when you leave.</p>
+    <p>You arrive on the whole sky. Click a card to stand on it and see what it is drawn with. Click a neighbour to look at it; click it again to travel there. Search for any other card to go straight to it. The filter button in the search bar narrows the sky by colour, type and cost. On the Combos tab, click a combo to see its pieces joined on the sky. Drill in takes a set of cards off the sky and draws it as one figure, with a bond between any two that read alike: a card and its neighbours, a filter, a search, a release (search its name), or the places you have been. Inside a figure the bonds can be switched between reads alike, plays with and combos. The places you have been are listed at the foot of the page and forgotten when you leave. <b>+ List</b> on a card keeps it on your list, in this tab only: nothing is sent anywhere, there is no account, and the list goes when the tab closes. Download it as a CSV to keep it or share it.</p>
     <h3 class="caps">How it was made · AI-assisted</h3>
     <p>Made by Sean MacRae with coding agents (Claude, from Anthropic). The idea, the direction and the judgement are his; the agents wrote the code.</p>
     <h3 class="caps">Where the cards come from</h3>
@@ -291,6 +311,13 @@ body.drilled #molbar{display:block}
   <button class="glass caps" id="today"><span class="lg">Card of the day</span><span class="sm">Today</span></button>
   <button class="glass caps" id="lucky"><span class="lg">Take me somewhere</span><span class="sm">Somewhere</span></button>
   <button class="glass caps" id="home"><span class="lg">The whole sky</span><span class="sm">Whole sky</span></button>
+  <button class="glass caps" id="listbtn" aria-expanded="false" aria-controls="mylist"><span class="lg">Your list</span><span class="sm">List</span><b id="listn"></b></button>
+</div>
+<div id="mylist" class="glass" role="region" aria-label="Your list">
+  <h2>Your list</h2>
+  <p class="say">Kept in this tab only. Download it before you close the tab.</p>
+  <ol id="litems"></ol>
+  <div class="foot caps"><button id="lcsv" class="caps">Download CSV</button><button id="ldrill" class="caps">Drill in</button><button id="lclear" class="caps">Clear</button></div>
 </div>
 <div id="trail" class="glass"></div>
 <div id="molbar" class="glass">
@@ -314,7 +341,7 @@ body.drilled #molbar{display:block}
     <div id="type" class="caps"></div>
     <img id="art" alt="">
     <div id="oracle"></div>
-    <div id="meta"><div id="where" class="caps"></div><span class="acts"><button id="drill" class="caps">Drill in</button><button id="share" class="caps">Copy link</button></span></div>
+    <div id="meta"><div id="where" class="caps"></div><span class="acts"><button id="keep" class="caps">+ List</button><button id="drill" class="caps">Drill in</button><button id="share" class="caps">Copy link</button></span></div>
     <div class="tabs">
       <button class="caps on" data-rel="similar">Reads alike<em></em></button>
       <button class="caps" data-rel="synergy">Plays with<em></em></button>
@@ -336,6 +363,7 @@ const DATA = '../../data/';
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let shown = -1;                    // the card the drawer is showing (your list's + List acts on it)
 
 // Star colours: the card's own colour, tuned to glow on black.
 const HUE = { W:'#f4e9c4', U:'#5aa9ff', B:'#a98bd6', R:'#ff6b57', G:'#59d98a', Multi:'#f0c24b', Colorless:'#9fb0bd' };
@@ -750,6 +778,7 @@ function show(row) {
   } else if (row === dayRow && trail.length <= 1) {
     via.innerHTML = 'Card of the day · <b>' + esc(DAY_SAYS) + '</b>'; via.classList.add('on');
   } else via.classList.remove('on');
+  shown = row; syncKeep();
   $('list').querySelectorAll('[data-row]').forEach(b => b.classList.toggle('look', +b.dataset.row === row && row !== selected));
   const at = $('list').querySelector('.look'); if (at) at.scrollIntoView({ block: 'nearest' });
 }
@@ -1272,6 +1301,58 @@ function today() {
   // The address stays bare (or keeps its ?day=), so a bookmark opens on that day's card, not this one.
   address(null, true);
 }
+// ── your list (2026-12-14) ──────────────────────────────────────────────
+// Cards you keep while you look, held in THIS TAB'S sessionStorage: no account, nothing sent
+// anywhere, gone when the tab closes. "Download CSV" is how a list leaves: one row per card,
+// its name first, so anyone (or anything) can read it back.
+const LIST_KEY = 'manamap-list';
+let myList = [];
+try { myList = JSON.parse(sessionStorage.getItem(LIST_KEY) || '[]').filter(n => typeof n === 'string'); } catch (e) { myList = []; }
+function listSave() { try { sessionStorage.setItem(LIST_KEY, JSON.stringify(myList)); } catch (e) { /* a full or blocked store: the list still lives on the page */ } }
+const listHas = name => myList.includes(name);
+function listToggle(name) {
+  myList = listHas(name) ? myList.filter(n => n !== name) : myList.concat(name);
+  listSave(); listRender(); syncKeep();
+}
+function syncKeep() {
+  const b = $('keep'); if (!b || shown < 0) return;
+  const on = listHas(cards[shown].n);
+  b.classList.toggle('on', on); b.textContent = on ? '✓ Listed' : '+ List';
+}
+function listRender() {
+  $('listn').textContent = myList.length || '';
+  $('litems').innerHTML = myList.length ? myList.map((n, i) =>
+    '<li><button class="go" data-i="' + i + '">' + esc(n) + '</button><button class="rm" data-i="' + i + '" aria-label="Take ' + esc(n) + ' off your list">×</button></li>').join('')
+    : '<li class="caps" style="color:var(--faint)">Nothing yet. Open a card and press + List.</li>';
+  $('lcsv').disabled = $('lclear').disabled = !myList.length; $('ldrill').disabled = myList.length < 2;
+}
+function csvCell(v) { v = String(v == null ? '' : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+function listCsv() {
+  const rows = [['name', 'mana_cost', 'type_line', 'set']].concat(myList.map(n => {
+    const r = rowOfLink(n), d = r >= 0 ? cards[r] : null;
+    return [n, d ? d.mc : '', d ? d.t : '', d && d.s ? String(d.s).toUpperCase() : ''];
+  }));
+  return rows.map(r => r.map(csvCell).join(',')).join('\r\n') + '\r\n';
+}
+function listDownload() {
+  if (!myList.length) return;
+  const a = document.createElement('a'), day = new Date().toISOString().slice(0, 10);
+  a.href = URL.createObjectURL(new Blob([listCsv()], { type: 'text/csv;charset=utf-8' }));
+  a.download = 'mana-map-list-' + day + '.csv';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+function listOpen(on) { $('mylist').classList.toggle('on', on); $('listbtn').setAttribute('aria-expanded', on ? 'true' : 'false'); }
+$('keep').onclick = () => { if (shown >= 0) listToggle(cards[shown].n); };
+$('listbtn').onclick = () => listOpen(!$('mylist').classList.contains('on'));
+$('litems').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+  const name = myList[+b.dataset.i]; if (name == null) return;
+  if (b.classList.contains('rm')) listToggle(name); else { const r = rowOfLink(name); if (r >= 0) select(r); } });
+$('lcsv').onclick = listDownload;
+$('ldrill').onclick = () => { if (myList.length > 1) { listOpen(false); drillList(myList.join('|'), 'Your list'); } };
+$('lclear').onclick = () => { myList = []; listSave(); listRender(); syncKeep(); };
+listRender();
+window.ManaMapList = { names: () => myList.slice(), csv: listCsv };
 $('today').onclick = today;
 function lucky() {
   // Somewhere well known; under a filter, somewhere that matches it (the best-known hundred that do).

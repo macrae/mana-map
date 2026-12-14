@@ -860,3 +860,36 @@ def test_the_bench_sends_a_deck_to_the_viewer_as_its_list(browser, viz_server):
     page.goto(f"{viz_server}/viz/map.html?cards=Blood%20Artist")
     page.wait_for_url("**/viz/viewer/index.html?card=Blood+Artist")
     page.close()
+
+
+def test_a_card_goes_on_your_list_and_the_list_downloads_as_a_csv(viewer):
+    """The list lives in this tab's sessionStorage only and leaves as a CSV, name first."""
+    viewer.click("#keep")
+    viewer.click("#list button[data-row]:nth-child(2)")          # look at a neighbour
+    second = viewer.evaluate("document.getElementById('name').textContent")
+    viewer.click("#keep")
+    viewer.click("#keep")                                          # a second press takes it off
+    viewer.click("#keep")
+    assert viewer.evaluate("JSON.parse(sessionStorage.getItem('manamap-list'))") == [CARD, second]
+    assert viewer.evaluate("[localStorage.length, document.cookie.length]") == [0, 0]
+    assert viewer.text_content("#listn") == "2"
+    viewer.click("#listbtn")
+    assert viewer.locator("#litems li button.go").all_text_contents() == [CARD, second]
+    with viewer.expect_download() as got:
+        viewer.click("#lcsv")
+    path = got.value.path()
+    lines = open(path, encoding="utf-8").read().splitlines()
+    assert lines[0] == "name,mana_cost,type_line,set"
+    assert [line.split(",")[0].strip('"') for line in lines[1:]] == [CARD, second.split(",")[0]]
+    assert got.value.suggested_filename.startswith("mana-map-list-")
+    viewer.click("#litems li:first-child button.rm")
+    assert viewer.evaluate("JSON.parse(sessionStorage.getItem('manamap-list'))") == [second]
+    assert viewer.errors == []
+
+
+def test_the_list_survives_a_reload_in_the_same_tab(viewer):
+    viewer.click("#keep")
+    viewer.reload()
+    viewer.wait_for_function("document.getElementById('name').textContent.length > 0", timeout=30000)
+    assert viewer.text_content("#listn") == "1"
+    assert viewer.text_content("#keep").startswith("✓")

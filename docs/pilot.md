@@ -324,7 +324,8 @@ manamap pilot deck-branch <slug> hypothesis|cut|pile|override <name> …
                               # THE BRANCH RECORD (2026-12-14, E-BR-1/4): a HYPOTHESIS (absent reads the null:
                               # no card in the pile moves the gate or outcome), a STAGE (dev = open work; stage =
                               # the accepted change set, frozen; prod is the merged list), a PILE of cards to test
-                              # (`pile <name> --card X --source S`), and OPEN SLOTS: `--cut` names a card the
+                              # (`pile <name> --card X --source S`, or `--csv <file>`: the map's "Download CSV" or
+                              # any CSV with a `name` column; names the corpus lacks are left out), and OPEN SLOTS: `--cut` names a card the
                               # hypothesis takes out before its replacement is known. The card stays in the list
                               # (a legal, measurable 100) until a `stage --out <it>` fills the slot; `propose`
                               # refuses while one is open. `override <name> --card X --accept|--decline --why "…"`

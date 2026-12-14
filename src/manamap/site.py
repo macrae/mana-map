@@ -60,8 +60,10 @@ REQUIRED = (
 FORBIDDEN = (
     # A path, not a host: `//api.scryfall.com` is the picture host, `/api/…` is `manamap serve`.
     (re.compile(r"(?<![/\w])/api\b(?!\.)"), "calls the local API"),
-    (re.compile(r"localStorage|sessionStorage|indexedDB|document\.cookie"),
-     "keeps something in the visitor's browser"),
+    # sessionStorage IS allowed (2026-12-14, the pilot): "your list" lives in the tab, with no
+    # account, and goes when the tab closes. What persists past the tab is still refused.
+    (re.compile(r"localStorage|indexedDB|document\.cookie"),
+     "keeps something in the visitor's browser past the tab"),
     (re.compile(r"\.\./"), "reaches outside the site's folder"),
     (re.compile(r"data/(decks|fleet|pods|opponents|queue|outclassed)\b"), "reads the pilot's bench data"),
     (re.compile(r"\b(workbench|deck|branch|fleet|library|jarvis|goldfish|spaces)\.html"),

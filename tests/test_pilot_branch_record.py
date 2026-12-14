@@ -92,3 +92,34 @@ def test_the_gate_refuses_a_malformed_record():
     errors = " | ".join(validate_branch.validate(doc, SLUG, "b"))
     for want in ("hypothesis is empty", "stage is 'prod'", "call 'maybe'", "open_slots[0]: no out"):
         assert want in errors, errors
+
+
+MAP_CSV = ('name,mana_cost,type_line,set\r\n'
+           f'{IN},{{2}},Artifact,10E\r\n'
+           '"Not, A Card",,,\r\n'
+           f'{IN},{{2}},Artifact,10E\r\n')
+
+
+def test_the_maps_csv_goes_into_the_pile_by_name_once(bench_copy, tmp_path):
+    csv = tmp_path / "mana-map-list-2026-12-14.csv"
+    csv.write_text(MAP_CSV)
+    _cli(bench_copy, "new", "clash-v1")
+    _cli(bench_copy, "pile", "clash-v1", "--csv", str(csv))
+    pile = _doc(bench_copy, "clash-v1")["pile"]
+    assert [e["name"] for e in pile] == [IN, "Not, A Card"]       # no corpus on the bench: none refused
+    assert {e["source"] for e in pile} == {f"csv {csv.name}"}
+
+
+def test_a_name_the_corpus_does_not_hold_is_left_out(tmp_path, monkeypatch):
+    from manamap.pilot import card_pool
+    monkeypatch.setattr(card_pool, "corpus_names", lambda: {IN})
+    csv = tmp_path / "list.csv"
+    csv.write_text(MAP_CSV)
+    assert deck_branch.read_card_csv(csv) == ([IN], ["Not, A Card"])
+
+
+def test_a_csv_with_no_header_is_read_by_its_first_column(tmp_path):
+    csv = tmp_path / "list.csv"
+    csv.write_text("Sol Ring\nArcane Signet,extra\n\n")
+    names, unknown = deck_branch.read_card_csv(csv)
+    assert names + unknown == ["Sol Ring", "Arcane Signet"]
