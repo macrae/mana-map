@@ -1,0 +1,84 @@
+"""The flip gate and the routes it sets up (2026-12-14). The pilot: "the gate is Heliod out
+and flipped by some turn.. that is what everything else hinges on. the secondary metrics
+should then measure, once the gate is cleared... how likely are we to be set up to execute
+against any of these other routes"."""
+
+from manamap.pilot import diagnostic, net_change
+from manamap.pilot.validate_goldfish_targets import _validate_routes
+
+ACCESS = "Win condition access"
+
+
+def _game(flip=None, power=0, reach=None, mana=7, access=None, kill=None, by=None):
+    return {"heliod_flip_turn": flip, "commander_turn": (flip - 1) if flip else None,
+            "board_power_by_turn": [power] * 10, "mana_by_turn": [mana] * 10,
+            "window_reach_by_turn": reach or [None] * 10, "target_turns": [access],
+            "kill_turn": kill, "kill_by": by}
+
+
+GATE = {"name": "flipped", "why": "w", "all": [{"flipped_by": 5}]}
+ROUTES = [{"name": "Approach ready", "why": "w", "win": "approach",
+           "all": [{"group": ACCESS, "by": 7},
+                   {"any": [{"window_reach": 6, "by": 7},
+                            {"series": "mana_by_turn", "turn": 7, "min": 8}]}]},
+          {"name": "board", "why": "w", "win": "life",
+           "all": [{"series": "board_power_by_turn", "turn": 7, "min": 6}]}]
+
+
+def _rows():
+    reach6 = [None, None, None, None, 2, 6, 7, 8, 9, 9]
+    return [
+        _game(flip=5, reach=reach6, access=6, kill=8, by="approach"),      # Approach set up, won by it
+        _game(flip=4, reach=reach6, access=None, power=7, kill=9, by="life"),  # board, no access
+        _game(flip=5, mana=8, access=7),                                    # Approach set by mana, no win
+        _game(flip=6, power=9, kill=6, by="life"),                          # gate missed: not counted
+        _game(flip=None, kill=None),                                        # never flipped
+    ]
+
+
+def test_the_flip_gate_reads_the_turn_the_commander_flipped_and_is_absent_without_one():
+    """PROVED RED by reading the cast turn in place of the flip."""
+    rows = _rows()
+    diagnostic.mark_declared_gate(rows, GATE, [{"label": ACCESS}])
+    assert [r["gate_declared"] for r in rows] == [1, 1, 1, 0, 0]
+    no_flip_model = [{"commander_turn": 3}]
+    diagnostic.mark_declared_gate(no_flip_model, GATE, [])
+    assert no_flip_model[0]["gate_declared"] is None
+
+
+def test_a_route_is_read_over_the_gate_cleared_games_only_with_its_own_win():
+    """PROVED RED by counting the route over every game, and by reading any kill as its win."""
+    rows = _rows()
+    diagnostic.mark_declared_gate(rows, GATE, [{"label": ACCESS}])
+    got = diagnostic.routes(rows, ROUTES, [{"label": ACCESS}])
+    assert got["cleared_n"] == 3
+    ap, board = got["Approach ready"], got["board"]
+    assert (ap["setup"]["rate"], ap["setup"]["n"]) == (round(2 / 3, 4), 3)
+    assert ap["converts"]["rate"] == 0.5 and ap["converts"]["n"] == 2       # the Approach kill only
+    assert ap["converts_not_set"]["rate"] == 0.0                            # its kill was by life
+    assert board["setup"]["rate"] == round(1 / 3, 4) and board["converts"]["rate"] == 1.0
+    assert got["any"]["rate"] == 1.0
+    # an unanswerable game makes the whole reading absent, never a zero
+    rows[0]["gate_declared"] = None
+    assert diagnostic.routes(rows, ROUTES, [{"label": ACCESS}]) is None
+
+
+def test_route_rows_resolve_by_name_and_are_read_on_both_lists():
+    rows = net_change.all_rows()
+    assert rows["route set up: board"] == ("route set up: board", "routes", "board", "setup", 1)
+    assert "route wins once set up: board" in rows and "route set up: " not in rows
+    cell = lambda r, n: {"rate": r, "ci95": [r - .01, r + .01], "n": n}
+    a = {"routes": {"board": {"setup": cell(.12, 3000), "converts": cell(.58, 360), "conditions": ["x"], "win": "life"}}}
+    b = {"routes": {"board": {"setup": cell(.28, 3000), "converts": cell(.58, 840), "conditions": ["x"], "win": "life"}}}
+    got = {r["measure"]: r for r in net_change.route_rows(a, b)}
+    assert got["route set up: board"]["verdict"] == "better"
+    assert got["route wins once set up: board"]["verdict"] == "noise"
+    assert net_change._cell(b, *rows["route set up: board"][1:4]) == b["routes"]["board"]["setup"]
+
+
+def test_routes_need_a_gate_and_say_what_they_hold():
+    assert _validate_routes({"gate": GATE, "targets": [{"label": ACCESS}], "routes": ROUTES}) == []
+    errs = _validate_routes({"targets": [], "routes": [{"name": "any", "why": "", "win": "nope",
+                                                        "all": [{"any": [{"window_reach": 6}]}]}]})
+    assert any("declare a `gate`" in e for e in errs) and any("taken" in e for e in errs)
+    assert any("win" in e for e in errs) and any("two or more" in e for e in errs)

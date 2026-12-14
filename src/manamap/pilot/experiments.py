@@ -218,6 +218,11 @@ def _profile_row(reading, tier, row, name=None, why=None):
         return item
     _, blk, key, turn, want = all_rows()[row]
     meta = METRICS.get(row) or GATE_METRICS.get(row) or {}
+    if blk == "routes":
+        # A ROUTE ROW (2026-12-14): a share of the gate-cleared games, with its win once set up.
+        meta = {"unit": "rate", "what": "Among the games that cleared the gate: " + (
+            "the share set up by this route's conditions" if turn == "setup"
+            else "the route's win by T10 once it was set up")}
     item.update(unit=meta.get("unit"), what=meta.get("what"), turn=turn,
                 better_is="higher" if want > 0 else "lower")
     cell = _cell(reading, blk, key, turn) if reading else None
@@ -227,7 +232,14 @@ def _profile_row(reading, tier, row, name=None, why=None):
                           else "the deck has no goldfish reading")
         return item
     item.update(rate=cell["rate"], ci95=cell.get("ci95"), n=cell.get("n"))
-    by_turn = (reading.get(blk) or {}).get(key) if turn is not None else None
+    if blk == "routes":
+        rt = (reading.get("routes") or {}).get(key) or {}
+        item["conditions"] = rt.get("conditions")
+        if turn == "setup" and rt.get("converts") and rt.get("converts_not_set"):
+            item["converts"] = {"win": rt.get("win"), "set": rt["converts"],
+                                "not_set": rt["converts_not_set"]}
+        return item
+    by_turn = (reading.get(blk) or {}).get(key) if turn is not None and str(turn).isdigit() else None
     if isinstance(by_turn, dict):
         curve = [{"turn": t, "rate": c["rate"], "ci95": c.get("ci95")}
                  for t, c in sorted(by_turn.items(), key=lambda kv: int(kv[0]))
@@ -465,7 +477,7 @@ def fleet(decks=None):
                        "better_is": "higher" if want > 0 else "lower",
                        "cells": {s: {k: c.get(k) for k in ("rate", "ci95", "n")}
                                  for s, c in cells.items()}})
-        if turn is not None and sid not in series:
+        if turn is not None and str(turn).isdigit() and sid not in series:
             per = {}
             for s, rd in readings.items():
                 by = (rd.get(blk) or {}).get(key)

@@ -2049,9 +2049,80 @@ def sets_up(a, b):
     return {k: {"champion": ca[k], "branch": cb[k]} for k in keys} or None
 
 
+#: THE ROUTE ROWS (2026-12-14): named by the deck (`goldfish_targets.json` `routes`), so a
+#: label is resolved from its prefix: "route set up: <name>" reads `routes.<name>.setup`,
+#: "route wins once set up: <name>" reads `routes.<name>.converts`.
+ROUTE_PREFIXES = {"route set up: ": "setup", "route wins once set up: ": "converts"}
+
+
+def route_label(name, part):
+    return next(p for p, k in ROUTE_PREFIXES.items() if k == part) + name
+
+
+class _Rows(dict):
+    """The static rows, plus any route row by its prefix (`ROUTE_PREFIXES`)."""
+
+    @staticmethod
+    def _route(k):
+        if isinstance(k, str):
+            for p, part in ROUTE_PREFIXES.items():
+                if k.startswith(p) and len(k) > len(p):
+                    return (k, "routes", k[len(p):], part, +1)
+        return None
+
+    def __missing__(self, k):
+        got = self._route(k)
+        if got is None:
+            raise KeyError(k)
+        return got
+
+    def __contains__(self, k):
+        return dict.__contains__(self, k) or self._route(k) is not None
+
+    def get(self, k, default=None):
+        return self[k] if k in self else default
+
+
 def all_rows():
-    """{label: (label, block, key, turn, want)} for the family and the gate rows."""
-    return {r[0]: r for r in ROWS + GATE_ROWS}
+    """{label: (label, block, key, turn, want)} for the family and the gate rows; a route
+    row resolves by its prefix."""
+    return _Rows({r[0]: r for r in ROWS + GATE_ROWS})
+
+
+def route_rows(a, b):
+    """THE ROUTES ONCE THE GATE IS CLEARED, on both lists (2026-12-14): per route both lists
+    declare, the share set up and the route's win once set up, each on the interval of
+    two independent proportions (the denominators are the games each list cleared the gate
+    in, so there is no game-by-game pairing). Beside the family, never in it."""
+    from manamap.pilot import diagnostic
+    ra, rb = a.get("routes") or {}, b.get("routes") or {}
+    out = []
+    for name in [k for k in ra if isinstance(ra[k], dict) and "setup" in ra[k] and k in rb]:
+        for part, what in (("setup", "The share of the games that cleared the deck's gate in "
+                                     "which this route was set up: every condition it declares "
+                                     "held. " + "; ".join(ra[name].get("conditions") or [])),
+                           ("converts", "Among the games that cleared the gate AND set this "
+                                        f"route up, the share killed by T10 by the route "
+                                        f"({ra[name].get('win')}). Two kinds of game, not an effect.")):
+            ca, cb = ra[name].get(part), rb[name].get(part)
+            if not (ca and cb):
+                continue
+            delta = round(cb["rate"] - ca["rate"], 4)
+            mde = max(diagnostic.mde(ca), diagnostic.mde(cb))
+            diff, z = _row_difference(ca, cb)
+            clears = abs(delta) > mde and bool(diff and diff.get("excludes_zero"))
+            out.append({"measure": route_label(name, part), "champion": ca["rate"],
+                        "branch": cb["rate"], "delta": delta, "mde": round(mde, 4),
+                        "ci95_diff": diff.get("ci95") if diff else None,
+                        "excludes_zero": diff.get("excludes_zero") if diff else None,
+                        "method": diff.get("method") if diff else None,
+                        "z": round(z, 3) if z is not None else None, "role": "route",
+                        "what": what, "why_we_care": "The pilot (2026-12-14): once the gate is "
+                        "cleared, how likely are we to be set up to execute against each route.",
+                        "unit": "rate", "scale": "among the games that cleared the gate",
+                        "better_is": "higher",
+                        "verdict": ("better" if delta > 0 else "worse") if clears else "noise"})
+    return out
 
 
 def build(slug, branch, iterations=None, seed=None):
@@ -2179,7 +2250,7 @@ def build(slug, branch, iterations=None, seed=None):
             {"name": n, "what": w, "why": y} for n, w, y in DERIVED]},
         "table": table,
         # THE GATE ROWS (2026-12-12), beside the family and never in it.
-        "gates": gate_rows(a, b),
+        "gates": gate_rows(a, b) + route_rows(a, b),
         # THE CHARTS' DATA (2026-12-14): each row's series by turn on both lists, and the
         # gate's split, so the branch page draws what the two readings held.
         "curves": curves(a, b),

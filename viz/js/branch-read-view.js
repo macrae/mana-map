@@ -89,7 +89,21 @@ window.BranchRead = (function () {
       + '<span class="br-delta">' + dfig(f.delta, f.unit) + pct(f) + '</span></div>'
       + '<div class="br-ci jb-dim">95% on the change ' + dfig(ci[0], f.unit) + ' to ' + dfig(ci[1], f.unit) + '</div>'
       + (series ? duo(series, { unit: f.unit, mark: f.turn, w: o.big ? 300 : 232, h: o.big ? 104 : 80, label: f.row }) : '')
+      + converts(f, nc)
       + '</div>';
+  }
+
+  /* A ROUTE'S CARD carries its win once set up (2026-12-14): the same route's
+   * "route wins once set up" row, as the measurement holds it. */
+  function converts(f, nc) {
+    var pre = 'route set up: ';
+    if (!f.row || f.row.indexOf(pre) !== 0 || !nc) return '';
+    var want = 'route wins once set up: ' + f.row.slice(pre.length);
+    var r = (nc.gates || []).filter(function (g) { return g.measure === want; })[0];
+    if (!r) return '';
+    var cls = { better: 'br-yes', worse: 'br-no' }[r.verdict] || 'br-quiet';
+    return '<div class="br-conv" data-br-conv>then wins by this route by T10: <span class="br-mono">' + fig(r.champion, 'rate') + ' → <b>' + fig(r.branch, 'rate')
+      + '</b></span> <span class="br-word ' + cls + '">' + esc(r.verdict === 'noise' ? 'no call' : r.verdict) + '</span></div>';
   }
 
   function bracketCard(f) {

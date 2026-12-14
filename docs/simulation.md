@@ -131,6 +131,18 @@ no blockers it is the kill clock read early. **Bodies made is not what is standi
 (2026-12-13): `bodies_by_turn` counts every body made since the last wipe, a one-turn copy and a
 sacrificed body included; `standing_by_turn` is the creatures on the battlefield at the end of
 the turn, after the one-turn copies leave. A gate that means "on the table" reads the second.
+**A flip gate and the routes it sets up** (2026-12-14). A commander the model flips
+(`model_commander_flash_discount`, Heliod) may be gated on `{"flipped_by": T}` (the pilot:
+"the gate is Heliod out and flipped by some turn.. that is what everything else hinges on").
+`routes` lists up to four ways the deck can win once the gate is cleared, each `{name, why,
+win, all: [condition, …]}`; the conditions are a gate's kinds plus `{"any": [...]}` and
+`{"window_reach": N, "by": T}`, by turn ten at the latest. `diagnostic.routes` reads them over
+the gate-cleared games only: the share SET UP, the route's win by T10 (`win`: approach, life,
+combo or any) among the set-up games against the rest (two kinds of game, not an effect),
+and the share set up for at least one. Rows `route set up: <name>` and `route wins once set
+up: <name>` resolve by their prefix, sit beside the family in net-change on the interval of
+two independent proportions (each list clears the gate in different games, so nothing
+pairs), and may be KPIs: a deck with routes may declare five (the gate and one per route).
 On 6,000 games standing separated the win better than made on every deck it was tried on
 (Goblin Storm, Meren, Edgar); the declared gates are the pilot's and were left as written.
 

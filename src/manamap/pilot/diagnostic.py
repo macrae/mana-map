@@ -909,7 +909,13 @@ DECLARED = "the deck's own gate"
 
 
 def condition_label(c):
-    """One condition of a declared gate in words."""
+    """One condition of a declared gate (or route) in words."""
+    if "any" in c:
+        return "(" + " or ".join(condition_label(x) for x in c["any"]) + ")"
+    if "flipped_by" in c:
+        return f"commander flipped by T{c['flipped_by']}"
+    if "window_reach" in c:
+        return f"a window reaching {c['window_reach']}+ off by T{c['by']}"
     if "series" in c:
         return (f"{c['series'].replace('_by_turn', '').replace('_', ' ')} {c['min']}+ "
                 f"on T{c['turn']}")
@@ -921,6 +927,27 @@ def condition_label(c):
 def _condition(c, r, labels):
     """One condition on one game: 1, 0, or None when this game cannot answer it (the
     deck's channels do not produce the series, or the group is not declared)."""
+    if "any" in c:
+        # ONE OF SEVERAL (2026-12-14, a route's setup): held if any part held; unanswerable
+        # only when none held and one could not be answered.
+        parts = [_condition(x, r, labels) for x in c["any"]]
+        if any(p == 1 for p in parts):
+            return 1
+        return None if any(p is None for p in parts) else 0
+    if "flipped_by" in c:
+        # A TRANSFORMING COMMANDER FLIPPED (2026-12-14, the pilot: "the gate is Heliod out
+        # and flipped by some turn"): only a deck whose model flips it can answer.
+        if "heliod_flip_turn" not in r:
+            return None
+        t = r["heliod_flip_turn"]
+        return 1 if t is not None and t <= c["flipped_by"] else 0
+    if "window_reach" in c:
+        # HELIOD'S WINDOW REACHING N OFF on some turn by `by`: the reachable discount on the
+        # last opponent's end step (base draws plus what our cards could force), a dry run.
+        s = r.get("window_reach_by_turn")
+        if not isinstance(s, list):
+            return None
+        return 1 if any(x is not None and x >= c["window_reach"] for x in s[:c["by"]]) else 0
     if "series" in c:
         s = r.get(c["series"])
         if not isinstance(s, list) or len(s) < c["turn"]:
@@ -970,6 +997,63 @@ def _declared(rows, spec):
             "parts": [{"label": condition_label(c),
                        **_rate(sum(r["gate_parts"][i] for r in rows), n)}
                       for i, c in enumerate(conds)]}
+
+
+#: What a route's WIN is, on one game: its kill by T10 by the route the game was won by
+#: (`kill_by`), or any kill.
+ROUTE_WINS = {"approach": ("approach",), "life": ("life",), "combo": ("combo",),
+              "any": None}
+
+
+def _route_win(r, win):
+    kinds = ROUTE_WINS.get(win or "any")
+    return 1 if (r.get("kill_turn") is not None and r["kill_turn"] <= 10
+                 and (kinds is None or r.get("kill_by") in kinds)) else 0
+
+
+def routes(rows, spec, targets):
+    """THE ROUTES, ONCE THE GATE IS CLEARED (2026-12-14). The pilot: "the gate is Heliod out
+    and flipped by some turn... that is what everything else hinges on. the secondary
+    metrics should then measure, once the gate is cleared... how likely are we to be set up
+    to execute against any of these other routes".
+
+    Over the games that cleared the deck's declared gate only: per declared route
+    (`goldfish_targets.json` `routes`, each `{name, why, win, all: [condition, …]}`), the
+    share SET UP (every condition held), and the route's win by T10 among the set-up games
+    against the rest of the cleared games (`converts`, `converts_not_set`: two kinds of game,
+    not an effect). `any` is the share set up for at least one route. None when the deck
+    declares no routes or no gate, or a game could not answer."""
+    spec = [x for x in spec or [] if isinstance(x, dict) and x.get("all")]
+    if not spec or not rows or any(r.get("gate_declared") is None for r in rows):
+        return None
+    cleared = [r for r in rows if r["gate_declared"]]
+    if not cleared:
+        return None
+    labels = [t.get("label") for t in targets or []]
+    out, setups = {}, []
+    for route in spec:
+        marks = []
+        for r in cleared:
+            parts = [_condition(c, r, labels) for c in route["all"]]
+            if any(p is None for p in parts):
+                return None
+            marks.append(int(all(parts)))
+        setups.append(marks)
+        yes = [r for r, m in zip(cleared, marks) if m]
+        no = [r for r, m in zip(cleared, marks) if not m]
+        out[route["name"]] = {
+            "setup": _rate(sum(marks), len(cleared)),
+            "converts": _rate(sum(_route_win(r, route.get("win")) for r in yes), len(yes)),
+            "converts_not_set": _rate(sum(_route_win(r, route.get("win")) for r in no), len(no)),
+            "win": route.get("win") or "any",
+            "conditions": [condition_label(c) for c in route["all"]]}
+    out["any"] = _rate(sum(1 for i in range(len(cleared)) if any(m[i] for m in setups)),
+                       len(cleared))
+    out["cleared_n"] = len(cleared)
+    out["basis"] = ("among the games that cleared the deck's own gate only; a route is set "
+                    "up when every one of its conditions held; its win is the kill by T10 "
+                    "by that route. No opponent, no blocker, no removal")
+    return out
 
 
 def gate(rows, spec=None):
@@ -1349,7 +1433,8 @@ def run_on(doc, slug, branch=None, iterations=None, seed=None, quiet=False,
     rows = got.get("_results") or []
     # THE DECK'S OWN GATE is read from the DECK's declaration on every arm, so a branch
     # and its deck are judged by one condition (never the branch's own copy).
-    gate_spec = (load_json(deck_file(slug, "goldfish_targets.json")) or {}).get("gate")
+    _deck_targets = load_json(deck_file(slug, "goldfish_targets.json")) or {}
+    gate_spec, route_spec = _deck_targets.get("gate"), _deck_targets.get("routes")
     mark_declared_gate(rows, gate_spec, targets)
     names = {c["name"] for c in doc.get("cards", [])}
     missing = declaration_fits(targets, names, in_flight=_open_branch_adds(slug, branch))
@@ -1379,6 +1464,8 @@ def run_on(doc, slug, branch=None, iterations=None, seed=None, quiet=False,
         **({"fodder": _f} if (_f := fodder(rows)) else {}),
         **({"clock": _k} if (_k := clock(rows)) else {}),
         **({"gate": _g} if (_g := gate(rows, gate_spec)) else {}),
+        # THE ROUTES ONCE THE GATE IS CLEARED (2026-12-14), from the DECK's declaration.
+        **({"routes": _rt} if (_rt := routes(rows, route_spec, targets)) else {}),
         # ABSENT unless the deck declares `model_dragon_colours` (2026-11-28).
         **({"dragons": _d} if (_d := dragons(rows)) else {}),
         # ABSENT unless the deck declares `castable_watch` (2026-11-28).

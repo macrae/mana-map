@@ -402,6 +402,12 @@ def _validate_win_line_coverage(doc, slug, main_names, commander_names, base,
 #: matter for how THIS deck wins, read by the goldfish, Jarvis and the study alike.
 #: The backlog says "three or four"; one is allowed so a deck can start small.
 KPI_MAX = 4
+#: A deck that declares ROUTES (2026-12-14) may carry one more: the gate as the primary and
+#: a secondary per route ("once the gate is cleared, how likely are we to be set up to
+#: execute against any of these other routes").
+KPI_MAX_WITH_ROUTES = 5
+ROUTE_MAX = 4
+ROUTE_LAST_TURN = 10
 
 #: THE DECK'S PROFILE (2026-12-12, the pilot: "primary and secondary KPI + guardrails
 #: and ways to measure ... counter spells, removal, interaction"). One KPI is the
@@ -450,8 +456,9 @@ def _validate_kpis(doc, reading=None):
     from manamap.pilot.net_change import _cell, all_rows
     rows = all_rows()
     errors = []
-    if len(kpis) > KPI_MAX:
-        errors.append(f"kpis: {len(kpis)} declared — at most {KPI_MAX}. A KPI is one "
+    kpi_max = KPI_MAX_WITH_ROUTES if doc.get("routes") else KPI_MAX
+    if len(kpis) > kpi_max:
+        errors.append(f"kpis: {len(kpis)} declared — at most {kpi_max}. A KPI is one "
                       f"of the few things the deck wins by, not every row")
     primaries = sum(1 for k in kpis if isinstance(k, dict) and k.get("tier") == "primary")
     if primaries > 1:
@@ -494,6 +501,8 @@ def _validate_kpis(doc, reading=None):
             _, blk, key, turn, _ = rows[row]
             if blk == "gate" and "gate" not in reading:
                 continue           # a reading taken before the gate rows existed cannot say
+            if blk == "routes" and "routes" not in reading:
+                continue           # routes declared since the reading was taken: regen will say
             if key == "declared" and not doc.get("gate"):
                 errors.append(f"{tag}: row {row!r} needs a `gate` in this file — the "
                               f"conditions the deck must have met by turn four or five")
@@ -595,6 +604,12 @@ def _validate_gate(doc):
         elif "commander_by" in c:
             if not turn_ok(c["commander_by"]):
                 errors.append(f"{tag}: commander_by must be 1 to {GATE_LAST_TURN}")
+        elif "flipped_by" in c:
+            if not turn_ok(c["flipped_by"]):
+                errors.append(f"{tag}: flipped_by must be 1 to {GATE_LAST_TURN}")
+            if not doc.get("model_commander_flash_discount"):
+                errors.append(f"{tag}: flipped_by needs a commander the model flips "
+                              f"(`model_commander_flash_discount`)")
         elif "group" in c:
             if c["group"] not in labels:
                 errors.append(f"{tag}: group {c['group']!r} is not the label of a target "
@@ -603,6 +618,78 @@ def _validate_gate(doc):
                 errors.append(f"{tag}: by must be 1 to {GATE_LAST_TURN}")
         else:
             errors.append(f"{tag}: a condition names a series, commander_by or a group")
+    return errors
+
+
+def _route_condition_errors(c, tag, labels):
+    """One condition of a route's setup: a gate's kinds, plus `any` and `window_reach`, by
+    turn ten at the latest (a route is set up after the gate, not before it)."""
+    from manamap.pilot.diagnostic import GATE_SERIES
+
+    def turn_ok(t):
+        return isinstance(t, int) and not isinstance(t, bool) and 1 <= t <= ROUTE_LAST_TURN
+    if not isinstance(c, dict):
+        return [f"{tag}: must be an object"]
+    if "any" in c:
+        if not isinstance(c["any"], list) or len(c["any"]) < 2:
+            return [f"{tag}: any must list two or more conditions"]
+        return [e for i, x in enumerate(c["any"]) for e in _route_condition_errors(x, f"{tag}.any[{i}]", labels)]
+    if "window_reach" in c:
+        ok = isinstance(c["window_reach"], int) and c["window_reach"] > 0
+        return ([] if ok else [f"{tag}: window_reach must be a whole number above zero"]) + \
+            ([] if turn_ok(c.get("by")) else [f"{tag}: by must be 1 to {ROUTE_LAST_TURN}"])
+    if "series" in c:
+        errs = [] if c["series"] in GATE_SERIES else [f"{tag}: series {c['series']!r} is not readable"]
+        if not turn_ok(c.get("turn")):
+            errs.append(f"{tag}: turn must be 1 to {ROUTE_LAST_TURN}")
+        if not isinstance(c.get("min"), (int, float)) or c["min"] <= 0:
+            errs.append(f"{tag}: min must be a number above zero")
+        return errs
+    if "group" in c:
+        errs = [] if c["group"] in labels else [f"{tag}: group {c['group']!r} is not a target label"]
+        return errs + ([] if turn_ok(c.get("by")) else [f"{tag}: by must be 1 to {ROUTE_LAST_TURN}"])
+    if "commander_by" in c or "flipped_by" in c:
+        t = c.get("commander_by", c.get("flipped_by"))
+        return [] if turn_ok(t) else [f"{tag}: the turn must be 1 to {ROUTE_LAST_TURN}"]
+    return [f"{tag}: a condition is any, window_reach, series, group, commander_by or flipped_by"]
+
+
+def _validate_routes(doc):
+    """THE ROUTES (2026-12-14): the ways the deck can win once its gate is cleared, each
+    `{name, why, win, all: [condition, …]}`; read only over the gate-cleared games, so a
+    deck that declares routes must declare its gate."""
+    rts = doc.get("routes")
+    if rts is None:
+        return []
+    if not isinstance(rts, list) or not rts:
+        return ["routes must be a non-empty list — leave the key out rather than declare none"]
+    from manamap.pilot.diagnostic import ROUTE_WINS
+    errors = [] if doc.get("gate") else ["routes are read once the gate is cleared: declare a `gate`"]
+    if len(rts) > ROUTE_MAX:
+        errors.append(f"routes: {len(rts)} declared — at most {ROUTE_MAX}")
+    labels = {t.get("label") for t in doc.get("targets") or [] if isinstance(t, dict)}
+    names = set()
+    for i, r in enumerate(rts):
+        tag = f"routes[{i}]"
+        if not isinstance(r, dict):
+            errors.append(f"{tag}: must be an object with name, why, win and all")
+            continue
+        name = str(r.get("name") or "").strip()
+        if not name:
+            errors.append(f"{tag}: name is empty")
+        elif name in names or name in ("any", "cleared_n", "basis"):
+            errors.append(f"{tag}: name {name!r} is taken")
+        names.add(name)
+        if not str(r.get("why") or "").strip():
+            errors.append(f"{tag} ({name}): why is empty")
+        if r.get("win", "any") not in ROUTE_WINS:
+            errors.append(f"{tag} ({name}): win {r.get('win')!r} is not one of {', '.join(ROUTE_WINS)}")
+        conds = r.get("all")
+        if not isinstance(conds, list) or not conds:
+            errors.append(f"{tag} ({name}): all must be a non-empty list of conditions")
+            continue
+        for j, c in enumerate(conds):
+            errors += _route_condition_errors(c, f"{tag}.all[{j}]", labels)
     return errors
 
 
@@ -683,6 +770,7 @@ def validate(doc, slug, base, branch=None, notes=None):
     errors += _validate_guardrails(doc, reading)
     errors += _validate_stress(doc)
     errors += _validate_gate(doc)
+    errors += _validate_routes(doc)
 
     try:
         deck_doc = load_deck_cards(slug, branch)
