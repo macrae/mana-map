@@ -1,10 +1,9 @@
-"""Browser behaviour: the workbench (viz/workbench.html).
+"""Browser behaviour: the workbench (viz/workbench.html), the fleet (2026-12-14).
 
-THE BEHAVIOUR CORE (2026-11-22). Split from `test_viz_behaviour.py` (272 tests) and cut
-to what a page must DO: boot without a JS error, read and write the right files,
-land deep links, and show exactly what the artifacts hold. Wording, layout, pixels,
-timing and JS source text are not tested here — the pages change fast and those
-tests broke on every change. A new test asserts a behaviour, never a phrase.
+One row per sleeved deck, the rest folded below as the same rows; a click opens a
+drawer under the row. A test asserts what the page does with the artifacts it is
+given — where a deck lands, what a figure is drawn as, what a branch becomes —
+never wording or layout.
 """
 from __future__ import annotations
 import pytest
@@ -12,261 +11,165 @@ from kit.browser import deck_row as _deck, open_page
 
 pytestmark = pytest.mark.browser
 
+PAPER = {"version": 6, "release": "v1.2.0", "in_sync": True, "versions_behind": 0, "drift": None}
+
 
 def _workbench(browser, viz_server, decks, infos=None, ratings=None, api=None):
     """The workbench over a made-up manifest. Every deck has an info.json (empty unless
     given); a rating only where `ratings` names one, as on the real bench."""
     files = {(d["slug"], "info.json"): (infos or {}).get(d["slug"], {}) for d in decks}
     files.update({(slug, "rating.json"): doc for slug, doc in (ratings or {}).items()})
-    return open_page(browser, viz_server, "workbench.html", decks=decks, files=files, api=api)
+    for slug in (ratings or {}):
+        for d in decks:
+            if d["slug"] == slug:
+                d.setdefault("has", {})["rating"] = True
+    page = open_page(browser, viz_server, "workbench.html", decks=decks, files=files, api=api)
+    page.wait_for_selector("#racks .fl-fleet", timeout=20000)
+    return page
 
 
-def test_a_dead_deck_is_archived_even_when_it_still_holds_a_paper_lock(
-        browser, viz_server):
-    """THE BUG THIS WAS WRITTEN FOR, and it was live on the pilot's own bench.
+SHELVES = """() => {
+  const out = {};
+  for (const r of document.querySelectorAll('#racks .fl-fleet, #racks details.fl-fold')) {
+    const h = r.querySelector('h2, summary');
+    out[h.textContent.replace(/\\s*\\d+\\s*$/, '').trim()] =
+      [...r.querySelectorAll('tr.fl-row')].map(tr => tr.getAttribute('data-slug'));
+  }
+  return out;
+}"""
 
-    `locked` was filtered over the WHOLE deck list before `status` was consulted,
-    so a deck carrying both landed in "Sleeved — you can play these tonight" and
-    could never reach the archive. yawgmoth-swarm sat there for weeks after it
-    was broken down for parts: the one screen whose entire job is answering what
-    can I play tonight, naming a box of nothing. That is `deck-info` telling the
-    pilot to go and play hapatra (common.py:452-462), one surface later.
 
-    `set_lifecycle` now withdraws the lock when a deck is archived, so this state
-    should not reach the wire — but `deck_versions.json` is AUTHORED, a hand edit
-    can still create it, and a page must not need a command to have been run
-    correctly in order to be right about cardboard.
-
-    Prove it by reverting `render`'s filter order: this fails, the rest pass.
-    """
+def test_the_fleet_is_the_sleeved_decks_and_the_rest_fold_below(browser, viz_server):
     page = _workbench(browser, viz_server, [
-        _deck("zombie", locked=True,
-              paper={"version": 5, "release": "v2.0.0", "in_sync": True,
-                     "versions_behind": 0, "drift": None},
-              status=["broken-down", "BROKEN DOWN FOR PARTS", "..."]),
-    ])
-    try:
-        heads = page.eval_on_selector_all(
-            ".wb-rack h2", "els => els.map(e => e.textContent.trim().split(' ')[0])")
-        assert heads == ["Archive"], heads
-        assert page.text_content(".wb-dead").strip() == "BROKEN DOWN FOR PARTS"
-        # The contradiction is SHOWN, not dropped. Somebody has to resolve it,
-        # and they cannot resolve what the page hid.
-        assert "v2.0.0" in page.text_content(".wb-stamp")
-    finally:
-        page.close()
-
-
-def _branches():
-    return {"alpha": {"branches": [
-        {"name": "mean-v2", "state": "OPEN", "opened": "2026-10-20", "add": 13, "out": 13,
-         "summary": {"title": "The meanest bracket-four Edgar", "blurb": "Four denial Vampires, a third drain loop and cheaper casts.", "by": "jarvis", "at": "2026-10-20"},
-         "study": {"id": "012", "decision": "approve", "decided_by": ["pilot"]},
-         "objective": {"axis": "extra_cards_8", "op": ">=", "value": 1.65},
-         "objective_grade": {"state": "met", "reading": 1.78},
-         "verdict": {"state": "a trade", "rose": 5, "fell": 2, "no_call": 3}},
-        {"name": "wide-v1", "state": "PROPOSED", "opened": "2026-10-22", "proposal": {"as_version": "v1.4.0"}},
-        {"name": "old", "state": "REJECTED"},
-        {"name": "done", "state": "MERGED"}]}}
-
-
-def test_every_open_branch_is_one_line_and_the_card_carries_a_count(browser, viz_server):
-    """ONE LINE A BRANCH (2026-12-10; the pilot: "too much text, too hard to parse"). The
-    Open branches rack lists each live branch once: the deck, the branch in Jarvis's words
-    linked to its page, the state, the call. The blurb is the row's tooltip; no paragraph, no
-    link row, no figure. A deck's card says how many it has and links to them; a decided
-    branch (merged, rejected) appears nowhere here."""
-    page = _workbench(browser, viz_server, [_deck("alpha")], infos=_branches())
-    try:
-        rows = page.locator(".wb-branchlist .wb-branch-row")
-        assert rows.count() == 2, "two live branches, two decided ones hidden"
-        assert page.locator(".wb-card .wb-branch-row").count() == 0, "the rows are back inside the card"
-        row = page.locator(".wb-branchlist .wb-branch-row", has_text="meanest").first
-        text = row.text_content()
-        for bit in ("ALPHA", "The meanest bracket-four Edgar", "OPEN", "study 012", "approve"):
-            assert bit in text, bit
-        for gone in ("Four denial Vampires", "extra_cards_8", "1.65", "a trade", "13 cards", "candidate swaps"):
-            assert gone not in text, gone
-        assert row.get_attribute("title") == "Four denial Vampires, a third drain loop and cheaper casts."
-        assert row.locator("p, nav").count() == 0
-        assert row.locator("a.wb-br-name").get_attribute("href") == "branch.html?deck=alpha&branch=mean-v2"
-        assert row.locator("a.wb-br-deck").get_attribute("href") == "deck.html?deck=alpha"
-        assert "no study yet" in page.locator(".wb-branchlist .wb-branch-row", has_text="wide-v1").first.text_content()
-        box = row.bounding_box()
-        assert box["height"] < 60, f"a branch row is {box['height']:.0f}px tall: it wrapped or grew"
-        chip = page.locator(".wb-card .wb-chips a.wb-branch-n")
-        assert chip.text_content() == "2 branches"
-        assert chip.get_attribute("href") == "deck.html?deck=alpha#panel-branches"
-    finally:
-        page.close()
-
-
-def _attention(browser, viz_server, findings, infos=None, decks=None):
-    """The workbench with a local server that reports `findings` (None: no server)."""
-    api = None if findings is None else {
-        "diagnostics": {"findings": {"open": len(findings), "items": findings}}}
-    return _workbench(browser, viz_server, decks or [_deck("alpha")], infos=infos, api=api)
-
-
-def test_needs_attention_is_a_short_list_with_the_command_that_settles_each(browser, viz_server):
-    """What the nightly run found (`/api/diagnostics`) and any version accepted but not
-    merged, one line each with the command; six at most, the rest one link away. The page
-    computes none of it."""
-    findings = [{"key": f"k{i}", "deck": "alpha", "text": f"finding number {i}", "act": f"/debrief alpha {i}", "kind": "new-games"}
-                for i in range(9)]
-    page = _attention(browser, viz_server, findings, infos=_branches())
-    try:
-        page.wait_for_selector(".wb-attn-row[data-kind='new-games']", timeout=10_000)
-        rows = page.locator(".wb-attn .wb-attn-row")
-        assert rows.count() == 6
-        first = rows.first.text_content()
-        assert "v1.4.0 accepted, not merged" in first and rows.first.get_attribute("data-kind") == "proposal"
-        second = rows.nth(1)
-        assert "finding number 0" in second.text_content() and second.locator("code").text_content() == "/debrief alpha 0"
-        assert second.locator("a.wb-attn-deck").get_attribute("href") == "deck.html?deck=alpha"
-        assert page.locator(".wb-attn h2 .wb-count").text_content() == "10"
-        more = page.locator(".wb-attn-more")
-        assert more.text_content().startswith("4 more") and more.get_attribute("href") == "jarvis.html"
-        # No terminal: Jarvis is talked to in Claude Code (removed 2026-12-14).
-        assert page.locator("#jbTerm").count() == 0
-    finally:
-        page.close()
-
-
-def test_with_nothing_to_report_there_is_no_attention_list(browser, viz_server):
-    """No server, no proposal: the section is absent, not an empty box."""
-    page = _attention(browser, viz_server, None)
-    try:
-        page.wait_for_selector(".wb-card", timeout=10_000)
-        assert page.locator(".wb-attn").count() == 0
-    finally:
-        page.close()
-
-
-def test_the_bracket_and_the_grade_and_the_record_are_chips_on_the_card(browser, viz_server):
-    """"A bracket badge, and W/L badge" (2026-10-20). The bracket chip is the
-    TARGET the deck is built for, floor and DeckCheck's read in its title, amber
-    when the floor outgrew the target; the ★ grade comes from rating.json only
-    where the manifest's `has.rating` says one exists; the record leads with
-    W–L. All read off the artifacts; the page computes nothing."""
-    page = _workbench(browser, viz_server,
-                      [_deck("alpha", has={"rating": True}), _deck("beta")],
-                      infos={"alpha": {"bracket": {"floor": 4, "floor_name": "Optimized", "target": 4, "within_target": True},
-                                       "deckcheck": {"score": 46, "max_score": 96, "bracket": 4},
-                                       "record": {"games": 6, "win": 0, "loss": 5, "draw": 1, "last_played": "2026-09-29"}},
-                             "beta": {"bracket": {"floor": 3, "floor_name": "Upgraded", "target": 2, "within_target": False},
-                                      "record": {"games": 3, "win": 2, "loss": 1}}},
-                      ratings={"alpha": {"grade": "C", "grade_display": "C", "score": 61.8,
-                                         "rank": {"position": 2, "of": 2}, "bracket": {"key": "4"}}})
-    try:
-        cards = page.locator(".wb-card")
-        a = cards.nth(0)
-        assert a.locator(".wb-chip.wb-bracket").text_content() == "B4"
-        assert "DeckCheck B4 46/96" in a.locator(".wb-chip.wb-bracket").get_attribute("title")
-        assert a.locator(".wb-chip.wb-star").text_content() == "★ C"
-        assert "2 of 2" in a.locator(".wb-chip.wb-star").get_attribute("title")
-        assert a.locator(".wb-chip.wb-record b").text_content() == "0–5–1"
-        assert "6 games" in a.locator(".wb-chip.wb-record").text_content()
-        b = cards.nth(1)
-        assert b.locator(".wb-chip.wb-bracket").text_content() == "B2"
-        assert "wb-warn" in b.locator(".wb-chip.wb-bracket").get_attribute("class"), "the floor outgrew the target"
-        assert b.locator(".wb-chip.wb-star").count() == 0, "no rating on file, no chip"
-        assert b.locator(".wb-chip.wb-record b").text_content() == "2–1"
-    finally:
-        page.close()
-
-
-def test_the_fleet_controls_are_absent_without_a_local_server(browser, viz_server):
-    """THE PROPERTY THAT MAKES A WRITE LAYER SAFE TO PUT ON A PUBLIC PAGE.
-
-    `manamap serve` has an `/api` the deployed GitHub Pages site does not, so
-    Archive and Delete cannot work there. The repo's standing rule for that gap
-    (`shell.js:consider`, `deck-view.js:130`) is ABSENT, never
-    present-and-broken: a disabled Delete button on a page with no server is a
-    promise the page cannot keep, and a live-looking one is worse.
-
-    `viz_server` is a plain static server with no `/api`, which is exactly the
-    deployed shape — so this asserts the real condition rather than a stub of it.
-    """
-    page = _workbench(browser, viz_server, [
-        _deck("alpha", deletable=True, undeletable_because=[]),
-        _deck("beta", status=["retired", "RETIRED", "..."]),
-    ])
-    try:
-        assert page.eval_on_selector_all("[data-act]", "els => els.length") == 0
-        text = page.text_content("#racks")
-        for word in ("Archive</button>", "Delete", "Restore"):
-            assert word not in page.inner_html("#racks"), word
-        # ...and the page is otherwise entirely itself.
-        assert "ALPHA" in text and "BETA" in text
-    finally:
-        page.close()
-
-
-def test_the_workbench_splits_locked_from_the_bench(browser, viz_server):
-    """The split IS the page. A deck that exists only as JSON and a deck you can
-    put on a table are different objects, and the old picker — one line of text
-    links — could not tell you which was which."""
-    page = _workbench(browser, viz_server, [
-        _deck("sleeved", locked=True,
-              paper={"version": 6, "in_sync": True, "versions_behind": 0, "drift": None}),
+        _deck("sleeved", locked=True, paper=PAPER),
         _deck("onbench"),
         _deck("dead", status=["broken-down", "BROKEN DOWN FOR PARTS", "…"]),
     ])
     try:
-        heads = page.eval_on_selector_all(
-            ".wb-rack h2", "els => els.map(e => e.textContent.trim().split(' ')[0])")
-        assert heads == ["Sleeved", "On", "Archive"], heads
-        racks = page.eval_on_selector_all(
-            ".wb-rack", "els => els.map(e => e.querySelectorAll('.wb-card').length)")
-        assert racks == [1, 1, 1], racks
-        # INDEXED, not `:first-of-type` — that pseudo-class is per ELEMENT TYPE,
-        # and the archive is a <details> while the others are <section>, so it
-        # matched the first of each and quietly returned two racks' cards.
-        assert page.eval_on_selector_all(
-            ".wb-rack", "els => [...els[0].querySelectorAll('.wb-card h3')]"
-                        ".map(e => e.textContent)") == ["SLEEVED"]
+        assert page.evaluate(SHELVES) == {"The fleet": ["sleeved"], "On the bench": ["onbench"],
+                                          "Archive": ["dead"]}
+        # every deck is in exactly one place
+        assert page.locator("tr.fl-row").count() == 3
+        assert page.errors == []
+    finally:
+        page.close()
+
+
+def test_a_dead_deck_is_archived_even_when_it_still_holds_a_paper_lock(browser, viz_server):
+    """`deck_versions.json` is authored: a hand edit can leave a lock on a broken-down
+    deck, and the fleet must not name a box of nothing. Revert `render`'s filter order
+    (lock before status) and this fails."""
+    page = _workbench(browser, viz_server, [
+        _deck("zombie", locked=True, paper=dict(PAPER, release="v2.0.0"),
+              status=["broken-down", "BROKEN DOWN FOR PARTS", "..."]),
+    ])
+    try:
+        assert page.evaluate(SHELVES) == {"The fleet": [], "Archive": ["zombie"]}
+        # the contradiction is shown, not dropped
+        assert "v2.0.0" in page.text_content("tr.fl-row[data-slug=zombie] .fl-ver")
     finally:
         page.close()
 
 
 def test_an_unresolvable_lock_is_not_reported_as_in_sync(browser, viz_server):
-    """`in_sync` is tri-state — true, false, or null when the lock names a version
-    git no longer carries. Null must not read as fine."""
+    """`in_sync` is tri-state; null (the lock names a version git lacks) must not read as fine."""
     page = _workbench(browser, viz_server, [
-        _deck("ghost", locked=True,
-              paper={"version": 9, "in_sync": None, "unresolved": True, "drift": None}),
+        _deck("ghost", locked=True, paper={"version": 9, "in_sync": None, "unresolved": True, "drift": None}),
+        _deck("fine", locked=True, paper=PAPER),
     ])
     try:
-        stamp = page.text_content(".wb-stamp")
-        assert "not in git" in stamp, stamp
-        # AND NO PIN. The pin asserts this exact 99 is in sleeves and level with
-        # the repo; a lock naming a version git cannot find has not established
-        # the second half, so it must not wear the glyph that claims both.
-        assert page.eval_on_selector_all(".wb-stamp.is-ok", "els => els.length") == 0
-        assert page.eval_on_selector_all(".wb-pin", "els => els.length") == 0
+        warn = page.eval_on_selector_all(
+            "tr.fl-row", "rows => rows.map(r => [r.dataset.slug, !!r.querySelector('.fl-ver.is-warn')])")
+        assert dict(warn) == {"ghost": True, "fine": False}, warn
     finally:
         page.close()
 
 
-def test_the_fleet_sort_is_in_the_url_so_it_can_be_sent(browser, viz_server):
-    """A view worth reaching twice is worth addressing.
-
-    Same reason `?deck=` and `?mode=` are params on the map. `replaceState`,
-    not `pushState` — flipping a sort is not a navigation and must not stack
-    up in the back button.
-    """
-    page = _workbench(browser, viz_server, [_deck("alpha", has={"page": True})])
+def test_the_gate_and_outcome_carry_their_interval_and_an_absent_one_is_never_zero(browser, viz_server):
+    infos = {
+        "measured": {"kpis": {
+            "gate": {"name": "the gate", "row": "g", "rate": 0.4168, "ci95": [0.4072, 0.4265], "n": 10000},
+            "outcome": {"name": "the win", "row": "killed by T10", "absent": "not in this reading"},
+            "stale_model": True, "stale_list": False}},
+        "unprofiled": {},
+    }
+    page = _workbench(browser, viz_server, [_deck("measured", locked=True, paper=PAPER),
+                                            _deck("unprofiled", locked=True, paper=PAPER)], infos=infos)
     try:
-        page.click('[data-view="table"]')
-        page.click('[data-sort="analysis"]')
-        page.wait_for_function("() => location.search.includes('sort=analysis')")
-        url = page.evaluate("location.search")
-        assert "view=table" in url and "sort=analysis" in url, url
-        # and it survives a reload, which is what "can be sent" means
-        page.reload()
-        page.wait_for_selector(".wb-table")
-        assert page.eval_on_selector('[data-sort="analysis"]',
-                                     "e => e.className").find("is-on") >= 0
+        cells = page.eval_on_selector_all("tr.fl-row", """rows => Object.fromEntries(rows.map(r =>
+            [r.dataset.slug, [...r.querySelectorAll('td')].slice(3, 5).map(td => td.textContent.trim())]))""")
+        gate, outcome = cells["measured"]
+        assert gate.startswith("42%") and "41" in gate and "43" in gate, gate
+        assert outcome == "absent", outcome
+        assert all("%" not in c for c in cells["unprofiled"]), cells["unprofiled"]
+        # a reading on an older model is marked, not hidden
+        assert page.locator("tr.fl-row[data-slug=measured] .fl-kpi.is-stale").count() == 1
+        assert page.errors == []
+    finally:
+        page.close()
+
+
+def test_branches_are_dots_hollow_for_open_filled_for_proposed_and_decided_ones_absent(browser, viz_server):
+    info = {"branches": [
+        {"name": "open-one", "state": "OPEN", "why": "a test"},
+        {"name": "staged", "state": "PROPOSED as v1.3.0"},
+        {"name": "done", "state": "MERGED"},
+        {"name": "nope", "state": "REJECTED"},
+    ]}
+    page = _workbench(browser, viz_server, [_deck("alpha", locked=True, paper=PAPER)], infos={"alpha": info})
+    try:
+        dots = page.eval_on_selector_all(".fl-dot", """els => els.map(a =>
+            [new URL(a.href).searchParams.get('branch'), a.classList.contains('is-stage')])""")
+        assert dots == [["open-one", False], ["staged", True]], dots
+    finally:
+        page.close()
+
+
+def test_a_click_opens_the_drawer_under_its_row_and_a_second_click_closes_it(browser, viz_server):
+    info = {"lead": "Alpha drains the table.", "record": {"games": 3, "win": 2, "loss": 1},
+            "branches": [{"name": "open-one", "state": "OPEN", "why": "faster"}]}
+    page = _workbench(browser, viz_server, [_deck("alpha", locked=True, paper=PAPER),
+                                            _deck("beta", locked=True, paper=PAPER)], infos={"alpha": info})
+    try:
+        page.click("tr.fl-row[data-slug=alpha] td:nth-child(3)")
+        drawer = page.locator("tr.fl-drawer")
+        assert drawer.count() == 1 and drawer.get_attribute("data-for") == "alpha"
+        assert page.evaluate("document.querySelector('tr.fl-row[data-slug=alpha]').nextElementSibling"
+                             ".classList.contains('fl-drawer')")
+        assert "Alpha drains the table." in drawer.inner_text()
+        assert drawer.locator("a[href*='branch=open-one']").count() == 1
+        page.click("tr.fl-row[data-slug=alpha] td:nth-child(3)")
+        assert page.locator("tr.fl-drawer").count() == 0
+        # a link in the row goes where it says and does not open the drawer
+        assert page.get_attribute("tr.fl-row[data-slug=beta] a.fl-name", "href") == "deck.html?deck=beta"
+    finally:
+        page.close()
+
+
+def test_the_bracket_warns_when_the_floor_outgrew_the_target_and_an_old_ladder_rating_is_marked(browser, viz_server):
+    infos = {"over": {"bracket": {"target": 3, "floor": 4, "floor_name": "High-Power", "within_target": False}},
+             "fine": {"bracket": {"target": 3, "floor": 3, "floor_name": "Clash", "within_target": True}}}
+    ratings = {"over": {"grade": "B", "bracket": {"key": 3, "floor_name": "Upgraded"}},
+               "fine": {"grade": "A", "bracket": {"key": 3, "floor_name": "Clash"}}}
+    page = _workbench(browser, viz_server, [_deck("over", locked=True, paper=PAPER),
+                                            _deck("fine", locked=True, paper=PAPER)], infos=infos, ratings=ratings)
+    try:
+        got = page.eval_on_selector_all("tr.fl-row", """rows => Object.fromEntries(rows.map(r => [r.dataset.slug, {
+            warn: !!r.querySelector('.mm-bracket.is-warn'), old: !!r.querySelector('.mm-rating.is-old')}]))""")
+        assert got == {"over": {"warn": True, "old": True}, "fine": {"warn": False, "old": False}}, got
+    finally:
+        page.close()
+
+
+def test_the_fleet_controls_are_absent_without_a_local_server(browser, viz_server):
+    """Archive and Delete need `manamap serve`; on a static server they are absent, never
+    present-and-broken. `viz_server` has no `/api`, the deployed shape."""
+    page = _workbench(browser, viz_server, [
+        _deck("alpha", locked=True, paper=PAPER, deletable=True, undeletable_because=[]),
+    ])
+    try:
+        page.click("tr.fl-row[data-slug=alpha] td:nth-child(3)")
+        page.wait_for_selector("tr.fl-drawer")
+        assert page.eval_on_selector_all("[data-act]", "els => els.length") == 0
     finally:
         page.close()

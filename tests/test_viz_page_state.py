@@ -54,7 +54,7 @@ def test_with_no_server_the_deck_page_names_its_deck_and_posts_nothing(browser, 
 
 
 @pytest.mark.parametrize("path, expect", [
-    ("workbench.html?view=table&sort=played", {"page": "workbench", "view": "table"}),
+    ("workbench.html", {"page": "workbench", "view": "fleet"}),
     (f"branch.html?deck={SLUG}&branch=nope", {"page": "branch", "deck": SLUG, "branch": "nope"}),
     ("library.html", {"page": "library"}),
     ("spaces.html", {"page": "spaces", "view": "identity"}),

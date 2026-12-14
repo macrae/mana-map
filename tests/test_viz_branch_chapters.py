@@ -64,22 +64,21 @@ def test_a_deep_link_opens_its_fold_and_no_other(browser, viz_server, bench):
         page.close()
 
 
-def test_the_workbench_card_is_a_way_in_and_its_branch_row_carries_the_call(browser, viz_server, bench):
-    """The card is not a summary: the Context's first sentence is the title's tooltip and
-    no paragraph, and each open branch is one line that carries its call."""
+def test_the_workbench_row_opens_to_the_lead_and_each_open_branch(browser, viz_server, bench):
+    """The row is a way in: its drawer leads with the Context's first sentence and lists
+    each open branch once, linked to the branch page."""
     info = json.loads((bench / "decks" / SLUG / "info.json").read_text())
     assert info["lead"], "the fixture deck has a Context, so it has a lead"
     page = open_page(browser, viz_server, "workbench.html", data=bench)
     try:
-        page.wait_for_selector(".wb-card", timeout=20000)
-        card = page.locator(f".wb-card:has(a.wb-title[href='deck.html?deck={SLUG}'])").first
-        assert card.locator("a.wb-title").get_attribute("title") == info["lead"]
-        assert card.locator("p").count() == 0, "a paragraph is back on the card"
-        # The open branches are their own rack above the cards: the bench has exactly one.
-        rows = page.locator(".wb-branchlist .wb-branch-row")
-        assert rows.count() == 1
-        assert rows.first.locator(f"a[href*='branch={BRANCH}']").count() == 1
-        assert rows.first.locator(".wb-br-call").count() == 1
+        row = f"tr.fl-row[data-slug='{SLUG}']"
+        page.wait_for_selector(row, state="attached", timeout=20000)
+        page.evaluate("document.querySelectorAll('#racks details').forEach(d => d.open = true)")
+        assert page.locator(f"{row} .fl-dot[href*='branch={BRANCH}']").count() == 1
+        page.click(f"{row} td:nth-child(3)")
+        drawer = page.locator(f"tr.fl-drawer[data-for='{SLUG}']")
+        assert drawer.locator(".fl-lead").inner_text() == info["lead"]
+        assert drawer.locator(f".fl-brlist a[href*='branch={BRANCH}']").count() == 1
         assert page.errors == []
     finally:
         page.close()

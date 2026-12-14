@@ -17,10 +17,9 @@ directory and, between the families, nothing else:
 - **`index.html` — the card map.** One renderer: `<canvas>` + d3 v7 throughout, the atlas
   via `js/render/canvas.js` and the graph modes via `js/force.js`. Plotly is gone. Dark theme
   (#1a1a2e background, #c4a747 gold accents), styles in `css/mana-map.css`.
-- **`workbench.html` — the landing page.** A short "needs attention"
-  list, the open branches one line each, then every deck as a card racked by whether it is
-  sleeved, on the bench or history; or one fleet table with five sorts. Reads every deck's
-  `info.json`.
+- **`workbench.html` — the landing page, the fleet.** One row per sleeved deck (version,
+  bracket, ★, gate and outcome with intervals, branch dots, links), a drawer one click down,
+  the other decks folded below. Reads every deck's `info.json`.
 - **`deck.html` — the deck dossier.** One deck, one screen. The Deck Context leads it (`context-md.js`).
 - **`branch.html` — the branch workbench.** One candidate 99, read in the order a decision is made:
   the profile (grouped rows, with the guard and the rule's word under them), what it cannot
@@ -205,7 +204,7 @@ python -m http.server 8000
 | `viz/css/tokens.css` | The design tokens (ported from the magazine renderer before it was deleted) in a dark register (1,230 lines). Shared by `deck.html`, `workbench.html`, `branch.html` AND `spaces.html` |
 | `viz/js/deck-view.js` | The dossier (~2,300 lines). IIFE; exposes `window.Deck` for the server verbs, no `MM` dependency |
 | `viz/js/context-md.js` | The Deck Context renderer (PRD v2): CONTEXT.md's markdown subset, escaped, card links as `a.cardref`, and the Cards-by-role filter. `window.ContextMD`; loaded before `deck-view.js` |
-| `viz/workbench.html` | **The landing page**: racks + fleet table over every deck's `info.json` |
+| `viz/workbench.html` | **The landing page**: the fleet, one row per deck, over every deck's `info.json` |
 | `viz/js/workbench.js` | The landing page (~807 lines). IIFE; no globals, no `MM` dependency — same shape as `deck-view.js` |
 | `viz/branch.html` | Branch shell: the objective mount and the panel grid |
 | `viz/js/branch-view.js` | The branch workbench (~856 lines). IIFE; exposes `window.Branch` for the browser suite |
@@ -1518,7 +1517,7 @@ except once, from the pilot's own browser, in Discover. Three surfaces:
   is shown in a `<pre>` instead and no tab opens.
 - **A recorded link** (`deck-link` → `links.json` → the manifest's `links`, present only
   when the file exists; `MANIFEST_VERSION` 8) shows as a small "Moxfield ↗" on the
-  deck page's cover (`a.cov-moxfield`) and on the workbench card (`a.wb-moxfield`).
+  deck page's cover (`a.cov-moxfield`) and in the workbench row's drawer (`a.wb-moxfield`).
   Both pages check the URL against `deck_link`'s pattern themselves before writing an
   href, because an href is where a bad string becomes a live `javascript:` link.
 - **Discover's import box** (`#dcImport`): a pasted `https://(www.)moxfield.com/decks/<id>`
@@ -1532,72 +1531,32 @@ except once, from the pilot's own browser, in Discover. Three surfaces:
   and paste the text here." No retry, and never through `manamap serve`: a server-side
   request is exactly what Moxfield refuses, and only the pilot's browser has a chance.
 
-## The workbench (`workbench.html`) — the landing page
+## The workbench (`workbench.html`) — the fleet (2026-12-14)
 
-The front door for a **pilot**, as `index.html` is the front door for the corpus. It
-fetches every deck's `info.json` from the manifest (N+1 requests, no new artifact) and
-answers one question: *which deck should I spend tonight on?*
+The front door for a **pilot** (FLEET-1..5 of the next-phase requirements,
+`docs/plans/workbench-next-phase-eng-2026-12.md`). One table, **one row per sleeved deck**:
+name and commander, the prod version (the release in the sleeves, amber when the working
+list has drifted or the lock names a version git lacks), the bracket badge (the target, with
+the floor beside it in red when the contents outgrew it), the ★ grade (greyed when it was
+written on the bracket ladder before 2026-12-14), **the gate and the outcome it sets up**,
+each as a rate with its 95% interval, the live branches as dots (hollow: open, the dev
+stage; filled: proposed for a version, the stage), and links to the map, the Context and
+the goldfish page. The bench, brewing, teaching and archived decks fold below as the same
+rows under a count; a deck is in exactly one place.
 
-**Lighter since 2026-12-10** (the pilot: "too much text, too hard to parse"; about 1,800
-words on the page became about 570). Top to bottom in the racks view:
+**A click on a row opens a drawer under it**: the Context's first sentence (`info.lead`),
+the record, the next step, every live branch with its why, the Moxfield / DeckCheck links,
+and (with a local server) Archive / Restore / Delete.
 
-1. **Needs attention**: one line each, the deck, the thing, the command that settles it.
-   Two sources, neither computed on the page: a version accepted and not merged
-   (`info.json`), and the findings from `/api/diagnostics` (local only). Six lines at most;
-   the rest are a link to the Jarvis page. Absent when there is nothing.
-2. **Open branches**: one line each (`BranchRows.row(…, {compact: true})`): deck, the branch
-   in Jarvis's words, state, the call. The blurb is the row's tooltip.
-3. **The racks of cards**: art, name, version stamp, one row of chips, and an "N branches"
-   chip. `info.lead` is the title's tooltip; a rack's blurb is its heading's tooltip. No
-   paragraph on a card (a test holds that). The "Accepted, not merged" rack is gone: those
-   are lines in Needs attention, and the chip still marks the deck's card.
+The gate and outcome are `info.json`'s `kpis` block (`deck_info._kpis`, read off
+`experiments.dashboard`, the goldfish page's own reading): the primary KPI and the
+secondary it `sets_up`. A deck with no declared profile has no block and draws a dash; a
+figure the reading lacks draws "absent" with its reason in the title, never 0; a reading
+on an older model or list is marked. The page computes nothing.
 
-Two views over the same payload, toggled and carried in the URL
-(`?view=table&sort=played`, written with `history.replaceState` so a sorted view is
-linkable and the back button is not filled with noise):
-
-- **Racks**, in render order: a **drafts** rail, then *Accepted, not merged* (a branch
-  proposed as the deck's next version and not yet merged — a deck appears here AND in its
-  own rack), *Sleeved* (built in paper, playable tonight), *On the bench* (lists, build plans
-  and decks under research), *Brewing* (fresh builds optimised for throughput, not
-  rigour) and *Archive* (broken down, superseded, retired, or put down — kept readable).
-- **The fleet table** is one row per deck across record, stages, evidence, table and
-  open work, sorted **five** ways (`workbench.SORTS`): *recently played*, *needs game
-  logs*, *needs analysis*, *accepted, not merged*, *optimisations identified*. Every sort
-  maps to a predicate `deck_info._next` already computes — the page adds no judgement of
-  its own.
-
-**`info.next[0]` is the last column and gets its OWN full-width row.** As a cell it
-broke the table: every other column is `nowrap`, so their widths summed past 100% and
-the browser pushed the whole thing behind a horizontal scrollbar. It is a sentence, not
-a cell, and the fix was to stop treating it as one.
-
-**Three labelled links per card — MANUAL · DOSSIER · ON THE MAP — and no whole-card hit
-target.** The card used to be one `<a>` to the dossier with a small separate manual
-link, which is the interaction bug this repo already fixed once in the atlas: *a
-control that opens two different things depending on where you click*. Every
-destination is now named. `ON THE MAP` is `index.html?deck=<slug>`, the documented
-inbound contract that lands in Build with the deck loaded.
-
-**The bug worth remembering**: the games/record chip read `info.status.games`, and
-`deck-info` writes the games under **`info.record`** — `info.status` is the stage-count
-block. The chip had never rendered once, on any deck, so two decks with logged games
-looked identical to nine without. It survived because a missing chip is invisible; a
-wrong chip would have been reported in a day.
-
-`workbench.js` shares `deck-view.js`'s shape deliberately: an IIFE that exports nothing,
-depends on no `MM`, and reads only committed artifacts. Neither page loads the map.
-
-**The workbench's Teaching rack (2026-11-03).** A manifest entry with `purpose: "teaching"` sits on
-its own rack under Sleeved, and in no other rack or the Fleet table, whatever its rung or lock.
-
-**The card leads with the deck in one sentence and its latest call (2026-11-22).**
-`info.lead` is the Context Summary's first sentence with its links flattened
-(`deck_info._lead`), drawn under the commander line before any chip; `info.studies[0]` —
-the call, who decided, the branch — follows the chips. The sim, experiment and question
-count chips are gone from the card (instruments' tallies, not the deck; the fleet table
-still carries the runs). Every branch row (`BranchRows.row`, shared with Build) carries
-its study's call and leads its links with `#study`. `tests/test_viz_branch_chapters.py`.
+It replaced (2026-12-14) the "needs attention" list, the open-branches rack, the racks of
+cards and the five-sort fleet table: the same deck appeared three times over. The nightly
+findings stay on the Jarvis board.
 
 ## The branch page (`branch.html`) — four chapters, the call first (2026-11-22)
 

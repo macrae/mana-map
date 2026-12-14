@@ -753,6 +753,8 @@ def compose(slug, verify=False, ladder=True, today=None):
         "handbook": _handbook(slug, base, vdoc),
         # THE DECK IN ONE SENTENCE, from the Context's Summary (the workbench card's lead).
         "lead": _lead(base),
+        # THE GATE AND THE OUTCOME, for the fleet row (2026-12-14).
+        "kpis": _kpis(slug),
         # THE VITALS. Composed like everything else here; `diagnose --write` owns
         # the figures. It is not a lifecycle stage for the same reason `sim` is
         # not — optional, and adding one would mark twelve decks newly incomplete.
@@ -987,6 +989,42 @@ def _experiments(slug):
         "differs": w.get("excludes_zero"),
         "minimum_detectable_difference": power.get("minimum_detectable_difference"),
         "reading": d["delta"]["reading"]}}
+
+
+def _kpis(slug):
+    """THE FLEET ROW'S TWO FIGURES (2026-12-14, MEAS-1/2): the deck's declared gate and
+    the outcome it sets up, each with its interval, from the goldfish page's own read
+    (`experiments.dashboard`). None for a deck that declares no profile. A figure the
+    reading lacks is absent with its reason, never 0; `stale_model` / `stale_list` say
+    when the reading is older than the model or the list."""
+    from manamap.pilot import experiments
+
+    try:
+        d = experiments.dashboard(slug)
+    except Exception:                       # noqa: BLE001 — a page row, never a crash
+        return None
+    kpis = (d or {}).get("kpis") or []
+    gate = next((k for k in kpis if k.get("tier") == "primary"), None)
+    if not gate:
+        return None
+    win_row = (gate.get("sets_up") or {}).get("win")
+    outcome = next((k for k in kpis if k.get("tier") == "secondary" and k.get("row") == win_row), None) \
+        or next((k for k in kpis if k.get("tier") == "secondary"), None)
+
+    def cell(k):
+        if not k:
+            return None
+        out = {key: k.get(key) for key in ("name", "row", "turn", "better_is", "unit")}
+        if k.get("rate") is None:
+            out["absent"] = k.get("absent") or "not in the reading"
+        else:
+            out.update(rate=k["rate"], ci95=k.get("ci95"), n=k.get("n"))
+        return out
+
+    reading = d.get("reading") or {}
+    return {"gate": cell(gate), "outcome": cell(outcome),
+            "stale_model": bool(reading.get("stale_model")),
+            "stale_list": bool(reading.get("stale_list"))}
 
 
 def _gates(slug, promote_mod):

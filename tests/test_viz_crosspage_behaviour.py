@@ -13,33 +13,21 @@ from kit.browser import deck_row as _deck, open_page
 pytestmark = pytest.mark.browser
 
 
-def test_every_card_offers_all_three_destinations_by_name(browser, viz_server):
-    """Three named links, and NOTHING implicit.
-
-    The card used to be one big invisible link to the dossier. The rule behind
-    that — "a card that opens two different things depending on where you click
-    is the interaction bug the atlas already fixed once" — is obeyed here by
-    deleting the invisible target rather than adding a second one.
-
-    `deck.html?deck=<slug>` and `map.html?deck=<slug>` (on to the viewer) are both inbound
-    contracts other surfaces already rely on: the dossier deep-links from every
-    manual, and the map reads `?deck=` on entry to land in Build with the deck
-    loaded rather than on an unfiltered 34,890-card atlas.
-    """
+def test_every_row_offers_its_destinations_by_name(browser, viz_server):
+    """Named links, and the deck's name is the link to its page — no hidden hit area.
+    `deck.html?deck=`, `map.html?deck=` and `goldfish.html?deck=` are inbound contracts."""
     page = open_page(browser, viz_server, "workbench.html",
                      decks=[_deck("alpha", has={"page": True})],
                      files={("alpha", "info.json"): {}})
     try:
+        page.wait_for_selector("tr.fl-row", state="attached", timeout=15000)
         hrefs = page.eval_on_selector_all(
-            ".wb-links a", "els => els.map(e => e.getAttribute('href'))")
-        assert hrefs == ["map.html?deck=alpha", "goldfish.html?deck=alpha"], hrefs
-        # The title is the deck page (PRD v2: the Deck Context leads it; it was the
-        # Pilot's Manual until 2026-10-07) — a LABELLED link, not a hidden hit area.
-        assert page.get_attribute(".wb-title", "href") == "deck.html?deck=alpha"
-        assert page.query_selector_all(".wb-hit") == []
+            ".fl-links a", "els => els.map(e => e.getAttribute('href'))")
+        assert hrefs == ["map.html?deck=alpha", "deck.html?deck=alpha#panel-context",
+                         "goldfish.html?deck=alpha"], hrefs
+        assert page.get_attribute("a.fl-name", "href") == "deck.html?deck=alpha"
     finally:
         page.close()
-
 
 def _shell_page(browser, viz_server, path):
     return open_page(browser, viz_server, path.replace("/viz/", "", 1),

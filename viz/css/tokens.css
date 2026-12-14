@@ -1717,3 +1717,55 @@ h1, h2, h3 { letter-spacing: 0.02em; }
 .wb-branch-row.is-compact .wb-br-deck { font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--phosphor); text-decoration: none; min-width: 150px; }
 .wb-br-call { text-align: right; font-family: var(--mono); font-size: 11px; color: var(--ink-soft); }
 a.wb-chip.wb-branch-n { text-decoration: none; color: var(--teal); }
+
+/* ── The fleet (2026-12-14, FLEET-1..5): one row per deck, a drawer one click down ──
+ * The map's language: black, hairline rules, mono labels, one accent (phosphor). No
+ * textures; badges are one component (`.mm-badge`) wherever a page draws one. */
+.mm-badge { display: inline-block; font-family: var(--mono); font-size: 10px; letter-spacing: .12em;
+  text-transform: uppercase; padding: 2px 7px; border: 1px solid var(--rule); border-radius: 999px;
+  color: var(--ink); white-space: nowrap; line-height: 1.5; }
+.mm-badge.mm-bracket { border-color: rgba(227, 197, 107, .45); color: var(--phosphor); }
+.mm-badge.mm-rating { color: var(--teal); border-color: rgba(111, 208, 200, .4); }
+.mm-badge.is-warn { color: var(--power-red); border-color: rgba(229, 88, 79, .55); }
+.mm-badge.is-old { opacity: .45; }
+.fl-fleet h2, .fl-fold summary { font-family: var(--mono); font-size: 11px; letter-spacing: .2em;
+  text-transform: uppercase; color: var(--ink-soft); font-weight: 400; margin: 18px 0 8px; }
+.fl-count { color: var(--phosphor); margin-left: 6px; }
+.fl-fold { margin-top: 6px; border-top: 1px solid var(--rule); }
+.fl-fold summary { cursor: pointer; list-style: none; margin: 10px 0; }
+.fl-fold summary::before { content: "\25B8  "; }
+.fl-fold[open] summary::before { content: "\25BE  "; }
+.fl-wrap { overflow-x: auto; }
+.fl-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.fl-table thead th { font-family: var(--mono); font-size: 9.5px; letter-spacing: .18em; text-transform: uppercase;
+  color: var(--ink-soft); font-weight: 400; text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--rule); }
+.fl-row { border-top: 1px solid var(--rule); cursor: pointer; height: 38px; }
+.fl-row:hover, .fl-row.is-open { background: rgba(227, 197, 107, .05); }
+.fl-row:focus { outline: 1px solid rgba(227, 197, 107, .45); outline-offset: -1px; }
+.fl-row.is-dead { opacity: .55; }
+.fl-row th, .fl-row td { padding: 6px 10px; text-align: left; vertical-align: middle; white-space: nowrap; font-weight: 400; }
+.fl-name { color: var(--ink); text-decoration: none; font-family: var(--mono); font-size: 12.5px; letter-spacing: .04em; }
+.fl-name:hover { color: var(--phosphor); }
+.fl-sub { display: block; font-size: 11px; color: var(--ink-soft); max-width: 30ch; overflow: hidden; text-overflow: ellipsis; }
+.fl-ver { font-family: var(--mono); font-size: 11.5px; color: var(--ink); }
+.fl-ver.is-warn, .fl-warn { color: var(--power-red); }
+.fl-kpi { font-family: var(--mono); font-size: 12.5px; color: var(--ink); }
+.fl-kpi.is-stale { color: var(--ink-soft); }
+.fl-kpi.is-stale::after { content: " \25CC"; color: var(--power-red); }
+.fl-ci { color: var(--ink-soft); font-size: 10.5px; }
+.fl-none { color: var(--faint); font-family: var(--mono); font-size: 11px; }
+.fl-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px;
+  border: 1.5px solid var(--phosphor); vertical-align: middle; }
+.fl-dot.is-stage { background: var(--phosphor); }
+.fl-more { font-family: var(--mono); font-size: 10px; color: var(--ink-soft); }
+.fl-links a { font-family: var(--mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--ink-soft); text-decoration: none; margin-right: 8px; }
+.fl-links a:hover { color: var(--phosphor); }
+.fl-drawer td { padding: 4px 10px 14px 22px; border-left: 2px solid var(--phosphor); background: rgba(227, 197, 107, .03); }
+.fl-drawer p { margin: 6px 0; max-width: 90ch; }
+.fl-lead { color: var(--ink); font-size: 13.5px; }
+.fl-facts, .fl-next, .fl-why { color: var(--ink-soft); font-size: 12px; }
+.fl-brlist { margin: 6px 0; padding-left: 1.1em; font-size: 12.5px; }
+.fl-brlist li { margin: 3px 0; }
+.fl-brlist a { color: var(--phosphor); text-decoration: none; font-family: var(--mono); }
+.fl-empty { color: var(--ink-soft); }

@@ -48,15 +48,15 @@ def test_the_deck_page_says_not_measured_and_offers_nothing_to_run(browser, viz_
         page.close()
 
 
-def test_the_workbench_shows_the_deck_under_its_own_art(browser, viz_server, bench):
+def test_the_workbench_names_a_sixty_card_deck_by_its_format(browser, viz_server, bench):
+    """A deck with no commander leads its row with its format, the way a commander
+    identifies a Commander deck."""
     page = open_page(browser, viz_server, "workbench.html", data=bench)
     try:
-        title = f".wb-card a.wb-title[href='deck.html?deck={SIXTY}']"
-        page.wait_for_selector(title, state="attached", timeout=15000)
-        art = page.evaluate("""sel => {
-            const card = document.querySelector(sel).closest('.wb-card');
-            return (card.querySelector('img.wb-art') || {}).src || null; }""", title)
-        assert art == _entry(bench)["image"]
+        row = f"tr.fl-row[data-slug='{SIXTY}']"
+        page.wait_for_selector(row, state="attached", timeout=15000)
+        sub = page.eval_on_selector(row + " .fl-sub", "e => e.textContent")
+        assert "60 cards" in sub, sub
         assert page.errors == []
     finally:
         page.close()

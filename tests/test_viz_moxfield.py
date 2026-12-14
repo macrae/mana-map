@@ -182,22 +182,18 @@ def test_a_deckcheck_link_sits_beside_moxfields(browser, viz_server, bench):
 # ── the workbench ────────────────────────────────────────────────────────────
 
 @pytest.mark.parametrize("service, url", [("moxfield", MOX_URL), ("deckcheck", DC_URL)])
-def test_the_workbench_card_carries_the_decks_link(browser, viz_server, bench, service, url):
-    """The link is on the card of the deck that recorded it, and on no other card."""
+def test_the_workbench_drawer_carries_the_decks_link(browser, viz_server, bench, service, url):
+    """The link is in the drawer of the deck that recorded it, and nowhere else."""
     page = open_page(browser, viz_server, "workbench.html", data=bench,
                      files={INDEX: _manifest(bench, **{service: url})})
-    title = f".wb-card a.wb-title[href='deck.html?deck={SLUG}']"
     try:
-        page.wait_for_selector(title, state="attached")
-        got = page.evaluate("""([title, cls]) => {
-            const card = document.querySelector(title).closest('.wb-card');
-            const a = card.querySelector('a.' + cls);
-            const links = [...document.querySelectorAll('a.wb-moxfield, a.wb-deckcheck')];
-            return { href: a && a.getAttribute('href'),
-                     elsewhere: links.filter(l => !l.closest('.wb-card').querySelector(title)).length,
-                     kinds: [...new Set(links.map(l => l.className.match(/wb-(moxfield|deckcheck)/)[1]))] };
-        }""", [title, f"wb-{service}"])
-        assert got == {"href": url, "elsewhere": 0, "kinds": [service]}, got
+        page.wait_for_selector(f"tr.fl-row[data-slug='{SLUG}']", state="attached")
+        page.evaluate("document.querySelectorAll('#racks details').forEach(d => d.open = true)")
+        for slug in page.eval_on_selector_all("tr.fl-row", "rs => rs.map(r => r.dataset.slug)"):
+            page.click(f"tr.fl-row[data-slug='{slug}'] td:nth-child(3)")
+        got = page.evaluate("""cls => [...document.querySelectorAll('a.wb-moxfield, a.wb-deckcheck')].map(a =>
+            [a.closest('tr.fl-drawer').dataset.for, a.className, a.getAttribute('href')])""", f"wb-{service}")
+        assert got == [[SLUG, f"wb-{service}", url]], got
         assert page.errors == []
     finally:
         page.close()

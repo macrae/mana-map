@@ -2917,6 +2917,36 @@
     }
   },
   "lead": "Zada is a red goblin deck that wins by making a wide board and then pointing one cheap spell at Zada, Hedron Grinder.",
+  "kpis": {
+    "gate": {
+      "name": "the gate: goblins out and Zada castable",
+      "row": "the deck's own gate",
+      "turn": null,
+      "better_is": "higher",
+      "unit": "rate",
+      "rate": 0.4401,
+      "ci95": [
+        0.4304,
+        0.4499
+      ],
+      "n": 10000
+    },
+    "outcome": {
+      "name": "the win it sets up",
+      "row": "killed by T8",
+      "turn": "8",
+      "better_is": "higher",
+      "unit": "rate",
+      "rate": 0.4816,
+      "ci95": [
+        0.4718,
+        0.4914
+      ],
+      "n": 10000
+    },
+    "stale_model": true,
+    "stale_list": false
+  },
   "diagnostic": {
     "harness": {
       "version": 2,
