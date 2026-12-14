@@ -76,7 +76,7 @@ and D-2 is explicit that "nothing gets deleted before its useful capability has
 a new home". They are recorded here as *never spawned by a skill* and left in
 place; retiring them is a decision, not a cleanup.
 
-## Skills — 29 in `.claude/skills/`
+## Skills — 30 in `.claude/skills/`
 
 Deck-facing, and the ones a consolidation has to re-home:
 
@@ -87,6 +87,7 @@ Deck-facing, and the ones a consolidation has to re-home:
 | `diagnose-deck` | deck-doctor ⇄ deck-skeptic | |
 | `goldfish-read` | goldfish-reader ⇄ goldfish-read-skeptic | the goldfish page's commentary (2026-12-12): `goldfish-read` (findings) → reader → `merge-goldfish-read` (refuses a number that is not a cited finding's) → skeptic → `--verifier` → at most two revisions → `validate-goldfish-read`; on Sean's word only |
 | `rate-deck` | deck-rater ⇄ rating-skeptic | the rating loop (2026-10-18): the scorecard first, the judgment merged and validated, the skeptic, `cache-record` last; `rate-fleet` runs it over every live Commander deck and settles the ranks |
+| `build-pile` | strategist, rules-question, data-analyst, card-scout, card-judge | a DEV branch's pile from its hypothesis (2026-12-14): angles (job, phrasings, seed, incumbent, the row it should move), at most two questions, one scout per angle (oracle, keyword features, the ability embedding), one judge, then `deck-branch pile --pile-json` writes the better and situational cards with angle, reason, incumbent and verdict. Never stages |
 | `branch-loop` | card-scout, card-judge | an OPEN branch carried round by round (2026-12-09, roadmap 4.1–4.3, 4.6, 4.8): hunt from the intent, the KPIs that fell, `upgrades` (outclassed inside the list) and `deck-combos` near misses → judge → `lane` → pitch the case for and against → stage only on the pilot's yes → `net-change` → `deck-branch round` (FIX / CLEAR WIN / FLAT, and the stopping rule: six rounds, or KPIs unmoved by their MDE for two). Never merges |
 | `outclassed-drain` | outclassed-checker | the outclassed-by queue drained N pairs at a time (2026-12-09, Epic 5): `outclassed next --json` (decks under construction first) → the checker in batches of five → `outclassed record` (fails kept, never rechecked) → `outclassed export` → `validate-outclassed`. Spends tokens: on Sean's word, at most 50 a run |
 | `release-branch` | context-keeper, deck-rater ⇄ rating-skeptic | the release of a SLEEVED deck's branch, end to end (2026-10-19): net-change → propose `--as` on a study → merge on the pilot's word that the list is in the sleeves (no sourcing gate, 2026-11-22) → `validate-goldfish-targets` and the repair → regen → the Keeper → prices → check-deck → the merge commit → `deck-version tag` + `paper` → DeckCheck Bulk Edit, rescan, `deckcheck --write` → `/rate-deck` and the bracket settled. Written after goblin-storm's release skipped the tag, the lock and the rating |

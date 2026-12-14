@@ -123,3 +123,28 @@ def test_a_csv_with_no_header_is_read_by_its_first_column(tmp_path):
     csv.write_text("Sol Ring\nArcane Signet,extra\n\n")
     names, unknown = deck_branch.read_card_csv(csv)
     assert names + unknown == ["Sol Ring", "Arcane Signet"]
+
+
+def test_a_hunts_result_lands_in_the_pile_with_its_reason_and_the_judges_call(bench_copy, tmp_path):
+    hunt = tmp_path / "pile.json"
+    hunt.write_text(json.dumps({"pile": [
+        {"name": IN, "why": "draws when it leaves", "angle": "card flow", "slot": OUT,
+         "verdict": "better", "against": OUT},
+        {"name": "Sol Ring", "why": "fast", "angle": "ramp"}]}))
+    _cli(bench_copy, "new", "clash-v1", "--cut", OUT)
+    _cli(bench_copy, "pile", "clash-v1", "--pile-json", str(hunt), "--source", "hunt:clash-1")
+    doc = _doc(bench_copy, "clash-v1")
+    first = doc["pile"][0]
+    assert (first["name"], first["verdict"], first["against"], first["angle"], first["source"]) == (
+        IN, "better", OUT, "card flow", "hunt:clash-1")
+    assert doc["verdicts"] == {IN: {"verdict": "better", "against": OUT, "why": "draws when it leaves"}}
+    assert "verdict" not in doc["pile"][1]
+
+
+def test_a_verdict_the_judge_does_not_give_is_refused(bench_copy, tmp_path):
+    hunt = tmp_path / "pile.json"
+    hunt.write_text(json.dumps([{"name": IN, "verdict": "amazing"}]))
+    _cli(bench_copy, "new", "clash-v1")
+    refused = _cli(bench_copy, "pile", "clash-v1", "--pile-json", str(hunt), ok=False)
+    assert refused.returncode != 0 and "amazing" in (refused.stderr + refused.stdout)
+    assert _doc(bench_copy, "clash-v1")["pile"] == []

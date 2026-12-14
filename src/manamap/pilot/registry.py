@@ -1092,6 +1092,8 @@ def add_pilot_parser(subparsers):
             cmd.add_argument("--csv", default=None, metavar="FILE",
                              help="pile: every card in a list CSV (the map's Download CSV, or any CSV "
                                   "with a `name` column)")
+            cmd.add_argument("--pile-json", dest="pile_json", default=None, metavar="FILE",
+                             help="pile: a hunt's result, a list of {name, why, angle, slot, verdict, against}")
             cmd.add_argument("--accept", action="store_true", help="override: take the card")
             cmd.add_argument("--decline", action="store_true", help="override: leave it in the pile")
             cmd.add_argument("--title", default=None,

@@ -109,6 +109,18 @@ ROUTES['swap'] = Route(
     agents=('card-judge', 'strategist', 'deck-doctor', 'rules-question', 'data-analyst', 'scenario-sim'),
     never=('a goldfish row as the first step or as the reason', 'the goldfish as the sole decider'),
 )
+ROUTES['pile'] = Route(
+    key='pile',
+    says='**Build a branch\'s pile** ("find cards for this hypothesis", "build a pile for clash-v1", "work the slot")',
+    does='**`/build-pile`** (2026-12-14): a DEV branch\'s hypothesis broken into angles (job, phrasings, seed, incumbent, the row it should move), at most two question agents (`strategist`, `rules-question`, `data-analyst`), one `card-scout` per angle (oracle phrasings, keyword features and the ability embedding), one `card-judge`, then the better and situational cards written into the branch\'s pile with a reason each (`deck-branch <slug> pile <branch> --pile-json`). Say the agent count first; it never stages. A list from the map arrives as a CSV: `deck-branch <slug> pile <branch> --csv <file>`.',
+    tier='L',
+    patterns=('\\bpile\\b', '\\bhypothesis\\b', '\\bwork the slot\\b', '\\bopen slot\\b'),
+    plan=('deck-branch <slug> list and pile <branch>: the hypothesis, the open slots, the pile',
+          'the angles, shown to Sean', 'at most two questions', 'one card-scout per angle',
+          'one card-judge, validate-judgment', 'deck-branch <slug> pile <branch> --pile-json'),
+    agents=('strategist', 'rules-question', 'data-analyst', 'card-scout', 'card-judge'),
+    never=('stage, override, propose or merge', 'a keep as an incumbent', 'a card past the Game Changer allowance'),
+)
 ROUTES['cut'] = Route(
     key='cut',
     says='**A cut question** ("what\'s the weakest card in Edgar?", "what comes out for more ramp?", "cut it?")',
@@ -242,10 +254,10 @@ ROUTES['findings'] = Route(
     agents=(),
     never=('run /refresh-corpus, /outclassed-drain or /incubate unasked',),
 )
-PRIORITY = ('go-ahead', 'refresher', 'findings', 'pilot-log', 'edit', 'proxies', 'queue', 'watch', 'rating', 'bracket', 'combo', 'branch', 'rules', 'cut', 'card-search', 'swap', 'strategy')
+PRIORITY = ('go-ahead', 'refresher', 'findings', 'pilot-log', 'edit', 'proxies', 'queue', 'watch', 'rating', 'bracket', 'combo', 'pile', 'branch', 'rules', 'cut', 'card-search', 'swap', 'strategy')
 
 #: The order the skill's table lists them in.
-ORDER = ('deck-question', 'refresher', 'findings', 'combo', 'pilot-log', 'card-search', 'swap', 'cut', 'strategy', 'rules', 'bracket', 'queue', 'branch', 'proxies', 'watch', 'edit', 'rating', 'go-ahead')
+ORDER = ('deck-question', 'refresher', 'findings', 'combo', 'pilot-log', 'card-search', 'pile', 'swap', 'cut', 'strategy', 'rules', 'bracket', 'queue', 'branch', 'proxies', 'watch', 'edit', 'rating', 'go-ahead')
 
 DEFAULT = "deck-question"
 

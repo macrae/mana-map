@@ -731,19 +731,39 @@ def _close_slot(doc, out_name, in_name):
     return False
 
 
+#: What a pile entry may carry beside its name (a hunt's `/build-pile` writes them): the
+#: hypothesis angle it answers, why it is there, the slot it would fill, and the judge's call.
+PILE_FIELDS = ("why", "angle", "slot", "verdict", "against", "query")
+VERDICTS = ("better", "situational", "worse")
+
+
 def add_to_pile(slug, branch, names, source, at=None):
     """Cards to test the hypothesis with. One entry per card; a card already in the
-    pile keeps its first source. Returns the names newly added."""
+    pile keeps its first source. `names` are strings, or dicts carrying `name` and any
+    of `PILE_FIELDS`. A dict with a `verdict` also records it under the branch's
+    `verdicts` (the judge's call on the card against `against`). Returns the names added."""
     doc = _open_doc(slug, branch, "pile")
     pile = doc.setdefault("pile", [])
     have = {e["name"] for e in pile}
     added = []
-    for n in names:
-        n = str(n or "").strip()
-        if n and n not in have:
-            pile.append({"name": n, "source": source, "at": at or datetime.date.today().isoformat()})
-            have.add(n)
-            added.append(n)
+    for item in names:
+        row = item if isinstance(item, dict) else {"name": item}
+        n = str(row.get("name") or "").strip()
+        if not n or n in have:
+            continue
+        entry = {"name": n, "source": source, "at": at or datetime.date.today().isoformat()}
+        for k in PILE_FIELDS:
+            v = row.get(k)
+            if v not in (None, ""):
+                entry[k] = " ".join(str(v).split()) if isinstance(v, str) else v
+        if entry.get("verdict") is not None and entry["verdict"] not in VERDICTS:
+            raise SystemExit(f"{n}: verdict {entry['verdict']!r} is not one of {', '.join(VERDICTS)}")
+        if entry.get("verdict"):
+            doc.setdefault("verdicts", {})[n] = {k: entry[k] for k in ("verdict", "against", "why")
+                                                 if entry.get(k)}
+        pile.append(entry)
+        have.add(n)
+        added.append(n)
     _write_meta(slug, branch, doc)
     return added
 
@@ -2087,6 +2107,14 @@ def _dispatch(args):
         return
     if action == "pile":
         cards = list(getattr(args, "card", None) or [])
+        json_path = getattr(args, "pile_json", None)
+        if json_path:
+            # A hunt's result (`/build-pile`): a list of {name, why, angle, slot, verdict, against}.
+            rows = json.loads(Path(json_path).read_text(encoding="utf-8"))
+            rows = rows.get("pile", rows) if isinstance(rows, dict) else rows
+            if not isinstance(rows, list):
+                raise SystemExit(f"{json_path}: a list of cards, or {{\"pile\": [...]}}")
+            cards += rows
         csv_path = getattr(args, "csv", None)
         if csv_path:
             got_names, unknown = read_card_csv(csv_path)
@@ -2104,6 +2132,11 @@ def _dispatch(args):
         for e in rec["pile"]:
             mark = " · declined" if e.get("declined") else " · accepted" if e.get("accepted") else ""
             print(f"  {e['name']}  [{e.get('source')}, {e.get('at')}]{mark}")
+            if e.get("verdict") or e.get("why"):
+                print(f"      {(e.get('verdict') or '').upper()}"
+                      + (f" vs {e['against']}" if e.get("against") else "")
+                      + (f" · {e['angle']}" if e.get("angle") else "")
+                      + (f" — {e['why'][:140]}" if e.get("why") else ""))
         return
     if action == "override":
         call = "accept" if getattr(args, "accept", False) else "decline" if getattr(args, "decline", False) else None

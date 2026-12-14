@@ -325,7 +325,9 @@ manamap pilot deck-branch <slug> hypothesis|cut|pile|override <name> …
                               # no card in the pile moves the gate or outcome), a STAGE (dev = open work; stage =
                               # the accepted change set, frozen; prod is the merged list), a PILE of cards to test
                               # (`pile <name> --card X --source S`, or `--csv <file>`: the map's "Download CSV" or
-                              # any CSV with a `name` column; names the corpus lacks are left out), and OPEN SLOTS: `--cut` names a card the
+                              # any CSV with a `name` column; names the corpus lacks are left out; or `--pile-json`:
+                              # a hunt's result from /build-pile, each card with its angle, reason, incumbent and
+                              # verdict, which also land in the branch's `verdicts`), and OPEN SLOTS: `--cut` names a card the
                               # hypothesis takes out before its replacement is known. The card stays in the list
                               # (a legal, measurable 100) until a `stage --out <it>` fills the slot; `propose`
                               # refuses while one is open. `override <name> --card X --accept|--decline --why "…"`
