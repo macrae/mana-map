@@ -257,3 +257,14 @@ def test_removal_clears_the_chump_in_the_blocker_stress():
         assert sum(g["stress_blockers_removed"] for g in rm) > 0
         assert sum(g["stress_blocks"] for g in rm) < sum(g["stress_blocks"] for g in blank)
         assert (sum(g["damage_by_turn"][9] for g in rm) > sum(g["damage_by_turn"][9] for g in blank))
+
+
+def test_a_draw_that_puts_itself_back_on_top_is_not_a_free_card():
+    """Sensei's Divining Top (2026-12-14): the next draw is the Top itself, so the activated
+    draw is card-neutral and refused with its reason. PROVED RED by deleting the refusal
+    (it priced a card every turn: about one extra card by T8 on Heliod)."""
+    from manamap.pilot.goldfish_profiles import activated_draw
+    top = ("{1}: Look at the top three cards of your library, then put them back in any order.\n"
+           "{T}: Draw a card, then put this artifact on top of its owner's library.")
+    assert activated_draw(top)[2] == "puts itself back on top (card-neutral)"
+    assert activated_draw("{2}, {T}, Sacrifice this artifact: Draw a card.")[2] is None

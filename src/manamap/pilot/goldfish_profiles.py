@@ -890,6 +890,14 @@ def activated_draw(text):
         # hand"): card-neutral, and not a discard, so it is refused and named, never a free card.
         if re.match(r"[^.]*, then exiles? a card from (?:their|your) hand", rest[drew.end():], re.I):
             return cost, drew, "an exile from hand"
+        # A DRAW THAT PUTS ITSELF BACK ON TOP (2026-12-14, Sensei's Divining Top: "{T}: Draw a
+        # card, then put this artifact on top of its owner's library"): the next draw is the
+        # card itself, so it is card-neutral. Priced, it read as a free card every turn (about
+        # one extra card by T8 on Heliod). Refused and named; its look-and-find for Approach is
+        # the window's `top`, read elsewhere. The only card in the corpus of this shape.
+        if re.match(r"[^.]*, then put (?:this \w+|[^.,]*?) on top of its owner's library",
+                    rest[drew.end():], re.I):
+            return cost, drew, "puts itself back on top (card-neutral)"
         elsewhere = _ACTIVATED_ELSEWHERE_RE.search(cost)
         return cost, drew, (elsewhere.group(1).lower() if elsewhere else None)
     return None

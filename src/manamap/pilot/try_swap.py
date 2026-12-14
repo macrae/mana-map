@@ -362,7 +362,8 @@ def candidate_key(slug, branch, iterations, seed, p):
     the champion's own key (cards.json bytes, the targets' bytes,
     `goldfish.model_version()`, the harness, iterations and seed), the
     canonical edit, and the dump the new cards are shaped from."""
-    parts = [_champion_key(slug, branch, iterations, seed), canonical_ops(p), _dump_stamp()]
+    parts = [_champion_key(slug, branch, iterations, seed), canonical_ops(p), _dump_stamp(),
+             hashlib.sha256(Path(__file__).read_bytes()).hexdigest()]   # what the rows are
     return hashlib.sha256("\n".join(parts).encode()).hexdigest()[:16]
 
 
@@ -386,7 +387,8 @@ def compare_all(slug, branch, doc, p, iterations, seed):
     b = diagnostic.run_on(doc, slug, branch=branch, iterations=iterations, seed=seed,
                           quiet=True, keep_games=True)
     got = json.loads(json.dumps({"table": net_change.compare_readings(a, b),
-                                 "gates": net_change.gate_rows(a, b)}, default=str))
+                                 "gates": net_change.gate_rows(a, b)
+                                 + net_change.route_rows(a, b)}, default=str))
     CACHE.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(got))
     return got["table"], got["gates"], cached, False
