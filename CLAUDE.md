@@ -35,12 +35,12 @@ the deletions is in (2026-10-09); nothing old is deleted until every deck's cont
 (`viz/library.html`) and the embedding-space appendix (`viz/spaces.html`) — all rendering
 committed artifacts, figures with their intervals. **The card atlas and its Build mode were removed 2026-12-10**: the map is the card viewer, reached from the bench through `viz/map.html`. A sixth, **local only**, is the goldfish page (`viz/goldfish.html?deck=<slug>`, 2026-12-12): one deck's gate, win, guardrails, stress tests and logged experiments, from `/api/goldfish`; with no deck named, every profiled deck side by side by bracket (2026-12-13), with no score or rank. A seventh, **local only**, is Jarvis's
 diagnostics board (`viz/jarvis.html`, 2026-12-09): live jobs, the routes as a graph, agent SLAs
-and open findings from `manamap serve`'s `/api/diagnostics`. Since 2026-12-10 it also holds **the Jarvis terminal**: one real `claude` session in a pty kept by `manamap serve` (`src/manamap/term.py`, xterm.js vendored in `viz/vendor/`), and the bench's map links go through `viz/map.html` to the viewer. **Only the card viewer is published** (`viz/viewer/`, built by `make site`, live at seanmacrae.com/manamap/ since 2026-12-10 as its own Cloudflare Worker; `make deploy` on the pilot's word, `docs/hosting.md`; GitHub Pages is off): every page named here is the pilot's bench and stays local; `site.audit` fails a build that ships one. The
+and open findings from `manamap serve`'s `/api/diagnostics`. The Jarvis terminal it held (2026-12-10) was **removed 2026-12-14**: Jarvis is talked to only in Claude Code (`/jarvis`), and the browser audits what it did. The bench's map links go through `viz/map.html` to the viewer. **Only the card viewer is published** (`viz/viewer/`, built by `make site`, live at seanmacrae.com/manamap/ since 2026-12-10 as its own Cloudflare Worker; `make deploy` on the pilot's word, `docs/hosting.md`; GitHub Pages is off): every page named here is the pilot's bench and stays local; `site.audit` fails a build that ships one. The
 **The deck page is the one place a deck is read** (2026-11-22): the rendered Pilot's Operating
 Handbook (`manuals/p/`) was retired, its data kept; the magazine before it was **deleted
 2026-09-13** (record: `docs/gotchas-magazine-legacy.md`).
-Runs locally on a Mac. **The pipeline and the pilot commands make zero LLM calls**; two
-opt-in exception does — `serve.py`'s `ask` bridge (shells out to `claude -p`). `mm ask`
+Runs locally on a Mac. **The pipeline and the pilot commands make zero LLM calls**; one
+opt-in exception does — `serve.py`'s agent job for `branch/objective` (shells out to `claude -p`; the free-form `ask` was removed 2026-12-14). `mm ask`
 (Sven) was retired as a second front door on 2026-12-09; Jarvis is the one entry, and
 `sven.api` survives as the registry behind the MCP tools.
 
@@ -97,7 +97,7 @@ data/                 # artifacts; mostly gitignored, viz-served files tracked
 tools/claude-plugins/ # the job-band Claude Code plugin (live progress above the prompt), installed
                       #   from this folder at project scope; reads .progress/ (manamap.progress)
 viz/                  # static frontend: the pages above (no build step); viewer/ is the
-                      #   published card viewer, vendor/ is xterm.js for the Jarvis terminal
+                      #   published card viewer
                       #   (docs/viz.md)
 docs/                 # docs/README.md indexes them
 ```

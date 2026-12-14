@@ -29,6 +29,7 @@ from manamap.analysis.common import top_k_similar
 from manamap.config import (
     ABILITY_EMBEDDINGS_PATH,
     CARD_FLAGS_PATH,
+    CARD_NAMES_PATH,
     LEGALITY_FORMATS,
     NEIGHBOURS_BIN_PATH,
     NEIGHBOURS_FORMAT_VERSION,
@@ -365,7 +366,21 @@ def test_game_changers_agree_with_the_pilots_reading(flags):
     assert set(flags["game_changers"]) == pilot
     assert flags["game_changers"] == sorted(pilot)
     assert flags["counts"]["game_changers"] == len(pilot)
-    assert_corpus_count(len(pilot), 53, "game changers")
+    assert_corpus_count(len(pilot), 59, "game changers")
+
+
+@pytest.mark.regression
+def test_the_card_names_file_holds_every_corpus_name():
+    """The bench's automatic card links match against `card_names.json`; a name the
+    corpus gained and the file lacks would never link. Written by `manamap viz-index`."""
+    from manamap.pilot import card_pool
+
+    assert CARD_NAMES_PATH.exists(), "run `manamap viz-index` — card_names.json is written with card_flags.json"
+    doc = json.loads(CARD_NAMES_PATH.read_text(encoding="utf-8"))
+    corpus = set(card_pool.card_flags())
+    assert set(doc["names"]) == corpus and doc["names"] == sorted(corpus)
+    assert all(doc["faces"][f] in corpus and doc["faces"][f].startswith(f + " // ")
+               for f in doc["faces"])
 
 
 @pytest.mark.regression

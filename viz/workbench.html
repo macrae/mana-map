@@ -8,8 +8,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
 <title>The Workbench — Mana Map</title>
 <link href="viewer/fonts/fonts.css" rel="stylesheet">
-<link rel="stylesheet" href="vendor/xterm/xterm.css?v=328">
-<link rel="stylesheet" href="css/tokens.css?v=328">
+<link rel="stylesheet" href="css/tokens.css?v=329">
 </head><body>
 <div class="trim">
   <div class="dossier-head">
@@ -17,17 +16,6 @@
       <h1>The Workbench</h1>
     </div>
   </div>
-  <!-- JARVIS, FIRST (2026-12-10): the same terminal as jarvis.html, one session shared by
-       both pages. Hidden where there is no local server. -->
-  <section id="jbTerm" class="jb-term" hidden data-state="idle">
-    <div class="jb-term-bar">
-      <span id="jbTermSay" class="caps"></span>
-      <a class="jb-term-btn" href="jarvis.html">Routes and jobs</a>
-      <button id="jbTermGo" type="button" class="jb-term-btn">Start a session</button>
-      <button id="jbTermFresh" type="button" class="jb-term-btn" hidden>New session</button>
-    </div>
-    <div id="jbTermScreen" class="jb-term-screen"></div>
-  </section>
   <div id="racks"></div>
   <div id="status" class="status">Reading the manifest…</div>
 </div>
@@ -37,12 +25,9 @@
 <!-- The library drawer lives on every surface and its buttons reach the
      local server. Without this the drawer reported "needs a local server"
      here while one was running. -->
-<script src="js/api.js?v=328"></script>
-<script src="js/page-state.js?v=328"></script>
-<script src="js/session.js?v=328"></script>
-<script src="js/shell.js?v=328"></script>
-<script src="js/workbench.js?v=328"></script>
-<script src="vendor/xterm/xterm.js?v=328"></script>
-<script src="vendor/xterm/addon-fit.js?v=328"></script>
-<script src="js/jarvis-term.js?v=328"></script>
+<script src="js/api.js?v=329"></script>
+<script src="js/page-state.js?v=329"></script>
+<script src="js/session.js?v=329"></script>
+<script src="js/shell.js?v=329"></script>
+<script src="js/workbench.js?v=329"></script>
 </body></html>

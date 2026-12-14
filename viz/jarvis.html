@@ -5,9 +5,8 @@
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
 <title>Jarvis — Mana Map</title>
 <link href="viewer/fonts/fonts.css" rel="stylesheet">
-<link rel="stylesheet" href="css/tokens.css?v=328">
-<link rel="stylesheet" href="vendor/xterm/xterm.css?v=328">
-<link rel="stylesheet" href="css/jarvis-board.css?v=328">
+<link rel="stylesheet" href="css/tokens.css?v=329">
+<link rel="stylesheet" href="css/jarvis-board.css?v=329">
 </head><body>
 <!-- LOCAL ONLY (roadmap Epic 8): everything here comes from `manamap serve`'s
      /api/diagnostics, and `site.LOCAL_ONLY` keeps this page off the public site. -->
@@ -20,15 +19,6 @@
     </div>
   </div>
   <div id="jbAbsent" class="jb-absent" hidden></div>
-  <!-- THE TERMINAL: one real Claude Code session held by `manamap serve` (src/manamap/term.py). -->
-  <section id="jbTerm" class="jb-term" hidden data-state="idle">
-    <div class="jb-term-bar">
-      <span id="jbTermSay" class="caps"></span>
-      <button id="jbTermGo" type="button" class="jb-term-btn">Start a session</button>
-      <button id="jbTermFresh" type="button" class="jb-term-btn" hidden>New session</button>
-    </div>
-    <div id="jbTermScreen" class="jb-term-screen"></div>
-  </section>
   <div id="jbBoard" hidden>
     <section class="jb-panel jb-wide" id="jbGoldfish"></section>
     <section class="jb-row">
@@ -43,13 +33,10 @@
   </div>
 </div>
 
-<script src="js/api.js?v=328"></script>
-<script src="js/page-state.js?v=328"></script>
-<script src="js/session.js?v=328"></script>
-<script src="js/shell.js?v=328"></script>
-<script src="vendor/xterm/xterm.js?v=328"></script>
-<script src="vendor/xterm/addon-fit.js?v=328"></script>
-<script src="js/gf-charts.js?v=328"></script>
-<script src="js/jarvis-board.js?v=328"></script>
-<script src="js/jarvis-term.js?v=328"></script>
+<script src="js/api.js?v=329"></script>
+<script src="js/page-state.js?v=329"></script>
+<script src="js/session.js?v=329"></script>
+<script src="js/shell.js?v=329"></script>
+<script src="js/gf-charts.js?v=329"></script>
+<script src="js/jarvis-board.js?v=329"></script>
 </body></html>

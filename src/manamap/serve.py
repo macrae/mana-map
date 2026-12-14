@@ -9,8 +9,9 @@ MAP OF THIS FILE (in order):
   ── The allow-list ──  argument coercers (`_str`, `_int` ..) and the deterministic
                     Build endpoints: `_card_search`, `_commanders`, `_pool_save`,
                     `_build_save` / `_build_run` / `_build_finish` (draft -> 99 -> deck).
-  ── Agent jobs ──   JOBS + `_spawn` (`claude -p` in a thread), `_ask` starts one,
-                    `_job` is polled, `_agents` lists the charters with their cost.
+  ── Agent jobs ──   JOBS + `_spawn` (`claude -p` in a thread); `_ask` starts one for
+                    `branch/objective` only (no free-form ask since 2026-12-14: Jarvis is
+                    talked to in Claude Code); `_job` is polled.
   ── The branch ──   `_branch_new` / `_branch_objective` / `_branch_upgrades` /
                     `_branch_stage`, and `_branch_net_change` as a polled `_local_job`.
   ── Measuring a deck from the page ──  MEASURES / SCAFFOLDS, `_measure` and
@@ -641,19 +642,6 @@ def _job(id=None):
         if id not in JOBS:
             raise ValueError(f"no job {id!r}")
         return dict(JOBS[id])
-
-
-def _agents():
-    """The charters this repo actually has, with what each costs.
-
-    Read from disk rather than listed here, for the reason every registry in
-    this repo is read rather than transcribed: a hardcoded list is a second
-    place to remember, and it is the one that goes stale.
-    """
-    d = DATA_DIR.parent / ".claude" / "agents"
-    names = sorted(p.stem for p in d.glob("*.md")) if d.is_dir() else []
-    return {"agents": [{"name": n, "cost": AGENT_COSTS.get(n, "unmeasured")}
-                       for n in names]}
 
 
 # ── The branch: a challenger deck, from the page ──────────────────────────
@@ -1836,7 +1824,7 @@ def _order(slugs=None, check=False, plain=False):
 GETTABLE = frozenset({
     "health", "cli", "formats", "decks", "commanders", "archetypes",
     "commander-search", "card-search", "card-names", "branch/upgrades",
-    "agents", "job", "deck/measures", "printings", "deck/edit/history",
+    "job", "deck/measures", "printings", "deck/edit/history",
     "branch/axes", "diagnostics", "goldfish",
 })
 # `deck/state` is deliberately NOT here even though its read form mutates
@@ -1884,8 +1872,6 @@ ENDPOINTS = {
     "build/run": (_build_run, {"slug": _str}),
     "build/finish": (_build_finish, {"slug": _str, "commit": _bool, "message": _str}),
     # The agent half. Started, then polled — an agent takes minutes.
-    "agents": (_agents, {}),
-    "ask": (_ask, {"question": _str, "agent": _str}),
     "job": (_job, {"id": _str}),
     # Deterministic measurement, no model call. See MEASURES.
     "deck/measure": (_measure, {"slug": _str, "stage": _str}),
@@ -1927,22 +1913,7 @@ ENDPOINTS = {
     # slug lists the decks that declare a profile. Read-only.
     "goldfish": (lambda slug=None: __import__(
         "manamap.pilot.experiments", fromlist=["dashboard"]).dashboard(slug), {"slug": _str}),
-    # THE JARVIS TERMINAL (2026-12-10): one real `claude` session in a pty, shown by
-    # viz/jarvis.html. The command is fixed in `manamap.term`; a caller types into the
-    # session and can never choose what runs. None of these is GETTABLE.
-    "term/state": (lambda: _term().state(), {}),
-    "term/open": (lambda cols=120, rows=32, fresh=False: _term().open_(cols, rows, fresh),
-                  {"cols": _int, "rows": _int, "fresh": bool}),
-    "term/read": (lambda offset=0, wait=None: _term().read(offset, wait), {"offset": _int, "wait": float}),
-    "term/write": (lambda data="": _term().write(data), {"data": _str}),
-    "term/resize": (lambda cols=120, rows=32: _term().resize(cols, rows), {"cols": _int, "rows": _int}),
-    "term/close": (lambda: _term().close(), {}),
 }
-
-
-def _term():
-    from manamap import term
-    return term
 
 
 def call(name, payload):

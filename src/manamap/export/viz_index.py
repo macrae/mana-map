@@ -43,6 +43,7 @@ from manamap.analysis.common import top_k_similar
 from manamap.config import (
     ABILITY_EMBEDDINGS_PATH,
     CARD_FLAGS_PATH,
+    CARD_NAMES_PATH,
     CARD_ROLES_PATH,
     DOWNLOAD_META_PATH,
     LEGALITY_FORMATS,
@@ -214,6 +215,25 @@ def write_card_flags(df, path=CARD_FLAGS_PATH, as_of=None):
     with open(path, "w", encoding="utf-8") as fh:
         json.dump(flags, fh, separators=(",", ":"), sort_keys=True, ensure_ascii=False)
     return flags
+
+
+def build_card_names(df):
+    """`{"names": [...], "faces": {front: full}}`: what the bench's card links match.
+
+    Every Commander-relevant name the corpus holds, sorted and deduplicated, and each
+    double-faced card's front face pointing at its full `"A // B"` name, because prose
+    names the front face ("Tergrid") while the map keys the full one.
+    """
+    names = sorted({str(n) for n in df["name"] if isinstance(n, str) and n})
+    faces = {n.split(" // ")[0]: n for n in names if " // " in n}
+    return {"names": names, "faces": dict(sorted(faces.items()))}
+
+
+def write_card_names(df, path=CARD_NAMES_PATH):
+    doc = build_card_names(df)
+    with open(path, "w", encoding="utf-8") as fh:
+        json.dump(doc, fh, separators=(",", ":"), sort_keys=True, ensure_ascii=False)
+    return doc
 
 
 def _pad(rows, k):
@@ -410,6 +430,9 @@ def main(space=None):
               f"{flags['counts']['game_changers']} game changers, "
               f"{flags['counts']['banned'].get('commander', 0)} banned in Commander, "
               f"{CARD_FLAGS_PATH.stat().st_size / 1024:.1f} KB")
+        names = write_card_names(df)
+        print(f"  {CARD_NAMES_PATH} — {len(names['names']):,} names, "
+              f"{CARD_NAMES_PATH.stat().st_size / 1024:.1f} KB")
 
     print("\nBuilding neighbour tables...")
     # Unpacked by name, not by index. This was `counts = tables[4]` with a `*tables`

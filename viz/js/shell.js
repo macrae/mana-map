@@ -220,9 +220,11 @@ window.Shell = (function () {
    * job is a table of numbers. One delegated listener, one reused <img>, and a
    * request only for the card actually being inspected.
    */
+  /* EVERY CARD NAME LEADS TO THE MAP (2026-12-14, the pilot: "any card mentioned anywhere
+   * leads back to the map"). It used to open Scryfall in a new tab. The hover still
+   * shows the card; the click stands on it in the viewer (map.html sends it on). */
   function cardHref(name) {
-    return 'https://scryfall.com/search?q=' +
-      encodeURIComponent('!"' + String(name) + '"');
+    return 'map.html?card=' + encodeURIComponent(String(name));
   }
 
   /* Returns MARKUP, because every caller builds strings. `esc` covers the text
@@ -230,9 +232,164 @@ window.Shell = (function () {
   function cardLink(name, cls) {
     var n = String(name == null ? '' : name);
     if (!n) return '';
-    return '<a class="cardname' + (cls ? ' ' + cls : '') + '" target="_blank"' +
-      ' rel="noopener" href="' + esc(cardHref(n)) + '"' +
+    return '<a class="cardname' + (cls ? ' ' + cls : '') + '"' +
+      ' href="' + esc(cardHref(n)) + '"' +
       ' data-card="' + esc(n) + '">' + esc(n) + '</a>';
+  }
+
+  /* ── every card name, linked without being asked (2026-12-14, MAP-3) ─────────
+   *
+   * A NAME IN PROSE BECOMES A LINK. Verdicts, logs, history and notes name cards in
+   * running text, and none of their renderers knows which words are cards. So this
+   * walks the page's text once a page has drawn it (and again whenever it draws
+   * more) and turns every exact card name into `a.cardname`: the same hover art and
+   * the same click to the map as a link written by hand.
+   *
+   * WHAT IT WILL NOT TOUCH: text already inside a link, code, a form control, an SVG,
+   * or anything under `[data-no-cardlinks]`. EXACT AND CASE-SENSITIVE, longest name
+   * first, on word boundaries, so "Sol Ring" wins over "Ring" and "ring" is never a
+   * card. A ONE-WORD name links only at five letters or more and never if it is a
+   * common English word (`PLAIN_WORDS`): "Opt" and "Recall" in a sentence are words.
+   * ONCE PER BLOCK: a paragraph that names a card six times links it the first time.
+   *
+   * The names are `data/card_names.json` (34,888, ~0.7 MB), fetched once, lazily,
+   * and only on a page that has text to read. */
+  // One-word card names that are also plain words or keywords a sentence uses: these
+  // stay words. A card with such a name is still linked wherever a page links it by hand.
+  var PLAIN_WORDS = {
+    'Recall': 1, 'Order': 1, 'Silence': 1, 'Panic': 1, 'Victory': 1, 'Peace': 1,
+    'Desperation': 1, 'Resurrection': 1, 'Reprisal': 1, 'Disorder': 1, 'Hysteria': 1,
+    'Mutiny': 1, 'Flash': 1, 'Explore': 1, 'Proliferate': 1, 'Persist': 1, 'Cleanse': 1,
+    'Restore': 1, 'Discharge': 1, 'Rampage': 1, 'Revival': 1, 'Ambition': 1, 'Fervor': 1,
+    'Turnabout': 1, 'Duplicity': 1, 'Balance': 1, 'Tithe': 1, 'Snapback': 1,
+  };
+  var SKIP_TAGS = { A: 1, CODE: 1, PRE: 1, SCRIPT: 1, STYLE: 1, TEXTAREA: 1, INPUT: 1,
+                    BUTTON: 1, SELECT: 1, OPTION: 1, SVG: 1, KBD: 1, TITLE: 1 };
+  var nameIndex = null, nameLoading = null, faceOf = {};
+
+  function indexNames(doc) {
+    var idx = Object.create(null);
+    function add(name, target) {
+      var first = name.split(' ')[0].replace(/[,:]$/, '');
+      if (name.indexOf(' ') < 0 && (name.length < 5 || PLAIN_WORDS[name])) return;
+      (idx[first] = idx[first] || []).push([name, target]);
+    }
+    (doc.names || []).forEach(function (n) { if (n.indexOf(' // ') < 0) add(n, n); });
+    Object.keys(doc.faces || {}).forEach(function (f) { add(f, doc.faces[f]); faceOf[f] = doc.faces[f]; });
+    Object.keys(idx).forEach(function (k) {
+      idx[k].sort(function (a, b) { return b[0].length - a[0].length; });
+    });
+    return idx;
+  }
+
+  function loadNames() {
+    if (nameIndex) return Promise.resolve(nameIndex);
+    if (!nameLoading) {
+      nameLoading = fetch('../data/card_names.json', { cache: 'no-cache' })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function (doc) { nameIndex = indexNames(doc); return nameIndex; })
+        .catch(function () { nameIndex = Object.create(null); return nameIndex; });
+    }
+    return nameLoading;
+  }
+
+  var WORD = /[A-Z][A-Za-z\u00C0-\u017F'\u2019\-]*/g;
+  function isBoundary(ch) { return !ch || !/[A-Za-z0-9\u00C0-\u017F]/.test(ch); }
+
+  /* Every card name in ONE string: `[{at, len, name, target}]`, left to right. */
+  function findNames(text, idx) {
+    var out = [], m;
+    WORD.lastIndex = 0;
+    while ((m = WORD.exec(text))) {
+      var at = m.index;
+      if (!isBoundary(text.charAt(at - 1))) continue;
+      var key = m[0].replace(/['\u2019]s$/, '').replace(/[,:]$/, '');
+      var cands = idx[key] || idx[m[0]];
+      if (!cands) continue;
+      for (var i = 0; i < cands.length; i++) {
+        var nm = cands[i][0];
+        if (text.substr(at, nm.length) === nm && isBoundary(text.charAt(at + nm.length))) {
+          out.push({ at: at, len: nm.length, name: nm, target: cands[i][1] });
+          WORD.lastIndex = at + nm.length;
+          break;
+        }
+      }
+    }
+    return out;
+  }
+
+  function skipped(node, root) {
+    for (var el = node.parentNode; el && el !== root.parentNode; el = el.parentNode) {
+      if (el.nodeType !== 1) continue;
+      if (SKIP_TAGS[el.tagName.toUpperCase()]) return true;
+      if (el.hasAttribute('data-no-cardlinks') || el.classList.contains('cardref')) return true;
+    }
+    return false;
+  }
+
+  function blockOf(node) {
+    var el = node.parentNode;
+    while (el && el.nodeType === 1 && /^(SPAN|B|STRONG|EM|I|SMALL|MARK|SUB|SUP)$/.test(el.tagName)) el = el.parentNode;
+    return el;
+  }
+
+  var linkedIn = typeof WeakMap === 'function' ? new WeakMap() : null;
+
+  /* Link every card name under `root`. Returns how many links it made. */
+  function linkCards(root, idx) {
+    idx = idx || nameIndex;
+    if (!root || !idx) return 0;
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    var nodes = [], n;
+    while ((n = walker.nextNode())) {
+      if (n.nodeValue && /[A-Z]/.test(n.nodeValue) && !skipped(n, root)) nodes.push(n);
+    }
+    var made = 0;
+    nodes.forEach(function (tn) {
+      var hits = findNames(tn.nodeValue, idx);
+      if (!hits.length) return;
+      var block = blockOf(tn), seen = linkedIn && block ? (linkedIn.get(block) || {}) : {};
+      var text = tn.nodeValue, frag = document.createDocumentFragment(), last = 0, any = false;
+      hits.forEach(function (h) {
+        if (seen[h.target]) return;
+        seen[h.target] = 1;
+        frag.appendChild(document.createTextNode(text.slice(last, h.at)));
+        var a = document.createElement('a');
+        a.className = 'cardname';
+        a.href = cardHref(h.target);
+        a.setAttribute('data-card', h.target);
+        a.textContent = text.substr(h.at, h.len);
+        frag.appendChild(a);
+        last = h.at + h.len;
+        any = true;
+        made++;
+      });
+      if (!any) return;
+      if (linkedIn && block) linkedIn.set(block, seen);
+      frag.appendChild(document.createTextNode(text.slice(last)));
+      tn.parentNode.replaceChild(frag, tn);
+    });
+    return made;
+  }
+
+  /* Run it over the page now and after every redraw. One observer, debounced: the
+   * deck page draws in bursts, and a pass per mutation would walk it hundreds of times. */
+  var linkTimer = null, linkObserver = null;
+  function autoLink() {
+    if (typeof document === 'undefined' || !document.body || document.body.hasAttribute('data-no-cardlinks')) return;
+    function pass() {
+      linkTimer = null;
+      loadNames().then(function (idx) {
+        if (linkObserver) linkObserver.disconnect();
+        linkCards(document.body, idx);
+        if (linkObserver) linkObserver.observe(document.body, { childList: true, subtree: true, characterData: true });
+      });
+    }
+    linkObserver = new MutationObserver(function () {
+      if (!linkTimer) linkTimer = setTimeout(pass, 150);
+    });
+    linkObserver.observe(document.body, { childList: true, subtree: true, characterData: true });
+    linkTimer = setTimeout(pass, 150);
   }
 
   var popEl = null;
@@ -919,6 +1076,10 @@ window.Shell = (function () {
 
   // `refresh` is for the one page that can CHANGE the library while you are on
   // it. The other two only ever read it.
+  if (typeof document !== 'undefined') {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', autoLink);
+    else autoLink();
+  }
   document.addEventListener('mouseover', onCardOver, { passive: true });
   document.addEventListener('mouseout', onCardOut, { passive: true });
   /* REPOSITION ON SCROLL, DO NOT HIDE. Hiding raced with the thing that opens
@@ -937,6 +1098,8 @@ window.Shell = (function () {
     refresh: render,
     cardLink: cardLink,
     cardHref: cardHref,
+    linkCards: function (root) { return loadNames().then(function (idx) { return linkCards(root, idx); }); },
+    __findNames: function (text) { return loadNames().then(function (idx) { return findNames(text, idx); }); },
     libraryCount: libraryCount,
     libraryNames: libraryNames,
     cardImageUrl: cardImageUrl,

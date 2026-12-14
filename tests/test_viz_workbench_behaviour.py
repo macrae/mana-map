@@ -104,8 +104,7 @@ def test_every_open_branch_is_one_line_and_the_card_carries_a_count(browser, viz
 def _attention(browser, viz_server, findings, infos=None, decks=None):
     """The workbench with a local server that reports `findings` (None: no server)."""
     api = None if findings is None else {
-        "diagnostics": {"findings": {"open": len(findings), "items": findings}},
-        "term/state": {"open": False}}
+        "diagnostics": {"findings": {"open": len(findings), "items": findings}}}
     return _workbench(browser, viz_server, decks or [_deck("alpha")], infos=infos, api=api)
 
 
@@ -128,20 +127,18 @@ def test_needs_attention_is_a_short_list_with_the_command_that_settles_each(brow
         assert page.locator(".wb-attn h2 .wb-count").text_content() == "10"
         more = page.locator(".wb-attn-more")
         assert more.text_content().startswith("4 more") and more.get_attribute("href") == "jarvis.html"
-        # The terminal sits above it, idle: nothing was started by opening the page.
-        assert page.get_attribute("#jbTerm", "data-state") == "idle" and page.is_visible("#jbTermGo")
+        # No terminal: Jarvis is talked to in Claude Code (removed 2026-12-14).
+        assert page.locator("#jbTerm").count() == 0
     finally:
         page.close()
 
 
-def test_with_nothing_to_report_there_is_no_attention_list_and_no_terminal(browser, viz_server):
-    """No server, no proposal: the section is absent, not an empty box, and the terminal
-    is hidden rather than offering a button that cannot work."""
+def test_with_nothing_to_report_there_is_no_attention_list(browser, viz_server):
+    """No server, no proposal: the section is absent, not an empty box."""
     page = _attention(browser, viz_server, None)
     try:
         page.wait_for_selector(".wb-card", timeout=10_000)
         assert page.locator(".wb-attn").count() == 0
-        assert page.is_hidden("#jbTerm")
     finally:
         page.close()
 

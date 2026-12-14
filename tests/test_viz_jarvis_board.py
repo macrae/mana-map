@@ -14,7 +14,7 @@ pytestmark = pytest.mark.browser
 def _open(browser, viz_server, doc=None):
     """The board with a local server that answers `doc` (None: no server)."""
     return open_page(browser, viz_server, "jarvis.html", viewport={"width": 1440, "height": 1000},
-                     api=None if doc is None else {"diagnostics": doc, "term/state": {"open": False}})
+                     api=None if doc is None else {"diagnostics": doc})
 
 
 def _board(tmp_path):

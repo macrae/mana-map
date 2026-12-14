@@ -76,36 +76,15 @@ def test_health_is_cheap_and_says_yes():
     assert serve.call("health", {}) == {"ok": True, "api": 1}
 
 
-@pytest.mark.regression
-def test_the_agent_list_is_read_from_disk():
-    """Read rather than transcribed, for the reason every registry in this repo
-    is read: a hardcoded list is a second place to remember, and it is the one
-    that goes stale."""
-    names = [a["name"] for a in serve.call("agents", {})["agents"]]
-    assert "deck-doctor" in names and "rules-checker" in names
-    from pathlib import Path
-    on_disk = sorted(p.stem for p in
-                     (Path(serve.DATA_DIR).parent / ".claude" / "agents").glob("*.md"))
-    assert names == on_disk
-
-
-def test_every_agent_cost_is_stated_before_it_is_spent():
-    """The cheapest measured routine is 54.5k tokens and `candidate-pool` is
-    235k. A button that spends a quarter of a million tokens without saying so
-    is the one thing this bridge must not become."""
-    for entry in serve.call("agents", {})["agents"]:
-        assert entry["cost"], entry
-    assert "ask" in serve.AGENT_COSTS
-
-
 def test_a_job_that_does_not_exist_is_an_error_not_an_empty_answer():
     with pytest.raises(ValueError):
         serve.call("job", {"id": "nope"})
 
 
-def test_asking_nothing_is_refused():
-    with pytest.raises(ValueError):
-        serve.call("ask", {"question": ""})
+def test_there_is_no_free_form_ask_and_no_terminal():
+    """Jarvis is talked to in Claude Code (2026-12-14): the page has no chat and no pty."""
+    assert "ask" not in serve.ENDPOINTS and "agents" not in serve.ENDPOINTS
+    assert not [n for n in serve.ENDPOINTS if n.startswith("term/")]
 
 
 def test_the_formats_endpoint_reports_all_five():

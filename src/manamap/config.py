@@ -90,6 +90,10 @@ SETS_PATH = DATA_DIR / "sets.json"
 # enough (~10 KB) to fetch whole; the truthiness of `game_changer` mirrors
 # `pilot/card_pool.card_flags` so Python and the page agree card for card.
 CARD_FLAGS_PATH = DATA_DIR / "card_flags.json"
+# Every card name, for the bench pages' automatic card links (2026-12-14): a name
+# in any prose on a bench page becomes a link to the map. Sorted full names, and a
+# DFC's front face mapped to its full name. Written beside card_flags.json.
+CARD_NAMES_PATH = DATA_DIR / "card_names.json"
 
 EXCLUDED_LAYOUTS = {
     "token",

@@ -17,7 +17,7 @@ directory and, between the families, nothing else:
 - **`index.html` — the card map.** One renderer: `<canvas>` + d3 v7 throughout, the atlas
   via `js/render/canvas.js` and the graph modes via `js/force.js`. Plotly is gone. Dark theme
   (#1a1a2e background, #c4a747 gold accents), styles in `css/mana-map.css`.
-- **`workbench.html` — the landing page.** The Jarvis terminal, a short "needs attention"
+- **`workbench.html` — the landing page.** A short "needs attention"
   list, the open branches one line each, then every deck as a card racked by whether it is
   sleeved, on the bench or history; or one fleet table with five sorts. Reads every deck's
   `info.json`.
@@ -1541,15 +1541,13 @@ answers one question: *which deck should I spend tonight on?*
 **Lighter since 2026-12-10** (the pilot: "too much text, too hard to parse"; about 1,800
 words on the page became about 570). Top to bottom in the racks view:
 
-1. **The Jarvis terminal**, the same session as `jarvis.html` (`jarvis-term.js`,
-   `src/manamap/term.py`); idle until started, hidden with no local server.
-2. **Needs attention**: one line each, the deck, the thing, the command that settles it.
+1. **Needs attention**: one line each, the deck, the thing, the command that settles it.
    Two sources, neither computed on the page: a version accepted and not merged
    (`info.json`), and the findings from `/api/diagnostics` (local only). Six lines at most;
    the rest are a link to the Jarvis page. Absent when there is nothing.
-3. **Open branches**: one line each (`BranchRows.row(…, {compact: true})`): deck, the branch
+2. **Open branches**: one line each (`BranchRows.row(…, {compact: true})`): deck, the branch
    in Jarvis's words, state, the call. The blurb is the row's tooltip.
-4. **The racks of cards**: art, name, version stamp, one row of chips, and an "N branches"
+3. **The racks of cards**: art, name, version stamp, one row of chips, and an "N branches"
    chip. `info.lead` is the title's tooltip; a rack's blurb is its heading's tooltip. No
    paragraph on a card (a test holds that). The "Accepted, not merged" rack is gone: those
    are lines in Needs attention, and the chip still marks the deck's card.
@@ -2577,17 +2575,16 @@ only; with no local server it says so. The tray knows its page only through a HO
 panel. Its styles are `css/deck-edit.css`. Tests: `tests/test_viz_deck_edit.py`,
 `tests/test_serve_card_names.py`.
 
-**The terminal (2026-12-10).** Above the board the page holds a real terminal: `manamap serve`
-keeps ONE `claude` session in a pseudo-terminal at the repo root (`src/manamap/term.py`) and
-`viz/js/jarvis-term.js` draws it with xterm.js (vendored, MIT, in `viz/vendor/xterm/`; local
-only, never part of `make site`). Type `/jarvis …` as in any terminal. Nothing starts on page
-load: a running session is attached to and its recent screen replayed, a new one starts on the
-button. The page types INTO the session and cannot choose what runs (`term.COMMAND` is fixed on
-the server); the six `/api/term/*` calls are POST-only behind the same Host and Origin checks as
-the rest of `/api`. The session is the pilot's own Claude Code, with his settings and
-permission mode: anything that can reach `/api` on this machine can type into it, which is why
-the server binds to 127.0.0.1 and must stay there. Tests: `tests/test_term.py`,
-`tests/test_viz_jarvis_term.py` (a harmless shell stands in for `claude`).
+**Every card name is a link to the map (2026-12-14, MAP-3).** `shell.js` reads
+`data/card_names.json` once and, after each redraw, turns every exact card name in the page's
+text into `a.cardname` (hover: the card's art; click: `map.html?card=`). Exact and
+case-sensitive, longest name first, once per block; never inside a link, code, a form control
+or `[data-no-cardlinks]`; a one-word name only at five letters or more and not in
+`PLAIN_WORDS`. Test: `tests/test_viz_card_links.py`.
+
+**The terminal was removed 2026-12-14.** From 2026-12-10 the page held a real `claude`
+session in a pty (`src/manamap/term.py`, xterm.js). The pilot: it "is the terminal moved into
+Chrome. It solves nothing." Jarvis is talked to in Claude Code; this page audits what it did.
 
 **The goldfish page** (`viz/goldfish.html?deck=<slug>`, 2026-12-12, local only; `goldfish-view.js`,
 `gf-charts.js`, `css/goldfish.css`) is one deck's declared profile on one screen, from one read,
