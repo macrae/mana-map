@@ -141,6 +141,16 @@ PILOT_STEPS = [
      "skeptic's verdict); refuses prose whose numbers are not a cited finding's"),
     ("validate-goldfish-read", "manamap.pilot.validate_goldfish_read",
      "Gate goldfish_read.json: every citation resolves and every number is a cited finding's"),
+    ("branch-read", "manamap.pilot.branch_read",
+     "THE BRANCH READ'S SKELETON (2026-12-14): a branch's net-change as findings with ids and "
+     "figures (its hypothesis claims, the deck's KPIs and guardrails, the bracket, the pile) and "
+     "the agent-written read over them; `--write` refreshes branch_read.json"),
+    ("merge-branch-read", "manamap.pilot.merge_branch_read",
+     "Recompute a branch read's findings and take the branch-reader's PROSE (or, --verifier, "
+     "the skeptic's verdict); refuses prose whose numbers are not a cited finding's"),
+    ("validate-branch-read", "manamap.pilot.validate_branch_read",
+     "Gate a branch's branch_read.json: citations resolve, numbers are cited findings', the "
+     "findings are the measurement's as it stands"),
     ("stress", "manamap.pilot.stress",
      "THE DECK'S STRESS TESTS, RUN (2026-12-12): each declared scripted hit played on the "
      "same seeds as the clean games, its paired cost on the primary, secondary and "
@@ -452,7 +462,7 @@ _DECK_COMMANDS = {
     "cache-snapshot", "cache-rerecord",
     "artist-credits",
     "model-coverage", "resource-scan", "lane", "stress", "experiments", "thesis",
-    "validate-experiments", "goldfish-read", "merge-goldfish-read", "validate-goldfish-read", "hunt", "history", "validate-history", "validate-judgment",
+    "validate-experiments", "goldfish-read", "merge-goldfish-read", "validate-goldfish-read", "branch-read", "merge-branch-read", "validate-branch-read", "hunt", "history", "validate-history", "validate-judgment",
     "bracket-check", "deck-combos", "validate-deck-combos", "build-deck", "validate-build", "deck-facts", "deck-audit", "deck-map", "deck-status", "engine-facts", "engine-graph", "validate-engine", "merge-deck-map", "validate-deck-map", "deck-history",
     "mana-analysis", "validate-strategic-frame", "scaffold-targets",
     "validate-diagnosis", "validate-goldfish-targets",
@@ -1082,6 +1092,9 @@ def add_pilot_parser(subparsers):
             cmd.add_argument("--hypothesis", default=None,
                              help="new / hypothesis: what the branch sets out to show (absent: the null, "
                                   "that no card in the pile moves the gate or outcome)")
+            cmd.add_argument("--claim", action="append", default=None, metavar="NAME=ROW:EXPECT",
+                             help="hypothesis: one thing it says should happen, on one net-change row "
+                                  "(EXPECT better / hold / cost); repeatable, replaces the claims whole")
             cmd.add_argument("--cut", action="append", default=None, metavar="CARD",
                              help="new / cut: a card the hypothesis takes out before its replacement "
                                   "is known — an open slot (repeatable)")
@@ -1171,6 +1184,15 @@ def add_pilot_parser(subparsers):
             cmd.add_argument("--write", action="store_true",
                              help="write goldfish_read.json (the prose carried forward, untouched)")
             cmd.add_argument("--json", action="store_true", dest="as_json")
+        if name in ("branch-read", "merge-branch-read", "validate-branch-read"):
+            cmd.add_argument("--branch", required=True, help="the branch")
+        if name == "branch-read":
+            cmd.add_argument("--write", action="store_true",
+                             help="write branch_read.json (the prose carried forward, untouched)")
+            cmd.add_argument("--json", action="store_true", dest="as_json")
+        if name == "merge-branch-read":
+            cmd.add_argument("--verifier", action="store_true",
+                             help="merge the skeptic's verdict on the prose already merged")
         if name == "merge-goldfish-read":
             cmd.add_argument("--verifier", action="store_true",
                              help="merge the skeptic's verdict on the prose already merged")

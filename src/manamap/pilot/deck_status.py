@@ -519,6 +519,8 @@ VALIDATED = {
     # the validator test now recurses into `branches/*` — before that the whole
     # branch tree was gated by nothing.
     "net_change.json": "manamap.pilot.validate_net_change",
+    # THE BRANCH READ (2026-12-14): the net-change's findings and the commentary over them.
+    "branch_read.json": "manamap.pilot.validate_branch_read",
     # THE CAST PROOFS (2026-10-01): a branch's measurement that the Forge AI plays each
     # of its adds, stamped with the harness it was taken under; `simulate` on a branch
     # seat refuses an add this file does not prove.

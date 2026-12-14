@@ -92,6 +92,21 @@ def validate(doc, slug=None, branch=None):
         errors.append("hypothesis is empty — leave it out to read the null")
     if "stage" in doc and doc["stage"] not in deck_branch.STAGES:
         errors.append(f"stage is {doc['stage']!r}, not one of {', '.join(deck_branch.STAGES)}")
+    claims = doc.get("claims")
+    if claims is not None:
+        rows_known = net_change.all_rows()
+        if not isinstance(claims, list):
+            errors.append("claims is not a list")
+            claims = []
+        for i, c in enumerate(claims):
+            if not isinstance(c, dict) or not (c.get("name") and c.get("row")):
+                errors.append(f"claims[{i}] needs a name and a row")
+                continue
+            if c["row"] not in rows_known:
+                errors.append(f"claims[{i}] ({c['name']}): {c['row']!r} is not a net-change row")
+            if c.get("expect") not in deck_branch.CLAIM_EXPECT:
+                errors.append(f"claims[{i}] ({c['name']}): expect {c.get('expect')!r} is not one "
+                              f"of {deck_branch.CLAIM_EXPECT}")
     for key, need in (("open_slots", ("out", "at")), ("pile", ("name", "source", "at")),
                       ("overrides", ("card", "call", "why", "at"))):
         rows = doc.get(key)

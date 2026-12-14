@@ -34,7 +34,7 @@ MIN_SECTIONS, MAX_SECTIONS, MAX_QUESTIONS = 2, 4, 3
 VERDICTS = ("pass", "revise")
 
 _NUM = re.compile(r"(?<![\w.])(\d+(?:\.\d+)?)%?(?![\w.])")
-_FID = re.compile(r"\bG-[0-9a-f]{8}-\d{2}\b")
+_FID = re.compile(r"\b[GN]-[0-9a-f]{8}-\d{2}\b")   # G: a goldfish read, N: a branch read
 _THOUSANDS = re.compile(r"(?<=\d),(?=\d{3}\b)")
 
 

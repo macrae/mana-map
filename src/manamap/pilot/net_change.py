@@ -2013,6 +2013,42 @@ def gate_rows(a, b):
     return out
 
 
+def curves(a, b):
+    """THE ROWS BY TURN, BOTH LISTS (2026-12-14, the branch page's charts): every per-turn
+    series a row reads one turn of, as `{"<block>.<key>": {"champion": [...], "branch": [...]}}`,
+    each point `{turn, rate, ci95}` exactly as the two readings hold it. Each list's own
+    interval, not the paired one: the paired difference is the row's, at its own turn.
+    Nothing is computed."""
+    def series(g):
+        return [{"turn": int(t), "rate": c["rate"], "ci95": c.get("ci95")}
+                for t, c in sorted(g.items(), key=lambda kv: int(kv[0]))
+                if str(t).isdigit() and isinstance(c, dict) and "rate" in c]
+    out = {}
+    for _label, blk, key, turn, _want in ROWS + GATE_ROWS:
+        sid = f"{blk}.{key}"
+        if turn is None or sid in out:
+            continue
+        ga, gb = (a.get(blk) or {}).get(key), (b.get(blk) or {}).get(key)
+        if isinstance(ga, dict) and isinstance(gb, dict):
+            ca, cb = series(ga), series(gb)
+            if len(ca) > 1 and len(cb) > 1:
+                out[sid] = {"champion": ca, "branch": cb}
+    return out
+
+
+def sets_up(a, b):
+    """THE DECK'S GATE AND THE WIN IT SETS UP, ON EACH LIST (2026-12-14): the win when the
+    declared gate was cleared and when it was missed, as each reading holds it
+    (`gate.sets_up.declared`). A difference between two kinds of game, not an effect;
+    absent when the deck declares no gate."""
+    def one(r):
+        got = (((r.get("gate") or {}).get("sets_up") or {}).get("declared") or {}).get("-") or {}
+        return {k: v for k, v in got.items() if isinstance(v, dict) and v.get("cleared")}
+    ca, cb = one(a), one(b)
+    keys = [k for k in ca if k in cb]
+    return {k: {"champion": ca[k], "branch": cb[k]} for k in keys} or None
+
+
 def all_rows():
     """{label: (label, block, key, turn, want)} for the family and the gate rows."""
     return {r[0]: r for r in ROWS + GATE_ROWS}
@@ -2144,6 +2180,10 @@ def build(slug, branch, iterations=None, seed=None):
         "table": table,
         # THE GATE ROWS (2026-12-12), beside the family and never in it.
         "gates": gate_rows(a, b),
+        # THE CHARTS' DATA (2026-12-14): each row's series by turn on both lists, and the
+        # gate's split, so the branch page draws what the two readings held.
+        "curves": curves(a, b),
+        "sets_up": sets_up(a, b),
         "mana": mana(slug, branch),
         "forge": forge_block,
         "limits": [
@@ -2162,6 +2202,11 @@ def build(slug, branch, iterations=None, seed=None):
     # Derived from the finished document, so it can never disagree with the rows
     # it summarises — the same reason `deck_info` composes and computes nothing.
     doc["recommendation"] = recommend(doc)
+    spec = all_rows()
+    for r in doc["table"] + doc["gates"]:
+        got = spec.get(r["measure"])
+        if got and got[3] is not None and f"{got[1]}.{got[2]}" in doc["curves"]:
+            r["series"], r["turn"] = f"{got[1]}.{got[2]}", int(got[3])
     return doc
 
 
@@ -2215,6 +2260,12 @@ def main(args):
         out.write_text(json.dumps(doc, indent=1, sort_keys=True) + "\n",
                        encoding="utf-8")
         print(f"\n  Wrote {out}", file=aside)
+        # THE BRANCH READ'S SKELETON (2026-12-14) moves with the measurement: the findings
+        # recomputed, the prose kept and marked written for an older reading if they moved.
+        from manamap.pilot import branch_read
+        br = branch_read.refresh(args.slug, branch)
+        if not br.get("absent"):
+            print(f"  Wrote {branch_read.write(args.slug, branch, br)} ({br['state']})", file=aside)
         if getattr(args, "thesis", None) or getattr(args, "log", False):
             # THE BRANCH AS ONE RUN in the deck's goldfish log (2026-12-12): asked for,
             # never automatic, so a regen that re-reads the branch does not append one.

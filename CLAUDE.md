@@ -206,6 +206,7 @@ manamap pilot sim-scenario <slug> <run> --game G --turn T --stack   # a board ->
 # /engine-reading /build-deck /debrief /captains-log /sim-debrief /poh-procedures
 # /write-manual /research-strategy /refresh-corpus /test-report (pre/post-test agents) /print-proxies
 # /rate-deck /rate-fleet — the rating loop (deck-rater ⇄ rating-skeptic): ★ coaching over ◆ inputs, within a bracket
+# /branch-read — the agent commentary over a branch's scorecard (branch-reader ⇄ branch-read-skeptic); the scorecard itself (claims, KPIs, charts, the pile) is drawn from branch_read.json, rewritten by every net-change --write
 # /goldfish-read — the agent commentary at the top of a deck's goldfish page (goldfish-reader ⇄ goldfish-read-skeptic): cites only the page's findings, quotes only their figures; on the pilot's word
 # /build-pile — a dev branch's pile from its hypothesis: angles, questions to the sub-agents, a scout per angle (oracle, keywords, embedding), the judge; never stages
 # /branch-loop — an open branch carried round by round: hunt, judge, lane, pitch, stage on yes, re-measure, `deck-branch round` (stopping rule); never merges

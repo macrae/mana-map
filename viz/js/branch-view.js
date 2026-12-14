@@ -88,25 +88,25 @@
    * past the call behind its own title with a count. The ids do not change;
    * every deep link and every test still addresses the section. */
   var CHAPTERS = [
-    ['call', 'The call', 'The study and who decided, the swaps and the why.'],
+    ['call', 'The call', 'The hypothesis and its scorecard, the study and who decided, the swaps and the why.'],
     ['cards', 'The cards', 'What moves, the lines proven on this branch, what Forge’s AI did with each add, the marks at the table.'],
     ['instruments', 'Instruments', 'The goldfish, what it cannot see, the mana, the real table — they report, they never rule.'],
     ['trail', 'The trail', 'How the branch got here, the bench verbs, the deck’s other branches, what the figures mean.']
   ];
   var PLACE = {
-    study: 'call', summary: 'call',
+    scorecard: 'call', study: 'call', summary: 'call', pile: 'cards',
     'net-change': 'cards', slotEvidence: 'cards', branchStacks: 'cards', castProofs: 'cards', 'table-marks': 'cards',
     measured: 'instruments', blindSpots: 'instruments', mana: 'instruments', forge: 'instruments', profileFigures: 'instruments',
     trail: 'trail', benchActions: 'trail', slotActions: 'trail', swaps: 'trail', branchSiblings: 'trail', definitions: 'trail'
   };
-  var ORDER = { study: 0, summary: 1,
+  var ORDER = { scorecard: -1, study: 0, summary: 1, pile: 5,
                 'net-change': 0, slotEvidence: 1, branchStacks: 2, castProofs: 3, 'table-marks': 4,
                 measured: 0, blindSpots: 1, mana: 2, forge: 3, profileFigures: 4,
                 trail: 0, benchActions: 1, swaps: 2, slotActions: 3, branchSiblings: 4, definitions: 5 };
   /* What folds, and how it opens. The study and the proposal stay plain; the
    * goldfish is its own <details> (closed now; the summary says what it saw). */
   var FOLDS = {
-    'net-change': 'closed', branchStacks: 'closed', castProofs: 'closed', 'table-marks': 'closed',
+    'net-change': 'closed', pile: 'closed', branchStacks: 'closed', castProofs: 'closed', 'table-marks': 'closed',
     blindSpots: 'closed', mana: 'closed', forge: 'closed', profileFigures: 'closed',
     trail: 'closed', benchActions: 'closed', swaps: 'closed', branchSiblings: 'closed', definitions: 'closed'
   };
@@ -1463,9 +1463,10 @@
 
     var base = DATA + 'decks/' + encodeURIComponent(slug) + '/branches/' +
                encodeURIComponent(name) + '/';
-    Promise.all([getJSON(base + 'branch.json'), getReport(base + 'net_change.json')])
+    Promise.all([getJSON(base + 'branch.json'), getReport(base + 'net_change.json'), getJSON(base + 'branch_read.json')])
       .then(function (got) {
-        var meta = got[0], nc = got[1].doc, failed = got[1].failed;
+        var meta = got[0], nc = got[1].doc, failed = got[1].failed, br = got[2];
+        var BR = window.BranchRead;
         if (!meta) {
           document.getElementById('panels').innerHTML = absent(
             'No such branch',
@@ -1485,7 +1486,8 @@
         var unread = failed ? absent('The report could not be read',
           'A net_change.json exists but did not load (' + failed + '). This is not an unmeasured branch; re-running only replaces the file.',
           'manamap pilot net-change ' + slug + ' --branch ' + name + ' --write', 'unreadable') : '';
-        document.getElementById('panels').innerHTML = summaryPanel(meta, nc, slug, name) + (nc
+        document.getElementById('panels').innerHTML = (BR && nc ? BR.scorecard(meta, nc, br, slug, name) : '') +
+          (BR ? BR.pile(meta) : '') + summaryPanel(meta, nc, slug, name) + (nc
           ? (tablePanel(nc, meta) + blindSpotsPanel(nc) + manaPanel(nc) +
              forgePanel(nc) + netChangePanel(meta, nc) +
              '<div id="slotEvidence"></div>' + trailPanel(meta) +

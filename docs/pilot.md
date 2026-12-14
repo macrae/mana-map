@@ -751,6 +751,28 @@ manamap pilot merge-goldfish-read <slug> [--verifier]
 manamap pilot validate-goldfish-read <slug>
                                         # the same contract on the tracked file. Freshness is a
                                         #   state the page shows, never a failure.
+manamap pilot branch-read <slug> --branch B [--write] [--json]
+                                        # THE BRANCH READ (2026-12-14): a branch's net-change as
+                                        #   FINDINGS with ids (`N-<sha8>-NN`): each hypothesis
+                                        #   CLAIM read off its row (as expected / against / no
+                                        #   call — the instrument's reading, never a ruling), the
+                                        #   deck's KPIs and guardrails, the other rows that moved,
+                                        #   the gate-to-win split on both lists, coverage and
+                                        #   blind spots, the bracket, the swaps and the pile; then
+                                        #   the agent read and its state. `branch_read.json` is
+                                        #   tracked, rewritten by every `net-change --write`; the
+                                        #   branch page draws it as the scorecard. `/branch-read`
+                                        #   runs the loop (branch-reader, branch-read-skeptic).
+manamap pilot merge-branch-read <slug> --branch B [--verifier]
+                                        # the goldfish read's contract on a branch. Prose kept
+                                        #   for an older measurement is held to the findings it
+                                        #   was written for (`prose_findings`): older, not wrong.
+manamap pilot validate-branch-read <slug> --branch B
+                                        # the contract, the stored state, and the findings are
+                                        #   the measurement's as it stands.
+manamap pilot deck-branch <slug> hypothesis <b> --claim "NAME=ROW:better|hold|cost"
+                                        # what the hypothesis says should happen, each on one
+                                        #   net-change row (repeatable; replaces the claims whole)
 manamap pilot thesis <slug> open "<question>" [--name ID] [--row "<goldfish row>"]
 manamap pilot thesis <slug> close <id> --state kept|dropped --why "<the pilot's reason>"
                                         # A THESIS is an idea about how the deck is built or

@@ -678,6 +678,44 @@ def _open_doc(slug, branch, verb):
     return doc
 
 
+#: What a hypothesis CLAIM expects of its row (2026-12-14): `better`, it should move the
+#: row its good way; `hold`, it should not cost the row (the pilot's "without significant
+#: impact"); `cost`, a price the hypothesis accepts. The branch page reads each claim
+#: against the row's verdict; the reading is the instrument's, never a ruling.
+CLAIM_EXPECT = ("better", "hold", "cost")
+
+
+def parse_claim(text):
+    """`"NAME=ROW:EXPECT"` -> {name, row, expect}, or a refusal naming the rows there are.
+    ROW is a net-change row label (it may hold a colon; the last one splits EXPECT)."""
+    from manamap.pilot import net_change
+    name, eq, rest = str(text or "").partition("=")
+    row, colon, expect = rest.rpartition(":")
+    name, row, expect = name.strip(), row.strip(), expect.strip().lower()
+    if not (eq and colon and name and row):
+        raise SystemExit(f"--claim {text!r}: write it NAME=ROW:EXPECT, e.g. "
+                         f"\"creatures on board=board power @T6:better\"")
+    if expect not in CLAIM_EXPECT:
+        raise SystemExit(f"--claim {text!r}: EXPECT is one of {CLAIM_EXPECT}")
+    rows = net_change.all_rows()
+    if row not in rows:
+        raise SystemExit(f"--claim {text!r}: {row!r} is not a net-change row; one of: "
+                         + "; ".join(sorted(rows)))
+    return {"name": name, "row": row, "expect": expect}
+
+
+def set_claims(slug, branch, texts):
+    """The hypothesis's claims, replaced whole: what it says should move, each on one row."""
+    claims = [parse_claim(t) for t in texts]
+    names = [c["name"] for c in claims]
+    if len(set(names)) != len(names):
+        raise SystemExit("two claims share a name; each claim is one thing the hypothesis says")
+    doc = _open_doc(slug, branch, "hypothesis")
+    doc["claims"] = claims
+    _write_meta(slug, branch, doc)
+    return claims
+
+
 def _deck_card(slug, branch, name):
     """`name` as the branch's list spells it, or a refusal naming what is wrong."""
     entries = _parsed(slug, branch)
@@ -2112,10 +2150,15 @@ def _dispatch(args):
             print(f"  warning: {w}")
         return
     if action == "hypothesis":
-        got = set_hypothesis(slug, branch, getattr(args, "hypothesis", None))
-        print(f"{slug}/{branch}: hypothesis — {got['hypothesis']}")
-        if got["was"]:
-            print(f"  was: {got['was']} (kept in hypothesis_history)")
+        claims = getattr(args, "claim", None)
+        if getattr(args, "hypothesis", None) or not claims:
+            got = set_hypothesis(slug, branch, getattr(args, "hypothesis", None))
+            print(f"{slug}/{branch}: hypothesis — {got['hypothesis']}")
+            if got["was"]:
+                print(f"  was: {got['was']} (kept in hypothesis_history)")
+        if claims:
+            for c in set_claims(slug, branch, claims):
+                print(f"  claim: {c['name']} — {c['row']} ({c['expect']})")
         return
     if action == "cut":
         cards = getattr(args, "cut", None) or getattr(args, "card", None) or []

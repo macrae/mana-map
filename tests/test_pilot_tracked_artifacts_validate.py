@@ -98,7 +98,7 @@ NEEDS_FORGE = {"engine.json"}
 #: named here rather than skipped silently, because "no case" and "no gate" look
 #: identical from the outside.
 BRANCH_AWARE = {"cards.json", "deck_map.json", "goldfish_targets.json",
-                "net_change.json", "branch.json", "cast_proofs.json", "combos.json",
+                "net_change.json", "branch_read.json", "branch.json", "cast_proofs.json", "combos.json",
                 "prices.json"}
 
 

@@ -21,7 +21,13 @@ directory and, between the families, nothing else:
   bracket, ★, gate and outcome with intervals, branch dots, links), a drawer one click down,
   the other decks folded below. Reads every deck's `info.json`.
 - **`deck.html` — the deck dossier.** One deck, one screen. The Deck Context leads it (`context-md.js`).
-- **`branch.html` — the branch workbench.** One candidate 99, read in the order a decision is made:
+- **`branch.html` — the branch workbench.** One candidate 99, read in the order a decision is made.
+  THE SCORECARD leads the call (2026-12-14, `branch-read-view.js`): the hypothesis, the agent
+  read with its state, a stat card per claim and per KPI and guardrail (the two lists by turn
+  with their bands), the bracket, the gate-to-win split on both lists, every row worse to
+  better with its paired interval, and what the goldfish could not see; all of it from
+  `branch_read.json` and `net_change.json`, nothing computed. THE PILE sits in the cards
+  chapter, by angle, with the judge's call and the card in the list. Then:
   the profile (grouped rows, with the guard and the rule's word under them), what it cannot
   see, the mana, Forge, the cards, and one definitions panel at the foot that each
   row name links to, with a sticky jump nav over all of it. The branch's `prices.json`
@@ -207,6 +213,7 @@ python -m http.server 8000
 | `viz/workbench.html` | **The landing page**: the fleet, one row per deck, over every deck's `info.json` |
 | `viz/js/workbench.js` | The landing page (~807 lines). IIFE; no globals, no `MM` dependency — same shape as `deck-view.js` |
 | `viz/branch.html` | Branch shell: the objective mount and the panel grid |
+| `viz/js/branch-read-view.js`, `viz/css/branch-read.css` | The branch scorecard and the pile (2026-12-14): `window.BranchRead` |
 | `viz/js/branch-view.js` | The branch workbench (~856 lines). IIFE; exposes `window.Branch` for the browser suite |
 | `viz/js/shell.js` | The library drawer (~930 lines), mounted on every page; `Shell.cardImageUrl(name, version, entry)` is the art helper — a `cards.json` entry's own image (its face by name for a DFC, `art_crop` when asked) when one is passed, the by-name Scryfall URL otherwise |
 | `viz/js/api.js` | The local-server probe (~460 lines). Also `window.BranchRows` (a deck's live branches as rows — the workbench's and Build's Change tab's one renderer, 2026-10-28). `Api.ready` is false on a static host and every verb degrades to a named command. Also the shared constants every page needs: `MANIFEST_VERSION`, `FORMAT_SPECS` / `formatSpec()` / `formatOptionsHtml()` (see *Formats* below), and since 2026-10-18 `window.Fmt` — `esc`, `num`, `pct`, `signed`, `getJSON` — read by the fleet page; the three private copies in workbench, deck and branch are a later cleanup |

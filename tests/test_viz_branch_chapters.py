@@ -27,8 +27,10 @@ def test_the_call_leads_and_the_instruments_follow_the_cards(browser, viz_server
         chapters = page.locator(".chapter:not([hidden])").evaluate_all("els => els.map(e => e.id)")
         assert chapters[0] == "ch-call", chapters
         assert chapters.index("ch-cards") < chapters.index("ch-instruments"), chapters
-        # The study is the first thing in the call, whatever order the fetches landed in.
-        assert page.evaluate("document.querySelector('#ch-call .panels').firstElementChild.id") == "study"
+        # The scorecard leads the call (2026-12-14), then the study, whatever order the
+        # fetches landed in.
+        ids = page.evaluate("[...document.querySelector('#ch-call .panels').children].map(e => e.id)")
+        assert ids[:2] == ["scorecard", "study"], ids
         # The nav is the chapters, every link landing on one that is drawn.
         links = page.locator("#branchNav a").evaluate_all("els => els.map(a => a.getAttribute('href'))")
         assert links and all(page.locator(h + ":not([hidden])").count() == 1 for h in links), links
