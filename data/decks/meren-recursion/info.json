@@ -472,8 +472,220 @@
       "hypothesis": "Reanimator top end: a few game-winning fatties reached early by Entomb / Buried Alive into Reanimate (T4-T5), Protean Hulk and Griselbrand (unbanned 2026-12-14) as the refill and the win, while Meren's end-step loop stays the engine for the 2-4 drops. Stays Clash: Griselbrand takes the place of one of the three Game Changers (Demonic Tutor, Vampiric Tutor, Entomb), whichever is worth least beside him. Yard fill is not cut.",
       "hypothesis_is_null": false,
       "stage": "dev",
-      "pile": [],
-      "verdicts": {},
+      "pile": [
+        {
+          "name": "Griselbrand",
+          "source": "hunt:hulk-v1-2026-12-14",
+          "at": "2026-12-14",
+          "why": "Gives up Vampiric Tutor (weakest GC beside him: indirect, 2 life, needs a draw step). GC for GC holds B3. Reanimated T4 he refills the short draw axis and Meren can re-buy him at 8 counters; but no ETB/death payoff, 8 life to Reanimate, a seventh fatty past the 6-7 cap, and one tutor fewer.",
+          "angle": "reanimation targets",
+          "verdict": "situational",
+          "against": "Vampiric Tutor",
+          "query": "when .* (enters|dies) (MV 6+), seed Archon of Cruelty"
+        },
+        {
+          "name": "Wurmcoil Engine",
+          "source": "hunt:hulk-v1-2026-12-14",
+          "at": "2026-12-14",
+          "why": "Pays only on death (two 3/3s), lifelink deathtouch holds an aggro table, colourless. Loses the ETB kill and the 3-or-less return Cavalier gives; not clearly better at the job, wins only at damage-race tables.",
+          "angle": "reanimation targets",
+          "verdict": "situational",
+          "against": "Cavalier of Night",
+          "query": "when .* (enters|dies) (MV 6+), seed Archon of Cruelty"
+        },
+        {
+          "name": "Butcher of Malakir",
+          "source": "hunt:hulk-v1-2026-12-14",
+          "at": "2026-12-14",
+          "why": "Every death of ours is an edict, so Meren's fodder and sac outlets run it hard; flier. But Grave Pact already does that, no ETB, 7 MV (7 life), weak into token tables. Wins at few-big-creature tables only.",
+          "angle": "reanimation targets",
+          "verdict": "situational",
+          "against": "Cavalier of Night",
+          "query": "when .* (enters|dies) (MV 6+), seed Archon of Cruelty"
+        },
+        {
+          "name": "Vaultborn Tyrant",
+          "source": "hunt:hulk-v1-2026-12-14",
+          "at": "2026-12-14",
+          "why": "Pays on enter (draw, 3 life) and on death (artifact copy re-triggers), and every power-4+ fatty entering also draws: hits the short draw axis. 7 MV, GG, no removal, no sac outlet synergy. Wins at slow tables, loses where Cavalier's kill is needed.",
+          "angle": "reanimation targets",
+          "verdict": "situational",
+          "against": "Cavalier of Night",
+          "query": "when .* (enters|dies) (MV 6+), seed Archon of Cruelty"
+        },
+        {
+          "name": "Rune-Scarred Demon",
+          "source": "hunt:hulk-v1-2026-12-14",
+          "at": "2026-12-14",
+          "why": "ETB tutor to hand re-fires on every Meren return (the pilot's nested tutoring) and eases the GC squeeze; flying 6/6. But 7 MV, no kill, no death trigger. Wins as tutor-engine, loses where Cavalier's removal matters.",
+          "angle": "reanimation targets",
+          "verdict": "situational",
+          "against": "Cavalier of Night",
+          "query": "when .* (enters|dies) (MV 6+), seed Archon of Cruelty"
+        },
+        {
+          "name": "Hornet Queen",
+          "source": "hunt:hulk-v1-2026-12-14",
+          "at": "2026-12-14",
+          "why": "Five bodies on enter: fodder for experience, Grave Pact and outlets, plus deathtouch fliers. Fits 'enter and create creatures that die'. GGG, 7 MV, no removal or death trigger. Wins at wide-flier tables, loses on speed.",
+          "angle": "reanimation targets",
+          "verdict": "situational",
+          "against": "Cavalier of Night",
+          "query": "when .* (enters|dies) (MV 6+), seed Archon of Cruelty"
+        },
+        {
+          "name": "Necromancy",
+          "source": "hunt:hulk-v1-2026-12-14",
+          "at": "2026-12-14",
+          "why": "One-shot for 3, flash, no fodder or tap, and can take an opponent's creature, a loss the pilot named when it went for Tail. Cauldron recurs every turn and drains. Wins on a fast T3-T5 fatty; loses the long game. Needs no held mana.",
+          "angle": "cheap reanimation",
+          "verdict": "situational",
+          "against": "Cauldron of Essence",
+          "query": "return/put creature card from a graveyard onto the battlefield (MV<=3), seed Reanimate"
+        },
+        {
+          "name": "Doomed Necromancer",
+          "source": "hunt:hulk-v1-2026-12-14",
+          "at": "2026-12-14",
+          "why": "Best of the cheap group for the job: T3 body, T4 for B sacrifice itself to return any fatty (a death for Meren), no other fodder; tutorable by Shaman/Speaker/Artisan. Loses to creature removal at the A table and recurs only via Meren; Cauldron is sturdier and repeats.",
+          "angle": "cheap reanimation",
+          "verdict": "situational",
+          "against": "Cauldron of Essence",
+          "query": "return/put creature card from a graveyard onto the battlefield (MV<=3), seed Reanimate"
+        },
+        {
+          "name": "Lively Dirge",
+          "source": "hunt:hulk-v1-2026-12-14",
+          "at": "2026-12-14",
+          "why": "Three mana bins any card (legends too); five also returns two creatures totalling MV 4, a Meren-window burst. Sorcery, 2-3 mana slower than Entomb. A binner not a tutor, so covers Entomb, not Vampiric. Wins when the line needs both halves.",
+          "angle": "non-Game-Changer tutors and binners",
+          "verdict": "situational",
+          "against": "Vampiric Tutor",
+          "query": "search your library ... into your graveyard / for a creature card, seed Entomb"
+        },
+        {
+          "name": "Jarad's Orders",
+          "source": "hunt:hulk-v1-2026-12-14",
+          "at": "2026-12-14",
+          "why": "Four mana: one creature to hand, one to the yard. Covers both Entomb and a tutor in one non-GC card, stacked tutoring the pilot likes. But sorcery, T4, creature-only. Wins as a two-for-one, loses on tempo.",
+          "angle": "non-Game-Changer tutors and binners",
+          "verdict": "situational",
+          "against": "Vampiric Tutor",
+          "query": "search your library ... into your graveyard / for a creature card, seed Entomb"
+        },
+        {
+          "name": "Dina's Guidance",
+          "source": "hunt:hulk-v1-2026-12-14",
+          "at": "2026-12-14",
+          "why": "Best non-GC cover for the pair: three-mana instant, a creature to hand or yard, so it bins Griselbrand or Kokusho (legends) as Entomb does or tutors. Two mana slower and creature-only; main-phase use is fine, no held mana needed.",
+          "angle": "non-Game-Changer tutors and binners",
+          "verdict": "situational",
+          "against": "Vampiric Tutor",
+          "query": "search your library ... into your graveyard / for a creature card, seed Entomb"
+        },
+        {
+          "name": "Vile Entomber",
+          "source": "hunt:hulk-v1-2026-12-14",
+          "at": "2026-12-14",
+          "why": "Bins any card on enter and again on each Meren return or Diviner copy. But four mana, a body, and the pilot swapped it out for Vampiric Tutor on 2026-11-23. Wins in a long game, loses on speed.",
+          "angle": "non-Game-Changer tutors and binners",
+          "verdict": "situational",
+          "against": "Entomb",
+          "query": "search your library ... into your graveyard / for a creature card, seed Entomb"
+        },
+        {
+          "name": "Sylvan Tutor",
+          "source": "hunt:hulk-v1-2026-12-14",
+          "at": "2026-12-14",
+          "why": "Non-GC: one mana, creature to top, no life. Loses instant speed (the pilot's end-step tutor trick), non-creature targets, and is not a binner. Wins as the cheapest way to find the fatty without a GC slot.",
+          "angle": "non-Game-Changer tutors and binners",
+          "verdict": "situational",
+          "against": "Vampiric Tutor",
+          "query": "search your library ... into your graveyard / for a creature card, seed Entomb"
+        },
+        {
+          "name": "Fierce Empath",
+          "source": "hunt:hulk-v1-2026-12-14",
+          "at": "2026-12-14",
+          "why": "Three-mana body that tutors a 6+ MV creature to hand, again on every Meren return and Diviner copy: nested tutoring plus fodder. Cannot find Reanimate and dies to wipes. Best body-based cover; loses on speed to Vampiric.",
+          "angle": "non-Game-Changer tutors and binners",
+          "verdict": "situational",
+          "against": "Vampiric Tutor",
+          "query": "search your library ... into your graveyard / for a creature card, seed Entomb"
+        }
+      ],
+      "verdicts": {
+        "Griselbrand": {
+          "verdict": "situational",
+          "against": "Vampiric Tutor",
+          "why": "Gives up Vampiric Tutor (weakest GC beside him: indirect, 2 life, needs a draw step). GC for GC holds B3. Reanimated T4 he refills the short draw axis and Meren can re-buy him at 8 counters; but no ETB/death payoff, 8 life to Reanimate, a seventh fatty past the 6-7 cap, and one tutor fewer."
+        },
+        "Wurmcoil Engine": {
+          "verdict": "situational",
+          "against": "Cavalier of Night",
+          "why": "Pays only on death (two 3/3s), lifelink deathtouch holds an aggro table, colourless. Loses the ETB kill and the 3-or-less return Cavalier gives; not clearly better at the job, wins only at damage-race tables."
+        },
+        "Butcher of Malakir": {
+          "verdict": "situational",
+          "against": "Cavalier of Night",
+          "why": "Every death of ours is an edict, so Meren's fodder and sac outlets run it hard; flier. But Grave Pact already does that, no ETB, 7 MV (7 life), weak into token tables. Wins at few-big-creature tables only."
+        },
+        "Vaultborn Tyrant": {
+          "verdict": "situational",
+          "against": "Cavalier of Night",
+          "why": "Pays on enter (draw, 3 life) and on death (artifact copy re-triggers), and every power-4+ fatty entering also draws: hits the short draw axis. 7 MV, GG, no removal, no sac outlet synergy. Wins at slow tables, loses where Cavalier's kill is needed."
+        },
+        "Rune-Scarred Demon": {
+          "verdict": "situational",
+          "against": "Cavalier of Night",
+          "why": "ETB tutor to hand re-fires on every Meren return (the pilot's nested tutoring) and eases the GC squeeze; flying 6/6. But 7 MV, no kill, no death trigger. Wins as tutor-engine, loses where Cavalier's removal matters."
+        },
+        "Hornet Queen": {
+          "verdict": "situational",
+          "against": "Cavalier of Night",
+          "why": "Five bodies on enter: fodder for experience, Grave Pact and outlets, plus deathtouch fliers. Fits 'enter and create creatures that die'. GGG, 7 MV, no removal or death trigger. Wins at wide-flier tables, loses on speed."
+        },
+        "Necromancy": {
+          "verdict": "situational",
+          "against": "Cauldron of Essence",
+          "why": "One-shot for 3, flash, no fodder or tap, and can take an opponent's creature, a loss the pilot named when it went for Tail. Cauldron recurs every turn and drains. Wins on a fast T3-T5 fatty; loses the long game. Needs no held mana."
+        },
+        "Doomed Necromancer": {
+          "verdict": "situational",
+          "against": "Cauldron of Essence",
+          "why": "Best of the cheap group for the job: T3 body, T4 for B sacrifice itself to return any fatty (a death for Meren), no other fodder; tutorable by Shaman/Speaker/Artisan. Loses to creature removal at the A table and recurs only via Meren; Cauldron is sturdier and repeats."
+        },
+        "Lively Dirge": {
+          "verdict": "situational",
+          "against": "Vampiric Tutor",
+          "why": "Three mana bins any card (legends too); five also returns two creatures totalling MV 4, a Meren-window burst. Sorcery, 2-3 mana slower than Entomb. A binner not a tutor, so covers Entomb, not Vampiric. Wins when the line needs both halves."
+        },
+        "Jarad's Orders": {
+          "verdict": "situational",
+          "against": "Vampiric Tutor",
+          "why": "Four mana: one creature to hand, one to the yard. Covers both Entomb and a tutor in one non-GC card, stacked tutoring the pilot likes. But sorcery, T4, creature-only. Wins as a two-for-one, loses on tempo."
+        },
+        "Dina's Guidance": {
+          "verdict": "situational",
+          "against": "Vampiric Tutor",
+          "why": "Best non-GC cover for the pair: three-mana instant, a creature to hand or yard, so it bins Griselbrand or Kokusho (legends) as Entomb does or tutors. Two mana slower and creature-only; main-phase use is fine, no held mana needed."
+        },
+        "Vile Entomber": {
+          "verdict": "situational",
+          "against": "Entomb",
+          "why": "Bins any card on enter and again on each Meren return or Diviner copy. But four mana, a body, and the pilot swapped it out for Vampiric Tutor on 2026-11-23. Wins in a long game, loses on speed."
+        },
+        "Sylvan Tutor": {
+          "verdict": "situational",
+          "against": "Vampiric Tutor",
+          "why": "Non-GC: one mana, creature to top, no life. Loses instant speed (the pilot's end-step tutor trick), non-creature targets, and is not a binner. Wins as the cheapest way to find the fatty without a GC slot."
+        },
+        "Fierce Empath": {
+          "verdict": "situational",
+          "against": "Vampiric Tutor",
+          "why": "Three-mana body that tutors a 6+ MV creature to hand, again on every Meren return and Diviner copy: nested tutoring plus fodder. Cannot find Reanimate and dies to wipes. Best body-based cover; loses on speed to Vampiric."
+        }
+      },
       "overrides": [],
       "open_slots": [],
       "study": {
