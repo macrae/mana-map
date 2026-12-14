@@ -980,6 +980,14 @@
       '<dt>The deck</dt><dd><b>' + esc(deckName) + '</b>' +
       (ver ? ' as it stands at <b>' + esc(ver) + '</b>' : '') +
       ' — nothing here is merged; the branch is a proposal.</dd>' +
+      // THE PROPOSAL ON THE MAP (2026-12-14, the pilot): the branch's whole list, and its adds alone.
+      '<dt>On the map</dt><dd class="exec-map"><a data-branch-map href="map.html?deck=' + encodeURIComponent(slug) +
+      '&amp;branch=' + encodeURIComponent(name) + '">See the proposed deck on the map →</a>' +
+      ((nc && nc.changes && nc.changes.diff && (nc.changes.diff['in'] || []).length)
+        ? ' · <a data-branch-map-adds href="map.html?cards=' + encodeURIComponent(nc.changes.diff['in'].map(function (x) { return x.name; }).join('\n')) +
+          '">the ' + nc.changes.diff['in'].length + ' adds alone</a>'
+        : '') +
+      ' · <a href="map.html?deck=' + encodeURIComponent(slug) + '">the deck as it stands</a></dd>' +
       '<dt>Why</dt><dd class="exec-why">' + whyHtml(why) + '</dd>';
 
     // THE GOAL: a guard row if one was named, otherwise the summary in words.

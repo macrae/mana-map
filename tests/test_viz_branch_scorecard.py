@@ -95,3 +95,27 @@ def test_the_pile_shows_each_card_with_its_call_and_marks_the_ones_in_the_list(b
         assert "in the list" not in page.locator('#pile [data-br-pile="Sol Ring"]').inner_text()
     finally:
         page.close()
+
+
+def test_the_proposal_opens_the_branchs_own_list_on_the_map(browser, viz_server, bench):
+    """The pilot (2026-12-14): click through from the proposal to the proposed deck on the
+    map. The link names the branch, and map.html hands the viewer the BRANCH's list, not the
+    deck's. PROVED RED by reading the deck's cards.json in map.html."""
+    page = _page(browser, viz_server, bench)
+    try:
+        link = page.locator("[data-branch-map]")
+        assert link.get_attribute("href") == f"map.html?deck={SLUG}&branch={BRANCH}"
+        branch_cards = json.loads((bench / "decks" / SLUG / "branches" / BRANCH / "cards.json").read_text())
+        deck_cards = json.loads((bench / "decks" / SLUG / "cards.json").read_text())
+        only_branch = {c["name"] for c in branch_cards["cards"]} - {c["name"] for c in deck_cards["cards"]}
+        assert only_branch, "the fixture branch adds a card"
+        page.route("**/viz/viewer/index.html*", lambda r: r.fulfill(body="<html>viewer</html>",
+                                                                   content_type="text/html"))
+        link.click()
+        page.wait_for_url("**/viewer/index.html*")
+        from urllib.parse import parse_qs, urlparse
+        q = parse_qs(urlparse(page.url).query)
+        names = q["d"][0].removeprefix("list:").split("|")
+        assert only_branch <= set(names) and q["dn"][0].endswith(f"@ {BRANCH}")
+    finally:
+        page.close()

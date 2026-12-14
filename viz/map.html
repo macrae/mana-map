@@ -4,6 +4,7 @@
        ?card=<Name> or ?cards=<Name>   stand on that card
        ?cards=<A>%0A<B>…               those cards, drilled as one figure
        ?deck=<slug>                    the deck's list, drilled as one figure, standing on its commander
+       ?deck=<slug>&branch=<name>      a branch's proposed list, the same way, titled "deck @ branch"
      A deck's list is read here, on the bench, and handed over as names in the address: the
      viewer itself never reads deck data. Nothing else on this page: no assets, no shell. -->
 <html lang="en"><head>
@@ -23,22 +24,25 @@
     if (names.length === 1) { out.set('card', names[0]); return; }
     if (names.length > 1) { if (!out.has('card')) out.set('card', names[0]); out.set('d', 'list:' + names.join('|')); if (title) out.set('dn', title); }
   }
-  var card = q.get('card'), cards = q.get('cards'), deck = q.get('deck');
+  var card = q.get('card'), cards = q.get('cards'), deck = q.get('deck'), branch = q.get('branch');
   if (card) { out.set('card', card); return go(); }
   if (cards) { list(cards.indexOf('\n') >= 0 ? cards.split('\n').map(function (s) { return s.trim(); }) : [cards.trim()]); return go(); }
   if (!deck || !/^[a-z0-9-]+$/.test(deck)) return go();
   var base = '../data/decks/' + deck + '/';
-  Promise.all([fetch(base + 'cards.json').then(function (r) { return r.json(); }),
+  // ?deck=<slug>&branch=<name> (2026-12-14): a branch's proposed list, titled deck@branch.
+  if (branch && !/^[a-z0-9._-]+$/i.test(branch)) branch = null;
+  var listBase = branch ? base + 'branches/' + branch + '/' : base;
+  Promise.all([fetch(listBase + 'cards.json').then(function (r) { if (!r.ok) throw new Error('no list'); return r; }).then(function (r) { return r.json(); }),
                fetch(base + 'info.json').then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })])
     .then(function (got) {
       var names = (got[0].cards || []).map(function (c) { return c.name; });
       var lead = got[1].commander;
       if (Array.isArray(lead)) lead = lead[0];
       if (typeof lead === 'string') { lead = lead.split(' // ')[0]; out.set('card', lead); names.unshift(lead); }
-      list(names, got[1].name || got[1].title || deck);
+      list(names, (got[1].name || got[1].title || deck) + (branch ? ' @ ' + branch : ''));
       go();
     })
-    .catch(function () { document.getElementById('say').innerHTML = 'No deck called “' + deck.replace(/[<>&]/g, '') + '”. <a href="' + VIEWER + '">Open the map</a>'; });
+    .catch(function () { document.getElementById('say').innerHTML = 'No ' + (branch ? 'branch' : 'deck') + ' called “' + (deck + (branch ? '@' + branch : '')).replace(/[<>&]/g, '') + '”. <a href="' + VIEWER + '">Open the map</a>'; });
 })();
 </script>
 </body></html>
