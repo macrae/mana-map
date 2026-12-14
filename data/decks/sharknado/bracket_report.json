@@ -6,24 +6,43 @@
   "decklist_sha256": "48a37719c5fd1e02c13be00a71183225a81619a19ae9620f8159f9de32199820",
   "drivers": [
     {
-      "detail": "3 Game Changer(s): Consecrated Sphinx, Rhystic Study, Smothering Tithe",
+      "detail": "3 Game Changer(s): Mana Drain, Rhystic Study, Smothering Tithe",
       "forces": 3,
       "signal": "game_changers"
     }
   ],
   "excluded_commander_assumption": [],
+  "extra_turns": [
+    "Teferi, Master of Time"
+  ],
+  "fast_mana_game_changers": [],
   "floor": 3,
-  "floor_name": "Upgraded",
+  "floor_name": "Clash",
+  "game_changer_categories": {
+    "Mana Drain": [
+      "Resource Advantage"
+    ],
+    "Rhystic Study": [
+      "Resource Advantage"
+    ],
+    "Smothering Tithe": [
+      "Resource Advantage"
+    ]
+  },
   "game_changers": [
-    "Consecrated Sphinx",
+    "Mana Drain",
     "Rhystic Study",
     "Smothering Tithe"
   ],
+  "ladder": "2026-12-14",
   "mass_land_denial": [],
   "notes": [
     "Brackets are a conversation, not a calculator — this is the lowest bracket the deck's contents are consistent with, not a verdict.",
+    "Read on WotC's 2026-12-14 ladder (Exhibition, Battlecruiser, Clash, High-Power, Unlimited).",
     "Tutor density (0) is reported, never scored: WotC removed the tutor restriction on 2025-10-21 and now relies on Game Changers membership, which is already counted above.",
-    "Mass land denial is checked against a curated list and is incomplete by construction."
+    "Mass land denial is checked against a curated list and is incomplete by construction.",
+    "One extra-turn card (Teferi, Master of Time) is fine in every bracket; with heavy recursion WotC reads it as more than one.",
+    "The corpus's Game Changer flag disagrees with the published list on Consecrated Sphinx, Mana Drain: the published list was used; a corpus refresh is due."
   ],
   "slug": "sharknado",
   "target": 3,

@@ -17,7 +17,9 @@
     "of": 19,
     "stale": [],
     "older_model": [],
-    "invalid": [],
+    "invalid": [
+      "CONTEXT.md"
+    ],
     "verified": true,
     "missing": [
       "sim"
@@ -3148,7 +3150,7 @@
   },
   "bracket": {
     "floor": 3,
-    "floor_name": "Upgraded",
+    "floor_name": "Clash",
     "target": null,
     "within_target": null
   },
@@ -3903,6 +3905,7 @@
     ]
   },
   "next": [
+    "1 artifact(s) fail their own gate (CONTEXT.md) — `deck-status meren-recursion` names them; fix before anything else reads them",
     "1 logged game(s) not yet debriefed (001) — `/debrief meren-recursion`",
     "branch `hulk-v1` is open (latest study 037) — keep staging, or `manamap pilot deck-branch meren-recursion propose hulk-v1 --study <NNN>` on the pilot's word, or `withdraw`",
     "study 039 is open: yooo bro, cheerful osteomancer for Meren -- open a study... but make s — `manamap pilot study meren-recursion call 039 …`, then `install`",

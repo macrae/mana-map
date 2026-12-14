@@ -21,7 +21,10 @@
       "mana",
       "benchmark"
     ],
-    "invalid": [],
+    "invalid": [
+      "CONTEXT.md",
+      "diagnosis.json"
+    ],
     "verified": true,
     "missing": [
       "brief"
@@ -3486,10 +3489,10 @@
     "decklist_sha256": "af955bed48de85e0ef83e88b102edba4eb6ee759eca13a1cf47c9b9cac13c37a"
   },
   "bracket": {
-    "floor": 3,
-    "floor_name": "Upgraded",
+    "floor": 4,
+    "floor_name": "High-Power",
     "target": 3,
-    "within_target": true
+    "within_target": false
   },
   "deckcheck": {
     "score": 39,
@@ -4318,10 +4321,12 @@
     ]
   },
   "next": [
+    "2 artifact(s) fail their own gate (CONTEXT.md, diagnosis.json) — `deck-status heliod` names them; fix before anything else reads them",
     "measured under an older simulator: goldfish, mana, benchmark — the figures were right when taken; `manamap pilot regen --slug heliod` re-reads them when you want, never on its own",
     "2 logged game(s) not yet debriefed (003, 004) — `/debrief heliod`",
     "study 012 is open: Heliod shouldn't only do the Approach thing — what other engines fit:  — `manamap pilot study heliod call 012 …`, then `install`",
-    "open questions routed: diagnose ×2, goldfish ×3, parser ×2, research-strategy ×1, resolve-stack ×9"
+    "open questions routed: diagnose ×2, goldfish ×3, parser ×2, research-strategy ×1, resolve-stack ×9",
+    "bracket floor 4 exceeds target 3 — `bracket-check heliod` names the drivers"
   ],
   "_note": "Written by `deck-info --write`. The version block is deliberately absent: it is a git walk, and a committed copy is one commit behind forever. The deck page reads versions.json instead."
 }

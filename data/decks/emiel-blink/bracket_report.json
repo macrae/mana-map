@@ -5,8 +5,8 @@
   "decklist_sha256": "fc108f78135a73a561fc4672bd8e4ddfd8ae4e3171bd0bb75735455bdc9986a4",
   "drivers": [
     {
-      "detail": "1 Game Changer(s): Seedborn Muse",
-      "forces": 3,
+      "detail": "2 Game Changer(s): Gemstone Caverns, Seedborn Muse; 1 Permanent Fast Mana: Gemstone Caverns",
+      "forces": 4,
       "signal": "game_changers"
     },
     {
@@ -16,16 +16,32 @@
     }
   ],
   "excluded_commander_assumption": [],
-  "floor": 3,
-  "floor_name": "Upgraded",
+  "extra_turns": [],
+  "fast_mana_game_changers": [
+    "Gemstone Caverns"
+  ],
+  "floor": 4,
+  "floor_name": "High-Power",
+  "game_changer_categories": {
+    "Gemstone Caverns": [
+      "Permanent Fast Mana"
+    ],
+    "Seedborn Muse": [
+      "Resource Advantage"
+    ]
+  },
   "game_changers": [
+    "Gemstone Caverns",
     "Seedborn Muse"
   ],
+  "ladder": "2026-12-14",
   "mass_land_denial": [],
   "notes": [
     "Brackets are a conversation, not a calculator — this is the lowest bracket the deck's contents are consistent with, not a verdict.",
+    "Read on WotC's 2026-12-14 ladder (Exhibition, Battlecruiser, Clash, High-Power, Unlimited).",
     "Tutor density (0) is reported, never scored: WotC removed the tutor restriction on 2025-10-21 and now relies on Game Changers membership, which is already counted above.",
-    "Mass land denial is checked against a curated list and is incomplete by construction."
+    "Mass land denial is checked against a curated list and is incomplete by construction.",
+    "The corpus's Game Changer flag disagrees with the published list on Gemstone Caverns: the published list was used; a corpus refresh is due."
   ],
   "slug": "emiel-blink",
   "tutors": [],
