@@ -2,12 +2,12 @@
   "slug": "sharknado",
   "stamp": {
     "decklist_sha256": "48a37719c5fd1e02c13be00a71183225a81619a19ae9620f8159f9de32199820",
-    "model_version": "3b7e4d5d16d3",
+    "model_version": "6fbe0921ed0d",
     "iterations": 10000
   },
   "findings": [
     {
-      "id": "G-55ad2c4a-01",
+      "id": "G-a728e367-01",
       "kind": "kpi",
       "row": "the deck's own gate",
       "name": "the gate: Shabraz out and drawing",
@@ -23,7 +23,7 @@
       "text": "the deck's own gate: 67% (95% interval 66% to 68%, 10000 games; higher is better)"
     },
     {
-      "id": "G-55ad2c4a-02",
+      "id": "G-a728e367-02",
       "kind": "gate_part",
       "row": "the deck's own gate",
       "condition": "commander out by T5",
@@ -36,7 +36,7 @@
       "text": "gate condition 'commander out by T5' alone: 88%"
     },
     {
-      "id": "G-55ad2c4a-03",
+      "id": "G-a728e367-03",
       "kind": "gate_part",
       "row": "the deck's own gate",
       "condition": "drawn extra 1+ on T5",
@@ -49,7 +49,7 @@
       "text": "gate condition 'drawn extra 1+ on T5' alone: 75%"
     },
     {
-      "id": "G-55ad2c4a-04",
+      "id": "G-a728e367-04",
       "kind": "sets_up",
       "gate": "the deck's own gate",
       "win": "commander lethal by T8",
@@ -73,7 +73,7 @@
       "text": "commander lethal by T8 when the deck's own gate was cleared: 99% of 6672 games; when missed: 79% of 3328; 20 points apart. A difference between two kinds of game, not an effect."
     },
     {
-      "id": "G-55ad2c4a-05",
+      "id": "G-a728e367-05",
       "kind": "kpi",
       "row": "commander lethal by T8",
       "name": "the win it sets up: commander damage",
@@ -89,7 +89,7 @@
       "text": "commander lethal by T8: 93% (95% interval 92% to 93%, 10000 games; higher is better)"
     },
     {
-      "id": "G-55ad2c4a-06",
+      "id": "G-a728e367-06",
       "kind": "curve",
       "row": "commander lethal by T8",
       "by_turn": {
@@ -107,7 +107,7 @@
       "text": "commander lethal by T8, the same series at every turn: T1 0%, T2 0%, T3 0%, T4 0%, T5 4%, T6 30%, T7 74%, T8 93%, T9 97%, T10 99%"
     },
     {
-      "id": "G-55ad2c4a-07",
+      "id": "G-a728e367-07",
       "kind": "kpi",
       "row": "finisher wheel by T8",
       "name": "a wheel in time",
@@ -123,7 +123,7 @@
       "text": "finisher wheel by T8: 65% (95% interval 64% to 66%, 10000 games; higher is better)"
     },
     {
-      "id": "G-55ad2c4a-08",
+      "id": "G-a728e367-08",
       "kind": "curve",
       "row": "finisher wheel by T8",
       "by_turn": {
@@ -141,7 +141,7 @@
       "text": "finisher wheel by T8, the same series at every turn: T1 0%, T2 0%, T3 0%, T4 3%, T5 17%, T6 39%, T7 54%, T8 65%, T9 74%, T10 80%"
     },
     {
-      "id": "G-55ad2c4a-09",
+      "id": "G-a728e367-09",
       "kind": "kpi",
       "row": "cards seen by T5",
       "name": "cards drawn",
@@ -157,7 +157,7 @@
       "text": "cards seen by T5: 15.9 (95% interval 15.8 to 16.0, 10000 games; higher is better)"
     },
     {
-      "id": "G-55ad2c4a-10",
+      "id": "G-a728e367-10",
       "kind": "curve",
       "row": "cards seen by T5",
       "by_turn": {
@@ -175,7 +175,7 @@
       "text": "cards seen by T5, the same series at every turn: T1 8.1, T2 9.2, T3 10.7, T4 12.6, T5 15.9, T6 21.2, T7 28.1, T8 37.7, T9 50.5, T10 65.7"
     },
     {
-      "id": "G-55ad2c4a-11",
+      "id": "G-a728e367-11",
       "kind": "guardrail",
       "row": "hand can act by T3",
       "name": "hand can act by T3",
@@ -191,7 +191,7 @@
       "text": "hand can act by T3: 97% (95% interval 97% to 98%, 10000 games; higher is better)"
     },
     {
-      "id": "G-55ad2c4a-12",
+      "id": "G-a728e367-12",
       "kind": "guardrail",
       "row": "missed drop by T5",
       "name": "missed drop by T5",
@@ -207,7 +207,7 @@
       "text": "missed drop by T5: 32% (95% interval 32% to 33%, 10000 games; lower is better)"
     },
     {
-      "id": "G-55ad2c4a-13",
+      "id": "G-a728e367-13",
       "kind": "guardrail",
       "row": "interaction affordable @T6",
       "name": "interaction affordable @T6",
@@ -223,7 +223,7 @@
       "text": "interaction affordable @T6: 59% (95% interval 58% to 60%, 8002 games; higher is better)"
     },
     {
-      "id": "G-55ad2c4a-14",
+      "id": "G-a728e367-14",
       "kind": "guardrail",
       "row": "stall, 2 in a row",
       "name": "stall, 2 in a row",
@@ -239,7 +239,55 @@
       "text": "stall, 2 in a row: 7% (95% interval 7% to 8%, 10000 games; lower is better)"
     },
     {
-      "id": "G-55ad2c4a-15",
+      "id": "G-a728e367-15",
+      "kind": "route",
+      "row": "killed by T8: in combat",
+      "name": "killed by T8: in combat",
+      "tier": "route",
+      "unit": "rate",
+      "better_is": "higher",
+      "rate": 0.9433,
+      "ci95": [
+        0.9386,
+        0.9477
+      ],
+      "n": 10000,
+      "text": "killed by T8: in combat: 94% (95% interval 94% to 95%, 10000 games; higher is better)"
+    },
+    {
+      "id": "G-a728e367-16",
+      "kind": "route",
+      "row": "killed by T8: outside combat",
+      "name": "killed by T8: outside combat",
+      "tier": "route",
+      "unit": "rate",
+      "better_is": "higher",
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.0004
+      ],
+      "n": 10000,
+      "text": "killed by T8: outside combat: 0% (95% interval 0% to 0%, 10000 games; higher is better)"
+    },
+    {
+      "id": "G-a728e367-17",
+      "kind": "route",
+      "row": "killed by T8: a combo or own clock",
+      "name": "killed by T8: a combo or own clock",
+      "tier": "route",
+      "unit": "rate",
+      "better_is": "higher",
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.0004
+      ],
+      "n": 10000,
+      "text": "killed by T8: a combo or own clock: 0% (95% interval 0% to 0%, 10000 games; higher is better)"
+    },
+    {
+      "id": "G-a728e367-18",
       "kind": "stress_did",
       "label": "commander removal from turn 5",
       "did": {
@@ -263,7 +311,7 @@
       "text": "stress 'commander removal from turn 5', what it did: landed in 99% of games; the commander was recast in 98% of the games it was removed; on turn 6 at the median"
     },
     {
-      "id": "G-55ad2c4a-16",
+      "id": "G-a728e367-19",
       "kind": "stress",
       "label": "commander removal from turn 5",
       "row": "the deck's own gate",
@@ -282,7 +330,7 @@
       "text": "stress 'commander removal from turn 5' on the deck's own gate: 67% to 57%, paired, reads worse; it landed in 99% of games"
     },
     {
-      "id": "G-55ad2c4a-17",
+      "id": "G-a728e367-20",
       "kind": "stress",
       "label": "commander removal from turn 5",
       "row": "commander lethal by T8",
@@ -301,7 +349,7 @@
       "text": "stress 'commander removal from turn 5' on commander lethal by T8: 93% to 49%, paired, reads worse; it landed in 99% of games"
     },
     {
-      "id": "G-55ad2c4a-18",
+      "id": "G-a728e367-21",
       "kind": "stress",
       "label": "commander removal from turn 5",
       "row": "finisher wheel by T8",
@@ -320,7 +368,7 @@
       "text": "stress 'commander removal from turn 5' on finisher wheel by T8: 65% to 44%, paired, reads worse; it landed in 99% of games"
     },
     {
-      "id": "G-55ad2c4a-19",
+      "id": "G-a728e367-22",
       "kind": "stress",
       "label": "commander removal from turn 5",
       "row": "cards seen by T5",
@@ -339,7 +387,7 @@
       "text": "stress 'commander removal from turn 5' on cards seen by T5: 15.9 to 14.8, paired, reads worse; it landed in 99% of games"
     },
     {
-      "id": "G-55ad2c4a-20",
+      "id": "G-a728e367-23",
       "kind": "stress",
       "label": "commander removal from turn 5",
       "row": "hand can act by T3",
@@ -358,7 +406,7 @@
       "text": "stress 'commander removal from turn 5' on hand can act by T3: 97% to 97%, paired, reads noise; it landed in 99% of games"
     },
     {
-      "id": "G-55ad2c4a-21",
+      "id": "G-a728e367-24",
       "kind": "stress",
       "label": "commander removal from turn 5",
       "row": "missed drop by T5",
@@ -377,7 +425,7 @@
       "text": "stress 'commander removal from turn 5' on missed drop by T5: 32% to 32%, paired, reads noise; it landed in 99% of games"
     },
     {
-      "id": "G-55ad2c4a-22",
+      "id": "G-a728e367-25",
       "kind": "stress",
       "label": "commander removal from turn 5",
       "row": "interaction affordable @T6",
@@ -396,7 +444,7 @@
       "text": "stress 'commander removal from turn 5' on interaction affordable @T6: 59% to 45%, paired, reads worse; it landed in 99% of games"
     },
     {
-      "id": "G-55ad2c4a-23",
+      "id": "G-a728e367-26",
       "kind": "stress",
       "label": "commander removal from turn 5",
       "row": "stall, 2 in a row",
@@ -415,7 +463,64 @@
       "text": "stress 'commander removal from turn 5' on stall, 2 in a row: 7% to 6%, paired, reads better; it landed in 99% of games"
     },
     {
-      "id": "G-55ad2c4a-24",
+      "id": "G-a728e367-27",
+      "kind": "stress",
+      "label": "commander removal from turn 5",
+      "row": "killed by T8: in combat",
+      "unit": "rate",
+      "clean": 0.9433,
+      "changed": 0.652,
+      "delta": -0.2913,
+      "ci95_diff": [
+        -0.3002,
+        -0.2824
+      ],
+      "verdict": "worse",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.994,
+      "text": "stress 'commander removal from turn 5' on killed by T8: in combat: 94% to 65%, paired, reads worse; it landed in 99% of games"
+    },
+    {
+      "id": "G-a728e367-28",
+      "kind": "stress",
+      "label": "commander removal from turn 5",
+      "row": "killed by T8: outside combat",
+      "unit": "rate",
+      "clean": 0.0,
+      "changed": 0.0001,
+      "delta": 0.0001,
+      "ci95_diff": [
+        -0.0001,
+        0.0003
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.994,
+      "text": "stress 'commander removal from turn 5' on killed by T8: outside combat: 0% to 0%, paired, reads noise; it landed in 99% of games"
+    },
+    {
+      "id": "G-a728e367-29",
+      "kind": "stress",
+      "label": "commander removal from turn 5",
+      "row": "killed by T8: a combo or own clock",
+      "unit": "rate",
+      "clean": 0.0,
+      "changed": 0.0,
+      "delta": 0.0,
+      "ci95_diff": [
+        0.0,
+        0.0
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.994,
+      "text": "stress 'commander removal from turn 5' on killed by T8: a combo or own clock: 0% to 0%, paired, reads noise; it landed in 99% of games"
+    },
+    {
+      "id": "G-a728e367-30",
       "kind": "stress_did",
       "label": "wipe before turn 6",
       "did": {
@@ -433,7 +538,7 @@
       "text": "stress 'wipe before turn 6', what it did: took nothing, the commander aside, in 13% of games; took the commander in 88% of games; creatures destroyed, not counting the commander: median 2, mean 2.36, most 14"
     },
     {
-      "id": "G-55ad2c4a-25",
+      "id": "G-a728e367-31",
       "kind": "stress",
       "label": "wipe before turn 6",
       "row": "the deck's own gate",
@@ -451,7 +556,7 @@
       "text": "stress 'wipe before turn 6' on the deck's own gate: 67% to 67%, paired, reads noise"
     },
     {
-      "id": "G-55ad2c4a-26",
+      "id": "G-a728e367-32",
       "kind": "stress",
       "label": "wipe before turn 6",
       "row": "commander lethal by T8",
@@ -469,7 +574,7 @@
       "text": "stress 'wipe before turn 6' on commander lethal by T8: 93% to 45%, paired, reads worse"
     },
     {
-      "id": "G-55ad2c4a-27",
+      "id": "G-a728e367-33",
       "kind": "stress",
       "label": "wipe before turn 6",
       "row": "finisher wheel by T8",
@@ -487,7 +592,7 @@
       "text": "stress 'wipe before turn 6' on finisher wheel by T8: 65% to 46%, paired, reads worse"
     },
     {
-      "id": "G-55ad2c4a-28",
+      "id": "G-a728e367-34",
       "kind": "stress",
       "label": "wipe before turn 6",
       "row": "cards seen by T5",
@@ -505,7 +610,7 @@
       "text": "stress 'wipe before turn 6' on cards seen by T5: 15.9 to 15.9, paired, reads noise"
     },
     {
-      "id": "G-55ad2c4a-29",
+      "id": "G-a728e367-35",
       "kind": "stress",
       "label": "wipe before turn 6",
       "row": "hand can act by T3",
@@ -523,7 +628,7 @@
       "text": "stress 'wipe before turn 6' on hand can act by T3: 97% to 97%, paired, reads noise"
     },
     {
-      "id": "G-55ad2c4a-30",
+      "id": "G-a728e367-36",
       "kind": "stress",
       "label": "wipe before turn 6",
       "row": "missed drop by T5",
@@ -541,7 +646,7 @@
       "text": "stress 'wipe before turn 6' on missed drop by T5: 32% to 32%, paired, reads noise"
     },
     {
-      "id": "G-55ad2c4a-31",
+      "id": "G-a728e367-37",
       "kind": "stress",
       "label": "wipe before turn 6",
       "row": "interaction affordable @T6",
@@ -559,7 +664,7 @@
       "text": "stress 'wipe before turn 6' on interaction affordable @T6: 59% to 43%, paired, reads worse"
     },
     {
-      "id": "G-55ad2c4a-32",
+      "id": "G-a728e367-38",
       "kind": "stress",
       "label": "wipe before turn 6",
       "row": "stall, 2 in a row",
@@ -575,93 +680,373 @@
       "iterations": 10000,
       "stale": false,
       "text": "stress 'wipe before turn 6' on stall, 2 in a row: 7% to 9%, paired, reads worse"
+    },
+    {
+      "id": "G-a728e367-39",
+      "kind": "stress",
+      "label": "wipe before turn 6",
+      "row": "killed by T8: in combat",
+      "unit": "rate",
+      "clean": 0.9433,
+      "changed": 0.335,
+      "delta": -0.6083,
+      "ci95_diff": [
+        -0.6179,
+        -0.5987
+      ],
+      "verdict": "worse",
+      "iterations": 10000,
+      "stale": false,
+      "text": "stress 'wipe before turn 6' on killed by T8: in combat: 94% to 34%, paired, reads worse"
+    },
+    {
+      "id": "G-a728e367-40",
+      "kind": "stress",
+      "label": "wipe before turn 6",
+      "row": "killed by T8: outside combat",
+      "unit": "rate",
+      "clean": 0.0,
+      "changed": 0.0,
+      "delta": 0.0,
+      "ci95_diff": [
+        0.0,
+        0.0
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "text": "stress 'wipe before turn 6' on killed by T8: outside combat: 0% to 0%, paired, reads noise"
+    },
+    {
+      "id": "G-a728e367-41",
+      "kind": "stress",
+      "label": "wipe before turn 6",
+      "row": "killed by T8: a combo or own clock",
+      "unit": "rate",
+      "clean": 0.0,
+      "changed": 0.0,
+      "delta": 0.0,
+      "ci95_diff": [
+        0.0,
+        0.0
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "text": "stress 'wipe before turn 6' on killed by T8: a combo or own clock: 0% to 0%, paired, reads noise"
+    },
+    {
+      "id": "G-a728e367-42",
+      "kind": "stress_did",
+      "label": "blockers from turn 5",
+      "did": {
+        "blocks": {
+          "max": 6,
+          "mean": 5.9,
+          "median": 6,
+          "min": 0
+        },
+        "damage_absorbed_mean": 25.6,
+        "landed_share": 0.9998,
+        "what": "our biggest attacker chump-blocked, once a turn"
+      },
+      "stale": false,
+      "text": "stress 'blockers from turn 5', what it did: landed in 100% of games"
+    },
+    {
+      "id": "G-a728e367-43",
+      "kind": "stress",
+      "label": "blockers from turn 5",
+      "row": "the deck's own gate",
+      "unit": "rate",
+      "clean": 0.6672,
+      "changed": 0.6672,
+      "delta": 0.0,
+      "ci95_diff": [
+        0.0,
+        0.0
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.9998,
+      "text": "stress 'blockers from turn 5' on the deck's own gate: 67% to 67%, paired, reads noise; it landed in 100% of games"
+    },
+    {
+      "id": "G-a728e367-44",
+      "kind": "stress",
+      "label": "blockers from turn 5",
+      "row": "commander lethal by T8",
+      "unit": "rate",
+      "clean": 0.9257,
+      "changed": 0.3105,
+      "delta": -0.6152,
+      "ci95_diff": [
+        -0.6247,
+        -0.6057
+      ],
+      "verdict": "worse",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.9998,
+      "text": "stress 'blockers from turn 5' on commander lethal by T8: 93% to 31%, paired, reads worse; it landed in 100% of games"
+    },
+    {
+      "id": "G-a728e367-45",
+      "kind": "stress",
+      "label": "blockers from turn 5",
+      "row": "finisher wheel by T8",
+      "unit": "rate",
+      "clean": 0.653,
+      "changed": 0.653,
+      "delta": 0.0,
+      "ci95_diff": [
+        0.0,
+        0.0
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.9998,
+      "text": "stress 'blockers from turn 5' on finisher wheel by T8: 65% to 65%, paired, reads noise; it landed in 100% of games"
+    },
+    {
+      "id": "G-a728e367-46",
+      "kind": "stress",
+      "label": "blockers from turn 5",
+      "row": "cards seen by T5",
+      "unit": "mean",
+      "clean": 15.9178,
+      "changed": 15.9178,
+      "delta": 0.0,
+      "ci95_diff": [
+        0.0,
+        0.0
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.9998,
+      "text": "stress 'blockers from turn 5' on cards seen by T5: 15.9 to 15.9, paired, reads noise; it landed in 100% of games"
+    },
+    {
+      "id": "G-a728e367-47",
+      "kind": "stress",
+      "label": "blockers from turn 5",
+      "row": "hand can act by T3",
+      "unit": "rate",
+      "clean": 0.9745,
+      "changed": 0.9745,
+      "delta": 0.0,
+      "ci95_diff": [
+        0.0,
+        0.0
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.9998,
+      "text": "stress 'blockers from turn 5' on hand can act by T3: 97% to 97%, paired, reads noise; it landed in 100% of games"
+    },
+    {
+      "id": "G-a728e367-48",
+      "kind": "stress",
+      "label": "blockers from turn 5",
+      "row": "missed drop by T5",
+      "unit": "rate",
+      "clean": 0.325,
+      "changed": 0.325,
+      "delta": 0.0,
+      "ci95_diff": [
+        0.0,
+        0.0
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.9998,
+      "text": "stress 'blockers from turn 5' on missed drop by T5: 32% to 32%, paired, reads noise; it landed in 100% of games"
+    },
+    {
+      "id": "G-a728e367-49",
+      "kind": "stress",
+      "label": "blockers from turn 5",
+      "row": "interaction affordable @T6",
+      "unit": "rate",
+      "clean": 0.5889,
+      "changed": 0.5889,
+      "delta": 0.0,
+      "ci95_diff": [
+        -0.0152,
+        0.0152
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.9998,
+      "text": "stress 'blockers from turn 5' on interaction affordable @T6: 59% to 59%, paired, reads noise; it landed in 100% of games"
+    },
+    {
+      "id": "G-a728e367-50",
+      "kind": "stress",
+      "label": "blockers from turn 5",
+      "row": "stall, 2 in a row",
+      "unit": "rate",
+      "clean": 0.072,
+      "changed": 0.072,
+      "delta": 0.0,
+      "ci95_diff": [
+        0.0,
+        0.0
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.9998,
+      "text": "stress 'blockers from turn 5' on stall, 2 in a row: 7% to 7%, paired, reads noise; it landed in 100% of games"
+    },
+    {
+      "id": "G-a728e367-51",
+      "kind": "stress",
+      "label": "blockers from turn 5",
+      "row": "killed by T8: in combat",
+      "unit": "rate",
+      "clean": 0.9433,
+      "changed": 0.8783,
+      "delta": -0.065,
+      "ci95_diff": [
+        -0.0698,
+        -0.0602
+      ],
+      "verdict": "worse",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.9998,
+      "text": "stress 'blockers from turn 5' on killed by T8: in combat: 94% to 88%, paired, reads worse; it landed in 100% of games"
+    },
+    {
+      "id": "G-a728e367-52",
+      "kind": "stress",
+      "label": "blockers from turn 5",
+      "row": "killed by T8: outside combat",
+      "unit": "rate",
+      "clean": 0.0,
+      "changed": 0.0,
+      "delta": 0.0,
+      "ci95_diff": [
+        0.0,
+        0.0
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.9998,
+      "text": "stress 'blockers from turn 5' on killed by T8: outside combat: 0% to 0%, paired, reads noise; it landed in 100% of games"
+    },
+    {
+      "id": "G-a728e367-53",
+      "kind": "stress",
+      "label": "blockers from turn 5",
+      "row": "killed by T8: a combo or own clock",
+      "unit": "rate",
+      "clean": 0.0,
+      "changed": 0.0,
+      "delta": 0.0,
+      "ci95_diff": [
+        0.0,
+        0.0
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.9998,
+      "text": "stress 'blockers from turn 5' on killed by T8: a combo or own clock: 0% to 0%, paired, reads noise; it landed in 100% of games"
     }
   ],
-  "findings_sha256": "a58c6377a96d2bb0763c2d1f8fd7934344536c247414665a7b4de55f4b9a779f",
+  "findings_sha256": "2baaa34862238e0795cbcfb279765cb2673101a3f6f6600cf9376cde81c919bb",
   "prose": {
-    "headline": "Unblocked, a commander deals lethal damage to one opponent by turn eight in 93% of games; one unanswered removal on Shabraz leaves 49%.",
+    "headline": "The gate clears in two games of three; the danger comes after: one removal leaves the turn-eight kill at 49%, a wipe 45%.",
     "headline_cites": [
-      "G-55ad2c4a-05",
-      "G-55ad2c4a-17"
+      "G-a728e367-01",
+      "G-a728e367-20",
+      "G-a728e367-32"
     ],
     "sections": [
       {
-        "title": "The shark lands, the cards lag",
-        "body": "The gate is the first two steps of your sentence: land the shark, start making him big. Landing is the easy half. Shabraz is out by turn five in 88% of games, though about a third miss a land drop first. The gate clears in only 67% because it also asks for one extra card drawn by then, and that is the half more often missing. So when this deck is behind on five, it usually has a shark out with nothing feeding him beyond the draw step.",
+        "title": "On time, and forgiven when late",
+        "body": "The gate is the first two steps of your sentence: land the shark, start making him big. Shabraz is usually out by turn five. The extra card drawn by then is the half that goes missing, so the gate clears in about two games of three. Games that clear it kill one opponent with commander damage by turn eight in 99%; games that miss, 79%. That gap is between two kinds of game, not the gate's doing, and on a table that never answers, even the misses mostly get there.",
         "cites": [
-          "G-55ad2c4a-01",
-          "G-55ad2c4a-02",
-          "G-55ad2c4a-03",
-          "G-55ad2c4a-12"
+          "G-a728e367-01",
+          "G-a728e367-02",
+          "G-a728e367-03",
+          "G-a728e367-04"
         ]
       },
       {
-        "title": "An empty table forgives it",
-        "body": "A missed gate is survivable here. Games that clear it take one opponent out with commander damage by turn eight in 99%; games that miss, 79%. Two kinds of game, not the gate's doing, and a clock, not a win rate: either partner's damage counts and nobody blocks. The wheel row agrees: one has landed on a commander by eight in only 65%, so many never needed it. Your log lost games with the engine out and no wheel; this page has no opponent to lose them to.",
+        "title": "Removal costs counters and the turn",
+        "body": "Kill Shabraz once from turn five and he comes back in nearly every game, a turn later at the median. The kill doesn't: commander lethal by eight falls to 49%. Every card drawn was a counter, the counters leave with him, and he returns two mana dearer and starting from nothing. Recasting him also eats the mana the rest of the plan wanted. A wheel by eight drops to 44%, and an answer affordable on six to 45%. One hit takes the growth, the wheel and the shield together.",
         "cites": [
-          "G-55ad2c4a-04",
-          "G-55ad2c4a-05",
-          "G-55ad2c4a-07"
+          "G-a728e367-18",
+          "G-a728e367-20",
+          "G-a728e367-21",
+          "G-a728e367-25"
         ]
       },
       {
-        "title": "Remove him once and it halves",
-        "body": "Take the shark away once, from turn five. He is recast 98% of the time, a turn later at the median, and lethal commander damage by eight still falls to 49%. The model's reason: every card drawn was a counter, the counters leave with him, and he returns two mana dearer, counting from nothing. Fewer wheels land on a commander by eight, and no row says why. A wipe before six ends about there too, 45%: it returns whichever partners are out, taxed, and destroys a median two other creatures.",
+        "title": "A wipe takes the board too",
+        "body": "A wipe before six leaves the gate untouched, because the gate was read on turn five, before it lands. Everything after takes the hit: the commander kill by eight falls to 45%. Unlike removal, it also takes a median two other creatures, so the board's own combat kill falls even further, to 34%. The wheel and the mana for an answer drop about as far as they do under removal. Both hits here go unanswered, so read them as floors.",
         "cites": [
-          "G-55ad2c4a-15",
-          "G-55ad2c4a-17",
-          "G-55ad2c4a-18",
-          "G-55ad2c4a-24",
-          "G-55ad2c4a-26"
+          "G-a728e367-30",
+          "G-a728e367-31",
+          "G-a728e367-32",
+          "G-a728e367-39",
+          "G-a728e367-33",
+          "G-a728e367-37"
         ]
       },
       {
-        "title": "The shield never gets cast",
-        "body": "The shield is part of your plan, and the goldfish answers a scripted hit with none of it: not Flawless Maneuver, not Deflecting Swat, not Boots' hexproof. So these are the hits you had no answer for, a floor. The shield's own row falls too: an answer in hand on six is castable in 59% clean, 45% after the removal, 43% after the wipe. Maneuver and Swat count as free only with a commander out. And the model spends all it can, so a pilot holding mana up reads higher.",
+        "title": "How much rests on one attacker",
+        "body": "One chump a turn on the biggest attacker from turn five shows how much of the kill depends on Shabraz connecting. The commander kill by eight falls to 31%. Yet the opponent still dies in combat in 88%, because the rest of the board does the killing once the shark is stopped. The catch is that this chump needs no flying, and Shabraz flies. Inti's trample isn't read either. So this shows how concentrated the kill is, not what the A table can actually block.",
         "cites": [
-          "G-55ad2c4a-17",
-          "G-55ad2c4a-26",
-          "G-55ad2c4a-13",
-          "G-55ad2c4a-22",
-          "G-55ad2c4a-31"
+          "G-a728e367-44",
+          "G-a728e367-51",
+          "G-a728e367-45"
         ]
       }
     ],
     "open_questions": [
       {
-        "question": "With Flawless Maneuver, Deflecting Swat, Loran's Escape and the Boots' hexproof actually used against the removal, how much of the lethal commander damage by eight is left?",
+        "question": "Against a chump blocker that must fly or have reach to stop Shabraz, how much of the commander kill by turn eight survives?",
         "settled_by": "model",
         "cites": [
-          "G-55ad2c4a-17"
+          "G-a728e367-44"
         ]
       },
       {
-        "question": "With a wheel saved for the recast to put the counters back, how much of the lethal commander damage by eight returns after one removal on Shabraz?",
-        "settled_by": "thesis",
-        "cites": [
-          "G-55ad2c4a-17",
-          "G-55ad2c4a-18"
-        ]
-      },
-      {
-        "question": "At the A table, does a commander ever deal lethal damage without a wheel, the way one does here in games with no wheel on a commander by eight?",
+        "question": "The logged losses, all on earlier lists, came with the engine out and no wheel. Does the sleeved list, with four one-shot wheels gone, lose the same way?",
         "settled_by": "games",
         "cites": [
-          "G-55ad2c4a-05",
-          "G-55ad2c4a-07"
+          "G-a728e367-07"
+        ]
+      },
+      {
+        "question": "At the table, does holding up Deflecting Swat or Flawless Maneuver behind Shabraz cost the development the goldfish spends that mana on?",
+        "settled_by": "games",
+        "cites": [
+          "G-a728e367-25"
         ]
       }
     ]
   },
   "written_for": {
     "decklist_sha256": "48a37719c5fd1e02c13be00a71183225a81619a19ae9620f8159f9de32199820",
-    "model_version": "3b7e4d5d16d3",
+    "model_version": "6fbe0921ed0d",
     "iterations": 10000,
-    "findings_sha256": "a58c6377a96d2bb0763c2d1f8fd7934344536c247414665a7b4de55f4b9a779f"
+    "findings_sha256": "2baaa34862238e0795cbcfb279765cb2673101a3f6f6600cf9376cde81c919bb"
   },
   "review": {
     "verdict": "pass",
-    "prose_sha256": "2b1e0705414afecef631c3f0b4d5c36217d1f587ab52c47f7de2190e7e93e167",
+    "prose_sha256": "591e5be8fa570a0506fdfa87c6b1f4f206b2aaae0a1f799bdf320dd9b5ecdff6",
     "objections": [],
     "rounds": null
   }

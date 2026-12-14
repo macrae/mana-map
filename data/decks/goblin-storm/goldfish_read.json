@@ -2,12 +2,12 @@
   "slug": "goblin-storm",
   "stamp": {
     "decklist_sha256": "f9e829330210bc77d9ffc7e68d3cdaed7902c024e461e154093ce8fc6d2bcf4d",
-    "model_version": "3b7e4d5d16d3",
+    "model_version": "6fbe0921ed0d",
     "iterations": 10000
   },
   "findings": [
     {
-      "id": "G-e86a52cc-01",
+      "id": "G-7242263a-01",
       "kind": "kpi",
       "row": "the deck's own gate",
       "name": "the gate: goblins out and Zada castable",
@@ -23,7 +23,7 @@
       "text": "the deck's own gate: 44% (95% interval 43% to 45%, 10000 games; higher is better)"
     },
     {
-      "id": "G-e86a52cc-02",
+      "id": "G-7242263a-02",
       "kind": "gate_part",
       "row": "the deck's own gate",
       "condition": "bodies 2+ on T4",
@@ -36,7 +36,7 @@
       "text": "gate condition 'bodies 2+ on T4' alone: 56%"
     },
     {
-      "id": "G-e86a52cc-03",
+      "id": "G-7242263a-03",
       "kind": "gate_part",
       "row": "the deck's own gate",
       "condition": "mana 4+ on T4",
@@ -49,7 +49,7 @@
       "text": "gate condition 'mana 4+ on T4' alone: 83%"
     },
     {
-      "id": "G-e86a52cc-04",
+      "id": "G-7242263a-04",
       "kind": "sets_up",
       "gate": "the deck's own gate",
       "win": "killed by T8",
@@ -73,7 +73,7 @@
       "text": "killed by T8 when the deck's own gate was cleared: 74% of 4401 games; when missed: 28% of 5599; 47 points apart. A difference between two kinds of game, not an effect."
     },
     {
-      "id": "G-e86a52cc-05",
+      "id": "G-7242263a-05",
       "kind": "kpi",
       "row": "killed by T8",
       "name": "the win it sets up",
@@ -89,7 +89,7 @@
       "text": "killed by T8: 48% (95% interval 47% to 49%, 10000 games; higher is better)"
     },
     {
-      "id": "G-e86a52cc-06",
+      "id": "G-7242263a-06",
       "kind": "curve",
       "row": "killed by T8",
       "by_turn": {
@@ -107,7 +107,7 @@
       "text": "killed by T8, the same series at every turn: T1 0%, T2 0%, T3 0%, T4 0%, T5 1%, T6 5%, T7 22%, T8 48%, T9 71%, T10 85%"
     },
     {
-      "id": "G-e86a52cc-07",
+      "id": "G-7242263a-07",
       "kind": "kpi",
       "row": "killed by T6",
       "name": "the clock",
@@ -123,7 +123,7 @@
       "text": "killed by T6: 5% (95% interval 5% to 6%, 10000 games; higher is better)"
     },
     {
-      "id": "G-e86a52cc-08",
+      "id": "G-7242263a-08",
       "kind": "curve",
       "row": "killed by T6",
       "by_turn": {
@@ -141,7 +141,7 @@
       "text": "killed by T6, the same series at every turn: T1 0%, T2 0%, T3 0%, T4 0%, T5 1%, T6 5%, T7 22%, T8 48%, T9 71%, T10 85%"
     },
     {
-      "id": "G-e86a52cc-09",
+      "id": "G-7242263a-09",
       "kind": "kpi",
       "row": "hoard @T6",
       "name": "mana for the big turn",
@@ -157,7 +157,7 @@
       "text": "hoard @T6: 0.8 (95% interval 0.4 to 1.3, 10000 games; higher is better)"
     },
     {
-      "id": "G-e86a52cc-10",
+      "id": "G-7242263a-10",
       "kind": "curve",
       "row": "hoard @T6",
       "by_turn": {
@@ -175,7 +175,7 @@
       "text": "hoard @T6, the same series at every turn: T1 0.0, T2 0.0, T3 0.1, T4 0.1, T5 0.2, T6 0.8, T7 3.8, T8 8.5, T9 19.9, T10 38.2"
     },
     {
-      "id": "G-e86a52cc-11",
+      "id": "G-7242263a-11",
       "kind": "guardrail",
       "row": "hand can act by T3",
       "name": "hand can act by T3",
@@ -191,7 +191,7 @@
       "text": "hand can act by T3: 100% (95% interval 99% to 100%, 10000 games; higher is better)"
     },
     {
-      "id": "G-e86a52cc-12",
+      "id": "G-7242263a-12",
       "kind": "guardrail",
       "row": "stall, 2 in a row",
       "name": "stall, 2 in a row",
@@ -207,7 +207,7 @@
       "text": "stall, 2 in a row: 25% (95% interval 24% to 25%, 10000 games; lower is better)"
     },
     {
-      "id": "G-e86a52cc-13",
+      "id": "G-7242263a-13",
       "kind": "guardrail",
       "row": "missed drop by T5",
       "name": "missed drop by T5",
@@ -223,7 +223,7 @@
       "text": "missed drop by T5: 37% (95% interval 36% to 37%, 10000 games; lower is better)"
     },
     {
-      "id": "G-e86a52cc-14",
+      "id": "G-7242263a-14",
       "kind": "guardrail",
       "row": "interaction affordable @T6",
       "name": "interaction affordable @T6",
@@ -239,7 +239,55 @@
       "text": "interaction affordable @T6: 37% (95% interval 36% to 39%, 6770 games; higher is better)"
     },
     {
-      "id": "G-e86a52cc-15",
+      "id": "G-7242263a-15",
+      "kind": "route",
+      "row": "killed by T8: in combat",
+      "name": "killed by T8: in combat",
+      "tier": "route",
+      "unit": "rate",
+      "better_is": "higher",
+      "rate": 0.4811,
+      "ci95": [
+        0.4713,
+        0.4909
+      ],
+      "n": 10000,
+      "text": "killed by T8: in combat: 48% (95% interval 47% to 49%, 10000 games; higher is better)"
+    },
+    {
+      "id": "G-7242263a-16",
+      "kind": "route",
+      "row": "killed by T8: outside combat",
+      "name": "killed by T8: outside combat",
+      "tier": "route",
+      "unit": "rate",
+      "better_is": "higher",
+      "rate": 0.0005,
+      "ci95": [
+        0.0002,
+        0.0012
+      ],
+      "n": 10000,
+      "text": "killed by T8: outside combat: 0% (95% interval 0% to 0%, 10000 games; higher is better)"
+    },
+    {
+      "id": "G-7242263a-17",
+      "kind": "route",
+      "row": "killed by T8: a combo or own clock",
+      "name": "killed by T8: a combo or own clock",
+      "tier": "route",
+      "unit": "rate",
+      "better_is": "higher",
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.0004
+      ],
+      "n": 10000,
+      "text": "killed by T8: a combo or own clock: 0% (95% interval 0% to 0%, 10000 games; higher is better)"
+    },
+    {
+      "id": "G-7242263a-18",
       "kind": "stress_did",
       "label": "commander removal from turn 5",
       "did": {
@@ -263,7 +311,7 @@
       "text": "stress 'commander removal from turn 5', what it did: landed in 99% of games; the commander was recast in 94% of the games it was removed; on turn 5 at the median"
     },
     {
-      "id": "G-e86a52cc-16",
+      "id": "G-7242263a-19",
       "kind": "stress",
       "label": "commander removal from turn 5",
       "row": "the deck's own gate",
@@ -282,7 +330,7 @@
       "text": "stress 'commander removal from turn 5' on the deck's own gate: 44% to 44%, paired, reads noise; it landed in 99% of games"
     },
     {
-      "id": "G-e86a52cc-17",
+      "id": "G-7242263a-20",
       "kind": "stress",
       "label": "commander removal from turn 5",
       "row": "killed by T8",
@@ -301,7 +349,7 @@
       "text": "stress 'commander removal from turn 5' on killed by T8: 48% to 25%, paired, reads worse; it landed in 99% of games"
     },
     {
-      "id": "G-e86a52cc-18",
+      "id": "G-7242263a-21",
       "kind": "stress",
       "label": "commander removal from turn 5",
       "row": "killed by T6",
@@ -320,7 +368,7 @@
       "text": "stress 'commander removal from turn 5' on killed by T6: 5% to 1%, paired, reads worse; it landed in 99% of games"
     },
     {
-      "id": "G-e86a52cc-19",
+      "id": "G-7242263a-22",
       "kind": "stress",
       "label": "commander removal from turn 5",
       "row": "hoard @T6",
@@ -339,7 +387,7 @@
       "text": "stress 'commander removal from turn 5' on hoard @T6: 0.8 to 0.4, paired, reads worse; it landed in 99% of games"
     },
     {
-      "id": "G-e86a52cc-20",
+      "id": "G-7242263a-23",
       "kind": "stress",
       "label": "commander removal from turn 5",
       "row": "hand can act by T3",
@@ -358,7 +406,7 @@
       "text": "stress 'commander removal from turn 5' on hand can act by T3: 100% to 100%, paired, reads noise; it landed in 99% of games"
     },
     {
-      "id": "G-e86a52cc-21",
+      "id": "G-7242263a-24",
       "kind": "stress",
       "label": "commander removal from turn 5",
       "row": "stall, 2 in a row",
@@ -377,7 +425,7 @@
       "text": "stress 'commander removal from turn 5' on stall, 2 in a row: 25% to 21%, paired, reads better; it landed in 99% of games"
     },
     {
-      "id": "G-e86a52cc-22",
+      "id": "G-7242263a-25",
       "kind": "stress",
       "label": "commander removal from turn 5",
       "row": "missed drop by T5",
@@ -396,7 +444,7 @@
       "text": "stress 'commander removal from turn 5' on missed drop by T5: 37% to 37%, paired, reads noise; it landed in 99% of games"
     },
     {
-      "id": "G-e86a52cc-23",
+      "id": "G-7242263a-26",
       "kind": "stress",
       "label": "commander removal from turn 5",
       "row": "interaction affordable @T6",
@@ -415,7 +463,64 @@
       "text": "stress 'commander removal from turn 5' on interaction affordable @T6: 37% to 18%, paired, reads worse; it landed in 99% of games"
     },
     {
-      "id": "G-e86a52cc-24",
+      "id": "G-7242263a-27",
+      "kind": "stress",
+      "label": "commander removal from turn 5",
+      "row": "killed by T8: in combat",
+      "unit": "rate",
+      "clean": 0.4811,
+      "changed": 0.2492,
+      "delta": -0.2319,
+      "ci95_diff": [
+        -0.2409,
+        -0.2229
+      ],
+      "verdict": "worse",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.9927,
+      "text": "stress 'commander removal from turn 5' on killed by T8: in combat: 48% to 25%, paired, reads worse; it landed in 99% of games"
+    },
+    {
+      "id": "G-7242263a-28",
+      "kind": "stress",
+      "label": "commander removal from turn 5",
+      "row": "killed by T8: outside combat",
+      "unit": "rate",
+      "clean": 0.0005,
+      "changed": 0.0006,
+      "delta": 0.0001,
+      "ci95_diff": [
+        -0.0005,
+        0.0007
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.9927,
+      "text": "stress 'commander removal from turn 5' on killed by T8: outside combat: 0% to 0%, paired, reads noise; it landed in 99% of games"
+    },
+    {
+      "id": "G-7242263a-29",
+      "kind": "stress",
+      "label": "commander removal from turn 5",
+      "row": "killed by T8: a combo or own clock",
+      "unit": "rate",
+      "clean": 0.0,
+      "changed": 0.0,
+      "delta": 0.0,
+      "ci95_diff": [
+        0.0,
+        0.0
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.9927,
+      "text": "stress 'commander removal from turn 5' on killed by T8: a combo or own clock: 0% to 0%, paired, reads noise; it landed in 99% of games"
+    },
+    {
+      "id": "G-7242263a-30",
       "kind": "stress_did",
       "label": "wipe before turn 5",
       "did": {
@@ -433,7 +538,7 @@
       "text": "stress 'wipe before turn 5', what it did: took nothing, the commander aside, in 60% of games; took the commander in 85% of games; creatures destroyed, not counting the commander: median 0, mean 0.69, most 12"
     },
     {
-      "id": "G-e86a52cc-25",
+      "id": "G-7242263a-31",
       "kind": "stress",
       "label": "wipe before turn 5",
       "row": "the deck's own gate",
@@ -451,7 +556,7 @@
       "text": "stress 'wipe before turn 5' on the deck's own gate: 44% to 44%, paired, reads noise"
     },
     {
-      "id": "G-e86a52cc-26",
+      "id": "G-7242263a-32",
       "kind": "stress",
       "label": "wipe before turn 5",
       "row": "killed by T8",
@@ -469,7 +574,7 @@
       "text": "stress 'wipe before turn 5' on killed by T8: 48% to 14%, paired, reads worse"
     },
     {
-      "id": "G-e86a52cc-27",
+      "id": "G-7242263a-33",
       "kind": "stress",
       "label": "wipe before turn 5",
       "row": "killed by T6",
@@ -487,7 +592,7 @@
       "text": "stress 'wipe before turn 5' on killed by T6: 5% to 0%, paired, reads worse"
     },
     {
-      "id": "G-e86a52cc-28",
+      "id": "G-7242263a-34",
       "kind": "stress",
       "label": "wipe before turn 5",
       "row": "hoard @T6",
@@ -505,7 +610,7 @@
       "text": "stress 'wipe before turn 5' on hoard @T6: 0.8 to 0.1, paired, reads worse"
     },
     {
-      "id": "G-e86a52cc-29",
+      "id": "G-7242263a-35",
       "kind": "stress",
       "label": "wipe before turn 5",
       "row": "hand can act by T3",
@@ -523,7 +628,7 @@
       "text": "stress 'wipe before turn 5' on hand can act by T3: 100% to 100%, paired, reads noise"
     },
     {
-      "id": "G-e86a52cc-30",
+      "id": "G-7242263a-36",
       "kind": "stress",
       "label": "wipe before turn 5",
       "row": "stall, 2 in a row",
@@ -541,7 +646,7 @@
       "text": "stress 'wipe before turn 5' on stall, 2 in a row: 25% to 22%, paired, reads better"
     },
     {
-      "id": "G-e86a52cc-31",
+      "id": "G-7242263a-37",
       "kind": "stress",
       "label": "wipe before turn 5",
       "row": "missed drop by T5",
@@ -559,7 +664,7 @@
       "text": "stress 'wipe before turn 5' on missed drop by T5: 37% to 37%, paired, reads noise"
     },
     {
-      "id": "G-e86a52cc-32",
+      "id": "G-7242263a-38",
       "kind": "stress",
       "label": "wipe before turn 5",
       "row": "interaction affordable @T6",
@@ -575,92 +680,380 @@
       "iterations": 10000,
       "stale": false,
       "text": "stress 'wipe before turn 5' on interaction affordable @T6: 37% to 19%, paired, reads worse"
+    },
+    {
+      "id": "G-7242263a-39",
+      "kind": "stress",
+      "label": "wipe before turn 5",
+      "row": "killed by T8: in combat",
+      "unit": "rate",
+      "clean": 0.4811,
+      "changed": 0.1417,
+      "delta": -0.3394,
+      "ci95_diff": [
+        -0.3493,
+        -0.3295
+      ],
+      "verdict": "worse",
+      "iterations": 10000,
+      "stale": false,
+      "text": "stress 'wipe before turn 5' on killed by T8: in combat: 48% to 14%, paired, reads worse"
+    },
+    {
+      "id": "G-7242263a-40",
+      "kind": "stress",
+      "label": "wipe before turn 5",
+      "row": "killed by T8: outside combat",
+      "unit": "rate",
+      "clean": 0.0005,
+      "changed": 0.0006,
+      "delta": 0.0001,
+      "ci95_diff": [
+        -0.0004,
+        0.0006
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "text": "stress 'wipe before turn 5' on killed by T8: outside combat: 0% to 0%, paired, reads noise"
+    },
+    {
+      "id": "G-7242263a-41",
+      "kind": "stress",
+      "label": "wipe before turn 5",
+      "row": "killed by T8: a combo or own clock",
+      "unit": "rate",
+      "clean": 0.0,
+      "changed": 0.0,
+      "delta": 0.0,
+      "ci95_diff": [
+        0.0,
+        0.0
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "text": "stress 'wipe before turn 5' on killed by T8: a combo or own clock: 0% to 0%, paired, reads noise"
+    },
+    {
+      "id": "G-7242263a-42",
+      "kind": "stress_did",
+      "label": "blockers from turn 5",
+      "did": {
+        "blocks": {
+          "max": 6,
+          "mean": 5.59,
+          "median": 6,
+          "min": 0
+        },
+        "damage_absorbed_mean": 21.4,
+        "landed_share": 0.9974,
+        "what": "our biggest attacker chump-blocked, once a turn"
+      },
+      "stale": false,
+      "text": "stress 'blockers from turn 5', what it did: landed in 100% of games"
+    },
+    {
+      "id": "G-7242263a-43",
+      "kind": "stress",
+      "label": "blockers from turn 5",
+      "row": "the deck's own gate",
+      "unit": "rate",
+      "clean": 0.4401,
+      "changed": 0.4401,
+      "delta": 0.0,
+      "ci95_diff": [
+        0.0,
+        0.0
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.9974,
+      "text": "stress 'blockers from turn 5' on the deck's own gate: 44% to 44%, paired, reads noise; it landed in 100% of games"
+    },
+    {
+      "id": "G-7242263a-44",
+      "kind": "stress",
+      "label": "blockers from turn 5",
+      "row": "killed by T8",
+      "unit": "rate",
+      "clean": 0.4816,
+      "changed": 0.2617,
+      "delta": -0.2199,
+      "ci95_diff": [
+        -0.228,
+        -0.2118
+      ],
+      "verdict": "worse",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.9974,
+      "text": "stress 'blockers from turn 5' on killed by T8: 48% to 26%, paired, reads worse; it landed in 100% of games"
+    },
+    {
+      "id": "G-7242263a-45",
+      "kind": "stress",
+      "label": "blockers from turn 5",
+      "row": "killed by T6",
+      "unit": "rate",
+      "clean": 0.0533,
+      "changed": 0.0267,
+      "delta": -0.0266,
+      "ci95_diff": [
+        -0.0298,
+        -0.0234
+      ],
+      "verdict": "worse",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.9974,
+      "text": "stress 'blockers from turn 5' on killed by T6: 5% to 3%, paired, reads worse; it landed in 100% of games"
+    },
+    {
+      "id": "G-7242263a-46",
+      "kind": "stress",
+      "label": "blockers from turn 5",
+      "row": "hoard @T6",
+      "unit": "mean",
+      "clean": 0.8444,
+      "changed": 0.8444,
+      "delta": 0.0,
+      "ci95_diff": [
+        0.0,
+        0.0
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.9974,
+      "text": "stress 'blockers from turn 5' on hoard @T6: 0.8 to 0.8, paired, reads noise; it landed in 100% of games"
+    },
+    {
+      "id": "G-7242263a-47",
+      "kind": "stress",
+      "label": "blockers from turn 5",
+      "row": "hand can act by T3",
+      "unit": "rate",
+      "clean": 0.9951,
+      "changed": 0.9951,
+      "delta": 0.0,
+      "ci95_diff": [
+        0.0,
+        0.0
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.9974,
+      "text": "stress 'blockers from turn 5' on hand can act by T3: 100% to 100%, paired, reads noise; it landed in 100% of games"
+    },
+    {
+      "id": "G-7242263a-48",
+      "kind": "stress",
+      "label": "blockers from turn 5",
+      "row": "stall, 2 in a row",
+      "unit": "rate",
+      "clean": 0.2464,
+      "changed": 0.2464,
+      "delta": 0.0,
+      "ci95_diff": [
+        0.0,
+        0.0
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.9974,
+      "text": "stress 'blockers from turn 5' on stall, 2 in a row: 25% to 25%, paired, reads noise; it landed in 100% of games"
+    },
+    {
+      "id": "G-7242263a-49",
+      "kind": "stress",
+      "label": "blockers from turn 5",
+      "row": "missed drop by T5",
+      "unit": "rate",
+      "clean": 0.3652,
+      "changed": 0.3652,
+      "delta": 0.0,
+      "ci95_diff": [
+        0.0,
+        0.0
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.9974,
+      "text": "stress 'blockers from turn 5' on missed drop by T5: 37% to 37%, paired, reads noise; it landed in 100% of games"
+    },
+    {
+      "id": "G-7242263a-50",
+      "kind": "stress",
+      "label": "blockers from turn 5",
+      "row": "interaction affordable @T6",
+      "unit": "rate",
+      "clean": 0.3749,
+      "changed": 0.3749,
+      "delta": 0.0,
+      "ci95_diff": [
+        -0.0163,
+        0.0163
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.9974,
+      "text": "stress 'blockers from turn 5' on interaction affordable @T6: 37% to 37%, paired, reads noise; it landed in 100% of games"
+    },
+    {
+      "id": "G-7242263a-51",
+      "kind": "stress",
+      "label": "blockers from turn 5",
+      "row": "killed by T8: in combat",
+      "unit": "rate",
+      "clean": 0.4811,
+      "changed": 0.2604,
+      "delta": -0.2207,
+      "ci95_diff": [
+        -0.2288,
+        -0.2126
+      ],
+      "verdict": "worse",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.9974,
+      "text": "stress 'blockers from turn 5' on killed by T8: in combat: 48% to 26%, paired, reads worse; it landed in 100% of games"
+    },
+    {
+      "id": "G-7242263a-52",
+      "kind": "stress",
+      "label": "blockers from turn 5",
+      "row": "killed by T8: outside combat",
+      "unit": "rate",
+      "clean": 0.0005,
+      "changed": 0.0013,
+      "delta": 0.0008,
+      "ci95_diff": [
+        0.0002,
+        0.0014
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.9974,
+      "text": "stress 'blockers from turn 5' on killed by T8: outside combat: 0% to 0%, paired, reads noise; it landed in 100% of games"
+    },
+    {
+      "id": "G-7242263a-53",
+      "kind": "stress",
+      "label": "blockers from turn 5",
+      "row": "killed by T8: a combo or own clock",
+      "unit": "rate",
+      "clean": 0.0,
+      "changed": 0.0,
+      "delta": 0.0,
+      "ci95_diff": [
+        0.0,
+        0.0
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.9974,
+      "text": "stress 'blockers from turn 5' on killed by T8: a combo or own clock: 0% to 0%, paired, reads noise; it landed in 100% of games"
     }
   ],
-  "findings_sha256": "3c3397fa316cc21f16bcbfec11c2005cc09edd5ba0747481af88cf4f95e046b5",
+  "findings_sha256": "1accc3cd114ad4c0dbba0028cf7ad1231d872c120a5a43ea45baff11cbac0862",
   "prose": {
-    "headline": "Both halves on four, it kills by eight three games in four, one in four without; a wipe before five leaves 14% where 48% stood.",
+    "headline": "On this instrument every kill is an attack, so one chump blocker a turn costs the turn-eight kill as much as losing Zada.",
     "headline_cites": [
-      "G-e86a52cc-04",
-      "G-e86a52cc-26"
+      "G-7242263a-15",
+      "G-7242263a-16",
+      "G-7242263a-44",
+      "G-7242263a-20"
     ],
     "sections": [
       {
-        "title": "Goblins made, not goblins standing",
-        "body": "The plan is bodies first, spells second: small goblins early, so Zada lands on four with something to copy onto. The gate checks that turn in two halves, and the goblin half needs careful reading. It is a running count of creatures made by turn four, Zada not included. It is not the board. Two have been made in 56% of games and four mana is there in 83%, so goblins are the short half far more often than mana. Both together: 44%.",
+        "title": "Goblins first, then Zada",
+        "body": "The plan is bodies first, spells second: small goblins on turns one to three, so Zada lands on four with something to copy her spells onto. The gate asks for both by turn four, two bodies made and four mana, and gets them in 44% of games. Mana is rarely the problem; it is there in most games. The bodies are the short half, at barely more than half. 'Made' is the gate's own definition: any creature but Zada since the last wipe, sacrificed tokens included.",
         "cites": [
-          "G-e86a52cc-01",
-          "G-e86a52cc-02",
-          "G-e86a52cc-03"
+          "G-7242263a-01",
+          "G-7242263a-02",
+          "G-7242263a-03"
         ]
       },
       {
-        "title": "Treasure compounds from turn seven",
-        "body": "Clear both halves and the deck kills by turn eight three games in four; miss, about one in four. That is two kinds of game, not proof the goblins did it: a draw with both is a good draw. It fits how the deck pays. The ramp is the swarm: Treasure is near nothing through six, about four on seven, then roughly doubles each turn through ten. The kill follows: 5% by six, 22% by seven, 71% by nine. So everything rides on reaching those turns with Zada out.",
+        "title": "Then the treasure arrives late",
+        "body": "Clear the gate and it kills by turn eight three games in four; miss it and about one in four. Two kinds of game, not proof, but it fits how the deck pays. The ramp is the swarm, and the swarm compounds late: Treasure is almost nothing through turn six, jumps on seven and roughly doubles each turn after. The kills rise in those same turns, which fits but does not show one paying for the other. By six it is one game in twenty.",
         "cites": [
-          "G-e86a52cc-04",
-          "G-e86a52cc-06",
-          "G-e86a52cc-10"
+          "G-7242263a-04",
+          "G-7242263a-10",
+          "G-7242263a-06",
+          "G-7242263a-07"
         ]
       },
       {
-        "title": "Zada is most of the bill",
-        "body": "So one hit before those turns is expensive. Kill Zada on turn five and she is back nearly every game, two mana dearer and usually a turn later; the kill by eight falls from 48% to 25%. The wipe at the end of turn four leaves 14%, and it is mostly the same hit: Zada in most games and, at the median, no other creature. Zada alone covers at most about two thirds of the wipe's cost, since removal takes her in nearly every game and the wipe in fewer.",
+        "title": "One blocker costs what Zada does",
+        "body": "Nothing here finishes outside combat. So one chump blocker a turn from five, a light table, takes the kill by eight from about half to about a quarter, the same as killing Zada on five. The treasure at six does not move under blockers; what stops is the attacks landing. Removed, Zada comes back nearly every game, yet the kill still halves, and so does the share of sixth turns with mana left for Abrade or Untimely Malfunction, which blockers leave alone. That removal is unanswered: Deflecting Swat never fires.",
         "cites": [
-          "G-e86a52cc-15",
-          "G-e86a52cc-17",
-          "G-e86a52cc-24",
-          "G-e86a52cc-26"
+          "G-7242263a-16",
+          "G-7242263a-44",
+          "G-7242263a-46",
+          "G-7242263a-20",
+          "G-7242263a-18",
+          "G-7242263a-26",
+          "G-7242263a-50"
         ]
       },
       {
-        "title": "What neither hit tests",
-        "body": "Nothing is cast in response, so Deflecting Swat never turns the removal aside, and Plaza of Heroes, which can make Zada indestructible under a wipe, is read as a land. Swat is at least part of one row: it is free only while Zada is out, and answers castable on six halve when she dies. The dearer recast eats mana too, and nothing splits the two. The wipe is one sweep before the swarm exists. The Purphoros game was pings every cycle on an assembled engine, which nothing here tests.",
+        "title": "The early wipe costs more",
+        "body": "A wipe before turn five is the worst hit here: the kill by eight falls to 14%, well below removal's quarter. It takes Zada a little less often than removal does, so the gap likely comes from the earlier turn, the end of four, and the creatures it takes besides her, up to a dozen. Treasure at six all but vanishes. Most games give it nothing but Zada to take, yet more than half had made two bodies: the gate counts bodies that are often gone.",
         "cites": [
-          "G-e86a52cc-17",
-          "G-e86a52cc-23",
-          "G-e86a52cc-24",
-          "G-e86a52cc-26"
+          "G-7242263a-32",
+          "G-7242263a-20",
+          "G-7242263a-30",
+          "G-7242263a-18",
+          "G-7242263a-34",
+          "G-7242263a-02"
         ]
       }
     ],
     "open_questions": [
       {
-        "question": "Where do the goblins made by turn four go before the wipe counts them, and would a gate on goblins still standing beside Zada separate the kill by eight better?",
+        "question": "No kill by turn eight lands outside combat. Do Impact Tremors, Purphoros and Grapeshot ever finish a game here, or does the goldfish undercount the storm turn?",
         "settled_by": "model",
         "cites": [
-          "G-e86a52cc-02",
-          "G-e86a52cc-24"
+          "G-7242263a-16",
+          "G-7242263a-17"
         ]
       },
       {
-        "question": "The pilot's two levers, set against each other: wide before Zada, or Zada faster with a payoff to accelerate off her. Which one moves the kill by eight?",
+        "question": "The gate counts bodies made, and an early wipe finds most of them gone. Would a gate on bodies still standing beside Zada separate the kill by eight better?",
         "settled_by": "thesis",
         "cites": [
-          "G-e86a52cc-02",
-          "G-e86a52cc-03",
-          "G-e86a52cc-04"
+          "G-7242263a-02",
+          "G-7242263a-30",
+          "G-7242263a-04"
         ]
       },
       {
         "question": "What does a recurring hit cost once the engine is assembled, small goblins dying every cycle as they did to Purphoros, rather than one sweep before the swarm exists?",
         "settled_by": "stress",
         "cites": [
-          "G-e86a52cc-24",
-          "G-e86a52cc-26"
+          "G-7242263a-32"
         ]
       }
     ]
   },
   "written_for": {
     "decklist_sha256": "f9e829330210bc77d9ffc7e68d3cdaed7902c024e461e154093ce8fc6d2bcf4d",
-    "model_version": "3b7e4d5d16d3",
+    "model_version": "6fbe0921ed0d",
     "iterations": 10000,
-    "findings_sha256": "3c3397fa316cc21f16bcbfec11c2005cc09edd5ba0747481af88cf4f95e046b5"
+    "findings_sha256": "1accc3cd114ad4c0dbba0028cf7ad1231d872c120a5a43ea45baff11cbac0862"
   },
   "review": {
     "verdict": "pass",
-    "prose_sha256": "f4bd512dab41816123acfe0e5925cbefb058e0ce704389be0f81e067aab77b77",
+    "prose_sha256": "ceb1568d48e24e24d2014fcdd74f97b0e33a74c210e04cf4052bf62f902a3b66",
     "objections": [],
     "rounds": null
   }

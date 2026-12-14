@@ -2,12 +2,12 @@
   "slug": "gishath",
   "stamp": {
     "decklist_sha256": "e8891c143f64e3133aeefd6e2e46320f4823a0201a27aab4431dba5611387a74",
-    "model_version": "3b7e4d5d16d3",
+    "model_version": "6fbe0921ed0d",
     "iterations": 10000
   },
   "findings": [
     {
-      "id": "G-b75bafd4-01",
+      "id": "G-d533ea11-01",
       "kind": "kpi",
       "row": "the deck's own gate",
       "name": "the gate: Gishath castable on six",
@@ -23,7 +23,7 @@
       "text": "the deck's own gate: 36% (95% interval 35% to 37%, 10000 games; higher is better)"
     },
     {
-      "id": "G-b75bafd4-02",
+      "id": "G-d533ea11-02",
       "kind": "gate_part",
       "row": "the deck's own gate",
       "condition": "mana 7+ on T5",
@@ -36,7 +36,7 @@
       "text": "gate condition 'mana 7+ on T5' alone: 36%"
     },
     {
-      "id": "G-b75bafd4-03",
+      "id": "G-d533ea11-03",
       "kind": "sets_up",
       "gate": "the deck's own gate",
       "win": "commander lethal by T8",
@@ -60,7 +60,7 @@
       "text": "commander lethal by T8 when the deck's own gate was cleared: 93% of 3601 games; when missed: 30% of 6399; 63 points apart. A difference between two kinds of game, not an effect."
     },
     {
-      "id": "G-b75bafd4-04",
+      "id": "G-d533ea11-04",
       "kind": "kpi",
       "row": "commander lethal by T8",
       "name": "the win it sets up: Gishath connects",
@@ -76,7 +76,7 @@
       "text": "commander lethal by T8: 53% (95% interval 52% to 54%, 10000 games; higher is better)"
     },
     {
-      "id": "G-b75bafd4-05",
+      "id": "G-d533ea11-05",
       "kind": "curve",
       "row": "commander lethal by T8",
       "by_turn": {
@@ -94,7 +94,7 @@
       "text": "commander lethal by T8, the same series at every turn: T1 0%, T2 0%, T3 0%, T4 0%, T5 3%, T6 14%, T7 33%, T8 53%, T9 70%, T10 81%"
     },
     {
-      "id": "G-b75bafd4-06",
+      "id": "G-d533ea11-06",
       "kind": "kpi",
       "row": "board power @T6",
       "name": "the board he arrives onto",
@@ -110,7 +110,7 @@
       "text": "board power @T6: 22.0 (95% interval 21.6 to 22.4, 10000 games; higher is better)"
     },
     {
-      "id": "G-b75bafd4-07",
+      "id": "G-d533ea11-07",
       "kind": "curve",
       "row": "board power @T6",
       "by_turn": {
@@ -128,41 +128,41 @@
       "text": "board power @T6, the same series at every turn: T1 0.0, T2 0.2, T3 1.4, T4 4.9, T5 11.5, T6 22.0, T7 35.9, T8 53.8, T9 76.4, T10 104.9"
     },
     {
-      "id": "G-b75bafd4-08",
+      "id": "G-d533ea11-08",
       "kind": "kpi",
-      "row": "extra cards by T8",
+      "row": "cards gained by T8",
       "name": "card flow",
       "tier": "secondary",
       "unit": "mean",
       "better_is": "higher",
-      "rate": 5.0538,
+      "rate": 9.6025,
       "ci95": [
-        4.8998,
-        5.2078
+        9.3982,
+        9.8068
       ],
       "n": 10000,
-      "text": "extra cards by T8: 5.1 (95% interval 4.9 to 5.2, 10000 games; higher is better)"
+      "text": "cards gained by T8: 9.6 (95% interval 9.4 to 9.8, 10000 games; higher is better)"
     },
     {
-      "id": "G-b75bafd4-09",
+      "id": "G-d533ea11-09",
       "kind": "curve",
-      "row": "extra cards by T8",
+      "row": "cards gained by T8",
       "by_turn": {
         "1": 0.0,
         "2": 0.0,
-        "3": 0.0066,
-        "4": 0.0901,
-        "5": 0.4385,
-        "6": 1.2914,
-        "7": 2.7962,
-        "8": 5.0538,
-        "9": 8.2404,
-        "10": 12.5091
+        "3": 0.0357,
+        "4": 0.3225,
+        "5": 1.1919,
+        "6": 2.9733,
+        "7": 5.7405,
+        "8": 9.6025,
+        "9": 14.6083,
+        "10": 20.8656
       },
-      "text": "extra cards by T8, the same series at every turn: T1 0.0, T2 0.0, T3 0.0, T4 0.1, T5 0.4, T6 1.3, T7 2.8, T8 5.1, T9 8.2, T10 12.5"
+      "text": "cards gained by T8, the same series at every turn: T1 0.0, T2 0.0, T3 0.0, T4 0.3, T5 1.2, T6 3.0, T7 5.7, T8 9.6, T9 14.6, T10 20.9"
     },
     {
-      "id": "G-b75bafd4-10",
+      "id": "G-d533ea11-10",
       "kind": "guardrail",
       "row": "missed drop by T5",
       "name": "missed drop by T5",
@@ -178,7 +178,7 @@
       "text": "missed drop by T5: 46% (95% interval 45% to 47%, 10000 games; lower is better)"
     },
     {
-      "id": "G-b75bafd4-11",
+      "id": "G-d533ea11-11",
       "kind": "guardrail",
       "row": "hand can act by T3",
       "name": "hand can act by T3",
@@ -194,7 +194,7 @@
       "text": "hand can act by T3: 83% (95% interval 82% to 83%, 10000 games; higher is better)"
     },
     {
-      "id": "G-b75bafd4-12",
+      "id": "G-d533ea11-12",
       "kind": "guardrail",
       "row": "stall, 2 in a row",
       "name": "stall, 2 in a row",
@@ -210,7 +210,7 @@
       "text": "stall, 2 in a row: 19% (95% interval 18% to 19%, 10000 games; lower is better)"
     },
     {
-      "id": "G-b75bafd4-13",
+      "id": "G-d533ea11-13",
       "kind": "guardrail",
       "row": "interaction affordable @T6",
       "name": "interaction affordable @T6",
@@ -226,7 +226,55 @@
       "text": "interaction affordable @T6: 36% (95% interval 35% to 37%, 8544 games; higher is better)"
     },
     {
-      "id": "G-b75bafd4-14",
+      "id": "G-d533ea11-14",
+      "kind": "route",
+      "row": "killed by T8: in combat",
+      "name": "killed by T8: in combat",
+      "tier": "route",
+      "unit": "rate",
+      "better_is": "higher",
+      "rate": 0.7874,
+      "ci95": [
+        0.7793,
+        0.7953
+      ],
+      "n": 10000,
+      "text": "killed by T8: in combat: 79% (95% interval 78% to 80%, 10000 games; higher is better)"
+    },
+    {
+      "id": "G-d533ea11-15",
+      "kind": "route",
+      "row": "killed by T8: outside combat",
+      "name": "killed by T8: outside combat",
+      "tier": "route",
+      "unit": "rate",
+      "better_is": "higher",
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.0004
+      ],
+      "n": 10000,
+      "text": "killed by T8: outside combat: 0% (95% interval 0% to 0%, 10000 games; higher is better)"
+    },
+    {
+      "id": "G-d533ea11-16",
+      "kind": "route",
+      "row": "killed by T8: a combo or own clock",
+      "name": "killed by T8: a combo or own clock",
+      "tier": "route",
+      "unit": "rate",
+      "better_is": "higher",
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.0004
+      ],
+      "n": 10000,
+      "text": "killed by T8: a combo or own clock: 0% (95% interval 0% to 0%, 10000 games; higher is better)"
+    },
+    {
+      "id": "G-d533ea11-17",
       "kind": "stress_did",
       "label": "wipe before turn 5",
       "did": {
@@ -244,7 +292,7 @@
       "text": "stress 'wipe before turn 5', what it did: took nothing, the commander aside, in 30% of games; took the commander in 11% of games; creatures destroyed, not counting the commander: median 1, mean 1.39, most 13"
     },
     {
-      "id": "G-b75bafd4-15",
+      "id": "G-d533ea11-18",
       "kind": "stress",
       "label": "wipe before turn 5",
       "row": "the deck's own gate",
@@ -262,7 +310,7 @@
       "text": "stress 'wipe before turn 5' on the deck's own gate: 36% to 16%, paired, reads worse"
     },
     {
-      "id": "G-b75bafd4-16",
+      "id": "G-d533ea11-19",
       "kind": "stress",
       "label": "wipe before turn 5",
       "row": "commander lethal by T8",
@@ -280,7 +328,7 @@
       "text": "stress 'wipe before turn 5' on commander lethal by T8: 53% to 29%, paired, reads worse"
     },
     {
-      "id": "G-b75bafd4-17",
+      "id": "G-d533ea11-20",
       "kind": "stress",
       "label": "wipe before turn 5",
       "row": "board power @T6",
@@ -298,25 +346,25 @@
       "text": "stress 'wipe before turn 5' on board power @T6: 22.0 to 8.9, paired, reads worse"
     },
     {
-      "id": "G-b75bafd4-18",
+      "id": "G-d533ea11-21",
       "kind": "stress",
       "label": "wipe before turn 5",
-      "row": "extra cards by T8",
+      "row": "cards gained by T8",
       "unit": "mean",
-      "clean": 5.0538,
-      "changed": 2.5501,
-      "delta": -2.5037,
+      "clean": 9.6025,
+      "changed": 5.3316,
+      "delta": -4.2709,
       "ci95_diff": [
-        -2.6222,
-        -2.3852
+        -4.4281,
+        -4.1137
       ],
       "verdict": "worse",
       "iterations": 10000,
       "stale": false,
-      "text": "stress 'wipe before turn 5' on extra cards by T8: 5.1 to 2.6, paired, reads worse"
+      "text": "stress 'wipe before turn 5' on cards gained by T8: 9.6 to 5.3, paired, reads worse"
     },
     {
-      "id": "G-b75bafd4-19",
+      "id": "G-d533ea11-22",
       "kind": "stress",
       "label": "wipe before turn 5",
       "row": "missed drop by T5",
@@ -334,7 +382,7 @@
       "text": "stress 'wipe before turn 5' on missed drop by T5: 46% to 46%, paired, reads noise"
     },
     {
-      "id": "G-b75bafd4-20",
+      "id": "G-d533ea11-23",
       "kind": "stress",
       "label": "wipe before turn 5",
       "row": "hand can act by T3",
@@ -352,7 +400,7 @@
       "text": "stress 'wipe before turn 5' on hand can act by T3: 83% to 83%, paired, reads noise"
     },
     {
-      "id": "G-b75bafd4-21",
+      "id": "G-d533ea11-24",
       "kind": "stress",
       "label": "wipe before turn 5",
       "row": "stall, 2 in a row",
@@ -370,7 +418,7 @@
       "text": "stress 'wipe before turn 5' on stall, 2 in a row: 19% to 21%, paired, reads worse"
     },
     {
-      "id": "G-b75bafd4-22",
+      "id": "G-d533ea11-25",
       "kind": "stress",
       "label": "wipe before turn 5",
       "row": "interaction affordable @T6",
@@ -388,7 +436,61 @@
       "text": "stress 'wipe before turn 5' on interaction affordable @T6: 36% to 34%, paired, reads noise"
     },
     {
-      "id": "G-b75bafd4-23",
+      "id": "G-d533ea11-26",
+      "kind": "stress",
+      "label": "wipe before turn 5",
+      "row": "killed by T8: in combat",
+      "unit": "rate",
+      "clean": 0.7874,
+      "changed": 0.4492,
+      "delta": -0.3382,
+      "ci95_diff": [
+        -0.3476,
+        -0.3288
+      ],
+      "verdict": "worse",
+      "iterations": 10000,
+      "stale": false,
+      "text": "stress 'wipe before turn 5' on killed by T8: in combat: 79% to 45%, paired, reads worse"
+    },
+    {
+      "id": "G-d533ea11-27",
+      "kind": "stress",
+      "label": "wipe before turn 5",
+      "row": "killed by T8: outside combat",
+      "unit": "rate",
+      "clean": 0.0,
+      "changed": 0.0,
+      "delta": 0.0,
+      "ci95_diff": [
+        0.0,
+        0.0
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "text": "stress 'wipe before turn 5' on killed by T8: outside combat: 0% to 0%, paired, reads noise"
+    },
+    {
+      "id": "G-d533ea11-28",
+      "kind": "stress",
+      "label": "wipe before turn 5",
+      "row": "killed by T8: a combo or own clock",
+      "unit": "rate",
+      "clean": 0.0,
+      "changed": 0.0,
+      "delta": 0.0,
+      "ci95_diff": [
+        0.0,
+        0.0
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "text": "stress 'wipe before turn 5' on killed by T8: a combo or own clock: 0% to 0%, paired, reads noise"
+    },
+    {
+      "id": "G-d533ea11-29",
       "kind": "stress_did",
       "label": "permanent removal from turn 6 on Mirari's Wake",
       "did": {
@@ -406,7 +508,7 @@
       "text": "stress 'permanent removal from turn 6 on Mirari's Wake', what it did: landed in 21% of games; could not be played faithfully in 0% of games; on turn 8 at the median"
     },
     {
-      "id": "G-b75bafd4-24",
+      "id": "G-d533ea11-30",
       "kind": "stress",
       "label": "permanent removal from turn 6 on Mirari's Wake",
       "row": "the deck's own gate",
@@ -425,7 +527,7 @@
       "text": "stress 'permanent removal from turn 6 on Mirari's Wake' on the deck's own gate: 36% to 36%, paired, reads noise; it landed in 21% of games"
     },
     {
-      "id": "G-b75bafd4-25",
+      "id": "G-d533ea11-31",
       "kind": "stress",
       "label": "permanent removal from turn 6 on Mirari's Wake",
       "row": "commander lethal by T8",
@@ -444,7 +546,7 @@
       "text": "stress 'permanent removal from turn 6 on Mirari's Wake' on commander lethal by T8: 53% to 50%, paired, reads worse; it landed in 21% of games"
     },
     {
-      "id": "G-b75bafd4-26",
+      "id": "G-d533ea11-32",
       "kind": "stress",
       "label": "permanent removal from turn 6 on Mirari's Wake",
       "row": "board power @T6",
@@ -463,26 +565,26 @@
       "text": "stress 'permanent removal from turn 6 on Mirari's Wake' on board power @T6: 22.0 to 21.4, paired, reads worse; it landed in 21% of games"
     },
     {
-      "id": "G-b75bafd4-27",
+      "id": "G-d533ea11-33",
       "kind": "stress",
       "label": "permanent removal from turn 6 on Mirari's Wake",
-      "row": "extra cards by T8",
+      "row": "cards gained by T8",
       "unit": "mean",
-      "clean": 5.0538,
-      "changed": 4.7508,
-      "delta": -0.303,
+      "clean": 9.6025,
+      "changed": 9.1391,
+      "delta": -0.4634,
       "ci95_diff": [
-        -0.3425,
-        -0.2635
+        -0.5137,
+        -0.4131
       ],
       "verdict": "worse",
       "iterations": 10000,
       "stale": false,
       "landed_share": 0.2108,
-      "text": "stress 'permanent removal from turn 6 on Mirari's Wake' on extra cards by T8: 5.1 to 4.8, paired, reads worse; it landed in 21% of games"
+      "text": "stress 'permanent removal from turn 6 on Mirari's Wake' on cards gained by T8: 9.6 to 9.1, paired, reads worse; it landed in 21% of games"
     },
     {
-      "id": "G-b75bafd4-28",
+      "id": "G-d533ea11-34",
       "kind": "stress",
       "label": "permanent removal from turn 6 on Mirari's Wake",
       "row": "missed drop by T5",
@@ -501,7 +603,7 @@
       "text": "stress 'permanent removal from turn 6 on Mirari's Wake' on missed drop by T5: 46% to 46%, paired, reads noise; it landed in 21% of games"
     },
     {
-      "id": "G-b75bafd4-29",
+      "id": "G-d533ea11-35",
       "kind": "stress",
       "label": "permanent removal from turn 6 on Mirari's Wake",
       "row": "hand can act by T3",
@@ -520,7 +622,7 @@
       "text": "stress 'permanent removal from turn 6 on Mirari's Wake' on hand can act by T3: 83% to 83%, paired, reads noise; it landed in 21% of games"
     },
     {
-      "id": "G-b75bafd4-30",
+      "id": "G-d533ea11-36",
       "kind": "stress",
       "label": "permanent removal from turn 6 on Mirari's Wake",
       "row": "stall, 2 in a row",
@@ -539,7 +641,7 @@
       "text": "stress 'permanent removal from turn 6 on Mirari's Wake' on stall, 2 in a row: 19% to 18%, paired, reads better; it landed in 21% of games"
     },
     {
-      "id": "G-b75bafd4-31",
+      "id": "G-d533ea11-37",
       "kind": "stress",
       "label": "permanent removal from turn 6 on Mirari's Wake",
       "row": "interaction affordable @T6",
@@ -558,7 +660,64 @@
       "text": "stress 'permanent removal from turn 6 on Mirari's Wake' on interaction affordable @T6: 36% to 35%, paired, reads noise; it landed in 21% of games"
     },
     {
-      "id": "G-b75bafd4-32",
+      "id": "G-d533ea11-38",
+      "kind": "stress",
+      "label": "permanent removal from turn 6 on Mirari's Wake",
+      "row": "killed by T8: in combat",
+      "unit": "rate",
+      "clean": 0.7874,
+      "changed": 0.7662,
+      "delta": -0.0212,
+      "ci95_diff": [
+        -0.024,
+        -0.0184
+      ],
+      "verdict": "worse",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.2108,
+      "text": "stress 'permanent removal from turn 6 on Mirari's Wake' on killed by T8: in combat: 79% to 77%, paired, reads worse; it landed in 21% of games"
+    },
+    {
+      "id": "G-d533ea11-39",
+      "kind": "stress",
+      "label": "permanent removal from turn 6 on Mirari's Wake",
+      "row": "killed by T8: outside combat",
+      "unit": "rate",
+      "clean": 0.0,
+      "changed": 0.0,
+      "delta": 0.0,
+      "ci95_diff": [
+        0.0,
+        0.0
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.2108,
+      "text": "stress 'permanent removal from turn 6 on Mirari's Wake' on killed by T8: outside combat: 0% to 0%, paired, reads noise; it landed in 21% of games"
+    },
+    {
+      "id": "G-d533ea11-40",
+      "kind": "stress",
+      "label": "permanent removal from turn 6 on Mirari's Wake",
+      "row": "killed by T8: a combo or own clock",
+      "unit": "rate",
+      "clean": 0.0,
+      "changed": 0.0,
+      "delta": 0.0,
+      "ci95_diff": [
+        0.0,
+        0.0
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.2108,
+      "text": "stress 'permanent removal from turn 6 on Mirari's Wake' on killed by T8: a combo or own clock: 0% to 0%, paired, reads noise; it landed in 21% of games"
+    },
+    {
+      "id": "G-d533ea11-41",
       "kind": "stress_did",
       "label": "commander removal from turn 6",
       "did": {
@@ -582,7 +741,7 @@
       "text": "stress 'commander removal from turn 6', what it did: landed in 86% of games; the commander was recast in 90% of the games it was removed; on turn 7 at the median"
     },
     {
-      "id": "G-b75bafd4-33",
+      "id": "G-d533ea11-42",
       "kind": "stress",
       "label": "commander removal from turn 6",
       "row": "the deck's own gate",
@@ -601,7 +760,7 @@
       "text": "stress 'commander removal from turn 6' on the deck's own gate: 36% to 36%, paired, reads noise; it landed in 86% of games"
     },
     {
-      "id": "G-b75bafd4-34",
+      "id": "G-d533ea11-43",
       "kind": "stress",
       "label": "commander removal from turn 6",
       "row": "commander lethal by T8",
@@ -620,7 +779,7 @@
       "text": "stress 'commander removal from turn 6' on commander lethal by T8: 53% to 36%, paired, reads worse; it landed in 86% of games"
     },
     {
-      "id": "G-b75bafd4-35",
+      "id": "G-d533ea11-44",
       "kind": "stress",
       "label": "commander removal from turn 6",
       "row": "board power @T6",
@@ -639,26 +798,26 @@
       "text": "stress 'commander removal from turn 6' on board power @T6: 22.0 to 18.6, paired, reads worse; it landed in 86% of games"
     },
     {
-      "id": "G-b75bafd4-36",
+      "id": "G-d533ea11-45",
       "kind": "stress",
       "label": "commander removal from turn 6",
-      "row": "extra cards by T8",
+      "row": "cards gained by T8",
       "unit": "mean",
-      "clean": 5.0538,
-      "changed": 3.9705,
-      "delta": -1.0833,
+      "clean": 9.6025,
+      "changed": 7.6877,
+      "delta": -1.9148,
       "ci95_diff": [
-        -1.1598,
-        -1.0068
+        -2.0094,
+        -1.8202
       ],
       "verdict": "worse",
       "iterations": 10000,
       "stale": false,
       "landed_share": 0.863,
-      "text": "stress 'commander removal from turn 6' on extra cards by T8: 5.1 to 4.0, paired, reads worse; it landed in 86% of games"
+      "text": "stress 'commander removal from turn 6' on cards gained by T8: 9.6 to 7.7, paired, reads worse; it landed in 86% of games"
     },
     {
-      "id": "G-b75bafd4-37",
+      "id": "G-d533ea11-46",
       "kind": "stress",
       "label": "commander removal from turn 6",
       "row": "missed drop by T5",
@@ -677,7 +836,7 @@
       "text": "stress 'commander removal from turn 6' on missed drop by T5: 46% to 46%, paired, reads noise; it landed in 86% of games"
     },
     {
-      "id": "G-b75bafd4-38",
+      "id": "G-d533ea11-47",
       "kind": "stress",
       "label": "commander removal from turn 6",
       "row": "hand can act by T3",
@@ -696,7 +855,7 @@
       "text": "stress 'commander removal from turn 6' on hand can act by T3: 83% to 83%, paired, reads noise; it landed in 86% of games"
     },
     {
-      "id": "G-b75bafd4-39",
+      "id": "G-d533ea11-48",
       "kind": "stress",
       "label": "commander removal from turn 6",
       "row": "stall, 2 in a row",
@@ -715,7 +874,7 @@
       "text": "stress 'commander removal from turn 6' on stall, 2 in a row: 19% to 18%, paired, reads better; it landed in 86% of games"
     },
     {
-      "id": "G-b75bafd4-40",
+      "id": "G-d533ea11-49",
       "kind": "stress",
       "label": "commander removal from turn 6",
       "row": "interaction affordable @T6",
@@ -732,101 +891,377 @@
       "stale": false,
       "landed_share": 0.863,
       "text": "stress 'commander removal from turn 6' on interaction affordable @T6: 36% to 32%, paired, reads worse; it landed in 86% of games"
+    },
+    {
+      "id": "G-d533ea11-50",
+      "kind": "stress",
+      "label": "commander removal from turn 6",
+      "row": "killed by T8: in combat",
+      "unit": "rate",
+      "clean": 0.7874,
+      "changed": 0.7415,
+      "delta": -0.0459,
+      "ci95_diff": [
+        -0.05,
+        -0.0418
+      ],
+      "verdict": "worse",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.863,
+      "text": "stress 'commander removal from turn 6' on killed by T8: in combat: 79% to 74%, paired, reads worse; it landed in 86% of games"
+    },
+    {
+      "id": "G-d533ea11-51",
+      "kind": "stress",
+      "label": "commander removal from turn 6",
+      "row": "killed by T8: outside combat",
+      "unit": "rate",
+      "clean": 0.0,
+      "changed": 0.0,
+      "delta": 0.0,
+      "ci95_diff": [
+        0.0,
+        0.0
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.863,
+      "text": "stress 'commander removal from turn 6' on killed by T8: outside combat: 0% to 0%, paired, reads noise; it landed in 86% of games"
+    },
+    {
+      "id": "G-d533ea11-52",
+      "kind": "stress",
+      "label": "commander removal from turn 6",
+      "row": "killed by T8: a combo or own clock",
+      "unit": "rate",
+      "clean": 0.0,
+      "changed": 0.0,
+      "delta": 0.0,
+      "ci95_diff": [
+        0.0,
+        0.0
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.863,
+      "text": "stress 'commander removal from turn 6' on killed by T8: a combo or own clock: 0% to 0%, paired, reads noise; it landed in 86% of games"
+    },
+    {
+      "id": "G-d533ea11-53",
+      "kind": "stress_did",
+      "label": "blockers from turn 5",
+      "did": {
+        "blocks": {
+          "max": 6,
+          "mean": 5.61,
+          "median": 6,
+          "min": 0
+        },
+        "damage_absorbed_mean": 16.7,
+        "landed_share": 0.9959,
+        "what": "our biggest attacker chump-blocked, once a turn"
+      },
+      "stale": false,
+      "text": "stress 'blockers from turn 5', what it did: landed in 100% of games"
+    },
+    {
+      "id": "G-d533ea11-54",
+      "kind": "stress",
+      "label": "blockers from turn 5",
+      "row": "the deck's own gate",
+      "unit": "rate",
+      "clean": 0.3601,
+      "changed": 0.3601,
+      "delta": 0.0,
+      "ci95_diff": [
+        0.0,
+        0.0
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.9959,
+      "text": "stress 'blockers from turn 5' on the deck's own gate: 36% to 36%, paired, reads noise; it landed in 100% of games"
+    },
+    {
+      "id": "G-d533ea11-55",
+      "kind": "stress",
+      "label": "blockers from turn 5",
+      "row": "commander lethal by T8",
+      "unit": "rate",
+      "clean": 0.5308,
+      "changed": 0.4041,
+      "delta": -0.1267,
+      "ci95_diff": [
+        -0.1332,
+        -0.1202
+      ],
+      "verdict": "worse",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.9959,
+      "text": "stress 'blockers from turn 5' on commander lethal by T8: 53% to 40%, paired, reads worse; it landed in 100% of games"
+    },
+    {
+      "id": "G-d533ea11-56",
+      "kind": "stress",
+      "label": "blockers from turn 5",
+      "row": "board power @T6",
+      "unit": "mean",
+      "clean": 21.9726,
+      "changed": 21.9585,
+      "delta": -0.0141,
+      "ci95_diff": [
+        -0.0186,
+        -0.0096
+      ],
+      "verdict": "worse",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.9959,
+      "text": "stress 'blockers from turn 5' on board power @T6: 22.0 to 22.0, paired, reads worse; it landed in 100% of games"
+    },
+    {
+      "id": "G-d533ea11-57",
+      "kind": "stress",
+      "label": "blockers from turn 5",
+      "row": "cards gained by T8",
+      "unit": "mean",
+      "clean": 9.6025,
+      "changed": 9.5997,
+      "delta": -0.0028,
+      "ci95_diff": [
+        -0.006,
+        0.0004
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.9959,
+      "text": "stress 'blockers from turn 5' on cards gained by T8: 9.6 to 9.6, paired, reads noise; it landed in 100% of games"
+    },
+    {
+      "id": "G-d533ea11-58",
+      "kind": "stress",
+      "label": "blockers from turn 5",
+      "row": "missed drop by T5",
+      "unit": "rate",
+      "clean": 0.459,
+      "changed": 0.459,
+      "delta": 0.0,
+      "ci95_diff": [
+        0.0,
+        0.0
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.9959,
+      "text": "stress 'blockers from turn 5' on missed drop by T5: 46% to 46%, paired, reads noise; it landed in 100% of games"
+    },
+    {
+      "id": "G-d533ea11-59",
+      "kind": "stress",
+      "label": "blockers from turn 5",
+      "row": "hand can act by T3",
+      "unit": "rate",
+      "clean": 0.8255,
+      "changed": 0.8255,
+      "delta": 0.0,
+      "ci95_diff": [
+        0.0,
+        0.0
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.9959,
+      "text": "stress 'blockers from turn 5' on hand can act by T3: 83% to 83%, paired, reads noise; it landed in 100% of games"
+    },
+    {
+      "id": "G-d533ea11-60",
+      "kind": "stress",
+      "label": "blockers from turn 5",
+      "row": "stall, 2 in a row",
+      "unit": "rate",
+      "clean": 0.1855,
+      "changed": 0.1855,
+      "delta": 0.0,
+      "ci95_diff": [
+        0.0,
+        0.0
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.9959,
+      "text": "stress 'blockers from turn 5' on stall, 2 in a row: 19% to 19%, paired, reads noise; it landed in 100% of games"
+    },
+    {
+      "id": "G-d533ea11-61",
+      "kind": "stress",
+      "label": "blockers from turn 5",
+      "row": "interaction affordable @T6",
+      "unit": "rate",
+      "clean": 0.3564,
+      "changed": 0.3564,
+      "delta": 0.0,
+      "ci95_diff": [
+        -0.0144,
+        0.0144
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.9959,
+      "text": "stress 'blockers from turn 5' on interaction affordable @T6: 36% to 36%, paired, reads noise; it landed in 100% of games"
+    },
+    {
+      "id": "G-d533ea11-62",
+      "kind": "stress",
+      "label": "blockers from turn 5",
+      "row": "killed by T8: in combat",
+      "unit": "rate",
+      "clean": 0.7874,
+      "changed": 0.7124,
+      "delta": -0.075,
+      "ci95_diff": [
+        -0.0802,
+        -0.0698
+      ],
+      "verdict": "worse",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.9959,
+      "text": "stress 'blockers from turn 5' on killed by T8: in combat: 79% to 71%, paired, reads worse; it landed in 100% of games"
+    },
+    {
+      "id": "G-d533ea11-63",
+      "kind": "stress",
+      "label": "blockers from turn 5",
+      "row": "killed by T8: outside combat",
+      "unit": "rate",
+      "clean": 0.0,
+      "changed": 0.0,
+      "delta": 0.0,
+      "ci95_diff": [
+        0.0,
+        0.0
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.9959,
+      "text": "stress 'blockers from turn 5' on killed by T8: outside combat: 0% to 0%, paired, reads noise; it landed in 100% of games"
+    },
+    {
+      "id": "G-d533ea11-64",
+      "kind": "stress",
+      "label": "blockers from turn 5",
+      "row": "killed by T8: a combo or own clock",
+      "unit": "rate",
+      "clean": 0.0,
+      "changed": 0.0,
+      "delta": 0.0,
+      "ci95_diff": [
+        0.0,
+        0.0
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.9959,
+      "text": "stress 'blockers from turn 5' on killed by T8: a combo or own clock: 0% to 0%, paired, reads noise; it landed in 100% of games"
     }
   ],
-  "findings_sha256": "08296a4935fae0df59a8a13aaa000c1d4ec0009ba2e5a423a17fb01f9dfd3015",
+  "findings_sha256": "99ea27e2481d42c8438e48be7e7a59017440a350c57bdf3e3c1d7894608e2c3f",
   "prose": {
-    "headline": "Gishath is castable on six in 36% of games; an early wipe cuts that to 16%, while removal only costs him after he lands.",
+    "headline": "Gishath is on time in about a third of games, and an early wipe, at the median one creature, more than halves that.",
     "headline_cites": [
-      "G-b75bafd4-01",
-      "G-b75bafd4-15",
-      "G-b75bafd4-33",
-      "G-b75bafd4-34"
+      "G-d533ea11-01",
+      "G-d533ea11-17",
+      "G-d533ea11-18"
     ],
     "sections": [
       {
-        "title": "On time a third of games",
-        "body": "The plan is ramp, so Gishath can be cast on six. The count is seven mana on five: five land drops and two more from Sol Ring, the land spells or a mana creature. That happens in 36% of games. It counts mana of any colour, so the log's green screw is not in it. Nearly half of games miss a land drop by five, and each miss is one more mana the ramp has to find; no row pairs the two.",
+        "title": "Slow by design, rescued by ramp",
+        "body": "The plan is to cast Gishath on six and swing that turn, since haste does the rest. That takes seven mana on turn five: five land drops plus two from Sol Ring, Nature's Lore, Three Visits or a mana creature. It happens in 36% of games. Nearly half of games miss a land drop by five, and every miss is one more mana the ramp has to find. No row says how many missed gates that accounts for, so read it as his 'always starts off slow', not its cause.",
         "cites": [
-          "G-b75bafd4-01",
-          "G-b75bafd4-02",
-          "G-b75bafd4-10",
-          "G-b75bafd4-11"
+          "G-d533ea11-01",
+          "G-d533ea11-10"
         ]
       },
       {
-        "title": "On time, one opponent dies",
-        "body": "With that mana on five, Gishath deals lethal commander damage to one opponent by turn eight in 93% of games; without it, 30%. Two kinds of game, not proof the seventh mana did it: a draw that fast has mana for the dinosaurs too. Most slow games get there by ten, a turn or two late, against nobody. Read it as a ceiling: nobody blocks, his reveal fires at a rate set by hand from Forge logs, and in the second logged game one dead opponent was not a win.",
+        "title": "Seven mana on five decides it",
+        "body": "Clear it and Gishath has dealt lethal commander damage by turn eight in 93% of games; miss it and 30%. Those are two kinds of game, not proof the mana did it, since a draw that fast has the dinosaurs too. And he is not the only killer: one seat is dead in combat by turn eight in 79% of games, well above the half he manages himself, so the rest of the board finishes games he does not. It is all a ceiling: nobody blocks.",
         "cites": [
-          "G-b75bafd4-03",
-          "G-b75bafd4-05"
+          "G-d533ea11-03",
+          "G-d533ea11-04",
+          "G-d533ea11-14"
         ]
       },
       {
-        "title": "The wipe hits before the cast",
-        "body": "So the hit that matters lands before the cast. The wipe before turn five is small, one creature at the median, but seven mana on five drops to 16%; only a creature's mana can leave that count, so read mana creatures. Lethal by eight falls with it, to 29%; Gishath dying too, one game in ten, is the smaller part. Removal from turn six leaves the cast alone, yet lethal falls to 36%. He is recast nine times in ten, at tax; the tenth he never returns.",
+        "title": "An early wipe takes the mana",
+        "body": "So the hit that matters lands before the cast. A wipe before turn five is usually small: one creature at the median besides Gishath, none in three games in ten, though it takes him about one game in nine. Yet seven mana on five falls to 16%. Lands and Sol Ring survive a wipe; Bloom Tender, Faeburrow Elder and Drover of the Mighty do not. The combat kill by turn eight falls to 45%, commander lethal nearly halves, and cards gained by eight nearly halves too.",
         "cites": [
-          "G-b75bafd4-14",
-          "G-b75bafd4-15",
-          "G-b75bafd4-16",
-          "G-b75bafd4-32",
-          "G-b75bafd4-33",
-          "G-b75bafd4-34"
+          "G-d533ea11-17",
+          "G-d533ea11-18",
+          "G-d533ea11-19",
+          "G-d533ea11-21",
+          "G-d533ea11-26"
         ]
       },
       {
-        "title": "The draw does not rebuild",
-        "body": "The deck's answer to a wipe is rebuilding off the Henge and the discover package. This row counts drawn cards, and a discovered card is not drawn. So extra cards by eight falling from 5.1 to 2.6 says the Henge's half shrinks; Chimil, the Nursery, the Egg and Etali go unread. The protection spells are never cast in response. Held, one is affordable by six a third of the time, and the wipe comes earlier, on less mana, so a third is the most they could answer.",
+        "title": "Later hits cost the swing",
+        "body": "Hits after the cast leave the mana alone and take the connect instead. Removal on Gishath from turn six lands in most games and he is recast nine times in ten, yet commander lethal by eight falls to 36%. A chump blocker every turn from five costs commander lethal less than that, but costs the board's combat kill more than removal does. Losing Mirari's Wake barely registers: it is down in only a fifth of games, and mostly late.",
         "cites": [
-          "G-b75bafd4-18",
-          "G-b75bafd4-13",
-          "G-b75bafd4-14"
+          "G-d533ea11-41",
+          "G-d533ea11-43",
+          "G-d533ea11-50",
+          "G-d533ea11-55",
+          "G-d533ea11-62",
+          "G-d533ea11-29",
+          "G-d533ea11-31"
         ]
       }
     ],
     "open_questions": [
       {
-        "question": "With the five protection spells cast in response whenever one is held and affordable, how much of the early wipe's cost to the cast and to lethal by eight is left?",
-        "settled_by": "model",
-        "cites": [
-          "G-b75bafd4-13",
-          "G-b75bafd4-15",
-          "G-b75bafd4-16"
-        ]
-      },
-      {
-        "question": "If the wipe's cost is mana creatures dying, would Gishath still be castable on six through it with more of the ramp in land spells and artifacts?",
+        "question": "If the early wipe's cost is the mana creatures, would ramp leaning on land spells and rocks keep Gishath on six through it, and what would that give up unwiped?",
         "settled_by": "thesis",
         "cites": [
-          "G-b75bafd4-14",
-          "G-b75bafd4-15"
+          "G-d533ea11-18"
         ]
       },
       {
-        "question": "The extra-cards row leaves discovered cards out. Through the early wipe, what do Chimil, the Nursery, the Egg and Etali put into play or hand, counted in a row of their own?",
+        "question": "Atzocan Seer is dark here: its sacrifice, which returns a dinosaur from the graveyard, is unread. With it read, how much of the early wipe's cost to lethal by eight remains?",
         "settled_by": "model",
         "cites": [
-          "G-b75bafd4-18"
+          "G-d533ea11-19"
+        ]
+      },
+      {
+        "question": "Lethal by eight is one seat with nobody blocking. At a four-player table, does a game that clears the gate end the game, or only one player?",
+        "settled_by": "games",
+        "cites": [
+          "G-d533ea11-03"
         ]
       }
     ]
   },
   "written_for": {
     "decklist_sha256": "e8891c143f64e3133aeefd6e2e46320f4823a0201a27aab4431dba5611387a74",
-    "model_version": "3b7e4d5d16d3",
+    "model_version": "6fbe0921ed0d",
     "iterations": 10000,
-    "findings_sha256": "08296a4935fae0df59a8a13aaa000c1d4ec0009ba2e5a423a17fb01f9dfd3015"
+    "findings_sha256": "99ea27e2481d42c8438e48be7e7a59017440a350c57bdf3e3c1d7894608e2c3f"
   },
   "review": {
     "verdict": "pass",
-    "prose_sha256": "c630b47a676d4b5eb2f303029bca4801b20947483a0116ef0f6d79c6266c6de3",
-    "objections": [
-      {
-        "where": "sections[0]",
-        "problem": "No sentence is affected, only the cite list: after the cut, no sentence in this section rests on 'hand can act by T3', so that cite now points at nothing; drop it from the section's cites when the prose is next touched.",
-        "finding": "G-b75bafd4-11"
-      }
-    ],
+    "prose_sha256": "957bfb617058f8001ea1f6aeeafb04e856fc553a7ba3b6b6fb09d21a484d7baf",
+    "objections": [],
     "rounds": null
   }
 }
