@@ -402,7 +402,7 @@
           "is_new": true
         }
       ],
-      "has_cards": false,
+      "has_cards": true,
       "hypothesis": "Heliod can be brought down to bracket 3 (Clash) and made stronger at creatures on board and damage dealt, without significant impact to the Approach of the Second Sun line and win con. And it stops playing like solitaire: lean into group hug, where every card an opponent draws this turn takes {1} off our spells (each player draws two = 6 off with three opponents), so time the table's draws to the turn we pop off, cast things free and expensive pieces cheap; use targeted draw as the political favour; and add interaction, board presence, removal and political pieces that all lean into the group hug mechanics. Approach of the Second Sun stays.",
       "hypothesis_is_null": false,
       "stage": "dev",
@@ -843,7 +843,92 @@
         }
       },
       "overrides": [],
-      "open_slots": []
+      "open_slots": [],
+      "verdict": {
+        "state": "profile only",
+        "word": "profile only",
+        "rose": 6,
+        "fell": 7,
+        "no_call": 4
+      },
+      "measured": true,
+      "blind_spots": [
+        "Glen Elendra Archmage",
+        "Palace Jailer",
+        "Soul-Guide Lantern",
+        "Supreme Verdict",
+        "Tempt with Bunnies"
+      ],
+      "impact": {
+        "state": "profile only",
+        "rose": [
+          "damage @T10",
+          "board power @T6",
+          "killed by T10",
+          "extra cards by T8",
+          "dead wheels in hand @T5",
+          "cards handed to each opponent by T8"
+        ],
+        "fell": [
+          "hoard @T10",
+          "killed by T6",
+          "missed drop by T5",
+          "hand can act by T3",
+          "finisher wheel by T8",
+          "wheels cast by T10",
+          "cards seen by T5"
+        ],
+        "headline": [
+          {
+            "measure": "damage @T10",
+            "delta": 6.2883,
+            "ci95_diff": [
+              5.9434,
+              6.6332
+            ],
+            "mde": 0.493,
+            "verdict": "better",
+            "unit": "mean",
+            "better_is": "higher"
+          },
+          {
+            "measure": "killed by T10",
+            "delta": 0.0136,
+            "ci95_diff": [
+              0.0059,
+              0.0213
+            ],
+            "mde": 0.011,
+            "verdict": "better",
+            "unit": "rate",
+            "better_is": "higher"
+          },
+          {
+            "measure": "board power @T6",
+            "delta": 0.6214,
+            "ci95_diff": [
+              0.5622,
+              0.6806
+            ],
+            "mde": 0.0846,
+            "verdict": "better",
+            "unit": "mean",
+            "better_is": "higher"
+          },
+          {
+            "measure": "extra cards by T8",
+            "delta": 2.8494,
+            "ci95_diff": [
+              2.5377,
+              3.1611
+            ],
+            "mde": 0.4456,
+            "verdict": "better",
+            "unit": "mean",
+            "better_is": "higher"
+          }
+        ]
+      }
     },
     {
       "name": "b3-v1",
