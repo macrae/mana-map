@@ -403,11 +403,333 @@
         }
       ],
       "has_cards": false,
-      "hypothesis": "The Commander rules changed: with Displacer Kitten out Heliod is bracket 3 (Clash) again, and the right replacement makes it better than it is now at casting creatures and dealing damage.",
+      "hypothesis": "Heliod can be brought down to bracket 3 (Clash) and made stronger at creatures on board and damage dealt, without significant impact to the Approach of the Second Sun line and win con.",
       "hypothesis_is_null": false,
       "stage": "dev",
-      "pile": [],
-      "verdicts": {},
+      "pile": [
+        {
+          "name": "Consecrated Sphinx",
+          "source": "hunt:clash-v1-2026-12-14",
+          "at": "2026-12-14",
+          "why": "Flying body that draws two per opponent draw, which the symmetric engines (Windfall, Rhystic) feed. Adds board and damage instead of killing our own commander, as in log 002.",
+          "angle": "draw-fed bodies",
+          "slot": "Displacer Kitten",
+          "verdict": "better",
+          "against": "Supreme Verdict",
+          "query": "whenever (you|a player) draw(s)? (your|their) second card / seed Faerie Mastermind",
+          "rejudged": [
+            {
+              "verdict": "situational",
+              "against": "Displacer Kitten",
+              "why": "Flying 4/6 that draws two per opponent draw; deals no damage itself, and the deck's draw is already saturated. A real clock and a strong card, but not a clear gain on creatures cast plus damage.",
+              "angle": "draw-fed bodies",
+              "at": "2026-12-14"
+            }
+          ],
+          "judged_at": "2026-12-14"
+        },
+        {
+          "name": "Alandra, Sky Dreamer",
+          "source": "hunt:clash-v1-2026-12-14",
+          "at": "2026-12-14",
+          "why": "The deck's draw engines make a 2/2 flier on each second draw, which adds creatures and damage. The Lantern has no shown target.",
+          "angle": "draw-fed bodies",
+          "slot": "Displacer Kitten",
+          "verdict": "better",
+          "against": "Soul-Guide Lantern",
+          "query": "whenever (you|a player) draw(s)? (your|their) second card / seed Faerie Mastermind",
+          "rejudged": [
+            {
+              "verdict": "situational",
+              "against": "Displacer Kitten",
+              "why": "2/2 flying Drake per second card each turn and a fifth-card pump: the best damage text in the pool, but only with a draw-all card out; tokens are made, not cast. Not a plain win.",
+              "angle": "draw-fed bodies",
+              "at": "2026-12-14"
+            }
+          ],
+          "judged_at": "2026-12-14"
+        },
+        {
+          "name": "Mischievous Mystic",
+          "source": "hunt:clash-v1-2026-12-14",
+          "at": "2026-12-14",
+          "why": "Cheap flier making 1/1 fliers per second draw. Good with a live draw engine, a lone 1/1 flier without one.",
+          "angle": "draw-fed bodies",
+          "slot": "Displacer Kitten",
+          "verdict": "situational",
+          "against": "Soul-Guide Lantern",
+          "query": "whenever (you|a player) draw(s)? (your|their) second card / seed Faerie Mastermind",
+          "rejudged": [
+            {
+              "verdict": "situational",
+              "against": "Displacer Kitten",
+              "why": "2-mana flier that makes a 1/1 flier on each second draw; excellent with a draw-all card out, a plain 2-drop without.",
+              "angle": "draw-fed bodies",
+              "at": "2026-12-14"
+            }
+          ],
+          "judged_at": "2026-12-14"
+        },
+        {
+          "name": "Prince Imrahil the Fair",
+          "source": "hunt:clash-v1-2026-12-14",
+          "at": "2026-12-14",
+          "why": "1/1 ground tokens on a second draw add little board or damage.",
+          "angle": "draw-fed bodies",
+          "slot": "Displacer Kitten",
+          "verdict": "worse",
+          "against": "Soul-Guide Lantern",
+          "query": "whenever (you|a player) draw(s)? (your|their) second card / seed Faerie Mastermind",
+          "rejudged": [
+            {
+              "verdict": "situational",
+              "against": "Displacer Kitten",
+              "why": "2-mana body making a 1/1 per second draw; needs a draw-all card, and the tokens are small.",
+              "angle": "draw-fed bodies",
+              "at": "2026-12-14"
+            }
+          ],
+          "judged_at": "2026-12-14"
+        },
+        {
+          "name": "Chasm Skulker",
+          "source": "hunt:clash-v1-2026-12-14",
+          "at": "2026-12-14",
+          "why": "Grows on every draw, including symmetric ones, and leaves squids on death. Slow on a turn with only one draw.",
+          "angle": "draw-fed bodies",
+          "slot": "Displacer Kitten",
+          "verdict": "situational",
+          "against": "Soul-Guide Lantern",
+          "query": "whenever (you|a player) draw(s)? (your|their) second card / seed Faerie Mastermind",
+          "rejudged": [
+            {
+              "verdict": "situational",
+              "against": "Displacer Kitten",
+              "why": "Gets a counter on every draw we make, leaves squid tokens; strong when we draw a lot, a small 3-drop otherwise.",
+              "angle": "draw-fed bodies",
+              "at": "2026-12-14"
+            }
+          ],
+          "judged_at": "2026-12-14"
+        },
+        {
+          "name": "King T'Challa // Black Panther, Hope Enduring",
+          "source": "hunt:clash-v1-2026-12-14",
+          "at": "2026-12-14",
+          "why": "A flash card-draw body with a double-strike flip that costs {4}{W}{U} more. It costs us a rock the Approach plan needs mana for.",
+          "angle": "draw-fed bodies",
+          "slot": "Displacer Kitten",
+          "verdict": "situational",
+          "against": "Fellwar Stone",
+          "query": "whenever (you|a player) draw(s)? (your|their) second card / seed Faerie Mastermind",
+          "rejudged": [
+            {
+              "verdict": "situational",
+              "against": "Displacer Kitten",
+              "why": "Flash body that draws on any player's second draw and flips for 6 into a double-strike flier; flash suits Warped Eclipse, but the damage needs six more mana.",
+              "angle": "draw-fed bodies",
+              "at": "2026-12-14"
+            }
+          ],
+          "judged_at": "2026-12-14"
+        },
+        {
+          "name": "Krang, the All-Powerful",
+          "source": "hunt:clash-v1-2026-12-14",
+          "at": "2026-12-14",
+          "why": "Grows slowly, and doubling the draw triggers is not clearly better than a rock.",
+          "angle": "draw damage",
+          "slot": "Displacer Kitten",
+          "verdict": "worse",
+          "against": "Fellwar Stone",
+          "query": "whenever (an opponent|a player|each player) draws[^.]*(create|\\+1/\\+1|counter|token)",
+          "rejudged": [
+            {
+              "verdict": "situational",
+              "against": "Displacer Kitten",
+              "why": "Grows when any player draws a second card and doubles our draw triggers (the Crawlers); standalone it is a 5-mana growing body, and the damage doubling needs the Crawlers.",
+              "angle": "draw damage",
+              "at": "2026-12-14"
+            }
+          ],
+          "judged_at": "2026-12-14"
+        },
+        {
+          "name": "The Council of Four",
+          "source": "hunt:clash-v1-2026-12-14",
+          "at": "2026-12-14",
+          "why": "Card draw plus Knights from the second spell, but five mana and no guard for Approach. Better with a live draw engine, a tie otherwise.",
+          "angle": "draw-fed bodies",
+          "slot": "Displacer Kitten",
+          "verdict": "situational",
+          "against": "Windfall",
+          "query": "whenever (you|a player) draw(s)? (your|their) second card / seed Faerie Mastermind",
+          "rejudged": [
+            {
+              "verdict": "situational",
+              "against": "Displacer Kitten",
+              "why": "Draws on any player's second draw and makes 2/2 Knights on any player's second spell; real value with a draw-all card out, but five mana and no direct damage.",
+              "angle": "draw-fed bodies",
+              "at": "2026-12-14"
+            }
+          ],
+          "judged_at": "2026-12-14"
+        },
+        {
+          "name": "Glen Elendra Archmage",
+          "source": "hunt:clash-v1-pass2-2026-12-14",
+          "at": "2026-12-14",
+          "why": "Flying body that counters a noncreature spell on the Approach turn, and persist lets it do so twice. Scores on both halves; the Lantern has no shown target.",
+          "angle": "bodies that guard Approach",
+          "verdict": "better",
+          "against": "Soul-Guide Lantern"
+        },
+        {
+          "name": "Iymrith, Desert Doom",
+          "source": "hunt:clash-v1-pass2-2026-12-14",
+          "at": "2026-12-14",
+          "why": "Flying, ward 4 while untapped and a refill draw make a strong threat, but the text gives no power and the goldfish cannot read it. Wins against removal-light pods, loses to wipes.",
+          "angle": "bodies that guard Approach",
+          "verdict": "situational",
+          "against": "Supreme Verdict"
+        },
+        {
+          "name": "Transcendent Dragon",
+          "source": "hunt:clash-v1-pass2-2026-12-14",
+          "at": "2026-12-14",
+          "why": "Counters any spell and recasts it free, but costs six and is a heavy trade against the Verdict.",
+          "angle": "bodies that guard Approach",
+          "verdict": "situational",
+          "against": "Supreme Verdict"
+        },
+        {
+          "name": "Hypnotic Sprite // Mesmeric Glare",
+          "source": "hunt:clash-v1-pass2-2026-12-14",
+          "at": "2026-12-14",
+          "why": "A two-in-one flier plus a counter for spells of mana value 3 or less. It will not stop the big spells that matter on the Approach turn.",
+          "angle": "bodies that guard Approach",
+          "verdict": "situational",
+          "against": "Fellwar Stone"
+        },
+        {
+          "name": "Siren Stormtamer",
+          "source": "hunt:clash-v1-pass2-2026-12-14",
+          "at": "2026-12-14",
+          "why": "One-mana flier that counters targeted removal on the commander. Helps against the strong table, but the deck already has commander protection.",
+          "angle": "bodies that guard Approach",
+          "verdict": "situational",
+          "against": "Soul-Guide Lantern"
+        },
+        {
+          "name": "Selfless Spirit",
+          "source": "hunt:clash-v1-pass2-2026-12-14",
+          "at": "2026-12-14",
+          "why": "Saves the board from an opposing wipe, which matters only at a table that wipes. A small body otherwise.",
+          "angle": "bodies that guard Approach",
+          "verdict": "situational",
+          "against": "Soul-Guide Lantern"
+        },
+        {
+          "name": "Knight of Obligation",
+          "source": "hunt:clash-v1-pass2-2026-12-14",
+          "at": "2026-12-14",
+          "why": "Extort drain scales against high life totals, but it is slow and costs spare mana each spell. Drain suits the strategist's advice but it is not clearly better than a rock.",
+          "angle": "draw damage",
+          "verdict": "situational",
+          "against": "Fellwar Stone"
+        },
+        {
+          "name": "Giggling Skitterspike",
+          "source": "hunt:clash-v1-pass2-2026-12-14",
+          "at": "2026-12-14",
+          "why": "Indestructible each-opponent damage source, but its power is not in the text and the goldfish cannot read it. It may fit the damage plan; the evidence is missing.",
+          "angle": "draw damage",
+          "verdict": "situational",
+          "against": "Fellwar Stone"
+        }
+      ],
+      "verdicts": {
+        "Consecrated Sphinx": {
+          "verdict": "better",
+          "against": "Supreme Verdict",
+          "why": "Flying body that draws two per opponent draw, which the symmetric engines (Windfall, Rhystic) feed. Adds board and damage instead of killing our own commander, as in log 002."
+        },
+        "Alandra, Sky Dreamer": {
+          "verdict": "better",
+          "against": "Soul-Guide Lantern",
+          "why": "The deck's draw engines make a 2/2 flier on each second draw, which adds creatures and damage. The Lantern has no shown target."
+        },
+        "Mischievous Mystic": {
+          "verdict": "situational",
+          "against": "Soul-Guide Lantern",
+          "why": "Cheap flier making 1/1 fliers per second draw. Good with a live draw engine, a lone 1/1 flier without one."
+        },
+        "Prince Imrahil the Fair": {
+          "verdict": "worse",
+          "against": "Soul-Guide Lantern",
+          "why": "1/1 ground tokens on a second draw add little board or damage."
+        },
+        "Chasm Skulker": {
+          "verdict": "situational",
+          "against": "Soul-Guide Lantern",
+          "why": "Grows on every draw, including symmetric ones, and leaves squids on death. Slow on a turn with only one draw."
+        },
+        "King T'Challa // Black Panther, Hope Enduring": {
+          "verdict": "situational",
+          "against": "Fellwar Stone",
+          "why": "A flash card-draw body with a double-strike flip that costs {4}{W}{U} more. It costs us a rock the Approach plan needs mana for."
+        },
+        "Krang, the All-Powerful": {
+          "verdict": "worse",
+          "against": "Fellwar Stone",
+          "why": "Grows slowly, and doubling the draw triggers is not clearly better than a rock."
+        },
+        "The Council of Four": {
+          "verdict": "situational",
+          "against": "Windfall",
+          "why": "Card draw plus Knights from the second spell, but five mana and no guard for Approach. Better with a live draw engine, a tie otherwise."
+        },
+        "Glen Elendra Archmage": {
+          "verdict": "better",
+          "against": "Soul-Guide Lantern",
+          "why": "Flying body that counters a noncreature spell on the Approach turn, and persist lets it do so twice. Scores on both halves; the Lantern has no shown target."
+        },
+        "Iymrith, Desert Doom": {
+          "verdict": "situational",
+          "against": "Supreme Verdict",
+          "why": "Flying, ward 4 while untapped and a refill draw make a strong threat, but the text gives no power and the goldfish cannot read it. Wins against removal-light pods, loses to wipes."
+        },
+        "Transcendent Dragon": {
+          "verdict": "situational",
+          "against": "Supreme Verdict",
+          "why": "Counters any spell and recasts it free, but costs six and is a heavy trade against the Verdict."
+        },
+        "Hypnotic Sprite // Mesmeric Glare": {
+          "verdict": "situational",
+          "against": "Fellwar Stone",
+          "why": "A two-in-one flier plus a counter for spells of mana value 3 or less. It will not stop the big spells that matter on the Approach turn."
+        },
+        "Siren Stormtamer": {
+          "verdict": "situational",
+          "against": "Soul-Guide Lantern",
+          "why": "One-mana flier that counters targeted removal on the commander. Helps against the strong table, but the deck already has commander protection."
+        },
+        "Selfless Spirit": {
+          "verdict": "situational",
+          "against": "Soul-Guide Lantern",
+          "why": "Saves the board from an opposing wipe, which matters only at a table that wipes. A small body otherwise."
+        },
+        "Knight of Obligation": {
+          "verdict": "situational",
+          "against": "Fellwar Stone",
+          "why": "Extort drain scales against high life totals, but it is slow and costs spare mana each spell. Drain suits the strategist's advice but it is not clearly better than a rock."
+        },
+        "Giggling Skitterspike": {
+          "verdict": "situational",
+          "against": "Fellwar Stone",
+          "why": "Indestructible each-opponent damage source, but its power is not in the text and the goldfish cannot read it. It may fit the damage plan; the evidence is missing."
+        }
+      },
       "overrides": [],
       "open_slots": [
         {

@@ -148,3 +148,17 @@ def test_a_verdict_the_judge_does_not_give_is_refused(bench_copy, tmp_path):
     refused = _cli(bench_copy, "pile", "clash-v1", "--pile-json", str(hunt), ok=False)
     assert refused.returncode != 0 and "amazing" in (refused.stderr + refused.stdout)
     assert _doc(bench_copy, "clash-v1")["pile"] == []
+
+
+def test_a_card_judged_again_takes_the_new_call_and_keeps_the_old(bench_copy, tmp_path):
+    first, second = tmp_path / "a.json", tmp_path / "b.json"
+    first.write_text(json.dumps([{"name": IN, "verdict": "situational", "against": OUT, "why": "first"}]))
+    second.write_text(json.dumps([{"name": IN, "verdict": "better", "against": OUT, "why": "second"}]))
+    _cli(bench_copy, "new", "clash-v1")
+    _cli(bench_copy, "pile", "clash-v1", "--pile-json", str(first), "--source", "hunt:one")
+    _cli(bench_copy, "pile", "clash-v1", "--pile-json", str(second), "--source", "hunt:two")
+    doc = _doc(bench_copy, "clash-v1")
+    (entry,) = doc["pile"]
+    assert (entry["source"], entry["verdict"], entry["why"]) == ("hunt:one", "better", "second")
+    assert [r["verdict"] for r in entry["rejudged"]] == ["situational"]
+    assert doc["verdicts"][IN]["verdict"] == "better"

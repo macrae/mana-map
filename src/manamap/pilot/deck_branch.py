@@ -737,6 +737,21 @@ PILE_FIELDS = ("why", "angle", "slot", "verdict", "against", "query")
 VERDICTS = ("better", "situational", "worse")
 
 
+def _rejudge(doc, entry, row, at=None):
+    if row["verdict"] not in VERDICTS:
+        raise SystemExit(f"{entry['name']}: verdict {row['verdict']!r} is not one of {', '.join(VERDICTS)}")
+    old = {k: entry[k] for k in ("verdict", "against", "why", "angle") if k in entry}
+    if old:
+        entry.setdefault("rejudged", []).append({**old, "at": entry.get("judged_at") or entry.get("at")})
+    for k in PILE_FIELDS:
+        v = row.get(k)
+        if v not in (None, ""):
+            entry[k] = " ".join(str(v).split()) if isinstance(v, str) else v
+    entry["judged_at"] = at or datetime.date.today().isoformat()
+    doc.setdefault("verdicts", {})[entry["name"]] = {k: entry[k] for k in ("verdict", "against", "why")
+                                                     if entry.get(k)}
+
+
 def add_to_pile(slug, branch, names, source, at=None):
     """Cards to test the hypothesis with. One entry per card; a card already in the
     pile keeps its first source. `names` are strings, or dicts carrying `name` and any
@@ -744,12 +759,18 @@ def add_to_pile(slug, branch, names, source, at=None):
     `verdicts` (the judge's call on the card against `against`). Returns the names added."""
     doc = _open_doc(slug, branch, "pile")
     pile = doc.setdefault("pile", [])
-    have = {e["name"] for e in pile}
+    have = {e["name"]: e for e in pile}
     added = []
     for item in names:
         row = item if isinstance(item, dict) else {"name": item}
         n = str(row.get("name") or "").strip()
-        if not n or n in have:
+        if not n:
+            continue
+        if n in have:
+            # A card judged again (a later hunt, another incumbent): its first source
+            # stays, the new call replaces the old, and the old is kept beside it.
+            if row.get("verdict"):
+                _rejudge(doc, have[n], row, at)
             continue
         entry = {"name": n, "source": source, "at": at or datetime.date.today().isoformat()}
         for k in PILE_FIELDS:
@@ -762,7 +783,7 @@ def add_to_pile(slug, branch, names, source, at=None):
             doc.setdefault("verdicts", {})[n] = {k: entry[k] for k in ("verdict", "against", "why")
                                                  if entry.get(k)}
         pile.append(entry)
-        have.add(n)
+        have[n] = entry
         added.append(n)
     _write_meta(slug, branch, doc)
     return added
