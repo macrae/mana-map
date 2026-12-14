@@ -576,15 +576,15 @@
    },
    "meren-recursion": {
     "1": 0.0,
-    "10": 0.951,
+    "10": 0.952,
     "2": 0.0,
     "3": 0.0,
     "4": 0.0,
     "5": 0.002,
-    "6": 0.028,
-    "7": 0.221,
-    "8": 0.57,
-    "9": 0.837
+    "6": 0.029,
+    "7": 0.229,
+    "8": 0.577,
+    "9": 0.842
    },
    "sharknado": {
     "1": 0.0,
@@ -698,15 +698,15 @@
    },
    "meren-recursion": {
     "1": 0.999,
-    "10": 0.678,
+    "10": 0.68,
     "2": 0.997,
     "3": 0.915,
     "4": 0.808,
     "5": 0.708,
     "6": 0.655,
     "7": 0.635,
-    "8": 0.654,
-    "9": 0.66
+    "8": 0.655,
+    "9": 0.662
    },
    "sharknado": {
     "1": 0.999,
@@ -820,15 +820,15 @@
    },
    "meren-recursion": {
     "1": 0.999,
-    "10": 8.262,
+    "10": 8.268,
     "2": 2.188,
     "3": 3.152,
     "4": 4.0,
     "5": 4.722,
     "6": 5.436,
     "7": 6.111,
-    "8": 6.809,
-    "9": 7.523
+    "8": 6.811,
+    "9": 7.527
    },
    "sharknado": {
     "1": 0.999,
@@ -3291,38 +3291,38 @@
     "kill_by_turn_10": {
      "basis": "Wilson 95% from k = rate·n at n = 10000",
      "ci95": [
-      0.9466,
-      0.9551
+      0.9476,
+      0.956
      ],
      "decklist_sha256": "f99f35ec233004630fe412b8da36eb32d701a821a0e8ab5282e2081f59a1916b",
      "n": 10000,
      "source": "benchmark.json#metrics.speed.kill_by_turn_10",
      "stale": false,
-     "value": 0.951
+     "value": 0.952
     },
     "kill_by_turn_6": {
      "basis": "Wilson 95% from k = rate·n at n = 10000",
      "ci95": [
-      0.0249,
-      0.0314
+      0.0259,
+      0.0325
      ],
      "decklist_sha256": "f99f35ec233004630fe412b8da36eb32d701a821a0e8ab5282e2081f59a1916b",
      "n": 10000,
      "source": "benchmark.json#metrics.speed.kill_by_turn_6",
      "stale": false,
-     "value": 0.028
+     "value": 0.029
     },
     "kill_by_turn_8": {
      "basis": "Wilson 95% from k = rate·n at n = 10000",
      "ci95": [
-      0.5603,
-      0.5797
+      0.5673,
+      0.5867
      ],
      "decklist_sha256": "f99f35ec233004630fe412b8da36eb32d701a821a0e8ab5282e2081f59a1916b",
      "n": 10000,
      "source": "benchmark.json#metrics.speed.kill_by_turn_8",
      "stale": false,
-     "value": 0.57
+     "value": 0.577
     },
     "mana_at_turn_five": {
      "basis": "a mean; no interval is stored",
@@ -3373,14 +3373,14 @@
     "never_kills_rate": {
      "basis": "Wilson 95% from k = rate·n at n = 10000",
      "ci95": [
-      0.0449,
-      0.0534
+      0.044,
+      0.0524
      ],
      "decklist_sha256": "f99f35ec233004630fe412b8da36eb32d701a821a0e8ab5282e2081f59a1916b",
      "n": 10000,
      "source": "benchmark.json#metrics.speed.never_kills_rate",
      "stale": false,
-     "value": 0.049
+     "value": 0.048
     }
    },
    "bracket": {
@@ -3418,14 +3418,14 @@
     },
     "stall_two_in_a_row": {
      "ci95": [
-      0.1106,
-      0.1231
+      0.1089,
+      0.1214
      ],
      "decklist_sha256": "f99f35ec233004630fe412b8da36eb32d701a821a0e8ab5282e2081f59a1916b",
      "n": 10000,
      "source": "diagnostic.json#stall.two_in_a_row",
      "stale": false,
-     "value": 0.1167
+     "value": 0.115
     }
    },
    "dti": {
@@ -3502,7 +3502,7 @@
      "model_sacrifice": true,
      "model_treasures": true
     },
-    "model_version": "6fbe0921ed0d",
+    "model_version": "af87700ac898",
     "why_not": "measured under the deck's own opt-in channels; see benchmark for the uniform figures"
    },
    "placements": {
@@ -5626,7 +5626,7 @@
   },
   "kill_by_turn_8": {
    "max": 0.943,
-   "median": 0.5665,
+   "median": 0.57,
    "min": 0.071,
    "n": 8
   },
@@ -5656,13 +5656,13 @@
   },
   "never_kills_rate": {
    "max": 0.373,
-   "median": 0.103,
+   "median": 0.1025,
    "min": 0.006,
    "n": 8
   },
   "stall_two_in_a_row": {
    "max": 0.2464,
-   "median": 0.1245,
+   "median": 0.1237,
    "min": 0.0212,
    "n": 8
   }
@@ -5733,12 +5733,12 @@
     "kill_by_turn_6": {
      "max": 0.222,
      "median": 0.1,
-     "min": 0.028,
+     "min": 0.029,
      "n": 7
     },
     "kill_by_turn_8": {
      "max": 0.943,
-     "median": 0.57,
+     "median": 0.577,
      "min": 0.291,
      "n": 7
     },
@@ -5768,7 +5768,7 @@
     },
     "never_kills_rate": {
      "max": 0.325,
-     "median": 0.049,
+     "median": 0.048,
      "min": 0.006,
      "n": 7
     },
@@ -5899,7 +5899,7 @@
    "heliod": "6fbe0921ed0d",
    "ingris-infect": "61c2ffdcbefb",
    "keen-engineering": "6fbe0921ed0d",
-   "meren-recursion": "6fbe0921ed0d",
+   "meren-recursion": "af87700ac898",
    "radagast": "9ea49ecb247d",
    "sharknado": "6fbe0921ed0d",
    "sisay": "9ea49ecb247d",
