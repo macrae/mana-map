@@ -1031,6 +1031,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
     # from `yard_creatures` instead.
     returners = []
     returned_from_yard = 0
+    death_tutored = []            # what Protean Hulk's death put onto the battlefield (2026-12-13)
     gained_this_turn = 0
     stress_exiled = 0             # cards a scripted graveyard exile took
     # A SCRIPTED REMOVAL OF THE COMMANDER (2026-12-12): the turn it landed, the turn the
@@ -1779,6 +1780,21 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                 hand.append(_back)
                 seen.add(_back["name"])
             _bc = _info.get("card") if _info else None
+            # PROTEAN HULK (2026-12-13): its death puts creatures from the library onto the
+            # battlefield, total mana value at most the budget. Stated policy: the biggest that
+            # still fit, first (Meren's own return policy). They enter without being cast.
+            _dt = _bc.get("death_tutor") if _bc else None
+            if _dt:
+                _budget = _dt["total_mv"]
+                for _c in sorted((c for c in deck if "Creature" in (c.get("type_line") or "")),
+                                 key=lambda c: -c["cmc"]):
+                    # a fetched creature's own entry can take cards from the library
+                    # (an ETB tutor), so each pick is checked against the library as it is now
+                    if _c["cmc"] <= _budget and any(d is _c for d in deck):
+                        deck[:] = [d for d in deck if d is not _c]
+                        _budget -= _c["cmc"]
+                        death_tutored.append(_c["name"])
+                        _free_creature_enters(_c)
             _sd = _bc["self_death_tokens"] if _bc else None
             if not _sd:
                 return
@@ -7024,13 +7040,21 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                 # drain for each; Meren still returns one. Otherwise the smallest one alone.
                 _all = (commander_recursion["sacrifice"] == "all_fodder_with_payoff"
                         and (death_engines or death_drains))
+                # A FODDER WHOSE DEATH PAYS GOES FIRST (2026-12-13): a pilot sacrifices Protean
+                # Hulk on purpose; otherwise the smallest body, as before.
                 for _i in sorted(_fod if _all else _fod[:0] + ([min(
-                        _fod, key=lambda i: battlefield[i][0])] if _fod else []), reverse=True):
+                        _fod, key=lambda i: (not battlefield[i][12]["card"].get("death_tutor"),
+                                             battlefield[i][0]))] if _fod else []), reverse=True):
                     _card = battlefield[_i][12]["card"]
+                    _sac_e = battlefield[_i]
                     del battlefield[_i]
                     del creature_types[_i]
                     del creature_flying[_i]
                     _died_to_yard(_card)
+                    # ITS DEATH TRIGGER FIRES (2026-12-13): this outlet sent fodder to the yard
+                    # without the death handler, so Ozox's Jumblebones and Hulk's fetch were
+                    # read only under a wipe.
+                    _body_died(_sac_e)
                     sacrifices += 1
                     own_deaths["sacs"] += 1
                     _deaths_after_combat(1, is_token=False)   # pays her experience counter

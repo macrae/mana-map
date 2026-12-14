@@ -35,6 +35,7 @@ from manamap.pilot.common import (
 from manamap.pilot.goldfish_profiles import (
     answer_profile,
     mill_profile,
+    death_tutor_profile,
     no_max_hand,
     discard_to_top,
     draw_trigger_doubler,
@@ -290,6 +291,7 @@ def classify(card, pool=None):
         "paid_arrival_draw": paid_arrival_draw_profile(card),
         # Elenda: a counter on every death, X tokens when she dies (2026-11-24).
         "self_death_tokens": self_death_tokens_profile(card),
+        "death_tutor": death_tutor_profile(card),
         "grows_on_death": grows_on_death_profile(card),
         # Village Rites, Deadly Dispute: a body for cards (2026-11-24).
         "sac_cost_spell": sac_cost_spell_profile(card),

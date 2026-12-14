@@ -596,11 +596,11 @@ def _body(name, text, type_line="Creature — Beast"):
 def test_an_ability_the_model_never_reads_makes_the_card_partial_not_seen():
     """Protean Hulk read as a 6/6 on hulk-v1 for ten days and `try` called it seen. A card whose
     rules text changes nothing in its profile is PARTIAL, and the report says why. PROVED RED by
-    returning None from `unread_text`: the Hulk-like card reads seen."""
+    returning None from `unread_text`: the first card reads seen. (Hulk itself is read since
+    the same day.)"""
     flags = {"model_combat": True, "model_draw": True}
-    hulk = mc.card_state(_body("Test Hulk", "When this creature dies, search your library for any "
-                                            "number of creature cards with total mana value 6 or less, "
-                                            "put them onto the battlefield, then shuffle."), flags)
+    hulk = mc.card_state(_body("Test Hulk", "When this creature dies, return target land card "
+                                            "from your graveyard to the battlefield."), flags)
     assert (hulk["state"], hulk["unread_kind"]) == ("partial", "text")
     golem = mc.card_state(_body("Test Golem", "When this creature enters, destroy target nonland "
                                               "permanent an opponent controls."), flags)

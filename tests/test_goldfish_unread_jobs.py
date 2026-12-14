@@ -177,3 +177,53 @@ def test_jumblebones_brings_ozox_back_to_hand():
     stay = _two_wipes(OZOX.split(" and \"When Jumblebones")[0] + '."')
     yard = lambda games: sum(g["yard_creatures_by_turn"][6] for g in games)
     assert yard(back) < yard(stay), (yard(back), yard(stay))
+
+
+HULK = ("When this creature dies, search your library for any number of creature cards with total "
+        "mana value 6 or less, put them onto the battlefield, then shuffle.")
+
+
+def _hulk_games(text, iterations=150):
+    library, _ = goldfish.build_library({"cards": [
+        _card("Protean Hulk", text, 7, "Creature — Beast", quantity=12, power="6", toughness="6"),
+        _card("Grizzly Bears", "", 2, "Creature — Bear", quantity=20, power="2", toughness="2"),
+        _card("Wastes", "({T}: Add {C}.)", 0, "Basic Land", quantity=67)]})
+    rng = random.Random(21)
+    return [goldfish.simulate_once(rng, library, 99, [], 10, model_combat=True,
+                                   stress=[{"kind": "wipe", "turn": 8}])
+            for _ in range(iterations)]
+
+
+def test_protean_hulks_death_puts_creatures_onto_the_battlefield():
+    """Hulk's death fetches creatures with total mana value 6 or less (three 2-drops here) onto
+    the battlefield, so the board after a wipe that kills it is bigger than the same wipe on a
+    text-less 6/6. PROVED RED by returning None from `death_tutor_profile`."""
+    assert goldfish_profiles.death_tutor_profile({"oracle_text": HULK}) == {"total_mv": 6}
+    fetch = _hulk_games(HULK)
+    blank = _hulk_games("")
+    after = lambda games: sum(g["bodies_by_turn"][8] for g in games)
+    assert after(fetch) > after(blank), (after(fetch), after(blank))
+
+
+def _meren_outlet_games(text):
+    library, _ = goldfish.build_library({"cards": [
+        _card("Protean Hulk", text, 4, "Creature — Beast", quantity=10, power="6", toughness="6"),
+        _card("Grizzly Bears", "", 2, "Creature — Bear", quantity=20, power="2", toughness="2"),
+        _card("Ashnod's Altar", "Sacrifice a creature: Add {C}{C}.", 2, "Artifact", quantity=6),
+        _card("Wastes", "({T}: Add {C}.)", 0, "Basic Land", quantity=63)]})
+    rng = random.Random(5)
+    return [goldfish.simulate_once(rng, library, 2, [], 10, model_combat=True, model_sacrifice=True,
+                                   commander_recursion={"sacrifice": "one_fodder_per_turn"})
+            for _ in range(200)]
+
+
+def test_merens_outlet_fires_the_death_trigger_of_what_it_sacrifices():
+    """Meren's own sacrifice sent fodder to the graveyard without the death handler, so Hulk's
+    fetch (and Ozox's Jumblebones) fired only under a wipe. Same games, same sacrifices: the
+    Hulk's death now leaves a bigger board. PROVED RED by dropping the `_body_died(_sac_e)` call
+    in the outlet: the two boards are equal."""
+    fetch, blank = _meren_outlet_games(HULK), _meren_outlet_games("")
+    sacs = lambda games: sum(g["sacrifices_by_turn"][7] for g in games)
+    assert sacs(fetch) == sacs(blank) > 0
+    board = lambda games: sum(g["bodies_by_turn"][8] for g in games)
+    assert board(fetch) > board(blank), (board(fetch), board(blank))

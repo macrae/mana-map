@@ -159,6 +159,13 @@ On 6,000 games standing separated the win better than made on every deck it was 
   stated size; where the graveyard is read, a token that says "return target card named <its
   maker> from your graveyard to your hand" brings that card back to hand when it dies. Found by
   the 2026-12-13 Meren re-diagnosis's skeptic: the model had read Ozox as a plain 3/2.
+- **A death that fetches creatures** (Protean Hulk, the corpus's one such card, 2026-12-13,
+  `death_tutor_profile`): when it dies, creatures from the library with total mana value up to 6
+  enter the battlefield without being cast. Stated policy: the biggest that still fit, first
+  (Meren's own return policy). Meren's outlet sacrifices a fodder whose death pays (Hulk) ahead of
+  the smallest body, and since the same date the outlet fires the sacrificed creature's death
+  trigger; before, Hulk's fetch and Ozox's Jumblebones fired only under a wipe. Floor: the fetch
+  takes the biggest bodies, never a combo piece the pilot would choose.
 
 Three more rows sit beside the gate rows for a deck whose commander is slow or whose T8
 figure is at its ceiling (2026-12-12, Ur-Dragon): **commander out by T6 / T7**, **killed by

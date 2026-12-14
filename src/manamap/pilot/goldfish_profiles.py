@@ -6788,3 +6788,20 @@ def mill_profile(card):
             out.append({"when": w, "n": n,
                         "surveil": (m.group("eff") or "").lower() == "surveil", "keep": keep})
     return out
+
+
+#: A DEATH THAT PUTS CREATURES ONTO THE BATTLEFIELD (2026-12-13, Protean Hulk, the corpus's one
+#: card): "When this creature dies, search your library for any number of creature cards with
+#: total mana value 6 or less, put them onto the battlefield". The budget is read; which creatures
+#: are fetched is the turn loop's stated policy (the biggest that still fit, Meren's own).
+_DEATH_TUTOR_RE = re.compile(
+    r"when (?:this creature|[A-Z][\w' ,-]{2,30}?) dies, (?:you may )?search your library for any "
+    r"number of creature cards with total mana value (\d+) or less, put them onto the battlefield",
+    re.I)
+
+
+def death_tutor_profile(card):
+    """`{"total_mv": N}` for a creature whose death puts creatures with total mana value N or less
+    from the library onto the battlefield, else None."""
+    m = _DEATH_TUTOR_RE.search(card.get("oracle_text", "") or "")
+    return {"total_mv": int(m.group(1))} if m else None
