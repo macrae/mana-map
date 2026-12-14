@@ -2100,6 +2100,21 @@ _WIN_FRUITION_RE = re.compile(
     r"whenever an opponent casts a spell, that player draws (\w+) cards", re.IGNORECASE)
 _WIN_FOLIO_RE = re.compile(r"\{X\}\{X\}, \{T\}: each player draws X cards", re.IGNORECASE)
 _WIN_EACH_DRAW_RE = re.compile(r"(?:^|\n|\. )each player draws (\w+) cards\.", re.IGNORECASE)
+#: THE TABLE'S HALF WITHOUT OURS (2026-12-14, heliod@clash-v1). A spell that makes the opponents
+#: draw a number and us another, which `_WIN_EACH_DRAW_RE` read as nothing (Wheel and Deal was a
+#: cantrip, its 21 cards invisible to the discount):
+#:   Wheel and Deal  "Any number of target opponents each discard their hands, then draw seven
+#:                   cards. Draw a card." -- every opponent named, their hands thrown away first
+#:   Cut a Deal      "Each opponent draws a card, then you draw a card for each opponent who drew
+#:                   a card this way." -- ours is one per seat
+#: `spell_each_draw` is then the OPPONENTS' count and `spell_self_draw` / `spell_self_per_opp`
+#: ours; for "each player draws N" the two are the same N.
+_WIN_OPP_WHEEL_RE = re.compile(
+    r"any number of target opponents each discard their hands, then draw (\w+) cards\.\s*"
+    r"draw (a|one|two|three) cards?\.", re.IGNORECASE)
+_WIN_EACH_OPP_DRAW_RE = re.compile(
+    r"(?:^|\n|\. )each opponent draws (a|one|two|three) cards?(?:\.\s*|, )then you draw a card for each "
+    r"opponent who drew a card this way", re.IGNORECASE)
 _WIN_SCROLL_RE = re.compile(
     r"exile any number of cards from your hand face down\. put that many cards from the top of "
     r"your library into your hand", re.IGNORECASE)
@@ -2121,13 +2136,22 @@ def window_profile(card):
     spell = "Instant" in tl or "Sorcery" in tl
     m_ex, m_fr = _WIN_STATIC_EXTRA_RE.search(text), _WIN_FRUITION_RE.search(text)
     m_each, m_dig = _WIN_EACH_DRAW_RE.search(text), _WIN_DIG_RE.search(text)
+    m_ow, m_eo = _WIN_OPP_WHEEL_RE.search(text), _WIN_EACH_OPP_DRAW_RE.search(text)
+    _num = lambda w: _WIN_NUM.get({"a": "one"}.get(w.lower(), w.lower()), 0)
+    if not spell:
+        m_ow = m_eo = None
+    each = (_num(m_each.group(1)) if (spell and m_each) else _num(m_ow.group(1)) if m_ow
+            else _num(m_eo.group(1)) if m_eo else 0)
+    self_draw = _num(m_ow.group(2)) if m_ow else 0 if m_eo else each
     low = text.lower()
     dest = ("third" if "third from the top" in low else "top" if re.search(
         r"\bon top\b|on top of your library", low) else "hand" if "into your hand" in low else None)
     return {"static_extra": _WIN_NUM.get(m_ex.group(1).lower(), 0) if m_ex else 0,
             "fruition": _WIN_NUM.get(m_fr.group(1).lower(), 0) if m_fr else 0,
             "folio": bool(_WIN_FOLIO_RE.search(text)),
-            "spell_each_draw": _WIN_NUM.get(m_each.group(1).lower(), 0) if (spell and m_each) else 0,
+            "spell_each_draw": each,
+            "spell_self_draw": self_draw,
+            "spell_self_per_opp": 1 if m_eo else 0,
             "scroll_rack": bool(_WIN_SCROLL_RE.search(text)),
             "top": bool(_WIN_TOP_RE.search(text)),
             "dig": _WIN_NUM.get(m_dig.group(1).lower(), 0) if (spell and m_dig) else 0,
@@ -3152,6 +3176,11 @@ def draw_profile(card):
     if _xt and not out["etb_draw_per_type"]:
         out["etb_draw_per_type"] = _xt.group(1)
         out["etb_draw_per_type_self"] = True
+    # THE WINDOW'S TABLE DRAWS (2026-12-14): Wheel and Deal's "Draw a card." is the small half of
+    # a spell `window_profile` reads whole; read here too it was a four-mana cantrip cast in the
+    # main phase, its 21 cards to the table invisible. Like Vision Skeins, it is the window's.
+    if _WIN_OPP_WHEEL_RE.search(text) or _WIN_EACH_OPP_DRAW_RE.search(text):
+        return out
     if (not _DRAW_RE.search(text) and not out["wheel_draws"]
             and not out["activated_wheel"]
             and not out["recurring_draw"] and not out["spell_draw_greatest_power"]

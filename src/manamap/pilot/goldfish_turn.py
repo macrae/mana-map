@@ -2990,6 +2990,13 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             (the rule Jeska's Will and Fevered Visions read)."""
             return 7 if opponent_draws_this_turn >= 7 else OPPONENT_HAND
 
+        def _self_draw(card):
+            """OUR half of a table-draw spell in the window (2026-12-14): Vision Skeins' two, Wheel
+            and Deal's one beside the opponents' seven, Cut a Deal's one per seat."""
+            w = card["window"]
+            return w.get("spell_self_draw", w["spell_each_draw"]) \
+                + w.get("spell_self_per_opp", 0) * GOLDFISH_OPPONENTS
+
         def _wheel_counts(held, drawn_word, greatest):
             """`(ours, theirs)` per seat, read off who holds what (2026-11-04). "The greatest
             number a player discarded" (Windfall, Jace's Archivist) gives both the bigger of
@@ -8132,7 +8139,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                             and _wcast(_vs):
                         _note_cast(_vs)
                         _they_draw(_vs["window"]["spell_each_draw"], _all)
-                        draw_n(_vs["window"]["spell_each_draw"])
+                        draw_n(_self_draw(_vs))
                 _led_iter_end(30)
                 for _xs in [c for c in hand if c["draw"]["x_draw_each_player"]]:
                     _led_iter(_xs, 31)
@@ -8245,7 +8252,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                         if _wcast(_vs):
                             _note_cast(_vs)
                             _they_draw(_vs["window"]["spell_each_draw"], range(GOLDFISH_OPPONENTS))
-                            draw_n(_vs["window"]["spell_each_draw"])
+                            draw_n(_self_draw(_vs))
                     _led_iter_end(36)
                     for _xs in [c for c in hand if c["draw"]["x_draw_each_player"]]:
                         _led_iter(_xs, 37)

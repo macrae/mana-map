@@ -254,3 +254,49 @@ def test_bouncing_our_own_approach_wins_and_goes_when_the_reading_goes(monkeypat
     off = goldfish.run("heliod", branch="b3-v1", iterations=2000, seed=7, quiet=True,
                        _band=False)["metrics"]["approach"]["win_by_turn"]["8"]
     assert on > off
+
+
+WHEEL_AND_DEAL = _c("Wheel and Deal", "Any number of target opponents each discard their hands, "
+                    "then draw seven cards.\nDraw a card.", "Instant", 4, "{3}{U}")
+CUT_A_DEAL = _c("Cut a Deal", "Each opponent draws a card, then you draw a card for each opponent "
+                "who drew a card this way.", "Sorcery", 3, "{2}{W}")
+
+
+def test_a_table_draw_that_feeds_the_opponents_more_than_us_reads_both_halves():
+    """Wheel and Deal hands each opponent seven and us one; Cut a Deal each opponent one and us
+    one per seat (2026-12-14). Vision Skeins stays two and two. Neither new card is read by the
+    main-phase draw channel: Wheel and Deal was a four-mana cantrip there."""
+    from manamap.pilot.goldfish_profiles import draw_profile
+    w = window_profile(WHEEL_AND_DEAL)
+    assert (w["spell_each_draw"], w["spell_self_draw"], w["spell_self_per_opp"]) == (7, 1, 0)
+    c = window_profile(CUT_A_DEAL)
+    assert (c["spell_each_draw"], c["spell_self_draw"], c["spell_self_per_opp"]) == (1, 0, 1)
+    s = window_profile(SKEINS)
+    assert (s["spell_each_draw"], s["spell_self_draw"]) == (2, 2)
+    for card in (WHEEL_AND_DEAL, CUT_A_DEAL):
+        d = draw_profile(card)
+        assert not d["spell_draw"] and not d["unmodelled"]
+
+
+@pytest.mark.regression
+@requires_deck
+@requires_corpus
+def test_wheel_and_deal_s_cards_to_the_table_reach_heliod_s_discount(monkeypatch):
+    """PROVED BY REMOVING THE READ: the same hundred with Wheel and Deal in for Counterspell, its
+    window read live against blanked -- the discount the window can reach rises with it."""
+    import copy
+
+    from manamap.pilot import candidates
+    from manamap.pilot.common import load_deck_cards
+    doc = copy.deepcopy(load_deck_cards("heliod"))
+    assert any(c["name"] == "Counterspell" for c in doc["cards"]), "Counterspell left the list"
+    doc["cards"] = [c for c in doc["cards"] if c["name"] != "Counterspell"]
+    doc["cards"].append(dict(candidates._resolve("Wheel and Deal")))
+    on = goldfish.run("heliod", doc=doc, iterations=1500, seed=7, quiet=True, _band=False)["metrics"]
+    real = gl.window_profile
+    monkeypatch.setattr(gl, "window_profile", lambda card: {
+        **real(card), **({"spell_each_draw": 0, "spell_self_draw": 0}
+                         if card.get("name") == "Wheel and Deal" else {})})
+    off = goldfish.run("heliod", doc=doc, iterations=1500, seed=7, quiet=True, _band=False)["metrics"]
+    key = "reachable_discount_at_least_6_by_turn"
+    assert on["heliod_window"][key]["10"] > off["heliod_window"][key]["10"]
