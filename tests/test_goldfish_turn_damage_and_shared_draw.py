@@ -50,8 +50,11 @@ def test_a_symmetric_step_draw_is_our_recurring_draw_and_their_extra_draw():
     # ours alone stays ours alone
     pa = goldfish.draw_profile(_card("Phyrexian Arena"))
     assert pa["recurring_draw"] == 1 and pa["recurring_each_player_draw"] == 0
-    # "if this artifact is untapped" / "if that player has no cards in hand" — unread
-    assert goldfish.draw_profile(_card("Howling Mine", "Artifact"))["recurring_draw"] == 0
+    # "if this artifact is untapped" is read since 2026-12-13 (an untapped Mine is the
+    # goldfish's only state): Howling Mine is a symmetric draw
+    hm = goldfish.draw_profile(_card("Howling Mine", "Artifact"))
+    assert hm["recurring_draw"] == 1 and hm["recurring_each_player_draw"] == 1
+    # "if that player has no cards in hand" — unread
     assert goldfish.draw_profile(_card("Ghirapur Orrery", "Artifact"))["recurring_draw"] == 0
     # "draws an additional card, then discards a card" — a loot this path cannot pay
     assert goldfish.draw_profile(_card("Anvil of Bogardan", "Artifact"))["recurring_draw"] == 0
@@ -61,8 +64,10 @@ def test_a_symmetric_step_draw_is_our_recurring_draw_and_their_extra_draw():
     mf = goldfish.draw_profile(_card("Master of the Feast", "Creature"))           # "your upkeep, each opponent draws"
     assert mf["recurring_draw"] == 0 and mf["recurring_each_player_draw"] == 1
     assert goldfish.draw_profile(_card("Midnight Oil"))["recurring_draw"] == 1   # "your draw step, draw an additional card"
-    # "each player MAY draw" was an overread before this (The Second Doctor, in heliod)
-    assert goldfish.draw_profile(_card("The Second Doctor", "Legendary Creature"))["recurring_draw"] == 0
+    # "each player may draw" is read since 2026-12-13 (The Second Doctor, in heliod): a
+    # symmetric draw we take every time; a "you may draw" is still refused
+    sd = goldfish.draw_profile(_card("The Second Doctor", "Legendary Creature"))
+    assert sd["recurring_draw"] == 1 and sd["recurring_each_player_draw"] == 1
     # a Class level is bought, never free; a card that discards your hand at end step is refused whole
     assert goldfish.draw_profile(_card("Bandit's Talent"))["recurring_draw"] == 0
     assert goldfish.draw_profile(_card("Grafted Skullcap", "Artifact"))["recurring_draw"] == 0
