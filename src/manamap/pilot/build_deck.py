@@ -281,6 +281,10 @@ def candidate_pool(df, identity, target_bracket, brief):
     limits = BRACKETS[target_bracket]
     if limits["game_changers"] == 0:
         mask &= ~df["game_changer"].to_numpy()
+    if limits["fast_mana_game_changers"] == 0:
+        # Clash allows Game Changers but no Permanent Fast Mana among them (2026-12-14).
+        from manamap.config import FAST_MANA_CATEGORY, GAME_CHANGER_CATEGORIES
+        mask &= ~df["name"].isin(GAME_CHANGER_CATEGORIES[FAST_MANA_CATEGORY]).to_numpy()
     if not limits["mass_land_denial"]:
         from manamap.config import MASS_LAND_DENIAL
         mask &= ~df["name"].isin(MASS_LAND_DENIAL).to_numpy()

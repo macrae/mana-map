@@ -68,6 +68,16 @@ def test_planned_studies_come_due_on_their_day():
     assert [f["deck"] for f in got] == ["sharknado"] and "study sharknado new" in got[0]["act"]
 
 
+def test_a_commander_check_in_comes_due_until_the_list_catches_up():
+    checkins = ("2027-03-08", "2027-06-21")
+    assert nightly.commander_update(datetime.date(2027, 3, 7), checkins, "2026-12-14") == []
+    due = nightly.commander_update(datetime.date(2027, 3, 8), checkins, "2026-12-14")
+    assert [f["key"] for f in due] == ["commander-update:2027-03-08"]
+    later = nightly.commander_update(datetime.date(2027, 7, 1), checkins, "2026-12-14")
+    assert [f["key"] for f in later] == ["commander-update:2027-06-21"]
+    assert nightly.commander_update(datetime.date(2027, 3, 9), checkins, "2027-03-08") == []
+
+
 def test_the_outclassed_nudge_counts_only_decks_under_construction():
     items = [{"card": "A", "tier": 2}, {"card": "B", "tier": 0}, {"card": "A", "tier": 2}]
     got = nightly.outclassed_front(items)

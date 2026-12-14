@@ -30,6 +30,7 @@ is a 2/4, which is exactly the hole this closes.
 import json
 import re
 
+from manamap.pilot.card_pool import is_game_changer
 from manamap.pilot.common import deck_dir, load_deck_cards
 
 KINDS = ("player_counter", "permanent_counter", "token", "trigger", "land_drop")
@@ -248,7 +249,7 @@ def scan(slug, only=None, limit=400):
                 "in_deck": row["name"] in in_deck,
                 "reading": reading(r, row["name"], mk, mu, readers, card),
                 "state": model_coverage.card_state(card, flags, named)["state"],
-                "game_changer": row["game_changer"],
+                "game_changer": is_game_changer(row["name"]),
                 "oracle_text": row["oracle_text"],
             })
         cards.sort(key=lambda c: (c["group"] != "makes", c["land"], c["name"]))

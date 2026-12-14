@@ -115,7 +115,8 @@ KENDALL_PERM_ITERATIONS = 5000
 CONSTRUCTION_AXES = ("mana-base", "ramp", "card-advantage", "interaction", "sweepers",
                      "protection", "threat-density")
 
-#: The bracket's expected turn, as the benchmark can measure it (6, 8, 10).
+#: The bracket's expected turn, as the benchmark can measure it (6, 8, 10). On the
+#: 2026-12-14 ladder Clash is 7+ (measured at 8, as before) and High-Power 5+ (at 6).
 EXPECTED_KILL_TURN = {1: 10, 2: 10, 3: 8, 4: 6, 5: 6}
 SPEED_ANCHOR_RATE = 0.5        # kill by the bracket's turn in half the games scores 100
 

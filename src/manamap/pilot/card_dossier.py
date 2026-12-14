@@ -24,6 +24,7 @@ swap screen and a study can never disagree about what the simulator could see.
 import json
 import re
 
+from manamap.pilot.card_pool import is_game_changer
 from manamap.pilot.common import (
     deck_dir,
     deck_file,
@@ -122,7 +123,7 @@ def dossier(slug, card, branch=None):
                            + (f" · {text_row.get('mana_cost')}" if text_row.get("mana_cost") else "")
                            + (f" — {oracle[:300]}" if oracle else ""),
                            DATA, "cards.json" if row else "cards.csv", canonical,
-                           game_changer=bool(text_row.get("game_changer")) or None))
+                           game_changer=is_game_changer(canonical) or None))
     else:
         absent.append({"source": "oracle", "why": "not in the list and no corpus on this machine"})
 

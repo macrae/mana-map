@@ -84,6 +84,8 @@ def _pool_df():
          "game_changer": False, "supertype": "Sorcery", "type_line": "Sorcery"},
         {"name": "Armageddon", "color_identity": "W", "legal_commander": "legal",
          "game_changer": False, "supertype": "Sorcery", "type_line": "Sorcery"},
+        {"name": "Mox Opal", "color_identity": "", "legal_commander": "legal",
+         "game_changer": True, "supertype": "Artifact", "type_line": "Legendary Artifact"},
     ])
 
 
@@ -104,6 +106,12 @@ def test_pool_allows_game_changers_at_bracket_three():
     assert "Demonic Tutor" in set(pool["name"])
 
 
+def test_a_clash_pool_has_no_fast_mana_game_changer_but_high_power_does():
+    """Clash allows Game Changers but none from Permanent Fast Mana (2026-12-14)."""
+    assert "Mox Opal" not in set(candidate_pool(_pool_df(), {"B", "G"}, 3, _brief())["name"])
+    assert "Mox Opal" in set(candidate_pool(_pool_df(), {"B", "G"}, 4, _brief())["name"])
+
+
 def test_pool_enforces_color_identity():
     pool = candidate_pool(_pool_df(), {"B", "G"}, 3, _brief())
     names = set(pool["name"])
@@ -116,13 +124,15 @@ def test_pool_excludes_banned_cards():
     assert "Banned Thing" not in set(candidate_pool(_pool_df(), {"B", "G"}, 3, _brief())["name"])
 
 
-def test_pool_excludes_mass_land_denial_below_bracket_four():
-    pool = candidate_pool(_pool_df(), set("WUBRG"), 3, _brief())
-    assert "Armageddon" not in set(pool["name"])
+def test_pool_excludes_mass_land_denial_below_unlimited():
+    """High-Power (4) still bars mass land denial since 2026-12-14."""
+    for bracket in (3, 4):
+        pool = candidate_pool(_pool_df(), set("WUBRG"), bracket, _brief())
+        assert "Armageddon" not in set(pool["name"])
 
 
-def test_pool_allows_mass_land_denial_at_bracket_four():
-    pool = candidate_pool(_pool_df(), set("WUBRG"), 4, _brief())
+def test_pool_allows_mass_land_denial_at_unlimited():
+    pool = candidate_pool(_pool_df(), set("WUBRG"), 5, _brief())
     assert "Armageddon" in set(pool["name"])
 
 

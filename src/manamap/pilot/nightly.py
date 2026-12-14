@@ -17,6 +17,9 @@ Sources, each a function returning findings (`{key, kind, deck, text, act}`):
 - `queue_waiting`: queue items tested and waiting for a call, or expired → `queue`.
 - `outclassed_front`: unchecked outclassed-by pairs on cards in decks under
   construction → `/outclassed-drain`.
+- `commander_update`: a scheduled Commander check-in (`config.COMMANDER_CHECKINS`) has come
+  and the published Game Changers list (`config.GAME_CHANGERS_AS_OF`) is older than it →
+  read the announcement, update the list and the ladder in `config.py`.
 - `planned_studies`: a study pre-registered in `data/studies_planned.json`
   (`[{deck, question, on: "YYYY-MM-DD", why}]`) whose day has come → `study new`.
 
@@ -30,7 +33,8 @@ import json
 import subprocess
 import urllib.request
 
-from manamap.config import DATA_DIR, SETS_PATH, USER_AGENT
+from manamap.config import (COMMANDER_CHECKINS, DATA_DIR, GAME_CHANGERS_AS_OF, SETS_PATH,
+                             USER_AGENT)
 from manamap.pilot.common import load_json
 
 FINDINGS = DATA_DIR / "findings.json"
@@ -153,6 +157,20 @@ def planned_studies(today, planned=None):
     return out
 
 
+def commander_update(today, checkins=COMMANDER_CHECKINS, as_of=GAME_CHANGERS_AS_OF):
+    """The latest scheduled Commander check-in on or before today, if the bench's
+    Game Changers list and bracket ladder predate it."""
+    due = [d for d in checkins if as_of < d <= today.isoformat()]
+    if not due:
+        return []
+    on = max(due)
+    return [{"key": f"commander-update:{on}", "kind": "commander-update", "deck": None,
+             "text": f"WotC's Commander check-in of {on} has come; the Game Changers list and the "
+                     f"bracket ladder in config.py are as of {as_of}",
+             "act": "read the announcement, update config.GAME_CHANGER_CATEGORIES / BRACKETS, "
+                    "then bracket-check each live deck"}]
+
+
 def run(today=None, sources=None):
     """Every source's findings and the notes of any source that was skipped."""
     today = today or datetime.date.today()
@@ -162,6 +180,7 @@ def run(today=None, sources=None):
         "queue_waiting": lambda: (queue_waiting(today=today), None),
         "outclassed_front": lambda: (outclassed_front(), None),
         "planned_studies": lambda: (planned_studies(today), None),
+        "commander_update": lambda: (commander_update(today), None),
     }
     found, notes = [], []
     for name, fn in sources.items():

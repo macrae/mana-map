@@ -298,6 +298,9 @@ EMBEDDINGS_BIN_PATH = DATA_DIR / "embeddings.bin"
 # a deck's floor is the highest-bracket combo it fully contains.
 # "B" (Banned) is deliberately absent — those variants use Commander-banned
 # cards and carry their own flag rather than a bracket.
+# The letters were set against the ladder before 2026-12-14; the mapping onto
+# numbers is OURS. On the new ladder "R" (Ruthless) still reads as High-Power (4),
+# which allows two-card combos. Re-check it when Spellbook re-tags its variants.
 COMBO_BRACKET_TAGS = {
     "E": 1,   # Exhibition
     "C": 2,   # Core
@@ -1042,42 +1045,103 @@ RESOLVE_SCOPE_BUDGET = {
 }
 
 # ── Pilot: Commander Brackets ────────────────────────────────────────────
-# WotC's bracket ladder. The restrictions here are the ones we can check
-# mechanically; the system is explicitly NOT a calculator, so bracket.py
-# reports what a deck *contains* and the floor that implies. It never tells a
-# player what bracket their deck is.
+# WotC's bracket ladder, AS OF THE 2026-12-14 BRACKETS BETA UPDATE (`BRACKET_LADDER`).
+# The restrictions here are the ones we can check mechanically; the system is
+# explicitly NOT a calculator, so bracket.py reports what a deck *contains* and
+# the floor that implies. It never tells a player what bracket their deck is.
 #
-# `game_changers`/`two_card_infinites` are counts (None = unlimited).
-# `expected_turns` matches WotC's current published copy verbatim.
+# 2026-12-14: the old Brackets 4 (Optimized) and 5 (cEDH) merged into Bracket 5,
+# Unlimited, and a new Bracket 4, High-Power, opened between it and Bracket 3. Core
+# became Battlecruiser and Upgraded became Clash. Clash allows no Permanent Fast
+# Mana Game Changer and no two-card combo AT ANY TURN (the "before turn six" wording
+# is gone); High-Power allows six Game Changers, at most three of them fast mana,
+# and still bars mass land denial. A report written before this date was read on
+# the old ladder: `bracket_report.json` carries `ladder`, and one without it is old.
 #
-# There is deliberately no tutor field. An earlier version of this table
-# carried a `tutor_budget` of 1/3/6, which had no source — and the
-# strategy:deckbuilding.power-level research established something stronger
-# than "unnumbered": WotC *removed* the tutor restriction outright on
-# 2025-10-21, because "not all Tutors are created equal", and now relies on
-# Game Changers membership to catch the efficient ones. Since the code already
-# counts Game Changers, a tutor budget would encode a rule that no longer
-# exists. bracket.py still reports tutor density as information.
+# `game_changers` / `fast_mana_game_changers` / `two_card_infinites` /
+# `extra_turn_cards` are counts (None = unlimited). `extra_turn_cards` is WotC's
+# heuristic for "do you intend to take more than one additional turn?": more than
+# one extra-turn card in the deck. `expected_turns` matches WotC's published copy.
+#
+# There is deliberately no tutor field. WotC *removed* the tutor restriction
+# outright on 2025-10-21, because "not all Tutors are created equal", and relies
+# on Game Changers membership to catch the efficient ones (fifteen of the 59 are
+# tutors). bracket.py still reports tutor density as information.
+BRACKET_LADDER = "2026-12-14"
+BRACKET_LADDER_SOURCE = (
+    "https://magic.wizards.com/en/news/announcements/commander-brackets-beta-update-december-14-2026")
 BRACKETS = {
-    1: {"name": "Exhibition", "game_changers": 0, "two_card_infinites": 0,
+    1: {"name": "Exhibition", "game_changers": 0, "fast_mana_game_changers": 0,
+        "two_card_infinites": 0, "extra_turn_cards": 1,
         "mass_land_denial": False, "expected_turns": "9+"},
-    2: {"name": "Core", "game_changers": 0, "two_card_infinites": 0,
+    2: {"name": "Battlecruiser", "game_changers": 0, "fast_mana_game_changers": 0,
+        "two_card_infinites": 0, "extra_turn_cards": 1,
         "mass_land_denial": False, "expected_turns": "8+"},
-    3: {"name": "Upgraded", "game_changers": 3, "two_card_infinites": 0,
-        "mass_land_denial": False, "expected_turns": "6+"},
-    4: {"name": "Optimized", "game_changers": None, "two_card_infinites": None,
-        "mass_land_denial": True, "expected_turns": "4+"},
-    5: {"name": "cEDH", "game_changers": None, "two_card_infinites": None,
+    3: {"name": "Clash", "game_changers": 3, "fast_mana_game_changers": 0,
+        "two_card_infinites": 0, "extra_turn_cards": 1,
+        "mass_land_denial": False, "expected_turns": "7+"},
+    4: {"name": "High-Power", "game_changers": 6, "fast_mana_game_changers": 3,
+        "two_card_infinites": None, "extra_turn_cards": None,
+        "mass_land_denial": False, "expected_turns": "5+"},
+    5: {"name": "Unlimited", "game_changers": None, "fast_mana_game_changers": None,
+        "two_card_infinites": None, "extra_turn_cards": None,
         "mass_land_denial": True, "expected_turns": "any"},
 }
+#: The names the brackets had before 2026-12-14, for reading what was written then:
+#: a captain's-log entry, a study or a report saying "B4" meant Optimized. History
+#: is labelled with these, never rewritten.
+BRACKET_NAMES_BEFORE_2026_12_14 = {1: "Exhibition", 2: "Core", 3: "Upgraded",
+                                   4: "Optimized", 5: "cEDH"}
+
+# THE GAME CHANGERS LIST, AS PUBLISHED (2026-12-14, the brackets page above). WotC's
+# list is the authority; Scryfall's `game_changer` flag in cards.csv is a copy of
+# it that is only as current as the last corpus refresh. `card_pool.card_flags`
+# reads THIS list, and `bracket-check` names any card where the corpus disagrees,
+# so a stale corpus can never move a floor silently. Five categories, as the page
+# groups them; Tainted Pact sits in two. Only Permanent Fast Mana changes a floor
+# (Clash allows none, High-Power three); the other four are information.
+GAME_CHANGERS_AS_OF = "2026-12-14"
+GAME_CHANGER_CATEGORIES = {
+    "Permanent Fast Mana": frozenset({
+        "Ancient Tomb", "Chrome Mox", "Gaea's Cradle", "Gemstone Caverns", "Grim Monolith",
+        "Lion's Eye Diamond", "Mana Vault", "Mishra's Workshop", "Mox Amber", "Mox Diamond",
+        "Mox Opal", "Serra's Sanctum"}),
+    "Tutors": frozenset({
+        "Crop Rotation", "Demonic Consultation", "Demonic Tutor", "Enlightened Tutor", "Entomb",
+        "Gamble", "Gifts Ungiven", "Imperial Seal", "Intuition", "Mystical Tutor",
+        "Natural Order", "Survival of the Fittest", "Tainted Pact", "Vampiric Tutor",
+        "Worldly Tutor"}),
+    "Disruption": frozenset({
+        "Aura Shards", "Braids, Cabal Minion", "Cyclonic Rift", "Drannith Magistrate",
+        "Farewell", "Fierce Guardianship", "Force of Will", "Glacial Chasm",
+        "Grand Arbiter Augustin IV", "Humility", "Narset, Parter of Veils", "Notion Thief",
+        "Opposition Agent", "Orcish Bowmasters", "Teferi's Protection",
+        "Tergrid, God of Fright", "The Tabernacle at Pendrell Vale"}),
+    "Resource Advantage": frozenset({
+        "Bolas's Citadel", "Field of the Dead", "Griselbrand", "Jeska's Will", "Mana Drain",
+        "Necropotence", "Rhystic Study", "Seedborn Muse", "Smothering Tithe",
+        "Sylvan Primordial", "The One Ring"}),
+    "Combo Pieces": frozenset({
+        "Ad Nauseam", "Displacer Kitten", "Tainted Pact", "Thassa's Oracle",
+        "Underworld Breach"}),
+}
+GAME_CHANGERS = frozenset().union(*GAME_CHANGER_CATEGORIES.values())
+FAST_MANA_CATEGORY = "Permanent Fast Mana"
+
+# When WotC next looks at the format (the 2026-12-14 announcement). `findings`
+# raises "a Commander update is due" from each date until GAME_CHANGERS_AS_OF
+# catches up with it.
+COMMANDER_CHECKINS = ("2027-03-08", "2027-06-21", "2027-10-04", "2027-12-13")
+
 BRACKET_DEFAULT = 3
 BRACKET_MAX = 5
 
-# WotC states the Bracket 3 combo guardrail as a *turn* ("you don't expect to
-# win or lose before turn six"), not a mana value. This is our proxy for that,
-# and it is a proxy — a cheap combo that needs a long setup will read as early
-# when it isn't. Note WotC also says holding a combo back doesn't exempt it:
-# "if a combo could frequently come up, it's not the best fit for that bracket."
+# INFORMATION SINCE 2026-12-14, NO LONGER A RULE. WotC used to state the Bracket 3
+# combo guardrail as a turn ("you don't expect to win or lose before turn six"),
+# and this was our mana-value proxy for it. Clash now bars two-card combos at any
+# turn, so the floor no longer reads this; the report still counts how many of a
+# deck's two-card lines assemble at or under it, because how early a line can
+# come is still worth knowing.
 BRACKET_EARLY_COMBO_MANA = 6
 
 # `deck-combos`: how many one-card-short lines the report keeps. The uncapped

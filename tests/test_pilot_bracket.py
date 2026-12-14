@@ -130,6 +130,72 @@ def test_game_changer_driver_names_the_cards():
     assert "A" in driver["detail"]
 
 
+def test_a_fast_mana_game_changer_keeps_a_deck_out_of_clash():
+    """Clash allows three Game Changers but no Permanent Fast Mana among them."""
+    report = _assess(["Mox Opal", "A"], game_changers={"Mox Opal"})
+    assert report["floor"] == 4
+    assert report["fast_mana_game_changers"] == ["Mox Opal"]
+    assert offending_cards(report, 3)[0]["name"] == "Mox Opal"
+
+
+def test_high_power_allows_six_game_changers_and_three_fast_mana():
+    six = ["Mox Opal", "Mox Amber", "Chrome Mox", "A", "B", "C"]
+    assert _assess(six, game_changers=set(six))["floor"] == 4
+    seven = six + ["D"]
+    assert _assess(seven, game_changers=set(seven))["floor"] == 5
+    four_fast = ["Mox Opal", "Mox Amber", "Chrome Mox", "Mox Diamond"]
+    assert _assess(four_fast, game_changers=set(four_fast))["floor"] == 5
+
+
+def test_the_game_changer_categories_ride_on_the_report():
+    report = _assess(["Tainted Pact"], game_changers={"Tainted Pact"})
+    assert report["game_changer_categories"]["Tainted Pact"] == ["Combo Pieces", "Tutors"]
+
+
+def test_the_published_list_is_the_one_the_pool_reads():
+    """The 2026-12-14 changes, whatever the corpus's copy of the list says."""
+    from manamap.pilot.card_pool import is_game_changer
+    for added in ("Displacer Kitten", "Entomb", "Griselbrand", "Mox Opal", "Mana Drain"):
+        assert is_game_changer(added)
+    for removed in ("Consecrated Sphinx", "Biorhythm", "Panoptic Mirror", "Coalition Victory"):
+        assert not is_game_changer(removed)
+    assert is_game_changer("Tergrid, God of Fright // Tergrid's Lantern")
+    assert not is_game_changer("Sol Ring")
+
+
+def test_a_corpus_that_disagrees_with_the_published_list_is_named():
+    names = ["Displacer Kitten", "A"]
+    flags = _flags(names, game_changers={"Displacer Kitten"})
+    flags["Displacer Kitten"]["game_changer_corpus"] = False
+    report = assess(names, flags, {}, _details([]), oracle={})
+    assert any("Displacer Kitten" in n and "refresh" in n for n in report["notes"])
+
+
+# ── extra turns ──
+
+
+def _assess_text(texts):
+    names = sorted(texts)
+    return assess(names, _flags(names), {}, _details([]), oracle=texts)
+
+
+def test_more_than_one_extra_turn_card_forces_high_power():
+    texts = {"Warp": "Take an extra turn after this one.",
+             "Walk": "Target player takes an extra turn after this one.", "Bear": ""}
+    report = _assess_text(texts)
+    assert report["floor"] == 4 and report["extra_turns"] == ["Walk", "Warp"]
+    assert {c["name"] for c in offending_cards(report, 3)} == {"Walk", "Warp"}
+
+
+def test_one_extra_turn_card_is_fine_and_a_hoser_is_not_one():
+    texts = {"Warp": "Take an extra turn after this one.",
+             "Hold": "If an opponent would begin an extra turn, that player skips that turn instead.",
+             "Mask": "Players can't take extra turns."}
+    report = _assess_text(texts)
+    assert report["extra_turns"] == ["Warp"]
+    assert report["floor"] == 1
+
+
 # ── combo content ──
 
 
@@ -152,10 +218,11 @@ def test_combos_not_fully_contained_are_ignored():
 # ── two-card infinites ──
 
 
-def test_late_two_card_infinite_forces_three():
+def test_late_two_card_infinite_forces_high_power():
+    """Clash bars a two-card combo at ANY turn since 2026-12-14 ("before turn six" is gone)."""
     combos = [_combo(["A", "B"], bracket=1, produces=["Infinite mana"], mv=9)]
     report = _assess(["A", "B"], combos)
-    assert report["floor"] == 3
+    assert report["floor"] == 4
 
 
 def test_early_two_card_infinite_forces_four():
@@ -174,9 +241,10 @@ def test_three_card_infinite_is_not_a_two_card_infinite():
 # ── mass land denial and banned cards ──
 
 
-def test_mass_land_denial_forces_four():
+def test_mass_land_denial_forces_unlimited():
+    """High-Power still bars mass land denial; only Unlimited allows it (2026-12-14)."""
     report = _assess(["Armageddon", "A"])
-    assert report["floor"] == 4
+    assert report["floor"] == 5
     assert report["mass_land_denial"] == ["Armageddon"]
 
 
@@ -241,7 +309,8 @@ def test_report_always_carries_the_not_a_calculator_note():
 
 def test_floor_name_matches_the_ladder():
     report = _assess(["Armageddon"])
-    assert report["floor_name"] == "Optimized"
+    assert report["floor_name"] == "Unlimited"
+    assert report["ladder"] == "2026-12-14"
 
 
 def test_assess_is_deterministic():

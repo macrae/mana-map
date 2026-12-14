@@ -184,8 +184,10 @@ def build_card_flags(df, as_of=None):
     so a reader can state them without walking the lists.
     """
     names = df["name"]
-    game_changers = sorted({n for n, gc in zip(names, df["game_changer"])
-                            if _is_game_changer(gc)})
+    # The PUBLISHED list (config.GAME_CHANGERS, via card_pool.is_game_changer), not
+    # the corpus's copy of it: the viewer and the bracket engine name the same cards.
+    from manamap.pilot.card_pool import is_game_changer
+    game_changers = sorted({n for n in names if is_game_changer(n)})
     banned = {}
     for fmt in LEGALITY_FORMATS:
         column = f"legal_{fmt}"

@@ -23,18 +23,22 @@ no randomness. The same deck always produces the same report (◆ evidence).
 """
 
 import json
+import re
 import sys
 
 
 from manamap.config import (
     BRACKET_EARLY_COMBO_MANA,
+    BRACKET_LADDER,
     BRACKETS,
+    FAST_MANA_CATEGORY,
+    GAME_CHANGER_CATEGORIES,
     CARD_ROLES_PATH,
     COMBO_DETAILS_PATH,
     MASS_LAND_DENIAL,
     OUTPUT_CSV_PATH,
 )
-from manamap.pilot.card_pool import card_flags
+from manamap.pilot.card_pool import card_flags, corpus_oracle
 from manamap.pilot.common import (
     deck_dir,
     load_card_roles,
@@ -82,10 +86,53 @@ def _card_flags():
     return card_flags()
 
 
-def assess(names, card_flags, roles, details, commanders=()):
-    """Compute a bracket floor and the evidence for it. Returns a report dict."""
+#: "Take an extra turn after this one", "target player takes two extra turns": a card
+#: that GIVES a turn. Swept over every Commander-legal card on 2026-12-14: 52 match.
+#: Left out on purpose: the hosers that make a player SKIP an extra turn (Stranglehold,
+#: Ugin's Nexus's first line, Trouble in Pairs), and Emrakul, the Promised End, whose
+#: extra turn goes to the opponent it controlled.
+_EXTRA_TURN = re.compile(
+    r"\btakes? (?:an|one|two|three|that many|x) (?:extra|additional) turns?\b", re.I)
+_EXTRA_TURN_NOT = re.compile(
+    r"can't take extra turns|after that turn, that player takes an extra turn", re.I)
+
+
+def takes_extra_turn(text):
+    """Does this oracle text give a player an extra turn?"""
+    text = text or ""
+    return bool(_EXTRA_TURN.search(_EXTRA_TURN_NOT.sub("", text)))
+
+
+def game_changer_floor(game_changers):
+    """`(floor, fast)` for a deck's Game Changers on the 2026-12-14 ladder.
+
+    Clash (3) allows three and no Permanent Fast Mana; High-Power (4) six, at most
+    three of them fast mana; anything past that is Unlimited (5). None of them: 1.
+    """
+    fast = sorted(n for n in game_changers if n in GAME_CHANGER_CATEGORIES[FAST_MANA_CATEGORY])
+    n = len(game_changers)
+    if not n:
+        return 1, fast
+    for b in (3, 4):
+        lim, fast_lim = BRACKETS[b]["game_changers"], BRACKETS[b]["fast_mana_game_changers"]
+        if n <= lim and len(fast) <= fast_lim:
+            return b, fast
+    return 5, fast
+
+
+def _categories(name):
+    front = name.split(" // ")[0]
+    return sorted(c for c, members in GAME_CHANGER_CATEGORIES.items() if front in members)
+
+
+def assess(names, card_flags, roles, details, commanders=(), oracle=None):
+    """Compute a bracket floor and the evidence for it. Returns a report dict.
+
+    `oracle` ({name: text}) is read for extra turns; None reads the corpus.
+    """
     names = sorted(set(names))
     commanders = set(commanders)
+    oracle = corpus_oracle() if oracle is None else oracle
     # FILE ORDER, not ranked: the first highest-bracket line is the named driver
     # and the two-card list is written in this order, so every tracked report
     # depends on it (`included_combos`' docstring).
@@ -95,9 +142,15 @@ def assess(names, card_flags, roles, details, commanders=()):
     contained = [c for c in all_contained if not c["assumes_other_commander"]]
 
     game_changers = sorted(n for n in names if card_flags.get(n, {}).get("game_changer"))
+    # Where Scryfall's copy of the list (the corpus) disagrees with the published one.
+    corpus_disagrees = sorted(
+        n for n in names
+        if n in card_flags and "game_changer_corpus" in card_flags[n]
+        and bool(card_flags[n]["game_changer_corpus"]) != bool(card_flags[n].get("game_changer")))
     banned = sorted(n for n in names if card_flags.get(n, {}).get("legal_commander") == "banned")
     denial = sorted(n for n in names if n in MASS_LAND_DENIAL)
     tutors = sorted(n for n in names if "tutor:unrestricted" in roles.get(n, []))
+    extra_turns = sorted(n for n in names if takes_extra_turn(oracle.get(n)))
 
     infinites = [c for c in contained if c["infinite"]]
     two_card = [c for c in infinites if len(c["cards"]) == 2]
@@ -115,13 +168,14 @@ def assess(names, card_flags, roles, details, commanders=()):
     drivers = []
     floor = 1
 
+    gc_floor, fast = game_changer_floor(game_changers)
     if game_changers:
-        gc_floor = 3 if len(game_changers) <= BRACKETS[3]["game_changers"] else 4
         floor = max(floor, gc_floor)
         drivers.append({
             "signal": "game_changers",
             "forces": gc_floor,
-            "detail": f"{len(game_changers)} Game Changer(s): {', '.join(game_changers)}",
+            "detail": (f"{len(game_changers)} Game Changer(s): {', '.join(game_changers)}"
+                       + (f"; {len(fast)} Permanent Fast Mana: {', '.join(fast)}" if fast else "")),
         })
 
     if combo_floor > 1:
@@ -134,12 +188,13 @@ def assess(names, card_flags, roles, details, commanders=()):
         })
 
     if two_card:
-        tc_floor = 4 if early else 3
-        floor = max(floor, tc_floor)
+        # Clash bars a two-card combo at ANY turn since 2026-12-14; how early it
+        # can assemble is reported, no longer ruled on.
+        floor = max(floor, 4)
         example = (early or two_card)[0]
         drivers.append({
             "signal": "two_card_infinite",
-            "forces": tc_floor,
+            "forces": 4,
             "detail": (
                 f"{len(two_card)} two-card infinite(s); "
                 f"{len(early)} assemble at mana value <= {BRACKET_EARLY_COMBO_MANA}. "
@@ -147,23 +202,41 @@ def assess(names, card_flags, roles, details, commanders=()):
             ),
         })
 
-    if denial:
+    if len(extra_turns) > BRACKETS[3]["extra_turn_cards"]:
         floor = max(floor, 4)
         drivers.append({
-            "signal": "mass_land_denial",
+            "signal": "extra_turns",
             "forces": 4,
+            "detail": (f"{len(extra_turns)} extra-turn cards (more than one reads as intending "
+                       f"more than one extra turn): {', '.join(extra_turns)}"),
+        })
+
+    if denial:
+        floor = max(floor, 5)
+        drivers.append({
+            "signal": "mass_land_denial",
+            "forces": 5,
             "detail": ", ".join(denial),
         })
 
     notes = [
         "Brackets are a conversation, not a calculator — this is the lowest "
         "bracket the deck's contents are consistent with, not a verdict.",
+        f"Read on WotC's {BRACKET_LADDER} ladder (Exhibition, Battlecruiser, Clash, "
+        "High-Power, Unlimited).",
         f"Tutor density ({len(tutors)}) is reported, never scored: WotC removed "
         "the tutor restriction on 2025-10-21 and now relies on Game Changers "
         "membership, which is already counted above.",
         "Mass land denial is checked against a curated list and is incomplete "
         "by construction.",
     ]
+    if extra_turns and len(extra_turns) <= BRACKETS[3]["extra_turn_cards"]:
+        notes.append(f"One extra-turn card ({extra_turns[0]}) is fine in every bracket; "
+                     "with heavy recursion WotC reads it as more than one.")
+    if corpus_disagrees:
+        notes.append("The corpus's Game Changer flag disagrees with the published list on "
+                     f"{', '.join(corpus_disagrees)}: the published list was used; a corpus "
+                     "refresh is due.")
     if banned:
         notes.append(f"Deck contains Commander-banned cards: {', '.join(banned)}.")
     if excluded:
@@ -173,12 +246,16 @@ def assess(names, card_flags, roles, details, commanders=()):
         )
 
     return {
+        "ladder": BRACKET_LADDER,
         "floor": floor,
         "floor_name": BRACKETS[floor]["name"],
         "drivers": drivers,
         "game_changers": game_changers,
+        "game_changer_categories": {n: _categories(n) for n in game_changers},
+        "fast_mana_game_changers": fast,
         "banned": banned,
         "mass_land_denial": denial,
+        "extra_turns": extra_turns,
         "tutors": tutors,
         "combo_count": len(contained),
         "combo_bracket_floor": combo_floor,
@@ -202,7 +279,8 @@ def offending_cards(report, target):
     if report["floor"] <= target:
         return []
 
-    limit = BRACKETS[target]["game_changers"]
+    limits = BRACKETS[target]
+    limit, fast_limit = limits["game_changers"], limits["fast_mana_game_changers"]
     counts = {}
 
     def bump(name, reason, forces):
@@ -210,19 +288,30 @@ def offending_cards(report, target):
         entry["reasons"].add(reason)
         entry["forces"] = max(entry["forces"], forces)
 
+    fast = report.get("fast_mana_game_changers") or []
+    if fast_limit is not None and len(fast) > fast_limit:
+        # Clash allows no fast-mana Game Changer at all; High-Power three.
+        for name in fast:
+            bump(name, "Permanent Fast Mana game changer", target + 1)
+
     if limit is not None and len(report["game_changers"]) > limit:
         # Everything over the limit is a candidate; the caller ranks by slot value.
         for name in report["game_changers"]:
-            bump(name, "game changer", 3 if limit else 3)
+            bump(name, "game changer", target + 1)
 
-    if BRACKETS[target]["two_card_infinites"] == 0:
+    if limits["two_card_infinites"] == 0:
         for combo in report["two_card_infinites"]:
             for name in combo["cards"]:
                 bump(name, f"two-card infinite with {' + '.join(combo['cards'])}", 4)
 
-    if not BRACKETS[target]["mass_land_denial"]:
+    turns = report.get("extra_turns") or []
+    if limits["extra_turn_cards"] is not None and len(turns) > limits["extra_turn_cards"]:
+        for name in turns:
+            bump(name, "more than one extra-turn card", 4)
+
+    if not limits["mass_land_denial"]:
         for name in report["mass_land_denial"]:
-            bump(name, "mass land denial", 4)
+            bump(name, "mass land denial", 5)
 
     ranked = sorted(
         counts.values(),
@@ -245,6 +334,7 @@ def format_report(slug, report, target=None):
     lines.append(
         f"  {report['combo_count']} known combo(s) fully contained; "
         f"{len(report['two_card_infinites'])} two-card infinite(s); "
+        f"{len(report.get('extra_turns') or [])} extra-turn card(s); "
         f"{len(report['tutors'])} unrestricted tutor(s)"
     )
     for combo in report["excluded_commander_assumption"]:

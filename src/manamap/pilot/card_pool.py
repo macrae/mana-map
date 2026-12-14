@@ -30,7 +30,7 @@ module.
 import csv
 
 from manamap.analysis.common import parse_color_identity
-from manamap.config import OUTPUT_CSV_PATH
+from manamap.config import GAME_CHANGERS, OUTPUT_CSV_PATH
 from manamap.pilot.common import expand_faces, mtime_memo
 
 # Un-sets are not Commander-legal and their cards are joke designs; Stickers are
@@ -116,7 +116,16 @@ def _read_frame():
     import pandas as pd
 
     wanted = set(CORPUS_COLUMNS) | set(OPTIONAL_COLUMNS)
-    return pd.read_csv(OUTPUT_CSV_PATH, usecols=lambda c: c in wanted)
+    frame = pd.read_csv(OUTPUT_CSV_PATH, usecols=lambda c: c in wanted)
+    # The frame's `game_changer` is the PUBLISHED list (`is_game_changer`), so every
+    # reader of the frame — the builder's pool mask, pool facts, the dossier — sees
+    # the list WotC published rather than the corpus's copy of it as of the last
+    # refresh. Scryfall's copy is kept beside it for the cross-check.
+    if "game_changer" in frame.columns:
+        frame["game_changer_corpus"] = frame["game_changer"].map(
+            lambda v: str(v).lower() == "true")
+        frame["game_changer"] = frame["name"].map(is_game_changer)
+    return frame
 
 
 def load_frame():
@@ -157,7 +166,7 @@ def _build_pool():
             "color_identity": parse_color_identity(_text(row["color_identity"])),
             "legal": _text(row["legal_commander"]) == "legal",
             "edhrec_rank": None if _missing(rank) else int(float(rank)),
-            "game_changer": _text(row["game_changer"]).lower() == "true",
+            "game_changer": is_game_changer(_text(row["name"])),
             "type_line": _text(row["type_line"]),
             "cmc": 0.0 if _missing(row["cmc"]) else float(row["cmc"]),
             "mana_cost": _text(row["mana_cost"]),
@@ -205,11 +214,27 @@ def load_pool():
     return mtime_memo(OUTPUT_CSV_PATH, "corpus:pool", _build_pool)
 
 
+def is_game_changer(name):
+    """Is `name` on WotC's published Game Changers list (`config.GAME_CHANGERS`)?
+
+    THE ONE PREDICATE. The published list is the authority, not the corpus's
+    Scryfall flag, which is only as current as the last refresh: on 2026-12-14 ten
+    cards joined the list and four left it, and a corpus read the day before would
+    have moved no floor. A double-faced card is on the list under its front face
+    ("Tergrid, God of Fright"), and the corpus keys it as "A // B".
+    """
+    return name in GAME_CHANGERS or name.split(" // ")[0] in GAME_CHANGERS
+
+
 def _build_flags():
     frame = load_frame()
     return {
-        name: {"game_changer": bool(gc), "legal_commander": legal}
-        for name, gc, legal in zip(frame["name"], frame["game_changer"],
+        name: {"game_changer": is_game_changer(name),
+               # Scryfall's copy, kept so `bracket-check` can say where the corpus
+               # disagrees with the published list (a refresh is due).
+               "game_changer_corpus": bool(gc),
+               "legal_commander": legal}
+        for name, gc, legal in zip(frame["name"], frame["game_changer_corpus"],
                                    frame["legal_commander"])
     }
 
@@ -312,7 +337,7 @@ def read_pool_with_csv_module():
                 "color_identity": parse_color_identity(row.get("color_identity")),
                 "legal": row.get("legal_commander") == "legal",
                 "edhrec_rank": int(float(row["edhrec_rank"])) if row.get("edhrec_rank") else None,
-                "game_changer": (row.get("game_changer") or "").lower() == "true",
+                "game_changer": is_game_changer(row["name"]),
                 "type_line": row.get("type_line", ""),
                 "cmc": float(row["cmc"]) if row.get("cmc") else 0.0,
                 "mana_cost": row.get("mana_cost", ""),

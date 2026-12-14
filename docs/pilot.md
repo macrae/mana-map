@@ -61,6 +61,13 @@ manamap pilot validate-brief <slug> [--themes]  # the gate brief.json never had:
                                         #   legal, every named card in the corpus and in identity,
                                         #   pools on disk. Inert keys REPORTED, never failed
 manamap pilot bracket-check <slug> [--target N] [--json]  # bracket floor → bracket_report.json
+                                        #   on WotC's 2026-12-14 ladder (`config.BRACKETS`): Exhibition,
+                                        #   Battlecruiser, Clash (≤3 Game Changers, no fast mana, no
+                                        #   two-card combo), High-Power (≤6, ≤3 fast mana), Unlimited;
+                                        #   the PUBLISHED Game Changers list (`config.GAME_CHANGER_CATEGORIES`)
+                                        #   is the authority, the corpus flag is cross-checked;
+                                        #   more than one extra-turn card reads as High-Power.
+                                        #   A report with no `ladder` was read on the old one.
 manamap pilot deck-combos <slug> [--branch N] [--json] [--write]  # the Spellbook lines IN the list and the
                                         #   one-card near misses (legal, in identity, not banned;
                                         #   capped, with the uncapped total) → combos.json
@@ -1149,7 +1156,7 @@ falling linearly outside it.
 
 | component | prior weight | ◆ inputs | placement | anchor | validity |
 |---|---|---|---|---|---|
-| speed | 0.12 | benchmark `kill_by_turn_8` (Beta posterior at the harness's n) | within bracket, higher better | `kill_by_turn_T` / 0.5 for the bracket's clock (B4 → T6, B3 → T8, B1–2 → T10; `strategy:deckbuilding.power-level`) | × `SPEED_VALIDITY_ALT_WIN` = 0.5 when `alt_win_cards` finds a card in the engine's `wincon` stage whose oracle text wins the game without damage (heliod's Approach); a `limits` line names it |
+| speed | 0.12 | benchmark `kill_by_turn_8` (Beta posterior at the harness's n) | within bracket, higher better | `kill_by_turn_T` / 0.5 for the bracket's clock (B4–5 → T6, B3 → T8, B1–2 → T10; `strategy:deckbuilding.power-level`) | × `SPEED_VALIDITY_ALT_WIN` = 0.5 when `alt_win_cards` finds a card in the engine's `wincon` stage whose oracle text wins the game without damage (heliod's Approach); a `limits` line names it |
 | mana | 0.08 | benchmark `missed_land_drop_rate`; the audit's `consistency` axis | lower better | band(turn-3 land drop, ≥ 0.74; `strategy:deckbuilding.mana-base`) | — |
 | resilience | 0.12 | benchmark `answer_cards`; the audit's `interaction-breadth` classes | `answer_cards` | mean of band(answer_cards, 15–20) and classes/5 — CAPACITY, not performance | — |
 | construction | 0.13 | the audit axes with a cited band: mana-base, ramp, card-advantage, interaction, sweepers, protection, threat-density | none (an authored target is not a sample) | mean band_score; dropped axes named in `method` | — |

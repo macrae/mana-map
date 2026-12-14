@@ -62,6 +62,11 @@ def card(slug, text, pool=None):
         if gc_cap is not None and len(rep["game_changers"]) > gc_cap:
             refusals.append(f"{len(rep['game_changers'])} Game Changers for bracket {target} "
                             f"(at most {gc_cap}): {', '.join(rep['game_changers'])}")
+        fast_cap = limits.get("fast_mana_game_changers")
+        fast = rep.get("fast_mana_game_changers") or []
+        if fast_cap is not None and len(fast) > fast_cap:
+            refusals.append(f"{len(fast)} Permanent Fast Mana Game Changer(s) for bracket {target} "
+                            f"(at most {fast_cap}): {', '.join(fast)}")
         if inf_cap == 0 and rep["two_card_infinites"]:
             flags.append(f"a two-card infinite in a bracket-{target} deck: "
                          + "; ".join(" + ".join(c["cards"]) for c in rep["two_card_infinites"]))

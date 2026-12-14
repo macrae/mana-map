@@ -57,11 +57,11 @@ def test_the_flags_are_exactly_what_the_page_reads():
     assert vi.build_card_flags(frame, as_of="2026-10-02") == EXPECTED
 
 
-def test_string_cells_read_like_bool_cells():
-    """`pilot/card_pool` reads the cell as `str(cell).lower() == "true"`; a bare
-    `bool("False")` would make every plain card a Game Changer."""
-    frame = _frame(["True", "False", "false", float("nan")])
-    assert vi.build_card_flags(frame, as_of="2026-10-02") == EXPECTED
+def test_the_published_list_wins_over_the_corpus_cell():
+    """The page names the Game Changers WotC published (config.GAME_CHANGERS), not the
+    corpus's copy as of its last refresh: a stale cell neither adds nor drops one."""
+    for cells in (["True", "False", "false", float("nan")], [False, True, True, True]):
+        assert vi.build_card_flags(_frame(cells), as_of="2026-10-02") == EXPECTED
 
 
 def test_formats_with_nothing_banned_are_absent_not_empty():
@@ -69,7 +69,6 @@ def test_formats_with_nothing_banned_are_absent_not_empty():
     assert flags["banned"] == {"commander": [EXPECTED["banned"]["commander"][0]],
                                "legacy": [EXPECTED["banned"]["legacy"][0]]}
     assert "standard" not in flags["banned"] and "standard" not in flags["counts"]["banned"]
-    assert flags["game_changers"] == [] and flags["counts"]["game_changers"] == 0
 
 
 def test_lists_are_sorted_and_deduplicated_across_printings():
@@ -77,10 +76,9 @@ def test_lists_are_sorted_and_deduplicated_across_printings():
     frame = _frame([True, True, False, False])
     twice = pd.concat([frame, frame.iloc[::-1]], ignore_index=True)
     flags = vi.build_card_flags(twice, as_of="2026-10-02")
-    assert flags["game_changers"] == sorted(EXPECTED["game_changers"]
-                                            + EXPECTED["banned"]["commander"])
+    assert flags["game_changers"] == EXPECTED["game_changers"]
     assert flags["banned"]["commander"] == EXPECTED["banned"]["commander"]
-    assert flags["counts"] == {"cards": 8, "game_changers": 2,
+    assert flags["counts"] == {"cards": 8, "game_changers": 1,
                                "banned": {"commander": 1, "legacy": 1}}
 
 
