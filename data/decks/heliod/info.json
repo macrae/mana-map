@@ -46,12 +46,16 @@
       "proposal": null,
       "base_version": 13,
       "size": 100,
-      "add": 0,
-      "out": 0,
+      "add": 3,
+      "out": 3,
       "cards": [
         {
           "name": "Adarkar Wastes",
           "is_new": false
+        },
+        {
+          "name": "Alandra, Sky Dreamer",
+          "is_new": true
         },
         {
           "name": "Approach of the Second Sun",
@@ -102,6 +106,10 @@
           "is_new": false
         },
         {
+          "name": "Consecrated Sphinx",
+          "is_new": true
+        },
+        {
           "name": "Counterspell",
           "is_new": false
         },
@@ -119,10 +127,6 @@
         },
         {
           "name": "Dig Through Time",
-          "is_new": false
-        },
-        {
-          "name": "Displacer Kitten",
           "is_new": false
         },
         {
@@ -184,6 +188,10 @@
         {
           "name": "Gleaming Splendor",
           "is_new": false
+        },
+        {
+          "name": "Glen Elendra Archmage",
+          "is_new": true
         },
         {
           "name": "Greater Auramancy",
@@ -338,19 +346,11 @@
           "is_new": false
         },
         {
-          "name": "Soul-Guide Lantern",
-          "is_new": false
-        },
-        {
           "name": "Spellskite",
           "is_new": false
         },
         {
           "name": "Stroke of Genius",
-          "is_new": false
-        },
-        {
-          "name": "Supreme Verdict",
           "is_new": false
         },
         {
@@ -731,13 +731,7 @@
         }
       },
       "overrides": [],
-      "open_slots": [
-        {
-          "out": "Displacer Kitten",
-          "why": "The Commander rules changed: with Displacer Kitten out Heliod is bracket 3 (Clash) again, and the right replacement makes it better than it is now at casting creatures and dealing damage.",
-          "at": "2026-12-14"
-        }
-      ]
+      "open_slots": []
     },
     {
       "name": "b3-v1",
@@ -5095,6 +5089,7 @@
   "next": [
     "measured under an older simulator: goldfish, mana, benchmark — the figures were right when taken; `manamap pilot regen --slug heliod` re-reads them when you want, never on its own",
     "2 logged game(s) not yet debriefed (003, 004) — `/debrief heliod`",
+    "branch `clash-v1` has no study — `manamap pilot study heliod new \"<question>\" --branch clash-v1`, then add the agents' answers, call, install",
     "study 012 is open: Heliod shouldn't only do the Approach thing — what other engines fit:  — `manamap pilot study heliod call 012 …`, then `install`",
     "open questions routed: diagnose ×2, goldfish ×3, parser ×2, research-strategy ×1, resolve-stack ×9",
     "bracket floor 4 exceeds target 3 — `bracket-check heliod` names the drivers"
