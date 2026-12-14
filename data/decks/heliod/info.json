@@ -44,8 +44,8 @@
       "proposal": null,
       "base_version": 13,
       "size": 100,
-      "add": 9,
-      "out": 9,
+      "add": 10,
+      "out": 10,
       "cards": [
         {
           "name": "Adarkar Wastes",
@@ -82,6 +82,10 @@
         {
           "name": "Blue Sun's Zenith",
           "is_new": false
+        },
+        {
+          "name": "Chasm Skulker",
+          "is_new": true
         },
         {
           "name": "City of Brass",
@@ -309,10 +313,6 @@
         },
         {
           "name": "Seachrome Coast",
-          "is_new": false
-        },
-        {
-          "name": "Sensei's Divining Top",
           "is_new": false
         },
         {
@@ -846,13 +846,15 @@
         "state": "profile only",
         "word": "profile only",
         "rose": 6,
-        "fell": 7,
-        "no_call": 4
+        "fell": 8,
+        "no_call": 3
       },
       "measured": true,
       "blind_spots": [
+        "Chasm Skulker",
         "Glen Elendra Archmage",
         "Palace Jailer",
+        "Sensei's Divining Top",
         "Soul-Guide Lantern",
         "Supreme Verdict",
         "Tempt with Bunnies"
@@ -870,6 +872,7 @@
         "fell": [
           "hoard @T10",
           "killed by T6",
+          "stall, 2 in a row",
           "missed drop by T5",
           "hand can act by T3",
           "finisher wheel by T8",
@@ -879,48 +882,48 @@
         "headline": [
           {
             "measure": "damage @T10",
-            "delta": 6.4261,
+            "delta": 8.8293,
             "ci95_diff": [
-              6.0769,
-              6.7753
+              8.4503,
+              9.2083
             ],
-            "mde": 0.4992,
+            "mde": 0.5417,
             "verdict": "better",
             "unit": "mean",
             "better_is": "higher"
           },
           {
             "measure": "killed by T10",
-            "delta": 0.0174,
+            "delta": 0.0442,
             "ci95_diff": [
-              0.0094,
-              0.0254
+              0.0354,
+              0.053
             ],
-            "mde": 0.0114,
+            "mde": 0.0126,
             "verdict": "better",
             "unit": "rate",
             "better_is": "higher"
           },
           {
             "measure": "board power @T6",
-            "delta": 0.6247,
+            "delta": 0.8347,
             "ci95_diff": [
-              0.5657,
-              0.6837
+              0.7751,
+              0.8943
             ],
-            "mde": 0.0843,
+            "mde": 0.0851,
             "verdict": "better",
             "unit": "mean",
             "better_is": "higher"
           },
           {
             "measure": "extra cards by T8",
-            "delta": 2.8217,
+            "delta": 2.5273,
             "ci95_diff": [
-              2.5118,
-              3.1316
+              2.2233,
+              2.8313
             ],
-            "mde": 0.443,
+            "mde": 0.4345,
             "verdict": "better",
             "unit": "mean",
             "better_is": "higher"
