@@ -552,15 +552,15 @@
    },
    "heliod": {
     "1": 0.0,
-    "10": 0.675,
+    "10": 0.626,
     "2": 0.0,
     "3": 0.0,
     "4": 0.001,
-    "5": 0.005,
-    "6": 0.036,
-    "7": 0.117,
-    "8": 0.291,
-    "9": 0.504
+    "5": 0.004,
+    "6": 0.031,
+    "7": 0.097,
+    "8": 0.248,
+    "9": 0.453
    },
    "keen-engineering": {
     "1": 0.0,
@@ -674,15 +674,15 @@
    },
    "heliod": {
     "1": 0.998,
-    "10": 0.757,
+    "10": 0.729,
     "2": 0.994,
-    "3": 0.896,
-    "4": 0.779,
-    "5": 0.681,
-    "6": 0.607,
-    "7": 0.625,
-    "8": 0.674,
-    "9": 0.714
+    "3": 0.89,
+    "4": 0.768,
+    "5": 0.665,
+    "6": 0.588,
+    "7": 0.605,
+    "8": 0.651,
+    "9": 0.692
    },
    "keen-engineering": {
     "1": 1.0,
@@ -796,15 +796,15 @@
    },
    "heliod": {
     "1": 0.998,
-    "10": 9.052,
+    "10": 8.863,
     "2": 2.138,
-    "3": 3.272,
-    "4": 4.162,
-    "5": 4.889,
-    "6": 5.579,
-    "7": 6.314,
-    "8": 7.126,
-    "9": 8.016
+    "3": 3.264,
+    "4": 4.141,
+    "5": 4.851,
+    "6": 5.519,
+    "7": 6.233,
+    "8": 7.024,
+    "9": 7.884
    },
    "keen-engineering": {
     "1": 1.0,
@@ -1241,8 +1241,8 @@
      "kill_by_turn_6": "below the bracket median",
      "kill_by_turn_8": "below the bracket median",
      "mana_at_turn_five": "below the bracket median",
-     "missed_land_drop_by_five": "above the bracket median",
-     "missed_land_drop_rate": "above the bracket median",
+     "missed_land_drop_by_five": "below the bracket median",
+     "missed_land_drop_rate": "below the bracket median",
      "mulligan_rate": "above the bracket median",
      "never_kills_rate": "above the bracket median",
      "stall_two_in_a_row": "above the bracket median"
@@ -2458,38 +2458,38 @@
     "kill_by_turn_10": {
      "basis": "Wilson 95% from k = rate·n at n = 10000",
      "ci95": [
-      0.6658,
-      0.6841
+      0.6165,
+      0.6354
      ],
      "decklist_sha256": "af955bed48de85e0ef83e88b102edba4eb6ee759eca13a1cf47c9b9cac13c37a",
      "n": 10000,
      "source": "benchmark.json#metrics.speed.kill_by_turn_10",
      "stale": false,
-     "value": 0.675
+     "value": 0.626
     },
     "kill_by_turn_6": {
      "basis": "Wilson 95% from k = rate·n at n = 10000",
      "ci95": [
-      0.0325,
-      0.0398
+      0.0278,
+      0.0346
      ],
      "decklist_sha256": "af955bed48de85e0ef83e88b102edba4eb6ee759eca13a1cf47c9b9cac13c37a",
      "n": 10000,
      "source": "benchmark.json#metrics.speed.kill_by_turn_6",
      "stale": false,
-     "value": 0.036
+     "value": 0.031
     },
     "kill_by_turn_8": {
      "basis": "Wilson 95% from k = rate·n at n = 10000",
      "ci95": [
-      0.2822,
-      0.3
+      0.2396,
+      0.2566
      ],
      "decklist_sha256": "af955bed48de85e0ef83e88b102edba4eb6ee759eca13a1cf47c9b9cac13c37a",
      "n": 10000,
      "source": "benchmark.json#metrics.speed.kill_by_turn_8",
      "stale": false,
-     "value": 0.291
+     "value": 0.248
     },
     "mana_at_turn_five": {
      "basis": "a mean; no interval is stored",
@@ -2497,14 +2497,14 @@
      "n": 10000,
      "source": "benchmark.json#metrics.mana_screw.mana_at_turn_five",
      "stale": false,
-     "value": 4.889
+     "value": 4.851
     },
     "mana_stdev_turn_five": {
      "decklist_sha256": "af955bed48de85e0ef83e88b102edba4eb6ee759eca13a1cf47c9b9cac13c37a",
      "n": 10000,
      "source": "benchmark.json#metrics.consistency.mana_stdev_turn_five",
      "stale": false,
-     "value": 1.0683
+     "value": 1.0752
     },
     "median_kill_turn": {
      "decklist_sha256": "af955bed48de85e0ef83e88b102edba4eb6ee759eca13a1cf47c9b9cac13c37a",
@@ -2516,14 +2516,14 @@
     "missed_land_drop_rate": {
      "basis": "a per-turn rate over turns 2-6; Wilson from k = rate·n at n = 10000 is an approximation",
      "ci95": [
-      0.2007,
-      0.2167
+      0.211,
+      0.2272
      ],
      "decklist_sha256": "af955bed48de85e0ef83e88b102edba4eb6ee759eca13a1cf47c9b9cac13c37a",
      "n": 10000,
      "source": "benchmark.json#metrics.mana_screw.missed_land_drop_rate",
      "stale": false,
-     "value": 0.2086
+     "value": 0.219
     },
     "mulligan_rate": {
      "basis": "Wilson 95% from k = rate·n at n = 10000",
@@ -2540,14 +2540,14 @@
     "never_kills_rate": {
      "basis": "Wilson 95% from k = rate·n at n = 10000",
      "ci95": [
-      0.3159,
-      0.3342
+      0.3646,
+      0.3835
      ],
      "decklist_sha256": "af955bed48de85e0ef83e88b102edba4eb6ee759eca13a1cf47c9b9cac13c37a",
      "n": 10000,
      "source": "benchmark.json#metrics.speed.never_kills_rate",
      "stale": false,
-     "value": 0.325
+     "value": 0.374
     }
    },
    "bracket": {
@@ -2563,14 +2563,14 @@
     "harness_version": 2,
     "missed_land_drop_by_five": {
      "ci95": [
-      0.4388,
-      0.4583
+      0.459,
+      0.4786
      ],
      "decklist_sha256": "af955bed48de85e0ef83e88b102edba4eb6ee759eca13a1cf47c9b9cac13c37a",
      "n": 10000,
      "source": "diagnostic.json#mana.missed_land_drop_by_five",
      "stale": false,
-     "value": 0.4485
+     "value": 0.4688
     },
     "mulliganed": {
      "ci95": [
@@ -2585,14 +2585,14 @@
     },
     "stall_two_in_a_row": {
      "ci95": [
-      0.0186,
-      0.0242
+      0.0177,
+      0.0233
      ],
      "decklist_sha256": "af955bed48de85e0ef83e88b102edba4eb6ee759eca13a1cf47c9b9cac13c37a",
      "n": 10000,
      "source": "diagnostic.json#stall.two_in_a_row",
      "stale": false,
-     "value": 0.0212
+     "value": 0.0203
     }
    },
    "dti": {
@@ -2657,7 +2657,7 @@
    "lifecycle": null,
    "member": true,
    "own_goldfish": {
-    "commander_cast_by_turn_6_rate": 0.919,
+    "commander_cast_by_turn_6_rate": 0.913,
     "comparable": false,
     "declared_flags": {
      "model_approach": true,
@@ -2668,7 +2668,7 @@
      "model_draw": true,
      "model_treasures": true
     },
-    "model_version": "378f14625a76",
+    "model_version": "c63bb4572d00",
     "why_not": "measured under the deck's own opt-in channels; see benchmark for the uniform figures"
    },
    "placements": {
@@ -2690,8 +2690,8 @@
      "kill_by_turn_6": "below the bracket median",
      "kill_by_turn_8": "below the bracket median",
      "mana_at_turn_five": "below the bracket median",
-     "missed_land_drop_by_five": "below the bracket median",
-     "missed_land_drop_rate": "below the bracket median",
+     "missed_land_drop_by_five": "above the bracket median",
+     "missed_land_drop_rate": "above the bracket median",
      "mulligan_rate": "above the bracket median",
      "never_kills_rate": "above the bracket median",
      "stall_two_in_a_row": "below the bracket median"
@@ -5633,19 +5633,19 @@
   },
   "mana_at_turn_five": {
    "max": 6.462,
-   "median": 5.091,
+   "median": 5.072,
    "min": 4.706,
    "n": 8
   },
   "missed_land_drop_by_five": {
    "max": 0.4794,
-   "median": 0.4265,
+   "median": 0.4316,
    "min": 0.325,
    "n": 8
   },
   "missed_land_drop_rate": {
    "max": 0.2388,
-   "median": 0.196,
+   "median": 0.2011,
    "min": 0.1318,
    "n": 8
   },
@@ -5656,7 +5656,7 @@
    "n": 8
   },
   "never_kills_rate": {
-   "max": 0.373,
+   "max": 0.374,
    "median": 0.1025,
    "min": 0.006,
    "n": 8
@@ -5664,7 +5664,7 @@
   "stall_two_in_a_row": {
    "max": 0.2464,
    "median": 0.1237,
-   "min": 0.0212,
+   "min": 0.0203,
    "n": 8
   }
  },
@@ -5740,24 +5740,24 @@
     "kill_by_turn_8": {
      "max": 0.943,
      "median": 0.577,
-     "min": 0.291,
+     "min": 0.248,
      "n": 7
     },
     "mana_at_turn_five": {
      "max": 6.462,
-     "median": 4.889,
+     "median": 4.851,
      "min": 4.706,
      "n": 7
     },
     "missed_land_drop_by_five": {
      "max": 0.4794,
-     "median": 0.4485,
+     "median": 0.4588,
      "min": 0.325,
      "n": 7
     },
     "missed_land_drop_rate": {
      "max": 0.2388,
-     "median": 0.2086,
+     "median": 0.2188,
      "min": 0.1318,
      "n": 7
     },
@@ -5768,7 +5768,7 @@
      "n": 7
     },
     "never_kills_rate": {
-     "max": 0.325,
+     "max": 0.374,
      "median": 0.048,
      "min": 0.006,
      "n": 7
@@ -5776,7 +5776,7 @@
     "stall_two_in_a_row": {
      "max": 0.2464,
      "median": 0.1324,
-     "min": 0.0212,
+     "min": 0.0203,
      "n": 7
     }
    },
@@ -5897,7 +5897,7 @@
    "gishath": "6fbe0921ed0d",
    "goblin-storm": "6fbe0921ed0d",
    "hapatra": "9ea49ecb247d",
-   "heliod": "378f14625a76",
+   "heliod": "c63bb4572d00",
    "ingris-infect": "61c2ffdcbefb",
    "keen-engineering": "6fbe0921ed0d",
    "meren-recursion": "af87700ac898",

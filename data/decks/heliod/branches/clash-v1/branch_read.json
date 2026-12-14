@@ -31,224 +31,224 @@
   ],
   "stamp": {
     "decklist_sha256": "8ecd76d18a6fe4dafe58aca6423d309b62c41a87bfdc402d3a5bcaff2607d0fb",
-    "model_version": "378f14625a76",
+    "model_version": "c63bb4572d00",
     "iterations": 10000,
     "claims_sha256": "8cdc74a38cbec5e10378d5a66f534596f9d7da11b99dc5879bf7784c53348ead"
   },
   "findings": [
     {
-      "id": "N-44658336-01",
+      "id": "N-e082882d-01",
       "kind": "claim",
       "name": "the gate holds",
       "expect": "hold",
       "row": "the deck's own gate",
       "unit": "rate",
       "better_is": "higher",
-      "champion": 0.7638,
-      "branch": 0.7332,
-      "delta": -0.0306,
+      "champion": 0.7541,
+      "branch": 0.7221,
+      "delta": -0.032,
       "ci95": [
-        -0.0344,
-        -0.0268
+        -0.0358,
+        -0.0282
       ],
       "mde": 0.0054,
       "verdict": "worse",
-      "say": "the deck's own gate: 76.4% -> 73.3%, a change of -3.1 pts (95% interval on the change -3.4 pts to -2.7 pts; higher is better)",
+      "say": "the deck's own gate: 75.4% -> 72.2%, a change of -3.2 pts (95% interval on the change -3.6 pts to -2.8 pts; higher is better)",
       "read": "against",
-      "text": "claim 'the gate holds' (expects hold): the deck's own gate: 76.4% -> 73.3%, a change of -3.1 pts (95% interval on the change -3.4 pts to -2.7 pts; higher is better); the goldfish read it worse, against"
+      "text": "claim 'the gate holds' (expects hold): the deck's own gate: 75.4% -> 72.2%, a change of -3.2 pts (95% interval on the change -3.6 pts to -2.8 pts; higher is better); the goldfish read it worse, against"
     },
     {
-      "id": "N-44658336-02",
+      "id": "N-e082882d-02",
       "kind": "claim",
       "name": "creatures on board",
       "expect": "better",
       "row": "board power @T6",
       "unit": "mean",
       "better_is": "higher",
-      "champion": 1.3255,
-      "branch": 1.9469,
-      "delta": 0.6214,
+      "champion": 1.3083,
+      "branch": 1.933,
+      "delta": 0.6247,
       "ci95": [
-        0.5622,
-        0.6806
+        0.5657,
+        0.6837
       ],
-      "mde": 0.0846,
+      "mde": 0.0843,
       "verdict": "better",
       "series": "output.board_power_by_turn",
       "turn": 6,
-      "say": "board power @T6: 1.33 -> 1.95, a change of +0.62 (95% interval on the change +0.56 to +0.68; higher is better)",
+      "say": "board power @T6: 1.31 -> 1.93, a change of +0.62 (95% interval on the change +0.57 to +0.68; higher is better)",
       "read": "as expected",
-      "text": "claim 'creatures on board' (expects better): board power @T6: 1.33 -> 1.95, a change of +0.62 (95% interval on the change +0.56 to +0.68; higher is better); the goldfish read it better, as expected"
+      "text": "claim 'creatures on board' (expects better): board power @T6: 1.31 -> 1.93, a change of +0.62 (95% interval on the change +0.57 to +0.68; higher is better); the goldfish read it better, as expected"
     },
     {
-      "id": "N-44658336-03",
+      "id": "N-e082882d-03",
       "kind": "claim",
       "name": "damage dealt",
       "expect": "better",
       "row": "damage @T10",
       "unit": "mean",
       "better_is": "higher",
-      "champion": 7.5147,
-      "branch": 13.803,
-      "delta": 6.2883,
+      "champion": 7.2448,
+      "branch": 13.6709,
+      "delta": 6.4261,
       "ci95": [
-        5.9434,
-        6.6332
+        6.0769,
+        6.7753
       ],
-      "mde": 0.493,
+      "mde": 0.4992,
       "verdict": "better",
       "series": "output.damage_by_turn",
       "turn": 10,
-      "say": "damage @T10: 7.51 -> 13.80, a change of +6.29 (95% interval on the change +5.94 to +6.63; higher is better)",
+      "say": "damage @T10: 7.24 -> 13.67, a change of +6.43 (95% interval on the change +6.08 to +6.78; higher is better)",
       "read": "as expected",
-      "text": "claim 'damage dealt' (expects better): damage @T10: 7.51 -> 13.80, a change of +6.29 (95% interval on the change +5.94 to +6.63; higher is better); the goldfish read it better, as expected"
+      "text": "claim 'damage dealt' (expects better): damage @T10: 7.24 -> 13.67, a change of +6.43 (95% interval on the change +6.08 to +6.78; higher is better); the goldfish read it better, as expected"
     },
     {
-      "id": "N-44658336-04",
+      "id": "N-e082882d-04",
       "kind": "claim",
       "name": "the table draws for us",
       "expect": "better",
       "row": "extra cards by T8",
       "unit": "mean",
       "better_is": "higher",
-      "champion": 8.3945,
-      "branch": 11.2439,
-      "delta": 2.8494,
+      "champion": 7.6564,
+      "branch": 10.4781,
+      "delta": 2.8217,
       "ci95": [
-        2.5377,
-        3.1611
+        2.5118,
+        3.1316
       ],
-      "mde": 0.4456,
+      "mde": 0.443,
       "verdict": "better",
       "series": "steam.extra_cards_by_turn",
       "turn": 8,
-      "say": "extra cards by T8: 8.39 -> 11.24, a change of +2.85 (95% interval on the change +2.54 to +3.16; higher is better)",
+      "say": "extra cards by T8: 7.66 -> 10.48, a change of +2.82 (95% interval on the change +2.51 to +3.13; higher is better)",
       "read": "as expected",
-      "text": "claim 'the table draws for us' (expects better): extra cards by T8: 8.39 -> 11.24, a change of +2.85 (95% interval on the change +2.54 to +3.16; higher is better); the goldfish read it better, as expected"
+      "text": "claim 'the table draws for us' (expects better): extra cards by T8: 7.66 -> 10.48, a change of +2.82 (95% interval on the change +2.51 to +3.13; higher is better); the goldfish read it better, as expected"
     },
     {
-      "id": "N-44658336-05",
+      "id": "N-e082882d-05",
       "kind": "claim",
       "name": "Approach still converts",
       "expect": "hold",
       "row": "route wins once set up: Approach ready",
       "unit": "rate",
       "better_is": "higher",
-      "champion": 0.7649,
-      "branch": 0.6454,
-      "delta": -0.1195,
+      "champion": 0.7248,
+      "branch": 0.5957,
+      "delta": -0.1291,
       "ci95": [
-        -0.1396,
-        -0.0992
+        -0.1505,
+        -0.1074
       ],
-      "mde": 0.0304,
+      "mde": 0.032,
       "verdict": "worse",
-      "say": "route wins once set up: Approach ready: 76.5% -> 64.5%, a change of -11.9 pts (95% interval on the change -14.0 pts to -9.9 pts; higher is better)",
+      "say": "route wins once set up: Approach ready: 72.5% -> 59.6%, a change of -12.9 pts (95% interval on the change -15.0 pts to -10.7 pts; higher is better)",
       "read": "against",
-      "text": "claim 'Approach still converts' (expects hold): route wins once set up: Approach ready: 76.5% -> 64.5%, a change of -11.9 pts (95% interval on the change -14.0 pts to -9.9 pts; higher is better); the goldfish read it worse, against"
+      "text": "claim 'Approach still converts' (expects hold): route wins once set up: Approach ready: 72.5% -> 59.6%, a change of -12.9 pts (95% interval on the change -15.0 pts to -10.7 pts; higher is better); the goldfish read it worse, against"
     },
     {
-      "id": "N-44658336-06",
+      "id": "N-e082882d-06",
       "kind": "kpi",
       "tier": "primary",
       "name": "the gate: Heliod out and flipped",
       "row": "the deck's own gate",
       "unit": "rate",
       "better_is": "higher",
-      "champion": 0.7638,
-      "branch": 0.7332,
-      "delta": -0.0306,
+      "champion": 0.7541,
+      "branch": 0.7221,
+      "delta": -0.032,
       "ci95": [
-        -0.0344,
-        -0.0268
+        -0.0358,
+        -0.0282
       ],
       "mde": 0.0054,
       "verdict": "worse",
-      "say": "the deck's own gate: 76.4% -> 73.3%, a change of -3.1 pts (95% interval on the change -3.4 pts to -2.7 pts; higher is better)",
-      "text": "primary KPI 'the gate: Heliod out and flipped': the deck's own gate: 76.4% -> 73.3%, a change of -3.1 pts (95% interval on the change -3.4 pts to -2.7 pts; higher is better); read worse"
+      "say": "the deck's own gate: 75.4% -> 72.2%, a change of -3.2 pts (95% interval on the change -3.6 pts to -2.8 pts; higher is better)",
+      "text": "primary KPI 'the gate: Heliod out and flipped': the deck's own gate: 75.4% -> 72.2%, a change of -3.2 pts (95% interval on the change -3.6 pts to -2.8 pts; higher is better); read worse"
     },
     {
-      "id": "N-44658336-07",
+      "id": "N-e082882d-07",
       "kind": "kpi",
       "tier": "secondary",
       "name": "set up: Approach ready",
       "row": "route set up: Approach ready",
       "unit": "rate",
       "better_is": "higher",
-      "champion": 0.4984,
-      "branch": 0.5304,
-      "delta": 0.032,
+      "champion": 0.4755,
+      "branch": 0.5114,
+      "delta": 0.0359,
       "ci95": [
-        0.016,
-        0.048
+        0.0198,
+        0.052
       ],
-      "mde": 0.0231,
+      "mde": 0.0233,
       "verdict": "better",
-      "say": "route set up: Approach ready: 49.8% -> 53.0%, a change of +3.2 pts (95% interval on the change +1.6 pts to +4.8 pts; higher is better)",
-      "text": "secondary KPI 'set up: Approach ready': route set up: Approach ready: 49.8% -> 53.0%, a change of +3.2 pts (95% interval on the change +1.6 pts to +4.8 pts; higher is better); read better"
+      "say": "route set up: Approach ready: 47.5% -> 51.1%, a change of +3.6 pts (95% interval on the change +2.0 pts to +5.2 pts; higher is better)",
+      "text": "secondary KPI 'set up: Approach ready': route set up: Approach ready: 47.5% -> 51.1%, a change of +3.6 pts (95% interval on the change +2.0 pts to +5.2 pts; higher is better); read better"
     },
     {
-      "id": "N-44658336-08",
+      "id": "N-e082882d-08",
       "kind": "kpi",
       "tier": "secondary",
       "name": "set up: board",
       "row": "route set up: board",
       "unit": "rate",
       "better_is": "higher",
-      "champion": 0.1215,
-      "branch": 0.2863,
-      "delta": 0.1648,
+      "champion": 0.1167,
+      "branch": 0.2804,
+      "delta": 0.1637,
       "ci95": [
-        0.1521,
-        0.1774
+        0.1511,
+        0.1764
       ],
       "mde": 0.0209,
       "verdict": "better",
-      "say": "route set up: board: 12.2% -> 28.6%, a change of +16.5 pts (95% interval on the change +15.2 pts to +17.7 pts; higher is better)",
-      "text": "secondary KPI 'set up: board': route set up: board: 12.2% -> 28.6%, a change of +16.5 pts (95% interval on the change +15.2 pts to +17.7 pts; higher is better); read better"
+      "say": "route set up: board: 11.7% -> 28.0%, a change of +16.4 pts (95% interval on the change +15.1 pts to +17.6 pts; higher is better)",
+      "text": "secondary KPI 'set up: board': route set up: board: 11.7% -> 28.0%, a change of +16.4 pts (95% interval on the change +15.1 pts to +17.6 pts; higher is better); read better"
     },
     {
-      "id": "N-44658336-09",
+      "id": "N-e082882d-09",
       "kind": "kpi",
       "tier": "secondary",
       "name": "set up: discount pop-off",
       "row": "route set up: discount pop-off",
       "unit": "rate",
       "better_is": "higher",
-      "champion": 0.5418,
-      "branch": 0.6251,
-      "delta": 0.0833,
+      "champion": 0.5273,
+      "branch": 0.6097,
+      "delta": 0.0824,
       "ci95": [
-        0.0675,
-        0.099
+        0.0665,
+        0.0984
       ],
-      "mde": 0.0226,
+      "mde": 0.0228,
       "verdict": "better",
-      "say": "route set up: discount pop-off: 54.2% -> 62.5%, a change of +8.3 pts (95% interval on the change +6.8 pts to +9.9 pts; higher is better)",
-      "text": "secondary KPI 'set up: discount pop-off': route set up: discount pop-off: 54.2% -> 62.5%, a change of +8.3 pts (95% interval on the change +6.8 pts to +9.9 pts; higher is better); read better"
+      "say": "route set up: discount pop-off: 52.7% -> 61.0%, a change of +8.2 pts (95% interval on the change +6.7 pts to +9.8 pts; higher is better)",
+      "text": "secondary KPI 'set up: discount pop-off': route set up: discount pop-off: 52.7% -> 61.0%, a change of +8.2 pts (95% interval on the change +6.7 pts to +9.8 pts; higher is better); read better"
     },
     {
-      "id": "N-44658336-10",
+      "id": "N-e082882d-10",
       "kind": "kpi",
       "tier": "secondary",
       "name": "set up: drain",
       "row": "route set up: drain",
       "unit": "rate",
       "better_is": "higher",
-      "champion": 0.2713,
-      "branch": 0.2949,
-      "delta": 0.0236,
+      "champion": 0.2594,
+      "branch": 0.2822,
+      "delta": 0.0228,
       "ci95": [
-        0.0092,
-        0.038
+        0.0085,
+        0.0372
       ],
-      "mde": 0.0211,
+      "mde": 0.021,
       "verdict": "better",
-      "say": "route set up: drain: 27.1% -> 29.5%, a change of +2.4 pts (95% interval on the change +0.9 pts to +3.8 pts; higher is better)",
-      "text": "secondary KPI 'set up: drain': route set up: drain: 27.1% -> 29.5%, a change of +2.4 pts (95% interval on the change +0.9 pts to +3.8 pts; higher is better); read better"
+      "say": "route set up: drain: 25.9% -> 28.2%, a change of +2.3 pts (95% interval on the change +0.9 pts to +3.7 pts; higher is better)",
+      "text": "secondary KPI 'set up: drain': route set up: drain: 25.9% -> 28.2%, a change of +2.3 pts (95% interval on the change +0.9 pts to +3.7 pts; higher is better); read better"
     },
     {
-      "id": "N-44658336-11",
+      "id": "N-e082882d-11",
       "kind": "guardrail",
       "row": "hand can act by T3",
       "unit": "rate",
@@ -267,47 +267,47 @@
       "text": "guardrail hand can act by T3: 98.0% -> 97.1%, a change of -0.8 pts (95% interval on the change -1.0 pts to -0.6 pts; higher is better); fell"
     },
     {
-      "id": "N-44658336-12",
+      "id": "N-e082882d-12",
       "kind": "guardrail",
       "row": "missed drop by T5",
       "unit": "rate",
       "better_is": "lower",
-      "champion": 0.4485,
-      "branch": 0.4651,
-      "delta": 0.0166,
+      "champion": 0.4688,
+      "branch": 0.4867,
+      "delta": 0.0179,
       "ci95": [
-        0.0135,
-        0.0197
+        0.0148,
+        0.021
       ],
       "mde": 0.0045,
       "verdict": "worse",
-      "say": "missed drop by T5: 44.9% -> 46.5%, a change of +1.7 pts (95% interval on the change +1.4 pts to +2.0 pts; lower is better)",
+      "say": "missed drop by T5: 46.9% -> 48.7%, a change of +1.8 pts (95% interval on the change +1.5 pts to +2.1 pts; lower is better)",
       "held": "fell",
-      "text": "guardrail missed drop by T5: 44.9% -> 46.5%, a change of +1.7 pts (95% interval on the change +1.4 pts to +2.0 pts; lower is better); fell"
+      "text": "guardrail missed drop by T5: 46.9% -> 48.7%, a change of +1.8 pts (95% interval on the change +1.5 pts to +2.1 pts; lower is better); fell"
     },
     {
-      "id": "N-44658336-13",
+      "id": "N-e082882d-13",
       "kind": "guardrail",
       "row": "interaction affordable @T6",
       "unit": "rate",
       "better_is": "higher",
-      "champion": 0.4009,
-      "branch": 0.4165,
-      "delta": 0.0156,
+      "champion": 0.406,
+      "branch": 0.4227,
+      "delta": 0.0167,
       "ci95": [
-        0.0014,
-        0.0298
+        0.0024,
+        0.0309
       ],
-      "mde": 0.0203,
+      "mde": 0.0204,
       "verdict": "noise",
       "series": "steam.castable_given_in_hand_by_turn",
       "turn": 6,
-      "say": "interaction affordable @T6: 40.1% -> 41.6%, a change of +1.6 pts (95% interval on the change +0.1 pts to +3.0 pts; higher is better)",
+      "say": "interaction affordable @T6: 40.6% -> 42.3%, a change of +1.7 pts (95% interval on the change +0.2 pts to +3.1 pts; higher is better)",
       "held": "held",
-      "text": "guardrail interaction affordable @T6: 40.1% -> 41.6%, a change of +1.6 pts (95% interval on the change +0.1 pts to +3.0 pts; higher is better); held"
+      "text": "guardrail interaction affordable @T6: 40.6% -> 42.3%, a change of +1.7 pts (95% interval on the change +0.2 pts to +3.1 pts; higher is better); held"
     },
     {
-      "id": "N-44658336-14",
+      "id": "N-e082882d-14",
       "kind": "guardrail",
       "row": "mulliganed",
       "unit": "rate",
@@ -326,167 +326,167 @@
       "text": "guardrail mulliganed: 23.1% -> 23.1%, a change of +0.0 pts (95% interval on the change +0.0 pts to +0.0 pts; lower is better); held"
     },
     {
-      "id": "N-44658336-15",
+      "id": "N-e082882d-15",
       "kind": "row",
       "row": "hoard @T10",
       "unit": "mean",
       "better_is": "higher",
-      "champion": 3.3381,
-      "branch": 1.3273,
-      "delta": -2.0108,
+      "champion": 3.7598,
+      "branch": 1.3205,
+      "delta": -2.4393,
       "ci95": [
-        -2.6462,
-        -1.3754
+        -3.561,
+        -1.3176
       ],
-      "mde": 0.9082,
+      "mde": 1.6034,
       "verdict": "worse",
       "series": "output.hoard_by_turn",
       "turn": 10,
-      "say": "hoard @T10: 3.34 -> 1.33, a change of -2.01 (95% interval on the change -2.65 to -1.38; higher is better)",
-      "text": "hoard @T10: 3.34 -> 1.33, a change of -2.01 (95% interval on the change -2.65 to -1.38; higher is better); read worse"
+      "say": "hoard @T10: 3.76 -> 1.32, a change of -2.44 (95% interval on the change -3.56 to -1.32; higher is better)",
+      "text": "hoard @T10: 3.76 -> 1.32, a change of -2.44 (95% interval on the change -3.56 to -1.32; higher is better); read worse"
     },
     {
-      "id": "N-44658336-16",
+      "id": "N-e082882d-16",
       "kind": "row",
       "row": "killed by T6",
       "unit": "rate",
       "better_is": "higher",
-      "champion": 0.0351,
-      "branch": 0.03,
+      "champion": 0.0296,
+      "branch": 0.0245,
       "delta": -0.0051,
       "ci95": [
-        -0.0082,
-        -0.002
+        -0.0081,
+        -0.0021
       ],
-      "mde": 0.0045,
+      "mde": 0.0043,
       "verdict": "worse",
       "series": "output.kill_by_turn",
       "turn": 6,
-      "say": "killed by T6: 3.5% -> 3.0%, a change of -0.5 pts (95% interval on the change -0.8 pts to -0.2 pts; higher is better)",
-      "text": "killed by T6: 3.5% -> 3.0%, a change of -0.5 pts (95% interval on the change -0.8 pts to -0.2 pts; higher is better); read worse"
+      "say": "killed by T6: 3.0% -> 2.5%, a change of -0.5 pts (95% interval on the change -0.8 pts to -0.2 pts; higher is better)",
+      "text": "killed by T6: 3.0% -> 2.5%, a change of -0.5 pts (95% interval on the change -0.8 pts to -0.2 pts; higher is better); read worse"
     },
     {
-      "id": "N-44658336-17",
+      "id": "N-e082882d-17",
       "kind": "row",
       "row": "killed by T10",
       "unit": "rate",
       "better_is": "higher",
-      "champion": 0.6788,
-      "branch": 0.6924,
-      "delta": 0.0136,
+      "champion": 0.6316,
+      "branch": 0.649,
+      "delta": 0.0174,
       "ci95": [
-        0.0059,
-        0.0213
+        0.0094,
+        0.0254
       ],
-      "mde": 0.011,
+      "mde": 0.0114,
       "verdict": "better",
       "series": "output.kill_by_turn",
       "turn": 10,
-      "say": "killed by T10: 67.9% -> 69.2%, a change of +1.4 pts (95% interval on the change +0.6 pts to +2.1 pts; higher is better)",
-      "text": "killed by T10: 67.9% -> 69.2%, a change of +1.4 pts (95% interval on the change +0.6 pts to +2.1 pts; higher is better); read better"
+      "say": "killed by T10: 63.2% -> 64.9%, a change of +1.7 pts (95% interval on the change +0.9 pts to +2.5 pts; higher is better)",
+      "text": "killed by T10: 63.2% -> 64.9%, a change of +1.7 pts (95% interval on the change +0.9 pts to +2.5 pts; higher is better); read better"
     },
     {
-      "id": "N-44658336-18",
+      "id": "N-e082882d-18",
       "kind": "row",
       "row": "finisher wheel by T8",
       "unit": "rate",
       "better_is": "higher",
-      "champion": 0.0494,
+      "champion": 0.0482,
       "branch": 0.0,
-      "delta": -0.0494,
+      "delta": -0.0482,
       "ci95": [
-        -0.0536,
-        -0.0452
+        -0.0524,
+        -0.044
       ],
-      "mde": 0.0061,
+      "mde": 0.006,
       "verdict": "worse",
       "series": "wheels.finisher_by_turn",
       "turn": 8,
-      "say": "finisher wheel by T8: 4.9% -> 0.0%, a change of -4.9 pts (95% interval on the change -5.4 pts to -4.5 pts; higher is better)",
-      "text": "finisher wheel by T8: 4.9% -> 0.0%, a change of -4.9 pts (95% interval on the change -5.4 pts to -4.5 pts; higher is better); read worse"
+      "say": "finisher wheel by T8: 4.8% -> 0.0%, a change of -4.8 pts (95% interval on the change -5.2 pts to -4.4 pts; higher is better)",
+      "text": "finisher wheel by T8: 4.8% -> 0.0%, a change of -4.8 pts (95% interval on the change -5.2 pts to -4.4 pts; higher is better); read worse"
     },
     {
-      "id": "N-44658336-19",
+      "id": "N-e082882d-19",
       "kind": "row",
       "row": "wheels cast by T10",
       "unit": "mean",
       "better_is": "higher",
-      "champion": 0.1653,
+      "champion": 0.1617,
       "branch": 0.0,
-      "delta": -0.1653,
+      "delta": -0.1617,
       "ci95": [
-        -0.1726,
-        -0.158
+        -0.1689,
+        -0.1545
       ],
-      "mde": 0.0104,
+      "mde": 0.0103,
       "verdict": "worse",
       "series": "wheels.wheels_cast_by_turn",
       "turn": 10,
-      "say": "wheels cast by T10: 0.17 -> 0.00, a change of -0.17 (95% interval on the change -0.17 to -0.16; higher is better)",
-      "text": "wheels cast by T10: 0.17 -> 0.00, a change of -0.17 (95% interval on the change -0.17 to -0.16; higher is better); read worse"
+      "say": "wheels cast by T10: 0.16 -> 0.00, a change of -0.16 (95% interval on the change -0.17 to -0.15; higher is better)",
+      "text": "wheels cast by T10: 0.16 -> 0.00, a change of -0.16 (95% interval on the change -0.17 to -0.15; higher is better); read worse"
     },
     {
-      "id": "N-44658336-20",
+      "id": "N-e082882d-20",
       "kind": "row",
       "row": "dead wheels in hand @T5",
       "unit": "mean",
       "better_is": "lower",
-      "champion": 0.0712,
+      "champion": 0.0682,
       "branch": 0.0,
-      "delta": -0.0712,
+      "delta": -0.0682,
       "ci95": [
-        -0.0762,
-        -0.0662
+        -0.0731,
+        -0.0633
       ],
-      "mde": 0.0072,
+      "mde": 0.0071,
       "verdict": "better",
       "series": "wheels.dead_in_hand_by_turn",
       "turn": 5,
-      "say": "dead wheels in hand @T5: 0.07 -> 0.00, a change of -0.07 (95% interval on the change -0.08 to -0.07; lower is better)",
-      "text": "dead wheels in hand @T5: 0.07 -> 0.00, a change of -0.07 (95% interval on the change -0.08 to -0.07; lower is better); read better"
+      "say": "dead wheels in hand @T5: 0.07 -> 0.00, a change of -0.07 (95% interval on the change -0.07 to -0.06; lower is better)",
+      "text": "dead wheels in hand @T5: 0.07 -> 0.00, a change of -0.07 (95% interval on the change -0.07 to -0.06; lower is better); read better"
     },
     {
-      "id": "N-44658336-21",
+      "id": "N-e082882d-21",
       "kind": "row",
       "row": "cards handed to each opponent by T8",
       "unit": "mean",
       "better_is": "lower",
-      "champion": 1.4459,
-      "branch": 0.8863,
-      "delta": -0.5596,
+      "champion": 1.4677,
+      "branch": 0.8952,
+      "delta": -0.5725,
       "ci95": [
-        -0.6222,
-        -0.497
+        -0.6367,
+        -0.5083
       ],
-      "mde": 0.0895,
+      "mde": 0.0918,
       "verdict": "better",
       "series": "wheels.opponent_cards_given_by_turn",
       "turn": 8,
-      "say": "cards handed to each opponent by T8: 1.45 -> 0.89, a change of -0.56 (95% interval on the change -0.62 to -0.50; lower is better)",
-      "text": "cards handed to each opponent by T8: 1.45 -> 0.89, a change of -0.56 (95% interval on the change -0.62 to -0.50; lower is better); read better"
+      "say": "cards handed to each opponent by T8: 1.47 -> 0.90, a change of -0.57 (95% interval on the change -0.64 to -0.51; lower is better)",
+      "text": "cards handed to each opponent by T8: 1.47 -> 0.90, a change of -0.57 (95% interval on the change -0.64 to -0.51; lower is better); read better"
     },
     {
-      "id": "N-44658336-22",
+      "id": "N-e082882d-22",
       "kind": "row",
       "row": "cards seen by T5",
       "unit": "mean",
       "better_is": "higher",
-      "champion": 13.2141,
-      "branch": 12.9819,
-      "delta": -0.2322,
+      "champion": 12.9374,
+      "branch": 12.7115,
+      "delta": -0.2259,
       "ci95": [
-        -0.2672,
-        -0.1972
+        -0.2607,
+        -0.1911
       ],
-      "mde": 0.05,
+      "mde": 0.0497,
       "verdict": "worse",
       "series": "wheels.cards_seen_by_turn",
       "turn": 5,
-      "say": "cards seen by T5: 13.21 -> 12.98, a change of -0.23 (95% interval on the change -0.27 to -0.20; higher is better)",
-      "text": "cards seen by T5: 13.21 -> 12.98, a change of -0.23 (95% interval on the change -0.27 to -0.20; higher is better); read worse"
+      "say": "cards seen by T5: 12.94 -> 12.71, a change of -0.23 (95% interval on the change -0.26 to -0.19; higher is better)",
+      "text": "cards seen by T5: 12.94 -> 12.71, a change of -0.23 (95% interval on the change -0.26 to -0.19; higher is better); read worse"
     },
     {
-      "id": "N-44658336-23",
+      "id": "N-e082882d-23",
       "kind": "no_call",
       "rows": [
         "hoard @T6",
@@ -495,136 +495,136 @@
       "text": "smaller than this run can resolve (not the same as no change): hoard @T6, stall, 2 in a row"
     },
     {
-      "id": "N-44658336-24",
+      "id": "N-e082882d-24",
       "kind": "sets_up",
       "win": "killed by T7",
       "turn": 7,
       "champion": {
         "cleared": {
           "ci95": [
-            0.1275,
-            0.1428
+            0.1071,
+            0.1214
           ],
-          "n": 7638,
-          "rate": 0.135
+          "n": 7541,
+          "rate": 0.114
         },
         "missed": {
           "ci95": [
-            0.0254,
-            0.0396
+            0.0201,
+            0.0326
           ],
-          "n": 2362,
-          "rate": 0.0318
+          "n": 2459,
+          "rate": 0.0256
         }
       },
       "branch": {
         "cleared": {
           "ci95": [
-            0.1287,
-            0.1444
+            0.1079,
+            0.1226
           ],
-          "n": 7332,
-          "rate": 0.1364
+          "n": 7221,
+          "rate": 0.1151
         },
         "missed": {
           "ci95": [
-            0.0285,
-            0.0425
+            0.0209,
+            0.0329
           ],
-          "n": 2668,
-          "rate": 0.0349
+          "n": 2779,
+          "rate": 0.0263
         }
       },
-      "text": "the deck's gate and killed by T7: when cleared 13.5% -> 13.6%, when missed 3.2% -> 3.5%; games that cleared it 7638 -> 7332 of 10000. Two kinds of game, not an effect"
+      "text": "the deck's gate and killed by T7: when cleared 11.4% -> 11.5%, when missed 2.6% -> 2.6%; games that cleared it 7541 -> 7221 of 10000. Two kinds of game, not an effect"
     },
     {
-      "id": "N-44658336-25",
+      "id": "N-e082882d-25",
       "kind": "sets_up",
       "win": "killed by T8",
       "turn": 8,
       "champion": {
         "cleared": {
           "ci95": [
-            0.3193,
-            0.3404
+            0.2794,
+            0.2998
           ],
-          "n": 7638,
-          "rate": 0.3298
+          "n": 7541,
+          "rate": 0.2895
         },
         "missed": {
           "ci95": [
-            0.1194,
-            0.1468
+            0.0961,
+            0.1206
           ],
-          "n": 2362,
-          "rate": 0.1325
+          "n": 2459,
+          "rate": 0.1078
         }
       },
       "branch": {
         "cleared": {
           "ci95": [
-            0.3176,
-            0.3391
+            0.2779,
+            0.2987
           ],
-          "n": 7332,
-          "rate": 0.3283
+          "n": 7221,
+          "rate": 0.2882
         },
         "missed": {
           "ci95": [
-            0.1211,
-            0.1469
+            0.1024,
+            0.1261
           ],
-          "n": 2668,
-          "rate": 0.1334
+          "n": 2779,
+          "rate": 0.1137
         }
       },
-      "text": "the deck's gate and killed by T8: when cleared 33.0% -> 32.8%, when missed 13.2% -> 13.3%; games that cleared it 7638 -> 7332 of 10000. Two kinds of game, not an effect"
+      "text": "the deck's gate and killed by T8: when cleared 28.9% -> 28.8%, when missed 10.8% -> 11.4%; games that cleared it 7541 -> 7221 of 10000. Two kinds of game, not an effect"
     },
     {
-      "id": "N-44658336-26",
+      "id": "N-e082882d-26",
       "kind": "sets_up",
       "win": "killed by T10",
       "turn": 10,
       "champion": {
         "cleared": {
           "ci95": [
-            0.721,
-            0.7409
+            0.6739,
+            0.6949
           ],
-          "n": 7638,
-          "rate": 0.7311
+          "n": 7541,
+          "rate": 0.6845
         },
         "missed": {
           "ci95": [
-            0.4896,
-            0.5299
+            0.4496,
+            0.4891
           ],
-          "n": 2362,
-          "rate": 0.5097
+          "n": 2459,
+          "rate": 0.4693
         }
       },
       "branch": {
         "cleared": {
           "ci95": [
-            0.7523,
-            0.7717
+            0.7099,
+            0.7306
           ],
-          "n": 7332,
-          "rate": 0.7621
+          "n": 7221,
+          "rate": 0.7204
         },
         "missed": {
           "ci95": [
-            0.4818,
-            0.5197
+            0.445,
+            0.4821
           ],
-          "n": 2668,
-          "rate": 0.5007
+          "n": 2779,
+          "rate": 0.4635
         }
       },
-      "text": "the deck's gate and killed by T10: when cleared 73.1% -> 76.2%, when missed 51.0% -> 50.1%; games that cleared it 7638 -> 7332 of 10000. Two kinds of game, not an effect"
+      "text": "the deck's gate and killed by T10: when cleared 68.5% -> 72.0%, when missed 46.9% -> 46.4%; games that cleared it 7541 -> 7221 of 10000. Two kinds of game, not an effect"
     },
     {
-      "id": "N-44658336-27",
+      "id": "N-e082882d-27",
       "kind": "coverage",
       "named": 18,
       "seen": 13,
@@ -644,7 +644,7 @@
       "text": "the goldfish sees 13 of 18 cards that moved (partly: Palace Jailer, Displacer Kitten); dark (a channel is off): Glen Elendra Archmage, Wurmcoil Engine; invisible: Council's Judgment, Ghostly Prison, Supreme Verdict"
     },
     {
-      "id": "N-44658336-28",
+      "id": "N-e082882d-28",
       "kind": "blind_spot",
       "cards": [
         "Glen Elendra Archmage"
@@ -653,7 +653,7 @@
       "text": "Glen Elendra Archmage: the goldfish has no opponents, so a counterspell has nothing to counter and reads as a dead card"
     },
     {
-      "id": "N-44658336-29",
+      "id": "N-e082882d-29",
       "kind": "blind_spot",
       "cards": [
         "Tempt with Bunnies"
@@ -662,7 +662,7 @@
       "text": "Tempt with Bunnies: this card's draw is not one of the shapes the model reads — see `meta.draw_not_modelled` for what it does instead"
     },
     {
-      "id": "N-44658336-30",
+      "id": "N-e082882d-30",
       "kind": "blind_spot",
       "cards": [
         "Soul-Guide Lantern"
@@ -671,7 +671,7 @@
       "text": "Soul-Guide Lantern: there is no opponent to hate out"
     },
     {
-      "id": "N-44658336-31",
+      "id": "N-e082882d-31",
       "kind": "blind_spot",
       "cards": [
         "Palace Jailer",
@@ -681,7 +681,7 @@
       "text": "Palace Jailer, Supreme Verdict: the goldfish has no opponents, so a removal spell has nothing to remove and reads as a dead card"
     },
     {
-      "id": "N-44658336-32",
+      "id": "N-e082882d-32",
       "kind": "bracket",
       "deck_floor": 4,
       "deck_floor_name": "High-Power",
@@ -698,7 +698,7 @@
       "text": "bracket floor 4 (High-Power) -> 3 (Clash), target 3; Game Changers: Mystical Tutor, Rhystic Study, Smothering Tithe"
     },
     {
-      "id": "N-44658336-33",
+      "id": "N-e082882d-33",
       "kind": "swaps",
       "count": 9,
       "pairs": [
@@ -715,7 +715,7 @@
       "text": "9 swaps: Displacer Kitten -> Alandra, Sky Dreamer; Supreme Verdict -> Consecrated Sphinx; Fellwar Stone -> Council's Judgment; Dig Through Time -> Cut a Deal; Soul-Guide Lantern -> Glen Elendra Archmage; Ghostly Prison -> Palace Jailer; Scroll Rack -> Tempt with Bunnies; Windfall -> Wheel and Deal; Bard, King of Dale -> Wurmcoil Engine"
     },
     {
-      "id": "N-44658336-34",
+      "id": "N-e082882d-34",
       "kind": "pile",
       "size": 24,
       "by_verdict": {
@@ -726,7 +726,7 @@
       "text": "the pile: 24 cards (9 better, 13 situational, 2 worse)"
     }
   ],
-  "findings_sha256": "9300d91a4ab4c4f671c7cd0ac0729a68a5d0c7174394eca959d49cbd0bbd2f6f",
+  "findings_sha256": "b42a507b600b4568a87c717ed0147cdd6d211b405d132128a3402633e1de4e6d",
   "prose": {
     "headline": "Down from bracket 4 to Clash, it gains board, damage and table draws, but Heliod reaches his gate less often; the politics go unseen.",
     "headline_cites": [

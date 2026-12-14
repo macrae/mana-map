@@ -17,7 +17,9 @@
     "of": 19,
     "stale": [],
     "older_model": [],
-    "invalid": [],
+    "invalid": [
+      "diagnosis.json"
+    ],
     "verified": true,
     "missing": [
       "brief"
@@ -877,48 +879,48 @@
         "headline": [
           {
             "measure": "damage @T10",
-            "delta": 6.2883,
+            "delta": 6.4261,
             "ci95_diff": [
-              5.9434,
-              6.6332
+              6.0769,
+              6.7753
             ],
-            "mde": 0.493,
+            "mde": 0.4992,
             "verdict": "better",
             "unit": "mean",
             "better_is": "higher"
           },
           {
             "measure": "killed by T10",
-            "delta": 0.0136,
+            "delta": 0.0174,
             "ci95_diff": [
-              0.0059,
-              0.0213
+              0.0094,
+              0.0254
             ],
-            "mde": 0.011,
+            "mde": 0.0114,
             "verdict": "better",
             "unit": "rate",
             "better_is": "higher"
           },
           {
             "measure": "board power @T6",
-            "delta": 0.6214,
+            "delta": 0.6247,
             "ci95_diff": [
-              0.5622,
-              0.6806
+              0.5657,
+              0.6837
             ],
-            "mde": 0.0846,
+            "mde": 0.0843,
             "verdict": "better",
             "unit": "mean",
             "better_is": "higher"
           },
           {
             "measure": "extra cards by T8",
-            "delta": 2.8494,
+            "delta": 2.8217,
             "ci95_diff": [
-              2.5377,
-              3.1611
+              2.5118,
+              3.1316
             ],
-            "mde": 0.4456,
+            "mde": 0.443,
             "verdict": "better",
             "unit": "mean",
             "better_is": "higher"
@@ -4213,10 +4215,10 @@
       "turn": null,
       "better_is": "higher",
       "unit": "rate",
-      "rate": 0.7638,
+      "rate": 0.7541,
       "ci95": [
-        0.7554,
-        0.772
+        0.7456,
+        0.7624
       ],
       "n": 10000
     },
@@ -4226,12 +4228,12 @@
       "turn": "setup",
       "better_is": "higher",
       "unit": "rate",
-      "rate": 0.4984,
+      "rate": 0.4755,
       "ci95": [
-        0.4872,
-        0.5096
+        0.4643,
+        0.4868
       ],
-      "n": 7638
+      "n": 7541
     },
     "stale_model": false,
     "stale_list": false
@@ -4251,50 +4253,50 @@
     "stall": {
       "by_turn": {
         "1": {
-          "rate": 0.5352,
+          "rate": 0.5003,
           "ci95": [
-            0.5254,
-            0.545
+            0.4905,
+            0.5101
           ],
           "n": 10000
         },
         "2": {
-          "rate": 0.1024,
+          "rate": 0.0955,
           "ci95": [
-            0.0966,
-            0.1085
+            0.0899,
+            0.1014
           ],
           "n": 10000
         },
         "3": {
-          "rate": 0.0212,
+          "rate": 0.02,
           "ci95": [
-            0.0186,
-            0.0242
+            0.0174,
+            0.0229
           ],
           "n": 10000
         },
         "4": {
-          "rate": 0.0053,
+          "rate": 0.005,
           "ci95": [
-            0.0041,
-            0.0069
+            0.0038,
+            0.0066
           ],
           "n": 10000
         },
         "5": {
-          "rate": 0.0032,
+          "rate": 0.0031,
           "ci95": [
-            0.0023,
-            0.0045
+            0.0022,
+            0.0044
           ],
           "n": 10000
         },
         "6": {
-          "rate": 0.0032,
+          "rate": 0.003,
           "ci95": [
-            0.0023,
-            0.0045
+            0.0021,
+            0.0043
           ],
           "n": 10000
         },
@@ -4323,36 +4325,36 @@
           "n": 10000
         },
         "10": {
-          "rate": 0.0048,
+          "rate": 0.005,
           "ci95": [
-            0.0036,
-            0.0064
+            0.0038,
+            0.0066
           ],
           "n": 10000
         }
       },
       "two_in_a_row": {
-        "rate": 0.0212,
+        "rate": 0.0203,
         "ci95": [
-          0.0186,
-          0.0242
+          0.0177,
+          0.0233
         ],
         "n": 10000
       },
       "fleet": "below the fleet median",
       "from_turn": 2,
       "cause": {
-        "stall_turns": 1506,
-        "hand_empty": 68,
-        "mana_short": 1438
+        "stall_turns": 1421,
+        "hand_empty": 65,
+        "mana_short": 1356
       },
       "late": {
         "from_turn": 7,
-        "stall_turns": 153,
-        "hand_empty": 64,
-        "mana_short": 89,
+        "stall_turns": 155,
+        "hand_empty": 61,
+        "mana_short": 94,
         "stall_rate": {
-          "rate": 0.0038,
+          "rate": 0.0039,
           "ci95": [
             0.0033,
             0.0045
@@ -4360,50 +4362,50 @@
           "n": 40000
         },
         "vs_floor": {
-          "from_turn": 5,
-          "floor_rate": 0.0032,
-          "diff": 0.0006,
+          "from_turn": 6,
+          "floor_rate": 0.003,
+          "diff": 0.0009,
           "ci95": [
-            -0.0008,
-            0.0018
+            -0.0005,
+            0.002
           ],
           "excludes_zero": false
         },
         "hand_size": {
           "7": {
-            "rate": 7.0357,
+            "rate": 6.8077,
             "ci95": [
-              6.9521,
-              7.1193
+              6.7278,
+              6.8876
             ],
-            "sd": 4.2673,
+            "sd": 4.0745,
             "n": 10000
           },
           "8": {
-            "rate": 8.5282,
+            "rate": 8.2432,
             "ci95": [
-              8.385,
-              8.6714
+              8.1008,
+              8.3856
             ],
-            "sd": 7.3086,
+            "sd": 7.2663,
             "n": 10000
           },
           "9": {
-            "rate": 10.8056,
+            "rate": 10.3484,
             "ci95": [
-              10.5982,
-              11.013
+              10.146,
+              10.5508
             ],
-            "sd": 10.5801,
+            "sd": 10.327,
             "n": 10000
           },
           "10": {
-            "rate": 13.6528,
+            "rate": 12.9878,
             "ci95": [
-              13.3949,
-              13.9107
+              12.7358,
+              13.2398
             ],
-            "sd": 13.16,
+            "sd": 12.8571,
             "n": 10000
           }
         },
@@ -4413,14 +4415,14 @@
     },
     "mana": {
       "missed_land_drop_by_five": {
-        "rate": 0.4485,
+        "rate": 0.4688,
         "ci95": [
-          0.4388,
-          0.4583
+          0.459,
+          0.4786
         ],
         "n": 10000
       },
-      "missed_land_drop_rate": 0.228,
+      "missed_land_drop_rate": 0.2425,
       "mulliganed": {
         "rate": 0.2309,
         "ci95": [
@@ -4432,18 +4434,18 @@
       "mean_mana_by_turn": {
         "1": 0.999,
         "2": 2.144,
-        "3": 3.285,
-        "4": 4.172,
-        "5": 4.882,
-        "6": 5.566,
-        "7": 6.315,
-        "8": 7.136,
-        "9": 8.028,
-        "10": 9.064
+        "3": 3.277,
+        "4": 4.149,
+        "5": 4.842,
+        "6": 5.508,
+        "7": 6.235,
+        "8": 7.032,
+        "9": 7.89,
+        "10": 8.876
       },
-      "fleet": "below the fleet median",
+      "fleet": "above the fleet median",
       "correlated": "missed-drop-by-five, the all-turn drop rate and the mulligan rate move together across the fleet (r = +0.96 to +0.99): they are one measurement seen three ways, all driven by land count. Read them as one signal.",
-      "mana_stdev_turn_five": 1.0989
+      "mana_stdev_turn_five": 1.1104
     },
     "decklist_sha256": "af955bed48de85e0ef83e88b102edba4eb6ee759eca13a1cf47c9b9cac13c37a"
   },
@@ -4640,7 +4642,7 @@
       "title": "Goldfish",
       "facts": {
         "commander_by_t6": {
-          "value": 92,
+          "value": 91,
           "tier": "data",
           "weight": "headline",
           "definition": "share of seeded games where the commander was CAST by turn six — cast, not drawn",
@@ -4658,7 +4660,7 @@
           "source": "goldfish_metrics.json"
         },
         "commander_mean_turn": {
-          "value": 4.226,
+          "value": 4.256,
           "tier": "data",
           "weight": "body",
           "definition": "mean turn the commander is first cast",
@@ -4666,7 +4668,7 @@
           "source": "goldfish_metrics.json"
         },
         "target:Table draw engine online (opponents are drawing)": {
-          "value": 73,
+          "value": 72,
           "tier": "data",
           "weight": "body",
           "definition": "share of games assembling 'Table draw engine online (opponents are drawing)' by turn six",
@@ -4674,7 +4676,7 @@
           "source": "goldfish_metrics.json"
         },
         "target:Heliod plus the mana to flip him ({3}{U/P} on top of {2}{W}{W})": {
-          "value": 54,
+          "value": 53,
           "tier": "data",
           "weight": "body",
           "definition": "share of games assembling 'Heliod plus the mana to flip him ({3}{U/P} on top of {2}{W}{W})' by turn six",
@@ -4682,7 +4684,7 @@
           "source": "goldfish_metrics.json"
         },
         "target:Psychosis Crawler or Scrawling Crawler drawn (a body that scales with our own draw, and drains beside it)": {
-          "value": 28,
+          "value": 27,
           "tier": "data",
           "weight": "body",
           "definition": "share of games assembling 'Psychosis Crawler or Scrawling Crawler drawn (a body that scales with our own draw, and drains beside it)' by turn six",
@@ -4690,7 +4692,7 @@
           "source": "goldfish_metrics.json"
         },
         "target:Table draw engine plus a draw-triggered drain, both drawn": {
-          "value": 19,
+          "value": 18,
           "tier": "data",
           "weight": "body",
           "definition": "share of games assembling 'Table draw engine plus a draw-triggered drain, both drawn' by turn six",
@@ -4698,7 +4700,7 @@
           "source": "goldfish_metrics.json"
         },
         "target:Heliod down with an asymmetric card engine": {
-          "value": 56,
+          "value": 54,
           "tier": "data",
           "weight": "body",
           "definition": "share of games assembling 'Heliod down with an asymmetric card engine' by turn six",
@@ -4706,7 +4708,7 @@
           "source": "goldfish_metrics.json"
         },
         "target:Free or cheap interaction held": {
-          "value": 74,
+          "value": 73,
           "tier": "data",
           "weight": "body",
           "definition": "share of games assembling 'Free or cheap interaction held' by turn six",
@@ -4714,7 +4716,7 @@
           "source": "goldfish_metrics.json"
         },
         "target:An X-spell finisher drawn (the mana sink the discount pays for)": {
-          "value": 61,
+          "value": 60,
           "tier": "data",
           "weight": "body",
           "definition": "share of games assembling 'An X-spell finisher drawn (the mana sink the discount pays for)' by turn six",
@@ -4722,7 +4724,7 @@
           "source": "goldfish_metrics.json"
         },
         "target:Win condition access (Approach, or a tutor that can actually find a sorcery)": {
-          "value": 57,
+          "value": 56,
           "tier": "data",
           "weight": "body",
           "definition": "share of games assembling 'Win condition access (Approach, or a tutor that can actually find a sorcery)' by turn six",
@@ -4730,7 +4732,7 @@
           "source": "goldfish_metrics.json"
         },
         "target:Heliod protected, or a flash grant that does not need him": {
-          "value": 74,
+          "value": 73,
           "tier": "data",
           "weight": "body",
           "definition": "share of games assembling 'Heliod protected, or a flash grant that does not need him' by turn six",
@@ -4746,7 +4748,7 @@
           "source": "goldfish_metrics.json"
         },
         "target:A taxer down (attackers pay, flying or not)": {
-          "value": 28,
+          "value": 27,
           "tier": "data",
           "weight": "body",
           "definition": "share of games assembling 'A taxer down (attackers pay, flying or not)' by turn six",
@@ -4831,15 +4833,15 @@
         "mana_by_turn": {
           "value": {
             "1": 0.998,
-            "10": 9.052,
+            "10": 8.863,
             "2": 2.138,
-            "3": 3.272,
-            "4": 4.162,
-            "5": 4.889,
-            "6": 5.579,
-            "7": 6.314,
-            "8": 7.126,
-            "9": 8.016
+            "3": 3.264,
+            "4": 4.141,
+            "5": 4.851,
+            "6": 5.519,
+            "7": 6.233,
+            "8": 7.024,
+            "9": 7.884
           },
           "tier": "data",
           "weight": "detail",
@@ -4850,15 +4852,15 @@
         "land_drops_by_turn": {
           "value": {
             "1": 0.998,
-            "10": 0.757,
+            "10": 0.729,
             "2": 0.994,
-            "3": 0.896,
-            "4": 0.779,
-            "5": 0.681,
-            "6": 0.607,
-            "7": 0.625,
-            "8": 0.674,
-            "9": 0.714
+            "3": 0.89,
+            "4": 0.768,
+            "5": 0.665,
+            "6": 0.588,
+            "7": 0.605,
+            "8": 0.651,
+            "9": 0.692
           },
           "tier": "data",
           "weight": "detail",
@@ -4869,15 +4871,15 @@
         "bodies_by_turn": {
           "value": {
             "1": 0.073,
-            "10": 3.001,
-            "2": 0.179,
-            "3": 0.319,
-            "4": 0.389,
-            "5": 0.539,
-            "6": 0.86,
-            "7": 1.318,
-            "8": 1.791,
-            "9": 2.328
+            "10": 2.903,
+            "2": 0.181,
+            "3": 0.321,
+            "4": 0.392,
+            "5": 0.541,
+            "6": 0.857,
+            "7": 1.308,
+            "8": 1.767,
+            "9": 2.279
           },
           "tier": "data",
           "weight": "detail",
@@ -4903,13 +4905,13 @@
         },
         "kill_distribution": {
           "value": {
-            "10": 1707,
+            "10": 1737,
             "4": 6,
-            "5": 40,
-            "6": 310,
-            "7": 810,
-            "8": 1742,
-            "9": 2131
+            "5": 34,
+            "6": 271,
+            "7": 662,
+            "8": 1509,
+            "9": 2044
           },
           "tier": "data",
           "weight": "detail",
@@ -4925,44 +4927,44 @@
   "goldfish": {
     "seed": 42,
     "iterations": 10000,
-    "commander_mean_cast_turn": 4.226,
-    "commander_cast_by_turn_6_pct": 92,
+    "commander_mean_cast_turn": 4.256,
+    "commander_cast_by_turn_6_pct": 91,
     "targets": [
       {
         "label": "Table draw engine online (opponents are drawing)",
-        "by_turn_6_pct": 73
+        "by_turn_6_pct": 72
       },
       {
         "label": "Heliod plus the mana to flip him ({3}{U/P} on top of {2}{W}{W})",
-        "by_turn_6_pct": 54
+        "by_turn_6_pct": 53
       },
       {
         "label": "Psychosis Crawler or Scrawling Crawler drawn (a body that scales with our own draw, and drains beside it)",
-        "by_turn_6_pct": 28
+        "by_turn_6_pct": 27
       },
       {
         "label": "Table draw engine plus a draw-triggered drain, both drawn",
-        "by_turn_6_pct": 19
+        "by_turn_6_pct": 18
       },
       {
         "label": "Heliod down with an asymmetric card engine",
-        "by_turn_6_pct": 56
+        "by_turn_6_pct": 54
       },
       {
         "label": "Free or cheap interaction held",
-        "by_turn_6_pct": 74
+        "by_turn_6_pct": 73
       },
       {
         "label": "An X-spell finisher drawn (the mana sink the discount pays for)",
-        "by_turn_6_pct": 61
+        "by_turn_6_pct": 60
       },
       {
         "label": "Win condition access (Approach, or a tutor that can actually find a sorcery)",
-        "by_turn_6_pct": 57
+        "by_turn_6_pct": 56
       },
       {
         "label": "Heliod protected, or a flash grant that does not need him",
-        "by_turn_6_pct": 74
+        "by_turn_6_pct": 73
       },
       {
         "label": "A body that can block the SEAT THAT KILLS US (giada-angels took 39 of heliod's 53 damage eliminations in run 996adb84; Kefnet needs seven cards in hand to block)",
@@ -4970,24 +4972,24 @@
       },
       {
         "label": "A taxer down (attackers pay, flying or not)",
-        "by_turn_6_pct": 28
+        "by_turn_6_pct": 27
       }
     ],
     "combat": {
-      "mean_kill_turn": 8.589,
+      "mean_kill_turn": 8.669,
       "median_kill_turn": 9,
-      "kill_by_turn_6_pct": 4,
-      "kill_by_turn_8_pct": 29,
+      "kill_by_turn_6_pct": 3,
+      "kill_by_turn_8_pct": 25,
       "max_turn": 10,
-      "no_kill_by_max_turn_pct": 32,
+      "no_kill_by_max_turn_pct": 37,
       "kill_turn_histogram": {
-        "10": 1707,
+        "10": 1737,
         "4": 6,
-        "5": 40,
-        "6": 310,
-        "7": 810,
-        "8": 1742,
-        "9": 2131
+        "5": 34,
+        "6": 271,
+        "7": 662,
+        "8": 1509,
+        "9": 2044
       }
     }
   },
@@ -5280,6 +5282,7 @@
     ]
   },
   "next": [
+    "1 artifact(s) fail their own gate (diagnosis.json) — `deck-status heliod` names them; fix before anything else reads them",
     "2 logged game(s) not yet debriefed (003, 004) — `/debrief heliod`",
     "branch `clash-v1` has no study — `manamap pilot study heliod new \"<question>\" --branch clash-v1`, then add the agents' answers, call, install",
     "study 012 is open: Heliod shouldn't only do the Approach thing — what other engines fit:  — `manamap pilot study heliod call 012 …`, then `install`",

@@ -82,20 +82,20 @@ The soft spot is still the commander. Lose Heliod and the discount is gone, whic
 - **The goldfish — one instrument.** It reads 73 of 88 distinct cards (1 DARK, 14 invisible); no blockers, no removal, no opponents. Its figures below are inputs to a study, never the call.
 Goldfish, 10,000 seeded games, measured on v2.0.0 (V13), 2026-12-01. Each group below is the share of games that have DRAWN it by turn six. No blockers and no removal: read board quality with care.
 
-- share of seeded games where the commander was CAST by turn six: **92%**
+- share of seeded games where the commander was CAST by turn six: **91%**
 - MEDIAN turn the goldfish kills on, not the mean: **turn 9**
-- mean turn the commander is first cast: **turn 4.226**
-- Table draw engine online (opponents are drawing): **73%**
-- Heliod plus the mana to flip him ({3}{U/P} on top of {2}{W}{W}): **54%**
-- Psychosis Crawler or Scrawling Crawler drawn (a body that scales with our own draw, and drains beside it): **28%**
-- Table draw engine plus a draw-triggered drain, both drawn: **19%**
-- Heliod down with an asymmetric card engine: **56%**
-- Free or cheap interaction held: **74%**
-- An X-spell finisher drawn (the mana sink the discount pays for): **61%**
-- Win condition access (Approach, or a tutor that can actually find a sorcery): **57%**
-- Heliod protected, or a flash grant that does not need him: **74%**
+- mean turn the commander is first cast: **turn 4.256**
+- Table draw engine online (opponents are drawing): **72%**
+- Heliod plus the mana to flip him ({3}{U/P} on top of {2}{W}{W}): **53%**
+- Psychosis Crawler or Scrawling Crawler drawn (a body that scales with our own draw, and drains beside it): **27%**
+- Table draw engine plus a draw-triggered drain, both drawn: **18%**
+- Heliod down with an asymmetric card engine: **54%**
+- Free or cheap interaction held: **73%**
+- An X-spell finisher drawn (the mana sink the discount pays for): **60%**
+- Win condition access (Approach, or a tutor that can actually find a sorcery): **56%**
+- Heliod protected, or a flash grant that does not need him: **73%**
 - A body that can block the SEAT THAT KILLS US (giada-angels took 39 of heliod's 53 damage eliminations in run 996adb84; Kefnet needs seven cards in hand to block): **15%**
-- A taxer down (attackers pay, flying or not): **28%**
+- A taxer down (attackers pay, flying or not): **27%**
 - share of opening sevens the model would keep: **77%**
 - Colour on curve (lands + rocks): W 74%, U 87%
 - Forge (an optional probe, not a gate): last run 2026-09-10, 10/40 won (29% (95% CI 16%–45%)) on V10 — on an older list
