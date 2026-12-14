@@ -17,9 +17,7 @@
     "of": 19,
     "stale": [],
     "older_model": [],
-    "invalid": [
-      "diagnosis.json"
-    ],
+    "invalid": [],
     "verified": true,
     "missing": [
       "sim"
@@ -2739,26 +2737,26 @@
           "n": 10000
         },
         "7": {
-          "rate": 0.6926,
+          "rate": 0.6927,
           "ci95": [
-            0.6835,
-            0.7016
+            0.6836,
+            0.7017
           ],
           "n": 10000
         },
         "8": {
-          "rate": 0.7519,
+          "rate": 0.752,
           "ci95": [
-            0.7433,
-            0.7603
+            0.7434,
+            0.7604
           ],
           "n": 10000
         },
         "9": {
-          "rate": 0.8044,
+          "rate": 0.8046,
           "ci95": [
-            0.7965,
-            0.8121
+            0.7967,
+            0.8123
           ],
           "n": 10000
         },
@@ -2821,26 +2819,26 @@
           "n": 10000
         },
         "7": {
-          "rate": 0.7837,
+          "rate": 0.7838,
           "ci95": [
-            0.7755,
-            0.7917
+            0.7756,
+            0.7918
           ],
           "n": 10000
         },
         "8": {
-          "rate": 0.8327,
+          "rate": 0.8328,
           "ci95": [
-            0.8253,
-            0.8399
+            0.8254,
+            0.84
           ],
           "n": 10000
         },
         "9": {
-          "rate": 0.8751,
+          "rate": 0.8753,
           "ci95": [
-            0.8685,
-            0.8814
+            0.8687,
+            0.8816
           ],
           "n": 10000
         },
@@ -2909,10 +2907,10 @@
           "n": 10000
         },
         "6": {
-          "rate": 0.0407,
+          "rate": 0.0406,
           "ci95": [
-            0.037,
-            0.0448
+            0.0369,
+            0.0446
           ],
           "n": 10000
         },
@@ -2925,10 +2923,10 @@
           "n": 10000
         },
         "8": {
-          "rate": 0.0738,
+          "rate": 0.0739,
           "ci95": [
-            0.0688,
-            0.0791
+            0.0689,
+            0.0792
           ],
           "n": 10000
         },
@@ -2941,34 +2939,34 @@
           "n": 10000
         },
         "10": {
-          "rate": 0.0757,
+          "rate": 0.0756,
           "ci95": [
-            0.0707,
-            0.081
+            0.0706,
+            0.0809
           ],
           "n": 10000
         }
       },
       "two_in_a_row": {
-        "rate": 0.1168,
+        "rate": 0.1167,
         "ci95": [
-          0.1107,
-          0.1232
+          0.1106,
+          0.1231
         ],
         "n": 10000
       },
       "fleet": "worse than any tracked deck",
       "from_turn": 2,
       "cause": {
-        "stall_turns": 5618,
-        "hand_empty": 1380,
+        "stall_turns": 5617,
+        "hand_empty": 1379,
         "mana_short": 4238
       },
       "late": {
         "from_turn": 7,
         "stall_turns": 2877,
-        "hand_empty": 1271,
-        "mana_short": 1606,
+        "hand_empty": 1270,
+        "mana_short": 1607,
         "stall_rate": {
           "rate": 0.0719,
           "ci95": [
@@ -2989,39 +2987,39 @@
         },
         "hand_size": {
           "7": {
-            "rate": 4.3174,
+            "rate": 4.3187,
             "ci95": [
-              4.262,
-              4.3728
+              4.2633,
+              4.3741
             ],
-            "sd": 2.8274,
+            "sd": 2.829,
             "n": 10000
           },
           "8": {
-            "rate": 4.4407,
+            "rate": 4.4428,
             "ci95": [
-              4.3689,
-              4.5125
+              4.3709,
+              4.5147
             ],
-            "sd": 3.6629,
+            "sd": 3.6659,
             "n": 10000
           },
           "9": {
-            "rate": 4.7771,
+            "rate": 4.7804,
             "ci95": [
-              4.6836,
-              4.8706
+              4.6868,
+              4.874
             ],
-            "sd": 4.7726,
+            "sd": 4.778,
             "n": 10000
           },
           "10": {
-            "rate": 5.3931,
+            "rate": 5.399,
             "ci95": [
-              5.2716,
-              5.5146
+              5.2773,
+              5.5207
             ],
-            "sd": 6.2009,
+            "sd": 6.2069,
             "n": 10000
           }
         },
@@ -3057,7 +3055,7 @@
         "7": 6.089,
         "8": 6.781,
         "9": 7.498,
-        "10": 8.229
+        "10": 8.228
       },
       "fleet": "below the fleet median",
       "correlated": "missed-drop-by-five, the all-turn drop rate and the mulligan rate move together across the fleet (r = +0.96 to +0.99): they are one measurement seen three ways, all driven by land count. Read them as one signal.",
@@ -3481,13 +3479,13 @@
         "land_drops_by_turn": {
           "value": {
             "1": 0.999,
-            "10": 0.679,
+            "10": 0.678,
             "2": 0.997,
             "3": 0.915,
             "4": 0.808,
             "5": 0.708,
             "6": 0.655,
-            "7": 0.634,
+            "7": 0.635,
             "8": 0.654,
             "9": 0.66
           },
@@ -3500,15 +3498,15 @@
         "bodies_by_turn": {
           "value": {
             "1": 0.116,
-            "10": 17.246,
+            "10": 17.252,
             "2": 0.753,
             "3": 1.44,
             "4": 2.012,
             "5": 3.71,
             "6": 5.907,
-            "7": 8.364,
-            "8": 11.053,
-            "9": 14.0
+            "7": 8.366,
+            "8": 11.055,
+            "9": 14.003
           },
           "tier": "data",
           "weight": "detail",
@@ -3537,9 +3535,9 @@
             "10": 1135,
             "5": 20,
             "6": 258,
-            "7": 1930,
-            "8": 3486,
-            "9": 2677
+            "7": 1931,
+            "8": 3489,
+            "9": 2674
           },
           "tier": "data",
           "weight": "detail",
@@ -3608,7 +3606,7 @@
       }
     ],
     "combat": {
-      "mean_kill_turn": 8.257,
+      "mean_kill_turn": 8.256,
       "median_kill_turn": 8,
       "kill_by_turn_6_pct": 3,
       "kill_by_turn_8_pct": 57,
@@ -3618,9 +3616,9 @@
         "10": 1135,
         "5": 20,
         "6": 258,
-        "7": 1930,
-        "8": 3486,
-        "9": 2677
+        "7": 1931,
+        "8": 3489,
+        "9": 2674
       }
     }
   },
@@ -3669,7 +3667,7 @@
     }
   },
   "diagnosis": {
-    "verdict": "The deck functions and its engine turns over. Turn-3 land drop 0.909, Meren cast by turn six 0.914, free outlet assembled 0.872, fodder 0.800. The softest declared line is the pilot's own goal, a fatty by turn six. The early-fatty line (a loader AND cheap reanimation) reads 0.233 by turn six unassisted and 0.368 when the goldfish lets a cast tutor fill a hole, and that tutor model credits only Demonic and Vampiric, so 0.368 is itself a floor. Mean experience reaches six only at turn seven (6.218). The one add screened against the gap (Persist, for Altar of Dementia and, per the skeptic's re-run, for Malakir Rebirth) trades away experience. No games are logged, and the pilot asks for clear upgrades only, so the prescription is NO CHANGE.",
+    "verdict": "The engine turns over and Meren lands on time (out by T5 0.8702). What binds is mana: 35 lands and three accelerants in the declared RAMP group. Land drops hold to T3 (0.915), but 0.4045 of games miss a drop by T5 [0.3949, 0.4142]. Log 001 says the same, one game only: mana starved, Meren cast only through Ashnod's Altar. A 36th land fixes the land drops but not the stalls, and none of the five non-keep slots screened reads clearly better. The slot proposed on V34 is Ozox, which the pilot already chose to cut in study 034.",
     "skeptic": "pass",
     "stale": false
   },
@@ -3748,22 +3746,27 @@
     },
     {
       "from": "diagnosis",
+      "question": "On hulk-v1, where Ozox is already Protean Hulk and Blasting Station is already Birds of Paradise, does a fifth Swamp for Deadly Rollick still move the missed drop by T5, and does Birds already do that job?",
+      "settled_by": "goldfish"
+    },
+    {
+      "from": "diagnosis",
       "question": "Do Reassembling Skeleton + Phyrexian Altar + Pawn of Ulamog, and Yawgmoth + Zulaport Cutthroat + Pawn of Ulamog, loop as Spellbook says, with no commander assumed?",
       "settled_by": "resolve-stack"
     },
     {
       "from": "diagnosis",
-      "question": "Does Winding Constrictor make Persist's -1/-1 counter two counters?",
-      "settled_by": "resolve-stack"
-    },
-    {
-      "from": "diagnosis",
-      "question": "How often does a binned fatty sit in the yard on turns five and six with no reanimation spell to return it?",
+      "question": "With the drain payoffs modelled (Zulaport, Meathook, Kokusho, Jarad, Cauldron), how much of killed-by-T8 survives the blocker stress (0.303)?",
       "settled_by": "goldfish"
     },
     {
       "from": "diagnosis",
-      "question": "Do Victimize or Dread Return (flashback: sacrifice three creatures) read better than Persist against the same cut? Neither has been screened.",
+      "question": "Exile the graveyard on T6 or T7, once the yard is full: how much of the kill and the early fat goes?",
+      "settled_by": "goldfish"
+    },
+    {
+      "from": "diagnosis",
+      "question": "Does Eternal Witness, which rebuys a spent Reanimate or Animate Dead, read better on THE EARLY FATTY LINE than the slot it would take?",
       "settled_by": "goldfish"
     }
   ],
@@ -3817,12 +3820,11 @@
     ]
   },
   "next": [
-    "1 artifact(s) fail their own gate (diagnosis.json) — `deck-status meren-recursion` names them; fix before anything else reads them",
     "1 logged game(s) not yet debriefed (001) — `/debrief meren-recursion`",
     "branch `hulk-v1` is open (latest study 037) — keep staging, or `manamap pilot deck-branch meren-recursion propose hulk-v1 --study <NNN>` on the pilot's word, or `withdraw`",
     "study 039 is open: yooo bro, cheerful osteomancer for Meren -- open a study... but make s — `manamap pilot study meren-recursion call 039 …`, then `install`",
     "study 033 is open: Meren: mana and draw felt short and the top end can be bigger, more vo — `manamap pilot study meren-recursion call 033 …`, then `install`",
-    "open questions routed: goldfish ×3, parser ×5, research-strategy ×1, resolve-stack ×6"
+    "open questions routed: goldfish ×5, parser ×5, research-strategy ×1, resolve-stack ×5"
   ],
   "_note": "Written by `deck-info --write`. The version block is deliberately absent: it is a git walk, and a committed copy is one commit behind forever. The deck page reads versions.json instead."
 }
