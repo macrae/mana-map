@@ -93,7 +93,7 @@ A five-colour base with a lot of untapped duals. Special ones: [Cavern of Souls]
 <!-- ctx:gen numbers -->
 - **DeckCheck (external, dated):** 35/96 → bracket 3, as of 2026-10-18 — an older list
 - **Proven lines:** 8 of 9 stack scenario(s) checker-passed (✓)
-- **The goldfish — one instrument.** It reads 86 of 97 distinct cards (1 DARK, 10 invisible); no blockers, no removal, no opponents. Its figures below are inputs to a study, never the call.
+- **The goldfish — one instrument.** It reads 88 of 97 distinct cards (1 DARK, 8 invisible); no blockers, no removal, no opponents. Its figures below are inputs to a study, never the call.
 Goldfish, 10,000 seeded games, measured on v1.4.0 (V7), 2026-12-10. Each group below is the share of games that have DRAWN it by turn six. No blockers and no removal: read board quality with care.
 
 - share of seeded games where the commander was CAST by turn six: **44%**

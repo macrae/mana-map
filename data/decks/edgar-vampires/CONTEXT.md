@@ -123,7 +123,7 @@ Mostly dual and tri colour so all three colours are ready. Fetches, shocks, pain
 - **DeckCheck (external, dated):** 40/96 → bracket 3, as of 2026-12-01
 - **Recon (other people's lists, dated):** 10 finding(s) as of 2026-11-20
 - **Proven lines:** 19 of 19 stack scenario(s) checker-passed (✓)
-- **The goldfish — one instrument.** It reads 87 of 98 distinct cards (4 DARK, 7 invisible); no blockers, no removal, no opponents. Its figures below are inputs to a study, never the call.
+- **The goldfish — one instrument.** It reads 90 of 98 distinct cards (4 DARK, 4 invisible); no blockers, no removal, no opponents. Its figures below are inputs to a study, never the call.
 Goldfish, 10,000 seeded games, measured on v3.1.0 (V8), 2026-12-01. Each group below is the share of games that have DRAWN it by turn six. No blockers and no removal: read board quality with care.
 
 - share of seeded games where the commander was CAST by turn six: **60%**

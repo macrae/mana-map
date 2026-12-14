@@ -95,7 +95,7 @@ Green first. [Secluded Courtyard](https://manamap.seanmacrae.com/viz/index.html?
 <!-- ctx:gen numbers -->
 - **DeckCheck (external, dated):** 36/96 → bracket 3, as of 2026-11-06 — an older list
 - **Proven lines:** 5 of 5 stack scenario(s) checker-passed (✓)
-- **The goldfish — one instrument.** It reads 86 of 96 distinct cards (3 DARK, 7 invisible); no blockers, no removal, no opponents. Its figures below are inputs to a study, never the call.
+- **The goldfish — one instrument.** It reads 88 of 96 distinct cards (3 DARK, 5 invisible); no blockers, no removal, no opponents. Its figures below are inputs to a study, never the call.
 Goldfish, 10,000 seeded games, measured on v1.3.0 (V7), 2026-12-10. Each group below is the share of games that have DRAWN it by turn six. No blockers and no removal: read board quality with care.
 
 - share of seeded games where the commander was CAST by turn six: **49%**

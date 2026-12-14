@@ -221,7 +221,7 @@ Three colours from fetches, shocks, pathways, a Triome and the untapped duals. [
 - **DeckCheck (external, dated):** 33/96 → bracket 3, as of 2026-12-01
 - **Recon (other people's lists, dated):** 9 finding(s) as of 2026-11-20
 - **Proven lines:** 16 of 16 stack scenario(s) checker-passed (✓)
-- **The goldfish — one instrument.** It reads 87 of 99 distinct cards (2 DARK, 10 invisible); no blockers, no removal, no opponents. Its figures below are inputs to a study, never the call.
+- **The goldfish — one instrument.** It reads 89 of 99 distinct cards (2 DARK, 8 invisible); no blockers, no removal, no opponents. Its figures below are inputs to a study, never the call.
 Goldfish, 10,000 seeded games, measured on v3.1.0 (V15), 2026-12-01. Each group below is the share of games that have DRAWN it by turn six. No blockers and no removal: read board quality with care.
 
 - share of seeded games where the commander was CAST by turn six: **94%**

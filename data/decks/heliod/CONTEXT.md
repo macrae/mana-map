@@ -79,7 +79,7 @@ The soft spot is still the commander. Lose Heliod and the discount is gone, whic
 - **DeckCheck (external, dated):** 39/96 → bracket 3, as of 2026-12-01
 - **Recon (other people's lists, dated):** 8 finding(s) as of 2026-11-21
 - **Proven lines:** 6 of 6 stack scenario(s) checker-passed (✓)
-- **The goldfish — one instrument.** It reads 70 of 88 distinct cards (1 DARK, 17 invisible); no blockers, no removal, no opponents. Its figures below are inputs to a study, never the call.
+- **The goldfish — one instrument.** It reads 73 of 88 distinct cards (1 DARK, 14 invisible); no blockers, no removal, no opponents. Its figures below are inputs to a study, never the call.
 Goldfish, 10,000 seeded games, measured on v2.0.0 (V13), 2026-12-01. Each group below is the share of games that have DRAWN it by turn six. No blockers and no removal: read board quality with care.
 
 - share of seeded games where the commander was CAST by turn six: **92%**
