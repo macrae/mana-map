@@ -1,6 +1,6 @@
 # The Commander update of 2026-12-14: what the bench has to change
 
-*Status: PROPOSED, 2026-12-14. Written the day of the announcement. Nothing here is built yet.*
+*Status: PARTLY BUILT, 2026-12-14. Built: E-CMD-2, E-CMD-3, E-CMD-4, E-CMD-7 and the re-check of every live deck (d6ba9f52, 8df26969). Waiting on the pilot's go: the corpus refresh (E-CMD-1), the fleet re-rating (E-CMD-6), and the history labels (E-CMD-5, which still needs a display).*
 
 **Sources.** Two Wizards pages by Gavin Verhey, both dated 2026-12-14 and both read in full:
 - the [Commander Banned and Restricted Announcement](https://magic.wizards.com/en/news/announcements/commander-banned-and-restricted-december-14-2026)
