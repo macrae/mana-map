@@ -268,6 +268,12 @@ def text(out):
                 lines.append(f"    blocks a game: mean {b['mean']}, median {b['median']}, "
                              f"{b['min']} to {b['max']}; {ld['damage_absorbed_mean']} damage "
                              "absorbed a game; attack triggers still fire")
+                if ld.get("cleared_by"):
+                    lines.append(f"    our removal cleared {ld['cleared_mean']} chump(s) a game: "
+                                 + ", ".join(f"{k} {v}" for k, v in ld["cleared_by"].items())
+                                 + " (times, over every game)")
+                elif "cleared_mean" in ld:
+                    lines.append("    no removal of ours cleared a chump")
             if t["hit"].get("kind") == "permanent_removal":
                 lines.append("    an exile: no death trigger; what it had already made stays"
                              + ("" if t["hit"].get("answered") else "; nothing is cast in response"))
