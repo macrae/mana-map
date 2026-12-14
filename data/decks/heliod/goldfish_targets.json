@@ -193,29 +193,39 @@
   "_profile_note": "DRAFT 2026-12-12, third pass: the gate is now the deck's own, written in `gate` as setup conditions by turn four or five and picked by a search over each deck's games (win gap raw and with land drops and mulligans held equal, on two halves). The pilot approved the earlier gates, win turns and KPIs; these gates are unreviewed.",
   "kpis": [
     {
-      "name": "the gate: Heliod down with the win in reach",
+      "name": "the gate: Heliod out and flipped",
       "tier": "primary",
       "row": "the deck's own gate",
-      "why": "Heliod out by turn five with Approach or a tutor for it drawn: 42% of games, killing by T10 79% of the time against 55% (22 points with land drops and mulligans held equal). Heliod alone by T4 separated 20 points raw.",
-      "source": "gate measurement 2026-12-12: 3,000 goldfish games, win rate with the gate cleared against not"
+      "why": "Everything else hinges on it (the pilot, 2026-12-14).",
+      "source": "the pilot 2026-12-14"
     },
     {
-      "name": "the win it sets up",
-      "row": "killed by T10",
-      "why": "Approach twice around turn eight; this row counts every win the goldfish reads, so it is wider than Approach alone.",
-      "source": "Context"
+      "name": "set up: Approach ready",
+      "tier": "secondary",
+      "row": "route set up: Approach ready",
+      "why": "Once the gate is cleared, how likely the deck is to be set up by T7 to win this way (the pilot, 2026-12-14). Approach of the Second Sun in reach (in hand, or a tutor that can find a sorcery) and payable: a window reaching 6 off (Approach for its {W}) or seven mana. Set up, it converted 75% against 35% (4,000 games, 2026-12-14).",
+      "source": "the pilot 2026-12-14"
     },
     {
-      "name": "digging to Approach",
-      "row": "cards seen by T5",
-      "why": "Four tutors and the dig exist to find one card.",
-      "source": "Context"
+      "name": "set up: board",
+      "tier": "secondary",
+      "row": "route set up: board",
+      "why": "Once the gate is cleared, how likely the deck is to be set up by T7 to win this way (the pilot, 2026-12-14). Six or more power on the battlefield on turn seven: the creatures the clash branch adds. Set up, the damage kill came 58% against 9%.",
+      "source": "the pilot 2026-12-14"
     },
     {
-      "name": "Treasure for the second cast",
-      "row": "hoard @T10",
-      "why": "The second Approach in game 004 was paid for by Smothering Tithe.",
-      "source": "log 004"
+      "name": "set up: discount pop-off",
+      "tier": "secondary",
+      "row": "route set up: discount pop-off",
+      "why": "Once the gate is cleared, how likely the deck is to be set up by T7 to win this way (the pilot, 2026-12-14). The pilot: \"really pop off with the generic spell discount, casting things for free or expensive pieces for cheap\". A window reaching 6 or more off by turn seven.",
+      "source": "the pilot 2026-12-14"
+    },
+    {
+      "name": "set up: drain",
+      "tier": "secondary",
+      "row": "route set up: drain",
+      "why": "Once the gate is cleared, how likely the deck is to be set up by T7 to win this way (the pilot, 2026-12-14). A table draw engine and a draw-triggered drain both drawn by turn seven: the group hug that hurts. Set up, the damage kill came 40% against 6%.",
+      "source": "the pilot 2026-12-14"
     }
   ],
   "guardrails": [
@@ -261,17 +271,98 @@
     }
   ],
   "gate": {
-    "name": "Heliod down with the win in reach",
-    "why": "Heliod out by turn five with Approach or a tutor for it drawn: 42% of games, killing by T10 79% of the time against 55% (22 points with land drops and mulligans held equal). Heliod alone by T4 separated 20 points raw.",
+    "name": "Heliod out and flipped by T5",
+    "why": "The pilot (2026-12-14): \"the gate is Heliod out and flipped by some turn.. that is what everything else hinges on\"; T5 on his word. Measured the same day over 4,000 games: 76.5% of games clear it, and they kill by T10 73% of the time against 51% (by T8, 33% against 15%); the flip comes the turn after the cast in 95% of games.",
     "all": [
       {
-        "commander_by": 5
-      },
-      {
-        "group": "Win condition access (Approach, or a tutor that can actually find a sorcery)",
-        "by": 5
+        "flipped_by": 5
       }
     ],
-    "source": "gate search 2026-12-12, 6,000 games"
-  }
+    "source": "the pilot 2026-12-14; exploratory measurement, 4,000 games a list",
+    "was": {
+      "name": "Heliod down with the win in reach",
+      "all": [
+        {
+          "commander_by": 5
+        },
+        {
+          "group": "Win condition access (Approach, or a tutor that can actually find a sorcery)",
+          "by": 5
+        }
+      ],
+      "until": "2026-12-14"
+    }
+  },
+  "routes": [
+    {
+      "name": "Approach ready",
+      "win": "approach",
+      "why": "Approach of the Second Sun in reach (in hand, or a tutor that can find a sorcery) and payable: a window reaching 6 off (Approach for its {W}) or seven mana. Set up, it converted 75% against 35% (4,000 games, 2026-12-14).",
+      "all": [
+        {
+          "group": "Win condition access (Approach, or a tutor that can actually find a sorcery)",
+          "by": 7
+        },
+        {
+          "any": [
+            {
+              "window_reach": 6,
+              "by": 7
+            },
+            {
+              "series": "mana_by_turn",
+              "turn": 7,
+              "min": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "board",
+      "win": "life",
+      "why": "Six or more power on the battlefield on turn seven: the creatures the clash branch adds. Set up, the damage kill came 58% against 9%.",
+      "all": [
+        {
+          "series": "board_power_by_turn",
+          "turn": 7,
+          "min": 6
+        }
+      ]
+    },
+    {
+      "name": "discount pop-off",
+      "win": "any",
+      "why": "The pilot: \"really pop off with the generic spell discount, casting things for free or expensive pieces for cheap\". A window reaching 6 or more off by turn seven.",
+      "all": [
+        {
+          "window_reach": 6,
+          "by": 7
+        }
+      ]
+    },
+    {
+      "name": "drain",
+      "win": "life",
+      "why": "A table draw engine and a draw-triggered drain both drawn by turn seven: the group hug that hurts. Set up, the damage kill came 40% against 6%.",
+      "all": [
+        {
+          "group": "Table draw engine plus a draw-triggered drain, both drawn",
+          "by": 7
+        }
+      ]
+    }
+  ],
+  "kpis_history": [
+    {
+      "at": "2026-12-14",
+      "was": [
+        "the deck's own gate",
+        "killed by T10",
+        "cards seen by T5",
+        "hoard @T10"
+      ],
+      "why": "the gate became Heliod out and flipped by T5, and the secondaries the routes it sets up (the pilot)"
+    }
+  ]
 }

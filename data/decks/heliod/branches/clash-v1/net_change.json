@@ -4247,15 +4247,15 @@
   },
   {
    "better_is": "higher",
-   "branch": 0.3949,
-   "champion": 0.4168,
+   "branch": 0.7332,
+   "champion": 0.7638,
    "ci95_diff": [
-    -0.0255,
-    -0.0183
+    -0.0344,
+    -0.0268
    ],
-   "delta": -0.0219,
+   "delta": -0.0306,
    "excludes_zero": true,
-   "mde": 0.0051,
+   "mde": 0.0054,
    "measure": "the deck's own gate",
    "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
    "role": "gate",
@@ -4264,7 +4264,7 @@
    "verdict": "worse",
    "what": "The share of games in which every condition the deck declares as its gate (`gate` in goldfish_targets.json) held. The conditions are setup the pilot builds toward by turn four or five; the report that prints the row lists them.",
    "why_we_care": "The pilot (2026-12-12): \"T10 is a long time... there is a gate that we need to clear by T4 or T5 for most decks, and it is the gate that sets up the T8 -- T10 WIN\".",
-   "z": -11.979
+   "z": -15.98
   },
   {
    "better_is": "higher",
@@ -4495,6 +4495,174 @@
    "what": "The share of games in which one seat at 40 life was dead by the end of turn 10, by a clock of its own rather than life: a combo line, Approach of the Second Sun, Call the Spirit Dragons, poison or another alternate win the model reads. The three routes add up to the kill by T10.",
    "why_we_care": "The pilot (2026-12-13): review the goldfish's measurement. Against an opponent who never blocks, a combat kill reads generously; the split says how much of the clock rests on that.",
    "z": -26.592
+  },
+  {
+   "better_is": "higher",
+   "branch": 0.5304,
+   "champion": 0.4984,
+   "ci95_diff": [
+    0.016,
+    0.048
+   ],
+   "delta": 0.032,
+   "excludes_zero": true,
+   "mde": 0.0231,
+   "measure": "route set up: Approach ready",
+   "method": "Newcombe score interval on the difference of proportions",
+   "role": "route",
+   "scale": "among the games that cleared the gate",
+   "unit": "rate",
+   "verdict": "better",
+   "what": "The share of the games that cleared the deck's gate in which this route was set up: every condition it declares held. Win condition access (Approach, or a tutor that can actually find a sorcery) by T7; (a window reaching 6+ off by T7 or mana 7+ on T7)",
+   "why_we_care": "The pilot (2026-12-14): once the gate is cleared, how likely are we to be set up to execute against each route.",
+   "z": 3.918
+  },
+  {
+   "better_is": "higher",
+   "branch": 0.6454,
+   "champion": 0.7649,
+   "ci95_diff": [
+    -0.1396,
+    -0.0992
+   ],
+   "delta": -0.1195,
+   "excludes_zero": true,
+   "mde": 0.0304,
+   "measure": "route wins once set up: Approach ready",
+   "method": "Newcombe score interval on the difference of proportions",
+   "role": "route",
+   "scale": "among the games that cleared the gate",
+   "unit": "rate",
+   "verdict": "worse",
+   "what": "Among the games that cleared the gate AND set this route up, the share killed by T10 by the route (approach). Two kinds of game, not an effect.",
+   "why_we_care": "The pilot (2026-12-14): once the gate is cleared, how likely are we to be set up to execute against each route.",
+   "z": -11.602
+  },
+  {
+   "better_is": "higher",
+   "branch": 0.2863,
+   "champion": 0.1215,
+   "ci95_diff": [
+    0.1521,
+    0.1774
+   ],
+   "delta": 0.1648,
+   "excludes_zero": true,
+   "mde": 0.0209,
+   "measure": "route set up: board",
+   "method": "Newcombe score interval on the difference of proportions",
+   "role": "route",
+   "scale": "among the games that cleared the gate",
+   "unit": "rate",
+   "verdict": "better",
+   "what": "The share of the games that cleared the deck's gate in which this route was set up: every condition it declares held. board power 6+ on T7",
+   "why_we_care": "The pilot (2026-12-14): once the gate is cleared, how likely are we to be set up to execute against each route.",
+   "z": 25.477
+  },
+  {
+   "better_is": "higher",
+   "branch": 0.6036,
+   "champion": 0.5388,
+   "ci95_diff": [
+    0.0266,
+    0.1031
+   ],
+   "delta": 0.0648,
+   "excludes_zero": true,
+   "mde": 0.0648,
+   "measure": "route wins once set up: board",
+   "method": "Newcombe score interval on the difference of proportions",
+   "role": "route",
+   "scale": "among the games that cleared the gate",
+   "unit": "rate",
+   "verdict": "noise",
+   "what": "Among the games that cleared the gate AND set this route up, the share killed by T10 by the route (life). Two kinds of game, not an effect.",
+   "why_we_care": "The pilot (2026-12-14): once the gate is cleared, how likely are we to be set up to execute against each route.",
+   "z": 3.316
+  },
+  {
+   "better_is": "higher",
+   "branch": 0.6251,
+   "champion": 0.5418,
+   "ci95_diff": [
+    0.0675,
+    0.099
+   ],
+   "delta": 0.0833,
+   "excludes_zero": true,
+   "mde": 0.0226,
+   "measure": "route set up: discount pop-off",
+   "method": "Newcombe score interval on the difference of proportions",
+   "role": "route",
+   "scale": "among the games that cleared the gate",
+   "unit": "rate",
+   "verdict": "better",
+   "what": "The share of the games that cleared the deck's gate in which this route was set up: every condition it declares held. a window reaching 6+ off by T7",
+   "why_we_care": "The pilot (2026-12-14): once the gate is cleared, how likely are we to be set up to execute against each route.",
+   "z": 10.375
+  },
+  {
+   "better_is": "higher",
+   "branch": 0.803,
+   "champion": 0.7861,
+   "ci95_diff": [
+    -0.0001,
+    0.0339
+   ],
+   "delta": 0.0169,
+   "excludes_zero": false,
+   "mde": 0.0253,
+   "measure": "route wins once set up: discount pop-off",
+   "method": "Newcombe score interval on the difference of proportions",
+   "role": "route",
+   "scale": "among the games that cleared the gate",
+   "unit": "rate",
+   "verdict": "noise",
+   "what": "Among the games that cleared the gate AND set this route up, the share killed by T10 by the route (any). Two kinds of game, not an effect.",
+   "why_we_care": "The pilot (2026-12-14): once the gate is cleared, how likely are we to be set up to execute against each route.",
+   "z": 1.949
+  },
+  {
+   "better_is": "higher",
+   "branch": 0.2949,
+   "champion": 0.2713,
+   "ci95_diff": [
+    0.0092,
+    0.038
+   ],
+   "delta": 0.0236,
+   "excludes_zero": true,
+   "mde": 0.0211,
+   "measure": "route set up: drain",
+   "method": "Newcombe score interval on the difference of proportions",
+   "role": "route",
+   "scale": "among the games that cleared the gate",
+   "unit": "rate",
+   "verdict": "better",
+   "what": "The share of the games that cleared the deck's gate in which this route was set up: every condition it declares held. Table draw engine plus a draw-triggered drain, both drawn by T7",
+   "why_we_care": "The pilot (2026-12-14): once the gate is cleared, how likely are we to be set up to execute against each route.",
+   "z": 3.204
+  },
+  {
+   "better_is": "higher",
+   "branch": 0.5217,
+   "champion": 0.3856,
+   "ci95_diff": [
+    0.1063,
+    0.1656
+   ],
+   "delta": 0.1361,
+   "excludes_zero": true,
+   "mde": 0.0426,
+   "measure": "route wins once set up: drain",
+   "method": "Newcombe score interval on the difference of proportions",
+   "role": "route",
+   "scale": "among the games that cleared the gate",
+   "unit": "rate",
+   "verdict": "better",
+   "what": "Among the games that cleared the gate AND set this route up, the share killed by T10 by the route (life). Two kinds of game, not an effect.",
+   "why_we_care": "The pilot (2026-12-14): once the gate is cleared, how likely are we to be set up to execute against each route.",
+   "z": 8.979
   }
  ],
  "harness": {
@@ -4801,37 +4969,37 @@
    "branch": {
     "cleared": {
      "ci95": [
-      0.8155,
-      0.839
+      0.7523,
+      0.7717
      ],
-     "n": 3949,
-     "rate": 0.8276
+     "n": 7332,
+     "rate": 0.7621
     },
     "missed": {
      "ci95": [
-      0.5918,
-      0.6164
+      0.4818,
+      0.5197
      ],
-     "n": 6051,
-     "rate": 0.6042
+     "n": 2668,
+     "rate": 0.5007
     }
    },
    "champion": {
     "cleared": {
      "ci95": [
-      0.8059,
-      0.8293
+      0.721,
+      0.7409
      ],
-     "n": 4168,
-     "rate": 0.8179
+     "n": 7638,
+     "rate": 0.7311
     },
     "missed": {
      "ci95": [
-      0.5667,
-      0.592
+      0.4896,
+      0.5299
      ],
-     "n": 5832,
-     "rate": 0.5794
+     "n": 2362,
+     "rate": 0.5097
     }
    }
   },
@@ -4839,37 +5007,37 @@
    "branch": {
     "cleared": {
      "ci95": [
-      0.1842,
-      0.2089
+      0.1287,
+      0.1444
      ],
-     "n": 3949,
-     "rate": 0.1963
+     "n": 7332,
+     "rate": 0.1364
     },
     "missed": {
      "ci95": [
-      0.0472,
-      0.0585
+      0.0285,
+      0.0425
      ],
-     "n": 6051,
-     "rate": 0.0526
+     "n": 2668,
+     "rate": 0.0349
     }
    },
    "champion": {
     "cleared": {
      "ci95": [
-      0.1924,
-      0.2169
+      0.1275,
+      0.1428
      ],
-     "n": 4168,
-     "rate": 0.2044
+     "n": 7638,
+     "rate": 0.135
     },
     "missed": {
      "ci95": [
-      0.0386,
-      0.0491
+      0.0254,
+      0.0396
      ],
-     "n": 5832,
-     "rate": 0.0436
+     "n": 2362,
+     "rate": 0.0318
     }
    }
   },
@@ -4877,37 +5045,37 @@
    "branch": {
     "cleared": {
      "ci95": [
-      0.4053,
-      0.4361
+      0.3176,
+      0.3391
      ],
-     "n": 3949,
-     "rate": 0.4206
+     "n": 7332,
+     "rate": 0.3283
     },
     "missed": {
      "ci95": [
-      0.1726,
-      0.192
+      0.1211,
+      0.1469
      ],
-     "n": 6051,
-     "rate": 0.1821
+     "n": 2668,
+     "rate": 0.1334
     }
    },
    "champion": {
     "cleared": {
      "ci95": [
-      0.4233,
-      0.4535
+      0.3193,
+      0.3404
      ],
-     "n": 4168,
-     "rate": 0.4383
+     "n": 7638,
+     "rate": 0.3298
     },
     "missed": {
      "ci95": [
-      0.1628,
-      0.1822
+      0.1194,
+      0.1468
      ],
-     "n": 5832,
-     "rate": 0.1723
+     "n": 2362,
+     "rate": 0.1325
     }
    }
   }

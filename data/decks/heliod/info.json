@@ -16,11 +16,7 @@
     "complete": 18,
     "of": 19,
     "stale": [],
-    "older_model": [
-      "goldfish",
-      "mana",
-      "benchmark"
-    ],
+    "older_model": [],
     "invalid": [],
     "verified": true,
     "missing": [
@@ -4212,32 +4208,32 @@
   "lead": "Heliod is a blue-white \"group hug with a pillow fort\" deck built around one win: cast Approach of the Second Sun twice.",
   "kpis": {
     "gate": {
-      "name": "the gate: Heliod down with the win in reach",
+      "name": "the gate: Heliod out and flipped",
       "row": "the deck's own gate",
       "turn": null,
       "better_is": "higher",
       "unit": "rate",
-      "rate": 0.4168,
+      "rate": 0.7638,
       "ci95": [
-        0.4072,
-        0.4265
+        0.7554,
+        0.772
       ],
       "n": 10000
     },
     "outcome": {
-      "name": "the win it sets up",
-      "row": "killed by T10",
-      "turn": "10",
+      "name": "set up: Approach ready",
+      "row": "route set up: Approach ready",
+      "turn": "setup",
       "better_is": "higher",
       "unit": "rate",
-      "rate": 0.6788,
+      "rate": 0.4984,
       "ci95": [
-        0.6696,
-        0.6879
+        0.4872,
+        0.5096
       ],
-      "n": 10000
+      "n": 7638
     },
-    "stale_model": true,
+    "stale_model": false,
     "stale_list": false
   },
   "diagnostic": {
@@ -5284,7 +5280,6 @@
     ]
   },
   "next": [
-    "measured under an older simulator: goldfish, mana, benchmark — the figures were right when taken; `manamap pilot regen --slug heliod` re-reads them when you want, never on its own",
     "2 logged game(s) not yet debriefed (003, 004) — `/debrief heliod`",
     "branch `clash-v1` has no study — `manamap pilot study heliod new \"<question>\" --branch clash-v1`, then add the agents' answers, call, install",
     "study 012 is open: Heliod shouldn't only do the Approach thing — what other engines fit:  — `manamap pilot study heliod call 012 …`, then `install`",

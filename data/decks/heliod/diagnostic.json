@@ -8,7 +8,7 @@
   "max_turn": 10
  },
  "decklist_sha256": "af955bed48de85e0ef83e88b102edba4eb6ee759eca13a1cf47c9b9cac13c37a",
- "model_version": "6fbe0921ed0d",
+ "model_version": "378f14625a76",
  "stall": {
   "by_turn": {
    "1": {
@@ -1444,29 +1444,20 @@
    }
   },
   "declared": {
-   "rate": 0.4168,
+   "rate": 0.7638,
    "ci95": [
-    0.4072,
-    0.4265
+    0.7554,
+    0.772
    ],
    "n": 10000
   },
   "declared_parts": [
    {
-    "label": "commander out by T5",
-    "rate": 0.8572,
+    "label": "commander flipped by T5",
+    "rate": 0.7638,
     "ci95": [
-     0.8502,
-     0.8639
-    ],
-    "n": 10000
-   },
-   {
-    "label": "Win condition access (Approach, or a tutor that can actually find a sorcery) by T5",
-    "rate": 0.5087,
-    "ci95": [
-     0.4989,
-     0.5185
+     0.7554,
+     0.772
     ],
     "n": 10000
    }
@@ -1818,62 +1809,195 @@
     "-": {
      "output.kill_by_turn@7": {
       "cleared": {
-       "rate": 0.2044,
+       "rate": 0.135,
        "ci95": [
-        0.1924,
-        0.2169
+        0.1275,
+        0.1428
        ],
-       "n": 4168
+       "n": 7638
       },
       "missed": {
-       "rate": 0.0436,
+       "rate": 0.0318,
        "ci95": [
-        0.0386,
-        0.0491
+        0.0254,
+        0.0396
        ],
-       "n": 5832
+       "n": 2362
       }
      },
      "output.kill_by_turn@8": {
       "cleared": {
-       "rate": 0.4383,
+       "rate": 0.3298,
        "ci95": [
-        0.4233,
-        0.4535
+        0.3193,
+        0.3404
        ],
-       "n": 4168
+       "n": 7638
       },
       "missed": {
-       "rate": 0.1723,
+       "rate": 0.1325,
        "ci95": [
-        0.1628,
-        0.1822
+        0.1194,
+        0.1468
        ],
-       "n": 5832
+       "n": 2362
       }
      },
      "output.kill_by_turn@10": {
       "cleared": {
-       "rate": 0.8179,
+       "rate": 0.7311,
        "ci95": [
-        0.8059,
-        0.8293
+        0.721,
+        0.7409
        ],
-       "n": 4168
+       "n": 7638
       },
       "missed": {
-       "rate": 0.5794,
+       "rate": 0.5097,
        "ci95": [
-        0.5667,
-        0.592
+        0.4896,
+        0.5299
        ],
-       "n": 5832
+       "n": 2362
       }
      }
     }
    }
   },
   "basis": "the share of games that had cleared the condition by the END of that turn of ours; no opponent, no blocker, no removal"
+ },
+ "routes": {
+  "Approach ready": {
+   "setup": {
+    "rate": 0.4984,
+    "ci95": [
+     0.4872,
+     0.5096
+    ],
+    "n": 7638
+   },
+   "converts": {
+    "rate": 0.7649,
+    "ci95": [
+     0.7512,
+     0.7781
+    ],
+    "n": 3807
+   },
+   "converts_not_set": {
+    "rate": 0.348,
+    "ci95": [
+     0.333,
+     0.3632
+    ],
+    "n": 3831
+   },
+   "win": "approach",
+   "conditions": [
+    "Win condition access (Approach, or a tutor that can actually find a sorcery) by T7",
+    "(a window reaching 6+ off by T7 or mana 7+ on T7)"
+   ]
+  },
+  "board": {
+   "setup": {
+    "rate": 0.1215,
+    "ci95": [
+     0.1144,
+     0.129
+    ],
+    "n": 7638
+   },
+   "converts": {
+    "rate": 0.5388,
+    "ci95": [
+     0.5066,
+     0.5706
+    ],
+    "n": 928
+   },
+   "converts_not_set": {
+    "rate": 0.103,
+    "ci95": [
+     0.0959,
+     0.1105
+    ],
+    "n": 6710
+   },
+   "win": "life",
+   "conditions": [
+    "board power 6+ on T7"
+   ]
+  },
+  "discount pop-off": {
+   "setup": {
+    "rate": 0.5418,
+    "ci95": [
+     0.5306,
+     0.5529
+    ],
+    "n": 7638
+   },
+   "converts": {
+    "rate": 0.7861,
+    "ci95": [
+     0.7734,
+     0.7984
+    ],
+    "n": 4138
+   },
+   "converts_not_set": {
+    "rate": 0.666,
+    "ci95": [
+     0.6502,
+     0.6814
+    ],
+    "n": 3500
+   },
+   "win": "any",
+   "conditions": [
+    "a window reaching 6+ off by T7"
+   ]
+  },
+  "drain": {
+   "setup": {
+    "rate": 0.2713,
+    "ci95": [
+     0.2614,
+     0.2814
+    ],
+    "n": 7638
+   },
+   "converts": {
+    "rate": 0.3856,
+    "ci95": [
+     0.3649,
+     0.4068
+    ],
+    "n": 2072
+   },
+   "converts_not_set": {
+    "rate": 0.0704,
+    "ci95": [
+     0.064,
+     0.0775
+    ],
+    "n": 5566
+   },
+   "win": "life",
+   "conditions": [
+    "Table draw engine plus a draw-triggered drain, both drawn by T7"
+   ]
+  },
+  "any": {
+   "rate": 0.7704,
+   "ci95": [
+    0.7608,
+    0.7797
+   ],
+   "n": 7638
+  },
+  "cleared_n": 7638,
+  "basis": "among the games that cleared the deck's own gate only; a route is set up when every one of its conditions held; its win is the kill by T10 by that route. No opponent, no blocker, no removal"
  },
  "output": {
   "hoard_by_turn": {
