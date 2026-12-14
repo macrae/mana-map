@@ -107,9 +107,9 @@ def _read_legality(column):
         keys = [name] + ([name.split(" // ")[0]] if " // " in name else [])
         for key in keys:
             seen.setdefault(key, set()).add(value)
-    return {k: ("banned" if "banned" in v else
-                "legal" if "legal" in v else
-                next(iter(v))) for k, v in seen.items()}
+    return {k: _unban(column, k, "banned" if "banned" in v else
+                      "legal" if "legal" in v else
+                      next(iter(v))) for k, v in seen.items()}
 
 
 def _read_frame():
@@ -125,7 +125,19 @@ def _read_frame():
         frame["game_changer_corpus"] = frame["game_changer"].map(
             lambda v: str(v).lower() == "true")
         frame["game_changer"] = frame["name"].map(is_game_changer)
+    if "legal_commander" in frame.columns:
+        frame["legal_commander"] = [_unban("legal_commander", n, v)
+                                    for n, v in zip(frame["name"], frame["legal_commander"])]
     return frame
+
+
+def _unban(column, name, value):
+    """THE 2026-12-14 UNBANS (`config.COMMANDER_UNBANNED`) over the corpus's word, until a
+    refresh carries them: Commander only, and only a card the corpus calls banned."""
+    from manamap.config import COMMANDER_UNBANNED
+    if column == "legal_commander" and value == "banned" and name.split(" // ")[0] in COMMANDER_UNBANNED:
+        return "legal"
+    return value
 
 
 def load_frame():

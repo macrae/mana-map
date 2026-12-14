@@ -1130,6 +1130,12 @@ GAME_CHANGER_CATEGORIES = {
         "Underworld Breach"}),
 }
 GAME_CHANGERS = frozenset().union(*GAME_CHANGER_CATEGORIES.values())
+
+# UNBANNED IN COMMANDER on 2026-12-14 (WotC's announcement; docs/plans/commander-update-2026-12-14.md),
+# read over the corpus's `legal_commander` until a corpus refresh carries it (the pilot chose this
+# narrow override over a refresh, 2026-12-14). Both are Game Changers (above). Once the refresh is
+# in, cards.csv says "legal" itself and this set changes nothing; delete it then.
+COMMANDER_UNBANNED = {"Griselbrand": "2026-12-14", "Sylvan Primordial": "2026-12-14"}
 FAST_MANA_CATEGORY = "Permanent Fast Mana"
 
 # When WotC next looks at the format (the 2026-12-14 announcement). `findings`

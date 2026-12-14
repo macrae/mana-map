@@ -344,3 +344,20 @@ def test_a_branch_inherits_from_its_deck(decks):
     assert formats.for_deck("d", "b") is formats.PIONEER
 
 
+
+
+def test_the_2026_12_14_unbans_read_legal_over_a_corpus_that_says_banned(tmp_path, monkeypatch):
+    """Griselbrand and Sylvan Primordial were unbanned in Commander on 2026-12-14; until a
+    corpus refresh carries it, `config.COMMANDER_UNBANNED` reads them legal. Only Commander,
+    only those cards. PROVED RED by dropping the override from `_read_legality`."""
+    from manamap.pilot import card_pool
+
+    csv = tmp_path / "cards.csv"
+    csv.write_text("name,legal_commander,legal_modern\n"
+                   "Griselbrand,banned,legal\nIona, Shield of Emeria,banned,legal\n"
+                   "Sylvan Primordial,banned,not_legal\n".replace("Iona, Shield", '"Iona, Shield').replace("Emeria,b", 'Emeria",b'))
+    monkeypatch.setattr(card_pool, "OUTPUT_CSV_PATH", csv)
+    status = card_pool._read_legality("legal_commander")
+    assert status["Griselbrand"] == "legal" and status["Sylvan Primordial"] == "legal"
+    assert status["Iona, Shield of Emeria"] == "banned"
+    assert card_pool._read_legality("legal_modern")["Sylvan Primordial"] == "not_legal"
