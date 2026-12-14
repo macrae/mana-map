@@ -657,13 +657,13 @@
   },
   {
    "better_is": "higher",
-   "branch": 0.6944,
-   "champion": 0.6719,
+   "branch": 0.6946,
+   "champion": 0.6718,
    "ci95_diff": [
-    0.0189,
-    0.0261
+    0.0192,
+    0.0264
    ],
-   "delta": 0.0225,
+   "delta": 0.0228,
    "excludes_zero": true,
    "mde": 0.0052,
    "measure": "4+ power on board by T4",
@@ -674,17 +674,17 @@
    "verdict": "better",
    "what": "The share of games with four or more power of creatures on the battlefield at the end of turn 4. No blockers and no removal: the board is never contested, so this is the deck's own development and nothing more.",
    "why_we_care": "The pilot (2026-12-12): \"T10 is a long time... there is a gate that we need to clear by T4 or T5 for most decks, and it is the gate that sets up the T8 -- T10 WIN\".",
-   "z": 12.203
+   "z": 12.314
   },
   {
    "better_is": "higher",
-   "branch": 0.8837,
-   "champion": 0.8649,
+   "branch": 0.8846,
+   "champion": 0.8656,
    "ci95_diff": [
-    0.0156,
-    0.022
+    0.0158,
+    0.0222
    ],
-   "delta": 0.0188,
+   "delta": 0.019,
    "excludes_zero": true,
    "mde": 0.0045,
    "measure": "4+ power on board by T5",
@@ -695,7 +695,7 @@
    "verdict": "better",
    "what": "The share of games with four or more power of creatures on the battlefield at the end of turn 5. No blockers and no removal: the board is never contested, so this is the deck's own development and nothing more.",
    "why_we_care": "The pilot (2026-12-12): \"T10 is a long time... there is a gate that we need to clear by T4 or T5 for most decks, and it is the gate that sets up the T8 -- T10 WIN\".",
-   "z": 11.648
+   "z": 11.819
   },
   {
    "better_is": "higher",
@@ -741,15 +741,15 @@
   },
   {
    "better_is": "higher",
-   "branch": 0.5801,
-   "champion": 0.5643,
+   "branch": 0.5928,
+   "champion": 0.5708,
    "ci95_diff": [
-    0.0108,
-    0.0208
+    0.0169,
+    0.0271
    ],
-   "delta": 0.0158,
+   "delta": 0.022,
    "excludes_zero": true,
-   "mde": 0.0072,
+   "mde": 0.0073,
    "measure": "killed by T8",
    "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
    "role": "gate",
@@ -758,7 +758,7 @@
    "verdict": "better",
    "what": "The share of games in which one seat at 40 life was dead by the end of turn 8, by any route the model reads.",
    "why_we_care": "The win the gate sets up, read early enough to move.",
-   "z": 6.152
+   "z": 8.492
   },
   {
    "better_is": "higher",
@@ -825,15 +825,15 @@
   },
   {
    "better_is": "higher",
-   "branch": 0.2322,
-   "champion": 0.225,
+   "branch": 0.2429,
+   "champion": 0.2308,
    "ci95_diff": [
-    0.0034,
-    0.011
+    0.0082,
+    0.016
    ],
-   "delta": 0.0072,
+   "delta": 0.0121,
    "excludes_zero": true,
-   "mde": 0.0054,
+   "mde": 0.0056,
    "measure": "killed by T7",
    "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
    "role": "gate",
@@ -842,19 +842,19 @@
    "verdict": "better",
    "what": "The share of games in which one seat at 40 life was dead by the end of turn 7, by any route the model reads. For a deck whose T8 figure is near its ceiling and can no longer move.",
    "why_we_care": "The win the gate sets up, read early enough to move.",
-   "z": 3.756
+   "z": 6.023
   },
   {
    "better_is": "higher",
-   "branch": 0.3519,
-   "champion": 0.3648,
+   "branch": 0.3659,
+   "champion": 0.3759,
    "ci95_diff": [
-    -0.0285,
-    0.0027
+    -0.0274,
+    0.0074
    ],
-   "delta": -0.0129,
+   "delta": -0.01,
    "excludes_zero": false,
-   "mde": 0.0223,
+   "mde": 0.0249,
    "measure": "damage outside combat by T8",
    "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
    "role": "gate",
@@ -863,17 +863,17 @@
    "verdict": "noise",
    "what": "Mean damage dealt by the end of turn 8 by anything but the attack: entering, triggered and activated sources. All the damage less what combat dealt. A mean over a skewed sample: many games deal none.",
    "why_we_care": "The pilot on Ur-Dragon (2026-12-12): \"Dragons are fireballing basically\".",
-   "z": -1.622
+   "z": -1.123
   },
   {
    "better_is": "higher",
-   "branch": 0.6173,
+   "branch": 0.6174,
    "champion": 0.5976,
    "ci95_diff": [
-    0.0155,
-    0.0239
+    0.0156,
+    0.024
    ],
-   "delta": 0.0197,
+   "delta": 0.0198,
    "excludes_zero": true,
    "mde": 0.006,
    "measure": "the deck's own gate",
@@ -884,19 +884,19 @@
    "verdict": "better",
    "what": "The share of games in which every condition the deck declares as its gate (`gate` in goldfish_targets.json) held. The conditions are setup the pilot builds toward by turn four or five; the report that prints the row lists them.",
    "why_we_care": "The pilot (2026-12-12): \"T10 is a long time... there is a gate that we need to clear by T4 or T5 for most decks, and it is the gate that sets up the T8 -- T10 WIN\".",
-   "z": 9.154
+   "z": 9.191
   },
   {
    "better_is": "higher",
-   "branch": 3.1764,
-   "champion": 2.7717,
+   "branch": 3.2763,
+   "champion": 2.8386,
    "ci95_diff": [
-    0.3689,
-    0.4405
+    0.4002,
+    0.4752
    ],
-   "delta": 0.4047,
+   "delta": 0.4377,
    "excludes_zero": true,
-   "mde": 0.0511,
+   "mde": 0.0536,
    "measure": "cards gained by T8",
    "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
    "role": "gate",
@@ -905,19 +905,19 @@
    "verdict": "better",
    "what": "Mean cards our own library gave us by the end of turn 8 beyond the draw step: every extra draw, and every card a discover, a cascade, an Etali exile or the commander's reveal cast free, put in hand or put onto the battlefield.",
    "why_we_care": "The 2026-12-13 reads: 'extra cards by T8' counts only draws, so a deck that gains its cards by discover and reveal (Gishath) reads as running dry.",
-   "z": 22.181
+   "z": 22.891
   },
   {
    "better_is": "higher",
-   "branch": 0.2233,
-   "champion": 0.2178,
+   "branch": 0.2335,
+   "champion": 0.2231,
    "ci95_diff": [
-    0.0018,
-    0.0092
+    0.0065,
+    0.0143
    ],
-   "delta": 0.0055,
+   "delta": 0.0104,
    "excludes_zero": true,
-   "mde": 0.0053,
+   "mde": 0.0055,
    "measure": "killed by T7: in combat",
    "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
    "role": "gate",
@@ -926,17 +926,17 @@
    "verdict": "better",
    "what": "The share of games in which one seat at 40 life was dead by the end of turn 7, where the attack dealt at least as much as everything else by the kill turn; no blocker ever stood in front of it. The three routes add up to the kill by T7.",
    "why_we_care": "The pilot (2026-12-13): review the goldfish's measurement. Against an opponent who never blocks, a combat kill reads generously; the split says how much of the clock rests on that.",
-   "z": 2.928
+   "z": 5.287
   },
   {
    "better_is": "higher",
-   "branch": 0.0027,
-   "champion": 0.0023,
+   "branch": 0.0033,
+   "champion": 0.0028,
    "ci95_diff": [
-    -0.0002,
-    0.001
+    -0.0001,
+    0.0011
    ],
-   "delta": 0.0004,
+   "delta": 0.0005,
    "excludes_zero": false,
    "mde": 0.0008,
    "measure": "killed by T7: outside combat",
@@ -947,19 +947,19 @@
    "verdict": "noise",
    "what": "The share of games in which one seat at 40 life was dead by the end of turn 7, where drains, pings, burn and triggers dealt more than the attack by the kill turn. The three routes add up to the kill by T7.",
    "why_we_care": "The pilot (2026-12-13): review the goldfish's measurement. Against an opponent who never blocks, a combat kill reads generously; the split says how much of the clock rests on that.",
-   "z": 1.414
+   "z": 1.667
   },
   {
    "better_is": "higher",
-   "branch": 0.0062,
+   "branch": 0.0061,
    "champion": 0.0049,
    "ci95_diff": [
-    0.0005,
-    0.0021
+    0.0004,
+    0.002
    ],
-   "delta": 0.0013,
+   "delta": 0.0012,
    "excludes_zero": true,
-   "mde": 0.0012,
+   "mde": 0.0011,
    "measure": "killed by T7: a combo or own clock",
    "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
    "role": "gate",
@@ -968,19 +968,19 @@
    "verdict": "better",
    "what": "The share of games in which one seat at 40 life was dead by the end of turn 7, by a clock of its own rather than life: a combo line, Approach of the Second Sun, Call the Spirit Dragons, poison or another alternate win the model reads. The three routes add up to the kill by T7.",
    "why_we_care": "The pilot (2026-12-13): review the goldfish's measurement. Against an opponent who never blocks, a combat kill reads generously; the split says how much of the clock rests on that.",
-   "z": 3.154
+   "z": 3.001
   },
   {
    "better_is": "higher",
-   "branch": 0.5642,
-   "champion": 0.5509,
+   "branch": 0.5764,
+   "champion": 0.5566,
    "ci95_diff": [
-    0.0082,
-    0.0184
+    0.0147,
+    0.0249
    ],
-   "delta": 0.0133,
+   "delta": 0.0198,
    "excludes_zero": true,
-   "mde": 0.0072,
+   "mde": 0.0073,
    "measure": "killed by T8: in combat",
    "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
    "role": "gate",
@@ -989,19 +989,19 @@
    "verdict": "better",
    "what": "The share of games in which one seat at 40 life was dead by the end of turn 8, where the attack dealt at least as much as everything else by the kill turn; no blocker ever stood in front of it. The three routes add up to the kill by T8.",
    "why_we_care": "The pilot (2026-12-13): review the goldfish's measurement. Against an opponent who never blocks, a combat kill reads generously; the split says how much of the clock rests on that.",
-   "z": 5.141
+   "z": 7.581
   },
   {
    "better_is": "higher",
-   "branch": 0.005,
-   "champion": 0.0043,
+   "branch": 0.006,
+   "champion": 0.0051,
    "ci95_diff": [
-    0.0002,
-    0.0012
+    0.0003,
+    0.0015
    ],
-   "delta": 0.0007,
+   "delta": 0.0009,
    "excludes_zero": true,
-   "mde": 0.0007,
+   "mde": 0.0009,
    "measure": "killed by T8: outside combat",
    "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
    "role": "gate",
@@ -1010,61 +1010,61 @@
    "verdict": "noise",
    "what": "The share of games in which one seat at 40 life was dead by the end of turn 8, where drains, pings, burn and triggers dealt more than the attack by the kill turn. The three routes add up to the kill by T8.",
    "why_we_care": "The pilot (2026-12-13): review the goldfish's measurement. Against an opponent who never blocks, a combat kill reads generously; the split says how much of the clock rests on that.",
-   "z": 2.647
+   "z": 2.714
   },
   {
    "better_is": "higher",
-   "branch": 0.0109,
+   "branch": 0.0104,
    "champion": 0.0091,
    "ci95_diff": [
-    0.0008,
-    0.0028
+    0.0004,
+    0.0022
    ],
-   "delta": 0.0018,
+   "delta": 0.0013,
    "excludes_zero": true,
-   "mde": 0.0014,
+   "mde": 0.0013,
    "measure": "killed by T8: a combo or own clock",
    "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
    "role": "gate",
    "scale": "a CLOCK against one unblocking opponent, never a win rate",
    "unit": "rate",
-   "verdict": "better",
+   "verdict": "noise",
    "what": "The share of games in which one seat at 40 life was dead by the end of turn 8, by a clock of its own rather than life: a combo line, Approach of the Second Sun, Call the Spirit Dragons, poison or another alternate win the model reads. The three routes add up to the kill by T8.",
    "why_we_care": "The pilot (2026-12-13): review the goldfish's measurement. Against an opponent who never blocks, a combat kill reads generously; the split says how much of the clock rests on that.",
-   "z": 3.532
+   "z": 2.712
   },
   {
    "better_is": "higher",
-   "branch": 0.9327,
-   "champion": 0.9303,
+   "branch": 0.9354,
+   "champion": 0.9302,
    "ci95_diff": [
-    -0.0006,
-    0.0054
+    0.0022,
+    0.0082
    ],
-   "delta": 0.0024,
-   "excludes_zero": false,
-   "mde": 0.0043,
+   "delta": 0.0052,
+   "excludes_zero": true,
+   "mde": 0.0042,
    "measure": "killed by T10: in combat",
    "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
    "role": "gate",
    "scale": "a CLOCK against one unblocking opponent, never a win rate",
    "unit": "rate",
-   "verdict": "noise",
+   "verdict": "better",
    "what": "The share of games in which one seat at 40 life was dead by the end of turn 10, where the attack dealt at least as much as everything else by the kill turn; no blocker ever stood in front of it. The three routes add up to the kill by T10.",
    "why_we_care": "The pilot (2026-12-13): review the goldfish's measurement. Against an opponent who never blocks, a combat kill reads generously; the split says how much of the clock rests on that.",
-   "z": 1.576
+   "z": 3.446
   },
   {
    "better_is": "higher",
-   "branch": 0.0069,
-   "champion": 0.0058,
+   "branch": 0.0081,
+   "champion": 0.0068,
    "ci95_diff": [
-    0.0004,
-    0.0018
+    0.0005,
+    0.0021
    ],
-   "delta": 0.0011,
+   "delta": 0.0013,
    "excludes_zero": true,
-   "mde": 0.001,
+   "mde": 0.0012,
    "measure": "killed by T10: outside combat",
    "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
    "role": "gate",
@@ -1073,19 +1073,19 @@
    "verdict": "better",
    "what": "The share of games in which one seat at 40 life was dead by the end of turn 10, where drains, pings, burn and triggers dealt more than the attack by the kill turn. The three routes add up to the kill by T10.",
    "why_we_care": "The pilot (2026-12-13): review the goldfish's measurement. Against an opponent who never blocks, a combat kill reads generously; the split says how much of the clock rests on that.",
-   "z": 3.052
+   "z": 3.154
   },
   {
    "better_is": "higher",
-   "branch": 0.0143,
+   "branch": 0.0135,
    "champion": 0.0128,
    "ci95_diff": [
-    0.0003,
-    0.0027
+    -0.0004,
+    0.0018
    ],
-   "delta": 0.0015,
-   "excludes_zero": true,
-   "mde": 0.0017,
+   "delta": 0.0007,
+   "excludes_zero": false,
+   "mde": 0.0016,
    "measure": "killed by T10: a combo or own clock",
    "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
    "role": "gate",
@@ -1094,13 +1094,13 @@
    "verdict": "noise",
    "what": "The share of games in which one seat at 40 life was dead by the end of turn 10, by a clock of its own rather than life: a combo line, Approach of the Second Sun, Call the Spirit Dragons, poison or another alternate win the model reads. The three routes add up to the kill by T10.",
    "why_we_care": "The pilot (2026-12-13): review the goldfish's measurement. Against an opponent who never blocks, a combat kill reads generously; the split says how much of the clock rests on that.",
-   "z": 2.467
+   "z": 1.257
   }
  ],
  "harness": {
   "cast_proofs": null,
   "iterations": 10000,
-  "model_version": "6fbe0921ed0d",
+  "model_version": "49fb19ac5c4a",
   "seed": 20260826
  },
  "limits": [
@@ -1256,57 +1256,57 @@
   "reward": [
    {
     "measure": "damage @T10",
-    "reads_as": "25.92 -> 26.73, a change of +0.81 (+3%)",
+    "reads_as": "26.26 -> 28.37, a change of +2.12 (+8%)",
     "why_we_care": "The headline output figure and the one a doubler moves. It has no ceiling, so unlike the kill rate it keeps separating two lists after both of them already win."
    },
    {
     "measure": "board power @T6",
-    "reads_as": "10.82 -> 10.93, a change of +0.11 (+1%)",
+    "reads_as": "10.91 -> 11.12, a change of +0.22 (+2%)",
     "why_we_care": "The deck's turn-6 threat, before any of it has connected. It is what a table sees and decides to answer, and it moves earlier than damage does."
    },
    {
     "measure": "killed by T10",
-    "reads_as": "95 games in 100 -> 95 in 100, a swing of 0 games per 100",
+    "reads_as": "95 games in 100 -> 96 in 100, a swing of 1 games per 100",
     "why_we_care": "Whether the deck closes at all. It saturates near 1.0, so on a list that already wins it stops discriminating and damage @T10 is the honest axis instead."
    },
    {
     "measure": "extra cards by T8",
-    "reads_as": "2.34 -> 2.72, a change of +0.38 (+16%)",
+    "reads_as": "2.41 -> 2.83, a change of +0.42 (+17%)",
     "why_we_care": "A board with nothing in hand has no way to rebuild, and until 2026-08-28 the model could not see it: it drew one card a turn whatever the list said. Read it against the count of draw cards, not alone \u2014 a deck listing twelve draw sources whose modelled figure is one has almost no UNCONDITIONAL card advantage, and that is a fact about the deck rather than a limit of the parser."
    },
    {
     "measure": "experience @T7",
-    "reads_as": "6.43 -> 6.51, a change of +0.08 (+1%)",
+    "reads_as": "6.75 -> 6.97, a change of +0.22 (+3%)",
     "why_we_care": "Her end step returns the biggest creature card in the graveyard to the BATTLEFIELD only if its mana value is within her experience, otherwise to hand. This is the clock on the free returns."
    },
    {
     "measure": "a 6+ drop out by T6",
-    "reads_as": "17 games in 100 -> 19 in 100, a swing of 2 games per 100",
+    "reads_as": "17 games in 100 -> 20 in 100, a swing of 2 games per 100",
     "why_we_care": "The deck's payoff is its big bodies early. The pilot named it (2026-11-07): when the fatties arrive, against the turn they could be cast."
    },
    {
     "measure": "turns saved on big bodies",
-    "reads_as": "0.82 -> 0.89, a change of +0.07 (+9%)",
+    "reads_as": "0.83 -> 0.95, a change of +0.12 (+15%)",
     "why_we_care": "The cheat dividend: what the graveyard engine buys over hard-casting. A hard-cast body saves nothing; a turn-3 Animate Dead on a turn-8 Archon saves five."
    },
    {
     "measure": "experience 5+ by T6",
-    "reads_as": "29 games in 100 -> 29 in 100, a swing of 1 games per 100",
+    "reads_as": "29 games in 100 -> 31 in 100, a swing of 1 games per 100",
     "why_we_care": "The pilot's goal (2026-11-23): a 5-6 drop back to the battlefield through experience by turn six. Five is the cheapest fatty she returns free."
    },
    {
     "measure": "a 5+ drop via Meren by T6",
-    "reads_as": "7 games in 100 -> 7 in 100, a swing of 1 games per 100",
+    "reads_as": "7 games in 100 -> 9 in 100, a swing of 2 games per 100",
     "why_we_care": "The goal itself, by its own route: the fatty returned free by experience, not the one Reanimate or a hard cast puts out."
    },
    {
     "measure": "tokens converted by T8",
-    "reads_as": "1.81 -> 2.01, a change of +0.20 (+11%)",
+    "reads_as": "1.96 -> 2.21, a change of +0.25 (+13%)",
     "why_we_care": "The pilot's thesis (2026-11-24): the tokens are the fodder for the engine. A token that dies to nothing, or never dies, was not converted into value."
    },
    {
     "measure": "life lost outside combat @T10",
-    "reads_as": "7.26 -> 7.47, a change of +0.21 (+3%)",
+    "reads_as": "7.59 -> 8.06, a change of +0.47 (+6%)",
     "why_we_care": "Action at a distance (the pilot, 2026-11-11): damage that is not combat damage. The goldfish's attacks meet no blockers, so this is the half of the clock a table cannot simply block."
    },
    {
@@ -1316,12 +1316,12 @@
    },
    {
     "measure": "life gained by T8",
-    "reads_as": "0.95 -> 1.03, a change of +0.08 (+8%)",
+    "reads_as": "0.95 -> 1.03, a change of +0.08 (+9%)",
     "why_we_care": "Half of the pilot's four words (2026-11-11): life gain, life drain. Gained life is what the gain-to-loss converters turn into the table's life loss."
    },
    {
     "measure": "cards in hand @T8",
-    "reads_as": "4.44 -> 4.69, a change of +0.25 (+6%)",
+    "reads_as": "4.52 -> 4.76, a change of +0.25 (+6%)",
     "why_we_care": "The captain's log: by turn eight or ten the hand was empty, game after game. Extra cards drawn says how much came in; this says what is left to play."
    }
   ],
@@ -1333,7 +1333,7 @@
     "why_it_matters": "A sacrifice loop (a recursive body, an outlet that makes mana, a piece that makes Treasure on a death) can be whole with no finisher out: how often it comes together at all, apart from how often it ends the game."
    },
    {
-    "detail": "the largest is interaction affordable @T6 at +0.017 against an MDE of 0.021. This run rules out a difference bigger than that and says nothing about a smaller one.",
+    "detail": "the largest is interaction affordable @T6 at +0.018 against an MDE of 0.021. This run rules out a difference bigger than that and says nothing about a smaller one.",
     "kind": "unresolved",
     "what": "8 row(s) returned no call",
     "why_it_matters": "an unresolved row is an open question, not a settled zero"
@@ -1433,41 +1433,41 @@
   },
   {
    "better_is": "higher",
-   "branch": 26.7334,
-   "champion": 25.9229,
+   "branch": 28.3723,
+   "champion": 26.2551,
    "ci95_diff": [
-    0.6827,
-    0.9383
+    1.9587,
+    2.2757
    ],
-   "delta": 0.8105,
+   "delta": 2.1172,
    "excludes_zero": true,
    "holm": {
     "family": 23,
-    "rank": 4,
+    "rank": 1,
     "significant": true,
-    "threshold": 3.023
+    "threshold": 3.065
    },
-   "mde": 0.1827,
+   "mde": 0.2265,
    "measure": "damage @T10",
    "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
-   "reads_as": "25.92 -> 26.73, a change of +0.81 (+3%)",
+   "reads_as": "26.26 -> 28.37, a change of +2.12 (+8%)",
    "role": "exploratory",
    "scale": "one turn's damage, so 40.0 would be lethal in a single swing from an opponent at full life \u2014 not a total across the game",
    "unit": "mean",
    "verdict": "better",
    "what": "Damage dealt to the single goldfish opponent ON turn 10, averaged over every game \u2014 the clock at its tenth turn, not a running total. THE SWING AND WHAT FIRES AROUND IT: combat damage, attack triggers, arrival and burn. IT EXCLUDES the payoffs on a discard or a draw and the drain; `output.total_damage_by_turn` in the diagnostic is the figure with them (not a row: it tracks this one game for game, one measurement twice). The cumulative series does not exist for this pillar; `mean_cumulative_event_damage_by_turn` is the only running total the model keeps, and it covers event damage alone.",
    "why_we_care": "The headline output figure and the one a doubler moves. It has no ceiling, so unlike the kill rate it keeps separating two lists after both of them already win.",
-   "z": 12.426
+   "z": 26.185
   },
   {
    "better_is": "higher",
-   "branch": 10.9288,
-   "champion": 10.816,
+   "branch": 11.1248,
+   "champion": 10.9056,
    "ci95_diff": [
-    0.0679,
-    0.1577
+    0.17,
+    0.2684
    ],
-   "delta": 0.1128,
+   "delta": 0.2192,
    "excludes_zero": true,
    "holm": {
     "family": 23,
@@ -1475,27 +1475,27 @@
     "significant": true,
     "threshold": 2.914
    },
-   "mde": 0.0642,
+   "mde": 0.0703,
    "measure": "board power @T6",
    "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
-   "reads_as": "10.82 -> 10.93, a change of +0.11 (+1%)",
+   "reads_as": "10.91 -> 11.12, a change of +0.22 (+2%)",
    "role": "exploratory",
    "scale": null,
    "unit": "mean",
    "verdict": "better",
    "what": "Total power on the battlefield at the end of turn 6: printed power, anthems, lords, power that reads the hand or the graveyard, and +1/+1 counters (since 2026-11-04; they had been left out). One-turn pumps and prowess have worn off.",
    "why_we_care": "The deck's turn-6 threat, before any of it has connected. It is what a table sees and decides to answer, and it moves earlier than damage does.",
-   "z": 4.924
+   "z": 8.735
   },
   {
    "better_is": "higher",
-   "branch": 0.0294,
-   "champion": 0.029,
+   "branch": 0.0313,
+   "champion": 0.0305,
    "ci95_diff": [
-    -0.0012,
-    0.002
+    -0.0008,
+    0.0024
    ],
-   "delta": 0.0004,
+   "delta": 0.0008,
    "excludes_zero": false,
    "holm": {
     "family": 23,
@@ -1506,70 +1506,70 @@
    "mde": 0.0023,
    "measure": "killed by T6",
    "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
-   "reads_as": "no call \u2014 the gap of 0.000 is smaller than the 0.002 this run can resolve",
+   "reads_as": "no call \u2014 the gap of 0.001 is smaller than the 0.002 this run can resolve",
    "role": "exploratory",
    "scale": "a CLOCK against one unblocking opponent, never a win rate",
    "unit": "rate",
    "verdict": "noise",
    "what": "The share of games in which cumulative damage reaches 40 by the end of turn 6.",
    "why_we_care": "THE CLOCK, at the turn a real pod is still setting up. This is the figure a faster list is bought for.",
-   "z": 0.492
+   "z": 0.956
   },
   {
    "better_is": "higher",
-   "branch": 0.9539,
-   "champion": 0.9489,
+   "branch": 0.957,
+   "champion": 0.9498,
    "ci95_diff": [
-    0.0023,
-    0.0077
+    0.0045,
+    0.0099
    ],
-   "delta": 0.005,
+   "delta": 0.0072,
    "excludes_zero": true,
    "holm": {
     "family": 23,
-    "rank": 13,
+    "rank": 14,
     "significant": true,
-    "threshold": 2.838
+    "threshold": 2.807
    },
    "mde": 0.0039,
    "measure": "killed by T10",
    "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
-   "reads_as": "95 games in 100 -> 95 in 100, a swing of 0 games per 100",
+   "reads_as": "95 games in 100 -> 96 in 100, a swing of 1 games per 100",
    "role": "exploratory",
    "scale": "a CLOCK against one unblocking opponent, never a win rate",
    "unit": "rate",
    "verdict": "better",
    "what": "The same, by the end of turn 10 \u2014 the harness's last turn.",
    "why_we_care": "Whether the deck closes at all. It saturates near 1.0, so on a list that already wins it stops discriminating and damage @T10 is the honest axis instead.",
-   "z": 3.611
+   "z": 5.23
   },
   {
    "better_is": "lower",
-   "branch": 0.1131,
-   "champion": 0.1167,
+   "branch": 0.1126,
+   "champion": 0.115,
    "ci95_diff": [
-    -0.0071,
-    -0.0001
+    -0.0059,
+    0.0011
    ],
-   "delta": -0.0036,
-   "excludes_zero": true,
+   "delta": -0.0024,
+   "excludes_zero": false,
    "holm": {
     "family": 23,
-    "rank": 17,
+    "rank": 18,
     "significant": false,
-    "threshold": 2.69
+    "threshold": 2.638
    },
    "mde": 0.005,
    "measure": "stall, 2 in a row",
    "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
-   "reads_as": "no call \u2014 the gap of 0.004 is smaller than the 0.005 this run can resolve",
+   "reads_as": "no call \u2014 the gap of 0.002 is smaller than the 0.005 this run can resolve",
    "role": "exploratory",
    "scale": null,
    "unit": "rate",
    "verdict": "noise",
    "what": "The share of games with two consecutive turns, from turn 2 on, where nothing in hand could be cast with the mana available.",
    "why_we_care": "Two dead turns in a row is how a deck loses without ever being interacted with. Curve and colour problems both surface here.",
-   "z": -2.025
+   "z": -1.35
   },
   {
    "better_is": "lower",
@@ -1583,9 +1583,9 @@
    "excludes_zero": false,
    "holm": {
     "family": 23,
-    "rank": 18,
+    "rank": 17,
     "significant": false,
-    "threshold": 2.638
+    "threshold": 2.69
    },
    "mde": 0.0022,
    "measure": "missed drop by T5",
@@ -1629,41 +1629,41 @@
   },
   {
    "better_is": "higher",
-   "branch": 2.7236,
-   "champion": 2.3423,
+   "branch": 2.8257,
+   "champion": 2.4096,
    "ci95_diff": [
-    0.3462,
-    0.4164
+    0.3793,
+    0.4529
    ],
-   "delta": 0.3813,
+   "delta": 0.4161,
    "excludes_zero": true,
    "holm": {
     "family": 23,
-    "rank": 1,
+    "rank": 2,
     "significant": true,
-    "threshold": 3.065
+    "threshold": 3.052
    },
-   "mde": 0.0502,
+   "mde": 0.0525,
    "measure": "extra cards by T8",
    "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
-   "reads_as": "2.34 -> 2.72, a change of +0.38 (+16%)",
+   "reads_as": "2.41 -> 2.83, a change of +0.42 (+17%)",
    "role": "exploratory",
    "scale": "against the 8 cards every deck draws for free by then",
    "unit": "mean",
    "verdict": "better",
    "what": "Cards drawn BEYOND the one-a-turn draw step, cumulative to the end of turn 8, averaged over every game. Counts only draw the model can price \u2014 a card's own ETB draw, an instant or sorcery that draws, an upkeep trigger, a trigger that draws when other creatures or tokens enter, and (since 2026-10-19) a trigger that draws when a creature dies, on the deaths the sacrifice and death channels produce and no others, activated draws at the end of the main phase while spare mana pays and X-cost draw spells with what is left (2026-11-04: this said those were not counted, and they have been). A draw whose cost has no reader ('you may pay 2 life. If you do') is NOT counted, and the card is named in the goldfish artifact.",
    "why_we_care": "A board with nothing in hand has no way to rebuild, and until 2026-08-28 the model could not see it: it drew one card a turn whatever the list said. Read it against the count of draw cards, not alone \u2014 a deck listing twelve draw sources whose modelled figure is one has almost no UNCONDITIONAL card advantage, and that is a fact about the deck rather than a limit of the parser.",
-   "z": 21.269
+   "z": 22.187
   },
   {
    "better_is": "higher",
-   "branch": 0.4335,
-   "champion": 0.4163,
+   "branch": 0.4341,
+   "champion": 0.4158,
    "ci95_diff": [
-    0.0024,
-    0.032
+    0.0035,
+    0.033
    ],
-   "delta": 0.0172,
+   "delta": 0.0183,
    "excludes_zero": true,
    "holm": {
     "family": 23,
@@ -1674,14 +1674,14 @@
    "mde": 0.0212,
    "measure": "interaction affordable @T6",
    "method": "Newcombe score interval on the difference of proportions",
-   "reads_as": "no call \u2014 the gap of 0.017 is smaller than the 0.021 this run can resolve",
+   "reads_as": "no call \u2014 the gap of 0.018 is smaller than the 0.021 this run can resolve",
    "role": "exploratory",
    "scale": "conditional on holding one \u2014 the denominator is games where an answer was in hand, not all games",
    "unit": "rate",
    "verdict": "noise",
    "what": "Of the games where an answer was in hand on turn 6, the share where the turn also ended with enough unspent mana to cast it, or where it is free for controlling a commander and one is out. The suite is removal + sweepers + protection, the same set `deck-audit` counts.",
    "why_we_care": "Whether the deck can spend its mana developing and still hold up the answer in its hand. It is CONDITIONAL on purpose: the raw castable rate falls when you simply cut interaction, which answers a different question. Measured at the END OF THE MAIN PHASE, before combat is paid for. And it is a FLOOR \u2014 the model casts everything it can afford every turn, so a pilot choosing to hold up scores higher.",
-   "z": 2.283
+   "z": 2.43
   },
   {
    "better_is": "higher",
@@ -1713,153 +1713,41 @@
   },
   {
    "better_is": "higher",
-   "branch": 6.5111,
-   "champion": 6.4324,
+   "branch": 6.972,
+   "champion": 6.7489,
    "ci95_diff": [
-    0.0358,
-    0.1216
+    0.1763,
+    0.2699
    ],
-   "delta": 0.0787,
+   "delta": 0.2231,
    "excludes_zero": true,
    "holm": {
     "family": 23,
-    "rank": 14,
+    "rank": 8,
     "significant": true,
-    "threshold": 2.807
+    "threshold": 2.955
    },
-   "mde": 0.0613,
+   "mde": 0.0669,
    "measure": "experience @T7",
    "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
-   "reads_as": "6.43 -> 6.51, a change of +0.08 (+1%)",
+   "reads_as": "6.75 -> 6.97, a change of +0.22 (+3%)",
    "role": "exploratory",
    "scale": "against the mana values she returns: a 6-drop needs six",
    "unit": "mean",
    "verdict": "better",
    "what": "Meren of Clan Nel Toth's experience counters at the end of turn 7, averaged over every game: one for every other creature of ours that died while she was out.",
    "why_we_care": "Her end step returns the biggest creature card in the graveyard to the BATTLEFIELD only if its mana value is within her experience, otherwise to hand. This is the clock on the free returns.",
-   "z": 3.599
+   "z": 9.347
   },
   {
    "better_is": "higher",
-   "branch": 0.1939,
-   "champion": 0.1711,
+   "branch": 0.1967,
+   "champion": 0.1733,
    "ci95_diff": [
-    0.0192,
-    0.0264
+    0.0198,
+    0.027
    ],
-   "delta": 0.0228,
-   "excludes_zero": true,
-   "holm": {
-    "family": 23,
-    "rank": 3,
-    "significant": true,
-    "threshold": 3.038
-   },
-   "mde": 0.0051,
-   "measure": "a 6+ drop out by T6",
-   "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
-   "reads_as": "17 games in 100 -> 19 in 100, a swing of 2 games per 100",
-   "role": "exploratory",
-   "scale": "against the games themselves",
-   "unit": "rate",
-   "verdict": "better",
-   "what": "The share of games with a creature of mana value 6 or more on the battlefield by the end of turn 6, by any route: cast, reanimated, returned by Meren or tutored onto it.",
-   "why_we_care": "The deck's payoff is its big bodies early. The pilot named it (2026-11-07): when the fatties arrive, against the turn they could be cast.",
-   "z": 12.535
-  },
-  {
-   "better_is": "higher",
-   "branch": 0.888,
-   "champion": 0.8154,
-   "ci95_diff": [
-    0.0572,
-    0.088
-   ],
-   "delta": 0.0726,
-   "excludes_zero": true,
-   "holm": {
-    "family": 23,
-    "rank": 6,
-    "significant": true,
-    "threshold": 2.991
-   },
-   "mde": 0.022,
-   "measure": "turns saved on big bodies",
-   "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
-   "reads_as": "0.82 -> 0.89, a change of +0.07 (+9%)",
-   "role": "exploratory",
-   "scale": "turns, summed over the 5+ drops that entered in a game",
-   "unit": "mean",
-   "verdict": "better",
-   "what": "For every creature of mana value 5+ that entered by turn 10, the turns between its arrival and the first turn that game's own mana could have cast it (11 if it never could), floored at zero; summed per game, averaged.",
-   "why_we_care": "The cheat dividend: what the graveyard engine buys over hard-casting. A hard-cast body saves nothing; a turn-3 Animate Dead on a turn-8 Archon saves five.",
-   "z": 9.237
-  },
-  {
-   "better_is": "higher",
-   "branch": 0.2909,
-   "champion": 0.2853,
-   "ci95_diff": [
-    0.0018,
-    0.0094
-   ],
-   "delta": 0.0056,
-   "excludes_zero": true,
-   "holm": {
-    "family": 23,
-    "rank": 15,
-    "significant": true,
-    "threshold": 2.773
-   },
-   "mde": 0.0054,
-   "measure": "experience 5+ by T6",
-   "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
-   "reads_as": "29 games in 100 -> 29 in 100, a swing of 1 games per 100",
-   "role": "exploratory",
-   "scale": "against the games themselves",
-   "unit": "rate",
-   "verdict": "better",
-   "what": "The share of games in which Meren's experience is 5 or more by the end of turn 6. Experience is the player's: our creatures dying while she is out, Toph's landfall, proliferate, each through Winding Constrictor.",
-   "why_we_care": "The pilot's goal (2026-11-23): a 5-6 drop back to the battlefield through experience by turn six. Five is the cheapest fatty she returns free.",
-   "z": 2.905
-  },
-  {
-   "better_is": "higher",
-   "branch": 0.0742,
-   "champion": 0.0673,
-   "ci95_diff": [
-    0.0043,
-    0.0095
-   ],
-   "delta": 0.0069,
-   "excludes_zero": true,
-   "holm": {
-    "family": 23,
-    "rank": 9,
-    "significant": true,
-    "threshold": 2.935
-   },
-   "mde": 0.0037,
-   "measure": "a 5+ drop via Meren by T6",
-   "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
-   "reads_as": "7 games in 100 -> 7 in 100, a swing of 1 games per 100",
-   "role": "exploratory",
-   "scale": "against the games themselves",
-   "unit": "rate",
-   "verdict": "better",
-   "what": "The share of games in which Meren's end step put a creature of mana value 5 or more onto the battlefield by the end of turn 6. Casts, reanimation spells and tutors do not count here; 'a 6+ drop out by T6' counts them.",
-   "why_we_care": "The goal itself, by its own route: the fatty returned free by experience, not the one Reanimate or a hard cast puts out.",
-   "z": 5.253
-  },
-  {
-   "better_is": "higher",
-   "branch": 2.0055,
-   "champion": 1.8063,
-   "ci95_diff": [
-    0.1623,
-    0.2361
-   ],
-   "delta": 0.1992,
+   "delta": 0.0234,
    "excludes_zero": true,
    "holm": {
     "family": 23,
@@ -1867,63 +1755,175 @@
     "significant": true,
     "threshold": 3.008
    },
-   "mde": 0.0527,
+   "mde": 0.0051,
+   "measure": "a 6+ drop out by T6",
+   "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
+   "reads_as": "17 games in 100 -> 20 in 100, a swing of 2 games per 100",
+   "role": "exploratory",
+   "scale": "against the games themselves",
+   "unit": "rate",
+   "verdict": "better",
+   "what": "The share of games with a creature of mana value 6 or more on the battlefield by the end of turn 6, by any route: cast, reanimated, returned by Meren or tutored onto it.",
+   "why_we_care": "The deck's payoff is its big bodies early. The pilot named it (2026-11-07): when the fatties arrive, against the turn they could be cast.",
+   "z": 12.832
+  },
+  {
+   "better_is": "higher",
+   "branch": 0.9518,
+   "champion": 0.8271,
+   "ci95_diff": [
+    0.1052,
+    0.1442
+   ],
+   "delta": 0.1247,
+   "excludes_zero": true,
+   "holm": {
+    "family": 23,
+    "rank": 6,
+    "significant": true,
+    "threshold": 2.991
+   },
+   "mde": 0.0279,
+   "measure": "turns saved on big bodies",
+   "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
+   "reads_as": "0.83 -> 0.95, a change of +0.12 (+15%)",
+   "role": "exploratory",
+   "scale": "turns, summed over the 5+ drops that entered in a game",
+   "unit": "mean",
+   "verdict": "better",
+   "what": "For every creature of mana value 5+ that entered by turn 10, the turns between its arrival and the first turn that game's own mana could have cast it (11 if it never could), floored at zero; summed per game, averaged.",
+   "why_we_care": "The cheat dividend: what the graveyard engine buys over hard-casting. A hard-cast body saves nothing; a turn-3 Animate Dead on a turn-8 Archon saves five.",
+   "z": 12.529
+  },
+  {
+   "better_is": "higher",
+   "branch": 0.3074,
+   "champion": 0.2949,
+   "ci95_diff": [
+    0.0084,
+    0.0166
+   ],
+   "delta": 0.0125,
+   "excludes_zero": true,
+   "holm": {
+    "family": 23,
+    "rank": 13,
+    "significant": true,
+    "threshold": 2.838
+   },
+   "mde": 0.0058,
+   "measure": "experience 5+ by T6",
+   "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
+   "reads_as": "29 games in 100 -> 31 in 100, a swing of 1 games per 100",
+   "role": "exploratory",
+   "scale": "against the games themselves",
+   "unit": "rate",
+   "verdict": "better",
+   "what": "The share of games in which Meren's experience is 5 or more by the end of turn 6. Experience is the player's: our creatures dying while she is out, Toph's landfall, proliferate, each through Winding Constrictor.",
+   "why_we_care": "The pilot's goal (2026-11-23): a 5-6 drop back to the battlefield through experience by turn six. Five is the cheapest fatty she returns free.",
+   "z": 6.046
+  },
+  {
+   "better_is": "higher",
+   "branch": 0.0856,
+   "champion": 0.0698,
+   "ci95_diff": [
+    0.0128,
+    0.0188
+   ],
+   "delta": 0.0158,
+   "excludes_zero": true,
+   "holm": {
+    "family": 23,
+    "rank": 7,
+    "significant": true,
+    "threshold": 2.974
+   },
+   "mde": 0.0043,
+   "measure": "a 5+ drop via Meren by T6",
+   "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
+   "reads_as": "7 games in 100 -> 9 in 100, a swing of 2 games per 100",
+   "role": "exploratory",
+   "scale": "against the games themselves",
+   "unit": "rate",
+   "verdict": "better",
+   "what": "The share of games in which Meren's end step put a creature of mana value 5 or more onto the battlefield by the end of turn 6. Casts, reanimation spells and tutors do not count here; 'a 6+ drop out by T6' counts them.",
+   "why_we_care": "The goal itself, by its own route: the fatty returned free by experience, not the one Reanimate or a hard cast puts out.",
+   "z": 10.384
+  },
+  {
+   "better_is": "higher",
+   "branch": 2.2144,
+   "champion": 1.9622,
+   "ci95_diff": [
+    0.2138,
+    0.2906
+   ],
+   "delta": 0.2522,
+   "excludes_zero": true,
+   "holm": {
+    "family": 23,
+    "rank": 4,
+    "significant": true,
+    "threshold": 3.023
+   },
+   "mde": 0.055,
    "measure": "tokens converted by T8",
    "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
-   "reads_as": "1.81 -> 2.01, a change of +0.20 (+11%)",
+   "reads_as": "1.96 -> 2.21, a change of +0.25 (+13%)",
    "role": "exploratory",
    "scale": "tokens per game",
    "unit": "mean",
    "verdict": "better",
    "what": "Creature tokens that died by the end of turn 8 into value: while a death payoff was out to pay on them (a drain, a draw, a Treasure), whatever killed them, or eaten by an outlet that grows by what it eats. Cumulative per game.",
    "why_we_care": "The pilot's thesis (2026-11-24): the tokens are the fodder for the engine. A token that dies to nothing, or never dies, was not converted into value.",
-   "z": 10.585
+   "z": 12.856
   },
   {
    "better_is": "higher",
-   "branch": 7.471,
-   "champion": 7.2602,
+   "branch": 8.0583,
+   "champion": 7.5867,
    "ci95_diff": [
-    0.1155,
-    0.3061
+    0.3709,
+    0.5723
    ],
-   "delta": 0.2108,
+   "delta": 0.4716,
    "excludes_zero": true,
    "holm": {
     "family": 23,
-    "rank": 11,
+    "rank": 9,
     "significant": true,
-    "threshold": 2.891
+    "threshold": 2.935
    },
-   "mde": 0.1363,
+   "mde": 0.1439,
    "measure": "life lost outside combat @T10",
    "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
-   "reads_as": "7.26 -> 7.47, a change of +0.21 (+3%)",
+   "reads_as": "7.59 -> 8.06, a change of +0.47 (+6%)",
    "role": "exploratory",
    "scale": "life, one opponent at 40",
    "unit": "mean",
    "verdict": "better",
    "what": "Life the tracked opponent lost by the end of turn 10 that was not the attack itself: drains, death and arrival triggers, pings. Cumulative per game.",
    "why_we_care": "Action at a distance (the pilot, 2026-11-11): damage that is not combat damage. The goldfish's attacks meet no blockers, so this is the half of the clock a table cannot simply block.",
-   "z": 4.334
+   "z": 9.183
   },
   {
    "better_is": "higher",
-   "branch": 0.0212,
-   "champion": 0.0186,
+   "branch": 0.0216,
+   "champion": 0.0196,
    "ci95_diff": [
-    0.0012,
-    0.004
+    0.0006,
+    0.0034
    ],
-   "delta": 0.0026,
+   "delta": 0.002,
    "excludes_zero": true,
    "holm": {
     "family": 23,
-    "rank": 12,
+    "rank": 15,
     "significant": true,
-    "threshold": 2.865
+    "threshold": 2.773
    },
-   "mde": 0.002,
+   "mde": 0.0019,
    "measure": "killed outside combat by T10",
    "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
    "reads_as": "2 games in 100 -> 2 in 100, a swing of 0 games per 100",
@@ -1933,25 +1933,25 @@
    "verdict": "better",
    "what": "The share of games won by the end of turn 10 where the drains and triggers out-dealt the attacks by the kill turn, or a combo line ended it.",
    "why_we_care": "Which clock wins, not only how fast. A list that kills sooner by attacking an empty board is not the deck the pilot is building.",
-   "z": 3.679
+   "z": 2.888
   },
   {
    "better_is": "higher",
-   "branch": 0.0163,
-   "champion": 0.0231,
+   "branch": 0.0159,
+   "champion": 0.0224,
    "ci95_diff": [
-    -0.0089,
-    -0.0047
+    -0.0085,
+    -0.0045
    ],
-   "delta": -0.0068,
+   "delta": -0.0065,
    "excludes_zero": true,
    "holm": {
     "family": 23,
-    "rank": 7,
+    "rank": 12,
     "significant": true,
-    "threshold": 2.974
+    "threshold": 2.865
    },
-   "mde": 0.003,
+   "mde": 0.0029,
    "measure": "a combo line whole by T8",
    "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
    "reads_as": "2 games in 100 -> 2 in 100, a swing of 1 games per 100",
@@ -1961,63 +1961,63 @@
    "verdict": "worse",
    "what": "The share of games in which every piece of a known combo line (Commander Spellbook, `model_combos`) was on the battlefield by the end of turn 8, whether or not its finisher was out.",
    "why_we_care": "A sacrifice loop (a recursive body, an outlet that makes mana, a piece that makes Treasure on a death) can be whole with no finisher out: how often it comes together at all, apart from how often it ends the game.",
-   "z": -6.326
+   "z": -6.296
   },
   {
    "better_is": "higher",
-   "branch": 1.0264,
-   "champion": 0.9506,
+   "branch": 1.0341,
+   "champion": 0.9505,
    "ci95_diff": [
-    0.0522,
-    0.0994
+    0.0581,
+    0.1091
    ],
-   "delta": 0.0758,
+   "delta": 0.0836,
    "excludes_zero": true,
    "holm": {
     "family": 23,
-    "rank": 8,
+    "rank": 11,
     "significant": true,
-    "threshold": 2.955
+    "threshold": 2.891
    },
-   "mde": 0.0338,
+   "mde": 0.0365,
    "measure": "life gained by T8",
    "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
-   "reads_as": "0.95 -> 1.03, a change of +0.08 (+8%)",
+   "reads_as": "0.95 -> 1.03, a change of +0.08 (+9%)",
    "role": "exploratory",
    "scale": "life, cumulative",
    "unit": "mean",
    "verdict": "better",
    "what": "Life we gained by the end of turn 8, every gain event counted: lifelink on the damage dealt, death and arrival triggers, attack triggers.",
    "why_we_care": "Half of the pilot's four words (2026-11-11): life gain, life drain. Gained life is what the gain-to-loss converters turn into the table's life loss.",
-   "z": 6.282
+   "z": 6.416
   },
   {
    "better_is": "higher",
-   "branch": 4.6886,
-   "champion": 4.4428,
+   "branch": 4.7648,
+   "champion": 4.5157,
    "ci95_diff": [
-    0.216,
-    0.2756
+    0.2177,
+    0.2805
    ],
-   "delta": 0.2458,
+   "delta": 0.2491,
    "excludes_zero": true,
    "holm": {
     "family": 23,
-    "rank": 2,
+    "rank": 3,
     "significant": true,
-    "threshold": 3.052
+    "threshold": 3.038
    },
-   "mde": 0.0426,
+   "mde": 0.0448,
    "measure": "cards in hand @T8",
    "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
-   "reads_as": "4.44 -> 4.69, a change of +0.25 (+6%)",
+   "reads_as": "4.52 -> 4.76, a change of +0.25 (+6%)",
    "role": "exploratory",
    "scale": "cards, end of turn",
    "unit": "mean",
    "verdict": "better",
    "what": "Cards in hand at the end of turn 8, after the model cast everything it could afford -- a floor on what a pilot holding cards back would have.",
    "why_we_care": "The captain's log: by turn eight or ten the hand was empty, game after game. Extra cards drawn says how much came in; this says what is left to play.",
-   "z": 16.182
+   "z": 15.565
   }
  ]
 }
