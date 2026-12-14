@@ -717,16 +717,23 @@ def unread_text(card, profile):
         return None
     text = re.sub(r"\([^)]*\)|\"[^\"]*\"", " ", card.get("oracle_text") or "")
     m = _ABILITY_RE.search(text)
-    if not m:
+    if not m and not profile.get("removal"):
         return None
     from manamap.pilot import goldfish
     from manamap.pilot.goldfish_profiles import commander_copies_spells
     if card.get("is_commander") and commander_copies_spells(card):
         return None
-    if json.dumps(profile, sort_keys=True, default=str) != json.dumps(
-            goldfish.classify(_bare(card)), sort_keys=True, default=str):
+    # REMOVAL IS READ BY THE BLOCKER STRESS ALONE (2026-12-13): the plain rows have no opponent's
+    # creature to remove, so a card whose only read is `removal` is still partly read there.
+    _drop = lambda d: json.dumps({k: v for k, v in d.items() if k != "removal"},
+                                 sort_keys=True, default=str)
+    if _drop(profile) != _drop(goldfish.classify(_bare(card))):
         return None
-    ability = m.group(0).strip()
+    ability = m.group(0).strip() if m else next(
+        (x.strip() for x in re.split(r"[.\n]", text) if re.search(r"\b(?:destroy|exile)\b", x, re.I)),
+        text.strip()[:90])
+    if profile.get("removal"):
+        return "stress", ability
     ours = re.search(r"\byou control\b|\byour graveyard\b", ability, re.I) and not re.search(
         r"\bopponents?\b", ability, re.I)
     return ("opponent" if _OPPONENT_RE.search(ability) and not ours else "text"), ability
@@ -768,6 +775,11 @@ def card_state(card, flags, named=()):
             unread_kind, unread = got
     if state == "seen" and unread:
         state = "partial"
+    # A REMOVAL SPELL NOTHING ELSE READS (2026-12-13, Deadly Rollick): the blocker stress reads
+    # it, the plain rows do not. Partly read, so it is named where it is priced.
+    if state == "invisible" and profile.get("removal"):
+        state, unread_kind = "partial", "stress"
+        unread = unread or "removal: read only by the blocker stress, where it clears a chump"
     return {
         "name": card["name"],
         "possible": sorted(possible),
@@ -851,6 +863,7 @@ def _print(report):
     print(f"  {'invisible':10} {c['invisible']:>4}   no channel reads it; only its mana cost is known")
     print(f"  {'PARTIAL':10} {c['partial']:>4}   seen, but part of the card is unread: its rows are a floor")
     why = {"text": "body read, ability not", "opponent": "needs an opponent: price it in a stress test",
+           "stress": "removal: priced in the blocker stress only",
            "replacement": "a replacement is unread"}
     for row in report["cards"]:
         if row["state"] == "partial":

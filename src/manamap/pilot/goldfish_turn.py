@@ -1076,6 +1076,13 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
     blocker_from = next((_s.get("turn", 1) for _s in stress if _s.get("kind") == "blockers"), None)
     stress_blocks = 0
     stress_blocked_damage = 0
+    # REMOVAL CLEARS A CHUMP (2026-12-13): each removal of ours prevents one block. A creature
+    # whose entry removes one banks a clear for the next combat (Meren's end-step return clears
+    # the next turn's); a removal spell in hand is cast at combat on the chump when it is free
+    # (Deadly Rollick with a commander out) or the mana the main phase left pays for it.
+    blockers_banked = 0
+    stress_blockers_removed = 0
+    stress_removed_blocker_by = []
     #: the toughness of the chump (authored): a trampler's damage over it gets through
     BLOCKER_TOUGHNESS = 1
     _answer_mana = {"left": 0, "held": 0}
@@ -2801,7 +2808,11 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             """What this permanent will kill among our own creatures (2026-11-07). An edict is
             mandatory and fires its death payoffs wherever deaths are read; a costed outlet and
             a clamp are the Meren pilot's choices, read under her declaration."""
-            nonlocal turn_pump
+            nonlocal turn_pump, blockers_banked
+            if (enters and card.get("removal") in ("enters", "sweep") and blocker_from is not None
+                    and turn >= blocker_from):
+                blockers_banked += 1
+                stress_removed_blocker_by.append(card["name"])
             od = card.get("own_death") or {}
             # CRATERHOOF (under Meren's declaration): entering pumps every creature for the turn.
             # Through Meren's end step it lands after combat, and the pump buys nothing.
@@ -6589,7 +6600,27 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             _blk_tr = False
             if blocker_from is not None and turn >= blocker_from and attackers:
                 _bk = max(range(len(attackers)), key=lambda k: attackers[k][0])
-                if attackers[_bk][0] > 0:
+                _rm = None
+                if attackers[_bk][0] > 0 and not blockers_banked:
+                    _rm = min((c for c in hand if c.get("removal") == "spell"
+                               and ((c["engine"]["free_with_commander"] and _cmd_out() >= 1)
+                                    or c["cmc"] <= pool + treasures)),
+                              key=lambda c: (not (c["engine"]["free_with_commander"]
+                                                  and _cmd_out() >= 1), c["cmc"]), default=None)
+                    if _rm is not None and not (_rm["engine"]["free_with_commander"]
+                                                and _cmd_out() >= 1) \
+                            and not spend(int(_rm["cmc"]), _rm["pips"]):
+                        _rm = None
+                    if _rm is not None:
+                        hand.remove(_rm)
+                        yard_spells += 1
+                        yard_spell_cards.append(_rm)
+                        stress_removed_blocker_by.append(_rm["name"])
+                        blockers_banked += 1
+                if attackers[_bk][0] > 0 and blockers_banked:
+                    blockers_banked -= 1
+                    stress_blockers_removed += 1
+                elif attackers[_bk][0] > 0:
                     _blk_i = _able[_bk]
                     # ITS OWN TRAMPLE carries the damage over the chump's toughness through;
                     # trample another card grants is not read, so that attacker is stopped.
@@ -8525,6 +8556,8 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             "stress_counter_missed": stress_counter_missed or counter_live is not None,
             "stress_answered_turn": stress_answered_turn,
             "stress_blocks": stress_blocks, "stress_blocked_damage": stress_blocked_damage,
+            "stress_blockers_removed": stress_blockers_removed,
+            "stress_removed_blocker_by": stress_removed_blocker_by,
             "stress_answered_by": stress_answered_by}
            if stress else {}),
         "first_seven_lands": first_seven_lands,

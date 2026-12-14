@@ -699,6 +699,7 @@ def coverage_text(r):
     # PARTLY READ IS NOT SEEN (2026-12-13): Protean Hulk's body is read and its death tutor is
     # not, so it is named apart, with what the model misses.
     _why = {"text": "body read, ability not", "opponent": "its ability needs an opponent",
+            "stress": "removal: priced in the blocker stress only",
             "replacement": "a replacement is unread"}
     partial = [f"{c['name']} ({_why.get(c.get('unread_kind'), 'part unread')})"
                for c in r["cards"] if c["state"] == "partial" and not c.get("engine_unread")]

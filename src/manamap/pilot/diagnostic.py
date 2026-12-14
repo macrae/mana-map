@@ -46,6 +46,7 @@ EVERY RATE CARRIES AN INTERVAL. `sim/stats.wilson_bounds` already exists and a
 rate published without one is what this repo refuses everywhere else.
 """
 
+import collections
 import json
 import math
 import statistics
@@ -1280,7 +1281,11 @@ def _stress_landed_kind(rows, stress):
                 "landed_share": round(sum(1 for b in blocks if b) / n, 4),
                 "blocks": {"mean": round(sum(blocks) / n, 2), "median": blocks[n // 2],
                            "min": blocks[0], "max": blocks[-1]},
-                "damage_absorbed_mean": round(dmg / n, 1)}
+                "damage_absorbed_mean": round(dmg / n, 1),
+                # 2026-12-13: a chump our removal cleared, and which cards cleared them
+                "cleared_mean": round(sum(r.get("stress_blockers_removed") or 0 for r in rows) / n, 2),
+                "cleared_by": dict(collections.Counter(
+                    x for r in rows for x in (r.get("stress_removed_blocker_by") or ())).most_common(8))}
     if kind == "commander_removal":
         hit = sorted(r["stress_removed_turn"] for r in rows
                      if r.get("stress_removed_turn") is not None)

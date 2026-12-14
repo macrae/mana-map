@@ -37,8 +37,8 @@ prints it for every card in and out. A card the model cannot read looks exactly 
 does not help, so read that line before believing a null. **PARTIAL** (2026-12-13) covers a card
 whose body is read and whose ability is not: classified with its rules text removed, it gives the
 same profile (Protean Hulk read as a 6/6 for ten days and was called seen). It says which kind:
-*body read, ability not*, or *its ability needs an opponent* (removal, theft, graveyard hate,
-priced only in a stress test), or an unread replacement. `try` treats a partly read card as blind
+*body read, ability not*, or *its ability needs an opponent* (theft, discard, graveyard hate),
+or *removal: priced in the blocker stress only*, or an unread replacement. `try` treats a partly read card as blind
 and withholds its rows. A reader's own `unmodelled` mark is not used: it is per reader and flagged
 82 cards on the 2026-12-13 fleet, most of them read by another channel.
 
@@ -205,6 +205,18 @@ the first measure of board quality the goldfish has, and like every hit it is au
 much of the clock rests on nothing blocking, never how often a table blocks. First read (2,000
 games): one chump a turn takes Sharknado's commander kill by T8 from 93% to 31%, Edgar's kill by
 T8 from 57% to 38%, and Heliod's kill by T10 from 65% to 62%.
+
+**Removal clears a chump (2026-12-13, `removal_profile`).** Under the blocker hit each removal of
+ours prevents one block. A creature whose entry destroys or exiles a target creature (Noxious
+Gearhulk, Meteor Golem, Duplicant) or gives the opponents' creatures -N/-N (Massacre Wurm) banks
+one clear for the next combat; Meren's end-step return clears the next turn's. A removal
+instant or sorcery in hand is cast at combat on the chump when it is free (Deadly Rollick with
+the commander out) or the mana the main phase left pays for it; stated policy, never held for a
+better target. The stress summary reports `cleared_mean` and `cleared_by`. This is the only
+place removal is read: coverage calls these cards PARTIAL, *priced in the blocker stress only*,
+and `try` withholds their plain rows. Not read: a condition on the target (nonblack, dealt
+damage this turn), a ceiling; "for each opponent, exile up to one target" (Bronzebeak
+Foragers), a floor.
 
 **A hit answered (2026-12-13).** Each wipe, commander removal and permanent removal also runs
 twice more: answered when an answer is in hand and affordable from what the turn left untapped,

@@ -6805,3 +6805,33 @@ def death_tutor_profile(card):
     from the library onto the battlefield, else None."""
     m = _DEATH_TUTOR_RE.search(card.get("oracle_text", "") or "")
     return {"total_mv": int(m.group(1))} if m else None
+
+
+#: REMOVAL OF ONE OPPOSING CREATURE (2026-12-13). The goldfish has no opponent, so this is read
+#: in one place only: the blocker stress, where it clears that turn's chump. Three shapes:
+#: "spell", an instant or sorcery that destroys or exiles a target creature (Deadly Rollick,
+#: Swords to Plowshares, Assassin's Trophy); "enters", a creature whose entry does (Noxious
+#: Gearhulk, Meteor Golem, Duplicant); "sweep", -N/-N to the opponents' creatures (Massacre
+#: Wurm). Not a creature CARD (Corpse Appraiser exiles one from a graveyard), not an attacking
+#: one (Pitfall Trap), not ours. Corpus sweep 2026-12-13: 421 spells, 76 creatures, 47 sweeps;
+#: a condition on the target (nonblack, dealt damage this turn) is not read, a ceiling.
+_RM_TARGET = (r"(?:another |up to one |any number of )?target (?:nontoken |nonland |non-?\w+ |"
+              r"tapped |blocking )?(?:creature|permanent|nonland permanent|artifact or creature|"
+              r"creature or planeswalker|creature or vehicle)s?(?! card)(?! you control)\b")
+_RM_SPELL_RE = re.compile(r"(?:^|\n|\. )(?:Destroy|Exile) " + _RM_TARGET, re.I)
+_RM_ENTERS_RE = re.compile(r"\bWhen (?:this creature|[A-Z][\w' ,-]{1,40}?) enters,? (?:you may )?"
+                           r"(?:destroy|exile) " + _RM_TARGET)
+_RM_SWEEP_RE = re.compile(r"\bcreatures your opponents control get -\d+/-\d+", re.I)
+
+
+def removal_profile(card):
+    """"spell", "enters" or "sweep" for a card that can remove one opposing creature, else None."""
+    text = card.get("oracle_text", "") or ""
+    tl = card.get("type_line") or ""
+    if ("Instant" in tl or "Sorcery" in tl) and _RM_SPELL_RE.search(text):
+        return "spell"
+    if "Creature" in tl and _RM_ENTERS_RE.search(text):
+        return "enters"
+    if _RM_SWEEP_RE.search(text):
+        return "sweep"
+    return None

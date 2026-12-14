@@ -227,3 +227,33 @@ def test_merens_outlet_fires_the_death_trigger_of_what_it_sacrifices():
     assert sacs(fetch) == sacs(blank) > 0
     board = lambda games: sum(g["bodies_by_turn"][8] for g in games)
     assert board(fetch) > board(blank), (board(fetch), board(blank))
+
+
+ROLLICK = "If you control a commander, you may cast this spell without paying its mana cost.\nExile target creature."
+
+
+def _blocked_games(text, type_line="Instant"):
+    library, _ = goldfish.build_library({"cards": [
+        _card("Removal", text, 4, type_line, quantity=15, power="2", toughness="2"),
+        _card("Hill Giant", "", 4, "Creature — Giant", quantity=20, power="3", toughness="3"),
+        _card("Wastes", "({T}: Add {C}.)", 0, "Basic Land", quantity=64)]})
+    rng = random.Random(9)
+    return [goldfish.simulate_once(rng, library, 2, [], 10, model_combat=True,
+                                   stress=[{"kind": "blockers", "turn": 5}])
+            for _ in range(200)]
+
+
+def test_removal_clears_the_chump_in_the_blocker_stress():
+    """The goldfish has no opponent, so removal read as nothing. Under the blocker stress each
+    removal clears one chump: a free spell at combat (Deadly Rollick with the commander out), or a
+    creature whose entry removes one. PROVED RED by returning None from `removal_profile`."""
+    assert goldfish_profiles.removal_profile({"oracle_text": ROLLICK, "type_line": "Instant"}) == "spell"
+    assert goldfish_profiles.removal_profile(
+        {"oracle_text": "When this creature enters, exile up to one target creature card from a "
+                        "graveyard.", "type_line": "Creature — Zombie"}) is None
+    gearhulk = ("When this creature enters, you may destroy another target creature.", "Creature — Construct")
+    for text, tl in ((ROLLICK, "Instant"), gearhulk):
+        rm, blank = _blocked_games(text, tl), _blocked_games("", tl)
+        assert sum(g["stress_blockers_removed"] for g in rm) > 0
+        assert sum(g["stress_blocks"] for g in rm) < sum(g["stress_blocks"] for g in blank)
+        assert (sum(g["damage_by_turn"][9] for g in rm) > sum(g["damage_by_turn"][9] for g in blank))

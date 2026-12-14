@@ -604,7 +604,13 @@ def test_an_ability_the_model_never_reads_makes_the_card_partial_not_seen():
     assert (hulk["state"], hulk["unread_kind"]) == ("partial", "text")
     golem = mc.card_state(_body("Test Golem", "When this creature enters, destroy target nonland "
                                               "permanent an opponent controls."), flags)
-    assert (golem["state"], golem["unread_kind"]) == ("partial", "opponent")
+    assert (golem["state"], golem["unread_kind"]) == ("partial", "stress")   # removal: the blocker stress
+    rollick = mc.card_state(dict(_body("Test Rollick", "Exile target creature."), type_line="Instant",
+                                 power=None, toughness=None), flags)
+    assert (rollick["state"], rollick["unread_kind"]) == ("partial", "stress")
+    raider = mc.card_state(_body("Test Raider", "When this creature enters, each opponent sacrifices "
+                                                "an enchantment."), flags)
+    assert (raider["state"], raider["unread_kind"]) == ("partial", "opponent")
     # an ability that returns OUR card is ours, not the opponent's
     own = mc.card_state(_body("Test Retriever", "When this creature dies, return another target "
                                                 "artifact card from your graveyard to your hand."), flags)
