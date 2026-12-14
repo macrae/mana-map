@@ -1,6 +1,6 @@
 # Workbench, next phase: engineering requirements
 
-*Status: PROPOSED, 2026-12-14. These requirements translate the pilot's user requirements ("ManaMap workbench requirements: next phase", 2026-12-14) into engineering requirements. Every engineering ID traces to the user ID it serves. Nothing here is built.*
+*Status: APPROVED 2026-12-14 (the five decisions in §5, all yes); slices 0 to 2 built. These requirements translate the pilot's user requirements ("ManaMap workbench requirements: next phase", 2026-12-14) into engineering requirements. Every engineering ID traces to the user ID it serves.*
 
 **Companion:** `docs/plans/commander-update-2026-12-14.md`. The bracket ladder changed today, and the fleet row's bracket badge (FLEET-2) and the branch checks (BR-10) depend on it, so it is **Epic 0** and lands first.
 
@@ -453,7 +453,7 @@ Each slice is a commit with `make test` green and new tests proven red. Nothing 
 
 About 25 working days in all. This collides with the December roadmap (Dec 31 hold for 11 epics), and the pilot should re-cut that roadmap against this doc rather than run both.
 
-**Decisions this needs from the pilot before slice 3:**
+**Decisions before slice 3 — the pilot said yes to all five, 2026-12-14:**
 1. The dev/stage model in §2 replaces the sandbox plan.
 2. Workers may spend agent tokens under a daily allowance (default 10 tasks).
 3. Removing the terminal reverses 2026-12-10.
