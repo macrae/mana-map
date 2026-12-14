@@ -173,3 +173,21 @@ def test_the_fleet_controls_are_absent_without_a_local_server(browser, viz_serve
         assert page.eval_on_selector_all("[data-act]", "els => els.length") == 0
     finally:
         page.close()
+
+
+def test_a_staged_branch_is_a_filled_dot_and_the_drawer_names_its_hypothesis_and_open_slot(browser, viz_server):
+    info = {"branches": [
+        {"name": "clash-v1", "state": "OPEN", "stage": "dev", "hypothesis": "back to Clash",
+         "hypothesis_is_null": False, "open_slots": [{"out": "Displacer Kitten", "at": "2026-12-14"}]},
+        {"name": "frozen", "state": "OPEN", "stage": "stage", "hypothesis_is_null": True},
+    ]}
+    page = _workbench(browser, viz_server, [_deck("alpha", locked=True, paper=PAPER)], infos={"alpha": info})
+    try:
+        dots = page.eval_on_selector_all(".fl-dot", """els => els.map(a =>
+            [new URL(a.href).searchParams.get('branch'), a.classList.contains('is-stage')])""")
+        assert dots == [["clash-v1", False], ["frozen", True]], dots
+        page.click("tr.fl-row[data-slug=alpha] td:nth-child(3)")
+        text = page.locator("tr.fl-drawer").inner_text()
+        assert "back to Clash" in text and "Displacer Kitten" in text
+    finally:
+        page.close()

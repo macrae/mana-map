@@ -319,6 +319,17 @@ manamap pilot deck-branch <slug> [list] | new <name> --from <file> [--why …] [
                               # no card changes, --intent opens an investigation study on it. `new` and every `stage` print
                               # the BUILD CARD (size, identity, legality, lands, bracket floor vs target, Game Changers);
                               # a Game Changer past the target's allowance is REFUSED at stage. `build-card <name>` alone.
+manamap pilot deck-branch <slug> new <name> --hypothesis "…" [--cut "<card>" …]
+manamap pilot deck-branch <slug> hypothesis|cut|pile|override <name> …
+                              # THE BRANCH RECORD (2026-12-14, E-BR-1/4): a HYPOTHESIS (absent reads the null:
+                              # no card in the pile moves the gate or outcome), a STAGE (dev = open work; stage =
+                              # the accepted change set, frozen; prod is the merged list), a PILE of cards to test
+                              # (`pile <name> --card X --source S`), and OPEN SLOTS: `--cut` names a card the
+                              # hypothesis takes out before its replacement is known. The card stays in the list
+                              # (a legal, measurable 100) until a `stage --out <it>` fills the slot; `propose`
+                              # refuses while one is open. `override <name> --card X --accept|--decline --why "…"`
+                              # is the pilot's call on a pile card: the words are REQUIRED; an accept stages the card
+                              # for `--out` or the one open slot. Edits refuse a branch that is not dev.
 manamap pilot deck-branch <slug> mana-tune <name> [--why "why a shortfall stands"]
                               # mana-fit on the FINAL list, recorded against its sha: `propose` refuses a branch whose
                               # colours are short without one (no version ships without tuned mana, 4.4)

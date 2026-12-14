@@ -112,10 +112,11 @@
     var live = window.BranchRows.live(info);
     if (!live.length) return '<span class="fl-none">—</span>';
     var shown = live.slice(0, 5).map(function (b) {
-      var stage = /^PROPOSED/.test(String(b.state || ''));
+      var stage = b.stage === 'stage' || /^PROPOSED/.test(String(b.state || ''));
       return '<a class="fl-dot' + (stage ? ' is-stage' : '') + '" href="branch.html?deck=' + encodeURIComponent(e.slug)
         + '&branch=' + encodeURIComponent(b.name) + '" title="' + esc(b.name + (stage ? ' · staged' : ' · dev')
-        + (b.why ? ' — ' + String(b.why).slice(0, 160) : '')) + '" data-no-cardlinks></a>';
+        + (b.hypothesis && !b.hypothesis_is_null ? ' — ' + String(b.hypothesis).slice(0, 160)
+           : b.why ? ' — ' + String(b.why).slice(0, 160) : '')) + '" data-no-cardlinks></a>';
     }).join('');
     return shown + (live.length > 5 ? '<span class="fl-more">+' + (live.length - 5) + '</span>' : '');
   }
@@ -180,7 +181,13 @@
       bits.push('<ul class="fl-brlist">' + live.map(function (b) {
         return '<li><a href="branch.html?deck=' + encodeURIComponent(e.slug) + '&branch=' + encodeURIComponent(b.name) + '">'
           + esc(b.name) + '</a> ' + window.branchStateBadge(b)
-          + (b.why ? ' <span class="fl-why">' + esc(String(b.why).slice(0, 220)) + '</span>' : '') + '</li>';
+          + (b.stage === 'dev' || b.stage === 'stage' ? ' <span class="mm-badge">' + esc(b.stage) + '</span>' : '')
+          + (b.hypothesis && !b.hypothesis_is_null
+              ? ' <span class="fl-why">' + esc(String(b.hypothesis).slice(0, 220)) + '</span>'
+              : b.why ? ' <span class="fl-why">' + esc(String(b.why).slice(0, 220)) + '</span>' : '')
+          + ((b.open_slots || []).length ? '<div class="fl-why">open slot: ' + (b.open_slots || []).map(function (x) {
+              return esc(x.out); }).join(', ') + '</div>' : '')
+          + '</li>';
       }).join('') + '</ul>');
     }
     var ext = [moxfieldLink(e), deckcheckLink(e)].filter(Boolean).join(' ');

@@ -371,6 +371,7 @@ def one(slug, branch):
             # (2026-11-22: no provenance — the bench does not know where a card is).
             "cards": [{"name": n, "is_new": n in add} for n in sorted(cand)],
             "has_cards": (deck_dir(slug, branch) / "cards.json").exists(),
+            **record(m),
             **review(slug, branch, doc=m, d=d)}
 
 
@@ -626,9 +627,162 @@ def _band_caveat(slug, axis, now):
 #: What a branch IS (roadmap 4.4, 2026-12-09): every branch is one package with a purpose.
 KINDS = ("overhaul", "package", "upgrade", "mana-tune")
 
+# ── THE BRANCH RECORD (2026-12-14, E-BR-1; docs/plans/workbench-next-phase-eng-2026-12.md) ──
+#
+# A branch is a HYPOTHESIS with a pile of cards to test it, at a STAGE. `dev` is open
+# work; `stage` is the accepted change set, frozen and waiting on the pilot's merge; prod
+# is the merged list and not a branch state. `stage` is STORED because promoting is the
+# pilot's act; the six lifecycle states (`branch_state`) are still derived.
+#
+# An OPEN SLOT is a cut the hypothesis requires before its replacement is known (heliod,
+# 2026-12-14: Displacer Kitten leaves to keep the deck at Clash, and what takes its place
+# is the branch's question). The list keeps the card until a swap fills the slot, so it
+# stays a legal 100 and measurable; a branch with an open slot cannot be proposed.
+
+#: The hypothesis a branch carries until the pilot writes one (BR-3).
+NULL_HYPOTHESIS = ("Null: this deck is optimized; no card in the pile moves its gate or "
+                   "outcome meaningfully.")
+STAGES = ("dev", "stage")
+CALLS = ("accept", "decline")
+
+
+def record(doc):
+    """The branch record, with the defaults an older branch file does not carry.
+
+    Reads, never writes: a branch opened before 2026-12-14 has no `hypothesis` and
+    reads the null; no `stage`, and reads `stage` when it has a proposal, else `dev`."""
+    doc = doc or {}
+    hyp = (doc.get("hypothesis") or "").strip()
+    if doc.get("merged"):
+        stage = "merged"
+    else:
+        stage = doc.get("stage") or ("stage" if doc.get("proposal") else "dev")
+    return {"hypothesis": hyp or NULL_HYPOTHESIS, "hypothesis_is_null": not hyp,
+            "stage": stage,
+            "pile": list(doc.get("pile") or []),
+            "verdicts": dict(doc.get("verdicts") or {}),
+            "overrides": list(doc.get("overrides") or []),
+            "open_slots": list(doc.get("open_slots") or [])}
+
+
+def _open_doc(slug, branch, verb):
+    """The branch file, for a verb that edits dev work: refused on a decided, staged
+    or proposed branch (going back is `withdraw`, or `demote` once that lands)."""
+    doc = meta(slug, branch)
+    if not doc:
+        raise SystemExit(f"{slug}: no branch {branch!r} — `manamap pilot deck-branch {slug} list`")
+    rec = record(doc)
+    if rec["stage"] != "dev":
+        raise SystemExit(f"{slug}/{branch} is {rec['stage']}: `{verb}` edits a dev branch only")
+    return doc
+
+
+def _deck_card(slug, branch, name):
+    """`name` as the branch's list spells it, or a refusal naming what is wrong."""
+    entries = _parsed(slug, branch)
+    hit = _resolve_in_list(entries, name)
+    if hit is None:
+        raise SystemExit(f"{name!r} is not in {slug}/{branch}'s list")
+    if hit.get("is_commander"):
+        raise SystemExit(f"{hit['name']} is the commander: a slot is a card in the 99")
+    return hit["name"]
+
+
+def set_hypothesis(slug, branch, text):
+    text = " ".join(str(text or "").split())
+    if not text:
+        raise SystemExit("`--hypothesis \"…\"` is required: what the branch sets out to show")
+    doc = _open_doc(slug, branch, "hypothesis")
+    was = doc.get("hypothesis")
+    if was and was != text:
+        doc.setdefault("hypothesis_history", []).append(
+            {"at": datetime.date.today().isoformat(), "was": was})
+    doc["hypothesis"] = text
+    _write_meta(slug, branch, doc)
+    return {"hypothesis": text, "was": was}
+
+
+def open_slot(slug, branch, card, why=None):
+    """A card the hypothesis requires OUT, its replacement not yet known (an open slot)."""
+    doc = _open_doc(slug, branch, "cut")
+    name = _deck_card(slug, branch, card)
+    from manamap.pilot import protected
+    if protected.names(slug):
+        protected.refuse(slug, [name], "to open a slot for it")
+    slots = doc.setdefault("open_slots", [])
+    if any(s.get("out") == name for s in slots):
+        raise SystemExit(f"{slug}/{branch}: {name} already has an open slot")
+    slots.append({"out": name, "why": " ".join(str(why or "").split()),
+                  "at": datetime.date.today().isoformat()})
+    _write_meta(slug, branch, doc)
+    return {"out": name, "open_slots": slots}
+
+
+def _close_slot(doc, out_name, in_name):
+    """A staged swap whose OUT holds an open slot fills it (called from `stage`)."""
+    slots = doc.get("open_slots") or []
+    for s in slots:
+        if s.get("out") == out_name:
+            slots.remove(s)
+            doc.setdefault("filled_slots", []).append(
+                dict(s, filled_by=in_name, filled_at=datetime.date.today().isoformat()))
+            return True
+    return False
+
+
+def add_to_pile(slug, branch, names, source, at=None):
+    """Cards to test the hypothesis with. One entry per card; a card already in the
+    pile keeps its first source. Returns the names newly added."""
+    doc = _open_doc(slug, branch, "pile")
+    pile = doc.setdefault("pile", [])
+    have = {e["name"] for e in pile}
+    added = []
+    for n in names:
+        n = str(n or "").strip()
+        if n and n not in have:
+            pile.append({"name": n, "source": source, "at": at or datetime.date.today().isoformat()})
+            have.add(n)
+            added.append(n)
+    _write_meta(slug, branch, doc)
+    return added
+
+
+def override(slug, branch, card, call, why, out=None):
+    """The pilot's call on a pile card, over or without a verdict (E-BR-4).
+
+    The rationale is REQUIRED: the ledger already demands the pilot's words for a call,
+    and a reason-free override teaches the next study nothing. `accept` stages the card
+    in for `out` (or the branch's one open slot); `decline` marks it in the pile."""
+    if call not in CALLS:
+        raise SystemExit(f"the call is one of {', '.join(CALLS)}")
+    why = " ".join(str(why or "").split())
+    if not why:
+        raise SystemExit("`--why \"…\"` is required: an override says why, in the pilot's words")
+    doc = _open_doc(slug, branch, "override")
+    staged = None
+    if call == "accept":
+        if not out:
+            slots = doc.get("open_slots") or []
+            if len(slots) != 1:
+                raise SystemExit(f"accepting {card} needs `--out <card>`: the branch has "
+                                 f"{len(slots)} open slot(s), so which card it replaces is not implied")
+            out = slots[0]["out"]
+        staged = stage(slug, branch, out, card, why=why)
+        doc = meta(slug, branch)
+    row = {"card": card, "call": call, "why": why, "at": datetime.date.today().isoformat()}
+    if staged:
+        row["out"] = staged["out"]
+    doc.setdefault("overrides", []).append(row)
+    for e in doc.setdefault("pile", []):
+        if e.get("name") == card:
+            e["declined" if call == "decline" else "accepted"] = row["at"]
+    _write_meta(slug, branch, doc)
+    return {"override": row, "staged": staged}
+
+
 
 def new(slug, branch, text, why=None, at=None, objective=None, kind=None, intent=None,
-        from_log=None):
+        from_log=None, hypothesis=None, cuts=()):
     if kind is not None and kind not in KINDS:
         raise SystemExit(f"--kind {kind!r}: one of {', '.join(KINDS)}")
     if not NAME_RE.match(branch or ""):
@@ -686,7 +840,15 @@ def new(slug, branch, text, why=None, at=None, objective=None, kind=None, intent
         doc["intent"] = intent
     if from_log:
         doc["from_log"] = from_log
+    # THE RECORD (E-BR-1): a hypothesis (absent reads the null), the dev stage, and an
+    # empty pile; `cuts` open a slot each.
+    hyp = " ".join(str(hypothesis or "").split())
+    if hyp:
+        doc["hypothesis"] = hyp
+    doc.update(stage="dev", pile=[], open_slots=[])
     (path / BRANCH_FILE).write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
+    for c in cuts or ():
+        open_slot(slug, branch, c, why=hyp or why)
     return {"path": str(path), "warnings": checked["warnings"],
             # `cards` is the mainboard count; `count_copies(entries)` would
             # add the sideboard to the size of the deck.
@@ -894,6 +1056,8 @@ def stage(slug, branch, out_name, in_name, strength=None, why=None, instrument=N
     if instrument:
         entry["instrument"] = instrument
     doc.setdefault("staged", []).append(entry)
+    # A swap whose OUT holds an open slot fills it (E-BR-1).
+    _close_slot(doc, out_e["name"], in_name)
     _write_meta(slug, branch, doc)
     return {"slug": slug, "branch": branch, "out": out_e["name"], "in": in_name,
             "staged": len(doc["staged"]), "warnings": checked["warnings"], "card": card}
@@ -1310,6 +1474,12 @@ def propose(slug, branch, as_version, why=None, reason=None, at=None, study=None
     if not path.is_dir():
         raise SystemExit(f"No branch '{branch}' on {slug}.")
     doc = meta(slug, branch) or {"slug": slug, "branch": branch}
+    slots = (doc.get("open_slots") or [])
+    if slots:
+        raise SystemExit(f"Refusing to propose {slug}/{branch}: {len(slots)} open slot(s) "
+                         f"({', '.join(x['out'] for x in slots)}) — a card the hypothesis takes out "
+                         f"has no replacement yet. Stage one: `deck-branch {slug} stage {branch} "
+                         f"--out \"{slots[0]['out']}\" --in \"<card>\"`")
     if doc.get("merged"):
         raise SystemExit(
             f"{slug}/{branch} is already merged ({doc['merged'].get('at')}). "
@@ -1775,7 +1945,11 @@ def _dispatch(args):
             if b.get("proposal"):
                 mark += f"  → {b['proposal']['as_version']}"
             print(f"  {b['name']:24} opened {b['opened']}  +{b['add']:<3} -{b['out']:<3} "
-                  f"[{b['size']:>3}]  {mark}")
+                  f"[{b['size']:>3}]  {mark}" + (f"  · {b['stage']}" if b.get("stage") in STAGES else ""))
+            if b.get("stage") in STAGES and not b.get("hypothesis_is_null"):
+                print(f"      hypothesis: {b['hypothesis'][:110]}")
+            for slot in b.get("open_slots") or []:
+                print(f"      open slot: {slot['out']}")
             if b["why"]:
                 print(f"      {b['why'][:96]}")
             if b.get("base_moved"):
@@ -1818,7 +1992,9 @@ def _dispatch(args):
                 intent = f"from log {from_log}: " + " ".join(str(hit[0].get("text") or "").split())[:400]
         got = new(slug, branch, check_in.read_list(from_list),
                   why=getattr(args, "why", None), objective=objective,
-                  kind=getattr(args, "kind", None), intent=intent, from_log=from_log)
+                  kind=getattr(args, "kind", None), intent=intent, from_log=from_log,
+                  hypothesis=getattr(args, "hypothesis", None),
+                  cuts=getattr(args, "cut", None) or ())
         print(f"Opened {got['path']}  ({got['size']} cards)"
               + (f" · kind {args.kind}" if getattr(args, "kind", None) else
                  " · kind not stated (`--kind " + "|".join(KINDS) + "`)"))
@@ -1858,9 +2034,51 @@ def _dispatch(args):
         # visible instead of arriving hours later inside a verdict.
         for line in (champion_reading(slug, objective) if objective else []):
             print(line)
+        rec = record(meta(slug, branch))
+        print(f"  stage: dev · hypothesis: {rec['hypothesis']}")
+        for slot in rec["open_slots"]:
+            print(f"  open slot: {slot['out']} leaves; its replacement is the branch's question")
         for w in got["warnings"]:
             print(f"  warning: {w}")
-        print(f"  next: `manamap pilot deck-branch {slug} source {branch}`")
+        return
+    if action == "hypothesis":
+        got = set_hypothesis(slug, branch, getattr(args, "hypothesis", None))
+        print(f"{slug}/{branch}: hypothesis — {got['hypothesis']}")
+        if got["was"]:
+            print(f"  was: {got['was']} (kept in hypothesis_history)")
+        return
+    if action == "cut":
+        cards = getattr(args, "cut", None) or getattr(args, "card", None) or []
+        if not cards:
+            raise SystemExit(f"`deck-branch {slug} cut {branch} --card \"<card>\"` names the card that leaves")
+        for c in cards:
+            got = open_slot(slug, branch, c, why=getattr(args, "why", None))
+            print(f"{slug}/{branch}: open slot — {got['out']} leaves; stage its replacement with "
+                  f"`deck-branch {slug} stage {branch} --out \"{got['out']}\" --in \"<card>\"`")
+        return
+    if action == "pile":
+        cards = getattr(args, "card", None) or []
+        if cards:
+            added = add_to_pile(slug, branch, cards, getattr(args, "pile_source", None) or "pilot")
+            print(f"{slug}/{branch}: {len(added)} card(s) added to the pile"
+                  + (f" ({len(cards) - len(added)} already there)" if len(added) < len(cards) else ""))
+        rec = record(meta(slug, branch))
+        print(f"PILE — {slug}/{branch} ({len(rec['pile'])})")
+        for e in rec["pile"]:
+            mark = " · declined" if e.get("declined") else " · accepted" if e.get("accepted") else ""
+            print(f"  {e['name']}  [{e.get('source')}, {e.get('at')}]{mark}")
+        return
+    if action == "override":
+        call = "accept" if getattr(args, "accept", False) else "decline" if getattr(args, "decline", False) else None
+        cards = getattr(args, "card", None) or []
+        if len(cards) != 1 or not call:
+            raise SystemExit(f"`deck-branch {slug} override {branch} --card \"X\" --accept|--decline "
+                             f"--why \"…\" [--out \"Y\"]` — one card, one call")
+        got = override(slug, branch, cards[0], call, getattr(args, "why", None),
+                       out=getattr(args, "swap_out", None))
+        print(f"{slug}/{branch}: {call} {cards[0]} — {got['override']['why']}")
+        if got["staged"]:
+            print(f"  staged:  - {got['staged']['out']}  + {got['staged']['in']}")
         return
     if action in ("stage", "unstage"):
         out_name = getattr(args, "swap_out", None)
@@ -2110,7 +2328,7 @@ def _dispatch(args):
 #: includes the `deck-info` stage.
 MUTATES_THE_DOSSIER = frozenset(
     {"new", "stage", "unstage", "commit", "propose", "withdraw", "reject", "delete", "summary",
-     "objective"})
+     "objective", "hypothesis", "cut", "pile", "override"})
 
 
 def reaim(slug, branch, raw, why=None):

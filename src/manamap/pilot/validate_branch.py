@@ -87,6 +87,26 @@ def validate(doc, slug=None, branch=None):
                                  and all(c in "0123456789abcdef" for c in base)):
         errors.append(f"base_sha256 is {base!r}, not a decklist sha256")
 
+    # ── the record (2026-12-14, E-BR-1): absent on older branches, shaped when present ──
+    if "hypothesis" in doc and not (isinstance(doc["hypothesis"], str) and doc["hypothesis"].strip()):
+        errors.append("hypothesis is empty — leave it out to read the null")
+    if "stage" in doc and doc["stage"] not in deck_branch.STAGES:
+        errors.append(f"stage is {doc['stage']!r}, not one of {', '.join(deck_branch.STAGES)}")
+    for key, need in (("open_slots", ("out", "at")), ("pile", ("name", "source", "at")),
+                      ("overrides", ("card", "call", "why", "at"))):
+        rows = doc.get(key)
+        if rows is None:
+            continue
+        if not isinstance(rows, list):
+            errors.append(f"{key} is not a list")
+            continue
+        for i, row in enumerate(rows):
+            missing = [k for k in need if not (isinstance(row, dict) and row.get(k))]
+            if missing:
+                errors.append(f"{key}[{i}]: no {', '.join(missing)}")
+            elif key == "overrides" and row["call"] not in deck_branch.CALLS:
+                errors.append(f"overrides[{i}]: call {row['call']!r} is not accept or decline")
+
     # ── the objective ────────────────────────────────────────────────────
     # OPTIONAL since 2026-10-28 (the pilot): a branch is judged on its whole paired
     # profile, and an objective is a GUARD — one row written down before the run.

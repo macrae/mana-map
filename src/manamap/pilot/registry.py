@@ -1057,7 +1057,11 @@ def add_pilot_parser(subparsers):
                                       "mana-tune",
                                       # the loop's record: a round after each re-measure, and the
                                       # stopping rule (4.2, 4.3, 4.8) — never a merge
-                                      "round", "rounds"],
+                                      "round", "rounds",
+                                      # the branch record (2026-12-14, E-BR-1/4): its hypothesis,
+                                      # a card it takes out before the replacement is known, the
+                                      # pile of cards to test, and the pilot's override on one
+                                      "hypothesis", "cut", "pile", "override"],
                              help="list branches / new: open one from a list / show it / "
                                   "diff it against the deck / stage: one card out, one in / "
                                   "propose: accept it as the deck's next version / "
@@ -1075,6 +1079,18 @@ def add_pilot_parser(subparsers):
                                   "investigation study on it (roadmap 4.7)")
             cmd.add_argument("--from-log", dest="from_log", default=None, metavar="ID",
                              help="new: a captain's-log entry as the intent's source")
+            cmd.add_argument("--hypothesis", default=None,
+                             help="new / hypothesis: what the branch sets out to show (absent: the null, "
+                                  "that no card in the pile moves the gate or outcome)")
+            cmd.add_argument("--cut", action="append", default=None, metavar="CARD",
+                             help="new / cut: a card the hypothesis takes out before its replacement "
+                                  "is known — an open slot (repeatable)")
+            cmd.add_argument("--card", action="append", default=None, metavar="CARD",
+                             help="pile: a card to add (repeatable) / override: the card / cut: the card")
+            cmd.add_argument("--source", dest="pile_source", default=None,
+                             help="pile: where the cards came from (a pile, a hunt, the pilot)")
+            cmd.add_argument("--accept", action="store_true", help="override: take the card")
+            cmd.add_argument("--decline", action="store_true", help="override: leave it in the pile")
             cmd.add_argument("--title", default=None,
                              help="summary: the branch in words (not its slug), at most 80 characters, no digits")
             cmd.add_argument("--blurb", default=None,
