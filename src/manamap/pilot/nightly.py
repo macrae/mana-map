@@ -175,6 +175,127 @@ def run(today=None, sources=None):
     return found, notes
 
 
+# ── THE CATCH-UP (2026-12-14): the fleet re-read at night, one deck at a time ─────────────
+#
+# A model change stales every deck's stamp (a state, not a rebuild). While iterating, the pilot
+# re-reads only the deck in hand (`regen --slug`); the rest of the fleet catches up here, at
+# night, so nothing competes with the day's work. `nightly --catch-up` takes each live deck
+# with a goldfish profile whose reading is on an older model or an older list, one at a time:
+# `regen --slug`, then `stress` (each hit logged), then `experiments --snapshot`, then a commit
+# of that deck's own paths. A deck whose paths were already dirty is skipped (the day's
+# uncommitted work is never swept into a night commit); another heavy job running stands the
+# whole run down. Nothing is pushed.
+
+#: Stop STARTING decks after this long; the one running finishes.
+CATCH_UP_HOURS = 5
+CATCH_UP_STEPS = (("regen", ["regen", "--slug", "{slug}"]),
+                  ("stress", ["stress", "{slug}"]),
+                  ("snapshot", ["experiments", "{slug}", "--snapshot"]))
+
+
+def _profiled(slug):
+    t = load_json(DATA_DIR / "decks" / slug / "goldfish_targets.json") or {}
+    return bool(t.get("kpis"))
+
+
+def stale_profiled(decks=None, status=None, profiled=None):
+    """`[(slug, why)]`: the live profiled decks whose goldfish reading is on an older model or
+    an older list. Both readers are injectable for a test."""
+    from manamap.pilot import deck_status
+    status = status or (lambda s: deck_status.status(s, validate=False))
+    profiled = profiled or _profiled
+    out = []
+    for d in (decks if decks is not None else _live_decks()):
+        slug = d["slug"] if isinstance(d, dict) else d
+        if not profiled(slug):
+            continue
+        row = next((r for r in status(slug) if r.get("stage") == "goldfish"), None)
+        if row is None:
+            continue
+        if row.get("state") == "STALE":
+            out.append((slug, "older list"))
+        elif row.get("older_model"):
+            out.append((slug, "older model"))
+    return out
+
+
+def _sh(argv):
+    import os
+    from manamap.config import _REPO_ROOT as PROJECT_ROOT
+    env = dict(os.environ, MANAMAP_NO_DAEMON="1")
+    got = subprocess.run(argv, cwd=PROJECT_ROOT, env=env, capture_output=True, text=True)
+    return got.returncode, (got.stdout + got.stderr)[-2000:]
+
+
+def _dirty(slug):
+    code, out = _sh(["git", "status", "--porcelain", "--", f"data/decks/{slug}"])
+    return code != 0 or bool(out.strip())
+
+
+def _commit(slug, why, model):
+    path = f"data/decks/{slug}"
+    _sh(["git", "add", "--", path])
+    return _sh(["git", "commit", "-q", "--only", path, "-m",
+                f"nightly: {slug} re-read ({why}) on model {model[:12]}\n\n"
+                "manamap pilot nightly --catch-up: regen --slug, stress, experiments --snapshot."])
+
+
+def _busy():
+    from manamap import jobs
+    return [r["command"][:80] for r in jobs._running_jobs(jobs.processes())]
+
+
+def catch_up(stale=None, run=None, dirty=None, commit=None, busy=None, clock=None, model=None):
+    """Re-read each stale profiled deck in turn. Returns findings (`{key, kind, deck, text,
+    act}`): one per deck re-read, skipped or failed. Every effect is injectable."""
+    import time
+    from manamap.config import _REPO_ROOT as PROJECT_ROOT
+    exe = str(PROJECT_ROOT / ".venv" / "bin" / "manamap")
+    run = run or (lambda argv: _sh([exe, "pilot", *argv]))
+    dirty, commit, busy = dirty or _dirty, commit or _commit, busy or _busy
+    clock = clock or time.monotonic
+    if model is None:
+        from manamap.pilot import goldfish
+        model = goldfish.model_version()
+    stale = stale_profiled() if stale is None else stale
+    start, found = clock(), []
+    for slug, why in stale:
+        def note(state, text, act):
+            found.append({"key": f"catch_up:{slug}", "kind": "catch_up", "deck": slug,
+                          "text": text, "act": act, "state": state})
+        if clock() - start > CATCH_UP_HOURS * 3600:
+            note("deferred", f"not re-read tonight ({why}): out of time",
+                 f"manamap pilot regen --slug {slug}")
+            continue
+        jobs_running = busy()
+        if jobs_running:
+            note("deferred", f"not re-read ({why}): another heavy job was running "
+                             f"({jobs_running[0]})", f"manamap pilot regen --slug {slug}")
+            continue
+        if dirty(slug):
+            note("skipped", f"not re-read ({why}): its files have uncommitted changes",
+                 f"commit or discard them, then manamap pilot regen --slug {slug}")
+            continue
+        failed = None
+        for name, argv in CATCH_UP_STEPS:
+            code, out = run([a.format(slug=slug) for a in argv])
+            if code != 0:
+                failed = (name, out.strip().splitlines()[-1:] or [""])
+                break
+        if failed:
+            note("failed", f"the night re-read failed at {failed[0]}: {failed[1][0][:120]}",
+                 f"manamap pilot {failed[0] if failed[0] != 'snapshot' else 'experiments'} {slug}")
+            continue
+        code, out = commit(slug, why, model)
+        if code != 0:
+            note("failed", f"re-read, but the commit failed: {out.strip()[-120:]}",
+                 f"git status -- data/decks/{slug}")
+            continue
+        note("done", f"re-read on the current model ({why}): stress logged, pinned, committed",
+             f"manamap pilot experiments {slug}")
+    return found
+
+
 def merge(state, found, now):
     """Fold one run into the state: raised keys open, the rest resolved. Returns the
     keys that are NEW or CHANGED this run (what a notification would say)."""
@@ -223,7 +344,17 @@ def _print(items):
 
 def main_nightly(args):
     now = datetime.datetime.now().isoformat(timespec="seconds")
+    caught = []
+    if getattr(args, "catch_up", False) and not getattr(args, "dry_run", False):
+        caught = catch_up()
+        for c in caught:
+            print(f"  catch-up [{c['deck']}] {c['state']}: {c['text']}")
+    elif getattr(args, "catch_up", False):
+        for slug, why in stale_profiled():
+            print(f"  catch-up would re-read {slug} ({why})")
     found, notes = run()
+    # a deck re-read tonight is news for the morning; the rest stay findings until acted on
+    found += [{k: v for k, v in c.items() if k != "state"} for c in caught]
     state, fresh = merge(load_json(FINDINGS) or {}, found, now)
     if not getattr(args, "dry_run", False):
         FINDINGS.parent.mkdir(parents=True, exist_ok=True)

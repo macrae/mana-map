@@ -136,7 +136,7 @@ jarvis:  ## Start a Claude Code session that is Jarvis until you exit (tools/jar
 SITE_URL   ?= https://seanmacrae.com
 NIGHTLY_PLIST := $(HOME)/Library/LaunchAgents/com.manamap.nightly.plist
 
-nightly-install:  ## Schedule `manamap pilot nightly --notify` daily at 06:30 (launchd; a STANDING job — ask first)
+nightly-install:  ## Schedule `manamap pilot nightly --catch-up --notify` daily at 01:00 (launchd; a STANDING job — ask first)
 	mkdir -p .progress $(dir $(NIGHTLY_PLIST))
 	sed 's#__REPO__#$(CURDIR)#g' tools/launchd/com.manamap.nightly.plist > $(NIGHTLY_PLIST)
 	launchctl bootout gui/$$(id -u) $(NIGHTLY_PLIST) 2>/dev/null || true

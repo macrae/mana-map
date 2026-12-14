@@ -98,7 +98,8 @@ PILOT_STEPS = [
     ("nightly", "manamap.pilot.nightly",
      "THE NIGHTLY RUN (Epic 7): new sets, un-debriefed games, queue items waiting, "
      "outclassed pairs on decks under construction, pre-registered studies due -> "
-     "data/findings.json. Deterministic, no LLM call, no heavy job. [--notify] [--dry-run]"),
+     "data/findings.json. Deterministic, no LLM call. [--notify] [--dry-run] [--catch-up: "
+     "re-read each stale profiled deck at night, one at a time, and commit its paths]"),
     ("findings", "manamap.pilot.findings",
      "The findings feed: what the nightly run found, each with the command that acts on "
      "it. list | ack <key>"),
@@ -1694,6 +1695,9 @@ def add_pilot_parser(subparsers):
         if name == "nightly":
             cmd.add_argument("--notify", action="store_true", help="macOS notification for new findings")
             cmd.add_argument("--dry-run", action="store_true", dest="dry_run")
+            cmd.add_argument("--catch-up", action="store_true", dest="catch_up",
+                             help="first re-read each stale profiled deck, one at a time: regen "
+                                  "--slug, stress, experiments --snapshot, a commit of its paths")
         if name == "findings":
             cmd.add_argument("action", nargs="?", default="list", choices=["list", "ack"])
             cmd.add_argument("key", nargs="?", default=None)

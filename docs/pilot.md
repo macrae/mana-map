@@ -321,11 +321,16 @@ manamap pilot outclassed [status|next|record|export|show|pin]   # OUTCLASSED BY,
                               # docs/outclassed-rubric.md; records.jsonl keeps pass AND fail;
                               # the card viewer shows only passes (validated.json)
 manamap pilot validate-outclassed   # every record sound and unique; validated.json = the render
-manamap pilot nightly [--notify] [--dry-run]   # THE NIGHTLY RUN (Epic 7): new sets since the corpus,
+manamap pilot nightly [--notify] [--dry-run] [--catch-up]   # THE NIGHTLY RUN (Epic 7): new sets since the corpus,
                               # un-debriefed games, queue items waiting, outclassed pairs on decks
                               # under construction, pre-registered studies due (studies_planned.json)
-                              # -> data/findings.json. No LLM call, no heavy job. `make nightly-install`
-                              # schedules it at 06:30 (launchd), on Sean's word
+                              # -> data/findings.json. No LLM call. --catch-up (2026-12-14) first re-reads
+                              # each live profiled deck on an older model or list, ONE AT A TIME: regen
+                              # --slug, stress, experiments --snapshot, then a commit of that deck's paths
+                              # (never a push). A deck with uncommitted changes is skipped, another heavy
+                              # job stands it down, and it starts no deck after 5 hours; each deck is a
+                              # finding. While iterating, re-read only the deck in hand; the fleet catches
+                              # up here. `make nightly-install` schedules it at 01:00 (launchd), on Sean's word
 manamap pilot findings [list|ack <key>]   # the feed: each finding with the command that acts on it
 manamap pilot refresher <slug> [--json]   # NEW SINCE YOU LAST PLAYED IT (Epic 10): the last logged
                               # game's list vs today's, in copies, lands last, + the combo lines the

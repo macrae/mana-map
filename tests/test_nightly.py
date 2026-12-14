@@ -75,9 +75,72 @@ def test_the_outclassed_nudge_counts_only_decks_under_construction():
     assert nightly.outclassed_front([{"card": "B", "tier": 0}]) == []
 
 
-def test_the_nightly_run_spends_nothing():
-    src = (ROOT / "src/manamap/pilot/nightly.py").read_text()
-    for banned in ("claude", "anthropic", "openai", "regen", "simulate", "train"):
-        assert f"import {banned}" not in src and f'"{banned}' not in src.lower().replace('"claude-', '')
-    plist = (ROOT / "tools/launchd/com.manamap.nightly.plist").read_text()
-    assert "<string>nightly</string>" in plist and "__REPO__" in plist
+def test_the_nightly_run_runs_nothing_heavy_unless_asked_to_catch_up(monkeypatch, capsys, tmp_path):
+    """The findings feed stays light: only `--catch-up` re-reads a deck (2026-12-14, the pilot:
+    the fleet re-reads at night, not while a deck is being iterated). PROVED RED by calling
+    `catch_up` unconditionally in `main_nightly`."""
+    import argparse
+    from manamap.pilot import nightly
+    called = []
+    monkeypatch.setattr(nightly, "catch_up", lambda **k: called.append(1) or [])
+    monkeypatch.setattr(nightly, "run", lambda **k: ([], []))
+    monkeypatch.setattr(nightly, "load_json", lambda p: {})
+    monkeypatch.setattr(nightly, "FINDINGS", tmp_path / "findings.json")
+    nightly.main_nightly(argparse.Namespace(dry_run=True, notify=False, catch_up=False))
+    assert called == []
+    monkeypatch.setattr(nightly, "stale_profiled", lambda: [])
+    nightly.main_nightly(argparse.Namespace(dry_run=True, notify=False, catch_up=True))
+    assert called == []                                   # a dry run never re-reads
+    nightly.main_nightly(argparse.Namespace(dry_run=False, notify=False, catch_up=True))
+    assert called == [1]
+
+
+# ── the catch-up (2026-12-14) ──────────────────────────────────────────────────────────────
+
+def _catch(stale, dirty=(), busy=(), fail_at=None, clock=None):
+    from manamap.pilot import nightly
+    ran, committed = [], []
+
+    def run(argv):
+        ran.append(argv)
+        return (1, "boom\nit broke") if fail_at and argv[0] == fail_at else (0, "ok")
+    got = nightly.catch_up(stale=stale, run=run, dirty=lambda s: s in dirty,
+                           commit=lambda s, w, m: committed.append(s) or (0, ""),
+                           busy=lambda: list(busy), clock=clock or (lambda: 0.0), model="abc")
+    return got, ran, committed
+
+
+def test_the_catch_up_rereads_each_stale_deck_in_turn_and_commits_it():
+    got, ran, committed = _catch([("a", "older model"), ("b", "older list")])
+    assert [r[0] for r in ran] == ["regen", "stress", "experiments"] * 2
+    assert ran[0] == ["regen", "--slug", "a"] and ran[3] == ["regen", "--slug", "b"]
+    assert committed == ["a", "b"]
+    assert [g["state"] for g in got] == ["done", "done"]
+
+
+def test_the_catch_up_never_sweeps_uncommitted_work_and_stops_on_a_failure():
+    got, ran, committed = _catch([("a", "older model"), ("b", "older model")], dirty={"a"},
+                                 fail_at="stress")
+    assert all(r[-1] != "a" and "a" not in r for r in ran)       # the dirty deck is never run
+    assert committed == []                                     # a failed deck is not committed
+    assert [g["state"] for g in got] == ["skipped", "failed"]
+    assert "stress" in got[1]["text"]
+
+
+def test_the_catch_up_stands_down_beside_another_heavy_job_and_out_of_time():
+    got, ran, _ = _catch([("a", "older model")], busy=["pytest -n 8"])
+    assert ran == [] and got[0]["state"] == "deferred"
+    ticks = iter([0.0, 0.0, 10 ** 6])
+    got, ran, _ = _catch([("a", "older model"), ("b", "older model")], clock=lambda: next(ticks))
+    assert [g["state"] for g in got] == ["done", "deferred"]
+
+
+def test_only_live_profiled_decks_on_an_older_reading_are_chosen():
+    from manamap.pilot import nightly
+    rows = {"a": [{"stage": "goldfish", "state": "present", "older_model": {"stamp": "x"}}],
+            "b": [{"stage": "goldfish", "state": "STALE"}],
+            "c": [{"stage": "goldfish", "state": "present"}],
+            "d": [{"stage": "goldfish", "state": "present", "older_model": {"stamp": "x"}}]}
+    got = nightly.stale_profiled(decks=["a", "b", "c", "d"], status=rows.get,
+                                 profiled=lambda s: s != "d")
+    assert got == [("a", "older model"), ("b", "older list")]

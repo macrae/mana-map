@@ -172,6 +172,9 @@ manamap pilot experiments <slug>            # the goldfish experiment log: the p
 manamap pilot goldfish-read <slug>          # the goldfish page as findings with ids, and the agent-written read over
                               # them (`goldfish_read.json`; reviewed / not reviewed / written for an older reading)
 manamap pilot refresher <slug>              # before a game night: what changed since the last logged game
+manamap pilot nightly --catch-up            # the fleet re-read at NIGHT (01:00 via `make nightly-install`):
+                              # each stale profiled deck in turn, regen --slug + stress + snapshot, a
+                              # commit of its own paths; by day re-read only the deck you iterate on
 manamap pilot findings                      # what the nightly run found (new sets, unread games,
                               # queue items waiting, outclassed pairs), each with the command that acts
 data/decks/<slug>/protected.json            # THE PILOT'S KEEP LIST, hand-written only;
