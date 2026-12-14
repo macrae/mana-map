@@ -309,6 +309,7 @@ def card_rows(slug, branch, base_doc, swapped_doc, swaps):
                 "roles": roles.get(name) or roles.get(card.get("name")) or [],
                 "in_target": _key(name) in named_keys,
                 "state": st["state"], "dark": st["dark_channels"],
+                "unread_kind": st.get("unread_kind"),
                 "engine_unread": unread,
                 "forge": ({k: f.get(k) for k in ("cast", "activated", "castable_uncast")}
                           if f else None),
@@ -694,13 +695,21 @@ def coverage_text(r):
     the swapped cards, from the same `card_state` the rows were built on."""
     from manamap.pilot import card_dossier
     names = [c["name"] for c in r["cards"]]
-    read = [c["name"] for c in r["cards"] if c["state"] in ("seen", "partial") and not c.get("engine_unread")]
+    read = [c["name"] for c in r["cards"] if c["state"] == "seen" and not c.get("engine_unread")]
+    # PARTLY READ IS NOT SEEN (2026-12-13): Protean Hulk's body is read and its death tutor is
+    # not, so it is named apart, with what the model misses.
+    _why = {"text": "body read, ability not", "opponent": "its ability needs an opponent",
+            "replacement": "a replacement is unread"}
+    partial = [f"{c['name']} ({_why.get(c.get('unread_kind'), 'part unread')})"
+               for c in r["cards"] if c["state"] == "partial" and not c.get("engine_unread")]
     dark = [c["name"] for c in r["cards"] if c["state"] == "dark"]
     invisible = [c["name"] for c in r["cards"] if c["state"] == "invisible"]
     unread = [c["name"] for c in r["cards"] if c.get("engine_unread") and c["name"] not in invisible]
     bits = []
     if read:
         bits.append("seen: " + ", ".join(read))
+    if partial:
+        bits.append("partly read: " + ", ".join(partial))
     if dark:
         bits.append("DARK (a channel is off): " + ", ".join(dark))
     if invisible:

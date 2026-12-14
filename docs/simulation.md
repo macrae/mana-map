@@ -32,9 +32,15 @@ exclude zero. Pairing roughly halved interval widths; a list against itself read
 zero and makes no call.
 
 **It reads what it claims to.** `model-coverage <slug>` names per card the channel it feeds
-and whether that channel is on — seen, DARK (its channel is off) or invisible. `try` prints
-it for every card in and out. A card the model cannot read looks exactly like a card that
-does not help, so read that line before believing a null.
+and whether that channel is on — seen, PARTIAL, DARK (its channel is off) or invisible. `try`
+prints it for every card in and out. A card the model cannot read looks exactly like a card that
+does not help, so read that line before believing a null. **PARTIAL** (2026-12-13) covers a card
+whose body is read and whose ability is not: classified with its rules text removed, it gives the
+same profile (Protean Hulk read as a 6/6 for ten days and was called seen). It says which kind:
+*body read, ability not*, or *its ability needs an opponent* (removal, theft, graveyard hate,
+priced only in a stress test), or an unread replacement. `try` treats a partly read card as blind
+and withholds its rows. A reader's own `unmodelled` mark is not used: it is per reader and flagged
+82 cards on the 2026-12-13 fleet, most of them read by another channel.
 
 **It obeys attack restrictions.** `goldfish_profiles.attack_gate` reads Defender (never
 attacks), "can't attack unless …" (held back, with the reason) and the two hand conditions
@@ -210,7 +216,7 @@ nothing.
 
 | kind | runnable | what it does, or why not |
 |---|---|---|
-| `graveyard_exile` | yes | every card the model holds in our graveyard is gone: the creature cards (kept only under a commander-recursion declaration), the instants and sorceries, every flashback. One-shot, not a Rest in Peace that stays. The model under-fills a graveyard (no self-mill reader), so the hit is a floor on a deck that mills itself |
+| `graveyard_exile` | yes | every card the model holds in our graveyard is gone: the creature cards (kept only under a commander-recursion declaration), the instants and sorceries, every flashback. One-shot, not a Rest in Peace that stays. Self-mill is read since 2026-12-13 (`mill_profile`: ETB, dies, upkeep and attack mills, surveil); a mill the model still misses makes the hit a floor |
 | `commander_removal` | yes | from the declared turn on, the first turn of ours that finds the commander out since an earlier turn, once a game: it goes to the command zone (no death trigger), the next cast costs two more, and everything it registered through `_commander_arrives` is undone (its row and the counters on it, its payoff, its haste and damage grants, its extra combat, the Equipment on it), so the recast registers it once. The first commander only; a partner stays. Commander damage already dealt stays; experience stays. The report says how often it landed, when, and how soon it was recast |
 | `wipe` | yes | every creature we control is destroyed between our turn N−1 and our turn N. While a wipe is declared, each creature card's arrival is bracketed and what it registered is kept as that card's ledger (`_led_open`: about seventy registries measured before and after; a card resolved inside another's arrival, a discover or a cascade, suspends the outer ledger). The wipe removes every token and every creature card's row, pays the deaths while the engines are still registered (they see each other die; the drain lands in turn N), undoes every ledger, and recomputes each switch (free sacrifice outlet, attack enabler, hand limit and the rest) from the sources left. A commander that was out goes to the command zone and costs two more; a partner too. **Limits, stated:** nothing is cast in response (this is the cost when the wipe RESOLVES; a held protection spell is not counted); indestructible is not read; a god or an animated enchantment stays (its row carries no card); a mana creature's mana leaves though it never had a body; what an engine accrued AFTER it arrived (counters it grew on other things) is not unwound. The report says how many creature cards and tokens it took and how often the commander went with them |
 | `permanent_removal` | yes, per card | one NAMED permanent (`target`, with an optional `turn` it waits for): from that turn, the first of our turns that finds it on the battlefield since an earlier one, once a game. An exile: no death trigger, nothing to the graveyard. While one is declared, every arrival of that card is bracketed (the creature doors, and one pass of each of the forty inline cast loops, `_led_iter`) and kept as its ledger; the hit undoes every ledger, removes its row if it has one, and recomputes the switches. Tokens and counters it already made stay. It waits for a card that is back in the hand or library (a Dragonstorm, Sensei's Top), in the graveyard, or whose body has died. A copy of it (Clever Impersonator) is its own permanent and stays. **Reported NOT RUNNABLE for a card** when any game cast it at a site that keeps no ledger (`stress_unbracketed`; none on the eight decks today), when the card is not in the list, or when it is the commander, a land, or not a permanent. A card the model never casts reads as "removed in 0% of games". Checked on all eight decks: after the hit nothing standing points at the removed card |

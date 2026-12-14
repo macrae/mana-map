@@ -685,6 +685,53 @@ def unread_replacement(card, profile):
     return None if read else m.group(0).strip()
 
 
+#: AN ABILITY ON THE CARD (2026-12-13): a trigger ("When", "Whenever", "At the beginning") or an
+#: activated ability (a cost, then a colon). Reminder text and quoted grants are stripped first.
+_ABILITY_RE = re.compile(
+    r"\b(?:When|Whenever|At the beginning)\b[^.\n]*"
+    r"|(?:\{[^}]+\}|\bSacrifice\b|\bDiscard\b)[^.:\n]{0,40}:[^.\n]*")
+#: WHAT AN UNREAD ABILITY ACTS ON. One that needs an opponent's board, hand or spell is read by
+#: nothing in a goldfish with no opponent; the stress tests are where it can be priced.
+_OPPONENT_RE = re.compile(
+    r"\bopponents?\b|\btarget (?:nonland |nontoken )?(?:permanent|creature|artifact|enchantment|"
+    r"player|spell|planeswalker)\b(?! card)|\bdestroy\b|\bexile target\b|\bcounter target\b|"
+    r"\beach other creature\b|\bfrom a graveyard\b", re.I)
+
+
+def _bare(card):
+    """The card with its rules text removed: a body and nothing else."""
+    bare = dict(card, oracle_text="")
+    if bare.get("card_faces"):
+        bare["card_faces"] = [dict(f, oracle_text="") for f in bare["card_faces"]]
+    return bare
+
+
+def unread_text(card, profile):
+    """BODY READ, ABILITY NOT (2026-12-13). The card has an ability, yet classifying it with its
+    rules text removed gives the same profile: the text changed nothing the model reads. Protean
+    Hulk read as a 6/6 for ten days on hulk-v1 and `try` called it seen. Returns `(kind, the
+    ability)` -- kind `opponent` when the ability acts on an opponent's things, else `text` -- or
+    None. A commander ability a deck declares (Zada's copy, `model_commander_copy`) is read by
+    the declaration, not the profile, and is never flagged."""
+    if "Land" in (card.get("type_line") or ""):
+        return None
+    text = re.sub(r"\([^)]*\)|\"[^\"]*\"", " ", card.get("oracle_text") or "")
+    m = _ABILITY_RE.search(text)
+    if not m:
+        return None
+    from manamap.pilot import goldfish
+    from manamap.pilot.goldfish_profiles import commander_copies_spells
+    if card.get("is_commander") and commander_copies_spells(card):
+        return None
+    if json.dumps(profile, sort_keys=True, default=str) != json.dumps(
+            goldfish.classify(_bare(card)), sort_keys=True, default=str):
+        return None
+    ability = m.group(0).strip()
+    ours = re.search(r"\byou control\b|\byour graveyard\b", ability, re.I) and not re.search(
+        r"\bopponents?\b", ability, re.I)
+    return ("opponent" if _OPPONENT_RE.search(ability) and not ours else "text"), ability
+
+
 def card_state(card, flags, named=()):
     """One card: which channels could read it, which are on, and its state —
     `seen`, `partial` (seen, but a replacement on a counted resource went
@@ -711,6 +758,14 @@ def card_state(card, flags, named=()):
     state = ("dark" if possible - active
              else "seen" if active else "invisible")
     unread = unread_replacement(card, profile) or unread_flashback(profile)
+    unread_kind = "replacement" if unread else None
+    # A reader's `unmodelled` mark is NOT used here: it is per reader (the draw reader marks
+    # Skullclamp, Kokusho, Smothering Tithe and Rhystic Study, which other channels read), so on
+    # the 2026-12-13 fleet it flagged 82 cards, most of them read. Measured, then left out.
+    if not unread:
+        got = unread_text(card, profile)
+        if got:
+            unread_kind, unread = got
     if state == "seen" and unread:
         state = "partial"
     return {
@@ -720,6 +775,7 @@ def card_state(card, flags, named=()):
         "dark_channels": sorted(possible - active),
         "state": state,
         "unread": unread,
+        "unread_kind": unread_kind if state == "partial" else None,
     }
 
 
@@ -762,15 +818,21 @@ def analyze(slug, branch=None):
 def headline(report):
     """One line, for a preflight. Empty string when nothing is dark."""
     dark = report["counts"]["dark"]
-    if not dark:
+    partial = report["counts"].get("partial", 0)
+    if not dark and not partial:
         return ""
-    worst = sorted(report["dark_by_channel"].items(),
-                   key=lambda kv: (-len(kv[1]), kv[0]))
-    parts = ", ".join(f"{len(names)} {channel}" for channel, names in worst)
     where = report["slug"] + (f" --branch {report['branch']}"
                               if report["branch"] else "")
-    return (f"MODEL COVERAGE — {dark} of {report['distinct']} distinct cards are "
-            f"DARK ({parts}). `model-coverage {where}` names them.")
+    bits = []
+    if dark:
+        worst = sorted(report["dark_by_channel"].items(),
+                       key=lambda kv: (-len(kv[1]), kv[0]))
+        parts = ", ".join(f"{len(names)} {channel}" for channel, names in worst)
+        bits.append(f"{dark} of {report['distinct']} distinct cards are DARK ({parts})")
+    if partial:
+        # 2026-12-13: a card whose body is read and whose ability is not is counted here too.
+        bits.append(f"{partial} partly read (their rows are a floor)")
+    return f"MODEL COVERAGE — {'; '.join(bits)}. `model-coverage {where}` names them."
 
 
 def _print(report):
@@ -787,11 +849,13 @@ def _print(report):
     print(f"\n  {'seen':10} {c['seen']:>4}   every channel it feeds is switched on")
     print(f"  {'DARK':10} {c['dark']:>4}   it feeds a channel that is OFF — whatever else is on")
     print(f"  {'invisible':10} {c['invisible']:>4}   no channel reads it; only its mana cost is known")
-    print(f"  {'PARTIAL':10} {c['partial']:>4}   seen, but a replacement on damage, life, "
-          f"counters, tokens or draws is unread")
+    print(f"  {'PARTIAL':10} {c['partial']:>4}   seen, but part of the card is unread: its rows are a floor")
+    why = {"text": "body read, ability not", "opponent": "needs an opponent: price it in a stress test",
+           "replacement": "a replacement is unread"}
     for row in report["cards"]:
         if row["state"] == "partial":
-            print(f"      {row['name']}: \"{row['unread'][:90]}\"")
+            print(f"      {row['name']} ({why.get(row.get('unread_kind'), 'unread')}): "
+                  f"\"{row['unread'][:90]}\"")
 
     if report["dark_by_channel"]:
         print("\n  DARK, BY CHANNEL — this is what would change if you switched it on")

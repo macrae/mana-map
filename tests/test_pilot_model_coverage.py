@@ -457,8 +457,10 @@ def test_an_unread_replacement_on_a_counted_resource_is_partial():
     assert state("Bloodletter of Aclazotz")["state"] == "seen"
     assert state("Torbran, Thane of Red Fell")["state"] == "seen"
     assert state("Lae'zel, Vlaakith's Champion")["state"] == "seen"
-    # A redirect of a non-counted thing is not a gap in this model.
-    assert state("Goblin Dark-Dwellers")["state"] == "seen"
+    # A redirect of a non-counted thing is not a REPLACEMENT gap in this model. (Its
+    # enters trigger, a free cast from the graveyard, is unread, and since 2026-12-13 that
+    # makes it partial by the body-read-ability-not rule, not this one.)
+    assert state("Goblin Dark-Dwellers")["unread_kind"] != "replacement"
 
 
 # ── the fifth drift: what the wheel deck's own cards were reported as (2026-11-25) ──────────
@@ -582,3 +584,31 @@ def test_history_reads_the_studies_and_ranks_the_register(tmp_path, monkeypatch)
     assert reg["New Card"]["states"] == ["unknown"]
     assert report["register"][0]["name"] == "Fork"
     assert reg["Fork"]["last"] == "2026-11-02"
+
+
+# ── body read, ability not (2026-12-13) ─────────────────────────────────────────────────────
+
+def _body(name, text, type_line="Creature — Beast"):
+    return {"name": name, "oracle_text": text, "type_line": type_line, "power": "3",
+            "toughness": "3", "mana_cost": "{2}{G}", "cmc": 3}
+
+
+def test_an_ability_the_model_never_reads_makes_the_card_partial_not_seen():
+    """Protean Hulk read as a 6/6 on hulk-v1 for ten days and `try` called it seen. A card whose
+    rules text changes nothing in its profile is PARTIAL, and the report says why. PROVED RED by
+    returning None from `unread_text`: the Hulk-like card reads seen."""
+    flags = {"model_combat": True, "model_draw": True}
+    hulk = mc.card_state(_body("Test Hulk", "When this creature dies, search your library for any "
+                                            "number of creature cards with total mana value 6 or less, "
+                                            "put them onto the battlefield, then shuffle."), flags)
+    assert (hulk["state"], hulk["unread_kind"]) == ("partial", "text")
+    golem = mc.card_state(_body("Test Golem", "When this creature enters, destroy target nonland "
+                                              "permanent an opponent controls."), flags)
+    assert (golem["state"], golem["unread_kind"]) == ("partial", "opponent")
+    # an ability that returns OUR card is ours, not the opponent's
+    own = mc.card_state(_body("Test Retriever", "When this creature dies, return another target "
+                                                "artifact card from your graveyard to your hand."), flags)
+    assert own["unread_kind"] == "text"
+    # a read ability and a vanilla body stay seen
+    assert mc.card_state(_body("Test Seer", "When this creature enters, draw a card."), flags)["state"] == "seen"
+    assert mc.card_state(_body("Test Bear", ""), flags)["state"] == "seen"
