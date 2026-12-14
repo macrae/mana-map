@@ -655,5 +655,731 @@
     }
   ],
   "findings_sha256": "ee00a26476359ae1c4abc486a61484ef8b2b127b6ec0fc16104781d2bb1e122e",
-  "state": "no prose"
+  "prose": {
+    "headline": "Down from bracket 4 to Clash, it gains board, damage and table draws, but Heliod reaches his gate less often; the politics go unseen.",
+    "headline_cites": [
+      "N-44658336-28",
+      "N-44658336-02",
+      "N-44658336-03",
+      "N-44658336-05",
+      "N-44658336-06",
+      "N-44658336-23"
+    ],
+    "sections": [
+      {
+        "title": "Clash, with bodies at last",
+        "body": "The first clause landed: the floor sits at Clash now, with Rhystic Study, Smothering Tithe and Mystical Tutor still in. Consecrated Sphinx, Alandra and Wurmcoil Engine put bodies on a deck that used to win from an empty board. Board power at turn six rose, and damage by turn ten nearly doubles, from 7.51 to 13.80. The kill by turn ten edged up, but that row counts any kill, so it cannot tell an Approach win from Alandra's Drakes getting there.",
+        "cites": [
+          "N-44658336-28",
+          "N-44658336-02",
+          "N-44658336-03",
+          "N-44658336-04"
+        ]
+      },
+      {
+        "title": "The table draws, Heliod collects",
+        "body": "The hug's own claim landed: extra cards by turn eight climbed from 8.39 to 11.24. Sphinx on their draw step and Wheel and Deal and Cut a Deal in Heliod's end-step window are the likely source, but the row cannot split the rise, and Windfall and Dig Through Time left. Cards handed to each opponent fell, yet that row counts only main-phase gifts, so it cannot speak to the hug. The politics go unseen: Glen Elendra, Palace Jailer and Council's Judgment have no one to answer.",
+        "cites": [
+          "N-44658336-05",
+          "N-44658336-29",
+          "N-44658336-18",
+          "N-44658336-23",
+          "N-44658336-24",
+          "N-44658336-27"
+        ]
+      },
+      {
+        "title": "The cost lands on turn five",
+        "body": "The gate gives: Heliod down with Approach or a tutor in hand by turn five happens in fewer games. Cards seen by turn five slipped too, likely because Fellwar Stone, Dig Through Time and Scroll Rack left; the paired rows show the slip, not the reason. The missed land drop got more common and the hand that acts by turn three a little rarer. Small, but the intervals say real. The hoard by turn ten, every Treasure counted, fell as well, and why is open.",
+        "cites": [
+          "N-44658336-06",
+          "N-44658336-08",
+          "N-44658336-09",
+          "N-44658336-10",
+          "N-44658336-11",
+          "N-44658336-29"
+        ]
+      },
+      {
+        "title": "Gate games win a little later",
+        "body": "Split the games by the gate. Those that clear it win by turn eight slightly less often on the branch, 42.1% against 43.8%, and by turn seven too; only by turn ten do they edge ahead. The extra turn-ten kills come mostly from games that missed the gate, up to 60.4%, and the kill by turn six fell. So the gate games likely win a little later. These group rates carry no interval on their difference, and they set two kinds of game side by side, not a cause.",
+        "cites": [
+          "N-44658336-20",
+          "N-44658336-21",
+          "N-44658336-22",
+          "N-44658336-14"
+        ]
+      }
+    ],
+    "open_questions": [
+      {
+        "question": "Does the table still call it solitaire once Tempt with Bunnies, Cut a Deal and Palace Jailer's monarch are in play, and do those deals buy Heliod time?",
+        "settled_by": "games",
+        "cites": [
+          "N-44658336-25",
+          "N-44658336-27"
+        ]
+      },
+      {
+        "question": "Should the gifts row count the table draws Heliod's end-step window makes, and Tempt with Bunnies' draw, before it is read as evidence about the hug?",
+        "settled_by": "model",
+        "cites": [
+          "N-44658336-18",
+          "N-44658336-25"
+        ]
+      },
+      {
+        "question": "The deck declares a turn-five Heliod removal and a turn-five wipe; run on the branch, does either cost it more than the list, now that Sphinx, Alandra and Wurmcoil sit where a wipe reaches?",
+        "settled_by": "stress",
+        "cites": [
+          "N-44658336-06"
+        ]
+      }
+    ]
+  },
+  "written_for": {
+    "decklist_sha256": "8ecd76d18a6fe4dafe58aca6423d309b62c41a87bfdc402d3a5bcaff2607d0fb",
+    "model_version": "378f14625a76",
+    "iterations": 10000,
+    "claims_sha256": "e1fc4cba99cc501a5730451e7d9c7fa82d93f5ddbeae4e4e652f96c440472ece",
+    "findings_sha256": "ee00a26476359ae1c4abc486a61484ef8b2b127b6ec0fc16104781d2bb1e122e"
+  },
+  "prose_findings": [
+    {
+      "id": "N-44658336-01",
+      "kind": "claim",
+      "name": "the gate holds",
+      "expect": "hold",
+      "row": "the deck's own gate",
+      "unit": "rate",
+      "better_is": "higher",
+      "champion": 0.4168,
+      "branch": 0.3949,
+      "delta": -0.0219,
+      "ci95": [
+        -0.0255,
+        -0.0183
+      ],
+      "mde": 0.0051,
+      "verdict": "worse",
+      "say": "the deck's own gate: 41.7% -> 39.5%, a change of -2.2 pts (95% interval on the change -2.5 pts to -1.8 pts; higher is better)",
+      "read": "against",
+      "text": "claim 'the gate holds' (expects hold): the deck's own gate: 41.7% -> 39.5%, a change of -2.2 pts (95% interval on the change -2.5 pts to -1.8 pts; higher is better); the goldfish read it worse, against"
+    },
+    {
+      "id": "N-44658336-02",
+      "kind": "claim",
+      "name": "creatures on board",
+      "expect": "better",
+      "row": "board power @T6",
+      "unit": "mean",
+      "better_is": "higher",
+      "champion": 1.3255,
+      "branch": 1.9469,
+      "delta": 0.6214,
+      "ci95": [
+        0.5622,
+        0.6806
+      ],
+      "mde": 0.0846,
+      "verdict": "better",
+      "series": "output.board_power_by_turn",
+      "turn": 6,
+      "say": "board power @T6: 1.33 -> 1.95, a change of +0.62 (95% interval on the change +0.56 to +0.68; higher is better)",
+      "read": "as expected",
+      "text": "claim 'creatures on board' (expects better): board power @T6: 1.33 -> 1.95, a change of +0.62 (95% interval on the change +0.56 to +0.68; higher is better); the goldfish read it better, as expected"
+    },
+    {
+      "id": "N-44658336-03",
+      "kind": "claim",
+      "name": "damage dealt",
+      "expect": "better",
+      "row": "damage @T10",
+      "unit": "mean",
+      "better_is": "higher",
+      "champion": 7.5147,
+      "branch": 13.803,
+      "delta": 6.2883,
+      "ci95": [
+        5.9434,
+        6.6332
+      ],
+      "mde": 0.493,
+      "verdict": "better",
+      "series": "output.damage_by_turn",
+      "turn": 10,
+      "say": "damage @T10: 7.51 -> 13.80, a change of +6.29 (95% interval on the change +5.94 to +6.63; higher is better)",
+      "read": "as expected",
+      "text": "claim 'damage dealt' (expects better): damage @T10: 7.51 -> 13.80, a change of +6.29 (95% interval on the change +5.94 to +6.63; higher is better); the goldfish read it better, as expected"
+    },
+    {
+      "id": "N-44658336-04",
+      "kind": "claim",
+      "name": "the Approach win holds",
+      "expect": "hold",
+      "row": "killed by T10",
+      "unit": "rate",
+      "better_is": "higher",
+      "champion": 0.6788,
+      "branch": 0.6924,
+      "delta": 0.0136,
+      "ci95": [
+        0.0059,
+        0.0213
+      ],
+      "mde": 0.011,
+      "verdict": "better",
+      "series": "output.kill_by_turn",
+      "turn": 10,
+      "say": "killed by T10: 67.9% -> 69.2%, a change of +1.4 pts (95% interval on the change +0.6 pts to +2.1 pts; higher is better)",
+      "read": "as expected",
+      "text": "claim 'the Approach win holds' (expects hold): killed by T10: 67.9% -> 69.2%, a change of +1.4 pts (95% interval on the change +0.6 pts to +2.1 pts; higher is better); the goldfish read it better, as expected"
+    },
+    {
+      "id": "N-44658336-05",
+      "kind": "claim",
+      "name": "the table draws for us",
+      "expect": "better",
+      "row": "extra cards by T8",
+      "unit": "mean",
+      "better_is": "higher",
+      "champion": 8.3945,
+      "branch": 11.2439,
+      "delta": 2.8494,
+      "ci95": [
+        2.5377,
+        3.1611
+      ],
+      "mde": 0.4456,
+      "verdict": "better",
+      "series": "steam.extra_cards_by_turn",
+      "turn": 8,
+      "say": "extra cards by T8: 8.39 -> 11.24, a change of +2.85 (95% interval on the change +2.54 to +3.16; higher is better)",
+      "read": "as expected",
+      "text": "claim 'the table draws for us' (expects better): extra cards by T8: 8.39 -> 11.24, a change of +2.85 (95% interval on the change +2.54 to +3.16; higher is better); the goldfish read it better, as expected"
+    },
+    {
+      "id": "N-44658336-06",
+      "kind": "kpi",
+      "tier": "primary",
+      "name": "the gate: Heliod down with the win in reach",
+      "row": "the deck's own gate",
+      "unit": "rate",
+      "better_is": "higher",
+      "champion": 0.4168,
+      "branch": 0.3949,
+      "delta": -0.0219,
+      "ci95": [
+        -0.0255,
+        -0.0183
+      ],
+      "mde": 0.0051,
+      "verdict": "worse",
+      "say": "the deck's own gate: 41.7% -> 39.5%, a change of -2.2 pts (95% interval on the change -2.5 pts to -1.8 pts; higher is better)",
+      "text": "primary KPI 'the gate: Heliod down with the win in reach': the deck's own gate: 41.7% -> 39.5%, a change of -2.2 pts (95% interval on the change -2.5 pts to -1.8 pts; higher is better); read worse"
+    },
+    {
+      "id": "N-44658336-07",
+      "kind": "kpi",
+      "tier": "secondary",
+      "name": "the win it sets up",
+      "row": "killed by T10",
+      "unit": "rate",
+      "better_is": "higher",
+      "champion": 0.6788,
+      "branch": 0.6924,
+      "delta": 0.0136,
+      "ci95": [
+        0.0059,
+        0.0213
+      ],
+      "mde": 0.011,
+      "verdict": "better",
+      "series": "output.kill_by_turn",
+      "turn": 10,
+      "say": "killed by T10: 67.9% -> 69.2%, a change of +1.4 pts (95% interval on the change +0.6 pts to +2.1 pts; higher is better)",
+      "text": "secondary KPI 'the win it sets up': killed by T10: 67.9% -> 69.2%, a change of +1.4 pts (95% interval on the change +0.6 pts to +2.1 pts; higher is better); read better"
+    },
+    {
+      "id": "N-44658336-08",
+      "kind": "kpi",
+      "tier": "secondary",
+      "name": "digging to Approach",
+      "row": "cards seen by T5",
+      "unit": "mean",
+      "better_is": "higher",
+      "champion": 13.2141,
+      "branch": 12.9819,
+      "delta": -0.2322,
+      "ci95": [
+        -0.2672,
+        -0.1972
+      ],
+      "mde": 0.05,
+      "verdict": "worse",
+      "series": "wheels.cards_seen_by_turn",
+      "turn": 5,
+      "say": "cards seen by T5: 13.21 -> 12.98, a change of -0.23 (95% interval on the change -0.27 to -0.20; higher is better)",
+      "text": "secondary KPI 'digging to Approach': cards seen by T5: 13.21 -> 12.98, a change of -0.23 (95% interval on the change -0.27 to -0.20; higher is better); read worse"
+    },
+    {
+      "id": "N-44658336-09",
+      "kind": "kpi",
+      "tier": "secondary",
+      "name": "Treasure for the second cast",
+      "row": "hoard @T10",
+      "unit": "mean",
+      "better_is": "higher",
+      "champion": 3.3381,
+      "branch": 1.3273,
+      "delta": -2.0108,
+      "ci95": [
+        -2.6462,
+        -1.3754
+      ],
+      "mde": 0.9082,
+      "verdict": "worse",
+      "series": "output.hoard_by_turn",
+      "turn": 10,
+      "say": "hoard @T10: 3.34 -> 1.33, a change of -2.01 (95% interval on the change -2.65 to -1.38; higher is better)",
+      "text": "secondary KPI 'Treasure for the second cast': hoard @T10: 3.34 -> 1.33, a change of -2.01 (95% interval on the change -2.65 to -1.38; higher is better); read worse"
+    },
+    {
+      "id": "N-44658336-10",
+      "kind": "guardrail",
+      "row": "hand can act by T3",
+      "unit": "rate",
+      "better_is": "higher",
+      "champion": 0.9795,
+      "branch": 0.9714,
+      "delta": -0.0081,
+      "ci95": [
+        -0.01,
+        -0.0062
+      ],
+      "mde": 0.0027,
+      "verdict": "worse",
+      "say": "hand can act by T3: 98.0% -> 97.1%, a change of -0.8 pts (95% interval on the change -1.0 pts to -0.6 pts; higher is better)",
+      "held": "fell",
+      "text": "guardrail hand can act by T3: 98.0% -> 97.1%, a change of -0.8 pts (95% interval on the change -1.0 pts to -0.6 pts; higher is better); fell"
+    },
+    {
+      "id": "N-44658336-11",
+      "kind": "guardrail",
+      "row": "missed drop by T5",
+      "unit": "rate",
+      "better_is": "lower",
+      "champion": 0.4485,
+      "branch": 0.4651,
+      "delta": 0.0166,
+      "ci95": [
+        0.0135,
+        0.0197
+      ],
+      "mde": 0.0045,
+      "verdict": "worse",
+      "say": "missed drop by T5: 44.9% -> 46.5%, a change of +1.7 pts (95% interval on the change +1.4 pts to +2.0 pts; lower is better)",
+      "held": "fell",
+      "text": "guardrail missed drop by T5: 44.9% -> 46.5%, a change of +1.7 pts (95% interval on the change +1.4 pts to +2.0 pts; lower is better); fell"
+    },
+    {
+      "id": "N-44658336-12",
+      "kind": "guardrail",
+      "row": "interaction affordable @T6",
+      "unit": "rate",
+      "better_is": "higher",
+      "champion": 0.4009,
+      "branch": 0.4165,
+      "delta": 0.0156,
+      "ci95": [
+        0.0014,
+        0.0298
+      ],
+      "mde": 0.0203,
+      "verdict": "noise",
+      "series": "steam.castable_given_in_hand_by_turn",
+      "turn": 6,
+      "say": "interaction affordable @T6: 40.1% -> 41.6%, a change of +1.6 pts (95% interval on the change +0.1 pts to +3.0 pts; higher is better)",
+      "held": "held",
+      "text": "guardrail interaction affordable @T6: 40.1% -> 41.6%, a change of +1.6 pts (95% interval on the change +0.1 pts to +3.0 pts; higher is better); held"
+    },
+    {
+      "id": "N-44658336-13",
+      "kind": "guardrail",
+      "row": "mulliganed",
+      "unit": "rate",
+      "better_is": "lower",
+      "champion": 0.2309,
+      "branch": 0.2309,
+      "delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mde": 0.0,
+      "verdict": "noise",
+      "say": "mulliganed: 23.1% -> 23.1%, a change of +0.0 pts (95% interval on the change +0.0 pts to +0.0 pts; lower is better)",
+      "held": "held",
+      "text": "guardrail mulliganed: 23.1% -> 23.1%, a change of +0.0 pts (95% interval on the change +0.0 pts to +0.0 pts; lower is better); held"
+    },
+    {
+      "id": "N-44658336-14",
+      "kind": "row",
+      "row": "killed by T6",
+      "unit": "rate",
+      "better_is": "higher",
+      "champion": 0.0351,
+      "branch": 0.03,
+      "delta": -0.0051,
+      "ci95": [
+        -0.0082,
+        -0.002
+      ],
+      "mde": 0.0045,
+      "verdict": "worse",
+      "series": "output.kill_by_turn",
+      "turn": 6,
+      "say": "killed by T6: 3.5% -> 3.0%, a change of -0.5 pts (95% interval on the change -0.8 pts to -0.2 pts; higher is better)",
+      "text": "killed by T6: 3.5% -> 3.0%, a change of -0.5 pts (95% interval on the change -0.8 pts to -0.2 pts; higher is better); read worse"
+    },
+    {
+      "id": "N-44658336-15",
+      "kind": "row",
+      "row": "finisher wheel by T8",
+      "unit": "rate",
+      "better_is": "higher",
+      "champion": 0.0494,
+      "branch": 0.0,
+      "delta": -0.0494,
+      "ci95": [
+        -0.0536,
+        -0.0452
+      ],
+      "mde": 0.0061,
+      "verdict": "worse",
+      "series": "wheels.finisher_by_turn",
+      "turn": 8,
+      "say": "finisher wheel by T8: 4.9% -> 0.0%, a change of -4.9 pts (95% interval on the change -5.4 pts to -4.5 pts; higher is better)",
+      "text": "finisher wheel by T8: 4.9% -> 0.0%, a change of -4.9 pts (95% interval on the change -5.4 pts to -4.5 pts; higher is better); read worse"
+    },
+    {
+      "id": "N-44658336-16",
+      "kind": "row",
+      "row": "wheels cast by T10",
+      "unit": "mean",
+      "better_is": "higher",
+      "champion": 0.1653,
+      "branch": 0.0,
+      "delta": -0.1653,
+      "ci95": [
+        -0.1726,
+        -0.158
+      ],
+      "mde": 0.0104,
+      "verdict": "worse",
+      "series": "wheels.wheels_cast_by_turn",
+      "turn": 10,
+      "say": "wheels cast by T10: 0.17 -> 0.00, a change of -0.17 (95% interval on the change -0.17 to -0.16; higher is better)",
+      "text": "wheels cast by T10: 0.17 -> 0.00, a change of -0.17 (95% interval on the change -0.17 to -0.16; higher is better); read worse"
+    },
+    {
+      "id": "N-44658336-17",
+      "kind": "row",
+      "row": "dead wheels in hand @T5",
+      "unit": "mean",
+      "better_is": "lower",
+      "champion": 0.0712,
+      "branch": 0.0,
+      "delta": -0.0712,
+      "ci95": [
+        -0.0762,
+        -0.0662
+      ],
+      "mde": 0.0072,
+      "verdict": "better",
+      "series": "wheels.dead_in_hand_by_turn",
+      "turn": 5,
+      "say": "dead wheels in hand @T5: 0.07 -> 0.00, a change of -0.07 (95% interval on the change -0.08 to -0.07; lower is better)",
+      "text": "dead wheels in hand @T5: 0.07 -> 0.00, a change of -0.07 (95% interval on the change -0.08 to -0.07; lower is better); read better"
+    },
+    {
+      "id": "N-44658336-18",
+      "kind": "row",
+      "row": "cards handed to each opponent by T8",
+      "unit": "mean",
+      "better_is": "lower",
+      "champion": 1.4459,
+      "branch": 0.8863,
+      "delta": -0.5596,
+      "ci95": [
+        -0.6222,
+        -0.497
+      ],
+      "mde": 0.0895,
+      "verdict": "better",
+      "series": "wheels.opponent_cards_given_by_turn",
+      "turn": 8,
+      "say": "cards handed to each opponent by T8: 1.45 -> 0.89, a change of -0.56 (95% interval on the change -0.62 to -0.50; lower is better)",
+      "text": "cards handed to each opponent by T8: 1.45 -> 0.89, a change of -0.56 (95% interval on the change -0.62 to -0.50; lower is better); read better"
+    },
+    {
+      "id": "N-44658336-19",
+      "kind": "no_call",
+      "rows": [
+        "hoard @T6",
+        "stall, 2 in a row"
+      ],
+      "text": "smaller than this run can resolve (not the same as no change): hoard @T6, stall, 2 in a row"
+    },
+    {
+      "id": "N-44658336-20",
+      "kind": "sets_up",
+      "win": "killed by T7",
+      "turn": 7,
+      "champion": {
+        "cleared": {
+          "ci95": [
+            0.1924,
+            0.2169
+          ],
+          "n": 4168,
+          "rate": 0.2044
+        },
+        "missed": {
+          "ci95": [
+            0.0386,
+            0.0491
+          ],
+          "n": 5832,
+          "rate": 0.0436
+        }
+      },
+      "branch": {
+        "cleared": {
+          "ci95": [
+            0.1842,
+            0.2089
+          ],
+          "n": 3949,
+          "rate": 0.1963
+        },
+        "missed": {
+          "ci95": [
+            0.0472,
+            0.0585
+          ],
+          "n": 6051,
+          "rate": 0.0526
+        }
+      },
+      "text": "the deck's gate and killed by T7: when cleared 20.4% -> 19.6%, when missed 4.4% -> 5.3%; games that cleared it 4168 -> 3949 of 10000. Two kinds of game, not an effect"
+    },
+    {
+      "id": "N-44658336-21",
+      "kind": "sets_up",
+      "win": "killed by T8",
+      "turn": 8,
+      "champion": {
+        "cleared": {
+          "ci95": [
+            0.4233,
+            0.4535
+          ],
+          "n": 4168,
+          "rate": 0.4383
+        },
+        "missed": {
+          "ci95": [
+            0.1628,
+            0.1822
+          ],
+          "n": 5832,
+          "rate": 0.1723
+        }
+      },
+      "branch": {
+        "cleared": {
+          "ci95": [
+            0.4053,
+            0.4361
+          ],
+          "n": 3949,
+          "rate": 0.4206
+        },
+        "missed": {
+          "ci95": [
+            0.1726,
+            0.192
+          ],
+          "n": 6051,
+          "rate": 0.1821
+        }
+      },
+      "text": "the deck's gate and killed by T8: when cleared 43.8% -> 42.1%, when missed 17.2% -> 18.2%; games that cleared it 4168 -> 3949 of 10000. Two kinds of game, not an effect"
+    },
+    {
+      "id": "N-44658336-22",
+      "kind": "sets_up",
+      "win": "killed by T10",
+      "turn": 10,
+      "champion": {
+        "cleared": {
+          "ci95": [
+            0.8059,
+            0.8293
+          ],
+          "n": 4168,
+          "rate": 0.8179
+        },
+        "missed": {
+          "ci95": [
+            0.5667,
+            0.592
+          ],
+          "n": 5832,
+          "rate": 0.5794
+        }
+      },
+      "branch": {
+        "cleared": {
+          "ci95": [
+            0.8155,
+            0.839
+          ],
+          "n": 3949,
+          "rate": 0.8276
+        },
+        "missed": {
+          "ci95": [
+            0.5918,
+            0.6164
+          ],
+          "n": 6051,
+          "rate": 0.6042
+        }
+      },
+      "text": "the deck's gate and killed by T10: when cleared 81.8% -> 82.8%, when missed 57.9% -> 60.4%; games that cleared it 4168 -> 3949 of 10000. Two kinds of game, not an effect"
+    },
+    {
+      "id": "N-44658336-23",
+      "kind": "coverage",
+      "named": 18,
+      "seen": 13,
+      "dark": [
+        "Glen Elendra Archmage",
+        "Wurmcoil Engine"
+      ],
+      "invisible": [
+        "Council's Judgment",
+        "Ghostly Prison",
+        "Supreme Verdict"
+      ],
+      "partial": [
+        "Palace Jailer",
+        "Displacer Kitten"
+      ],
+      "text": "the goldfish sees 13 of 18 cards that moved (partly: Palace Jailer, Displacer Kitten); dark (a channel is off): Glen Elendra Archmage, Wurmcoil Engine; invisible: Council's Judgment, Ghostly Prison, Supreme Verdict"
+    },
+    {
+      "id": "N-44658336-24",
+      "kind": "blind_spot",
+      "cards": [
+        "Glen Elendra Archmage"
+      ],
+      "class": "counterspell",
+      "text": "Glen Elendra Archmage: the goldfish has no opponents, so a counterspell has nothing to counter and reads as a dead card"
+    },
+    {
+      "id": "N-44658336-25",
+      "kind": "blind_spot",
+      "cards": [
+        "Tempt with Bunnies"
+      ],
+      "class": "draw",
+      "text": "Tempt with Bunnies: this card's draw is not one of the shapes the model reads — see `meta.draw_not_modelled` for what it does instead"
+    },
+    {
+      "id": "N-44658336-26",
+      "kind": "blind_spot",
+      "cards": [
+        "Soul-Guide Lantern"
+      ],
+      "class": "hate",
+      "text": "Soul-Guide Lantern: there is no opponent to hate out"
+    },
+    {
+      "id": "N-44658336-27",
+      "kind": "blind_spot",
+      "cards": [
+        "Palace Jailer",
+        "Supreme Verdict"
+      ],
+      "class": "removal",
+      "text": "Palace Jailer, Supreme Verdict: the goldfish has no opponents, so a removal spell has nothing to remove and reads as a dead card"
+    },
+    {
+      "id": "N-44658336-28",
+      "kind": "bracket",
+      "deck_floor": 4,
+      "deck_floor_name": "High-Power",
+      "floor": 3,
+      "floor_name": "Clash",
+      "target": 3,
+      "game_changers": [
+        "Mystical Tutor",
+        "Rhystic Study",
+        "Smothering Tithe"
+      ],
+      "two_card_infinites": 0,
+      "list_sha256": "8ecd76d18a6fe4dafe58aca6423d309b62c41a87bfdc402d3a5bcaff2607d0fb",
+      "text": "bracket floor 4 (High-Power) -> 3 (Clash), target 3; Game Changers: Mystical Tutor, Rhystic Study, Smothering Tithe"
+    },
+    {
+      "id": "N-44658336-29",
+      "kind": "swaps",
+      "count": 9,
+      "pairs": [
+        "Displacer Kitten -> Alandra, Sky Dreamer",
+        "Supreme Verdict -> Consecrated Sphinx",
+        "Fellwar Stone -> Council's Judgment",
+        "Dig Through Time -> Cut a Deal",
+        "Soul-Guide Lantern -> Glen Elendra Archmage",
+        "Ghostly Prison -> Palace Jailer",
+        "Scroll Rack -> Tempt with Bunnies",
+        "Windfall -> Wheel and Deal",
+        "Bard, King of Dale -> Wurmcoil Engine"
+      ],
+      "text": "9 swaps: Displacer Kitten -> Alandra, Sky Dreamer; Supreme Verdict -> Consecrated Sphinx; Fellwar Stone -> Council's Judgment; Dig Through Time -> Cut a Deal; Soul-Guide Lantern -> Glen Elendra Archmage; Ghostly Prison -> Palace Jailer; Scroll Rack -> Tempt with Bunnies; Windfall -> Wheel and Deal; Bard, King of Dale -> Wurmcoil Engine"
+    },
+    {
+      "id": "N-44658336-30",
+      "kind": "pile",
+      "size": 24,
+      "by_verdict": {
+        "better": 9,
+        "situational": 13,
+        "worse": 2
+      },
+      "text": "the pile: 24 cards (9 better, 13 situational, 2 worse)"
+    }
+  ],
+  "state": "current, not reviewed",
+  "review": {
+    "verdict": "revise",
+    "prose_sha256": "48f1660586a04e9c9257d560cc39847674ba3e3c807a16ae5f09144bae4c5aea",
+    "objections": [
+      {
+        "where": "sections[2]",
+        "problem": "The hoard by turn ten, the secondary KPI the deck names 'Treasure for the second cast', fell by more than half (3.34 -> 1.33, interval -2.65 to -1.38). It is the largest relative drop on the card and it bears directly on the hypothesis's 'without significant impact to the Approach line', yet it is a trailing clause ending 'why is open', and no open question takes it up. Tie it to the Approach clause in the text, and route the 'why' to a question that can settle it: a per-swap `try --each` in a study can say which cut or add moves the row.",
+        "finding": "N-44658336-09"
+      },
+      {
+        "where": "sections[1]",
+        "problem": "'that row counts only main-phase gifts' is not quite what the counter does. It adds up each opponent's extra draws during our turn and misses Heliod's end-step window and Tempt with Bunnies' draw. Say that instead, since that is the point the first and second open questions rely on.",
+        "finding": "N-44658336-18"
+      }
+    ],
+    "rounds": 3,
+    "at": "2026-12-14"
+  }
 }
