@@ -23,6 +23,7 @@ no randomness. The same deck always produces the same report (◆ evidence).
 """
 
 import json
+from pathlib import Path
 import re
 import sys
 
@@ -95,6 +96,41 @@ _EXTRA_TURN = re.compile(
     r"\btakes? (?:an|one|two|three|that many|x) (?:extra|additional) turns?\b", re.I)
 _EXTRA_TURN_NOT = re.compile(
     r"can't take extra turns|after that turn, that player takes an extra turn", re.I)
+
+
+def written_on_older_ladder(path):
+    """The date a tracked file was last committed, when that is BEFORE the current
+    bracket ladder (`BRACKET_LADDER`) and the file is unchanged since; else None.
+
+    A rules change makes an artifact's bracket figures STALE, not wrong: a build plan
+    or a diagnosis that read floor 3 on 2026-12-01 was right on the ladder it was
+    written on. The validators skip their bracket cross-checks for such a file and say
+    so, the way an older goldfish model is reported rather than failed. A file written
+    or edited since the ladder changed is checked in full. Git is the clock (CI clones
+    with full history); without git the answer is None, i.e. checked in full.
+    """
+    import subprocess
+
+    from manamap.config import BRACKET_LADDER
+    path = Path(path)
+    try:
+        cwd = path.parent
+        dirty = subprocess.run(["git", "status", "--porcelain", "--", path.name], cwd=cwd,
+                               capture_output=True, text=True, timeout=10)
+        if dirty.returncode != 0 or dirty.stdout.strip():
+            return None
+        got = subprocess.run(["git", "log", "-1", "--format=%cs", "--", path.name], cwd=cwd,
+                             capture_output=True, text=True, timeout=10)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    when = got.stdout.strip()
+    return when if got.returncode == 0 and when and when < BRACKET_LADDER else None
+
+
+def older_ladder_note(when):
+    from manamap.config import BRACKET_LADDER
+    return (f"OLDER LADDER — written {when}, before the {BRACKET_LADDER} bracket ladder; its "
+            f"bracket figures are not checked against today's. Re-run it to read it on the new one.")
 
 
 def takes_extra_turn(text):

@@ -5,7 +5,7 @@
 <!-- ctx:gen summary -->
 - **Commander:** [The Ur-Dragon](https://manamap.seanmacrae.com/viz/index.html?cards=The+Ur-Dragon)
 - **Version:** v1.4.0 (V7) · **status:** sleeved since 2026-12-10
-- **Colours:** WUBRG · **lands:** 35 · **bracket floor:** 3 (Upgraded) · **DTI:** 35/96 → B3 (deckcheck.co, 2026-10-18, 1 reading) — older list
+- **Colours:** WUBRG · **lands:** 35 · **bracket floor:** 3 (Clash) · **DTI:** 35/96 → B3 (deckcheck.co, 2026-10-18, 1 reading) — older list
 - **Combos:** 1 known line (0 infinite, 0 two-card) · 82 one card short
 - **Links:** [deck page](https://manamap.seanmacrae.com/viz/deck.html?deck=ur-dragon) · [on the map](https://manamap.seanmacrae.com/viz/index.html?deck=ur-dragon)
 <!-- /ctx:gen summary -->

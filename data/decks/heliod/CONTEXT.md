@@ -5,7 +5,7 @@
 <!-- ctx:gen summary -->
 - **Commander:** [Heliod, the Radiant Dawn // Heliod, the Warped Eclipse](https://manamap.seanmacrae.com/viz/index.html?cards=Heliod%2C+the+Radiant+Dawn+%2F%2F+Heliod%2C+the+Warped+Eclipse)
 - **Version:** v2.0.0 (V13) · **status:** sleeved since 2026-12-01
-- **Colours:** WU · **lands:** 35 · **bracket floor:** 3 (Upgraded) · **DTI:** 39/96 → B3 (deckcheck.co, 2026-12-01, 2 readings)
+- **Colours:** WU · **lands:** 35 · **bracket floor:** 4 (High-Power) · **DTI:** 39/96 → B3 (deckcheck.co, 2026-12-01, 2 readings)
 - **Combos:** 14 known lines (4 infinite, 0 two-card) · 100 one card short
 - **Links:** [deck page](https://manamap.seanmacrae.com/viz/deck.html?deck=heliod) · [on the map](https://manamap.seanmacrae.com/viz/index.html?deck=heliod)
 <!-- /ctx:gen summary -->

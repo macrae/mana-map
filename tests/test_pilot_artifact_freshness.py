@@ -127,9 +127,15 @@ def test_bracket_report_matches_a_fresh_run(target, tmp_path):
     bracket_target = tracked.get("target")
 
     def rerun():
-        bracket.main(type("Args", (), {"slug": slug, "branch": branch,
-                                       "target": bracket_target,
-                                       "as_json": False})())
+        # `bracket-check` exits 1 when the floor is over the target, AFTER writing the
+        # report: a CLI verdict for a shell, not a failure to produce the file.
+        try:
+            bracket.main(type("Args", (), {"slug": slug, "branch": branch,
+                                           "target": bracket_target,
+                                           "as_json": False})())
+        except SystemExit as exc:
+            if exc.code != 1:
+                raise
 
     fresh, old = _roundtrip(target, "bracket_report.json", rerun, tmp_path)
     assert fresh == old, (

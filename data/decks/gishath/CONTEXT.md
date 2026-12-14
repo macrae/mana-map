@@ -5,7 +5,7 @@
 <!-- ctx:gen summary -->
 - **Commander:** [Gishath, Sun's Avatar](https://manamap.seanmacrae.com/viz/index.html?cards=Gishath%2C+Sun%27s+Avatar)
 - **Version:** v1.3.0 (V7) · **status:** sleeved since 2026-12-10
-- **Colours:** WRG · **lands:** 36 · **bracket floor:** 3 (Upgraded) · **DTI:** 36/96 → B3 (deckcheck.co, 2026-11-06, 2 readings) — older list
+- **Colours:** WRG · **lands:** 36 · **bracket floor:** 3 (Clash) · **DTI:** 36/96 → B3 (deckcheck.co, 2026-11-06, 2 readings) — older list
 - **Combos:** 0 known lines (0 infinite, 0 two-card) · 32 one card short
 - **Links:** [deck page](https://manamap.seanmacrae.com/viz/deck.html?deck=gishath) · [on the map](https://manamap.seanmacrae.com/viz/index.html?deck=gishath)
 <!-- /ctx:gen summary -->

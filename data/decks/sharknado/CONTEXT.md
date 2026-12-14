@@ -5,7 +5,7 @@
 <!-- ctx:gen summary -->
 - **Commander:** [Shabraz, the Skyshark](https://manamap.seanmacrae.com/viz/index.html?cards=Shabraz%2C+the+Skyshark) + [Brallin, Skyshark Rider](https://manamap.seanmacrae.com/viz/index.html?cards=Brallin%2C+Skyshark+Rider)
 - **Version:** v3.1.0 (V15) · **status:** sleeved since 2026-12-01
-- **Colours:** WUR · **lands:** 37 · **bracket floor:** 3 (Upgraded) · **DTI:** 33/96 → B3 (deckcheck.co, 2026-12-01, 7 readings)
+- **Colours:** WUR · **lands:** 37 · **bracket floor:** 3 (Clash) · **DTI:** 33/96 → B3 (deckcheck.co, 2026-12-01, 7 readings)
 - **Combos:** 0 known lines (0 infinite, 0 two-card) · 45 one card short
 - **Links:** [deck page](https://manamap.seanmacrae.com/viz/deck.html?deck=sharknado) · [on the map](https://manamap.seanmacrae.com/viz/index.html?deck=sharknado)
 <!-- /ctx:gen summary -->

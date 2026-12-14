@@ -68,6 +68,9 @@ manamap pilot bracket-check <slug> [--target N] [--json]  # bracket floor → br
                                         #   is the authority, the corpus flag is cross-checked;
                                         #   more than one extra-turn card reads as High-Power.
                                         #   A report with no `ladder` was read on the old one.
+                                        #   A build plan or diagnosis last committed before the ladder
+                                        #   (`bracket.written_on_older_ladder`) is OLDER LADDER: its bracket
+                                        #   figures are reported stale, not checked; re-run it to read it anew.
 manamap pilot deck-combos <slug> [--branch N] [--json] [--write]  # the Spellbook lines IN the list and the
                                         #   one-card near misses (legal, in identity, not banned;
                                         #   capped, with the uncapped total) → combos.json

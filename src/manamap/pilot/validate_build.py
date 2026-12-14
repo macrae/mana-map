@@ -375,6 +375,13 @@ def main(args):
     # skipped, not that the plan is wrong.
     bracket_path = deck_dir(args.slug) / "bracket_report.json"
     bracket_report = json.loads(bracket_path.read_text()) if bracket_path.exists() else None
+    # A plan written before the current bracket ladder read its floor on the old one:
+    # the cross-check is skipped and said (`bracket.written_on_older_ladder`).
+    from manamap.pilot import bracket as _bracket
+    older = _bracket.written_on_older_ladder(path)
+    if older:
+        bracket_report = None
+        print("     " + _bracket.older_ladder_note(older))
 
     spec = formats.get(plan.get("format"))
     errors = validate(plan, cards, rules, strategy_sections, bracket_report, spec=spec)

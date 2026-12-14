@@ -512,8 +512,12 @@ def _form_only_cuts_and_adds(doc):
 
 
 def validate(doc, deck_doc, deck_path=None, measured_axes=None, rules=None,
-             strategy_sections=None):
-    """Return a list of error strings (empty = the contract holds)."""
+             strategy_sections=None, older_ladder=False):
+    """Return a list of error strings (empty = the contract holds).
+
+    `older_ladder`: the diagnosis was written before the current bracket ladder
+    (`bracket.written_on_older_ladder`), so its bracket figures — the `power` axis
+    and every `bracket_delta` — are not checked against today's ladder."""
     errors = []
     missing = REQUIRED_TOP_KEYS - set(doc)
     if missing:
@@ -546,11 +550,15 @@ def validate(doc, deck_doc, deck_path=None, measured_axes=None, rules=None,
     main_names = {c["name"] for c in cards}
     commander_names = {c["name"] for c in cards if c.get("is_commander")}
 
+    if older_ladder and measured_axes:
+        measured_axes = {k: v for k, v in measured_axes.items() if k != "power"}
+        doc = dict(doc, axes=[a for a in doc.get("axes") or [] if a.get("axis") != "power"])
     errors += _validate_axes(doc, measured_axes)
     if not stale:
         errors += _validate_cuts(doc, main_names, commander_names, deck_path)
         errors += _validate_adds(doc, main_names, commander_names)
-        errors += _validate_bracket_deltas(doc, main_names, commander_names)
+        if not older_ladder:
+            errors += _validate_bracket_deltas(doc, main_names, commander_names)
         errors += _validate_prescription_moves(doc, deck_doc, load_card_roles())
     else:
         # A STALE DIAGNOSIS IS FORM-CHECKED ONLY, and the reason is that the
@@ -622,8 +630,12 @@ def main(args):
         measured = None
         print("WARN deck-audit could not run — axis figures were NOT re-derived")
 
+    from manamap.pilot import bracket as _bracket
+    older = _bracket.written_on_older_ladder(path)
     errors = validate(doc, deck_doc, deck_path=base, measured_axes=measured,
-                      rules=rules, strategy_sections=sections)
+                      rules=rules, strategy_sections=sections, older_ladder=bool(older))
+    if older:
+        print("     " + _bracket.older_ladder_note(older))
     weak = sum(1 for a in doc.get("axes", [])
                if a.get("verdict") in {"weakness", "liability"})
     # Said on every run, not buried: a stale diagnosis passes its gate but must

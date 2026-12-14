@@ -5,7 +5,7 @@
 <!-- ctx:gen summary -->
 - **Commander:** [Edgar Markov](https://manamap.seanmacrae.com/viz/index.html?cards=Edgar+Markov)
 - **Version:** v3.1.0 (V8) · **status:** sleeved since 2026-12-01
-- **Colours:** WBR · **lands:** 35 · **bracket floor:** 3 (Upgraded) · **DTI:** 40/96 → B3 (deckcheck.co, 2026-12-01, 5 readings)
+- **Colours:** WBR · **lands:** 35 · **bracket floor:** 3 (Clash) · **DTI:** 40/96 → B3 (deckcheck.co, 2026-12-01, 5 readings)
 - **Combos:** 2 known lines (2 infinite, 0 two-card) · 155 one card short
 - **Links:** [deck page](https://manamap.seanmacrae.com/viz/deck.html?deck=edgar-vampires) · [on the map](https://manamap.seanmacrae.com/viz/index.html?deck=edgar-vampires)
 <!-- /ctx:gen summary -->

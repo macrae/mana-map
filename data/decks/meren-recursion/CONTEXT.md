@@ -5,7 +5,7 @@
 <!-- ctx:gen summary -->
 - **Commander:** [Meren of Clan Nel Toth](https://manamap.seanmacrae.com/viz/index.html?cards=Meren+of+Clan+Nel+Toth)
 - **Version:** v1.0.0 (V34) · **status:** sleeved since 2026-11-30
-- **Colours:** BG · **lands:** 35 · **bracket floor:** 3 (Upgraded) · **DTI:** 38/96 → B3 (deckcheck.co, 2026-12-01, 1 reading)
+- **Colours:** BG · **lands:** 35 · **bracket floor:** 3 (Clash) · **DTI:** 38/96 → B3 (deckcheck.co, 2026-12-01, 1 reading)
 - **Combos:** 5 known lines (5 infinite, 0 two-card) · 258 one card short
 - **Links:** [deck page](https://manamap.seanmacrae.com/viz/deck.html?deck=meren-recursion) · [on the map](https://manamap.seanmacrae.com/viz/index.html?deck=meren-recursion)
 <!-- /ctx:gen summary -->
