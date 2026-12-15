@@ -1,0 +1,469 @@
+{
+  "slug": "meren-recursion",
+  "branch": "left-v1",
+  "as_of": "2026-12-14",
+  "harness": {
+    "overrides": "085adaa4eed6",
+    "patches": "9473cf359146",
+    "forge": {
+      "version": "2.0.14",
+      "build": "2026-08-08 22:49:26"
+    },
+    "jar": "forge-gui-desktop-2.0.14-mm-telemetry.jar",
+    "profile": null,
+    "profile_sha": null
+  },
+  "shell": {
+    "vs": "giada-angels",
+    "games": 8,
+    "copies": 4,
+    "clock": 300,
+    "seed": 4343
+  },
+  "cards": {
+    "Birds of Paradise": {
+      "as_of": "2026-12-14",
+      "games": 8,
+      "drawn_games": 6,
+      "drawn": 9,
+      "cast": 10,
+      "activated": 0,
+      "triggered": 0,
+      "discarded": 0,
+      "castable_uncast_turns": 2,
+      "held_at_end_games": 4,
+      "held_castable_games": 1,
+      "held_payable_turns": 0,
+      "held_payable_games": 0,
+      "timeouts": 0,
+      "verdict": "PLAYED: cast 10 / activated 0 / triggered 0 across 6 drawn game(s); held castable and uncast on 0 own turn(s)",
+      "verdict_word": "PLAYED",
+      "classes": [
+        "unknown"
+      ],
+      "remedies": [
+        "no known class matches — read the API's AI class (forge-ai/.../<Api>Ai.java)"
+      ],
+      "script": {
+        "abilities": [
+          "AB$ Mana"
+        ],
+        "apis": [
+          "Mana"
+        ],
+        "x": null,
+        "types": "Creature Bird",
+        "ai_flag": null,
+        "is_curse": false,
+        "ai_logic": []
+      },
+      "shell": {
+        "commander": "Meren of Clan Nel Toth",
+        "copies": 4,
+        "filler": 59,
+        "lands": 36,
+        "basics": {
+          "Forest": 36
+        },
+        "cmc": 1.0,
+        "identity": [
+          "B",
+          "G"
+        ]
+      },
+      "vs": "giada-angels"
+    },
+    "Carrier Thrall": {
+      "as_of": "2026-12-14",
+      "games": 8,
+      "drawn_games": 5,
+      "drawn": 8,
+      "cast": 9,
+      "activated": 0,
+      "triggered": 3,
+      "discarded": 0,
+      "castable_uncast_turns": 0,
+      "held_at_end_games": 3,
+      "held_castable_games": 0,
+      "held_payable_turns": 0,
+      "held_payable_games": 0,
+      "timeouts": 0,
+      "verdict": "PLAYED: cast 9 / activated 0 / triggered 3 across 5 drawn game(s); held castable and uncast on 0 own turn(s)",
+      "verdict_word": "PLAYED",
+      "classes": [
+        "unknown"
+      ],
+      "remedies": [
+        "no known class matches — read the API's AI class (forge-ai/.../<Api>Ai.java)"
+      ],
+      "script": {
+        "abilities": [],
+        "apis": [],
+        "x": null,
+        "types": "Creature Vampire",
+        "ai_flag": null,
+        "is_curse": null,
+        "ai_logic": []
+      },
+      "shell": {
+        "commander": "Meren of Clan Nel Toth",
+        "copies": 4,
+        "filler": 59,
+        "lands": 36,
+        "basics": {
+          "Swamp": 36
+        },
+        "cmc": 2.0,
+        "identity": [
+          "B",
+          "G"
+        ]
+      },
+      "vs": "giada-angels"
+    },
+    "Doomed Dissenter": {
+      "as_of": "2026-12-14",
+      "games": 8,
+      "drawn_games": 3,
+      "drawn": 4,
+      "cast": 4,
+      "activated": 0,
+      "triggered": 3,
+      "discarded": 0,
+      "castable_uncast_turns": 2,
+      "held_at_end_games": 1,
+      "held_castable_games": 1,
+      "held_payable_turns": 0,
+      "held_payable_games": 0,
+      "timeouts": 0,
+      "verdict": "PLAYED: cast 4 / activated 0 / triggered 3 across 3 drawn game(s); held castable and uncast on 0 own turn(s)",
+      "verdict_word": "PLAYED",
+      "classes": [
+        "unknown"
+      ],
+      "remedies": [
+        "no known class matches — read the API's AI class (forge-ai/.../<Api>Ai.java)"
+      ],
+      "script": {
+        "abilities": [],
+        "apis": [],
+        "x": null,
+        "types": "Creature Human",
+        "ai_flag": null,
+        "is_curse": null,
+        "ai_logic": []
+      },
+      "shell": {
+        "commander": "Meren of Clan Nel Toth",
+        "copies": 4,
+        "filler": 59,
+        "lands": 36,
+        "basics": {
+          "Swamp": 36
+        },
+        "cmc": 2.0,
+        "identity": [
+          "B",
+          "G"
+        ]
+      },
+      "vs": "giada-angels"
+    },
+    "Fleshbag Marauder": {
+      "as_of": "2026-12-14",
+      "games": 8,
+      "drawn_games": 3,
+      "drawn": 3,
+      "cast": 4,
+      "activated": 0,
+      "triggered": 4,
+      "discarded": 0,
+      "castable_uncast_turns": 0,
+      "held_at_end_games": 0,
+      "held_castable_games": 0,
+      "held_payable_turns": 0,
+      "held_payable_games": 0,
+      "timeouts": 0,
+      "verdict": "PLAYED: cast 4 / activated 0 / triggered 4 across 3 drawn game(s); held castable and uncast on 0 own turn(s)",
+      "verdict_word": "PLAYED",
+      "classes": [
+        "author-gate"
+      ],
+      "remedies": [
+        "the script's own NeedsToPlay (Creature.OppCtrl) holds the cast until it is met — if it never opens, `drop_svars: [\"NeedsToPlay\"]` in forge_hints.json, with a NeedsToPlay of the deck's own rule in its place (Reforge the Soul, Wheel of Fortune)"
+      ],
+      "script": {
+        "abilities": [],
+        "apis": [],
+        "x": null,
+        "types": "Creature Zombie Warrior",
+        "ai_flag": null,
+        "is_curse": null,
+        "ai_logic": []
+      },
+      "shell": {
+        "commander": "Meren of Clan Nel Toth",
+        "copies": 4,
+        "filler": 59,
+        "lands": 36,
+        "basics": {
+          "Swamp": 36
+        },
+        "cmc": 3.0,
+        "identity": [
+          "B",
+          "G"
+        ]
+      },
+      "vs": "giada-angels"
+    },
+    "Infestation Sage": {
+      "as_of": "2026-12-14",
+      "games": 8,
+      "drawn_games": 6,
+      "drawn": 7,
+      "cast": 6,
+      "activated": 0,
+      "triggered": 1,
+      "discarded": 0,
+      "castable_uncast_turns": 0,
+      "held_at_end_games": 3,
+      "held_castable_games": 0,
+      "held_payable_turns": 0,
+      "held_payable_games": 0,
+      "timeouts": 0,
+      "verdict": "PLAYED: cast 6 / activated 0 / triggered 1 across 6 drawn game(s); held castable and uncast on 0 own turn(s)",
+      "verdict_word": "PLAYED",
+      "classes": [
+        "unknown"
+      ],
+      "remedies": [
+        "no known class matches — read the API's AI class (forge-ai/.../<Api>Ai.java)"
+      ],
+      "script": {
+        "abilities": [],
+        "apis": [],
+        "x": null,
+        "types": "Creature Elf Warlock",
+        "ai_flag": null,
+        "is_curse": null,
+        "ai_logic": []
+      },
+      "shell": {
+        "commander": "Meren of Clan Nel Toth",
+        "copies": 4,
+        "filler": 59,
+        "lands": 36,
+        "basics": {
+          "Swamp": 36
+        },
+        "cmc": 1.0,
+        "identity": [
+          "B",
+          "G"
+        ]
+      },
+      "vs": "giada-angels"
+    },
+    "Merciless Executioner": {
+      "as_of": "2026-12-14",
+      "games": 8,
+      "drawn_games": 2,
+      "drawn": 2,
+      "cast": 1,
+      "activated": 0,
+      "triggered": 1,
+      "discarded": 0,
+      "castable_uncast_turns": 1,
+      "held_at_end_games": 2,
+      "held_castable_games": 1,
+      "held_payable_turns": 0,
+      "held_payable_games": 0,
+      "timeouts": 0,
+      "verdict": "PLAYED: cast 1 / activated 0 / triggered 1 across 2 drawn game(s); held castable and uncast on 0 own turn(s)",
+      "verdict_word": "PLAYED",
+      "classes": [
+        "author-gate"
+      ],
+      "remedies": [
+        "the script's own NeedsToPlay (Creature.YouDontCtrl) holds the cast until it is met — if it never opens, `drop_svars: [\"NeedsToPlay\"]` in forge_hints.json, with a NeedsToPlay of the deck's own rule in its place (Reforge the Soul, Wheel of Fortune)"
+      ],
+      "script": {
+        "abilities": [],
+        "apis": [],
+        "x": null,
+        "types": "Creature Orc Warrior",
+        "ai_flag": null,
+        "is_curse": null,
+        "ai_logic": []
+      },
+      "shell": {
+        "commander": "Meren of Clan Nel Toth",
+        "copies": 4,
+        "filler": 59,
+        "lands": 36,
+        "basics": {
+          "Swamp": 36
+        },
+        "cmc": 3.0,
+        "identity": [
+          "B",
+          "G"
+        ]
+      },
+      "vs": "giada-angels"
+    },
+    "Morbid Opportunist": {
+      "as_of": "2026-12-14",
+      "games": 8,
+      "drawn_games": 3,
+      "drawn": 4,
+      "cast": 5,
+      "activated": 0,
+      "triggered": 3,
+      "discarded": 0,
+      "castable_uncast_turns": 2,
+      "held_at_end_games": 1,
+      "held_castable_games": 2,
+      "held_payable_turns": 0,
+      "held_payable_games": 0,
+      "timeouts": 0,
+      "verdict": "PLAYED: cast 5 / activated 0 / triggered 3 across 3 drawn game(s); held castable and uncast on 0 own turn(s)",
+      "verdict_word": "PLAYED",
+      "classes": [
+        "unknown"
+      ],
+      "remedies": [
+        "no known class matches — read the API's AI class (forge-ai/.../<Api>Ai.java)"
+      ],
+      "script": {
+        "abilities": [],
+        "apis": [],
+        "x": null,
+        "types": "Creature Human Rogue",
+        "ai_flag": null,
+        "is_curse": null,
+        "ai_logic": []
+      },
+      "shell": {
+        "commander": "Meren of Clan Nel Toth",
+        "copies": 4,
+        "filler": 59,
+        "lands": 36,
+        "basics": {
+          "Swamp": 36
+        },
+        "cmc": 3.0,
+        "identity": [
+          "B",
+          "G"
+        ]
+      },
+      "vs": "giada-angels"
+    },
+    "Protean Hulk": {
+      "as_of": "2026-12-14",
+      "games": 8,
+      "drawn_games": 1,
+      "drawn": 1,
+      "cast": 0,
+      "activated": 0,
+      "triggered": 0,
+      "discarded": 0,
+      "castable_uncast_turns": 0,
+      "held_at_end_games": 1,
+      "held_castable_games": 0,
+      "held_payable_turns": 0,
+      "held_payable_games": 0,
+      "timeouts": 0,
+      "verdict": "UNPLAYED: never payable in 1 drawn game(s) (lands alone said 0 own turn(s); the mana was spent or its commander gate was shut) — inconclusive",
+      "verdict_word": "UNPLAYED",
+      "classes": [
+        "unknown"
+      ],
+      "remedies": [
+        "no known class matches — read the API's AI class (forge-ai/.../<Api>Ai.java)"
+      ],
+      "script": {
+        "abilities": [],
+        "apis": [],
+        "x": "Count$ValidLibrary Creature.YouCtrl",
+        "types": "Creature Beast",
+        "ai_flag": null,
+        "is_curse": null,
+        "ai_logic": []
+      },
+      "shell": {
+        "commander": "Meren of Clan Nel Toth",
+        "copies": 4,
+        "filler": 59,
+        "lands": 36,
+        "basics": {
+          "Forest": 36
+        },
+        "cmc": 7.0,
+        "identity": [
+          "B",
+          "G"
+        ]
+      },
+      "vs": "giada-angels"
+    },
+    "Young Wolf": {
+      "as_of": "2026-12-14",
+      "games": 8,
+      "drawn_games": 2,
+      "drawn": 4,
+      "cast": 3,
+      "activated": 0,
+      "triggered": 0,
+      "discarded": 0,
+      "castable_uncast_turns": 0,
+      "held_at_end_games": 1,
+      "held_castable_games": 0,
+      "held_payable_turns": 0,
+      "held_payable_games": 0,
+      "timeouts": 0,
+      "verdict": "PLAYED: cast 3 / activated 0 / triggered 0 across 2 drawn game(s); held castable and uncast on 0 own turn(s)",
+      "verdict_word": "PLAYED",
+      "classes": [
+        "unknown"
+      ],
+      "remedies": [
+        "no known class matches — read the API's AI class (forge-ai/.../<Api>Ai.java)"
+      ],
+      "script": {
+        "abilities": [],
+        "apis": [],
+        "x": null,
+        "types": "Creature Wolf",
+        "ai_flag": null,
+        "is_curse": null,
+        "ai_logic": []
+      },
+      "shell": {
+        "commander": "Meren of Clan Nel Toth",
+        "copies": 4,
+        "filler": 59,
+        "lands": 36,
+        "basics": {
+          "Forest": 36
+        },
+        "cmc": 1.0,
+        "identity": [
+          "B",
+          "G"
+        ]
+      },
+      "vs": "giada-angels"
+    }
+  },
+  "limits": [
+    "A shell, not the deck: the card's VALUE is not measured here, only whether the AI plays it.",
+    "Held is lands left untapped with a commander gate open (colours and rocks ignored); `castable_uncast_turns` is the raw lands-only count.",
+    "Two seats, short clock: a card that needs a four-player board or a long game can read HELD here and play at the table.",
+    "A COMBAT-GATED TRIGGER CANNOT BE PROVEN HERE. Measured 2026-10-01: our seat declared ZERO attacks across Shared Animosity's shells, so its `triggered` count is 0 and means nothing — the shell's filler is the deck's cheapest spells against one opposing board, and the AI does not swing. `cast` is the verdict this tool owns; a trigger that needs combat is read in the pod arm, where `first_attack_turn` says whether the deck attacked at all.",
+    "A proof is a measurement under one harness (overrides, profile, patch set); a changed harness voids it, like model_version.",
+    "A LAND IS NOT PROVEN HERE. Forge plays a land and never casts it, so the `cast` line the shell counts cannot fire for one, and the AI takes an untapped basic over a tapland at every drop in a shell of 36 basics. Land adds are listed by the command and left out of the file; `mana-analysis` is the evidence for a land."
+  ]
+}
