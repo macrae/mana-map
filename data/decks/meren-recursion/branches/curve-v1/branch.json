@@ -1,0 +1,42 @@
+{
+ "slug": "meren-recursion",
+ "branch": "curve-v1",
+ "v": 2,
+ "opened": "2026-12-14",
+ "why": "The pilot (2026-12-14): the creature curve is not optimized across most metrics; move the distribution and the creatures to improve most if not all of them. Built on hulk-v1's list (its three swaps measured better on every KPI).",
+ "objective": null,
+ "commits": [],
+ "base_version": 34,
+ "base_sha256": "f99f35ec233004630fe412b8da36eb32d701a821a0e8ab5282e2081f59a1916b",
+ "stage": "dev",
+ "pile": [],
+ "open_slots": [],
+ "hypothesis": "Meren's creature curve caps her end step: experience runs ahead of the graveyard (median 5 at T7, 8 at T8) while 44% of her returns by T8 are 2-drops and only 5% are 4-5 drops (6 creatures at 4-5 MV), and 48% of returns leave 3+ counters unused. Moving several slots from the 1-3 MV band into 4-5 MV creatures that pay on entering or dying lifts what she returns and what it does, while enough cheap bodies stay to clear the gate (3 bodies by T5). Tested as packages against the whole deck. Keeps and yard fill are never cut.",
+ "claims": [
+  {
+   "name": "the gate holds",
+   "row": "the deck's own gate",
+   "expect": "hold"
+  },
+  {
+   "name": "kills sooner",
+   "row": "killed by T8",
+   "expect": "better"
+  },
+  {
+   "name": "Meren returns more",
+   "row": "mana value Meren returned by T8",
+   "expect": "better"
+  },
+  {
+   "name": "returns do more",
+   "row": "damage from Meren's returns by T10",
+   "expect": "better"
+  },
+  {
+   "name": "the early fatty holds",
+   "row": "a 6+ drop out by T6",
+   "expect": "hold"
+  }
+ ]
+}
