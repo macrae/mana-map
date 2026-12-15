@@ -234,10 +234,10 @@
       "source": "gate measurement 2026-12-12: 3,000 goldfish games, win rate with the gate cleared against not"
     },
     {
-      "name": "big bodies early",
-      "row": "turns saved on big bodies",
-      "why": "The deck exists to put its fattest creatures into play turns ahead of their cost.",
-      "source": "Context"
+      "name": "the early fatty",
+      "row": "a 6+ drop out by T6",
+      "why": "The reanimator route: a six-plus creature in play by T6 (Entomb or Buried Alive into Reanimate, not experience). Among gate-cleared games it is set up 20.9% of the time and those kill by T8 93.2% against 75.5% (4,000 games, 2026-12-14). It replaces 'turns saved on big bodies', which counted turns cheated on any fatty and rewarded one that pays nothing on entering or dying.",
+      "source": "the pilot 2026-12-14; route measurement, 4,000 games"
     },
     {
       "name": "experience on time",
@@ -302,5 +302,17 @@
       }
     ],
     "source": "gate search 2026-12-12, 6,000 games"
-  }
+  },
+  "kpis_history": [
+    {
+      "at": "2026-12-14",
+      "was": [
+        "turns saved on big bodies"
+      ],
+      "now": [
+        "a 6+ drop out by T6"
+      ],
+      "why": "the pilot: the early fatty, not turns saved; loop and drain routes measured and left out (the goldfish cannot separate them: no blockers, no removal)"
+    }
+  ]
 }
