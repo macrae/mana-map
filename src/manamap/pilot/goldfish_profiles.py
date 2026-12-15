@@ -3663,10 +3663,65 @@ _HASTE_RE = re.compile(_KEYWORD_NOT_GRANTED + r"\bhaste\b", re.IGNORECASE)
 # nothing until 2026-09-11 on a big-mana Dinosaur deck whose whole plan is
 # eight mana on turn five.
 _LAND_MANA_BONUS_RE = re.compile(
-    r"whenever you tap a land for mana, add (?:an additional )?(one|two) "
-    r"(?:additional )?mana", re.I)
+    r"whenever you tap a land for mana(?: while you're the monarch)?, add (?:an additional )?"
+    r"(one|two) (?:additional )?mana", re.I)
+# REGAL BEHEMOTH (2026-12-15): "Whenever you tap a land for mana while you're the monarch, add an
+# additional one mana" -- the one corpus card with the monarch clause. Read as always the monarch:
+# the goldfish has no attacker to take it, so this is a ceiling like every unblocked figure.
 # AN ATTACK TOKEN AS BIG AS YOUR BEST ATTACKER (Ghalta and Mavren): the one
 # corpus card. `_TOKEN_PT_RE` cannot read "a tapped and attacking X/X".
+#: MANA AT THE START OF THE FIRST MAIN PHASE (2026-12-15, Hulking Raptor: "At the beginning of
+#: your first main phase, add {G}{G}"), read as a rock of that size from next turn -- the same
+#: cadence as a mana creature, with no tap and so no summoning sickness to wait out. Corpus
+#: sweep: five fixed-symbol cards; Smoky Lounge, Karolina Dean and Abstract Paintmage restrict
+#: the mana ("Spend this mana only" / "can't be spent") and stay unread, Hulking Raptor and
+#: Gloin the Mighty are read. Counters, charge counters and copies (Black Market, Altar of
+#: Shadows, Elemental Resonance) are not this shape and stay unread.
+_PHASE_MANA_RE = re.compile(
+    r"at the beginning of your (?:first|precombat) main phase, add ((?:\{[WUBRGC]\})+)\."
+    r"(?!\s*(?:Spend this mana only|This mana can't be spent))", re.I)
+
+
+def phase_mana(card):
+    """Mana a card adds at the start of each first main phase, unrestricted, else 0."""
+    m = _PHASE_MANA_RE.search(card.get("oracle_text") or "")
+    return len(re.findall(r"\{[WUBRGC]\}", m.group(1))) if m else 0
+
+
+#: SELVALA'S X (2026-12-15): "{G}, {T}: Add X mana ..., where X is the greatest power among
+#: creatures you control". `net_produced_mana` credits a board-dependent X its conservative 1;
+#: the turn reads the board instead (`goldfish_turn`), net of the {G}. Corpus sweep: Selvala,
+#: Heart of the Wilds and The Legend of Kyoshi // Avatar Kyoshi (a Saga front; not a tap ability
+#: of the permanent that matches, so `_TAP_ADD_RE` never credits it and the flag is inert there).
+_X_GREATEST_POWER_MANA_RE = re.compile(
+    r"\{T\}: Add X mana[^.]{0,60}where X is the greatest power among creatures you control",
+    re.I)
+
+
+def x_power_mana(card):
+    """True for a tap ability that adds X, X the greatest power among our creatures."""
+    return bool(_X_GREATEST_POWER_MANA_RE.search(card.get("oracle_text") or ""))
+
+
+#: A CREATURE-ONLY RAINBOW LAND (2026-12-15): "Add one mana of any color. Spend this mana only to
+#: cast a creature spell" (Ancient Ziggurat) -> "any"; "... a creature spell of the chosen type"
+#: (Cavern of Souls, Secluded Courtyard, Unclaimed Territory) -> "chosen". `manabase.land_colors`
+#: keeps them colourless, rightly, for everything else; the turn makes them wildcards for a
+#: creature's pips. Corpus sweep: eleven cards say it; seven are not lands (Heirlooms, Pillar of
+#: Origins, Beastcaller Savant, Humble Naturalist, Inga and Esika) and are not read here.
+_CREATURE_WILD_RE = re.compile(
+    r"add one mana of any color\. spend this mana only to cast a creature spell"
+    r"(?P<chosen> of the chosen type)?", re.I)
+
+
+def creature_wild(card):
+    """"any" | "chosen" for a creature-only rainbow LAND, else None."""
+    if "Land" not in (card.get("type_line") or ""):
+        return None
+    m = _CREATURE_WILD_RE.search(card.get("oracle_text") or "")
+    return None if not m else ("chosen" if m.group("chosen") else "any")
+
+
 def _land_mana_bonus(text):
     """Extra mana per land tapped: 1 for "one", 2 for "two", else 0."""
     m = _LAND_MANA_BONUS_RE.search(text or "")

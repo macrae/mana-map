@@ -895,6 +895,28 @@ with Seize the Day.
 **LANDS still enter untapped, always.** That assumption is unchanged, is about lands, and
 is why `mana-analysis` and `mana-fit` remain the whole of the evidence for a land swap.
 
+### Four mana reads the Gishath audit found missing (2026-12-15)
+
+The pilot asked that every card behind Gishath's gate be read correctly. Four were not:
+
+- **Mana at the start of the first main phase** (Hulking Raptor, {G}{G}): `phase_mana` makes it
+  a producer of that size from the next turn. The three corpus cards that restrict the mana
+  (Smoky Lounge, Karolina Dean, Abstract Paintmage) stay unread.
+- **Extra mana per land while the monarch** (Regal Behemoth): `_land_mana_bonus` reads it. The
+  goldfish has no attacker to take the crown, so this is a **ceiling**, like every unblocked
+  figure. The monarch's own draw is deliberately NOT modelled, for the same reason: it would
+  be a draw a card every turn that no table allows.
+- **Selvala's X, the greatest power among our creatures**: `produces` still credits 1; the
+  turn adds the greatest printed power less 2 (the {G} and that 1), from the turn after she
+  arrives. Printed power only, so a pumped board is a floor.
+- **Creature-only rainbow lands** (Ancient Ziggurat; Cavern of Souls, Secluded Courtyard and
+  Unclaimed Territory for the chosen type): `manabase.land_colors` keeps them colourless for
+  every other spell, and `spend(..., creature_wilds=)` counts each one as a wildcard for a
+  creature's pips. The commander counts as a creature of its own subtypes.
+
+On Gishath's list, same 2,000 seeds, Gishath out by T5 moved 30.8% → 35.0% and by T6
+51.6% → 58.1% (`tests/test_gishath_mana_reads.py` takes each read away in turn).
+
 ### Named gaps
 
 - **Left unmodelled by the 2026-11-04 audit, each with its reason.** Reforge the Soul's miracle (it

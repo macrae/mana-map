@@ -191,6 +191,30 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
     reveal_fired = 0               # the declared combat-damage reveal (Gishath)
     reveal_bodies = 0
     land_mana_bonus = 0            # extra mana per land tapped (Mirari's Wake)
+    # CREATURE-ONLY RAINBOW LANDS IN PLAY (2026-12-15): wildcards for a creature spell's pips.
+    creature_wild_lands = {"any": 0, "chosen": 0}
+
+    def _creature_wilds(card):
+        """How many creature-only rainbow lands in play can pay this card's pips: every
+        "a creature spell" land for any creature, and the "of the chosen type" ones only
+        for a creature of that type (2026-12-15)."""
+        if not card or not (card.get("is_creature")
+                            or "Creature" in (card.get("type_line") or "")):
+            return 0
+        _typed = creature_wild_lands["chosen"] if (
+            chosen_type and chosen_type in (card.get("subtypes") or ())) else 0
+        return creature_wild_lands["any"] + _typed
+
+    def _x_power_bonus():
+        """What the X producers in play add beyond the 1 `produces` already credits: X, the
+        greatest printed power among our creatures, less the {G} and that 1. From the turn
+        after one arrives (it taps). Printed power only: a floor, like `self_discount`."""
+        _x = [e for e in battlefield if len(e) > 12 and e[12]
+              and ((e[12].get("card") or {}).get("x_power_mana")) and e[1] < turn]
+        if not _x:
+            return 0
+        _top = max((max(int(e[0]), 0) for e in battlefield), default=0)
+        return sum(max(0, _top - 2) for _ in _x)
     attack_tutor_debt = 0.0
     attack_enabler_out = False
     tutor_enabled_turns = 0
@@ -1668,6 +1692,8 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             _played_a_land = True
             played = hand.pop(land_index)
             lands_in_play += 1
+            if played.get("creature_wild"):
+                creature_wild_lands[played["creature_wild"]] += 1
             own_deaths["landfall_turn"] = turn       # Bloodghast (2026-11-07)
             if commander_recursion:
                 own_deaths["land_mills"].extend(m for m in played.get("mill") or ()
@@ -2156,7 +2182,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                 _g[3] = True
                 rock_production += _g[1]
                 sources.extend([_g[2]] * _g[1])
-        pool = lands_in_play * (1 + land_mana_bonus) + rock_production
+        pool = lands_in_play * (1 + land_mana_bonus) + rock_production + _x_power_bonus()
         # THE WATCHED CARD (2026-11-28): would this turn's mana pay it, after the land drop and
         # before anything is cast? Reduced by every reducer out and the eminence; colours checked
         # against the sources in play, Treasures as wildcards. Held or not.
@@ -2164,7 +2190,8 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             _cwc = reduced_cost(castable_watch, reductions, chosen_type, pip_reductions)
             _cwp = reduced_pips(castable_watch, pip_reductions, chosen_type)
             if pool + treasures >= _cwc and (not model_colors or not _cwp
-                                             or can_pay(_cwp, sources, treasures)):
+                                             or can_pay(_cwp, sources, treasures
+                                                        + _creature_wilds(castable_watch))):
                 castable_turn = turn
         # Reported WITHOUT the stockpile, so this series keeps meaning exactly
         # what it has always meant: repeatable mana per turn. Treasures are a
@@ -2396,7 +2423,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             return {"name": name, "scales": combat["power_scales"],
                     "prowess": combat["prowess"], "vigilance": combat["vigilance"]}
 
-        def spend(cost, pips=None):
+        def spend(cost, pips=None, creature_wilds=0):
             """Pay from lands and rocks first, then break Treasures.
 
             Under `model_colors` the colour requirement is checked too, against
@@ -2407,7 +2434,12 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             nonlocal pool, treasures, treasures_spent
             if pool + treasures < cost:
                 return False
-            if model_colors and pips and not can_pay(pips, sources, treasures):
+            # A CREATURE-ONLY RAINBOW LAND PAYS ANY PIP OF A CREATURE SPELL (2026-12-15, Gishath:
+            # Ancient Ziggurat, Cavern of Souls, Secluded Courtyard, Unclaimed Territory read
+            # as colourless). `manabase.land_colors` keeps them colourless for every other
+            # spell; here, and only for a creature, each one in play is a wildcard.
+            _wild = treasures + creature_wilds
+            if model_colors and pips and not can_pay(pips, sources, _wild):
                 return False
             # RAIN OF RICHES: with a grant unused this turn, a pilot pays ONE of the cost with a
             # Treasure on purpose, so the spell cascades. The lands' mana stays in the pool.
@@ -2470,7 +2502,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                                   "subtypes": partner.get("subtypes", frozenset()),
                                   "cmc": partner["cmc"], "pips": partner["pips"]},
                                  reductions, chosen_type) + partner_tax,
-                    partner["pips"]):
+                    partner["pips"], creature_wilds=_creature_wilds(partner)):
                 return False
             partner_turn = turn
             if partner_first_turn is None:
@@ -4111,7 +4143,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
         # spell, and a nine-drop commander is exactly where that matters.
         if commander_turn is None and spend(
                 reduced_cost(commander_card, reductions, chosen_type) + commander_tax,
-                commander_pips):
+                commander_pips, creature_wilds=_creature_wilds(commander_card)):
             commander_turn = turn
             if commander_first_turn is None:
                 commander_first_turn = turn
@@ -4218,7 +4250,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                                             or c["window"]["folio"] or c["window"]["scroll_rack"])
                          and not c["is_land"]]:
                 _led_iter(card, 1)
-                if spend(reduced_cost(card, reductions, chosen_type, pip_reductions), reduced_pips(card, pip_reductions, chosen_type)):
+                if spend(reduced_cost(card, reductions, chosen_type, pip_reductions), reduced_pips(card, pip_reductions, chosen_type), creature_wilds=_creature_wilds(card)):
                     _note_cast(card)
                     battlefield_pips.append(card["pips"])
                     battlefield_types.append(card.get("type_line") or "")
@@ -4621,7 +4653,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                 _led_iter(card, 2)
                 if card not in hand:      # a free cast's discard took it
                     continue
-                if spend(reduced_cost(card, reductions, chosen_type, pip_reductions), reduced_pips(card, pip_reductions, chosen_type)):
+                if spend(reduced_cost(card, reductions, chosen_type, pip_reductions), reduced_pips(card, pip_reductions, chosen_type), creature_wilds=_creature_wilds(card)):
                     reductions.append(card["reduces"])
                     _note_cast(card)
             _led_iter_end(2)
@@ -4658,7 +4690,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                     _led_iter(card, 3)
                     if card not in hand:      # a free cast's discard took it
                         continue
-                    if spend(reduced_cost(card, reductions, chosen_type, pip_reductions), reduced_pips(card, pip_reductions, chosen_type)):
+                    if spend(reduced_cost(card, reductions, chosen_type, pip_reductions), reduced_pips(card, pip_reductions, chosen_type), creature_wilds=_creature_wilds(card)):
                         if is_etb_engine(card["combat"]):
                             etb_engines.append(card["combat"])
                         if card["combat"]["team_haste"]:
@@ -4685,7 +4717,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                 if not any(c["is_land"] for c in deck):
                     break
                 if spend(reduced_cost(card, reductions, chosen_type, pip_reductions),
-                         reduced_pips(card, pip_reductions, chosen_type)):
+                         reduced_pips(card, pip_reductions, chosen_type), creature_wilds=_creature_wilds(card)):
                     _lr = card["land_ramp"]
                     for _k in range(_lr["bf"]):
                         _got = _ramp_fetch(_lr["kind"])
@@ -4706,7 +4738,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                 _led_iter(card, 5)
                 if card not in hand:      # a free cast's discard took it
                     continue
-                if spend(reduced_cost(card, reductions, chosen_type, pip_reductions), reduced_pips(card, pip_reductions, chosen_type)):
+                if spend(reduced_cost(card, reductions, chosen_type, pip_reductions), reduced_pips(card, pip_reductions, chosen_type), creature_wilds=_creature_wilds(card)):
                     _led_open(card)     # a mana creature has no row; its mana still leaves
                     if card["reduces"]:
                         reductions.append(card["reduces"])
@@ -4778,7 +4810,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                 # Jarad's Orders and Final Parting put the other one in hand: a reanimation
                 # spell if the library holds one, else the next biggest creature.
                 if _loader_spell(card):
-                    if not spend(card.get("tutor_cmc") or card["cmc"], card["pips"]):
+                    if not spend(card.get("tutor_cmc") or card["cmc"], card["pips"], creature_wilds=_creature_wilds(card)):
                         continue
                     _note_cast(card)
                     _yd = card["yard"]
@@ -4811,7 +4843,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                                 key=lambda c: c["combat"]["power"], default=None)
                     if _pick is None:
                         continue
-                    if not spend(card["tutor_cmc"], card["pips"]):
+                    if not spend(card["tutor_cmc"], card["pips"], creature_wilds=_creature_wilds(card)):
                         continue
                     _note_cast(card)
                     if card["tutor_needs_body"]:
@@ -4828,7 +4860,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                     _enter_by(_pick, "tutor")
                     tutor_ready_turns.append((turn, None))
                     continue
-                if not spend(card["tutor_cmc"], card["pips"]):
+                if not spend(card["tutor_cmc"], card["pips"], creature_wilds=_creature_wilds(card)):
                     continue
                 _note_cast(card)
                 tutor_ready_turns.append((turn + card["tutor_delay"], card["tutor_filter"]))
@@ -4937,7 +4969,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                             continue
                         _victim = min(_cands, key=lambda i: battlefield[i][0])
                     if sum(c["cmc"] for c in _tgts) < card["cmc"] + 2 \
-                            or not spend(card["cmc"], card["pips"]):
+                            or not spend(card["cmc"], card["pips"], creature_wilds=_creature_wilds(card)):
                         continue
                     _note_cast(card)
                     if _victim is not None:
@@ -4969,7 +5001,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                     _led_iter(card, 8)
                     if card not in hand:      # a free cast's discard took it
                         continue
-                    if spend(card["cmc"], card["pips"]):
+                    if spend(card["cmc"], card["pips"], creature_wilds=_creature_wilds(card)):
                         _note_cast(card)
                         _register_wheel(card)
                         _register_statics(card)
@@ -4997,7 +5029,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                     _led_iter(card, 9)
                     if card not in hand:      # a free cast's discard took it
                         continue
-                    if not spend(card["cmc"], card["pips"]):
+                    if not spend(card["cmc"], card["pips"], creature_wilds=_creature_wilds(card)):
                         continue
                     _note_cast(card)
                     _register_wheel(card)
@@ -5120,7 +5152,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                         continue
                     if card["draw"]["spell_draw_greatest_power"] and not battlefield:
                         continue          # draws nothing with no creature; held
-                    if not spend(reduced_cost(card, reductions, chosen_type, pip_reductions), reduced_pips(card, pip_reductions, chosen_type)):
+                    if not spend(reduced_cost(card, reductions, chosen_type, pip_reductions), reduced_pips(card, pip_reductions, chosen_type), creature_wilds=_creature_wilds(card)):
                         continue
                     _note_cast(card)
                     _resolve_draw(card)
@@ -5137,7 +5169,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                     _toks = [i for i, e in enumerate(battlefield) if e[4]]
                     if card not in hand or not _toks:
                         continue
-                    if not spend(reduced_cost(card, reductions, chosen_type, pip_reductions), reduced_pips(card, pip_reductions, chosen_type)):
+                    if not spend(reduced_cost(card, reductions, chosen_type, pip_reductions), reduced_pips(card, pip_reductions, chosen_type), creature_wilds=_creature_wilds(card)):
                         continue
                     _note_cast(card)
                     _ti = min(_toks, key=lambda i: (battlefield[i][1] != turn, battlefield[i][0]))
@@ -5174,7 +5206,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                 _led_iter(card, 12)
                 if card not in hand:
                     continue
-                if not spend(reduced_cost(card, reductions, chosen_type, pip_reductions), reduced_pips(card, pip_reductions, chosen_type)):
+                if not spend(reduced_cost(card, reductions, chosen_type, pip_reductions), reduced_pips(card, pip_reductions, chosen_type), creature_wilds=_creature_wilds(card)):
                     continue
                 _note_cast(card)
                 _resolve_discover(card)
@@ -5200,7 +5232,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                 sc = card["spell_count"]
                 if not (sc["storm_damage"] or sc["storm_token_bodies"]):
                     continue          # nothing this model can price; left in hand
-                if not spend(reduced_cost(card, reductions, chosen_type, pip_reductions), reduced_pips(card, pip_reductions, chosen_type)):
+                if not spend(reduced_cost(card, reductions, chosen_type, pip_reductions), reduced_pips(card, pip_reductions, chosen_type), creature_wilds=_creature_wilds(card)):
                     continue
                 copies = spells_cast_this_turn      # the count BEFORE this cast
                 _note_cast(card)                    # ...which this then increments
@@ -5223,7 +5255,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                     _led_iter(card, 14)
                     if card not in hand:
                         continue
-                    if not spend(reduced_cost(card, reductions, chosen_type, pip_reductions), reduced_pips(card, pip_reductions, chosen_type)):
+                    if not spend(reduced_cost(card, reductions, chosen_type, pip_reductions), reduced_pips(card, pip_reductions, chosen_type), creature_wilds=_creature_wilds(card)):
                         continue
                     _note_cast(card)
                     _resolve_pump(card)
@@ -5416,7 +5448,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                     if card not in hand:      # a free cast's discard took it
                         continue
                     if not spend(reduced_cost(card, reductions, chosen_type, pip_reductions),
-                                 reduced_pips(card, pip_reductions, chosen_type)):
+                                 reduced_pips(card, pip_reductions, chosen_type), creature_wilds=_creature_wilds(card)):
                         continue
                     _note_cast(card)
                     _register_wheel(card)
@@ -5605,7 +5637,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                     _led_iter(card, 16)
                     if card not in hand:      # a free cast's discard took it
                         continue
-                    if not spend(reduced_cost(card, reductions, chosen_type, pip_reductions), reduced_pips(card, pip_reductions, chosen_type)):
+                    if not spend(reduced_cost(card, reductions, chosen_type, pip_reductions), reduced_pips(card, pip_reductions, chosen_type), creature_wilds=_creature_wilds(card)):
                         continue
                     _note_cast(card)
                     battlefield_pips.append(card["pips"])
@@ -5628,7 +5660,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             if model_approach and kill_turn is None:
                 for card in [c for c in hand if c["approach"]]:
                     _led_iter(card, 17)
-                    if not spend(reduced_cost(card, reductions, chosen_type, pip_reductions), reduced_pips(card, pip_reductions, chosen_type)):
+                    if not spend(reduced_cost(card, reductions, chosen_type, pip_reductions), reduced_pips(card, pip_reductions, chosen_type), creature_wilds=_creature_wilds(card)):
                         continue
                     _note_cast(card)
                     if _countered(card):      # the cast counted; it is in the graveyard
@@ -5641,14 +5673,14 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                         break
                     approach_first_turn = turn
                     _bn = next((c for c in hand if c["window"]["self_bounce"]), None)
-                    if _bn is not None and spend(reduced_cost(_bn, reductions, chosen_type, pip_reductions), reduced_pips(_bn, pip_reductions, chosen_type)):
+                    if _bn is not None and spend(reduced_cost(_bn, reductions, chosen_type, pip_reductions), reduced_pips(_bn, pip_reductions, chosen_type), creature_wilds=_creature_wilds(_bn)):
                         _note_cast(_bn)
                         if _bn["bodies"] > 0 and "Creature" in (_bn["type_line"] or ""):
                             _resolve_body(_bn)
                         if _bn["window"]["bounce_draws"]:
                             draw_n(_bn["window"]["bounce_draws"])
                         hand.append(card)            # back in hand: the first cast counted
-                        if spend(reduced_cost(card, reductions, chosen_type, pip_reductions), reduced_pips(card, pip_reductions, chosen_type)):
+                        if spend(reduced_cost(card, reductions, chosen_type, pip_reductions), reduced_pips(card, pip_reductions, chosen_type), creature_wilds=_creature_wilds(card)):
                             _note_cast(card)
                             if _countered(card):
                                 continue
@@ -5668,14 +5700,14 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                 _led_iter(card, 18)
                 if card not in hand:      # a free cast's discard took it
                     continue
-                if spend(reduced_cost(card, reductions, chosen_type, pip_reductions), reduced_pips(card, pip_reductions, chosen_type)):
+                if spend(reduced_cost(card, reductions, chosen_type, pip_reductions), reduced_pips(card, pip_reductions, chosen_type), creature_wilds=_creature_wilds(card)):
                     bodies_cum += card["creature_bodies"] if model_combat else card["bodies"]
                     _note_cast(card)
                     _resolve_body(card)
                 elif (model_combat and card["engine"]["warp"]
                       and card["combat"]["team_combat_draw"]
                       and any(_e[0] > 0 and (_e[1] < turn or _e[2]) for _e in battlefield)
-                      and spend(card["engine"]["warp"]["cost"], card["engine"]["warp"]["pips"])):
+                      and spend(card["engine"]["warp"]["cost"], card["engine"]["warp"]["pips"], creature_wilds=_creature_wilds(card))):
                     # WARP, A STATED POLICY (2026-12-07): the full cost is out of reach, so a
                     # pilot warps it -- only a card whose value lands THIS turn (Starwinder's draw
                     # on the hit) and only with a creature that can swing. Cheapest-first, so the
@@ -5692,7 +5724,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             for card in list(warp_exile):
                 _led_iter(card, 19)
                 if spend(reduced_cost(card, reductions, chosen_type, pip_reductions),
-                         reduced_pips(card, pip_reductions, chosen_type)):
+                         reduced_pips(card, pip_reductions, chosen_type), creature_wilds=_creature_wilds(card)):
                     warp_exile.remove(card)
                     hand.append(card)
                     bodies_cum += card["creature_bodies"] if model_combat else card["bodies"]
@@ -5720,7 +5752,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                 _led_iter(card, 20)
                 if card not in hand:
                     continue
-                if not spend(reduced_cost(card, reductions, chosen_type, pip_reductions), reduced_pips(card, pip_reductions, chosen_type)):
+                if not spend(reduced_cost(card, reductions, chosen_type, pip_reductions), reduced_pips(card, pip_reductions, chosen_type), creature_wilds=_creature_wilds(card)):
                     continue
                 if card["bodies"] > 0:
                     bodies_cum += card["creature_bodies"] if model_combat else card["bodies"]
@@ -5805,7 +5837,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                     continue
                 if not _wheel_castable(sum(1 for c in hand if not c["is_land"]) - 1):
                     continue          # the hand is worth more than seven fresh cards
-                if not spend(reduced_cost(card, reductions, chosen_type, pip_reductions), reduced_pips(card, pip_reductions, chosen_type)):
+                if not spend(reduced_cost(card, reductions, chosen_type, pip_reductions), reduced_pips(card, pip_reductions, chosen_type), creature_wilds=_creature_wilds(card)):
                     continue
                 _note_cast(card)
                 _copy_spell(card)
@@ -5824,7 +5856,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                 elif not _loot_ok():
                     continue
                 if not spend(card["engine"]["flashback"]["cost"],
-                             card["engine"]["flashback"]["pips"]):
+                             card["engine"]["flashback"]["pips"], creature_wilds=_creature_wilds(card)):
                     continue
                 flashback_yard.remove(card)
                 # IT LEAVES THE GRAVEYARD (exiled): the card itself, or the one a grant copied.
@@ -5880,7 +5912,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                 _row = _can_tap(_sc["name"])
                 if _row is None:
                     continue
-                if not spend(int(card["cmc"]) + len(_sc["pips"]), _sc["pips"] or None):
+                if not spend(int(card["cmc"]) + len(_sc["pips"]), _sc["pips"] or None, creature_wilds=_creature_wilds(card)):
                     return
                 if not battlefield[_row][12]["vigilance"]:
                     _e = battlefield[_row]
@@ -6317,7 +6349,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                 _led_iter(card, 23)
                 if card not in hand:
                     continue
-                if not spend(reduced_cost(card, reductions, chosen_type, pip_reductions), reduced_pips(card, pip_reductions, chosen_type)):
+                if not spend(reduced_cost(card, reductions, chosen_type, pip_reductions), reduced_pips(card, pip_reductions, chosen_type), creature_wilds=_creature_wilds(card)):
                     continue
                 _note_cast(card)
                 _face_spell(card, len(hand))
@@ -6550,7 +6582,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                     if turn_double_strike or team_double_strike:
                         break
                     if card not in hand or not spend(reduced_cost(card, reductions, chosen_type, pip_reductions),
-                                                     reduced_pips(card, pip_reductions, chosen_type)):
+                                                     reduced_pips(card, pip_reductions, chosen_type), creature_wilds=_creature_wilds(card)):
                         continue
                     _note_cast(card)
                     turn_double_strike = True
@@ -6725,7 +6757,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                                                   and _cmd_out() >= 1), c["cmc"]), default=None)
                     if _rm is not None and not (_rm["engine"]["free_with_commander"]
                                                 and _cmd_out() >= 1) \
-                            and not spend(int(_rm["cmc"]), _rm["pips"]):
+                            and not spend(int(_rm["cmc"]), _rm["pips"], creature_wilds=_creature_wilds(_rm)):
                         _rm = None
                     if _rm is not None:
                         hand.remove(_rm)
@@ -6914,7 +6946,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                                  and not x["is_land"]),
                                 key=lambda x: reduced_cost(x, reductions, chosen_type)):
                     _led_iter(c, 25)
-                    if not spend(reduced_cost(c, reductions, chosen_type, pip_reductions), reduced_pips(c, pip_reductions, chosen_type)):
+                    if not spend(reduced_cost(c, reductions, chosen_type, pip_reductions), reduced_pips(c, pip_reductions, chosen_type), creature_wilds=_creature_wilds(c)):
                         continue
                     _note_cast(c)
                     _all = (commander_copy and commander_turn is not None
@@ -7445,7 +7477,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                                   if len(e) > 12 and e[12] and e[12].get("card")
                                   and (e[12]["card"].get("own_death") or {}).get("self_sac")
                                   and _is_fodder(e[12]["card"])), reverse=True):
-                    if spend(battlefield[_i][12]["card"]["own_death"]["self_sac_cost"]):
+                    if spend(battlefield[_i][12]["card"]["own_death"]["self_sac_cost"], creature_wilds=_creature_wilds(card)):
                         _kill(_i)
             # A CLAMP kills an X/1 for its equip cost and draws on the death, as long as there is
             # mana and a spare body small enough. Out of Meren's block since 2026-11-11: any deck
@@ -8563,7 +8595,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                 if not spend(_rc["return_cost"]):
                     continue
             elif _rc["cast_if_gained"]:
-                if gained_this_turn <= 0 or not spend(_rt["cmc"], _rt["pips"]):
+                if gained_this_turn <= 0 or not spend(_rt["cmc"], _rt["pips"], creature_wilds=_creature_wilds(_rt)):
                     continue
             returners.remove(_rt)
             returned_from_yard += 1
