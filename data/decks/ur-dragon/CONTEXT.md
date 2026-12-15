@@ -98,7 +98,7 @@ Goldfish, 10,000 seeded games, measured on v1.4.0 (V7), 2026-12-10. Each group b
 
 - share of seeded games where the commander was CAST by turn six: **44%**
 - MEDIAN turn the goldfish kills on, not the mean: **turn 7**
-- mean turn the commander is first cast: **turn 6.669**
+- mean turn the commander is first cast: **turn 6.67**
 - Cost reducer drawn (the deck's real curve fixer): **36%**
 - Ramp or fixing drawn: **88%**
 - Dragon payoff drawn (per-dragon trigger engine): **64%**
