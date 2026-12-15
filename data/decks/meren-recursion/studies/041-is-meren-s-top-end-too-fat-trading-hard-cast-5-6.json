@@ -30,20 +30,14 @@
     "decided_by": [
       "pilot"
     ],
-    "pilot_words": "yes, stage Tom, Bert, and William for Gisa... then stage the branch.. from dev to stage, I want a proper net change report",
-    "reading": "The pilot moves left-v1 from dev to stage. The left shift (cheap bodies that die into bodies, the fat in the yard) and the draw-depth swap (Tom, Bert, and William, his card) are the list; Sylvan Library stays out for table heat; two edict bodies restore some removal the cuts took, and the deck stays light on removal, which the goldfish cannot see. Protean Hulk's cast proof is inconclusive (held); Tom, Bert, and William was cast, its sacrifice never activated by the Forge AI.",
-    "at": "2026-12-14"
+    "pilot_words": "yes, go ahead, swap Hangarback for Hapatra",
+    "reading": "The pilot moves left-v1 from dev to stage with one more swap: Hapatra back for Hangarback Walker. He weighed the measured experience cost of losing Hangarback's early return through Meren and took Hapatra's targeted removal, one creature per opponent; hexproof and shroud beat it, and the edict bodies cover those. Sylvan Library stays out for table heat. Removal is still lighter than V34's and the goldfish cannot see it.",
+    "at": "2026-12-15"
   },
   "slug_name": "is-meren-s-top-end-too-fat-trading-hard-cast-5-6",
-  "lane": {
-    "lane": "goldfish-package",
-    "size": "medium",
-    "reason": "a package of 3: tested as one unit; the ceiling lift is readable on 4 of 4 KPI row(s) (the deck's own gate, killed by T8, a 6+ drop out by T6, mana value Meren returned by T8)",
-    "blind": []
-  },
   "facts": [
     {
-      "id": "S-02e0d67e-01",
+      "id": "S-9088867a-01",
       "kind": "record",
       "text": "1 game(s): 0W 1L; how they ended: politics 1; not yet debriefed: 001",
       "tier": "data",
@@ -56,7 +50,7 @@
       }
     },
     {
-      "id": "S-02e0d67e-02",
+      "id": "S-9088867a-02",
       "kind": "deckcheck",
       "text": "DeckCheck bracket 3 score 38/96 as of 2026-12-01",
       "tier": "data",
@@ -65,7 +59,7 @@
       "figure": 38
     },
     {
-      "id": "S-02e0d67e-03",
+      "id": "S-9088867a-03",
       "kind": "recon",
       "text": "recon as of 2026-11-23: The aggregate bracket-3 list (EDHREC 'Upgraded', 2,710 decks) is a creature-dense sacrifice/reanimator deck: about 37 creatures and 35 lands. Its staples are cheap bodies whose value repeats on every Meren return. Those are ramp bodies (Sakura-Tribe Elder 89%)",
       "tier": "coach",
@@ -73,19 +67,135 @@
       "as_of": "2026-11-23"
     },
     {
-      "id": "S-02e0d67e-04",
+      "id": "S-9088867a-04",
       "kind": "lane",
-      "text": "lane goldfish-package (medium, 3 in / 3 out): a package of 3: tested as one unit; the ceiling lift is readable on 4 of 4 KPI row(s) (the deck's own gate, killed by T8, a 6+ drop out by T6, mana value Meren returned by T8)",
+      "text": "lane forge-deferred (large, 10 in / 10 out): 10 cards in: an overhaul. Judgment, with the goldfish profile as directional evidence; the real-game test waits for a trusted Forge (Story 2.4)",
       "tier": "data",
       "source": "lane.assess",
-      "lane": "goldfish-package",
-      "size": "medium",
+      "lane": "forge-deferred",
+      "size": "large",
       "figure": {
-        "the deck's own gate": 864,
-        "killed by T8": 544,
-        "a 6+ drop out by T6": 154,
-        "mana value Meren returned by T8": 458
+        "the deck's own gate": 155,
+        "killed by T8": 121,
+        "a 6+ drop out by T6": 34,
+        "mana value Meren returned by T8": 99
       }
+    },
+    {
+      "id": "S-9088867a-05",
+      "kind": "decision",
+      "text": "decision 004 propose (2026-12-14): The pilot (2026-12-14): stage left-v1 from dev — the left shift plus draw depth (Tom, Bert, and William).",
+      "tier": "coach",
+      "source": "decisions.jsonl",
+      "as_of": "2026-12-14"
+    },
+    {
+      "id": "S-9088867a-06",
+      "kind": "decision",
+      "text": "decision 005 withdraw (2026-12-15): The pilot (2026-12-15): one more swap before staging — Hapatra back for Hangarback Walker.",
+      "tier": "coach",
+      "source": "decisions.jsonl",
+      "as_of": "2026-12-15"
+    },
+    {
+      "id": "S-9088867a-07",
+      "kind": "goldfish_profile",
+      "text": "goldfish, 0 of 0 named card(s) read: 12 rows better, 3 worse, 8 no call over 10000 paired games. No blockers, no removal, no opponents: the rows are one input, never the call.",
+      "tier": "data",
+      "source": "branches/left-v1/net_change.json",
+      "instrument": "goldfish",
+      "current": true,
+      "n": 10000
+    },
+    {
+      "id": "S-9088867a-08",
+      "kind": "goldfish_row",
+      "text": "damage @T10: 27.12 -> 28.99, a change of +1.88 (+7%) [1.6414, 2.1126] — better",
+      "tier": "data",
+      "source": "branches/left-v1/net_change.json#damage @T10",
+      "instrument": "goldfish",
+      "figure": 1.877,
+      "ci95": [
+        1.6414,
+        2.1126
+      ],
+      "measure": "damage @T10",
+      "verdict": "better"
+    },
+    {
+      "id": "S-9088867a-09",
+      "kind": "goldfish_row",
+      "text": "killed by T10: 95 games in 100 -> 97 in 100, a swing of 2 games per 100 [0.0143, 0.0217] — better",
+      "tier": "data",
+      "source": "branches/left-v1/net_change.json#killed by T10",
+      "instrument": "goldfish",
+      "figure": 0.018,
+      "ci95": [
+        0.0143,
+        0.0217
+      ],
+      "measure": "killed by T10",
+      "verdict": "better"
+    },
+    {
+      "id": "S-9088867a-10",
+      "kind": "goldfish_row",
+      "text": "board power @T6: 10.58 -> 11.29, a change of +0.70 (+7%) [0.6231, 0.7833] — better",
+      "tier": "data",
+      "source": "branches/left-v1/net_change.json#board power @T6",
+      "instrument": "goldfish",
+      "figure": 0.7032,
+      "ci95": [
+        0.6231,
+        0.7833
+      ],
+      "measure": "board power @T6",
+      "verdict": "better"
+    },
+    {
+      "id": "S-9088867a-11",
+      "kind": "goldfish_row",
+      "text": "extra cards by T8: 3.38 -> 4.48, a change of +1.10 (+33%) [1.0242, 1.1814] — better",
+      "tier": "data",
+      "source": "branches/left-v1/net_change.json#extra cards by T8",
+      "instrument": "goldfish",
+      "figure": 1.1028,
+      "ci95": [
+        1.0242,
+        1.1814
+      ],
+      "measure": "extra cards by T8",
+      "verdict": "better"
+    },
+    {
+      "id": "S-9088867a-12",
+      "kind": "goldfish_row",
+      "text": "missed drop by T5: no call — the gap of 0.000 is smaller than the 0.004 this run can resolve [-0.0028, 0.0026] — noise",
+      "tier": "data",
+      "source": "branches/left-v1/net_change.json#missed drop by T5",
+      "instrument": "goldfish",
+      "figure": -0.0001,
+      "ci95": [
+        -0.0028,
+        0.0026
+      ],
+      "measure": "missed drop by T5",
+      "verdict": "noise"
+    },
+    {
+      "id": "S-9088867a-13",
+      "kind": "goldfish_row",
+      "text": "mulliganed: no call — the gap of 0.000 is smaller than the 0.000 this run can resolve [0.0, 0.0] — noise",
+      "tier": "data",
+      "source": "branches/left-v1/net_change.json#mulliganed",
+      "instrument": "goldfish",
+      "figure": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "measure": "mulliganed",
+      "verdict": "noise"
     }
   ],
   "goldfish_coverage": {
@@ -97,18 +207,18 @@
     "unknown": [],
     "share": null
   },
-  "absent": [
-    {
-      "source": "net_change.json",
-      "why": "the instrument has not read this branch"
-    }
-  ],
-  "decklist_sha256": "5fa1698e32c79c5e1ddaa30d0c0cd566d7428ff810b3a7836219d3d7212920af",
+  "absent": [],
+  "decklist_sha256": "05039039e243b9fe608d68076c2b46568d894c0927d312449c9ccf6a43cf602d",
   "base_decklist_sha256": "f99f35ec233004630fe412b8da36eb32d701a821a0e8ab5282e2081f59a1916b",
   "_meta": {
     "v": 1,
-    "built_at": "2026-12-14T18:09:50-08:00",
-    "facts": 4
+    "built_at": "2026-12-15T08:09:07-08:00",
+    "facts": 13
   },
-  "decided_on_decklist_sha256": "e31c39744097800748c5786712517e66c94f75baa75fd3779fde62a508aba308"
+  "lane": {
+    "lane": "forge-deferred",
+    "size": "large",
+    "reason": "10 cards in: an overhaul. Judgment, with the goldfish profile as directional evidence; the real-game test waits for a trusted Forge (Story 2.4)",
+    "blind": []
+  }
 }

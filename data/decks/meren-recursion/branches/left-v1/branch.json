@@ -10,6 +10,11 @@
    "at": "2026-12-14",
    "decklist_sha256": "e31c39744097800748c5786712517e66c94f75baa75fd3779fde62a508aba308",
    "message": "Tom, Bert, and William for Ghoulcaller Gisa: draw depth (the pilot's card)"
+  },
+  {
+   "at": "2026-12-15",
+   "decklist_sha256": "05039039e243b9fe608d68076c2b46568d894c0927d312449c9ccf6a43cf602d",
+   "message": "Hapatra, the Desert Fang for Hangarback Walker: targeted removal back (the pilot's call)"
   }
  ],
  "base_version": 34,
@@ -397,14 +402,22 @@
    "strength": null,
    "why": "The pilot (2026-12-14): Tom, Bert, and William 'great for card draw and works with Meren'. Draw depth: the goldfish reads extra cards by T8 4.32 -> 4.94, games with 0-1 extra 39.1% -> 35.6%, gate flat.",
    "instrument": "goldfish read: better \u2014 high \u2014 every swapped card is visible to the model; A rock or land cashes in for its card only with 7 mana left after it (an authored rate)"
+  },
+  {
+   "at": "2026-12-15",
+   "out": "Hangarback Walker",
+   "in": "Hapatra, the Desert Fang",
+   "strength": null,
+   "why": "The pilot (2026-12-15): Hapatra's -X/-X on one targeted creature per opponent is worth more than Hangarback's early experience from Meren's return; he weighed the measured experience cost and took the removal. It is targeted: hexproof and shroud beat it, the edicts cover those.",
+   "instrument": "goldfish read: worse \u2014 partial \u2014 the model cannot fully see Hapatra, the Desert Fang, so its rows are silent about it \u2014 printed by --blind-ok: a CEILING for a blind add, a FLOOR for a blind cut; A rock or land cashes in for its card only with 7 mana left after it (an authored rate)"
   }
  ],
  "proposal": {
-  "at": "2026-12-14",
+  "at": "2026-12-15",
   "as_version": "v1.1.0",
-  "why": "The pilot (2026-12-14): stage left-v1 from dev \u2014 the left shift plus draw depth (Tom, Bert, and William).",
+  "why": "The pilot (2026-12-14/15): stage left-v1 \u2014 the left shift, draw depth (Tom, Bert, and William), and Hapatra back for Hangarback Walker.",
   "base_version": 34,
-  "decklist_sha256": "e31c39744097800748c5786712517e66c94f75baa75fd3779fde62a508aba308",
+  "decklist_sha256": "05039039e243b9fe608d68076c2b46568d894c0927d312449c9ccf6a43cf602d",
   "accepted_on": {
    "study": "041",
    "question": "Is Meren's top end too fat? Trading hard-cast 5-6 drops that are not her best reanimation targets for cheap creatures that die into bodies, mill or sacrifice (Wriggling Grub the model) should grow experience faster, fill the yard, clear the gate more and kill sooner.",
@@ -412,8 +425,8 @@
    "decided_by": [
     "pilot"
    ],
-   "pilot_words": "yes, stage Tom, Bert, and William for Gisa... then stage the branch.. from dev to stage, I want a proper net change report",
-   "decklist_sha256": "5fa1698e32c79c5e1ddaa30d0c0cd566d7428ff810b3a7836219d3d7212920af",
+   "pilot_words": "yes, go ahead, swap Hangarback for Hapatra",
+   "decklist_sha256": "05039039e243b9fe608d68076c2b46568d894c0927d312449c9ccf6a43cf602d",
    "instrument": {
     "state": "profile only",
     "objective": null,
@@ -425,7 +438,7 @@
      "model_version": "5dff3a58565b",
      "seed": 20260826
     },
-    "decklist_sha256": "e31c39744097800748c5786712517e66c94f75baa75fd3779fde62a508aba308",
+    "decklist_sha256": "05039039e243b9fe608d68076c2b46568d894c0927d312449c9ccf6a43cf602d",
     "current": true
    }
   }

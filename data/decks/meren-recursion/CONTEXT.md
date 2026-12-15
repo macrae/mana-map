@@ -251,7 +251,7 @@ Earlier calls still standing: the pilot turned down Ancient Tomb (another Game C
 ## Studies
 
 <!-- ctx:gen studies -->
-- **041 approve** (pilot) — Is Meren's top end too fat? Trading hard-cast 5-6 drops that are not her best reanimation targets for cheap creatures that die into bodies,  · on `left-v1` · 2026-12-14 · “yes, stage Tom, Bert, and William for Gisa... then stage the branch.. from dev to stage, I want a proper net change repo”
+- **041 approve** (pilot) — Is Meren's top end too fat? Trading hard-cast 5-6 drops that are not her best reanimation targets for cheap creatures that die into bodies,  · on `left-v1` · 2026-12-14 · “yes, go ahead, swap Hangarback for Hapatra”
 - **040 open** (—) — Is Meren's creature curve optimized? Moving slots from the 1-3 MV band into 4-5 MV creatures that pay on entering or dying should lift what  · on `curve-v1` · open
 - **039 open** (—) — yooo bro, cheerful osteomancer for Meren -- open a study... but make sure the metrics can measure what we are testing for · open · goldfish saw 0/1 named cards
 - **038 no-change** (pilot, strategist, deck-doctor, log) — it is a real candidate... does it replace an existing mill card because it does it better (does it replace six) or is it an additional mill  · 2026-12-06 · goldfish saw 2/2 named cards · “no change”
