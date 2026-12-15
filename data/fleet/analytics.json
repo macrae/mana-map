@@ -528,15 +528,15 @@
    },
    "gishath": {
     "1": 0.0,
-    "10": 0.957,
+    "10": 0.963,
     "2": 0.0,
     "3": 0.0,
     "4": 0.003,
     "5": 0.043,
-    "6": 0.203,
-    "7": 0.526,
-    "8": 0.79,
-    "9": 0.912
+    "6": 0.212,
+    "7": 0.546,
+    "8": 0.809,
+    "9": 0.919
    },
    "goblin-storm": {
     "1": 0.0,
@@ -650,15 +650,15 @@
    },
    "gishath": {
     "1": 0.999,
-    "10": 0.693,
+    "10": 0.701,
     "2": 0.996,
     "3": 0.903,
-    "4": 0.767,
-    "5": 0.638,
-    "6": 0.565,
-    "7": 0.564,
-    "8": 0.585,
-    "9": 0.64
+    "4": 0.768,
+    "5": 0.64,
+    "6": 0.562,
+    "7": 0.566,
+    "8": 0.592,
+    "9": 0.655
    },
    "goblin-storm": {
     "1": 0.999,
@@ -772,15 +772,15 @@
    },
    "gishath": {
     "1": 0.999,
-    "10": 13.689,
-    "2": 2.201,
-    "3": 3.69,
-    "4": 5.085,
-    "5": 6.287,
-    "6": 7.42,
-    "7": 8.611,
-    "8": 9.98,
-    "9": 11.657
+    "10": 16.825,
+    "2": 2.203,
+    "3": 3.699,
+    "4": 5.147,
+    "5": 6.515,
+    "6": 7.9,
+    "7": 9.449,
+    "8": 11.328,
+    "9": 13.743
    },
    "goblin-storm": {
     "1": 0.999,
@@ -1605,38 +1605,38 @@
     "kill_by_turn_10": {
      "basis": "Wilson 95% from k = rate·n at n = 10000",
      "ci95": [
-      0.9528,
-      0.9608
+      0.9591,
+      0.9665
      ],
      "decklist_sha256": "e8891c143f64e3133aeefd6e2e46320f4823a0201a27aab4431dba5611387a74",
      "n": 10000,
      "source": "benchmark.json#metrics.speed.kill_by_turn_10",
      "stale": false,
-     "value": 0.957
+     "value": 0.963
     },
     "kill_by_turn_6": {
      "basis": "Wilson 95% from k = rate·n at n = 10000",
      "ci95": [
-      0.1952,
-      0.211
+      0.2041,
+      0.2201
      ],
      "decklist_sha256": "e8891c143f64e3133aeefd6e2e46320f4823a0201a27aab4431dba5611387a74",
      "n": 10000,
      "source": "benchmark.json#metrics.speed.kill_by_turn_6",
      "stale": false,
-     "value": 0.203
+     "value": 0.212
     },
     "kill_by_turn_8": {
      "basis": "Wilson 95% from k = rate·n at n = 10000",
      "ci95": [
-      0.7819,
-      0.7979
+      0.8012,
+      0.8166
      ],
      "decklist_sha256": "e8891c143f64e3133aeefd6e2e46320f4823a0201a27aab4431dba5611387a74",
      "n": 10000,
      "source": "benchmark.json#metrics.speed.kill_by_turn_8",
      "stale": false,
-     "value": 0.79
+     "value": 0.809
     },
     "mana_at_turn_five": {
      "basis": "a mean; no interval is stored",
@@ -1644,14 +1644,14 @@
      "n": 10000,
      "source": "benchmark.json#metrics.mana_screw.mana_at_turn_five",
      "stale": false,
-     "value": 6.287
+     "value": 6.515
     },
     "mana_stdev_turn_five": {
      "decklist_sha256": "e8891c143f64e3133aeefd6e2e46320f4823a0201a27aab4431dba5611387a74",
      "n": 10000,
      "source": "benchmark.json#metrics.consistency.mana_stdev_turn_five",
      "stale": false,
-     "value": 2.2887
+     "value": 2.4369
     },
     "median_kill_turn": {
      "decklist_sha256": "e8891c143f64e3133aeefd6e2e46320f4823a0201a27aab4431dba5611387a74",
@@ -1687,14 +1687,14 @@
     "never_kills_rate": {
      "basis": "Wilson 95% from k = rate·n at n = 10000",
      "ci95": [
-      0.0392,
-      0.0472
+      0.0335,
+      0.0409
      ],
      "decklist_sha256": "e8891c143f64e3133aeefd6e2e46320f4823a0201a27aab4431dba5611387a74",
      "n": 10000,
      "source": "benchmark.json#metrics.speed.never_kills_rate",
      "stale": false,
-     "value": 0.043
+     "value": 0.037
     }
    },
    "bracket": {
@@ -1732,14 +1732,14 @@
     },
     "stall_two_in_a_row": {
      "ci95": [
-      0.178,
-      0.1932
+      0.1819,
+      0.1973
      ],
      "decklist_sha256": "e8891c143f64e3133aeefd6e2e46320f4823a0201a27aab4431dba5611387a74",
      "n": 10000,
      "source": "diagnostic.json#stall.two_in_a_row",
      "stale": false,
-     "value": 0.1855
+     "value": 0.1895
     }
    },
    "dti": {
@@ -1803,7 +1803,7 @@
    "lifecycle": null,
    "member": true,
    "own_goldfish": {
-    "commander_cast_by_turn_6_rate": 0.489,
+    "commander_cast_by_turn_6_rate": 0.553,
     "comparable": false,
     "declared_flags": {
      "model_combat": true,
@@ -1815,7 +1815,7 @@
      "model_draw": true,
      "model_treasures": true
     },
-    "model_version": "5dff3a58565b",
+    "model_version": "840507589722",
     "why_not": "measured under the deck's own opt-in channels; see benchmark for the uniform figures"
    },
    "placements": {
@@ -5632,7 +5632,7 @@
    "n": 8
   },
   "mana_at_turn_five": {
-   "max": 6.462,
+   "max": 6.515,
    "median": 5.072,
    "min": 4.706,
    "n": 8
@@ -5657,7 +5657,7 @@
   },
   "never_kills_rate": {
    "max": 0.374,
-   "median": 0.0995,
+   "median": 0.099,
    "min": 0.006,
    "n": 8
   },
@@ -5744,7 +5744,7 @@
      "n": 7
     },
     "mana_at_turn_five": {
-     "max": 6.462,
+     "max": 6.515,
      "median": 4.851,
      "min": 4.706,
      "n": 7
@@ -5769,7 +5769,7 @@
     },
     "never_kills_rate": {
      "max": 0.374,
-     "median": 0.043,
+     "median": 0.042,
      "min": 0.006,
      "n": 7
     },
@@ -5894,7 +5894,7 @@
    "edgar-vampires": "5dff3a58565b",
    "elves": null,
    "emiel-blink": "ac1f8a6f777f",
-   "gishath": "5dff3a58565b",
+   "gishath": "840507589722",
    "goblin-storm": "5dff3a58565b",
    "hapatra": "9ea49ecb247d",
    "heliod": "5dff3a58565b",
