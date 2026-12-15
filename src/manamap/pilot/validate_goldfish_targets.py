@@ -503,6 +503,8 @@ def _validate_kpis(doc, reading=None):
                 continue           # a reading taken before the gate rows existed cannot say
             if blk == "routes" and "routes" not in reading:
                 continue           # routes declared since the reading was taken: regen will say
+            if blk == "meren" and "meren" not in reading:
+                continue           # Meren's end-step block arrived 2026-12-14: regen will say
             if key == "declared" and not doc.get("gate"):
                 errors.append(f"{tag}: row {row!r} needs a `gate` in this file — the "
                               f"conditions the deck must have met by turn four or five")

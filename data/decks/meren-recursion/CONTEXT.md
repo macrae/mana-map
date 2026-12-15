@@ -179,10 +179,10 @@ Goldfish, 10,000 seeded games, measured on v1.0.0 (V34), 2026-11-29. Each group 
 
 - share of seeded games where the commander was CAST by turn six: **92%**
 - MEDIAN turn the goldfish kills on, not the mean: **turn 8**
-- mean turn the commander is first cast: **turn 4.265**
+- mean turn the commander is first cast: **turn 4.258**
 - A FREE SACRIFICE OUTLET drawn — no mana per use; every experience counter is a death, and the deck has no other way to make one on demand: **77%**
 - A REPEATABLE FODDER ENGINE drawn — a body every turn (or a body that returns itself); what the outlet eats while Meren is out: **68%**
-- THE EXPERIENCE ENGINE drawn — a free outlet AND a repeatable fodder engine; the pair that puts a counter on Meren every turn: **51%**
+- THE EXPERIENCE ENGINE drawn — a free outlet AND a repeatable fodder engine; the pair that puts a counter on Meren every turn: **52%**
 - AN EXPERIENCE MULTIPLIER drawn — more counters per event or counters without a death (Constrictor, Toph, proliferate): **56%**
 - A YARD LOADER drawn — a fatty in the graveyard for Meren (or a reanimation spell) to return: **70%**
 - CHEAP REANIMATION drawn — a fatty to the battlefield without waiting on experience: **35%**
@@ -195,7 +195,7 @@ Goldfish, 10,000 seeded games, measured on v1.0.0 (V34), 2026-11-29. Each group 
 - share of opening sevens the model would keep: **81%**
 - Engine online by turn 5: **56%** (95% CI 55%–57%) — healthy
 - A win route assembled by turn 6: **72%** (95% CI 72%–73%)
-- A win route assembled by turn 8: **83%** (95% CI 83%–84%)
+- A win route assembled by turn 8: **84%** (95% CI 83%–84%)
 - Colour on curve (lands + rocks): B 90%, G 93%
 <!-- /ctx:gen numbers -->
 

@@ -820,6 +820,45 @@ def recursion(rows):
     }
 
 
+def _meren_by(r, turn, field, dest="battlefield"):
+    """One game's end-step returns up to `turn` (2026-12-14): the count (`field` None) or the
+    sum of a field over the log's returns to `dest`. None on a deck with no log."""
+    log = r.get("meren_return_log")
+    if log is None:
+        return None
+    got = [e for e in log if e["turn"] <= turn and e["to"] == dest]
+    if field is None:
+        return len(got)
+    if field == "value":
+        return sum(e["tokens"] + e["cards"] for e in got)
+    return sum(e[field] for e in got)
+
+
+#: MEREN'S END STEP, read (2026-12-14, the pilot: "how many creatures she brings back, their
+#: mana cost, damage, etb's... associated with her bring back"): (key, field, dest) per series.
+MEREN_SERIES = (("returns_by_turn", None, "battlefield"),
+                ("to_hand_by_turn", None, "hand"),
+                ("mv_returned_by_turn", "mv", "battlefield"),
+                ("damage_by_turn", "damage", "battlefield"),
+                ("value_by_turn", "value", "battlefield"))
+
+
+def meren_end_step(rows):
+    """WHAT MEREN'S END STEP BROUGHT BACK AND WHAT IT DID, by turn, each a mean with its
+    interval: returns to the battlefield, returns to hand, the mana value returned, the damage
+    and drain the returns' entries dealt, and the tokens and cards they made. Absent on a deck
+    whose games keep no return log (no `model_commander_recursion`)."""
+    if not rows or "meren_return_log" not in rows[0]:
+        return None
+    out = {key: {str(t): _mean_cell([_meren_by(r, t, field, dest) for r in rows])
+                 for t in range(1, 11)} for key, field, dest in MEREN_SERIES}
+    out["basis"] = ("Meren's end step returns the highest mana value creature card she can put "
+                    "onto the battlefield (a stated policy), else the highest to hand. An entry's "
+                    "damage, drain, tokens and cards are read across it, before any multiplier; "
+                    "no opponent, so nothing answers a return.")
+    return out
+
+
 def _fodder_deck(rows):
     return bool(rows) and "tokens_converted_by_turn" in rows[0]
 
@@ -1246,6 +1285,9 @@ PER_GAME = {
     ("recursion", "fatty_via_meren_by_turn", str(EXPERIENCE_GOAL_TURN)):
         lambda r: None if "meren_returns" not in r else
         (1 if _first_meren_return(r, EXPERIENCE_GOAL) <= EXPERIENCE_GOAL_TURN else 0),
+    # Meren's end step (2026-12-14). Absent on a deck whose games keep no return log.
+    **{("meren", _k, str(_t)): (lambda r, _t=_t, _f=_f, _d=_d: _meren_by(r, _t, _f, _d))
+       for _k, _f, _d in MEREN_SERIES for _t in (8, 10)},
     # Tokens into value (2026-11-24, Edgar). Absent on a deck without `model_sacrifice`.
     ("fodder", "tokens_converted_by_turn", "8"): _at("tokens_converted_by_turn", 7),
     ("clock", "noncombat_life_by_turn", "10"):
@@ -1460,6 +1502,7 @@ def run_on(doc, slug, branch=None, iterations=None, seed=None, quiet=False,
         **({"wheels": _w} if (_w := wheels(rows, got)) else {}),
         # ABSENT unless the deck declares `model_commander_recursion` (Meren, 2026-11-07).
         **({"recursion": _r} if (_r := recursion(rows)) else {}),
+        **({"meren": _me} if (_me := meren_end_step(rows)) else {}),
         # ABSENT unless the deck declares `model_sacrifice` (Edgar's thesis, 2026-11-24).
         **({"fodder": _f} if (_f := fodder(rows)) else {}),
         **({"clock": _k} if (_k := clock(rows)) else {}),

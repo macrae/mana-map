@@ -131,6 +131,21 @@ no blockers it is the kill clock read early. **Bodies made is not what is standi
 (2026-12-13): `bodies_by_turn` counts every body made since the last wipe, a one-turn copy and a
 sacrificed body included; `standing_by_turn` is the creatures on the battlefield at the end of
 the turn, after the one-turn copies leave. A gate that means "on the table" reads the second.
+**Meren's end step, read** (2026-12-14, the pilot: "how many creatures she brings back, their
+mana cost, damage, etb's"). Under `model_commander_recursion` every end-step return is logged
+(`meren_return_log`: turn, card, mana value, battlefield or hand, and the damage and drain,
+tokens and cards its entry produced, read across the entry before any multiplier). The reading
+carries `meren`: returns, returns to hand, mana value returned, damage, and tokens and cards from
+returns, by turn, each a mean with its interval. Net-change reads four of them beside the family
+on their own paired interval ("Meren returns by T8", "mana value Meren returned by T8", "damage
+from Meren's returns by T10", "tokens and cards from Meren's returns by T10"); "mana value Meren
+returned by T8" is a Meren KPI. The same audit fixed three misreads: Archon of Cruelty's
+"enters or attacks" trigger was unread (now drain 3, gain 3, draw 1 on entry; the attack half is
+a floor); an entry drain was paid on a cast and never on a free entry (Meren, Reanimate, a
+reveal); and a recurring maker (Bitterblossom, Bitterbloom Bearer, Jadar, Ophiomancer) made a
+token on arrival as well as at its trigger. Wriggling Grub's Worms are still read on entry, not
+death (a known shortcut).
+
 **A flip gate and the routes it sets up** (2026-12-14). A commander the model flips
 (`model_commander_flash_discount`, Heliod) may be gated on `{"flipped_by": T}` (the pilot:
 "the gate is Heliod out and flipped by some turn.. that is what everything else hinges on").

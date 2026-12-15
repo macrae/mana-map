@@ -1096,6 +1096,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
     # body cast or reanimated earlier included (2026-11-23): `big_arrivals` keeps only each
     # big body's first arrival, so a fatty cast, sacrificed and returned read as 'cast'.
     meren_returns = []
+    meren_return_log = []        # every end-step return, with what its entry did (2026-12-14)
     recursion_to_hand = 0
     # DEATHS A CARD CAUSES AMONG OUR OWN CREATURES (2026-11-07, `own_death_profile`): a costed
     # outlet in play (Birthing Pod, Fiend Artisan), enter-the-battlefield edicts waiting to
@@ -2864,6 +2865,16 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                         own_deaths["makers"].append(dict(rec[_kind], kind=_kind, src=card["name"],
                                                          arrived=turn))
 
+        def _maker_reads_its_tokens(card):
+            """A RECURRING MAKER'S TOKENS COME AT ITS TRIGGER, NOT ON ARRIVAL (2026-12-14). Under
+            Meren's declaration an upkeep or end-step maker (Bitterblossom, Bitterbloom Bearer,
+            Jadar, Ophiomancer) makes its token through `own_deaths["makers"]`; the generic
+            token read gave it one more the moment it entered, so every arrival was a free body
+            and "3 bodies by T5" read early. Off the declaration the arrival token stays: it is
+            the only read those decks have."""
+            rec = card.get("recurring") or {}
+            return bool(commander_recursion and (rec.get("upkeep") or rec.get("end_step")))
+
         def _free_creature_enters(card):
             _led_open(card)
             try:
@@ -2876,11 +2887,19 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             declared reveal). The same door and the same registrations as a
             cast body, minus what a cast is: no cast-triggered tokens, no
             cast-draw, no spend. Devotion-gated gods are held like any other."""
-            nonlocal bodies_cum, extra_combat_free
+            nonlocal bodies_cum, extra_combat_free, etb_drained, etb_gained
             nonlocal lifelink_power, token_multiplier, treasures, death_trigger_mult, life_loss_mult
             combat = card["combat"]
             seen.add(card["name"])
             _register_own_death(card, enters=True)
+            # AN ENTRY DRAIN PAYS ON A FREE ENTRY TOO (2026-12-14): the cast door paid "when
+            # this enters, each opponent loses N" and this door did not, so a drain body that
+            # came back from the yard (Meren's end step, Reanimate, Animate Dead) drained
+            # nothing. Archon of Cruelty, the deck's one 7+ target, was the case that showed it.
+            if model_drain and (card["drain"]["drain_etb"] or card["drain"]["gain_etb"]) \
+                    and not card["drain"]["scales_with"]:
+                etb_drained += card["drain"]["drain_etb"]
+                etb_gained += card["drain"]["gain_etb"]
             bodies_cum += card["creature_bodies"] if model_combat else card["bodies"]
             if card["reduces"]:
                 reductions.append(card["reduces"])
@@ -2922,7 +2941,8 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                                      attack_gate=combat.get("attack_gate"),
                                      lord=combat.get("static_lord"),
                                      info=dict(_entry_info(card["name"], combat), card=card))
-            if combat["token_bodies"] and not card["first_main_modes"]:
+            if combat["token_bodies"] and not card["first_main_modes"] \
+                    and not _maker_reads_its_tokens(card):
                 each = combat["token_power"] // max(combat["token_bodies"], 1)
                 for _ in range(combat["token_bodies"] * token_multiplier):
                     creature_entered(each, turn, False, 1, is_token=True,
@@ -3656,7 +3676,8 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                 bodies_cum += minted
             # Creature tokens arrive with summoning sickness too, and they
             # arrive on the turn their maker resolved.
-            if arrivals_matter and combat["token_bodies"] and not card["first_main_modes"]:
+            if arrivals_matter and combat["token_bodies"] and not card["first_main_modes"] \
+                    and not _maker_reads_its_tokens(card):
                 each = combat["token_power"] // max(combat["token_bodies"], 1)
                 for _ in range(combat["token_bodies"] * token_multiplier):
                     creature_entered(each, turn, False, 1, is_token=True,
@@ -7336,10 +7357,20 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                 _ok = [c for c in yard_creatures if c["cmc"] <= experience]
                 _pick = max(_ok or yard_creatures, key=lambda c: c["cmc"])
                 yard_creatures.remove(_pick)
+                # WHAT SHE BROUGHT BACK, AND WHAT IT DID (2026-12-14, the pilot: "how many
+                # creatures she brings back, their mana cost, damage, etb's"): one record per
+                # return, its entry's damage and drain, tokens and cards read as the difference
+                # across the entry (raw, before any damage multiplier).
+                _before = (sum(etb_by.values()), etb_drained, tokens_made, drawn_extra + gained_free)
                 if _ok:
                     recursion_to_battlefield += 1
                     meren_returns.append((int(_pick["cmc"]), turn))
                     _enter_by(_pick, "meren")
+                    meren_return_log.append({
+                        "turn": turn, "name": _pick["name"], "mv": int(_pick["cmc"]), "to": "battlefield",
+                        "damage": (sum(etb_by.values()) - _before[0]) + (etb_drained - _before[1]),
+                        "tokens": tokens_made - _before[2],
+                        "cards": drawn_extra + gained_free - _before[3]})
                     # A body that dies as it enters dies here, in her end step (2026-11-23):
                     # Hangarback Walker back at X=0 is a counter every end step.
                     if _pick in own_deaths["dying"]:
@@ -7353,6 +7384,9 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                     recursion_to_hand += 1
                     hand.append(_pick)
                     seen.add(_pick["name"])
+                    meren_return_log.append({"turn": turn, "name": _pick["name"],
+                                             "mv": int(_pick["cmc"]), "to": "hand",
+                                             "damage": 0, "tokens": 0, "cards": 0})
             # THE SWING ALONE, KEPT APART (2026-11-24): `damage_by_turn` also carries what
             # entered, died and pinged this turn (`etb_by`: the sacrifice sweep's drains
             # included), so it could not say whether a kill came from attacking an empty board
@@ -8637,6 +8671,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             "big_arrival_names": list(own_deaths["arrivals"]),     # same order, for a reader
             "recursion_to_battlefield": recursion_to_battlefield,
             "meren_returns": meren_returns,
+            "meren_return_log": meren_return_log,
             "recursion_to_hand": recursion_to_hand,
             "prepared_regrown": prepared_regrown,
             "yard_creatures_by_turn": yard_creatures_by_turn,

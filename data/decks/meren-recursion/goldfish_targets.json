@@ -240,10 +240,10 @@
       "source": "the pilot 2026-12-14; route measurement, 4,000 games"
     },
     {
-      "name": "experience on time",
-      "row": "experience @T7",
-      "why": "Meren returns bigger cards only as the counters catch up.",
-      "source": "Context"
+      "name": "Meren's end step pays",
+      "row": "mana value Meren returned by T8",
+      "why": "The pilot (2026-12-14): how much Meren brings back. The total mana value her end step put onto the battlefield by T8: what the experience buys, since a return lands only when the counters cover its mana value. Replaces experience @T7 as the headline (the pilot's pick); experience stays a row.",
+      "source": "the pilot 2026-12-14"
     }
   ],
   "guardrails": [
@@ -313,6 +313,16 @@
         "a 6+ drop out by T6"
       ],
       "why": "the pilot: the early fatty, not turns saved; loop and drain routes measured and left out (the goldfish cannot separate them: no blockers, no removal)"
+    },
+    {
+      "at": "2026-12-14",
+      "was": [
+        "experience @T7"
+      ],
+      "now": [
+        "mana value Meren returned by T8"
+      ],
+      "why": "the pilot: make MV returned a KPI; it replaced experience @T7 at the four-KPI cap"
     }
   ]
 }

@@ -1862,6 +1862,12 @@ def compare_readings(a, b):
 #: it. They are not among the sixteen, so no report's Holm correction moves; each is graded
 #: on its own paired interval and its MDE.
 GATE_ROWS = (
+    # MEREN'S END STEP (2026-12-14): beside the family, each on its own paired interval.
+    # Absent on every deck whose games keep no return log.
+    ("Meren returns by T8", "meren", "returns_by_turn", "8", +1),
+    ("mana value Meren returned by T8", "meren", "mv_returned_by_turn", "8", +1),
+    ("damage from Meren's returns by T10", "meren", "damage_by_turn", "10", +1),
+    ("tokens and cards from Meren's returns by T10", "meren", "value_by_turn", "10", +1),
     ("commander out by T4", "gate", "commander_out_by_turn", "4", +1),
     ("commander out by T5", "gate", "commander_out_by_turn", "5", +1),
     ("4+ power on board by T4", "gate", "board_four_by_turn", "4", +1),
@@ -1897,7 +1903,23 @@ _GATE_WHY = ("The pilot (2026-12-12): \"T10 is a long time... there is a gate th
              "clear by T4 or T5 for most decks, and it is the gate that sets up the T8 -- T10 "
              "WIN\".")
 #: Their definitions, kept apart from `METRICS` (which is the family's, row for row).
+_MEREN_WHY = ("Meren's end step is the engine: one creature card back each turn, onto the "
+              "battlefield once the experience covers it, its ETB fired again (the pilot, 2026-12-14).")
 GATE_METRICS = {
+    "Meren returns by T8": {"unit": "count", "scale": "against the games themselves",
+        "what": "Creature cards Meren's end step put onto the battlefield by the end of turn 8, mean per game.",
+        "why": _MEREN_WHY},
+    "mana value Meren returned by T8": {"unit": "count", "scale": "against the games themselves",
+        "what": "The total mana value of the creatures Meren's end step put onto the battlefield by "
+                "the end of turn 8, mean per game.", "why": _MEREN_WHY},
+    "damage from Meren's returns by T10": {"unit": "count", "scale": "against the games themselves",
+        "what": "Damage and drain dealt by the entries of the creatures Meren returned to the "
+                "battlefield, by the end of turn 10, before any multiplier; mean per game.",
+        "why": _MEREN_WHY},
+    "tokens and cards from Meren's returns by T10": {"unit": "count",
+        "scale": "against the games themselves",
+        "what": "Tokens made and cards drawn by the entries of the creatures Meren returned to "
+                "the battlefield, by the end of turn 10; mean per game.", "why": _MEREN_WHY},
     **{f"commander out by T{_t}": {
         "unit": "rate", "scale": "against the games themselves",
         "what": f"The share of games in which the (first) commander had been cast by the end "

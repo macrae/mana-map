@@ -142,6 +142,15 @@ _ETB_DRAW_RE = re.compile(
     r"when(?:ever)? (?:this creature|this artifact|this enchantment|"
     r"[A-Z][\w' ,-]{2,30}) enters[^.]{0,60}?,? (?:you )?draw "
     r"(a|one|two|three|four|five) cards?", re.I)
+#: ENTERS OR ATTACKS (2026-12-14, Archon of Cruelty: "Whenever Archon of Cruelty enters or
+#: attacks, target opponent sacrifices a creature or planeswalker, discards a card, and loses 3
+#: life. You draw a card and gain 3 life."). The drain and the draw sit in the trigger's own
+#: sentences, the draw in the second, which `_ETB_DRAW_RE` (one sentence) and the ETB drain
+#: (a "when ... enters" clause) both missed: Meren returned it 394 times in 2,000 games for
+#: nothing. Read on ENTRY only; the attack half needs an attack-trigger channel and is a floor.
+_ENTERS_OR_ATTACKS_DRAIN_DRAW_RE = re.compile(
+    r"whenever [^.]{2,40}? enters or attacks, [^.]*?\b(?:target|each) opponent[^.]*?loses "
+    r"(\w+) life\. you draw (a|one|two|three) cards? and gain (\w+) life", re.I)
 _RECURRING_DRAW_RE = re.compile(
     r"at the beginning of (?P<whose>your|each player's) (?:upkeep|draw step|end step)[^.]{0,80}?,? "
     r"(?P<who>you |that player |each player |each opponent )?(?:may )?draws? "
@@ -3245,6 +3254,9 @@ def draw_profile(card):
     if etb and not _DRAW_CONDITIONAL_RE.search(etb.group(0)) and not out["etb_draw_per_type"] \
             and not _counter_arrival:
         out["etb_draw"] = _DRAW_WORDS[etb.group(1).lower()]
+    _eoa = _ENTERS_OR_ATTACKS_DRAIN_DRAW_RE.search(text)
+    if _eoa and not out["etb_draw"]:
+        out["etb_draw"] = _DRAW_WORDS[_eoa.group(2).lower()]
     rec = _RECURRING_DRAW_RE.search(text)
     # "EACH PLAYER MAY DRAW" (The Second Doctor, 2026-12-13) is read as every player drawing:
     # the pilot does, and the table is assumed to take the card (AUTHORED). Any other "may"
@@ -4440,6 +4452,10 @@ def drain_profile(card):
     if m and "dies" not in m.group(1).lower():
         n = _life_amount(m.group(2))
         out["drain_etb"] = out["gain_etb"] = n
+    m = _ENTERS_OR_ATTACKS_DRAIN_DRAW_RE.search(text)
+    if m and not out["drain_etb"]:
+        out["drain_etb"] = _life_amount(m.group(1))
+        out["gain_etb"] = _life_amount(m.group(3))
     m = _SYMMETRIC_DRAIN_GAIN_PER_TYPE_RE.search(text)
     if m:
         out["per_type"] = m.group(1)
