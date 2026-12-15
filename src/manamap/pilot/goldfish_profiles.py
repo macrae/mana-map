@@ -1922,6 +1922,27 @@ def costed_sac_profile(card):
             "blood_ok": bool(m.group("alt") and "blood" in m.group("alt").lower())}
 
 
+#: A SACRIFICE THAT DRAWS THE BODY'S POWER (2026-12-14, the pilot: "Tom, Bert, and William...
+#: great for card draw and works with Meren"). "{1}, Sacrifice another creature: Draw cards equal
+#: to the sacrificed creature's power, then discard a card." Corpus sweep: Tom, Bert, and William
+#: and Greater Good (free, discard three); Susur Secundi's ({T}, life, a planar gate) is not read.
+_POWER_SAC_DRAW_RE = re.compile(
+    r"(?:^|\n|[.)\"]\s)((?:\{[0-9WUBRGC]\})*)(?:, )?sacrifice (another|a) creature: draw cards "
+    r"equal to the sacrificed creature's power(?:, then discard (a|one|two|three) cards?)?\.", re.I)
+
+
+def power_sac_draw_profile(card):
+    """{cost, pips, discard, another} for a repeatable sacrifice that draws the body's power."""
+    m = _POWER_SAC_DRAW_RE.search(card.get("oracle_text", "") or "")
+    if not m:
+        return None
+    syms = re.findall(r"\{([0-9WUBRGC])\}", m.group(1) or "")
+    return {"cost": sum(int(x) if x.isdigit() else 1 for x in syms),
+            "pips": tuple(frozenset({x}) for x in syms if not x.isdigit() and x != "C"),
+            "discard": _NUMBER_WORDS.get((m.group(3) or "").lower(), 0),
+            "another": m.group(2).lower() == "another"}
+
+
 #: A BLOOD WHEN ONE OF A TYPE ARRIVES (2026-11-24, Anje: "Whenever Anje and/or one or more other
 #: Vampires you control enter, create a Blood token. This ability triggers only once each turn").
 _BLOOD_ARRIVAL_RE = re.compile(
@@ -3267,7 +3288,7 @@ def draw_profile(card):
             and not _RECURRING_DRAW_RE.search(text)):
         # NOT A SILENT ZERO (2026-11-04). "draw cards equal to ..." missed `_DRAW_RE`, so
         # the card read as not drawing at all, and a branch report said nothing was blind.
-        if _DRAW_UNREAD_RE.search(text):
+        if _DRAW_UNREAD_RE.search(text) and power_sac_draw_profile(card) is None:
             out["unmodelled"] = card.get("name")
         return out
 
@@ -3396,7 +3417,8 @@ def draw_profile(card):
                 out["first_discard_draw"], out["spell_draw_hand"] is not None,
                 # a paid sacrifice that draws (Skullport Merchant, Yawgmoth) is read by the
                 # turn's costed-sacrifice loop, not here (2026-12-14: it was flagged as well)
-                bool((costed_sac_profile(card) or {}).get("draw")))):
+                bool((costed_sac_profile(card) or {}).get("draw")),
+                power_sac_draw_profile(card) is not None)):
         out["unmodelled"] = card.get("name")
     return out
 

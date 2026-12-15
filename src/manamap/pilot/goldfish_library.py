@@ -94,6 +94,7 @@ from manamap.pilot.goldfish_profiles import (
     sac_mana_profile,
     sac_consolidate_profile,
     costed_sac_profile,
+    power_sac_draw_profile,
     blood_arrival_profile,
     paid_arrival_draw_profile,
     self_death_tokens_profile,
@@ -290,6 +291,7 @@ def classify(card, pool=None):
         "mill": mill_profile(card),
         # Costed sacrifices that drain or draw, Anje's Blood, Mentor's paid draw (2026-11-24).
         "costed_sac": costed_sac_profile(card),
+        "power_sac_draw": power_sac_draw_profile(card),
         "blood_arrival": blood_arrival_profile(card),
         "paid_arrival_draw": paid_arrival_draw_profile(card),
         # Elenda: a counter on every death, X tokens when she dies (2026-11-24).

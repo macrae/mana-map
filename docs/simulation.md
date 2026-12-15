@@ -165,6 +165,17 @@ registered and spent under the discard gate, so on the six decks that declare no
 Meren, Yawgmoth, Ur-Dragon, Ingris, Sisay) Castle Locthwain, Mind Stone and Staff of Compleation
 never drew; a loot still needs discard. A creature's bought draw now leaves with its body.
 
+**A sacrifice that draws the body's power** (2026-12-14, the pilot: Tom, Bert, and William, "great
+for card draw and works with Meren"). "{1}, Sacrifice another creature: Draw cards equal to the
+sacrificed creature's power, then discard a card." (`power_sac_draw`; corpus sweep: Tom, Bert, and
+William and Greater Good; Susur Secundi's tapped, life-paid, planar-gated one is not read and stays
+named). A STATED POLICY under Meren's declaration: once a turn per outlet, after combat and before
+her fodder sacrifice, the biggest creature she can return that night (mana value <= experience + 1,
+the counter its death earns), only when its power beats the discard by two; the discard pitches
+spare lands, then the most expensive card, which feeds her yard (`power_sac_drawn`). Its return as
+an artifact when it dies is not read: the outlet simply stays (the card does too). On left-v1 in
+Ghoulcaller Gisa's slot: extra cards by T8 4.32 -> 4.86, games with 0-1 extra 39.0% -> 35.7%.
+
 **Drains it did not read** (2026-12-14, found screening Meren's curve-v1 pool). An entry drain
 on "target opponent" reads like "each opponent" (one seat is measured either way: Vampire
 Sovereign, Highway Robber, nine in the corpus). Gray Merchant drains by devotion to that colour,

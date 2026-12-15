@@ -443,6 +443,8 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
     # COSTED SACRIFICES, ANJE'S BLOOD, MENTOR'S PAID DRAW (2026-11-24): registered at the
     # statics door; the step after combat spends what the turn left on them.
     costed_sac_engines = []
+    power_sac_draws = []          # Tom, Bert, and William; Greater Good (2026-12-14)
+    power_sac_drawn = 0           # cards they drew
     blood_arrival_types = []
     paid_arrival_engines = []
     blood_arrival_used = [False]   # once each turn; a list so the door can set it
@@ -594,6 +596,8 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             first_main_engines.append(card["first_main_modes"])
         if card["costed_sac"]:
             costed_sac_engines.append(card["costed_sac"])
+        if card["power_sac_draw"]:
+            power_sac_draws.append(dict(card["power_sac_draw"], name=card["name"]))
         if card["blood_arrival"]:
             blood_arrival_types.append(card["blood_arrival"])
         if card["paid_arrival_draw"]:
@@ -1353,7 +1357,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
     # A card resolved inside another's arrival (a discover, a cascade) suspends the outer
     # ledger, so a noncreature permanent is never charged to the creature that found it.
     # Off unless a wipe is declared: a clean game does none of this.
-    LED_LISTS = {"dragon_rebuys": dragon_rebuys, "draw_counter_engines": draw_counter_engines, "prolif_activators": prolif_activators, "earthbenders": earthbenders, "permanents_in_play": permanents_in_play, "first_main_engines": first_main_engines, "costed_sac_engines": costed_sac_engines, "blood_arrival_types": blood_arrival_types, "paid_arrival_engines": paid_arrival_engines, "cast_engines": cast_engines, "draw_pumps": draw_pumps, "equip_haste_costs": equip_haste_costs, "loyalty_looters": loyalty_looters, "damage_bonuses": damage_bonuses, "end_step_discovers": end_step_discovers, "bought_draws": bought_draws, "spell_regrowers": spell_regrowers, "spell_copiers": spell_copiers, "wheel_engines": wheel_engines, "reductions": reductions, "pip_reductions": pip_reductions, "ocelot_engines": ocelot_engines, "cast_token_engines": cast_token_engines, "drain_permanents": drain_permanents, "own_counter_pumps": own_counter_pumps, "enchantment_token_engines": enchantment_token_engines, "etb_engines": etb_engines, "pending_gods": pending_gods, "extra_combat_costs": extra_combat_costs, "combat_engines": combat_engines, "equipment_out": equipment_out, "draw_engines": draw_engines, "death_engines": death_engines, "consolidators": consolidators, "death_drains": death_drains, "opponent_death_gains": opponent_death_gains, "opponent_death_replacers": opponent_death_replacers, "per_type_watchers": per_type_watchers, "per_cast_engines": per_cast_engines, "magecraft_engines": magecraft_engines, "haste_grants": haste_grants, "team_anthem_on_type": team_anthem_on_type, "treasure_engines": treasure_engines, "prepared_regrows": prepared_regrows, "gated_rocks": gated_rocks, "cast_damage_engines": cast_damage_engines, "static_anthems": static_anthems, "commander_event_objs": commander_event_objs, "battlefield_pips": battlefield_pips, "event_payoff_permanents": event_payoff_permanents, "artifact_sac_payoff_permanents": artifact_sac_payoff_permanents,
+    LED_LISTS = {"dragon_rebuys": dragon_rebuys, "draw_counter_engines": draw_counter_engines, "prolif_activators": prolif_activators, "earthbenders": earthbenders, "permanents_in_play": permanents_in_play, "first_main_engines": first_main_engines, "costed_sac_engines": costed_sac_engines, "power_sac_draws": power_sac_draws, "blood_arrival_types": blood_arrival_types, "paid_arrival_engines": paid_arrival_engines, "cast_engines": cast_engines, "draw_pumps": draw_pumps, "equip_haste_costs": equip_haste_costs, "loyalty_looters": loyalty_looters, "damage_bonuses": damage_bonuses, "end_step_discovers": end_step_discovers, "bought_draws": bought_draws, "spell_regrowers": spell_regrowers, "spell_copiers": spell_copiers, "wheel_engines": wheel_engines, "reductions": reductions, "pip_reductions": pip_reductions, "ocelot_engines": ocelot_engines, "cast_token_engines": cast_token_engines, "drain_permanents": drain_permanents, "own_counter_pumps": own_counter_pumps, "enchantment_token_engines": enchantment_token_engines, "etb_engines": etb_engines, "pending_gods": pending_gods, "extra_combat_costs": extra_combat_costs, "combat_engines": combat_engines, "equipment_out": equipment_out, "draw_engines": draw_engines, "death_engines": death_engines, "consolidators": consolidators, "death_drains": death_drains, "opponent_death_gains": opponent_death_gains, "opponent_death_replacers": opponent_death_replacers, "per_type_watchers": per_type_watchers, "per_cast_engines": per_cast_engines, "magecraft_engines": magecraft_engines, "haste_grants": haste_grants, "team_anthem_on_type": team_anthem_on_type, "treasure_engines": treasure_engines, "prepared_regrows": prepared_regrows, "gated_rocks": gated_rocks, "cast_damage_engines": cast_damage_engines, "static_anthems": static_anthems, "commander_event_objs": commander_event_objs, "battlefield_pips": battlefield_pips, "event_payoff_permanents": event_payoff_permanents, "artifact_sac_payoff_permanents": artifact_sac_payoff_permanents,
                  "sac_mana": latch_src["sac_mana"], "mass_animate": latch_src["mass_animate"],
                  "krang": latch_src["krang"], "token_replace": latch_src["token_replace"],
                  "lifelink_types": latch_src["lifelink_types"],
@@ -7176,6 +7180,43 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                 sac_mana += n_sac * sac_mana_per
                 if commander_recursion and commander_turn is not None:
                     _gain_experience(n_sac)
+            # A SACRIFICE THAT DRAWS THE BODY'S POWER (2026-12-14, Tom, Bert, and William; Greater
+            # Good), a STATED POLICY under Meren's declaration: once a turn per outlet, after
+            # combat, the biggest creature she can return tonight (mana value <= experience + 1,
+            # the counter its death earns), only when its power beats the discard by two; the
+            # discard pitches spare lands, then the most expensive card, which feeds her yard.
+            if (commander_recursion and commander_turn is not None and model_sacrifice
+                    and model_draw and power_sac_draws):
+                for _ps in power_sac_draws:
+                    _best = None
+                    for _i, _e in enumerate(battlefield):
+                        _c = _e[12].get("card") if len(_e) > 12 and _e[12] else None
+                        if _e[4] or _c is None or _c.get("is_commander"):
+                            continue
+                        if _ps["another"] and _c["name"] == _ps["name"]:
+                            continue
+                        if _c.get("cmc", 99) > experience + 1 or _e[0] < _ps["discard"] + 2:
+                            continue
+                        if _best is None or _e[0] > battlefield[_best][0]:
+                            _best = _i
+                    if _best is None or pool < _ps["cost"] \
+                            or not spend(_ps["cost"], list(_ps["pips"])):
+                        continue
+                    _sac_e = battlefield[_best]
+                    _card = _sac_e[12]["card"]
+                    _pw = _sac_e[0]
+                    del battlefield[_best]
+                    del creature_types[_best]
+                    del creature_flying[_best]
+                    _died_to_yard(_card)
+                    _body_died(_sac_e)
+                    sacrifices += 1
+                    own_deaths["sacs"] += 1
+                    _deaths_after_combat(1, is_token=False)
+                    _n0 = len(hand)
+                    draw_n(_pw)
+                    power_sac_drawn += len(hand) - _n0
+                    discard_n(_ps["discard"])
             # MEREN'S HALF OF THE OUTLET (2026-11-06): one non-token fodder creature, the
             # smallest body, after combat, so the end step has something to return. Its death
             # pays every death payoff (nontoken ones included) and an experience counter.
@@ -8778,6 +8819,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             "meren_return_log": meren_return_log,
             "dies_back_returns": dies_back_returns,
             "sac_life_paid": sac_life_paid,
+            "power_sac_drawn": power_sac_drawn,
             "draw_life_paid": draw_life_paid,
             "recursion_to_hand": recursion_to_hand,
             "prepared_regrown": prepared_regrown,
