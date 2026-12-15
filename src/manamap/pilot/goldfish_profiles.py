@@ -3841,6 +3841,9 @@ def team_haste_grant(text):
     return None
 # "create a 1/1 red Dragon creature token", "create two 2/2 ... tokens"
 _TOKEN_PT_RE = re.compile(r"create (\w+) ([\dX]+)/([\dX]+)([^.]*?)tokens?", re.IGNORECASE)
+_ATTACK_DISCOVER_RE = re.compile(
+    r"^[^.]*attacks?,(?: you may tap (\w+) untapped (?:artifacts and/or creatures|creatures|"
+    r"artifacts) you control\. If you do,)? discover (\d+)\.", re.I)
 _ATTACKS_RE = re.compile(
     r"whenever you attack\b|whenever (?:this creature|[A-Z][\w' ,-]{2,30}|one or more [\w ]+ you control) attacks"
     # SOKKA (2026-11-06): "Whenever Sokka and at least one other creature attack" -- `attack`,
@@ -5553,6 +5556,13 @@ _END_STEP_DISCOVER_RE = re.compile(r"at the beginning of your end step, discover
 _ENTERS_PREPARED_RE = re.compile(r"\benters prepared\b", re.I)
 _PREPARED_REGROW_CREATURE_RE = re.compile(
     r"^\s*Return target creature card from your graveyard to your hand\.?\s*$", re.I)
+#: MONSTROUS VORTEX (2026-12-15, the pilot: "fix the blind spots on Caparocti and Monstrous
+#: Vortex"): "Whenever you cast a creature spell with power 5 or greater, discover X, where X is
+#: that spell's mana value." Fired at every creature cast, paid or free and the commander's
+#: (`goldfish_turn._cast_discover`); printed power. Corpus sweep: the one card.
+_CAST_POWER_DISCOVER_RE = re.compile(
+    r"Whenever you cast a creature spell with power (\d+) or greater, discover X, where X is "
+    r"that spell's mana value", re.I)
 _ETB_DISCOVER_RE = re.compile(r"When this \w+ enters, (if you cast it, )?discover (\d+)\.", re.I)
 _DINO_ENTER_DISCOVER_RE = re.compile(
     r"Whenever [^.]{1,40} or another Dinosaur you control enters, you may discover X, where X is "
@@ -5611,6 +5621,7 @@ def engine_profile(card):
            # Dinosaur-entry discover; Curator's discover-again; a Cave's sacrifice.
            "etb_discover": None, "dino_enter_discover": False, "discover_again": False,
            "cave_discover": None,
+           "cast_power_discover": None,
            # Prepared (2026-12-09): the Raise Dead copy's cost, when the creature enters prepared
            # and its spell returns a creature card from the graveyard to hand; else None.
            "prepared_regrow": None}
@@ -5703,6 +5714,9 @@ def engine_profile(card):
         out["etb_discover"] = {"n": int(_etd_.group(2)), "cast_only": bool(_etd_.group(1))}
     out["dino_enter_discover"] = bool(_DINO_ENTER_DISCOVER_RE.search(text))
     out["discover_again"] = bool(_DISCOVER_AGAIN_RE.search(text))
+    _cpd = _CAST_POWER_DISCOVER_RE.search(text)
+    if _cpd:
+        out["cast_power_discover"] = int(_cpd.group(1))
     _elt = _END_STEP_LIFE_TOKEN_RE.search(text)
     if _elt:
         out["end_step_life_token"] = {"power": int(_elt.group(1)), "toughness": int(_elt.group(2)),
@@ -5805,6 +5819,8 @@ def combat_profile(card):
         "attack_mana": 0,
         "attack_treasure": 0,
         "attack_draw": 0,
+        "attack_discover": 0,
+        "attack_discover_tap": 0,
         # DRAW THAT MANY on any creature's combat hit (Starwinder, 2026-12-07): paid at the
         # damage settlement, the count being the combat damage dealt.
         "team_combat_draw": bool(_TEAM_COMBAT_DRAW_RE.search(text)),
@@ -6031,6 +6047,16 @@ def combat_profile(card):
             _ad = _ATTACK_DRAW_THEN_DISCARD_RE.search(window)
             if _ad:
                 profile["attack_discard"] = _NUMBER_WORDS.get(_ad.group(1).lower(), 1) or 1
+        # DISCOVER ON ITS OWN ATTACK (2026-12-15, Caparocti Sunborn: "Whenever Caparocti Sunborn
+        # attacks, you may tap two untapped artifacts and/or creatures you control. If you do,
+        # discover 3."). The tap is the cost, paid in combat by creatures that are not attacking.
+        # Corpus sweep: "attacks, ... discover N" -- Caparocti alone in a fixed-N shape.
+        _adisc = _ATTACK_DISCOVER_RE.search(window) if combat_trigger.re is _ATTACKS_RE else None
+        if _adisc:
+            profile["attack_discover"] = int(_adisc.group(2))
+            _tap = (_adisc.group(1) or "").lower()
+            profile["attack_discover_tap"] = (int(_tap) if _tap.isdigit()
+                                              else _NUMBER_WORDS.get(_tap, 0) or 0)
         if combat_trigger.groupdict().get("company"):
             profile["attack_needs_company"] = _NUMBER_WORDS.get(
                 combat_trigger.group("company").lower(), 1)

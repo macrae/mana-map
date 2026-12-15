@@ -193,6 +193,8 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
     land_mana_bonus = 0            # extra mana per land tapped (Mirari's Wake)
     # CREATURE-ONLY RAINBOW LANDS IN PLAY (2026-12-15): wildcards for a creature spell's pips.
     creature_wild_lands = {"any": 0, "chosen": 0}
+    # MONSTROUS VORTEX (2026-12-15): the power thresholds of the cast-a-big-creature discovers out.
+    cast_power_discovers = []
 
     def _creature_wilds(card):
         """How many creature-only rainbow lands in play can pay this card's pips: every
@@ -1958,6 +1960,16 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                 _discover(n)
             return hit
 
+        def _cast_discover(power, mv):
+            """MONSTROUS VORTEX (2026-12-15): "Whenever you cast a creature spell with power 5 or
+            greater, discover X, where X is that spell's mana value." One discover per Vortex
+            out, on every creature CAST -- paid, free (a discover's hit chains) or the commander
+            from the command zone; never a creature put onto the battlefield (Gishath's reveal).
+            Printed power."""
+            for _thr in list(cast_power_discovers):
+                if (power or 0) >= _thr and mv:
+                    _discover(int(mv))
+
         def _entry_discovers(card, cast):
             """A PERMANENT'S DISCOVER ON ENTRY (2026-12-08), and since 2026-12-09 a creature that
             ENTERS PREPARED: every entry prepares it again, so its spell copy is queued here and
@@ -2549,7 +2561,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                                        "commander": id(cprof)})
                 _register_damage_scale(cprof)
                 if any((cprof["attack_mana"], cprof["attack_damage"],
-                        cprof["attack_treasure"], cprof["attack_draw"],
+                        cprof["attack_treasure"], cprof["attack_draw"], cprof["attack_discover"],
                         cprof["attack_token_bodies"], cprof["mobilize"],
                         cprof["attack_ping_per_attacker"],
                         cprof["attack_drain_typed"], cprof["attack_counters_typed"],
@@ -2792,6 +2804,8 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             # instance; mana value strictly falls, so a chain ends.
             for _ in range(card["cascade"]):
                 _cascade(card["cmc"])
+            if is_creature and cast_power_discovers:
+                _cast_discover((card.get("combat") or {}).get("power"), card["cmc"])
             # RAIN OF RICHES (2026-11-25): the turn's FIRST spell paid with a Treasure has cascade,
             # once per grant. Every paid cast comes through `spend` just before this hook, so a
             # Treasure spent since the last cast is this spell's. AUTHORED: Treasures are spent
@@ -3040,7 +3054,8 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                 if combat["extra_combat_cost"] is not None:
                     extra_combat_costs.append(combat["extra_combat_cost"])
                 if any((combat["attack_mana"], combat["attack_treasure"],
-                        combat["attack_draw"], combat["damage_scales_with_treasure"],
+                        combat["attack_draw"], combat["attack_discover"],
+                        combat["damage_scales_with_treasure"],
                         combat["attack_damage"], combat["attack_token_bodies"], combat["mobilize"],
                         combat["attack_ping_per_attacker"],
                         combat["attack_drain_typed"], combat["attack_counters_typed"],
@@ -3773,7 +3788,8 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                 if combat["extra_combat_cost"] is not None:
                     extra_combat_costs.append(combat["extra_combat_cost"])
                 if any((combat["attack_mana"], combat["attack_treasure"],
-                        combat["attack_draw"], combat["damage_scales_with_treasure"],
+                        combat["attack_draw"], combat["attack_discover"],
+                        combat["damage_scales_with_treasure"],
                         combat["attack_damage"], combat["attack_token_bodies"], combat["mobilize"],
                         combat["attack_ping_per_attacker"],
                         combat["attack_drain_typed"], combat["attack_counters_typed"],
@@ -4151,6 +4167,9 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                 stress_recast_turn = turn
             # The commander is a nonland permanent and its own pips count
             # toward devotion — Zur is {1}{W}{U}{B}, one each of three colours.
+            # MONSTROUS VORTEX sees the commander's cast too (2026-12-15): Gishath is power 7.
+            if cast_power_discovers and commander_combat and commander_combat["is_creature"]:
+                _cast_discover(commander_combat["power"], commander_cmc)
             commander_slot = list(commander_pips or [])
             battlefield_pips.append(commander_slot)
             battlefield_types.append(commander_card.get("type_line") or "")
@@ -5320,6 +5339,9 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                     return not sneak_attacks[0]     # one is enough: the {R} is the limit
                 if c["engine"]["etb_discover_cap"]:
                     return True
+                # MONSTROUS VORTEX (2026-12-15) is the card: cast it. Mirrored in `never_cast`.
+                if c["engine"]["cast_power_discover"]:
+                    return True
                 if model_drain and (any(c["drain"][k] for k in (
                         "payoff_equal", "payoff_fixed", "gain_recurring",
                         "gain_per_enchantment", "gain_per_creature",
@@ -5457,6 +5479,8 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                         _enter_as_copy(_copy_target(card["engine"]["copy_entry_any"]))
                     if card["engine"]["etb_discover_cap"]:
                         _discover(card["engine"]["etb_discover_cap"])
+                    if card["engine"]["cast_power_discover"]:
+                        cast_power_discovers.append(card["engine"]["cast_power_discover"])
                     battlefield_pips.append(card["pips"])
                     battlefield_types.append(card.get("type_line") or "")
                     # THREE PARALLEL LISTS AND THIS LOOP FED TWO OF THEM. Every
@@ -7024,6 +7048,21 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                     # Shabraz never grew off a Sword of Fire and Ice hit. Through `draw_n` now,
                     # and CARRIED, because the payoffs settled before combat this turn; they are
                     # paid at the next settlement, before the next swing -- when a counter counts.
+                    # DISCOVER ON ITS OWN ATTACK (2026-12-15, Caparocti Sunborn): only when the card
+                    # itself is one of this phase's attackers, and only if the tap can be paid by
+                    # creatures that are NOT attacking (summoning-sick, held back, vigilant); our
+                    # artifacts are not counted, so the read is a floor.
+                    if engine["attack_discover"]:
+                        _self = [i for i in _able if len(battlefield[i]) > 12 and battlefield[i][12]
+                                 and (battlefield[i][12].get("card") or {}).get("combat") is engine]
+                        _need = engine["attack_discover_tap"]
+                        _payers = [i for i in range(len(battlefield))
+                                   if i not in _able and not battlefield[i][7]]
+                        if _self and len(_payers) >= _need:
+                            for _i in _payers[:_need]:
+                                _e = battlefield[_i]
+                                battlefield[_i] = _e[:7] + (True,) + _e[8:]
+                            _discover(engine["attack_discover"])
                     if engine["attack_draw"]:
                         _b4 = drawn_this_turn
                         draw_n(engine["attack_draw"])
