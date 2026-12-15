@@ -479,6 +479,12 @@ def install(slug, study_id):
         doc["decided_on_decklist_sha256"] = now
     else:
         doc = with_authored(skeleton(slug, {k: v for k, v in doc.items()}), doc)
+        if now:
+            # THE FACTS CAUGHT UP WITH THE LIST (2026-12-15): a study re-called after
+            # `facts --force` studied the list on disk, but the decided-on stamp of its
+            # FIRST install survived, and propose reads that stamp first -- so the
+            # refusal's own remedy could never clear it (meren left-v1, study 041).
+            doc.pop("decided_on_decklist_sha256", None)
     errors, notes = validate_study.validate(doc, slug, strict=True)
     if errors:
         raise SystemExit(f"refusing to install study {study_id} — " + f"{len(errors)} error(s):\n  - "
