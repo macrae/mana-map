@@ -103,11 +103,11 @@
   "_profile_note": "DRAFT 2026-12-12, third pass: the gate is now the deck's own, written in `gate` as setup conditions by turn four or five and picked by a search over each deck's games (win gap raw and with land drops and mulligans held equal, on two halves). The pilot approved the earlier gates, win turns and KPIs; these gates are unreviewed.",
   "kpis": [
     {
-      "name": "the gate: Gishath castable on six",
+      "name": "the gate: Gishath out by T5",
       "tier": "primary",
       "row": "the deck's own gate",
-      "why": "Seven mana on turn five: 36% of games, with commander lethal by T8 93% of the time against 30% (62 points with land drops and mulligans held equal). One mana ahead separated less.",
-      "source": "gate measurement 2026-12-12: 3,000 goldfish games, win rate with the gate cleared against not"
+      "why": "The pilot (2026-12-15): Gishath out by T5. The old gate (seven mana on turn five) counted raw mana and missed the Dinosaur cost reducers (Knight of the Stampede, Urza's Incubator, Otepec Huntmaster), which the goldfish casts with. Read 2026-12-15 on 10,000 games: Gishath out by T5 in 28.6% of games, commander lethal by T8 100% of the time against 34% when missed (unblocked, a ceiling).",
+      "source": "the pilot, 2026-12-15"
     },
     {
       "name": "the win it sets up: Gishath connects",
@@ -172,15 +172,13 @@
     }
   ],
   "gate": {
-    "name": "Gishath castable on six",
-    "why": "Seven mana on turn five: 36% of games, with commander lethal by T8 93% of the time against 30% (62 points with land drops and mulligans held equal). One mana ahead separated less.",
+    "name": "Gishath out by T5",
+    "why": "The pilot (2026-12-15): Gishath out by T5. The old gate (seven mana on turn five) counted raw mana and missed the Dinosaur cost reducers (Knight of the Stampede, Urza's Incubator, Otepec Huntmaster), which the goldfish casts with. Read 2026-12-15 on 10,000 games: Gishath out by T5 in 28.6% of games, commander lethal by T8 100% of the time against 34% when missed (unblocked, a ceiling).",
     "all": [
       {
-        "series": "mana_by_turn",
-        "turn": 5,
-        "min": 7
+        "commander_by": 5
       }
     ],
-    "source": "gate search 2026-12-12, 6,000 games"
+    "source": "the pilot's word 2026-12-15; diagnostic.json gate.commander_out_by_turn, 10,000 games"
   }
 }
