@@ -98,18 +98,18 @@ Green first. [Secluded Courtyard](https://manamap.seanmacrae.com/viz/index.html?
 - **The goldfish — one instrument.** It reads 88 of 96 distinct cards (3 DARK, 5 invisible); no blockers, no removal, no opponents. Its figures below are inputs to a study, never the call.
 Goldfish, 10,000 seeded games, measured on v1.3.0 (V7), 2026-12-10. Each group below is the share of games that have DRAWN it by turn six. No blockers and no removal: read board quality with care.
 
-- share of seeded games where the commander was CAST by turn six: **49%**
+- share of seeded games where the commander was CAST by turn six: **55%**
 - MEDIAN turn the goldfish kills on, not the mean: **turn 7**
-- mean turn the commander is first cast: **turn 6.498**
+- mean turn the commander is first cast: **turn 6.314**
 - Ramp or fixing drawn: **90%**
 - Cost reducer or cheat-into-play drawn: **56%**
-- Dinosaur payoff drawn (per-dino trigger engine): **73%**
-- The Gishath connection kit (haste or evasion for the 7/6): **70%**
-- Protection held for the board: **55%**
+- Dinosaur payoff drawn (per-dino trigger engine): **74%**
+- The Gishath connection kit (haste or evasion for the 7/6): **71%**
+- Protection held for the board: **56%**
 - share of opening sevens the model would keep: **79%**
-- Engine online by turn 5: **88%** (95% CI 88%–89%) — exceptional
+- Engine online by turn 5: **89%** (95% CI 88%–89%) — exceptional
 - A win route assembled by turn 6: **77%** (95% CI 76%–78%)
-- A win route assembled by turn 8: **89%** (95% CI 89%–90%)
+- A win route assembled by turn 8: **90%** (95% CI 89%–90%)
 - Colour on curve (lands + rocks): W 88%, R 72%, G 88%
 - Forge (an optional probe, not a gate): last run 2026-09-11, 15/40 won (42% (95% CI 27%–58%)) on V4 — on an older list
 <!-- /ctx:gen numbers -->
