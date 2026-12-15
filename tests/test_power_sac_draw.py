@@ -36,8 +36,12 @@ def test_the_power_sacrifice_is_read_and_not_named_unmodelled():
 def test_on_left_v1_tom_bert_and_william_draw_off_meren_bodies():
     """PROVED RED by removing the policy block in the turn (no card drawn)."""
     from manamap.pilot import goldfish, try_swap
-    doc = try_swap.apply_swaps("meren-recursion", "left-v1",
-                               [("Ghoulcaller Gisa", "Tom, Bert, and William")])
+    from manamap.pilot.common import deck_dir
+    # The card was staged on left-v1 (2026-12-14); before that it is swapped in for Gisa.
+    staged = "Tom, Bert, and William" in (
+        deck_dir("meren-recursion") / "branches" / "left-v1" / "decklist.txt").read_text()
+    doc = None if staged else try_swap.apply_swaps(
+        "meren-recursion", "left-v1", [("Ghoulcaller Gisa", "Tom, Bert, and William")])
     doc = doc[0] if isinstance(doc, tuple) else doc
     R = goldfish.run("meren-recursion", iterations=600, seed=3, with_results=True, quiet=True,
                      _band=False, branch="left-v1", doc=doc)["_results"]

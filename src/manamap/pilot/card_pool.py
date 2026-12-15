@@ -347,7 +347,8 @@ def read_pool_with_csv_module():
                 continue
             pool[row["name"]] = {
                 "color_identity": parse_color_identity(row.get("color_identity")),
-                "legal": row.get("legal_commander") == "legal",
+                "legal": _unban("legal_commander", row.get("name") or "",
+                                row.get("legal_commander")) == "legal",
                 "edhrec_rank": int(float(row["edhrec_rank"])) if row.get("edhrec_rank") else None,
                 "game_changer": is_game_changer(row["name"]),
                 "type_line": row.get("type_line", ""),
