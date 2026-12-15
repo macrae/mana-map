@@ -1,0 +1,528 @@
+{
+  "slug": "gishath",
+  "branch": "speed-v1",
+  "hypothesis": "Gishath out a turn sooner: more stacking cost reducers and cheap mana raise the gate (Gishath out by T5), keeping the Dinosaur board he arrives onto.",
+  "claims": [],
+  "stamp": {
+    "decklist_sha256": "e41ee5a8a507de77d1f71487708a88e67ec0024805b282425636bcd91fcad1c1",
+    "model_version": "aad67dab7d78",
+    "iterations": 10000,
+    "claims_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "findings": [
+    {
+      "id": "N-21cc44b7-01",
+      "kind": "kpi",
+      "tier": "primary",
+      "name": "the gate: Gishath out by T5",
+      "row": "the deck's own gate",
+      "unit": "rate",
+      "better_is": "higher",
+      "champion": 0.328,
+      "branch": 0.3929,
+      "delta": 0.0649,
+      "ci95": [
+        0.0597,
+        0.0701
+      ],
+      "mde": 0.0074,
+      "verdict": "better",
+      "say": "the deck's own gate: 32.8% -> 39.3%, a change of +6.5 pts (95% interval on the change +6.0 pts to +7.0 pts; higher is better)",
+      "text": "primary KPI 'the gate: Gishath out by T5': the deck's own gate: 32.8% -> 39.3%, a change of +6.5 pts (95% interval on the change +6.0 pts to +7.0 pts; higher is better); read better"
+    },
+    {
+      "id": "N-21cc44b7-02",
+      "kind": "kpi",
+      "tier": "secondary",
+      "name": "the win it sets up: Gishath connects",
+      "row": "commander lethal by T8",
+      "unit": "rate",
+      "better_is": "higher",
+      "champion": 0.5957,
+      "branch": 0.6643,
+      "delta": 0.0686,
+      "ci95": [
+        0.0631,
+        0.0741
+      ],
+      "mde": 0.0078,
+      "verdict": "better",
+      "series": "gate.commander_lethal_by_turn",
+      "turn": 8,
+      "say": "commander lethal by T8: 59.6% -> 66.4%, a change of +6.9 pts (95% interval on the change +6.3 pts to +7.4 pts; higher is better)",
+      "text": "secondary KPI 'the win it sets up: Gishath connects': commander lethal by T8: 59.6% -> 66.4%, a change of +6.9 pts (95% interval on the change +6.3 pts to +7.4 pts; higher is better); read better"
+    },
+    {
+      "id": "N-21cc44b7-03",
+      "kind": "kpi",
+      "tier": "secondary",
+      "name": "the board he arrives onto",
+      "row": "board power @T6",
+      "unit": "mean",
+      "better_is": "higher",
+      "champion": 22.961,
+      "branch": 23.8635,
+      "delta": 0.9025,
+      "ci95": [
+        0.6933,
+        1.1117
+      ],
+      "mde": 0.2991,
+      "verdict": "better",
+      "series": "output.board_power_by_turn",
+      "turn": 6,
+      "say": "board power @T6: 22.96 -> 23.86, a change of +0.90 (95% interval on the change +0.69 to +1.11; higher is better)",
+      "text": "secondary KPI 'the board he arrives onto': board power @T6: 22.96 -> 23.86, a change of +0.90 (95% interval on the change +0.69 to +1.11; higher is better); read better"
+    },
+    {
+      "id": "N-21cc44b7-04",
+      "kind": "kpi",
+      "tier": "secondary",
+      "name": "card flow",
+      "row": "cards gained by T8",
+      "unit": "mean",
+      "better_is": "higher",
+      "champion": 10.3065,
+      "branch": 10.5623,
+      "delta": 0.2558,
+      "ci95": [
+        0.1424,
+        0.3692
+      ],
+      "mde": 0.1621,
+      "verdict": "better",
+      "series": "steam.cards_gained_by_turn",
+      "turn": 8,
+      "say": "cards gained by T8: 10.31 -> 10.56, a change of +0.26 (95% interval on the change +0.14 to +0.37; higher is better)",
+      "text": "secondary KPI 'card flow': cards gained by T8: 10.31 -> 10.56, a change of +0.26 (95% interval on the change +0.14 to +0.37; higher is better); read better"
+    },
+    {
+      "id": "N-21cc44b7-05",
+      "kind": "guardrail",
+      "row": "missed drop by T5",
+      "unit": "rate",
+      "better_is": "lower",
+      "champion": 0.459,
+      "branch": 0.4597,
+      "delta": 0.0007,
+      "ci95": [
+        -0.0015,
+        0.0029
+      ],
+      "mde": 0.0031,
+      "verdict": "noise",
+      "say": "missed drop by T5: 45.9% -> 46.0%, a change of +0.1 pts (95% interval on the change -0.1 pts to +0.3 pts; lower is better)",
+      "held": "held",
+      "text": "guardrail missed drop by T5: 45.9% -> 46.0%, a change of +0.1 pts (95% interval on the change -0.1 pts to +0.3 pts; lower is better); held"
+    },
+    {
+      "id": "N-21cc44b7-06",
+      "kind": "guardrail",
+      "row": "hand can act by T3",
+      "unit": "rate",
+      "better_is": "higher",
+      "champion": 0.8255,
+      "branch": 0.8727,
+      "delta": 0.0472,
+      "ci95": [
+        0.043,
+        0.0514
+      ],
+      "mde": 0.0059,
+      "verdict": "better",
+      "say": "hand can act by T3: 82.5% -> 87.3%, a change of +4.7 pts (95% interval on the change +4.3 pts to +5.1 pts; higher is better)",
+      "held": "held",
+      "text": "guardrail hand can act by T3: 82.5% -> 87.3%, a change of +4.7 pts (95% interval on the change +4.3 pts to +5.1 pts; higher is better); held"
+    },
+    {
+      "id": "N-21cc44b7-07",
+      "kind": "guardrail",
+      "row": "stall, 2 in a row",
+      "unit": "rate",
+      "better_is": "lower",
+      "champion": 0.1895,
+      "branch": 0.1701,
+      "delta": -0.0194,
+      "ci95": [
+        -0.0239,
+        -0.0149
+      ],
+      "mde": 0.0064,
+      "verdict": "better",
+      "say": "stall, 2 in a row: 18.9% -> 17.0%, a change of -1.9 pts (95% interval on the change -2.4 pts to -1.5 pts; lower is better)",
+      "held": "held",
+      "text": "guardrail stall, 2 in a row: 18.9% -> 17.0%, a change of -1.9 pts (95% interval on the change -2.4 pts to -1.5 pts; lower is better); held"
+    },
+    {
+      "id": "N-21cc44b7-08",
+      "kind": "guardrail",
+      "row": "interaction affordable @T6",
+      "unit": "rate",
+      "better_is": "higher",
+      "champion": 0.3648,
+      "branch": 0.4089,
+      "delta": 0.0441,
+      "ci95": [
+        0.0293,
+        0.0588
+      ],
+      "mde": 0.0215,
+      "verdict": "better",
+      "series": "steam.castable_given_in_hand_by_turn",
+      "turn": 6,
+      "say": "interaction affordable @T6: 36.5% -> 40.9%, a change of +4.4 pts (95% interval on the change +2.9 pts to +5.9 pts; higher is better)",
+      "held": "held",
+      "text": "guardrail interaction affordable @T6: 36.5% -> 40.9%, a change of +4.4 pts (95% interval on the change +2.9 pts to +5.9 pts; higher is better); held"
+    },
+    {
+      "id": "N-21cc44b7-09",
+      "kind": "row",
+      "row": "hoard @T10",
+      "unit": "mean",
+      "better_is": "higher",
+      "champion": 0.6216,
+      "branch": 0.731,
+      "delta": 0.1094,
+      "ci95": [
+        0.0946,
+        0.1242
+      ],
+      "mde": 0.0211,
+      "verdict": "better",
+      "series": "output.hoard_by_turn",
+      "turn": 10,
+      "say": "hoard @T10: 0.62 -> 0.73, a change of +0.11 (95% interval on the change +0.09 to +0.12; higher is better)",
+      "text": "hoard @T10: 0.62 -> 0.73, a change of +0.11 (95% interval on the change +0.09 to +0.12; higher is better); read better"
+    },
+    {
+      "id": "N-21cc44b7-10",
+      "kind": "row",
+      "row": "hoard @T6",
+      "unit": "mean",
+      "better_is": "higher",
+      "champion": 0.0466,
+      "branch": 0.0561,
+      "delta": 0.0095,
+      "ci95": [
+        0.006,
+        0.013
+      ],
+      "mde": 0.005,
+      "verdict": "better",
+      "series": "output.hoard_by_turn",
+      "turn": 6,
+      "say": "hoard @T6: 0.05 -> 0.06, a change of +0.01 (95% interval on the change +0.01 to +0.01; higher is better)",
+      "text": "hoard @T6: 0.05 -> 0.06, a change of +0.01 (95% interval on the change +0.01 to +0.01; higher is better); read better"
+    },
+    {
+      "id": "N-21cc44b7-11",
+      "kind": "row",
+      "row": "damage @T10",
+      "unit": "mean",
+      "better_is": "higher",
+      "champion": 172.5196,
+      "branch": 163.7789,
+      "delta": -8.7407,
+      "ci95": [
+        -14.2221,
+        -3.2593
+      ],
+      "mde": 7.835,
+      "verdict": "worse",
+      "series": "output.damage_by_turn",
+      "turn": 10,
+      "say": "damage @T10: 172.52 -> 163.78, a change of -8.74 (95% interval on the change -14.22 to -3.26; higher is better)",
+      "text": "damage @T10: 172.52 -> 163.78, a change of -8.74 (95% interval on the change -14.22 to -3.26; higher is better); read worse"
+    },
+    {
+      "id": "N-21cc44b7-12",
+      "kind": "row",
+      "row": "killed by T6",
+      "unit": "rate",
+      "better_is": "higher",
+      "champion": 0.2197,
+      "branch": 0.2555,
+      "delta": 0.0358,
+      "ci95": [
+        0.0304,
+        0.0412
+      ],
+      "mde": 0.0077,
+      "verdict": "better",
+      "series": "output.kill_by_turn",
+      "turn": 6,
+      "say": "killed by T6: 22.0% -> 25.6%, a change of +3.6 pts (95% interval on the change +3.0 pts to +4.1 pts; higher is better)",
+      "text": "killed by T6: 22.0% -> 25.6%, a change of +3.6 pts (95% interval on the change +3.0 pts to +4.1 pts; higher is better); read better"
+    },
+    {
+      "id": "N-21cc44b7-13",
+      "kind": "row",
+      "row": "killed by T10",
+      "unit": "rate",
+      "better_is": "higher",
+      "champion": 0.9621,
+      "branch": 0.9743,
+      "delta": 0.0122,
+      "ci95": [
+        0.0098,
+        0.0146
+      ],
+      "mde": 0.0034,
+      "verdict": "better",
+      "series": "output.kill_by_turn",
+      "turn": 10,
+      "say": "killed by T10: 96.2% -> 97.4%, a change of +1.2 pts (95% interval on the change +1.0 pts to +1.5 pts; higher is better)",
+      "text": "killed by T10: 96.2% -> 97.4%, a change of +1.2 pts (95% interval on the change +1.0 pts to +1.5 pts; higher is better); read better"
+    },
+    {
+      "id": "N-21cc44b7-14",
+      "kind": "row",
+      "row": "extra cards by T8",
+      "unit": "mean",
+      "better_is": "higher",
+      "champion": 5.4011,
+      "branch": 5.554,
+      "delta": 0.1529,
+      "ci95": [
+        0.0628,
+        0.243
+      ],
+      "mde": 0.1288,
+      "verdict": "better",
+      "series": "steam.extra_cards_by_turn",
+      "turn": 8,
+      "say": "extra cards by T8: 5.40 -> 5.55, a change of +0.15 (95% interval on the change +0.06 to +0.24; higher is better)",
+      "text": "extra cards by T8: 5.40 -> 5.55, a change of +0.15 (95% interval on the change +0.06 to +0.24; higher is better); read better"
+    },
+    {
+      "id": "N-21cc44b7-15",
+      "kind": "no_call",
+      "rows": [
+        "mulliganed"
+      ],
+      "text": "smaller than this run can resolve (not the same as no change): mulliganed"
+    },
+    {
+      "id": "N-21cc44b7-16",
+      "kind": "sets_up",
+      "win": "killed by T7",
+      "turn": 7,
+      "champion": {
+        "cleared": {
+          "ci95": [
+            0.9297,
+            0.9461
+          ],
+          "n": 3280,
+          "rate": 0.9384
+        },
+        "missed": {
+          "ci95": [
+            0.3456,
+            0.3685
+          ],
+          "n": 6720,
+          "rate": 0.357
+        }
+      },
+      "branch": {
+        "cleared": {
+          "ci95": [
+            0.9219,
+            0.9378
+          ],
+          "n": 3929,
+          "rate": 0.9303
+        },
+        "missed": {
+          "ci95": [
+            0.3635,
+            0.3878
+          ],
+          "n": 6071,
+          "rate": 0.3756
+        }
+      },
+      "text": "the deck's gate and killed by T7: when cleared 93.8% -> 93.0%, when missed 35.7% -> 37.6%; games that cleared it 3280 -> 3929 of 10000. Two kinds of game, not an effect"
+    },
+    {
+      "id": "N-21cc44b7-17",
+      "kind": "sets_up",
+      "win": "gate.commander_lethal_by_turn@8",
+      "turn": 8,
+      "champion": {
+        "cleared": {
+          "ci95": [
+            0.9988,
+            1.0
+          ],
+          "n": 3280,
+          "rate": 1.0
+        },
+        "missed": {
+          "ci95": [
+            0.3867,
+            0.4101
+          ],
+          "n": 6720,
+          "rate": 0.3984
+        }
+      },
+      "branch": {
+        "cleared": {
+          "ci95": [
+            0.999,
+            1.0
+          ],
+          "n": 3929,
+          "rate": 1.0
+        },
+        "missed": {
+          "ci95": [
+            0.4346,
+            0.4596
+          ],
+          "n": 6071,
+          "rate": 0.447
+        }
+      },
+      "text": "the deck's gate and gate.commander_lethal_by_turn@8: when cleared 100.0% -> 100.0%, when missed 39.8% -> 44.7%; games that cleared it 3280 -> 3929 of 10000. Two kinds of game, not an effect"
+    },
+    {
+      "id": "N-21cc44b7-18",
+      "kind": "sets_up",
+      "win": "killed by T8",
+      "turn": 8,
+      "champion": {
+        "cleared": {
+          "ci95": [
+            0.9956,
+            0.999
+          ],
+          "n": 3280,
+          "rate": 0.9979
+        },
+        "missed": {
+          "ci95": [
+            0.7047,
+            0.7263
+          ],
+          "n": 6720,
+          "rate": 0.7156
+        }
+      },
+      "branch": {
+        "cleared": {
+          "ci95": [
+            0.995,
+            0.9984
+          ],
+          "n": 3929,
+          "rate": 0.9972
+        },
+        "missed": {
+          "ci95": [
+            0.7316,
+            0.7536
+          ],
+          "n": 6071,
+          "rate": 0.7427
+        }
+      },
+      "text": "the deck's gate and killed by T8: when cleared 99.8% -> 99.7%, when missed 71.6% -> 74.3%; games that cleared it 3280 -> 3929 of 10000. Two kinds of game, not an effect"
+    },
+    {
+      "id": "N-21cc44b7-19",
+      "kind": "sets_up",
+      "win": "killed by T10",
+      "turn": 10,
+      "champion": {
+        "cleared": {
+          "ci95": [
+            0.9988,
+            1.0
+          ],
+          "n": 3280,
+          "rate": 1.0
+        },
+        "missed": {
+          "ci95": [
+            0.9378,
+            0.9489
+          ],
+          "n": 6720,
+          "rate": 0.9436
+        }
+      },
+      "branch": {
+        "cleared": {
+          "ci95": [
+            0.999,
+            1.0
+          ],
+          "n": 3929,
+          "rate": 1.0
+        },
+        "missed": {
+          "ci95": [
+            0.9523,
+            0.9624
+          ],
+          "n": 6071,
+          "rate": 0.9577
+        }
+      },
+      "text": "the deck's gate and killed by T10: when cleared 100.0% -> 100.0%, when missed 94.4% -> 95.8%; games that cleared it 3280 -> 3929 of 10000. Two kinds of game, not an effect"
+    },
+    {
+      "id": "N-21cc44b7-20",
+      "kind": "coverage",
+      "named": 6,
+      "seen": 6,
+      "dark": [],
+      "invisible": [],
+      "partial": [],
+      "text": "the goldfish sees 6 of 6 cards that moved (partly: none); dark (a channel is off): none; invisible: none"
+    },
+    {
+      "id": "N-21cc44b7-21",
+      "kind": "blind_spot",
+      "cards": [
+        "Kogla and Yidaro"
+      ],
+      "class": "draw",
+      "text": "Kogla and Yidaro: this card's draw is not one of the shapes the model reads — see `meta.draw_not_modelled` for what it does instead"
+    },
+    {
+      "id": "N-21cc44b7-22",
+      "kind": "blind_spot",
+      "cards": [
+        "Kogla and Yidaro"
+      ],
+      "class": "removal",
+      "text": "Kogla and Yidaro: the goldfish has no opponents, so a removal spell has nothing to remove and reads as a dead card"
+    },
+    {
+      "id": "N-21cc44b7-23",
+      "kind": "swaps",
+      "count": 3,
+      "pairs": [
+        "Kogla and Yidaro -> Birds of Paradise",
+        "Quartzwood Crasher -> Delighted Halfling",
+        "Crested Herdcaller -> Utopia Sprawl"
+      ],
+      "text": "3 swaps: Kogla and Yidaro -> Birds of Paradise; Quartzwood Crasher -> Delighted Halfling; Crested Herdcaller -> Utopia Sprawl"
+    },
+    {
+      "id": "N-21cc44b7-24",
+      "kind": "pile",
+      "size": 9,
+      "by_verdict": {
+        "situational": 9
+      },
+      "text": "the pile: 9 cards (9 situational)"
+    }
+  ],
+  "findings_sha256": "b87d8d071752956e02665deaa29b6846ec36d6a588e97645b3ec18cb96de1d33",
+  "state": "no prose"
+}

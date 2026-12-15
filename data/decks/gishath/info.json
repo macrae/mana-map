@@ -46,8 +46,8 @@
       "proposal": null,
       "base_version": 7,
       "size": 100,
-      "add": 0,
-      "out": 0,
+      "add": 3,
+      "out": 3,
       "cards": [
         {
           "name": "Akroma's Will",
@@ -72,6 +72,10 @@
         {
           "name": "Berserkers' Onslaught",
           "is_new": false
+        },
+        {
+          "name": "Birds of Paradise",
+          "is_new": true
         },
         {
           "name": "Blasphemous Act",
@@ -134,12 +138,12 @@
           "is_new": false
         },
         {
-          "name": "Crested Herdcaller",
+          "name": "Curious Altisaur",
           "is_new": false
         },
         {
-          "name": "Curious Altisaur",
-          "is_new": false
+          "name": "Delighted Halfling",
+          "is_new": true
         },
         {
           "name": "Devil Dinosaur",
@@ -258,10 +262,6 @@
           "is_new": false
         },
         {
-          "name": "Kogla and Yidaro",
-          "is_new": false
-        },
-        {
           "name": "Mana Confluence",
           "is_new": false
         },
@@ -311,10 +311,6 @@
         },
         {
           "name": "Prismatic Vista",
-          "is_new": false
-        },
-        {
-          "name": "Quartzwood Crasher",
           "is_new": false
         },
         {
@@ -414,6 +410,10 @@
           "is_new": false
         },
         {
+          "name": "Utopia Sprawl",
+          "is_new": true
+        },
+        {
           "name": "Vaultborn Tyrant",
           "is_new": false
         },
@@ -434,7 +434,7 @@
           "is_new": false
         }
       ],
-      "has_cards": false,
+      "has_cards": true,
       "hypothesis": "Gishath out a turn sooner: more stacking cost reducers and cheap mana raise the gate (Gishath out by T5), keeping the Dinosaur board he arrives onto.",
       "hypothesis_is_null": false,
       "stage": "dev",
@@ -578,7 +578,85 @@
         }
       },
       "overrides": [],
-      "open_slots": []
+      "open_slots": [],
+      "verdict": {
+        "state": "profile only",
+        "word": "profile only",
+        "rose": 9,
+        "fell": 1,
+        "no_call": 2
+      },
+      "measured": true,
+      "blind_spots": [
+        "Kogla and Yidaro"
+      ],
+      "impact": {
+        "state": "profile only",
+        "rose": [
+          "hoard @T10",
+          "hoard @T6",
+          "board power @T6",
+          "killed by T6",
+          "killed by T10",
+          "stall, 2 in a row",
+          "extra cards by T8",
+          "interaction affordable @T6",
+          "hand can act by T3"
+        ],
+        "fell": [
+          "damage @T10"
+        ],
+        "headline": [
+          {
+            "measure": "damage @T10",
+            "delta": -8.7407,
+            "ci95_diff": [
+              -14.2221,
+              -3.2593
+            ],
+            "mde": 7.835,
+            "verdict": "worse",
+            "unit": "mean",
+            "better_is": "higher"
+          },
+          {
+            "measure": "killed by T10",
+            "delta": 0.0122,
+            "ci95_diff": [
+              0.0098,
+              0.0146
+            ],
+            "mde": 0.0034,
+            "verdict": "better",
+            "unit": "rate",
+            "better_is": "higher"
+          },
+          {
+            "measure": "board power @T6",
+            "delta": 0.9025,
+            "ci95_diff": [
+              0.6933,
+              1.1117
+            ],
+            "mde": 0.2991,
+            "verdict": "better",
+            "unit": "mean",
+            "better_is": "higher"
+          },
+          {
+            "measure": "extra cards by T8",
+            "delta": 0.1529,
+            "ci95_diff": [
+              0.0628,
+              0.243
+            ],
+            "mde": 0.1288,
+            "verdict": "better",
+            "unit": "mean",
+            "better_is": "higher"
+          }
+        ]
+      }
     },
     {
       "name": "chimil-v1",
@@ -4942,6 +5020,8 @@
     "DeckCheck copy is V6, sleeved is V7 — `manamap pilot deck-export gishath --format moxfield`, paste it on DeckCheck, then `manamap pilot deck-link gishath deckcheck <url>`",
     "DTI (2026-11-06) describes an older list — scan on DeckCheck, then `manamap pilot deckcheck gishath --write`",
     "1 logged game(s) not yet debriefed (003) — `/debrief gishath`",
+    "branch `speed-v1`: 3 unproven add(s) under the current harness — `manamap pilot forge-cast-check gishath --branch speed-v1 --adds --write` — the Forge probe for cards the goldfish cannot see",
+    "branch `speed-v1` has no study — `manamap pilot study gishath new \"<question>\" --branch speed-v1`, then add the agents' answers, call, install",
     "study 020 is open: cascade and discover in Gishath — pilot after Oliver's Gruul cascade d — `manamap pilot study gishath call 020 …`, then `install`",
     "diagnosis.json describes an older list — `/diagnose-deck gishath`",
     "open questions routed: diagnose ×3, goldfish ×3, parser ×1, research-strategy ×2, resolve-stack ×10"
