@@ -445,6 +445,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
     costed_sac_engines = []
     power_sac_draws = []          # Tom, Bert, and William; Greater Good (2026-12-14)
     power_sac_drawn = 0           # cards they drew
+    power_sac_drained = 0         # life Jarad drained
     blood_arrival_types = []
     paid_arrival_engines = []
     blood_arrival_used = [False]   # once each turn; a list so the door can set it
@@ -1216,7 +1217,8 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
         if not info:
             return 0
         n = len(hand) if info["scales"] == "hand" else (
-            yard_spells if info["scales"] == "yard_spells" else 0)
+            yard_spells if info["scales"] == "yard_spells" else
+            len(yard_creatures) if info["scales"] == "yard_creatures" else 0)
         if transient and info["prowess"]:
             n += noncreature_casts_this_turn
         return n
@@ -7187,24 +7189,26 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             # discard pitches spare lands, then the most expensive card, which feeds her yard.
             if (commander_recursion and commander_turn is not None and model_sacrifice
                     and model_draw and power_sac_draws):
-                for _ps in power_sac_draws:
-                    _best = None
+                # drains before draws, as the costed loop does
+                for _ps in sorted(power_sac_draws, key=lambda e: e.get("effect") != "drain"):
+                    _best, _best_p = None, 0
                     for _i, _e in enumerate(battlefield):
                         _c = _e[12].get("card") if len(_e) > 12 and _e[12] else None
                         if _e[4] or _c is None or _c.get("is_commander"):
                             continue
                         if _ps["another"] and _c["name"] == _ps["name"]:
                             continue
-                        if _c.get("cmc", 99) > experience + 1 or _e[0] < _ps["discard"] + 2:
+                        _p_ = _e[0] + _read_power(_e, True)   # what it reads counts
+                        if _c.get("cmc", 99) > experience + 1 or _p_ < _ps["discard"] + 2:
                             continue
-                        if _best is None or _e[0] > battlefield[_best][0]:
-                            _best = _i
+                        if _best is None or _p_ > _best_p:
+                            _best, _best_p = _i, _p_
                     if _best is None or pool < _ps["cost"] \
                             or not spend(_ps["cost"], list(_ps["pips"])):
                         continue
                     _sac_e = battlefield[_best]
                     _card = _sac_e[12]["card"]
-                    _pw = _sac_e[0]
+                    _pw = _best_p
                     del battlefield[_best]
                     del creature_types[_best]
                     del creature_flying[_best]
@@ -7213,10 +7217,16 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                     sacrifices += 1
                     own_deaths["sacs"] += 1
                     _deaths_after_combat(1, is_token=False)
-                    _n0 = len(hand)
-                    draw_n(_pw)
-                    power_sac_drawn += len(hand) - _n0
-                    discard_n(_ps["discard"])
+                    if _ps.get("effect") == "drain":
+                        # Jarad: each opponent loses the body's power, off the same number the
+                        # costed loop's drains come off (one seat at 40).
+                        etb_by["life"] += _pw
+                        power_sac_drained += _pw
+                    else:
+                        _n0 = len(hand)
+                        draw_n(_pw)
+                        power_sac_drawn += len(hand) - _n0
+                        discard_n(_ps["discard"])
             # MEREN'S HALF OF THE OUTLET (2026-11-06): one non-token fodder creature, the
             # smallest body, after combat, so the end step has something to return. Its death
             # pays every death payoff (nontoken ones included) and an experience counter.
@@ -8820,6 +8830,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             "dies_back_returns": dies_back_returns,
             "sac_life_paid": sac_life_paid,
             "power_sac_drawn": power_sac_drawn,
+            "power_sac_drained": power_sac_drained,
             "draw_life_paid": draw_life_paid,
             "recursion_to_hand": recursion_to_hand,
             "prepared_regrown": prepared_regrown,

@@ -176,6 +176,17 @@ spare lands, then the most expensive card, which feeds her yard (`power_sac_draw
 an artifact when it dies is not read: the outlet simply stays (the card does too). On left-v1 in
 Ghoulcaller Gisa's slot: extra cards by T8 4.32 -> 4.86, games with 0-1 extra 39.0% -> 35.7%.
 
+**Jarad, both halves** (2026-12-14, the pilot: "if we can drop Jarad with no impact, the goldfish
+probably isn't modeling him correctly"). It was not: Jarad read as a 2/2 costed outlet. HIS SIZE:
+"+1/+1 for each creature card in your graveyard" is `power_scales: "yard_creatures"`, the graveyard
+Meren's declaration keeps (sweep: 12 corpus creatures, Fiend Artisan among them, which read as a
+1/1 in left-v1; a two-faced card is not read, the Bloodsworn Squire match being its back face). HIS
+DRAIN: "Sacrifice another creature: Each opponent loses life equal to the sacrificed creature's
+power" (the corpus's only one) is the power sacrifice above with `effect: "drain"`, spent before
+the draws, the body's power read with what it reads (`power_sac_drained`). On left-v1: killed by T8
+67.6% -> 70.0% (mostly Fiend Artisan's size); Jarad drains in about one game in six and is worth
+1.3 damage by T10; the kill rows do not move on him alone.
+
 **Drains it did not read** (2026-12-14, found screening Meren's curve-v1 pool). An entry drain
 on "target opponent" reads like "each opponent" (one seat is measured either way: Vampire
 Sovereign, Highway Robber, nine in the corpus). Gray Merchant drains by devotion to that colour,

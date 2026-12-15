@@ -1931,16 +1931,31 @@ _POWER_SAC_DRAW_RE = re.compile(
     r"equal to the sacrificed creature's power(?:, then discard (a|one|two|three) cards?)?\.", re.I)
 
 
+#: AND THE ONE THAT DRAINS IT (2026-12-14, Jarad, Golgari Lich Lord, the corpus's only one):
+#: "{1}{B}{G}, Sacrifice another creature: Each opponent loses life equal to the sacrificed
+#: creature's power." Spent by the same policy, with a drain in place of a draw.
+_POWER_SAC_DRAIN_RE = re.compile(
+    r"(?:^|\n|[.)\"]\s)((?:\{[0-9WUBRGC]\})*)(?:, )?sacrifice (another|a) creature: each opponent "
+    r"loses life equal to the sacrificed creature's power\.", re.I)
+
+
 def power_sac_draw_profile(card):
-    """{cost, pips, discard, another} for a repeatable sacrifice that draws the body's power."""
-    m = _POWER_SAC_DRAW_RE.search(card.get("oracle_text", "") or "")
+    """{cost, pips, discard, another, effect} for a repeatable sacrifice paid in the body's
+    power: `effect` "draw" (Tom, Bert, and William) or "drain" (Jarad)."""
+    text = card.get("oracle_text", "") or ""
+    m = _POWER_SAC_DRAW_RE.search(text)
+    effect = "draw"
+    if not m:
+        m, effect = _POWER_SAC_DRAIN_RE.search(text), "drain"
     if not m:
         return None
     syms = re.findall(r"\{([0-9WUBRGC])\}", m.group(1) or "")
     return {"cost": sum(int(x) if x.isdigit() else 1 for x in syms),
             "pips": tuple(frozenset({x}) for x in syms if not x.isdigit() and x != "C"),
-            "discard": _NUMBER_WORDS.get((m.group(3) or "").lower(), 0),
-            "another": m.group(2).lower() == "another"}
+            "discard": (_NUMBER_WORDS.get((m.group(3) or "").lower(), 0)
+                        if effect == "draw" else 0),
+            "another": m.group(2).lower() == "another",
+            "effect": effect}
 
 
 #: A BLOOD WHEN ONE OF A TYPE ARRIVES (2026-11-24, Anje: "Whenever Anje and/or one or more other
@@ -4600,7 +4615,8 @@ def drain_profile(card):
                 out["gain_team_counters"], out["gain_self_counter"])):
         # A card that plainly drains but through an event this model has none
         # of. Death triggers are the big class: nothing dies here.
-        if re.search(r"each opponent loses|target opponent loses", text, re.I):
+        if re.search(r"each opponent loses|target opponent loses", text, re.I) \
+                and (power_sac_draw_profile(card) or {}).get("effect") != "drain":
             out["unmodelled"] = card.get("name")
     return out
 
@@ -5328,6 +5344,14 @@ _POWER_HAND_RE = re.compile(
     r"power (?:and toughness are each|is) equal to the number of cards in your hand", re.I)
 _POWER_YARD_SPELLS_RE = re.compile(
     r"gets \+1/\+0 for each instant and sorcery card in your graveyard", re.I)
+#: THE GRAVEYARD'S CREATURE CARDS (2026-12-14, the pilot: "Jarad... can get big pretty quick with
+#: the right milling/discard"). Sweep: 12 corpus creatures (Jarad, Fiend Artisan, Revenant,
+#: Boneyard Wurm, Splinterfright, Wight of the Reliquary ...); a two-faced card is not read (the
+#: match on Bloodsworn Squire is its back face).
+_POWER_YARD_CREATURES_RE = re.compile(
+    r"gets \+1/\+1 for each creature card in your graveyard"
+    r"|(?:power and toughness are each|power is) equal to the number of creature cards in your "
+    r"graveyard", re.I)
 _PROWESS_RE = re.compile(_KEYWORD_NOT_GRANTED + r"\bprowess\b", re.I)
 _VIGILANCE_RE = re.compile(_KEYWORD_NOT_GRANTED + r"\bvigilance\b", re.I)
 #: Its own trample (2026-12-13), read only where something blocks: a stress test's chump.
@@ -5341,6 +5365,8 @@ def power_scales(card):
         return "hand"
     if _POWER_YARD_SPELLS_RE.search(text):
         return "yard_spells"
+    if _POWER_YARD_CREATURES_RE.search(text) and " // " not in (card.get("name") or ""):
+        return "yard_creatures"
     return None
 
 
