@@ -16,14 +16,8 @@
     "complete": 18,
     "of": 19,
     "stale": [],
-    "older_model": [
-      "goldfish",
-      "mana",
-      "benchmark"
-    ],
-    "invalid": [
-      "diagnosis.json"
-    ],
+    "older_model": [],
+    "invalid": [],
     "verified": true,
     "missing": [
       "brief"
@@ -4242,7 +4236,7 @@
       ],
       "n": 7541
     },
-    "stale_model": true,
+    "stale_model": false,
     "stale_list": false
   },
   "diagnostic": {
@@ -5022,7 +5016,7 @@
     }
   },
   "diagnosis": {
-    "verdict": "v2.0.0 functions. Lands, draw, interaction and protection all read at or above target, and the table-draw engine lands in 0.906 of games. What limits it is conversion: win-condition access reaches 0.57 by turn six, but Approach is first cast by turn six in only 0.227 of games, and the median goldfish win is turn 9. Every structural fix tried here reads as a trade, not an upgrade. The only candidate is Tundra for an Island, which weakly dominates the Island and is worth about one white source. Otherwise the right call is no change until v2.0.0 has been played.",
+    "verdict": "v2.0.0 functions and wins: the gate (Heliod out and flipped) reads 0.754 [0.746, 0.762], and logs 003 and 004 were both wins on Approach. Two things limit it. The list sits at floor 4 on today's ladder because Displacer Kitten became a Game Changer, against the pilot's Clash. Under that, the board route sets up in 0.117 of gate-cleared games, and the non-Approach kills are thin. Sensei's Divining Top no longer pays for its slot on the corrected model; Tundra there is a clean step.",
     "skeptic": "pass",
     "stale": false
   },
@@ -5085,27 +5079,27 @@
     },
     {
       "from": "diagnosis",
-      "question": "Does Faerie Mastermind + Smothering Tithe + Clever Impersonator loop (Spellbook: near-infinite mana and draw for all players), and does it stay inside the pilot's bracket-3 posture?",
-      "settled_by": "resolve-stack"
+      "question": "Which card takes Displacer Kitten's slot: Consecrated Sphinx (draw and a blocker) or Alandra, Sky Dreamer (the board route)? clash-v1 holds both in its pile.",
+      "settled_by": "research-strategy"
     },
     {
       "from": "diagnosis",
-      "question": "Does Teferi, Time Raveler + Displacer Kitten + Sol Ring produce infinite draw here, and does it find Approach without decking us?",
-      "settled_by": "resolve-stack"
-    },
-    {
-      "from": "diagnosis",
-      "question": "Re-declare the blocker target in goldfish_targets.json for v2.0.0, with Bard, King of Dale and Clever Impersonator in, and the Kefnet and old-run language out.",
+      "question": "Model Displacer Kitten's ability in the goldfish, or read its cut from the strategist alone.",
       "settled_by": "goldfish"
     },
     {
       "from": "diagnosis",
-      "question": "Re-declare 'Heliod plus the mana to flip him' without the rock component, since heliod_window flips him by turn six in 0.87 of games.",
+      "question": "Re-declare the blocker target in goldfish_targets.json with Bard, King of Dale and Clever Impersonator in, and the Kefnet and old-run language out.",
       "settled_by": "goldfish"
     },
     {
       "from": "diagnosis",
-      "question": "With Heliod flipped and treasure up, what does the second Approach actually cost? This is the open question from log 002; stack 002 resolves it at full price.",
+      "question": "Does Faerie Mastermind + Smothering Tithe + Clever Impersonator loop here, and does Gleaming Splendor + Smothering Tithe + Bard, King of Dale?",
+      "settled_by": "resolve-stack"
+    },
+    {
+      "from": "diagnosis",
+      "question": "With Heliod flipped, what does the second Approach cost?",
       "settled_by": "resolve-stack"
     },
     {
@@ -5289,12 +5283,10 @@
     ]
   },
   "next": [
-    "1 artifact(s) fail their own gate (diagnosis.json) — `deck-status heliod` names them; fix before anything else reads them",
-    "measured under an older simulator: goldfish, mana, benchmark — the figures were right when taken; `manamap pilot regen --slug heliod` re-reads them when you want, never on its own",
     "2 logged game(s) not yet debriefed (003, 004) — `/debrief heliod`",
     "branch `clash-v1` has no study — `manamap pilot study heliod new \"<question>\" --branch clash-v1`, then add the agents' answers, call, install",
     "study 012 is open: Heliod shouldn't only do the Approach thing — what other engines fit:  — `manamap pilot study heliod call 012 …`, then `install`",
-    "open questions routed: diagnose ×2, goldfish ×3, parser ×2, research-strategy ×1, resolve-stack ×9",
+    "open questions routed: diagnose ×2, goldfish ×3, parser ×2, research-strategy ×2, resolve-stack ×8",
     "bracket floor 4 exceeds target 3 — `bracket-check heliod` names the drivers"
   ],
   "_note": "Written by `deck-info --write`. The version block is deliberately absent: it is a git walk, and a committed copy is one commit behind forever. The deck page reads versions.json instead."
