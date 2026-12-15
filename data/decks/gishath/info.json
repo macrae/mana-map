@@ -46,8 +46,8 @@
       "proposal": null,
       "base_version": 7,
       "size": 100,
-      "add": 0,
-      "out": 0,
+      "add": 1,
+      "out": 1,
       "cards": [
         {
           "name": "Akroma's Will",
@@ -346,10 +346,6 @@
           "is_new": false
         },
         {
-          "name": "Rydia's Return",
-          "is_new": false
-        },
-        {
           "name": "Secluded Courtyard",
           "is_new": false
         },
@@ -402,6 +398,10 @@
           "is_new": false
         },
         {
+          "name": "Tribute to the World Tree",
+          "is_new": true
+        },
+        {
           "name": "Trumpeting Carnosaur",
           "is_new": false
         },
@@ -434,7 +434,7 @@
           "is_new": false
         }
       ],
-      "has_cards": false,
+      "has_cards": true,
       "hypothesis": "More discover, and discover that Gishath's reveal fires, turns each connect and each turn into free spells: more cards gained and a bigger board by T8 without slowing the gate (Gishath out by T5).",
       "hypothesis_is_null": false,
       "stage": "dev",
@@ -533,7 +533,82 @@
         }
       },
       "overrides": [],
-      "open_slots": []
+      "open_slots": [],
+      "verdict": {
+        "state": "profile only",
+        "word": "profile only",
+        "rose": 6,
+        "fell": 3,
+        "no_call": 3
+      },
+      "measured": true,
+      "blind_spots": null,
+      "impact": {
+        "state": "profile only",
+        "rose": [
+          "damage @T10",
+          "board power @T6",
+          "stall, 2 in a row",
+          "missed drop by T5",
+          "extra cards by T8",
+          "hand can act by T3"
+        ],
+        "fell": [
+          "hoard @T10",
+          "hoard @T6",
+          "killed by T6"
+        ],
+        "headline": [
+          {
+            "measure": "damage @T10",
+            "delta": 27.9996,
+            "ci95_diff": [
+              22.5843,
+              33.4149
+            ],
+            "mde": 7.7405,
+            "verdict": "better",
+            "unit": "mean",
+            "better_is": "higher"
+          },
+          {
+            "measure": "killed by T10",
+            "delta": 0.0019,
+            "ci95_diff": [
+              0.0005,
+              0.0033
+            ],
+            "mde": 0.002,
+            "verdict": "noise",
+            "unit": "rate",
+            "better_is": "higher"
+          },
+          {
+            "measure": "board power @T6",
+            "delta": 0.158,
+            "ci95_diff": [
+              0.0814,
+              0.2346
+            ],
+            "mde": 0.1095,
+            "verdict": "better",
+            "unit": "mean",
+            "better_is": "higher"
+          },
+          {
+            "measure": "extra cards by T8",
+            "delta": 2.3333,
+            "ci95_diff": [
+              2.1956,
+              2.471
+            ],
+            "mde": 0.1969,
+            "verdict": "better",
+            "unit": "mean",
+            "better_is": "higher"
+          }
+        ]
+      }
     },
     {
       "name": "speed-v1",
@@ -5519,6 +5594,8 @@
     "DeckCheck copy is V6, sleeved is V7 — `manamap pilot deck-export gishath --format moxfield`, paste it on DeckCheck, then `manamap pilot deck-link gishath deckcheck <url>`",
     "DTI (2026-11-06) describes an older list — scan on DeckCheck, then `manamap pilot deckcheck gishath --write`",
     "1 logged game(s) not yet debriefed (003) — `/debrief gishath`",
+    "branch `discover-v2`: 1 unproven add(s) under the current harness — `manamap pilot forge-cast-check gishath --branch discover-v2 --adds --write` — the Forge probe for cards the goldfish cannot see",
+    "branch `discover-v2` has no study — `manamap pilot study gishath new \"<question>\" --branch discover-v2`, then add the agents' answers, call, install",
     "branch `speed-v1`: 3 unproven add(s) under the current harness — `manamap pilot forge-cast-check gishath --branch speed-v1 --adds --write` — the Forge probe for cards the goldfish cannot see",
     "branch `speed-v1` has no study — `manamap pilot study gishath new \"<question>\" --branch speed-v1`, then add the agents' answers, call, install",
     "study 020 is open: cascade and discover in Gishath — pilot after Oliver's Gruul cascade d — `manamap pilot study gishath call 020 …`, then `install`",

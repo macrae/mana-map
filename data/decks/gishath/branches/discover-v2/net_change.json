@@ -1,0 +1,4329 @@
+{
+ "blind_spots": [],
+ "branch": "discover-v2",
+ "changes": {
+  "count": 1,
+  "counts": {
+   "in": 1,
+   "out": 1,
+   "rows": 1
+  },
+  "diff": {
+   "base_names": 96,
+   "base_size": 100,
+   "changed": [],
+   "counts": {
+    "in": 1,
+    "in_copies": 1,
+    "lands_in": 0,
+    "lands_out": 0,
+    "out": 1,
+    "out_copies": 1,
+    "spells_in": 1,
+    "spells_out": 1
+   },
+   "in": [
+    {
+     "cmc": 3,
+     "copies": 1,
+     "kind": "spell",
+     "name": "Tribute to the World Tree",
+     "pair": "Rydia's Return",
+     "type_line": "Enchantment",
+     "why": "The pilot (2026-12-15): yes, stage Tribute to the World Tree for Rydia's Return. It draws on every 3+-power creature that enters, so each Dinosaur Gishath reveals pays a card; the judge's one 'better' in the discover hunt."
+    }
+   ],
+   "names": 96,
+   "out": [
+    {
+     "cmc": 5,
+     "copies": 1,
+     "kind": "spell",
+     "name": "Rydia's Return",
+     "pair": "Tribute to the World Tree",
+     "type_line": "Sorcery",
+     "why": "The pilot (2026-12-15): yes, stage Tribute to the World Tree for Rydia's Return. It draws on every 3+-power creature that enters, so each Dinosaur Gishath reveals pays a card; the judge's one 'better' in the discover hunt."
+    }
+   ],
+   "size": 100,
+   "unexplained": {
+    "in": 0,
+    "out": 0
+   }
+  },
+  "lands": [],
+  "opened": "2026-12-15",
+  "spells": [
+   {
+    "at": "2026-12-15",
+    "in": "Tribute to the World Tree",
+    "out": "Rydia's Return",
+    "why": "The pilot (2026-12-15): yes, stage Tribute to the World Tree for Rydia's Return. It draws on every 3+-power creature that enters, so each Dinosaur Gishath reveals pays a card; the judge's one 'better' in the discover hunt."
+   }
+  ],
+  "staged_count": 1,
+  "why": "The pilot (2026-12-15): run a Discover pass again; discover is hugely useful and pairs well with Gishath."
+ },
+ "coverage": {
+  "available": true,
+  "dark": [],
+  "invisible": [],
+  "named": 2,
+  "names": [
+   "Tribute to the World Tree",
+   "Rydia's Return"
+  ],
+  "partial": [],
+  "seen": [
+   "Tribute to the World Tree",
+   "Rydia's Return"
+  ],
+  "share": 1.0,
+  "text": "* ONE INSTRUMENT \u2014 the goldfish sees 2 of 2 card(s) in question (seen: Tribute to the World Tree, Rydia's Return). No blockers, no removal, no opponents: the rows are one input, never the call.",
+  "unknown": []
+ },
+ "curves": {
+  "gate.board_four_by_turn": {
+   "branch": [
+    {
+     "ci95": [
+      0.0,
+      0.0004
+     ],
+     "rate": 0.0,
+     "turn": 1
+    },
+    {
+     "ci95": [
+      0.0077,
+      0.0115
+     ],
+     "rate": 0.0094,
+     "turn": 2
+    },
+    {
+     "ci95": [
+      0.1251,
+      0.1384
+     ],
+     "rate": 0.1316,
+     "turn": 3
+    },
+    {
+     "ci95": [
+      0.4084,
+      0.4277
+     ],
+     "rate": 0.418,
+     "turn": 4
+    },
+    {
+     "ci95": [
+      0.7064,
+      0.7241
+     ],
+     "rate": 0.7153,
+     "turn": 5
+    },
+    {
+     "ci95": [
+      0.8663,
+      0.8794
+     ],
+     "rate": 0.873,
+     "turn": 6
+    },
+    {
+     "ci95": [
+      0.9386,
+      0.9477
+     ],
+     "rate": 0.9433,
+     "turn": 7
+    },
+    {
+     "ci95": [
+      0.9682,
+      0.9747
+     ],
+     "rate": 0.9716,
+     "turn": 8
+    },
+    {
+     "ci95": [
+      0.9827,
+      0.9875
+     ],
+     "rate": 0.9853,
+     "turn": 9
+    },
+    {
+     "ci95": [
+      0.9904,
+      0.9938
+     ],
+     "rate": 0.9923,
+     "turn": 10
+    }
+   ],
+   "champion": [
+    {
+     "ci95": [
+      0.0,
+      0.0004
+     ],
+     "rate": 0.0,
+     "turn": 1
+    },
+    {
+     "ci95": [
+      0.0077,
+      0.0115
+     ],
+     "rate": 0.0094,
+     "turn": 2
+    },
+    {
+     "ci95": [
+      0.13,
+      0.1435
+     ],
+     "rate": 0.1366,
+     "turn": 3
+    },
+    {
+     "ci95": [
+      0.4203,
+      0.4397
+     ],
+     "rate": 0.43,
+     "turn": 4
+    },
+    {
+     "ci95": [
+      0.7125,
+      0.7301
+     ],
+     "rate": 0.7214,
+     "turn": 5
+    },
+    {
+     "ci95": [
+      0.8664,
+      0.8795
+     ],
+     "rate": 0.8731,
+     "turn": 6
+    },
+    {
+     "ci95": [
+      0.9344,
+      0.9438
+     ],
+     "rate": 0.9393,
+     "turn": 7
+    },
+    {
+     "ci95": [
+      0.9664,
+      0.9731
+     ],
+     "rate": 0.9699,
+     "turn": 8
+    },
+    {
+     "ci95": [
+      0.9821,
+      0.9869
+     ],
+     "rate": 0.9847,
+     "turn": 9
+    },
+    {
+     "ci95": [
+      0.9902,
+      0.9937
+     ],
+     "rate": 0.9921,
+     "turn": 10
+    }
+   ]
+  },
+  "gate.commander_lethal_by_turn": {
+   "branch": [
+    {
+     "ci95": [
+      0.0,
+      0.0004
+     ],
+     "rate": 0.0,
+     "turn": 1
+    },
+    {
+     "ci95": [
+      0.0,
+      0.0004
+     ],
+     "rate": 0.0,
+     "turn": 2
+    },
+    {
+     "ci95": [
+      0.0,
+      0.0004
+     ],
+     "rate": 0.0,
+     "turn": 3
+    },
+    {
+     "ci95": [
+      0.0022,
+      0.0044
+     ],
+     "rate": 0.0031,
+     "turn": 4
+    },
+    {
+     "ci95": [
+      0.0283,
+      0.0351
+     ],
+     "rate": 0.0315,
+     "turn": 5
+    },
+    {
+     "ci95": [
+      0.1529,
+      0.1673
+     ],
+     "rate": 0.16,
+     "turn": 6
+    },
+    {
+     "ci95": [
+      0.3737,
+      0.3928
+     ],
+     "rate": 0.3832,
+     "turn": 7
+    },
+    {
+     "ci95": [
+      0.5976,
+      0.6167
+     ],
+     "rate": 0.6072,
+     "turn": 8
+    },
+    {
+     "ci95": [
+      0.7645,
+      0.7809
+     ],
+     "rate": 0.7728,
+     "turn": 9
+    },
+    {
+     "ci95": [
+      0.864,
+      0.8771
+     ],
+     "rate": 0.8707,
+     "turn": 10
+    }
+   ],
+   "champion": [
+    {
+     "ci95": [
+      0.0,
+      0.0004
+     ],
+     "rate": 0.0,
+     "turn": 1
+    },
+    {
+     "ci95": [
+      0.0,
+      0.0004
+     ],
+     "rate": 0.0,
+     "turn": 2
+    },
+    {
+     "ci95": [
+      0.0,
+      0.0004
+     ],
+     "rate": 0.0,
+     "turn": 3
+    },
+    {
+     "ci95": [
+      0.0022,
+      0.0044
+     ],
+     "rate": 0.0031,
+     "turn": 4
+    },
+    {
+     "ci95": [
+      0.0284,
+      0.0353
+     ],
+     "rate": 0.0317,
+     "turn": 5
+    },
+    {
+     "ci95": [
+      0.1521,
+      0.1664
+     ],
+     "rate": 0.1591,
+     "turn": 6
+    },
+    {
+     "ci95": [
+      0.369,
+      0.3881
+     ],
+     "rate": 0.3785,
+     "turn": 7
+    },
+    {
+     "ci95": [
+      0.586,
+      0.6053
+     ],
+     "rate": 0.5957,
+     "turn": 8
+    },
+    {
+     "ci95": [
+      0.7495,
+      0.7663
+     ],
+     "rate": 0.758,
+     "turn": 9
+    },
+    {
+     "ci95": [
+      0.8518,
+      0.8655
+     ],
+     "rate": 0.8588,
+     "turn": 10
+    }
+   ]
+  },
+  "gate.commander_out_by_turn": {
+   "branch": [
+    {
+     "ci95": [
+      0.0,
+      0.0004
+     ],
+     "rate": 0.0,
+     "turn": 1
+    },
+    {
+     "ci95": [
+      0.0,
+      0.0004
+     ],
+     "rate": 0.0,
+     "turn": 2
+    },
+    {
+     "ci95": [
+      0.0141,
+      0.0191
+     ],
+     "rate": 0.0164,
+     "turn": 3
+    },
+    {
+     "ci95": [
+      0.1136,
+      0.1263
+     ],
+     "rate": 0.1198,
+     "turn": 4
+    },
+    {
+     "ci95": [
+      0.321,
+      0.3395
+     ],
+     "rate": 0.3302,
+     "turn": 5
+    },
+    {
+     "ci95": [
+      0.5486,
+      0.5681
+     ],
+     "rate": 0.5584,
+     "turn": 6
+    },
+    {
+     "ci95": [
+      0.7296,
+      0.7468
+     ],
+     "rate": 0.7383,
+     "turn": 7
+    },
+    {
+     "ci95": [
+      0.8407,
+      0.8548
+     ],
+     "rate": 0.8479,
+     "turn": 8
+    },
+    {
+     "ci95": [
+      0.9068,
+      0.9179
+     ],
+     "rate": 0.9125,
+     "turn": 9
+    },
+    {
+     "ci95": [
+      0.9446,
+      0.9532
+     ],
+     "rate": 0.9491,
+     "turn": 10
+    }
+   ],
+   "champion": [
+    {
+     "ci95": [
+      0.0,
+      0.0004
+     ],
+     "rate": 0.0,
+     "turn": 1
+    },
+    {
+     "ci95": [
+      0.0,
+      0.0004
+     ],
+     "rate": 0.0,
+     "turn": 2
+    },
+    {
+     "ci95": [
+      0.0141,
+      0.0191
+     ],
+     "rate": 0.0164,
+     "turn": 3
+    },
+    {
+     "ci95": [
+      0.1137,
+      0.1264
+     ],
+     "rate": 0.1199,
+     "turn": 4
+    },
+    {
+     "ci95": [
+      0.3189,
+      0.3373
+     ],
+     "rate": 0.328,
+     "turn": 5
+    },
+    {
+     "ci95": [
+      0.5415,
+      0.561
+     ],
+     "rate": 0.5513,
+     "turn": 6
+    },
+    {
+     "ci95": [
+      0.7162,
+      0.7337
+     ],
+     "rate": 0.725,
+     "turn": 7
+    },
+    {
+     "ci95": [
+      0.8272,
+      0.8418
+     ],
+     "rate": 0.8346,
+     "turn": 8
+    },
+    {
+     "ci95": [
+      0.8967,
+      0.9084
+     ],
+     "rate": 0.9027,
+     "turn": 9
+    },
+    {
+     "ci95": [
+      0.937,
+      0.9462
+     ],
+     "rate": 0.9418,
+     "turn": 10
+    }
+   ]
+  },
+  "gate.mana_ahead_by_turn": {
+   "branch": [
+    {
+     "ci95": [
+      0.0,
+      0.0004
+     ],
+     "rate": 0.0,
+     "turn": 1
+    },
+    {
+     "ci95": [
+      0.1285,
+      0.1419
+     ],
+     "rate": 0.1351,
+     "turn": 2
+    },
+    {
+     "ci95": [
+      0.4333,
+      0.4528
+     ],
+     "rate": 0.443,
+     "turn": 3
+    },
+    {
+     "ci95": [
+      0.5306,
+      0.5502
+     ],
+     "rate": 0.5404,
+     "turn": 4
+    },
+    {
+     "ci95": [
+      0.5983,
+      0.6174
+     ],
+     "rate": 0.6079,
+     "turn": 5
+    },
+    {
+     "ci95": [
+      0.6086,
+      0.6277
+     ],
+     "rate": 0.6182,
+     "turn": 6
+    },
+    {
+     "ci95": [
+      0.6395,
+      0.6582
+     ],
+     "rate": 0.6489,
+     "turn": 7
+    },
+    {
+     "ci95": [
+      0.6668,
+      0.6851
+     ],
+     "rate": 0.676,
+     "turn": 8
+    },
+    {
+     "ci95": [
+      0.6995,
+      0.7173
+     ],
+     "rate": 0.7085,
+     "turn": 9
+    },
+    {
+     "ci95": [
+      0.7468,
+      0.7636
+     ],
+     "rate": 0.7553,
+     "turn": 10
+    }
+   ],
+   "champion": [
+    {
+     "ci95": [
+      0.0,
+      0.0004
+     ],
+     "rate": 0.0,
+     "turn": 1
+    },
+    {
+     "ci95": [
+      0.1285,
+      0.1419
+     ],
+     "rate": 0.1351,
+     "turn": 2
+    },
+    {
+     "ci95": [
+      0.4333,
+      0.4528
+     ],
+     "rate": 0.443,
+     "turn": 3
+    },
+    {
+     "ci95": [
+      0.5297,
+      0.5493
+     ],
+     "rate": 0.5395,
+     "turn": 4
+    },
+    {
+     "ci95": [
+      0.5949,
+      0.614
+     ],
+     "rate": 0.6045,
+     "turn": 5
+    },
+    {
+     "ci95": [
+      0.5985,
+      0.6176
+     ],
+     "rate": 0.6081,
+     "turn": 6
+    },
+    {
+     "ci95": [
+      0.6244,
+      0.6433
+     ],
+     "rate": 0.6339,
+     "turn": 7
+    },
+    {
+     "ci95": [
+      0.6457,
+      0.6644
+     ],
+     "rate": 0.6551,
+     "turn": 8
+    },
+    {
+     "ci95": [
+      0.672,
+      0.6903
+     ],
+     "rate": 0.6812,
+     "turn": 9
+    },
+    {
+     "ci95": [
+      0.7153,
+      0.7328
+     ],
+     "rate": 0.7241,
+     "turn": 10
+    }
+   ]
+  },
+  "output.board_power_by_turn": {
+   "branch": [
+    {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "rate": 0.0,
+     "turn": 1
+    },
+    {
+     "ci95": [
+      0.1889,
+      0.2163
+     ],
+     "rate": 0.2026,
+     "turn": 2
+    },
+    {
+     "ci95": [
+      1.2586,
+      1.3724
+     ],
+     "rate": 1.3155,
+     "turn": 3
+    },
+    {
+     "ci95": [
+      4.5937,
+      4.8737
+     ],
+     "rate": 4.7337,
+     "turn": 4
+    },
+    {
+     "ci95": [
+      11.4931,
+      12.0159
+     ],
+     "rate": 11.7545,
+     "turn": 5
+    },
+    {
+     "ci95": [
+      22.7045,
+      23.5335
+     ],
+     "rate": 23.119,
+     "turn": 6
+    },
+    {
+     "ci95": [
+      37.9336,
+      39.1002
+     ],
+     "rate": 38.5169,
+     "turn": 7
+    },
+    {
+     "ci95": [
+      57.7395,
+      59.3627
+     ],
+     "rate": 58.5511,
+     "turn": 8
+    },
+    {
+     "ci95": [
+      83.8198,
+      86.0658
+     ],
+     "rate": 84.9428,
+     "turn": 9
+    },
+    {
+     "ci95": [
+      117.6879,
+      120.7313
+     ],
+     "rate": 119.2096,
+     "turn": 10
+    }
+   ],
+   "champion": [
+    {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "rate": 0.0,
+     "turn": 1
+    },
+    {
+     "ci95": [
+      0.1889,
+      0.2163
+     ],
+     "rate": 0.2026,
+     "turn": 2
+    },
+    {
+     "ci95": [
+      1.3012,
+      1.4156
+     ],
+     "rate": 1.3584,
+     "turn": 3
+    },
+    {
+     "ci95": [
+      4.6913,
+      4.9715
+     ],
+     "rate": 4.8314,
+     "turn": 4
+    },
+    {
+     "ci95": [
+      11.5256,
+      12.0472
+     ],
+     "rate": 11.7864,
+     "turn": 5
+    },
+    {
+     "ci95": [
+      22.5486,
+      23.3734
+     ],
+     "rate": 22.961,
+     "turn": 6
+    },
+    {
+     "ci95": [
+      37.2464,
+      38.4008
+     ],
+     "rate": 37.8236,
+     "turn": 7
+    },
+    {
+     "ci95": [
+      55.9894,
+      57.5588
+     ],
+     "rate": 56.7741,
+     "turn": 8
+    },
+    {
+     "ci95": [
+      80.0383,
+      82.1589
+     ],
+     "rate": 81.0986,
+     "turn": 9
+    },
+    {
+     "ci95": [
+      110.2381,
+      113.0737
+     ],
+     "rate": 111.6559,
+     "turn": 10
+    }
+   ]
+  },
+  "output.damage_by_turn": {
+   "branch": [
+    {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "rate": 0.0,
+     "turn": 1
+    },
+    {
+     "ci95": [
+      0.0761,
+      0.0919
+     ],
+     "rate": 0.084,
+     "turn": 2
+    },
+    {
+     "ci95": [
+      0.3854,
+      0.4354
+     ],
+     "rate": 0.4104,
+     "turn": 3
+    },
+    {
+     "ci95": [
+      2.3235,
+      2.5055
+     ],
+     "rate": 2.4145,
+     "turn": 4
+    },
+    {
+     "ci95": [
+      7.3813,
+      7.7845
+     ],
+     "rate": 7.5829,
+     "turn": 5
+    },
+    {
+     "ci95": [
+      17.1655,
+      18.0045
+     ],
+     "rate": 17.585,
+     "turn": 6
+    },
+    {
+     "ci95": [
+      33.9847,
+      35.8411
+     ],
+     "rate": 34.9129,
+     "turn": 7
+    },
+    {
+     "ci95": [
+      60.7865,
+      64.5475
+     ],
+     "rate": 62.667,
+     "turn": 8
+    },
+    {
+     "ci95": [
+      111.0986,
+      118.9012
+     ],
+     "rate": 114.9999,
+     "turn": 9
+    },
+    {
+     "ci95": [
+      193.8355,
+      207.2029
+     ],
+     "rate": 200.5192,
+     "turn": 10
+    }
+   ],
+   "champion": [
+    {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "rate": 0.0,
+     "turn": 1
+    },
+    {
+     "ci95": [
+      0.0761,
+      0.0919
+     ],
+     "rate": 0.084,
+     "turn": 2
+    },
+    {
+     "ci95": [
+      0.3913,
+      0.4415
+     ],
+     "rate": 0.4164,
+     "turn": 3
+    },
+    {
+     "ci95": [
+      2.4065,
+      2.5905
+     ],
+     "rate": 2.4985,
+     "turn": 4
+    },
+    {
+     "ci95": [
+      7.6787,
+      8.0951
+     ],
+     "rate": 7.8869,
+     "turn": 5
+    },
+    {
+     "ci95": [
+      17.4237,
+      18.2587
+     ],
+     "rate": 17.8412,
+     "turn": 6
+    },
+    {
+     "ci95": [
+      33.8912,
+      35.6648
+     ],
+     "rate": 34.778,
+     "turn": 7
+    },
+    {
+     "ci95": [
+      58.0092,
+      61.1824
+     ],
+     "rate": 59.5958,
+     "turn": 8
+    },
+    {
+     "ci95": [
+      99.4844,
+      105.9722
+     ],
+     "rate": 102.7283,
+     "turn": 9
+    },
+    {
+     "ci95": [
+      166.5113,
+      178.5279
+     ],
+     "rate": 172.5196,
+     "turn": 10
+    }
+   ]
+  },
+  "output.hoard_by_turn": {
+   "branch": [
+    {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "rate": 0.0,
+     "turn": 1
+    },
+    {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "rate": 0.0,
+     "turn": 2
+    },
+    {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "rate": 0.0,
+     "turn": 3
+    },
+    {
+     "ci95": [
+      0.0007,
+      0.0021
+     ],
+     "rate": 0.0014,
+     "turn": 4
+    },
+    {
+     "ci95": [
+      0.0094,
+      0.0138
+     ],
+     "rate": 0.0116,
+     "turn": 5
+    },
+    {
+     "ci95": [
+      0.0392,
+      0.0484
+     ],
+     "rate": 0.0438,
+     "turn": 6
+    },
+    {
+     "ci95": [
+      0.1045,
+      0.1203
+     ],
+     "rate": 0.1124,
+     "turn": 7
+    },
+    {
+     "ci95": [
+      0.2056,
+      0.2296
+     ],
+     "rate": 0.2176,
+     "turn": 8
+    },
+    {
+     "ci95": [
+      0.3459,
+      0.3789
+     ],
+     "rate": 0.3624,
+     "turn": 9
+    },
+    {
+     "ci95": [
+      0.538,
+      0.5806
+     ],
+     "rate": 0.5593,
+     "turn": 10
+    }
+   ],
+   "champion": [
+    {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "rate": 0.0,
+     "turn": 1
+    },
+    {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "rate": 0.0,
+     "turn": 2
+    },
+    {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "rate": 0.0,
+     "turn": 3
+    },
+    {
+     "ci95": [
+      0.0007,
+      0.0023
+     ],
+     "rate": 0.0015,
+     "turn": 4
+    },
+    {
+     "ci95": [
+      0.0103,
+      0.0149
+     ],
+     "rate": 0.0126,
+     "turn": 5
+    },
+    {
+     "ci95": [
+      0.0418,
+      0.0514
+     ],
+     "rate": 0.0466,
+     "turn": 6
+    },
+    {
+     "ci95": [
+      0.1074,
+      0.1238
+     ],
+     "rate": 0.1156,
+     "turn": 7
+    },
+    {
+     "ci95": [
+      0.2234,
+      0.2486
+     ],
+     "rate": 0.236,
+     "turn": 8
+    },
+    {
+     "ci95": [
+      0.3798,
+      0.4146
+     ],
+     "rate": 0.3972,
+     "turn": 9
+    },
+    {
+     "ci95": [
+      0.5988,
+      0.6444
+     ],
+     "rate": 0.6216,
+     "turn": 10
+    }
+   ]
+  },
+  "output.kill_alt_by_turn": {
+   "branch": [
+    {
+     "ci95": [
+      0.0,
+      0.0004
+     ],
+     "rate": 0.0,
+     "turn": 1
+    },
+    {
+     "ci95": [
+      0.0,
+      0.0004
+     ],
+     "rate": 0.0,
+     "turn": 2
+    },
+    {
+     "ci95": [
+      0.0,
+      0.0004
+     ],
+     "rate": 0.0,
+     "turn": 3
+    },
+    {
+     "ci95": [
+      0.0,
+      0.0004
+     ],
+     "rate": 0.0,
+     "turn": 4
+    },
+    {
+     "ci95": [
+      0.0,
+      0.0004
+     ],
+     "rate": 0.0,
+     "turn": 5
+    },
+    {
+     "ci95": [
+      0.0,
+      0.0004
+     ],
+     "rate": 0.0,
+     "turn": 6
+    },
+    {
+     "ci95": [
+      0.0,
+      0.0004
+     ],
+     "rate": 0.0,
+     "turn": 7
+    },
+    {
+     "ci95": [
+      0.0,
+      0.0004
+     ],
+     "rate": 0.0,
+     "turn": 8
+    },
+    {
+     "ci95": [
+      0.0,
+      0.0004
+     ],
+     "rate": 0.0,
+     "turn": 9
+    },
+    {
+     "ci95": [
+      0.0,
+      0.0004
+     ],
+     "rate": 0.0,
+     "turn": 10
+    }
+   ],
+   "champion": [
+    {
+     "ci95": [
+      0.0,
+      0.0004
+     ],
+     "rate": 0.0,
+     "turn": 1
+    },
+    {
+     "ci95": [
+      0.0,
+      0.0004
+     ],
+     "rate": 0.0,
+     "turn": 2
+    },
+    {
+     "ci95": [
+      0.0,
+      0.0004
+     ],
+     "rate": 0.0,
+     "turn": 3
+    },
+    {
+     "ci95": [
+      0.0,
+      0.0004
+     ],
+     "rate": 0.0,
+     "turn": 4
+    },
+    {
+     "ci95": [
+      0.0,
+      0.0004
+     ],
+     "rate": 0.0,
+     "turn": 5
+    },
+    {
+     "ci95": [
+      0.0,
+      0.0004
+     ],
+     "rate": 0.0,
+     "turn": 6
+    },
+    {
+     "ci95": [
+      0.0,
+      0.0004
+     ],
+     "rate": 0.0,
+     "turn": 7
+    },
+    {
+     "ci95": [
+      0.0,
+      0.0004
+     ],
+     "rate": 0.0,
+     "turn": 8
+    },
+    {
+     "ci95": [
+      0.0,
+      0.0004
+     ],
+     "rate": 0.0,
+     "turn": 9
+    },
+    {
+     "ci95": [
+      0.0,
+      0.0004
+     ],
+     "rate": 0.0,
+     "turn": 10
+    }
+   ]
+  },
+  "output.kill_by_turn": {
+   "branch": [
+    {
+     "ci95": [
+      0.0,
+      0.0004
+     ],
+     "rate": 0.0,
+     "turn": 1
+    },
+    {
+     "ci95": [
+      0.0,
+      0.0004
+     ],
+     "rate": 0.0,
+     "turn": 2
+    },
+    {
+     "ci95": [
+      0.0,
+      0.0004
+     ],
+     "rate": 0.0,
+     "turn": 3
+    },
+    {
+     "ci95": [
+      0.0018,
+      0.0038
+     ],
+     "rate": 0.0026,
+     "turn": 4
+    },
+    {
+     "ci95": [
+      0.0329,
+      0.0403
+     ],
+     "rate": 0.0364,
+     "turn": 5
+    },
+    {
+     "ci95": [
+      0.2058,
+      0.2218
+     ],
+     "rate": 0.2137,
+     "turn": 6
+    },
+    {
+     "ci95": [
+      0.53,
+      0.5496
+     ],
+     "rate": 0.5398,
+     "turn": 7
+    },
+    {
+     "ci95": [
+      0.8006,
+      0.816
+     ],
+     "rate": 0.8084,
+     "turn": 8
+    },
+    {
+     "ci95": [
+      0.9166,
+      0.9271
+     ],
+     "rate": 0.922,
+     "turn": 9
+    },
+    {
+     "ci95": [
+      0.9602,
+      0.9675
+     ],
+     "rate": 0.964,
+     "turn": 10
+    }
+   ],
+   "champion": [
+    {
+     "ci95": [
+      0.0,
+      0.0004
+     ],
+     "rate": 0.0,
+     "turn": 1
+    },
+    {
+     "ci95": [
+      0.0,
+      0.0004
+     ],
+     "rate": 0.0,
+     "turn": 2
+    },
+    {
+     "ci95": [
+      0.0,
+      0.0004
+     ],
+     "rate": 0.0,
+     "turn": 3
+    },
+    {
+     "ci95": [
+      0.0019,
+      0.0039
+     ],
+     "rate": 0.0027,
+     "turn": 4
+    },
+    {
+     "ci95": [
+      0.0355,
+      0.0431
+     ],
+     "rate": 0.0391,
+     "turn": 5
+    },
+    {
+     "ci95": [
+      0.2117,
+      0.2279
+     ],
+     "rate": 0.2197,
+     "turn": 6
+    },
+    {
+     "ci95": [
+      0.5379,
+      0.5574
+     ],
+     "rate": 0.5477,
+     "turn": 7
+    },
+    {
+     "ci95": [
+      0.8004,
+      0.8158
+     ],
+     "rate": 0.8082,
+     "turn": 8
+    },
+    {
+     "ci95": [
+      0.9124,
+      0.9231
+     ],
+     "rate": 0.9179,
+     "turn": 9
+    },
+    {
+     "ci95": [
+      0.9582,
+      0.9657
+     ],
+     "rate": 0.9621,
+     "turn": 10
+    }
+   ]
+  },
+  "output.kill_combat_by_turn": {
+   "branch": [
+    {
+     "ci95": [
+      0.0,
+      0.0004
+     ],
+     "rate": 0.0,
+     "turn": 1
+    },
+    {
+     "ci95": [
+      0.0,
+      0.0004
+     ],
+     "rate": 0.0,
+     "turn": 2
+    },
+    {
+     "ci95": [
+      0.0,
+      0.0004
+     ],
+     "rate": 0.0,
+     "turn": 3
+    },
+    {
+     "ci95": [
+      0.0018,
+      0.0038
+     ],
+     "rate": 0.0026,
+     "turn": 4
+    },
+    {
+     "ci95": [
+      0.0329,
+      0.0403
+     ],
+     "rate": 0.0364,
+     "turn": 5
+    },
+    {
+     "ci95": [
+      0.2058,
+      0.2218
+     ],
+     "rate": 0.2137,
+     "turn": 6
+    },
+    {
+     "ci95": [
+      0.53,
+      0.5496
+     ],
+     "rate": 0.5398,
+     "turn": 7
+    },
+    {
+     "ci95": [
+      0.8006,
+      0.816
+     ],
+     "rate": 0.8084,
+     "turn": 8
+    },
+    {
+     "ci95": [
+      0.9166,
+      0.9271
+     ],
+     "rate": 0.922,
+     "turn": 9
+    },
+    {
+     "ci95": [
+      0.9602,
+      0.9675
+     ],
+     "rate": 0.964,
+     "turn": 10
+    }
+   ],
+   "champion": [
+    {
+     "ci95": [
+      0.0,
+      0.0004
+     ],
+     "rate": 0.0,
+     "turn": 1
+    },
+    {
+     "ci95": [
+      0.0,
+      0.0004
+     ],
+     "rate": 0.0,
+     "turn": 2
+    },
+    {
+     "ci95": [
+      0.0,
+      0.0004
+     ],
+     "rate": 0.0,
+     "turn": 3
+    },
+    {
+     "ci95": [
+      0.0019,
+      0.0039
+     ],
+     "rate": 0.0027,
+     "turn": 4
+    },
+    {
+     "ci95": [
+      0.0355,
+      0.0431
+     ],
+     "rate": 0.0391,
+     "turn": 5
+    },
+    {
+     "ci95": [
+      0.2117,
+      0.2279
+     ],
+     "rate": 0.2197,
+     "turn": 6
+    },
+    {
+     "ci95": [
+      0.5379,
+      0.5574
+     ],
+     "rate": 0.5477,
+     "turn": 7
+    },
+    {
+     "ci95": [
+      0.8004,
+      0.8158
+     ],
+     "rate": 0.8082,
+     "turn": 8
+    },
+    {
+     "ci95": [
+      0.9124,
+      0.9231
+     ],
+     "rate": 0.9179,
+     "turn": 9
+    },
+    {
+     "ci95": [
+      0.9582,
+      0.9657
+     ],
+     "rate": 0.9621,
+     "turn": 10
+    }
+   ]
+  },
+  "output.kill_noncombat_by_turn": {
+   "branch": [
+    {
+     "ci95": [
+      0.0,
+      0.0004
+     ],
+     "rate": 0.0,
+     "turn": 1
+    },
+    {
+     "ci95": [
+      0.0,
+      0.0004
+     ],
+     "rate": 0.0,
+     "turn": 2
+    },
+    {
+     "ci95": [
+      0.0,
+      0.0004
+     ],
+     "rate": 0.0,
+     "turn": 3
+    },
+    {
+     "ci95": [
+      0.0,
+      0.0004
+     ],
+     "rate": 0.0,
+     "turn": 4
+    },
+    {
+     "ci95": [
+      0.0,
+      0.0004
+     ],
+     "rate": 0.0,
+     "turn": 5
+    },
+    {
+     "ci95": [
+      0.0,
+      0.0004
+     ],
+     "rate": 0.0,
+     "turn": 6
+    },
+    {
+     "ci95": [
+      0.0,
+      0.0004
+     ],
+     "rate": 0.0,
+     "turn": 7
+    },
+    {
+     "ci95": [
+      0.0,
+      0.0004
+     ],
+     "rate": 0.0,
+     "turn": 8
+    },
+    {
+     "ci95": [
+      0.0,
+      0.0004
+     ],
+     "rate": 0.0,
+     "turn": 9
+    },
+    {
+     "ci95": [
+      0.0,
+      0.0004
+     ],
+     "rate": 0.0,
+     "turn": 10
+    }
+   ],
+   "champion": [
+    {
+     "ci95": [
+      0.0,
+      0.0004
+     ],
+     "rate": 0.0,
+     "turn": 1
+    },
+    {
+     "ci95": [
+      0.0,
+      0.0004
+     ],
+     "rate": 0.0,
+     "turn": 2
+    },
+    {
+     "ci95": [
+      0.0,
+      0.0004
+     ],
+     "rate": 0.0,
+     "turn": 3
+    },
+    {
+     "ci95": [
+      0.0,
+      0.0004
+     ],
+     "rate": 0.0,
+     "turn": 4
+    },
+    {
+     "ci95": [
+      0.0,
+      0.0004
+     ],
+     "rate": 0.0,
+     "turn": 5
+    },
+    {
+     "ci95": [
+      0.0,
+      0.0004
+     ],
+     "rate": 0.0,
+     "turn": 6
+    },
+    {
+     "ci95": [
+      0.0,
+      0.0004
+     ],
+     "rate": 0.0,
+     "turn": 7
+    },
+    {
+     "ci95": [
+      0.0,
+      0.0004
+     ],
+     "rate": 0.0,
+     "turn": 8
+    },
+    {
+     "ci95": [
+      0.0,
+      0.0004
+     ],
+     "rate": 0.0,
+     "turn": 9
+    },
+    {
+     "ci95": [
+      0.0,
+      0.0004
+     ],
+     "rate": 0.0,
+     "turn": 10
+    }
+   ]
+  },
+  "output.noncombat_damage_by_turn": {
+   "branch": [
+    {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "rate": 0.0,
+     "turn": 1
+    },
+    {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "rate": 0.0,
+     "turn": 2
+    },
+    {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "rate": 0.0,
+     "turn": 3
+    },
+    {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "rate": 0.0,
+     "turn": 4
+    },
+    {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "rate": 0.0,
+     "turn": 5
+    },
+    {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "rate": 0.0,
+     "turn": 6
+    },
+    {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "rate": 0.0,
+     "turn": 7
+    },
+    {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "rate": 0.0,
+     "turn": 8
+    },
+    {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "rate": 0.0,
+     "turn": 9
+    },
+    {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "rate": 0.0,
+     "turn": 10
+    }
+   ],
+   "champion": [
+    {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "rate": 0.0,
+     "turn": 1
+    },
+    {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "rate": 0.0,
+     "turn": 2
+    },
+    {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "rate": 0.0,
+     "turn": 3
+    },
+    {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "rate": 0.0,
+     "turn": 4
+    },
+    {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "rate": 0.0,
+     "turn": 5
+    },
+    {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "rate": 0.0,
+     "turn": 6
+    },
+    {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "rate": 0.0,
+     "turn": 7
+    },
+    {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "rate": 0.0,
+     "turn": 8
+    },
+    {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "rate": 0.0,
+     "turn": 9
+    },
+    {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "rate": 0.0,
+     "turn": 10
+    }
+   ]
+  },
+  "steam.cards_gained_by_turn": {
+   "branch": [
+    {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "rate": 0.0,
+     "turn": 1
+    },
+    {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "rate": 0.0,
+     "turn": 2
+    },
+    {
+     "ci95": [
+      0.0569,
+      0.0713
+     ],
+     "rate": 0.0641,
+     "turn": 3
+    },
+    {
+     "ci95": [
+      0.3939,
+      0.4401
+     ],
+     "rate": 0.417,
+     "turn": 4
+    },
+    {
+     "ci95": [
+      1.4272,
+      1.535
+     ],
+     "rate": 1.4811,
+     "turn": 5
+    },
+    {
+     "ci95": [
+      3.6166,
+      3.8234
+     ],
+     "rate": 3.72,
+     "turn": 6
+    },
+    {
+     "ci95": [
+      7.1926,
+      7.5326
+     ],
+     "rate": 7.3626,
+     "turn": 7
+    },
+    {
+     "ci95": [
+      12.4296,
+      12.9616
+     ],
+     "rate": 12.6956,
+     "turn": 8
+    },
+    {
+     "ci95": [
+      19.5309,
+      20.2749
+     ],
+     "rate": 19.9029,
+     "turn": 9
+    },
+    {
+     "ci95": [
+      27.9572,
+      28.8794
+     ],
+     "rate": 28.4183,
+     "turn": 10
+    }
+   ],
+   "champion": [
+    {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "rate": 0.0,
+     "turn": 1
+    },
+    {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "rate": 0.0,
+     "turn": 2
+    },
+    {
+     "ci95": [
+      0.0298,
+      0.0426
+     ],
+     "rate": 0.0362,
+     "turn": 3
+    },
+    {
+     "ci95": [
+      0.3121,
+      0.3547
+     ],
+     "rate": 0.3334,
+     "turn": 4
+    },
+    {
+     "ci95": [
+      1.2074,
+      1.3044
+     ],
+     "rate": 1.2559,
+     "turn": 5
+    },
+    {
+     "ci95": [
+      3.0857,
+      3.2655
+     ],
+     "rate": 3.1756,
+     "turn": 6
+    },
+    {
+     "ci95": [
+      6.012,
+      6.2964
+     ],
+     "rate": 6.1542,
+     "turn": 7
+    },
+    {
+     "ci95": [
+      10.095,
+      10.518
+     ],
+     "rate": 10.3065,
+     "turn": 8
+    },
+    {
+     "ci95": [
+      15.4311,
+      16.0201
+     ],
+     "rate": 15.7256,
+     "turn": 9
+    },
+    {
+     "ci95": [
+      21.9096,
+      22.6636
+     ],
+     "rate": 22.2866,
+     "turn": 10
+    }
+   ]
+  },
+  "steam.castable_given_in_hand_by_turn": {
+   "branch": [
+    {
+     "ci95": [
+      0.1413,
+      0.1571
+     ],
+     "rate": 0.149,
+     "turn": 1
+    },
+    {
+     "ci95": [
+      0.1984,
+      0.216
+     ],
+     "rate": 0.207,
+     "turn": 2
+    },
+    {
+     "ci95": [
+      0.2225,
+      0.2407
+     ],
+     "rate": 0.2315,
+     "turn": 3
+    },
+    {
+     "ci95": [
+      0.2609,
+      0.28
+     ],
+     "rate": 0.2703,
+     "turn": 4
+    },
+    {
+     "ci95": [
+      0.2918,
+      0.3114
+     ],
+     "rate": 0.3015,
+     "turn": 5
+    },
+    {
+     "ci95": [
+      0.3569,
+      0.3773
+     ],
+     "rate": 0.3671,
+     "turn": 6
+    },
+    {
+     "ci95": [
+      0.4645,
+      0.4853
+     ],
+     "rate": 0.4749,
+     "turn": 7
+    },
+    {
+     "ci95": [
+      0.575,
+      0.5954
+     ],
+     "rate": 0.5852,
+     "turn": 8
+    },
+    {
+     "ci95": [
+      0.6777,
+      0.6967
+     ],
+     "rate": 0.6873,
+     "turn": 9
+    },
+    {
+     "ci95": [
+      0.769,
+      0.7859
+     ],
+     "rate": 0.7775,
+     "turn": 10
+    }
+   ],
+   "champion": [
+    {
+     "ci95": [
+      0.1413,
+      0.1571
+     ],
+     "rate": 0.149,
+     "turn": 1
+    },
+    {
+     "ci95": [
+      0.1984,
+      0.216
+     ],
+     "rate": 0.207,
+     "turn": 2
+    },
+    {
+     "ci95": [
+      0.228,
+      0.2464
+     ],
+     "rate": 0.2371,
+     "turn": 3
+    },
+    {
+     "ci95": [
+      0.2624,
+      0.2816
+     ],
+     "rate": 0.2719,
+     "turn": 4
+    },
+    {
+     "ci95": [
+      0.2892,
+      0.3088
+     ],
+     "rate": 0.2989,
+     "turn": 5
+    },
+    {
+     "ci95": [
+      0.3547,
+      0.3751
+     ],
+     "rate": 0.3648,
+     "turn": 6
+    },
+    {
+     "ci95": [
+      0.4627,
+      0.4838
+     ],
+     "rate": 0.4732,
+     "turn": 7
+    },
+    {
+     "ci95": [
+      0.5791,
+      0.5996
+     ],
+     "rate": 0.5894,
+     "turn": 8
+    },
+    {
+     "ci95": [
+      0.6822,
+      0.7013
+     ],
+     "rate": 0.6918,
+     "turn": 9
+    },
+    {
+     "ci95": [
+      0.7692,
+      0.7861
+     ],
+     "rate": 0.7778,
+     "turn": 10
+    }
+   ]
+  },
+  "steam.extra_cards_by_turn": {
+   "branch": [
+    {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "rate": 0.0,
+     "turn": 1
+    },
+    {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "rate": 0.0,
+     "turn": 2
+    },
+    {
+     "ci95": [
+      0.0304,
+      0.0382
+     ],
+     "rate": 0.0343,
+     "turn": 3
+    },
+    {
+     "ci95": [
+      0.1583,
+      0.1839
+     ],
+     "rate": 0.1711,
+     "turn": 4
+    },
+    {
+     "ci95": [
+      0.6198,
+      0.6868
+     ],
+     "rate": 0.6533,
+     "turn": 5
+    },
+    {
+     "ci95": [
+      1.7951,
+      1.9393
+     ],
+     "rate": 1.8672,
+     "turn": 6
+    },
+    {
+     "ci95": [
+      3.9767,
+      4.2357
+     ],
+     "rate": 4.1062,
+     "turn": 7
+    },
+    {
+     "ci95": [
+      7.5158,
+      7.953
+     ],
+     "rate": 7.7344,
+     "turn": 8
+    },
+    {
+     "ci95": [
+      12.7073,
+      13.3509
+     ],
+     "rate": 13.0291,
+     "turn": 9
+    },
+    {
+     "ci95": [
+      19.1737,
+      19.9995
+     ],
+     "rate": 19.5866,
+     "turn": 10
+    }
+   ],
+   "champion": [
+    {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "rate": 0.0,
+     "turn": 1
+    },
+    {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "rate": 0.0,
+     "turn": 2
+    },
+    {
+     "ci95": [
+      0.0044,
+      0.0082
+     ],
+     "rate": 0.0063,
+     "turn": 3
+    },
+    {
+     "ci95": [
+      0.0754,
+      0.0944
+     ],
+     "rate": 0.0849,
+     "turn": 4
+    },
+    {
+     "ci95": [
+      0.4019,
+      0.4559
+     ],
+     "rate": 0.4289,
+     "turn": 5
+    },
+    {
+     "ci95": [
+      1.2713,
+      1.3865
+     ],
+     "rate": 1.3289,
+     "turn": 6
+    },
+    {
+     "ci95": [
+      2.8367,
+      3.0379
+     ],
+     "rate": 2.9373,
+     "turn": 7
+    },
+    {
+     "ci95": [
+      5.2388,
+      5.5634
+     ],
+     "rate": 5.4011,
+     "turn": 8
+    },
+    {
+     "ci95": [
+      8.668,
+      9.1498
+     ],
+     "rate": 8.9089,
+     "turn": 9
+    },
+    {
+     "ci95": [
+      13.1083,
+      13.7527
+     ],
+     "rate": 13.4305,
+     "turn": 10
+    }
+   ]
+  }
+ },
+ "decklist_sha256": "b65a1512dac1ea28d51b04347af18f415fca4beff240522eeb93931b2f38dfea",
+ "definitions": {
+  "derived": [
+   {
+    "name": "THE OBJECTIVE",
+    "what": "One falsifiable threshold, written when the branch was OPENED and before anything was measured.",
+    "why": "Optional. When one is named it is the claim the branch made about itself, graded against its own minimum detectable difference, and it sets the rule's word. The branch is still judged on the whole profile."
+   },
+   {
+    "name": "THE MANA",
+    "what": "Karsten's hypergeometric source targets against the pip distribution each list actually has, and the on-curve probability the base achieves.",
+    "why": "Deterministic, and the sampled rows cannot see it. A branch that changes its spells changes its pip distribution, so the target moves underneath the base \u2014 which is why the GAP is the figure and not the source count."
+   },
+   {
+    "name": "PRIMARY AND EXPLORATORY",
+    "what": "The objective is the one pre-registered test. The rows are a family of looks, each with an interval on its difference, and a row's verdict is Holm-corrected across the family.",
+    "why": "Twelve rows at alpha 0.05 with no correction is one false 'better' in every other report. `experiment.py` pre-registers `win_rate` for the same reason. Measured over 42 tracked reports before shipping: Holm flips no verdict \u2014 the MDE rule was already near Bonferroni at the top rank \u2014 so this is what a verdict means, not which rows carry one."
+   },
+   {
+    "name": "MDE",
+    "what": "The minimum detectable difference: the smallest gap this many games could resolve at 95% confidence.",
+    "why": "A row marked `noise` is NOT a row where nothing happened. It is a row where whatever happened is smaller than this run can see, which rules out a large effect and says nothing about a small one."
+   }
+  ],
+  "forge_endpoints": {
+   "forge.answers_cast": {
+    "conditional": false,
+    "kind": "mean",
+    "lower_is_better": false,
+    "per_game": "answers_cast",
+    "what": "removal, bounce, sweepers, edicts, fight and tax effects our seat cast or activated per game, by the card's corpus role (damage removal only on a noncreature card)",
+    "why": "whether the list answers the table, read from what the AI actually cast"
+   },
+   "forge.biggest_hit": {
+    "conditional": false,
+    "kind": "mean",
+    "lower_is_better": false,
+    "per_game": "biggest_hit",
+    "what": "the largest single-source combat damage dealt to a player, per game",
+    "why": "one big lifelinker connecting reads differently from twelve tokens; this is the number that separates them"
+   },
+   "forge.combat_damage_dealt_to_players": {
+    "conditional": false,
+    "kind": "mean",
+    "lower_is_better": false,
+    "per_game": "combat_damage_dealt_to_players",
+    "what": "combat damage our seat dealt to players, mean per game, with the median beside it because the sample is mostly zeros with a tail",
+    "why": "the shape of the kill on a combat deck"
+   },
+   "forge.commander_damage_max_on_one_defender": {
+    "conditional": false,
+    "kind": "mean",
+    "lower_is_better": false,
+    "per_game": "commander_damage_max_on_one_defender",
+    "what": "per game, the most combat damage one of our commanders dealt to any single opponent (21 is lethal); 0 in a game where no commander connected",
+    "why": "the voltron clock: how close the deck gets to a commander kill, readable before the kills themselves are frequent enough to count"
+   },
+   "forge.commander_resolved_rate": {
+    "conditional": false,
+    "kind": "proportion",
+    "lower_is_better": false,
+    "what": "games in which the commander resolved at least once, over games played",
+    "why": "a FLOOR on commander access under Forge's AI \u2014 the deck's plan cannot start until it does"
+   },
+   "forge.commander_uptime": {
+    "conditional": true,
+    "kind": "mean",
+    "lower_is_better": false,
+    "per_game": "commander_uptime",
+    "what": "per game: of the own turns after a commander first resolved, the share on which one was still on the battlefield (either partner), from the board series' cleanup snapshots; conditional on a commander resolving",
+    "why": "the deck cannot start until a commander is out and cannot finish if the table keeps removing it \u2014 the recast-tax question as a figure"
+   },
+   "forge.counters_cast": {
+    "conditional": false,
+    "kind": "mean",
+    "lower_is_better": false,
+    "per_game": "counters_cast",
+    "what": "counterspells our seat cast per game (corpus role `counterspell`)",
+    "why": "the held-up answer; the AI under-uses it, so a difference is a floor"
+   },
+   "forge.drain_dealt": {
+    "conditional": false,
+    "kind": "mean",
+    "lower_is_better": false,
+    "per_game": "drain_dealt",
+    "what": "life LOSS dealt to opponents that was not damage, per game, credited to the seat whose life-loss ability resolved last that turn; a floor",
+    "why": "the drain engine's output, which no damage total sees"
+   },
+   "forge.eliminated_turn": {
+    "conditional": true,
+    "kind": "mean",
+    "lower_is_better": false,
+    "per_game": "eliminated_turn",
+    "what": "the global turn our seat was eliminated, mean over the games it lost",
+    "why": "survival; conditional on losing, so a deck that wins more can read worse here for dying faster in the games it still loses"
+   },
+   "forge.empty_hand_turns": {
+    "conditional": false,
+    "kind": "mean",
+    "lower_is_better": true,
+    "per_game": "empty_hand_turns",
+    "what": "own turns that ended with ZERO cards in hand, per game \u2014 exact under the telemetry patch, absent on a plain record",
+    "why": "the complaint itself, counted: a turn spent with nothing to rebuild with"
+   },
+   "forge.evasive_damage_share": {
+    "conditional": true,
+    "kind": "mean",
+    "lower_is_better": false,
+    "per_game": "evasive_damage_share",
+    "what": "share of our combat damage to players dealt by sources with flying, trample, menace or another evasion keyword, per game with any combat damage (from the deck's own keywords, so our seat only)",
+    "why": "the damage that got through because it could not be blocked"
+   },
+   "forge.extra_draw_per_turn": {
+    "conditional": false,
+    "kind": "mean",
+    "lower_is_better": false,
+    "per_game": "extra_draw_per_turn",
+    "what": "cards that reached our hand from the library BEYOND the natural draw step, per own turn, per game \u2014 (library_to_hand minus one per own turn, minus nothing for the first turn on the play) over own turns; a wheel, a cantrip, a tutor and a death-trigger draw all count, a mulligan does not",
+    "why": "the draw the DECK added, so a list that refills its hand reads apart from one that only draws for the turn; telemetry records only"
+   },
+   "forge.first_attack_turn": {
+    "conditional": true,
+    "kind": "mean",
+    "lower_is_better": true,
+    "per_game": "first_attack_turn",
+    "what": "the GLOBAL turn of our seat's first declared attack, mean over the games in which it attacked at all",
+    "why": "how long the AI sat on the deck; conditional, so a branch that attacks in more games can read WORSE here by attacking late in games it used to skip"
+   },
+   "forge.first_wheel_turn": {
+    "conditional": true,
+    "kind": "mean",
+    "lower_is_better": false,
+    "per_game": "first_wheel_turn",
+    "what": "the own turn our seat's first wheel spell resolved, over games with one",
+    "why": "later means a finisher rather than an opening; read beside the share above, since a deck that never wheels reads nothing here"
+   },
+   "forge.interaction_cast": {
+    "conditional": false,
+    "kind": "mean",
+    "lower_is_better": false,
+    "per_game": "interaction_cast",
+    "what": "stack objects our seat cast or activated that targeted an opponent or an opponent's permanent, once per opposing seat per object \u2014 a floor, since a permanent nobody attacked or blocked with cannot be attributed",
+    "why": "interaction aimed at the table, of any kind; not a removal count"
+   },
+   "forge.interaction_received": {
+    "conditional": false,
+    "kind": "mean",
+    "lower_is_better": true,
+    "per_game": "interaction_received",
+    "what": "stack objects opponents aimed at our seat or our permanents, per game, by the same rule",
+    "why": "how much of the table's interaction the list draws; lower is better"
+   },
+   "forge.kills_by_ability": {
+    "conditional": false,
+    "kind": "mean",
+    "lower_is_better": false,
+    "per_game": "kills_by_ability",
+    "what": "opposing permanents that left the battlefield directly after one of our activated abilities resolved, per game, such as a -X/-X ability or an outlet's kill; a ceiling per card",
+    "why": "removal the deck does with its own creatures rather than with spells"
+   },
+   "forge.life_gained": {
+    "conditional": false,
+    "kind": "mean",
+    "lower_is_better": false,
+    "per_game": "life_gained",
+    "what": "life gained per game, all sources (the record splits it: lifelink, trigger, other)",
+    "why": "the gain half of a gain/drain deck, and the input to any lifegain payoff"
+   },
+   "forge.life_removed_total": {
+    "conditional": false,
+    "kind": "mean",
+    "lower_is_better": false,
+    "per_game": "life_removed_total",
+    "what": "every point of life this seat removed from opponents in a game \u2014 combat damage plus noncombat damage plus drain, summed, with the median beside the mean because the sample has a long tail",
+    "why": "the only axis that cannot be gamed by trading one kind of output for a smaller amount of another: a list can raise drain while losing more combat damage, and this row says so"
+   },
+   "forge.mulligans": {
+    "conditional": false,
+    "kind": "mean",
+    "lower_is_better": true,
+    "per_game": "mulligans",
+    "what": "mulligans our seat took per game (Forge gives the first free)",
+    "why": "the kept-hand question at a table: a list the AI ships more often is one the pilot would too"
+   },
+   "forge.noncombat_damage_dealt_to_players": {
+    "conditional": false,
+    "kind": "mean",
+    "lower_is_better": false,
+    "per_game": "noncombat_damage_dealt_to_players",
+    "what": "damage to players that did not come from combat, per game \u2014 an ETB pinger, a Purphoros, a direct-damage spell",
+    "why": "the output an ENTRY payoff produces, which needs no attack step and no blocker maths"
+   },
+   "forge.protection_cast": {
+    "conditional": false,
+    "kind": "mean",
+    "lower_is_better": false,
+    "per_game": "protection_cast",
+    "what": "protection pieces our seat cast or activated per game (any `protection*` role)",
+    "why": "resolve: keeping the commanders and the engine on the table"
+   },
+   "forge.wheels_with_commander_share": {
+    "conditional": false,
+    "counts": [
+     "wheels_with_commander",
+     "wheels_cast_total"
+    ],
+    "kind": "proportion",
+    "lower_is_better": false,
+    "what": "of the wheel spells our seat cast, the share cast on an own turn whose cleanup board held a commander, pooled over every game (`wheel_timing`)",
+    "why": "a wheel as a finisher dropped onto a commander, read at a table. Forge's AI fires on its own rule, so this reads whether the LIST gets a commander down before the AI's wheels fire, never the hold"
+   },
+   "forge.win_rate": {
+    "conditional": false,
+    "kind": "proportion",
+    "lower_is_better": false,
+    "what": "wins over DECIDED games at the named pod (clock-outs have no winner and leave the denominator), pooled across every run of that list under one harness",
+    "why": "the only figure with external validity on this bench, read against the table's null rather than a quarter"
+   }
+  },
+  "rows": {
+   "Call the Spirit Dragons ready by T10": {
+    "scale": "against the games themselves",
+    "unit": "rate",
+    "what": "The share of games where Call the Spirit Dragons is on the battlefield and the Dragons cover all five colours by the end of turn 10 -- its win at the next upkeep.",
+    "why": "Call is the branch's alternate win; this is how often it is live."
+   },
+   "Dragon colours @T8": {
+    "scale": "out of five",
+    "unit": "mean",
+    "what": "How many of the five colours our Dragons cover at the end of turn 8, one Dragon a colour (a gold Dragon fills any one of its colours), averaged over every game.",
+    "why": "The pilot (2026-11-28): \"make sure the goldfish metrics are measuring the right thing too... distribution of dragons on the board\". Call the Spirit Dragons wins when five Dragons cover all five."
+   },
+   "Dragons cover all five colours by T10": {
+    "scale": "against the games themselves",
+    "unit": "rate",
+    "what": "The share of games where, by the end of turn 10, five different Dragons we control cover the five colours.",
+    "why": "The board Call the Spirit Dragons needs, whether or not Call is drawn."
+   },
+   "a 5+ drop via Meren by T6": {
+    "scale": "against the games themselves",
+    "unit": "rate",
+    "what": "The share of games in which Meren's end step put a creature of mana value 5 or more onto the battlefield by the end of turn 6. Casts, reanimation spells and tutors do not count here; 'a 6+ drop out by T6' counts them.",
+    "why": "The goal itself, by its own route: the fatty returned free by experience, not the one Reanimate or a hard cast puts out."
+   },
+   "a 6+ drop out by T6": {
+    "scale": "against the games themselves",
+    "unit": "rate",
+    "what": "The share of games with a creature of mana value 6 or more on the battlefield by the end of turn 6, by any route: cast, reanimated, returned by Meren or tutored onto it.",
+    "why": "The deck's payoff is its big bodies early. The pilot named it (2026-11-07): when the fatties arrive, against the turn they could be cast."
+   },
+   "a combo line whole by T8": {
+    "scale": "against the games themselves",
+    "unit": "rate",
+    "what": "The share of games in which every piece of a known combo line (Commander Spellbook, `model_combos`) was on the battlefield by the end of turn 8, whether or not its finisher was out.",
+    "why": "A sacrifice loop (a recursive body, an outlet that makes mana, a piece that makes Treasure on a death) can be whole with no finisher out: how often it comes together at all, apart from how often it ends the game."
+   },
+   "board power @T6": {
+    "unit": "mean",
+    "what": "Total power on the battlefield at the end of turn 6: printed power, anthems, lords, power that reads the hand or the graveyard, and +1/+1 counters (since 2026-11-04; they had been left out). One-turn pumps and prowess have worn off.",
+    "why": "The deck's turn-6 threat, before any of it has connected. It is what a table sees and decides to answer, and it moves earlier than damage does."
+   },
+   "cards handed to each opponent by T8": {
+    "scale": "cards per opponent, cumulative",
+    "unit": "mean",
+    "what": "Cards each opponent drew off our effects by the end of turn 8, beyond their own draw step: a symmetric wheel's seven, an each-player draw, a draw we activate for every player.",
+    "why": "The cost of a wheel that the other rows count only as a benefit. It is a cost, not a verdict: whether the table can use those cards is not modelled."
+   },
+   "cards in hand @T8": {
+    "scale": "cards, end of turn",
+    "unit": "mean",
+    "what": "Cards in hand at the end of turn 8, after the model cast everything it could afford -- a floor on what a pilot holding cards back would have.",
+    "why": "The captain's log: by turn eight or ten the hand was empty, game after game. Extra cards drawn says how much came in; this says what is left to play."
+   },
+   "cards seen by T5": {
+    "scale": "distinct cards, cumulative",
+    "unit": "mean",
+    "what": "Cards that reached our hand by the end of turn 5, counted as cards (copies included): the kept hand, every draw, impulse and discover. A floor -- what opponents' effects hand us beyond the modelled rates is not counted.",
+    "why": "How fast the deck digs to its key pieces (Krang, a wheel, an answer). Extra cards says how many came in; this says how much of the library the deck has looked at."
+   },
+   "damage @T10": {
+    "scale": "one turn's damage, so 40.0 would be lethal in a single swing from an opponent at full life \u2014 not a total across the game",
+    "unit": "mean",
+    "what": "Damage dealt to the single goldfish opponent ON turn 10, averaged over every game \u2014 the clock at its tenth turn, not a running total. THE SWING AND WHAT FIRES AROUND IT: combat damage, attack triggers, arrival and burn. IT EXCLUDES the payoffs on a discard or a draw and the drain; `output.total_damage_by_turn` in the diagnostic is the figure with them (not a row: it tracks this one game for game, one measurement twice). The cumulative series does not exist for this pillar; `mean_cumulative_event_damage_by_turn` is the only running total the model keeps, and it covers event damage alone.",
+    "why": "The headline output figure and the one a doubler moves. It has no ceiling, so unlike the kill rate it keeps separating two lists after both of them already win."
+   },
+   "dead wheels in hand @T5": {
+    "scale": "against the cards in hand at the end of turn 5",
+    "unit": "mean",
+    "what": "Wheel cards held at the end of turn 5 while no discard or draw payoff is on the battlefield, averaged over every game; zero whenever a payoff is out.",
+    "why": "The clog: a hand of wheels with little else to play, as a number. It rises with the wheel count and with a hold policy, which is the point \u2014 a branch that cuts wheels is graded here, and a branch that cannot land a commander shows up here before it shows up in damage."
+   },
+   "experience 5+ by T6": {
+    "scale": "against the games themselves",
+    "unit": "rate",
+    "what": "The share of games in which Meren's experience is 5 or more by the end of turn 6. Experience is the player's: our creatures dying while she is out, Toph's landfall, proliferate, each through Winding Constrictor.",
+    "why": "The pilot's goal (2026-11-23): a 5-6 drop back to the battlefield through experience by turn six. Five is the cheapest fatty she returns free."
+   },
+   "experience @T7": {
+    "scale": "against the mana values she returns: a 6-drop needs six",
+    "unit": "mean",
+    "what": "Meren of Clan Nel Toth's experience counters at the end of turn 7, averaged over every game: one for every other creature of ours that died while she was out.",
+    "why": "Her end step returns the biggest creature card in the graveyard to the BATTLEFIELD only if its mana value is within her experience, otherwise to hand. This is the clock on the free returns."
+   },
+   "extra cards by T8": {
+    "scale": "against the 8 cards every deck draws for free by then",
+    "unit": "mean",
+    "what": "Cards drawn BEYOND the one-a-turn draw step, cumulative to the end of turn 8, averaged over every game. Counts only draw the model can price \u2014 a card's own ETB draw, an instant or sorcery that draws, an upkeep trigger, a trigger that draws when other creatures or tokens enter, and (since 2026-10-19) a trigger that draws when a creature dies, on the deaths the sacrifice and death channels produce and no others, activated draws at the end of the main phase while spare mana pays and X-cost draw spells with what is left (2026-11-04: this said those were not counted, and they have been). A draw whose cost has no reader ('you may pay 2 life. If you do') is NOT counted, and the card is named in the goldfish artifact.",
+    "why": "A board with nothing in hand has no way to rebuild, and until 2026-08-28 the model could not see it: it drew one card a turn whatever the list said. Read it against the count of draw cards, not alone \u2014 a deck listing twelve draw sources whose modelled figure is one has almost no UNCONDITIONAL card advantage, and that is a fact about the deck rather than a limit of the parser."
+   },
+   "finisher wheel by T8": {
+    "scale": "against the games themselves \u2014 one finisher per game counts, however many wheels followed it",
+    "unit": "rate",
+    "what": "The share of games in which, by the end of turn 8, a wheel resolved with a COMMANDER on the battlefield. (Until 2026-11-04 it also needed four nonlands left in hand, which the model's deploy-first turn now spends before it wheels.) Spell wheels and activated wheels both count; the discard wheels the model cannot parse are named in the goldfish declaration and are in no figure here.",
+    "why": "A wheel played as a finisher dropped onto a commander rather than as early tempo. Under a hold policy every wheel waits for a commander, so this row is when the first one LANDS, and a list that cannot get a commander down with a wheel in hand by turn 8 reads low here before it reads low anywhere else."
+   },
+   "hand can act by T3": {
+    "scale": "against the keep rate itself \u2014 this is a property of the seven cards kept, assuming no draws",
+    "unit": "rate",
+    "what": "The share of kept opening hands containing a nonland card the hand's own lands can pay for by turn three, counting at most three land drops and no draws.",
+    "why": "A stricter threshold than the 2-5 lands rule the model actually mulligans by, and it is REPORTED rather than enforced, so it cannot restate a figure on any deck. It separates \"this hand had lands\" from \"this hand could do something\" \u2014 the distinction behind a two-land keep that never got going."
+   },
+   "hoard @T10": {
+    "unit": "mean",
+    "what": "Treasures still standing at the END of turn 10, after the turn has spent what it spent, averaged over every game. (Until 2026-11-04 the number was read before the turn's spending, under this same label.)",
+    "why": "The second axis, and the only one that is not combat. It is near-uncorrelated with damage, power and kill (r = 0.08-0.25 across the fleet), so it can fall while they rise and mean it."
+   },
+   "hoard @T6": {
+    "unit": "mean",
+    "what": "The same count at the end of turn 6 \u2014 the hoard you actually have when the deck wants to deploy, rather than the one you end up with.",
+    "why": "A big turn-10 hoard that was not there on turn 6 arrived too late to cast anything that mattered."
+   },
+   "interaction affordable @T6": {
+    "scale": "conditional on holding one \u2014 the denominator is games where an answer was in hand, not all games",
+    "unit": "rate",
+    "what": "Of the games where an answer was in hand on turn 6, the share where the turn also ended with enough unspent mana to cast it, or where it is free for controlling a commander and one is out. The suite is removal + sweepers + protection, the same set `deck-audit` counts.",
+    "why": "Whether the deck can spend its mana developing and still hold up the answer in its hand. It is CONDITIONAL on purpose: the raw castable rate falls when you simply cut interaction, which answers a different question. Measured at the END OF THE MAIN PHASE, before combat is paid for. And it is a FLOOR \u2014 the model casts everything it can afford every turn, so a pilot choosing to hold up scores higher."
+   },
+   "kept hand passes the pilot's keep rule": {
+    "scale": "against the keep rate itself \u2014 a property of the seven cards kept, assuming no draws",
+    "unit": "rate",
+    "what": "The share of kept opening hands that the pilot's own keep rule (`pilot_policy.json`, verb `keep`: a cap per class, one card of a needed class) would also have kept.",
+    "why": "REPORTED and never enforced, so it cannot restate a figure on any deck, and absent on a deck that has written no rule. It prices how often the list deals a seven the pilot would ship."
+   },
+   "killed by T10": {
+    "scale": "a CLOCK against one unblocking opponent, never a win rate",
+    "unit": "rate",
+    "what": "The same, by the end of turn 10 \u2014 the harness's last turn.",
+    "why": "Whether the deck closes at all. It saturates near 1.0, so on a list that already wins it stops discriminating and damage @T10 is the honest axis instead."
+   },
+   "killed by T6": {
+    "scale": "a CLOCK against one unblocking opponent, never a win rate",
+    "unit": "rate",
+    "what": "The share of games in which cumulative damage reaches 40 by the end of turn 6.",
+    "why": "THE CLOCK, at the turn a real pod is still setting up. This is the figure a faster list is bought for."
+   },
+   "killed outside combat by T10": {
+    "scale": "against the games themselves",
+    "unit": "rate",
+    "what": "The share of games won by the end of turn 10 where the drains and triggers out-dealt the attacks by the kill turn, or a combo line ended it.",
+    "why": "Which clock wins, not only how fast. A list that kills sooner by attacking an empty board is not the deck the pilot is building."
+   },
+   "life gained by T8": {
+    "scale": "life, cumulative",
+    "unit": "mean",
+    "what": "Life we gained by the end of turn 8, every gain event counted: lifelink on the damage dealt, death and arrival triggers, attack triggers.",
+    "why": "Half of the pilot's four words (2026-11-11): life gain, life drain. Gained life is what the gain-to-loss converters turn into the table's life loss."
+   },
+   "life lost outside combat @T10": {
+    "scale": "life, one opponent at 40",
+    "unit": "mean",
+    "what": "Life the tracked opponent lost by the end of turn 10 that was not the attack itself: drains, death and arrival triggers, pings. Cumulative per game.",
+    "why": "Action at a distance (the pilot, 2026-11-11): damage that is not combat damage. The goldfish's attacks meet no blockers, so this is the half of the clock a table cannot simply block."
+   },
+   "missed drop by T5": {
+    "fleet": "missed_land_drop_by_five",
+    "unit": "rate",
+    "what": "The share of games that miss at least one land drop across turns 1 to 5.",
+    "why": "The single best predictor of a slow start, and the row most sensitive to a land count change."
+   },
+   "mulliganed": {
+    "fleet": "mulliganed",
+    "unit": "rate",
+    "what": "The share of games that took at least one mulligan under the harness rule: keep a 7 with 2-5 lands, up to two redraws.",
+    "why": "A proxy for whether the land count fits the curve. It should barely move unless the land count did."
+   },
+   "stall, 2 in a row": {
+    "fleet": "stall_two_in_a_row",
+    "unit": "rate",
+    "what": "The share of games with two consecutive turns, from turn 2 on, where nothing in hand could be cast with the mana available.",
+    "why": "Two dead turns in a row is how a deck loses without ever being interacted with. Curve and colour problems both surface here."
+   },
+   "tokens converted by T8": {
+    "scale": "tokens per game",
+    "unit": "mean",
+    "what": "Creature tokens that died by the end of turn 8 into value: while a death payoff was out to pay on them (a drain, a draw, a Treasure), whatever killed them, or eaten by an outlet that grows by what it eats. Cumulative per game.",
+    "why": "The pilot's thesis (2026-11-24): the tokens are the fodder for the engine. A token that dies to nothing, or never dies, was not converted into value."
+   },
+   "turns saved on big bodies": {
+    "scale": "turns, summed over the 5+ drops that entered in a game",
+    "unit": "mean",
+    "what": "For every creature of mana value 5+ that entered by turn 10, the turns between its arrival and the first turn that game's own mana could have cast it (11 if it never could), floored at zero; summed per game, averaged.",
+    "why": "The cheat dividend: what the graveyard engine buys over hard-casting. A hard-cast body saves nothing; a turn-3 Animate Dead on a turn-8 Archon saves five."
+   },
+   "turns until the watched card is castable": {
+    "scale": "turns; a game that never gets there counts as turn 11",
+    "unit": "mean",
+    "what": "The mean turn the watched card first becomes payable (as in the rows above), a game that never pays it by turn 10 counted as 11. It is the area above the curve of those rows: lower is the curve pushed left.",
+    "why": "The pilot (2026-11-28): \"we want to push the area of the curve to the left\"."
+   },
+   "watched card castable by T10": {
+    "scale": "against the games themselves",
+    "unit": "rate",
+    "what": "The share of games whose mana, after the turn-10 land drop and before anything is cast, could pay the card the deck names in `castable_watch` -- lands, rocks, Treasures, colour sources, the commander's discount and every cost reducer out -- whether or not the card is in hand.",
+    "why": "The ramp's curve into a named card, one turn at a time (the pilot, 2026-11-28: \"I want it measured across T5, T6, T7, T8, T9 and T10\")."
+   },
+   "watched card castable by T5": {
+    "scale": "against the games themselves",
+    "unit": "rate",
+    "what": "The share of games whose mana, after the turn-5 land drop and before anything is cast, could pay the card the deck names in `castable_watch` -- lands, rocks, Treasures, colour sources, the commander's discount and every cost reducer out -- whether or not the card is in hand.",
+    "why": "The ramp's curve into a named card, one turn at a time (the pilot, 2026-11-28: \"I want it measured across T5, T6, T7, T8, T9 and T10\")."
+   },
+   "watched card castable by T6": {
+    "scale": "against the games themselves",
+    "unit": "rate",
+    "what": "The share of games whose mana, after the turn-6 land drop and before anything is cast, could pay the card the deck names in `castable_watch` -- lands, rocks, Treasures, colour sources, the commander's discount and every cost reducer out -- whether or not the card is in hand.",
+    "why": "The ramp's curve into a named card, one turn at a time (the pilot, 2026-11-28: \"I want it measured across T5, T6, T7, T8, T9 and T10\")."
+   },
+   "watched card castable by T7": {
+    "scale": "against the games themselves",
+    "unit": "rate",
+    "what": "The share of games whose mana, after the turn-7 land drop and before anything is cast, could pay the card the deck names in `castable_watch` -- lands, rocks, Treasures, colour sources, the commander's discount and every cost reducer out -- whether or not the card is in hand.",
+    "why": "The ramp's curve into a named card, one turn at a time (the pilot, 2026-11-28: \"I want it measured across T5, T6, T7, T8, T9 and T10\")."
+   },
+   "watched card castable by T8": {
+    "scale": "against the games themselves",
+    "unit": "rate",
+    "what": "The share of games whose mana, after the turn-8 land drop and before anything is cast, could pay the card the deck names in `castable_watch` -- lands, rocks, Treasures, colour sources, the commander's discount and every cost reducer out -- whether or not the card is in hand.",
+    "why": "The ramp's curve into a named card, one turn at a time (the pilot, 2026-11-28: \"I want it measured across T5, T6, T7, T8, T9 and T10\")."
+   },
+   "watched card castable by T9": {
+    "scale": "against the games themselves",
+    "unit": "rate",
+    "what": "The share of games whose mana, after the turn-9 land drop and before anything is cast, could pay the card the deck names in `castable_watch` -- lands, rocks, Treasures, colour sources, the commander's discount and every cost reducer out -- whether or not the card is in hand.",
+    "why": "The ramp's curve into a named card, one turn at a time (the pilot, 2026-11-28: \"I want it measured across T5, T6, T7, T8, T9 and T10\")."
+   },
+   "wheels cast by T10": {
+    "scale": "against the wheel-shaped cards the declaration names",
+    "unit": "mean",
+    "what": "Wheels resolved \u2014 spell or activated \u2014 cumulative to the end of turn 10, averaged over every game.",
+    "why": "A wheel engine's trigger count: a discard or draw payoff has nothing to do until a hand empties. Reported with a direction for the report's sake, but the table's dislike of a wheel is in no figure here \u2014 this counts what the model fired, not what a pod forgave \u2014 so read it beside the finisher row, never alone."
+   }
+  }
+ },
+ "design": {
+  "alpha": 0.05,
+  "correction": "Holm step-down over the exploratory rows",
+  "exploratory_rows": 12,
+  "primary": null,
+  "rule": "a row is better/worse only if its delta clears the MDE AND its |z| survives Holm across the family; the objective is graded on its own, uncorrected, because it was declared before the measurement"
+ },
+ "forge": {
+  "available": false,
+  "superseded": {
+   "champion": [
+    {
+     "games": 20,
+     "played": "0480aaf7d19e",
+     "pod": "vito-era",
+     "run": "giada-angels-vs-vito-vs-baylen-tokens-n20-dc51d18a-s1696349578"
+    },
+    {
+     "games": 40,
+     "played": "0480aaf7d19e",
+     "pod": "standard-v3",
+     "run": "sythis-enchantress-vs-jarad-graveyard-vs-abaddon-n40-432faa65-s1127197285-podExperimental-c600"
+    },
+    {
+     "games": 40,
+     "played": "b394917f7b1b",
+     "pod": "standard-v3",
+     "run": "sythis-enchantress-vs-jarad-graveyard-vs-abaddon-n40-7a29734e-s49536846-podExperimental-c600"
+    }
+   ]
+  },
+  "why": "no Forge run on the branch \u2014 `manamap pilot simulate gishath@discover-v2 --vs <pod>` puts it at a table and writes where this reads"
+ },
+ "gates": [
+  {
+   "better_is": "higher",
+   "branch": 0.1198,
+   "champion": 0.1199,
+   "ci95_diff": [
+    -0.0004,
+    0.0002
+   ],
+   "delta": -0.0001,
+   "excludes_zero": false,
+   "mde": 0.0005,
+   "measure": "commander out by T4",
+   "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
+   "role": "gate",
+   "scale": "against the games themselves",
+   "series": "gate.commander_out_by_turn",
+   "turn": 4,
+   "unit": "rate",
+   "verdict": "noise",
+   "what": "The share of games in which the (first) commander had been cast by the end of turn 4.",
+   "why_we_care": "The pilot (2026-12-12): \"T10 is a long time... there is a gate that we need to clear by T4 or T5 for most decks, and it is the gate that sets up the T8 -- T10 WIN\".",
+   "z": -0.577
+  },
+  {
+   "better_is": "higher",
+   "branch": 0.3302,
+   "champion": 0.328,
+   "ci95_diff": [
+    0.0008,
+    0.0036
+   ],
+   "delta": 0.0022,
+   "excludes_zero": true,
+   "mde": 0.002,
+   "measure": "commander out by T5",
+   "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
+   "role": "gate",
+   "scale": "against the games themselves",
+   "series": "gate.commander_out_by_turn",
+   "turn": 5,
+   "unit": "rate",
+   "verdict": "better",
+   "what": "The share of games in which the (first) commander had been cast by the end of turn 5.",
+   "why_we_care": "The pilot (2026-12-12): \"T10 is a long time... there is a gate that we need to clear by T4 or T5 for most decks, and it is the gate that sets up the T8 -- T10 WIN\".",
+   "z": 3.113
+  },
+  {
+   "better_is": "higher",
+   "branch": 0.418,
+   "champion": 0.43,
+   "ci95_diff": [
+    -0.0144,
+    -0.0096
+   ],
+   "delta": -0.012,
+   "excludes_zero": true,
+   "mde": 0.0035,
+   "measure": "4+ power on board by T4",
+   "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
+   "role": "gate",
+   "scale": "against the games themselves",
+   "series": "gate.board_four_by_turn",
+   "turn": 4,
+   "unit": "rate",
+   "verdict": "worse",
+   "what": "The share of games with four or more power of creatures on the battlefield at the end of turn 4. No blockers and no removal: the board is never contested, so this is the deck's own development and nothing more.",
+   "why_we_care": "The pilot (2026-12-12): \"T10 is a long time... there is a gate that we need to clear by T4 or T5 for most decks, and it is the gate that sets up the T8 -- T10 WIN\".",
+   "z": -9.652
+  },
+  {
+   "better_is": "higher",
+   "branch": 0.7153,
+   "champion": 0.7214,
+   "ci95_diff": [
+    -0.0086,
+    -0.0036
+   ],
+   "delta": -0.0061,
+   "excludes_zero": true,
+   "mde": 0.0036,
+   "measure": "4+ power on board by T5",
+   "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
+   "role": "gate",
+   "scale": "against the games themselves",
+   "series": "gate.board_four_by_turn",
+   "turn": 5,
+   "unit": "rate",
+   "verdict": "worse",
+   "what": "The share of games with four or more power of creatures on the battlefield at the end of turn 5. No blockers and no removal: the board is never contested, so this is the deck's own development and nothing more.",
+   "why_we_care": "The pilot (2026-12-12): \"T10 is a long time... there is a gate that we need to clear by T4 or T5 for most decks, and it is the gate that sets up the T8 -- T10 WIN\".",
+   "z": -4.725
+  },
+  {
+   "better_is": "higher",
+   "branch": 0.5404,
+   "champion": 0.5395,
+   "ci95_diff": [
+    0.0003,
+    0.0015
+   ],
+   "delta": 0.0009,
+   "excludes_zero": true,
+   "mde": 0.0008,
+   "measure": "a mana ahead on T4",
+   "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
+   "role": "gate",
+   "scale": "against the games themselves",
+   "series": "gate.mana_ahead_by_turn",
+   "turn": 4,
+   "unit": "rate",
+   "verdict": "better",
+   "what": "The share of games with at least 5 mana available on turn 4: every land drop made and one accelerant beyond them, or two.",
+   "why_we_care": "The pilot (2026-12-12): \"T10 is a long time... there is a gate that we need to clear by T4 or T5 for most decks, and it is the gate that sets up the T8 -- T10 WIN\".",
+   "z": 3.001
+  },
+  {
+   "better_is": "higher",
+   "branch": 0.6079,
+   "champion": 0.6045,
+   "ci95_diff": [
+    0.0021,
+    0.0047
+   ],
+   "delta": 0.0034,
+   "excludes_zero": true,
+   "mde": 0.0018,
+   "measure": "a mana ahead on T5",
+   "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
+   "role": "gate",
+   "scale": "against the games themselves",
+   "series": "gate.mana_ahead_by_turn",
+   "turn": 5,
+   "unit": "rate",
+   "verdict": "better",
+   "what": "The share of games with at least 6 mana available on turn 5: every land drop made and one accelerant beyond them, or two.",
+   "why_we_care": "The pilot (2026-12-12): \"T10 is a long time... there is a gate that we need to clear by T4 or T5 for most decks, and it is the gate that sets up the T8 -- T10 WIN\".",
+   "z": 5.253
+  },
+  {
+   "better_is": "higher",
+   "branch": 0.8084,
+   "champion": 0.8082,
+   "ci95_diff": [
+    -0.0024,
+    0.0028
+   ],
+   "delta": 0.0002,
+   "excludes_zero": false,
+   "mde": 0.0037,
+   "measure": "killed by T8",
+   "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
+   "role": "gate",
+   "scale": "a CLOCK against one unblocking opponent, never a win rate",
+   "series": "output.kill_by_turn",
+   "turn": 8,
+   "unit": "rate",
+   "verdict": "noise",
+   "what": "The share of games in which one seat at 40 life was dead by the end of turn 8, by any route the model reads.",
+   "why_we_care": "The win the gate sets up, read early enough to move.",
+   "z": 0.151
+  },
+  {
+   "better_is": "higher",
+   "branch": 0.6072,
+   "champion": 0.5957,
+   "ci95_diff": [
+    0.009,
+    0.014
+   ],
+   "delta": 0.0115,
+   "excludes_zero": true,
+   "mde": 0.0035,
+   "measure": "commander lethal by T8",
+   "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
+   "role": "gate",
+   "scale": "a CLOCK against one unblocking opponent, never a win rate",
+   "series": "gate.commander_lethal_by_turn",
+   "turn": 8,
+   "unit": "rate",
+   "verdict": "better",
+   "what": "The share of games in which one commander had dealt 21 combat damage to one seat by the end of turn 8.",
+   "why_we_care": "Commander damage is how two of the decks say they win.",
+   "z": 9.158
+  },
+  {
+   "better_is": "higher",
+   "branch": 0.5584,
+   "champion": 0.5513,
+   "ci95_diff": [
+    0.0051,
+    0.0091
+   ],
+   "delta": 0.0071,
+   "excludes_zero": true,
+   "mde": 0.0029,
+   "measure": "commander out by T6",
+   "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
+   "role": "gate",
+   "scale": "against the games themselves",
+   "series": "gate.commander_out_by_turn",
+   "turn": 6,
+   "unit": "rate",
+   "verdict": "better",
+   "what": "The share of games in which the (first) commander had been cast by the end of turn 6. For a commander that costs too much to be out by five.",
+   "why_we_care": "The pilot (2026-12-12): \"T10 is a long time... there is a gate that we need to clear by T4 or T5 for most decks, and it is the gate that sets up the T8 -- T10 WIN\".",
+   "z": 6.88
+  },
+  {
+   "better_is": "higher",
+   "branch": 0.7383,
+   "champion": 0.725,
+   "ci95_diff": [
+    0.0109,
+    0.0157
+   ],
+   "delta": 0.0133,
+   "excludes_zero": true,
+   "mde": 0.0035,
+   "measure": "commander out by T7",
+   "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
+   "role": "gate",
+   "scale": "against the games themselves",
+   "series": "gate.commander_out_by_turn",
+   "turn": 7,
+   "unit": "rate",
+   "verdict": "better",
+   "what": "The share of games in which the (first) commander had been cast by the end of turn 7. For a commander that costs too much to be out by five.",
+   "why_we_care": "The pilot (2026-12-12): \"T10 is a long time... there is a gate that we need to clear by T4 or T5 for most decks, and it is the gate that sets up the T8 -- T10 WIN\".",
+   "z": 10.744
+  },
+  {
+   "better_is": "higher",
+   "branch": 0.5398,
+   "champion": 0.5477,
+   "ci95_diff": [
+    -0.0106,
+    -0.0052
+   ],
+   "delta": -0.0079,
+   "excludes_zero": true,
+   "mde": 0.0039,
+   "measure": "killed by T7",
+   "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
+   "role": "gate",
+   "scale": "a CLOCK against one unblocking opponent, never a win rate",
+   "series": "output.kill_by_turn",
+   "turn": 7,
+   "unit": "rate",
+   "verdict": "worse",
+   "what": "The share of games in which one seat at 40 life was dead by the end of turn 7, by any route the model reads. For a deck whose T8 figure is near its ceiling and can no longer move.",
+   "why_we_care": "The win the gate sets up, read early enough to move.",
+   "z": -5.695
+  },
+  {
+   "better_is": "higher",
+   "branch": 0.0,
+   "champion": 0.0,
+   "ci95_diff": [
+    0.0,
+    0.0
+   ],
+   "delta": 0.0,
+   "excludes_zero": false,
+   "mde": 0.0,
+   "measure": "damage outside combat by T8",
+   "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
+   "role": "gate",
+   "scale": "damage to one seat, with no blocker and nothing removed",
+   "series": "output.noncombat_damage_by_turn",
+   "turn": 8,
+   "unit": "mean",
+   "verdict": "noise",
+   "what": "Mean damage dealt by the end of turn 8 by anything but the attack: entering, triggered and activated sources. All the damage less what combat dealt. A mean over a skewed sample: many games deal none.",
+   "why_we_care": "The pilot on Ur-Dragon (2026-12-12): \"Dragons are fireballing basically\".",
+   "z": 0.0
+  },
+  {
+   "better_is": "higher",
+   "branch": 0.3302,
+   "champion": 0.328,
+   "ci95_diff": [
+    0.0008,
+    0.0036
+   ],
+   "delta": 0.0022,
+   "excludes_zero": true,
+   "mde": 0.002,
+   "measure": "the deck's own gate",
+   "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
+   "role": "gate",
+   "scale": "against the games themselves",
+   "unit": "rate",
+   "verdict": "better",
+   "what": "The share of games in which every condition the deck declares as its gate (`gate` in goldfish_targets.json) held. The conditions are setup the pilot builds toward by turn four or five; the report that prints the row lists them.",
+   "why_we_care": "The pilot (2026-12-12): \"T10 is a long time... there is a gate that we need to clear by T4 or T5 for most decks, and it is the gate that sets up the T8 -- T10 WIN\".",
+   "z": 3.113
+  },
+  {
+   "better_is": "higher",
+   "branch": 12.6956,
+   "champion": 10.3065,
+   "ci95_diff": [
+    2.2446,
+    2.5336
+   ],
+   "delta": 2.3891,
+   "excludes_zero": true,
+   "mde": 0.2065,
+   "measure": "cards gained by T8",
+   "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
+   "role": "gate",
+   "scale": "cards over one-a-turn draws, per game",
+   "series": "steam.cards_gained_by_turn",
+   "turn": 8,
+   "unit": "mean",
+   "verdict": "better",
+   "what": "Mean cards our own library gave us by the end of turn 8 beyond the draw step: every extra draw, and every card a discover, a cascade, an Etali exile or the commander's reveal cast free, put in hand or put onto the battlefield.",
+   "why_we_care": "The 2026-12-13 reads: 'extra cards by T8' counts only draws, so a deck that gains its cards by discover and reveal (Gishath) reads as running dry.",
+   "z": 32.409
+  },
+  {
+   "better_is": "higher",
+   "branch": 0.5398,
+   "champion": 0.5477,
+   "ci95_diff": [
+    -0.0106,
+    -0.0052
+   ],
+   "delta": -0.0079,
+   "excludes_zero": true,
+   "mde": 0.0039,
+   "measure": "killed by T7: in combat",
+   "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
+   "role": "gate",
+   "scale": "a CLOCK against one unblocking opponent, never a win rate",
+   "series": "output.kill_combat_by_turn",
+   "turn": 7,
+   "unit": "rate",
+   "verdict": "worse",
+   "what": "The share of games in which one seat at 40 life was dead by the end of turn 7, where the attack dealt at least as much as everything else by the kill turn; no blocker ever stood in front of it. The three routes add up to the kill by T7.",
+   "why_we_care": "The pilot (2026-12-13): review the goldfish's measurement. Against an opponent who never blocks, a combat kill reads generously; the split says how much of the clock rests on that.",
+   "z": -5.695
+  },
+  {
+   "better_is": "higher",
+   "branch": 0.0,
+   "champion": 0.0,
+   "ci95_diff": [
+    0.0,
+    0.0
+   ],
+   "delta": 0.0,
+   "excludes_zero": false,
+   "mde": 0.0,
+   "measure": "killed by T7: outside combat",
+   "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
+   "role": "gate",
+   "scale": "a CLOCK against one unblocking opponent, never a win rate",
+   "series": "output.kill_noncombat_by_turn",
+   "turn": 7,
+   "unit": "rate",
+   "verdict": "noise",
+   "what": "The share of games in which one seat at 40 life was dead by the end of turn 7, where drains, pings, burn and triggers dealt more than the attack by the kill turn. The three routes add up to the kill by T7.",
+   "why_we_care": "The pilot (2026-12-13): review the goldfish's measurement. Against an opponent who never blocks, a combat kill reads generously; the split says how much of the clock rests on that.",
+   "z": 0.0
+  },
+  {
+   "better_is": "higher",
+   "branch": 0.0,
+   "champion": 0.0,
+   "ci95_diff": [
+    0.0,
+    0.0
+   ],
+   "delta": 0.0,
+   "excludes_zero": false,
+   "mde": 0.0,
+   "measure": "killed by T7: a combo or own clock",
+   "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
+   "role": "gate",
+   "scale": "a CLOCK against one unblocking opponent, never a win rate",
+   "series": "output.kill_alt_by_turn",
+   "turn": 7,
+   "unit": "rate",
+   "verdict": "noise",
+   "what": "The share of games in which one seat at 40 life was dead by the end of turn 7, by a clock of its own rather than life: a combo line, Approach of the Second Sun, Call the Spirit Dragons, poison or another alternate win the model reads. The three routes add up to the kill by T7.",
+   "why_we_care": "The pilot (2026-12-13): review the goldfish's measurement. Against an opponent who never blocks, a combat kill reads generously; the split says how much of the clock rests on that.",
+   "z": 0.0
+  },
+  {
+   "better_is": "higher",
+   "branch": 0.8084,
+   "champion": 0.8082,
+   "ci95_diff": [
+    -0.0024,
+    0.0028
+   ],
+   "delta": 0.0002,
+   "excludes_zero": false,
+   "mde": 0.0037,
+   "measure": "killed by T8: in combat",
+   "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
+   "role": "gate",
+   "scale": "a CLOCK against one unblocking opponent, never a win rate",
+   "series": "output.kill_combat_by_turn",
+   "turn": 8,
+   "unit": "rate",
+   "verdict": "noise",
+   "what": "The share of games in which one seat at 40 life was dead by the end of turn 8, where the attack dealt at least as much as everything else by the kill turn; no blocker ever stood in front of it. The three routes add up to the kill by T8.",
+   "why_we_care": "The pilot (2026-12-13): review the goldfish's measurement. Against an opponent who never blocks, a combat kill reads generously; the split says how much of the clock rests on that.",
+   "z": 0.151
+  },
+  {
+   "better_is": "higher",
+   "branch": 0.0,
+   "champion": 0.0,
+   "ci95_diff": [
+    0.0,
+    0.0
+   ],
+   "delta": 0.0,
+   "excludes_zero": false,
+   "mde": 0.0,
+   "measure": "killed by T8: outside combat",
+   "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
+   "role": "gate",
+   "scale": "a CLOCK against one unblocking opponent, never a win rate",
+   "series": "output.kill_noncombat_by_turn",
+   "turn": 8,
+   "unit": "rate",
+   "verdict": "noise",
+   "what": "The share of games in which one seat at 40 life was dead by the end of turn 8, where drains, pings, burn and triggers dealt more than the attack by the kill turn. The three routes add up to the kill by T8.",
+   "why_we_care": "The pilot (2026-12-13): review the goldfish's measurement. Against an opponent who never blocks, a combat kill reads generously; the split says how much of the clock rests on that.",
+   "z": 0.0
+  },
+  {
+   "better_is": "higher",
+   "branch": 0.0,
+   "champion": 0.0,
+   "ci95_diff": [
+    0.0,
+    0.0
+   ],
+   "delta": 0.0,
+   "excludes_zero": false,
+   "mde": 0.0,
+   "measure": "killed by T8: a combo or own clock",
+   "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
+   "role": "gate",
+   "scale": "a CLOCK against one unblocking opponent, never a win rate",
+   "series": "output.kill_alt_by_turn",
+   "turn": 8,
+   "unit": "rate",
+   "verdict": "noise",
+   "what": "The share of games in which one seat at 40 life was dead by the end of turn 8, by a clock of its own rather than life: a combo line, Approach of the Second Sun, Call the Spirit Dragons, poison or another alternate win the model reads. The three routes add up to the kill by T8.",
+   "why_we_care": "The pilot (2026-12-13): review the goldfish's measurement. Against an opponent who never blocks, a combat kill reads generously; the split says how much of the clock rests on that.",
+   "z": 0.0
+  },
+  {
+   "better_is": "higher",
+   "branch": 0.964,
+   "champion": 0.9621,
+   "ci95_diff": [
+    0.0005,
+    0.0033
+   ],
+   "delta": 0.0019,
+   "excludes_zero": true,
+   "mde": 0.002,
+   "measure": "killed by T10: in combat",
+   "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
+   "role": "gate",
+   "scale": "a CLOCK against one unblocking opponent, never a win rate",
+   "series": "output.kill_combat_by_turn",
+   "turn": 10,
+   "unit": "rate",
+   "verdict": "noise",
+   "what": "The share of games in which one seat at 40 life was dead by the end of turn 10, where the attack dealt at least as much as everything else by the kill turn; no blocker ever stood in front of it. The three routes add up to the kill by T10.",
+   "why_we_care": "The pilot (2026-12-13): review the goldfish's measurement. Against an opponent who never blocks, a combat kill reads generously; the split says how much of the clock rests on that.",
+   "z": 2.611
+  },
+  {
+   "better_is": "higher",
+   "branch": 0.0,
+   "champion": 0.0,
+   "ci95_diff": [
+    0.0,
+    0.0
+   ],
+   "delta": 0.0,
+   "excludes_zero": false,
+   "mde": 0.0,
+   "measure": "killed by T10: outside combat",
+   "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
+   "role": "gate",
+   "scale": "a CLOCK against one unblocking opponent, never a win rate",
+   "series": "output.kill_noncombat_by_turn",
+   "turn": 10,
+   "unit": "rate",
+   "verdict": "noise",
+   "what": "The share of games in which one seat at 40 life was dead by the end of turn 10, where drains, pings, burn and triggers dealt more than the attack by the kill turn. The three routes add up to the kill by T10.",
+   "why_we_care": "The pilot (2026-12-13): review the goldfish's measurement. Against an opponent who never blocks, a combat kill reads generously; the split says how much of the clock rests on that.",
+   "z": 0.0
+  },
+  {
+   "better_is": "higher",
+   "branch": 0.0,
+   "champion": 0.0,
+   "ci95_diff": [
+    0.0,
+    0.0
+   ],
+   "delta": 0.0,
+   "excludes_zero": false,
+   "mde": 0.0,
+   "measure": "killed by T10: a combo or own clock",
+   "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
+   "role": "gate",
+   "scale": "a CLOCK against one unblocking opponent, never a win rate",
+   "series": "output.kill_alt_by_turn",
+   "turn": 10,
+   "unit": "rate",
+   "verdict": "noise",
+   "what": "The share of games in which one seat at 40 life was dead by the end of turn 10, by a clock of its own rather than life: a combo line, Approach of the Second Sun, Call the Spirit Dragons, poison or another alternate win the model reads. The three routes add up to the kill by T10.",
+   "why_we_care": "The pilot (2026-12-13): review the goldfish's measurement. Against an opponent who never blocks, a combat kill reads generously; the split says how much of the clock rests on that.",
+   "z": 0.0
+  }
+ ],
+ "harness": {
+  "cast_proofs": null,
+  "iterations": 10000,
+  "model_version": "4055420810d1",
+  "seed": 20260826
+ },
+ "limits": [
+  "The goldfish has no opponents and nothing blocks: its kill turn is a CLOCK, not a win rate, and it cannot see interaction, removal or any alternate win.",
+  "Nothing here reads `goldfish_targets.json`'s `required` flags. The engine lift did, and was deleted for it: the declaration is authored, so the same hand set the target and read the verdict.",
+  "Card advantage is measured only where the model can price it. Activated, X-based, sacrifice-gated and death-triggered draw are unmodelled and named per deck in `goldfish_metrics.json`; on a sacrifice-based list that is most of it.",
+  "Death-triggered drain and damage are NOT modelled on this deck: it declares no `model_deaths` rate, so nothing dies in this simulation and a death trigger contributes nothing to any damage or kill row. A branch built on them is understated by however much that line is worth, and `simulate` against a real pod is the only place it can be measured."
+ ],
+ "mana": {
+  "available": true,
+  "colours": [
+   {
+    "colour": "W",
+    "delta": 0,
+    "gap": [
+     -2,
+     -2
+    ],
+    "have": [
+     20,
+     20
+    ],
+    "target": [
+     22,
+     22
+    ]
+   },
+   {
+    "colour": "U",
+    "delta": 0,
+    "gap": [
+     0,
+     0
+    ],
+    "have": [
+     0,
+     0
+    ],
+    "target": [
+     0,
+     0
+    ]
+   },
+   {
+    "colour": "B",
+    "delta": 0,
+    "gap": [
+     0,
+     0
+    ],
+    "have": [
+     0,
+     0
+    ],
+    "target": [
+     0,
+     0
+    ]
+   },
+   {
+    "colour": "R",
+    "delta": 0,
+    "gap": [
+     -11,
+     -11
+    ],
+    "have": [
+     25,
+     25
+    ],
+    "target": [
+     36,
+     36
+    ]
+   },
+   {
+    "colour": "G",
+    "delta": 0,
+    "gap": [
+     -2,
+     -2
+    ],
+    "have": [
+     34,
+     34
+    ],
+    "target": [
+     36,
+     36
+    ]
+   }
+  ],
+  "enters_tapped_always": [
+   3,
+   3
+  ],
+  "lands": [
+   36,
+   36
+  ],
+  "life": [
+   {
+    "one_time_on_entry": 9,
+    "recurring_per_tap_cycle": 4
+   },
+   {
+    "one_time_on_entry": 9,
+    "recurring_per_tap_cycle": 4
+   }
+  ],
+  "note": "Deterministic, not sampled \u2014 Karsten's tables against the pip distribution each list actually has. No interval, because there is no sampling error to carry.",
+  "on_curve": {
+   "B": [
+    null,
+    null
+   ],
+   "G": [
+    0.882,
+    0.882
+   ],
+   "R": [
+    0.718,
+    0.718
+   ],
+   "U": [
+    null,
+    null
+   ],
+   "W": [
+    0.881,
+    0.881
+   ]
+  }
+ },
+ "objective": null,
+ "objective_grade": null,
+ "recommendation": {
+  "because": "No guard was named, so nothing here grades the branch \u2014 only what changed: read the rows as a whole profile.",
+  "fell": [
+   "hoard @T10",
+   "hoard @T6",
+   "killed by T6"
+  ],
+  "no_call": [
+   "killed by T10",
+   "mulliganed",
+   "interaction affordable @T6"
+  ],
+  "notes": [],
+  "reward": [
+   {
+    "measure": "damage @T10",
+    "reads_as": "172.52 -> 200.52, a change of +28.00 (+16%)",
+    "why_we_care": "The headline output figure and the one a doubler moves. It has no ceiling, so unlike the kill rate it keeps separating two lists after both of them already win."
+   },
+   {
+    "measure": "board power @T6",
+    "reads_as": "22.96 -> 23.12, a change of +0.16 (+1%)",
+    "why_we_care": "The deck's turn-6 threat, before any of it has connected. It is what a table sees and decides to answer, and it moves earlier than damage does."
+   },
+   {
+    "measure": "stall, 2 in a row",
+    "reads_as": "19 games in 100 -> 17 in 100, a swing of 2 games per 100",
+    "why_we_care": "Two dead turns in a row is how a deck loses without ever being interacted with. Curve and colour problems both surface here."
+   },
+   {
+    "measure": "missed drop by T5",
+    "reads_as": "46 games in 100 -> 45 in 100, a swing of 1 games per 100",
+    "why_we_care": "The single best predictor of a slow start, and the row most sensitive to a land count change."
+   },
+   {
+    "measure": "extra cards by T8",
+    "reads_as": "5.40 -> 7.73, a change of +2.33 (+43%)",
+    "why_we_care": "A board with nothing in hand has no way to rebuild, and until 2026-08-28 the model could not see it: it drew one card a turn whatever the list said. Read it against the count of draw cards, not alone \u2014 a deck listing twelve draw sources whose modelled figure is one has almost no UNCONDITIONAL card advantage, and that is a fact about the deck rather than a limit of the parser."
+   },
+   {
+    "measure": "hand can act by T3",
+    "reads_as": "83 games in 100 -> 83 in 100, a swing of 1 games per 100",
+    "why_we_care": "A stricter threshold than the 2-5 lands rule the model actually mulligans by, and it is REPORTED rather than enforced, so it cannot restate a figure on any deck. It separates \"this hand had lands\" from \"this hand could do something\" \u2014 the distinction behind a two-land keep that never got going."
+   }
+  ],
+  "risk": [
+   {
+    "detail": "0.62 -> 0.56, a change of -0.06 (-10%)",
+    "kind": "paid",
+    "what": "hoard @T10",
+    "why_it_matters": "The second axis, and the only one that is not combat. It is near-uncorrelated with damage, power and kill (r = 0.08-0.25 across the fleet), so it can fall while they rise and mean it."
+   },
+   {
+    "detail": "0.05 -> 0.04, a change of -0.00 (-6%)",
+    "kind": "paid",
+    "what": "hoard @T6",
+    "why_it_matters": "A big turn-10 hoard that was not there on turn 6 arrived too late to cast anything that mattered."
+   },
+   {
+    "detail": "22 games in 100 -> 21 in 100, a swing of 1 games per 100",
+    "kind": "paid",
+    "what": "killed by T6",
+    "why_it_matters": "THE CLOCK, at the turn a real pod is still setting up. This is the figure a faster list is bought for."
+   },
+   {
+    "detail": "the largest is killed by T10 at +0.002 against an MDE of 0.002. This run rules out a difference bigger than that and says nothing about a smaller one.",
+    "kind": "unresolved",
+    "what": "3 row(s) returned no call",
+    "why_it_matters": "an unresolved row is an open question, not a settled zero"
+   },
+   {
+    "detail": "no Forge run on the branch \u2014 `manamap pilot simulate gishath@discover-v2 --vs <pod>` puts it at a table and writes where this reads",
+    "kind": "structural",
+    "what": "no game has been played at a real table",
+    "why_it_matters": "every figure above is a goldfish: no blockers, no removal, damage measured against one seat at 40 life who does nothing (three seats only for what we gain off their draws)"
+   }
+  ],
+  "rose": [
+   "damage @T10",
+   "board power @T6",
+   "stall, 2 in a row",
+   "missed drop by T5",
+   "extra cards by T8",
+   "hand can act by T3"
+  ],
+  "state": "profile only"
+ },
+ "sets_up": {
+  "gate.commander_lethal_by_turn@8": {
+   "branch": {
+    "cleared": {
+     "ci95": [
+      0.9988,
+      1.0
+     ],
+     "n": 3302,
+     "rate": 1.0
+    },
+    "missed": {
+     "ci95": [
+      0.4018,
+      0.4254
+     ],
+     "n": 6698,
+     "rate": 0.4136
+    }
+   },
+   "champion": {
+    "cleared": {
+     "ci95": [
+      0.9988,
+      1.0
+     ],
+     "n": 3280,
+     "rate": 1.0
+    },
+    "missed": {
+     "ci95": [
+      0.3867,
+      0.4101
+     ],
+     "n": 6720,
+     "rate": 0.3984
+    }
+   }
+  },
+  "output.kill_by_turn@10": {
+   "branch": {
+    "cleared": {
+     "ci95": [
+      0.9988,
+      1.0
+     ],
+     "n": 3302,
+     "rate": 1.0
+    },
+    "missed": {
+     "ci95": [
+      0.9406,
+      0.9514
+     ],
+     "n": 6698,
+     "rate": 0.9463
+    }
+   },
+   "champion": {
+    "cleared": {
+     "ci95": [
+      0.9988,
+      1.0
+     ],
+     "n": 3280,
+     "rate": 1.0
+    },
+    "missed": {
+     "ci95": [
+      0.9378,
+      0.9489
+     ],
+     "n": 6720,
+     "rate": 0.9436
+    }
+   }
+  },
+  "output.kill_by_turn@7": {
+   "branch": {
+    "cleared": {
+     "ci95": [
+      0.9272,
+      0.9439
+     ],
+     "n": 3302,
+     "rate": 0.9361
+    },
+    "missed": {
+     "ci95": [
+      0.3331,
+      0.3559
+     ],
+     "n": 6698,
+     "rate": 0.3444
+    }
+   },
+   "champion": {
+    "cleared": {
+     "ci95": [
+      0.9297,
+      0.9461
+     ],
+     "n": 3280,
+     "rate": 0.9384
+    },
+    "missed": {
+     "ci95": [
+      0.3456,
+      0.3685
+     ],
+     "n": 6720,
+     "rate": 0.357
+    }
+   }
+  },
+  "output.kill_by_turn@8": {
+   "branch": {
+    "cleared": {
+     "ci95": [
+      0.996,
+      0.9992
+     ],
+     "n": 3302,
+     "rate": 0.9982
+    },
+    "missed": {
+     "ci95": [
+      0.7039,
+      0.7255
+     ],
+     "n": 6698,
+     "rate": 0.7148
+    }
+   },
+   "champion": {
+    "cleared": {
+     "ci95": [
+      0.9956,
+      0.999
+     ],
+     "n": 3280,
+     "rate": 0.9979
+    },
+    "missed": {
+     "ci95": [
+      0.7047,
+      0.7263
+     ],
+     "n": 6720,
+     "rate": 0.7156
+    }
+   }
+  }
+ },
+ "slug": "gishath",
+ "staged": 1,
+ "table": [
+  {
+   "better_is": "higher",
+   "branch": 0.5593,
+   "champion": 0.6216,
+   "ci95_diff": [
+    -0.0727,
+    -0.0519
+   ],
+   "delta": -0.0623,
+   "excludes_zero": true,
+   "holm": {
+    "family": 12,
+    "rank": 3,
+    "significant": true,
+    "threshold": 2.807
+   },
+   "mde": 0.0149,
+   "measure": "hoard @T10",
+   "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
+   "reads_as": "0.62 -> 0.56, a change of -0.06 (-10%)",
+   "role": "exploratory",
+   "scale": null,
+   "series": "output.hoard_by_turn",
+   "turn": 10,
+   "unit": "mean",
+   "verdict": "worse",
+   "what": "Treasures still standing at the END of turn 10, after the turn has spent what it spent, averaged over every game. (Until 2026-11-04 the number was read before the turn's spending, under this same label.)",
+   "why_we_care": "The second axis, and the only one that is not combat. It is near-uncorrelated with damage, power and kill (r = 0.08-0.25 across the fleet), so it can fall while they rise and mean it.",
+   "z": -11.706
+  },
+  {
+   "better_is": "higher",
+   "branch": 0.0438,
+   "champion": 0.0466,
+   "ci95_diff": [
+    -0.0041,
+    -0.0015
+   ],
+   "delta": -0.0028,
+   "excludes_zero": true,
+   "holm": {
+    "family": 12,
+    "rank": 8,
+    "significant": true,
+    "threshold": 2.576
+   },
+   "mde": 0.0019,
+   "measure": "hoard @T6",
+   "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
+   "reads_as": "0.05 -> 0.04, a change of -0.00 (-6%)",
+   "role": "exploratory",
+   "scale": null,
+   "series": "output.hoard_by_turn",
+   "turn": 6,
+   "unit": "mean",
+   "verdict": "worse",
+   "what": "The same count at the end of turn 6 \u2014 the hoard you actually have when the deck wants to deploy, rather than the one you end up with.",
+   "why_we_care": "A big turn-10 hoard that was not there on turn 6 arrived too late to cast anything that mattered.",
+   "z": -4.225
+  },
+  {
+   "better_is": "higher",
+   "branch": 200.5192,
+   "champion": 172.5196,
+   "ci95_diff": [
+    22.5843,
+    33.4149
+   ],
+   "delta": 27.9996,
+   "excludes_zero": true,
+   "holm": {
+    "family": 12,
+    "rank": 4,
+    "significant": true,
+    "threshold": 2.773
+   },
+   "mde": 7.7405,
+   "measure": "damage @T10",
+   "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
+   "reads_as": "172.52 -> 200.52, a change of +28.00 (+16%)",
+   "role": "exploratory",
+   "scale": "one turn's damage, so 40.0 would be lethal in a single swing from an opponent at full life \u2014 not a total across the game",
+   "series": "output.damage_by_turn",
+   "turn": 10,
+   "unit": "mean",
+   "verdict": "better",
+   "what": "Damage dealt to the single goldfish opponent ON turn 10, averaged over every game \u2014 the clock at its tenth turn, not a running total. THE SWING AND WHAT FIRES AROUND IT: combat damage, attack triggers, arrival and burn. IT EXCLUDES the payoffs on a discard or a draw and the drain; `output.total_damage_by_turn` in the diagnostic is the figure with them (not a row: it tracks this one game for game, one measurement twice). The cumulative series does not exist for this pillar; `mean_cumulative_event_damage_by_turn` is the only running total the model keeps, and it covers event damage alone.",
+   "why_we_care": "The headline output figure and the one a doubler moves. It has no ceiling, so unlike the kill rate it keeps separating two lists after both of them already win.",
+   "z": 10.134
+  },
+  {
+   "better_is": "higher",
+   "branch": 23.119,
+   "champion": 22.961,
+   "ci95_diff": [
+    0.0814,
+    0.2346
+   ],
+   "delta": 0.158,
+   "excludes_zero": true,
+   "holm": {
+    "family": 12,
+    "rank": 9,
+    "significant": true,
+    "threshold": 2.498
+   },
+   "mde": 0.1095,
+   "measure": "board power @T6",
+   "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
+   "reads_as": "22.96 -> 23.12, a change of +0.16 (+1%)",
+   "role": "exploratory",
+   "scale": null,
+   "series": "output.board_power_by_turn",
+   "turn": 6,
+   "unit": "mean",
+   "verdict": "better",
+   "what": "Total power on the battlefield at the end of turn 6: printed power, anthems, lords, power that reads the hand or the graveyard, and +1/+1 counters (since 2026-11-04; they had been left out). One-turn pumps and prowess have worn off.",
+   "why_we_care": "The deck's turn-6 threat, before any of it has connected. It is what a table sees and decides to answer, and it moves earlier than damage does.",
+   "z": 4.043
+  },
+  {
+   "better_is": "higher",
+   "branch": 0.2137,
+   "champion": 0.2197,
+   "ci95_diff": [
+    -0.008,
+    -0.004
+   ],
+   "delta": -0.006,
+   "excludes_zero": true,
+   "holm": {
+    "family": 12,
+    "rank": 7,
+    "significant": true,
+    "threshold": 2.638
+   },
+   "mde": 0.0029,
+   "measure": "killed by T6",
+   "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
+   "reads_as": "22 games in 100 -> 21 in 100, a swing of 1 games per 100",
+   "role": "exploratory",
+   "scale": "a CLOCK against one unblocking opponent, never a win rate",
+   "series": "output.kill_by_turn",
+   "turn": 6,
+   "unit": "rate",
+   "verdict": "worse",
+   "what": "The share of games in which cumulative damage reaches 40 by the end of turn 6.",
+   "why_we_care": "THE CLOCK, at the turn a real pod is still setting up. This is the figure a faster list is bought for.",
+   "z": -5.783
+  },
+  {
+   "better_is": "higher",
+   "branch": 0.964,
+   "champion": 0.9621,
+   "ci95_diff": [
+    0.0005,
+    0.0033
+   ],
+   "delta": 0.0019,
+   "excludes_zero": true,
+   "holm": {
+    "family": 12,
+    "rank": 10,
+    "significant": true,
+    "threshold": 2.394
+   },
+   "mde": 0.002,
+   "measure": "killed by T10",
+   "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
+   "reads_as": "no call \u2014 the gap of 0.002 is smaller than the 0.002 this run can resolve",
+   "role": "exploratory",
+   "scale": "a CLOCK against one unblocking opponent, never a win rate",
+   "series": "output.kill_by_turn",
+   "turn": 10,
+   "unit": "rate",
+   "verdict": "noise",
+   "what": "The same, by the end of turn 10 \u2014 the harness's last turn.",
+   "why_we_care": "Whether the deck closes at all. It saturates near 1.0, so on a list that already wins it stops discriminating and damage @T10 is the honest axis instead.",
+   "z": 2.611
+  },
+  {
+   "better_is": "lower",
+   "branch": 0.1684,
+   "champion": 0.1895,
+   "ci95_diff": [
+    -0.024,
+    -0.0182
+   ],
+   "delta": -0.0211,
+   "excludes_zero": true,
+   "holm": {
+    "family": 12,
+    "rank": 2,
+    "significant": true,
+    "threshold": 2.838
+   },
+   "mde": 0.0041,
+   "measure": "stall, 2 in a row",
+   "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
+   "reads_as": "19 games in 100 -> 17 in 100, a swing of 2 games per 100",
+   "role": "exploratory",
+   "scale": null,
+   "unit": "rate",
+   "verdict": "better",
+   "what": "The share of games with two consecutive turns, from turn 2 on, where nothing in hand could be cast with the mana available.",
+   "why_we_care": "Two dead turns in a row is how a deck loses without ever being interacted with. Curve and colour problems both surface here.",
+   "z": -14.472
+  },
+  {
+   "better_is": "lower",
+   "branch": 0.4536,
+   "champion": 0.459,
+   "ci95_diff": [
+    -0.0069,
+    -0.0039
+   ],
+   "delta": -0.0054,
+   "excludes_zero": true,
+   "holm": {
+    "family": 12,
+    "rank": 6,
+    "significant": true,
+    "threshold": 2.69
+   },
+   "mde": 0.0022,
+   "measure": "missed drop by T5",
+   "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
+   "reads_as": "46 games in 100 -> 45 in 100, a swing of 1 games per 100",
+   "role": "exploratory",
+   "scale": null,
+   "unit": "rate",
+   "verdict": "better",
+   "what": "The share of games that miss at least one land drop across turns 1 to 5.",
+   "why_we_care": "The single best predictor of a slow start, and the row most sensitive to a land count change.",
+   "z": -6.874
+  },
+  {
+   "better_is": "lower",
+   "branch": 0.2124,
+   "champion": 0.2124,
+   "ci95_diff": [
+    0.0,
+    0.0
+   ],
+   "delta": 0.0,
+   "excludes_zero": false,
+   "holm": {
+    "family": 12,
+    "rank": 12,
+    "significant": false,
+    "threshold": 1.96
+   },
+   "mde": 0.0,
+   "measure": "mulliganed",
+   "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
+   "reads_as": "no call \u2014 the gap of 0.000 is smaller than the 0.000 this run can resolve",
+   "role": "exploratory",
+   "scale": null,
+   "unit": "rate",
+   "verdict": "noise",
+   "what": "The share of games that took at least one mulligan under the harness rule: keep a 7 with 2-5 lands, up to two redraws.",
+   "why_we_care": "A proxy for whether the land count fits the curve. It should barely move unless the land count did.",
+   "z": 0.0
+  },
+  {
+   "better_is": "higher",
+   "branch": 7.7344,
+   "champion": 5.4011,
+   "ci95_diff": [
+    2.1956,
+    2.471
+   ],
+   "delta": 2.3333,
+   "excludes_zero": true,
+   "holm": {
+    "family": 12,
+    "rank": 1,
+    "significant": true,
+    "threshold": 2.865
+   },
+   "mde": 0.1969,
+   "measure": "extra cards by T8",
+   "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
+   "reads_as": "5.40 -> 7.73, a change of +2.33 (+43%)",
+   "role": "exploratory",
+   "scale": "against the 8 cards every deck draws for free by then",
+   "series": "steam.extra_cards_by_turn",
+   "turn": 8,
+   "unit": "mean",
+   "verdict": "better",
+   "what": "Cards drawn BEYOND the one-a-turn draw step, cumulative to the end of turn 8, averaged over every game. Counts only draw the model can price \u2014 a card's own ETB draw, an instant or sorcery that draws, an upkeep trigger, a trigger that draws when other creatures or tokens enter, and (since 2026-10-19) a trigger that draws when a creature dies, on the deaths the sacrifice and death channels produce and no others, activated draws at the end of the main phase while spare mana pays and X-cost draw spells with what is left (2026-11-04: this said those were not counted, and they have been). A draw whose cost has no reader ('you may pay 2 life. If you do') is NOT counted, and the card is named in the goldfish artifact.",
+   "why_we_care": "A board with nothing in hand has no way to rebuild, and until 2026-08-28 the model could not see it: it drew one card a turn whatever the list said. Read it against the count of draw cards, not alone \u2014 a deck listing twelve draw sources whose modelled figure is one has almost no UNCONDITIONAL card advantage, and that is a fact about the deck rather than a limit of the parser.",
+   "z": 33.206
+  },
+  {
+   "better_is": "higher",
+   "branch": 0.3671,
+   "champion": 0.3648,
+   "ci95_diff": [
+    -0.0122,
+    0.0167
+   ],
+   "delta": 0.0023,
+   "excludes_zero": false,
+   "holm": {
+    "family": 12,
+    "rank": 11,
+    "significant": false,
+    "threshold": 2.241
+   },
+   "mde": 0.0207,
+   "measure": "interaction affordable @T6",
+   "method": "Newcombe score interval on the difference of proportions",
+   "reads_as": "no call \u2014 the gap of 0.002 is smaller than the 0.021 this run can resolve",
+   "role": "exploratory",
+   "scale": "conditional on holding one \u2014 the denominator is games where an answer was in hand, not all games",
+   "series": "steam.castable_given_in_hand_by_turn",
+   "turn": 6,
+   "unit": "rate",
+   "verdict": "noise",
+   "what": "Of the games where an answer was in hand on turn 6, the share where the turn also ended with enough unspent mana to cast it, or where it is free for controlling a commander and one is out. The suite is removal + sweepers + protection, the same set `deck-audit` counts.",
+   "why_we_care": "Whether the deck can spend its mana developing and still hold up the answer in its hand. It is CONDITIONAL on purpose: the raw castable rate falls when you simply cut interaction, which answers a different question. Measured at the END OF THE MAIN PHASE, before combat is paid for. And it is a FLOOR \u2014 the model casts everything it can afford every turn, so a pilot choosing to hold up scores higher.",
+   "z": 0.312
+  },
+  {
+   "better_is": "higher",
+   "branch": 0.8335,
+   "champion": 0.8255,
+   "ci95_diff": [
+    0.0063,
+    0.0097
+   ],
+   "delta": 0.008,
+   "excludes_zero": true,
+   "holm": {
+    "family": 12,
+    "rank": 5,
+    "significant": true,
+    "threshold": 2.734
+   },
+   "mde": 0.0025,
+   "measure": "hand can act by T3",
+   "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
+   "reads_as": "83 games in 100 -> 83 in 100, a swing of 1 games per 100",
+   "role": "exploratory",
+   "scale": "against the keep rate itself \u2014 this is a property of the seven cards kept, assuming no draws",
+   "unit": "rate",
+   "verdict": "better",
+   "what": "The share of kept opening hands containing a nonland card the hand's own lands can pay for by turn three, counting at most three land drops and no draws.",
+   "why_we_care": "A stricter threshold than the 2-5 lands rule the model actually mulligans by, and it is REPORTED rather than enforced, so it cannot restate a figure on any deck. It separates \"this hand had lands\" from \"this hand could do something\" \u2014 the distinction behind a two-land keep that never got going.",
+   "z": 8.98
+  }
+ ]
+}
