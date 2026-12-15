@@ -85,3 +85,47 @@ def test_on_gishath_each_read_brings_the_commander_out_sooner():
                 checked += 1
         assert sum(_commander_turns(d)) > real, names
     assert checked >= 6
+
+
+def test_a_land_aura_that_adds_mana_is_a_producer_of_its_colour():
+    """PROVED RED by removing `land_aura_mana` from `produces` and `colors`."""
+    from manamap.pilot.goldfish_profiles import land_aura_mana
+    wild = {"name": "Wild Growth", "type_line": "Enchantment — Aura", "mana_cost": "{G}", "cmc": 1,
+            "oracle_text": "Enchant land\nWhenever enchanted land is tapped for mana, its controller "
+                           "adds an additional {G}."}
+    k = classify(wild)
+    k = k[0] if isinstance(k, tuple) else k
+    assert (k["produces"], k["colors"]) == (1, frozenset({"G"}))
+    sprawl = {"name": "Utopia Sprawl", "type_line": "Enchantment — Aura",
+              "oracle_text": "Enchant Forest\nAs this Aura enters, choose a color.\nWhenever enchanted "
+                             "Forest is tapped for mana, its controller adds an additional one mana "
+                             "of the chosen color."}
+    assert land_aura_mana(sprawl) == (1, frozenset("WUBRG"))
+    # a variable amount is not read
+    assert land_aura_mana({"name": "Elvish Guidance", "type_line": "Enchantment — Aura",
+                           "oracle_text": "Enchant land\nWhenever enchanted land is tapped for "
+                           "mana, its controller adds an additional {G} for each Elf on the "
+                           "battlefield."})[0] == 0
+
+
+@pytest.mark.regression
+@requires_deck
+def test_on_gishath_wild_growth_brings_the_commander_out_sooner():
+    """Wild Growth in for Devil Dinosaur, against the same slot with the aura's text made
+    plain. PROVED RED by removing `land_aura_mana` from `produces` (the sums tie)."""
+    import json
+    from manamap.pilot.common import deck_dir
+    doc = json.loads((deck_dir("gishath") / "cards.json").read_text())
+
+    def with_aura(text):
+        d = copy.deepcopy(doc)
+        c = next(c for c in d["cards"] if c["name"] == "Devil Dinosaur")
+        c.update(name="Wild Growth", type_line="Enchantment — Aura", mana_cost="{G}", cmc=1,
+                 oracle_text=text, power=None, toughness=None, colors=["G"], keywords=[],
+                 card_faces=None)
+        return d
+
+    real = sum(_commander_turns(with_aura("Enchant land\nWhenever enchanted land is tapped for "
+                                         "mana, its controller adds an additional {G}.")))
+    plain = sum(_commander_turns(with_aura("Enchant land")))
+    assert real < plain

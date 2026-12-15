@@ -914,6 +914,13 @@ The pilot asked that every card behind Gishath's gate be read correctly. Four we
   every other spell, and `spend(..., creature_wilds=)` counts each one as a wildcard for a
   creature's pips. The commander counts as a creature of its own subtypes.
 
+- **Land auras that add mana** (Wild Growth, Utopia Sprawl, Fertile Ground, Overgrowth; 13 of
+  the 15 corpus cards that say "Whenever enchanted land is tapped for mana, its controller adds
+  an additional…"): `land_aura_mana` reads one more mana a turn of the named colour, or any
+  colour, from the next turn. That is a floor, since an aura on an untapped land pays the
+  same turn. "Enchant Forest" is assumed to find a Forest, and the aura never loses its land.
+  Runaway Growth and Elvish Guidance are variable and stay unread.
+
 On Gishath's list, same 2,000 seeds, Gishath out by T5 moved 30.8% → 35.0% and by T6
 51.6% → 58.1% (`tests/test_gishath_mana_reads.py` takes each read away in turn).
 

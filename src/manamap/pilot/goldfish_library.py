@@ -85,6 +85,7 @@ from manamap.pilot.goldfish_profiles import (
     manabase,
     net_produced_mana,
     phase_mana,
+    land_aura_mana,
     x_power_mana,
     creature_wild,
     room_profile,
@@ -228,9 +229,11 @@ def classify(card, pool=None):
         "produces": 0 if "Land" in type_line else (
             net_produced_mana(card.get("oracle_text"), type_line)[0]
             or phase_mana(card)
+            or land_aura_mana(card)[0]
             or (1 if _SCALING_COLOR_MANA_RE.search(text) else 0)),
         "produces_gross": 0 if "Land" in type_line else (
-            net_produced_mana(card.get("oracle_text"), type_line)[1] or phase_mana(card)),
+            net_produced_mana(card.get("oracle_text"), type_line)[1] or phase_mana(card)
+            or land_aura_mana(card)[0]),
         # SELVALA'S X off the board (2026-12-15): the turn adds the greatest power less the {G}
         # and the 1 already credited above.
         "x_power_mana": "Land" not in type_line and x_power_mana(card),
@@ -371,7 +374,7 @@ def classify(card, pool=None):
         # spells.
         # `pool` resolves a fetchland against what it can actually go and get.
         # A non-land is unaffected: `fetch_profile` gates on the type line.
-        "colors": frozenset(manabase.land_colors(card, pool=pool)),
+        "colors": land_aura_mana(card)[1] or frozenset(manabase.land_colors(card, pool=pool)),
         # What of that the board has to allow, in play (2026-11-04); None for a plain land.
         "land_gate": land_gate(card),
         # WHETHER A ZADA-STYLE ABILITY CAN MULTIPLY THIS SPELL. Read here so the

@@ -3682,6 +3682,34 @@ _PHASE_MANA_RE = re.compile(
     r"(?!\s*(?:Spend this mana only|This mana can't be spent))", re.I)
 
 
+#: A LAND AURA THAT ADDS MANA (2026-12-15, the pilot: "fix the Wild Growth and Utopia Sprawl
+#: blind spot"): "Whenever enchanted land/Forest is tapped for mana, its controller adds an
+#: additional {G}" -- one more mana from a land already in play, read as a rock of that size and
+#: colour from the next turn (an aura on an untapped land pays the same turn: a floor). Corpus
+#: sweep, 15 cards: 13 read (Wild Growth, Utopia Sprawl, Fertile Ground, Overgrowth, Dawn's
+#: Reflection, Market Festival, ...); Runaway Growth (intensity) and Elvish Guidance (per Elf)
+#: are variable and stay unread. "Enchant Forest" is assumed to find a Forest (a ceiling on a
+#: deck with none). The aura dies with its land: no land removal in the goldfish.
+_LAND_AURA_MANA_RE = re.compile(
+    r"enchanted (?:land|Forest|Plains|Mountain|Island|Swamp) is tapped for mana, its controller "
+    r"adds? (?:an )?additional (?P<what>(?:\{[WUBRGC]\})+|one mana of (?:any|the chosen) color|"
+    r"two mana in any combination of colors)\.", re.I)
+
+
+def land_aura_mana(card):
+    """(mana, colours) a land aura adds each turn, or (0, frozenset())."""
+    if "Aura" not in (card.get("type_line") or ""):
+        return 0, frozenset()
+    m = _LAND_AURA_MANA_RE.search(card.get("oracle_text") or "")
+    if not m:
+        return 0, frozenset()
+    what = m.group("what")
+    syms = re.findall(r"\{([WUBRGC])\}", what)
+    if syms:
+        return len(syms), frozenset(c for c in syms if c != "C")
+    return (2 if what.lower().startswith("two") else 1), frozenset("WUBRG")
+
+
 def phase_mana(card):
     """Mana a card adds at the start of each first main phase, unrestricted, else 0."""
     m = _PHASE_MANA_RE.search(card.get("oracle_text") or "")
