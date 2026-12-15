@@ -74,6 +74,8 @@ from manamap.config import (
     OPPONENT_NONCREATURE_SHARE,
     CUMULATIVE_UPKEEP_MAX_AGE,
     LIFE_CHAIN_LIBRARY_FLOOR,
+    LIFE_PAID_FLOOR,
+    LIFE_REFILL_HAND_MAX,
     ROCK_SAC_MIN_MANA,
     CAVE_SAC_MIN_MANA,
     DRAW_HAND_MIN,
@@ -414,6 +416,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
     free_sac_outlet = False
     sacrifices = 0
     sac_life_paid = 0             # life paid to a life-cost outlet (Yawgmoth), a ceiling: no attacker
+    draw_life_paid = 0            # life paid for an activated draw (Griselbrand), a ceiling
     sacrifices_by_turn = []
     # FODDER INTO VALUE (2026-11-24, Edgar: "the tokens are the fodder for the engine").
     # Cumulative per game, appended beside `sacrifices_by_turn`: the creature tokens that
@@ -624,6 +627,16 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
         at two of the three is how a card comes to work on some turns.
         """
         nonlocal blood, draw_multiplier
+        # A BOUGHT DRAW NEEDS ONLY THE DRAW CHANNEL (2026-12-14): registered under the gate
+        # below, so on a deck without discard Castle Locthwain and Griselbrand never drew.
+        if model_draw and card["draw"]["activated_draw"]:
+            bought_draws.append({
+                "draw": card["draw"],
+                "name": card["name"],
+                "produces": card["produces"],
+                "colors": card["colors"],
+                "is_land": card["is_land"],
+                "is_creature": card["combat"]["is_creature"]})
         if not (model_draw and model_discard):
             return
         # BLOOD IS MADE ON ARRIVAL, so it is credited here rather than in a
@@ -647,14 +660,6 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
         if any(v for k, v in card["artifact_sac"].items() if k != "unmodelled"):
             artifact_sac_payoff_permanents.append(card["artifact_sac"])
             artifact_sac_arrivals.append({"turn": turn, "sacs": artifact_sacs_this_turn})
-        if card["draw"]["activated_draw"]:
-            bought_draws.append({
-                "draw": card["draw"],
-                "name": card["name"],
-                "produces": card["produces"],
-                "colors": card["colors"],
-                "is_land": card["is_land"],
-                "is_creature": card["combat"]["is_creature"]})
         if card["draw"]["sac_regrow_spell"] is not None:
             spell_regrowers.append({"name": card["name"], "cost": card["draw"]["sac_regrow_spell"]})
         if card["draw"]["spell_copy_x_pips"] is not None:
@@ -1787,6 +1792,12 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             nonlocal deaths_drained, etb_gained
             _info = entry[12] if len(entry) > 12 and entry[12] else None
             _bk = _info.get("card") if _info else None
+            # ITS BOUGHT DRAW DIES WITH IT (2026-12-14): Griselbrand's "Pay 7 life" stayed in
+            # `bought_draws` after the body was sacrificed. One entry per body.
+            if _bk is not None and _bk.get("draw", {}).get("activated_draw"):
+                _bd = next((b for b in bought_draws if b["name"] == _bk["name"]), None)
+                if _bd is not None:
+                    bought_draws.remove(_bd)
             # PERSIST AND UNDYING (2026-12-14): the creature comes back once, and a second death
             # is final. Meren (or anything) returning it from the yard is a new object with no
             # counter, so it can come back again. The +1/+1 or -1/-1 counter's power is not read.
@@ -6052,9 +6063,20 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             """One go of a bought draw. True if it fired."""
             nonlocal opponent_draws_this_turn, opponent_activated_draws, opponent_one_seat_draws
             nonlocal artifact_sacs_this_turn, artifact_sacs, rock_production, lands_in_play
-            nonlocal pool
+            nonlocal pool, draw_life_paid
             _dp = _de["draw"]
             _players = _dp["activated_draw_players"]
+            if _dp["activated_draw_discards"] and not model_discard:
+                return False
+            # A DRAW PAID WITH LIFE (2026-12-14), the pilot's policy in config: never below
+            # LIFE_PAID_FLOOR, and a refill of three or more only once the hand is nearly empty.
+            _life = _dp.get("activated_draw_life", 0)
+            if _life:
+                if (sac_life_paid + draw_life_paid + _life
+                        > GOLDFISH_OPPONENT_LIFE - LIFE_PAID_FLOOR):
+                    return False
+                if _dp["activated_draw"] >= 3 and len(hand) > LIFE_REFILL_HAND_MAX:
+                    return False
             if _dp["activated_draw_discards"] and not hand:
                 return False
             if len(deck) <= LIFE_CHAIN_LIBRARY_FLOOR:
@@ -6117,6 +6139,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                 if not battlefield[_row][12]["vigilance"]:
                     _e = battlefield[_row]
                     battlefield[_row] = _e[:7] + (True,) + _e[8:]
+            draw_life_paid += _life
             if _dp["activated_draw_discards"]:
                 discard_n(_dp["activated_draw_discards"])
             draw_n(_n_draw)
@@ -6206,6 +6229,10 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                     draw_n(1)
                     discard_n(1)
             _cycle_what_is_left()
+        # A BOUGHT DRAW NEEDS ONLY THE DRAW CHANNEL (2026-12-14): it sat under the discard gate,
+        # so on a deck that declares no discard (Edgar, Meren, Yawgmoth, Ur-Dragon, Ingris) Castle
+        # Locthwain, Mind Stone and Griselbrand never drew. A loot still needs discard.
+        if model_draw:
             _tapped_once = set()
             _fired = set()
             _progress = True
@@ -7033,6 +7060,11 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             if model_sacrifice and (costed_sac_engines or paid_arrival_engines):
                 for _ce in sorted(costed_sac_engines, key=lambda e: (-e["drain"], -e["draw"])):
                     while pool >= _ce["cost"]:
+                        # THE PILOT'S LIFE FLOOR (config.LIFE_PAID_FLOOR) holds for a sacrifice
+                        # paid with life as it does for a draw (Yawgmoth, 2026-12-14).
+                        if _ce.get("life") and (sac_life_paid + draw_life_paid + _ce["life"]
+                                                > GOLDFISH_OPPONENT_LIFE - LIFE_PAID_FLOOR):
+                            break
                         _use_blood = _ce["blood_ok"] and blood > 0
                         _toks = [i for i, e in enumerate(battlefield) if e[4]]
                         if not _use_blood and not _toks:
@@ -7184,7 +7216,9 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                     # outlet that draws in play, the pilot sacrifices through it, a card for a life.
                     _lo = next((e for e in costed_sac_engines
                                 if not e["cost"] and e.get("life") and e["draw"]), None)
-                    if _lo is not None and model_draw:
+                    if _lo is not None and model_draw and (
+                            sac_life_paid + draw_life_paid + _lo["life"]
+                            <= GOLDFISH_OPPONENT_LIFE - LIFE_PAID_FLOOR):
                         draw_n(_lo["draw"])
                         sac_life_paid += _lo["life"]
             # THE OTHER DEATHS OUR OWN CARDS CAUSE (2026-11-07, `own_death_profile`), after the
@@ -8744,6 +8778,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             "meren_return_log": meren_return_log,
             "dies_back_returns": dies_back_returns,
             "sac_life_paid": sac_life_paid,
+            "draw_life_paid": draw_life_paid,
             "recursion_to_hand": recursion_to_hand,
             "prepared_regrown": prepared_regrown,
             "yard_creatures_by_turn": yard_creatures_by_turn,

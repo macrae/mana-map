@@ -44,3 +44,35 @@ def test_on_left_v1_yawgmoth_draws_for_life():
                      _band=False, branch="left-v1")["_results"]
     paid = [r["sac_life_paid"] for r in R]
     assert sum(1 for p in paid if p > 0) >= 60
+
+
+def test_a_draw_paid_with_life_is_read_and_a_rewritten_draw_is_named():
+    """PROVED RED by dropping the `Pay N life` cost token and `seven` from the activated draw."""
+    from manamap.pilot.goldfish_profiles import draw_profile
+    g = draw_profile(_c("Griselbrand", "Flying, lifelink\nPay 7 life: Draw seven cards.",
+                        "Legendary Creature — Demon"))
+    assert (g["activated_draw"], g["activated_draw_cost"], g["activated_draw_life"]) == (7, 0, 7)
+    s = draw_profile(_c("Stirge", "Flying\nThis creature can't block.\n{1}{B}, Pay 1 life, "
+                        "Sacrifice this creature: Draw a card.", "Creature — Insect"))
+    assert (s["activated_draw_cost"], s["activated_draw_life"]) == (2, 1)
+    b = draw_profile(_c("Yawgmoth's Bargain", "Skip your draw step.\nPay 1 life: Draw a card.",
+                        "Enchantment"))
+    assert b["activated_draw"] == 0 and b["unmodelled"] == "Yawgmoth's Bargain"
+
+
+@pytest.mark.regression
+@requires_deck
+def test_a_bought_draw_fires_on_a_deck_that_declares_no_discard():
+    """PROVED RED by registering bought draws back under the discard gate (Meren declares none)."""
+    from manamap.pilot import goldfish, try_swap
+    doc = try_swap.apply_swaps("meren-recursion", "left-v1",
+                               [("Jarad, Golgari Lich Lord", "Griselbrand")])
+    doc = doc[0] if isinstance(doc, tuple) else doc
+    R = goldfish.run("meren-recursion", iterations=600, seed=3, with_results=True, quiet=True,
+                     _band=False, branch="left-v1", doc=doc)["_results"]
+    paid = [r["draw_life_paid"] for r in R]
+    assert sum(1 for p in paid if p > 0) >= 30
+    # the pilot's floor holds: never more than 40 - LIFE_PAID_FLOOR on draws and sacrifices
+    from manamap.config import GOLDFISH_OPPONENT_LIFE, LIFE_PAID_FLOOR
+    assert all(r["draw_life_paid"] + r["sac_life_paid"]
+               <= GOLDFISH_OPPONENT_LIFE - LIFE_PAID_FLOOR for r in R)

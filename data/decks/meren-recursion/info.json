@@ -1236,6 +1236,36 @@
           "verdict": "situational",
           "against": "Massacre Wurm",
           "query": "hunt:left-v1"
+        },
+        {
+          "name": "Moldervine Reclamation",
+          "source": "hunt:left-v1-draw-2026-12-14",
+          "at": "2026-12-14",
+          "why": "Draws on ANY creature of yours dying (tokens included), no sacrifice cost: a second Dark Prophecy trigger that fits tokens plus sac outlets. Lifts the floor in dry games. Cankerbloom's artifact/enchantment answer is covered by Trophy, Charm, Rollick.",
+          "angle": "left-v1-draw-engines",
+          "verdict": "better",
+          "against": "Cankerbloom",
+          "query": "whenever (a|another) (nontoken )?creature you control dies.*draw"
+        },
+        {
+          "name": "Griselbrand",
+          "source": "hunt:left-v1-draw-2026-12-14",
+          "at": "2026-12-14",
+          "why": "Pilot's own ask: a 7-card refill when out of steam. Fat belongs in the yard; Entomb, Buried Alive, Animate Dead, Reanimate and Meren put him in play. Jarad's drain does not address the draw problem. Life cost is real but he lifelinks.",
+          "angle": "left-v1-draw-refresh",
+          "verdict": "better",
+          "against": "Jarad, Golgari Lich Lord",
+          "query": "seed: Griselbrand (the pilot named it)"
+        },
+        {
+          "name": "Smothering Abomination",
+          "source": "hunt:left-v1-draw-2026-12-14",
+          "at": "2026-12-14",
+          "why": "Draws on every sacrifice and flies, but forces a sacrifice every upkeep and costs 5. Wins with wide token boards and outlets; on a thin board it eats itself or key fodder. Toph feeds experience.",
+          "angle": "left-v1-draw-engines",
+          "verdict": "situational",
+          "against": "Toph, Earthbending Master",
+          "query": "whenever you sacrifice.*draw"
         }
       ],
       "verdicts": {
@@ -1318,6 +1348,21 @@
           "verdict": "situational",
           "against": "Massacre Wurm",
           "why": "A 2/2 Zombie when it dies; few Zombies here."
+        },
+        "Moldervine Reclamation": {
+          "verdict": "better",
+          "against": "Cankerbloom",
+          "why": "Draws on ANY creature of yours dying (tokens included), no sacrifice cost: a second Dark Prophecy trigger that fits tokens plus sac outlets. Lifts the floor in dry games. Cankerbloom's artifact/enchantment answer is covered by Trophy, Charm, Rollick."
+        },
+        "Griselbrand": {
+          "verdict": "better",
+          "against": "Jarad, Golgari Lich Lord",
+          "why": "Pilot's own ask: a 7-card refill when out of steam. Fat belongs in the yard; Entomb, Buried Alive, Animate Dead, Reanimate and Meren put him in play. Jarad's drain does not address the draw problem. Life cost is real but he lifelinks."
+        },
+        "Smothering Abomination": {
+          "verdict": "situational",
+          "against": "Toph, Earthbending Master",
+          "why": "Draws on every sacrifice and flies, but forces a sacrifice every upkeep and costs 5. Wins with wide token boards and outlets; on a thin board it eats itself or key fodder. Toph feeds experience."
         }
       },
       "overrides": [],
@@ -1381,48 +1426,48 @@
         "headline": [
           {
             "measure": "damage @T10",
-            "delta": 2.7458,
+            "delta": 2.78,
             "ci95_diff": [
-              2.5289,
-              2.9627
+              2.5621,
+              2.9979
             ],
-            "mde": 0.31,
+            "mde": 0.3115,
             "verdict": "better",
             "unit": "mean",
             "better_is": "higher"
           },
           {
             "measure": "killed by T10",
-            "delta": 0.0275,
+            "delta": 0.0265,
             "ci95_diff": [
-              0.0237,
-              0.0313
+              0.0228,
+              0.0302
             ],
-            "mde": 0.0054,
+            "mde": 0.0053,
             "verdict": "better",
             "unit": "rate",
             "better_is": "higher"
           },
           {
             "measure": "board power @T6",
-            "delta": 1.1637,
+            "delta": 1.1656,
             "ci95_diff": [
-              1.0938,
-              1.2336
+              1.0958,
+              1.2354
             ],
-            "mde": 0.0999,
+            "mde": 0.0998,
             "verdict": "better",
             "unit": "mean",
             "better_is": "higher"
           },
           {
             "measure": "extra cards by T8",
-            "delta": 0.9537,
+            "delta": 0.9656,
             "ci95_diff": [
-              0.8874,
-              1.02
+              0.8997,
+              1.0315
             ],
-            "mde": 0.0948,
+            "mde": 0.0942,
             "verdict": "better",
             "unit": "mean",
             "better_is": "higher"
@@ -2098,9 +2143,9 @@
       "verdict": {
         "state": "profile only",
         "word": "profile only",
-        "rose": 13,
+        "rose": 15,
         "fell": 1,
-        "no_call": 9
+        "no_call": 7
       },
       "measured": true,
       "blind_spots": [
@@ -2111,6 +2156,7 @@
         "rose": [
           "damage @T10",
           "board power @T6",
+          "killed by T6",
           "killed by T10",
           "extra cards by T8",
           "experience @T7",
@@ -2120,6 +2166,7 @@
           "a 5+ drop via Meren by T6",
           "tokens converted by T8",
           "life lost outside combat @T10",
+          "killed outside combat by T10",
           "life gained by T8",
           "cards in hand @T8"
         ],
@@ -2129,48 +2176,48 @@
         "headline": [
           {
             "measure": "damage @T10",
-            "delta": 1.9689,
+            "delta": 1.9767,
             "ci95_diff": [
-              1.8165,
-              2.1213
+              1.8224,
+              2.131
             ],
-            "mde": 0.2179,
+            "mde": 0.2205,
             "verdict": "better",
             "unit": "mean",
             "better_is": "higher"
           },
           {
             "measure": "killed by T10",
-            "delta": 0.0082,
+            "delta": 0.0079,
             "ci95_diff": [
-              0.0055,
-              0.0109
+              0.0052,
+              0.0106
             ],
-            "mde": 0.0039,
+            "mde": 0.0038,
             "verdict": "better",
             "unit": "rate",
             "better_is": "higher"
           },
           {
             "measure": "board power @T6",
-            "delta": 0.2079,
+            "delta": 0.2089,
             "ci95_diff": [
-              0.1605,
-              0.2553
+              0.1615,
+              0.2563
             ],
-            "mde": 0.0677,
+            "mde": 0.0678,
             "verdict": "better",
             "unit": "mean",
             "better_is": "higher"
           },
           {
             "measure": "extra cards by T8",
-            "delta": 0.4359,
+            "delta": 0.4515,
             "ci95_diff": [
-              0.3955,
-              0.4763
+              0.4109,
+              0.4921
             ],
-            "mde": 0.0577,
+            "mde": 0.058,
             "verdict": "better",
             "unit": "mean",
             "better_is": "higher"
@@ -4412,10 +4459,10 @@
       "turn": null,
       "better_is": "higher",
       "unit": "rate",
-      "rate": 0.5985,
+      "rate": 0.5988,
       "ci95": [
-        0.5889,
-        0.6081
+        0.5892,
+        0.6084
       ],
       "n": 10000
     },
@@ -4425,10 +4472,10 @@
       "turn": "8",
       "better_is": "higher",
       "unit": "rate",
-      "rate": 0.5515,
+      "rate": 0.5524,
       "ci95": [
-        0.5417,
-        0.5612
+        0.5426,
+        0.5621
       ],
       "n": 10000
     },
@@ -4486,50 +4533,50 @@
           "n": 10000
         },
         "5": {
-          "rate": 0.5606,
+          "rate": 0.5617,
           "ci95": [
-            0.5509,
-            0.5703
+            0.552,
+            0.5714
           ],
           "n": 10000
         },
         "6": {
-          "rate": 0.6356,
+          "rate": 0.6386,
           "ci95": [
-            0.6261,
-            0.645
+            0.6291,
+            0.648
           ],
           "n": 10000
         },
         "7": {
-          "rate": 0.7009,
+          "rate": 0.7047,
           "ci95": [
-            0.6919,
-            0.7098
+            0.6957,
+            0.7136
           ],
           "n": 10000
         },
         "8": {
-          "rate": 0.765,
+          "rate": 0.7701,
           "ci95": [
-            0.7566,
-            0.7732
+            0.7618,
+            0.7782
           ],
           "n": 10000
         },
         "9": {
-          "rate": 0.8191,
+          "rate": 0.8269,
           "ci95": [
-            0.8114,
-            0.8265
+            0.8194,
+            0.8342
           ],
           "n": 10000
         },
         "10": {
-          "rate": 0.8615,
+          "rate": 0.8698,
           "ci95": [
-            0.8546,
-            0.8681
+            0.8631,
+            0.8763
           ],
           "n": 10000
         }
@@ -4552,66 +4599,66 @@
           "n": 10000
         },
         "3": {
-          "rate": 0.5093,
+          "rate": 0.5094,
           "ci95": [
-            0.4995,
-            0.5191
+            0.4996,
+            0.5192
           ],
           "n": 10000
         },
         "4": {
-          "rate": 0.5809,
+          "rate": 0.5813,
           "ci95": [
-            0.5712,
-            0.5905
+            0.5716,
+            0.5909
           ],
           "n": 10000
         },
         "5": {
-          "rate": 0.655,
+          "rate": 0.6565,
           "ci95": [
-            0.6456,
-            0.6643
+            0.6471,
+            0.6657
           ],
           "n": 10000
         },
         "6": {
-          "rate": 0.7277,
+          "rate": 0.7316,
           "ci95": [
-            0.7189,
-            0.7363
+            0.7228,
+            0.7402
           ],
           "n": 10000
         },
         "7": {
-          "rate": 0.7897,
+          "rate": 0.7935,
           "ci95": [
-            0.7816,
-            0.7976
+            0.7855,
+            0.8013
           ],
           "n": 10000
         },
         "8": {
-          "rate": 0.8428,
+          "rate": 0.8482,
           "ci95": [
-            0.8355,
-            0.8498
+            0.841,
+            0.8551
           ],
           "n": 10000
         },
         "9": {
-          "rate": 0.8868,
+          "rate": 0.8939,
           "ci95": [
-            0.8804,
-            0.8929
+            0.8877,
+            0.8998
           ],
           "n": 10000
         },
         "10": {
-          "rate": 0.9176,
+          "rate": 0.9233,
           "ci95": [
-            0.912,
-            0.9228
+            0.9179,
+            0.9284
           ],
           "n": 10000
         }
@@ -4619,10 +4666,10 @@
       "bottleneck": {
         "label": "A REPEATABLE FODDER ENGINE drawn — a body every turn (or a body that returns itself); what the outlet eats while Meren is out",
         "by_turn_three": {
-          "rate": 0.6019,
+          "rate": 0.602,
           "ci95": [
-            0.5923,
-            0.6115
+            0.5924,
+            0.6116
           ],
           "n": 10000
         }
@@ -4648,143 +4695,143 @@
           "n": 10000
         },
         "3": {
-          "rate": 0.0408,
+          "rate": 0.0406,
           "ci95": [
-            0.0371,
-            0.0449
+            0.0369,
+            0.0446
           ],
           "n": 10000
         },
         "4": {
-          "rate": 0.0142,
+          "rate": 0.014,
           "ci95": [
-            0.0121,
-            0.0167
+            0.0119,
+            0.0165
           ],
           "n": 10000
         },
         "5": {
-          "rate": 0.027,
+          "rate": 0.0265,
           "ci95": [
-            0.024,
-            0.0304
+            0.0235,
+            0.0298
           ],
           "n": 10000
         },
         "6": {
-          "rate": 0.0364,
+          "rate": 0.0341,
           "ci95": [
-            0.0329,
-            0.0403
+            0.0307,
+            0.0378
           ],
           "n": 10000
         },
         "7": {
-          "rate": 0.0502,
+          "rate": 0.0451,
           "ci95": [
-            0.0461,
-            0.0547
+            0.0412,
+            0.0493
           ],
           "n": 10000
         },
         "8": {
-          "rate": 0.0517,
+          "rate": 0.0437,
           "ci95": [
-            0.0475,
-            0.0562
+            0.0399,
+            0.0479
           ],
           "n": 10000
         },
         "9": {
-          "rate": 0.0507,
+          "rate": 0.0412,
           "ci95": [
-            0.0466,
-            0.0552
+            0.0375,
+            0.0453
           ],
           "n": 10000
         },
         "10": {
-          "rate": 0.0483,
+          "rate": 0.0395,
           "ci95": [
-            0.0443,
-            0.0527
+            0.0359,
+            0.0435
           ],
           "n": 10000
         }
       },
       "two_in_a_row": {
-        "rate": 0.0919,
+        "rate": 0.0825,
         "ci95": [
-          0.0864,
-          0.0977
+          0.0773,
+          0.0881
         ],
         "n": 10000
       },
       "fleet": "worse than any tracked deck",
       "from_turn": 2,
       "cause": {
-        "stall_turns": 4689,
-        "hand_empty": 843,
-        "mana_short": 3846
+        "stall_turns": 4343,
+        "hand_empty": 667,
+        "mana_short": 3676
       },
       "late": {
         "from_turn": 7,
-        "stall_turns": 2009,
-        "hand_empty": 756,
-        "mana_short": 1253,
+        "stall_turns": 1695,
+        "hand_empty": 588,
+        "mana_short": 1107,
         "stall_rate": {
-          "rate": 0.0502,
+          "rate": 0.0424,
           "ci95": [
-            0.0481,
-            0.0524
+            0.0404,
+            0.0444
           ],
           "n": 40000
         },
         "vs_floor": {
           "from_turn": 4,
-          "floor_rate": 0.0142,
-          "diff": 0.036,
+          "floor_rate": 0.014,
+          "diff": 0.0284,
           "ci95": [
-            0.0328,
-            0.0391
+            0.0252,
+            0.0313
           ],
           "excludes_zero": true
         },
         "hand_size": {
           "7": {
-            "rate": 4.649,
+            "rate": 4.7379,
             "ci95": [
-              4.5913,
-              4.7067
+              4.6806,
+              4.7952
             ],
-            "sd": 2.9428,
+            "sd": 2.9257,
             "n": 10000
           },
           "8": {
-            "rate": 5.0447,
+            "rate": 5.1885,
             "ci95": [
-              4.9687,
-              5.1207
+              5.1129,
+              5.2641
             ],
-            "sd": 3.8766,
+            "sd": 3.8592,
             "n": 10000
           },
           "9": {
-            "rate": 5.7108,
+            "rate": 5.9185,
             "ci95": [
-              5.6088,
-              5.8128
+              5.8169,
+              6.0201
             ],
-            "sd": 5.2031,
+            "sd": 5.184,
             "n": 10000
           },
           "10": {
-            "rate": 6.7826,
+            "rate": 7.0565,
             "ci95": [
-              6.6464,
-              6.9188
+              6.921,
+              7.192
             ],
-            "sd": 6.9468,
+            "sd": 6.9136,
             "n": 10000
           }
         },
@@ -4794,14 +4841,14 @@
     },
     "mana": {
       "missed_land_drop_by_five": {
-        "rate": 0.4024,
+        "rate": 0.4018,
         "ci95": [
-          0.3928,
-          0.412
+          0.3922,
+          0.4114
         ],
         "n": 10000
       },
-      "missed_land_drop_rate": 0.2176,
+      "missed_land_drop_rate": 0.2129,
       "mulliganed": {
         "rate": 0.1903,
         "ci95": [
@@ -4815,16 +4862,16 @@
         "2": 2.191,
         "3": 3.156,
         "4": 4.003,
-        "5": 4.719,
-        "6": 5.428,
-        "7": 6.112,
-        "8": 6.832,
-        "9": 7.598,
-        "10": 8.402
+        "5": 4.72,
+        "6": 5.43,
+        "7": 6.118,
+        "8": 6.848,
+        "9": 7.625,
+        "10": 8.441
       },
       "fleet": "below the fleet median",
       "correlated": "missed-drop-by-five, the all-turn drop rate and the mulligan rate move together across the fleet (r = +0.96 to +0.99): they are one measurement seen three ways, all driven by land count. Read them as one signal.",
-      "mana_stdev_turn_five": 1.0148
+      "mana_stdev_turn_five": 1.015
     },
     "decklist_sha256": "f99f35ec233004630fe412b8da36eb32d701a821a0e8ab5282e2081f59a1916b"
   },
@@ -5052,7 +5099,7 @@
           "source": "goldfish_metrics.json"
         },
         "commander_mean_turn": {
-          "value": 4.258,
+          "value": 4.257,
           "tier": "data",
           "weight": "body",
           "definition": "mean turn the commander is first cast",
@@ -5225,15 +5272,15 @@
         "mana_by_turn": {
           "value": {
             "1": 0.999,
-            "10": 8.426,
+            "10": 8.462,
             "2": 2.188,
             "3": 3.153,
             "4": 4.003,
             "5": 4.727,
-            "6": 5.445,
-            "7": 6.132,
-            "8": 6.857,
-            "9": 7.62
+            "6": 5.446,
+            "7": 6.138,
+            "8": 6.872,
+            "9": 7.642
           },
           "tier": "data",
           "weight": "detail",
@@ -5244,15 +5291,15 @@
         "land_drops_by_turn": {
           "value": {
             "1": 0.999,
-            "10": 0.735,
+            "10": 0.752,
             "2": 0.997,
             "3": 0.915,
             "4": 0.809,
             "5": 0.71,
-            "6": 0.66,
-            "7": 0.646,
-            "8": 0.679,
-            "9": 0.702
+            "6": 0.661,
+            "7": 0.651,
+            "8": 0.689,
+            "9": 0.715
           },
           "tier": "data",
           "weight": "detail",
@@ -5263,15 +5310,15 @@
         "bodies_by_turn": {
           "value": {
             "1": 0.116,
-            "10": 17.762,
+            "10": 17.881,
             "2": 0.753,
             "3": 1.44,
             "4": 2.011,
-            "5": 3.71,
-            "6": 5.917,
-            "7": 8.426,
-            "8": 11.211,
-            "9": 14.306
+            "5": 3.713,
+            "6": 5.922,
+            "7": 8.444,
+            "8": 11.244,
+            "9": 14.375
           },
           "tier": "data",
           "weight": "detail",
@@ -5297,12 +5344,12 @@
         },
         "kill_distribution": {
           "value": {
-            "10": 1136,
+            "10": 1132,
             "5": 17,
-            "6": 182,
+            "6": 184,
             "7": 1697,
-            "8": 3673,
-            "9": 2822
+            "8": 3680,
+            "9": 2827
           },
           "tier": "data",
           "weight": "detail",
@@ -5318,7 +5365,7 @@
   "goldfish": {
     "seed": 42,
     "iterations": 10000,
-    "commander_mean_cast_turn": 4.258,
+    "commander_mean_cast_turn": 4.257,
     "commander_cast_by_turn_6_pct": 92,
     "targets": [
       {
@@ -5371,28 +5418,28 @@
       }
     ],
     "combat": {
-      "mean_kill_turn": 8.313,
+      "mean_kill_turn": 8.312,
       "median_kill_turn": 8,
       "kill_by_turn_6_pct": 2,
       "kill_by_turn_8_pct": 56,
       "max_turn": 10,
       "no_kill_by_max_turn_pct": 5,
       "kill_turn_histogram": {
-        "10": 1136,
+        "10": 1132,
         "5": 17,
-        "6": 182,
+        "6": 184,
         "7": 1697,
-        "8": 3673,
-        "9": 2822
+        "8": 3680,
+        "9": 2827
       }
     }
   },
   "engine_health": {
     "word": "HEALTHY",
-    "rate": 0.5606,
+    "rate": 0.5617,
     "ci95": [
-      0.5509,
-      0.5703
+      0.552,
+      0.5714
     ],
     "n": 10000,
     "turn": 5,

@@ -151,6 +151,20 @@ and tutor are not. A paid sacrifice that draws (Skullport Merchant and 14 more i
 was read by the turn and also named unmodelled by the draw reader; it no longer is. On left-v1
 Yawgmoth carried 0.04 extra cards by T8 before and 0.81 after.
 
+**A draw paid with life, and bought draws without discard** (2026-12-14, Griselbrand on Meren's
+draw-depth pile). "Pay 7 life: Draw seven cards." read as no draw at all and was not named
+unmodelled: "Pay N life" is now an activation cost (`activated_draw_life`) and the effect reads up
+to seven. Corpus sweep: 14 cards change, 12 now read (Erebos, God of the Dead; Greed; Arguel's
+Blood Fast; Book of Rass; Staff of Compleation; Stirge's {1}{B} is no longer lost from its cost),
+and two stay named unmodelled because the card rewrites its own draw (Asmodeus exiles it,
+Yawgmoth's Bargain skips the draw step). THE PILOT'S POLICY, authored in `config.py`: life is paid
+for draws and sacrifices only down to `LIFE_PAID_FLOOR` (15), and a refill of three or more only
+with `LIFE_REFILL_HAND_MAX` (2) cards or fewer in hand; nothing attacks us, so a ceiling
+(`draw_life_paid`, `sac_life_paid`). AND A BOUGHT DRAW NEEDS ONLY THE DRAW CHANNEL: it was
+registered and spent under the discard gate, so on the six decks that declare no discard (Edgar,
+Meren, Yawgmoth, Ur-Dragon, Ingris, Sisay) Castle Locthwain, Mind Stone and Staff of Compleation
+never drew; a loot still needs discard. A creature's bought draw now leaves with its body.
+
 **Drains it did not read** (2026-12-14, found screening Meren's curve-v1 pool). An entry drain
 on "target opponent" reads like "each opponent" (one seat is measured either way: Vampire
 Sovereign, Highway Robber, nine in the corpus). Gray Merchant drains by devotion to that colour,

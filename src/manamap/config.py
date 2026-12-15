@@ -1632,6 +1632,14 @@ DRAW_HAND_MIN = 4
 # could run it out (Well of Lost Dreams with Shabraz): he chooses when to stop, and decking
 # himself on purpose is not a line. A guess at the sensible margin, not a measure.
 LIFE_CHAIN_LIBRARY_FLOOR = 10
+#: A DRAW PAID WITH LIFE (2026-12-14, Griselbrand's "Pay 7 life: Draw seven cards", Erebos,
+#: Greed). AUTHORED, a pilot's stated policy, not a measurement: our life starts at
+#: GOLDFISH_OPPONENT_LIFE and nothing in the goldfish attacks us, so life paid is the only
+#: life lost and every figure it buys is a CEILING. He stops paying at LIFE_PAID_FLOOR, and a
+#: refill of three or more cards is spent only once the hand is down to LIFE_REFILL_HAND_MAX
+#: ("by the time you can cast him, I am probably running out of steam").
+LIFE_PAID_FLOOR = 15
+LIFE_REFILL_HAND_MAX = 2
 #: HOW MANY SPELLS AN OPPONENT CASTS ON THEIR TURN — MEASURED, not authored
 #: (2026-10-11). `sim/pod_behaviour.POD["casts_per_turn"]`, read from 137,717
 #: logged opponent turns at the standard tables; a test holds the two equal so

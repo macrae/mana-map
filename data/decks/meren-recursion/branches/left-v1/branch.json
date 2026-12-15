@@ -169,6 +169,36 @@
    "verdict": "situational",
    "against": "Massacre Wurm",
    "query": "hunt:left-v1"
+  },
+  {
+   "name": "Moldervine Reclamation",
+   "source": "hunt:left-v1-draw-2026-12-14",
+   "at": "2026-12-14",
+   "why": "Draws on ANY creature of yours dying (tokens included), no sacrifice cost: a second Dark Prophecy trigger that fits tokens plus sac outlets. Lifts the floor in dry games. Cankerbloom's artifact/enchantment answer is covered by Trophy, Charm, Rollick.",
+   "angle": "left-v1-draw-engines",
+   "verdict": "better",
+   "against": "Cankerbloom",
+   "query": "whenever (a|another) (nontoken )?creature you control dies.*draw"
+  },
+  {
+   "name": "Griselbrand",
+   "source": "hunt:left-v1-draw-2026-12-14",
+   "at": "2026-12-14",
+   "why": "Pilot's own ask: a 7-card refill when out of steam. Fat belongs in the yard; Entomb, Buried Alive, Animate Dead, Reanimate and Meren put him in play. Jarad's drain does not address the draw problem. Life cost is real but he lifelinks.",
+   "angle": "left-v1-draw-refresh",
+   "verdict": "better",
+   "against": "Jarad, Golgari Lich Lord",
+   "query": "seed: Griselbrand (the pilot named it)"
+  },
+  {
+   "name": "Smothering Abomination",
+   "source": "hunt:left-v1-draw-2026-12-14",
+   "at": "2026-12-14",
+   "why": "Draws on every sacrifice and flies, but forces a sacrifice every upkeep and costs 5. Wins with wide token boards and outlets; on a thin board it eats itself or key fodder. Toph feeds experience.",
+   "angle": "left-v1-draw-engines",
+   "verdict": "situational",
+   "against": "Toph, Earthbending Master",
+   "query": "whenever you sacrifice.*draw"
   }
  ],
  "open_slots": [],
@@ -280,6 +310,21 @@
    "verdict": "situational",
    "against": "Massacre Wurm",
    "why": "A 2/2 Zombie when it dies; few Zombies here."
+  },
+  "Moldervine Reclamation": {
+   "verdict": "better",
+   "against": "Cankerbloom",
+   "why": "Draws on ANY creature of yours dying (tokens included), no sacrifice cost: a second Dark Prophecy trigger that fits tokens plus sac outlets. Lifts the floor in dry games. Cankerbloom's artifact/enchantment answer is covered by Trophy, Charm, Rollick."
+  },
+  "Griselbrand": {
+   "verdict": "better",
+   "against": "Jarad, Golgari Lich Lord",
+   "why": "Pilot's own ask: a 7-card refill when out of steam. Fat belongs in the yard; Entomb, Buried Alive, Animate Dead, Reanimate and Meren put him in play. Jarad's drain does not address the draw problem. Life cost is real but he lifelinks."
+  },
+  "Smothering Abomination": {
+   "verdict": "situational",
+   "against": "Toph, Earthbending Master",
+   "why": "Draws on every sacrifice and flies, but forces a sacrifice every upkeep and costs 5. Wins with wide token boards and outlets; on a thin board it eats itself or key fodder. Toph feeds experience."
   }
  },
  "staged": [

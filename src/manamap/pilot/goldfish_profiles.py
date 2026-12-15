@@ -682,7 +682,8 @@ WHEEL_MIN_HAND = 3
 #: looter family the cost alternation could not spell: Anje Falkenrath, Aquamoeba,
 #: Advanced Stitchwing, Birgi // Harnfel, and every Blood token in the corpus.
 _ACTIVATED_COST_RE = re.compile(
-    r"((?:\{[^}]{1,5}\}|Sacrifice this [a-z]+|Exile this card from your graveyard"
+    r"((?:\{[^}]{1,5}\}|Pay (?:\d+|one|two|three|X) life|Sacrifice this [a-z]+"
+    r"|Exile this card from your graveyard"
     r"|Discard your hand|Discard (?:a|an|one|two|three|four|X) cards?"
     r"|, |\s)+): ", re.I)
 #: How many cards an activation COSTS. Distinct from the effect's own discard:
@@ -822,8 +823,13 @@ _DRAW_DOUBLER_RE = re.compile(
 #: invisible. "A card FOR EACH" is refused here: a count this reader does not have.
 _ACTIVATED_DRAW_RE = re.compile(
     r"(?P<who>each player |two target players each |target player |you and target opponent each )?"
-    r"draws? (a|one|two|three|four|X) cards?"
+    r"draws? (a|one|two|three|four|five|six|seven|X) cards?"
     r"(?! for each)", re.I)
+#: A LIFE PAYMENT IS A COST (2026-12-14, Griselbrand: "Pay 7 life: Draw seven cards." read as no
+#: draw at all and was not named unmodelled; Stirge's "{1}{B}, Pay 1 life, Sacrifice this" lost
+#: its mana, the cost read from "Sacrifice this" on).
+_ACTIVATED_LIFE_RE = re.compile(r"pay (\d+|one|two|three) life", re.I)
+_DRAW_REWRITTEN_RE = re.compile(r"skip your draw step|if you would draw a card, exile", re.I)
 #: A CONDITION ON THE ACTIVATION. "Attacking" is one a goldfish can check (Glint-Horn);
 #: anything else is refused and named, or the land door would read Arch of Orazca as a
 #: free draw every turn.
@@ -863,7 +869,8 @@ def activated_draw(text):
         # A REAL COST, or nothing. Mana, a sacrifice, an exile, or a discard.
         if ("{" not in cost
                 and not _ACTIVATED_ONE_SHOT_RE.search(cost)
-                and not _ACTIVATED_DISCARD_COST_RE.search(cost)):
+                and not _ACTIVATED_DISCARD_COST_RE.search(cost)
+                and not _ACTIVATED_LIFE_RE.search(cost)):
             continue
         rest = text[m.end():]
         # BELT AND BRACES, AND LABELLED AS SUCH. Today this is unreachable: a
@@ -3042,7 +3049,7 @@ def draw_profile(card):
            # there is no flag to forget.
            "draw_multiplier": 1,
            "wheel_symmetric": False, "wheel_plus": 0, "spell_each_player_draws": 0,
-           "activated_draw": 0, "activated_draw_cost": 0,
+           "activated_draw": 0, "activated_draw_cost": 0, "activated_draw_life": 0,
            "activated_draw_pips": [], "activated_draw_once": False,
            "activated_draw_discards": 0, "activated_draw_sacs_self": False,
            # 2026-11-04: whether the OPPONENTS draw too ("each" = every seat, "two" = the
@@ -3147,7 +3154,11 @@ def draw_profile(card):
     # cost whose effect is a wheel — so this is deliberately not an `elif`. A
     # permanent may carry both abilities and be read for both.
     _ad = activated_draw(text)
-    if _ad and _ad[2]:
+    # A DRAW THE CARD ITSELF REWRITES (2026-12-14, the life-cost sweep): Asmodeus exiles what it
+    # draws until it is bought back, Yawgmoth's Bargain skips the draw step. Named, not read.
+    if _ad and _DRAW_REWRITTEN_RE.search(text):
+        out["unmodelled"] = card.get("name")
+    elif _ad and _ad[2]:
         # Activated from a zone this model does not have. NAMED rather than
         # zeroed, for the reason the wheel path above states.
         out["unmodelled"] = card.get("name")
@@ -3167,6 +3178,9 @@ def draw_profile(card):
         out["activated_draw_needs_attack"] = bool(
             _ATTACKING_RE.search(_REMINDER_RE.sub(" ", text)[text.index(_cost) if _cost in text else 0:]))
         out["activated_draw_cost"] = _activation_mana(_cost)
+        _lf = _ACTIVATED_LIFE_RE.search(_cost)
+        out["activated_draw_life"] = (int(_lf.group(1)) if _lf.group(1).isdigit()
+                                      else _NUMBER_WORDS[_lf.group(1).lower()]) if _lf else 0
         out["activated_draw_pips"] = cast_pips(_cost)
         out["activated_draw_sacs_self"] = bool(_ACTIVATED_SAC_SELF_RE.search(_cost))
         out["activated_draw_once"] = bool(
