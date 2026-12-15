@@ -5560,6 +5560,14 @@ _PREPARED_REGROW_CREATURE_RE = re.compile(
 #: Vortex"): "Whenever you cast a creature spell with power 5 or greater, discover X, where X is
 #: that spell's mana value." Fired at every creature cast, paid or free and the commander's
 #: (`goldfish_turn._cast_discover`); printed power. Corpus sweep: the one card.
+#: DESCENDANTS' PATH (2026-12-15, the pilot's yes): "At the beginning of your upkeep, reveal the
+#: top card of your library. If it's a creature card that shares a creature type with a creature
+#: you control, you may cast it without paying its mana cost. If you don't cast it, put it on the
+#: bottom of your library." Corpus sweep: the one card.
+_UPKEEP_REVEAL_CAST_RE = re.compile(
+    r"At the beginning of your upkeep, reveal the top card of your library\. If it's a creature "
+    r"card that shares a creature type with a creature you control, you may cast it without "
+    r"paying its mana cost", re.I)
 _CAST_POWER_DISCOVER_RE = re.compile(
     r"Whenever you cast a creature spell with power (\d+) or greater, discover X, where X is "
     r"that spell's mana value", re.I)
@@ -5621,7 +5629,7 @@ def engine_profile(card):
            # Dinosaur-entry discover; Curator's discover-again; a Cave's sacrifice.
            "etb_discover": None, "dino_enter_discover": False, "discover_again": False,
            "cave_discover": None,
-           "cast_power_discover": None,
+           "cast_power_discover": None, "upkeep_reveal_cast": False,
            # Prepared (2026-12-09): the Raise Dead copy's cost, when the creature enters prepared
            # and its spell returns a creature card from the graveyard to hand; else None.
            "prepared_regrow": None}
@@ -5714,6 +5722,7 @@ def engine_profile(card):
         out["etb_discover"] = {"n": int(_etd_.group(2)), "cast_only": bool(_etd_.group(1))}
     out["dino_enter_discover"] = bool(_DINO_ENTER_DISCOVER_RE.search(text))
     out["discover_again"] = bool(_DISCOVER_AGAIN_RE.search(text))
+    out["upkeep_reveal_cast"] = bool(_UPKEEP_REVEAL_CAST_RE.search(text))
     _cpd = _CAST_POWER_DISCOVER_RE.search(text)
     if _cpd:
         out["cast_power_discover"] = int(_cpd.group(1))

@@ -391,6 +391,8 @@ def channels_for(profile):
         found.add("mana")       # an extra land drop each turn (Wayward Swordtooth, 2026-11-27)
     if profile.get("discover_n") or (profile.get("engine") or {}).get("end_step_discover") \
             or (profile.get("engine") or {}).get("cast_power_discover") \
+            or (profile.get("engine") or {}).get("upkeep_reveal_cast") \
+            or (profile.get("engine") or {}).get("etb_discover") \
             or (profile.get("combat") or {}).get("attack_discover"):
         found.add("discover")
     if profile.get("cascade"):
@@ -426,6 +428,8 @@ def never_cast(profile, flags):
             or profile.get("discover_n") \
             or (profile.get("engine") or {}).get("end_step_discover") \
             or (profile.get("engine") or {}).get("cast_power_discover") \
+            or (profile.get("engine") or {}).get("upkeep_reveal_cast") \
+            or (profile.get("engine") or {}).get("etb_discover") \
             or (profile.get("engine") or {}).get("draw_counter_token") \
             or (profile.get("engine") or {}).get("token_anthem") \
             or (profile.get("engine") or {}).get("token_replace") \

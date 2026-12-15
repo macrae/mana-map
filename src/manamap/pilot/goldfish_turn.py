@@ -195,6 +195,9 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
     creature_wild_lands = {"any": 0, "chosen": 0}
     # MONSTROUS VORTEX (2026-12-15): the power thresholds of the cast-a-big-creature discovers out.
     cast_power_discovers = []
+    # DESCENDANTS' PATH (2026-12-15): the turn each upkeep reveal-and-cast permanent arrived.
+    upkeep_reveal_casters = []
+    upkeep_reveal_turn = [0]
 
     def _creature_wilds(card):
         """How many creature-only rainbow lands in play can pay this card's pips: every
@@ -584,6 +587,8 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
         # CHIMIL (2026-11-27): an end-step discover rides on the permanent, whatever door it took.
         if card["engine"]["end_step_discover"]:
             end_step_discovers.append(card["engine"]["end_step_discover"])
+        if card["engine"]["upkeep_reveal_cast"]:
+            upkeep_reveal_casters.append(turn)
         # AN EXTRA LAND DROP (2026-11-27, Wayward Swordtooth): on every one of our turns from now.
         extra_land_drops[0] += card["engine"]["extra_land_drops"]
         if card["engine"]["token_entry_ladder"]:
@@ -4157,6 +4162,29 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
         # says "OTHER Dragon spells", so it never pays for itself — but
         # Dragonlord's Servant takes {1} off The Ur-Dragon like any other Dragon
         # spell, and a nine-drop commander is exactly where that matters.
+        # DESCENDANTS' PATH (2026-12-15), the upkeep trigger, settled at the top of the main
+        # phase once a turn: for each Path here since before this turn, the top card is revealed;
+        # a creature sharing a creature type with one of ours is cast free, anything else goes to
+        # the bottom (the card says so either way).
+        if upkeep_reveal_casters and upkeep_reveal_turn[0] != turn:
+            upkeep_reveal_turn[0] = turn
+            for _arr in list(upkeep_reveal_casters):
+                if _arr >= turn or not deck:
+                    continue
+                _top = deck.pop(0)
+                _ours = set()
+                for _tl in battlefield_types:
+                    for _face in (_tl or "").split("//"):
+                        if "Creature" in _face and "—" in _face:
+                            _ours |= set(_face.split("—", 1)[1].split())
+                _route = (_free_cast_route(_top)
+                          if "Creature" in (_top.get("type_line") or "")
+                          and set(_top.get("subtypes") or ()) & _ours else None)
+                if _route is not None:
+                    gained_free += 1
+                    _free_cast(_top, _route)
+                else:
+                    deck.append(_top)
         if commander_turn is None and spend(
                 reduced_cost(commander_card, reductions, chosen_type) + commander_tax,
                 commander_pips, creature_wilds=_creature_wilds(commander_card)):
@@ -5342,6 +5370,11 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                 # MONSTROUS VORTEX (2026-12-15) is the card: cast it. Mirrored in `never_cast`.
                 if c["engine"]["cast_power_discover"]:
                     return True
+                # DESCENDANTS' PATH and ETALI'S FAVOR (2026-12-15): the upkeep cast and the entry
+                # discover are the card. Etali's Favor's discover was read and the aura never
+                # cast. Mirrored in `never_cast`.
+                if c["engine"]["upkeep_reveal_cast"] or c["engine"]["etb_discover"]:
+                    return True
                 if model_drain and (any(c["drain"][k] for k in (
                         "payoff_equal", "payoff_fixed", "gain_recurring",
                         "gain_per_enchantment", "gain_per_creature",
@@ -5481,6 +5514,8 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                         _discover(card["engine"]["etb_discover_cap"])
                     if card["engine"]["cast_power_discover"]:
                         cast_power_discovers.append(card["engine"]["cast_power_discover"])
+                    if card["engine"]["etb_discover"]:
+                        _discover(card["engine"]["etb_discover"]["n"])
                     battlefield_pips.append(card["pips"])
                     battlefield_types.append(card.get("type_line") or "")
                     # THREE PARALLEL LISTS AND THIS LOOP FED TWO OF THEM. Every

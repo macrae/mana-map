@@ -61,3 +61,33 @@ def test_on_gishath_each_discover_is_cast_free(card, plain):
     from manamap.pilot.common import deck_dir
     doc = json.loads((deck_dir("gishath") / "cards.json").read_text())
     assert _free_casts(_with(doc, card)) > _free_casts(_with(doc, dict(card, oracle_text=plain)))
+
+
+PATH = {"name": "Descendants' Path", "type_line": "Enchantment", "mana_cost": "{2}{G}", "cmc": 3,
+        "oracle_text": "At the beginning of your upkeep, reveal the top card of your library. If "
+                       "it's a creature card that shares a creature type with a creature you "
+                       "control, you may cast it without paying its mana cost. If you don't cast "
+                       "it, put it on the bottom of your library."}
+FAVOR = {"name": "Etali's Favor", "type_line": "Enchantment — Aura", "mana_cost": "{2}{R}",
+         "cmc": 3, "oracle_text": "Enchant creature you control\nWhen this Aura enters, discover 3."
+                                  "\nEnchanted creature gets +1/+1 and has trample."}
+
+
+def test_the_upkeep_reveal_cast_is_read():
+    """PROVED RED by removing `_UPKEEP_REVEAL_CAST_RE` from `engine_profile`."""
+    assert _k(PATH)["engine"]["upkeep_reveal_cast"] is True
+    assert _k(dict(PATH, oracle_text="At the beginning of your upkeep, reveal the top card of "
+                                     "your library."))["engine"]["upkeep_reveal_cast"] is False
+
+
+@pytest.mark.regression
+@requires_deck
+@pytest.mark.parametrize("card,plain", [
+    (PATH, "Enchantment."),
+    (FAVOR, "Enchant creature you control\nEnchanted creature gets +1/+1 and has trample.")])
+def test_on_gishath_the_path_and_the_favor_are_cast_and_cast_free(card, plain):
+    """PROVED RED by removing the `_engine_permanent` clause (neither is ever cast) and, for the
+    Path, the upkeep firing site."""
+    from manamap.pilot.common import deck_dir
+    doc = json.loads((deck_dir("gishath") / "cards.json").read_text())
+    assert _free_casts(_with(doc, card)) > _free_casts(_with(doc, dict(card, oracle_text=plain)))
