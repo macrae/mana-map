@@ -20,10 +20,12 @@
       "frame",
       "prose"
     ],
-    "older_model": [],
-    "invalid": [
-      "CONTEXT.md"
+    "older_model": [
+      "goldfish",
+      "mana",
+      "benchmark"
     ],
+    "invalid": [],
     "verified": true,
     "missing": [
       "brief"
@@ -1015,7 +1017,85 @@
       "pile": [],
       "verdicts": {},
       "overrides": [],
-      "open_slots": []
+      "open_slots": [],
+      "verdict": {
+        "state": "profile only",
+        "word": "profile only",
+        "rose": 8,
+        "fell": 2,
+        "no_call": 2
+      },
+      "measured": true,
+      "blind_spots": [
+        "Kogla and Yidaro"
+      ],
+      "impact": {
+        "state": "profile only",
+        "rose": [
+          "hoard @T10",
+          "hoard @T6",
+          "killed by T6",
+          "killed by T10",
+          "stall, 2 in a row",
+          "extra cards by T8",
+          "interaction affordable @T6",
+          "hand can act by T3"
+        ],
+        "fell": [
+          "damage @T10",
+          "board power @T6"
+        ],
+        "headline": [
+          {
+            "measure": "damage @T10",
+            "delta": -953.8691,
+            "ci95_diff": [
+              -1127.7464,
+              -779.9918
+            ],
+            "mde": 248.5381,
+            "verdict": "worse",
+            "unit": "mean",
+            "better_is": "higher"
+          },
+          {
+            "measure": "killed by T10",
+            "delta": 0.012,
+            "ci95_diff": [
+              0.0095,
+              0.0145
+            ],
+            "mde": 0.0036,
+            "verdict": "better",
+            "unit": "rate",
+            "better_is": "higher"
+          },
+          {
+            "measure": "board power @T6",
+            "delta": -0.608,
+            "ci95_diff": [
+              -1.0208,
+              -0.1952
+            ],
+            "mde": 0.59,
+            "verdict": "worse",
+            "unit": "mean",
+            "better_is": "higher"
+          },
+          {
+            "measure": "extra cards by T8",
+            "delta": 1.1046,
+            "ci95_diff": [
+              0.9689,
+              1.2403
+            ],
+            "mde": 0.194,
+            "verdict": "better",
+            "unit": "mean",
+            "better_is": "higher"
+          }
+        ]
+      }
     },
     {
       "name": "speed-v1",
@@ -4846,7 +4926,7 @@
       ],
       "n": 10000
     },
-    "stale_model": false,
+    "stale_model": true,
     "stale_list": false
   },
   "diagnostic": {
@@ -5997,8 +6077,8 @@
     ]
   },
   "next": [
-    "1 artifact(s) fail their own gate (CONTEXT.md) — `deck-status gishath` names them; fix before anything else reads them",
     "stale: frame, prose — regenerate against the current list (`/publish-deck` sequences it)",
+    "measured under an older simulator: goldfish, mana, benchmark — the figures were right when taken; `manamap pilot regen --slug gishath` re-reads them when you want, never on its own",
     "DeckCheck copy is V6, sleeved is V7 — `manamap pilot deck-export gishath --format moxfield`, paste it on DeckCheck, then `manamap pilot deck-link gishath deckcheck <url>`",
     "DTI (2026-11-06) describes an older list — scan on DeckCheck, then `manamap pilot deckcheck gishath --write`",
     "1 logged game(s) not yet debriefed (003) — `/debrief gishath`",
