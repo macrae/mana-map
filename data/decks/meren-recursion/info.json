@@ -672,14 +672,44 @@
       "name": "left-v1",
       "opened": "2026-12-14",
       "why": "The pilot (2026-12-14): the top end is too fat; it slows the early turns and raises the mulligan rate. Shift the creature curve LEFT: big creatures belong in the YARD (milled, then returned), not in hand or cast. Cheap early bodies that mill and die (Wriggling Grub is the model: two bodies when it dies) grow Meren's experience faster. No tutor-to-hand or to-hand packages.",
-      "state": "OPEN",
-      "state_why": "no proposal — this is an experiment, not a decision",
+      "state": "PROPOSED",
+      "state_why": "accepted as v1.1.0 — `deck-branch meren-recursion merge left-v1 --write` on the pilot's word",
       "base_moved": null,
-      "proposal": null,
+      "proposal": {
+        "at": "2026-12-14",
+        "as_version": "v1.1.0",
+        "why": "The pilot (2026-12-14): stage left-v1 from dev — the left shift plus draw depth (Tom, Bert, and William).",
+        "base_version": 34,
+        "decklist_sha256": "e31c39744097800748c5786712517e66c94f75baa75fd3779fde62a508aba308",
+        "accepted_on": {
+          "study": "041",
+          "question": "Is Meren's top end too fat? Trading hard-cast 5-6 drops that are not her best reanimation targets for cheap creatures that die into bodies, mill or sacrifice (Wriggling Grub the model) should grow experience faster, fill the yard, clear the gate more and kill sooner.",
+          "decision": "approve",
+          "decided_by": [
+            "pilot"
+          ],
+          "pilot_words": "yes, stage Tom, Bert, and William for Gisa... then stage the branch.. from dev to stage, I want a proper net change report",
+          "decklist_sha256": "5fa1698e32c79c5e1ddaa30d0c0cd566d7428ff810b3a7836219d3d7212920af",
+          "instrument": {
+            "state": "profile only",
+            "objective": null,
+            "grade": null,
+            "reading": null,
+            "harness": {
+              "cast_proofs": null,
+              "iterations": 10000,
+              "model_version": "5dff3a58565b",
+              "seed": 20260826
+            },
+            "decklist_sha256": "e31c39744097800748c5786712517e66c94f75baa75fd3779fde62a508aba308",
+            "current": true
+          }
+        }
+      },
       "base_version": 34,
       "size": 100,
-      "add": 9,
-      "out": 9,
+      "add": 10,
+      "out": 10,
       "cards": [
         {
           "name": "Agadeem's Awakening // Agadeem, the Undercrypt",
@@ -811,10 +841,6 @@
         },
         {
           "name": "Formidable Speaker",
-          "is_new": false
-        },
-        {
-          "name": "Ghoulcaller Gisa",
           "is_new": false
         },
         {
@@ -992,6 +1018,10 @@
         {
           "name": "The Meathook Massacre",
           "is_new": false
+        },
+        {
+          "name": "Tom, Bert, and William",
+          "is_new": true
         },
         {
           "name": "Toph, Earthbending Master",
@@ -1370,12 +1400,12 @@
         "question": "Is Meren's top end too fat? Trading hard-cast 5-6 drops that are not her best reanimation targets for cheap creatures that die into bodies, mill or sacrifice (Wriggling Grub the model) should grow experience faster, fill the yard, clear the gate more and kill sooner.",
         "branch": "left-v1",
         "file": "041-is-meren-s-top-end-too-fat-trading-hard-cast-5-6.json",
-        "decision": "open",
+        "decision": "approve",
         "decided_by": [
           "pilot"
         ],
-        "pilot_words": "yes, I agree.. library out.. it's all good",
-        "decided_at": null,
+        "pilot_words": "yes, stage Tom, Bert, and William for Gisa... then stage the branch.. from dev to stage, I want a proper net change report",
+        "decided_at": "2026-12-14",
         "opened": "2026-12-14",
         "swap": null,
         "goldfish_saw": null
@@ -1383,9 +1413,9 @@
       "verdict": {
         "state": "profile only",
         "word": "profile only",
-        "rose": 14,
+        "rose": 15,
         "fell": 4,
-        "no_call": 5
+        "no_call": 4
       },
       "measured": true,
       "blind_spots": [
@@ -1408,6 +1438,7 @@
           "interaction affordable @T6",
           "hand can act by T3",
           "experience @T7",
+          "a 6+ drop out by T6",
           "turns saved on big bodies",
           "experience 5+ by T6",
           "a 5+ drop via Meren by T6",
@@ -1424,48 +1455,48 @@
         "headline": [
           {
             "measure": "damage @T10",
-            "delta": 3.4809,
+            "delta": 3.499,
             "ci95_diff": [
-              3.2437,
-              3.7181
+              3.253,
+              3.745
             ],
-            "mde": 0.3391,
+            "mde": 0.3516,
             "verdict": "better",
             "unit": "mean",
             "better_is": "higher"
           },
           {
             "measure": "killed by T10",
-            "delta": 0.023,
+            "delta": 0.0223,
             "ci95_diff": [
-              0.0195,
-              0.0265
+              0.0188,
+              0.0258
             ],
-            "mde": 0.005,
+            "mde": 0.0051,
             "verdict": "better",
             "unit": "rate",
             "better_is": "higher"
           },
           {
             "measure": "board power @T6",
-            "delta": 1.1898,
+            "delta": 1.2616,
             "ci95_diff": [
-              1.1184,
-              1.2612
+              1.1871,
+              1.3361
             ],
-            "mde": 0.1021,
+            "mde": 0.1064,
             "verdict": "better",
             "unit": "mean",
             "better_is": "higher"
           },
           {
             "measure": "extra cards by T8",
-            "delta": 0.9571,
+            "delta": 1.5897,
             "ci95_diff": [
-              0.8914,
-              1.0228
+              1.5085,
+              1.6709
             ],
-            "mde": 0.0939,
+            "mde": 0.116,
             "verdict": "better",
             "unit": "mean",
             "better_is": "higher"
@@ -3578,12 +3609,12 @@
       "question": "Is Meren's top end too fat? Trading hard-cast 5-6 drops that are not her best reanimation targets for cheap creatures that die into bodies, mill or sacrifice (Wriggling Grub the model) should grow experience faster, fill the yard, clear the gate more and kill sooner.",
       "branch": "left-v1",
       "file": "041-is-meren-s-top-end-too-fat-trading-hard-cast-5-6.json",
-      "decision": "open",
+      "decision": "approve",
       "decided_by": [
         "pilot"
       ],
-      "pilot_words": "yes, I agree.. library out.. it's all good",
-      "decided_at": null,
+      "pilot_words": "yes, stage Tom, Bert, and William for Gisa... then stage the branch.. from dev to stage, I want a proper net change report",
+      "decided_at": "2026-12-14",
       "opened": "2026-12-14",
       "swap": null,
       "goldfish_saw": null
@@ -5583,7 +5614,7 @@
   "simulation": null,
   "experiments": null,
   "decisions": {
-    "count": 3,
+    "count": 4,
     "awaiting_outcome": [
       {
         "id": "003",
@@ -5626,14 +5657,28 @@
         "as_version": null,
         "predicted": null,
         "realised": null
+      },
+      {
+        "id": "004",
+        "at": "2026-12-14T22:37:56-08:00",
+        "kind": "propose",
+        "branch": "left-v1",
+        "as_version": "v1.1.0",
+        "predicted": {
+          "endpoint": null,
+          "grade": null,
+          "forge_delta": null,
+          "forge_ci95": null,
+          "pod": null
+        },
+        "realised": null
       }
     ]
   },
   "next": [
     "1 logged game(s) not yet debriefed (001) — `/debrief meren-recursion`",
-    "branch `left-v1` is open (latest study 041) — keep staging, or `manamap pilot deck-branch meren-recursion propose left-v1 --study <NNN>` on the pilot's word, or `withdraw`",
+    "`left-v1` is PROPOSED as v1.1.0 — when the list is in the sleeves, `manamap pilot deck-branch meren-recursion merge left-v1 --write`",
     "branch `hulk-v1` is open (latest study 037) — keep staging, or `manamap pilot deck-branch meren-recursion propose hulk-v1 --study <NNN>` on the pilot's word, or `withdraw`",
-    "study 041 is open: Is Meren's top end too fat? Trading hard-cast 5-6 drops that are not h — `manamap pilot study meren-recursion call 041 …`, then `install`",
     "study 040 is open: Is Meren's creature curve optimized? Moving slots from the 1-3 MV band — `manamap pilot study meren-recursion call 040 …`, then `install`",
     "study 039 is open: yooo bro, cheerful osteomancer for Meren -- open a study... but make s — `manamap pilot study meren-recursion call 039 …`, then `install`",
     "study 033 is open: Meren: mana and draw felt short and the top end can be bigger, more vo — `manamap pilot study meren-recursion call 033 …`, then `install`",
