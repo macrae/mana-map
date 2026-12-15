@@ -193,6 +193,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
     land_mana_bonus = 0            # extra mana per land tapped (Mirari's Wake)
     # CREATURE-ONLY RAINBOW LANDS IN PLAY (2026-12-15): wildcards for a creature spell's pips.
     creature_wild_lands = {"any": 0, "chosen": 0}
+    legendary_wild_sources = [0]
     # MONSTROUS VORTEX (2026-12-15): the power thresholds of the cast-a-big-creature discovers out.
     cast_power_discovers = []
     # DESCENDANTS' PATH (2026-12-15): the turn each upkeep reveal-and-cast permanent arrived.
@@ -202,13 +203,19 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
     def _creature_wilds(card):
         """How many creature-only rainbow lands in play can pay this card's pips: every
         "a creature spell" land for any creature, and the "of the chosen type" ones only
-        for a creature of that type (2026-12-15)."""
-        if not card or not (card.get("is_creature")
-                            or "Creature" in (card.get("type_line") or "")):
+        for a creature of that type (2026-12-15). And the legendary-only sources (Delighted
+        Halfling, Plaza of Heroes) for a legendary spell; the commander stub carries no type
+        line, and a commander is legendary."""
+        if not card:
             return 0
+        _leg = legendary_wild_sources[0] if (
+            card.get("is_commander") or "Legendary" in (card.get("type_line") or "")) else 0
+        if not (card.get("is_creature") or "Creature" in (card.get("type_line") or "")):
+            return _leg
+        _leg_typed = _leg
         _typed = creature_wild_lands["chosen"] if (
             chosen_type and chosen_type in (card.get("subtypes") or ())) else 0
-        return creature_wild_lands["any"] + _typed
+        return creature_wild_lands["any"] + _typed + _leg_typed
 
     def _x_power_bonus():
         """What the X producers in play add beyond the 1 `produces` already credits: X, the
@@ -1701,6 +1708,8 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             lands_in_play += 1
             if played.get("creature_wild"):
                 creature_wild_lands[played["creature_wild"]] += 1
+            if played.get("legendary_wild"):
+                legendary_wild_sources[0] += 1
             own_deaths["landfall_turn"] = turn       # Bloodghast (2026-11-07)
             if commander_recursion:
                 own_deaths["land_mills"].extend(m for m in played.get("mill") or ()
@@ -2346,6 +2355,13 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                         continue
                     lo, hi = eng["arrival_power_min"], eng["arrival_power_max"]
                     if lo is not None and power < lo:
+                        # TRIBUTE TO THE WORLD TREE (2026-12-15): "Otherwise, put two +1/+1
+                        # counters on it": the small creature grows instead of drawing.
+                        _else_n = eng.get("arrival_else_counters") or 0
+                        if _else_n and battlefield and battlefield[-1][12] is info:
+                            _row = battlefield[-1]
+                            power += _else_n
+                            battlefield[-1] = (_row[0] + _else_n,) + _row[1:]
                         continue
                     if hi is not None and power > hi:
                         continue
@@ -4826,6 +4842,8 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                     # and still pays both of its colours.
                     if made:
                         sources.extend([colors] * max(made, card["produces_gross"]))
+                        if card.get("legendary_wild"):
+                            legendary_wild_sources[0] += 1
                     _note_cast(card)
                     # A ROCK THAT IS ALSO A DRAW ENGINE (2026-11-29, The Great Henge: {T}: Add
                     # {G}{G}, and a card on every nontoken creature that enters). This door
@@ -7037,6 +7055,28 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                     ping_life = ping * sum(1 for _d, pz in attackers if not pz[0])
                     ping_poison = ping * sum(1 for _d, pz in attackers if pz[0])
                 dealt += swing
+                # QUARTZWOOD CRASHER (2026-12-15): "Whenever one or more creatures you control with
+                # trample deal combat damage to a player, create an X/X ... with trample, where X
+                # is the amount of damage those creatures dealt." Each phase, per Crasher: X is
+                # the whole swing when something gives the team trample (Garruk's Uprising), else
+                # what the tramplers themselves dealt. The token arrives now and swings next turn.
+                if model_combat and swing > 0:
+                    def _cb(_e):
+                        return ((((_e[12] or {}).get("card") or {}).get("combat") or {})
+                                if len(_e) > 12 else {})
+                    _crash = sum(1 for _e in battlefield if _cb(_e).get("trample_damage_token"))
+                    if _crash:
+                        _tt = (any((c.get("combat") or {}).get("team_trample")
+                                   for c in permanents_in_play)
+                               or any(_cb(_e).get("team_trample") for _e in battlefield))
+                        _x = int(swing if _tt else sum(
+                            _d for _i, (_d, _pz) in zip(_able, attackers)
+                            if not _pz[0] and _cb(battlefield[_i]).get("trample")))
+                        for _k in range(_crash if _x > 0 else 0):
+                            creature_entered(_x, turn, toughness=_x, is_token=True,
+                                             type_line="Token Creature — Dinosaur Beast",
+                                             info={"name": "Crasher's token", "scales": None,
+                                                   "prowess": 0, "vigilance": False})
                 # A TRIGGER ON THE ATTACK IS NOT COMBAT DAMAGE, whoever deals it (2026-11-04):
                 # double strike and combat doublers do not reach it.
                 etb_by["other"] += bonus

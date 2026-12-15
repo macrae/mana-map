@@ -91,3 +91,84 @@ def test_on_gishath_the_path_and_the_favor_are_cast_and_cast_free(card, plain):
     from manamap.pilot.common import deck_dir
     doc = json.loads((deck_dir("gishath") / "cards.json").read_text())
     assert _free_casts(_with(doc, card)) > _free_casts(_with(doc, dict(card, oracle_text=plain)))
+
+
+TRIBUTE = {"name": "Tribute to the World Tree", "type_line": "Enchantment", "mana_cost": "{G}{G}{G}",
+           "cmc": 3, "oracle_text": "Whenever a creature you control enters, draw a card if its "
+                                    "power is 3 or greater. Otherwise, put two +1/+1 counters on it."}
+
+
+def test_tribute_draws_only_off_power_three_and_grows_the_rest():
+    """PROVED RED by removing `_ARRIVAL_POST_POWER_RE` (min None: it drew off a Birds), the
+    same-sentence guard (an entry draw for the enchantment itself) and the else-counters read."""
+    from manamap.pilot.goldfish_profiles import draw_profile
+    d = draw_profile(TRIBUTE)
+    assert d["arrival_draw"] == 1 and d["arrival_power_min"] == 3
+    assert d["etb_draw"] == 0
+    assert d["arrival_else_counters"] == 2
+
+
+@pytest.mark.regression
+@requires_deck
+def test_on_gishath_tributes_counters_grow_the_board():
+    """The counters half, against Tribute with it struck, same seeds. PROVED RED by removing the
+    counters site in `goldfish_turn`'s arrival loop (the boards tie)."""
+    import statistics as st
+    from manamap.pilot import goldfish
+    from manamap.pilot.common import deck_dir
+    doc = json.loads((deck_dir("gishath") / "cards.json").read_text())
+
+    def board(d):
+        r = goldfish.run("gishath", iterations=300, seed=5, with_results=True, quiet=True,
+                         _band=False, doc=d)["_results"]
+        return st.mean(x["board_power_by_turn"][5] for x in r)
+    plain = TRIBUTE["oracle_text"].split(" Otherwise")[0]
+    assert board(_with(doc, TRIBUTE)) > board(_with(doc, dict(TRIBUTE, oracle_text=plain)))
+
+
+KOGLA = {"name": "Kogla and Yidaro", "type_line": "Legendary Creature — Ape Dinosaur Turtle",
+         "mana_cost": "{4}{R}{G}", "cmc": 6, "power": "7", "toughness": "7",
+         "oracle_text": "When Kogla and Yidaro enters, choose one — • It gains trample and haste "
+                        "until end of turn. • It fights target creature you don't control."}
+CRASHER = {"name": "Quartzwood Crasher", "type_line": "Creature — Dinosaur Beast",
+           "mana_cost": "{2}{R}{R}{G}", "cmc": 5, "power": "6", "toughness": "6",
+           "oracle_text": "Trample\nWhenever one or more creatures you control with trample deal "
+                          "combat damage to a player, create an X/X green Dinosaur Beast creature "
+                          "token with trample, where X is the amount of damage those creatures "
+                          "dealt to that player."}
+HALFLING = {"name": "Delighted Halfling", "type_line": "Creature — Halfling Citizen",
+            "mana_cost": "{G}", "cmc": 1, "power": "1", "toughness": "2",
+            "oracle_text": "{T}: Add {C}.\n{T}: Add one mana of any color. Spend this mana only to "
+                           "cast a legendary spell, and that spell can't be countered."}
+
+
+def test_the_cut_cards_and_halfling_are_read():
+    """PROVED RED by removing `_ENTRY_MODE_HASTE_RE`, `_TRAMPLE_DAMAGE_TOKEN_RE` and
+    `_LEGENDARY_WILD_RE` in turn."""
+    assert _k(KOGLA)["combat"]["haste"] and _k(KOGLA)["combat"]["trample"]
+    assert _k(CRASHER)["combat"]["trample_damage_token"]
+    assert _k(HALFLING)["legendary_wild"]
+    assert not _k(dict(KOGLA, oracle_text="When it enters, it fights target creature."))["combat"]["haste"]
+
+
+@pytest.mark.regression
+@requires_deck
+@pytest.mark.parametrize("card,plain,row", [
+    (KOGLA, "Trample", "damage"),       # trample kept, so the haste alone is tested
+    (CRASHER, "Trample", "damage"),
+    (HALFLING, "{T}: Add {C}.", "gate")])
+def test_on_gishath_each_read_moves_its_row(card, plain, row):
+    """Each card against itself with the read half struck, same seeds. PROVED RED by removing
+    the Crasher site in the combat loop and the legendary wilds in `_creature_wilds`."""
+    import statistics as st
+    from manamap.pilot import goldfish
+    from manamap.pilot.common import deck_dir
+    doc = json.loads((deck_dir("gishath") / "cards.json").read_text())
+
+    def read(d):
+        r = goldfish.run("gishath", iterations=2000 if row == "gate" else 400, seed=5,
+                         with_results=True, quiet=True, _band=False, doc=d)["_results"]
+        if row == "gate":       # sooner is better, so the arrival turn is negated
+            return -st.mean((x.get("commander_turn") or 15) for x in r)
+        return st.mean(sum(x["damage_by_turn"][:10]) for x in r)
+    assert read(_with(doc, card)) > read(_with(doc, dict(card, oracle_text=plain)))

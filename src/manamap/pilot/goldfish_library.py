@@ -88,6 +88,7 @@ from manamap.pilot.goldfish_profiles import (
     land_aura_mana,
     x_power_mana,
     creature_wild,
+    legendary_wild,
     room_profile,
     own_death_profile,
     approach_profile,
@@ -239,6 +240,8 @@ def classify(card, pool=None):
         "x_power_mana": "Land" not in type_line and x_power_mana(card),
         # A CREATURE-ONLY RAINBOW LAND (2026-12-15): a wildcard for a creature spell's pips.
         "creature_wild": creature_wild(card),
+        # ...and its legendary twin (Delighted Halfling, Plaza of Heroes).
+        "legendary_wild": legendary_wild(card),
         "land_mana_bonus": 0 if "Land" in type_line else _land_mana_bonus(text),
         "mana_gate": mana_gate(card),
         "land_ramp": land_ramp(card),

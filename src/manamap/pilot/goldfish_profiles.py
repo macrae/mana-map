@@ -362,6 +362,10 @@ _DRAW_UNPAYABLE_PRICE_RE = re.compile(r"discard the rest|skip your next turn", r
 _DRAW_PUT_BACK_RE = re.compile(
     r"then put (a|one|two|three) cards? from your hand on top of your library", re.I)
 _DRAW_POWER_MAX_RE = re.compile(r"power (\d+) or less", re.I)
+_ARRIVAL_POST_POWER_RE = re.compile(
+    r"draw (?:a|one|two) cards? if (?:its|that creature's) power is (\d+) or (greater|less)", re.I)
+_ARRIVAL_ELSE_COUNTERS_RE = re.compile(
+    r"\.\s*Otherwise, put (one|two|three|a) \+1/\+1 counters? on it", re.I)
 _DRAW_POWER_MIN_RE = re.compile(r"power (\d+) or greater", re.I)
 _DRAW_ONCE_RE = re.compile(r"once each turn", re.I)
 #: A qualifier this model cannot evaluate. Named, never guessed: "with defender",
@@ -3055,7 +3059,7 @@ def draw_profile(card):
            "etb_draw_per_type_self": False,
            "spell_draw_greatest_mv": False, "life_gain_paid_draw": False,
            "first_discard_draw": False,
-           "arrival_draw": 0, "arrival_draw_once": False,
+           "arrival_draw": 0, "arrival_draw_once": False, "arrival_else_counters": 0,
            "arrival_power_min": None, "arrival_power_max": None,
            "arrival_mv_max": None,
            "cast_draw": 0, "cast_draw_gate": None,
@@ -3317,6 +3321,19 @@ def draw_profile(card):
         out["arrival_power_max"] = int(hi.group(1)) if hi else None
         mv = _DRAW_MV_MAX_RE.search(m.group(2) or "")
         out["arrival_mv_max"] = int(mv.group(1)) if mv else None
+        # THE CONDITION AFTER THE DRAW (2026-12-15, Tribute to the World Tree: "draw a card if its
+        # power is 3 or greater. Otherwise, put two +1/+1 counters on it."). The qualifier above
+        # reads only what sits before "enters", so Tribute drew off every creature, Birds
+        # included. Corpus sweep: the one card says it this way.
+        _post = _ARRIVAL_POST_POWER_RE.search(text, m.start())
+        if _post:
+            if _post.group(2).lower() == "greater":
+                out["arrival_power_min"] = int(_post.group(1))
+            else:
+                out["arrival_power_max"] = int(_post.group(1))
+            _else = _ARRIVAL_ELSE_COUNTERS_RE.match(text, _post.end())
+            if _else:
+                out["arrival_else_counters"] = _DRAW_WORDS.get(_else.group(1).lower(), 0) or 0
 
     _fn = _FIRST_NONCREATURE_DRAW_RE.search(text)
     if _fn:
@@ -3340,8 +3357,13 @@ def draw_profile(card):
     etb = _ETB_DRAW_RE.search(text)
     # The counter-form arrival (Henge) is not a draw when the permanent itself enters.
     _counter_arrival = bool(m and m.group("counter") and out["arrival_draw"])
+    # ...AND THE ARRIVAL SENTENCE IS NOT ALSO ITS OWN ENTRY DRAW (2026-12-15): Tribute's "Whenever a
+    # creature you control enters, draw a card if ..." matched both readers, a draw when the
+    # enchantment itself entered.
+    _same_sentence = bool(m and out["arrival_draw"] and etb
+                          and etb.start() < m.end() and etb.end() > m.start())
     if etb and not _DRAW_CONDITIONAL_RE.search(etb.group(0)) and not out["etb_draw_per_type"] \
-            and not _counter_arrival:
+            and not _counter_arrival and not _same_sentence:
         out["etb_draw"] = _DRAW_WORDS[etb.group(1).lower()]
     _eoa = _ENTERS_OR_ATTACKS_DRAIN_DRAW_RE.search(text)
     if _eoa and not out["etb_draw"]:
@@ -3742,6 +3764,17 @@ _CREATURE_WILD_RE = re.compile(
     r"(?P<chosen> of the chosen type)?", re.I)
 
 
+#: A LEGENDARY-ONLY RAINBOW SOURCE (2026-12-15): "Add one mana of any color. Spend this mana only
+#: to cast a legendary spell" (Delighted Halfling, Plaza of Heroes). Corpus sweep: those two.
+_LEGENDARY_WILD_RE = re.compile(
+    r"add one mana of any color\. spend this mana only to cast a legendary spell", re.I)
+
+
+def legendary_wild(card):
+    """True for a source whose rainbow mana pays only a legendary spell's pips."""
+    return bool(_LEGENDARY_WILD_RE.search(card.get("oracle_text") or ""))
+
+
 def creature_wild(card):
     """"any" | "chosen" for a creature-only rainbow LAND, else None."""
     if "Land" not in (card.get("type_line") or ""):
@@ -3856,6 +3889,20 @@ _ATTACKS_RE = re.compile(
 #: not with the flat `attack_draw`. Corpus sweep 2026-12-07: 15 cards draw "that many" on a
 #: combat hit; Starwinder is the only one keyed to ANY creature. The other 14 ("this creature",
 #: "equipped creature") still read no draw -- a floor, named in the channel table.
+#: A MODAL ENTRY THAT GIVES ITSELF HASTE (2026-12-15, Kogla and Yidaro, Ravenous Sailback): "When
+#: this creature enters, choose one — • It gains [trample and ]haste until end of turn. • ...".
+#: The goldfish has nothing to fight and nothing to destroy, so the haste mode is the one chosen.
+#: Corpus sweep: those two.
+_ENTRY_MODE_HASTE_RE = re.compile(
+    r"enters, choose one —\s*• (?:It|This creature) gains (?P<trample>trample and )?haste "
+    r"until end of turn", re.I)
+#: Corpus sweep 2026-12-15: Quartzwood Crasher alone.
+_TRAMPLE_DAMAGE_TOKEN_RE = re.compile(
+    r"whenever one or more creatures you control with trample deal combat damage to a player, "
+    r"create an X/X", re.I)
+#: Corpus sweep 2026-12-15: six cards grant it unconditionally (Archetype of Aggression, Garruk's
+#: Uprising, Legion of Clay, Ajani's Anguish, Gruul War Plow, Primal Rage).
+_TEAM_TRAMPLE_RE = re.compile(r"(?:^|\. )Creatures you control have trample\b", re.M)
 _TEAM_COMBAT_DRAW_RE = re.compile(
     r"whenever a creature you control deals combat damage to a player, (?:you may )?"
     r"draw that many cards", re.I)
@@ -5801,7 +5848,7 @@ def combat_profile(card):
         # spell that damages YOUR OWN creature (Rile) is the first thing that
         # cannot be priced without it.
         "toughness": _stat(card.get("toughness")) if is_creature else 0,
-        "haste": bool(_HASTE_RE.search(text)),
+        "haste": bool(_HASTE_RE.search(text) or _ENTRY_MODE_HASTE_RE.search(text)),
         # Read by the combat step: who may not attack, and on what condition.
         "attack_gate": attack_gate(card),
         # A static "... you control get +N/+N" — see `static_lord`.
@@ -5882,7 +5929,13 @@ def combat_profile(card):
         "power_scales": power_scales(card) if is_creature else None,
         "prowess": is_creature and bool(_PROWESS_RE.search(_REMINDER_RE.sub(" ", text))),
         "vigilance": is_creature and bool(_VIGILANCE_RE.search(_REMINDER_RE.sub(" ", text))),
-        "trample": is_creature and bool(_TRAMPLE_RE.search(_REMINDER_RE.sub(" ", text))),
+        "trample": is_creature and bool(_TRAMPLE_RE.search(_REMINDER_RE.sub(" ", text))
+                                        or ((_emh := _ENTRY_MODE_HASTE_RE.search(text))
+                                            and _emh.group("trample"))),
+        # QUARTZWOOD CRASHER (2026-12-15): an X/X trampler per combat, X the trample damage.
+        "trample_damage_token": bool(_TRAMPLE_DAMAGE_TOKEN_RE.search(text)),
+        # "Creatures you control have trample" (Garruk's Uprising): every attacker tramples.
+        "team_trample": bool(_TEAM_TRAMPLE_RE.search(text)),
         # POISON, see the regexes above. `infect` turns this creature's damage
         # into counters; `toxic` adds N counters per connect; the ping is a
         # per-attacker trigger on some OTHER permanent, credited to the attacker.
