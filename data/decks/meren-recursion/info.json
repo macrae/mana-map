@@ -464,14 +464,27 @@
           "is_new": false
         }
       ],
-      "has_cards": false,
+      "has_cards": true,
       "hypothesis": "Meren's creature curve caps her end step: experience runs ahead of the graveyard (median 5 at T7, 8 at T8) while 44% of her returns by T8 are 2-drops and only 5% are 4-5 drops (6 creatures at 4-5 MV), and 48% of returns leave 3+ counters unused. Moving several slots from the 1-3 MV band into 4-5 MV creatures that pay on entering or dying lifts what she returns and what it does, while enough cheap bodies stay to clear the gate (3 bodies by T5). Tested as packages against the whole deck. Keeps and yard fill are never cut.",
       "hypothesis_is_null": false,
       "stage": "dev",
       "pile": [],
       "verdicts": {},
       "overrides": [],
-      "open_slots": []
+      "open_slots": [],
+      "study": {
+        "id": "040",
+        "question": "Is Meren's creature curve optimized? Moving slots from the 1-3 MV band into 4-5 MV creatures that pay on entering or dying should lift what her end step returns and does, across most metrics, without losing the gate.",
+        "branch": "curve-v1",
+        "file": "040-is-meren-s-creature-curve-optimized-moving-slots.json",
+        "decision": "open",
+        "decided_by": [],
+        "pilot_words": "",
+        "decided_at": null,
+        "opened": "2026-12-14",
+        "swap": null,
+        "goldfish_saw": null
+      }
     },
     {
       "name": "hulk-v1",
@@ -1155,48 +1168,48 @@
         "headline": [
           {
             "measure": "damage @T10",
-            "delta": 2.1166,
+            "delta": 1.8908,
             "ci95_diff": [
-              1.9618,
-              2.2714
+              1.7438,
+              2.0378
             ],
-            "mde": 0.2213,
+            "mde": 0.2101,
             "verdict": "better",
             "unit": "mean",
             "better_is": "higher"
           },
           {
             "measure": "killed by T10",
-            "delta": 0.0081,
+            "delta": 0.0084,
             "ci95_diff": [
-              0.0053,
-              0.0109
+              0.0057,
+              0.0111
             ],
-            "mde": 0.004,
+            "mde": 0.0039,
             "verdict": "better",
             "unit": "rate",
             "better_is": "higher"
           },
           {
             "measure": "board power @T6",
-            "delta": 0.2142,
+            "delta": 0.2095,
             "ci95_diff": [
-              0.1668,
-              0.2616
+              0.1623,
+              0.2567
             ],
-            "mde": 0.0678,
+            "mde": 0.0674,
             "verdict": "better",
             "unit": "mean",
             "better_is": "higher"
           },
           {
             "measure": "extra cards by T8",
-            "delta": 0.4124,
+            "delta": 0.41,
             "ci95_diff": [
-              0.3761,
-              0.4487
+              0.3735,
+              0.4465
             ],
-            "mde": 0.052,
+            "mde": 0.0521,
             "verdict": "better",
             "unit": "mean",
             "better_is": "higher"
@@ -2555,6 +2568,19 @@
   ],
   "studies": [
     {
+      "id": "040",
+      "question": "Is Meren's creature curve optimized? Moving slots from the 1-3 MV band into 4-5 MV creatures that pay on entering or dying should lift what her end step returns and does, across most metrics, without losing the gate.",
+      "branch": "curve-v1",
+      "file": "040-is-meren-s-creature-curve-optimized-moving-slots.json",
+      "decision": "open",
+      "decided_by": [],
+      "pilot_words": "",
+      "decided_at": null,
+      "opened": "2026-12-14",
+      "swap": null,
+      "goldfish_saw": null
+    },
+    {
       "id": "039",
       "question": "yooo bro, cheerful osteomancer for Meren -- open a study... but make sure the metrics can measure what we are testing for",
       "branch": null,
@@ -3423,10 +3449,10 @@
       "turn": "8",
       "better_is": "higher",
       "unit": "rate",
-      "rate": 0.5437,
+      "rate": 0.5511,
       "ci95": [
-        0.5339,
-        0.5534
+        0.5413,
+        0.5608
       ],
       "n": 10000
     },
@@ -3500,34 +3526,34 @@
           "n": 10000
         },
         "7": {
-          "rate": 0.696,
+          "rate": 0.6961,
           "ci95": [
-            0.6869,
-            0.7049
+            0.687,
+            0.705
           ],
           "n": 10000
         },
         "8": {
-          "rate": 0.7579,
+          "rate": 0.7577,
           "ci95": [
-            0.7494,
-            0.7662
+            0.7492,
+            0.766
           ],
           "n": 10000
         },
         "9": {
-          "rate": 0.8088,
+          "rate": 0.8081,
           "ci95": [
-            0.801,
-            0.8164
+            0.8003,
+            0.8157
           ],
           "n": 10000
         },
         "10": {
-          "rate": 0.8516,
+          "rate": 0.8501,
           "ci95": [
-            0.8445,
-            0.8584
+            0.843,
+            0.857
           ],
           "n": 10000
         }
@@ -3582,34 +3608,34 @@
           "n": 10000
         },
         "7": {
-          "rate": 0.7852,
+          "rate": 0.7853,
           "ci95": [
-            0.777,
-            0.7931
+            0.7771,
+            0.7932
           ],
           "n": 10000
         },
         "8": {
-          "rate": 0.8371,
+          "rate": 0.837,
           "ci95": [
-            0.8297,
-            0.8442
+            0.8296,
+            0.8441
           ],
           "n": 10000
         },
         "9": {
-          "rate": 0.8786,
+          "rate": 0.8783,
           "ci95": [
-            0.8721,
-            0.8849
+            0.8717,
+            0.8846
           ],
           "n": 10000
         },
         "10": {
-          "rate": 0.9092,
+          "rate": 0.9093,
           "ci95": [
-            0.9034,
-            0.9147
+            0.9035,
+            0.9148
           ],
           "n": 10000
         }
@@ -3678,18 +3704,18 @@
           "n": 10000
         },
         "7": {
-          "rate": 0.0584,
+          "rate": 0.0583,
           "ci95": [
-            0.054,
-            0.0632
+            0.0539,
+            0.0631
           ],
           "n": 10000
         },
         "8": {
-          "rate": 0.0658,
+          "rate": 0.066,
           "ci95": [
-            0.0611,
-            0.0708
+            0.0613,
+            0.071
           ],
           "n": 10000
         },
@@ -3702,10 +3728,10 @@
           "n": 10000
         },
         "10": {
-          "rate": 0.0685,
+          "rate": 0.0684,
           "ci95": [
-            0.0637,
-            0.0736
+            0.0636,
+            0.0735
           ],
           "n": 10000
         }
@@ -3722,14 +3748,14 @@
       "from_turn": 2,
       "cause": {
         "stall_turns": 5311,
-        "hand_empty": 1229,
-        "mana_short": 4082
+        "hand_empty": 1221,
+        "mana_short": 4090
       },
       "late": {
         "from_turn": 7,
         "stall_turns": 2607,
-        "hand_empty": 1131,
-        "mana_short": 1476,
+        "hand_empty": 1123,
+        "mana_short": 1484,
         "stall_rate": {
           "rate": 0.0652,
           "ci95": [
@@ -3750,39 +3776,39 @@
         },
         "hand_size": {
           "7": {
-            "rate": 4.3794,
+            "rate": 4.3808,
             "ci95": [
-              4.3254,
-              4.4334
+              4.3268,
+              4.4348
             ],
-            "sd": 2.7549,
+            "sd": 2.7553,
             "n": 10000
           },
           "8": {
-            "rate": 4.5473,
+            "rate": 4.5509,
             "ci95": [
-              4.4778,
-              4.6168
+              4.4813,
+              4.6205
             ],
-            "sd": 3.5485,
+            "sd": 3.5523,
             "n": 10000
           },
           "9": {
-            "rate": 4.9121,
+            "rate": 4.9141,
             "ci95": [
-              4.8216,
-              5.0026
+              4.8236,
+              5.0046
             ],
-            "sd": 4.6162,
+            "sd": 4.6158,
             "n": 10000
           },
           "10": {
-            "rate": 5.5633,
+            "rate": 5.5681,
             "ci95": [
-              5.445,
-              5.6816
+              5.4496,
+              5.6866
             ],
-            "sd": 6.0355,
+            "sd": 6.0472,
             "n": 10000
           }
         },
@@ -3799,7 +3825,7 @@
         ],
         "n": 10000
       },
-      "missed_land_drop_rate": 0.2281,
+      "missed_land_drop_rate": 0.2282,
       "mulliganed": {
         "rate": 0.1903,
         "ci95": [
@@ -3816,8 +3842,8 @@
         "5": 4.719,
         "6": 5.426,
         "7": 6.101,
-        "8": 6.798,
-        "9": 7.523,
+        "8": 6.799,
+        "9": 7.522,
         "10": 8.274
       },
       "fleet": "below the fleet median",
@@ -4242,7 +4268,7 @@
         "land_drops_by_turn": {
           "value": {
             "1": 0.999,
-            "10": 0.695,
+            "10": 0.694,
             "2": 0.997,
             "3": 0.915,
             "4": 0.809,
@@ -4261,15 +4287,15 @@
         "bodies_by_turn": {
           "value": {
             "1": 0.116,
-            "10": 17.414,
+            "10": 17.314,
             "2": 0.753,
             "3": 1.44,
             "4": 2.011,
             "5": 3.71,
-            "6": 5.91,
-            "7": 8.386,
-            "8": 11.098,
-            "9": 14.098
+            "6": 5.909,
+            "7": 8.384,
+            "8": 11.085,
+            "9": 14.055
           },
           "tier": "data",
           "weight": "detail",
@@ -4295,12 +4321,12 @@
         },
         "kill_distribution": {
           "value": {
-            "10": 1169,
+            "10": 1142,
             "5": 16,
-            "6": 176,
-            "7": 1652,
-            "8": 3633,
-            "9": 2854
+            "6": 182,
+            "7": 1689,
+            "8": 3654,
+            "9": 2837
           },
           "tier": "data",
           "weight": "detail",
@@ -4369,19 +4395,19 @@
       }
     ],
     "combat": {
-      "mean_kill_turn": 8.331,
+      "mean_kill_turn": 8.317,
       "median_kill_turn": 8,
       "kill_by_turn_6_pct": 2,
       "kill_by_turn_8_pct": 55,
       "max_turn": 10,
       "no_kill_by_max_turn_pct": 5,
       "kill_turn_histogram": {
-        "10": 1169,
+        "10": 1142,
         "5": 16,
-        "6": 176,
-        "7": 1652,
-        "8": 3633,
-        "9": 2854
+        "6": 182,
+        "7": 1689,
+        "8": 3654,
+        "9": 2837
       }
     }
   },
@@ -4585,6 +4611,7 @@
   "next": [
     "1 logged game(s) not yet debriefed (001) — `/debrief meren-recursion`",
     "branch `hulk-v1` is open (latest study 037) — keep staging, or `manamap pilot deck-branch meren-recursion propose hulk-v1 --study <NNN>` on the pilot's word, or `withdraw`",
+    "study 040 is open: Is Meren's creature curve optimized? Moving slots from the 1-3 MV band — `manamap pilot study meren-recursion call 040 …`, then `install`",
     "study 039 is open: yooo bro, cheerful osteomancer for Meren -- open a study... but make s — `manamap pilot study meren-recursion call 039 …`, then `install`",
     "study 033 is open: Meren: mana and draw felt short and the top end can be bigger, more vo — `manamap pilot study meren-recursion call 033 …`, then `install`",
     "open questions routed: goldfish ×5, parser ×5, research-strategy ×1, resolve-stack ×5"

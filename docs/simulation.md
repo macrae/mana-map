@@ -131,6 +131,17 @@ no blockers it is the kill clock read early. **Bodies made is not what is standi
 (2026-12-13): `bodies_by_turn` counts every body made since the last wipe, a one-turn copy and a
 sacrificed body included; `standing_by_turn` is the creatures on the battlefield at the end of
 the turn, after the one-turn copies leave. A gate that means "on the table" reads the second.
+**Drains it did not read** (2026-12-14, found screening Meren's curve-v1 pool). An entry drain
+on "target opponent" reads like "each opponent" (one seat is measured either way: Vampire
+Sovereign, Highway Robber, nine in the corpus). Gray Merchant drains by devotion to that colour,
+itself included, counted where it lands. A creature's OWN death drain is read on its death
+(`self_death_drain`: Kokusho, Junji's drain mode, eleven in the corpus; an X drain is not read),
+and the Meren pilot sacrifices such a body first when the counter its death earns lets her
+return it that night (experience + 1 >= its mana value): the Kokusho loop. A sacrificed Kokusho
+is a 5/5 flier not attacking, so the loop trades combat damage for drain; Junji's other mode
+(reanimate) is not read, a floor. An entry removal (Ravenous Chupacabra, Shriekmaw) has nothing
+to hit in a goldfish and is read only by the blocker stress.
+
 **Meren's end step, read** (2026-12-14, the pilot: "how many creatures she brings back, their
 mana cost, damage, etb's"). Under `model_commander_recursion` every end-step return is logged
 (`meren_return_log`: turn, card, mana value, battlefield or hand, and the damage and drain,

@@ -101,7 +101,7 @@
       "LIFE LOSS ON ARRIVAL COUNTS AS DAMAGE. 'Each opponent loses 1 life' (Corpse Knight) and 'deals 1 damage to each opponent' (Impact Tremors) are the same event, the same cadence and the same number against one opponent at 40 life, and only the second was priced until 2026-08-28. They are NOT the same in the rules — lifelink, damage prevention and 'whenever an opponent loses life' all separate them — and this model has none of those. Nine corpus cards read through this channel, plus Mirkwood Bats through a token-creation channel of its own.",
       "DEATH-TRIGGERED DRAIN FIRES ONLY ON THE DEATHS THIS MODEL PRODUCES. Blood Artist, Cruel Celebrant, Zulaport Cutthroat, Bastion of Remembrance, Vraan and Vein Ripper key on a creature DYING, and a death happens here in three places and nowhere else: a free sacrifice outlet converting tokens (`model_sacrifice`), a one-turn copy leaving at the end step, and the per-turn rate read off a Forge run (`model_deaths`). No blockers and no removal, so a deck with neither channel on has no deaths and the contribution is ABSENT, not zero; a deck whose kill runs through them is understated by however much that line is worth. `simulate` against a real pod is where that number lives."
     ],
-    "model_version": "4020cfca2e8a",
+    "model_version": "46e28343effa",
     "seed": 42,
     "targets_sha256": "c9da4795bd186d4c153d31a052463c35395a247fbc4fcb3761eb641720293815",
     "treasure_sources_not_modelled": []
@@ -122,87 +122,87 @@
         "9": 0.031
       },
       "kill_source_by_turn_10": {
-        "combat": 0.935,
+        "combat": 0.937,
         "combo": 0.01,
         "noncombat": 0.005
       },
       "mean_life_gained_by_turn": {
         "1": 0.0,
-        "10": 3.741,
+        "10": 5.479,
         "2": 0.027,
         "3": 0.053,
         "4": 0.088,
-        "5": 0.168,
-        "6": 0.362,
-        "7": 0.782,
-        "8": 1.488,
-        "9": 2.492
+        "5": 0.177,
+        "6": 0.406,
+        "7": 0.936,
+        "8": 1.925,
+        "9": 3.44
       },
       "mean_noncombat_life_by_turn": {
         "1": 0.0,
-        "10": 8.192,
+        "10": 9.971,
         "2": 0.026,
         "3": 0.061,
         "4": 0.171,
-        "5": 0.51,
-        "6": 1.135,
-        "7": 2.115,
-        "8": 3.556,
-        "9": 5.524
+        "5": 0.519,
+        "6": 1.178,
+        "7": 2.269,
+        "8": 3.995,
+        "9": 6.488
       }
     },
     "combat": {
       "combo_wins": {
         "1385-4279-4314--216": 63,
-        "4279-4314-7452--216": 37
+        "4279-4314-7452--216": 36
       },
       "kill_by_combo_rate": 0.01,
       "kill_by_poison_rate": 0.0,
       "kill_by_turn_rate": {
         "1": 0.0,
-        "10": 0.95,
+        "10": 0.952,
         "2": 0.0,
         "3": 0.0,
         "4": 0.0,
         "5": 0.002,
-        "6": 0.019,
-        "7": 0.184,
-        "8": 0.548,
-        "9": 0.833
+        "6": 0.02,
+        "7": 0.189,
+        "8": 0.554,
+        "9": 0.838
       },
       "kill_turn_histogram": {
-        "10": 1169,
+        "10": 1142,
         "5": 16,
-        "6": 176,
-        "7": 1652,
-        "8": 3633,
-        "9": 2854
+        "6": 182,
+        "7": 1689,
+        "8": 3654,
+        "9": 2837
       },
       "mean_board_power_by_turn": {
         "1": 0.088,
-        "10": 32.011,
+        "10": 31.637,
         "2": 1.091,
         "3": 2.347,
         "4": 5.051,
-        "5": 7.329,
-        "6": 10.4,
-        "7": 14.155,
-        "8": 18.849,
-        "9": 24.762
+        "5": 7.328,
+        "6": 10.394,
+        "7": 14.126,
+        "8": 18.765,
+        "9": 24.581
       },
       "mean_damage_by_turn": {
         "1": 0.0,
-        "10": 25.461,
+        "10": 25.274,
         "2": 0.088,
         "3": 1.093,
         "4": 2.358,
         "5": 5.119,
         "6": 7.445,
-        "7": 10.601,
-        "8": 14.47,
-        "9": 19.31
+        "7": 10.595,
+        "8": 14.439,
+        "9": 19.222
       },
-      "mean_kill_turn": 8.331,
+      "mean_kill_turn": 8.317,
       "mean_poison_by_turn": {
         "1": 0.0,
         "10": 0.0,
@@ -216,7 +216,7 @@
         "9": 0.0
       },
       "median_kill_turn": 8,
-      "no_kill_by_max_turn_rate": 0.05
+      "no_kill_by_max_turn_rate": 0.048
     },
     "commander": {
       "cast_by_turn_6_rate": 0.923,
@@ -238,51 +238,51 @@
     "commander_recursion": {
       "mean_experience_by_turn": {
         "1": 0.0,
-        "10": 19.264,
+        "10": 19.092,
         "2": 0.01,
         "3": 0.058,
         "4": 0.605,
         "5": 1.806,
-        "6": 3.709,
-        "7": 6.306,
-        "8": 9.714,
-        "9": 13.992
+        "6": 3.707,
+        "7": 6.3,
+        "8": 9.686,
+        "9": 13.919
       },
-      "mean_returned_to_battlefield": 4.824,
+      "mean_returned_to_battlefield": 4.825,
       "mean_returned_to_hand": 0.902
     },
     "drain": {
       "mean_cumulative_drain_by_turn": {
         "1": 0.0,
-        "10": 6.316,
+        "10": 8.109,
         "2": 0.026,
         "3": 0.058,
         "4": 0.157,
-        "5": 0.428,
-        "6": 0.936,
-        "7": 1.716,
-        "8": 2.841,
-        "9": 4.348
+        "5": 0.437,
+        "6": 0.979,
+        "7": 1.87,
+        "8": 3.283,
+        "9": 5.318
       },
       "mean_drain_by_turn": {
         "1": 0.0,
-        "10": 1.969,
+        "10": 2.791,
         "2": 0.026,
         "3": 0.032,
-        "4": 0.098,
-        "5": 0.271,
-        "6": 0.508,
-        "7": 0.78,
-        "8": 1.125,
-        "9": 1.506
+        "4": 0.099,
+        "5": 0.28,
+        "6": 0.542,
+        "7": 0.891,
+        "8": 1.413,
+        "9": 2.035
       },
-      "share_of_games_draining_by_turn_10": 0.661
+      "share_of_games_draining_by_turn_10": 0.722
     },
     "fodder": {
       "basis": "cumulative per game. Converted: a creature token that died while a death payoff was out to pay on it -- our outlet, an edict, or the measured death rate (`model_deaths`) -- or one a consolidator ate (Vish Kal; `consolidated` is the counters it took). Outlet mana arrives after combat and is not spent here.",
       "converted_share_by_turn": {
         "1": null,
-        "10": 0.355,
+        "10": 0.356,
         "2": 0.0,
         "3": 0.008,
         "4": 0.026,
@@ -306,39 +306,39 @@
       },
       "mean_sac_mana_by_turn": {
         "1": 0.0,
-        "10": 1.448,
+        "10": 1.436,
         "2": 0.0,
         "3": 0.001,
         "4": 0.007,
         "5": 0.056,
         "6": 0.137,
         "7": 0.28,
-        "8": 0.528,
-        "9": 0.885
+        "8": 0.525,
+        "9": 0.88
       },
       "mean_tokens_converted_by_turn": {
         "1": 0.0,
-        "10": 4.271,
+        "10": 4.212,
         "2": 0.0,
         "3": 0.004,
         "4": 0.026,
         "5": 0.162,
-        "6": 0.446,
-        "7": 0.928,
-        "8": 1.691,
-        "9": 2.765
+        "6": 0.445,
+        "7": 0.926,
+        "8": 1.683,
+        "9": 2.74
       },
       "mean_tokens_made_by_turn": {
         "1": 0.0,
-        "10": 12.036,
+        "10": 11.836,
         "2": 0.188,
         "3": 0.461,
         "4": 1.002,
         "5": 1.837,
-        "6": 3.027,
-        "7": 4.581,
-        "8": 6.59,
-        "9": 9.059
+        "6": 3.025,
+        "7": 4.571,
+        "8": 6.554,
+        "9": 8.968
       }
     },
     "interaction_castable_by_turn": {
@@ -351,7 +351,7 @@
       "6": 0.362,
       "7": 0.443,
       "8": 0.508,
-      "9": 0.578
+      "9": 0.579
     },
     "interaction_in_hand_by_turn": {
       "1": 0.792,
@@ -368,7 +368,7 @@
     "iterations": 10000,
     "land_drop_hit_rate_by_turn": {
       "1": 0.999,
-      "10": 0.695,
+      "10": 0.694,
       "2": 0.997,
       "3": 0.915,
       "4": 0.809,
@@ -392,39 +392,39 @@
     },
     "mean_bodies_by_turn": {
       "1": 0.116,
-      "10": 17.414,
+      "10": 17.314,
       "2": 0.753,
       "3": 1.44,
       "4": 2.011,
       "5": 3.71,
-      "6": 5.91,
-      "7": 8.386,
-      "8": 11.098,
-      "9": 14.098
+      "6": 5.909,
+      "7": 8.384,
+      "8": 11.085,
+      "9": 14.055
     },
     "mean_extra_cards_drawn_by_turn": {
       "1": 0.0,
-      "10": 5.105,
+      "10": 5.101,
       "2": 0.027,
       "3": 0.112,
       "4": 0.197,
       "5": 0.45,
-      "6": 0.903,
-      "7": 1.549,
-      "8": 2.424,
-      "9": 3.599
+      "6": 0.904,
+      "7": 1.55,
+      "8": 2.427,
+      "9": 3.603
     },
     "mean_sacrifices_by_turn": {
       "1": 0.0,
-      "10": 6.69,
+      "10": 6.676,
       "2": 0.0,
       "3": 0.017,
       "4": 0.237,
       "5": 0.769,
       "6": 1.553,
-      "7": 2.54,
-      "8": 3.722,
-      "9": 5.088
+      "7": 2.539,
+      "8": 3.719,
+      "9": 5.081
     },
     "opening_hand": {
       "first_seven_land_histogram": {
@@ -452,40 +452,40 @@
     "sac_cap_hit_rate": 0.0,
     "targets": [
       {
-        "assembled_rate": 0.908,
+        "assembled_rate": 0.907,
         "assembled_rate_assisted": 0.941,
         "by_turn_6_rate": 0.769,
         "by_turn_6_rate_assisted": 0.829,
         "label": "A FREE SACRIFICE OUTLET drawn — no mana per use; every experience counter is a death, and the deck has no other way to make one on demand",
-        "mean_turn": 2.912,
-        "mean_turn_assisted": 2.679
+        "mean_turn": 2.909,
+        "mean_turn_assisted": 2.677
       },
       {
-        "assembled_rate": 0.857,
-        "assembled_rate_assisted": 0.906,
+        "assembled_rate": 0.854,
+        "assembled_rate_assisted": 0.904,
         "by_turn_6_rate": 0.685,
         "by_turn_6_rate_assisted": 0.763,
         "label": "A REPEATABLE FODDER ENGINE drawn — a body every turn (or a body that returns itself); what the outlet eats while Meren is out",
-        "mean_turn": 3.359,
-        "mean_turn_assisted": 3.064
+        "mean_turn": 3.342,
+        "mean_turn_assisted": 3.052
       },
       {
-        "assembled_rate": 0.778,
-        "assembled_rate_assisted": 0.852,
+        "assembled_rate": 0.775,
+        "assembled_rate_assisted": 0.85,
         "by_turn_6_rate": 0.515,
         "by_turn_6_rate_assisted": 0.62,
         "label": "THE EXPERIENCE ENGINE drawn — a free outlet AND a repeatable fodder engine; the pair that puts a counter on Meren every turn",
-        "mean_turn": 4.745,
-        "mean_turn_assisted": 4.324
+        "mean_turn": 4.727,
+        "mean_turn_assisted": 4.313
       },
       {
-        "assembled_rate": 0.759,
-        "assembled_rate_assisted": 0.844,
+        "assembled_rate": 0.755,
+        "assembled_rate_assisted": 0.842,
         "by_turn_6_rate": 0.562,
         "by_turn_6_rate_assisted": 0.666,
         "label": "AN EXPERIENCE MULTIPLIER drawn — more counters per event or counters without a death (Constrictor, Toph, proliferate)",
-        "mean_turn": 3.838,
-        "mean_turn_assisted": 3.542
+        "mean_turn": 3.814,
+        "mean_turn_assisted": 3.53
       },
       {
         "assembled_rate": 0.845,
@@ -493,7 +493,7 @@
         "by_turn_6_rate": 0.705,
         "by_turn_6_rate_assisted": 0.78,
         "label": "A YARD LOADER drawn — a fatty in the graveyard for Meren (or a reanimation spell) to return",
-        "mean_turn": 3.032,
+        "mean_turn": 3.03,
         "mean_turn_assisted": 2.834
       },
       {
@@ -503,7 +503,7 @@
         "by_turn_6_rate_assisted": 0.505,
         "label": "CHEAP REANIMATION drawn — a fatty to the battlefield without waiting on experience",
         "mean_turn": 4.271,
-        "mean_turn_assisted": 3.998
+        "mean_turn_assisted": 3.999
       },
       {
         "assembled_rate": 0.438,
@@ -511,53 +511,53 @@
         "by_turn_6_rate": 0.238,
         "by_turn_6_rate_assisted": 0.375,
         "label": "THE EARLY FATTY LINE drawn — a yard loader AND cheap reanimation; the turn-three-to-five fatty that does not use experience",
-        "mean_turn": 5.583,
-        "mean_turn_assisted": 5.162
+        "mean_turn": 5.582,
+        "mean_turn_assisted": 5.163
       },
       {
-        "assembled_rate": 0.623,
-        "assembled_rate_assisted": 0.756,
+        "assembled_rate": 0.627,
+        "assembled_rate_assisted": 0.757,
         "by_turn_6_rate": 0.408,
         "by_turn_6_rate_assisted": 0.55,
         "label": "A TABLE-WIDE DEATH DRAIN drawn — 'each opponent loses' on our deaths (Kokusho on its own)",
-        "mean_turn": 4.661,
-        "mean_turn_assisted": 4.2
+        "mean_turn": 4.688,
+        "mean_turn_assisted": 4.207
       },
       {
-        "assembled_rate": 0.663,
-        "assembled_rate_assisted": 0.726,
+        "assembled_rate": 0.66,
+        "assembled_rate_assisted": 0.723,
         "by_turn_6_rate": 0.469,
         "by_turn_6_rate_assisted": 0.532,
         "label": "A TUTOR drawn — finds the missing half of the experience engine",
-        "mean_turn": 4.139,
-        "mean_turn_assisted": 4.0
+        "mean_turn": 4.118,
+        "mean_turn_assisted": 3.983
       },
       {
-        "assembled_rate": 0.534,
-        "assembled_rate_assisted": 0.701,
+        "assembled_rate": 0.532,
+        "assembled_rate_assisted": 0.7,
         "by_turn_6_rate": 0.369,
         "by_turn_6_rate_assisted": 0.52,
         "label": "RAMP drawn — an accelerant of any kind",
-        "mean_turn": 4.227,
-        "mean_turn_assisted": 3.979
+        "mean_turn": 4.211,
+        "mean_turn_assisted": 3.966
       },
       {
-        "assembled_rate": 0.943,
+        "assembled_rate": 0.942,
         "assembled_rate_assisted": 0.961,
         "by_turn_6_rate": 0.812,
         "by_turn_6_rate_assisted": 0.86,
         "label": "REMOVAL drawn — a spell or a returning body that answers a permanent",
-        "mean_turn": 2.965,
-        "mean_turn_assisted": 2.705
+        "mean_turn": 2.961,
+        "mean_turn_assisted": 2.704
       },
       {
-        "assembled_rate": 0.224,
+        "assembled_rate": 0.225,
         "assembled_rate_assisted": 0.5,
         "by_turn_6_rate": 0.134,
         "by_turn_6_rate_assisted": 0.338,
         "label": "A SACRIFICE TAX drawn — Grave Pact, which turns our deaths into the table's",
-        "mean_turn": 5.029,
-        "mean_turn_assisted": 4.669
+        "mean_turn": 5.034,
+        "mean_turn_assisted": 4.674
       }
     ],
     "treasure": {

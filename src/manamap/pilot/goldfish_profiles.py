@@ -1950,6 +1950,34 @@ _GROWS_ON_DEATH_RE = re.compile(
     re.I)
 
 
+#: ITS OWN DEATH DRAINS (2026-12-14). "When Kokusho dies, each opponent loses 5 life. You gain
+#: life equal to the life lost this way." and Junji's first mode ("When Junji dies, choose one —
+#: • Each opponent discards two cards and loses 2 life."): the death hook paid tokens and a
+#: Hulk's fetch and never a drain, so Meren sacrificing and returning Kokusho read nothing. The
+#: subject is the card itself; "another creature" is the aristocrat channel, not this one.
+_SELF_DEATH_DRAIN_RE = re.compile(
+    r"when (?:this creature|[A-Z][\w' ,-]{2,30}?) dies, [^.]*?each opponent "
+    r"(?:discards \w+ cards? and )?loses (\w+) life(?:\. you gain life equal to the life lost"
+    r"|(?: and you gain (\w+) life))?", re.I)
+
+
+def self_death_drain_profile(card):
+    """`{drain, gain}` when this creature's own death drains each opponent, else None. A modal
+    death (Junji) reads its drain mode: the other mode is not read, so it is a floor."""
+    text = card.get("oracle_text", "") or ""
+    m = _SELF_DEATH_DRAIN_RE.search(text)
+    if not m or re.match(r"when another\b", m.group(0), re.I):
+        return None
+    if m.group(1).upper() == "X":      # "X is its power" (Faerie Bladecrafter): not read
+        return None
+    n = _life_amount(m.group(1))
+    if not n:
+        return None
+    gain = n if "life equal to the life lost" in m.group(0).lower() else (
+        _life_amount(m.group(2)) if m.group(2) else 0)
+    return {"drain": n, "gain": gain}
+
+
 def self_death_tokens_profile(card):
     """{n ("X" = its power), power, toughness, type} for the tokens it leaves, or None."""
     text = card.get("oracle_text", "") or ""
@@ -4283,9 +4311,18 @@ _SYMMETRIC_DRAIN_GAIN_RE = re.compile(
     r"(at the beginning of[^.]*?each opponent loses (\w+) life and you gain "
     r"(?:\w+) life[^.]*)\.", re.I)
 #: The one-shot version of the same clause: pays once, on entry.
+#: TARGET OPPONENT TOO (2026-12-14, Vampire Sovereign: "When this creature enters, target
+#: opponent loses 3 life and you gain 3 life."). Damage is measured against ONE seat, so one
+#: opponent losing 3 reads exactly as each opponent losing 3 does here.
 _SYMMETRIC_DRAIN_GAIN_ETB_RE = re.compile(
-    r"(when [^.]*?enters[^.]*?, each opponent loses (\w+) life and you gain "
+    r"(when [^.]*?enters[^.]*?, (?:each|target) opponent loses (\w+) life and you gain "
     r"(?:\w+) life[^.]*)\.", re.I)
+#: DEVOTION (2026-12-14, Gray Merchant of Asphodel: "each opponent loses X life, where X is
+#: your devotion to black. You gain life equal to the life lost this way."). One per symbol of
+#: the colour among permanents you control, itself included, counted where it lands.
+_ETB_DRAIN_DEVOTION_RE = re.compile(
+    r"when [^.]*?enters[^.]*?, each opponent loses x life, where x is your devotion to "
+    r"(white|blue|black|red|green)\. you gain life equal to the life lost", re.I)
 #: And the per-type version: "whenever another Shrine you control enters, each
 #: opponent loses 1 life and you gain 1 life" — the half that makes a Shrine
 #: count compound.
@@ -4415,7 +4452,7 @@ def drain_profile(card):
            # Qala, Ajani's Pridemate (2026-11-25): "Whenever Qala attacks, other attacking
            # creatures you control get +X/+0 ..., where X is the number of counters on Qala."
            "attack_pump_own_counters": False,
-           "scales_with": None, "unmodelled": None}
+           "scales_with": None, "devotion": None, "unmodelled": None}
     if not re.search(r"gain .*life|loses? .*life|lifelink", text, re.I):
         return out
 
@@ -4501,6 +4538,10 @@ def drain_profile(card):
     if m:
         out["drain_etb"] = out["gain_etb"] = 1
         out["scales_with"] = m.group(1).strip().capitalize()
+    m = _ETB_DRAIN_DEVOTION_RE.search(text)
+    if m:
+        out["drain_etb"] = out["gain_etb"] = 1
+        out["devotion"] = frozenset({_DEVOTION_COLOURS[m.group(1).lower()]})
 
     if not any((out["payoff_equal"], out["payoff_fixed"], out["gain_recurring"],
                 out["gain_per_enchantment"], out["gain_per_creature"],

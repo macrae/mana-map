@@ -1779,6 +1779,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             """A CREATURE THAT LEAVES TOKENS WHEN IT DIES (2026-11-24): Elenda's X, her power as
             she died; Carrier Thrall's Scion. Typed, so a count of the type sees them; Elenda's
             tokens' lifelink is not read (a floor)."""
+            nonlocal deaths_drained, etb_gained
             _info = entry[12] if len(entry) > 12 and entry[12] else None
             # JUMBLEBONES LEAVES (2026-12-13): the card it names comes back from the graveyard
             # to hand, where a graveyard is read (Meren's declaration).
@@ -1803,6 +1804,12 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                         _budget -= _c["cmc"]
                         death_tutored.append(_c["name"])
                         _free_creature_enters(_c)
+            # ITS OWN DEATH DRAINS (2026-12-14): Kokusho, Junji's drain mode. Life loss from our
+            # creatures dying lands with the rest of `deaths_drained`.
+            _sdd = _bc.get("self_death_drain") if _bc else None
+            if _sdd and model_drain:
+                deaths_drained += _sdd["drain"] * death_trigger_mult
+                etb_gained += _sdd["gain"] * death_trigger_mult
             _sd = _bc["self_death_tokens"] if _bc else None
             if not _sd:
                 return
@@ -2898,8 +2905,10 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             # nothing. Archon of Cruelty, the deck's one 7+ target, was the case that showed it.
             if model_drain and (card["drain"]["drain_etb"] or card["drain"]["gain_etb"]) \
                     and not card["drain"]["scales_with"]:
-                etb_drained += card["drain"]["drain_etb"]
-                etb_gained += card["drain"]["gain_etb"]
+                _x = (max(1, devotion_of(battlefield_pips + [card["pips"]], card["drain"]["devotion"]))
+                      if card["drain"].get("devotion") else 1)
+                etb_drained += card["drain"]["drain_etb"] * _x
+                etb_gained += card["drain"]["gain_etb"] * _x
             bodies_cum += card["creature_bodies"] if model_combat else card["bodies"]
             if card["reduces"]:
                 reductions.append(card["reduces"])
@@ -3759,6 +3768,10 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                 # names one, counted on the board it is joining.
                 if d_["drain_etb"] or d_["gain_etb"]:
                     x_ = 1
+                    if d_.get("devotion"):
+                        # GRAY MERCHANT (2026-12-14): its devotion, itself included (its pips are on
+                        # the battlefield list by now).
+                        x_ = max(1, devotion_of(battlefield_pips, d_["devotion"]))
                     if d_["scales_with"]:
                         # TOKENS COUNT (2026-11-11): Malakir Bloodwitch counts every Vampire,
                         # Edgar's eminence tokens included, and `battlefield_types` holds the
@@ -5471,6 +5484,10 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                         # names one, counted on the board it is joining.
                         if d_["drain_etb"] or d_["gain_etb"]:
                             x_ = 1
+                            if d_.get("devotion"):
+                                # GRAY MERCHANT (2026-12-14): its devotion, itself included (its pips are on
+                                # the battlefield list by now).
+                                x_ = max(1, devotion_of(battlefield_pips, d_["devotion"]))
                             if d_["scales_with"]:
                                 # Tokens count here too (2026-11-11), as at the cast door.
                                 x_ = max(1, sum(1 for tl_ in battlefield_types
@@ -7101,8 +7118,15 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                         and (death_engines or death_drains))
                 # A FODDER WHOSE DEATH PAYS GOES FIRST (2026-12-13): a pilot sacrifices Protean
                 # Hulk on purpose; otherwise the smallest body, as before.
+                # THE KOKUSHO LOOP (2026-12-14), a stated policy: a body whose own death drains
+                # goes first when the counter its death earns lets her return it tonight
+                # (experience + 1 >= its mana value): sacrifice, drain, back at the end step.
+                def _pays_tonight(i):
+                    _c = battlefield[i][12]["card"]
+                    return bool(_c.get("death_tutor")) or bool(
+                        _c.get("self_death_drain") and experience + 1 >= _c.get("cmc", 99))
                 for _i in sorted(_fod if _all else _fod[:0] + ([min(
-                        _fod, key=lambda i: (not battlefield[i][12]["card"].get("death_tutor"),
+                        _fod, key=lambda i: (not _pays_tonight(i),
                                              battlefield[i][0]))] if _fod else []), reverse=True):
                     _card = battlefield[_i][12]["card"]
                     _sac_e = battlefield[_i]

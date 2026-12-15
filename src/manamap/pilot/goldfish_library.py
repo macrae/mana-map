@@ -97,6 +97,7 @@ from manamap.pilot.goldfish_profiles import (
     blood_arrival_profile,
     paid_arrival_draw_profile,
     self_death_tokens_profile,
+    self_death_drain_profile,
     grows_on_death_profile,
     sac_cost_spell_profile,
     first_main_modes_profile,
@@ -292,6 +293,7 @@ def classify(card, pool=None):
         "paid_arrival_draw": paid_arrival_draw_profile(card),
         # Elenda: a counter on every death, X tokens when she dies (2026-11-24).
         "self_death_tokens": self_death_tokens_profile(card),
+        "self_death_drain": self_death_drain_profile(card),
         "death_tutor": death_tutor_profile(card),
         "removal": removal_profile(card),
         "grows_on_death": grows_on_death_profile(card),

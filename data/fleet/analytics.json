@@ -576,15 +576,15 @@
    },
    "meren-recursion": {
     "1": 0.0,
-    "10": 0.95,
+    "10": 0.952,
     "2": 0.0,
     "3": 0.0,
     "4": 0.0,
     "5": 0.002,
-    "6": 0.019,
-    "7": 0.184,
-    "8": 0.548,
-    "9": 0.833
+    "6": 0.02,
+    "7": 0.189,
+    "8": 0.554,
+    "9": 0.838
    },
    "sharknado": {
     "1": 0.0,
@@ -698,7 +698,7 @@
    },
    "meren-recursion": {
     "1": 0.999,
-    "10": 0.695,
+    "10": 0.694,
     "2": 0.997,
     "3": 0.915,
     "4": 0.809,
@@ -3292,38 +3292,38 @@
     "kill_by_turn_10": {
      "basis": "Wilson 95% from k = rate·n at n = 10000",
      "ci95": [
-      0.9456,
-      0.9541
+      0.9476,
+      0.956
      ],
      "decklist_sha256": "f99f35ec233004630fe412b8da36eb32d701a821a0e8ab5282e2081f59a1916b",
      "n": 10000,
      "source": "benchmark.json#metrics.speed.kill_by_turn_10",
      "stale": false,
-     "value": 0.95
+     "value": 0.952
     },
     "kill_by_turn_6": {
      "basis": "Wilson 95% from k = rate·n at n = 10000",
      "ci95": [
-      0.0165,
-      0.0219
+      0.0174,
+      0.0229
      ],
      "decklist_sha256": "f99f35ec233004630fe412b8da36eb32d701a821a0e8ab5282e2081f59a1916b",
      "n": 10000,
      "source": "benchmark.json#metrics.speed.kill_by_turn_6",
      "stale": false,
-     "value": 0.019
+     "value": 0.02
     },
     "kill_by_turn_8": {
      "basis": "Wilson 95% from k = rate·n at n = 10000",
      "ci95": [
-      0.5382,
-      0.5577
+      0.5442,
+      0.5637
      ],
      "decklist_sha256": "f99f35ec233004630fe412b8da36eb32d701a821a0e8ab5282e2081f59a1916b",
      "n": 10000,
      "source": "benchmark.json#metrics.speed.kill_by_turn_8",
      "stale": false,
-     "value": 0.548
+     "value": 0.554
     },
     "mana_at_turn_five": {
      "basis": "a mean; no interval is stored",
@@ -3374,14 +3374,14 @@
     "never_kills_rate": {
      "basis": "Wilson 95% from k = rate·n at n = 10000",
      "ci95": [
-      0.0459,
-      0.0544
+      0.044,
+      0.0524
      ],
      "decklist_sha256": "f99f35ec233004630fe412b8da36eb32d701a821a0e8ab5282e2081f59a1916b",
      "n": 10000,
      "source": "benchmark.json#metrics.speed.never_kills_rate",
      "stale": false,
-     "value": 0.05
+     "value": 0.048
     }
    },
    "bracket": {
@@ -3503,7 +3503,7 @@
      "model_sacrifice": true,
      "model_treasures": true
     },
-    "model_version": "4020cfca2e8a",
+    "model_version": "46e28343effa",
     "why_not": "measured under the deck's own opt-in channels; see benchmark for the uniform figures"
    },
    "placements": {
@@ -5627,7 +5627,7 @@
   },
   "kill_by_turn_8": {
    "max": 0.943,
-   "median": 0.5555,
+   "median": 0.5585,
    "min": 0.071,
    "n": 8
   },
@@ -5657,7 +5657,7 @@
   },
   "never_kills_rate": {
    "max": 0.374,
-   "median": 0.1035,
+   "median": 0.1025,
    "min": 0.006,
    "n": 8
   },
@@ -5734,7 +5734,7 @@
     "kill_by_turn_6": {
      "max": 0.222,
      "median": 0.1,
-     "min": 0.019,
+     "min": 0.02,
      "n": 7
     },
     "kill_by_turn_8": {
@@ -5769,7 +5769,7 @@
     },
     "never_kills_rate": {
      "max": 0.374,
-     "median": 0.05,
+     "median": 0.048,
      "min": 0.006,
      "n": 7
     },
@@ -5900,7 +5900,7 @@
    "heliod": "c63bb4572d00",
    "ingris-infect": "61c2ffdcbefb",
    "keen-engineering": "6fbe0921ed0d",
-   "meren-recursion": "4020cfca2e8a",
+   "meren-recursion": "46e28343effa",
    "radagast": "9ea49ecb247d",
    "sharknado": "6fbe0921ed0d",
    "sisay": "9ea49ecb247d",
