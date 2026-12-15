@@ -181,21 +181,21 @@ Goldfish, 10,000 seeded games, measured on v1.0.0 (V34), 2026-11-29. Each group 
 - MEDIAN turn the goldfish kills on, not the mean: **turn 8**
 - mean turn the commander is first cast: **turn 4.258**
 - A FREE SACRIFICE OUTLET drawn — no mana per use; every experience counter is a death, and the deck has no other way to make one on demand: **77%**
-- A REPEATABLE FODDER ENGINE drawn — a body every turn (or a body that returns itself); what the outlet eats while Meren is out: **68%**
+- A REPEATABLE FODDER ENGINE drawn — a body every turn (or a body that returns itself); what the outlet eats while Meren is out: **69%**
 - THE EXPERIENCE ENGINE drawn — a free outlet AND a repeatable fodder engine; the pair that puts a counter on Meren every turn: **52%**
 - AN EXPERIENCE MULTIPLIER drawn — more counters per event or counters without a death (Constrictor, Toph, proliferate): **56%**
-- A YARD LOADER drawn — a fatty in the graveyard for Meren (or a reanimation spell) to return: **70%**
+- A YARD LOADER drawn — a fatty in the graveyard for Meren (or a reanimation spell) to return: **71%**
 - CHEAP REANIMATION drawn — a fatty to the battlefield without waiting on experience: **35%**
 - THE EARLY FATTY LINE drawn — a yard loader AND cheap reanimation; the turn-three-to-five fatty that does not use experience: **24%**
 - A TABLE-WIDE DEATH DRAIN drawn — 'each opponent loses' on our deaths (Kokusho on its own): **41%**
 - A TUTOR drawn — finds the missing half of the experience engine: **47%**
 - RAMP drawn — an accelerant of any kind: **37%**
-- REMOVAL drawn — a spell or a returning body that answers a permanent: **81%**
-- A SACRIFICE TAX drawn — Grave Pact, which turns our deaths into the table's: **13%**
+- REMOVAL drawn — a spell or a returning body that answers a permanent: **82%**
+- A SACRIFICE TAX drawn — Grave Pact, which turns our deaths into the table's: **14%**
 - share of opening sevens the model would keep: **81%**
 - Engine online by turn 5: **56%** (95% CI 55%–57%) — healthy
-- A win route assembled by turn 6: **72%** (95% CI 72%–73%)
-- A win route assembled by turn 8: **84%** (95% CI 83%–84%)
+- A win route assembled by turn 6: **73%** (95% CI 72%–74%)
+- A win route assembled by turn 8: **84%** (95% CI 84%–85%)
 - Colour on curve (lands + rocks): B 90%, G 93%
 <!-- /ctx:gen numbers -->
 
@@ -251,7 +251,7 @@ Earlier calls still standing: the pilot turned down Ancient Tomb (another Game C
 ## Studies
 
 <!-- ctx:gen studies -->
-- **041 open** (—) — Is Meren's top end too fat? Trading hard-cast 5-6 drops that are not her best reanimation targets for cheap creatures that die into bodies,  · on `left-v1` · open
+- **041 open** (pilot) — Is Meren's top end too fat? Trading hard-cast 5-6 drops that are not her best reanimation targets for cheap creatures that die into bodies,  · on `left-v1` · open · “yes, I agree.. library out.. it's all good”
 - **040 open** (—) — Is Meren's creature curve optimized? Moving slots from the 1-3 MV band into 4-5 MV creatures that pay on entering or dying should lift what  · on `curve-v1` · open
 - **039 open** (—) — yooo bro, cheerful osteomancer for Meren -- open a study... but make sure the metrics can measure what we are testing for · open · goldfish saw 0/1 named cards
 - **038 no-change** (pilot, strategist, deck-doctor, log) — it is a real candidate... does it replace an existing mill card because it does it better (does it replace six) or is it an additional mill  · 2026-12-06 · goldfish saw 2/2 named cards · “no change”

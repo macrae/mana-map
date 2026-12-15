@@ -413,6 +413,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
     death_engines = []
     free_sac_outlet = False
     sacrifices = 0
+    sac_life_paid = 0             # life paid to a life-cost outlet (Yawgmoth), a ceiling: no attacker
     sacrifices_by_turn = []
     # FODDER INTO VALUE (2026-11-24, Edgar: "the tokens are the fodder for the engine").
     # Cumulative per game, appended beside `sacrifices_by_turn`: the creature tokens that
@@ -7054,6 +7055,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                             if tokens_converted == _before:   # the activation is the value
                                 tokens_converted += 1
                         etb_by["life"] += _ce["drain"]
+                        sac_life_paid += _ce.get("life", 0)
                         if _ce["gain"]:
                             event_gain_events += 1
                             event_gain_total += _ce["gain"]
@@ -7178,6 +7180,13 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                     sacrifices += 1
                     own_deaths["sacs"] += 1
                     _deaths_after_combat(1, is_token=False)   # pays her experience counter
+                    # THROUGH THE OUTLET THAT PAYS (2026-12-14, "fix Yawgmoth"): with a life-cost
+                    # outlet that draws in play, the pilot sacrifices through it, a card for a life.
+                    _lo = next((e for e in costed_sac_engines
+                                if not e["cost"] and e.get("life") and e["draw"]), None)
+                    if _lo is not None and model_draw:
+                        draw_n(_lo["draw"])
+                        sac_life_paid += _lo["life"]
             # THE OTHER DEATHS OUR OWN CARDS CAUSE (2026-11-07, `own_death_profile`), after the
             # outlet and before her end step, so what died is there for her to return.
             def _kill(i, sacrificed=True):
@@ -8734,6 +8743,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             "meren_returns": meren_returns,
             "meren_return_log": meren_return_log,
             "dies_back_returns": dies_back_returns,
+            "sac_life_paid": sac_life_paid,
             "recursion_to_hand": recursion_to_hand,
             "prepared_regrown": prepared_regrown,
             "yard_creatures_by_turn": yard_creatures_by_turn,

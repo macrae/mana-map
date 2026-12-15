@@ -17,7 +17,9 @@
     "of": 19,
     "stale": [],
     "older_model": [],
-    "invalid": [],
+    "invalid": [
+      "CONTEXT.md"
+    ],
     "verified": true,
     "missing": [
       "sim"
@@ -678,8 +680,8 @@
       "proposal": null,
       "base_version": 34,
       "size": 100,
-      "add": 8,
-      "out": 8,
+      "add": 9,
+      "out": 9,
       "cards": [
         {
           "name": "Agadeem's Awakening // Agadeem, the Undercrypt",
@@ -806,6 +808,10 @@
           "is_new": false
         },
         {
+          "name": "Fleshbag Marauder",
+          "is_new": true
+        },
+        {
           "name": "Formidable Speaker",
           "is_new": false
         },
@@ -882,6 +888,10 @@
           "is_new": false
         },
         {
+          "name": "Merciless Executioner",
+          "is_new": true
+        },
+        {
           "name": "Meren of Clan Nel Toth",
           "is_new": false
         },
@@ -911,10 +921,6 @@
         },
         {
           "name": "Overgrown Tomb",
-          "is_new": false
-        },
-        {
-          "name": "Pawn of Ulamog",
           "is_new": false
         },
         {
@@ -956,10 +962,6 @@
         {
           "name": "Six",
           "is_new": false
-        },
-        {
-          "name": "Skull Prophet",
-          "is_new": true
         },
         {
           "name": "Skullclamp",
@@ -1326,12 +1328,123 @@
         "branch": "left-v1",
         "file": "041-is-meren-s-top-end-too-fat-trading-hard-cast-5-6.json",
         "decision": "open",
-        "decided_by": [],
-        "pilot_words": "",
+        "decided_by": [
+          "pilot"
+        ],
+        "pilot_words": "yes, I agree.. library out.. it's all good",
         "decided_at": null,
         "opened": "2026-12-14",
         "swap": null,
         "goldfish_saw": null
+      },
+      "verdict": {
+        "state": "profile only",
+        "word": "profile only",
+        "rose": 14,
+        "fell": 4,
+        "no_call": 5
+      },
+      "measured": true,
+      "blind_spots": [
+        "Blasting Station",
+        "Cavalier of Night",
+        "Fleshbag Marauder",
+        "Hapatra, the Desert Fang",
+        "Massacre Wurm",
+        "Merciless Executioner",
+        "Sylvan Library"
+      ],
+      "impact": {
+        "state": "profile only",
+        "rose": [
+          "damage @T10",
+          "board power @T6",
+          "killed by T6",
+          "killed by T10",
+          "extra cards by T8",
+          "interaction affordable @T6",
+          "hand can act by T3",
+          "experience @T7",
+          "turns saved on big bodies",
+          "experience 5+ by T6",
+          "a 5+ drop via Meren by T6",
+          "tokens converted by T8",
+          "life lost outside combat @T10",
+          "cards in hand @T8"
+        ],
+        "fell": [
+          "stall, 2 in a row",
+          "killed outside combat by T10",
+          "a combo line whole by T8",
+          "life gained by T8"
+        ],
+        "headline": [
+          {
+            "measure": "damage @T10",
+            "delta": 2.7458,
+            "ci95_diff": [
+              2.5289,
+              2.9627
+            ],
+            "mde": 0.31,
+            "verdict": "better",
+            "unit": "mean",
+            "better_is": "higher"
+          },
+          {
+            "measure": "killed by T10",
+            "delta": 0.0275,
+            "ci95_diff": [
+              0.0237,
+              0.0313
+            ],
+            "mde": 0.0054,
+            "verdict": "better",
+            "unit": "rate",
+            "better_is": "higher"
+          },
+          {
+            "measure": "board power @T6",
+            "delta": 1.1637,
+            "ci95_diff": [
+              1.0938,
+              1.2336
+            ],
+            "mde": 0.0999,
+            "verdict": "better",
+            "unit": "mean",
+            "better_is": "higher"
+          },
+          {
+            "measure": "extra cards by T8",
+            "delta": 0.9537,
+            "ci95_diff": [
+              0.8874,
+              1.02
+            ],
+            "mde": 0.0948,
+            "verdict": "better",
+            "unit": "mean",
+            "better_is": "higher"
+          }
+        ]
+      },
+      "cast_proofs": {
+        "played": 8,
+        "held": 0,
+        "unplayed": 1,
+        "as_of": "2026-12-14",
+        "harness": {
+          "overrides": "085adaa4eed6",
+          "patches": "9473cf359146",
+          "forge": {
+            "version": "2.0.14",
+            "build": "2026-08-08 22:49:26"
+          },
+          "jar": "forge-gui-desktop-2.0.14-mm-telemetry.jar",
+          "profile": null,
+          "profile_sha": null
+        }
       }
     },
     {
@@ -2016,22 +2129,22 @@
         "headline": [
           {
             "measure": "damage @T10",
-            "delta": 1.8908,
+            "delta": 1.9689,
             "ci95_diff": [
-              1.7438,
-              2.0378
+              1.8165,
+              2.1213
             ],
-            "mde": 0.2101,
+            "mde": 0.2179,
             "verdict": "better",
             "unit": "mean",
             "better_is": "higher"
           },
           {
             "measure": "killed by T10",
-            "delta": 0.0084,
+            "delta": 0.0082,
             "ci95_diff": [
-              0.0057,
-              0.0111
+              0.0055,
+              0.0109
             ],
             "mde": 0.0039,
             "verdict": "better",
@@ -2040,24 +2153,24 @@
           },
           {
             "measure": "board power @T6",
-            "delta": 0.2095,
+            "delta": 0.2079,
             "ci95_diff": [
-              0.1623,
-              0.2567
+              0.1605,
+              0.2553
             ],
-            "mde": 0.0674,
+            "mde": 0.0677,
             "verdict": "better",
             "unit": "mean",
             "better_is": "higher"
           },
           {
             "measure": "extra cards by T8",
-            "delta": 0.41,
+            "delta": 0.4359,
             "ci95_diff": [
-              0.3735,
-              0.4465
+              0.3955,
+              0.4763
             ],
-            "mde": 0.0521,
+            "mde": 0.0577,
             "verdict": "better",
             "unit": "mean",
             "better_is": "higher"
@@ -3421,8 +3534,10 @@
       "branch": "left-v1",
       "file": "041-is-meren-s-top-end-too-fat-trading-hard-cast-5-6.json",
       "decision": "open",
-      "decided_by": [],
-      "pilot_words": "",
+      "decided_by": [
+        "pilot"
+      ],
+      "pilot_words": "yes, I agree.. library out.. it's all good",
       "decided_at": null,
       "opened": "2026-12-14",
       "swap": null,
@@ -4297,10 +4412,10 @@
       "turn": null,
       "better_is": "higher",
       "unit": "rate",
-      "rate": 0.5987,
+      "rate": 0.5985,
       "ci95": [
-        0.5891,
-        0.6083
+        0.5889,
+        0.6081
       ],
       "n": 10000
     },
@@ -4310,10 +4425,10 @@
       "turn": "8",
       "better_is": "higher",
       "unit": "rate",
-      "rate": 0.5511,
+      "rate": 0.5515,
       "ci95": [
-        0.5413,
-        0.5608
+        0.5417,
+        0.5612
       ],
       "n": 10000
     },
@@ -4363,58 +4478,58 @@
           "n": 10000
         },
         "4": {
-          "rate": 0.4913,
+          "rate": 0.4916,
           "ci95": [
-            0.4815,
-            0.5011
+            0.4818,
+            0.5014
           ],
           "n": 10000
         },
         "5": {
-          "rate": 0.5595,
+          "rate": 0.5606,
           "ci95": [
-            0.5497,
-            0.5692
+            0.5509,
+            0.5703
           ],
           "n": 10000
         },
         "6": {
-          "rate": 0.6327,
+          "rate": 0.6356,
           "ci95": [
-            0.6232,
-            0.6421
+            0.6261,
+            0.645
           ],
           "n": 10000
         },
         "7": {
-          "rate": 0.6961,
+          "rate": 0.7009,
           "ci95": [
-            0.687,
-            0.705
+            0.6919,
+            0.7098
           ],
           "n": 10000
         },
         "8": {
-          "rate": 0.7577,
+          "rate": 0.765,
           "ci95": [
-            0.7492,
-            0.766
+            0.7566,
+            0.7732
           ],
           "n": 10000
         },
         "9": {
-          "rate": 0.8081,
+          "rate": 0.8191,
           "ci95": [
-            0.8003,
-            0.8157
+            0.8114,
+            0.8265
           ],
           "n": 10000
         },
         "10": {
-          "rate": 0.8501,
+          "rate": 0.8615,
           "ci95": [
-            0.843,
-            0.857
+            0.8546,
+            0.8681
           ],
           "n": 10000
         }
@@ -4445,58 +4560,58 @@
           "n": 10000
         },
         "4": {
-          "rate": 0.5807,
+          "rate": 0.5809,
           "ci95": [
-            0.571,
-            0.5903
+            0.5712,
+            0.5905
           ],
           "n": 10000
         },
         "5": {
-          "rate": 0.6534,
+          "rate": 0.655,
           "ci95": [
-            0.644,
-            0.6627
+            0.6456,
+            0.6643
           ],
           "n": 10000
         },
         "6": {
-          "rate": 0.7243,
+          "rate": 0.7277,
           "ci95": [
-            0.7155,
-            0.733
+            0.7189,
+            0.7363
           ],
           "n": 10000
         },
         "7": {
-          "rate": 0.7853,
+          "rate": 0.7897,
           "ci95": [
-            0.7771,
-            0.7932
+            0.7816,
+            0.7976
           ],
           "n": 10000
         },
         "8": {
-          "rate": 0.837,
+          "rate": 0.8428,
           "ci95": [
-            0.8296,
-            0.8441
+            0.8355,
+            0.8498
           ],
           "n": 10000
         },
         "9": {
-          "rate": 0.8783,
+          "rate": 0.8868,
           "ci95": [
-            0.8717,
-            0.8846
+            0.8804,
+            0.8929
           ],
           "n": 10000
         },
         "10": {
-          "rate": 0.9093,
+          "rate": 0.9176,
           "ci95": [
-            0.9035,
-            0.9148
+            0.912,
+            0.9228
           ],
           "n": 10000
         }
@@ -4541,135 +4656,135 @@
           "n": 10000
         },
         "4": {
-          "rate": 0.0143,
+          "rate": 0.0142,
           "ci95": [
-            0.0122,
-            0.0168
+            0.0121,
+            0.0167
           ],
           "n": 10000
         },
         "5": {
-          "rate": 0.0272,
+          "rate": 0.027,
           "ci95": [
-            0.0242,
-            0.0306
+            0.024,
+            0.0304
           ],
           "n": 10000
         },
         "6": {
-          "rate": 0.0385,
+          "rate": 0.0364,
           "ci95": [
-            0.0349,
-            0.0425
+            0.0329,
+            0.0403
           ],
           "n": 10000
         },
         "7": {
-          "rate": 0.0583,
+          "rate": 0.0502,
           "ci95": [
-            0.0539,
-            0.0631
+            0.0461,
+            0.0547
           ],
           "n": 10000
         },
         "8": {
-          "rate": 0.066,
+          "rate": 0.0517,
           "ci95": [
-            0.0613,
-            0.071
+            0.0475,
+            0.0562
           ],
           "n": 10000
         },
         "9": {
-          "rate": 0.068,
+          "rate": 0.0507,
           "ci95": [
-            0.0632,
-            0.0731
+            0.0466,
+            0.0552
           ],
           "n": 10000
         },
         "10": {
-          "rate": 0.0684,
+          "rate": 0.0483,
           "ci95": [
-            0.0636,
-            0.0735
+            0.0443,
+            0.0527
           ],
           "n": 10000
         }
       },
       "two_in_a_row": {
-        "rate": 0.1078,
+        "rate": 0.0919,
         "ci95": [
-          0.1019,
-          0.114
+          0.0864,
+          0.0977
         ],
         "n": 10000
       },
       "fleet": "worse than any tracked deck",
       "from_turn": 2,
       "cause": {
-        "stall_turns": 5311,
-        "hand_empty": 1221,
-        "mana_short": 4090
+        "stall_turns": 4689,
+        "hand_empty": 843,
+        "mana_short": 3846
       },
       "late": {
         "from_turn": 7,
-        "stall_turns": 2607,
-        "hand_empty": 1123,
-        "mana_short": 1484,
+        "stall_turns": 2009,
+        "hand_empty": 756,
+        "mana_short": 1253,
         "stall_rate": {
-          "rate": 0.0652,
+          "rate": 0.0502,
           "ci95": [
-            0.0628,
-            0.0676
+            0.0481,
+            0.0524
           ],
           "n": 40000
         },
         "vs_floor": {
           "from_turn": 4,
-          "floor_rate": 0.0143,
-          "diff": 0.0509,
+          "floor_rate": 0.0142,
+          "diff": 0.036,
           "ci95": [
-            0.0474,
-            0.0541
+            0.0328,
+            0.0391
           ],
           "excludes_zero": true
         },
         "hand_size": {
           "7": {
-            "rate": 4.3808,
+            "rate": 4.649,
             "ci95": [
-              4.3268,
-              4.4348
+              4.5913,
+              4.7067
             ],
-            "sd": 2.7553,
+            "sd": 2.9428,
             "n": 10000
           },
           "8": {
-            "rate": 4.5509,
+            "rate": 5.0447,
             "ci95": [
-              4.4813,
-              4.6205
+              4.9687,
+              5.1207
             ],
-            "sd": 3.5523,
+            "sd": 3.8766,
             "n": 10000
           },
           "9": {
-            "rate": 4.9141,
+            "rate": 5.7108,
             "ci95": [
-              4.8236,
-              5.0046
+              5.6088,
+              5.8128
             ],
-            "sd": 4.6158,
+            "sd": 5.2031,
             "n": 10000
           },
           "10": {
-            "rate": 5.5681,
+            "rate": 6.7826,
             "ci95": [
-              5.4496,
-              5.6866
+              6.6464,
+              6.9188
             ],
-            "sd": 6.0472,
+            "sd": 6.9468,
             "n": 10000
           }
         },
@@ -4686,7 +4801,7 @@
         ],
         "n": 10000
       },
-      "missed_land_drop_rate": 0.2282,
+      "missed_land_drop_rate": 0.2176,
       "mulliganed": {
         "rate": 0.1903,
         "ci95": [
@@ -4701,11 +4816,11 @@
         "3": 3.156,
         "4": 4.003,
         "5": 4.719,
-        "6": 5.426,
-        "7": 6.101,
-        "8": 6.799,
-        "9": 7.522,
-        "10": 8.274
+        "6": 5.428,
+        "7": 6.112,
+        "8": 6.832,
+        "9": 7.598,
+        "10": 8.402
       },
       "fleet": "below the fleet median",
       "correlated": "missed-drop-by-five, the all-turn drop rate and the mulligan rate move together across the fleet (r = +0.96 to +0.99): they are one measurement seen three ways, all driven by land count. Read them as one signal.",
@@ -4953,7 +5068,7 @@
           "source": "goldfish_metrics.json"
         },
         "target:A REPEATABLE FODDER ENGINE drawn — a body every turn (or a body that returns itself); what the outlet eats while Meren is out": {
-          "value": 68,
+          "value": 69,
           "tier": "data",
           "weight": "body",
           "definition": "share of games assembling 'A REPEATABLE FODDER ENGINE drawn — a body every turn (or a body that returns itself); what the outlet eats while Meren is out' by turn six",
@@ -4977,7 +5092,7 @@
           "source": "goldfish_metrics.json"
         },
         "target:A YARD LOADER drawn — a fatty in the graveyard for Meren (or a reanimation spell) to return": {
-          "value": 70,
+          "value": 71,
           "tier": "data",
           "weight": "body",
           "definition": "share of games assembling 'A YARD LOADER drawn — a fatty in the graveyard for Meren (or a reanimation spell) to return' by turn six",
@@ -5025,7 +5140,7 @@
           "source": "goldfish_metrics.json"
         },
         "target:REMOVAL drawn — a spell or a returning body that answers a permanent": {
-          "value": 81,
+          "value": 82,
           "tier": "data",
           "weight": "body",
           "definition": "share of games assembling 'REMOVAL drawn — a spell or a returning body that answers a permanent' by turn six",
@@ -5033,7 +5148,7 @@
           "source": "goldfish_metrics.json"
         },
         "target:A SACRIFICE TAX drawn — Grave Pact, which turns our deaths into the table's": {
-          "value": 13,
+          "value": 14,
           "tier": "data",
           "weight": "body",
           "definition": "share of games assembling \"A SACRIFICE TAX drawn — Grave Pact, which turns our deaths into the table's\" by turn six",
@@ -5110,15 +5225,15 @@
         "mana_by_turn": {
           "value": {
             "1": 0.999,
-            "10": 8.309,
+            "10": 8.426,
             "2": 2.188,
             "3": 3.153,
             "4": 4.003,
-            "5": 4.726,
-            "6": 5.442,
-            "7": 6.121,
-            "8": 6.827,
-            "9": 7.552
+            "5": 4.727,
+            "6": 5.445,
+            "7": 6.132,
+            "8": 6.857,
+            "9": 7.62
           },
           "tier": "data",
           "weight": "detail",
@@ -5129,15 +5244,15 @@
         "land_drops_by_turn": {
           "value": {
             "1": 0.999,
-            "10": 0.694,
+            "10": 0.735,
             "2": 0.997,
             "3": 0.915,
             "4": 0.809,
             "5": 0.71,
-            "6": 0.657,
-            "7": 0.638,
-            "8": 0.662,
-            "9": 0.671
+            "6": 0.66,
+            "7": 0.646,
+            "8": 0.679,
+            "9": 0.702
           },
           "tier": "data",
           "weight": "detail",
@@ -5148,15 +5263,15 @@
         "bodies_by_turn": {
           "value": {
             "1": 0.116,
-            "10": 17.314,
+            "10": 17.762,
             "2": 0.753,
             "3": 1.44,
             "4": 2.011,
             "5": 3.71,
-            "6": 5.909,
-            "7": 8.384,
-            "8": 11.085,
-            "9": 14.055
+            "6": 5.917,
+            "7": 8.426,
+            "8": 11.211,
+            "9": 14.306
           },
           "tier": "data",
           "weight": "detail",
@@ -5182,12 +5297,12 @@
         },
         "kill_distribution": {
           "value": {
-            "10": 1142,
-            "5": 16,
+            "10": 1136,
+            "5": 17,
             "6": 182,
-            "7": 1689,
-            "8": 3654,
-            "9": 2837
+            "7": 1697,
+            "8": 3673,
+            "9": 2822
           },
           "tier": "data",
           "weight": "detail",
@@ -5212,7 +5327,7 @@
       },
       {
         "label": "A REPEATABLE FODDER ENGINE drawn — a body every turn (or a body that returns itself); what the outlet eats while Meren is out",
-        "by_turn_6_pct": 68
+        "by_turn_6_pct": 69
       },
       {
         "label": "THE EXPERIENCE ENGINE drawn — a free outlet AND a repeatable fodder engine; the pair that puts a counter on Meren every turn",
@@ -5224,7 +5339,7 @@
       },
       {
         "label": "A YARD LOADER drawn — a fatty in the graveyard for Meren (or a reanimation spell) to return",
-        "by_turn_6_pct": 70
+        "by_turn_6_pct": 71
       },
       {
         "label": "CHEAP REANIMATION drawn — a fatty to the battlefield without waiting on experience",
@@ -5248,36 +5363,36 @@
       },
       {
         "label": "REMOVAL drawn — a spell or a returning body that answers a permanent",
-        "by_turn_6_pct": 81
+        "by_turn_6_pct": 82
       },
       {
         "label": "A SACRIFICE TAX drawn — Grave Pact, which turns our deaths into the table's",
-        "by_turn_6_pct": 13
+        "by_turn_6_pct": 14
       }
     ],
     "combat": {
-      "mean_kill_turn": 8.317,
+      "mean_kill_turn": 8.313,
       "median_kill_turn": 8,
       "kill_by_turn_6_pct": 2,
-      "kill_by_turn_8_pct": 55,
+      "kill_by_turn_8_pct": 56,
       "max_turn": 10,
       "no_kill_by_max_turn_pct": 5,
       "kill_turn_histogram": {
-        "10": 1142,
-        "5": 16,
+        "10": 1136,
+        "5": 17,
         "6": 182,
-        "7": 1689,
-        "8": 3654,
-        "9": 2837
+        "7": 1697,
+        "8": 3673,
+        "9": 2822
       }
     }
   },
   "engine_health": {
     "word": "HEALTHY",
-    "rate": 0.5595,
+    "rate": 0.5606,
     "ci95": [
-      0.5497,
-      0.5692
+      0.5509,
+      0.5703
     ],
     "n": 10000,
     "turn": 5,
@@ -5470,6 +5585,7 @@
     ]
   },
   "next": [
+    "1 artifact(s) fail their own gate (CONTEXT.md) — `deck-status meren-recursion` names them; fix before anything else reads them",
     "1 logged game(s) not yet debriefed (001) — `/debrief meren-recursion`",
     "branch `left-v1` is open (latest study 041) — keep staging, or `manamap pilot deck-branch meren-recursion propose left-v1 --study <NNN>` on the pilot's word, or `withdraw`",
     "branch `hulk-v1` is open (latest study 037) — keep staging, or `manamap pilot deck-branch meren-recursion propose hulk-v1 --study <NNN>` on the pilot's word, or `withdraw`",

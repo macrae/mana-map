@@ -1287,8 +1287,12 @@ def has_event_payoff(profile):
 #: THE ANCHOR TAKES A BARE LINE BREAK (2026-11-24). It was `[.\n] `, a period OR a newline
 #: and then a space, so "Flying, lifelink\nSacrifice a creature: ..." (Vish Kal, Blood Arbiter)
 #: was no outlet at all; only a card whose outlet opened its text, or followed ". ", matched.
+#: A LIFE PAYMENT IS NOT MANA (2026-12-14, the pilot: "fix Yawgmoth"): "Pay 1 life, Sacrifice
+#: another creature:" is as free as an outlet gets in a goldfish with no attacker. The sweep
+#: found six creature outlets (Yawgmoth, Razaketh, The Multifaceted Phyrexian, Susur Secundi,
+#: Warren Soultrader, Ellie, Vengeful Hunter); Strands of Night eats a Swamp and stays out.
 _FREE_SAC_OUTLET_RE = re.compile(
-    r"(?:^|\.\s|\n)sacrifice (?:a|another) "
+    r"(?:^|\.\s|\n)(?:pay (?:\d+|one|two) life, )?sacrifice (?:a|another) "
     r"(?:creature|creature or artifact|artifact or creature)[^:.\n]{0,20}:",
     re.IGNORECASE)
 #: A COSTED OUTLET IS NOT A FREE ONE. 180 corpus cards put mana or a tap symbol
@@ -1874,13 +1878,17 @@ def sac_consolidate_profile(card):
 #: tap symbol, so it repeats while mana and fodder last. A typed sacrifice (Kalitas: "another
 #: Vampire or Zombie") and a counters-only payoff (Edgar, Ancient Bloodlord) are not read here.
 _COSTED_SAC_RE = re.compile(
-    r"(?:^|\n|[.)\"]\s)((?:\{[0-9WUBRGC]\})+), sacrifice (?:another|a|an) "
+    r"(?:^|\n|[.)\"]\s)((?:\{[0-9WUBRGC]\})+|pay (?:\d+|one|two) life), sacrifice (?:another|a|an) "
     r"(?:creature|artifact or creature|creature or artifact)"
     r"(?P<alt> or an? (?:blood|treasure)(?: token)?)?(?: or planeswalker)?: ([^\n]*)", re.I)
 
 
 def costed_sac_profile(card):
-    """{cost, pips, drain, gain, draw, blood_ok} for a repeatable mana-and-sacrifice payoff."""
+    """{cost, pips, life, drain, gain, draw, blood_ok} for a repeatable paid-sacrifice payoff.
+
+    The cost is mana ({1}{B}: Skullport Merchant) or life (Pay 1 life: Yawgmoth, Thran
+    Physician, 2026-12-14): a life cost is `cost` 0 and `life` N.
+    """
     m = _COSTED_SAC_RE.search(card.get("oracle_text", "") or "")
     if not m:
         return None
@@ -1896,7 +1904,10 @@ def costed_sac_profile(card):
     if not (drain or draw):
         return None
     syms = re.findall(r"\{([0-9WUBRGC])\}", m.group(1))
+    _life = re.match(r"pay (\d+|one|two) life", m.group(1), re.I)
     return {"cost": sum(int(x) if x.isdigit() else 1 for x in syms),
+            "life": (_NUMBER_WORDS.get(_life.group(1).lower()) or int(_life.group(1)))
+                    if _life else 0,
             "pips": tuple(frozenset({x}) for x in syms if not x.isdigit() and x != "C"),
             "drain": int(drain.group(1)) if drain else 0,
             "gain": int(gain.group(1)) if gain else 0,
@@ -3368,7 +3379,10 @@ def draw_profile(card):
                 out["draw_multiplier"] > 1,
                 out["spell_draw_greatest_power"], out["etb_draw_per_type"],
                 out["spell_draw_greatest_mv"], out["life_gain_paid_draw"],
-                out["first_discard_draw"], out["spell_draw_hand"] is not None)):
+                out["first_discard_draw"], out["spell_draw_hand"] is not None,
+                # a paid sacrifice that draws (Skullport Merchant, Yawgmoth) is read by the
+                # turn's costed-sacrifice loop, not here (2026-12-14: it was flagged as well)
+                bool((costed_sac_profile(card) or {}).get("draw")))):
         out["unmodelled"] = card.get("name")
     return out
 

@@ -408,7 +408,7 @@ SCHEME = ("Convoke\nDestroy target creature or planeswalker. Each creature that 
 
 def test_the_new_readers_read_their_cards_and_refuse_a_condition():
     assert costed_sac_profile({"oracle_text": ANJE}) == {
-        "cost": 2, "pips": (), "drain": 2, "gain": 2, "draw": 0, "blood_ok": True}
+        "cost": 2, "life": 0, "pips": (), "drain": 2, "gain": 2, "draw": 0, "blood_ok": True}
     assert costed_sac_profile({"oracle_text": CHEF})["draw"] == 1
     lyzolda = "{R}, Sacrifice a creature: Draw a card if the sacrificed creature was red."
     assert costed_sac_profile({"oracle_text": lyzolda}) is None

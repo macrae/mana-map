@@ -140,6 +140,17 @@ death is final, and a return from the yard is a new object that can come back ag
 for mana until she is out, and from the turn after she lands it mills instead and its mana leaves
 the pool.
 
+**A sacrifice paid with life** (2026-12-14, the pilot: "fix Yawgmoth"). "Pay 1 life, Sacrifice
+another creature:" is a free outlet (five creatures newly read: Yawgmoth, Thran Physician,
+Razaketh, The Multifaceted Phyrexian, Warren Soultrader, Ellie, Vengeful Hunter; Strands of Night
+eats a Swamp and is not one), and when its effect is a fixed draw (Yawgmoth alone) it is a paid
+sacrifice with `cost` 0 and `life` N: the costed loop eats tokens for a card each, and Meren's
+fodder goes through it for a card, a stated policy. The life paid is tallied (`sac_life_paid`),
+a ceiling, since nothing attacks us. Only Yawgmoth's draw is read; the others' Treasure, damage
+and tutor are not. A paid sacrifice that draws (Skullport Merchant and 14 more in the corpus)
+was read by the turn and also named unmodelled by the draw reader; it no longer is. On left-v1
+Yawgmoth carried 0.04 extra cards by T8 before and 0.81 after.
+
 **Drains it did not read** (2026-12-14, found screening Meren's curve-v1 pool). An entry drain
 on "target opponent" reads like "each opponent" (one seat is measured either way: Vampire
 Sovereign, Highway Robber, nine in the corpus). Gray Merchant drains by devotion to that colour,
