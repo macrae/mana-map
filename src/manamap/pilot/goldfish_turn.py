@@ -1097,6 +1097,8 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
     # big body's first arrival, so a fatty cast, sacrificed and returned read as 'cast'.
     meren_returns = []
     meren_return_log = []        # every end-step return, with what its entry did (2026-12-14)
+    dies_back_used = set()       # persist / undying spent on this object (2026-12-14)
+    dies_back_returns = []       # every persist / undying return, by name
     recursion_to_hand = 0
     # DEATHS A CARD CAUSES AMONG OUR OWN CREATURES (2026-11-07, `own_death_profile`): a costed
     # outlet in play (Birthing Pod, Fiend Artisan), enter-the-battlefield edicts waiting to
@@ -1120,6 +1122,8 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                   # SELF-MILL (2026-12-13): (card, trigger, arrived) for the upkeep and attack
                   # triggers, and the land drops' ETB mills waiting for the main phase
                   "upkeep_mills": [], "attack_mills": [], "land_mills": [], "milled": 0,
+                  # a tap that mills (Skull Prophet): [card, trigger, arrived, switched]
+                  "tap_mills": [],
                   # Mazireks in play, and the sacrifices made this turn (2026-11-07)
                   "sac_counters": 0, "sacs": 0}
     attach_used = set()           # Embercleave's free attach, spent once
@@ -1350,7 +1354,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                  "clamps": own_deaths["clamps"], "tap_loaders": own_deaths["tap_loaders"],
                  "upkeep_reanimators": own_deaths["upkeep_reanimators"],
                  "upkeep_mills": own_deaths["upkeep_mills"],
-                 "attack_mills": own_deaths["attack_mills"],
+                 "attack_mills": own_deaths["attack_mills"], "tap_mills": own_deaths["tap_mills"],
                  "discard_tutors": own_deaths["discard_tutors"], "makers": own_deaths["makers"]}
     LED_NAMES = tuple(LED_LISTS)
     LATCH_INTS = ("free_sac", "attack_enabler", "hand_limit", "discard_top", "costed_outlet")
@@ -1781,6 +1785,22 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             tokens' lifelink is not read (a floor)."""
             nonlocal deaths_drained, etb_gained
             _info = entry[12] if len(entry) > 12 and entry[12] else None
+            _bk = _info.get("card") if _info else None
+            # PERSIST AND UNDYING (2026-12-14): the creature comes back once, and a second death
+            # is final. Meren (or anything) returning it from the yard is a new object with no
+            # counter, so it can come back again. The +1/+1 or -1/-1 counter's power is not read.
+            if _bk is not None and _bk.get("dies_back"):
+                if id(_bk) in dies_back_used:
+                    dies_back_used.discard(id(_bk))
+                else:
+                    dies_back_used.add(id(_bk))
+                    for _i, _y in enumerate(yard_creatures):
+                        if _y is _bk:
+                            del yard_creatures[_i]
+                            break
+                    dies_back_returns.append(_bk["name"])
+                    _free_creature_enters(_bk)
+                    return
             # JUMBLEBONES LEAVES (2026-12-13): the card it names comes back from the graveyard
             # to hand, where a graveyard is read (Meren's declaration).
             _back = _info.get("returns") if _info else None
@@ -1992,6 +2012,8 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
         def _died_to_yard(c):
             """A creature card of ours died: it is in the graveyard, and a "when this dies,
             mill" (Stitcher's Supplier) fires."""
+            if c.get("dies_back") and _on_board(c):
+                return          # persist / undying brought it straight back
             yard_creatures.append(c)
             for m in c.get("mill") or ():
                 if m["when"] == "dies":
@@ -2843,6 +2865,8 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                         _self_mill(_m)
                     elif _m["when"] in ("upkeep", "attack"):
                         own_deaths[_m["when"] + "_mills"].append((card, _m, turn))
+                    elif _m["when"] == "tap":
+                        own_deaths["tap_mills"].append([card, _m, turn, False])
                 _yd = card.get("yard") or {}
                 # Vile Entomber's ETB: the card goes to the graveyard, not to hand. A tap loader
                 # (Oriq Loremage) loads every turn from the next one instead.
@@ -4817,6 +4841,19 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                     for _c, _m, _arr in own_deaths["upkeep_mills"]:
                         if _arr < turn and _on_board(_c):
                             _self_mill(_m)
+                # A TAP THAT MILLS (2026-12-14), a stated policy: Skull Prophet taps for mana
+                # until Meren is out; from the turn after she lands it mills instead, and its
+                # mana leaves the pool (one tap, one use).
+                for _tm in own_deaths["tap_mills"]:
+                    if (commander_turn is not None and turn > commander_turn and _tm[2] < turn
+                            and _on_board(_tm[0])):
+                        if not _tm[3] and _tm[0]["produces"] > 0 and not _tm[0]["mana_gate"]:
+                            _tm[3] = True
+                            rock_production -= _tm[0]["produces"]
+                            _col = _tm[0]["colors"] or frozenset()
+                            if _col in sources:
+                                sources.remove(_col)
+                        _self_mill(_tm[1])
                 # ORIQ LOREMAGE: a creature card into the graveyard every turn after it arrived.
                 for _arr in own_deaths["tap_loaders"]:
                     if _arr < turn:
@@ -8696,6 +8733,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             "recursion_to_battlefield": recursion_to_battlefield,
             "meren_returns": meren_returns,
             "meren_return_log": meren_return_log,
+            "dies_back_returns": dies_back_returns,
             "recursion_to_hand": recursion_to_hand,
             "prepared_regrown": prepared_regrown,
             "yard_creatures_by_turn": yard_creatures_by_turn,

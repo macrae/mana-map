@@ -131,6 +131,15 @@ no blockers it is the kill clock read early. **Bodies made is not what is standi
 (2026-12-13): `bodies_by_turn` counts every body made since the last wipe, a one-turn copy and a
 sacrificed body included; `standing_by_turn` is the creatures on the battlefield at the end of
 the turn, after the one-turn copies leave. A gate that means "on the table" reads the second.
+**Persist, undying and two mills** (2026-12-14, found on Meren's left-v1). A creature with
+persist or undying comes back once after it dies (`dies_back`, read from the keyword's own
+reminder text: 46 in the corpus; a grant such as "has persist as long as" is not read); a second
+death is final, and a return from the yard is a new object that can come back again. Its +1/+1 or
+-1/-1 counter's power is not read. "You may mill N" reads as "mill N" (16 cards). A tap that mills
+("{T}: Mill two cards.", Skull Prophet) is a stated policy under Meren's declaration: the card taps
+for mana until she is out, and from the turn after she lands it mills instead and its mana leaves
+the pool.
+
 **Drains it did not read** (2026-12-14, found screening Meren's curve-v1 pool). An entry drain
 on "target opponent" reads like "each opponent" (one seat is measured either way: Vampire
 Sovereign, Highway Robber, nine in the corpus). Gray Merchant drains by devotion to that colour,

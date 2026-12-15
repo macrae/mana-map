@@ -6840,12 +6840,15 @@ _SELF_MILL_RE = re.compile(
     r"\b(?P<trig>when(?:ever)? (?P<subj>[^.,\n]{1,40}?) "
     r"(?P<ev>enters or dies|enters or attacks|enters and at the beginning of your upkeep"
     r"|enters|dies|attacks)"
-    r"|at the beginning of your upkeep),\s*"
+    r"|at the beginning of your upkeep),\s*(?:you may )?"
     r"(?:(?P<eff>mill|surveil) (?P<n>a|one|two|three|four|five|six|seven|eight|nine|ten|\d+)(?: cards?)?"
     r"|reveal the top (?P<rn>two|three|four|five|six|\d+) cards of your library\.\s*"
     r"you may put an? (?P<rkeep>land|creature) card from among them into your hand\.\s*"
     r"put the rest into your graveyard)"
     r"(?P<keep>\.\s*you may put a land card from among them into your hand)?", re.I)
+#: A TAP THAT MILLS (2026-12-14, Skull Prophet: "{T}: Mill two cards."): no other cost. Its
+#: `when` is "tap"; the turn loop's policy decides when it is used (it is also a mana source).
+_TAP_MILL_RE = re.compile(r"(?:^|\n)\{T\}: mill (a|one|two|three|four|\d+) cards?\.", re.I)
 _MILL_WORDS = {"a": 1, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6,
                "seven": 7, "eight": 8, "nine": 9, "ten": 10}
 
@@ -6881,7 +6884,29 @@ def mill_profile(card):
         for w in whens:
             out.append({"when": w, "n": n,
                         "surveil": (m.group("eff") or "").lower() == "surveil", "keep": keep})
+    tm = _TAP_MILL_RE.search(text)
+    if tm and "Creature" in tl:
+        w = tm.group(1).lower()
+        out.append({"when": "tap", "n": int(w) if w.isdigit() else _MILL_WORDS[w],
+                    "surveil": False, "keep": None})
     return out
+
+
+#: PERSIST AND UNDYING (2026-12-14), the KEYWORD on its own line only: "creatures you control
+#: have persist" (Cauldron Haze, Mikaeus) is a grant to other cards, not read here.
+#: Anchored on the keyword's OWN reminder text ("Undying (When this creature dies, if it had no"),
+#: or the keyword alone on a line: the corpus frame stores oracle text without line breaks, so a
+#: line anchor alone read 7 of 48. A conditional grant ("has persist as long as") does not match.
+_DIES_BACK_RE = re.compile(
+    r"\b(persist|undying) \(when this creature dies, if it had no|^(persist|undying)$", re.I | re.M)
+
+
+def dies_back_profile(card):
+    """"persist" or "undying" when this creature returns once after it dies, else None."""
+    if "Creature" not in (card.get("type_line") or "").split("//")[0]:
+        return None
+    m = _DIES_BACK_RE.search(re.split(r"\s//\s", card.get("oracle_text") or "")[0])
+    return (m.group(1) or m.group(2)).lower() if m else None
 
 
 #: A DEATH THAT PUTS CREATURES ONTO THE BATTLEFIELD (2026-12-13, Protean Hulk, the corpus's one
