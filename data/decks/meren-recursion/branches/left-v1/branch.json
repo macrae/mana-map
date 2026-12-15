@@ -1,0 +1,285 @@
+{
+ "slug": "meren-recursion",
+ "branch": "left-v1",
+ "v": 2,
+ "opened": "2026-12-14",
+ "why": "The pilot (2026-12-14): the top end is too fat; it slows the early turns and raises the mulligan rate. Shift the creature curve LEFT: big creatures belong in the YARD (milled, then returned), not in hand or cast. Cheap early bodies that mill and die (Wriggling Grub is the model: two bodies when it dies) grow Meren's experience faster. No tutor-to-hand or to-hand packages.",
+ "objective": null,
+ "commits": [],
+ "base_version": 34,
+ "base_sha256": "f99f35ec233004630fe412b8da36eb32d701a821a0e8ab5282e2081f59a1916b",
+ "stage": "dev",
+ "pile": [
+  {
+   "name": "Skull Prophet",
+   "source": "hunt:left-v1-2026-12-14",
+   "at": "2026-12-14",
+   "why": "Two-mana dork that mills two a turn: fills the yard, ramps toward Meren by T5, no to-hand text.",
+   "angle": "left-v1-mill",
+   "verdict": "better",
+   "against": "Hapatra, the Desert Fang",
+   "query": "hunt:left-v1"
+  },
+  {
+   "name": "Orzhov Enforcer",
+   "source": "hunt:left-v1-2026-12-14",
+   "at": "2026-12-14",
+   "why": "Two mana, deathtouch, dies into a flying 1/1: two deaths for Meren in a Grub shape.",
+   "angle": "left-v1-grub",
+   "verdict": "better",
+   "against": "Noxious Gearhulk",
+   "query": "hunt:left-v1"
+  },
+  {
+   "name": "Putrid Goblin",
+   "source": "hunt:left-v1-2026-12-14",
+   "at": "2026-12-14",
+   "why": "Persist makes one body die twice: two Meren counters for two mana, and sac fodder twice.",
+   "angle": "left-v1-grub",
+   "verdict": "better",
+   "against": "Cavalier of Night",
+   "query": "hunt:left-v1"
+  },
+  {
+   "name": "Gorging Vulture",
+   "source": "hunt:left-v1-2026-12-14",
+   "at": "2026-12-14",
+   "why": "Three-mana flyer that mills four on entry: the pilot wants the fat in the yard.",
+   "angle": "left-v1-mill",
+   "verdict": "better",
+   "against": "Noxious Gearhulk",
+   "query": "hunt:left-v1"
+  },
+  {
+   "name": "Seedship Broodtender",
+   "source": "hunt:left-v1-2026-12-14",
+   "at": "2026-12-14",
+   "why": "BG two-drop that mills three; a later sac returns a creature from the yard to the battlefield, not hand.",
+   "angle": "left-v1-mill",
+   "verdict": "better",
+   "against": "Cavalier of Night",
+   "query": "hunt:left-v1"
+  },
+  {
+   "name": "Hobbling Zombie",
+   "source": "hunt:left-v1-2026-12-14",
+   "at": "2026-12-14",
+   "why": "Deathtouch three-drop that dies into a 2/2 decayed token: Grub shape, two bodies, two deaths.",
+   "angle": "left-v1-grub",
+   "verdict": "better",
+   "against": "Massacre Wurm",
+   "query": "hunt:left-v1"
+  },
+  {
+   "name": "Doomed Dissenter",
+   "source": "hunt:left-v1-2026-12-14",
+   "at": "2026-12-14",
+   "why": "Two mana, dies into a 2/2 Zombie: the cleanest Grub clone.",
+   "angle": "left-v1-grub",
+   "verdict": "better",
+   "against": "Massacre Wurm",
+   "query": "hunt:left-v1"
+  },
+  {
+   "name": "Circle of the Land Druid",
+   "source": "hunt:left-v1-2026-12-14",
+   "at": "2026-12-14",
+   "why": "Two mana, mills four on entry; a land to hand on death is a minor rider.",
+   "angle": "left-v1-mill",
+   "verdict": "better",
+   "against": "Hapatra, the Desert Fang",
+   "query": "hunt:left-v1"
+  },
+  {
+   "name": "Priest of Forgotten Gods",
+   "source": "hunt:left-v1-2026-12-14",
+   "at": "2026-12-14",
+   "why": "Kills two of our bodies for two counters, BB, a card and an edict; needs two fodder first.",
+   "angle": "left-v1-kill",
+   "verdict": "situational",
+   "against": "Hapatra, the Desert Fang",
+   "query": "hunt:left-v1"
+  },
+  {
+   "name": "Synapse Necromage",
+   "source": "hunt:left-v1-2026-12-14",
+   "at": "2026-12-14",
+   "why": "Dies into two 1/1 Fungus that cannot block: bodies for the count, a mana more than Grub.",
+   "angle": "left-v1-grub",
+   "verdict": "situational",
+   "against": "Massacre Wurm",
+   "query": "hunt:left-v1"
+  },
+  {
+   "name": "Infestation Sage",
+   "source": "hunt:left-v1-2026-12-14",
+   "at": "2026-12-14",
+   "why": "One mana, dies into a 1/1 flyer: cheap fodder; in the strongest measured package.",
+   "angle": "left-v1-grub",
+   "verdict": "situational",
+   "against": "Massacre Wurm",
+   "query": "hunt:left-v1"
+  },
+  {
+   "name": "Carrier Thrall",
+   "source": "hunt:left-v1-2026-12-14",
+   "at": "2026-12-14",
+   "why": "Two mana, dies into a Scion that taps for colourless: body plus ramp; in the strongest measured package.",
+   "angle": "left-v1-grub",
+   "verdict": "situational",
+   "against": "Hapatra, the Desert Fang",
+   "query": "hunt:left-v1"
+  },
+  {
+   "name": "Young Wolf",
+   "source": "hunt:left-v1-2026-12-14",
+   "at": "2026-12-14",
+   "why": "One mana, undying: two deaths for G; in the strongest measured package.",
+   "angle": "left-v1-grub",
+   "verdict": "situational",
+   "against": "Massacre Wurm",
+   "query": "hunt:left-v1"
+  },
+  {
+   "name": "Crow of Dark Tidings",
+   "source": "hunt:left-v1-2026-12-14",
+   "at": "2026-12-14",
+   "why": "Mills two on entering and two on dying.",
+   "angle": "left-v1-mill",
+   "verdict": "situational",
+   "against": "Hapatra, the Desert Fang",
+   "query": "hunt:left-v1"
+  },
+  {
+   "name": "Grakmaw, Skyclave Ravager",
+   "source": "hunt:left-v1-2026-12-14",
+   "at": "2026-12-14",
+   "why": "Three-mana 3/3 that dies into a sized Hydra; counter text mostly dead here.",
+   "angle": "left-v1-grub",
+   "verdict": "situational",
+   "against": "Cavalier of Night",
+   "query": "hunt:left-v1"
+  },
+  {
+   "name": "Headless Rider",
+   "source": "hunt:left-v1-2026-12-14",
+   "at": "2026-12-14",
+   "why": "A 2/2 Zombie when it dies; few Zombies here.",
+   "angle": "left-v1-grub",
+   "verdict": "situational",
+   "against": "Massacre Wurm",
+   "query": "hunt:left-v1"
+  }
+ ],
+ "open_slots": [],
+ "hypothesis": "Meren's top end is too fat: hard-cast 5-6 drops that are not her best reanimation targets slow the early turns and raise mulligans. Trading them for cheap creatures that die into more bodies, mill, or sacrifice (Wriggling Grub the model) grows experience faster and fills the yard with what stays (Kokusho, Grave Titan, Archon, Hulk), so the gate clears more often and the deck kills sooner. Not tutors or to-hand effects. Keeps and yard fill never cut.",
+ "claims": [
+  {
+   "name": "the gate clears more",
+   "row": "the deck's own gate",
+   "expect": "better"
+  },
+  {
+   "name": "kills sooner",
+   "row": "killed by T8",
+   "expect": "better"
+  },
+  {
+   "name": "experience grows faster",
+   "row": "experience 5+ by T6",
+   "expect": "better"
+  },
+  {
+   "name": "fewer stalls",
+   "row": "stall, 2 in a row",
+   "expect": "better"
+  },
+  {
+   "name": "Meren returns more",
+   "row": "mana value Meren returned by T8",
+   "expect": "hold"
+  }
+ ],
+ "verdicts": {
+  "Skull Prophet": {
+   "verdict": "better",
+   "against": "Hapatra, the Desert Fang",
+   "why": "Two-mana dork that mills two a turn: fills the yard, ramps toward Meren by T5, no to-hand text."
+  },
+  "Orzhov Enforcer": {
+   "verdict": "better",
+   "against": "Noxious Gearhulk",
+   "why": "Two mana, deathtouch, dies into a flying 1/1: two deaths for Meren in a Grub shape."
+  },
+  "Putrid Goblin": {
+   "verdict": "better",
+   "against": "Cavalier of Night",
+   "why": "Persist makes one body die twice: two Meren counters for two mana, and sac fodder twice."
+  },
+  "Gorging Vulture": {
+   "verdict": "better",
+   "against": "Noxious Gearhulk",
+   "why": "Three-mana flyer that mills four on entry: the pilot wants the fat in the yard."
+  },
+  "Seedship Broodtender": {
+   "verdict": "better",
+   "against": "Cavalier of Night",
+   "why": "BG two-drop that mills three; a later sac returns a creature from the yard to the battlefield, not hand."
+  },
+  "Hobbling Zombie": {
+   "verdict": "better",
+   "against": "Massacre Wurm",
+   "why": "Deathtouch three-drop that dies into a 2/2 decayed token: Grub shape, two bodies, two deaths."
+  },
+  "Doomed Dissenter": {
+   "verdict": "better",
+   "against": "Massacre Wurm",
+   "why": "Two mana, dies into a 2/2 Zombie: the cleanest Grub clone."
+  },
+  "Circle of the Land Druid": {
+   "verdict": "better",
+   "against": "Hapatra, the Desert Fang",
+   "why": "Two mana, mills four on entry; a land to hand on death is a minor rider."
+  },
+  "Priest of Forgotten Gods": {
+   "verdict": "situational",
+   "against": "Hapatra, the Desert Fang",
+   "why": "Kills two of our bodies for two counters, BB, a card and an edict; needs two fodder first."
+  },
+  "Synapse Necromage": {
+   "verdict": "situational",
+   "against": "Massacre Wurm",
+   "why": "Dies into two 1/1 Fungus that cannot block: bodies for the count, a mana more than Grub."
+  },
+  "Infestation Sage": {
+   "verdict": "situational",
+   "against": "Massacre Wurm",
+   "why": "One mana, dies into a 1/1 flyer: cheap fodder; in the strongest measured package."
+  },
+  "Carrier Thrall": {
+   "verdict": "situational",
+   "against": "Hapatra, the Desert Fang",
+   "why": "Two mana, dies into a Scion that taps for colourless: body plus ramp; in the strongest measured package."
+  },
+  "Young Wolf": {
+   "verdict": "situational",
+   "against": "Massacre Wurm",
+   "why": "One mana, undying: two deaths for G; in the strongest measured package."
+  },
+  "Crow of Dark Tidings": {
+   "verdict": "situational",
+   "against": "Hapatra, the Desert Fang",
+   "why": "Mills two on entering and two on dying."
+  },
+  "Grakmaw, Skyclave Ravager": {
+   "verdict": "situational",
+   "against": "Cavalier of Night",
+   "why": "Three-mana 3/3 that dies into a sized Hydra; counter text mostly dead here."
+  },
+  "Headless Rider": {
+   "verdict": "situational",
+   "against": "Massacre Wurm",
+   "why": "A 2/2 Zombie when it dies; few Zombies here."
+  }
+ }
+}

@@ -17,7 +17,9 @@
     "of": 19,
     "stale": [],
     "older_model": [],
-    "invalid": [],
+    "invalid": [
+      "CONTEXT.md"
+    ],
     "verified": true,
     "missing": [
       "sim"
@@ -659,6 +661,672 @@
         "question": "Is Meren's creature curve optimized? Moving slots from the 1-3 MV band into 4-5 MV creatures that pay on entering or dying should lift what her end step returns and does, across most metrics, without losing the gate.",
         "branch": "curve-v1",
         "file": "040-is-meren-s-creature-curve-optimized-moving-slots.json",
+        "decision": "open",
+        "decided_by": [],
+        "pilot_words": "",
+        "decided_at": null,
+        "opened": "2026-12-14",
+        "swap": null,
+        "goldfish_saw": null
+      }
+    },
+    {
+      "name": "left-v1",
+      "opened": "2026-12-14",
+      "why": "The pilot (2026-12-14): the top end is too fat; it slows the early turns and raises the mulligan rate. Shift the creature curve LEFT: big creatures belong in the YARD (milled, then returned), not in hand or cast. Cheap early bodies that mill and die (Wriggling Grub is the model: two bodies when it dies) grow Meren's experience faster. No tutor-to-hand or to-hand packages.",
+      "state": "OPEN",
+      "state_why": "no proposal — this is an experiment, not a decision",
+      "base_moved": null,
+      "proposal": null,
+      "base_version": 34,
+      "size": 100,
+      "add": 3,
+      "out": 3,
+      "cards": [
+        {
+          "name": "Agadeem's Awakening // Agadeem, the Undercrypt",
+          "is_new": false
+        },
+        {
+          "name": "Altar of Dementia",
+          "is_new": false
+        },
+        {
+          "name": "Animate Dead",
+          "is_new": false
+        },
+        {
+          "name": "Archon of Cruelty",
+          "is_new": false
+        },
+        {
+          "name": "Ashnod's Altar",
+          "is_new": false
+        },
+        {
+          "name": "Assassin's Trophy",
+          "is_new": false
+        },
+        {
+          "name": "Birds of Paradise",
+          "is_new": true
+        },
+        {
+          "name": "Bitterbloom Bearer",
+          "is_new": false
+        },
+        {
+          "name": "Bitterblossom",
+          "is_new": false
+        },
+        {
+          "name": "Bloodstained Mire",
+          "is_new": false
+        },
+        {
+          "name": "Blooming Marsh",
+          "is_new": false
+        },
+        {
+          "name": "Bojuka Bog",
+          "is_new": false
+        },
+        {
+          "name": "Buried Alive",
+          "is_new": false
+        },
+        {
+          "name": "Cabal Coffers",
+          "is_new": false
+        },
+        {
+          "name": "Cankerbloom",
+          "is_new": false
+        },
+        {
+          "name": "Castle Locthwain",
+          "is_new": false
+        },
+        {
+          "name": "Cauldron of Essence",
+          "is_new": false
+        },
+        {
+          "name": "Cavalier of Night",
+          "is_new": false
+        },
+        {
+          "name": "Command Tower",
+          "is_new": false
+        },
+        {
+          "name": "Dark Prophecy",
+          "is_new": false
+        },
+        {
+          "name": "Deadly Rollick",
+          "is_new": false
+        },
+        {
+          "name": "Deathcap Glade",
+          "is_new": false
+        },
+        {
+          "name": "Demonic Tutor",
+          "is_new": false
+        },
+        {
+          "name": "Entomb",
+          "is_new": false
+        },
+        {
+          "name": "Exotic Orchard",
+          "is_new": false
+        },
+        {
+          "name": "Fabled Passage",
+          "is_new": false
+        },
+        {
+          "name": "Fauna Shaman",
+          "is_new": false
+        },
+        {
+          "name": "Fell Stinger",
+          "is_new": false
+        },
+        {
+          "name": "Festering Thicket",
+          "is_new": false
+        },
+        {
+          "name": "Fiend Artisan",
+          "is_new": false
+        },
+        {
+          "name": "Formidable Speaker",
+          "is_new": false
+        },
+        {
+          "name": "Ghoulcaller Gisa",
+          "is_new": false
+        },
+        {
+          "name": "Golgari Charm",
+          "is_new": false
+        },
+        {
+          "name": "Grave Pact",
+          "is_new": false
+        },
+        {
+          "name": "Grave Titan",
+          "is_new": false
+        },
+        {
+          "name": "Grist, Voracious Larva // Grist, the Plague Swarm",
+          "is_new": false
+        },
+        {
+          "name": "Hangarback Walker",
+          "is_new": false
+        },
+        {
+          "name": "Hapatra, the Desert Fang",
+          "is_new": false
+        },
+        {
+          "name": "Heroic Intervention",
+          "is_new": false
+        },
+        {
+          "name": "High Market",
+          "is_new": false
+        },
+        {
+          "name": "Jadar, Ghoulcaller of Nephalia",
+          "is_new": false
+        },
+        {
+          "name": "Jarad, Golgari Lich Lord",
+          "is_new": false
+        },
+        {
+          "name": "Karn's Bastion",
+          "is_new": false
+        },
+        {
+          "name": "Kokusho, the Evening Star",
+          "is_new": false
+        },
+        {
+          "name": "Llanowar Elves",
+          "is_new": false
+        },
+        {
+          "name": "Llanowar Wastes",
+          "is_new": false
+        },
+        {
+          "name": "Malakir Rebirth // Malakir Mire",
+          "is_new": false
+        },
+        {
+          "name": "Mana Confluence",
+          "is_new": false
+        },
+        {
+          "name": "Marsh Flats",
+          "is_new": false
+        },
+        {
+          "name": "Massacre Wurm",
+          "is_new": false
+        },
+        {
+          "name": "Meren of Clan Nel Toth",
+          "is_new": false
+        },
+        {
+          "name": "Misty Rainforest",
+          "is_new": false
+        },
+        {
+          "name": "Morbid Opportunist",
+          "is_new": true
+        },
+        {
+          "name": "Necroblossom Snarl",
+          "is_new": false
+        },
+        {
+          "name": "Noxious Gearhulk",
+          "is_new": false
+        },
+        {
+          "name": "Nurturing Peatland",
+          "is_new": false
+        },
+        {
+          "name": "Nyx Weaver",
+          "is_new": false
+        },
+        {
+          "name": "Ophiomancer",
+          "is_new": false
+        },
+        {
+          "name": "Overgrown Tomb",
+          "is_new": false
+        },
+        {
+          "name": "Pawn of Ulamog",
+          "is_new": false
+        },
+        {
+          "name": "Phyrexian Altar",
+          "is_new": false
+        },
+        {
+          "name": "Phyrexian Tower",
+          "is_new": false
+        },
+        {
+          "name": "Polluted Delta",
+          "is_new": false
+        },
+        {
+          "name": "Protean Hulk",
+          "is_new": true
+        },
+        {
+          "name": "Reanimate",
+          "is_new": false
+        },
+        {
+          "name": "Reassembling Skeleton",
+          "is_new": false
+        },
+        {
+          "name": "Sakura-Tribe Elder",
+          "is_new": false
+        },
+        {
+          "name": "Satyr Wayfinder",
+          "is_new": false
+        },
+        {
+          "name": "Scavenging Ooze",
+          "is_new": false
+        },
+        {
+          "name": "Six",
+          "is_new": false
+        },
+        {
+          "name": "Skullclamp",
+          "is_new": false
+        },
+        {
+          "name": "Sol Ring",
+          "is_new": false
+        },
+        {
+          "name": "Stitcher's Supplier",
+          "is_new": false
+        },
+        {
+          "name": "Swamp",
+          "is_new": false
+        },
+        {
+          "name": "Sylvan Library",
+          "is_new": false
+        },
+        {
+          "name": "Tainted Wood",
+          "is_new": false
+        },
+        {
+          "name": "Takenuma, Abandoned Mire",
+          "is_new": false
+        },
+        {
+          "name": "Tamiyo's Safekeeping",
+          "is_new": false
+        },
+        {
+          "name": "The Meathook Massacre",
+          "is_new": false
+        },
+        {
+          "name": "Toph, Earthbending Master",
+          "is_new": false
+        },
+        {
+          "name": "Twilight Diviner",
+          "is_new": false
+        },
+        {
+          "name": "Twilight Mire",
+          "is_new": false
+        },
+        {
+          "name": "Underground Mortuary",
+          "is_new": false
+        },
+        {
+          "name": "Undergrowth Stadium",
+          "is_new": false
+        },
+        {
+          "name": "Unshakable Tail",
+          "is_new": false
+        },
+        {
+          "name": "Urborg, Tomb of Yawgmoth",
+          "is_new": false
+        },
+        {
+          "name": "Vampiric Tutor",
+          "is_new": false
+        },
+        {
+          "name": "Verdant Catacombs",
+          "is_new": false
+        },
+        {
+          "name": "Viscera Seer",
+          "is_new": false
+        },
+        {
+          "name": "Wastewood Verge",
+          "is_new": false
+        },
+        {
+          "name": "Winding Constrictor",
+          "is_new": false
+        },
+        {
+          "name": "Woe Strider",
+          "is_new": false
+        },
+        {
+          "name": "Wooded Foothills",
+          "is_new": false
+        },
+        {
+          "name": "Woodland Cemetery",
+          "is_new": false
+        },
+        {
+          "name": "Wriggling Grub",
+          "is_new": false
+        },
+        {
+          "name": "Yawgmoth, Thran Physician",
+          "is_new": false
+        },
+        {
+          "name": "Zulaport Cutthroat",
+          "is_new": false
+        }
+      ],
+      "has_cards": true,
+      "hypothesis": "Meren's top end is too fat: hard-cast 5-6 drops that are not her best reanimation targets slow the early turns and raise mulligans. Trading them for cheap creatures that die into more bodies, mill, or sacrifice (Wriggling Grub the model) grows experience faster and fills the yard with what stays (Kokusho, Grave Titan, Archon, Hulk), so the gate clears more often and the deck kills sooner. Not tutors or to-hand effects. Keeps and yard fill never cut.",
+      "hypothesis_is_null": false,
+      "stage": "dev",
+      "pile": [
+        {
+          "name": "Skull Prophet",
+          "source": "hunt:left-v1-2026-12-14",
+          "at": "2026-12-14",
+          "why": "Two-mana dork that mills two a turn: fills the yard, ramps toward Meren by T5, no to-hand text.",
+          "angle": "left-v1-mill",
+          "verdict": "better",
+          "against": "Hapatra, the Desert Fang",
+          "query": "hunt:left-v1"
+        },
+        {
+          "name": "Orzhov Enforcer",
+          "source": "hunt:left-v1-2026-12-14",
+          "at": "2026-12-14",
+          "why": "Two mana, deathtouch, dies into a flying 1/1: two deaths for Meren in a Grub shape.",
+          "angle": "left-v1-grub",
+          "verdict": "better",
+          "against": "Noxious Gearhulk",
+          "query": "hunt:left-v1"
+        },
+        {
+          "name": "Putrid Goblin",
+          "source": "hunt:left-v1-2026-12-14",
+          "at": "2026-12-14",
+          "why": "Persist makes one body die twice: two Meren counters for two mana, and sac fodder twice.",
+          "angle": "left-v1-grub",
+          "verdict": "better",
+          "against": "Cavalier of Night",
+          "query": "hunt:left-v1"
+        },
+        {
+          "name": "Gorging Vulture",
+          "source": "hunt:left-v1-2026-12-14",
+          "at": "2026-12-14",
+          "why": "Three-mana flyer that mills four on entry: the pilot wants the fat in the yard.",
+          "angle": "left-v1-mill",
+          "verdict": "better",
+          "against": "Noxious Gearhulk",
+          "query": "hunt:left-v1"
+        },
+        {
+          "name": "Seedship Broodtender",
+          "source": "hunt:left-v1-2026-12-14",
+          "at": "2026-12-14",
+          "why": "BG two-drop that mills three; a later sac returns a creature from the yard to the battlefield, not hand.",
+          "angle": "left-v1-mill",
+          "verdict": "better",
+          "against": "Cavalier of Night",
+          "query": "hunt:left-v1"
+        },
+        {
+          "name": "Hobbling Zombie",
+          "source": "hunt:left-v1-2026-12-14",
+          "at": "2026-12-14",
+          "why": "Deathtouch three-drop that dies into a 2/2 decayed token: Grub shape, two bodies, two deaths.",
+          "angle": "left-v1-grub",
+          "verdict": "better",
+          "against": "Massacre Wurm",
+          "query": "hunt:left-v1"
+        },
+        {
+          "name": "Doomed Dissenter",
+          "source": "hunt:left-v1-2026-12-14",
+          "at": "2026-12-14",
+          "why": "Two mana, dies into a 2/2 Zombie: the cleanest Grub clone.",
+          "angle": "left-v1-grub",
+          "verdict": "better",
+          "against": "Massacre Wurm",
+          "query": "hunt:left-v1"
+        },
+        {
+          "name": "Circle of the Land Druid",
+          "source": "hunt:left-v1-2026-12-14",
+          "at": "2026-12-14",
+          "why": "Two mana, mills four on entry; a land to hand on death is a minor rider.",
+          "angle": "left-v1-mill",
+          "verdict": "better",
+          "against": "Hapatra, the Desert Fang",
+          "query": "hunt:left-v1"
+        },
+        {
+          "name": "Priest of Forgotten Gods",
+          "source": "hunt:left-v1-2026-12-14",
+          "at": "2026-12-14",
+          "why": "Kills two of our bodies for two counters, BB, a card and an edict; needs two fodder first.",
+          "angle": "left-v1-kill",
+          "verdict": "situational",
+          "against": "Hapatra, the Desert Fang",
+          "query": "hunt:left-v1"
+        },
+        {
+          "name": "Synapse Necromage",
+          "source": "hunt:left-v1-2026-12-14",
+          "at": "2026-12-14",
+          "why": "Dies into two 1/1 Fungus that cannot block: bodies for the count, a mana more than Grub.",
+          "angle": "left-v1-grub",
+          "verdict": "situational",
+          "against": "Massacre Wurm",
+          "query": "hunt:left-v1"
+        },
+        {
+          "name": "Infestation Sage",
+          "source": "hunt:left-v1-2026-12-14",
+          "at": "2026-12-14",
+          "why": "One mana, dies into a 1/1 flyer: cheap fodder; in the strongest measured package.",
+          "angle": "left-v1-grub",
+          "verdict": "situational",
+          "against": "Massacre Wurm",
+          "query": "hunt:left-v1"
+        },
+        {
+          "name": "Carrier Thrall",
+          "source": "hunt:left-v1-2026-12-14",
+          "at": "2026-12-14",
+          "why": "Two mana, dies into a Scion that taps for colourless: body plus ramp; in the strongest measured package.",
+          "angle": "left-v1-grub",
+          "verdict": "situational",
+          "against": "Hapatra, the Desert Fang",
+          "query": "hunt:left-v1"
+        },
+        {
+          "name": "Young Wolf",
+          "source": "hunt:left-v1-2026-12-14",
+          "at": "2026-12-14",
+          "why": "One mana, undying: two deaths for G; in the strongest measured package.",
+          "angle": "left-v1-grub",
+          "verdict": "situational",
+          "against": "Massacre Wurm",
+          "query": "hunt:left-v1"
+        },
+        {
+          "name": "Crow of Dark Tidings",
+          "source": "hunt:left-v1-2026-12-14",
+          "at": "2026-12-14",
+          "why": "Mills two on entering and two on dying.",
+          "angle": "left-v1-mill",
+          "verdict": "situational",
+          "against": "Hapatra, the Desert Fang",
+          "query": "hunt:left-v1"
+        },
+        {
+          "name": "Grakmaw, Skyclave Ravager",
+          "source": "hunt:left-v1-2026-12-14",
+          "at": "2026-12-14",
+          "why": "Three-mana 3/3 that dies into a sized Hydra; counter text mostly dead here.",
+          "angle": "left-v1-grub",
+          "verdict": "situational",
+          "against": "Cavalier of Night",
+          "query": "hunt:left-v1"
+        },
+        {
+          "name": "Headless Rider",
+          "source": "hunt:left-v1-2026-12-14",
+          "at": "2026-12-14",
+          "why": "A 2/2 Zombie when it dies; few Zombies here.",
+          "angle": "left-v1-grub",
+          "verdict": "situational",
+          "against": "Massacre Wurm",
+          "query": "hunt:left-v1"
+        }
+      ],
+      "verdicts": {
+        "Skull Prophet": {
+          "verdict": "better",
+          "against": "Hapatra, the Desert Fang",
+          "why": "Two-mana dork that mills two a turn: fills the yard, ramps toward Meren by T5, no to-hand text."
+        },
+        "Orzhov Enforcer": {
+          "verdict": "better",
+          "against": "Noxious Gearhulk",
+          "why": "Two mana, deathtouch, dies into a flying 1/1: two deaths for Meren in a Grub shape."
+        },
+        "Putrid Goblin": {
+          "verdict": "better",
+          "against": "Cavalier of Night",
+          "why": "Persist makes one body die twice: two Meren counters for two mana, and sac fodder twice."
+        },
+        "Gorging Vulture": {
+          "verdict": "better",
+          "against": "Noxious Gearhulk",
+          "why": "Three-mana flyer that mills four on entry: the pilot wants the fat in the yard."
+        },
+        "Seedship Broodtender": {
+          "verdict": "better",
+          "against": "Cavalier of Night",
+          "why": "BG two-drop that mills three; a later sac returns a creature from the yard to the battlefield, not hand."
+        },
+        "Hobbling Zombie": {
+          "verdict": "better",
+          "against": "Massacre Wurm",
+          "why": "Deathtouch three-drop that dies into a 2/2 decayed token: Grub shape, two bodies, two deaths."
+        },
+        "Doomed Dissenter": {
+          "verdict": "better",
+          "against": "Massacre Wurm",
+          "why": "Two mana, dies into a 2/2 Zombie: the cleanest Grub clone."
+        },
+        "Circle of the Land Druid": {
+          "verdict": "better",
+          "against": "Hapatra, the Desert Fang",
+          "why": "Two mana, mills four on entry; a land to hand on death is a minor rider."
+        },
+        "Priest of Forgotten Gods": {
+          "verdict": "situational",
+          "against": "Hapatra, the Desert Fang",
+          "why": "Kills two of our bodies for two counters, BB, a card and an edict; needs two fodder first."
+        },
+        "Synapse Necromage": {
+          "verdict": "situational",
+          "against": "Massacre Wurm",
+          "why": "Dies into two 1/1 Fungus that cannot block: bodies for the count, a mana more than Grub."
+        },
+        "Infestation Sage": {
+          "verdict": "situational",
+          "against": "Massacre Wurm",
+          "why": "One mana, dies into a 1/1 flyer: cheap fodder; in the strongest measured package."
+        },
+        "Carrier Thrall": {
+          "verdict": "situational",
+          "against": "Hapatra, the Desert Fang",
+          "why": "Two mana, dies into a Scion that taps for colourless: body plus ramp; in the strongest measured package."
+        },
+        "Young Wolf": {
+          "verdict": "situational",
+          "against": "Massacre Wurm",
+          "why": "One mana, undying: two deaths for G; in the strongest measured package."
+        },
+        "Crow of Dark Tidings": {
+          "verdict": "situational",
+          "against": "Hapatra, the Desert Fang",
+          "why": "Mills two on entering and two on dying."
+        },
+        "Grakmaw, Skyclave Ravager": {
+          "verdict": "situational",
+          "against": "Cavalier of Night",
+          "why": "Three-mana 3/3 that dies into a sized Hydra; counter text mostly dead here."
+        },
+        "Headless Rider": {
+          "verdict": "situational",
+          "against": "Massacre Wurm",
+          "why": "A 2/2 Zombie when it dies; few Zombies here."
+        }
+      },
+      "overrides": [],
+      "open_slots": [],
+      "study": {
+        "id": "041",
+        "question": "Is Meren's top end too fat? Trading hard-cast 5-6 drops that are not her best reanimation targets for cheap creatures that die into bodies, mill or sacrifice (Wriggling Grub the model) should grow experience faster, fill the yard, clear the gate more and kill sooner.",
+        "branch": "left-v1",
+        "file": "041-is-meren-s-top-end-too-fat-trading-hard-cast-5-6.json",
         "decision": "open",
         "decided_by": [],
         "pilot_words": "",
@@ -2750,6 +3418,19 @@
   ],
   "studies": [
     {
+      "id": "041",
+      "question": "Is Meren's top end too fat? Trading hard-cast 5-6 drops that are not her best reanimation targets for cheap creatures that die into bodies, mill or sacrifice (Wriggling Grub the model) should grow experience faster, fill the yard, clear the gate more and kill sooner.",
+      "branch": "left-v1",
+      "file": "041-is-meren-s-top-end-too-fat-trading-hard-cast-5-6.json",
+      "decision": "open",
+      "decided_by": [],
+      "pilot_words": "",
+      "decided_at": null,
+      "opened": "2026-12-14",
+      "swap": null,
+      "goldfish_saw": null
+    },
+    {
       "id": "040",
       "question": "Is Meren's creature curve optimized? Moving slots from the 1-3 MV band into 4-5 MV creatures that pay on entering or dying should lift what her end step returns and does, across most metrics, without losing the gate.",
       "branch": "curve-v1",
@@ -4791,8 +5472,10 @@
     ]
   },
   "next": [
+    "1 artifact(s) fail their own gate (CONTEXT.md) — `deck-status meren-recursion` names them; fix before anything else reads them",
     "1 logged game(s) not yet debriefed (001) — `/debrief meren-recursion`",
     "branch `hulk-v1` is open (latest study 037) — keep staging, or `manamap pilot deck-branch meren-recursion propose hulk-v1 --study <NNN>` on the pilot's word, or `withdraw`",
+    "study 041 is open: Is Meren's top end too fat? Trading hard-cast 5-6 drops that are not h — `manamap pilot study meren-recursion call 041 …`, then `install`",
     "study 040 is open: Is Meren's creature curve optimized? Moving slots from the 1-3 MV band — `manamap pilot study meren-recursion call 040 …`, then `install`",
     "study 039 is open: yooo bro, cheerful osteomancer for Meren -- open a study... but make s — `manamap pilot study meren-recursion call 039 …`, then `install`",
     "study 033 is open: Meren: mana and draw felt short and the top end can be bigger, more vo — `manamap pilot study meren-recursion call 033 …`, then `install`",
