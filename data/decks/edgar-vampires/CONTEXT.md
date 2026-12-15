@@ -128,15 +128,15 @@ Goldfish, 10,000 seeded games, measured on v3.1.0 (V8), 2026-12-01. Each group b
 
 - share of seeded games where the commander was CAST by turn six: **60%**
 - MEDIAN turn the goldfish kills on, not the mean: **turn 8**
-- mean turn the commander is first cast: **turn 6.261**
+- mean turn the commander is first cast: **turn 6.259**
 - A castable Vampire drawn — the eminence trigger every kill proof opens on: **82%**
 - A token multiplier or extra token-maker drawn: **44%**
 - A free sacrifice outlet drawn (bloodline's new engine): **53%**
 - A drain that fires when a creature DIES (a reachable second line, not the kill's leg): **66%**
 - A drain on an arrival or an attack — no death needed (Bloodwitch, Seeker, Wispdrinker): **37%**
 - Lifelink across the swarm — Crossway Troublemakers, Teysa's tokens, Elas on every arrival: **37%**
-- A life-gain-to-loss converter drawn (the bracket-3 win-con: every life you gain costs the table): **45%**
-- A draw engine drawn: **71%**
+- A life-gain-to-loss converter drawn (the bracket-3 win-con: every life you gain costs the table): **46%**
+- A draw engine drawn: **72%**
 - Consolidate — fodder into one big threat (Vish Kal, Kalitas, Edgar, Elenda, Yahenni): **45%**
 - THE DRAIN DOUBLER (stacks 003/007): Bloodletter of Aclazotz + a drain source: **11%**
 - THE LOOP (stack 013): Pitiless Plunderer + Ashnod's Altar + a recursive body: **0%**

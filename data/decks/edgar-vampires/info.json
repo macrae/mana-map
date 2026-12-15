@@ -17,12 +17,10 @@
     "complete": 19,
     "of": 19,
     "stale": [],
-    "older_model": [
-      "goldfish",
-      "mana",
-      "benchmark"
+    "older_model": [],
+    "invalid": [
+      "CONTEXT.md"
     ],
-    "invalid": [],
     "verified": true,
     "missing": [],
     "todo": []
@@ -11075,10 +11073,10 @@
       "turn": null,
       "better_is": "higher",
       "unit": "rate",
-      "rate": 0.6732,
+      "rate": 0.6742,
       "ci95": [
-        0.6639,
-        0.6823
+        0.6649,
+        0.6833
       ],
       "n": 10000
     },
@@ -11088,14 +11086,14 @@
       "turn": "8",
       "better_is": "higher",
       "unit": "rate",
-      "rate": 0.574,
+      "rate": 0.5756,
       "ci95": [
-        0.5643,
-        0.5837
+        0.5659,
+        0.5853
       ],
       "n": 10000
     },
-    "stale_model": true,
+    "stale_model": false,
     "stale_list": false
   },
   "diagnostic": {
@@ -11129,143 +11127,143 @@
           "n": 10000
         },
         "3": {
-          "rate": 0.1226,
+          "rate": 0.1218,
           "ci95": [
-            0.1163,
-            0.1292
+            0.1155,
+            0.1284
           ],
           "n": 10000
         },
         "4": {
-          "rate": 0.0503,
+          "rate": 0.0501,
           "ci95": [
-            0.0462,
-            0.0548
+            0.046,
+            0.0546
           ],
           "n": 10000
         },
         "5": {
-          "rate": 0.0464,
+          "rate": 0.0452,
           "ci95": [
-            0.0424,
-            0.0507
+            0.0413,
+            0.0494
           ],
           "n": 10000
         },
         "6": {
-          "rate": 0.0404,
+          "rate": 0.0382,
           "ci95": [
-            0.0367,
-            0.0444
+            0.0346,
+            0.0421
           ],
           "n": 10000
         },
         "7": {
-          "rate": 0.0478,
+          "rate": 0.042,
           "ci95": [
-            0.0438,
-            0.0522
+            0.0382,
+            0.0461
           ],
           "n": 10000
         },
         "8": {
-          "rate": 0.0591,
+          "rate": 0.0497,
           "ci95": [
-            0.0546,
-            0.0639
+            0.0456,
+            0.0541
           ],
           "n": 10000
         },
         "9": {
-          "rate": 0.0723,
+          "rate": 0.059,
           "ci95": [
-            0.0674,
-            0.0775
+            0.0545,
+            0.0638
           ],
           "n": 10000
         },
         "10": {
-          "rate": 0.0627,
+          "rate": 0.0473,
           "ci95": [
-            0.0581,
-            0.0676
+            0.0433,
+            0.0516
           ],
           "n": 10000
         }
       },
       "two_in_a_row": {
-        "rate": 0.1671,
+        "rate": 0.154,
         "ci95": [
-          0.1599,
-          0.1745
+          0.1471,
+          0.1612
         ],
         "n": 10000
       },
       "fleet": "worse than any tracked deck",
       "from_turn": 2,
       "cause": {
-        "stall_turns": 7464,
-        "hand_empty": 1531,
-        "mana_short": 5933
+        "stall_turns": 6981,
+        "hand_empty": 1130,
+        "mana_short": 5851
       },
       "late": {
         "from_turn": 7,
-        "stall_turns": 2419,
-        "hand_empty": 1439,
-        "mana_short": 980,
+        "stall_turns": 1980,
+        "hand_empty": 1050,
+        "mana_short": 930,
         "stall_rate": {
-          "rate": 0.0605,
+          "rate": 0.0495,
           "ci95": [
-            0.0582,
-            0.0629
+            0.0474,
+            0.0517
           ],
           "n": 40000
         },
         "vs_floor": {
           "from_turn": 6,
-          "floor_rate": 0.0404,
-          "diff": 0.0201,
+          "floor_rate": 0.0382,
+          "diff": 0.0113,
           "ci95": [
-            0.0154,
-            0.0245
+            0.0068,
+            0.0155
           ],
           "excludes_zero": true
         },
         "hand_size": {
           "7": {
-            "rate": 4.2061,
+            "rate": 4.2834,
             "ci95": [
-              4.1616,
-              4.2506
+              4.2393,
+              4.3275
             ],
-            "sd": 2.2724,
+            "sd": 2.2518,
             "n": 10000
           },
           "8": {
-            "rate": 4.2912,
+            "rate": 4.4109,
             "ci95": [
-              4.2389,
-              4.3435
+              4.3593,
+              4.4625
             ],
-            "sd": 2.6686,
+            "sd": 2.6348,
             "n": 10000
           },
           "9": {
-            "rate": 4.4131,
+            "rate": 4.5737,
             "ci95": [
-              4.3525,
-              4.4737
+              4.5139,
+              4.6335
             ],
-            "sd": 3.0915,
+            "sd": 3.0505,
             "n": 10000
           },
           "10": {
-            "rate": 4.9545,
+            "rate": 5.1611,
             "ci95": [
-              4.8768,
-              5.0322
+              5.0843,
+              5.2379
             ],
-            "sd": 3.9623,
+            "sd": 3.9167,
             "n": 10000
           }
         },
@@ -11275,14 +11273,14 @@
     },
     "mana": {
       "missed_land_drop_by_five": {
-        "rate": 0.4588,
+        "rate": 0.458,
         "ci95": [
-          0.4491,
-          0.4686
+          0.4483,
+          0.4678
         ],
         "n": 10000
       },
-      "missed_land_drop_rate": 0.2742,
+      "missed_land_drop_rate": 0.2695,
       "mulliganed": {
         "rate": 0.2306,
         "ci95": [
@@ -11296,16 +11294,16 @@
         "2": 2.147,
         "3": 3.222,
         "4": 4.033,
-        "5": 4.739,
-        "6": 5.381,
-        "7": 5.998,
-        "8": 6.655,
-        "9": 7.33,
-        "10": 8.042
+        "5": 4.741,
+        "6": 5.386,
+        "7": 6.007,
+        "8": 6.673,
+        "9": 7.353,
+        "10": 8.083
       },
       "fleet": "above the fleet median",
       "correlated": "missed-drop-by-five, the all-turn drop rate and the mulligan rate move together across the fleet (r = +0.96 to +0.99): they are one measurement seen three ways, all driven by land count. Read them as one signal.",
-      "mana_stdev_turn_five": 1.1159
+      "mana_stdev_turn_five": 1.1162
     },
     "decklist_sha256": "950e63a1ae0f35f953af09b6c4b1ab7059a24824194880516eec9758c4cb5f75"
   },
@@ -11577,7 +11575,7 @@
           "source": "goldfish_metrics.json"
         },
         "commander_mean_turn": {
-          "value": 6.261,
+          "value": 6.259,
           "tier": "data",
           "weight": "body",
           "definition": "mean turn the commander is first cast",
@@ -11633,7 +11631,7 @@
           "source": "goldfish_metrics.json"
         },
         "target:A life-gain-to-loss converter drawn (the bracket-3 win-con: every life you gain costs the table)": {
-          "value": 45,
+          "value": 46,
           "tier": "data",
           "weight": "body",
           "definition": "share of games assembling 'A life-gain-to-loss converter drawn (the bracket-3 win-con: every life you gain costs the table)' by turn six",
@@ -11641,7 +11639,7 @@
           "source": "goldfish_metrics.json"
         },
         "target:A draw engine drawn": {
-          "value": 71,
+          "value": 72,
           "tier": "data",
           "weight": "body",
           "definition": "share of games assembling 'A draw engine drawn' by turn six",
@@ -11766,15 +11764,15 @@
         "mana_by_turn": {
           "value": {
             "1": 0.998,
-            "10": 8.021,
+            "10": 8.061,
             "2": 2.146,
             "3": 3.216,
             "4": 4.025,
-            "5": 4.729,
-            "6": 5.374,
-            "7": 5.994,
-            "8": 6.641,
-            "9": 7.316
+            "5": 4.731,
+            "6": 5.378,
+            "7": 6.003,
+            "8": 6.656,
+            "9": 7.34
           },
           "tier": "data",
           "weight": "detail",
@@ -11785,15 +11783,15 @@
         "land_drops_by_turn": {
           "value": {
             "1": 0.998,
-            "10": 0.626,
+            "10": 0.645,
             "2": 0.994,
             "3": 0.889,
             "4": 0.763,
-            "5": 0.662,
-            "6": 0.598,
-            "7": 0.57,
-            "8": 0.576,
-            "9": 0.595
+            "5": 0.663,
+            "6": 0.6,
+            "7": 0.575,
+            "8": 0.584,
+            "9": 0.607
           },
           "tier": "data",
           "weight": "detail",
@@ -11804,15 +11802,15 @@
         "bodies_by_turn": {
           "value": {
             "1": 0.232,
-            "10": 8.774,
+            "10": 8.946,
             "2": 1.111,
             "3": 2.189,
             "4": 2.624,
             "5": 3.137,
-            "6": 3.463,
-            "7": 4.284,
-            "8": 5.271,
-            "9": 6.449
+            "6": 3.466,
+            "7": 4.294,
+            "8": 5.312,
+            "9": 6.545
           },
           "tier": "data",
           "weight": "detail",
@@ -11838,13 +11836,13 @@
         },
         "kill_distribution": {
           "value": {
-            "10": 1314,
+            "10": 1313,
             "4": 1,
             "5": 118,
-            "6": 876,
-            "7": 2353,
-            "8": 2282,
-            "9": 1460
+            "6": 875,
+            "7": 2358,
+            "8": 2291,
+            "9": 1481
           },
           "tier": "data",
           "weight": "detail",
@@ -11860,7 +11858,7 @@
   "goldfish": {
     "seed": 42,
     "iterations": 10000,
-    "commander_mean_cast_turn": 6.261,
+    "commander_mean_cast_turn": 6.259,
     "commander_cast_by_turn_6_pct": 60,
     "targets": [
       {
@@ -11889,11 +11887,11 @@
       },
       {
         "label": "A life-gain-to-loss converter drawn (the bracket-3 win-con: every life you gain costs the table)",
-        "by_turn_6_pct": 45
+        "by_turn_6_pct": 46
       },
       {
         "label": "A draw engine drawn",
-        "by_turn_6_pct": 71
+        "by_turn_6_pct": 72
       },
       {
         "label": "Consolidate — fodder into one big threat (Vish Kal, Kalitas, Edgar, Elenda, Yahenni)",
@@ -11921,20 +11919,20 @@
       }
     ],
     "combat": {
-      "mean_kill_turn": 7.955,
+      "mean_kill_turn": 7.957,
       "median_kill_turn": 8,
       "kill_by_turn_6_pct": 10,
       "kill_by_turn_8_pct": 56,
       "max_turn": 10,
       "no_kill_by_max_turn_pct": 16,
       "kill_turn_histogram": {
-        "10": 1314,
+        "10": 1313,
         "4": 1,
         "5": 118,
-        "6": 876,
-        "7": 2353,
-        "8": 2282,
-        "9": 1460
+        "6": 875,
+        "7": 2358,
+        "8": 2291,
+        "9": 1481
       }
     }
   },
@@ -12338,7 +12336,7 @@
     ]
   },
   "next": [
-    "measured under an older simulator: goldfish, mana, benchmark — the figures were right when taken; `manamap pilot regen --slug edgar-vampires` re-reads them when you want, never on its own",
+    "1 artifact(s) fail their own gate (CONTEXT.md) — `deck-status edgar-vampires` names them; fix before anything else reads them",
     "1 logged game(s) not yet debriefed (007) — `/debrief edgar-vampires`",
     "open questions routed: diagnose ×11, goldfish ×5, parser ×1, research-strategy ×7, resolve-stack ×7"
   ],
