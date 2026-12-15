@@ -91,7 +91,7 @@
       "LIFE LOSS ON ARRIVAL COUNTS AS DAMAGE. 'Each opponent loses 1 life' (Corpse Knight) and 'deals 1 damage to each opponent' (Impact Tremors) are the same event, the same cadence and the same number against one opponent at 40 life, and only the second was priced until 2026-08-28. They are NOT the same in the rules — lifelink, damage prevention and 'whenever an opponent loses life' all separate them — and this model has none of those. Nine corpus cards read through this channel, plus Mirkwood Bats through a token-creation channel of its own.",
       "DEATH-TRIGGERED DRAIN FIRES ONLY ON THE DEATHS THIS MODEL PRODUCES. Blood Artist, Cruel Celebrant, Zulaport Cutthroat, Bastion of Remembrance, Vraan and Vein Ripper key on a creature DYING, and a death happens here in three places and nowhere else: a free sacrifice outlet converting tokens (`model_sacrifice`), a one-turn copy leaving at the end step, and the per-turn rate read off a Forge run (`model_deaths`). No blockers and no removal, so a deck with neither channel on has no deaths and the contribution is ABSENT, not zero; a deck whose kill runs through them is understated by however much that line is worth. `simulate` against a real pod is where that number lives."
     ],
-    "model_version": "4055420810d1",
+    "model_version": "00045fd5347f",
     "restricted_mana_counted_as_free": [
       "Delighted Halfling (1)",
       "Ixalli's Lorekeeper (1)"
@@ -128,45 +128,45 @@
         "3": 0.0,
         "4": 0.003,
         "5": 0.049,
-        "6": 0.251,
-        "7": 0.592,
-        "8": 0.842,
+        "6": 0.252,
+        "7": 0.593,
+        "8": 0.843,
         "9": 0.939
       },
       "kill_turn_histogram": {
         "10": 351,
         "4": 33,
-        "5": 459,
-        "6": 2015,
-        "7": 3413,
-        "8": 2503,
-        "9": 966
+        "5": 461,
+        "6": 2023,
+        "7": 3408,
+        "8": 2501,
+        "9": 965
       },
       "mean_board_power_by_turn": {
         "1": 0.0,
-        "10": 109.833,
-        "2": 0.22,
-        "3": 1.512,
-        "4": 5.245,
-        "5": 12.677,
-        "6": 23.842,
-        "7": 38.532,
-        "8": 57.093,
-        "9": 80.327
+        "10": 109.918,
+        "2": 0.219,
+        "3": 1.514,
+        "4": 5.254,
+        "5": 12.702,
+        "6": 23.879,
+        "7": 38.588,
+        "8": 57.158,
+        "9": 80.395
       },
       "mean_damage_by_turn": {
         "1": 0.0,
-        "10": 167.764,
-        "2": 0.073,
+        "10": 167.939,
+        "2": 0.074,
         "3": 0.511,
-        "4": 2.858,
-        "5": 8.721,
-        "6": 19.567,
-        "7": 36.225,
-        "8": 63.415,
-        "9": 103.373
+        "4": 2.864,
+        "5": 8.735,
+        "6": 19.599,
+        "7": 36.276,
+        "8": 63.477,
+        "9": 103.451
       },
-      "mean_kill_turn": 7.252,
+      "mean_kill_turn": 7.25,
       "mean_poison_by_turn": {
         "1": 0.0,
         "10": 0.0,
@@ -185,25 +185,25 @@
     "commander": {
       "cast_by_turn_6_rate": 0.621,
       "cast_turn_histogram": {
-        "10": 325,
+        "10": 323,
         "3": 261,
-        "4": 1227,
+        "4": 1233,
         "5": 2375,
-        "6": 2342,
-        "7": 1630,
-        "8": 945,
-        "9": 529,
+        "6": 2340,
+        "7": 1635,
+        "8": 939,
+        "9": 528,
         "not_by_max_turn": 366
       },
-      "mean_cast_turn": 6.083,
+      "mean_cast_turn": 6.079,
       "median_cast_turn": 6
     },
     "commander_reveal": {
       "ceiling_note": "this model has no blockers; the rate is Forge's, not this model's",
       "declared": true,
-      "games_it_fired": 9427,
-      "mean_bodies": 5.646,
-      "mean_fired": 3.314,
+      "games_it_fired": 9428,
+      "mean_bodies": 5.65,
+      "mean_fired": 3.317,
       "rate": {
         "connects_per_attack": 0.7,
         "source": "sim/sythis-enchantress-vs-jarad-graveyard-vs-abaddon-n40-432faa65 (V3, 40 games): Gishath assigned to attack 60 times, the reveal trigger resolved 42 times = 0.70 per attack, read 2026-09-11 from the logs' `Combat: … assigned … to attack` and `Resolve Stack: Whenever Gishath` lines",
@@ -214,19 +214,19 @@
       "basis": "a hit is cast without paying through the resolution a paid cast of it gets (ritual, draw, discover, storm, pump, body); anything else goes to hand (discover) or the bottom (cascade) — see MODEL_ASSUMPTIONS",
       "depth_guard_hits": 0,
       "depth_limit": 8,
-      "games_with_a_free_cast": 7337,
+      "games_with_a_free_cast": 7344,
       "max_depth": 3,
       "mean_cascades": 0.0,
-      "mean_discover_to_hand": 1.222,
-      "mean_free_casts": 1.985
+      "mean_discover_to_hand": 1.223,
+      "mean_free_casts": 1.987
     },
     "interaction_castable_by_turn": {
       "1": 0.105,
       "10": 0.745,
       "2": 0.171,
       "3": 0.195,
-      "4": 0.223,
-      "5": 0.255,
+      "4": 0.222,
+      "5": 0.254,
       "6": 0.332,
       "7": 0.439,
       "8": 0.553,
@@ -253,45 +253,45 @@
       "4": 0.76,
       "5": 0.641,
       "6": 0.577,
-      "7": 0.576,
+      "7": 0.577,
       "8": 0.619,
       "9": 0.664
     },
     "mean_available_mana_by_turn": {
       "1": 0.999,
-      "10": 17.851,
+      "10": 17.855,
       "2": 2.335,
-      "3": 3.907,
+      "3": 3.908,
       "4": 5.43,
       "5": 6.884,
-      "6": 8.355,
-      "7": 10.007,
-      "8": 11.991,
-      "9": 14.536
+      "6": 8.356,
+      "7": 10.009,
+      "8": 11.993,
+      "9": 14.539
     },
     "mean_bodies_by_turn": {
       "1": 0.0,
-      "10": 15.694,
+      "10": 15.706,
       "2": 0.147,
       "3": 0.457,
       "4": 0.969,
-      "5": 1.809,
-      "6": 3.328,
-      "7": 5.569,
-      "8": 8.376,
-      "9": 11.815
+      "5": 1.811,
+      "6": 3.333,
+      "7": 5.576,
+      "8": 8.385,
+      "9": 11.827
     },
     "mean_extra_cards_drawn_by_turn": {
       "1": 0.0,
-      "10": 13.526,
+      "10": 13.538,
       "2": 0.0,
       "3": 0.007,
       "4": 0.109,
-      "5": 0.538,
-      "6": 1.531,
-      "7": 3.195,
-      "8": 5.714,
-      "9": 9.124
+      "5": 0.54,
+      "6": 1.534,
+      "7": 3.198,
+      "8": 5.718,
+      "9": 9.136
     },
     "opening_hand": {
       "first_seven_land_histogram": {
@@ -341,8 +341,8 @@
         "by_turn_6_rate": 0.694,
         "by_turn_6_rate_assisted": 0.752,
         "label": "Dinosaur payoff drawn (per-dino trigger engine)",
-        "mean_turn": 3.977,
-        "mean_turn_assisted": 3.782
+        "mean_turn": 3.975,
+        "mean_turn_assisted": 3.781
       },
       {
         "assembled_rate": 0.957,
@@ -350,8 +350,8 @@
         "by_turn_6_rate": 0.73,
         "by_turn_6_rate_assisted": 0.788,
         "label": "The Gishath connection kit (haste or evasion for the 7/6)",
-        "mean_turn": 3.729,
-        "mean_turn_assisted": 3.518
+        "mean_turn": 3.731,
+        "mean_turn_assisted": 3.52
       },
       {
         "assembled_rate": 0.861,
@@ -366,7 +366,7 @@
     "treasure": {
       "engine_online_rate_by_turn": {
         "1": 0.0,
-        "10": 0.407,
+        "10": 0.408,
         "2": 0.0,
         "3": 0.0,
         "4": 0.005,
@@ -378,13 +378,13 @@
       },
       "mean_treasures_in_hoard_by_turn": {
         "1": 0.0,
-        "10": 0.761,
+        "10": 0.762,
         "2": 0.0,
         "3": 0.0,
         "4": 0.003,
         "5": 0.02,
         "6": 0.064,
-        "7": 0.148,
+        "7": 0.149,
         "8": 0.288,
         "9": 0.492
       }
