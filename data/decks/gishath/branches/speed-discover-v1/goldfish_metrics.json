@@ -17,7 +17,7 @@
     "commander": "Gishath, Sun's Avatar",
     "commander_cmc": 8,
     "deck": "gishath",
-    "decklist_sha256": "391543ad07a737cdb4028e25481b07211329d072cf73d8c420014cb9315f9197",
+    "decklist_sha256": "972a02d61994bf5b0f9e0592a145f7c97f8a646ab36c7b6e25da470df18a9fe1",
     "interaction_suite_counted": [
       "Akroma's Will",
       "Aura Shards",
@@ -104,7 +104,7 @@
     "clock": {
       "basis": "shares of ALL games, summing to the kill rate by turn 10. A life kill is 'combat' when the attacks dealt at least as much as everything else by the kill turn, else 'noncombat'; combo, approach, trisk and poison are their own clocks. Combat here is into an empty board.",
       "kill_source_by_turn_10": {
-        "combat": 0.973
+        "combat": 0.976
       },
       "mean_noncombat_life_by_turn": {
         "1": 0.0,
@@ -123,50 +123,50 @@
       "kill_by_poison_rate": 0.0,
       "kill_by_turn_rate": {
         "1": 0.0,
-        "10": 0.973,
+        "10": 0.976,
         "2": 0.0,
         "3": 0.0,
         "4": 0.002,
-        "5": 0.045,
-        "6": 0.247,
+        "5": 0.042,
+        "6": 0.234,
         "7": 0.586,
-        "8": 0.837,
-        "9": 0.937
+        "8": 0.84,
+        "9": 0.94
       },
       "kill_turn_histogram": {
-        "10": 359,
-        "4": 23,
-        "5": 423,
-        "6": 2026,
-        "7": 3387,
-        "8": 2511,
-        "9": 1000
+        "10": 365,
+        "4": 24,
+        "5": 399,
+        "6": 1918,
+        "7": 3517,
+        "8": 2541,
+        "9": 998
       },
       "mean_board_power_by_turn": {
         "1": 0.0,
-        "10": 118.252,
-        "2": 0.203,
-        "3": 1.468,
-        "4": 5.159,
-        "5": 12.767,
-        "6": 24.258,
-        "7": 39.505,
-        "8": 59.231,
-        "9": 84.949
+        "10": 116.778,
+        "2": 0.193,
+        "3": 1.4,
+        "4": 4.965,
+        "5": 12.429,
+        "6": 23.88,
+        "7": 39.207,
+        "8": 58.516,
+        "9": 83.897
       },
       "mean_damage_by_turn": {
         "1": 0.0,
-        "10": 38.123,
-        "2": 0.075,
-        "3": 0.493,
-        "4": 2.741,
-        "5": 8.024,
-        "6": 16.161,
-        "7": 24.829,
-        "8": 31.74,
-        "9": 35.948
+        "10": 38.207,
+        "2": 0.068,
+        "3": 0.474,
+        "4": 2.64,
+        "5": 7.814,
+        "6": 15.843,
+        "7": 24.765,
+        "8": 31.752,
+        "9": 35.962
       },
-      "mean_kill_turn": 7.272,
+      "mean_kill_turn": 7.291,
       "mean_poison_by_turn": {
         "1": 0.0,
         "10": 0.0,
@@ -180,30 +180,30 @@
         "9": 0.0
       },
       "median_kill_turn": 7,
-      "no_kill_by_max_turn_rate": 0.027
+      "no_kill_by_max_turn_rate": 0.024
     },
     "commander": {
       "cast_by_turn_6_rate": 0.621,
       "cast_turn_histogram": {
-        "10": 303,
-        "3": 250,
-        "4": 1240,
-        "5": 2408,
-        "6": 2314,
-        "7": 1638,
-        "8": 986,
-        "9": 551,
-        "not_by_max_turn": 310
+        "10": 297,
+        "3": 242,
+        "4": 1207,
+        "5": 2375,
+        "6": 2389,
+        "7": 1677,
+        "8": 965,
+        "9": 548,
+        "not_by_max_turn": 300
       },
-      "mean_cast_turn": 6.086,
+      "mean_cast_turn": 6.095,
       "median_cast_turn": 6
     },
     "commander_reveal": {
       "ceiling_note": "this model has no blockers; the rate is Forge's, not this model's",
       "declared": true,
-      "games_it_fired": 9504,
-      "mean_bodies": 5.66,
-      "mean_fired": 3.349,
+      "games_it_fired": 9502,
+      "mean_bodies": 5.598,
+      "mean_fired": 3.328,
       "rate": {
         "connects_per_attack": 0.7,
         "source": "sim/sythis-enchantress-vs-jarad-graveyard-vs-abaddon-n40-432faa65 (V3, 40 games): Gishath assigned to attack 60 times, the reveal trigger resolved 42 times = 0.70 per attack, read 2026-09-11 from the logs' `Combat: … assigned … to attack` and `Resolve Stack: Whenever Gishath` lines",
@@ -214,179 +214,179 @@
       "basis": "a hit is cast without paying through the resolution a paid cast of it gets (ritual, draw, discover, storm, pump, body); anything else goes to hand (discover) or the bottom (cascade) — see MODEL_ASSUMPTIONS",
       "depth_guard_hits": 0,
       "depth_limit": 8,
-      "games_with_a_free_cast": 7430,
+      "games_with_a_free_cast": 7428,
       "max_depth": 3,
       "mean_cascades": 0.0,
-      "mean_discover_to_hand": 1.299,
-      "mean_free_casts": 1.97
+      "mean_discover_to_hand": 1.307,
+      "mean_free_casts": 1.957
     },
     "interaction_castable_by_turn": {
-      "1": 0.108,
-      "10": 0.749,
-      "2": 0.169,
-      "3": 0.192,
-      "4": 0.224,
-      "5": 0.258,
-      "6": 0.345,
-      "7": 0.446,
-      "8": 0.567,
-      "9": 0.657
+      "1": 0.114,
+      "10": 0.753,
+      "2": 0.156,
+      "3": 0.186,
+      "4": 0.222,
+      "5": 0.259,
+      "6": 0.326,
+      "7": 0.438,
+      "8": 0.546,
+      "9": 0.651
     },
     "interaction_in_hand_by_turn": {
       "1": 0.766,
-      "10": 0.927,
-      "2": 0.794,
+      "10": 0.923,
+      "2": 0.792,
       "3": 0.805,
-      "4": 0.806,
-      "5": 0.818,
-      "6": 0.837,
-      "7": 0.861,
-      "8": 0.885,
-      "9": 0.904
+      "4": 0.809,
+      "5": 0.816,
+      "6": 0.829,
+      "7": 0.853,
+      "8": 0.875,
+      "9": 0.896
     },
     "iterations": 10000,
     "land_drop_hit_rate_by_turn": {
       "1": 0.999,
-      "10": 0.76,
+      "10": 0.762,
       "2": 0.996,
-      "3": 0.898,
-      "4": 0.76,
+      "3": 0.896,
+      "4": 0.753,
       "5": 0.638,
       "6": 0.582,
-      "7": 0.601,
-      "8": 0.646,
-      "9": 0.706
+      "7": 0.594,
+      "8": 0.637,
+      "9": 0.71
     },
     "mean_available_mana_by_turn": {
       "1": 0.999,
-      "10": 18.954,
-      "2": 2.331,
-      "3": 3.897,
-      "4": 5.417,
-      "5": 6.871,
-      "6": 8.35,
-      "7": 10.069,
-      "8": 12.209,
-      "9": 15.03
+      "10": 18.775,
+      "2": 2.291,
+      "3": 3.868,
+      "4": 5.41,
+      "5": 6.867,
+      "6": 8.362,
+      "7": 10.071,
+      "8": 12.162,
+      "9": 14.974
     },
     "mean_bodies_by_turn": {
       "1": 0.0,
-      "10": 16.475,
-      "2": 0.145,
-      "3": 0.451,
-      "4": 0.954,
-      "5": 1.799,
-      "6": 3.348,
-      "7": 5.629,
-      "8": 8.554,
-      "9": 12.217
+      "10": 16.259,
+      "2": 0.137,
+      "3": 0.436,
+      "4": 0.929,
+      "5": 1.757,
+      "6": 3.287,
+      "7": 5.551,
+      "8": 8.475,
+      "9": 12.06
     },
     "mean_extra_cards_drawn_by_turn": {
       "1": 0.0,
-      "10": 17.553,
+      "10": 17.18,
       "2": 0.0,
-      "3": 0.009,
-      "4": 0.126,
-      "5": 0.609,
-      "6": 1.806,
-      "7": 3.849,
-      "8": 7.032,
-      "9": 11.67
+      "3": 0.006,
+      "4": 0.106,
+      "5": 0.575,
+      "6": 1.696,
+      "7": 3.717,
+      "8": 6.776,
+      "9": 11.296
     },
     "opening_hand": {
       "first_seven_land_histogram": {
-        "0": 380,
-        "1": 1611,
-        "2": 2984,
-        "3": 2911,
-        "4": 1571,
-        "5": 460,
-        "6": 80,
-        "7": 3
+        "0": 389,
+        "1": 1619,
+        "2": 3060,
+        "3": 2758,
+        "4": 1567,
+        "5": 517,
+        "6": 82,
+        "7": 8
       },
-      "keep_can_act_by_t3_rate": 0.874,
-      "keep_first_seven_rate": 0.793,
+      "keep_can_act_by_t3_rate": 0.872,
+      "keep_first_seven_rate": 0.79,
       "kept_hand_land_histogram": {
-        "0": 20,
-        "1": 73,
-        "2": 3733,
-        "3": 3616,
-        "4": 1991,
-        "5": 567
+        "0": 18,
+        "1": 66,
+        "2": 3816,
+        "3": 3491,
+        "4": 1985,
+        "5": 624
       },
-      "mean_mulligans": 0.253
+      "mean_mulligans": 0.252
     },
     "targets": [
       {
-        "assembled_rate": 0.99,
-        "assembled_rate_assisted": 0.994,
-        "by_turn_6_rate": 0.902,
-        "by_turn_6_rate_assisted": 0.923,
+        "assembled_rate": 0.992,
+        "assembled_rate_assisted": 0.995,
+        "by_turn_6_rate": 0.906,
+        "by_turn_6_rate_assisted": 0.928,
         "label": "Ramp or fixing drawn",
-        "mean_turn": 2.253,
-        "mean_turn_assisted": 2.16
+        "mean_turn": 2.221,
+        "mean_turn_assisted": 2.122
       },
       {
-        "assembled_rate": 0.864,
-        "assembled_rate_assisted": 0.919,
-        "by_turn_6_rate": 0.568,
-        "by_turn_6_rate_assisted": 0.658,
+        "assembled_rate": 0.874,
+        "assembled_rate_assisted": 0.924,
+        "by_turn_6_rate": 0.573,
+        "by_turn_6_rate_assisted": 0.666,
         "label": "Cost reducer or cheat-into-play drawn",
-        "mean_turn": 4.472,
-        "mean_turn_assisted": 4.235
+        "mean_turn": 4.467,
+        "mean_turn_assisted": 4.184
       },
       {
-        "assembled_rate": 0.937,
-        "assembled_rate_assisted": 0.958,
-        "by_turn_6_rate": 0.698,
-        "by_turn_6_rate_assisted": 0.754,
+        "assembled_rate": 0.93,
+        "assembled_rate_assisted": 0.952,
+        "by_turn_6_rate": 0.688,
+        "by_turn_6_rate_assisted": 0.75,
         "label": "Dinosaur payoff drawn (per-dino trigger engine)",
-        "mean_turn": 4.015,
-        "mean_turn_assisted": 3.815
+        "mean_turn": 3.99,
+        "mean_turn_assisted": 3.773
       },
       {
         "assembled_rate": 0.961,
-        "assembled_rate_assisted": 0.978,
-        "by_turn_6_rate": 0.734,
-        "by_turn_6_rate_assisted": 0.789,
+        "assembled_rate_assisted": 0.975,
+        "by_turn_6_rate": 0.726,
+        "by_turn_6_rate_assisted": 0.783,
         "label": "The Gishath connection kit (haste or evasion for the 7/6)",
-        "mean_turn": 3.733,
-        "mean_turn_assisted": 3.523
+        "mean_turn": 3.764,
+        "mean_turn_assisted": 3.527
       },
       {
-        "assembled_rate": 0.875,
-        "assembled_rate_assisted": 0.875,
-        "by_turn_6_rate": 0.579,
-        "by_turn_6_rate_assisted": 0.579,
+        "assembled_rate": 0.87,
+        "assembled_rate_assisted": 0.87,
+        "by_turn_6_rate": 0.566,
+        "by_turn_6_rate_assisted": 0.566,
         "label": "Protection held for the board",
-        "mean_turn": 4.435,
-        "mean_turn_assisted": 4.435
+        "mean_turn": 4.495,
+        "mean_turn_assisted": 4.495
       }
     ],
     "treasure": {
       "engine_online_rate_by_turn": {
         "1": 0.0,
-        "10": 0.419,
-        "2": 0.0,
-        "3": 0.0,
-        "4": 0.005,
-        "5": 0.025,
-        "6": 0.068,
-        "7": 0.13,
-        "8": 0.213,
-        "9": 0.309
-      },
-      "mean_treasures_in_hoard_by_turn": {
-        "1": 0.0,
-        "10": 0.702,
+        "10": 0.418,
         "2": 0.0,
         "3": 0.0,
         "4": 0.003,
-        "5": 0.018,
-        "6": 0.059,
-        "7": 0.14,
-        "8": 0.274,
-        "9": 0.452
+        "5": 0.023,
+        "6": 0.065,
+        "7": 0.127,
+        "8": 0.211,
+        "9": 0.31
+      },
+      "mean_treasures_in_hoard_by_turn": {
+        "1": 0.0,
+        "10": 0.697,
+        "2": 0.0,
+        "3": 0.0,
+        "4": 0.002,
+        "5": 0.016,
+        "6": 0.056,
+        "7": 0.134,
+        "8": 0.265,
+        "9": 0.448
       }
     }
   }
