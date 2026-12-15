@@ -438,8 +438,145 @@
       "hypothesis": "Gishath out a turn sooner: more stacking cost reducers and cheap mana raise the gate (Gishath out by T5), keeping the Dinosaur board he arrives onto.",
       "hypothesis_is_null": false,
       "stage": "dev",
-      "pile": [],
-      "verdicts": {},
+      "pile": [
+        {
+          "name": "Goblin Anarchomancer",
+          "source": "hunt:speed-v1-2026-12-15",
+          "at": "2026-12-15",
+          "why": "Best reducer in pool: RG for 2, cuts Gishath and nearly every R/G spell by 1, stacks with Caller. Unmeasured in the sweep (no gate figure), dies to any ping. Wins at fast tables; a 2-mana non-Dinosaur does little late. Not clear enough yet.",
+          "angle": "reducers",
+          "verdict": "situational",
+          "against": "Regisaur Alpha",
+          "query": "(red|green|white) spells you cast cost \\{1\\} less"
+        },
+        {
+          "name": "Kinjalli's Caller",
+          "source": "hunt:speed-v1-2026-12-15",
+          "at": "2026-12-15",
+          "why": "W for a permanent Dinosaur discount, cuts Gishath 1. Gate +0.017 vs Devil. Wins on a fast start; loses to pings/wipes and is a dead non-Dinosaur draw late, diluting the reveal. Near a tie with a 5-mana body, not clear.",
+          "angle": "reducers",
+          "verdict": "situational",
+          "against": "Regisaur Alpha",
+          "query": "Dinosaur (creature )?spells you cast cost"
+        },
+        {
+          "name": "Marauding Raptor",
+          "source": "hunt:speed-v1-2026-12-15",
+          "at": "2026-12-15",
+          "why": "Dinosaur body, creature spells cost 1 less (Gishath too); best damage of any add (-3.7). But it pings each of our entering creatures for 2, hurting Egg, Bloom Tender, Seer, Paleontologist. Wins in a big-Dinosaur-only draw, loses in a mixed one.",
+          "angle": "reducers",
+          "verdict": "situational",
+          "against": "Crested Herdcaller",
+          "query": "creature spells you cast cost \\{1\\} less"
+        },
+        {
+          "name": "Birds of Paradise",
+          "source": "hunt:speed-v1-2026-12-15",
+          "at": "2026-12-15",
+          "why": "Gate +0.023 to +0.027 across cuts, three-colour fixing. But cutting Regisaur Alpha loses 5 damage by T10, a third of the gain is gone; a non-Dinosaur dilutes the reveal. Wins vs the fast A table, loses on a board that needs bodies. Not a clear plain upgrade.",
+          "angle": "cheap-ramp",
+          "verdict": "situational",
+          "against": "Regisaur Alpha",
+          "query": "\\{T\\}: Add one mana of any color"
+        },
+        {
+          "name": "Delighted Halfling",
+          "source": "hunt:speed-v1-2026-12-15",
+          "at": "2026-12-15",
+          "why": "Gate +0.020; makes Gishath uncounterable and any colour for him. Wins at a counterspell table, otherwise a colourless dork. Same trade as Birds against a 5-mana body.",
+          "angle": "cheap-ramp",
+          "verdict": "situational",
+          "against": "Regisaur Alpha",
+          "query": "\\{T\\}: Add one mana of any color"
+        },
+        {
+          "name": "Utopia Sprawl",
+          "source": "hunt:speed-v1-2026-12-15",
+          "at": "2026-12-15",
+          "why": "Gate +0.021 [0.015,0.026], T8 lethal +0.021, level with Birds, but damage @T10 -7.2 and it swaps out Devil's hexproof for Dinosaurs. Wins where creature wipes are cast (an aura is not a creature); loses to land removal/bounce and a Forest-less hand. A tie on the gate, a cost on damage: not clear.",
+          "angle": "cheap-ramp",
+          "verdict": "situational",
+          "against": "Devil Dinosaur",
+          "query": "whenever enchanted land is tapped for mana"
+        },
+        {
+          "name": "Topiary Stomper",
+          "source": "hunt:speed-v1-2026-12-15",
+          "at": "2026-12-15",
+          "why": "Model reads ~0 (blind spot, not weak). A Dinosaur body (counts for reveal) that ramps a land and gives an extra drop; but it cannot attack or block until seven lands. Wins as ramp+reveal fodder, loses as a threat.",
+          "angle": "land-ramp",
+          "verdict": "situational",
+          "against": "Quartzwood Crasher",
+          "query": "search your library for .*land cards?.*onto the battlefield"
+        },
+        {
+          "name": "Wayward Swordtooth",
+          "source": "hunt:speed-v1-2026-12-15",
+          "at": "2026-12-15",
+          "why": "Unmeasured. A 3-mana Dinosaur (reveal fodder) with an extra land drop, but it cannot attack or block until the city's blessing. Wins in a land-heavy draw, loses as a threat vs Herdcaller's 3/3 trample.",
+          "angle": "land-ramp",
+          "verdict": "situational",
+          "against": "Crested Herdcaller",
+          "query": "you may play an additional land"
+        },
+        {
+          "name": "Llanowar Tribe",
+          "source": "hunt:speed-v1-2026-12-15",
+          "at": "2026-12-15",
+          "why": "GGG for 3 mana is fast to Gishath by T4 in a green-heavy hand; unmeasured. Wins with green sources early, strands in a three-colour draw. Not clear.",
+          "angle": "burst",
+          "verdict": "situational",
+          "against": "Regisaur Alpha",
+          "query": "add (X|that much) mana .* power"
+        }
+      ],
+      "verdicts": {
+        "Goblin Anarchomancer": {
+          "verdict": "situational",
+          "against": "Regisaur Alpha",
+          "why": "Best reducer in pool: RG for 2, cuts Gishath and nearly every R/G spell by 1, stacks with Caller. Unmeasured in the sweep (no gate figure), dies to any ping. Wins at fast tables; a 2-mana non-Dinosaur does little late. Not clear enough yet."
+        },
+        "Kinjalli's Caller": {
+          "verdict": "situational",
+          "against": "Regisaur Alpha",
+          "why": "W for a permanent Dinosaur discount, cuts Gishath 1. Gate +0.017 vs Devil. Wins on a fast start; loses to pings/wipes and is a dead non-Dinosaur draw late, diluting the reveal. Near a tie with a 5-mana body, not clear."
+        },
+        "Marauding Raptor": {
+          "verdict": "situational",
+          "against": "Crested Herdcaller",
+          "why": "Dinosaur body, creature spells cost 1 less (Gishath too); best damage of any add (-3.7). But it pings each of our entering creatures for 2, hurting Egg, Bloom Tender, Seer, Paleontologist. Wins in a big-Dinosaur-only draw, loses in a mixed one."
+        },
+        "Birds of Paradise": {
+          "verdict": "situational",
+          "against": "Regisaur Alpha",
+          "why": "Gate +0.023 to +0.027 across cuts, three-colour fixing. But cutting Regisaur Alpha loses 5 damage by T10, a third of the gain is gone; a non-Dinosaur dilutes the reveal. Wins vs the fast A table, loses on a board that needs bodies. Not a clear plain upgrade."
+        },
+        "Delighted Halfling": {
+          "verdict": "situational",
+          "against": "Regisaur Alpha",
+          "why": "Gate +0.020; makes Gishath uncounterable and any colour for him. Wins at a counterspell table, otherwise a colourless dork. Same trade as Birds against a 5-mana body."
+        },
+        "Utopia Sprawl": {
+          "verdict": "situational",
+          "against": "Devil Dinosaur",
+          "why": "Gate +0.021 [0.015,0.026], T8 lethal +0.021, level with Birds, but damage @T10 -7.2 and it swaps out Devil's hexproof for Dinosaurs. Wins where creature wipes are cast (an aura is not a creature); loses to land removal/bounce and a Forest-less hand. A tie on the gate, a cost on damage: not clear."
+        },
+        "Topiary Stomper": {
+          "verdict": "situational",
+          "against": "Quartzwood Crasher",
+          "why": "Model reads ~0 (blind spot, not weak). A Dinosaur body (counts for reveal) that ramps a land and gives an extra drop; but it cannot attack or block until seven lands. Wins as ramp+reveal fodder, loses as a threat."
+        },
+        "Wayward Swordtooth": {
+          "verdict": "situational",
+          "against": "Crested Herdcaller",
+          "why": "Unmeasured. A 3-mana Dinosaur (reveal fodder) with an extra land drop, but it cannot attack or block until the city's blessing. Wins in a land-heavy draw, loses as a threat vs Herdcaller's 3/3 trample."
+        },
+        "Llanowar Tribe": {
+          "verdict": "situational",
+          "against": "Regisaur Alpha",
+          "why": "GGG for 3 mana is fast to Gishath by T4 in a green-heavy hand; unmeasured. Wins with green sources early, strands in a three-colour draw. Not clear."
+        }
+      },
       "overrides": [],
       "open_slots": []
     },
