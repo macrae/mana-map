@@ -468,8 +468,190 @@
       "hypothesis": "Meren's creature curve caps her end step: experience runs ahead of the graveyard (median 5 at T7, 8 at T8) while 44% of her returns by T8 are 2-drops and only 5% are 4-5 drops (6 creatures at 4-5 MV), and 48% of returns leave 3+ counters unused. Moving several slots from the 1-3 MV band into 4-5 MV creatures that pay on entering or dying lifts what she returns and what it does, while enough cheap bodies stay to clear the gate (3 bodies by T5). Tested as packages against the whole deck. Keeps and yard fill are never cut.",
       "hypothesis_is_null": false,
       "stage": "dev",
-      "pile": [],
-      "verdicts": {},
+      "pile": [
+        {
+          "name": "Ravenous Chupacabra",
+          "source": "hunt:curve-v1-2026-12-14",
+          "at": "2026-12-14",
+          "why": "MV4 body that kills a creature on entering; Meren returns it with 4 counters for a fresh kill each time. Enter value on a mid body is the hypothesis. Cutthroat is a plain MV2 drain body. Costs one cheap body for the gate.",
+          "angle": "curve-v1-four",
+          "verdict": "better",
+          "against": "Zulaport Cutthroat",
+          "query": "hunt:curve-v1"
+        },
+        {
+          "name": "Shriekmaw",
+          "source": "hunt:curve-v1-2026-12-14",
+          "at": "2026-12-14",
+          "why": "MV5 removal body, evoke for 2 when the curve needs it, a Meren return at 5 counters kills again. Enter value on a big body, not a plain cheap one; evoke keeps it playable early.",
+          "angle": "curve-v1-five",
+          "verdict": "better",
+          "against": "Pawn of Ulamog",
+          "query": "hunt:curve-v1"
+        },
+        {
+          "name": "Thragtusk",
+          "source": "hunt:curve-v1-2026-12-14",
+          "at": "2026-12-14",
+          "why": "MV5 that gains 5 on entering and leaves a 3/3 on dying: exactly 'something on entering AND dying'. Meren returns it for 5 life and a body each cycle. Grub is a plain cheap body.",
+          "angle": "curve-v1-five",
+          "verdict": "better",
+          "against": "Wriggling Grub",
+          "query": "hunt:curve-v1"
+        },
+        {
+          "name": "Junji, the Midnight Sky",
+          "source": "hunt:curve-v1-2026-12-14",
+          "at": "2026-12-14",
+          "why": "MV5 flying menace body whose death reanimates a creature or strips cards. Dying is the deck's engine (altars, Meren), so it feeds the engine; spends spare counters. Replaces a plain cheap body.",
+          "angle": "curve-v1-five",
+          "verdict": "better",
+          "against": "Fell Stinger",
+          "query": "hunt:curve-v1"
+        },
+        {
+          "name": "Solemn Simulacrum",
+          "source": "hunt:curve-v1-2026-12-14",
+          "at": "2026-12-14",
+          "why": "Enters and dies for value at MV4, but STE is cheaper ramp that protects the T5 gate. Better only if the pilot accepts a slower start for a bigger return; worse where gate speed is the point.",
+          "angle": "curve-v1-four",
+          "verdict": "situational",
+          "against": "Sakura-Tribe Elder",
+          "query": "hunt:curve-v1"
+        },
+        {
+          "name": "Graveshifter",
+          "source": "hunt:curve-v1-2026-12-14",
+          "at": "2026-12-14",
+          "why": "MV4 body whose entry returns a creature to hand; uses spare counters when the yard has fodder. Skeleton is a repeatable cheap sac body that the gate counts. Wins in a package that adds fodder, loses alone.",
+          "angle": "curve-v1-four",
+          "verdict": "situational",
+          "against": "Reassembling Skeleton",
+          "query": "hunt:curve-v1"
+        },
+        {
+          "name": "Gonti, Lord of Luxury",
+          "source": "hunt:curve-v1-2026-12-14",
+          "at": "2026-12-14",
+          "why": "MV4 deathtouch with an enter steal-and-cast; fine at a table with real libraries, quiet when the board is the game. No dying value. Not clear for the curve job.",
+          "angle": "curve-v1-four",
+          "verdict": "situational",
+          "against": "Woe Strider",
+          "query": "hunt:curve-v1"
+        },
+        {
+          "name": "Sidisi, Undead Vizier",
+          "source": "hunt:curve-v1-2026-12-14",
+          "at": "2026-12-14",
+          "why": "MV5 deathtouch, exploit tutors; with altars it is a free tutor, otherwise it eats a body. Wins with sac outlets out, loses when bodies are scarce.",
+          "angle": "curve-v1-five",
+          "verdict": "situational",
+          "against": "Fell Stinger",
+          "query": "hunt:curve-v1"
+        },
+        {
+          "name": "Priest of the Blood Rite",
+          "source": "hunt:curve-v1-2026-12-14",
+          "at": "2026-12-14",
+          "why": "MV5 enters with a 5/5 Demon flyer, so two bodies, and loses you life each upkeep. Two bodies protect the gate in a package. Life loss costs against a faster table.",
+          "angle": "curve-v1-five",
+          "verdict": "situational",
+          "against": "Zulaport Cutthroat",
+          "query": "hunt:curve-v1"
+        },
+        {
+          "name": "Cavalier of Thorns",
+          "source": "hunt:curve-v1-2026-12-14",
+          "at": "2026-12-14",
+          "why": "MV5 5/6 reach that, dying, puts a card from the yard on the library top. Large body; nothing on entering that uses counters. Good where bodies get blocked, slow at the T5 gate.",
+          "angle": "curve-v1-five",
+          "verdict": "situational",
+          "against": "Pawn of Ulamog",
+          "query": "hunt:curve-v1"
+        },
+        {
+          "name": "Vampire Sovereign",
+          "source": "hunt:curve-v1-2026-12-14",
+          "at": "2026-12-14",
+          "why": "MV5 flyer with a 3-point drain on entering. A big body with an enter effect, but only drain, nothing on dying. Wins against a B-table clock, little in a pure curve.",
+          "angle": "curve-v1-five",
+          "verdict": "situational",
+          "against": "Zulaport Cutthroat",
+          "query": "hunt:curve-v1"
+        },
+        {
+          "name": "Carrier Thrall",
+          "source": "hunt:curve-v1-2026-12-14",
+          "at": "2026-12-14",
+          "why": "MV3 dies to a 1/1 scion, two bodies and a mana. Protects the gate and feeds altars. Wins in a package, a small gain alone.",
+          "angle": "curve-v1-cheap",
+          "verdict": "situational",
+          "against": "Wriggling Grub",
+          "query": "hunt:curve-v1"
+        }
+      ],
+      "verdicts": {
+        "Ravenous Chupacabra": {
+          "verdict": "better",
+          "against": "Zulaport Cutthroat",
+          "why": "MV4 body that kills a creature on entering; Meren returns it with 4 counters for a fresh kill each time. Enter value on a mid body is the hypothesis. Cutthroat is a plain MV2 drain body. Costs one cheap body for the gate."
+        },
+        "Shriekmaw": {
+          "verdict": "better",
+          "against": "Pawn of Ulamog",
+          "why": "MV5 removal body, evoke for 2 when the curve needs it, a Meren return at 5 counters kills again. Enter value on a big body, not a plain cheap one; evoke keeps it playable early."
+        },
+        "Thragtusk": {
+          "verdict": "better",
+          "against": "Wriggling Grub",
+          "why": "MV5 that gains 5 on entering and leaves a 3/3 on dying: exactly 'something on entering AND dying'. Meren returns it for 5 life and a body each cycle. Grub is a plain cheap body."
+        },
+        "Junji, the Midnight Sky": {
+          "verdict": "better",
+          "against": "Fell Stinger",
+          "why": "MV5 flying menace body whose death reanimates a creature or strips cards. Dying is the deck's engine (altars, Meren), so it feeds the engine; spends spare counters. Replaces a plain cheap body."
+        },
+        "Solemn Simulacrum": {
+          "verdict": "situational",
+          "against": "Sakura-Tribe Elder",
+          "why": "Enters and dies for value at MV4, but STE is cheaper ramp that protects the T5 gate. Better only if the pilot accepts a slower start for a bigger return; worse where gate speed is the point."
+        },
+        "Graveshifter": {
+          "verdict": "situational",
+          "against": "Reassembling Skeleton",
+          "why": "MV4 body whose entry returns a creature to hand; uses spare counters when the yard has fodder. Skeleton is a repeatable cheap sac body that the gate counts. Wins in a package that adds fodder, loses alone."
+        },
+        "Gonti, Lord of Luxury": {
+          "verdict": "situational",
+          "against": "Woe Strider",
+          "why": "MV4 deathtouch with an enter steal-and-cast; fine at a table with real libraries, quiet when the board is the game. No dying value. Not clear for the curve job."
+        },
+        "Sidisi, Undead Vizier": {
+          "verdict": "situational",
+          "against": "Fell Stinger",
+          "why": "MV5 deathtouch, exploit tutors; with altars it is a free tutor, otherwise it eats a body. Wins with sac outlets out, loses when bodies are scarce."
+        },
+        "Priest of the Blood Rite": {
+          "verdict": "situational",
+          "against": "Zulaport Cutthroat",
+          "why": "MV5 enters with a 5/5 Demon flyer, so two bodies, and loses you life each upkeep. Two bodies protect the gate in a package. Life loss costs against a faster table."
+        },
+        "Cavalier of Thorns": {
+          "verdict": "situational",
+          "against": "Pawn of Ulamog",
+          "why": "MV5 5/6 reach that, dying, puts a card from the yard on the library top. Large body; nothing on entering that uses counters. Good where bodies get blocked, slow at the T5 gate."
+        },
+        "Vampire Sovereign": {
+          "verdict": "situational",
+          "against": "Zulaport Cutthroat",
+          "why": "MV5 flyer with a 3-point drain on entering. A big body with an enter effect, but only drain, nothing on dying. Wins against a B-table clock, little in a pure curve."
+        },
+        "Carrier Thrall": {
+          "verdict": "situational",
+          "against": "Wriggling Grub",
+          "why": "MV3 dies to a 1/1 scion, two bodies and a mana. Protects the gate and feeds altars. Wins in a package, a small gain alone."
+        }
+      },
       "overrides": [],
       "open_slots": [],
       "study": {
