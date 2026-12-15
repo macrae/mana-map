@@ -11,6 +11,99 @@
  "kind": "package",
  "hypothesis": "More discover, and discover that Gishath's reveal fires, turns each connect and each turn into free spells: more cards gained and a bigger board by T8 without slowing the gate (Gishath out by T5).",
  "stage": "dev",
- "pile": [],
- "open_slots": []
+ "pile": [
+  {
+   "name": "Tribute to the World Tree",
+   "source": "hunt:discover-v2-2026-12-15",
+   "at": "2026-12-15",
+   "why": "Draws on every 3+-power creature entering, so every Dinosaur Gishath reveals pays a card. G8 +2.03, L8 +0.013, D10 +14.9 vs Devil: by far the largest read in the pool. GGG in three colours is the cost; Rydia is a non-Dinosaur spell.",
+   "angle": "payoffs",
+   "verdict": "better",
+   "against": "Rydia's Return",
+   "query": "Whenever a (Dinosaur|creature) you control enters"
+  },
+  {
+   "name": "Descendants' Path",
+   "source": "hunt:discover-v2-2026-12-15",
+   "at": "2026-12-15",
+   "why": "Invisible to the goldfish, so no read. Each upkeep a free creature sharing a type from the top; this deck is creature-dense and Dinosaur-heavy, so a steady engine. Needs a creature out, no burst; best as a package with Tribute.",
+   "angle": "engines",
+   "verdict": "situational",
+   "against": "Rydia's Return",
+   "query": "cast .* without paying"
+  },
+  {
+   "name": "Etali's Favor",
+   "source": "hunt:discover-v2-2026-12-15",
+   "at": "2026-12-15",
+   "why": "Invisible. 3 mana: discover 3 on cast plus trample on a creature, helping Gishath connect. A free spell for 3 is good, but the aura risks a blowout and the pilot wants creatures. Wins at a quiet table, loses to removal.",
+   "angle": "spells",
+   "verdict": "situational",
+   "against": "Rydia's Return",
+   "query": "\\bdiscover\\b"
+  },
+  {
+   "name": "Sunbird's Invocation",
+   "source": "hunt:discover-v2-2026-12-15",
+   "at": "2026-12-15",
+   "why": "Invisible. 6 mana; every spell cast from hand reveals X cards and casts one free. Strong once down but slow and a tempo loss against the gate; not clearly better than a cheap card.",
+   "angle": "engines",
+   "verdict": "situational",
+   "against": "Rydia's Return",
+   "query": "cast a spell from anywhere other than your hand"
+  },
+  {
+   "name": "Contest of Claws",
+   "source": "hunt:discover-v2-2026-12-15",
+   "at": "2026-12-15",
+   "why": "Dark. Fight removal with a variable discover on top; a two-for-one when a big Dinosaur fights. Wins when a creature is out and there is a target; dead without a creature.",
+   "angle": "spells",
+   "verdict": "situational",
+   "against": "Rydia's Return",
+   "query": "Discover \\d"
+  },
+  {
+   "name": "Hit the Mother Lode",
+   "source": "hunt:discover-v2-2026-12-15",
+   "at": "2026-12-15",
+   "why": "Dark. 7 mana for discover 10 plus treasures is large when cast late, but competes with the gate and finishers at 7. Wins late at a slow table, loses to tempo.",
+   "angle": "spells",
+   "verdict": "situational",
+   "against": "Rydia's Return",
+   "query": "Discover \\d"
+  }
+ ],
+ "open_slots": [],
+ "verdicts": {
+  "Tribute to the World Tree": {
+   "verdict": "better",
+   "against": "Rydia's Return",
+   "why": "Draws on every 3+-power creature entering, so every Dinosaur Gishath reveals pays a card. G8 +2.03, L8 +0.013, D10 +14.9 vs Devil: by far the largest read in the pool. GGG in three colours is the cost; Rydia is a non-Dinosaur spell."
+  },
+  "Descendants' Path": {
+   "verdict": "situational",
+   "against": "Rydia's Return",
+   "why": "Invisible to the goldfish, so no read. Each upkeep a free creature sharing a type from the top; this deck is creature-dense and Dinosaur-heavy, so a steady engine. Needs a creature out, no burst; best as a package with Tribute."
+  },
+  "Etali's Favor": {
+   "verdict": "situational",
+   "against": "Rydia's Return",
+   "why": "Invisible. 3 mana: discover 3 on cast plus trample on a creature, helping Gishath connect. A free spell for 3 is good, but the aura risks a blowout and the pilot wants creatures. Wins at a quiet table, loses to removal."
+  },
+  "Sunbird's Invocation": {
+   "verdict": "situational",
+   "against": "Rydia's Return",
+   "why": "Invisible. 6 mana; every spell cast from hand reveals X cards and casts one free. Strong once down but slow and a tempo loss against the gate; not clearly better than a cheap card."
+  },
+  "Contest of Claws": {
+   "verdict": "situational",
+   "against": "Rydia's Return",
+   "why": "Dark. Fight removal with a variable discover on top; a two-for-one when a big Dinosaur fights. Wins when a creature is out and there is a target; dead without a creature."
+  },
+  "Hit the Mother Lode": {
+   "verdict": "situational",
+   "against": "Rydia's Return",
+   "why": "Dark. 7 mana for discover 10 plus treasures is large when cast late, but competes with the gate and finishers at 7. Wins late at a slow table, loses to tempo."
+  }
+ }
 }
