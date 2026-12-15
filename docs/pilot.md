@@ -372,6 +372,9 @@ manamap pilot deck-branch <slug> merge <name> [--write]
                                         #   mana-analysis / goldfish / deck-facts /
                                         #   deck-audit / deck-map), and merge on your word
                                         #   that the list is in the sleeves
+                                        #   ONLY A PROPOSED BRANCH MERGES (2026-12-15): merge
+                                        #   refuses OPEN, STALE and OUTRUN; propose (study,
+                                        #   version, mana tune) comes first
 manamap pilot diagnose <slug> [--branch N] [--vs main] [--iterations N] [--json] [--write]
                                         #   the vitals: engine online against what the deck
                                         #   DECLARES, stall risk, mana — every rate with its

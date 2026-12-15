@@ -1853,6 +1853,15 @@ def merge(slug, branch, write=False, run_chain=True):
     from manamap.pilot import protected
     if protected.names(slug):
         blocking += protected.refusals(slug, diff(slug, branch).get("out") or [])
+    # ONLY A PROPOSED BRANCH MERGES (2026-12-15). `propose` is where the study, the version and
+    # the mana tune are gated; merge never asked whether it had happened, so gishath's
+    # speed-discover-v1 merged with the propose refused, and the ledger took a merge with no
+    # version. A stale or outrun proposal is not one either: re-propose it.
+    _state, _why = branch_state(slug, branch)
+    if _state != PROPOSED:
+        blocking.append(f"{slug}/{branch} is {_state}, not {PROPOSED}: only a proposed branch "
+                        f"merges. `manamap pilot deck-branch {slug} propose {branch} --as vX.Y.Z "
+                        f"--study NNN` first" + (f" ({_why})" if _why else ""))
     out = {"slug": slug, "branch": branch, "blocking": blocking,
            "warnings": list(checked["warnings"]) + pin_warnings(checked["entries"]),
            "written": False}

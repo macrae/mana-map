@@ -113,6 +113,27 @@ def probe(sandbox):
     return name
 
 
+@pytest.fixture
+def proposed(probe, monkeypatch):
+    """The probe, read as PROPOSED: only a proposed branch merges (2026-12-15). A real proposal
+    needs an installed study and a mana tune, which a sandboxed copy has no business minting."""
+    real = deck_branch.branch_state
+    monkeypatch.setattr(deck_branch, "branch_state",
+                        lambda s, b, doc=None: (deck_branch.PROPOSED, "pytest")
+                        if b == probe else real(s, b, doc=doc))
+    return probe
+
+
+@pytest.mark.regression
+@requires_deck
+def test_an_unproposed_branch_is_refused_the_merge(probe, sandbox):
+    """gishath's speed-discover-v1 merged with its propose refused (2026-12-15). PROVED RED by
+    removing the state check in `merge`: the list is written."""
+    got = deck_branch.merge(SLUG, probe, write=True, run_chain=False)
+    assert got["written"] is False
+    assert any("not PROPOSED" in b for b in got["blocking"])
+
+
 @pytest.mark.regression
 @requires_deck
 def test_a_commit_records_one_exact_list_and_refuses_a_repeat(probe):
@@ -129,9 +150,10 @@ def test_a_commit_records_one_exact_list_and_refuses_a_repeat(probe):
 
 @pytest.mark.regression
 @requires_deck
-def test_merge_records_that_it_landed(probe):
+def test_merge_records_that_it_landed(proposed):
     """Without this the branch survives untouched, `diff` reads +0 -0 forever,
     and nothing links the resulting version back to the work that produced it."""
+    probe = proposed
     deck_branch.commit(SLUG, probe, "ready")
     got = deck_branch.merge(SLUG, probe, write=True, run_chain=False)
     assert got["written"] is True
@@ -145,13 +167,14 @@ def test_merge_records_that_it_landed(probe):
 
 @pytest.mark.regression
 @requires_deck
-def test_merging_an_identical_list_leaves_the_deck_byte_identical(probe, sandbox):
+def test_merging_an_identical_list_leaves_the_deck_byte_identical(proposed, sandbox):
     """THE CONTROL. The probe IS the deck, so a merge must be a no-op — if the
     canonical render or the backup path ever mangles the list, this is where it
     shows, and not in a deck the pilot then plays."""
     path = sandbox / SLUG / "decklist.txt"
     before = path.read_bytes()
-    deck_branch.merge(SLUG, probe, write=True, run_chain=False)
+    got = deck_branch.merge(SLUG, proposed, write=True, run_chain=False)
+    assert got["written"] is True, got["blocking"]
     assert path.read_bytes() == before
     # Since every list write goes through `deck_edit.write_list`, an identical
     # list is not written at all — so there is nothing to back up. The backup on
@@ -161,14 +184,14 @@ def test_merging_an_identical_list_leaves_the_deck_byte_identical(probe, sandbox
 
 @pytest.mark.regression
 @requires_deck
-def test_deleting_an_unmerged_branch_is_refused(probe):
+def test_deleting_an_unmerged_branch_is_refused(proposed):
     """A branch holds measurements that cost real time — a 100-game Forge run is
     45 minutes."""
     with pytest.raises(SystemExit) as e:
-        deck_branch.delete(SLUG, probe)
+        deck_branch.delete(SLUG, proposed)
     assert "never merged" in str(e.value)
-    deck_branch.merge(SLUG, probe, write=True, run_chain=False)
-    assert deck_branch.delete(SLUG, probe)["deleted"]
+    deck_branch.merge(SLUG, proposed, write=True, run_chain=False)
+    assert deck_branch.delete(SLUG, proposed)["deleted"]
 
 
 @pytest.mark.regression
