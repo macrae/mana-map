@@ -8989,8 +8989,13 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
         "target_turns_unassisted": target_turns_unassisted,
         "treasures_by_turn": treasures_by_turn,
         "treasure_online_by_turn": treasure_online_by_turn,
-        "damage_by_turn": damage_by_turn,
-        "total_damage_by_turn": total_damage_by_turn,
+        # CAPPED AT LETHAL (2026-12-15, the pilot's call): a turn's damage counts up to one
+        # opponent's life and no further. Crasher with Garruk's Uprising doubles the board every
+        # swing with nothing to block it, and the sleeved list read 1,140 damage ON turn 10
+        # against a 40-life seat; damage past a kill is not a figure about the deck. The
+        # kill itself is `opponent_life`'s, untouched.
+        "damage_by_turn": [min(d, GOLDFISH_OPPONENT_LIFE) for d in damage_by_turn],
+        "total_damage_by_turn": [min(d, GOLDFISH_OPPONENT_LIFE) for d in total_damage_by_turn],
         "board_power_by_turn": board_power_by_turn,
         "standing_by_turn": standing_by_turn,
         "kill_turn": kill_turn,

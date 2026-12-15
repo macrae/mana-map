@@ -172,3 +172,18 @@ def test_on_gishath_each_read_moves_its_row(card, plain, row):
             return -st.mean((x.get("commander_turn") or 15) for x in r)
         return st.mean(sum(x["damage_by_turn"][:10]) for x in r)
     assert read(_with(doc, card)) > read(_with(doc, dict(card, oracle_text=plain)))
+
+
+@pytest.mark.regression
+@requires_deck
+def test_a_turns_damage_is_capped_at_lethal():
+    """Crasher with Garruk's Uprising doubles the board each swing; no turn's damage may read
+    past one opponent's life. PROVED RED by removing the cap in `goldfish_turn`'s result."""
+    from manamap.config import GOLDFISH_OPPONENT_LIFE
+    from manamap.pilot import goldfish
+    from manamap.pilot.common import deck_dir
+    doc = json.loads((deck_dir("gishath") / "cards.json").read_text())
+    r = goldfish.run("gishath", iterations=300, seed=5, with_results=True, quiet=True,
+                     _band=False, doc=_with(doc, CRASHER))["_results"]
+    assert max(max(x["damage_by_turn"]) for x in r) == GOLDFISH_OPPONENT_LIFE
+    assert all(max(x["total_damage_by_turn"]) <= GOLDFISH_OPPONENT_LIFE for x in r)

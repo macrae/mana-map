@@ -477,7 +477,8 @@ METRICS = {
                 "and the drain; `output.total_damage_by_turn` in the diagnostic is the figure with them (not a row: it tracks this one game for game, one measurement twice). The cumulative series does not exist for this "
                 "pillar; `mean_cumulative_event_damage_by_turn` is the only "
                 "running total the model keeps, and it covers event damage "
-                "alone.",
+                "alone. CAPPED AT LETHAL (2026-12-15): a game's turn counts at most 40, one "
+                "opponent's life; damage past a kill is not a figure about the deck.",
         "why": "The headline output figure and the one a doubler moves. It has "
                "no ceiling, so unlike the kill rate it keeps separating two "
                "lists after both of them already win.",
