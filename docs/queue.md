@@ -49,15 +49,48 @@ promoted ──► Jarvis tests it with the lightest method ──► result ─
 Sean's verbs and `validate-queue` all call it. A draft with an illegal line writes
 nothing at all.
 
+## The factory (2026-12-16)
+
+Sean: "hypothesis are formed, they are vetted and prioritized and then queued for
+research and investigation... and the R&D results get logged! then the results are
+either picked up and iterated on, merged (if they contain recommendations), or closed."
+
+- **Capture, free.** An `idea` line is a raw question: no claim yet, no agent spent.
+  State INBOX; TAKEN once a hypothesis names it in `from`; dropped or killed with a
+  reason. An idea never expires. Sources: a Keeper pass (`context --install` captures
+  every open question it ADDS, keyed by the question so a rewritten answer is not a
+  new one), a map pile (`deck-branch pile --csv`), a study's open thread
+  (`study call --capture "…"`), and Jarvis hearing Sean (`queue capture`).
+- **Vet, on Sean's word.** "Vet the inbox" runs `/incubate`: the pod makes hypotheses
+  from the ideas (`from`) or triages them (`{"kind": "triage"}` drops with a reason),
+  then the Challenger's one round.
+- **Research.** `CHEAP` methods (context, argument, rules, data) run straight after the
+  vet; try, strategy and scenario wait for "work the queue N". A `result` must carry
+  `evidence` and may carry `recommends`: `{kind: swap, out, in, [branch]}`,
+  `{kind: context, text}` or `{kind: model, text}` (a goldfish blind spot).
+- **The R&D log.** `queue log` lists every result newest first, with what it rests on,
+  what it recommends and the call. The Jarvis board's R&D panel draws the same file.
+- **Outcomes.** `decide … iterate --next "…"` (tested again; the next question is a
+  child idea in the inbox), `merge` (only a result that recommends something: a swap
+  opens a study that carries `queue` and cites the result as an `rnd` fact, and the
+  decide line carries the study), `close`, `watch`. The old `more`, `stage` and `drop`
+  still read as iterate, merge and close.
+
 ## Order
 
-Sean's latest `rank` comes first. Then decks by how recently they were played (the
+Sean's latest `rank` comes first. Then `priority`: the pilot's weight (2 when the
+claim is his: his words, his log, or an idea of his) over the method's cost
+(`METHOD_COST`: context and argument 1, rules and data 2, strategy and try 3,
+scenario 5), shown with its parts. Then decks by how recently they were played (the
 newest captain's-log entry), then age, oldest first. `list` shows the live items and
 at most ten promoted ones.
 
 ## Commands
 
 ```bash
+manamap pilot queue capture --deck S --source sean|log:<slug>/<id>|context:<slug>|study:<slug>/<NNN>|pile:<slug>/<b> "…"
+manamap pilot queue inbox [--deck S] [--json]
+manamap pilot queue log [--deck S] [--since YYYY-MM-DD] [--json]   # THE R&D LOG
 manamap pilot queue list [--all] [--deck S] [--json]
 manamap pilot queue waiting [--deck S]     # one line when a result waits for Sean or an item expired; else nothing
 manamap pilot queue show Q007
@@ -65,7 +98,7 @@ manamap pilot queue add --deck <slug> --claim "…" --expect "…" --method try 
 manamap pilot queue apply data/decks/<slug>/.agent-out/<incubation-pod|challenger>.json
 manamap pilot queue rank Q004 Q002
 manamap pilot queue kill Q003 --reason "…"
-manamap pilot queue decide Q007 stage|drop|watch|more --note "…"
+manamap pilot queue decide Q007 iterate --next "…" | merge | close | watch [--note "…"]
 manamap pilot validate-queue
 ```
 

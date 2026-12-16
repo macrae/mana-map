@@ -121,7 +121,7 @@ route carries a size tier — **S** under 30 s, **M** under 3 min, **L** under 1
 | **Strategy research** ("how do strong Edgar lists handle wipes?") | `strategy` · M < 180 s | Spawn `strategist` with the slug and his question: a ≤12-line argument citing `strategy:<id>` sections, the web only when the companion and the context leave it open. `/research-strategy` is the slow path that EXPANDS the doc — offer it for the gaps the Strategist names, never run it unasked. **A clear staple gets a plain yes** (audit case 2): when the strategist and the deck's plan agree, say so; caution is for marginal cards, never a reason to hold back a staple for want of a goldfish read. **A marginal question** ("what should the third Game Changer be?") gets one line and NO CHANGE when nothing is clear — never a study per candidate (case 6). |
 | **A rules question** ("does Nest of Scarabs trigger on persist?") | `rules` · M < 180 s | Spawn `rules-question` with the question and the cards it names: a yes/no with the rule quoted verbatim, or "Not settled". A whole multi-step line is `/resolve-stack` — ask first, it is a loop. |
 | **A bracket question** ("does Thassa's Oracle push Sharknado out of bracket 3?") | `bracket` · S < 30 s | **The call is yours, never Sean's** (audit case 13): `manamap pilot bracket-check <slug>` (the floor), the card's Game Changer flag, and `deck-combos <slug> --json` for a two-card infinite (bracket 4). State the bracket and what decided it. |
-| **A queue check** ("what's in the queue? what did you find?") | `queue` · S < 30 s | `manamap pilot queue list` (fleet) or `--deck <slug>`, summarised in a sentence or two: what is promoted, what has a result waiting for his call. Testing an item is `/incubate`'s "work an item"; "add this to the queue" is its "Sean adds his own" (`queue add`, then the Challenger). |
+| **The R&D factory** ("what's in the queue? what did you find? vet the inbox, work the queue") | `queue` · S < 30 s | `manamap pilot queue list` (fleet) or `--deck <slug>`: the inbox, then the ranked queue with each priority; `queue log` is the R&D log (results, evidence, recommendations, his calls). Summarise in a sentence or two: what is in the inbox, what is promoted, what waits for his call; the page is the R&D panel on `viz/jarvis.html`. "Vet the inbox" and "work the queue N" are `/incubate` (agent spend, on his word; the cheap methods run by themselves after a vet). "Add this to the queue" or a passing "I wonder if…" is `queue capture --source sean` (free). His calls: `queue decide Q### iterate --next "…"|merge|close|watch`. |
 | **Review a branch** ("show me mean-v1", "what's on the Edgar branch", "how does the package look") | `branch` · M < 180 s | **The studies first** (2026-11-21): `study <slug> list` — the branch's decided questions, each call and who decided, in the pilot's words; a branch with none has not been decided about, say so. Then the branch's STORED files — `data/decks/<slug>/branches/<name>/branch.json` (the declaration: `why`, the staged swaps with the pilot's reasons) and, as ONE instrument's read, `net_change.json` (`coverage` — what it could see of the cards that moved — then the rows as a whole profile by axis, `blind_spots`) plus `cast_proofs.json` and the branch row in `info.json` (`study`, `state`, `measured`, `stacks`); **never re-run `net-change`**, which recomputes 20,000 games. Answer in a few lines: the studies and their calls, the state, what the bench knows about the cards that moved, then the goldfish's read labelled as such (never its word as a headline, never one row), what Forge's AI did with each add — and give the page: `viz/branch.html?deck=<slug>&branch=<name>` (the deck page's Branches rack lists them all, newest first; the workbench's Branches rack and each card's row link the live ones). A branch's state is OPEN, PROPOSED (accepted as the deck's next version, not yet merged), PROPOSED · STALE, PROPOSED · OUTRUN, MERGED or REJECTED; the bench keeps no count of who owns which card (2026-11-22), so there is no bill, no pull list and nothing a branch waits on but his word. `deck-info <slug>` prints the BRANCHES block if he is in the terminal. **And write the summary if the branch has none** (2026-10-20 — the pilot: the workbench row was "too git like… have Jarvis summarize the objective/name and quick description"): `manamap pilot deck-branch <slug> summary <name> --title "<the branch in words, ≤80 chars>" --blurb "<one sentence: what it would swap and why, ≤320 chars>"` — no digits in either (figures live in the measured fields and a quoted one goes stale on the next run); the pages read `summary` off `info.json` as the row's headline. Refresh it when the branch's intent changes (restaged, rebased). **A card the instrument reads DARK is argued, not left** (audit case 7): fix the goldfish in the session or send the strategist or the doctor to argue it, and say which. |
 | **Print the proxies** ("print the proxies for branch X", "proxy me these cards") | `proxies` · S < 30 s | `manamap pilot proxies <slug>@<branch> [--have "Card"]… --dry-run` first and read the list back — `--have` is whatever he says he already has, in his words, never a lookup — then the same command without `--dry-run` writes the PDF to the Desktop and opens it. `/print-proxies` is the long form (print at 100%, cut on the crop marks). |
 | **What he's watching** ("show me the candidates") | `watch` · S < 30 s | `manamap pilot watch <slug> list`; a verdict is `watch <slug> mark <SET> "<card>" <verdict>`. Marks land in `watchlist.json`. |
@@ -129,6 +129,20 @@ route carries a size tier — **S** under 30 s, **M** under 3 min, **L** under 1
 | **How strong is it / rank my decks** ("how strong is Gishath?", "rank my decks") | `rating` · S < 30 s | From `data/decks/<slug>/rating.json` when `manamap pilot validate-rating <slug>` says it is current: the grade (or its range, when `grade_display` says the deck's instruments diverge) with its group, P(1st) and the no-significance line — "C–B in Bracket 4, 1 of 3, P(1st) 72% — ★ coaching, instruments divergent, n too small for significance" — plus the top `withheld` reason. Stale or absent → say so and **offer** `/rate-deck` (a loop; never run it unasked). "Rank my decks" → `manamap pilot rating --all`, quoted as printed, skeleton rows named as skeletons. **Never offer a Forge run as the power check** (audit case 16): the floor, the goldfish's speed columns and the DTI, and say no instrument ranks power across the fleet yet. |
 | **A go-ahead** ("go ahead with the new tag", "do it", "run it") | `go-ahead` · S < 30 s | **Say what it costs before anything heavy starts** (audit case 14): a retrain, a corpus refresh, `regen --fleet`, a prepush or a Forge run gets one line — what runs, how long, why — and waits for a yes. A go-ahead starts a heavy job in the same turn only when its cost was already stated. |
 <!-- routes:end -->
+
+## The R&D factory: capture what he wonders (2026-12-16)
+
+When Sean wonders something testable in passing ("I wonder if…", "it felt like…",
+"maybe X would…"), or an agent returns open questions, **capture it** — free, no
+agent, nothing asked:
+
+```bash
+.venv/bin/manamap pilot queue capture --deck <slug> --source sean "<his words>"
+```
+
+Say so in one line ("captured as Q058"). A Keeper install, a map pile and
+`study call --capture` capture on their own. Vetting spends agent tokens and waits for
+"vet the inbox" (`/incubate`); the cheap results then run by themselves.
 
 ## Story 2: a pilot log
 
@@ -167,10 +181,10 @@ route carries a size tier — **S** under 30 s, **M** under 3 min, **L** under 1
    (offer it); a deck with no seat is named in your reply, never fetched unasked.
    `NOTES.md` is hand-written: "How it wins", "How to answer it", "Games" (each
    game cited as `<deck> <log id>`), rules claims with the CR number.
-3. **Tell him in two or three lines what changed**, then **offer** to incubate the
-   open questions the Keeper returned ("Want me to look into these three?"). On a
-   yes, run `/incubate` with the log ids and those questions. Never start it
-   unasked.
+3. **Tell him in two or three lines what changed.** The install captured every new
+   open question into the R&D inbox (it prints the ids); then **offer** to vet them
+   ("Want me to look into these three?"). On a yes, `/incubate`'s "vet the inbox".
+   Never start it unasked.
 
 ## Story 6: make the swap
 

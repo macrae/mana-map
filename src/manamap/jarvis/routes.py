@@ -163,11 +163,11 @@ ROUTES['bracket'] = Route(
 )
 ROUTES['queue'] = Route(
     key='queue',
-    says='**A queue check** ("what\'s in the queue? what did you find?")',
-    does='`manamap pilot queue list` (fleet) or `--deck <slug>`, summarised in a sentence or two: what is promoted, what has a result waiting for his call. Testing an item is `/incubate`\'s "work an item"; "add this to the queue" is its "Sean adds his own" (`queue add`, then the Challenger).',
+    says='**The R&D factory** ("what\'s in the queue? what did you find? vet the inbox, work the queue")',
+    does='`manamap pilot queue list` (fleet) or `--deck <slug>`: the inbox, then the ranked queue with each priority; `queue log` is the R&D log (results, evidence, recommendations, his calls). Summarise in a sentence or two: what is in the inbox, what is promoted, what waits for his call; the page is the R&D panel on `viz/jarvis.html`. "Vet the inbox" and "work the queue N" are `/incubate` (agent spend, on his word; the cheap methods run by themselves after a vet). "Add this to the queue" or a passing "I wonder if…" is `queue capture --source sean` (free). His calls: `queue decide Q### iterate --next "…"|merge|close|watch`.',
     tier='S',
-    patterns=('\\bqueue\\b', '\\bwhat did you find\\b'),
-    plan=('queue list [--deck <slug>]', 'a sentence or two: promoted, and results waiting for his call'),
+    patterns=('\\bqueue\\b', '\\bwhat did you find\\b', '\\binbox\\b', '\\bR&D\\b'),
+    plan=('queue list [--deck <slug>]', 'queue log for results', 'a sentence or two: inbox, promoted, waiting for his call'),
     agents=(),
     never=(),
 )

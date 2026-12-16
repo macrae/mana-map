@@ -10,6 +10,26 @@ append-only, and every state is derived from its lines. Agents never write it.
 Everything goes in through `manamap pilot queue apply <draft>`, which checks each
 transition and refuses an illegal one with nothing written.
 
+## The factory (2026-12-16)
+
+Ideas are CAPTURED for free all the time (`queue capture`, a Keeper pass, a map pile, a
+study's `--capture`) and wait in the inbox. Sean's calls: **capture always, vet on his
+word, cheap research runs by itself, the rest on "work the queue".** The Jarvis board's
+R&D panel (`viz/jarvis.html`) and `queue log` show where everything stands.
+
+## Vet the inbox (Sean said "vet the inbox", or yes to "want me to look into these?")
+
+1. `manamap pilot queue inbox --json` (or `--deck <slug>`). Per deck with ideas, spawn
+   `incubation-pod` with `MODE incubate`, the slug and those ideas (ids and text). It
+   writes an incubation draft (every hypothesis with `from`) and, for ideas it will not
+   test, a triage draft. Apply both.
+2. Then steps 2 and 3 below (the Challenger's one round, the rebuttal, the second look).
+3. **Run the cheap ones without asking**: every newly PROMOTED item whose method is
+   `context`, `argument`, `rules` or `data` goes straight to "Work an item" below. Stop
+   there; `try`, `strategy` and `scenario` wait for "work the queue".
+4. Report in a few lines: what was promoted, dropped and triaged, which cheap results
+   are in, what waits.
+
 ## Incubate (Sean said yes)
 
 1. **Propose.** Spawn `incubation-pod` with `MODE incubate`, the deck, and the source:
@@ -62,14 +82,24 @@ Write a result draft and apply it:
 
 ```json
 {"kind": "result", "of": "Q007", "method": "try", "verdict": "supported|refuted|inconclusive",
- "answer": "one line, figures with their intervals", "evidence": ["the commands run", "stack ids"]}
+ "answer": "one line, figures with their intervals", "evidence": ["the commands run", "agents and elapsed", "stack ids"],
+ "recommends": {"kind": "swap", "out": "A", "in": "B", "branch": "b"}}
 ```
 
-Then tell Sean **what you found and what it means**, and ask for his call:
+`evidence` is required. `recommends` only when the result says to DO something: a
+swap, a Deck Context line (`{"kind": "context", "text": "…"}`) or a goldfish blind spot
+(`{"kind": "model", "text": "…"}`).
+
+"Work the queue N" is the top N PROMOTED items in `queue list` order, one after
+another. Then tell Sean **what you found and what it means**, and ask for his call:
 
 ```bash
-.venv/bin/manamap pilot queue decide Q007 stage|drop|watch|more --note "…"
+.venv/bin/manamap pilot queue decide Q007 iterate --next "<the next question>" | merge | close | watch --note "…"
 ```
+
+`merge` on a swap opens a study linked to the item (Story 7 takes it from there:
+agents, ONE CARD AT A TIME, his words); on a context or model recommendation it routes
+to a Keeper pass or the blind-spot register.
 
 `watch` on a result that is a LIST OF CARDS means: write it as a set in the deck's
 watch list, so he can review it in the Atlas's Build mode (pick the deck, then the set;
@@ -79,8 +109,8 @@ the review grid under the map has Watch / Pass / Note):
 .venv/bin/python -c "from manamap.pilot import watchlist as wl; wl.add_set('<slug>', '<set-id>', '<title>', [{'name': …, 'pays': 'both|brallin|shabraz|none|n/a', 'axis': 'interaction|momentum|ramp|protection|other', 'why': '…'}, …], source='Q007', query='<the command>')"
 ```
 
-`stage` means he wants the swap staged. That is a separate step, taken only with his
-go-ahead. **Never move on to the next item unasked.**
+A merged swap is staged only through its study, with his go-ahead. **Outside "work the
+queue N", never move on to the next item unasked.**
 
 ## Sean's own verbs
 

@@ -44,7 +44,7 @@ DECISIONS = ("approve", "decline", "no-change", "open")
 #: every card the study names is one the model reads (`validate_study`).
 DECIDED_BY = ("pilot", "log", "strategist", "rules-question", "data-analyst", "card-scout", "card-judge",
               "deck-doctor", "recon", "stacks", "engine", "context", "goldfish", "forge",
-              "mana", "deckcheck")
+              "mana", "deckcheck", "queue")
 #: The agents whose answers a study keeps. Each is spawned by its own type.
 AGENTS = ("strategist", "rules-question", "data-analyst", "card-scout", "card-judge", "deck-doctor")
 #: The charter's `model:` line, read once; a contribution records which model wrote it.
@@ -190,6 +190,18 @@ def skeleton(slug, doc):
     if recon.get("as_of"):
         add("recon", f"recon as of {recon['as_of']}: {str(recon.get('consensus') or '')[:260]}",
             "coach", "deck_recon.json", as_of=recon["as_of"])
+
+    # the R&D result this study merges, when the queue opened it
+    if doc.get("queue"):
+        from manamap.pilot import queue as queue_mod
+        qlines = queue_mod.read()
+        res = next((e for e in reversed(queue_mod.history(doc["queue"], qlines)) if e["kind"] == "result"), None)
+        if res:
+            add("rnd", f"R&D {doc['queue']} ({res.get('method')}, {res.get('verdict')}): {res.get('answer')}",
+                "data" if res.get("method") in ("data", "try") else "coach", "data/queue.jsonl",
+                as_of=str(res.get("at"))[:10])
+        else:
+            absent.append({"source": "data/queue.jsonl", "why": f"{doc['queue']} has no result"})
 
     # every card the study names, through the dossier
     cards = list(doc.get("cards") or [])
@@ -390,7 +402,7 @@ def with_authored(doc, previous):
     return doc
 
 
-def new(slug, question, branch=None, out=None, in_=None, cards=(), backfilled=False, opened=None):
+def new(slug, question, branch=None, out=None, in_=None, cards=(), backfilled=False, opened=None, queue=None):
     if not (question or "").strip():
         raise SystemExit("a study needs its question — the thing Jarvis was asked")
     if branch and not _branch_exists(slug, branch):
@@ -402,6 +414,8 @@ def new(slug, question, branch=None, out=None, in_=None, cards=(), backfilled=Fa
            "contributions": [], "call": {"decision": "open", "decided_by": [], "pilot_words": "", "reading": ""}}
     if backfilled:
         doc["backfilled"] = True
+    if queue:
+        doc["queue"] = queue        # the R&D item this study merges (queue.decide ... merge)
     doc["slug_name"] = _kebab(question)
     return skeleton(slug, doc)
 
@@ -654,6 +668,11 @@ def main(args):
             raise SystemExit("the call does not hold:\n  - " + "\n  - ".join(errors))
         p = write(slug, doc)
         print(f"{slug}: study {ref} — {doc['call']['decision'].upper()} decided by {', '.join(by)} -> {p}")
+        for thread in getattr(args, "capture", None) or []:
+            # An open thread the call leaves: into the R&D inbox, not lost in the reading.
+            from manamap.pilot import queue
+            e = queue.capture(slug, thread, f"study:{slug}/{ref}")
+            print(f"  {e['id']} captured into the R&D inbox: {thread[:90]}")
         print(f"  next: `manamap pilot study {slug} install {ref}` to stamp and freeze it")
         return
 

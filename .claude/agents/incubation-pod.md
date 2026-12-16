@@ -42,7 +42,16 @@ At most **three** hypotheses, the ones most worth Sean's time. Each one:
  "ruled_out": ["…cheaper explanations you checked and why they do not cover it…"]}
 ```
 
-Draft: `{"kind": "incubation", "deck": "<slug>", "source": "log:<slug>/<ids>" | "question" | "pilot", "hypotheses": [ … ]}`
+Draft: `{"kind": "incubation", "deck": "<slug>", "source": "log:<slug>/<ids>" | "question" | "pilot" | "inbox", "hypotheses": [ … ]}`
+
+**From the inbox (2026-12-16, "vet the inbox").** When you are handed inbox ideas
+(`manamap pilot queue inbox --deck <slug> --json`), every hypothesis you make from one
+carries `"from": ["Q052"]`, the idea ids it answers. One idea may become one
+hypothesis, or none. An idea you will not turn into a hypothesis (already answered,
+a duplicate, untestable) goes in a SECOND draft, a triage:
+`{"kind": "triage", "items": [{"of": "Q052", "reason": "…"}]}`. Every idea you were
+handed ends up either in a `from` or in the triage, never silently left. The three-
+hypothesis cap is per deck per pass.
 
 **Pick the lightest method that can settle the claim.**
 - `context`: the Deck Context already holds the answer.
@@ -52,8 +61,11 @@ Draft: `{"kind": "incubation", "deck": "<slug>", "source": "log:<slug>/<ids>" | 
   effect: check `model-coverage`, since it has no blockers and no removal.
 - `rules`: one rules question.
 - `strategy`: how others play the commander.
+- `scenario`: a Forge scenario slice, for a board no other instrument sees.
 
-There is no `scenario` method yet. That is Phase 3, and the queue refuses it.
+`context`, `argument`, `rules` and `data` are the CHEAP methods: they run as soon as
+the Challenger promotes them. Prefer one when it can settle the claim; the rest wait
+for Sean's "work the queue".
 
 **Never propose a hypothesis whose test is a long Forge run**, and never one that is
 already in the queue (live or closed). Write no figures of your own. Quote the

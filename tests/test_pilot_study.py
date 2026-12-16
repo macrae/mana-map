@@ -361,3 +361,25 @@ def test_a_forced_recompute_keeps_the_facts_the_answers_cited(deck):
     again = st.read("x", doc["id"])
     assert [f["id"] for f in again["superseded_facts"]] == [fid]
     assert again["superseded_facts"][0]["superseded_on"] == kept[fid]["superseded_on"]
+
+
+def test_a_study_opened_from_the_queue_carries_the_rnd_result_as_a_fact(deck, tmp_path, monkeypatch):
+    """The factory's merge (2026-12-16): the study names its queue item, and the
+    result it merges is a fact in the record, so the call can cite it."""
+    from manamap.pilot import queue as q
+    monkeypatch.setattr(q, "PATH", tmp_path / "queue.jsonl")
+    q.append([{"id": "Q001", "kind": "hypothesis", "deck": "x", "by": "sean", "source": "sean",
+               "claim": "Dawn's Truce beats Flawless Maneuver here", "expected_effect": "survives a wipe",
+               "test": {"method": "rules", "how": "oracle text"}},
+              {"kind": "challenge", "of": "Q001", "verdict": "promote", "reason": "testable", "by": "challenger"},
+              {"kind": "promote", "of": "Q001", "by": "jarvis"},
+              {"kind": "result", "of": "Q001", "method": "rules", "verdict": "supported",
+               "answer": "Truce gives indestructible to permanents, not only creatures", "evidence": ["rules-question"],
+               "recommends": {"kind": "swap", "out": "Flawless Maneuver", "in": "Dawn's Truce"}}])
+    doc = st.new("x", "Q001: Dawn's Truce beats Flawless Maneuver here", out="Flawless Maneuver",
+                 in_="Dawn's Truce", queue="Q001")
+    assert doc["queue"] == "Q001"
+    fact = next(f for f in doc["facts"] if f["kind"] == "rnd")
+    assert "Q001 (rules, supported)" in fact["text"] and fact["source"] == "data/queue.jsonl"
+    plain = st.new("x", "the same question, asked directly", out="Flawless Maneuver", in_="Dawn's Truce")
+    assert not any(f["kind"] == "rnd" for f in plain["facts"])

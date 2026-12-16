@@ -122,3 +122,42 @@ def test_the_goldfish_panel_draws_the_pinned_rows_and_every_run(browser, viz_ser
         assert page.errors == []
     finally:
         page.close()
+
+
+def test_the_rnd_panel_draws_the_factory_from_the_queue(browser, viz_server, tmp_path, monkeypatch):
+    """Inbox, queue, your call and the R&D log, each from `diagnostics.rnd` over a queue
+    this test writes (2026-12-16). A missing section is said, not drawn empty."""
+    from manamap.pilot import queue as q
+    monkeypatch.setattr(q, "PATH", tmp_path / "queue.jsonl")
+    monkeypatch.setattr(q, "deck_dir", lambda slug: tmp_path)
+    monkeypatch.setattr(q, "last_played", lambda: {})
+    q.capture("gishath", "Why does the goldfish undersell Gishath?", "log:gishath/004", by="sean")
+    q.apply({"kind": "incubation", "deck": "gishath", "source": "inbox", "hypotheses": [
+        {"claim": "Nothing in the 99 answers a no-board alt-win", "expected_effect": "x",
+         "test": {"method": "data", "how": "oracle"}},
+        {"claim": "Roaming Throne doubles what the goldfish cannot see", "expected_effect": "y",
+         "test": {"method": "scenario", "how": "slice"}}]})
+    for qid in ("Q002", "Q003"):
+        q.apply({"kind": "challenge", "items": [{"of": qid, "verdict": "promote", "reason": "ok"}]})
+    q.apply({"kind": "result", "of": "Q002", "method": "data", "verdict": "refuted", "answer": "Akroma's Will",
+             "evidence": ["data-analyst"], "recommends": {"kind": "context", "text": "hold Akroma's Will"}})
+    doc = dict(_board(tmp_path), rnd=diagnostics.rnd(path=q.PATH))
+    page = _open(browser, viz_server, doc)
+    try:
+        page.wait_for_function("() => document.querySelectorAll('[data-rnd-col]').length === 4", timeout=15_000)
+        assert page.locator("[data-rnd-col='inbox'] [data-rnd-id='Q001']").count() == 1
+        assert page.locator("[data-rnd-col='queue'] [data-rnd-id='Q003']").count() == 1
+        assert page.locator("[data-rnd-col='your-call'] [data-rnd-id='Q002']").count() == 1
+        log = page.locator("[data-rnd-col='rnd-log'] [data-rnd-id='Q002']")
+        assert log.count() == 1 and "hold Akroma" in log.inner_text()
+        assert page.locator(".jb-finding").count() == 2, "the findings panel is unchanged"
+        assert page.errors == []
+    finally:
+        page.close()
+    (tmp_path / "second").mkdir()
+    page = _open(browser, viz_server, _board(tmp_path / "second") | {"rnd": {"absent": "no queue yet"}})
+    try:
+        page.wait_for_function("() => document.getElementById('jbRnd').innerText.includes('no queue yet')",
+                               timeout=15_000)
+    finally:
+        page.close()

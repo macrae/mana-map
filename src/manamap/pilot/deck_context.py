@@ -729,6 +729,48 @@ def slice_text(slug, keys):
     return "".join([secs["_head"]] + [secs[k] for k in keys if k in secs])
 
 
+def question_bullets(text):
+    """The Keeper's open questions, one string per top-level bullet (a bullet's
+    wrapped lines joined), generated blocks excluded."""
+    sec = sections(authored(text or "")).get("questions") or ""
+    out, cur = [], None
+    for line in sec.splitlines()[1:]:
+        if line.startswith("- "):
+            if cur:
+                out.append(cur)
+            cur = line[2:].strip()
+        elif cur is not None and line.strip() and not line.startswith("#"):
+            cur += " " + line.strip()
+        elif not line.strip() and cur:
+            out.append(cur)
+            cur = None
+    if cur:
+        out.append(cur)
+    return out
+
+
+def _question_key(bullet):
+    """A bullet's identity: its question (up to the first "?"), so a Keeper who
+    rewrites the answer under an old question has not asked a new one."""
+    text = " ".join(bullet.replace("*", "").split()).lower()
+    return text.split("?", 1)[0] if "?" in text else text
+
+
+def new_questions(before_text, after_text):
+    """Bullets in the new text's open questions whose question the old text did not ask."""
+    old = {_question_key(b) for b in question_bullets(before_text)}
+    return [b for b in question_bullets(after_text) if _question_key(b) not in old]
+
+
+def capture_questions(slug, before_text, after_text, note=None):
+    """THE FACTORY'S INTAKE (2026-12-16): every open question a Keeper pass adds
+    goes into the R&D inbox as an idea, free, so it is not lost in the prose."""
+    from manamap.pilot import queue
+
+    src = f"context:{slug}" + (f" ({note.strip()[:60]})" if note and note.strip() else "")
+    return [queue.capture(slug, q, src) for q in new_questions(before_text, after_text)]
+
+
 def install(slug, draft_path, note, who="Keeper"):
     """The Keeper's draft -> CONTEXT.md, through the strict gate. Enforced here,
     not in the charter: a draft that names a cut card or leaves a card unplaced
@@ -757,9 +799,15 @@ def install(slug, draft_path, note, who="Keeper"):
     errors, _ = check_text(slug, text, blocks, strict=True)
     report_errors(f"{slug} — {ARTIFACT} draft refused", errors)
     p = path(slug)
+    before = p.read_text() if p.exists() else ""
     if p.exists():
-        p.with_name(ARTIFACT + ".prev").write_text(p.read_text())
+        p.with_name(ARTIFACT + ".prev").write_text(before)
     p.write_text(text)
+    captured = capture_questions(slug, before, text, note)
+    if captured:
+        refresh(slug)                       # the queue block now lists them in the inbox
+        for e in captured:
+            print(f"  {e['id']} captured into the R&D inbox: {e['text'][:90]}")
     return p
 
 

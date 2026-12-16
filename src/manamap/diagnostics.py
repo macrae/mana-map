@@ -137,6 +137,36 @@ def goldfish(slugs=None):
     return {"decks": decks}
 
 
+def rnd(path=None, today=None):
+    """THE R&D PANEL (2026-12-16): the factory from one file — the inbox waiting to
+    be vetted, the ranked queue with each item's priority parts, the R&D log's last
+    results, and what waits for Sean's call. A read of `data/queue.jsonl`; it decides
+    nothing."""
+    from manamap.pilot import queue
+    p = path or queue.PATH
+    if not p.exists():
+        return {"absent": "no data/queue.jsonl yet — `manamap pilot queue capture` starts it"}
+    lines = queue.read(p)
+    box = queue.inbox(lines)
+    by_deck = {}
+    for e in box:
+        by_deck[e["deck"]] = by_deck.get(e["deck"], 0) + 1
+    live = queue.rows(lines, today=today)
+    results = queue.log(lines)[:10]
+    return {
+        "inbox": [{k: e.get(k) for k in ("id", "deck", "text", "source", "at")} for e in box],
+        "inbox_by_deck": by_deck,
+        "queue": [{k: r.get(k) for k in ("id", "deck", "state", "claim", "method", "priority",
+                                          "priority_parts", "last")}
+                  for r in live if r["state"] != "TESTED"],
+        "waiting": [{k: r.get(k) for k in ("id", "deck", "claim", "result")}
+                    for r in live if r["state"] == "TESTED"],
+        "results": [{k: r.get(k) for k in ("id", "deck", "at", "claim", "method", "verdict", "answer",
+                                            "recommends", "decision", "state")} for r in results],
+        "cheap": list(queue.CHEAP),
+    }
+
+
 def board(now=None):
     runs = sla_report.rows()
     sla = sla_report.summary(runs) if runs else {"absent": "no agent with an sla_s target "
@@ -150,4 +180,5 @@ def board(now=None):
         "latency": lat if lat else {"absent": "no first-response times logged yet"},
         "findings": findings(),
         "goldfish": goldfish(),
+        "rnd": rnd(),
     }

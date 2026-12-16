@@ -72,6 +72,58 @@
         : '<p class="jb-dim">Nothing open.</p>');
   }
 
+  // ── R&D: the factory (2026-12-16) ───────────────────────────────────
+  /* capture → vet → rank → research → log → iterate / merge / close, read from
+   * data/queue.jsonl. The inbox waits for "vet the inbox"; the queue is ranked by
+   * Sean's rank, then priority (the pilot's weight over the method's cost); the log
+   * is the last results; "your call" is every tested item. It decides nothing. */
+  function renderRnd(doc) {
+    const el = document.getElementById('jbRnd');
+    if (!doc || absent(doc)) {
+      el.innerHTML = '<h2>R&amp;D</h2><p class="jb-dim">' + esc(doc ? doc.absent : 'this server predates the panel — restart `manamap serve`') + '</p>';
+      return;
+    }
+    const deck = function (d) { return '<span class="jb-deck">' + esc(d) + '</span> '; };
+    const col = function (title, count, body, empty) {
+      return '<div class="jb-rnd-col" data-rnd-col="' + title.replace(/&amp;/, 'n').replace(/ /g, '-').toLowerCase() + '"><h3>' + title + ' <span class="jb-count">' + count + '</span></h3>'
+        + (body || '<p class="jb-dim">' + empty + '</p>') + '</div>';
+    };
+    const inbox = doc.inbox.map(function (e) {
+      return '<div class="jb-rnd-item" data-rnd-id="' + esc(e.id) + '">' + deck(e.deck) + '<b>' + esc(e.id) + '</b> ' + esc(e.text)
+        + '<div class="jb-act">from ' + esc(e.source) + '</div></div>';
+    }).join('');
+    const queue = doc.queue.map(function (r) {
+      const p = r.priority_parts || {};
+      const cheap = doc.cheap.indexOf(r.method) >= 0;
+      return '<div class="jb-rnd-item" data-rnd-id="' + esc(r.id) + '">' + deck(r.deck) + '<b>' + esc(r.id) + '</b> '
+        + '<span class="jb-chip' + (cheap ? ' jb-cheap' : '') + '">' + esc(r.method) + '</span> '
+        + '<span class="jb-dim">' + esc(r.state.toLowerCase()) + ' · priority ' + esc(r.priority)
+        + ' (weight ' + esc(p.weight) + ' / cost ' + esc(p.cost) + ')</span><br>' + esc(r.claim) + '</div>';
+    }).join('');
+    const waiting = doc.waiting.map(function (r) {
+      return '<div class="jb-rnd-item jb-waiting" data-rnd-id="' + esc(r.id) + '">' + deck(r.deck) + '<b>' + esc(r.id) + '</b> ' + esc(r.claim)
+        + (r.result ? '<div class="jb-act">' + esc(r.result.verdict) + ': ' + esc(r.result.answer) + '</div>' : '')
+        + '<div class="jb-act">→ manamap pilot queue decide ' + esc(r.id) + ' iterate|merge|close</div></div>';
+    }).join('');
+    const results = doc.results.map(function (r) {
+      const rec = r.recommends;
+      const dec = r.decision;
+      return '<div class="jb-rnd-item" data-rnd-id="' + esc(r.id) + '">' + deck(r.deck) + '<b>' + esc(r.id) + '</b> '
+        + '<span class="jb-verdict jb-' + esc(r.verdict) + '">' + esc(r.verdict) + '</span> '
+        + '<span class="jb-dim">' + esc(r.at) + ' · ' + esc(r.method) + '</span><br>' + esc(r.claim)
+        + (rec ? '<div class="jb-act">recommends ' + esc(rec.kind) + ': '
+            + esc(rec.kind === 'swap' ? rec.out + ' → ' + rec['in'] : rec.text) + '</div>' : '')
+        + '<div class="jb-act">' + (dec ? 'decided: ' + esc(dec.decision) + (dec.study ? ' · study ' + esc(dec.study) : '')
+            : esc(r.state.toLowerCase())) + '</div></div>';
+    }).join('');
+    el.innerHTML = '<h2>R&amp;D</h2><div class="jb-rnd">'
+      + col('Inbox', doc.inbox.length, inbox, 'Empty — a log, a pile or an open question fills it.')
+      + col('Queue', doc.queue.length, queue, 'Nothing live.')
+      + col('Your call', doc.waiting.length, waiting, 'Nothing waiting.')
+      + col('R&amp;D log', doc.results.length, results, 'No results yet.')
+      + '</div>';
+  }
+
   // ── Routes, as a graph ──────────────────────────────────────────────
   /* Two columns: routes in the order `classify` tries them (the default last), the
    * agents they may spawn on the right. Hovering a route lights its edges and agents;
@@ -230,6 +282,7 @@
     renderJobs(doc.jobs);
     renderFindings(doc.findings);
     renderGoldfish(doc.goldfish);
+    renderRnd(doc.rnd);
     renderRoutes(doc.routes, doc.sla);
     renderSla(doc.sla);
     renderLatency(doc.latency);

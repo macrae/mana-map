@@ -157,7 +157,8 @@ def test_closed_items_take_only_a_kill_and_a_kill_needs_a_reason(qfile):
 def test_more_sends_a_tested_item_back_to_be_tested_again(qfile):
     incubate()
     challenge("Q001", "promote")
-    res = {"kind": "result", "of": "Q001", "method": "data", "verdict": "inconclusive", "answer": "thin"}
+    res = {"kind": "result", "of": "Q001", "method": "data", "verdict": "inconclusive", "answer": "thin",
+           "evidence": ["data-analyst"]}
     q.apply(res)
     q.append([{"kind": "decide", "of": "Q001", "by": "sean", "decision": "more"}])
     assert state("Q001") == "PROMOTED"

@@ -74,3 +74,14 @@
 .jb-forest.jb-worse .jb-ci { stroke: #e08a8a; } .jb-forest.jb-worse circle { fill: #e08a8a; }
 .jb-lift { color: var(--ink-soft); } .jb-lift.jb-better { color: #7fd483; } .jb-lift.jb-worse { color: #e08a8a; }
 .jb-stale-run td { opacity: 0.6; }
+
+/* R&D (2026-12-16): the factory in four columns — inbox, queue, your call, the log. */
+.jb-rnd { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.jb-rnd-col h3 { font-size: 0.82rem; margin: 0 0 4px; color: var(--ink-soft); font-weight: 600; }
+.jb-rnd-col { max-height: 420px; overflow-y: auto; }
+.jb-cheap { color: #7fd483; }
+.jb-waiting { border-left: 2px solid var(--phosphor); padding-left: 6px; }
+.jb-verdict { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; }
+.jb-supported { color: #7fd483; } .jb-refuted { color: #e08a8a; } .jb-inconclusive { color: var(--ink-soft); }
+@media (max-width: 900px) { .jb-rnd { grid-template-columns: 1fr 1fr; } }
+.jb-rnd-item { font-size: 0.8rem; padding: 5px 0; border-top: 1px solid var(--panel-hi); }

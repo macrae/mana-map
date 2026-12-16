@@ -2200,6 +2200,15 @@ def _dispatch(args):
             added = add_to_pile(slug, branch, cards, getattr(args, "pile_source", None) or "pilot")
             print(f"{slug}/{branch}: {len(added)} card(s) added to the pile"
                   + (f" ({len(cards) - len(added)} already there)" if len(added) < len(cards) else ""))
+            if added and not json_path:
+                # A pile from the map or the pilot's hand, unjudged: one idea in the R&D
+                # inbox, so the set is vetted instead of forgotten (2026-12-16).
+                from manamap.pilot import queue
+                shown = ", ".join(added[:6]) + (f" and {len(added) - 6} more" if len(added) > 6 else "")
+                idea = queue.capture(slug, f"Is any card in the pile from {getattr(args, 'pile_source', None) or 'pilot'} "
+                                           f"better than the card it would replace on {branch}? ({shown})",
+                                     f"pile:{slug}/{branch}", by="sean")
+                print(f"  {idea['id']} captured into the R&D inbox")
         rec = record(meta(slug, branch))
         print(f"PILE — {slug}/{branch} ({len(rec['pile'])})")
         for e in rec["pile"]:

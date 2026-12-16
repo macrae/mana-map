@@ -28,6 +28,24 @@ ORDER is Sean's latest `rank`, then decks by how recently they were PLAYED (the
 newest captain's-log entry), then age. An item no line has touched in
 `EXPIRE_DAYS` reads EXPIRED — derived from the dates, never written, and any new
 line on it revives it.
+
+THE FACTORY (2026-12-16, Sean: "hypothesis are formed, they are vetted and
+prioritized and then queued for research and investigation... and the R&D results
+get logged! then the results are either picked up and iterated on, merged... or
+closed"). Four additions, the state still derived:
+  CAPTURE  an `idea` line is a raw question, free, no agent — from a pilot log, a
+           Deck Context's new open question (`deck_context.install` captures them),
+           a map pile, a study's open thread, or Jarvis hearing Sean. State INBOX;
+           TAKEN once a hypothesis names it in `from`; an idea never expires.
+  RANK     `priority()` = the pilot's weight over the method's cost, shown with its
+           parts; Sean's `rank` still wins, then priority, then recency of play.
+  RESEARCH a `result` must carry its `evidence`, and may carry `recommends` (a swap,
+           a context line, or a model blind spot). `CHEAP` methods run straight after
+           vetting; the rest wait for "work the queue".
+  OUTCOME  Sean's three verbs: `iterate` (a child idea, `parent`), `merge` (only a
+           result that recommends something; a swap opens a study linked both ways),
+           `close`. The old `more`/`stage`/`drop` still read.
+`queue log` is the R&D log; the Jarvis board's R&D panel draws the same rows.
 """
 
 import datetime
@@ -37,7 +55,7 @@ from manamap import config
 from manamap.pilot.common import deck_dir
 
 PATH = config.DATA_DIR / "queue.jsonl"
-KINDS = ("hypothesis", "challenge", "rebut", "recheck", "promote", "drop", "result",
+KINDS = ("idea", "hypothesis", "challenge", "rebut", "recheck", "promote", "drop", "result",
          "decide", "rank", "kill")
 #: How a hypothesis says it would be settled — the PRD's "lightest method".
 METHODS = ("context", "argument", "data", "try", "rules", "strategy", "scenario")
@@ -47,8 +65,20 @@ METHODS_NOT_YET = {}
 VERDICTS = ("promote", "drop", "revise")
 RECHECK = ("yes", "no")
 RESULT_VERDICTS = ("supported", "refuted", "inconclusive")
-DECISIONS = ("stage", "drop", "watch", "more")
-STATES = ("INCUBATING", "CHALLENGED", "PROMOTED", "DROPPED", "TESTED", "DECIDED",
+DECISIONS = ("stage", "drop", "watch", "more", "iterate", "merge", "close")
+#: Sean's three verbs read as the old ones: iterate sends it back (a child idea
+#: carries the next question), merge acts on a recommendation, close ends it.
+SAME_AS = {"iterate": "more", "merge": "stage", "close": "drop"}
+RECOMMENDS = ("swap", "context", "model")
+#: The lightest test's cost, for `priority`. The CHEAP ones run without asking once
+#: vetting has promoted them (Sean, 2026-12-16); the rest wait for "work the queue".
+METHOD_COST = {"context": 1, "argument": 1, "rules": 2, "data": 2, "strategy": 3, "try": 3,
+               "scenario": 5}
+CHEAP = ("context", "argument", "rules", "data")
+#: A claim the pilot made (his words, his log) weighs double.
+PILOT_SOURCES = ("sean", "pilot", "log")
+IDEA_STATES = ("INBOX", "TAKEN")
+STATES = ("INBOX", "TAKEN", "INCUBATING", "CHALLENGED", "PROMOTED", "DROPPED", "TESTED", "DECIDED",
           "KILLED", "EXPIRED")
 LIVE = ("INCUBATING", "CHALLENGED", "PROMOTED", "TESTED")
 CLOSED = ("DROPPED", "DECIDED", "KILLED")
@@ -78,7 +108,7 @@ def _now():
 
 
 def next_id(lines):
-    n = max((int(e["id"][1:]) for e in lines if e.get("kind") == "hypothesis"), default=0)
+    n = max((int(e["id"][1:]) for e in lines if e.get("kind") in ("hypothesis", "idea")), default=0)
     return f"Q{n + 1:03d}"
 
 
@@ -102,6 +132,28 @@ def items(lines):
     return {e["id"]: e for e in lines if e.get("kind") == "hypothesis"}
 
 
+def ideas(lines):
+    """`{id: idea line}` in file order — the inbox and what it became."""
+    return {e["id"]: e for e in lines if e.get("kind") == "idea"}
+
+
+def _from(line):
+    f = line.get("from")
+    return [f] if isinstance(f, str) else list(f or [])
+
+
+def idea_state(qid, lines):
+    hist = history(qid, lines)
+    kinds = [e["kind"] for e in hist]
+    if "kill" in kinds:
+        return "KILLED"
+    if "drop" in kinds:
+        return "DROPPED"
+    if any(qid in _from(e) for e in lines if e.get("kind") == "hypothesis"):
+        return "TAKEN"
+    return "INBOX"
+
+
 def history(qid, lines):
     return [e for e in lines if e.get("id") == qid or e.get("of") == qid]
 
@@ -117,7 +169,7 @@ def raw_state(hist):
     if last_decide is not None:
         # `more` sends it back to be tested again; a result after it counts anew.
         after = hist[hist.index(last_decide) + 1:]
-        if last_decide.get("decision") != "more":
+        if SAME_AS.get(last_decide.get("decision"), last_decide.get("decision")) != "more":
             return "DECIDED"
         return "TESTED" if any(e["kind"] == "result" for e in after) else "PROMOTED"
     if "result" in kinds:
@@ -135,6 +187,8 @@ def state_of(qid, lines, today=None):
     hist = history(qid, lines)
     if not hist:
         raise KeyError(qid)
+    if hist[0].get("kind") == "idea":
+        return idea_state(qid, lines)                    # an idea never expires
     state = raw_state(hist)
     if today is not None and state in LIVE:
         if (today - _day(hist[-1]["at"])).days >= EXPIRE_DAYS:
@@ -169,9 +223,28 @@ def last_played():
     return out
 
 
+def pilot_sourced(item, lines=None):
+    """His words, his log, or an idea of his the hypothesis was made from."""
+    def mine(e):
+        return e.get("by") == "sean" or str(e.get("source") or "").split(":")[0] in PILOT_SOURCES
+    if mine(item):
+        return True
+    ids = ideas(lines or [])
+    return any(mine(ids[i]) for i in _from(item) if i in ids)
+
+
+def priority(item, lines=None):
+    """`(score, parts)`: the pilot's weight over the method's cost. Shown, never
+    hidden; Sean's `rank` outranks it."""
+    method = (item.get("test") or {}).get("method")
+    weight = 2 if pilot_sourced(item, lines) else 1
+    cost = METHOD_COST.get(method, 3)
+    return round(weight / cost, 2), {"weight": weight, "method": method, "cost": cost}
+
+
 def ordered(lines, played=None):
-    """Item ids in queue order: Sean's latest `rank`, then decks by how recently
-    they were played, then age (oldest first)."""
+    """Item ids in queue order: Sean's latest `rank`, then `priority`, then decks
+    by how recently they were played, then age (oldest first)."""
     played = last_played() if played is None else played
     rank = next((e["order"] for e in reversed(lines) if e["kind"] == "rank"), [])
     pos = {q: i for i, q in enumerate(rank)}
@@ -179,8 +252,9 @@ def ordered(lines, played=None):
     never = datetime.date.min
 
     def key(qid):
-        it = its[qid]
-        return (0, pos[qid]) if qid in pos else (1, -played.get(it["deck"], never).toordinal(),
+        it = current(qid, lines)
+        return (0, pos[qid]) if qid in pos else (1, -priority(it, lines)[0],
+                                                 -played.get(it["deck"], never).toordinal(),
                                                  str(it["at"]), qid)
     return sorted(its, key=key)
 
@@ -206,7 +280,24 @@ def check(line, lines):
         if len(set(order)) != len(order):
             return "rank names an item twice"
         return None
+    if kind == "idea":
+        for k in ("text", "deck", "source"):
+            if not str(line.get(k) or "").strip():
+                return f"an idea needs `{k}`"
+        if not deck_dir(line["deck"]).is_dir():
+            return f"no deck {line['deck']!r}"
+        if line.get("parent") and line["parent"] not in items(lines):
+            return f"`parent` {line['parent']!r} names no hypothesis"
+        if line.get("id") != next_id(lines):
+            return f"id {line.get('id')!r} is not the next id ({next_id(lines)})"
+        return None
     if kind == "hypothesis":
+        ids = ideas(lines)
+        for i in _from(line):
+            if i not in ids:
+                return f"`from` {i!r} names no idea"
+            if idea_state(i, lines) not in IDEA_STATES:
+                return f"`from` {i}: the idea is {idea_state(i, lines)} — closed"
         for k in ("claim", "expected_effect", "deck"):
             if not str(line.get(k) or "").strip():
                 return f"a hypothesis needs `{k}`"
@@ -224,6 +315,15 @@ def check(line, lines):
         return None
 
     qid = line.get("of")
+    if qid in ideas(lines):
+        st = idea_state(qid, lines)
+        if kind not in ("drop", "kill"):
+            return f"{qid} is an idea: it takes a drop or a kill; the pod turns it into a hypothesis"
+        if st in ("KILLED", "DROPPED") and kind != "kill" or st == "KILLED":
+            return f"{qid} is {st} — closed"
+        if kind == "drop" and st != "INBOX":
+            return f"{qid} is {st}: only an idea in the inbox is dropped"
+        return None if str(line.get("reason") or "").strip() else f"a {kind} needs a reason"
     if qid not in its:
         return f"`of` {qid!r} names no item"
     hist = history(qid, lines)
@@ -280,12 +380,28 @@ def check(line, lines):
             return f"a result's verdict is one of {', '.join(RESULT_VERDICTS)}"
         if line.get("method") not in METHODS or line.get("method") in METHODS_NOT_YET:
             return "a result names the method it used"
+        if not line.get("evidence"):
+            return "a result needs its `evidence`: the commands, agents, studies or files it rests on"
+        rec = line.get("recommends")
+        if rec is not None:
+            if not isinstance(rec, dict) or rec.get("kind") not in RECOMMENDS:
+                return f"recommends.kind is one of {', '.join(RECOMMENDS)}"
+            if rec["kind"] == "swap" and not (rec.get("out") and rec.get("in")):
+                return "a swap recommendation names `out` and `in`"
+            if rec["kind"] != "swap" and not str(rec.get("text") or "").strip():
+                return f"a {rec['kind']} recommendation needs its `text`"
         return None if str(line.get("answer") or "").strip() else "a result needs an answer"
     if kind == "decide":
         if state != "TESTED":
             return f"{qid} is {state}: Sean decides on a tested item"
         if line.get("decision") not in DECISIONS:
             return f"a decision is one of {', '.join(DECISIONS)}"
+        if line["decision"] == "iterate" and not str(line.get("next") or "").strip():
+            return "iterate needs `next`: the question the next round asks"
+        if line["decision"] == "merge":
+            res = next((e for e in reversed(hist) if e["kind"] == "result"), None)
+            if not (res and res.get("recommends")):
+                return f"{qid}: merge acts on a recommendation, and its result recommends nothing — close or iterate"
         return None
     return None
 
@@ -339,7 +455,7 @@ def apply(draft, path=None):
             line = {"id": next_id(staged), "kind": "hypothesis", "deck": draft.get("deck"),
                     "by": draft.get("by", "incubation-pod"), "source": draft.get("source"),
                     "at": _now(), **{k: h.get(k) for k in ("claim", "expected_effect", "test", "why",
-                                                           "ruled_out") if h.get(k) is not None}}
+                                                           "ruled_out", "from") if h.get(k) is not None}}
             new.append(line)
             staged.append(line)
     elif kind in ("challenge", "rebuttal", "recheck"):
@@ -349,9 +465,15 @@ def apply(draft, path=None):
                         **{x: v for x, v in it.items() if v is not None}})
     elif kind == "result":
         new.append({"kind": "result", "by": draft.get("by", "jarvis"),
-                    **{x: draft.get(x) for x in ("of", "method", "answer", "evidence", "verdict")}})
+                    **{x: draft.get(x) for x in ("of", "method", "answer", "evidence", "verdict",
+                                                 "recommends", "elapsed_s") if draft.get(x) is not None}})
+    elif kind == "triage":
+        # The pod's verdict on inbox ideas it will not turn into a hypothesis.
+        for it in draft.get("items") or []:
+            new.append({"kind": "drop", "by": draft.get("by", "incubation-pod"),
+                        **{x: v for x, v in it.items() if v is not None}})
     else:
-        raise SystemExit("a draft's kind is incubation, challenge, rebuttal, recheck or result")
+        raise SystemExit("a draft's kind is incubation, triage, challenge, rebuttal, recheck or result")
     if not new:
         raise SystemExit("the draft holds nothing to apply")
     written = append(new, lines, path)
@@ -363,6 +485,69 @@ def apply(draft, path=None):
             settled += append([s], lines, path)
             lines.append(s)
     return written + settled
+
+
+def capture(deck, text, source, by="jarvis", parent=None, path=None):
+    """A raw question into the inbox: free, no agent, no claim yet. The pod turns
+    it into a hypothesis when Sean says "vet the inbox"."""
+    lines = read(path)
+    line = {"id": next_id(lines), "kind": "idea", "deck": deck, "by": by, "source": source,
+            "text": (text or "").strip()}
+    if parent:
+        line["parent"] = parent
+    return append([line], lines, path)[0]
+
+
+def inbox(lines, deck=None):
+    """The ideas waiting to be vetted, oldest first."""
+    return [e for q, e in ideas(lines).items()
+            if idea_state(q, lines) == "INBOX" and (deck is None or e["deck"] == deck)]
+
+
+def decide(qid, decision, note=None, next_text=None, study=None, path=None):
+    """Sean's call on a tested item. `iterate` writes the child idea in the same
+    append, so the next round is in the inbox the moment he says it."""
+    lines = read(path)
+    line = {"kind": "decide", "of": qid, "by": "sean", "decision": decision}
+    for k, v in (("note", note), ("next", next_text), ("study", study)):
+        if v:
+            line[k] = v
+    new = [line]
+    if decision == "iterate":
+        staged = lines + [dict(line, at=_now())]
+        new.append({"id": next_id(staged), "kind": "idea", "deck": items(lines).get(qid, {}).get("deck"),
+                    "by": "sean", "source": f"iterate:{qid}", "parent": qid, "text": (next_text or "").strip()})
+    return append(new, lines, path)
+
+
+def recommendation(qid, lines):
+    res = next((e for e in reversed(history(qid, lines)) if e["kind"] == "result"), None)
+    return res and res.get("recommends")
+
+
+def log(lines, deck=None, since=None):
+    """THE R&D LOG: every result, newest first, with what it rests on, what it
+    recommends and what Sean did with it."""
+    its = items(lines)
+    out = []
+    for e in lines:
+        if e.get("kind") != "result" or e["of"] not in its:
+            continue
+        it = current(e["of"], lines)
+        if deck and it["deck"] != deck:
+            continue
+        if since and str(e["at"])[:10] < since:
+            continue
+        hist = history(e["of"], lines)
+        after = hist[hist.index(e) + 1:]
+        dec = next((d for d in after if d["kind"] == "decide"), None)
+        out.append({"id": e["of"], "deck": it["deck"], "at": str(e["at"])[:10], "claim": it["claim"],
+                    "method": e.get("method"), "verdict": e.get("verdict"), "answer": e.get("answer"),
+                    "evidence": e.get("evidence"), "recommends": e.get("recommends"),
+                    "decision": dec and {k: dec.get(k) for k in ("decision", "note", "next", "study", "at")
+                                         if dec.get(k)},
+                    "state": state_of(e["of"], lines)})
+    return list(reversed(out))
 
 
 def add(deck, claim, expected_effect, method, how, why=None, path=None):
@@ -394,9 +579,11 @@ def rows(lines, today=None, deck=None, everything=False):
             continue
         hist = history(qid, lines)
         res = next((e for e in reversed(hist) if e["kind"] == "result"), None)
+        score, parts = priority(it, lines)
         out.append({"id": qid, "deck": it["deck"], "state": st, "claim": it["claim"],
                     "expected_effect": it.get("expected_effect"),
                     "method": (it.get("test") or {}).get("method"),
+                    "priority": score, "priority_parts": parts, "from": _from(it) or None,
                     "result": res and {k: res.get(k) for k in ("verdict", "answer", "method")},
                     "last": str(hist[-1]["at"])[:10]})
     return out
@@ -442,9 +629,10 @@ def deck_block(slug, path=None):
     rendering does not change by itself overnight."""
     lines = read(path)
     mine = [q for q, it in items(lines).items() if it["deck"] == slug]
-    if not mine:
+    waiting_ideas = inbox(lines, deck=slug)
+    if not mine and not waiting_ideas:
         return "- Nothing queued for this deck yet. After a game, `/incubate` turns what you noticed into testable claims."
-    out = []
+    out = [f"- **{e['id']}** inbox — {e['text']}" for e in waiting_ideas]
     for qid in mine:
         st = state_of(qid, lines)
         if st in ("DROPPED", "KILLED"):
@@ -461,16 +649,21 @@ def deck_block(slug, path=None):
     return "\n".join(out) or "- Nothing live in the queue for this deck."
 
 
-def _print(rs):
+def _print(rs, ideas_waiting=()):
+    for e in ideas_waiting:
+        print(f"{e['id']}  {'INBOX':<10} {e['deck']:<16} {e['text']}")
+    if ideas_waiting:
+        print(f"  {len(ideas_waiting)} in the inbox — \"vet the inbox\" (`/incubate`) turns them into hypotheses")
     if not rs:
-        print("the queue is empty — `/incubate` adds to it")
+        if not ideas_waiting:
+            print("the queue is empty — `queue capture` or `/incubate` adds to it")
         return
     promoted = [r for r in rs if r["state"] == "PROMOTED"]
     hidden = {r["id"] for r in promoted[SHOW_PROMOTED:]}
     for r in rs:
         if r["id"] in hidden:
             continue
-        print(f"{r['id']}  {r['state']:<10} {r['deck']:<16} {r['claim']}")
+        print(f"{r['id']}  {r['state']:<10} {r['deck']:<16} [{r['priority']:.2f} {r['method']}] {r['claim']}")
         if r["result"]:
             print(f"      → {r['result']['verdict']}: {r['result']['answer']}")
     if hidden:
@@ -482,7 +675,8 @@ def _refresh_contexts(qids):
     refreshed here rather than left stale until the next regen."""
     from manamap.pilot import deck_context
 
-    its = items(read())
+    lines = read()
+    its = {**items(lines), **ideas(lines)}
     for slug in sorted({its[q]["deck"] for q in qids if q in its}):
         if deck_context.path(slug).exists():
             deck_context.refresh(slug)
@@ -493,9 +687,49 @@ def main(args):
     verb = getattr(args, "verb", None) or "list"
     rest = list(getattr(args, "rest", None) or [])
     lines = read()
+    deck = getattr(args, "deck", None)
     if verb == "list":
-        rs = rows(lines, deck=getattr(args, "deck", None), everything=getattr(args, "all", False))
-        print(json.dumps(rs, indent=2)) if getattr(args, "json", False) else _print(rs)
+        rs = rows(lines, deck=deck, everything=getattr(args, "all", False))
+        if getattr(args, "json", False):
+            print(json.dumps(rs, indent=2))
+        else:
+            _print(rs, inbox(lines, deck=deck))
+        return
+    if verb == "inbox":
+        box = inbox(lines, deck=deck)
+        if getattr(args, "json", False):
+            print(json.dumps(box, indent=2, ensure_ascii=False))
+        else:
+            _print([], box) if box else print("the inbox is empty")
+        return
+    if verb == "capture":
+        text = " ".join(rest).strip()
+        if not (deck and text and getattr(args, "source", None)):
+            raise SystemExit('capture --deck S --source SRC "<the question, in the words it came in>"')
+        e = capture(deck, text, args.source, by="sean" if args.source == "sean" else "jarvis")
+        print(f"{e['id']}  captured for {e['deck']} (INBOX, from {e['source']}): {e['text']}")
+        _refresh_contexts({e["id"]})
+        return
+    if verb == "log":
+        rs = log(lines, deck=deck, since=getattr(args, "since", None))
+        if getattr(args, "json", False):
+            print(json.dumps(rs, indent=2, ensure_ascii=False))
+            return
+        if not rs:
+            print("no results logged yet")
+        for r in rs:
+            dec = r["decision"]
+            print(f"{r['at']}  {r['id']}  {r['deck']}  {r['verdict'].upper()} ({r['method']})  {r['claim'][:90]}")
+            print(f"      {r['answer'][:300]}")
+            ev = r["evidence"] if isinstance(r["evidence"], list) else [r["evidence"]]
+            print(f"      evidence: {'; '.join(str(x) for x in ev)[:200]}")
+            if r["recommends"]:
+                rec = r["recommends"]
+                print(f"      recommends: {rec['kind']} " + (f"{rec['out']} -> {rec['in']}" if rec["kind"] == "swap"
+                                                             else rec.get("text", "")))
+            print("      " + (f"decided: {dec['decision']}" + (f" — {dec.get('note')}" if dec.get("note") else "")
+                              + (f" (study {dec['study']})" if dec.get("study") else "")
+                              if dec else "WAITING FOR YOUR CALL" if r["state"] == "TESTED" else r["state"].lower()))
         return
     if verb == "waiting":
         line = waiting_line(waiting(lines, deck=getattr(args, "deck", None)))
@@ -542,10 +776,36 @@ def main(args):
         return
     if verb == "decide":
         if len(rest) < 2:
-            raise SystemExit("decide Q### stage|drop|watch|more [--note \"…\"]")
-        append([{"kind": "decide", "of": rest[0], "by": "sean", "decision": rest[1],
-                 "note": getattr(args, "note", None)}], lines)
-        print(f"{rest[0]}: {rest[1]}")
-        _refresh_contexts({rest[0]})
+            raise SystemExit('decide Q### iterate|merge|close|watch [--note "…"] [--next "…" for iterate]')
+        qid, decision = rest[0], rest[1]
+        study_ref = None
+        if decision == "merge":
+            rec = recommendation(qid, lines)
+            if rec and rec.get("kind") == "swap":
+                study_ref = _open_study(qid, lines, rec)
+        written = decide(qid, decision, note=getattr(args, "note", None),
+                         next_text=getattr(args, "next", None), study=study_ref)
+        print(f"{qid}: {decision}" + (f" — study {study_ref} opened" if study_ref else ""))
+        for e in written[1:]:
+            print(f"  {e['id']} captured (INBOX, iterate of {qid}): {e['text']}")
+        if decision == "merge" and not study_ref:
+            rec = recommendation(qid, lines) or {}
+            print(f"  next: route the {rec.get('kind')} recommendation — "
+                  + ("a Keeper pass on the Deck Context" if rec.get("kind") == "context"
+                     else "the goldfish's blind-spot register (`model-coverage`, docs/known-issues.md)"))
+        _refresh_contexts({qid})
         return
-    raise SystemExit("verbs: list, waiting, show, add, apply, rank, kill, decide")
+    raise SystemExit("verbs: list, inbox, capture, log, waiting, show, add, apply, rank, kill, decide")
+
+
+def _open_study(qid, lines, rec):
+    """A merged swap becomes a study, the decision record, linked both ways: the
+    study carries `queue`, the decide line carries the study."""
+    from manamap.pilot import study
+
+    it = current(qid, lines)
+    slug = rec.get("deck") or it["deck"]
+    doc = study.new(slug, f"{qid}: {it['claim']}", branch=rec.get("branch"),
+                    out=rec["out"], in_=rec["in"], queue=qid)
+    study.write(slug, doc)
+    return f"{slug}/{doc['id']}"

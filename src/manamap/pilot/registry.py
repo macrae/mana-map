@@ -207,8 +207,9 @@ PILOT_STEPS = [
     ("validate-context", "manamap.pilot.validate_context",
      "Gate CONTEXT.md: generated blocks current, every card it describes in the 99, stamp, sections"),
     ("queue", "manamap.pilot.queue",
-     "The fleet hypothesis queue (data/queue.jsonl): list [--all] [--deck S], show Q###, "
-     "apply DRAFT, rank Q… , kill Q### --reason, decide Q### stage|drop|watch|more"),
+     "THE R&D FACTORY (data/queue.jsonl): capture --deck S --source SRC \"…\" (free, into the inbox), "
+     "inbox, list [--all] [--deck S], log (the R&D log), show Q###, apply DRAFT, rank Q…, "
+     "kill Q### --reason, decide Q### iterate --next \"…\"|merge|close|watch"),
     ("validate-queue", "manamap.pilot.validate_queue",
      "Gate data/queue.jsonl: every line replayed through the queue's transition check"),
     ("fleet-analytics", "manamap.pilot.fleet_analytics",
@@ -1206,7 +1207,8 @@ def add_pilot_parser(subparsers):
                              help="print the document instead of the table")
         if name == "queue":
             cmd.add_argument("verb", nargs="?", default="list",
-                             choices=["list", "waiting", "show", "add", "apply", "rank", "kill", "decide"])
+                             choices=["list", "inbox", "capture", "log", "waiting", "show", "add", "apply",
+                                      "rank", "kill", "decide"])
             cmd.add_argument("rest", nargs="*", help="item ids, a draft path, or a decision")
             cmd.add_argument("--all", action="store_true", help="list: include closed and expired items")
             cmd.add_argument("--deck", default=None, help="list/waiting: one deck only; add: the deck it is about")
@@ -1221,6 +1223,12 @@ def add_pilot_parser(subparsers):
             cmd.add_argument("--why", default=None, help="add: where it came from (optional)")
             cmd.add_argument("--reason", default=None, help="kill: why")
             cmd.add_argument("--note", default=None, help="decide: a note on the call")
+            cmd.add_argument("--next", default=None,
+                             help="decide … iterate: the next round's question (captured as a child idea)")
+            cmd.add_argument("--source", default=None,
+                             help="capture: where it came from — sean, log:<slug>/<id>, context:<slug>, "
+                                  "study:<slug>/<NNN>, pile:<slug>/<branch>")
+            cmd.add_argument("--since", default=None, help="log: results on or after YYYY-MM-DD")
         if name == "context":
             cmd.add_argument("--slice", nargs="+", default=None, metavar="SECTION",
                              help="print only these sections (summary plays cards numbers "
@@ -1472,7 +1480,7 @@ def add_pilot_parser(subparsers):
                              help="new: a study written after the fact from saved agent answers")
             cmd.add_argument("--opened", default=None, help="new: the date the question was asked (backfill)")
             cmd.add_argument("--agent", default=None, choices=["strategist", "rules-question", "data-analyst",
-                                                                 "card-scout", "deck-doctor"],
+                                                                 "card-scout", "card-judge", "deck-doctor"],
                              help="add: which agent's answer this is")
             cmd.add_argument("--from", dest="source_file", default=None, metavar="FILE",
                              help="add: the agent's answer, as saved")
@@ -1500,6 +1508,8 @@ def add_pilot_parser(subparsers):
                              help="call: what the pilot said, verbatim")
             cmd.add_argument("--reading", default=None,
                              help="call: Jarvis's one-paragraph synthesis; every figure cites a fact id")
+            cmd.add_argument("--capture", action="append", default=None, metavar="THREAD",
+                             help="call: an open thread the call leaves, into the R&D inbox (repeatable)")
             cmd.add_argument("--facts", action="store_true", dest="facts_only",
                              help="show: only the skeleton, for an agent's slice")
             cmd.add_argument("--write", action="store_true", help="facts: write the recomputed skeleton")
