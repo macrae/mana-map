@@ -129,3 +129,14 @@ def test_on_gishath_wild_growth_brings_the_commander_out_sooner():
                                          "mana, its controller adds an additional {G}.")))
     plain = sum(_commander_turns(with_aura("Enchant land")))
     assert real < plain
+
+
+@pytest.mark.regression
+@requires_deck
+def test_a_self_sacrifice_pays_its_ability_without_a_card_in_scope():
+    """The creature-only wildcards were passed at an ABILITY's cost (Meren's self-sacrifice), where
+    no card is being cast and `card` was unbound: every Meren goldfish raised (2026-12-15). PROVED
+    RED by putting `creature_wilds=_creature_wilds(card)` back at that `spend`."""
+    from manamap.pilot import goldfish
+    got = goldfish.run("meren-recursion", iterations=100, seed=1, quiet=True, _band=False)
+    assert got

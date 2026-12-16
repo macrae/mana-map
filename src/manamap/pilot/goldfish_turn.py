@@ -7591,7 +7591,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                                   if len(e) > 12 and e[12] and e[12].get("card")
                                   and (e[12]["card"].get("own_death") or {}).get("self_sac")
                                   and _is_fodder(e[12]["card"])), reverse=True):
-                    if spend(battlefield[_i][12]["card"]["own_death"]["self_sac_cost"], creature_wilds=_creature_wilds(card)):
+                    if spend(battlefield[_i][12]["card"]["own_death"]["self_sac_cost"]):    # an ability: no creature-only mana
                         _kill(_i)
             # A CLAMP kills an X/1 for its equip cost and draws on the death, as long as there is
             # mana and a spare body small enough. Out of Meren's block since 2026-11-11: any deck
