@@ -4836,7 +4836,13 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                     # play goes, a stated policy. It was tapped for the spell first.
                     if _lr.get("sac_land") and lands_in_play:
                         lands_in_play -= 1
-                        _narrow = [i for i, s_ in enumerate(sources) if s_]
+                        # Never the entry a gated land owns: `_refresh_gated_lands` moves it
+                        # by value, so as many copies of each gated value must stay.
+                        _gheld = {}
+                        for _g in gated_lands:
+                            _gheld[_g["now"]] = _gheld.get(_g["now"], 0) + 1
+                        _narrow = [i for i, s_ in enumerate(sources) if s_ and (
+                            sources.count(s_) > _gheld.get(s_, 0))]
                         if _narrow:
                             del sources[min(_narrow, key=lambda i: len(sources[i]))]
                     for _k in range(_lr["bf"]):

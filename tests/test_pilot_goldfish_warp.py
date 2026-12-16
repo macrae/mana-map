@@ -295,3 +295,16 @@ def test_the_earthbend_loop_is_bounded_by_never_and_always(meren_doc, monkeypatc
     assert xp["never"] <= xp["outlet"] <= xp["always"] and xp["never"] < xp["always"]
     assert "earthbend_loops" not in got["never"]
     assert got["always"]["earthbend_loops"]["games"] >= got["outlet"]["earthbend_loops"]["games"] > 0
+
+
+@pytest.mark.regression
+@requires_deck
+@requires_dump
+def test_harrow_sacrifices_a_land_beside_a_gated_land_without_breaking_it(meren_doc):
+    """Harrow's sacrificed land must never be the source a gated land owns: the refresh moves
+    that entry by value and raised ValueError when it was gone (2026-12-16, Q064's first try)."""
+    from manamap.pilot import try_swap
+    doc = try_swap.apply_swaps("meren-recursion", None, [("Sakura-Tribe Elder", "Harrow")])[0]
+    m = goldfish.run("meren-recursion", doc=copy.deepcopy(doc), iterations=1500, seed=3,
+                     quiet=True, _band=False)["metrics"]
+    assert m["commander_recursion"]["mean_experience_by_turn"]["10"] > 0
