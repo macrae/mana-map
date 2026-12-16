@@ -845,28 +845,21 @@
       "overrides": [],
       "open_slots": [],
       "study": {
-        "id": "013",
-        "question": "starwinder from sharknado's branch: EXPENSIVE in sharknado but not expensive in Heliod, and very aligned with the hypothesis of the latest Heliod branch — should Starwinder go into clash-v1?",
+        "id": "014",
+        "question": "open another study on this branch to get Heliod's gating criteria back up. the hypothesis is we can maintain the engine we are bringing in while also maintaining Heliod's gate",
         "branch": "clash-v1",
-        "file": "013-starwinder-from-sharknado-s-branch-expensive-in.json",
-        "decision": "approve",
+        "file": "014-open-another-study-on-this-branch-to-get-heliod.json",
+        "decision": "no-change",
         "decided_by": [
           "pilot",
-          "rules-question",
-          "strategist",
-          "deck-doctor"
+          "deck-doctor",
+          "card-scout"
         ],
-        "pilot_words": "Starwinder for Clever Impersonator, stage it!!!",
+        "pilot_words": "Starwinder gets warped in after declare blockers when a good amount of damage is getting through... or... I hold it and cast in for cheap and it stays on the board... it's a good card | no, no... council's judgement is ssooooooo good. exile target permanent.. and if there is one thing on the board the group hates.. there usually is, this is a lock! and great political advantage! | no, no, no... there's gotta be some other way... mana dorks, enchant lands.. make lands tap for 2 or 3... | yikes... not a fan of a lot of this :/ | speed is what we were going for here | but walking ballista benmefits from Heliod discount! so don't forget that!!! | no, I want to keepo walking ballista! | ok, close the study",
         "decided_at": "2026-12-16",
         "opened": "2026-12-16",
-        "swap": {
-          "out": null,
-          "in": "Starwinder"
-        },
-        "goldfish_saw": [
-          1,
-          1
-        ]
+        "swap": null,
+        "goldfish_saw": null
       },
       "verdict": {
         "state": "profile only",
@@ -909,48 +902,48 @@
         "headline": [
           {
             "measure": "damage @T10",
-            "delta": 6.4672,
+            "delta": 7.4346,
             "ci95_diff": [
-              6.2566,
-              6.6778
+              7.2109,
+              7.6583
             ],
-            "mde": 0.301,
+            "mde": 0.3197,
             "verdict": "better",
             "unit": "mean",
             "better_is": "higher"
           },
           {
             "measure": "killed by T10",
-            "delta": 0.0442,
+            "delta": 0.0787,
             "ci95_diff": [
-              0.0354,
-              0.053
+              0.07,
+              0.0874
             ],
-            "mde": 0.0126,
+            "mde": 0.0125,
             "verdict": "better",
             "unit": "rate",
             "better_is": "higher"
           },
           {
             "measure": "board power @T6",
-            "delta": 0.8347,
+            "delta": 0.8768,
             "ci95_diff": [
-              0.7751,
-              0.8943
+              0.8125,
+              0.9411
             ],
-            "mde": 0.0851,
+            "mde": 0.0919,
             "verdict": "better",
             "unit": "mean",
             "better_is": "higher"
           },
           {
             "measure": "extra cards by T8",
-            "delta": 2.5273,
+            "delta": 3.87,
             "ci95_diff": [
-              2.2233,
-              2.8313
+              3.5449,
+              4.1951
             ],
-            "mde": 0.4345,
+            "mde": 0.4647,
             "verdict": "better",
             "unit": "mean",
             "better_is": "higher"
@@ -3889,6 +3882,23 @@
   ],
   "studies": [
     {
+      "id": "014",
+      "question": "open another study on this branch to get Heliod's gating criteria back up. the hypothesis is we can maintain the engine we are bringing in while also maintaining Heliod's gate",
+      "branch": "clash-v1",
+      "file": "014-open-another-study-on-this-branch-to-get-heliod.json",
+      "decision": "no-change",
+      "decided_by": [
+        "pilot",
+        "deck-doctor",
+        "card-scout"
+      ],
+      "pilot_words": "Starwinder gets warped in after declare blockers when a good amount of damage is getting through... or... I hold it and cast in for cheap and it stays on the board... it's a good card | no, no... council's judgement is ssooooooo good. exile target permanent.. and if there is one thing on the board the group hates.. there usually is, this is a lock! and great political advantage! | no, no, no... there's gotta be some other way... mana dorks, enchant lands.. make lands tap for 2 or 3... | yikes... not a fan of a lot of this :/ | speed is what we were going for here | but walking ballista benmefits from Heliod discount! so don't forget that!!! | no, I want to keepo walking ballista! | ok, close the study",
+      "decided_at": "2026-12-16",
+      "opened": "2026-12-16",
+      "swap": null,
+      "goldfish_saw": null
+    },
+    {
       "id": "013",
       "question": "starwinder from sharknado's branch: EXPENSIVE in sharknado but not expensive in Heliod, and very aligned with the hypothesis of the latest Heliod branch — should Starwinder go into clash-v1?",
       "branch": "clash-v1",
@@ -5338,7 +5348,7 @@
   "next": [
     "measured under an older simulator: goldfish, mana, benchmark — the figures were right when taken; `manamap pilot regen --slug heliod` re-reads them when you want, never on its own",
     "2 logged game(s) not yet debriefed (003, 004) — `/debrief heliod`",
-    "branch `clash-v1` is open (latest study 013) — keep staging, or `manamap pilot deck-branch heliod propose clash-v1 --study <NNN>` on the pilot's word, or `withdraw`",
+    "branch `clash-v1` is open (latest study 014) — keep staging, or `manamap pilot deck-branch heliod propose clash-v1 --study <NNN>` on the pilot's word, or `withdraw`",
     "study 012 is open: Heliod shouldn't only do the Approach thing — what other engines fit:  — `manamap pilot study heliod call 012 …`, then `install`",
     "open questions routed: diagnose ×2, goldfish ×3, parser ×2, research-strategy ×2, resolve-stack ×8",
     "bracket floor 4 exceeds target 3 — `bracket-check heliod` names the drivers"
