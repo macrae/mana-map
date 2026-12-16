@@ -141,9 +141,9 @@ The logged games all come before v1.3.0, and so before the v1.4.0 speed package.
 ## Studies
 
 <!-- ctx:gen studies -->
+- **020 no-change** (pilot) — cascade and discover in Gishath — pilot after Oliver's Gruul cascade deck (2026-12-02): 'cascade triggers would be really good in Gishath… 1 · on `chimil-v1` · 2026-12-16 · “close the open gishath and meren branches/explorations”
 - **022 approve** (pilot) — speed-discover-v1 into the sleeves: fast mana (Noxious Newt, Utopia Sprawl, Delighted Halfling) and Tribute to the World Tree for Kogla and  · on `speed-discover-v1` · 2026-12-15 · goldfish saw 2/2 named cards · “gishath updates made, but I used noxious newt instead of birds of paradise for that one!!!!”
 - **021 approve** (pilot, strategist, deck-doctor, data-analyst) — discover package on chimil-v1 — 'everything except Monstrous Vortex looks great.. let's try them out in a discover package': Curator of Sun' · on `chimil-v1` · 2026-12-08 · goldfish saw 5/5 named cards · “yes, Nursery and Egg in, pass on the rest”
-- **020 open** (—) — cascade and discover in Gishath — pilot after Oliver's Gruul cascade deck (2026-12-02): 'cascade triggers would be really good in Gishath… 1 · on `chimil-v1` · open
 - **019 no-change** (pilot, strategist) — Runic Armasaur (2/5, the best blocker, draws when opponents activate abilities) for something else · on `chimil-v1` · 2026-11-30 · goldfish saw 1/1 named cards · “no, we aren't losing onslaught”
 - **016 no-change** (pilot, strategist) — re-visit that early game... I want to get that early game back up, how do we do it without losing the power... we just want to not have an e · on `chimil-v1` · 2026-11-30 · “no change”
 - **005 approve** (pilot, strategist, deck-doctor) — push the boundaries of this as an optimized bracket 3, 3 game changers, possibly some infinite combos, possibly some fun interesting unexpec · on `chimil-v1` · 2026-11-30 · “that's great! gishath is proposed!!!! this is banger bro, banger!”

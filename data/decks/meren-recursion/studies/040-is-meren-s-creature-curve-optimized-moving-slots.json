@@ -9,18 +9,15 @@
   "swap": null,
   "contributions": [],
   "call": {
-    "decision": "open",
-    "decided_by": [],
-    "pilot_words": "",
-    "reading": ""
+    "decision": "no-change",
+    "decided_by": [
+      "pilot"
+    ],
+    "pilot_words": "close the open gishath and meren branches/explorations",
+    "reading": "",
+    "at": "2026-12-16"
   },
   "slug_name": "is-meren-s-creature-curve-optimized-moving-slots",
-  "lane": {
-    "lane": "goldfish-package",
-    "size": "medium",
-    "reason": "a package of 3: tested as one unit; the ceiling lift is readable on 4 of 4 KPI row(s) (the deck's own gate, killed by T8, a 6+ drop out by T6, mana value Meren returned by T8)",
-    "blind": []
-  },
   "facts": [
     {
       "id": "S-4805ebd9-01",
@@ -38,10 +35,10 @@
     {
       "id": "S-4805ebd9-02",
       "kind": "deckcheck",
-      "text": "DeckCheck bracket 3 score 38/96 as of 2026-12-01",
+      "text": "DeckCheck bracket 3 score 38/96 as of 2026-12-15",
       "tier": "data",
       "source": "deckcheck.json",
-      "as_of": "2026-12-01",
+      "as_of": "2026-12-15",
       "figure": 38
     },
     {
@@ -54,18 +51,11 @@
     },
     {
       "id": "S-4805ebd9-04",
-      "kind": "lane",
-      "text": "lane goldfish-package (medium, 3 in / 3 out): a package of 3: tested as one unit; the ceiling lift is readable on 4 of 4 KPI row(s) (the deck's own gate, killed by T8, a 6+ drop out by T6, mana value Meren returned by T8)",
-      "tier": "data",
-      "source": "lane.assess",
-      "lane": "goldfish-package",
-      "size": "medium",
-      "figure": {
-        "the deck's own gate": 864,
-        "killed by T8": 533,
-        "a 6+ drop out by T6": 154,
-        "mana value Meren returned by T8": 458
-      }
+      "kind": "decision",
+      "text": "decision 008 reject (2026-12-16): The pilot (2026-12-16): close the open gishath and meren branches/explorations.",
+      "tier": "coach",
+      "source": "decisions.jsonl",
+      "as_of": "2026-12-16"
     }
   ],
   "goldfish_coverage": {
@@ -84,10 +74,10 @@
     }
   ],
   "decklist_sha256": "5fa1698e32c79c5e1ddaa30d0c0cd566d7428ff810b3a7836219d3d7212920af",
-  "base_decklist_sha256": "f99f35ec233004630fe412b8da36eb32d701a821a0e8ab5282e2081f59a1916b",
+  "base_decklist_sha256": "05039039e243b9fe608d68076c2b46568d894c0927d312449c9ccf6a43cf602d",
   "_meta": {
     "v": 1,
-    "built_at": "2026-12-14T17:31:20-08:00",
+    "built_at": "2026-12-16T07:31:41-08:00",
     "facts": 4
   }
 }

@@ -28,7 +28,7 @@
       "benchmark"
     ],
     "invalid": [
-      "CONTEXT.md"
+      "CHANGELOG.md"
     ],
     "verified": true,
     "missing": [
@@ -48,9 +48,9 @@
       "name": "discover-v2",
       "opened": "2026-12-15",
       "why": "The pilot (2026-12-15): run a Discover pass again; discover is hugely useful and pairs well with Gishath.",
-      "state": "OPEN",
-      "state_why": "no proposal — this is an experiment, not a decision",
-      "base_moved": "base moved since e8891c143f64 — the deck's list changed after this branch was cut, so its comparison is against an older deck",
+      "state": "REJECTED",
+      "state_why": "rejected 2026-12-16: The pilot (2026-12-16): close the open gishath and meren branches/explorations.",
+      "base_moved": null,
       "proposal": null,
       "base_version": 7,
       "size": 100,
@@ -1131,9 +1131,9 @@
       "name": "speed-v1",
       "opened": "2026-12-15",
       "why": "The pilot (2026-12-15): open a Gishath branch to get him out sooner.",
-      "state": "OPEN",
-      "state_why": "no proposal — this is an experiment, not a decision",
-      "base_moved": "base moved since e8891c143f64 — the deck's list changed after this branch was cut, so its comparison is against an older deck",
+      "state": "REJECTED",
+      "state_why": "rejected 2026-12-16: The pilot (2026-12-16): close the open gishath and meren branches/explorations.",
+      "base_moved": null,
       "proposal": null,
       "base_version": 7,
       "size": 100,
@@ -2219,25 +2219,19 @@
       "overrides": [],
       "open_slots": [],
       "study": {
-        "id": "021",
-        "question": "discover package on chimil-v1 — 'everything except Monstrous Vortex looks great.. let's try them out in a discover package': Curator of Sun's Creation, Dinosaur Egg, Hidden Caves (Nursery/Volcano/Courtyard)",
+        "id": "020",
+        "question": "cascade and discover in Gishath — pilot after Oliver's Gruul cascade deck (2026-12-02): 'cascade triggers would be really good in Gishath… 100% look at it. Gishath reveals dinosaurs, they come in, they cascade or discover, more dinosaurs come in.' Research only.",
         "branch": "chimil-v1",
-        "file": "021-discover-package-on-chimil-v1-everything-except.json",
-        "decision": "approve",
+        "file": "020-cascade-and-discover-in-gishath-pilot-after-oliv.json",
+        "decision": "no-change",
         "decided_by": [
-          "pilot",
-          "strategist",
-          "deck-doctor",
-          "data-analyst"
+          "pilot"
         ],
-        "pilot_words": "yes, Nursery and Egg in, pass on the rest",
-        "decided_at": "2026-12-08",
+        "pilot_words": "close the open gishath and meren branches/explorations",
+        "decided_at": "2026-12-16",
         "opened": "2026-12-03",
         "swap": null,
-        "goldfish_saw": [
-          5,
-          5
-        ]
+        "goldfish_saw": null
       },
       "summary": {
         "title": "Meaner dinos: Chimil, Henge, Ghalta, Kogla, Etali, Aura Shards, discover",
@@ -4401,6 +4395,21 @@
   ],
   "studies": [
     {
+      "id": "020",
+      "question": "cascade and discover in Gishath — pilot after Oliver's Gruul cascade deck (2026-12-02): 'cascade triggers would be really good in Gishath… 100% look at it. Gishath reveals dinosaurs, they come in, they cascade or discover, more dinosaurs come in.' Research only.",
+      "branch": "chimil-v1",
+      "file": "020-cascade-and-discover-in-gishath-pilot-after-oliv.json",
+      "decision": "no-change",
+      "decided_by": [
+        "pilot"
+      ],
+      "pilot_words": "close the open gishath and meren branches/explorations",
+      "decided_at": "2026-12-16",
+      "opened": "2026-12-03",
+      "swap": null,
+      "goldfish_saw": null
+    },
+    {
       "id": "022",
       "question": "speed-discover-v1 into the sleeves: fast mana (Noxious Newt, Utopia Sprawl, Delighted Halfling) and Tribute to the World Tree for Kogla and Yidaro, Crested Herdcaller, Quartzwood Crasher and Rydia's Return",
       "branch": "speed-discover-v1",
@@ -4441,19 +4450,6 @@
         5,
         5
       ]
-    },
-    {
-      "id": "020",
-      "question": "cascade and discover in Gishath — pilot after Oliver's Gruul cascade deck (2026-12-02): 'cascade triggers would be really good in Gishath… 100% look at it. Gishath reveals dinosaurs, they come in, they cascade or discover, more dinosaurs come in.' Research only.",
-      "branch": "chimil-v1",
-      "file": "020-cascade-and-discover-in-gishath-pilot-after-oliv.json",
-      "decision": "open",
-      "decided_by": [],
-      "pilot_words": "",
-      "decided_at": null,
-      "opened": "2026-12-03",
-      "swap": null,
-      "goldfish_saw": null
     },
     {
       "id": "019",
@@ -6022,7 +6018,7 @@
   },
   "experiments": null,
   "decisions": {
-    "count": 10,
+    "count": 12,
     "awaiting_outcome": [
       {
         "id": "002",
@@ -6054,36 +6050,6 @@
       }
     ],
     "latest": [
-      {
-        "id": "005",
-        "at": "2026-11-05T10:57:28-08:00",
-        "kind": "propose",
-        "branch": "jurassic-v1",
-        "as_version": "v1.2.0",
-        "predicted": {
-          "endpoint": null,
-          "grade": null,
-          "forge_delta": null,
-          "forge_ci95": null,
-          "pod": null
-        },
-        "realised": null
-      },
-      {
-        "id": "006",
-        "at": "2026-11-06T19:34:14-08:00",
-        "kind": "merge",
-        "branch": "jurassic-v1",
-        "as_version": "v1.2.0",
-        "predicted": {
-          "endpoint": null,
-          "grade": null,
-          "forge_delta": null,
-          "forge_ci95": null,
-          "pod": null
-        },
-        "realised": null
-      },
       {
         "id": "007",
         "at": "2026-11-30T11:14:01-08:00",
@@ -6128,15 +6094,44 @@
           "pod": null
         },
         "realised": null
+      },
+      {
+        "id": "011",
+        "at": "2026-12-16T07:30:03-08:00",
+        "kind": "reject",
+        "branch": "discover-v2",
+        "as_version": null,
+        "predicted": {
+          "endpoint": null,
+          "grade": null,
+          "forge_delta": null,
+          "forge_ci95": null,
+          "pod": null
+        },
+        "realised": null
+      },
+      {
+        "id": "012",
+        "at": "2026-12-16T07:30:11-08:00",
+        "kind": "reject",
+        "branch": "speed-v1",
+        "as_version": null,
+        "predicted": {
+          "endpoint": null,
+          "grade": null,
+          "forge_delta": null,
+          "forge_ci95": null,
+          "pod": null
+        },
+        "realised": null
       }
     ]
   },
   "next": [
-    "1 artifact(s) fail their own gate (CONTEXT.md) — `deck-status gishath` names them; fix before anything else reads them",
+    "1 artifact(s) fail their own gate (CHANGELOG.md) — `deck-status gishath` names them; fix before anything else reads them",
     "stale: frame, engine, tutors, prose — regenerate against the current list (`/publish-deck` sequences it)",
     "measured under an older simulator: goldfish, mana, benchmark — the figures were right when taken; `manamap pilot regen --slug gishath` re-reads them when you want, never on its own",
     "1 logged game(s) not yet debriefed (003) — `/debrief gishath`",
-    "study 020 is open: cascade and discover in Gishath — pilot after Oliver's Gruul cascade d — `manamap pilot study gishath call 020 …`, then `install`",
     "diagnosis.json describes an older list — `/diagnose-deck gishath`",
     "open questions routed: diagnose ×3, goldfish ×3, parser ×1, research-strategy ×2, resolve-stack ×10"
   ],

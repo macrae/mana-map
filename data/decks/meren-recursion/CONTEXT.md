@@ -250,14 +250,14 @@ Earlier calls still standing: the pilot turned down Ancient Tomb (another Game C
 ## Studies
 
 <!-- ctx:gen studies -->
+- **039 no-change** (pilot) — yooo bro, cheerful osteomancer for Meren -- open a study... but make sure the metrics can measure what we are testing for · 2026-12-16 · goldfish saw 0/1 named cards · “close the open gishath and meren branches/explorations”
+- **033 no-change** (pilot) — Meren: mana and draw felt short and the top end can be bigger, more volume and stacked — counters could reach 10 or 12 with lots of fodder a · 2026-12-16 · “close the open gishath and meren branches/explorations”
 - **041 approve** (pilot) — Is Meren's top end too fat? Trading hard-cast 5-6 drops that are not her best reanimation targets for cheap creatures that die into bodies,  · on `left-v1` · 2026-12-14 · “yes, go ahead, swap Hangarback for Hapatra”
-- **040 open** (—) — Is Meren's creature curve optimized? Moving slots from the 1-3 MV band into 4-5 MV creatures that pay on entering or dying should lift what  · on `curve-v1` · open
-- **039 open** (—) — yooo bro, cheerful osteomancer for Meren -- open a study... but make sure the metrics can measure what we are testing for · open · goldfish saw 0/1 named cards
+- **040 no-change** (pilot) — Is Meren's creature curve optimized? Moving slots from the 1-3 MV band into 4-5 MV creatures that pay on entering or dying should lift what  · on `curve-v1` · open · “close the open gishath and meren branches/explorations”
 - **038 no-change** (pilot, strategist, deck-doctor, log) — it is a real candidate... does it replace an existing mill card because it does it better (does it replace six) or is it an additional mill  · 2026-12-06 · goldfish saw 2/2 named cards · “no change”
 - **037 no-change** (pilot, deck-doctor, rules-question) — Cauldron of Souls on hulk-v1 — 'check cauldron of souls for a place.. pretty goated artifact for wipe protection and accelerating experience · on `hulk-v1` · 2026-12-03 · goldfish saw 0/1 named cards · “woof, all of this is painful... toph makes sense.. but I like Toph, I like all the other cards!!! ... hold it, I'll play”
 - **036 no-change** (pilot, deck-doctor) — Butcher of Malakir on hulk-v1 — 'butcher of malakir is mean!!!! i like it' — what comes out for it? · on `hulk-v1` · 2026-12-03 · goldfish saw 1/1 named cards · “no, hold butcher (we already have grave pact)”
 - **035 approve** (pilot, deck-doctor) — card pull and ramp on hulk-v1 — 'there is more optimization based on the feedback and findings, especially around card pull and ramp... I am · on `hulk-v1` · 2026-12-03 · “yes, blasting station for the birds!!! ... yes, opportunist for scute swarm; this isn't a landfall deck, scute swarms va”
-- **034 approve** (pilot, deck-doctor, rules-question, recon) — Protean Hulk in — 'protean hulk is amazing, I feel like I want that!!!!' — what comes out for it? · 2026-12-03 · goldfish saw 1/1 named cards · “protean hulk is amazing, I feel like I want that!!!! ... yes, ozox out, stage it”
 - … 33 earlier: `manamap pilot study meren-recursion list`
 <!-- /ctx:gen studies -->
 
