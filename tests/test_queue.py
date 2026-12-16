@@ -19,6 +19,9 @@ def qfile(tmp_path, monkeypatch):
                         else tmp_path / "nope")
     monkeypatch.setattr(q, "last_played", lambda: {"sharknado": datetime.date(2026, 10, 6),
                                                    "edgar-vampires": datetime.date(2026, 9, 29)})
+    # A queue line refreshes that deck's CONTEXT.md: never the real deck's from a test.
+    from manamap.pilot import deck_context
+    monkeypatch.setattr(deck_context, "path", lambda slug: tmp_path / "contexts" / slug / "CONTEXT.md")
     return tmp_path / "queue.jsonl"
 
 

@@ -21,6 +21,8 @@ def qfile(tmp_path, monkeypatch):
                         else tmp_path / "nope")
     monkeypatch.setattr(q, "last_played", lambda: {"gishath": datetime.date(2026, 12, 15),
                                                    "meren-recursion": datetime.date(2026, 12, 15)})
+    # A queue line refreshes that deck's CONTEXT.md: never the real deck's from a test.
+    monkeypatch.setattr(deck_context, "path", lambda slug: tmp_path / "contexts" / slug / "CONTEXT.md")
     return tmp_path / "queue.jsonl"
 
 
