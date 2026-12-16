@@ -21,7 +21,9 @@
       "prose"
     ],
     "older_model": [],
-    "invalid": [],
+    "invalid": [
+      "CONTEXT.md"
+    ],
     "verified": true,
     "missing": [
       "sim"
@@ -4463,7 +4465,7 @@
   ],
   "handbook": {
     "list_sha": "05039039e243",
-    "list_version": null,
+    "list_version": 35,
     "prose": {
       "written_for": "f99f35ec2330",
       "current": false,
@@ -4965,12 +4967,12 @@
     "top": []
   },
   "paper": {
-    "version": 34,
-    "sha": "e82152da73d4",
-    "decklist_sha256": "f99f35ec233004630fe412b8da36eb32d701a821a0e8ab5282e2081f59a1916b",
-    "built_at": "2026-11-30",
-    "note": "",
-    "release": "v1.0.0"
+    "version": 35,
+    "sha": "1f1ec60e3fa1",
+    "decklist_sha256": "05039039e243b9fe608d68076c2b46568d894c0927d312449c9ccf6a43cf602d",
+    "built_at": "2026-12-15",
+    "note": "in the sleeves 2026-12-15 (the pilot's words: meren is also merged and sleeved)",
+    "release": "v1.1.0"
   },
   "record": {
     "games": 1,
@@ -5621,11 +5623,11 @@
     ]
   },
   "next": [
+    "1 artifact(s) fail their own gate (CONTEXT.md) — `deck-status meren-recursion` names them; fix before anything else reads them",
     "stale: engine, tutors, prose — regenerate against the current list (`/publish-deck` sequences it)",
-    "decklist.txt differs from every committed version — commit it so the log can stamp games against a version (`deck-version` will then show it)",
+    "DeckCheck copy is V34, sleeved is V35 — `manamap pilot deck-export meren-recursion --format moxfield`, paste it on DeckCheck, then `manamap pilot deck-link meren-recursion deckcheck <url>`",
     "DTI (2026-12-01) describes an older list — scan on DeckCheck, then `manamap pilot deckcheck meren-recursion --write`",
     "1 logged game(s) not yet debriefed (001) — `/debrief meren-recursion`",
-    "branch `hulk-v1` is open (latest study 037) — keep staging, or `manamap pilot deck-branch meren-recursion propose hulk-v1 --study <NNN>` on the pilot's word, or `withdraw`",
     "study 040 is open: Is Meren's creature curve optimized? Moving slots from the 1-3 MV band — `manamap pilot study meren-recursion call 040 …`, then `install`",
     "study 039 is open: yooo bro, cheerful osteomancer for Meren -- open a study... but make s — `manamap pilot study meren-recursion call 039 …`, then `install`",
     "study 033 is open: Meren: mana and draw felt short and the top end can be bigger, more vo — `manamap pilot study meren-recursion call 033 …`, then `install`",
