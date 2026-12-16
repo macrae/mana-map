@@ -15,21 +15,21 @@
    "weight": 0.12,
    "weight_validity": 1.0,
    "weight_effective": 0.2105,
-   "sub_score": 47.92,
+   "sub_score": 49.2,
    "sub_ci": [
-    43.41,
-    52.46
+    44.66,
+    53.62
    ],
    "placement": 16.67,
-   "anchor": 94.8,
+   "anchor": 98.0,
    "method": "0.600·placement + 0.400·anchor (λ at n=7): placement of kill_by_turn_8 within bracket 3 (n=7); anchor kill_by_turn_8 / 0.5 for a bracket-3 clock (config.BRACKETS expected turns); Beta posterior from the benchmark's n",
    "inputs": [
     {
      "figure": "kill_by_turn_8",
-     "value": 0.474,
+     "value": 0.49,
      "ci95": [
-      0.4642,
-      0.4838
+      0.4802,
+      0.4998
      ],
      "n": 10000,
      "source": "benchmark.json#metrics.speed.kill_by_turn_8",
@@ -51,8 +51,8 @@
    "weight_effective": 0.1404,
    "sub_score": 90.0,
    "sub_ci": [
-    85.45,
-    94.41
+    85.42,
+    94.45
    ],
    "placement": 83.33,
    "anchor": 100.0,
@@ -60,10 +60,10 @@
    "inputs": [
     {
      "figure": "missed_land_drop_rate",
-     "value": 0.1764,
+     "value": 0.1716,
      "ci95": [
-      0.1691,
-      0.184
+      0.1643,
+      0.1791
      ],
      "n": 10000,
      "source": "benchmark.json#metrics.mana_screw.missed_land_drop_rate",
@@ -94,7 +94,7 @@
    "sub_score": 20.0,
    "sub_ci": [
     20.0,
-    24.51
+    24.46
    ],
    "placement": 0.0,
    "anchor": 50.0,
@@ -241,8 +241,8 @@
    "weight_effective": 0.2105,
    "sub_score": 52.96,
    "sub_ci": [
-    42.49,
-    76.45
+    43.53,
+    76.18
    ],
    "placement": 66.67,
    "anchor": 42.67,
@@ -310,18 +310,18 @@
   "floor_vs_target": "floor 1, target 3"
  },
  "decklist_sha256": "f9e829330210bc77d9ffc7e68d3cdaed7902c024e461e154093ce8fc6d2bcf4d",
- "fleet_sha": "461d5cba69fe",
+ "fleet_sha": "fb18b94b0ce1",
  "model_version": "fd483871b754",
  "spec_version": 2,
  "open_questions": [],
  "iterations": 0,
  "verifier": null,
- "code_score": 53.2,
- "score_point": 53.2,
- "score": 54.6,
+ "code_score": 53.4,
+ "score_point": 53.4,
+ "score": 54.8,
  "score_ci": [
-  44.1,
-  65.8
+  43.7,
+  65.6
  ],
  "grade": "C",
  "grade_range": [
@@ -331,10 +331,10 @@
  "grade_display": "D–B",
  "grade_probabilities": {
   "A": 0.0,
-  "B": 0.061,
-  "C": 0.714,
-  "D": 0.225,
-  "F": 0.0
+  "B": 0.059,
+  "C": 0.703,
+  "D": 0.236,
+  "F": 0.002
  },
  "uncertainty": {
   "method": "Monte Carlo over a Dirichlet weight prior and the inputs' posteriors, joint within the group",
@@ -354,43 +354,43 @@
     "grade": "C"
    },
    "mana": {
-    "score": 47.2,
+    "score": 47.5,
     "grade": "D"
    },
    "resilience": {
-    "score": 62.0,
+    "score": 62.4,
     "grade": "C"
    },
    "construction": {
-    "score": 49.3,
+    "score": 49.7,
     "grade": "D"
    },
    "table_record": {
-    "score": 53.2,
+    "score": 53.6,
     "grade": "C"
    }
   },
   "flips": [
    {
-    "component": "mana",
-    "share_now": 0.14,
-    "share_at_flip": 0.066,
-    "boundary": 50,
-    "grade_at_flip": "D",
-    "direction": "lower"
-   },
-   {
     "component": "resilience",
     "share_now": 0.211,
-    "share_at_flip": 0.286,
+    "share_at_flip": 0.292,
     "boundary": 50,
     "grade_at_flip": "D",
     "direction": "raise"
    },
    {
+    "component": "mana",
+    "share_now": 0.14,
+    "share_at_flip": 0.059,
+    "boundary": 50,
+    "grade_at_flip": "D",
+    "direction": "lower"
+   },
+   {
     "component": "construction",
     "share_now": 0.228,
-    "share_at_flip": 0.04,
+    "share_at_flip": 0.019,
     "boundary": 50,
     "grade_at_flip": "D",
     "direction": "lower"
@@ -398,7 +398,7 @@
    {
     "component": "speed",
     "share_now": 0.211,
-    "share_at_flip": 0.688,
+    "share_at_flip": 0.851,
     "boundary": 50,
     "grade_at_flip": "D",
     "direction": "raise"
@@ -439,8 +439,8 @@
    }
   ],
   "group": {
-   "kendall_w": 0.243,
-   "p": 0.4789,
+   "kendall_w": 0.379,
+   "p": 0.163,
    "p_method": "permutation, 5000 draws, seed 20261019",
    "m": 4,
    "n": 7
@@ -453,21 +453,21 @@
   "of": 7,
   "group": [
    "heliod",
-   "edgar-vampires",
-   "ur-dragon",
    "meren-recursion",
    "sharknado",
+   "ur-dragon",
+   "edgar-vampires",
    "gishath",
    "goblin-storm"
   ],
   "acceptability": {
-   "1": 0.012,
-   "2": 0.025,
-   "3": 0.045,
-   "4": 0.065,
-   "5": 0.088,
-   "6": 0.15,
-   "7": 0.613
+   "1": 0.015,
+   "2": 0.014,
+   "3": 0.041,
+   "4": 0.053,
+   "5": 0.103,
+   "6": 0.124,
+   "7": 0.649
   },
   "basis": {
    "edgar-vampires": "rating.json judgment",
@@ -476,16 +476,16 @@
    "heliod": "rating.json judgment",
    "meren-recursion": "rating.json judgment",
    "sharknado": "rating.json judgment",
-   "ur-dragon": "rating.json judgment"
+   "ur-dragon": "skeleton"
   },
   "scores": {
-   "heliod": 69.8,
-   "edgar-vampires": 64.2,
-   "ur-dragon": 64.0,
-   "meren-recursion": 63.9,
-   "sharknado": 62.3,
-   "gishath": 58.0,
-   "goblin-storm": 54.6
+   "heliod": 70.1,
+   "meren-recursion": 65.3,
+   "sharknado": 64.3,
+   "ur-dragon": 63.4,
+   "edgar-vampires": 63.1,
+   "gishath": 59.0,
+   "goblin-storm": 54.8
   }
  }
 }

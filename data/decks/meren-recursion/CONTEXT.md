@@ -4,8 +4,8 @@
 
 <!-- ctx:gen summary -->
 - **Commander:** [Meren of Clan Nel Toth](https://manamap.seanmacrae.com/viz/index.html?cards=Meren+of+Clan+Nel+Toth)
-- **Version:** VNone + uncommitted edits · **status:** sleeved since 2026-11-30
-- **Colours:** BG · **lands:** 35 · **bracket floor:** 3 (Clash) · **DTI:** 38/96 → B3 (deckcheck.co, 2026-12-01, 1 reading) — older list
+- **Version:** v1.1.0 (V35) · **status:** sleeved since 2026-12-15
+- **Colours:** BG · **lands:** 35 · **bracket floor:** 3 (Clash) · **DTI:** 38/96 → B3 (deckcheck.co, 2026-12-15, 2 readings)
 - **Combos:** 0 known lines (0 infinite, 0 two-card) · 185 one card short
 - **Links:** [deck page](https://manamap.seanmacrae.com/viz/deck.html?deck=meren-recursion) · [on the map](https://manamap.seanmacrae.com/viz/index.html?deck=meren-recursion)
 <!-- /ctx:gen summary -->
@@ -166,11 +166,11 @@ The land count is in the summary block above, four of them plain Swamps. Mostly 
 ## Numbers
 
 <!-- ctx:gen numbers -->
-- **DeckCheck (external, dated):** 38/96 → bracket 3, as of 2026-12-01 — an older list
+- **DeckCheck (external, dated):** 38/96 → bracket 3, as of 2026-12-15
 - **Recon (other people's lists, dated):** 10 finding(s) as of 2026-11-23
 - **Proven lines:** 1 of 1 stack scenario(s) checker-passed (✓)
 - **The goldfish — one instrument.** It reads 92 of 97 distinct cards (1 DARK, 4 invisible); no blockers, no removal, no opponents. Its figures below are inputs to a study, never the call.
-Goldfish, 10,000 seeded games, measured on the working list (uncommitted). Each group below is the share of games that have DRAWN it by turn six. No blockers and no removal: read board quality with care.
+Goldfish, 10,000 seeded games, measured on v1.1.0 (V35), 2026-12-15. Each group below is the share of games that have DRAWN it by turn six. No blockers and no removal: read board quality with care.
 
 - share of seeded games where the commander was CAST by turn six: **93%**
 - MEDIAN turn the goldfish kills on, not the mean: **turn 8**
@@ -264,6 +264,8 @@ Earlier calls still standing: the pilot turned down Ancient Tomb (another Game C
 ## Change history
 
 <!-- ctx:gen history -->
+- **v1.1.0 · V35** (2026-12-15) — in: Birds of Paradise, Carrier Thrall, Doomed Dissenter, Fleshbag Marauder, Infestation Sage, Merciless Executioner, Morbid Opportunist, Protean Hulk …; out: Blasting Station, Cavalier of Night, Ghoulcaller Gisa, Hangarback Walker, Massacre Wurm, Noxious Gearhulk, Ozox, the Clattering King, Pawn of Ulamog …. _left-v1: the left shift, draw depth (Tom, Bert, and William), edict bodies, Protean Hulk_
+  - merge `left-v1`
 - **v1.0.0 · V34** (2026-11-29) — in: Castle Locthwain; out: Boseiju, Who Endures. _the pilot, 2026-12-01: 'Meren needs a v1.0.0 version too... it's sleeved and ready to play'_
   - played 1: 0W 1L
 - **V33** (2026-11-24) — in: Bitterbloom Bearer; out: Sheoldred, Whispering One
@@ -272,8 +274,7 @@ Earlier calls still standing: the pilot turned down Ancient Tomb (another Game C
 - **V30** (2026-11-22) — in: Unshakable Tail; out: Necromancy
 - **V29** (2026-11-22) — in: Cauldron of Essence; out: Victimize
 - **V28** (2026-11-22) — in: Cankerbloom, Twilight Diviner; out: Skyfisher Spider, Unmarked Grave
-- **V27** (2026-11-22) — in: Hapatra, the Desert Fang; out: Shriekmaw
-- … 26 earlier version(s): `manamap pilot deck-version meren-recursion list`
+- … 27 earlier version(s): `manamap pilot deck-version meren-recursion list`
 <!-- /ctx:gen history -->
 
 **v1.1.0, the left shift (2026-12-15), studies 034, 035 and 041.** Out: Blasting Station, Cavalier of Night, Ghoulcaller Gisa, Hangarback Walker, Massacre Wurm, Noxious Gearhulk, Ozox the Clattering King, Pawn of Ulamog, Scute Swarm and Sylvan Library. In: Birds of Paradise, Carrier Thrall, Doomed Dissenter, Fleshbag Marauder, Infestation Sage, Merciless Executioner, Morbid Opportunist, Protean Hulk, Tom, Bert, and William and Young Wolf. Lands unchanged.

@@ -6,7 +6,7 @@
   "key": 3,
   "source": "target",
   "floor": 3,
-  "floor_name": "Upgraded",
+  "floor_name": "Clash",
   "within_target": true
  },
  "components": [
@@ -17,7 +17,7 @@
    "weight_effective": 0.1304,
    "sub_score": 100.0,
    "sub_ci": [
-    95.45,
+    95.48,
     100.0
    ],
    "placement": 100.0,
@@ -91,12 +91,12 @@
    "weight": 0.12,
    "weight_validity": 1.0,
    "weight_effective": 0.1304,
-   "sub_score": 67.0,
+   "sub_score": 82.0,
    "sub_ci": [
-    62.42,
-    71.48
+    77.53,
+    86.5
    ],
-   "placement": 58.33,
+   "placement": 83.33,
    "anchor": 80.0,
    "method": "0.600·placement + 0.400·anchor (λ at n=7): placement of answer_cards within bracket 3; anchor = mean of band_score(answer_cards, 15, 20) and classes_answered/5·100 — CAPACITY, not performance",
    "inputs": [
@@ -241,8 +241,8 @@
    "weight_effective": 0.163,
    "sub_score": 20.83,
    "sub_ci": [
-    18.61,
-    25.99
+    18.67,
+    26.09
    ],
    "placement": 0.0,
    "anchor": 52.08,
@@ -280,8 +280,8 @@
    "weight_effective": 0.1304,
    "sub_score": 13.18,
    "sub_ci": [
-    13.97,
-    35.14
+    13.93,
+    35.17
    ],
    "placement": 0.0,
    "anchor": 23.06,
@@ -341,7 +341,7 @@
   "floor_vs_target": "floor 3, target 3"
  },
  "decklist_sha256": "48a37719c5fd1e02c13be00a71183225a81619a19ae9620f8159f9de32199820",
- "fleet_sha": "461d5cba69fe",
+ "fleet_sha": "fb18b94b0ce1",
  "model_version": "fd483871b754",
  "spec_version": 2,
  "open_questions": [
@@ -391,24 +391,24 @@
   ],
   "iterations": 2
  },
- "code_score": 61.0,
- "score_point": 61.0,
- "score": 62.3,
+ "code_score": 63.5,
+ "score_point": 62.9,
+ "score": 64.3,
  "score_ci": [
-  50.4,
-  73.0
+  52.3,
+  74.9
  ],
  "grade": "C",
  "grade_range": [
   "C",
   "B"
  ],
- "grade_display": "C–B",
+ "grade_display": "C",
  "grade_probabilities": {
-  "A": 0.001,
-  "B": 0.341,
-  "C": 0.613,
-  "D": 0.045,
+  "A": 0.004,
+  "B": 0.454,
+  "C": 0.514,
+  "D": 0.028,
   "F": 0.0
  },
  "uncertainty": {
@@ -425,11 +425,11 @@
  "sensitivity": {
   "leave_one_out": {
    "speed": {
-    "score": 55.1,
+    "score": 57.4,
     "grade": "C"
    },
    "mana": {
-    "score": 57.2,
+    "score": 59.4,
     "grade": "C"
    },
    "resilience": {
@@ -437,19 +437,19 @@
     "grade": "C"
    },
    "construction": {
-    "score": 56.9,
+    "score": 59.2,
     "grade": "C"
    },
    "dti": {
-    "score": 68.8,
+    "score": 71.1,
     "grade": "B"
    },
    "table_record": {
-    "score": 68.1,
+    "score": 70.4,
     "grade": "B"
    },
    "judgment": {
-    "score": 61.0,
+    "score": 63.5,
     "grade": "C"
    }
   },
@@ -457,7 +457,7 @@
    {
     "component": "table_record",
     "share_now": 0.13,
-    "share_at_flip": 0.057,
+    "share_at_flip": 0.094,
     "boundary": 65,
     "grade_at_flip": "B",
     "direction": "lower"
@@ -465,7 +465,7 @@
    {
     "component": "dti",
     "share_now": 0.163,
-    "share_at_flip": 0.079,
+    "share_at_flip": 0.122,
     "boundary": 65,
     "grade_at_flip": "B",
     "direction": "lower"
@@ -473,7 +473,7 @@
    {
     "component": "speed",
     "share_now": 0.13,
-    "share_at_flip": 0.22,
+    "share_at_flip": 0.179,
     "boundary": 65,
     "grade_at_flip": "B",
     "direction": "raise"
@@ -481,7 +481,7 @@
    {
     "component": "mana",
     "share_now": 0.087,
-    "share_at_flip": 0.181,
+    "share_at_flip": 0.138,
     "boundary": 65,
     "grade_at_flip": "B",
     "direction": "raise"
@@ -489,7 +489,7 @@
    {
     "component": "construction",
     "share_now": 0.141,
-    "share_at_flip": 0.281,
+    "share_at_flip": 0.22,
     "boundary": 65,
     "grade_at_flip": "B",
     "direction": "raise"
@@ -497,7 +497,7 @@
    {
     "component": "resilience",
     "share_now": 0.13,
-    "share_at_flip": 0.712,
+    "share_at_flip": 0.225,
     "boundary": 65,
     "grade_at_flip": "B",
     "direction": "raise"
@@ -505,18 +505,18 @@
   ]
  },
  "concordance": {
-  "level": "divergent",
+  "level": "mixed",
   "instruments": {
    "construction": 1.0,
-   "dti": 6.0,
-   "judgment": 5.0,
+   "dti": 5.0,
+   "judgment": 4.0,
    "mana": 1.0,
-   "resilience": 4.0,
+   "resilience": 2.0,
    "speed": 1.0,
    "table_record": 4.0
   },
   "of": 7,
-  "spread": 0.833,
+  "spread": 0.667,
   "outliers": [
    {
     "instrument": "construction",
@@ -535,12 +535,12 @@
    },
    {
     "instrument": "dti",
-    "rank": 6.0,
+    "rank": 5.0,
     "side": "worse"
    },
    {
     "instrument": "resilience",
-    "rank": 4.0,
+    "rank": 2.0,
     "side": "worse"
    },
    {
@@ -550,14 +550,14 @@
    }
   ],
   "group": {
-   "kendall_w": 0.243,
-   "p": 0.4789,
+   "kendall_w": 0.379,
+   "p": 0.163,
    "p_method": "permutation, 5000 draws, seed 20261019",
    "m": 4,
    "n": 7
   }
  },
- "resolution": "the 90% interval spans 1 grade boundary (65); concordance divergent",
+ "resolution": "the 90% interval spans 1 grade boundary (65); concordance mixed",
  "judgment": {
   "sub_score": 61,
   "argument": "The instruments split hard on this deck, and the record does not explain the split, so I sit at the code score. Speed, mana and construction rank it first: the goldfish reads kill_by_turn_8 and a clean land drop, and the audit counts its capacity. Dti ranks it sixth, resilience and table_record fourth. Table_record is 0 wins in 6 games, all on earlier lists; none are on v3.1.0, so it says little about this list. DeckCheck's Threat Index is one dated read of card quality, and the log gives me no fact that settles it against the goldfish. Resilience counts capacity, and v3.1.0 added counters and instant-speed answers that no game has tested. Two unmeasured facts point up. The finisher is real: a 7-power Shabraz under Fiery Emancipation alone is exactly lethal by commander damage. The new answers are unplayed. Two point the other way: no win is logged on any list, and the diagnosis names the clock, not a missing axis, as the bound. I cannot size either pair from the record, so neither moves the number. The strategy section says contents give \"a floor, never a verdict\", which is why the figure stays at the measured components until games on this list say otherwise.",
@@ -595,30 +595,30 @@
   "weight": 0.2,
   "weight_effective": 0.2174,
   "sub_ci": [
-   53.18,
-   69.18
+   52.49,
+   69.08
   ]
  },
  "rank": {
-  "position": 5,
+  "position": 3,
   "of": 7,
   "group": [
    "heliod",
-   "edgar-vampires",
-   "ur-dragon",
    "meren-recursion",
    "sharknado",
+   "ur-dragon",
+   "edgar-vampires",
    "gishath",
    "goblin-storm"
   ],
   "acceptability": {
-   "1": 0.13,
-   "2": 0.116,
-   "3": 0.125,
-   "4": 0.154,
-   "5": 0.204,
-   "6": 0.159,
-   "7": 0.113
+   "1": 0.179,
+   "2": 0.176,
+   "3": 0.131,
+   "4": 0.153,
+   "5": 0.144,
+   "6": 0.124,
+   "7": 0.091
   },
   "basis": {
    "edgar-vampires": "rating.json judgment",
@@ -627,16 +627,16 @@
    "heliod": "rating.json judgment",
    "meren-recursion": "rating.json judgment",
    "sharknado": "this document",
-   "ur-dragon": "rating.json judgment"
+   "ur-dragon": "skeleton"
   },
   "scores": {
-   "heliod": 69.8,
-   "edgar-vampires": 64.2,
-   "ur-dragon": 64.0,
-   "meren-recursion": 63.9,
-   "sharknado": 62.3,
-   "gishath": 58.0,
-   "goblin-storm": 54.6
+   "heliod": 70.1,
+   "meren-recursion": 65.3,
+   "sharknado": 64.3,
+   "ur-dragon": 63.4,
+   "edgar-vampires": 63.1,
+   "gishath": 59.0,
+   "goblin-storm": 54.8
   }
  }
 }

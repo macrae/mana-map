@@ -6,7 +6,7 @@
   "key": 3,
   "source": "target",
   "floor": 3,
-  "floor_name": "Upgraded",
+  "floor_name": "Clash",
   "within_target": true
  },
  "components": [
@@ -17,8 +17,8 @@
    "weight_effective": 0.1176,
    "sub_score": 80.0,
    "sub_ci": [
-    75.58,
-    84.49
+    75.65,
+    84.56
    ],
    "placement": 66.67,
    "anchor": 100.0,
@@ -26,10 +26,10 @@
    "inputs": [
     {
      "figure": "kill_by_turn_8",
-     "value": 0.781,
+     "value": 0.788,
      "ci95": [
-      0.7728,
-      0.789
+      0.7799,
+      0.7959
      ],
      "n": 10000,
      "source": "benchmark.json#metrics.speed.kill_by_turn_8",
@@ -52,7 +52,7 @@
    "sub_score": 40.0,
    "sub_ci": [
     40.0,
-    44.53
+    44.52
    ],
    "placement": 0.0,
    "anchor": 100.0,
@@ -91,12 +91,12 @@
    "weight": 0.12,
    "weight_validity": 1.0,
    "weight_effective": 0.2353,
-   "sub_score": 61.0,
+   "sub_score": 71.0,
    "sub_ci": [
-    56.47,
-    65.56
+    66.45,
+    75.45
    ],
-   "placement": 41.67,
+   "placement": 58.33,
    "anchor": 90.0,
    "method": "0.600·placement + 0.400·anchor (λ at n=7): placement of answer_cards within bracket 3; anchor = mean of band_score(answer_cards, 15, 20) and classes_answered/5·100 — CAPACITY, not performance",
    "inputs": [
@@ -241,8 +241,8 @@
    "weight_effective": 0.2353,
    "sub_score": 81.5,
    "sub_ci": [
-    66.22,
-    96.85
+    65.69,
+    95.64
    ],
    "placement": 100.0,
    "anchor": 67.62,
@@ -284,7 +284,7 @@
   },
   {
    "component": "judgment",
-   "reason": "judgment written against 99419d5b9145"
+   "reason": "no deck-rater pass yet"
   }
  ],
  "limits": [
@@ -311,18 +311,18 @@
   "floor_vs_target": "floor 3, target 3"
  },
  "decklist_sha256": "62c20be3485b8c5e2e9e23c2c935befcce5fbd91bdb5f05c7b231b40e711577a",
- "fleet_sha": "19a77efe6d8c",
+ "fleet_sha": "fb18b94b0ce1",
  "model_version": "fd483871b754",
  "spec_version": 2,
  "open_questions": [],
  "iterations": 0,
  "verifier": null,
- "code_score": 61.2,
- "score_point": 61.2,
- "score": 60.9,
+ "code_score": 63.6,
+ "score_point": 63.6,
+ "score": 63.4,
  "score_ci": [
-  53.8,
-  70.6
+  55.6,
+  72.5
  ],
  "grade": "C",
  "grade_range": [
@@ -331,10 +331,10 @@
  ],
  "grade_display": "C–B",
  "grade_probabilities": {
-  "A": 0.001,
-  "B": 0.224,
-  "C": 0.771,
-  "D": 0.004,
+  "A": 0.003,
+  "B": 0.377,
+  "C": 0.62,
+  "D": 0.001,
   "F": 0.0
  },
  "uncertainty": {
@@ -351,11 +351,11 @@
  "sensitivity": {
   "leave_one_out": {
    "speed": {
-    "score": 58.7,
+    "score": 61.4,
     "grade": "C"
    },
    "mana": {
-    "score": 65.2,
+    "score": 68.0,
     "grade": "B"
    },
    "resilience": {
@@ -363,35 +363,27 @@
     "grade": "C"
    },
    "construction": {
-    "score": 66.1,
+    "score": 69.2,
     "grade": "B"
    },
    "table_record": {
-    "score": 55.0,
+    "score": 58.1,
     "grade": "C"
    }
   },
   "flips": [
    {
-    "component": "table_record",
-    "share_now": 0.235,
-    "share_at_flip": 0.377,
-    "boundary": 65,
-    "grade_at_flip": "B",
-    "direction": "raise"
-   },
-   {
     "component": "mana",
     "share_now": 0.157,
-    "share_at_flip": 0.007,
+    "share_at_flip": 0.106,
     "boundary": 65,
     "grade_at_flip": "B",
     "direction": "lower"
    },
    {
-    "component": "speed",
-    "share_now": 0.118,
-    "share_at_flip": 0.295,
+    "component": "table_record",
+    "share_now": 0.235,
+    "share_at_flip": 0.296,
     "boundary": 65,
     "grade_at_flip": "B",
     "direction": "raise"
@@ -399,10 +391,26 @@
    {
     "component": "construction",
     "share_now": 0.255,
-    "share_at_flip": 0.056,
+    "share_at_flip": 0.191,
     "boundary": 65,
     "grade_at_flip": "B",
     "direction": "lower"
+   },
+   {
+    "component": "speed",
+    "share_now": 0.118,
+    "share_at_flip": 0.194,
+    "boundary": 65,
+    "grade_at_flip": "B",
+    "direction": "raise"
+   },
+   {
+    "component": "resilience",
+    "share_now": 0.235,
+    "share_at_flip": 0.381,
+    "boundary": 65,
+    "grade_at_flip": "B",
+    "direction": "raise"
    }
   ]
  },
@@ -411,7 +419,7 @@
   "instruments": {
    "construction": 7.0,
    "mana": 7.0,
-   "resilience": 4.5,
+   "resilience": 4.0,
    "speed": 3.0,
    "table_record": 1.0
   },
@@ -440,8 +448,8 @@
    }
   ],
   "group": {
-   "kendall_w": 0.335,
-   "p": 0.2362,
+   "kendall_w": 0.379,
+   "p": 0.163,
    "p_method": "permutation, 5000 draws, seed 20261019",
    "m": 4,
    "n": 7
@@ -450,29 +458,29 @@
  "resolution": "the 90% interval spans 1 grade boundary (65); concordance divergent",
  "judgment": null,
  "rank": {
-  "position": 6,
+  "position": 4,
   "of": 7,
   "group": [
    "heliod",
-   "gishath",
    "meren-recursion",
    "sharknado",
-   "edgar-vampires",
    "ur-dragon",
+   "edgar-vampires",
+   "gishath",
    "goblin-storm"
   ],
   "acceptability": {
-   "1": 0.024,
-   "2": 0.092,
-   "3": 0.106,
-   "4": 0.131,
-   "5": 0.176,
-   "6": 0.27,
-   "7": 0.2
+   "1": 0.116,
+   "2": 0.171,
+   "3": 0.152,
+   "4": 0.168,
+   "5": 0.157,
+   "6": 0.124,
+   "7": 0.112
   },
   "basis": {
    "edgar-vampires": "rating.json judgment",
-   "gishath": "skeleton",
+   "gishath": "rating.json judgment",
    "goblin-storm": "skeleton",
    "heliod": "rating.json judgment",
    "meren-recursion": "rating.json judgment",
@@ -480,13 +488,13 @@
    "ur-dragon": "this document"
   },
   "scores": {
-   "heliod": 71.3,
-   "gishath": 65.6,
-   "meren-recursion": 65.4,
-   "sharknado": 63.5,
-   "edgar-vampires": 62.8,
-   "ur-dragon": 60.9,
-   "goblin-storm": 54.6
+   "heliod": 70.1,
+   "meren-recursion": 65.3,
+   "sharknado": 64.3,
+   "ur-dragon": 63.4,
+   "edgar-vampires": 63.1,
+   "gishath": 59.0,
+   "goblin-storm": 54.8
   }
  }
 }
