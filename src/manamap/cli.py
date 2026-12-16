@@ -202,8 +202,24 @@ def build_parser():
     return parser
 
 
+def parse(argv=None):
+    """Parse the command line. A trailing free-text positional (`queue capture --deck S
+    --source sean "<text>"`, `watch … SET "Card"`) is filled before argparse reaches the
+    flags, so the words after them arrive as extras: they are appended to `rest` when the
+    command has one, and anything else is refused as argparse would."""
+    parser = build_parser()
+    args, extra = parser.parse_known_args(argv)
+    if extra:
+        if isinstance(getattr(args, "rest", None), list) and not any(
+                x.startswith("-") for x in extra):
+            args.rest.extend(extra)
+        else:
+            parser.error("unrecognized arguments: " + " ".join(extra))
+    return args
+
+
 def main():
-    args = build_parser().parse_args()
+    args = parse()
     # Before dispatch, so a step that draws on import still sees the decision.
     if getattr(args, "plain", False):
         console.set_plain(True)
