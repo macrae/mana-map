@@ -383,3 +383,25 @@ def test_a_study_opened_from_the_queue_carries_the_rnd_result_as_a_fact(deck, tm
     assert "Q001 (rules, supported)" in fact["text"] and fact["source"] == "data/queue.jsonl"
     plain = st.new("x", "the same question, asked directly", out="Flawless Maneuver", in_="Dawn's Truce")
     assert not any(f["kind"] == "rnd" for f in plain["facts"])
+
+
+def test_installing_a_study_re_renders_the_change_log_where_the_deck_has_one(deck, monkeypatch):
+    """CHANGELOG.md renders each merge's studies with their calls: closing a study left it
+    behind and the push gate failed on gishath (2026-12-16). Absent stays absent."""
+    from manamap.pilot import deck_context, history, restamp
+    from manamap.pilot.common import deck_dir
+    monkeypatch.setattr(deck_context, "refresh", lambda slug: True)
+    monkeypatch.setattr(restamp, "run", lambda **kw: [])
+    rendered = []
+    monkeypatch.setattr(history, "write", lambda slug: rendered.append(slug))
+    doc = st.new("x", "is the deck light on counters?", cards=["Haze of Rage"])
+    st.set_call(doc, "approve", ["pilot"], "approve")
+    st.write("x", doc)
+    st.install("x", doc["id"])
+    assert rendered == []                                  # no change log: none is made
+    (deck_dir("x") / history.ARTIFACT).write_text("stale\n")
+    doc = st.new("x", "and another question?", cards=["Haze of Rage"])
+    st.set_call(doc, "approve", ["pilot"], "approve")
+    st.write("x", doc)
+    st.install("x", doc["id"])
+    assert rendered == ["x"]

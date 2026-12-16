@@ -518,6 +518,12 @@ def install(slug, study_id):
     # stopped on it. The same root as the Context's block, one file over.
     from manamap.pilot import restamp
     restamp.run(quiet=True, slug=slug)
+    # AND THE CHANGE LOG (2026-12-16): CHANGELOG.md renders each merge's studies with their
+    # calls, so closing a study left it behind and `make full`'s preflight failed on gishath.
+    # Re-rendered only where the deck has one; absent stays absent.
+    from manamap.pilot import history
+    if (deck_dir(slug) / history.ARTIFACT).is_file():
+        history.write(slug)
     return out, notes
 
 

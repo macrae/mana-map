@@ -90,7 +90,7 @@ Rendered by `manamap pilot history gishath --write` from the branches, their stu
 - **Research:** study 017 — Nightshade Dryad for Three Visits (early game, study 016) → DECLINE (pilot): “no. what about dinos? we need dinos, this is a dino typal... don't bring me a druid lol”
 - **Research:** study 018 — run a study on Belligerent Yearling in for Three Visits → NO-CHANGE (pilot, strategist): “no change on yearling”
 - **Research:** study 019 — Runic Armasaur (2/5, the best blocker, draws when opponents activate abilities) for something else → NO-CHANGE (pilot, strategist): “no, we aren't losing onslaught”
-- **Research:** study 020 — cascade and discover in Gishath — pilot after Oliver's Gruul cascade deck (2026-12-02): 'cascade triggers would be really good in Gishath…… → OPEN
+- **Research:** study 020 — cascade and discover in Gishath — pilot after Oliver's Gruul cascade deck (2026-12-02): 'cascade triggers would be really good in Gishath…… → NO-CHANGE (pilot): “close the open gishath and meren branches/explorations”
 - **Research:** study 021 — discover package on chimil-v1 — 'everything except Monstrous Vortex looks great.. let's try them out in a discover package': Curator of Sun… → APPROVE (pilot, strategist, deck-doctor, data-analyst): “yes, Nursery and Egg in, pass on the rest”
 - **Tested:** the goldfish (no opponent, no interaction), 10000 paired games: 2 row(s) better, 5 worse, 5 no call
 - **Mana tune:** none recorded (before the gate of 2026-12-09)
