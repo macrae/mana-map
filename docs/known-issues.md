@@ -1938,3 +1938,27 @@ strings (Python randomises string hashing per process) in a path only Ur-Dragon 
 plausibly Call the Spirit Dragons' colour matching (2026-12-12). The other seven profiled decks
 read byte-identical on a re-read the same day. A fix is a simulator change: it goes in the
 next model release.
+
+## 33. Twenty-one `make full` failures that predate 2026-12-16 (pushed past on the pilot's word)
+
+`make full` on 2026-12-16 failed 21 tests. Each also fails at the previous push (23e4696b),
+run serially against the same data folder, so none came from that day's changes. The push
+went ahead on the pilot's word ("push now, list the 21 as known"). Open:
+
+- **Four tracked artifacts and the engine check.** `gishath/engine.json`,
+  `gishath/tutor_guide.json`, `meren-recursion/engine.json`, `meren-recursion/tutor_guide.json`
+  fail their validators, and `test_every_tracked_engine_json_matches_a_fresh_run` with them:
+  the lists moved at the gishath v1.4.0 and meren v1.1.0 merges and these were never rebuilt
+  (`/engine-reading`, the tutor guide; agent passes, on the pilot's word).
+- **`test_no_agent_artifact_names_a_card_the_deck_does_not_run`**: an agent file still names a
+  card one of those merges took out.
+- **Fifteen goldfish behaviour tests on fixture decks**, the same reads at both commits:
+  `test_goldfish_wheel_deck.py` (a lone doubling, a tutor-first rule, Breaching Dragonstorm,
+  Chimil, Living Laser, Overwhelming Stampede, Panharmonicon, Sneak Attack, Thor, Tiamat),
+  `test_goldfish_damage_bonus.py::test_torbran_boosts_red_attackers_too`,
+  `test_goldfish_own_deaths.py::test_an_assembled_infinite_with_a_finisher_is_a_kill`
+  (`KeyError: 'kill_by_combo_rate'`), `test_goldfish_self_feeding.py` (Hangarback Walker with
+  Tergrid), `test_pilot_goldfish_combat.py::test_the_payoffs_move_the_damage_they_are_played_for`,
+  `test_pilot_goldfish_static_lord.py::test_blinding_the_lords_gives_back_the_phantom_gain`.
+  Most read the payoff as worth less than the test's margin (Panharmonicon 34.64 against a
+  34.69 baseline); one missing key. Cause not yet found.
