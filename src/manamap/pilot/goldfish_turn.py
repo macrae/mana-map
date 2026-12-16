@@ -138,6 +138,12 @@ def fetch_score(colors, have):
 STRESS_RUNNABLE = frozenset({"graveyard_exile", "commander_removal", "wipe",
                              "permanent_removal", "counterspell", "blockers"})
 
+#: WARP IN HELIOD'S WINDOW, A STATED POLICY (2026-12-16, heliod study 013): under the Warped
+#: Eclipse the window may warp a card for its warp cost less the discount (CR 601.2f, 118.9d),
+#: and recast one from exile for its mana cost less the discount. Warped at an opponent's end
+#: step, it is exiled at OUR next end step (CR 513.2), so it swings first. On; the tests strike it.
+WINDOW_WARP = True
+
 
 def simulate_once(rng, library, commander_cmc, targets, max_turn,
                   model_treasures=False, model_combat=False, model_draw=False,
@@ -8641,6 +8647,32 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                         window_engine["max_x"] = max(window_engine["max_x"], _x)
                         _w["dmg"] += _x
                 _led_iter_end(39)
+                # A WARPED CARD IN EXILE, RECAST IN THE WINDOW (2026-12-16, `WINDOW_WARP`): its
+                # mana cost less the discount, at flash; it stays this time (CR 702.185a).
+                if WINDOW_WARP:
+                    for _wx in list(warp_exile):
+                        _led_iter(_wx, 41)
+                        if _wcast(_wx):
+                            warp_exile.remove(_wx)
+                            hand.append(_wx)
+                            bodies_cum += _wx["creature_bodies"] if model_combat else _wx["bodies"]
+                            _note_cast(_wx)
+                            _resolve_body(_wx)
+                    _led_iter_end(41)
+
+                def _wwarp(card):
+                    """Pay a warp cost in the window: its generic part less the discount, its pips
+                    in full (CR 601.2f, 118.9d: a reduction applies to an alternative cost)."""
+                    _wp = card["engine"]["warp"]
+                    _pips = len(_wp["pips"] or [])
+                    _gen = int(_wp["cost"]) - _pips
+                    if not _wpay(max(0, _gen - _disc()) + _pips):
+                        return False
+                    _w["spells"] += 1
+                    _w["mv"] += int(card["cmc"])
+                    _w["saved"] += min(_gen, _disc())
+                    return True
+
                 for _cr in sorted((c for c in hand if c["bodies"] > 0 and not c["is_land"]
                                    and "Creature" in (c["type_line"] or "")
                                    and not (c.get("own_death") or {}).get("no_mana")),
@@ -8650,6 +8682,15 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                         bodies_cum += _cr["creature_bodies"] if model_combat else _cr["bodies"]
                         _note_cast(_cr)
                         _resolve_body(_cr)
+                    elif (WINDOW_WARP and _cr in hand and model_combat and _cr["engine"]["warp"]
+                          and _cr["combat"]["team_combat_draw"] and _wwarp(_cr)):
+                        # WARPED AT AN OPPONENT'S END STEP (`WINDOW_WARP`): this turn's end-step
+                        # exile has already run, so `warped_this_turn` is next turn's -- it is
+                        # exiled at our next end step, after it has swung (CR 513.2).
+                        bodies_cum += _cr["creature_bodies"] if model_combat else _cr["bodies"]
+                        _note_cast(_cr)
+                        _resolve_body(_cr)
+                        warped_this_turn.append(_cr)
                 _led_iter_end(40)
             # OUR DRAWS ON THEIR TURN pay the per-draw damage (Psychosis Crawler), and the life
             # the table lost this window is taken off the tracked seat.

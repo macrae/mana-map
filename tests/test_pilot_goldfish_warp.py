@@ -120,3 +120,44 @@ def test_warp_puts_it_on_the_table_before_seven_mana(doc):
     2026-12-07 warp was read on no card, so the two arms read equal."""
     struck = _strike(doc, "\nWarp {2}{U}{U}")
     assert _extra(doc, "6") > _extra(struck, "6")
+
+
+# ── Heliod's window (2026-12-16, heliod study 013) ──────────────────────
+
+def test_the_team_hit_draw_is_not_reported_unread_under_combat():
+    """The report named Starwinder's draw unread on Heliod's branch while the combat channel
+    settled it: `draw_is_unread` asked only the flat `attack_draw` reader."""
+    kw = {"model_discard": False, "model_deaths": False}
+    assert goldfish.draw_is_unread(STARWINDER, model_combat=True, **kw) is False
+    assert goldfish.draw_is_unread(STARWINDER, model_combat=False, **kw) is True
+
+
+@pytest.fixture(scope="module")
+def heliod_doc():
+    from manamap.pilot import try_swap
+    from manamap.pilot.common import load_deck_cards
+    live = load_deck_cards("heliod")
+    if any(c["name"] == "Starwinder" for c in live["cards"]):
+        return live
+    out = next(c["name"] for c in live["cards"]
+               if c["name"] in ("Clever Impersonator", "Swords to Plowshares", "Path to Exile"))
+    return try_swap.apply_swaps("heliod", None, [(out, "Starwinder")])[0]
+
+
+@pytest.mark.regression
+@requires_deck
+@requires_dump
+def test_heliods_window_warps_and_recasts_starwinder(heliod_doc, monkeypatch):
+    """Under the Warped Eclipse the window warps Starwinder at the discount and recasts it from
+    exile the same way; struck (`WINDOW_WARP` off, the model before 2026-12-16), it waits for
+    the main phase at full price, so the paired arms draw fewer cards."""
+    from manamap.pilot import goldfish_turn
+
+    def extra():
+        m = goldfish.run("heliod", doc=copy.deepcopy(heliod_doc), iterations=1500, seed=3,
+                         quiet=True, _band=False)["metrics"]
+        return m["mean_extra_cards_drawn_by_turn"]["10"]
+    on = extra()
+    monkeypatch.setattr(goldfish_turn, "WINDOW_WARP", False)
+    off = extra()
+    assert on > off

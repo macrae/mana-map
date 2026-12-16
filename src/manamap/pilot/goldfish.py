@@ -414,7 +414,8 @@ def draw_is_unread(card, *, model_discard, model_combat, model_deaths):
         return False
     if model_deaths and death_profile(card)["death_draw"]:
         return False
-    if model_combat and combat_profile(card)["attack_draw"]:
+    if model_combat and (combat_profile(card)["attack_draw"]
+                         or combat_profile(card)["team_combat_draw"]):
         return False
     # Magecraft draw (Archmage Emeritus), read by `_magecraft` since 2026-11-06.
     if spell_count_profile(card)["magecraft_draw"]:
