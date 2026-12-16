@@ -24,7 +24,7 @@
     ],
     "older_model": [],
     "invalid": [
-      "CHANGELOG.md"
+      "CONTEXT.md"
     ],
     "verified": true,
     "missing": [
@@ -4860,7 +4860,7 @@
   ],
   "handbook": {
     "list_sha": "972a02d61994",
-    "list_version": null,
+    "list_version": 8,
     "prose": {
       "written_for": "d58a86fb1182",
       "current": false,
@@ -5422,12 +5422,12 @@
     "top": []
   },
   "paper": {
-    "version": 7,
-    "sha": "234764d57a52",
-    "decklist_sha256": "e8891c143f64e3133aeefd6e2e46320f4823a0201a27aab4431dba5611387a74",
-    "built_at": "2026-12-10",
-    "note": "in the sleeves 2026-12-10 -- pilot: 'both gishath and ur-dragon branches were just sleeved'",
-    "release": "v1.3.0"
+    "version": 8,
+    "sha": "d7f9d84ae34b",
+    "decklist_sha256": "972a02d61994bf5b0f9e0592a145f7c97f8a646ab36c7b6e25da470df18a9fe1",
+    "built_at": "2026-12-15",
+    "note": "in the sleeves 2026-12-15, Noxious Newt in Birds of Paradise's place (the pilot's words: gishath updates made)",
+    "release": "v1.4.0"
   },
   "record": {
     "games": 3,
@@ -5981,7 +5981,7 @@
     "stale": true,
     "ran_on_decklist_sha256": "b394917f7b1bafafc993cbfb8199c4dd3b6349a818e561c58d0aea31c50a4e92",
     "ran_on_version": 4,
-    "current_version": null,
+    "current_version": 8,
     "runs_on_current_list": 0,
     "games": 40,
     "wins": 15,
@@ -6128,16 +6128,11 @@
     ]
   },
   "next": [
-    "1 artifact(s) fail their own gate (CHANGELOG.md) — `deck-status gishath` names them; fix before anything else reads them",
+    "1 artifact(s) fail their own gate (CONTEXT.md) — `deck-status gishath` names them; fix before anything else reads them",
     "stale: frame, engine, tutors, prose — regenerate against the current list (`/publish-deck` sequences it)",
-    "decklist.txt differs from every committed version — commit it so the log can stamp games against a version (`deck-version` will then show it)",
-    "DeckCheck copy is V6, sleeved is V7 — `manamap pilot deck-export gishath --format moxfield`, paste it on DeckCheck, then `manamap pilot deck-link gishath deckcheck <url>`",
+    "DeckCheck copy is V6, sleeved is V8 — `manamap pilot deck-export gishath --format moxfield`, paste it on DeckCheck, then `manamap pilot deck-link gishath deckcheck <url>`",
     "DTI (2026-11-06) describes an older list — scan on DeckCheck, then `manamap pilot deckcheck gishath --write`",
     "1 logged game(s) not yet debriefed (003) — `/debrief gishath`",
-    "branch `discover-v2`: 3 unproven add(s) under the current harness — `manamap pilot forge-cast-check gishath --branch discover-v2 --adds --write` — the Forge probe for cards the goldfish cannot see",
-    "branch `discover-v2` has no study — `manamap pilot study gishath new \"<question>\" --branch discover-v2`, then add the agents' answers, call, install",
-    "branch `speed-v1`: 2 unproven add(s) under the current harness — `manamap pilot forge-cast-check gishath --branch speed-v1 --adds --write` — the Forge probe for cards the goldfish cannot see",
-    "branch `speed-v1` has no study — `manamap pilot study gishath new \"<question>\" --branch speed-v1`, then add the agents' answers, call, install",
     "study 020 is open: cascade and discover in Gishath — pilot after Oliver's Gruul cascade d — `manamap pilot study gishath call 020 …`, then `install`",
     "diagnosis.json describes an older list — `/diagnose-deck gishath`",
     "open questions routed: diagnose ×3, goldfish ×3, parser ×1, research-strategy ×2, resolve-stack ×10"
