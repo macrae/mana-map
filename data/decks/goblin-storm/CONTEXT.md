@@ -108,7 +108,7 @@ Goldfish, 10,000 seeded games, measured on v1.2.1 (V5), 2026-11-03. Each group b
 
 - share of seeded games where the commander was CAST by turn six: **95%**
 - MEDIAN turn the goldfish kills on, not the mean: **turn 8**
-- mean turn the commander is first cast: **turn 4.09**
+- mean turn the commander is first cast: **turn 4.087**
 - Zada online with a cantrip drawn: **67%**
 - Early token maker drawn: **68%**
 - Storm payoff plus ritual drawn: **7%**

@@ -14,22 +14,22 @@
    "name": "speed",
    "weight": 0.12,
    "weight_validity": 1.0,
-   "weight_effective": 0.2105,
-   "sub_score": 49.2,
+   "weight_effective": 0.1558,
+   "sub_score": 49.28,
    "sub_ci": [
-    44.66,
-    53.62
+    44.75,
+    53.71
    ],
    "placement": 16.67,
-   "anchor": 98.0,
+   "anchor": 98.2,
    "method": "0.600·placement + 0.400·anchor (λ at n=7): placement of kill_by_turn_8 within bracket 3 (n=7); anchor kill_by_turn_8 / 0.5 for a bracket-3 clock (config.BRACKETS expected turns); Beta posterior from the benchmark's n",
    "inputs": [
     {
      "figure": "kill_by_turn_8",
-     "value": 0.49,
+     "value": 0.491,
      "ci95": [
-      0.4802,
-      0.4998
+      0.4812,
+      0.5008
      ],
      "n": 10000,
      "source": "benchmark.json#metrics.speed.kill_by_turn_8",
@@ -48,11 +48,11 @@
    "name": "mana",
    "weight": 0.08,
    "weight_validity": 1.0,
-   "weight_effective": 0.1404,
+   "weight_effective": 0.1039,
    "sub_score": 90.0,
    "sub_ci": [
-    85.42,
-    94.45
+    85.48,
+    94.48
    ],
    "placement": 83.33,
    "anchor": 100.0,
@@ -60,10 +60,10 @@
    "inputs": [
     {
      "figure": "missed_land_drop_rate",
-     "value": 0.1716,
+     "value": 0.1714,
      "ci95": [
-      0.1643,
-      0.1791
+      0.1641,
+      0.1789
      ],
      "n": 10000,
      "source": "benchmark.json#metrics.mana_screw.missed_land_drop_rate",
@@ -90,11 +90,11 @@
    "name": "resilience",
    "weight": 0.12,
    "weight_validity": 1.0,
-   "weight_effective": 0.2105,
+   "weight_effective": 0.1558,
    "sub_score": 20.0,
    "sub_ci": [
     20.0,
-    24.46
+    24.53
    ],
    "placement": 0.0,
    "anchor": 50.0,
@@ -129,7 +129,7 @@
    "name": "construction",
    "weight": 0.13,
    "weight_validity": 1.0,
-   "weight_effective": 0.2281,
+   "weight_effective": 0.1688,
    "sub_score": 66.19,
    "sub_ci": [
     66.19,
@@ -238,11 +238,11 @@
    "name": "table_record",
    "weight": 0.12,
    "weight_validity": 1.0,
-   "weight_effective": 0.2105,
+   "weight_effective": 0.1558,
    "sub_score": 52.96,
    "sub_ci": [
-    43.53,
-    76.18
+    43.51,
+    77.25
    ],
    "placement": 66.67,
    "anchor": 42.67,
@@ -281,10 +281,6 @@
   {
    "component": "forge",
    "reason": "no Forge run on the current list (latest run describes an older list)"
-  },
-  {
-   "component": "judgment",
-   "reason": "no deck-rater pass yet"
   }
  ],
  "limits": [
@@ -310,31 +306,70 @@
   "floor_vs_target": "floor 1, target 3"
  },
  "decklist_sha256": "f9e829330210bc77d9ffc7e68d3cdaed7902c024e461e154093ce8fc6d2bcf4d",
- "fleet_sha": "debad7d6048e",
+ "fleet_sha": "2106aaf940eb",
  "model_version": "fd483871b754",
  "spec_version": 2,
- "open_questions": [],
- "iterations": 0,
- "verifier": null,
- "code_score": 53.4,
- "score_point": 53.4,
+ "open_questions": [
+  {
+   "question": "Does a rescan of DeckCheck on the current list move the Threat Index, now that answers and protection were added?",
+   "settled_by": "diagnose"
+  },
+  {
+   "question": "How does the deck read at the casual table once a few games are logged on the current list?",
+   "settled_by": "rate"
+  }
+ ],
+ "iterations": 1,
+ "verifier": {
+  "verdict": "pass",
+  "findings": [
+   {
+    "where": "validate-rating / scorecard diff",
+    "status": "supported",
+    "note": "validate-rating passes (D-C, 7 of 7, 54.8); re-run matches rating.json outside the group's simulation."
+   },
+   {
+    "where": "judgment.sub_score",
+    "status": "supported",
+    "note": "54 is the integer rounding of code_score 53.5; no raise is claimed or argued."
+   },
+   {
+    "where": "judgment.argument",
+    "status": "supported",
+    "note": "All four outliers addressed with reasons; the resilience sentence now calls the answer count a floor (Blasphemous Act is in the list, audit counts 0 sweepers) and adds nothing. Figures (1 win in 5, older-version win, no kill turn logged) match the log."
+   },
+   {
+    "where": "judgment.citations",
+    "status": "supported",
+    "note": "All three verbatim and correctly read."
+   },
+   {
+    "where": "open_questions",
+    "status": "supported",
+    "note": "Both still unanswered by the artifacts."
+   }
+  ],
+  "iterations": 1
+ },
+ "code_score": 53.5,
+ "score_point": 53.6,
  "score": 54.8,
  "score_ci": [
-  43.7,
-  65.6
+  45.8,
+  62.9
  ],
  "grade": "C",
  "grade_range": [
   "D",
-  "B"
+  "C"
  ],
- "grade_display": "D–B",
+ "grade_display": "D–C",
  "grade_probabilities": {
   "A": 0.0,
-  "B": 0.059,
-  "C": 0.703,
-  "D": 0.236,
-  "F": 0.002
+  "B": 0.021,
+  "C": 0.799,
+  "D": 0.178,
+  "F": 0.001
  },
  "uncertainty": {
   "method": "Monte Carlo over a Dirichlet weight prior and the inputs' posteriors, joint within the group",
@@ -350,57 +385,61 @@
  "sensitivity": {
   "leave_one_out": {
    "speed": {
-    "score": 54.6,
+    "score": 54.4,
     "grade": "C"
    },
    "mana": {
-    "score": 47.5,
+    "score": 49.4,
     "grade": "D"
    },
    "resilience": {
-    "score": 62.4,
+    "score": 59.8,
     "grade": "C"
    },
    "construction": {
-    "score": 49.7,
-    "grade": "D"
+    "score": 51.0,
+    "grade": "C"
    },
    "table_record": {
-    "score": 53.6,
+    "score": 53.7,
+    "grade": "C"
+   },
+   "judgment": {
+    "score": 53.5,
     "grade": "C"
    }
   },
   "flips": [
    {
+    "component": "mana",
+    "share_now": 0.104,
+    "share_at_flip": 0.015,
+    "boundary": 50,
+    "grade_at_flip": "D",
+    "direction": "lower"
+   },
+   {
     "component": "resilience",
-    "share_now": 0.211,
-    "share_at_flip": 0.292,
+    "share_now": 0.156,
+    "share_at_flip": 0.246,
     "boundary": 50,
     "grade_at_flip": "D",
     "direction": "raise"
    },
    {
-    "component": "mana",
-    "share_now": 0.14,
-    "share_at_flip": 0.059,
+    "component": "speed",
+    "share_now": 0.156,
+    "share_at_flip": 0.859,
     "boundary": 50,
     "grade_at_flip": "D",
-    "direction": "lower"
+    "direction": "raise"
    },
    {
     "component": "construction",
-    "share_now": 0.228,
-    "share_at_flip": 0.019,
-    "boundary": 50,
-    "grade_at_flip": "D",
-    "direction": "lower"
-   },
-   {
-    "component": "speed",
-    "share_now": 0.211,
-    "share_at_flip": 0.851,
-    "boundary": 50,
-    "grade_at_flip": "D",
+    "share_now": 0.169,
+    "share_at_flip": 0.921,
+    "boundary": 65,
+    "grade_at_flip": "B",
     "direction": "raise"
    }
   ]
@@ -409,6 +448,7 @@
   "level": "divergent",
   "instruments": {
    "construction": 4.0,
+   "judgment": 7.0,
    "mana": 2.0,
    "resilience": 7.0,
    "speed": 6.0,
@@ -439,15 +479,45 @@
    }
   ],
   "group": {
-   "kendall_w": 0.379,
-   "p": 0.163,
+   "kendall_w": 0.294,
+   "p": 0.1786,
    "p_method": "permutation, 5000 draws, seed 20261019",
-   "m": 4,
+   "m": 5,
    "n": 7
   }
  },
- "resolution": "the 90% interval spans 2 grade boundaries (65, 50); concordance divergent",
- "judgment": null,
+ "resolution": "the 90% interval spans 1 grade boundary (50); concordance divergent",
+ "judgment": {
+  "sub_score": 54,
+  "argument": "The measured components cannot see opponents, so they cannot say whether this deck's weakness is the deck or the table. The record is thin: one win in five games, and none on the current list. The one win came on an older version with no kill turn logged, so it is no evidence for a raise.\n\nOutliers, by name. Mana ranks better: it comes from the land-drop figures on this exact list, and nothing unmeasured in the record contradicts it, so I leave it. Table_record ranks better but rests on five games across three lists; I do not credit it. Speed ranks worse: the kill turn is measured on this list, and the record has no logged kill turn to set against it, so the instrument carries the reading. Resilience ranks worse, and it measures capacity, not outcomes: thirteen answer cards across two of five classes, with no sweeper counted. That count is a floor, not a measured shortage: the audit's sweeper classifier misses at least one wipe the list runs, so I add nothing to it, and the losses are already inside table_record.\n\nOne unmeasured fact the pilot logged: engine assembly worked, survival did not. That says the engine is not the problem, but a single game's note does not size a raise. The instruments disagree and the record cannot settle which is right, so the number sits at the computed score.",
+  "citations": [
+   {
+    "kind": "context",
+    "ref": "context:pilot",
+    "quote": "engine assembly worked, survival did not"
+   },
+   {
+    "kind": "skeleton",
+    "ref": "skeleton:speed",
+    "quote": "kill_by_turn_8"
+   },
+   {
+    "kind": "skeleton",
+    "ref": "skeleton:table_record",
+    "quote": "1 wins in 5 games"
+   }
+  ],
+  "against": {
+   "decklist_sha256": "f9e829330210bc77d9ffc7e68d3cdaed7902c024e461e154093ce8fc6d2bcf4d",
+   "spec_sha": "fd483871b754"
+  },
+  "weight": 0.2,
+  "weight_effective": 0.2597,
+  "sub_ci": [
+   45.74,
+   62.48
+  ]
+ },
  "rank": {
   "position": 7,
   "of": 7,
@@ -461,13 +531,13 @@
    "goblin-storm"
   ],
   "acceptability": {
-   "1": 0.015,
-   "2": 0.014,
-   "3": 0.041,
-   "4": 0.053,
-   "5": 0.103,
-   "6": 0.124,
-   "7": 0.649
+   "1": 0.002,
+   "2": 0.009,
+   "3": 0.021,
+   "4": 0.031,
+   "5": 0.118,
+   "6": 0.135,
+   "7": 0.685
   },
   "basis": {
    "edgar-vampires": "rating.json judgment",
@@ -476,15 +546,15 @@
    "heliod": "rating.json judgment",
    "meren-recursion": "rating.json judgment",
    "sharknado": "rating.json judgment",
-   "ur-dragon": "skeleton"
+   "ur-dragon": "rating.json judgment"
   },
   "scores": {
-   "heliod": 70.1,
-   "meren-recursion": 65.3,
+   "heliod": 70.0,
+   "meren-recursion": 65.2,
    "sharknado": 64.3,
-   "ur-dragon": 63.4,
+   "ur-dragon": 63.5,
    "edgar-vampires": 63.1,
-   "gishath": 59.0,
+   "gishath": 59.2,
    "goblin-storm": 54.8
   }
  }

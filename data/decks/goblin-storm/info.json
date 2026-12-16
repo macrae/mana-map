@@ -15,11 +15,7 @@
     "complete": 18,
     "of": 19,
     "stale": [],
-    "older_model": [
-      "goldfish",
-      "mana",
-      "benchmark"
-    ],
+    "older_model": [],
     "invalid": [],
     "verified": true,
     "missing": [
@@ -2966,10 +2962,10 @@
       "turn": null,
       "better_is": "higher",
       "unit": "rate",
-      "rate": 0.4401,
+      "rate": 0.4409,
       "ci95": [
-        0.4304,
-        0.4499
+        0.4312,
+        0.4507
       ],
       "n": 10000
     },
@@ -2979,14 +2975,14 @@
       "turn": "8",
       "better_is": "higher",
       "unit": "rate",
-      "rate": 0.4816,
+      "rate": 0.4824,
       "ci95": [
-        0.4718,
-        0.4914
+        0.4726,
+        0.4922
       ],
       "n": 10000
     },
-    "stale_model": true,
+    "stale_model": false,
     "stale_list": false
   },
   "diagnostic": {
@@ -3012,58 +3008,58 @@
           "n": 10000
         },
         "2": {
-          "rate": 0.0702,
+          "rate": 0.0703,
           "ci95": [
-            0.0654,
-            0.0754
+            0.0655,
+            0.0755
           ],
           "n": 10000
         },
         "3": {
-          "rate": 0.0399,
+          "rate": 0.04,
           "ci95": [
-            0.0362,
-            0.0439
+            0.0363,
+            0.044
           ],
           "n": 10000
         },
         "4": {
-          "rate": 0.0221,
+          "rate": 0.0223,
           "ci95": [
-            0.0194,
-            0.0252
+            0.0196,
+            0.0254
           ],
           "n": 10000
         },
         "5": {
-          "rate": 0.0595,
+          "rate": 0.0594,
           "ci95": [
-            0.055,
-            0.0643
+            0.0549,
+            0.0642
           ],
           "n": 10000
         },
         "6": {
-          "rate": 0.1383,
+          "rate": 0.1382,
           "ci95": [
-            0.1317,
-            0.1452
+            0.1316,
+            0.1451
           ],
           "n": 10000
         },
         "7": {
-          "rate": 0.1868,
+          "rate": 0.1869,
           "ci95": [
-            0.1793,
-            0.1946
+            0.1794,
+            0.1947
           ],
           "n": 10000
         },
         "8": {
-          "rate": 0.1941,
+          "rate": 0.194,
           "ci95": [
-            0.1865,
-            0.202
+            0.1864,
+            0.2019
           ],
           "n": 10000
         },
@@ -3076,10 +3072,10 @@
           "n": 10000
         },
         "10": {
-          "rate": 0.1576,
+          "rate": 0.1577,
           "ci95": [
-            0.1506,
-            0.1649
+            0.1507,
+            0.165
           ],
           "n": 10000
         }
@@ -3095,68 +3091,68 @@
       "fleet": "worse than any tracked deck",
       "from_turn": 2,
       "cause": {
-        "stall_turns": 10467,
+        "stall_turns": 10470,
         "hand_empty": 5249,
-        "mana_short": 5218
+        "mana_short": 5221
       },
       "late": {
         "from_turn": 7,
-        "stall_turns": 7167,
-        "hand_empty": 4660,
+        "stall_turns": 7168,
+        "hand_empty": 4661,
         "mana_short": 2507,
         "stall_rate": {
           "rate": 0.1792,
           "ci95": [
-            0.1754,
+            0.1755,
             0.183
           ],
           "n": 40000
         },
         "vs_floor": {
           "from_turn": 4,
-          "floor_rate": 0.0221,
-          "diff": 0.1571,
+          "floor_rate": 0.0223,
+          "diff": 0.1569,
           "ci95": [
-            0.1522,
-            0.1617
+            0.1521,
+            0.1616
           ],
           "excludes_zero": true
         },
         "hand_size": {
           "7": {
-            "rate": 3.27,
+            "rate": 3.2725,
             "ci95": [
-              3.1857,
-              3.3543
+              3.188,
+              3.357
             ],
-            "sd": 4.3012,
+            "sd": 4.3093,
             "n": 10000
           },
           "8": {
-            "rate": 3.6905,
+            "rate": 3.6918,
             "ci95": [
-              3.573,
-              3.808
+              3.5743,
+              3.8093
             ],
-            "sd": 5.9944,
+            "sd": 5.9949,
             "n": 10000
           },
           "9": {
-            "rate": 4.6236,
+            "rate": 4.6239,
             "ci95": [
-              4.4676,
-              4.7796
+              4.4679,
+              4.7799
             ],
-            "sd": 7.957,
+            "sd": 7.961,
             "n": 10000
           },
           "10": {
-            "rate": 5.9042,
+            "rate": 5.9087,
             "ci95": [
-              5.7106,
-              6.0978
+              5.7149,
+              6.1025
             ],
-            "sd": 9.8789,
+            "sd": 9.8898,
             "n": 10000
           }
         },
@@ -3173,7 +3169,7 @@
         ],
         "n": 10000
       },
-      "missed_land_drop_rate": 0.2536,
+      "missed_land_drop_rate": 0.2535,
       "mulliganed": {
         "rate": 0.2135,
         "ci95": [
@@ -3190,13 +3186,13 @@
         "5": 4.689,
         "6": 5.373,
         "7": 5.999,
-        "8": 6.619,
-        "9": 7.243,
-        "10": 7.888
+        "8": 6.62,
+        "9": 7.244,
+        "10": 7.889
       },
       "fleet": "below the fleet median",
       "correlated": "missed-drop-by-five, the all-turn drop rate and the mulligan rate move together across the fleet (r = +0.96 to +0.99): they are one measurement seen three ways, all driven by land count. Read them as one signal.",
-      "mana_stdev_turn_five": 0.9644
+      "mana_stdev_turn_five": 0.9645
     },
     "decklist_sha256": "f9e829330210bc77d9ffc7e68d3cdaed7902c024e461e154093ce8fc6d2bcf4d"
   },
@@ -3356,7 +3352,7 @@
           "source": "goldfish_metrics.json"
         },
         "commander_mean_turn": {
-          "value": 4.09,
+          "value": 4.087,
           "tier": "data",
           "weight": "body",
           "definition": "mean turn the commander is first cast",
@@ -3465,7 +3461,7 @@
         "mana_by_turn": {
           "value": {
             "1": 0.999,
-            "10": 7.906,
+            "10": 7.907,
             "2": 2.15,
             "3": 3.103,
             "4": 3.969,
@@ -3487,12 +3483,12 @@
             "10": 0.584,
             "2": 0.996,
             "3": 0.928,
-            "4": 0.837,
+            "4": 0.838,
             "5": 0.726,
             "6": 0.655,
             "7": 0.593,
             "8": 0.579,
-            "9": 0.562
+            "9": 0.563
           },
           "tier": "data",
           "weight": "detail",
@@ -3503,15 +3499,15 @@
         "bodies_by_turn": {
           "value": {
             "1": 0.146,
-            "10": 21.575,
+            "10": 21.598,
             "2": 0.553,
-            "3": 1.452,
-            "4": 1.875,
-            "5": 2.784,
-            "6": 4.683,
-            "7": 7.295,
-            "8": 9.469,
-            "9": 14.653
+            "3": 1.454,
+            "4": 1.877,
+            "5": 2.785,
+            "6": 4.686,
+            "7": 7.297,
+            "8": 9.471,
+            "9": 14.664
           },
           "tier": "data",
           "weight": "detail",
@@ -3537,13 +3533,13 @@
         },
         "kill_distribution": {
           "value": {
-            "10": 1377,
+            "10": 1372,
             "4": 4,
-            "5": 67,
+            "5": 66,
             "6": 483,
-            "7": 1798,
-            "8": 2553,
-            "9": 2146
+            "7": 1802,
+            "8": 2555,
+            "9": 2150
           },
           "tier": "data",
           "weight": "detail",
@@ -3559,7 +3555,7 @@
   "goldfish": {
     "seed": 42,
     "iterations": 10000,
-    "commander_mean_cast_turn": 4.09,
+    "commander_mean_cast_turn": 4.087,
     "commander_cast_by_turn_6_pct": 95,
     "targets": [
       {
@@ -3576,20 +3572,20 @@
       }
     ],
     "combat": {
-      "mean_kill_turn": 8.228,
+      "mean_kill_turn": 8.227,
       "median_kill_turn": 8,
       "kill_by_turn_6_pct": 6,
       "kill_by_turn_8_pct": 49,
       "max_turn": 10,
       "no_kill_by_max_turn_pct": 16,
       "kill_turn_histogram": {
-        "10": 1377,
+        "10": 1372,
         "4": 4,
-        "5": 67,
+        "5": 66,
         "6": 483,
-        "7": 1798,
-        "8": 2553,
-        "9": 2146
+        "7": 1802,
+        "8": 2555,
+        "9": 2150
       }
     }
   },
@@ -3886,7 +3882,6 @@
     ]
   },
   "next": [
-    "measured under an older simulator: goldfish, mana, benchmark — the figures were right when taken; `manamap pilot regen --slug goblin-storm` re-reads them when you want, never on its own",
     "DTI (2026-10-28) describes an older list — scan on DeckCheck, then `manamap pilot deckcheck goblin-storm --write`",
     "diagnosis.json describes an older list — `/diagnose-deck goblin-storm`",
     "engine.json's reading was written for another list — `/engine-reading goblin-storm` rewrites it over the computed graph",

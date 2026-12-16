@@ -92,7 +92,7 @@
       "LIFE LOSS ON ARRIVAL COUNTS AS DAMAGE. 'Each opponent loses 1 life' (Corpse Knight) and 'deals 1 damage to each opponent' (Impact Tremors) are the same event, the same cadence and the same number against one opponent at 40 life, and only the second was priced until 2026-08-28. They are NOT the same in the rules — lifelink, damage prevention and 'whenever an opponent loses life' all separate them — and this model has none of those. Nine corpus cards read through this channel, plus Mirkwood Bats through a token-creation channel of its own.",
       "DEATH-TRIGGERED DRAIN FIRES ONLY ON THE DEATHS THIS MODEL PRODUCES. Blood Artist, Cruel Celebrant, Zulaport Cutthroat, Bastion of Remembrance, Vraan and Vein Ripper key on a creature DYING, and a death happens here in three places and nowhere else: a free sacrifice outlet converting tokens (`model_sacrifice`), a one-turn copy leaving at the end step, and the per-turn rate read off a Forge run (`model_deaths`). No blockers and no removal, so a deck with neither channel on has no deaths and the contribution is ABSENT, not zero; a deck whose kill runs through them is understated by however much that line is worth. `simulate` against a real pod is where that number lives."
     ],
-    "model_version": "5dff3a58565b",
+    "model_version": "c65cf7ad2a37",
     "restricted_mana_counted_as_free": [
       "Rivaz of the Claw (2)"
     ],
@@ -109,48 +109,48 @@
       "basis": "shares of ALL games, summing to the kill rate by turn 10. A life kill is 'combat' when the attacks dealt at least as much as everything else by the kill turn, else 'noncombat'; combo, approach, trisk and poison are their own clocks. Combat here is into an empty board.",
       "five_colour_dragons_by_turn": {
         "1": 0.0,
-        "10": 0.493,
+        "10": 0.499,
         "2": 0.0,
         "3": 0.0,
         "4": 0.0,
         "5": 0.0,
         "6": 0.011,
-        "7": 0.065,
-        "8": 0.183,
-        "9": 0.337
+        "7": 0.067,
+        "8": 0.186,
+        "9": 0.343
       },
       "kill_source_by_turn_10": {
-        "combat": 0.942,
-        "noncombat": 0.018,
-        "spirit_dragons": 0.007
+        "combat": 0.952,
+        "noncombat": 0.012,
+        "spirit_dragons": 0.006
       },
       "mean_dragon_colours_by_turn": {
         "1": 0.0,
-        "10": 4.087,
+        "10": 4.117,
         "2": 0.0,
-        "3": 0.065,
-        "4": 0.253,
-        "5": 0.787,
-        "6": 1.508,
-        "7": 2.345,
-        "8": 3.095,
-        "9": 3.671
+        "3": 0.071,
+        "4": 0.267,
+        "5": 0.809,
+        "6": 1.535,
+        "7": 2.382,
+        "8": 3.13,
+        "9": 3.708
       },
       "mean_noncombat_life_by_turn": {
         "1": 0.0,
-        "10": 47.132,
-        "2": 0.002,
-        "3": 0.073,
-        "4": 0.402,
-        "5": 1.296,
-        "6": 3.287,
-        "7": 7.008,
-        "8": 13.559,
-        "9": 25.17
+        "10": 4.976,
+        "2": 0.003,
+        "3": 0.079,
+        "4": 0.413,
+        "5": 1.282,
+        "6": 2.771,
+        "7": 4.414,
+        "8": 5.407,
+        "9": 5.565
       },
       "spirit_dragons_ready_by_turn": {
         "1": 0.0,
-        "10": 0.094,
+        "10": 0.095,
         "2": 0.0,
         "3": 0.0,
         "4": 0.0,
@@ -158,71 +158,71 @@
         "6": 0.001,
         "7": 0.004,
         "8": 0.018,
-        "9": 0.048
+        "9": 0.049
       },
       "watched_card": "Tiamat",
       "watched_castable_by_turn": {
         "1": 0.0,
-        "10": 0.96,
+        "10": 0.971,
         "2": 0.0,
-        "3": 0.047,
-        "4": 0.243,
-        "5": 0.551,
-        "6": 0.739,
-        "7": 0.836,
-        "8": 0.898,
-        "9": 0.937
+        "3": 0.049,
+        "4": 0.261,
+        "5": 0.599,
+        "6": 0.778,
+        "7": 0.867,
+        "8": 0.921,
+        "9": 0.953
       },
-      "watched_mean_first_castable_turn": 5.569
+      "watched_mean_first_castable_turn": 5.441
     },
     "combat": {
       "kill_by_poison_rate": 0.0,
       "kill_by_turn_rate": {
         "1": 0.0,
-        "10": 0.967,
+        "10": 0.97,
         "2": 0.0,
         "3": 0.0,
         "4": 0.0,
-        "5": 0.022,
-        "6": 0.184,
-        "7": 0.516,
-        "8": 0.788,
-        "9": 0.915
+        "5": 0.023,
+        "6": 0.188,
+        "7": 0.526,
+        "8": 0.797,
+        "9": 0.921
       },
       "kill_turn_histogram": {
-        "10": 520,
-        "4": 1,
-        "5": 220,
-        "6": 1617,
-        "7": 3326,
-        "8": 2716,
-        "9": 1270
+        "10": 491,
+        "4": 3,
+        "5": 228,
+        "6": 1646,
+        "7": 3386,
+        "8": 2710,
+        "9": 1240
       },
       "mean_board_power_by_turn": {
         "1": 0.0,
-        "10": 46.667,
-        "2": 0.151,
-        "3": 0.937,
-        "4": 3.691,
-        "5": 8.158,
-        "6": 14.245,
-        "7": 21.32,
-        "8": 29.125,
-        "9": 37.825
+        "10": 46.984,
+        "2": 0.164,
+        "3": 0.982,
+        "4": 3.778,
+        "5": 8.29,
+        "6": 14.447,
+        "7": 21.552,
+        "8": 29.405,
+        "9": 38.134
       },
       "mean_damage_by_turn": {
         "1": 0.0,
-        "10": 106.91,
-        "2": 0.019,
-        "3": 0.433,
-        "4": 2.131,
-        "5": 6.849,
-        "6": 15.028,
-        "7": 27.213,
-        "8": 44.466,
-        "9": 69.133
+        "10": 36.144,
+        "2": 0.022,
+        "3": 0.462,
+        "4": 2.196,
+        "5": 6.903,
+        "6": 14.139,
+        "7": 22.317,
+        "8": 28.808,
+        "9": 33.207
       },
-      "mean_kill_turn": 7.492,
+      "mean_kill_turn": 7.469,
       "mean_poison_by_turn": {
         "1": 0.0,
         "10": 0.0,
@@ -236,22 +236,22 @@
         "9": 0.0
       },
       "median_kill_turn": 7,
-      "no_kill_by_max_turn_rate": 0.033
+      "no_kill_by_max_turn_rate": 0.03
     },
     "commander": {
-      "cast_by_turn_6_rate": 0.435,
+      "cast_by_turn_6_rate": 0.443,
       "cast_turn_histogram": {
-        "10": 601,
-        "3": 95,
-        "4": 965,
-        "5": 1339,
-        "6": 1948,
-        "7": 1741,
-        "8": 1330,
-        "9": 909,
-        "not_by_max_turn": 1072
+        "10": 586,
+        "3": 97,
+        "4": 979,
+        "5": 1365,
+        "6": 1986,
+        "7": 1734,
+        "8": 1348,
+        "9": 898,
+        "not_by_max_turn": 1007
       },
-      "mean_cast_turn": 6.67,
+      "mean_cast_turn": 6.651,
       "median_cast_turn": 7
     },
     "free_cast": {
@@ -266,24 +266,24 @@
     },
     "interaction_castable_by_turn": {
       "1": 0.111,
-      "10": 0.733,
-      "2": 0.149,
-      "3": 0.188,
-      "4": 0.253,
-      "5": 0.32,
-      "6": 0.402,
-      "7": 0.492,
-      "8": 0.584,
+      "10": 0.734,
+      "2": 0.147,
+      "3": 0.185,
+      "4": 0.248,
+      "5": 0.317,
+      "6": 0.398,
+      "7": 0.491,
+      "8": 0.582,
       "9": 0.662
     },
     "interaction_in_hand_by_turn": {
       "1": 0.787,
-      "10": 0.9,
+      "10": 0.899,
       "2": 0.803,
       "3": 0.83,
       "4": 0.844,
-      "5": 0.846,
-      "6": 0.846,
+      "5": 0.845,
+      "6": 0.847,
       "7": 0.857,
       "8": 0.868,
       "9": 0.884
@@ -291,51 +291,51 @@
     "iterations": 10000,
     "land_drop_hit_rate_by_turn": {
       "1": 0.999,
-      "10": 0.515,
+      "10": 0.516,
       "2": 0.995,
       "3": 0.886,
       "4": 0.744,
       "5": 0.63,
       "6": 0.551,
-      "7": 0.513,
+      "7": 0.514,
       "8": 0.498,
-      "9": 0.503
+      "9": 0.504
     },
     "mean_available_mana_by_turn": {
       "1": 0.999,
-      "10": 11.041,
-      "2": 2.228,
-      "3": 3.701,
-      "4": 5.215,
-      "5": 6.462,
-      "6": 7.461,
-      "7": 8.325,
-      "8": 9.204,
-      "9": 10.106
+      "10": 11.044,
+      "2": 2.231,
+      "3": 3.707,
+      "4": 5.222,
+      "5": 6.47,
+      "6": 7.469,
+      "7": 8.33,
+      "8": 9.207,
+      "9": 10.107
     },
     "mean_bodies_by_turn": {
       "1": 0.0,
-      "10": 8.278,
-      "2": 0.072,
-      "3": 0.329,
-      "4": 0.841,
-      "5": 1.619,
-      "6": 2.537,
-      "7": 3.644,
-      "8": 4.929,
-      "9": 6.426
+      "10": 8.328,
+      "2": 0.078,
+      "3": 0.344,
+      "4": 0.864,
+      "5": 1.645,
+      "6": 2.566,
+      "7": 3.68,
+      "8": 4.971,
+      "9": 6.473
     },
     "mean_extra_cards_drawn_by_turn": {
       "1": 0.0,
-      "10": 3.328,
+      "10": 3.331,
       "2": 0.06,
       "3": 0.134,
-      "4": 0.254,
-      "5": 0.465,
-      "6": 0.784,
-      "7": 1.21,
-      "8": 1.767,
-      "9": 2.453
+      "4": 0.255,
+      "5": 0.468,
+      "6": 0.789,
+      "7": 1.215,
+      "8": 1.773,
+      "9": 2.459
     },
     "opening_hand": {
       "first_seven_land_histogram": {
@@ -363,30 +363,30 @@
     "targets": [
       {
         "assembled_rate": 0.506,
-        "assembled_rate_assisted": 0.74,
+        "assembled_rate_assisted": 0.741,
         "by_turn_6_rate": 0.355,
-        "by_turn_6_rate_assisted": 0.563,
+        "by_turn_6_rate_assisted": 0.564,
         "label": "Cost reducer drawn (the deck's real curve fixer)",
-        "mean_turn": 4.153,
-        "mean_turn_assisted": 4.114
+        "mean_turn": 4.154,
+        "mean_turn_assisted": 4.113
       },
       {
         "assembled_rate": 0.955,
-        "assembled_rate_assisted": 0.982,
+        "assembled_rate_assisted": 0.983,
         "by_turn_6_rate": 0.876,
         "by_turn_6_rate_assisted": 0.93,
         "label": "Ramp or fixing drawn",
-        "mean_turn": 2.174,
+        "mean_turn": 2.173,
         "mean_turn_assisted": 2.042
       },
       {
-        "assembled_rate": 0.784,
-        "assembled_rate_assisted": 0.911,
+        "assembled_rate": 0.785,
+        "assembled_rate_assisted": 0.912,
         "by_turn_6_rate": 0.643,
         "by_turn_6_rate_assisted": 0.797,
         "label": "Dragon payoff drawn (per-dragon trigger engine)",
-        "mean_turn": 3.162,
-        "mean_turn_assisted": 3.012
+        "mean_turn": 3.165,
+        "mean_turn_assisted": 3.013
       },
       {
         "assembled_rate": 0.482,
@@ -395,34 +395,34 @@
         "by_turn_6_rate_assisted": 0.512,
         "label": "Reducer + ramp assembled (the turn-5-Ur-Dragon hand)",
         "mean_turn": 4.945,
-        "mean_turn_assisted": 4.689
+        "mean_turn_assisted": 4.687
       },
       {
         "assembled_rate": 0.767,
         "assembled_rate_assisted": 0.896,
-        "by_turn_6_rate": 0.568,
+        "by_turn_6_rate": 0.569,
         "by_turn_6_rate_assisted": 0.736,
         "label": "Payoff + a castable dragon by mid-game",
         "mean_turn": 4.099,
-        "mean_turn_assisted": 3.775
+        "mean_turn_assisted": 3.773
       },
       {
         "assembled_rate": 0.894,
-        "assembled_rate_assisted": 0.904,
+        "assembled_rate_assisted": 0.903,
         "by_turn_6_rate": 0.76,
         "by_turn_6_rate_assisted": 0.776,
         "label": "Protection or a RESPONSE held for the big turn (v1.3.0 added three: Asceticism, Mithril Coat, Stubborn Denial)",
-        "mean_turn": 2.895,
-        "mean_turn_assisted": 2.842
+        "mean_turn": 2.893,
+        "mean_turn_assisted": 2.839
       },
       {
-        "assembled_rate": 0.504,
+        "assembled_rate": 0.505,
         "assembled_rate_assisted": 0.678,
-        "by_turn_6_rate": 0.362,
-        "by_turn_6_rate_assisted": 0.509,
+        "by_turn_6_rate": 0.363,
+        "by_turn_6_rate_assisted": 0.51,
         "label": "Dragon-restricted mana drawn (counts for nothing in mana_analysis, everything for casting a Dragon)",
-        "mean_turn": 3.981,
-        "mean_turn_assisted": 4.061
+        "mean_turn": 3.986,
+        "mean_turn_assisted": 4.063
       },
       {
         "assembled_rate": 0.677,
@@ -430,17 +430,17 @@
         "by_turn_6_rate": 0.527,
         "by_turn_6_rate_assisted": 0.724,
         "label": "A Treasure source drawn — six in the 99, of which the model can SPEND only two",
-        "mean_turn": 3.501,
-        "mean_turn_assisted": 3.395
+        "mean_turn": 3.503,
+        "mean_turn_assisted": 3.396
       },
       {
         "assembled_rate": 0.252,
-        "assembled_rate_assisted": 0.556,
+        "assembled_rate_assisted": 0.557,
         "by_turn_6_rate": 0.122,
-        "by_turn_6_rate_assisted": 0.315,
+        "by_turn_6_rate_assisted": 0.316,
         "label": "THE ENTRY KILL (UNVERIFIED — no passing stack): a per-dragon DAMAGE payoff AND a way to put several Dragons on the battlefield at once",
         "mean_turn": 6.077,
-        "mean_turn_assisted": 5.858
+        "mean_turn_assisted": 5.857
       },
       {
         "assembled_rate": 0.367,
@@ -448,17 +448,17 @@
         "by_turn_6_rate": 0.217,
         "by_turn_6_rate_assisted": 0.442,
         "label": "THE COMBAT KILL (UNVERIFIED — no passing stack): a Dragon-damage MULTIPLIER AND a Dragon to attack with",
-        "mean_turn": 5.31,
+        "mean_turn": 5.311,
         "mean_turn_assisted": 5.08
       },
       {
-        "assembled_rate": 0.225,
+        "assembled_rate": 0.226,
         "assembled_rate_assisted": 0.353,
         "by_turn_6_rate": 0.148,
         "by_turn_6_rate_assisted": 0.231,
         "label": "Sneak Attack drawn (cheats a Dragon in off any turn; stacks 005, 009)",
-        "mean_turn": 4.621,
-        "mean_turn_assisted": 4.881
+        "mean_turn": 4.623,
+        "mean_turn_assisted": 4.88
       }
     ],
     "treasure": {
@@ -466,25 +466,25 @@
         "1": 0.0,
         "10": 0.187,
         "2": 0.0,
-        "3": 0.002,
-        "4": 0.024,
-        "5": 0.057,
-        "6": 0.094,
-        "7": 0.12,
-        "8": 0.143,
+        "3": 0.003,
+        "4": 0.026,
+        "5": 0.059,
+        "6": 0.095,
+        "7": 0.121,
+        "8": 0.144,
         "9": 0.166
       },
       "mean_treasures_in_hoard_by_turn": {
         "1": 0.0,
-        "10": 1.938,
-        "2": 0.004,
-        "3": 0.055,
-        "4": 0.181,
-        "5": 0.334,
-        "6": 0.51,
-        "7": 0.75,
-        "8": 1.071,
-        "9": 1.464
+        "10": 1.944,
+        "2": 0.005,
+        "3": 0.058,
+        "4": 0.185,
+        "5": 0.338,
+        "6": 0.514,
+        "7": 0.753,
+        "8": 1.073,
+        "9": 1.471
       }
     }
   }
