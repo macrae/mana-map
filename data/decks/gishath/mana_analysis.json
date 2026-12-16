@@ -1,6 +1,6 @@
 {
   "slug": "gishath",
-  "decklist_sha256": "e8891c143f64e3133aeefd6e2e46320f4823a0201a27aab4431dba5611387a74",
+  "decklist_sha256": "972a02d61994bf5b0f9e0592a145f7c97f8a646ab36c7b6e25da470df18a9fe1",
   "model_version": "0f6ac359847c",
   "lands": {
     "total": 36,
@@ -399,14 +399,14 @@
       "U": 0,
       "B": 0,
       "R": 4,
-      "G": 6
+      "G": 7
     },
     "total": {
       "W": 20,
       "U": 0,
       "B": 0,
       "R": 25,
-      "G": 34
+      "G": 35
     },
     "gated": {
       "count": 0,
@@ -428,6 +428,12 @@
         "name": "Bloom Tender",
         "kind": "ramp:dork",
         "cmc": 2.0,
+        "produces": []
+      },
+      {
+        "name": "Delighted Halfling",
+        "kind": "ramp:dork",
+        "cmc": 1.0,
         "produces": []
       },
       {
@@ -487,6 +493,14 @@
         "produces": []
       },
       {
+        "name": "Noxious Newt",
+        "kind": "ramp:dork",
+        "cmc": 2.0,
+        "produces": [
+          "G"
+        ]
+      },
+      {
         "name": "Sol Ring",
         "kind": "ramp:rock",
         "cmc": 1.0,
@@ -504,16 +518,16 @@
   },
   "pips": {
     "G": {
-      "total_pips": 62.0,
-      "max_pips": 2,
+      "total_pips": 61.0,
+      "max_pips": 3,
       "cards": 44,
       "earliest_turn": 1,
       "effective_pips": 2
     },
     "R": {
-      "total_pips": 23.0,
+      "total_pips": 19.0,
       "max_pips": 2,
-      "cards": 16,
+      "cards": 14,
       "earliest_turn": 2,
       "effective_pips": 2
     },
@@ -527,15 +541,15 @@
   },
   "shares": {
     "G": {
-      "pip_share": 0.596,
+      "pip_share": 0.616,
       "source_share": 0.431
     },
     "R": {
-      "pip_share": 0.221,
+      "pip_share": 0.192,
       "source_share": 0.323
     },
     "W": {
-      "pip_share": 0.183,
+      "pip_share": 0.192,
       "source_share": 0.246
     }
   },
@@ -553,7 +567,7 @@
     "with_rocks_and_dorks": {
       "W": 0.881,
       "R": 0.718,
-      "G": 0.882
+      "G": 0.895
     },
     "lands_only_ungated": {
       "W": 0.81,
@@ -563,34 +577,34 @@
   },
   "ramp": {
     "ramp:cost-reduction": 4,
-    "ramp:dork": 8,
+    "ramp:dork": 10,
     "ramp:land": 3,
     "ramp:rock": 3
   },
   "goldfish": {
     "land_drop_hit_rate_by_turn": {
       "1": 0.999,
-      "10": 0.705,
+      "10": 0.762,
       "2": 0.996,
-      "3": 0.903,
-      "4": 0.768,
-      "5": 0.64,
-      "6": 0.563,
-      "7": 0.567,
-      "8": 0.595,
-      "9": 0.657
+      "3": 0.896,
+      "4": 0.753,
+      "5": 0.638,
+      "6": 0.582,
+      "7": 0.594,
+      "8": 0.637,
+      "9": 0.71
     },
     "mean_available_mana_by_turn": {
       "1": 0.999,
-      "10": 52.585,
-      "2": 2.203,
-      "3": 3.699,
-      "4": 5.147,
-      "5": 6.515,
-      "6": 7.9,
-      "7": 9.483,
-      "8": 11.708,
-      "9": 22.42
+      "10": 18.775,
+      "2": 2.291,
+      "3": 3.868,
+      "4": 5.41,
+      "5": 6.867,
+      "6": 8.362,
+      "7": 10.071,
+      "8": 12.162,
+      "9": 14.974
     }
   },
   "assumptions": [
@@ -600,7 +614,7 @@
     "Rocks and dorks are counted as sources from the turn they can tap, with no survival discount on creatures."
   ],
   "notes": [
-    "G: 28 land sources against the 36 a 90% on-curve rate would take — the target is a yardstick, not a possibility, in a 36-land deck; rocks and dorks lift the count to 34.",
+    "G: 28 land sources against the 36 a 90% on-curve rate would take — the target is a yardstick, not a possibility, in a 36-land deck; rocks and dorks lift the count to 35.",
     "R: 21 land sources against the 36 a 90% on-curve rate would take — the target is a yardstick, not a possibility, in a 36-land deck; rocks and dorks lift the count to 25.",
     "W: 16 land sources against the 22 a 90% on-curve rate would take — the target is a yardstick, not a possibility, in a 36-land deck; rocks and dorks lift the count to 20."
   ]

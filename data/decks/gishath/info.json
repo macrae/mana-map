@@ -14,14 +14,18 @@
   "size": 100,
   "lands": 36,
   "status": {
-    "complete": 16,
+    "complete": 14,
     "of": 19,
     "stale": [
       "frame",
+      "engine",
+      "tutors",
       "prose"
     ],
     "older_model": [],
-    "invalid": [],
+    "invalid": [
+      "CHANGELOG.md"
+    ],
     "verified": true,
     "missing": [
       "brief"
@@ -42,12 +46,12 @@
       "why": "The pilot (2026-12-15): run a Discover pass again; discover is hugely useful and pairs well with Gishath.",
       "state": "OPEN",
       "state_why": "no proposal — this is an experiment, not a decision",
-      "base_moved": null,
+      "base_moved": "base moved since e8891c143f64 — the deck's list changed after this branch was cut, so its comparison is against an older deck",
       "proposal": null,
       "base_version": 7,
       "size": 100,
-      "add": 1,
-      "out": 1,
+      "add": 3,
+      "out": 3,
       "cards": [
         {
           "name": "Akroma's Will",
@@ -135,7 +139,7 @@
         },
         {
           "name": "Crested Herdcaller",
-          "is_new": false
+          "is_new": true
         },
         {
           "name": "Curious Altisaur",
@@ -259,7 +263,7 @@
         },
         {
           "name": "Kogla and Yidaro",
-          "is_new": false
+          "is_new": true
         },
         {
           "name": "Mana Confluence",
@@ -315,7 +319,7 @@
         },
         {
           "name": "Quartzwood Crasher",
-          "is_new": false
+          "is_new": true
         },
         {
           "name": "Regal Behemoth",
@@ -399,7 +403,7 @@
         },
         {
           "name": "Tribute to the World Tree",
-          "is_new": true
+          "is_new": false
         },
         {
           "name": "Trumpeting Carnosaur",
@@ -537,71 +541,75 @@
       "verdict": {
         "state": "profile only",
         "word": "profile only",
-        "rose": 5,
-        "fell": 3,
-        "no_call": 4
+        "rose": 2,
+        "fell": 8,
+        "no_call": 2
       },
       "measured": true,
-      "blind_spots": null,
+      "blind_spots": [
+        "Kogla and Yidaro"
+      ],
       "impact": {
         "state": "profile only",
         "rose": [
-          "damage @T10",
           "board power @T6",
-          "stall, 2 in a row",
-          "extra cards by T8",
-          "hand can act by T3"
+          "extra cards by T8"
         ],
         "fell": [
           "hoard @T10",
           "hoard @T6",
-          "killed by T6"
+          "damage @T10",
+          "killed by T6",
+          "killed by T10",
+          "stall, 2 in a row",
+          "interaction affordable @T6",
+          "hand can act by T3"
         ],
         "headline": [
           {
             "measure": "damage @T10",
-            "delta": 0.1305,
+            "delta": -0.3848,
             "ci95_diff": [
-              0.0882,
-              0.1728
+              -0.4688,
+              -0.3008
             ],
-            "mde": 0.0605,
-            "verdict": "better",
+            "mde": 0.12,
+            "verdict": "worse",
             "unit": "mean",
             "better_is": "higher"
           },
           {
             "measure": "killed by T10",
-            "delta": 0.0006,
+            "delta": -0.0091,
             "ci95_diff": [
-              -0.0007,
-              0.0019
+              -0.0114,
+              -0.0068
             ],
-            "mde": 0.0018,
-            "verdict": "noise",
+            "mde": 0.0033,
+            "verdict": "worse",
             "unit": "rate",
             "better_is": "higher"
           },
           {
             "measure": "board power @T6",
-            "delta": 0.2134,
+            "delta": 1.2555,
             "ci95_diff": [
-              0.1169,
-              0.3099
+              0.9404,
+              1.5706
             ],
-            "mde": 0.1379,
+            "mde": 0.4504,
             "verdict": "better",
             "unit": "mean",
             "better_is": "higher"
           },
           {
             "measure": "extra cards by T8",
-            "delta": 1.4558,
+            "delta": 0.4606,
             "ci95_diff": [
-              1.3552,
-              1.5564
+              0.3352,
+              0.586
             ],
-            "mde": 0.1438,
+            "mde": 0.1792,
             "verdict": "better",
             "unit": "mean",
             "better_is": "higher"
@@ -613,14 +621,14 @@
       "name": "speed-discover-v1",
       "opened": "2026-12-15",
       "why": "The pilot (2026-12-15): open the combined branch. speed-v1's fast mana (Birds, Utopia Sprawl, Delighted Halfling) and discover-v2's Tribute to the World Tree cover each other: cheap mana gets Gishath out sooner, Tribute refills the hand the mana empties.",
-      "state": "OPEN",
-      "state_why": "no proposal — this is an experiment, not a decision",
+      "state": "MERGED",
+      "state_why": "merged 2026-12-15 into the list after VNone",
       "base_moved": null,
       "proposal": null,
       "base_version": 7,
       "size": 100,
-      "add": 4,
-      "out": 4,
+      "add": 0,
+      "out": 0,
       "cards": [
         {
           "name": "Akroma's Will",
@@ -712,7 +720,7 @@
         },
         {
           "name": "Delighted Halfling",
-          "is_new": true
+          "is_new": false
         },
         {
           "name": "Devil Dinosaur",
@@ -852,7 +860,7 @@
         },
         {
           "name": "Noxious Newt",
-          "is_new": true
+          "is_new": false
         },
         {
           "name": "Otepec Huntmaster",
@@ -968,7 +976,7 @@
         },
         {
           "name": "Tribute to the World Tree",
-          "is_new": true
+          "is_new": false
         },
         {
           "name": "Trumpeting Carnosaur",
@@ -984,7 +992,7 @@
         },
         {
           "name": "Utopia Sprawl",
-          "is_new": true
+          "is_new": false
         },
         {
           "name": "Vaultborn Tyrant",
@@ -1010,11 +1018,32 @@
       "has_cards": true,
       "hypothesis": "Fast mana and Tribute together get Gishath out a turn sooner (the gate, out by T5) and keep the hand full after (cards gained by T8), without the damage cost fast mana pays alone.",
       "hypothesis_is_null": false,
-      "stage": "dev",
+      "stage": "merged",
       "pile": [],
       "verdicts": {},
       "overrides": [],
       "open_slots": [],
+      "study": {
+        "id": "022",
+        "question": "speed-discover-v1 into the sleeves: fast mana (Noxious Newt, Utopia Sprawl, Delighted Halfling) and Tribute to the World Tree for Kogla and Yidaro, Crested Herdcaller, Quartzwood Crasher and Rydia's Return",
+        "branch": "speed-discover-v1",
+        "file": "022-speed-discover-v1-into-the-sleeves-fast-mana-nox.json",
+        "decision": "approve",
+        "decided_by": [
+          "pilot"
+        ],
+        "pilot_words": "gishath updates made, but I used noxious newt instead of birds of paradise for that one!!!!",
+        "decided_at": "2026-12-15",
+        "opened": "2026-12-15",
+        "swap": {
+          "out": "Rydia's Return",
+          "in": "Tribute to the World Tree"
+        },
+        "goldfish_saw": [
+          2,
+          2
+        ]
+      },
       "verdict": {
         "state": "profile only",
         "word": "profile only",
@@ -1022,8 +1051,7 @@
         "fell": 1,
         "no_call": 2
       },
-      "measured": false,
-      "measured_why": "net_change.json describes an older list of this branch",
+      "measured": true,
       "blind_spots": [
         "Kogla and Yidaro"
       ],
@@ -1046,22 +1074,22 @@
         "headline": [
           {
             "measure": "damage @T10",
-            "delta": 0.4859,
+            "delta": 0.4608,
             "ci95_diff": [
-              0.3929,
-              0.5789
+              0.3674,
+              0.5542
             ],
-            "mde": 0.133,
+            "mde": 0.1336,
             "verdict": "better",
             "unit": "mean",
             "better_is": "higher"
           },
           {
             "measure": "killed by T10",
-            "delta": 0.012,
+            "delta": 0.0117,
             "ci95_diff": [
-              0.0095,
-              0.0145
+              0.0092,
+              0.0142
             ],
             "mde": 0.0036,
             "verdict": "better",
@@ -1070,24 +1098,24 @@
           },
           {
             "measure": "board power @T6",
-            "delta": -0.608,
+            "delta": -1.1598,
             "ci95_diff": [
-              -1.0208,
-              -0.1952
+              -1.5654,
+              -0.7542
             ],
-            "mde": 0.59,
+            "mde": 0.5797,
             "verdict": "worse",
             "unit": "mean",
             "better_is": "higher"
           },
           {
             "measure": "extra cards by T8",
-            "delta": 1.1046,
+            "delta": 0.939,
             "ci95_diff": [
-              0.9689,
-              1.2403
+              0.8079,
+              1.0701
             ],
-            "mde": 0.194,
+            "mde": 0.1874,
             "verdict": "better",
             "unit": "mean",
             "better_is": "higher"
@@ -1101,12 +1129,12 @@
       "why": "The pilot (2026-12-15): open a Gishath branch to get him out sooner.",
       "state": "OPEN",
       "state_why": "no proposal — this is an experiment, not a decision",
-      "base_moved": null,
+      "base_moved": "base moved since e8891c143f64 — the deck's list changed after this branch was cut, so its comparison is against an older deck",
       "proposal": null,
       "base_version": 7,
       "size": 100,
-      "add": 3,
-      "out": 3,
+      "add": 2,
+      "out": 2,
       "cards": [
         {
           "name": "Akroma's Will",
@@ -1202,7 +1230,7 @@
         },
         {
           "name": "Delighted Halfling",
-          "is_new": true
+          "is_new": false
         },
         {
           "name": "Devil Dinosaur",
@@ -1402,7 +1430,7 @@
         },
         {
           "name": "Rydia's Return",
-          "is_new": false
+          "is_new": true
         },
         {
           "name": "Secluded Courtyard",
@@ -1470,7 +1498,7 @@
         },
         {
           "name": "Utopia Sprawl",
-          "is_new": true
+          "is_new": false
         },
         {
           "name": "Vaultborn Tyrant",
@@ -1641,75 +1669,70 @@
       "verdict": {
         "state": "profile only",
         "word": "profile only",
-        "rose": 8,
-        "fell": 2,
-        "no_call": 2
+        "rose": 3,
+        "fell": 4,
+        "no_call": 5
       },
       "measured": true,
-      "blind_spots": [
-        "Kogla and Yidaro"
-      ],
+      "blind_spots": null,
       "impact": {
         "state": "profile only",
         "rose": [
           "hoard @T10",
           "hoard @T6",
-          "damage @T10",
-          "killed by T6",
-          "killed by T10",
-          "stall, 2 in a row",
-          "interaction affordable @T6",
-          "hand can act by T3"
+          "killed by T6"
         ],
         "fell": [
-          "board power @T6",
-          "extra cards by T8"
+          "damage @T10",
+          "stall, 2 in a row",
+          "extra cards by T8",
+          "hand can act by T3"
         ],
         "headline": [
           {
             "measure": "damage @T10",
-            "delta": 0.3798,
+            "delta": -0.1177,
             "ci95_diff": [
-              0.2962,
-              0.4634
+              -0.159,
+              -0.0764
             ],
-            "mde": 0.1195,
-            "verdict": "better",
-            "unit": "mean",
-            "better_is": "higher"
-          },
-          {
-            "measure": "killed by T10",
-            "delta": 0.0119,
-            "ci95_diff": [
-              0.0095,
-              0.0143
-            ],
-            "mde": 0.0034,
-            "verdict": "better",
-            "unit": "rate",
-            "better_is": "higher"
-          },
-          {
-            "measure": "board power @T6",
-            "delta": -1.0446,
-            "ci95_diff": [
-              -1.4439,
-              -0.6453
-            ],
-            "mde": 0.5708,
+            "mde": 0.0591,
             "verdict": "worse",
             "unit": "mean",
             "better_is": "higher"
           },
           {
-            "measure": "extra cards by T8",
-            "delta": -0.2147,
+            "measure": "killed by T10",
+            "delta": 0.0007,
             "ci95_diff": [
-              -0.324,
-              -0.1054
+              -0.0002,
+              0.0016
             ],
-            "mde": 0.1563,
+            "mde": 0.0013,
+            "verdict": "noise",
+            "unit": "rate",
+            "better_is": "higher"
+          },
+          {
+            "measure": "board power @T6",
+            "delta": 0.106,
+            "ci95_diff": [
+              -0.003,
+              0.215
+            ],
+            "mde": 0.1558,
+            "verdict": "noise",
+            "unit": "mean",
+            "better_is": "higher"
+          },
+          {
+            "measure": "extra cards by T8",
+            "delta": -1.2586,
+            "ci95_diff": [
+              -1.3567,
+              -1.1605
+            ],
+            "mde": 0.1403,
             "verdict": "worse",
             "unit": "mean",
             "better_is": "higher"
@@ -1795,8 +1818,8 @@
       },
       "base_version": 6,
       "size": 100,
-      "add": 0,
-      "out": 0,
+      "add": 4,
+      "out": 4,
       "cards": [
         {
           "name": "Akroma's Will",
@@ -1884,7 +1907,7 @@
         },
         {
           "name": "Crested Herdcaller",
-          "is_new": false
+          "is_new": true
         },
         {
           "name": "Curious Altisaur",
@@ -2008,7 +2031,7 @@
         },
         {
           "name": "Kogla and Yidaro",
-          "is_new": false
+          "is_new": true
         },
         {
           "name": "Mana Confluence",
@@ -2064,7 +2087,7 @@
         },
         {
           "name": "Quartzwood Crasher",
-          "is_new": false
+          "is_new": true
         },
         {
           "name": "Regal Behemoth",
@@ -2096,7 +2119,7 @@
         },
         {
           "name": "Rydia's Return",
-          "is_new": false
+          "is_new": true
         },
         {
           "name": "Secluded Courtyard",
@@ -2329,8 +2352,8 @@
       },
       "base_version": 5,
       "size": 100,
-      "add": 11,
-      "out": 11,
+      "add": 13,
+      "out": 13,
       "cards": [
         {
           "name": "Akroma's Will",
@@ -2578,7 +2601,7 @@
         },
         {
           "name": "Quartzwood Crasher",
-          "is_new": false
+          "is_new": true
         },
         {
           "name": "Regal Behemoth",
@@ -2602,7 +2625,7 @@
         },
         {
           "name": "Rydia's Return",
-          "is_new": false
+          "is_new": true
         },
         {
           "name": "Secluded Courtyard",
@@ -2851,8 +2874,8 @@
       "proposal": null,
       "base_version": 5,
       "size": 100,
-      "add": 34,
-      "out": 34,
+      "add": 35,
+      "out": 35,
       "cards": [
         {
           "name": "Akroma's Will",
@@ -3072,7 +3095,7 @@
         },
         {
           "name": "Quartzwood Crasher",
-          "is_new": false
+          "is_new": true
         },
         {
           "name": "Regal Behemoth",
@@ -3344,8 +3367,8 @@
       "proposal": null,
       "base_version": 4,
       "size": 100,
-      "add": 37,
-      "out": 37,
+      "add": 38,
+      "out": 38,
       "cards": [
         {
           "name": "Akroma's Will",
@@ -3577,7 +3600,7 @@
         },
         {
           "name": "Quartzwood Crasher",
-          "is_new": false
+          "is_new": true
         },
         {
           "name": "Regal Behemoth",
@@ -3884,8 +3907,8 @@
       },
       "base_version": 4,
       "size": 100,
-      "add": 32,
-      "out": 32,
+      "add": 33,
+      "out": 33,
       "cards": [
         {
           "name": "Akroma's Will",
@@ -4109,7 +4132,7 @@
         },
         {
           "name": "Quartzwood Crasher",
-          "is_new": false
+          "is_new": true
         },
         {
           "name": "Regal Behemoth",
@@ -4373,6 +4396,27 @@
     }
   ],
   "studies": [
+    {
+      "id": "022",
+      "question": "speed-discover-v1 into the sleeves: fast mana (Noxious Newt, Utopia Sprawl, Delighted Halfling) and Tribute to the World Tree for Kogla and Yidaro, Crested Herdcaller, Quartzwood Crasher and Rydia's Return",
+      "branch": "speed-discover-v1",
+      "file": "022-speed-discover-v1-into-the-sleeves-fast-mana-nox.json",
+      "decision": "approve",
+      "decided_by": [
+        "pilot"
+      ],
+      "pilot_words": "gishath updates made, but I used noxious newt instead of birds of paradise for that one!!!!",
+      "decided_at": "2026-12-15",
+      "opened": "2026-12-15",
+      "swap": {
+        "out": "Rydia's Return",
+        "in": "Tribute to the World Tree"
+      },
+      "goldfish_saw": [
+        2,
+        2
+      ]
+    },
     {
       "id": "021",
       "question": "discover package on chimil-v1 — 'everything except Monstrous Vortex looks great.. let's try them out in a discover package': Curator of Sun's Creation, Dinosaur Egg, Hidden Caves (Nursery/Volcano/Courtyard)",
@@ -4815,8 +4859,8 @@
     }
   ],
   "handbook": {
-    "list_sha": "e8891c143f64",
-    "list_version": 7,
+    "list_sha": "972a02d61994",
+    "list_version": null,
     "prose": {
       "written_for": "d58a86fb1182",
       "current": false,
@@ -4829,7 +4873,7 @@
     },
     "tutors": {
       "written_for": "e8891c143f64",
-      "current": true,
+      "current": false,
       "version": 7
     },
     "read": {
@@ -4904,10 +4948,10 @@
       "turn": null,
       "better_is": "higher",
       "unit": "rate",
-      "rate": 0.328,
+      "rate": 0.387,
       "ci95": [
-        0.3189,
-        0.3373
+        0.3775,
+        0.3966
       ],
       "n": 10000
     },
@@ -4917,10 +4961,10 @@
       "turn": "8",
       "better_is": "higher",
       "unit": "rate",
-      "rate": 0.5959,
+      "rate": 0.6729,
       "ci95": [
-        0.5862,
-        0.6055
+        0.6636,
+        0.682
       ],
       "n": 10000
     },
@@ -4944,164 +4988,164 @@
       ],
       "online_by_turn": {
         "1": {
-          "rate": 0.6997,
+          "rate": 0.7783,
           "ci95": [
-            0.6906,
-            0.7086
+            0.7701,
+            0.7863
           ],
           "n": 10000
         },
         "2": {
-          "rate": 0.7573,
+          "rate": 0.8256,
           "ci95": [
-            0.7488,
-            0.7656
+            0.818,
+            0.8329
           ],
           "n": 10000
         },
         "3": {
-          "rate": 0.8002,
+          "rate": 0.8625,
           "ci95": [
-            0.7922,
-            0.8079
+            0.8556,
+            0.8691
           ],
           "n": 10000
         },
         "4": {
-          "rate": 0.8455,
+          "rate": 0.8948,
           "ci95": [
-            0.8383,
-            0.8525
+            0.8886,
+            0.9007
           ],
           "n": 10000
         },
         "5": {
-          "rate": 0.8854,
+          "rate": 0.9264,
           "ci95": [
-            0.879,
-            0.8915
+            0.9211,
+            0.9314
           ],
           "n": 10000
         },
         "6": {
-          "rate": 0.9204,
+          "rate": 0.9539,
           "ci95": [
-            0.9149,
-            0.9255
+            0.9496,
+            0.9578
           ],
           "n": 10000
         },
         "7": {
-          "rate": 0.9524,
+          "rate": 0.9742,
           "ci95": [
-            0.9481,
-            0.9564
+            0.9709,
+            0.9771
           ],
           "n": 10000
         },
         "8": {
-          "rate": 0.9709,
+          "rate": 0.9858,
           "ci95": [
-            0.9674,
-            0.974
+            0.9833,
+            0.9879
           ],
           "n": 10000
         },
         "9": {
-          "rate": 0.9829,
+          "rate": 0.9931,
           "ci95": [
-            0.9802,
-            0.9853
+            0.9913,
+            0.9945
           ],
           "n": 10000
         },
         "10": {
-          "rate": 0.9909,
+          "rate": 0.9975,
           "ci95": [
-            0.9888,
-            0.9926
+            0.9963,
+            0.9983
           ],
           "n": 10000
         }
       },
       "any_route_by_turn": {
         "1": {
-          "rate": 0.4283,
+          "rate": 0.4255,
           "ci95": [
-            0.4186,
-            0.438
+            0.4158,
+            0.4352
           ],
           "n": 10000
         },
         "2": {
-          "rate": 0.4912,
+          "rate": 0.4844,
           "ci95": [
-            0.4814,
-            0.501
+            0.4746,
+            0.4942
           ],
           "n": 10000
         },
         "3": {
-          "rate": 0.5447,
+          "rate": 0.545,
           "ci95": [
-            0.5349,
-            0.5544
+            0.5352,
+            0.5547
           ],
           "n": 10000
         },
         "4": {
-          "rate": 0.6143,
+          "rate": 0.6138,
           "ci95": [
-            0.6047,
-            0.6238
+            0.6042,
+            0.6233
           ],
           "n": 10000
         },
         "5": {
-          "rate": 0.6935,
+          "rate": 0.7043,
           "ci95": [
-            0.6844,
-            0.7025
+            0.6953,
+            0.7132
           ],
           "n": 10000
         },
         "6": {
-          "rate": 0.771,
+          "rate": 0.7881,
           "ci95": [
-            0.7627,
-            0.7791
+            0.78,
+            0.796
           ],
           "n": 10000
         },
         "7": {
-          "rate": 0.8442,
+          "rate": 0.8627,
           "ci95": [
-            0.837,
-            0.8512
+            0.8558,
+            0.8693
           ],
           "n": 10000
         },
         "8": {
-          "rate": 0.8999,
+          "rate": 0.9155,
           "ci95": [
-            0.8939,
-            0.9056
+            0.9099,
+            0.9208
           ],
           "n": 10000
         },
         "9": {
-          "rate": 0.9443,
+          "rate": 0.9538,
           "ci95": [
-            0.9396,
-            0.9486
+            0.9495,
+            0.9577
           ],
           "n": 10000
         },
         "10": {
-          "rate": 0.9702,
+          "rate": 0.9752,
           "ci95": [
-            0.9667,
-            0.9734
+            0.972,
+            0.9781
           ],
           "n": 10000
         }
@@ -5109,10 +5153,10 @@
       "bottleneck": {
         "label": "Ramp or fixing drawn",
         "by_turn_three": {
-          "rate": 0.8002,
+          "rate": 0.8625,
           "ci95": [
-            0.7922,
-            0.8079
+            0.8556,
+            0.8691
           ],
           "n": 10000
         }
@@ -5122,46 +5166,54 @@
     "stall": {
       "by_turn": {
         "1": {
-          "rate": 0.7291,
+          "rate": 0.6536,
           "ci95": [
-            0.7203,
-            0.7377
+            0.6442,
+            0.6629
           ],
           "n": 10000
         },
         "2": {
-          "rate": 0.3605,
+          "rate": 0.2787,
           "ci95": [
-            0.3511,
-            0.37
+            0.27,
+            0.2876
           ],
           "n": 10000
         },
         "3": {
-          "rate": 0.1563,
+          "rate": 0.112,
           "ci95": [
-            0.1493,
-            0.1635
+            0.106,
+            0.1183
           ],
           "n": 10000
         },
         "4": {
-          "rate": 0.0878,
+          "rate": 0.0687,
           "ci95": [
-            0.0824,
-            0.0935
+            0.0639,
+            0.0738
           ],
           "n": 10000
         },
         "5": {
-          "rate": 0.0547,
+          "rate": 0.0427,
           "ci95": [
-            0.0504,
-            0.0593
+            0.0389,
+            0.0468
           ],
           "n": 10000
         },
         "6": {
+          "rate": 0.0383,
+          "ci95": [
+            0.0347,
+            0.0422
+          ],
+          "n": 10000
+        },
+        "7": {
           "rate": 0.0447,
           "ci95": [
             0.0408,
@@ -5169,112 +5221,104 @@
           ],
           "n": 10000
         },
-        "7": {
-          "rate": 0.0449,
-          "ci95": [
-            0.041,
-            0.0491
-          ],
-          "n": 10000
-        },
         "8": {
-          "rate": 0.0401,
+          "rate": 0.0375,
           "ci95": [
-            0.0364,
-            0.0441
+            0.034,
+            0.0414
           ],
           "n": 10000
         },
         "9": {
-          "rate": 0.034,
+          "rate": 0.0273,
           "ci95": [
-            0.0306,
-            0.0377
+            0.0243,
+            0.0307
           ],
           "n": 10000
         },
         "10": {
-          "rate": 0.0243,
+          "rate": 0.0202,
           "ci95": [
-            0.0215,
-            0.0275
+            0.0176,
+            0.0231
           ],
           "n": 10000
         }
       },
       "two_in_a_row": {
-        "rate": 0.1894,
+        "rate": 0.1422,
         "ci95": [
-          0.1818,
-          0.1972
+          0.1355,
+          0.1492
         ],
         "n": 10000
       },
       "fleet": "worse than any tracked deck",
       "from_turn": 2,
       "cause": {
-        "stall_turns": 8473,
-        "hand_empty": 991,
-        "mana_short": 7482
+        "stall_turns": 6701,
+        "hand_empty": 957,
+        "mana_short": 5744
       },
       "late": {
         "from_turn": 7,
-        "stall_turns": 1433,
-        "hand_empty": 861,
-        "mana_short": 572,
+        "stall_turns": 1297,
+        "hand_empty": 786,
+        "mana_short": 511,
         "stall_rate": {
-          "rate": 0.0358,
+          "rate": 0.0324,
           "ci95": [
-            0.034,
-            0.0377
+            0.0307,
+            0.0342
           ],
           "n": 40000
         },
         "vs_floor": {
           "from_turn": 6,
-          "floor_rate": 0.0447,
-          "diff": -0.0089,
+          "floor_rate": 0.0383,
+          "diff": -0.0059,
           "ci95": [
-            -0.0135,
-            -0.0046
+            -0.0102,
+            -0.0019
           ],
           "excludes_zero": true
         },
         "hand_size": {
           "7": {
-            "rate": 5.5632,
+            "rate": 5.5193,
             "ci95": [
-              5.4752,
-              5.6512
+              5.4361,
+              5.6025
             ],
-            "sd": 4.4887,
+            "sd": 4.2428,
             "n": 10000
           },
           "8": {
-            "rate": 6.8939,
+            "rate": 7.0359,
             "ci95": [
-              6.7611,
-              7.0267
+              6.9121,
+              7.1597
             ],
-            "sd": 6.775,
+            "sd": 6.314,
             "n": 10000
           },
           "9": {
-            "rate": 8.97,
+            "rate": 9.2269,
             "ci95": [
-              8.7825,
-              9.1575
+              9.0547,
+              9.3991
             ],
-            "sd": 9.5688,
+            "sd": 8.7855,
             "n": 10000
           },
           "10": {
-            "rate": 11.6022,
+            "rate": 12.0821,
             "ci95": [
-              11.3675,
-              11.8369
+              11.8685,
+              12.2957
             ],
-            "sd": 11.9741,
+            "sd": 10.8981,
             "n": 10000
           }
         },
@@ -5284,39 +5328,39 @@
     },
     "mana": {
       "missed_land_drop_by_five": {
-        "rate": 0.4589,
+        "rate": 0.4702,
         "ci95": [
-          0.4492,
-          0.4687
+          0.4604,
+          0.48
         ],
         "n": 10000
       },
-      "missed_land_drop_rate": 0.2604,
+      "missed_land_drop_rate": 0.244,
       "mulliganed": {
-        "rate": 0.2124,
+        "rate": 0.2142,
         "ci95": [
-          0.2045,
-          0.2205
+          0.2063,
+          0.2224
         ],
         "n": 10000
       },
       "mean_mana_by_turn": {
-        "1": 0.999,
-        "2": 2.208,
-        "3": 3.68,
-        "4": 5.123,
-        "5": 6.496,
-        "6": 7.867,
-        "7": 9.419,
-        "8": 11.879,
-        "9": 16.44,
-        "10": 62.53
+        "1": 1.0,
+        "2": 2.292,
+        "3": 3.867,
+        "4": 5.421,
+        "5": 6.86,
+        "6": 8.316,
+        "7": 9.994,
+        "8": 12.089,
+        "9": 14.834,
+        "10": 18.596
       },
       "fleet": "above the fleet median",
       "correlated": "missed-drop-by-five, the all-turn drop rate and the mulligan rate move together across the fleet (r = +0.96 to +0.99): they are one measurement seen three ways, all driven by land count. Read them as one signal.",
-      "mana_stdev_turn_five": 2.4008
+      "mana_stdev_turn_five": 2.472
     },
-    "decklist_sha256": "e8891c143f64e3133aeefd6e2e46320f4823a0201a27aab4431dba5611387a74"
+    "decklist_sha256": "972a02d61994bf5b0f9e0592a145f7c97f8a646ab36c7b6e25da470df18a9fe1"
   },
   "bracket": {
     "floor": 3,
@@ -5370,8 +5414,8 @@
       "highest_bracket": null,
       "included": 0,
       "infinite": 0,
-      "near": 32,
-      "near_total": 32,
+      "near": 33,
+      "near_total": 33,
       "two_card_infinite": 0
     },
     "source_timestamp": "2026-10-10T19:11:22.235510+00:00",
@@ -5420,7 +5464,7 @@
       "Aura Shards",
       "Berserkers' Onslaught",
       "Chimil, the Inner Sun",
-      "Crested Herdcaller",
+      "Delighted Halfling",
       "Devil Dinosaur",
       "Dinosaur Egg",
       "Drover of the Mighty",
@@ -5429,14 +5473,15 @@
       "Ghalta the Unstoppable",
       "Intrepid Paleontologist",
       "Ixalli's Lorekeeper",
-      "Kogla and Yidaro",
       "Natural Order",
+      "Noxious Newt",
       "Palani's Hatcher",
       "Roaming Throne",
-      "Rydia's Return",
       "The Great Henge",
       "Three Visits",
       "Tranquil Frillback",
+      "Tribute to the World Tree",
+      "Utopia Sprawl",
       "Ancient Ziggurat",
       "Brushland",
       "Cavern of Souls",
@@ -5459,6 +5504,7 @@
       "Monster Manual",
       "Pugnacious Hammerskull",
       "Purphoros, God of the Forge",
+      "Quartzwood Crasher",
       "Runic Armasaur",
       "Savage Order",
       "Savage Stomp",
@@ -5480,8 +5526,8 @@
       "Myriad Landscape",
       "Rogue's Passage"
     ],
-    "in_copies": 32,
-    "out_copies": 32,
+    "in_copies": 33,
+    "out_copies": 33,
     "new_lines": []
   },
   "model": {
@@ -5489,7 +5535,7 @@
       "title": "Goldfish",
       "facts": {
         "commander_by_t6": {
-          "value": 55,
+          "value": 62,
           "tier": "data",
           "weight": "headline",
           "definition": "share of seeded games where the commander was CAST by turn six — cast, not drawn",
@@ -5507,7 +5553,7 @@
           "source": "goldfish_metrics.json"
         },
         "commander_mean_turn": {
-          "value": 6.315,
+          "value": 6.095,
           "tier": "data",
           "weight": "body",
           "definition": "mean turn the commander is first cast",
@@ -5515,7 +5561,7 @@
           "source": "goldfish_metrics.json"
         },
         "target:Ramp or fixing drawn": {
-          "value": 90,
+          "value": 94,
           "tier": "data",
           "weight": "body",
           "definition": "share of games assembling 'Ramp or fixing drawn' by turn six",
@@ -5523,7 +5569,7 @@
           "source": "goldfish_metrics.json"
         },
         "target:Cost reducer or cheat-into-play drawn": {
-          "value": 56,
+          "value": 57,
           "tier": "data",
           "weight": "body",
           "definition": "share of games assembling 'Cost reducer or cheat-into-play drawn' by turn six",
@@ -5531,7 +5577,7 @@
           "source": "goldfish_metrics.json"
         },
         "target:Dinosaur payoff drawn (per-dino trigger engine)": {
-          "value": 74,
+          "value": 73,
           "tier": "data",
           "weight": "body",
           "definition": "share of games assembling 'Dinosaur payoff drawn (per-dino trigger engine)' by turn six",
@@ -5539,7 +5585,7 @@
           "source": "goldfish_metrics.json"
         },
         "target:The Gishath connection kit (haste or evasion for the 7/6)": {
-          "value": 71,
+          "value": 73,
           "tier": "data",
           "weight": "body",
           "definition": "share of games assembling 'The Gishath connection kit (haste or evasion for the 7/6)' by turn six",
@@ -5547,7 +5593,7 @@
           "source": "goldfish_metrics.json"
         },
         "target:Protection held for the board": {
-          "value": 56,
+          "value": 57,
           "tier": "data",
           "weight": "body",
           "definition": "share of games assembling 'Protection held for the board' by turn six",
@@ -5624,15 +5670,15 @@
         "mana_by_turn": {
           "value": {
             "1": 0.999,
-            "10": 52.585,
-            "2": 2.203,
-            "3": 3.699,
-            "4": 5.147,
-            "5": 6.515,
-            "6": 7.9,
-            "7": 9.483,
-            "8": 11.708,
-            "9": 22.42
+            "10": 18.775,
+            "2": 2.291,
+            "3": 3.868,
+            "4": 5.41,
+            "5": 6.867,
+            "6": 8.362,
+            "7": 10.071,
+            "8": 12.162,
+            "9": 14.974
           },
           "tier": "data",
           "weight": "detail",
@@ -5643,15 +5689,15 @@
         "land_drops_by_turn": {
           "value": {
             "1": 0.999,
-            "10": 0.705,
+            "10": 0.762,
             "2": 0.996,
-            "3": 0.903,
-            "4": 0.768,
-            "5": 0.64,
-            "6": 0.563,
-            "7": 0.567,
-            "8": 0.595,
-            "9": 0.657
+            "3": 0.896,
+            "4": 0.753,
+            "5": 0.638,
+            "6": 0.582,
+            "7": 0.594,
+            "8": 0.637,
+            "9": 0.71
           },
           "tier": "data",
           "weight": "detail",
@@ -5662,15 +5708,15 @@
         "bodies_by_turn": {
           "value": {
             "1": 0.0,
-            "10": 16.6,
-            "2": 0.146,
-            "3": 0.451,
-            "4": 0.976,
-            "5": 1.8,
-            "6": 3.306,
-            "7": 5.631,
-            "8": 8.639,
-            "9": 12.297
+            "10": 16.259,
+            "2": 0.137,
+            "3": 0.436,
+            "4": 0.929,
+            "5": 1.757,
+            "6": 3.287,
+            "7": 5.551,
+            "8": 8.475,
+            "9": 12.06
           },
           "tier": "data",
           "weight": "detail",
@@ -5680,14 +5726,14 @@
         },
         "opening_land_distribution": {
           "value": {
-            "0": 387,
-            "1": 1626,
-            "2": 2908,
-            "3": 2923,
-            "4": 1559,
-            "5": 501,
-            "6": 92,
-            "7": 4
+            "0": 389,
+            "1": 1619,
+            "2": 3060,
+            "3": 2758,
+            "4": 1567,
+            "5": 517,
+            "6": 82,
+            "7": 8
           },
           "tier": "data",
           "weight": "detail",
@@ -5696,13 +5742,13 @@
         },
         "kill_distribution": {
           "value": {
-            "10": 415,
-            "4": 27,
-            "5": 414,
-            "6": 1729,
-            "7": 3377,
-            "8": 2585,
-            "9": 1083
+            "10": 365,
+            "4": 24,
+            "5": 399,
+            "6": 1918,
+            "7": 3517,
+            "8": 2541,
+            "9": 998
           },
           "tier": "data",
           "weight": "detail",
@@ -5718,54 +5764,54 @@
   "goldfish": {
     "seed": 42,
     "iterations": 10000,
-    "commander_mean_cast_turn": 6.315,
-    "commander_cast_by_turn_6_pct": 55,
+    "commander_mean_cast_turn": 6.095,
+    "commander_cast_by_turn_6_pct": 62,
     "targets": [
       {
         "label": "Ramp or fixing drawn",
-        "by_turn_6_pct": 90
+        "by_turn_6_pct": 94
       },
       {
         "label": "Cost reducer or cheat-into-play drawn",
-        "by_turn_6_pct": 56
+        "by_turn_6_pct": 57
       },
       {
         "label": "Dinosaur payoff drawn (per-dino trigger engine)",
-        "by_turn_6_pct": 74
+        "by_turn_6_pct": 73
       },
       {
         "label": "The Gishath connection kit (haste or evasion for the 7/6)",
-        "by_turn_6_pct": 71
+        "by_turn_6_pct": 73
       },
       {
         "label": "Protection held for the board",
-        "by_turn_6_pct": 56
+        "by_turn_6_pct": 57
       }
     ],
     "combat": {
-      "mean_kill_turn": 7.349,
+      "mean_kill_turn": 7.291,
       "median_kill_turn": 7,
-      "kill_by_turn_6_pct": 22,
-      "kill_by_turn_8_pct": 81,
+      "kill_by_turn_6_pct": 23,
+      "kill_by_turn_8_pct": 84,
       "max_turn": 10,
-      "no_kill_by_max_turn_pct": 4,
+      "no_kill_by_max_turn_pct": 2,
       "kill_turn_histogram": {
-        "10": 415,
-        "4": 27,
-        "5": 414,
-        "6": 1729,
-        "7": 3377,
-        "8": 2585,
-        "9": 1083
+        "10": 365,
+        "4": 24,
+        "5": 399,
+        "6": 1918,
+        "7": 3517,
+        "8": 2541,
+        "9": 998
       }
     }
   },
   "engine_health": {
     "word": "EXCEPTIONAL",
-    "rate": 0.8854,
+    "rate": 0.9264,
     "ci95": [
-      0.879,
-      0.8915
+      0.9211,
+      0.9314
     ],
     "n": 10000,
     "turn": 5,
@@ -5787,7 +5833,7 @@
         "WEAK"
       ]
     ],
-    "why": "the engine is online by turn 5 in 89% of 10,000 seeded games",
+    "why": "the engine is online by turn 5 in 93% of 10,000 seeded games",
     "basis": "diagnostic.json"
   },
   "engine": {
@@ -5935,7 +5981,7 @@
     "stale": true,
     "ran_on_decklist_sha256": "b394917f7b1bafafc993cbfb8199c4dd3b6349a818e561c58d0aea31c50a4e92",
     "ran_on_version": 4,
-    "current_version": 7,
+    "current_version": null,
     "runs_on_current_list": 0,
     "games": 40,
     "wins": 15,
@@ -5972,7 +6018,7 @@
   },
   "experiments": null,
   "decisions": {
-    "count": 9,
+    "count": 10,
     "awaiting_outcome": [
       {
         "id": "002",
@@ -5994,24 +6040,16 @@
         "pod": null,
         "runs_of_merged_list": 0,
         "closable": false
+      },
+      {
+        "id": "010",
+        "branch": "speed-discover-v1",
+        "pod": null,
+        "runs_of_merged_list": 0,
+        "closable": false
       }
     ],
     "latest": [
-      {
-        "id": "004",
-        "at": "2026-11-02T21:37:59-08:00",
-        "kind": "reject",
-        "branch": "lands-v1",
-        "as_version": null,
-        "predicted": {
-          "endpoint": "stall",
-          "grade": "not met",
-          "forge_delta": null,
-          "forge_ci95": null,
-          "pod": null
-        },
-        "realised": null
-      },
       {
         "id": "005",
         "at": "2026-11-05T10:57:28-08:00",
@@ -6071,19 +6109,34 @@
           "pod": null
         },
         "realised": null
+      },
+      {
+        "id": "010",
+        "at": "2026-12-15T15:22:59-08:00",
+        "kind": "merge",
+        "branch": "speed-discover-v1",
+        "as_version": null,
+        "predicted": {
+          "endpoint": null,
+          "grade": null,
+          "forge_delta": null,
+          "forge_ci95": null,
+          "pod": null
+        },
+        "realised": null
       }
     ]
   },
   "next": [
-    "stale: frame, prose — regenerate against the current list (`/publish-deck` sequences it)",
+    "1 artifact(s) fail their own gate (CHANGELOG.md) — `deck-status gishath` names them; fix before anything else reads them",
+    "stale: frame, engine, tutors, prose — regenerate against the current list (`/publish-deck` sequences it)",
+    "decklist.txt differs from every committed version — commit it so the log can stamp games against a version (`deck-version` will then show it)",
     "DeckCheck copy is V6, sleeved is V7 — `manamap pilot deck-export gishath --format moxfield`, paste it on DeckCheck, then `manamap pilot deck-link gishath deckcheck <url>`",
     "DTI (2026-11-06) describes an older list — scan on DeckCheck, then `manamap pilot deckcheck gishath --write`",
     "1 logged game(s) not yet debriefed (003) — `/debrief gishath`",
-    "branch `discover-v2`: 1 unproven add(s) under the current harness — `manamap pilot forge-cast-check gishath --branch discover-v2 --adds --write` — the Forge probe for cards the goldfish cannot see",
+    "branch `discover-v2`: 3 unproven add(s) under the current harness — `manamap pilot forge-cast-check gishath --branch discover-v2 --adds --write` — the Forge probe for cards the goldfish cannot see",
     "branch `discover-v2` has no study — `manamap pilot study gishath new \"<question>\" --branch discover-v2`, then add the agents' answers, call, install",
-    "branch `speed-discover-v1`: 4 unproven add(s) under the current harness — `manamap pilot forge-cast-check gishath --branch speed-discover-v1 --adds --write` — the Forge probe for cards the goldfish cannot see",
-    "branch `speed-discover-v1` has no study — `manamap pilot study gishath new \"<question>\" --branch speed-discover-v1`, then add the agents' answers, call, install",
-    "branch `speed-v1`: 3 unproven add(s) under the current harness — `manamap pilot forge-cast-check gishath --branch speed-v1 --adds --write` — the Forge probe for cards the goldfish cannot see",
+    "branch `speed-v1`: 2 unproven add(s) under the current harness — `manamap pilot forge-cast-check gishath --branch speed-v1 --adds --write` — the Forge probe for cards the goldfish cannot see",
     "branch `speed-v1` has no study — `manamap pilot study gishath new \"<question>\" --branch speed-v1`, then add the agents' answers, call, install",
     "study 020 is open: cascade and discover in Gishath — pilot after Oliver's Gruul cascade d — `manamap pilot study gishath call 020 …`, then `install`",
     "diagnosis.json describes an older list — `/diagnose-deck gishath`",

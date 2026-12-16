@@ -95,3 +95,14 @@ Rendered by `manamap pilot history gishath --write` from the branches, their stu
 - **Tested:** the goldfish (no opponent, no interaction), 10000 paired games: 2 row(s) better, 5 worse, 5 no call
 - **Mana tune:** none recorded (before the gate of 2026-12-09)
 - **Proposed:** pilot 2026-12-08: 'yes, Nursery and Egg in, pass on the rest' (study 021) -- v1.3.0 amended with Hidden Nursery for a Forest and Dinosaur Egg for Sunfrill Imitator
+
+## unversioned · speed-discover-v1 · merged 2026-12-15
+
+- **Kind:** package · **opened** 2026-12-15 from V7
+- **Started from:** The pilot (2026-12-15): open the combined branch. speed-v1's fast mana (Birds, Utopia Sprawl, Delighted Halfling) and discover-v2's Tribute to the World Tree cover each other: cheap mana gets Gishath out sooner, Tribute refills the hand th…
+- **The change:** 2 swap(s)
+  - Rydia's Return → **Tribute to the World Tree**: The pilot (2026-12-15): combine discover-v2's Tribute with speed-v1's fast mana.
+  - Birds of Paradise → **Noxious Newt**: The pilot (2026-12-15): the updates are sleeved, but with Noxious Newt instead of Birds of Paradise. The branch now matches the paper list.
+- **Research:** study 022 — speed-discover-v1 into the sleeves: fast mana (Noxious Newt, Utopia Sprawl, Delighted Halfling) and Tribute to the World Tree for Kogla and… → APPROVE (pilot), lane judgment: “gishath updates made, but I used noxious newt instead of birds of paradise for that one!!!!”
+- **Tested:** the goldfish (no opponent, no interaction), 10000 paired games: 9 row(s) better, 1 worse, 2 no call
+- **Mana tune:** short W 2, R 11, G 1, kept: The pilot's sleeved list, mana as it stands (2026-12-15): 36 lands; mana-fit's red target of 36 comes from a double-red pip and the shortfall is not new to thi… (2026-12-15)
