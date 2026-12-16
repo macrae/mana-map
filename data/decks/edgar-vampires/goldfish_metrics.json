@@ -99,7 +99,7 @@
       "LIFE LOSS ON ARRIVAL COUNTS AS DAMAGE. 'Each opponent loses 1 life' (Corpse Knight) and 'deals 1 damage to each opponent' (Impact Tremors) are the same event, the same cadence and the same number against one opponent at 40 life, and only the second was priced until 2026-08-28. They are NOT the same in the rules — lifelink, damage prevention and 'whenever an opponent loses life' all separate them — and this model has none of those. Nine corpus cards read through this channel, plus Mirkwood Bats through a token-creation channel of its own.",
       "DEATH-TRIGGERED DRAIN FIRES ONLY ON THE DEATHS THIS MODEL PRODUCES. Blood Artist, Cruel Celebrant, Zulaport Cutthroat, Bastion of Remembrance, Vraan and Vein Ripper key on a creature DYING, and a death happens here in three places and nowhere else: a free sacrifice outlet converting tokens (`model_sacrifice`), a one-turn copy leaving at the end step, and the per-turn rate read off a Forge run (`model_deaths`). No blockers and no removal, so a deck with neither channel on has no deaths and the contribution is ABSENT, not zero; a deck whose kill runs through them is understated by however much that line is worth. `simulate` against a real pod is where that number lives."
     ],
-    "model_version": "5dff3a58565b",
+    "model_version": "c65cf7ad2a37",
     "pilot_policy": {
       "rules": [
         "sac-pref"
@@ -129,9 +129,9 @@
         "9": 0.0
       },
       "kill_source_by_turn_10": {
-        "combat": 0.744,
+        "combat": 0.748,
         "combo": 0.0,
-        "noncombat": 0.099
+        "noncombat": 0.096
       },
       "mean_life_gained_by_turn": {
         "1": 0.0,
@@ -147,15 +147,15 @@
       },
       "mean_noncombat_life_by_turn": {
         "1": 0.0,
-        "10": 32.316,
+        "10": 16.252,
         "2": 0.053,
         "3": 0.681,
         "4": 1.627,
         "5": 3.117,
-        "6": 4.969,
-        "7": 7.873,
-        "8": 12.837,
-        "9": 19.034
+        "6": 4.918,
+        "7": 7.49,
+        "8": 10.944,
+        "9": 13.271
       }
     },
     "combat": {
@@ -199,15 +199,15 @@
       },
       "mean_damage_by_turn": {
         "1": 0.0,
-        "10": 36.525,
+        "10": 25.073,
         "2": 0.247,
         "3": 1.533,
         "4": 2.846,
         "5": 4.477,
-        "6": 8.152,
-        "7": 11.284,
-        "8": 16.773,
-        "9": 24.379
+        "6": 8.103,
+        "7": 10.917,
+        "8": 15.217,
+        "9": 19.684
       },
       "mean_kill_turn": 7.957,
       "mean_poison_by_turn": {
