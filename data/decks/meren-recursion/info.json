@@ -13,13 +13,18 @@
   "size": 100,
   "lands": 35,
   "status": {
-    "complete": 18,
+    "complete": 12,
     "of": 19,
-    "stale": [],
-    "older_model": [
+    "stale": [
       "goldfish",
-      "mana",
+      "map",
+      "engine",
+      "tutors",
+      "prose",
       "benchmark"
+    ],
+    "older_model": [
+      "mana"
     ],
     "invalid": [],
     "verified": true,
@@ -72,12 +77,12 @@
       "why": "The pilot (2026-12-14): the creature curve is not optimized across most metrics; move the distribution and the creatures to improve most if not all of them. Built on hulk-v1's list (its three swaps measured better on every KPI).",
       "state": "OPEN",
       "state_why": "no proposal — this is an experiment, not a decision",
-      "base_moved": null,
+      "base_moved": "base moved since f99f35ec2330 — the deck's list changed after this branch was cut, so its comparison is against an older deck",
       "proposal": null,
       "base_version": 34,
       "size": 100,
-      "add": 3,
-      "out": 3,
+      "add": 7,
+      "out": 7,
       "cards": [
         {
           "name": "Agadeem's Awakening // Agadeem, the Undercrypt",
@@ -105,7 +110,7 @@
         },
         {
           "name": "Birds of Paradise",
-          "is_new": true
+          "is_new": false
         },
         {
           "name": "Bitterbloom Bearer",
@@ -149,7 +154,7 @@
         },
         {
           "name": "Cavalier of Night",
-          "is_new": false
+          "is_new": true
         },
         {
           "name": "Command Tower",
@@ -205,7 +210,7 @@
         },
         {
           "name": "Ghoulcaller Gisa",
-          "is_new": false
+          "is_new": true
         },
         {
           "name": "Golgari Charm",
@@ -225,7 +230,7 @@
         },
         {
           "name": "Hangarback Walker",
-          "is_new": false
+          "is_new": true
         },
         {
           "name": "Hapatra, the Desert Fang",
@@ -277,7 +282,7 @@
         },
         {
           "name": "Massacre Wurm",
-          "is_new": false
+          "is_new": true
         },
         {
           "name": "Meren of Clan Nel Toth",
@@ -289,7 +294,7 @@
         },
         {
           "name": "Morbid Opportunist",
-          "is_new": true
+          "is_new": false
         },
         {
           "name": "Necroblossom Snarl",
@@ -297,7 +302,7 @@
         },
         {
           "name": "Noxious Gearhulk",
-          "is_new": false
+          "is_new": true
         },
         {
           "name": "Nurturing Peatland",
@@ -317,7 +322,7 @@
         },
         {
           "name": "Pawn of Ulamog",
-          "is_new": false
+          "is_new": true
         },
         {
           "name": "Phyrexian Altar",
@@ -333,7 +338,7 @@
         },
         {
           "name": "Protean Hulk",
-          "is_new": true
+          "is_new": false
         },
         {
           "name": "Reanimate",
@@ -377,7 +382,7 @@
         },
         {
           "name": "Sylvan Library",
-          "is_new": false
+          "is_new": true
         },
         {
           "name": "Tainted Wood",
@@ -676,8 +681,8 @@
       "name": "left-v1",
       "opened": "2026-12-14",
       "why": "The pilot (2026-12-14): the top end is too fat; it slows the early turns and raises the mulligan rate. Shift the creature curve LEFT: big creatures belong in the YARD (milled, then returned), not in hand or cast. Cheap early bodies that mill and die (Wriggling Grub is the model: two bodies when it dies) grow Meren's experience faster. No tutor-to-hand or to-hand packages.",
-      "state": "PROPOSED",
-      "state_why": "accepted as v1.1.0 — `deck-branch meren-recursion merge left-v1 --write` on the pilot's word",
+      "state": "MERGED",
+      "state_why": "merged 2026-12-15 into the list after VNone",
       "base_moved": null,
       "proposal": {
         "at": "2026-12-15",
@@ -712,8 +717,8 @@
       },
       "base_version": 34,
       "size": 100,
-      "add": 10,
-      "out": 10,
+      "add": 0,
+      "out": 0,
       "cards": [
         {
           "name": "Agadeem's Awakening // Agadeem, the Undercrypt",
@@ -741,7 +746,7 @@
         },
         {
           "name": "Birds of Paradise",
-          "is_new": true
+          "is_new": false
         },
         {
           "name": "Bitterbloom Bearer",
@@ -777,7 +782,7 @@
         },
         {
           "name": "Carrier Thrall",
-          "is_new": true
+          "is_new": false
         },
         {
           "name": "Castle Locthwain",
@@ -809,7 +814,7 @@
         },
         {
           "name": "Doomed Dissenter",
-          "is_new": true
+          "is_new": false
         },
         {
           "name": "Entomb",
@@ -841,7 +846,7 @@
         },
         {
           "name": "Fleshbag Marauder",
-          "is_new": true
+          "is_new": false
         },
         {
           "name": "Formidable Speaker",
@@ -877,7 +882,7 @@
         },
         {
           "name": "Infestation Sage",
-          "is_new": true
+          "is_new": false
         },
         {
           "name": "Jadar, Ghoulcaller of Nephalia",
@@ -917,7 +922,7 @@
         },
         {
           "name": "Merciless Executioner",
-          "is_new": true
+          "is_new": false
         },
         {
           "name": "Meren of Clan Nel Toth",
@@ -929,7 +934,7 @@
         },
         {
           "name": "Morbid Opportunist",
-          "is_new": true
+          "is_new": false
         },
         {
           "name": "Necroblossom Snarl",
@@ -965,7 +970,7 @@
         },
         {
           "name": "Protean Hulk",
-          "is_new": true
+          "is_new": false
         },
         {
           "name": "Reanimate",
@@ -1025,7 +1030,7 @@
         },
         {
           "name": "Tom, Bert, and William",
-          "is_new": true
+          "is_new": false
         },
         {
           "name": "Toph, Earthbending Master",
@@ -1097,7 +1102,7 @@
         },
         {
           "name": "Young Wolf",
-          "is_new": true
+          "is_new": false
         },
         {
           "name": "Zulaport Cutthroat",
@@ -1107,7 +1112,7 @@
       "has_cards": true,
       "hypothesis": "Meren's top end is too fat: hard-cast 5-6 drops that are not her best reanimation targets slow the early turns and raise mulligans. Trading them for cheap creatures that die into more bodies, mill, or sacrifice (Wriggling Grub the model) grows experience faster and fills the yard with what stays (Kokusho, Grave Titan, Archon, Hulk), so the gate clears more often and the deck kills sooner. Not tutors or to-hand effects. Keeps and yard fill never cut.",
       "hypothesis_is_null": false,
-      "stage": "dev",
+      "stage": "merged",
       "pile": [
         {
           "name": "Skull Prophet",
@@ -1526,12 +1531,12 @@
       "why": "Protean Hulk for the top end — pilot: 'protean hulk is amazing, I feel like I want that!!!!' (study 034)",
       "state": "OPEN",
       "state_why": "no proposal — this is an experiment, not a decision",
-      "base_moved": null,
+      "base_moved": "base moved since f99f35ec2330 — the deck's list changed after this branch was cut, so its comparison is against an older deck",
       "proposal": null,
       "base_version": 34,
       "size": 100,
-      "add": 3,
-      "out": 3,
+      "add": 7,
+      "out": 7,
       "cards": [
         {
           "name": "Agadeem's Awakening // Agadeem, the Undercrypt",
@@ -1559,7 +1564,7 @@
         },
         {
           "name": "Birds of Paradise",
-          "is_new": true
+          "is_new": false
         },
         {
           "name": "Bitterbloom Bearer",
@@ -1603,7 +1608,7 @@
         },
         {
           "name": "Cavalier of Night",
-          "is_new": false
+          "is_new": true
         },
         {
           "name": "Command Tower",
@@ -1659,7 +1664,7 @@
         },
         {
           "name": "Ghoulcaller Gisa",
-          "is_new": false
+          "is_new": true
         },
         {
           "name": "Golgari Charm",
@@ -1679,7 +1684,7 @@
         },
         {
           "name": "Hangarback Walker",
-          "is_new": false
+          "is_new": true
         },
         {
           "name": "Hapatra, the Desert Fang",
@@ -1731,7 +1736,7 @@
         },
         {
           "name": "Massacre Wurm",
-          "is_new": false
+          "is_new": true
         },
         {
           "name": "Meren of Clan Nel Toth",
@@ -1743,7 +1748,7 @@
         },
         {
           "name": "Morbid Opportunist",
-          "is_new": true
+          "is_new": false
         },
         {
           "name": "Necroblossom Snarl",
@@ -1751,7 +1756,7 @@
         },
         {
           "name": "Noxious Gearhulk",
-          "is_new": false
+          "is_new": true
         },
         {
           "name": "Nurturing Peatland",
@@ -1771,7 +1776,7 @@
         },
         {
           "name": "Pawn of Ulamog",
-          "is_new": false
+          "is_new": true
         },
         {
           "name": "Phyrexian Altar",
@@ -1787,7 +1792,7 @@
         },
         {
           "name": "Protean Hulk",
-          "is_new": true
+          "is_new": false
         },
         {
           "name": "Reanimate",
@@ -1831,7 +1836,7 @@
         },
         {
           "name": "Sylvan Library",
-          "is_new": false
+          "is_new": true
         },
         {
           "name": "Tainted Wood",
@@ -2263,8 +2268,8 @@
       "proposal": null,
       "base_version": 24,
       "size": 100,
-      "add": 14,
-      "out": 14,
+      "add": 22,
+      "out": 22,
       "cards": [
         {
           "name": "Agadeem's Awakening // Agadeem, the Undercrypt",
@@ -2292,7 +2297,7 @@
         },
         {
           "name": "Birds of Paradise",
-          "is_new": true
+          "is_new": false
         },
         {
           "name": "Bitterblossom",
@@ -2300,7 +2305,7 @@
         },
         {
           "name": "Blasting Station",
-          "is_new": false
+          "is_new": true
         },
         {
           "name": "Bloodstained Mire",
@@ -2332,7 +2337,7 @@
         },
         {
           "name": "Cavalier of Night",
-          "is_new": false
+          "is_new": true
         },
         {
           "name": "Command Tower",
@@ -2384,7 +2389,7 @@
         },
         {
           "name": "Ghoulcaller Gisa",
-          "is_new": false
+          "is_new": true
         },
         {
           "name": "Golgari Charm",
@@ -2452,7 +2457,7 @@
         },
         {
           "name": "Massacre Wurm",
-          "is_new": false
+          "is_new": true
         },
         {
           "name": "Meren of Clan Nel Toth",
@@ -2472,7 +2477,7 @@
         },
         {
           "name": "Noxious Gearhulk",
-          "is_new": false
+          "is_new": true
         },
         {
           "name": "Nurturing Peatland",
@@ -2488,11 +2493,11 @@
         },
         {
           "name": "Ozox, the Clattering King",
-          "is_new": false
+          "is_new": true
         },
         {
           "name": "Pawn of Ulamog",
-          "is_new": false
+          "is_new": true
         },
         {
           "name": "Phyrexian Altar",
@@ -2528,7 +2533,7 @@
         },
         {
           "name": "Scute Swarm",
-          "is_new": false
+          "is_new": true
         },
         {
           "name": "Sheoldred, Whispering One",
@@ -2560,7 +2565,7 @@
         },
         {
           "name": "Sylvan Library",
-          "is_new": false
+          "is_new": true
         },
         {
           "name": "Tainted Wood",
@@ -2680,8 +2685,8 @@
       "proposal": null,
       "base_version": null,
       "size": 100,
-      "add": 27,
-      "out": 27,
+      "add": 31,
+      "out": 31,
       "cards": [
         {
           "name": "Agadeem's Awakening // Agadeem, the Undercrypt",
@@ -2713,7 +2718,7 @@
         },
         {
           "name": "Birds of Paradise",
-          "is_new": true
+          "is_new": false
         },
         {
           "name": "Bitterblossom",
@@ -2745,7 +2750,7 @@
         },
         {
           "name": "Cavalier of Night",
-          "is_new": false
+          "is_new": true
         },
         {
           "name": "Command Tower",
@@ -2909,7 +2914,7 @@
         },
         {
           "name": "Noxious Gearhulk",
-          "is_new": false
+          "is_new": true
         },
         {
           "name": "Nurturing Peatland",
@@ -2925,7 +2930,7 @@
         },
         {
           "name": "Ozox, the Clattering King",
-          "is_new": false
+          "is_new": true
         },
         {
           "name": "Phyrexian Altar",
@@ -2961,7 +2966,7 @@
         },
         {
           "name": "Scute Swarm",
-          "is_new": false
+          "is_new": true
         },
         {
           "name": "Sheoldred, Whispering One",
@@ -2989,7 +2994,7 @@
         },
         {
           "name": "Sylvan Library",
-          "is_new": false
+          "is_new": true
         },
         {
           "name": "Tainted Wood",
@@ -3098,8 +3103,8 @@
       "proposal": null,
       "base_version": 1,
       "size": 100,
-      "add": 69,
-      "out": 69,
+      "add": 70,
+      "out": 70,
       "cards": [
         {
           "name": "Abstergo Entertainment",
@@ -3339,7 +3344,7 @@
         },
         {
           "name": "Pawn of Ulamog",
-          "is_new": false
+          "is_new": true
         },
         {
           "name": "Phyrexian Altar",
@@ -4460,11 +4465,11 @@
     }
   ],
   "handbook": {
-    "list_sha": "f99f35ec2330",
-    "list_version": 34,
+    "list_sha": "05039039e243",
+    "list_version": null,
     "prose": {
       "written_for": "f99f35ec2330",
-      "current": true,
+      "current": false,
       "version": 34
     },
     "procedures": {
@@ -4474,7 +4479,7 @@
     },
     "tutors": {
       "written_for": "f99f35ec2330",
-      "current": true,
+      "current": false,
       "version": 34
     },
     "read": null
@@ -4508,7 +4513,7 @@
       "n": 10000
     },
     "stale_model": true,
-    "stale_list": false
+    "stale_list": true
   },
   "diagnostic": {
     "harness": {
@@ -4916,7 +4921,7 @@
     "as_of": "2026-12-01",
     "source_updated_at": "2026-12-02T00:46:46.106686+00:00",
     "url": "https://deckcheck.co/app/decklist/9J8nL50CvGoI",
-    "stale_list": false,
+    "stale_list": true,
     "readings_n": 1,
     "omni": {
       "benchmarks": {
@@ -4952,116 +4957,15 @@
   "combos": {
     "summary": {
       "excluded_commander_assumption": 0,
-      "highest_bracket": 1,
-      "included": 5,
-      "infinite": 5,
+      "highest_bracket": null,
+      "included": 0,
+      "infinite": 0,
       "near": 50,
-      "near_total": 258,
+      "near_total": 185,
       "two_card_infinite": 0
     },
     "source_timestamp": "2026-10-10T19:11:22.235510+00:00",
-    "top": [
-      {
-        "id": "1385-4279-4314--216",
-        "cards": [
-          "Yawgmoth, Thran Physician",
-          "Zulaport Cutthroat",
-          "Pawn of Ulamog"
-        ],
-        "produces": [
-          "Infinite card draw",
-          "Infinite draw triggers",
-          "Near-infinite creature ETB",
-          "Near-infinite creature LTB",
-          "Near-infinite creature sacrifice triggers",
-          "Near-infinite death triggers",
-          "Near-infinite lifegain triggers",
-          "Near-infinite lifeloss"
-        ],
-        "infinite": true,
-        "bracket": 1,
-        "popularity": 23306,
-        "assumes_other_commander": false
-      },
-      {
-        "id": "1580-4050-4314",
-        "cards": [
-          "Reassembling Skeleton",
-          "Phyrexian Altar",
-          "Pawn of Ulamog"
-        ],
-        "produces": [
-          "Infinite death triggers",
-          "Infinite creature ETB",
-          "Infinite creature LTB",
-          "Infinite creature sacrifice triggers"
-        ],
-        "infinite": true,
-        "bracket": 1,
-        "popularity": 23261,
-        "assumes_other_commander": false
-      },
-      {
-        "id": "2034-4050-6115",
-        "cards": [
-          "Ozox, the Clattering King",
-          "Ashnod's Altar",
-          "Phyrexian Altar"
-        ],
-        "produces": [
-          "Infinite creature LTB",
-          "Infinite creature ETB",
-          "Infinite creature sacrifice triggers",
-          "Infinite death triggers",
-          "Infinite storm count"
-        ],
-        "infinite": true,
-        "bracket": 1,
-        "popularity": 2127,
-        "assumes_other_commander": false
-      },
-      {
-        "id": "4050-4314-6115",
-        "cards": [
-          "Ozox, the Clattering King",
-          "Phyrexian Altar",
-          "Pawn of Ulamog"
-        ],
-        "produces": [
-          "Infinite creature LTB",
-          "Infinite creature ETB",
-          "Infinite creature sacrifice triggers",
-          "Infinite death triggers",
-          "Infinite storm count"
-        ],
-        "infinite": true,
-        "bracket": 1,
-        "popularity": 962,
-        "assumes_other_commander": false
-      },
-      {
-        "id": "4279-4314-7452--216",
-        "cards": [
-          "Yawgmoth, Thran Physician",
-          "Pawn of Ulamog",
-          "Cauldron of Essence"
-        ],
-        "produces": [
-          "Infinite card draw",
-          "Infinite draw triggers",
-          "Near-infinite creature ETB",
-          "Near-infinite creature LTB",
-          "Near-infinite creature sacrifice triggers",
-          "Near-infinite death triggers",
-          "Near-infinite lifegain triggers",
-          "Near-infinite lifeloss"
-        ],
-        "infinite": true,
-        "bracket": 1,
-        "popularity": 487,
-        "assumes_other_commander": false
-      }
-    ]
+    "top": []
   },
   "paper": {
     "version": 34,
@@ -5097,11 +5001,33 @@
     "last_game": "001",
     "last_played": "2026-12-02",
     "result": "loss",
-    "same_list": true,
-    "in": [],
-    "out": [],
-    "in_copies": 0,
-    "out_copies": 0,
+    "same_list": false,
+    "in": [
+      "Birds of Paradise",
+      "Carrier Thrall",
+      "Doomed Dissenter",
+      "Fleshbag Marauder",
+      "Infestation Sage",
+      "Merciless Executioner",
+      "Morbid Opportunist",
+      "Protean Hulk",
+      "Tom, Bert, and William",
+      "Young Wolf"
+    ],
+    "out": [
+      "Blasting Station",
+      "Cavalier of Night",
+      "Ghoulcaller Gisa",
+      "Hangarback Walker",
+      "Massacre Wurm",
+      "Noxious Gearhulk",
+      "Ozox, the Clattering King",
+      "Pawn of Ulamog",
+      "Scute Swarm",
+      "Sylvan Library"
+    ],
+    "in_copies": 10,
+    "out_copies": 10,
     "new_lines": []
   },
   "model": {
@@ -5509,13 +5435,12 @@
   "diagnosis": {
     "verdict": "The engine turns over and Meren lands on time (out by T5 0.8702). What binds is mana: 35 lands and three accelerants in the declared RAMP group. Land drops hold to T3 (0.915), but 0.4045 of games miss a drop by T5 [0.3949, 0.4142]. Log 001 says the same, one game only: mana starved, Meren cast only through Ashnod's Altar. A 36th land fixes the land drops but not the stalls, and none of the five non-keep slots screened reads clearly better. The slot proposed on V34 is Ozox, which the pilot already chose to cut in study 034.",
     "skeptic": "pass",
-    "stale": false
+    "stale": true
   },
   "audit": {
     "archetype": null,
     "under": [
       "mana-base",
-      "colour-sources",
       "ramp",
       "card-advantage",
       "protection"
@@ -5613,7 +5538,7 @@
   "simulation": null,
   "experiments": null,
   "decisions": {
-    "count": 6,
+    "count": 7,
     "awaiting_outcome": [
       {
         "id": "003",
@@ -5621,18 +5546,16 @@
         "pod": null,
         "runs_of_merged_list": 0,
         "closable": false
+      },
+      {
+        "id": "007",
+        "branch": "left-v1",
+        "pod": null,
+        "runs_of_merged_list": 0,
+        "closable": false
       }
     ],
     "latest": [
-      {
-        "id": "002",
-        "at": "2026-11-14T08:14:24-08:00",
-        "kind": "reject",
-        "branch": "budget-v1",
-        "as_version": null,
-        "predicted": null,
-        "realised": null
-      },
       {
         "id": "003",
         "at": "2026-11-14T12:57:45-08:00",
@@ -5680,17 +5603,35 @@
           "pod": null
         },
         "realised": null
+      },
+      {
+        "id": "007",
+        "at": "2026-12-15T16:29:21-08:00",
+        "kind": "merge",
+        "branch": "left-v1",
+        "as_version": "v1.1.0",
+        "predicted": {
+          "endpoint": null,
+          "grade": null,
+          "forge_delta": null,
+          "forge_ci95": null,
+          "pod": null
+        },
+        "realised": null
       }
     ]
   },
   "next": [
-    "measured under an older simulator: goldfish, mana, benchmark — the figures were right when taken; `manamap pilot regen --slug meren-recursion` re-reads them when you want, never on its own",
+    "stale: goldfish, map, engine, tutors, prose, benchmark — regenerate against the current list (`/publish-deck` sequences it)",
+    "measured under an older simulator: mana — the figures were right when taken; `manamap pilot regen --slug meren-recursion` re-reads them when you want, never on its own",
+    "decklist.txt differs from every committed version — commit it so the log can stamp games against a version (`deck-version` will then show it)",
+    "DTI (2026-12-01) describes an older list — scan on DeckCheck, then `manamap pilot deckcheck meren-recursion --write`",
     "1 logged game(s) not yet debriefed (001) — `/debrief meren-recursion`",
-    "`left-v1` is PROPOSED as v1.1.0 — when the list is in the sleeves, `manamap pilot deck-branch meren-recursion merge left-v1 --write`",
     "branch `hulk-v1` is open (latest study 037) — keep staging, or `manamap pilot deck-branch meren-recursion propose hulk-v1 --study <NNN>` on the pilot's word, or `withdraw`",
     "study 040 is open: Is Meren's creature curve optimized? Moving slots from the 1-3 MV band — `manamap pilot study meren-recursion call 040 …`, then `install`",
     "study 039 is open: yooo bro, cheerful osteomancer for Meren -- open a study... but make s — `manamap pilot study meren-recursion call 039 …`, then `install`",
     "study 033 is open: Meren: mana and draw felt short and the top end can be bigger, more vo — `manamap pilot study meren-recursion call 033 …`, then `install`",
+    "diagnosis.json describes an older list — `/diagnose-deck meren-recursion`",
     "open questions routed: goldfish ×5, parser ×5, research-strategy ×1, resolve-stack ×5"
   ],
   "_note": "Written by `deck-info --write`. The version block is deliberately absent: it is a git walk, and a committed copy is one commit behind forever. The deck page reads versions.json instead."

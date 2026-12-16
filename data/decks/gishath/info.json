@@ -22,7 +22,11 @@
       "tutors",
       "prose"
     ],
-    "older_model": [],
+    "older_model": [
+      "goldfish",
+      "mana",
+      "benchmark"
+    ],
     "invalid": [
       "CONTEXT.md"
     ],
@@ -4968,7 +4972,7 @@
       ],
       "n": 10000
     },
-    "stale_model": false,
+    "stale_model": true,
     "stale_list": false
   },
   "diagnostic": {
@@ -6130,6 +6134,7 @@
   "next": [
     "1 artifact(s) fail their own gate (CONTEXT.md) — `deck-status gishath` names them; fix before anything else reads them",
     "stale: frame, engine, tutors, prose — regenerate against the current list (`/publish-deck` sequences it)",
+    "measured under an older simulator: goldfish, mana, benchmark — the figures were right when taken; `manamap pilot regen --slug gishath` re-reads them when you want, never on its own",
     "1 logged game(s) not yet debriefed (003) — `/debrief gishath`",
     "study 020 is open: cascade and discover in Gishath — pilot after Oliver's Gruul cascade d — `manamap pilot study gishath call 020 …`, then `install`",
     "diagnosis.json describes an older list — `/diagnose-deck gishath`",
