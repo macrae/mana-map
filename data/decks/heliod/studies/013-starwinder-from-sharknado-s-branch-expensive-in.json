@@ -1,0 +1,305 @@
+{
+  "id": "013",
+  "slug": "heliod",
+  "branch": "clash-v1",
+  "question": "starwinder from sharknado's branch: EXPENSIVE in sharknado but not expensive in Heliod, and very aligned with the hypothesis of the latest Heliod branch — should Starwinder go into clash-v1?",
+  "opened": "2026-12-16",
+  "decided_at": "2026-12-16",
+  "cards": [
+    "Starwinder"
+  ],
+  "swap": {
+    "out": null,
+    "in": "Starwinder"
+  },
+  "contributions": [
+    {
+      "agent": "rules-question",
+      "model": "haiku",
+      "elapsed_s": 46.0,
+      "slice": "Starwinder + Heliod back face oracle; three warp/cost questions",
+      "text": "Q1: Yes. Under Heliod, the Warped Eclipse (\"You may cast spells as though they had flash\"), Starwinder warped during an OPPONENT's end step stays through your turn. CR 702.185a: \"If this spell's warp cost was paid, exile the permanent this spell becomes at the beginning of the next end step.\" CR 513.2: \"if a delayed triggered ability that triggers 'at the beginning of the next end step' is created during this step, that ability won't trigger until the next turn's end step.\" Not checked: whether Starwinder can attack on your turn.\nQ2: Yes. With 2+ opponent draws the warp cost is {U}{U}. CR 601.2f: \"The total cost is the mana cost or alternative cost … plus all additional costs and cost increases, and minus all cost reductions.\" CR 118.9d: \"any additional costs, cost increases, and cost reductions that affect that spell are applied to that alternative cost.\" Ruling (Heliod, 2023-04-14): \"The cost reduction can apply to alternative costs such as flashback costs.\"\nQ3: Yes. With 5+ opponent draws the recast from exile costs {U}{U}, and it can happen on an opponent's turn. A recast from exile is a normal cast of {5}{U}{U}, reduced under CR 601.2f; CR 702.185a: the owner \"may cast this card after the current turn has ended for as long as it remains exiled.\" Flash is Heliod's unconditional grant.",
+      "cites": {
+        "facts": [],
+        "strategy": [],
+        "rules": [
+          "118.9d",
+          "513.2",
+          "601.2f",
+          "702.185a"
+        ]
+      },
+      "added_at": "2026-12-16T07:48:18-08:00",
+      "from": "/private/tmp/claude-501/s/151446973483/scratchpad/rq013.md"
+    },
+    {
+      "agent": "strategist",
+      "model": "sonnet",
+      "slice": "study 013 facts + context summary/plays/pilot + clash-v1 branch.json",
+      "text": "**Verdict: in, as a flash-speed engine and a creature-on-board slot. It should not be counted on as a damage source, and it should not displace Approach pieces.** The cheap-timing case is real. The damage case is mostly the fliers' job. I'd judge it a small-to-moderate upgrade, not a clear one. Given your standing \"only clear, obvious upgrades\" rule, I'd stage it only if you can name the cut and accept that.\n\n1. **Cost and timing: this is the real fit.** The rules answer in study 013 has Starwinder warped in at an opponent's end step for about {U}{U}. It stays through our turn, and the recast from exile is also about {U}{U} (rules agent, CR 702.185a, 601.2f). This is the hypothesis's \"cheap expensive pieces\" and \"time the draws to the turn we pop off\" (branch `hypothesis`). Its seven-mana cost is a problem in sharknado but not here.\n\n2. **Evasive bodies in the branch list.** The list has Consecrated Sphinx (flying), Faerie Mastermind (flying), Glen Elendra Archmage (flying) and Alandra's Drake tokens (2/2 flyers). Chasm Skulker leaves Squid tokens, which I did not check for evasion. The other creatures are utility bodies or the commander, so the trigger would connect through about four flyers at most. Wurmcoil Engine and Walking Ballista are ground bodies.\n   - Starwinder's trigger is \"Whenever a creature you control deals combat damage to a player, you may draw that many cards\" (S-c7570fa0-04). It is a payoff for any creature that connects. It is not a clock of its own.\n\n3. **Is a non-evasive 7/7 a real damage source? No.** Combat in a pod has three taxes: three sets of blockers, the two seats you didn't attack, and one attack step a turn (strategy:conversion.combat-channel). A pillow-fort table blocks or chumps a 7/7. Don't credit the goldfish's \"+6.47 damage @T10\" (S-c7570fa0-08), because it has no blockers. The branch's \"damage dealt\" claim should come from the fliers, with Starwinder as the draw payoff on top.\n\n4. **Does drawing for us matter? Yes, but it is the payoff, not the plan.** Our own draws feed Heliod's discount and the Approach and Triskaidekaphile lines. On-plan draw pays in bursts once the engine runs (strategy:card-advantage.plan-draw). The goldfish shows extra cards by T8 of +2.53 (S-c7570fa0-11), and that row matches the claim \"the table draws for us\". It is an instrument reading and should be read as one.\n\n5. **Threat optics.** A 7/7 Leviathan at a table already wary of the quiet engine deck is a removal magnet. Warping it in at the end step and recasting it later lowers that exposure (strategy:multiplayer.threat-deflection). Even so, a creature-heavy payoff draws attention, and the deck's pilot notes say optics are the recurring gap.\n\n6. **Triskaidekaphile.** Starwinder's draw is \"may\", so we can stop at exactly 13. Stack 011 already requires \"draw nothing in response\" to the upkeep trigger, so the optional draw is compatible. The wrinkle is that a connected Starwinder draws \"that many\" cards, which can overshoot 13 in one hit. That is manageable because it is optional, but it can't be planned as a clean setup. Treat it as incidental synergy only. It needs a stack scenario before it counts as fact.\n\n7. **What it should take.** It should take a creature-body slot used for an expensive engine piece. Candidates are Wurmcoil Engine (ground, expensive) or a utility body. It should not take an Approach-line piece (the claim is \"Approach still converts: hold\"). I'd put it ahead of a spare ground body only if the fliers above stay in. If Sphinx or Alandra come out in re-measurement, drop Starwinder with them, because it has no carrier without them.\n\nopen: (a) A `try` of Starwinder in place of Wurmcoil Engine, reading board power @T6 and the Approach-ready row, would settle the slot. The goldfish can see it (S-c7570fa0-06) but has no blockers, so it can't settle the damage question. (b) Triskaidekaphile with a Starwinder draw that may overshoot 13 needs a stack scenario.",
+      "cites": {
+        "facts": [
+          "S-c7570fa0-04",
+          "S-c7570fa0-06",
+          "S-c7570fa0-08",
+          "S-c7570fa0-11"
+        ],
+        "strategy": [
+          "strategy:card-advantage.plan-draw",
+          "strategy:conversion.combat-channel",
+          "strategy:multiplayer.threat-deflection"
+        ],
+        "rules": [
+          "601.2f",
+          "702.185a"
+        ]
+      },
+      "added_at": "2026-12-16T07:49:31-08:00",
+      "from": "/private/tmp/claude-501/s/151446973483/scratchpad/strat013.md"
+    },
+    {
+      "agent": "deck-doctor",
+      "slice": "study 013 facts + context + log + clash-v1 branch list",
+      "text": "{\n  \"reading\": \"Asked: should Starwinder go into clash-v1, and for what. Yes. It is a creature-and-damage card the hypothesis asks for, and under the flipped Heliod it can be warped for about {U}{U} in an opponent's end step and stay through our turn (study 013 rules answer, CR 702.185a and 513.2). The cut is Clever Impersonator: on the branch list the goldfish reads that swap 6 better, 1 worse, 10 no call, including killed by T10 67.4% -> 69.9% [+2.1, +2.8]. The other screened cuts were worse or could not be read.\",\n  \"log_entries_read\": [\"001\", \"002\", \"003\", \"004\"],\n  \"cut_candidates\": [\n    {\"card\": \"Clever Impersonator\",\n     \"why\": \"The primary cut. It is a 4-mana clone with no job on the branch. Study 008 kept it for a Mirrormade line, and Mirrormade is not in the list. The goldfish prefers Starwinder on damage @T10 (+0.9 [+0.8, +1.0]) and extra cards by T8 (+0.9 [+0.8, +1.1]). Its one worse row is hoard @T10 (-0.18 [-0.23, -0.12]).\",\n     \"cost_of_cutting\": \"We lose the clone that copies the table's best permanent, such as an opponent's bomb or a second Rhystic Study or Smothering Tithe. We also lose the Mirrormade plan from study 008. The goldfish has no opponents, so it cannot price copying an opponent's card.\",\n     \"orphans_stack\": [],\n     \"difficulty\": \"contested\"},\n    {\"card\": \"Leyline of Anticipation\",\n     \"why\": \"The alternate cut. The flipped Heliod already gives every spell flash, so Leyline repeats that grant while he is flipped.\",\n     \"cost_of_cutting\": \"Leyline gives flash before Heliod flips and after he is removed, which logs 001 and 003 show happens. That includes flashing in a Starwinder warp at an opponent's end step without the commander. The goldfish cannot read Leyline (INVISIBLE), so this cut rests on judgment alone. The Deck Context files it under keeping the commander alive.\",\n     \"orphans_stack\": [],\n     \"difficulty\": \"painful\"}\n  ],\n  \"add_candidates\": [\n    {\"card\": \"Starwinder\", \"closes\": \"branch claims: board power @T6 and damage @T10\", \"source\": \"prompt\",\n     \"why\": \"A 7/7 that draws seven when it connects. Under Warped Eclipse it costs about {U}{U} at flash speed, and it can be recast from exile at the same discount. It is not a Game Changer, so the deck stays bracket 3.\",\n     \"natural_cut\": \"Clever Impersonator\"}\n  ],\n  \"open_questions\": [\n    {\"question\": \"Can a 7/7 with no evasion actually connect at Oliver's table, or does it get chump-blocked every time?\", \"settled_by\": \"goldfish\", \"why_it_matters\": \"The goldfish has no blockers, so its damage rows are a ceiling for a ground body. Only play will settle it.\"}\n  ],\n  \"gaps\": [\"Did not screen Chasm Skulker as the cut: against Skulker the goldfish reads Starwinder worse (damage @T10 -1.2 [-1.3, -1.1]). Did not screen Wurmcoil Engine either: it is DARK to the goldfish (drain off), so its rows were withheld. Neither was argued against. Games 003 and 004 are not debriefed. heliod has no protected.json.\"]\n}",
+      "cites": {
+        "facts": [],
+        "strategy": [],
+        "rules": [
+          "513.2",
+          "702.185a"
+        ]
+      },
+      "added_at": "2026-12-16T07:52:17-08:00",
+      "from": "data/decks/heliod/.agent-out/deck-doctor-prescribe-study013.json"
+    }
+  ],
+  "call": {
+    "decision": "approve",
+    "decided_by": [
+      "pilot",
+      "rules-question",
+      "strategist",
+      "deck-doctor"
+    ],
+    "pilot_words": "Starwinder for Clever Impersonator, stage it!!!",
+    "reading": "Starwinder in for Clever Impersonator on clash-v1. Under Heliod, the Warped Eclipse its warp and its recast from exile both take the discount, down to two blue at flash speed (the rules-question answer, its rules quoted there): the branch's cheap-expensive-pieces timing. The strategist and the doctor both said in; neither counts the non-evasive body as damage, it draws off the fliers' hits. The doctor named Clever Impersonator as the cut, its Mirrormade line gone; the strategist preferred Wurmcoil Engine. The pilot took Impersonator.",
+    "at": "2026-12-16"
+  },
+  "slug_name": "starwinder-from-sharknado-s-branch-expensive-in",
+  "facts": [
+    {
+      "id": "S-c7570fa0-01",
+      "kind": "record",
+      "text": "4 game(s): 2W 2L; how they ended: won 2, combo 1, removal 1; not yet debriefed: 003, 004",
+      "tier": "data",
+      "source": "log.jsonl + log_causes.json",
+      "as_of": "2026-12-02",
+      "n": 4,
+      "figure": {
+        "win": 2,
+        "loss": 2
+      }
+    },
+    {
+      "id": "S-c7570fa0-02",
+      "kind": "deckcheck",
+      "text": "DeckCheck bracket 3 score 39/96 as of 2026-12-01",
+      "tier": "data",
+      "source": "deckcheck.json",
+      "as_of": "2026-12-01",
+      "figure": 39
+    },
+    {
+      "id": "S-c7570fa0-03",
+      "kind": "recon",
+      "text": "recon as of 2026-11-21: Heliod, the Radiant Dawn lists (6,607 on EDHREC; 590 self-tagged bracket 3) are wheel decks first: Windfall 78.8%, Day's Undoing 62.5%, Echo of Eons 33.6% and Jace's Archivist 35.8% at bracket 3, backed by cheap symmetric draw (Cut a Deal 59.7%, Howling Mine 5",
+      "tier": "coach",
+      "source": "deck_recon.json",
+      "as_of": "2026-11-21"
+    },
+    {
+      "id": "S-c7570fa0-04",
+      "kind": "oracle",
+      "text": "Creature — Leviathan · {5}{U}{U} — Whenever a creature you control deals combat damage to a player, you may draw that many cards. Warp {2}{U}{U} (You may cast this card from your hand for its warp cost. Exile this creature at the beginning of the next end step, then you may cast it from exile on a later turn.)",
+      "tier": "data",
+      "source": "cards.csv",
+      "card": "Starwinder"
+    },
+    {
+      "id": "S-c7570fa0-05",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: The Second Doctor (0.91), Faerie Mastermind (0.91), Rhystic Study (0.89)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "Starwinder",
+      "neighbours": [
+        {
+          "name": "The Second Doctor",
+          "score": 0.9141
+        },
+        {
+          "name": "Faerie Mastermind",
+          "score": 0.9101
+        },
+        {
+          "name": "Rhystic Study",
+          "score": 0.8894
+        }
+      ]
+    },
+    {
+      "id": "S-c7570fa0-06",
+      "kind": "coverage",
+      "text": "goldfish: seen",
+      "tier": "data",
+      "source": "model_coverage.card_state",
+      "card": "Starwinder",
+      "state": "seen",
+      "channels": [
+        "bodies"
+      ]
+    },
+    {
+      "id": "S-c7570fa0-07",
+      "kind": "lane",
+      "text": "lane judgment (small, 1 in / 0 out): one card for one card: the judge's rules of thumb decide it, no simulation (a single swap is below what the goldfish reads reliably)",
+      "tier": "data",
+      "source": "lane.assess",
+      "lane": "judgment",
+      "size": "small",
+      "figure": {
+        "the deck's own gate": null,
+        "route set up: Approach ready": 3876,
+        "route set up: board": 672,
+        "route set up: discount pop-off": 4761,
+        "route set up: drain": 1573
+      }
+    },
+    {
+      "id": "S-c7570fa0-08",
+      "kind": "goldfish_profile",
+      "text": "goldfish, 1 of 1 named card(s) read: 6 rows better, 8 worse, 3 no call over 10000 paired games. No blockers, no removal, no opponents: the rows are one input, never the call.",
+      "tier": "data",
+      "source": "branches/clash-v1/net_change.json",
+      "instrument": "goldfish",
+      "current": true,
+      "coverage_share": 1.0,
+      "n": 10000
+    },
+    {
+      "id": "S-c7570fa0-09",
+      "kind": "goldfish_row",
+      "text": "damage @T10: 6.52 -> 12.99, a change of +6.47 (+99%) [6.2566, 6.6778] — better",
+      "tier": "data",
+      "source": "branches/clash-v1/net_change.json#damage @T10",
+      "instrument": "goldfish",
+      "figure": 6.4672,
+      "ci95": [
+        6.2566,
+        6.6778
+      ],
+      "measure": "damage @T10",
+      "verdict": "better"
+    },
+    {
+      "id": "S-c7570fa0-10",
+      "kind": "goldfish_row",
+      "text": "killed by T10: 63 games in 100 -> 68 in 100, a swing of 4 games per 100 [0.0354, 0.053] — better",
+      "tier": "data",
+      "source": "branches/clash-v1/net_change.json#killed by T10",
+      "instrument": "goldfish",
+      "figure": 0.0442,
+      "ci95": [
+        0.0354,
+        0.053
+      ],
+      "measure": "killed by T10",
+      "verdict": "better"
+    },
+    {
+      "id": "S-c7570fa0-11",
+      "kind": "goldfish_row",
+      "text": "board power @T6: 1.31 -> 2.14, a change of +0.83 (+64%) [0.7751, 0.8943] — better",
+      "tier": "data",
+      "source": "branches/clash-v1/net_change.json#board power @T6",
+      "instrument": "goldfish",
+      "figure": 0.8347,
+      "ci95": [
+        0.7751,
+        0.8943
+      ],
+      "measure": "board power @T6",
+      "verdict": "better"
+    },
+    {
+      "id": "S-c7570fa0-12",
+      "kind": "goldfish_row",
+      "text": "extra cards by T8: 7.66 -> 10.18, a change of +2.53 (+33%) [2.2233, 2.8313] — better",
+      "tier": "data",
+      "source": "branches/clash-v1/net_change.json#extra cards by T8",
+      "instrument": "goldfish",
+      "figure": 2.5273,
+      "ci95": [
+        2.2233,
+        2.8313
+      ],
+      "measure": "extra cards by T8",
+      "verdict": "better"
+    },
+    {
+      "id": "S-c7570fa0-13",
+      "kind": "goldfish_row",
+      "text": "missed drop by T5: 47 games in 100 -> 49 in 100, a swing of 2 games per 100 [0.0152, 0.0214] — worse",
+      "tier": "data",
+      "source": "branches/clash-v1/net_change.json#missed drop by T5",
+      "instrument": "goldfish",
+      "figure": 0.0183,
+      "ci95": [
+        0.0152,
+        0.0214
+      ],
+      "measure": "missed drop by T5",
+      "verdict": "worse"
+    },
+    {
+      "id": "S-c7570fa0-14",
+      "kind": "goldfish_row",
+      "text": "mulliganed: no call — the gap of 0.000 is smaller than the 0.000 this run can resolve [0.0, 0.0] — noise",
+      "tier": "data",
+      "source": "branches/clash-v1/net_change.json#mulliganed",
+      "instrument": "goldfish",
+      "figure": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "measure": "mulliganed",
+      "verdict": "noise"
+    }
+  ],
+  "goldfish_coverage": {
+    "named": 1,
+    "seen": [
+      "Starwinder"
+    ],
+    "partial": [],
+    "dark": [],
+    "invisible": [],
+    "unknown": [],
+    "share": 1.0
+  },
+  "absent": [],
+  "decklist_sha256": "d900dbcc8bef36401ea0c9330461a0ce1a95c28820bec73f61c49b58a3edb2e7",
+  "base_decklist_sha256": "af955bed48de85e0ef83e88b102edba4eb6ee759eca13a1cf47c9b9cac13c37a",
+  "_meta": {
+    "v": 1,
+    "built_at": "2026-12-16T08:23:11-08:00",
+    "facts": 14
+  },
+  "lane": {
+    "lane": "judgment",
+    "size": "small",
+    "reason": "one card for one card: the judge's rules of thumb decide it, no simulation (a single swap is below what the goldfish reads reliably)",
+    "blind": []
+  }
+}

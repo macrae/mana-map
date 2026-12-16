@@ -113,8 +113,8 @@
       "name": "starwinder-v1",
       "opened": "2026-12-07",
       "why": "pilot 2026-12-07: 'yes!  Mask out, Starwinder in.' (study 059)",
-      "state": "OPEN",
-      "state_why": "no proposal — this is an experiment, not a decision",
+      "state": "REJECTED",
+      "state_why": "rejected 2026-12-16: The pilot (2026-12-16): go ahead and close the sharknado branch... I need to exp",
       "base_moved": null,
       "proposal": null,
       "base_version": 15,
@@ -12282,7 +12282,7 @@
     }
   },
   "decisions": {
-    "count": 23,
+    "count": 24,
     "awaiting_outcome": [
       {
         "id": "001",
@@ -12378,21 +12378,6 @@
     ],
     "latest": [
       {
-        "id": "019",
-        "at": "2026-11-05T18:55:29-08:00",
-        "kind": "merge",
-        "branch": "draw-engine-v1",
-        "as_version": "v2.3.0",
-        "predicted": {
-          "endpoint": null,
-          "grade": null,
-          "forge_delta": null,
-          "forge_ci95": null,
-          "pod": null
-        },
-        "realised": null
-      },
-      {
         "id": "020",
         "at": "2026-11-10T13:49:25-08:00",
         "kind": "propose",
@@ -12451,12 +12436,20 @@
           "pod": null
         },
         "realised": null
+      },
+      {
+        "id": "024",
+        "at": "2026-12-16T07:47:55-08:00",
+        "kind": "reject",
+        "branch": "starwinder-v1",
+        "as_version": null,
+        "predicted": null,
+        "realised": null
       }
     ]
   },
   "next": [
     "measured under an older simulator: goldfish, mana, benchmark — the figures were right when taken; `manamap pilot regen --slug sharknado` re-reads them when you want, never on its own",
-    "branch `starwinder-v1` has no study — `manamap pilot study sharknado new \"<question>\" --branch starwinder-v1`, then add the agents' answers, call, install",
     "study 030 is open: Flare of Duplication (copy target instant or sorcery; free by sacrific — `manamap pilot study sharknado call 030 …`, then `install`",
     "study 006 is open: Audit: things seem sideways. The strategy, in the pilot's words: land  — `manamap pilot study sharknado call 006 …`, then `install`",
     "open questions routed: diagnose ×9, goldfish ×8, parser ×2, research-strategy ×5, resolve-stack ×7",

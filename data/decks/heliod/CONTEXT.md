@@ -140,6 +140,7 @@ The pilot's deck read after 004, in his words: he has "over-optimized Heliod aro
 ## Studies
 
 <!-- ctx:gen studies -->
+- **013 approve** (pilot, rules-question, strategist, deck-doctor) — starwinder from sharknado's branch: EXPENSIVE in sharknado but not expensive in Heliod, and very aligned with the hypothesis of the latest H · on `clash-v1` · 2026-12-16 · goldfish saw 1/1 named cards · “Starwinder for Clever Impersonator, stage it!!!”
 - **012 open** (—) — Heliod shouldn't only do the Approach thing — what other engines fit: symmetric 'all players draw' cards that feed Smothering Tithe and the  · open · goldfish saw 3/4 named cards
 - **011 approve** (pilot) — Live Long and Prosper a 7 drop for Heliod that doubles life, no maximum hand size... extra life is a big benefit of this card; it's a star t · on `b3-v1` · 2026-11-27 · goldfish saw 1/2 named cards · “stage it for Scrawling Crawler, next card coming”
 - **010 approve** (pilot) — if we kept Loran then she becomes reuabel artifact/enchantment removal with displacer kitten :) · on `b3-v1` · 2026-11-27 · goldfish saw 1/2 named cards · “Loran back in, kitten for An Offer, next card coming”
@@ -147,8 +148,7 @@ The pilot's deck read after 004, in his words: he has "over-optimized Heliod aro
 - **008 approve** (pilot, deck-doctor) — i have no idea which deck would benefit most from this, Shabraz or Heliod... but Clever Impoersonator enters as a copy of ANY PERMANENT on t · on `b3-v1` · 2026-11-27 · goldfish saw 1/1 named cards · “stage it for mirrormade in heliod, next card coming.”
 - **007 no-change** (pilot, deck-doctor) — torrential gearhulk in heliod!?!? · on `b3-v1` · 2026-11-27 · goldfish saw 1/1 named cards · “hold both, next card coming.”
 - **006 approve** (pilot, strategist, card-scout, goldfish) — heliod is an approach deck... my card draw is for finding approach and quickly casting it a 2nd time... the next line is making opponents dr · on `b3-v1` · 2026-11-23 · “approve, make the swap; next please [Remand for Isochron Scepter] / no change, keep the lantern; but I like the artifact”
-- **005 approve** (pilot, strategist, card-scout) — what if we went all in on drain on my draws... when they draw, I get discounts that help me draw, tutor, and cast appraoch of the second sun · on `b3-v1` · 2026-11-23 · “approve! [Windfall for Sapphire Medallion] / ok.. no monument, it's not a fit; also, this is not a wheels deck, per se /”
-- … 4 earlier: `manamap pilot study heliod list`
+- … 5 earlier: `manamap pilot study heliod list`
 <!-- /ctx:gen studies -->
 
 ## Change history

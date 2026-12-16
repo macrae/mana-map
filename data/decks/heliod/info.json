@@ -46,8 +46,8 @@
       "proposal": null,
       "base_version": 13,
       "size": 100,
-      "add": 10,
-      "out": 10,
+      "add": 11,
+      "out": 11,
       "cards": [
         {
           "name": "Adarkar Wastes",
@@ -95,10 +95,6 @@
         },
         {
           "name": "Clever Concealment",
-          "is_new": false
-        },
-        {
-          "name": "Clever Impersonator",
           "is_new": false
         },
         {
@@ -340,6 +336,10 @@
         {
           "name": "Spellskite",
           "is_new": false
+        },
+        {
+          "name": "Starwinder",
+          "is_new": true
         },
         {
           "name": "Stroke of Genius",
@@ -844,6 +844,30 @@
       },
       "overrides": [],
       "open_slots": [],
+      "study": {
+        "id": "013",
+        "question": "starwinder from sharknado's branch: EXPENSIVE in sharknado but not expensive in Heliod, and very aligned with the hypothesis of the latest Heliod branch — should Starwinder go into clash-v1?",
+        "branch": "clash-v1",
+        "file": "013-starwinder-from-sharknado-s-branch-expensive-in.json",
+        "decision": "approve",
+        "decided_by": [
+          "pilot",
+          "rules-question",
+          "strategist",
+          "deck-doctor"
+        ],
+        "pilot_words": "Starwinder for Clever Impersonator, stage it!!!",
+        "decided_at": "2026-12-16",
+        "opened": "2026-12-16",
+        "swap": {
+          "out": null,
+          "in": "Starwinder"
+        },
+        "goldfish_saw": [
+          1,
+          1
+        ]
+      },
       "verdict": {
         "state": "profile only",
         "word": "profile only",
@@ -851,7 +875,8 @@
         "fell": 8,
         "no_call": 3
       },
-      "measured": true,
+      "measured": false,
+      "measured_why": "net_change.json describes an older list of this branch",
       "blind_spots": [
         "Chasm Skulker",
         "Glen Elendra Archmage",
@@ -3864,6 +3889,30 @@
   ],
   "studies": [
     {
+      "id": "013",
+      "question": "starwinder from sharknado's branch: EXPENSIVE in sharknado but not expensive in Heliod, and very aligned with the hypothesis of the latest Heliod branch — should Starwinder go into clash-v1?",
+      "branch": "clash-v1",
+      "file": "013-starwinder-from-sharknado-s-branch-expensive-in.json",
+      "decision": "approve",
+      "decided_by": [
+        "pilot",
+        "rules-question",
+        "strategist",
+        "deck-doctor"
+      ],
+      "pilot_words": "Starwinder for Clever Impersonator, stage it!!!",
+      "decided_at": "2026-12-16",
+      "opened": "2026-12-16",
+      "swap": {
+        "out": null,
+        "in": "Starwinder"
+      },
+      "goldfish_saw": [
+        1,
+        1
+      ]
+    },
+    {
       "id": "012",
       "question": "Heliod shouldn't only do the Approach thing — what other engines fit: symmetric 'all players draw' cards that feed Smothering Tithe and the flipped discount, paid off by X spells sized by the discount (Mathemagics + Psychosis Crawler, Walking Ballista) — fun, forced massive card draw, make them pay. Research only; more games before any change.",
       "branch": null,
@@ -5289,7 +5338,7 @@
   "next": [
     "measured under an older simulator: goldfish, mana, benchmark — the figures were right when taken; `manamap pilot regen --slug heliod` re-reads them when you want, never on its own",
     "2 logged game(s) not yet debriefed (003, 004) — `/debrief heliod`",
-    "branch `clash-v1` has no study — `manamap pilot study heliod new \"<question>\" --branch clash-v1`, then add the agents' answers, call, install",
+    "branch `clash-v1` is open (latest study 013) — keep staging, or `manamap pilot deck-branch heliod propose clash-v1 --study <NNN>` on the pilot's word, or `withdraw`",
     "study 012 is open: Heliod shouldn't only do the Approach thing — what other engines fit:  — `manamap pilot study heliod call 012 …`, then `install`",
     "open questions routed: diagnose ×2, goldfish ×3, parser ×2, research-strategy ×2, resolve-stack ×8",
     "bracket floor 4 exceeds target 3 — `bracket-check heliod` names the drivers"
