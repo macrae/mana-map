@@ -222,6 +222,16 @@ def apply_swaps(slug, branch, swaps):
 
 # ── the readings ─────────────────────────────────────────────────────────
 
+def policy_switches():
+    """The turn loop's module-level switches (`WINDOW_WARP`, `EARTHBEND_SAC`,
+    `EFFECT_LANDFALL`, …) as they stand in this process. A bound read in-process sets one;
+    the same bytes then measure a different policy, so the cache must key on it
+    (2026-12-16: Q067's earthbend bounds would have been paired with the default's reading)."""
+    from manamap.pilot import goldfish_turn
+    return {k: v for k, v in vars(goldfish_turn).items()
+            if k.isupper() and isinstance(v, (bool, int, float, str))}
+
+
 def _champion_key(slug, branch, iterations, seed):
     from manamap.pilot import diagnostic, goldfish
     # The reading is diagnostic.py's arithmetic over the games, so its source is an
@@ -229,7 +239,7 @@ def _champion_key(slug, branch, iterations, seed):
     # that never computed it, which would print the row as absent on both arms.
     reading_code = hashlib.sha256(Path(diagnostic.__file__).read_bytes()).hexdigest()
     parts = [slug, branch or "", str(iterations), str(seed), json.dumps(diagnostic.HARNESS, sort_keys=True),
-             goldfish.model_version(), reading_code]
+             goldfish.model_version(), reading_code, json.dumps(policy_switches(), sort_keys=True)]
     for name in ("cards.json",):
         p = deck_dir(slug, branch) / name
         parts.append(hashlib.sha256(p.read_bytes()).hexdigest() if p.exists() else "")

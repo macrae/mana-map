@@ -308,3 +308,14 @@ def test_harrow_sacrifices_a_land_beside_a_gated_land_without_breaking_it(meren_
     m = goldfish.run("meren-recursion", doc=copy.deepcopy(doc), iterations=1500, seed=3,
                      quiet=True, _band=False)["metrics"]
     assert m["commander_recursion"]["mean_experience_by_turn"]["10"] > 0
+
+
+def test_the_try_cache_keys_on_the_turn_loops_switches(monkeypatch, tmp_path):
+    """A bound read in-process (EARTHBEND_SAC never / always) must not be served the default's
+    cached reading: the same bytes measure a different policy."""
+    from manamap.pilot import goldfish_turn, try_swap
+    monkeypatch.setattr(try_swap, "deck_dir", lambda slug, branch=None: tmp_path)
+    monkeypatch.setattr(try_swap, "deck_file", lambda slug, name, branch=None: tmp_path / name)
+    before = try_swap._champion_key("no-such-deck", None, 100, 1)
+    monkeypatch.setattr(goldfish_turn, "EARTHBEND_SAC", "always")
+    assert try_swap._champion_key("no-such-deck", None, 100, 1) != before
