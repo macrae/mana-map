@@ -20,9 +20,12 @@
       "tutors",
       "prose"
     ],
-    "older_model": [],
+    "older_model": [
+      "goldfish",
+      "mana",
+      "benchmark"
+    ],
     "invalid": [
-      "CONTEXT.md",
       "rating.json"
     ],
     "verified": true,
@@ -4520,7 +4523,7 @@
       ],
       "n": 10000
     },
-    "stale_model": false,
+    "stale_model": true,
     "stale_list": false
   },
   "diagnostic": {
@@ -5612,8 +5615,9 @@
     ]
   },
   "next": [
-    "2 artifact(s) fail their own gate (CONTEXT.md, rating.json) — `deck-status meren-recursion` names them; fix before anything else reads them",
+    "1 artifact(s) fail their own gate (rating.json) — `deck-status meren-recursion` names them; fix before anything else reads them",
     "stale: engine, tutors, prose — regenerate against the current list (`/publish-deck` sequences it)",
+    "measured under an older simulator: goldfish, mana, benchmark — the figures were right when taken; `manamap pilot regen --slug meren-recursion` re-reads them when you want, never on its own",
     "2 logged game(s) not yet debriefed (001, 002) — `/debrief meren-recursion`",
     "diagnosis.json describes an older list — `/diagnose-deck meren-recursion`",
     "open questions routed: goldfish ×5, parser ×5, research-strategy ×1, resolve-stack ×5"
