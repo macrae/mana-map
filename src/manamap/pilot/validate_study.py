@@ -177,8 +177,13 @@ def validate(doc, slug=None, strict=False):
 
     # THE LANE (roadmap 2.1, 2026-12-09): a decided call on a change says which test it
     # got. Studies opened before LANE_SINCE predate the lane and are not held to it.
-    changes = bool((doc.get("swap") or {}).get("in") or (doc.get("swap") or {}).get("out")
-                   or doc.get("branch"))
+    # With the deck at hand, the change is `study._change`'s: a branch decided (merged or
+    # rejected) before its study is called has no diff left to size, so it carries no lane.
+    if slug:
+        changes = st._change(slug, doc) is not None
+    else:
+        changes = bool((doc.get("swap") or {}).get("in") or (doc.get("swap") or {}).get("out")
+                       or doc.get("branch"))
     has_lane = any(f.get("kind") == "lane" for f in facts.values())
     if (decision != "open" and changes and str(doc.get("opened") or "") >= LANE_SINCE
             and not has_lane and not doc.get("backfilled")):

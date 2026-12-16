@@ -177,3 +177,36 @@ def test_the_primary_kpi_leads_and_the_profile_names_the_guardrails(deck):
 
 def test_a_deck_with_no_kpis_has_no_primary(deck):
     assert lane.profile("d")["primary"] is None
+
+
+def test_a_route_row_is_sized_at_its_parts_turn(deck):
+    """A declared route KPI ("route wins once set up: <name>") carries its part where a static
+    row carries its turn; sizing one must not crash (heliod and meren studies, 2026-12-16)."""
+    path, _ = deck
+    reading = json.loads((path / "diagnostic.json").read_text())
+    reading["routes"] = {"approach": {"setup": {"rate": 0.5, "n": 4000},
+                                      "converts": {"rate": 0.6, "n": 2000}}}
+    (path / "diagnostic.json").write_text(json.dumps(reading))
+    (path / "goldfish_targets.json").write_text(json.dumps({"kpis": [
+        {"name": "set up", "why": "w", "row": "route set up: approach"},
+        {"name": "converts", "why": "w", "row": "route wins once set up: approach"}]}))
+    a = lane.assess("d", ["A", "B"], ["X", "Y"])
+    turns = {e["row"]: e.get("turn") for e in a["estimate"]}
+    assert turns == {"route set up: approach": 6, "route wins once set up: approach": 10}
+
+
+def test_a_study_on_a_branch_decided_before_its_call_needs_no_lane(monkeypatch):
+    """A no-change call on a branch already rejected (meren 040, 2026-12-16): study._change
+    sizes nothing for a decided branch, so the gate must not demand a lane it cannot have."""
+    from manamap.pilot import deck_branch
+    monkeypatch.setattr(study, "_branch_exists", lambda slug, b: True)
+    monkeypatch.setattr(deck_branch, "branch_state", lambda s, b: (deck_branch.REJECTED, "r"))
+    doc = _decided(swap=None, branch="curve-v1",
+                   call={"decision": "no-change", "decided_by": ["pilot"],
+                         "pilot_words": "close it", "reading": ""})
+    errors, _ = validate_study.validate(doc, "d")
+    assert not [e for e in errors if "lane" in e]
+    monkeypatch.setattr(deck_branch, "branch_state", lambda s, b: (deck_branch.OPEN, "o"))
+    monkeypatch.setattr(deck_branch, "diff", lambda s, b: {"add": ["New"], "out": ["Old"]})
+    errors, _ = validate_study.validate(doc, "d")
+    assert [e for e in errors if "lane" in e]

@@ -103,6 +103,18 @@ def profile(slug):
             "stress": [s for s in doc.get("stress") or [] if isinstance(s, dict)]}
 
 
+#: A route row's slot 3 names its part, not a turn: "converts" is the route's win by T10,
+#: "setup" is read over the games that cleared the gate (`diagnostic` routes).
+ROUTE_PART_TURN = {"converts": 10, "setup": 6}
+
+
+def _row_turn(r):
+    """The turn a row is read at: a static row's integer turn, a route row's by its part."""
+    if r[1] == "routes":
+        return ROUTE_PART_TURN.get(r[3], 6)
+    return int(r[3]) if r[3] else 6
+
+
 def estimate(slug, n_in, rows, reading):
     from manamap.pilot.net_change import _cell, all_rows
     from manamap.sim import stats
@@ -116,7 +128,7 @@ def estimate(slug, n_in, rows, reading):
                         "why": "not in this deck's goldfish reading"})
             continue
         rate = float(cell["rate"])
-        turn = int(r[3]) if r[3] else 6
+        turn = _row_turn(r)
         seen = p_seen(n_in, turn)
         if cell.get("sd") is not None:
             # A MEAN (damage, cards, board power): no headroom to speak of, so the
