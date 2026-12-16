@@ -2,120 +2,269 @@
  "blind_spots": [
   {
    "cards": [
-    "Blasting Station"
+    "Sylvan Library"
+   ],
+   "class": "draw",
+   "headline": "1 card(s) carrying a draw effect",
+   "why": "this card's draw is not one of the shapes the model reads \u2014 see `meta.draw_not_modelled` for what it does instead"
+  },
+  {
+   "cards": [
+    "Cavalier of Night",
+    "Fleshbag Marauder",
+    "Massacre Wurm",
+    "Merciless Executioner"
    ],
    "class": "removal",
-   "headline": "1 card(s) carrying a removal effect",
+   "headline": "4 card(s) carrying a removal effect",
    "why": "the goldfish has no opponents, so a removal spell has nothing to remove and reads as a dead card"
   }
  ],
  "branch": "hulk-v1",
  "changes": {
-  "count": 3,
+  "count": 14,
   "counts": {
-   "in": 3,
-   "out": 3,
-   "rows": 3
+   "in": 7,
+   "out": 7,
+   "rows": 14
   },
   "diff": {
    "base_names": 97,
    "base_size": 100,
    "changed": [],
    "counts": {
-    "in": 3,
-    "in_copies": 3,
+    "in": 7,
+    "in_copies": 7,
     "lands_in": 0,
     "lands_out": 0,
-    "out": 3,
-    "out_copies": 3,
-    "spells_in": 3,
-    "spells_out": 3
+    "out": 7,
+    "out_copies": 7,
+    "spells_in": 7,
+    "spells_out": 7
    },
    "in": [
     {
-     "cmc": 1,
+     "cmc": 0,
      "copies": 1,
      "kind": "spell",
-     "name": "Birds of Paradise",
-     "pair": "Blasting Station",
-     "type_line": "Creature \u2014 Bird",
-     "why": "yes, blasting station for the birds!!! (study 035; Six and Wayfinder stay \u2014 'filling the grave is important!')"
+     "name": "Hangarback Walker",
+     "pair": null,
+     "type_line": "Artifact Creature \u2014 Construct",
+     "why": null
+    },
+    {
+     "cmc": 2,
+     "copies": 1,
+     "kind": "spell",
+     "name": "Sylvan Library",
+     "pair": null,
+     "type_line": "Enchantment",
+     "why": null
     },
     {
      "cmc": 3,
      "copies": 1,
      "kind": "spell",
-     "name": "Morbid Opportunist",
-     "pair": "Scute Swarm",
-     "type_line": "Creature \u2014 Human Rogue",
-     "why": "yes, opportunist for scute swarm; this isn't a landfall deck, scute swarms value is not unleashed here (study 035)"
+     "name": "Pawn of Ulamog",
+     "pair": null,
+     "type_line": "Creature \u2014 Vampire Shaman",
+     "why": null
     },
     {
-     "cmc": 7,
+     "cmc": 5,
      "copies": 1,
      "kind": "spell",
-     "name": "Protean Hulk",
-     "pair": "Ozox, the Clattering King",
-     "type_line": "Creature \u2014 Beast",
-     "why": "yes, ozox out, stage it (study 034)"
+     "name": "Cavalier of Night",
+     "pair": null,
+     "type_line": "Creature \u2014 Elemental Knight",
+     "why": null
+    },
+    {
+     "cmc": 5,
+     "copies": 1,
+     "kind": "spell",
+     "name": "Ghoulcaller Gisa",
+     "pair": null,
+     "type_line": "Legendary Creature \u2014 Human Wizard",
+     "why": null
+    },
+    {
+     "cmc": 6,
+     "copies": 1,
+     "kind": "spell",
+     "name": "Massacre Wurm",
+     "pair": null,
+     "type_line": "Creature \u2014 Phyrexian Wurm",
+     "why": null
+    },
+    {
+     "cmc": 6,
+     "copies": 1,
+     "kind": "spell",
+     "name": "Noxious Gearhulk",
+     "pair": null,
+     "type_line": "Artifact Creature \u2014 Construct",
+     "why": null
     }
    ],
    "names": 97,
    "out": [
     {
-     "cmc": 3,
+     "cmc": 1,
      "copies": 1,
      "kind": "spell",
-     "name": "Blasting Station",
-     "pair": "Birds of Paradise",
-     "type_line": "Artifact",
-     "why": "yes, blasting station for the birds!!! (study 035; Six and Wayfinder stay \u2014 'filling the grave is important!')"
+     "name": "Infestation Sage",
+     "pair": null,
+     "type_line": "Creature \u2014 Elf Warlock",
+     "why": null
+    },
+    {
+     "cmc": 1,
+     "copies": 1,
+     "kind": "spell",
+     "name": "Young Wolf",
+     "pair": null,
+     "type_line": "Creature \u2014 Wolf",
+     "why": null
+    },
+    {
+     "cmc": 2,
+     "copies": 1,
+     "kind": "spell",
+     "name": "Carrier Thrall",
+     "pair": null,
+     "type_line": "Creature \u2014 Vampire",
+     "why": null
+    },
+    {
+     "cmc": 2,
+     "copies": 1,
+     "kind": "spell",
+     "name": "Doomed Dissenter",
+     "pair": null,
+     "type_line": "Creature \u2014 Human",
+     "why": null
     },
     {
      "cmc": 3,
      "copies": 1,
      "kind": "spell",
-     "name": "Ozox, the Clattering King",
-     "pair": "Protean Hulk",
-     "type_line": "Legendary Creature \u2014 Skeleton Noble",
-     "why": "yes, ozox out, stage it (study 034)"
+     "name": "Fleshbag Marauder",
+     "pair": null,
+     "type_line": "Creature \u2014 Zombie Warrior",
+     "why": null
     },
     {
      "cmc": 3,
      "copies": 1,
      "kind": "spell",
-     "name": "Scute Swarm",
-     "pair": "Morbid Opportunist",
-     "type_line": "Creature \u2014 Insect",
-     "why": "yes, opportunist for scute swarm; this isn't a landfall deck, scute swarms value is not unleashed here (study 035)"
+     "name": "Merciless Executioner",
+     "pair": null,
+     "type_line": "Creature \u2014 Orc Warrior",
+     "why": null
+    },
+    {
+     "cmc": 5,
+     "copies": 1,
+     "kind": "spell",
+     "name": "Tom, Bert, and William",
+     "pair": null,
+     "type_line": "Legendary Creature \u2014 Troll",
+     "why": null
     }
    ],
    "size": 100,
    "unexplained": {
-    "in": 0,
-    "out": 0
+    "in": 7,
+    "out": 7
    }
   },
   "lands": [],
   "opened": "2026-12-03",
   "spells": [
    {
-    "at": "2026-12-03",
-    "in": "Birds of Paradise",
-    "out": "Blasting Station",
-    "why": "yes, blasting station for the birds!!! (study 035; Six and Wayfinder stay \u2014 'filling the grave is important!')"
+    "at": null,
+    "in": "Cavalier of Night",
+    "out": null,
+    "why": null
    },
    {
-    "at": "2026-12-03",
-    "in": "Morbid Opportunist",
-    "out": "Scute Swarm",
-    "why": "yes, opportunist for scute swarm; this isn't a landfall deck, scute swarms value is not unleashed here (study 035)"
+    "at": null,
+    "in": "Ghoulcaller Gisa",
+    "out": null,
+    "why": null
    },
    {
-    "at": "2026-12-03",
-    "in": "Protean Hulk",
-    "out": "Ozox, the Clattering King",
-    "why": "yes, ozox out, stage it (study 034)"
+    "at": null,
+    "in": "Hangarback Walker",
+    "out": null,
+    "why": null
+   },
+   {
+    "at": null,
+    "in": "Massacre Wurm",
+    "out": null,
+    "why": null
+   },
+   {
+    "at": null,
+    "in": "Noxious Gearhulk",
+    "out": null,
+    "why": null
+   },
+   {
+    "at": null,
+    "in": "Pawn of Ulamog",
+    "out": null,
+    "why": null
+   },
+   {
+    "at": null,
+    "in": "Sylvan Library",
+    "out": null,
+    "why": null
+   },
+   {
+    "at": null,
+    "in": null,
+    "out": "Carrier Thrall",
+    "why": null
+   },
+   {
+    "at": null,
+    "in": null,
+    "out": "Doomed Dissenter",
+    "why": null
+   },
+   {
+    "at": null,
+    "in": null,
+    "out": "Fleshbag Marauder",
+    "why": null
+   },
+   {
+    "at": null,
+    "in": null,
+    "out": "Infestation Sage",
+    "why": null
+   },
+   {
+    "at": null,
+    "in": null,
+    "out": "Merciless Executioner",
+    "why": null
+   },
+   {
+    "at": null,
+    "in": null,
+    "out": "Tom, Bert, and William",
+    "why": null
+   },
+   {
+    "at": null,
+    "in": null,
+    "out": "Young Wolf",
+    "why": null
    }
   ],
   "staged_count": 3,
@@ -124,27 +273,45 @@
  "coverage": {
   "available": true,
   "dark": [],
-  "invisible": [],
-  "named": 6,
+  "invisible": [
+   "Sylvan Library"
+  ],
+  "named": 14,
   "names": [
-   "Birds of Paradise",
-   "Morbid Opportunist",
-   "Protean Hulk",
-   "Blasting Station",
-   "Ozox, the Clattering King",
-   "Scute Swarm"
+   "Cavalier of Night",
+   "Ghoulcaller Gisa",
+   "Hangarback Walker",
+   "Massacre Wurm",
+   "Noxious Gearhulk",
+   "Pawn of Ulamog",
+   "Sylvan Library",
+   "Carrier Thrall",
+   "Doomed Dissenter",
+   "Fleshbag Marauder",
+   "Infestation Sage",
+   "Merciless Executioner",
+   "Tom, Bert, and William",
+   "Young Wolf"
   ],
-  "partial": [],
+  "partial": [
+   "Massacre Wurm",
+   "Noxious Gearhulk"
+  ],
   "seen": [
-   "Birds of Paradise",
-   "Morbid Opportunist",
-   "Protean Hulk",
-   "Blasting Station",
-   "Ozox, the Clattering King",
-   "Scute Swarm"
+   "Cavalier of Night",
+   "Ghoulcaller Gisa",
+   "Hangarback Walker",
+   "Pawn of Ulamog",
+   "Carrier Thrall",
+   "Doomed Dissenter",
+   "Fleshbag Marauder",
+   "Infestation Sage",
+   "Merciless Executioner",
+   "Tom, Bert, and William",
+   "Young Wolf"
   ],
-  "share": 1.0,
-  "text": "* ONE INSTRUMENT \u2014 the goldfish sees 6 of 6 card(s) in question (seen: Birds of Paradise, Morbid Opportunist, Protean Hulk, Blasting Station, Ozox, the Clattering King, Scute Swarm). No blockers, no removal, no opponents: the rows are one input, never the call.",
+  "share": 0.929,
+  "text": "* ONE INSTRUMENT \u2014 the goldfish sees 13 of 14 card(s) in question (seen: Cavalier of Night, Ghoulcaller Gisa, Hangarback Walker, Pawn of Ulamog, Carrier Thrall, Doomed Dissenter, Fleshbag Marauder, Infestation Sage, Merciless Executioner, Tom, Bert, and William, Young Wolf; partly read: Massacre Wurm, Noxious Gearhulk; invisible (nothing reads them): Sylvan Library). No blockers, no removal, no opponents: the rows are one input, never the call.",
   "unknown": []
  },
  "curves": {
@@ -176,58 +343,58 @@
     },
     {
      "ci95": [
-      0.0,
-      0.0006
-     ],
-     "rate": 0.0001,
-     "turn": 4
-    },
-    {
-     "ci95": [
       0.0001,
       0.0007
      ],
      "rate": 0.0002,
+     "turn": 4
+    },
+    {
+     "ci95": [
+      0.0007,
+      0.0021
+     ],
+     "rate": 0.0012,
      "turn": 5
     },
     {
      "ci95": [
-      0.0025,
-      0.0049
+      0.0024,
+      0.0046
      ],
-     "rate": 0.0035,
+     "rate": 0.0033,
      "turn": 6
     },
     {
      "ci95": [
-      0.008,
-      0.0119
+      0.0075,
+      0.0113
      ],
-     "rate": 0.0098,
+     "rate": 0.0092,
      "turn": 7
     },
     {
      "ci95": [
-      0.015,
-      0.0202
+      0.0139,
+      0.0189
      ],
-     "rate": 0.0174,
+     "rate": 0.0162,
      "turn": 8
     },
     {
      "ci95": [
-      0.0194,
-      0.0252
+      0.0172,
+      0.0226
      ],
-     "rate": 0.0221,
+     "rate": 0.0197,
      "turn": 9
     },
     {
      "ci95": [
-      0.0213,
-      0.0273
+      0.0184,
+      0.024
      ],
-     "rate": 0.0241,
+     "rate": 0.021,
      "turn": 10
     }
    ],
@@ -259,57 +426,57 @@
     {
      "ci95": [
       0.0,
-      0.0006
+      0.0004
      ],
-     "rate": 0.0001,
+     "rate": 0.0,
      "turn": 4
     },
     {
      "ci95": [
-      0.0002,
-      0.0012
+      0.0,
+      0.0004
      ],
-     "rate": 0.0005,
+     "rate": 0.0,
      "turn": 5
     },
     {
      "ci95": [
-      0.0035,
-      0.0061
+      0.0,
+      0.0004
      ],
-     "rate": 0.0046,
+     "rate": 0.0,
      "turn": 6
     },
     {
      "ci95": [
-      0.0115,
-      0.0161
+      0.0,
+      0.0004
      ],
-     "rate": 0.0136,
+     "rate": 0.0,
      "turn": 7
     },
     {
      "ci95": [
-      0.0203,
-      0.0262
+      0.0,
+      0.0004
      ],
-     "rate": 0.0231,
+     "rate": 0.0,
      "turn": 8
     },
     {
      "ci95": [
-      0.029,
-      0.0359
+      0.0,
+      0.0004
      ],
-     "rate": 0.0323,
+     "rate": 0.0,
      "turn": 9
     },
     {
      "ci95": [
-      0.0325,
-      0.0398
+      0.0,
+      0.0004
      ],
-     "rate": 0.036,
+     "rate": 0.0,
      "turn": 10
     }
    ]
@@ -318,164 +485,164 @@
    "branch": [
     {
      "ci95": [
-      6.5368,
-      6.5576
+      6.5283,
+      6.5491
      ],
-     "rate": 6.5472,
+     "rate": 6.5387,
      "turn": 1
     },
     {
      "ci95": [
-      5.8218,
-      5.852
+      5.8078,
+      5.838
      ],
-     "rate": 5.8369,
+     "rate": 5.8229,
      "turn": 2
     },
     {
      "ci95": [
-      5.1308,
-      5.1672
+      5.1287,
+      5.1653
      ],
-     "rate": 5.149,
+     "rate": 5.147,
      "turn": 3
     },
     {
      "ci95": [
-      5.1967,
-      5.2469
+      5.1925,
+      5.2431
      ],
-     "rate": 5.2218,
+     "rate": 5.2178,
      "turn": 4
     },
     {
      "ci95": [
-      4.7593,
-      4.8271
+      4.749,
+      4.8164
      ],
-     "rate": 4.7932,
+     "rate": 4.7827,
      "turn": 5
     },
     {
      "ci95": [
-      4.635,
-      4.7234
+      4.6128,
+      4.7008
      ],
-     "rate": 4.6792,
+     "rate": 4.6568,
      "turn": 6
     },
     {
      "ci95": [
-      4.8456,
-      4.9622
+      4.8254,
+      4.9416
      ],
-     "rate": 4.9039,
+     "rate": 4.8835,
      "turn": 7
     },
     {
      "ci95": [
-      5.3774,
-      5.5328
+      5.3424,
+      5.5002
      ],
-     "rate": 5.4551,
+     "rate": 5.4213,
      "turn": 8
     },
     {
      "ci95": [
-      6.2266,
-      6.4374
+      6.1893,
+      6.4019
      ],
-     "rate": 6.332,
+     "rate": 6.2956,
      "turn": 9
     },
     {
      "ci95": [
-      7.5284,
-      7.8116
+      7.4569,
+      7.7387
      ],
-     "rate": 7.67,
+     "rate": 7.5978,
      "turn": 10
     }
    ],
    "champion": [
     {
      "ci95": [
-      6.559,
-      6.5796
+      6.4695,
+      6.4905
      ],
-     "rate": 6.5693,
+     "rate": 6.48,
      "turn": 1
     },
     {
      "ci95": [
-      5.8769,
-      5.9061
+      5.6866,
+      5.7174
      ],
-     "rate": 5.8915,
+     "rate": 5.702,
      "turn": 2
     },
     {
      "ci95": [
-      5.1376,
-      5.1736
+      4.9711,
+      5.0083
      ],
-     "rate": 5.1556,
+     "rate": 4.9897,
      "turn": 3
     },
     {
      "ci95": [
-      5.2448,
-      5.2936
+      5.0772,
+      5.1286
      ],
-     "rate": 5.2692,
+     "rate": 5.1029,
      "turn": 4
     },
     {
      "ci95": [
-      4.7836,
-      4.8508
+      4.5393,
+      4.6069
      ],
-     "rate": 4.8172,
+     "rate": 4.5731,
      "turn": 5
     },
     {
      "ci95": [
-      4.5767,
-      4.6645
+      4.366,
+      4.4536
      ],
-     "rate": 4.6206,
+     "rate": 4.4098,
      "turn": 6
     },
     {
      "ci95": [
-      4.6836,
-      4.7984
+      4.6507,
+      4.7683
      ],
-     "rate": 4.741,
+     "rate": 4.7095,
      "turn": 7
     },
     {
      "ci95": [
-      5.12,
-      5.271
+      5.3896,
+      5.5502
      ],
-     "rate": 5.1955,
+     "rate": 5.4699,
      "turn": 8
     },
     {
      "ci95": [
-      5.8311,
-      6.0339
+      6.8189,
+      7.0493
      ],
-     "rate": 5.9325,
+     "rate": 6.9341,
      "turn": 9
     },
     {
      "ci95": [
-      6.9689,
-      7.2395
+      8.9968,
+      9.3166
      ],
-     "rate": 7.1042,
+     "rate": 9.1567,
      "turn": 10
     }
    ]
@@ -492,74 +659,74 @@
     },
     {
      "ci95": [
-      0.0209,
-      0.0317
+      0.0212,
+      0.0322
      ],
-     "rate": 0.0263,
+     "rate": 0.0267,
      "turn": 2
     },
     {
      "ci95": [
-      0.0546,
-      0.0718
+      0.0485,
+      0.0647
      ],
-     "rate": 0.0632,
+     "rate": 0.0566,
      "turn": 3
     },
     {
      "ci95": [
-      0.0907,
-      0.1143
+      0.0809,
+      0.1025
      ],
-     "rate": 0.1025,
+     "rate": 0.0917,
      "turn": 4
     },
     {
      "ci95": [
-      0.1925,
-      0.2299
+      0.177,
+      0.2112
      ],
-     "rate": 0.2112,
+     "rate": 0.1941,
      "turn": 5
     },
     {
      "ci95": [
-      0.4507,
-      0.5143
+      0.4407,
+      0.5007
      ],
-     "rate": 0.4825,
+     "rate": 0.4707,
      "turn": 6
     },
     {
      "ci95": [
-      1.011,
-      1.1148
+      1.0233,
+      1.1239
      ],
-     "rate": 1.0629,
+     "rate": 1.0736,
      "turn": 7
     },
     {
      "ci95": [
-      2.0913,
-      2.2517
+      2.0937,
+      2.2521
      ],
-     "rate": 2.1715,
+     "rate": 2.1729,
      "turn": 8
     },
     {
      "ci95": [
-      3.7537,
-      3.9857
+      3.753,
+      3.9854
      ],
-     "rate": 3.8697,
+     "rate": 3.8692,
      "turn": 9
     },
     {
      "ci95": [
-      6.0302,
-      6.345
+      5.986,
+      6.3054
      ],
-     "rate": 6.1876,
+     "rate": 6.1457,
      "turn": 10
     }
    ],
@@ -574,74 +741,74 @@
     },
     {
      "ci95": [
-      0.0219,
-      0.0331
+      0.0206,
+      0.0316
      ],
-     "rate": 0.0275,
+     "rate": 0.0261,
      "turn": 2
     },
     {
      "ci95": [
-      0.0557,
-      0.0729
+      0.0462,
+      0.0618
      ],
-     "rate": 0.0643,
+     "rate": 0.054,
      "turn": 3
     },
     {
      "ci95": [
-      0.0912,
-      0.1148
+      0.0688,
+      0.0876
      ],
-     "rate": 0.103,
+     "rate": 0.0782,
      "turn": 4
     },
     {
      "ci95": [
-      0.1817,
-      0.2179
+      0.1125,
+      0.1365
      ],
-     "rate": 0.1998,
+     "rate": 0.1245,
      "turn": 5
     },
     {
      "ci95": [
-      0.4142,
-      0.4748
+      0.2416,
+      0.2788
      ],
-     "rate": 0.4445,
+     "rate": 0.2602,
      "turn": 6
     },
     {
      "ci95": [
-      0.9142,
-      1.0126
+      0.5864,
+      0.6494
      ],
-     "rate": 0.9634,
+     "rate": 0.6179,
      "turn": 7
     },
     {
      "ci95": [
-      1.9243,
-      2.0785
+      1.2901,
+      1.3923
      ],
-     "rate": 2.0014,
+     "rate": 1.3412,
      "turn": 8
     },
     {
      "ci95": [
-      3.5084,
-      3.7348
+      2.4399,
+      2.5903
      ],
-     "rate": 3.6216,
+     "rate": 2.5151,
      "turn": 9
     },
     {
      "ci95": [
-      5.6494,
-      5.962
+      4.0225,
+      4.2277
      ],
-     "rate": 5.8057,
+     "rate": 4.1251,
      "turn": 10
     }
    ]
@@ -682,50 +849,50 @@
     },
     {
      "ci95": [
-      0.0,
-      0.0004
+      0.0002,
+      0.001
      ],
-     "rate": 0.0,
+     "rate": 0.0004,
      "turn": 5
     },
     {
      "ci95": [
-      0.0013,
-      0.0031
+      0.0015,
+      0.0033
      ],
-     "rate": 0.002,
+     "rate": 0.0022,
      "turn": 6
     },
     {
      "ci95": [
-      0.0067,
-      0.0103
+      0.0063,
+      0.0097
      ],
-     "rate": 0.0083,
+     "rate": 0.0078,
      "turn": 7
     },
     {
      "ci95": [
-      0.0148,
-      0.0199
+      0.0133,
+      0.0181
      ],
-     "rate": 0.0172,
+     "rate": 0.0155,
      "turn": 8
     },
     {
      "ci95": [
-      0.0197,
-      0.0255
+      0.0166,
+      0.022
      ],
-     "rate": 0.0224,
+     "rate": 0.0191,
      "turn": 9
     },
     {
      "ci95": [
-      0.0217,
-      0.0278
+      0.0178,
+      0.0234
      ],
-     "rate": 0.0246,
+     "rate": 0.0204,
      "turn": 10
     }
    ],
@@ -772,42 +939,42 @@
     },
     {
      "ci95": [
-      0.0011,
-      0.0028
+      0.0001,
+      0.0009
      ],
-     "rate": 0.0018,
+     "rate": 0.0003,
      "turn": 6
     },
     {
      "ci95": [
-      0.0056,
-      0.0089
+      0.001,
+      0.0026
      ],
-     "rate": 0.0071,
+     "rate": 0.0016,
      "turn": 7
     },
     {
      "ci95": [
-      0.0129,
-      0.0177
+      0.002,
+      0.0042
      ],
-     "rate": 0.0151,
+     "rate": 0.0029,
      "turn": 8
     },
     {
      "ci95": [
-      0.0176,
-      0.0231
+      0.0029,
+      0.0054
      ],
-     "rate": 0.0202,
+     "rate": 0.004,
      "turn": 9
     },
     {
      "ci95": [
-      0.0193,
-      0.0251
+      0.0035,
+      0.0062
      ],
-     "rate": 0.022,
+     "rate": 0.0047,
      "turn": 10
     }
    ]
@@ -824,74 +991,74 @@
     },
     {
      "ci95": [
-      0.0204,
-      0.0312
+      0.0209,
+      0.0319
      ],
-     "rate": 0.0258,
+     "rate": 0.0264,
      "turn": 2
     },
     {
      "ci95": [
-      0.0593,
-      0.0761
+      0.0556,
+      0.072
      ],
-     "rate": 0.0677,
+     "rate": 0.0638,
      "turn": 3
     },
     {
      "ci95": [
-      0.1709,
-      0.1983
+      0.1683,
+      0.1949
      ],
-     "rate": 0.1846,
+     "rate": 0.1816,
      "turn": 4
     },
     {
      "ci95": [
-      0.5146,
-      0.5676
+      0.5197,
+      0.5729
      ],
-     "rate": 0.5411,
+     "rate": 0.5463,
      "turn": 5
     },
     {
      "ci95": [
-      1.2242,
-      1.3244
+      1.2374,
+      1.3382
      ],
-     "rate": 1.2743,
+     "rate": 1.2878,
      "turn": 6
     },
     {
      "ci95": [
-      2.513,
-      2.6844
+      2.4889,
+      2.6599
      ],
-     "rate": 2.5987,
+     "rate": 2.5744,
      "turn": 7
     },
     {
      "ci95": [
-      4.7085,
-      4.9821
+      4.5722,
+      4.84
      ],
-     "rate": 4.8453,
+     "rate": 4.7061,
      "turn": 8
     },
     {
      "ci95": [
-      8.0708,
-      8.4826
+      7.337,
+      7.718
      ],
-     "rate": 8.2767,
+     "rate": 7.5275,
      "turn": 9
     },
     {
      "ci95": [
-      12.8858,
-      13.4736
+      10.1109,
+      10.6141
      ],
-     "rate": 13.1797,
+     "rate": 10.3625,
      "turn": 10
     }
    ],
@@ -906,74 +1073,74 @@
     },
     {
      "ci95": [
-      0.0214,
-      0.0326
+      0.0206,
+      0.0316
      ],
-     "rate": 0.027,
+     "rate": 0.0261,
      "turn": 2
     },
     {
      "ci95": [
-      0.0603,
-      0.0773
+      0.0565,
+      0.0729
      ],
-     "rate": 0.0688,
+     "rate": 0.0647,
      "turn": 3
     },
     {
      "ci95": [
-      0.1661,
-      0.1933
+      0.156,
+      0.1802
      ],
-     "rate": 0.1797,
+     "rate": 0.1681,
      "turn": 4
     },
     {
      "ci95": [
-      0.4908,
-      0.5422
+      0.5005,
+      0.5489
      ],
-     "rate": 0.5165,
+     "rate": 0.5247,
      "turn": 5
     },
     {
      "ci95": [
-      1.1787,
-      1.2749
+      1.2362,
+      1.332
      ],
-     "rate": 1.2268,
+     "rate": 1.2841,
      "turn": 6
     },
     {
      "ci95": [
-      2.4019,
-      2.5665
+      2.6002,
+      2.769
      ],
-     "rate": 2.4842,
+     "rate": 2.6846,
      "turn": 7
     },
     {
      "ci95": [
-      4.4684,
-      4.7312
+      4.8785,
+      5.1461
      ],
-     "rate": 4.5998,
+     "rate": 5.0123,
      "turn": 8
     },
     {
      "ci95": [
-      7.6592,
-      8.0544
+      8.0313,
+      8.4165
      ],
-     "rate": 7.8568,
+     "rate": 8.2239,
      "turn": 9
     },
     {
      "ci95": [
-      12.2394,
-      12.806
+      11.3246,
+      11.8414
      ],
-     "rate": 12.5227,
+     "rate": 11.583,
      "turn": 10
     }
    ]
@@ -998,66 +1165,66 @@
     },
     {
      "ci95": [
-      0.0035,
-      0.0075
+      0.0025,
+      0.0065
      ],
-     "rate": 0.0055,
+     "rate": 0.0045,
      "turn": 3
     },
     {
      "ci95": [
-      0.0308,
-      0.0434
+      0.0268,
+      0.0384
      ],
-     "rate": 0.0371,
+     "rate": 0.0326,
      "turn": 4
     },
     {
      "ci95": [
-      0.1825,
-      0.2155
+      0.173,
+      0.205
      ],
-     "rate": 0.199,
+     "rate": 0.189,
      "turn": 5
     },
     {
      "ci95": [
-      0.5354,
-      0.6012
+      0.5178,
+      0.5826
      ],
-     "rate": 0.5683,
+     "rate": 0.5502,
      "turn": 6
     },
     {
      "ci95": [
-      1.1849,
-      1.2987
+      1.1225,
+      1.2343
      ],
-     "rate": 1.2418,
+     "rate": 1.1784,
      "turn": 7
     },
     {
      "ci95": [
-      2.1989,
-      2.3773
+      2.1195,
+      2.2967
      ],
-     "rate": 2.2881,
+     "rate": 2.2081,
      "turn": 8
     },
     {
      "ci95": [
-      3.7056,
-      3.9684
+      3.5667,
+      3.8269
      ],
-     "rate": 3.837,
+     "rate": 3.6968,
      "turn": 9
     },
     {
      "ci95": [
-      5.7765,
-      6.1413
+      5.5492,
+      5.9084
      ],
-     "rate": 5.9589,
+     "rate": 5.7288,
      "turn": 10
     }
    ],
@@ -1080,66 +1247,66 @@
     },
     {
      "ci95": [
-      0.0028,
-      0.0064
+      0.0043,
+      0.0079
      ],
-     "rate": 0.0046,
+     "rate": 0.0061,
      "turn": 3
     },
     {
      "ci95": [
-      0.0253,
-      0.0369
+      0.0315,
+      0.0419
      ],
-     "rate": 0.0311,
+     "rate": 0.0367,
      "turn": 4
     },
     {
      "ci95": [
-      0.1579,
-      0.1889
+      0.1808,
+      0.2102
      ],
-     "rate": 0.1734,
+     "rate": 0.1955,
      "turn": 5
     },
     {
      "ci95": [
-      0.4769,
-      0.5391
+      0.5238,
+      0.5832
      ],
-     "rate": 0.508,
+     "rate": 0.5535,
      "turn": 6
     },
     {
      "ci95": [
-      1.081,
-      1.1896
+      1.1441,
+      1.2487
      ],
-     "rate": 1.1353,
+     "rate": 1.1964,
      "turn": 7
     },
     {
      "ci95": [
-      2.016,
-      2.1864
+      2.1475,
+      2.3123
      ],
-     "rate": 2.1012,
+     "rate": 2.2299,
      "turn": 8
     },
     {
      "ci95": [
-      3.3913,
-      3.6431
+      3.6651,
+      3.9071
      ],
-     "rate": 3.5172,
+     "rate": 3.7861,
      "turn": 9
     },
     {
      "ci95": [
-      5.3075,
-      5.6597
+      5.8762,
+      6.2126
      ],
-     "rate": 5.4836,
+     "rate": 6.0444,
      "turn": 10
     }
    ]
@@ -1149,81 +1316,81 @@
     {
      "ci95": [
       0.0,
-      0.0006
+      0.0004
      ],
-     "rate": 0.0001,
+     "rate": 0.0,
      "turn": 1
     },
     {
      "ci95": [
-      0.0233,
-      0.0296
+      0.0243,
+      0.0307
      ],
-     "rate": 0.0263,
+     "rate": 0.0273,
      "turn": 2
     },
     {
      "ci95": [
-      0.2423,
-      0.2593
+      0.2375,
+      0.2543
      ],
-     "rate": 0.2507,
+     "rate": 0.2458,
      "turn": 3
     },
     {
      "ci95": [
-      0.6775,
-      0.6957
+      0.676,
+      0.6942
      ],
-     "rate": 0.6867,
+     "rate": 0.6852,
      "turn": 4
     },
     {
      "ci95": [
-      0.8737,
-      0.8864
+      0.8705,
+      0.8834
      ],
-     "rate": 0.8802,
+     "rate": 0.8771,
      "turn": 5
     },
     {
      "ci95": [
-      0.9551,
-      0.9629
+      0.9528,
+      0.9608
      ],
-     "rate": 0.9592,
+     "rate": 0.957,
      "turn": 6
     },
     {
      "ci95": [
-      0.9788,
-      0.9841
+      0.9798,
+      0.985
      ],
-     "rate": 0.9816,
+     "rate": 0.9826,
      "turn": 7
     },
     {
      "ci95": [
-      0.9907,
-      0.9941
+      0.9897,
+      0.9933
      ],
-     "rate": 0.9926,
+     "rate": 0.9917,
      "turn": 8
     },
     {
      "ci95": [
-      0.9943,
-      0.9969
+      0.9948,
+      0.9972
      ],
-     "rate": 0.9958,
+     "rate": 0.9962,
      "turn": 9
     },
     {
      "ci95": [
-      0.9962,
-      0.9982
+      0.9975,
+      0.9991
      ],
-     "rate": 0.9974,
+     "rate": 0.9985,
      "turn": 10
     }
    ],
@@ -1231,81 +1398,81 @@
     {
      "ci95": [
       0.0,
-      0.0006
+      0.0004
      ],
-     "rate": 0.0001,
+     "rate": 0.0,
      "turn": 1
     },
     {
      "ci95": [
-      0.0239,
-      0.0303
+      0.0399,
+      0.0479
      ],
-     "rate": 0.0269,
+     "rate": 0.0437,
      "turn": 2
     },
     {
      "ci95": [
-      0.2285,
-      0.2451
+      0.3084,
+      0.3267
      ],
-     "rate": 0.2367,
+     "rate": 0.3175,
      "turn": 3
     },
     {
      "ci95": [
-      0.6536,
-      0.6721
+      0.7198,
+      0.7372
      ],
-     "rate": 0.6629,
+     "rate": 0.7286,
      "turn": 4
     },
     {
      "ci95": [
-      0.854,
-      0.8675
+      0.8979,
+      0.9094
      ],
-     "rate": 0.8609,
+     "rate": 0.9038,
      "turn": 5
     },
     {
      "ci95": [
-      0.9435,
-      0.9522
+      0.9641,
+      0.971
      ],
-     "rate": 0.948,
+     "rate": 0.9677,
      "turn": 6
     },
     {
      "ci95": [
-      0.9757,
-      0.9814
+      0.9834,
+      0.988
      ],
-     "rate": 0.9787,
+     "rate": 0.9859,
      "turn": 7
     },
     {
      "ci95": [
-      0.988,
-      0.9919
+      0.9908,
+      0.9942
      ],
-     "rate": 0.9901,
+     "rate": 0.9927,
      "turn": 8
     },
     {
      "ci95": [
-      0.9931,
-      0.9959
+      0.9944,
+      0.997
      ],
-     "rate": 0.9947,
+     "rate": 0.9959,
      "turn": 9
     },
     {
      "ci95": [
-      0.9962,
-      0.9982
+      0.9972,
+      0.9989
      ],
-     "rate": 0.9974,
+     "rate": 0.9982,
      "turn": 10
     }
    ]
@@ -1378,18 +1545,18 @@
     },
     {
      "ci95": [
-      0.0467,
-      0.0553
+      0.044,
+      0.0524
      ],
-     "rate": 0.0508,
+     "rate": 0.048,
      "turn": 9
     },
     {
      "ci95": [
-      0.1778,
-      0.193
+      0.1739,
+      0.189
      ],
-     "rate": 0.1853,
+     "rate": 0.1813,
      "turn": 10
     }
    ],
@@ -1460,18 +1627,18 @@
     },
     {
      "ci95": [
-      0.0472,
-      0.0559
+      0.044,
+      0.0524
      ],
-     "rate": 0.0514,
+     "rate": 0.048,
      "turn": 9
     },
     {
      "ci95": [
-      0.1292,
-      0.1427
+      0.1737,
+      0.1888
      ],
-     "rate": 0.1358,
+     "rate": 0.1811,
      "turn": 10
     }
    ]
@@ -1488,74 +1655,74 @@
     },
     {
      "ci95": [
-      0.0467,
-      0.0553
+      0.044,
+      0.0524
      ],
-     "rate": 0.0508,
+     "rate": 0.048,
      "turn": 2
     },
     {
      "ci95": [
-      0.1778,
-      0.193
+      0.1739,
+      0.189
      ],
-     "rate": 0.1853,
+     "rate": 0.1813,
      "turn": 3
     },
     {
      "ci95": [
-      0.8006,
-      0.816
+      0.7984,
+      0.8139
      ],
-     "rate": 0.8084,
+     "rate": 0.8063,
      "turn": 4
     },
     {
      "ci95": [
-      0.8786,
-      0.8911
+      0.8768,
+      0.8893
      ],
-     "rate": 0.885,
+     "rate": 0.8832,
      "turn": 5
     },
     {
      "ci95": [
-      0.9259,
-      0.9358
+      0.9267,
+      0.9366
      ],
-     "rate": 0.931,
+     "rate": 0.9318,
      "turn": 6
     },
     {
      "ci95": [
-      0.9521,
-      0.9601
+      0.9573,
+      0.9649
      ],
-     "rate": 0.9563,
+     "rate": 0.9613,
      "turn": 7
     },
     {
      "ci95": [
-      0.9711,
-      0.9773
+      0.9755,
+      0.9812
      ],
-     "rate": 0.9744,
+     "rate": 0.9785,
      "turn": 8
     },
     {
      "ci95": [
-      0.9827,
-      0.9875
+      0.985,
+      0.9894
      ],
-     "rate": 0.9853,
+     "rate": 0.9874,
      "turn": 9
     },
     {
      "ci95": [
-      0.9898,
-      0.9934
+      0.9914,
+      0.9946
      ],
-     "rate": 0.9918,
+     "rate": 0.9932,
      "turn": 10
     }
    ],
@@ -1570,74 +1737,74 @@
     },
     {
      "ci95": [
-      0.0472,
-      0.0559
+      0.044,
+      0.0524
      ],
-     "rate": 0.0514,
+     "rate": 0.048,
      "turn": 2
     },
     {
      "ci95": [
-      0.1292,
-      0.1427
+      0.1737,
+      0.1888
      ],
-     "rate": 0.1358,
+     "rate": 0.1811,
      "turn": 3
     },
     {
      "ci95": [
-      0.7843,
-      0.8002
+      0.7982,
+      0.8137
      ],
-     "rate": 0.7924,
+     "rate": 0.8061,
      "turn": 4
     },
     {
      "ci95": [
-      0.8656,
-      0.8787
+      0.8769,
+      0.8894
      ],
-     "rate": 0.8723,
+     "rate": 0.8833,
      "turn": 5
     },
     {
      "ci95": [
-      0.9161,
-      0.9266
+      0.9273,
+      0.9372
      ],
-     "rate": 0.9215,
+     "rate": 0.9324,
      "turn": 6
     },
     {
      "ci95": [
-      0.9462,
-      0.9547
+      0.9568,
+      0.9644
      ],
-     "rate": 0.9506,
+     "rate": 0.9608,
      "turn": 7
     },
     {
      "ci95": [
-      0.9678,
-      0.9744
+      0.9759,
+      0.9815
      ],
-     "rate": 0.9713,
+     "rate": 0.9789,
      "turn": 8
     },
     {
      "ci95": [
-      0.9809,
-      0.9859
+      0.9859,
+      0.9901
      ],
-     "rate": 0.9836,
+     "rate": 0.9882,
      "turn": 9
     },
     {
      "ci95": [
-      0.9886,
-      0.9924
+      0.9916,
+      0.9948
      ],
-     "rate": 0.9907,
+     "rate": 0.9934,
      "turn": 10
     }
    ]
@@ -1654,74 +1821,74 @@
     },
     {
      "ci95": [
-      0.1429,
-      0.1569
+      0.1377,
+      0.1515
      ],
-     "rate": 0.1498,
+     "rate": 0.1445,
      "turn": 2
     },
     {
      "ci95": [
-      0.1875,
-      0.203
+      0.1816,
+      0.197
      ],
-     "rate": 0.1951,
+     "rate": 0.1892,
      "turn": 3
     },
     {
      "ci95": [
-      0.1923,
-      0.208
+      0.1875,
+      0.2031
      ],
-     "rate": 0.2,
+     "rate": 0.1952,
      "turn": 4
     },
     {
      "ci95": [
-      0.1627,
-      0.1774
+      0.1529,
+      0.1673
      ],
-     "rate": 0.1699,
+     "rate": 0.16,
      "turn": 5
     },
     {
      "ci95": [
-      0.1638,
-      0.1786
+      0.1575,
+      0.172
      ],
-     "rate": 0.1711,
+     "rate": 0.1646,
      "turn": 6
     },
     {
      "ci95": [
-      0.154,
-      0.1684
+      0.1468,
+      0.1609
      ],
-     "rate": 0.1611,
+     "rate": 0.1537,
      "turn": 7
     },
     {
      "ci95": [
-      0.1518,
-      0.1661
+      0.1475,
+      0.1617
      ],
-     "rate": 0.1588,
+     "rate": 0.1545,
      "turn": 8
     },
     {
      "ci95": [
-      0.1566,
-      0.1711
+      0.1517,
+      0.166
      ],
-     "rate": 0.1637,
+     "rate": 0.1587,
      "turn": 9
     },
     {
      "ci95": [
-      0.1689,
-      0.1838
+      0.1649,
+      0.1797
      ],
-     "rate": 0.1762,
+     "rate": 0.1722,
      "turn": 10
     }
    ],
@@ -1736,74 +1903,74 @@
     },
     {
      "ci95": [
-      0.1112,
-      0.1239
+      0.1377,
+      0.1515
      ],
-     "rate": 0.1174,
+     "rate": 0.1445,
      "turn": 2
     },
     {
      "ci95": [
-      0.1389,
-      0.1528
+      0.1815,
+      0.1969
      ],
-     "rate": 0.1457,
+     "rate": 0.1891,
      "turn": 3
     },
     {
      "ci95": [
-      0.144,
-      0.158
+      0.1879,
+      0.2035
      ],
-     "rate": 0.1509,
+     "rate": 0.1956,
      "turn": 4
     },
     {
      "ci95": [
-      0.1235,
-      0.1366
+      0.1532,
+      0.1676
      ],
-     "rate": 0.1299,
+     "rate": 0.1603,
      "turn": 5
     },
     {
      "ci95": [
-      0.1221,
-      0.1352
+      0.1583,
+      0.1729
      ],
-     "rate": 0.1285,
+     "rate": 0.1655,
      "turn": 6
     },
     {
      "ci95": [
-      0.1128,
-      0.1255
+      0.1475,
+      0.1617
      ],
-     "rate": 0.119,
+     "rate": 0.1545,
      "turn": 7
     },
     {
      "ci95": [
-      0.1092,
-      0.1217
+      0.1487,
+      0.1629
      ],
-     "rate": 0.1153,
+     "rate": 0.1557,
      "turn": 8
     },
     {
      "ci95": [
-      0.1126,
-      0.1253
+      0.1575,
+      0.172
      ],
-     "rate": 0.1188,
+     "rate": 0.1646,
      "turn": 9
     },
     {
      "ci95": [
-      0.1166,
-      0.1295
+      0.1775,
+      0.1927
      ],
-     "rate": 0.1229,
+     "rate": 0.185,
      "turn": 10
     }
    ]
@@ -1836,58 +2003,58 @@
     },
     {
      "ci95": [
-      0.0004,
-      0.0032
+      -0.0001,
+      0.0019
      ],
-     "rate": 0.0018,
+     "rate": 0.0009,
      "turn": 4
     },
     {
      "ci95": [
-      0.0112,
-      0.02
+      0.0094,
+      0.0176
      ],
-     "rate": 0.0156,
+     "rate": 0.0135,
      "turn": 5
     },
     {
      "ci95": [
-      0.0645,
-      0.0837
+      0.0611,
+      0.0799
      ],
-     "rate": 0.0741,
+     "rate": 0.0705,
      "turn": 6
     },
     {
      "ci95": [
-      0.1684,
-      0.1988
+      0.169,
+      0.1994
      ],
-     "rate": 0.1836,
+     "rate": 0.1842,
      "turn": 7
     },
     {
      "ci95": [
-      0.328,
-      0.3698
+      0.3316,
+      0.3728
      ],
-     "rate": 0.3489,
+     "rate": 0.3522,
      "turn": 8
     },
     {
      "ci95": [
-      0.5264,
-      0.5788
+      0.5347,
+      0.5867
      ],
-     "rate": 0.5526,
+     "rate": 0.5607,
      "turn": 9
     },
     {
      "ci95": [
-      0.7478,
-      0.811
+      0.7445,
+      0.8065
      ],
-     "rate": 0.7794,
+     "rate": 0.7755,
      "turn": 10
     }
    ],
@@ -1918,58 +2085,58 @@
     },
     {
      "ci95": [
-      0.0002,
-      0.0028
+      0.0,
+      0.0
      ],
-     "rate": 0.0015,
+     "rate": 0.0,
      "turn": 4
     },
     {
      "ci95": [
-      0.01,
-      0.0182
+      0.0041,
+      0.0097
      ],
-     "rate": 0.0141,
+     "rate": 0.0069,
      "turn": 5
     },
     {
      "ci95": [
-      0.0595,
-      0.0779
+      0.0516,
+      0.0684
      ],
-     "rate": 0.0687,
+     "rate": 0.06,
      "turn": 6
     },
     {
      "ci95": [
-      0.1535,
-      0.1825
+      0.173,
+      0.2038
      ],
-     "rate": 0.168,
+     "rate": 0.1884,
      "turn": 7
     },
     {
      "ci95": [
-      0.3073,
-      0.3473
+      0.3808,
+      0.4262
      ],
-     "rate": 0.3273,
+     "rate": 0.4035,
      "turn": 8
     },
     {
      "ci95": [
-      0.4922,
-      0.5428
+      0.6613,
+      0.7235
      ],
-     "rate": 0.5175,
+     "rate": 0.6924,
      "turn": 9
     },
     {
      "ci95": [
-      0.703,
-      0.764
+      1.0149,
+      1.0947
      ],
-     "rate": 0.7335,
+     "rate": 1.0548,
      "turn": 10
     }
    ]
@@ -1994,66 +2161,66 @@
     },
     {
      "ci95": [
-      0.0078,
-      0.013
+      0.0092,
+      0.0144
      ],
-     "rate": 0.0104,
+     "rate": 0.0118,
      "turn": 3
     },
     {
      "ci95": [
-      0.1965,
-      0.2229
+      0.1977,
+      0.2239
      ],
-     "rate": 0.2097,
+     "rate": 0.2108,
      "turn": 4
     },
     {
      "ci95": [
-      1.0147,
-      1.0817
+      1.0046,
+      1.0716
      ],
-     "rate": 1.0482,
+     "rate": 1.0381,
      "turn": 5
     },
     {
      "ci95": [
-      2.694,
-      2.8172
+      2.673,
+      2.7952
      ],
-     "rate": 2.7556,
+     "rate": 2.7341,
      "turn": 6
     },
     {
      "ci95": [
-      5.2841,
-      5.4719
+      5.2471,
+      5.4335
      ],
-     "rate": 5.378,
+     "rate": 5.3403,
      "turn": 7
     },
     {
      "ci95": [
-      8.7114,
-      8.9666
+      8.6994,
+      8.952
      ],
-     "rate": 8.839,
+     "rate": 8.8257,
      "turn": 8
     },
     {
      "ci95": [
-      12.9075,
-      13.2275
+      12.8909,
+      13.2069
      ],
-     "rate": 13.0675,
+     "rate": 13.0489,
      "turn": 9
     },
     {
      "ci95": [
-      17.6587,
-      18.0375
+      17.6225,
+      17.9961
      ],
-     "rate": 17.8481,
+     "rate": 17.8093,
      "turn": 10
     }
    ],
@@ -2076,66 +2243,66 @@
     },
     {
      "ci95": [
-      0.0076,
-      0.0128
+      0.0114,
+      0.017
      ],
-     "rate": 0.0102,
+     "rate": 0.0142,
      "turn": 3
     },
     {
      "ci95": [
-      0.1836,
-      0.209
+      0.2281,
+      0.2535
      ],
-     "rate": 0.1963,
+     "rate": 0.2408,
      "turn": 4
     },
     {
      "ci95": [
-      0.9708,
-      1.0346
+      1.0514,
+      1.1136
      ],
-     "rate": 1.0027,
+     "rate": 1.0825,
      "turn": 5
     },
     {
      "ci95": [
-      2.5914,
-      2.7066
+      2.7203,
+      2.8349
      ],
-     "rate": 2.649,
+     "rate": 2.7776,
      "turn": 6
     },
     {
      "ci95": [
-      5.0247,
-      5.1959
+      5.2545,
+      5.4333
      ],
-     "rate": 5.1103,
+     "rate": 5.3439,
      "turn": 7
     },
     {
      "ci95": [
-      8.1667,
-      8.3943
+      8.6919,
+      8.9379
      ],
-     "rate": 8.2805,
+     "rate": 8.8149,
      "turn": 8
     },
     {
      "ci95": [
-      11.8565,
-      12.1377
+      12.9268,
+      13.2382
      ],
-     "rate": 11.9971,
+     "rate": 13.0825,
      "turn": 9
     },
     {
      "ci95": [
-      15.9957,
-      16.3261
+      17.7569,
+      18.1289
      ],
-     "rate": 16.1609,
+     "rate": 17.9429,
      "turn": 10
     }
    ]
@@ -2152,74 +2319,74 @@
     },
     {
      "ci95": [
-      0.0028,
-      0.0054
+      0.0023,
+      0.0047
      ],
-     "rate": 0.0041,
+     "rate": 0.0035,
      "turn": 2
     },
     {
      "ci95": [
-      0.0236,
-      0.0308
+      0.0241,
+      0.0313
      ],
-     "rate": 0.0272,
+     "rate": 0.0277,
      "turn": 3
     },
     {
      "ci95": [
-      0.2028,
-      0.2216
+      0.2048,
+      0.2236
      ],
-     "rate": 0.2122,
+     "rate": 0.2142,
      "turn": 4
     },
     {
      "ci95": [
-      0.6292,
-      0.6622
+      0.6277,
+      0.6609
      ],
-     "rate": 0.6457,
+     "rate": 0.6443,
      "turn": 5
     },
     {
      "ci95": [
-      1.2825,
-      1.3283
+      1.2864,
+      1.3322
      ],
-     "rate": 1.3054,
+     "rate": 1.3093,
      "turn": 6
     },
     {
      "ci95": [
-      2.0837,
-      2.1393
+      2.093,
+      2.1484
      ],
-     "rate": 2.1115,
+     "rate": 2.1207,
      "turn": 7
     },
     {
      "ci95": [
-      2.9654,
-      3.0284
+      2.986,
+      3.0482
      ],
-     "rate": 2.9969,
+     "rate": 3.0171,
      "turn": 8
     },
     {
      "ci95": [
-      3.8948,
-      3.9632
+      3.9225,
+      3.9895
      ],
-     "rate": 3.929,
+     "rate": 3.956,
      "turn": 9
     },
     {
      "ci95": [
-      4.8528,
-      4.9248
+      4.8854,
+      4.9558
      ],
-     "rate": 4.8888,
+     "rate": 4.9206,
      "turn": 10
     }
    ],
@@ -2234,74 +2401,74 @@
     },
     {
      "ci95": [
-      0.0028,
-      0.0054
+      0.0,
+      0.0
      ],
-     "rate": 0.0041,
+     "rate": 0.0,
      "turn": 2
     },
     {
      "ci95": [
-      0.02,
-      0.027
+      0.0088,
+      0.0128
      ],
-     "rate": 0.0235,
+     "rate": 0.0108,
      "turn": 3
     },
     {
      "ci95": [
-      0.1933,
-      0.2115
+      0.15,
+      0.1654
      ],
-     "rate": 0.2024,
+     "rate": 0.1577,
      "turn": 4
     },
     {
      "ci95": [
-      0.6091,
-      0.6417
+      0.5731,
+      0.6027
      ],
-     "rate": 0.6254,
+     "rate": 0.5879,
      "turn": 5
     },
     {
      "ci95": [
-      1.2608,
-      1.3062
+      1.2408,
+      1.2826
      ],
-     "rate": 1.2835,
+     "rate": 1.2617,
      "turn": 6
     },
     {
      "ci95": [
-      2.0628,
-      2.1178
+      2.0439,
+      2.0953
      ],
-     "rate": 2.0903,
+     "rate": 2.0696,
      "turn": 7
     },
     {
      "ci95": [
-      2.9462,
-      3.0086
+      2.9318,
+      2.99
      ],
-     "rate": 2.9774,
+     "rate": 2.9609,
      "turn": 8
     },
     {
      "ci95": [
-      3.8773,
-      3.9449
+      3.8652,
+      3.9284
      ],
-     "rate": 3.9111,
+     "rate": 3.8968,
      "turn": 9
     },
     {
      "ci95": [
-      4.8378,
-      4.9088
+      4.8255,
+      4.8923
      ],
-     "rate": 4.8733,
+     "rate": 4.8589,
      "turn": 10
     }
    ]
@@ -2318,74 +2485,74 @@
     },
     {
      "ci95": [
-      0.0028,
-      0.0054
+      0.0023,
+      0.0047
      ],
-     "rate": 0.0041,
+     "rate": 0.0035,
      "turn": 2
     },
     {
      "ci95": [
-      0.0189,
-      0.0259
+      0.0176,
+      0.024
      ],
-     "rate": 0.0224,
+     "rate": 0.0208,
      "turn": 3
     },
     {
      "ci95": [
-      0.1105,
-      0.1265
+      0.1062,
+      0.1218
      ],
-     "rate": 0.1185,
+     "rate": 0.114,
      "turn": 4
     },
     {
      "ci95": [
-      0.2422,
-      0.2696
+      0.2413,
+      0.2683
      ],
-     "rate": 0.2559,
+     "rate": 0.2548,
      "turn": 5
     },
     {
      "ci95": [
-      0.4151,
-      0.4537
+      0.426,
+      0.4646
      ],
-     "rate": 0.4344,
+     "rate": 0.4453,
      "turn": 6
     },
     {
      "ci95": [
-      0.6192,
-      0.6676
+      0.6451,
+      0.6945
      ],
-     "rate": 0.6434,
+     "rate": 0.6698,
      "turn": 7
     },
     {
      "ci95": [
-      0.8522,
-      0.9096
+      0.8797,
+      0.9387
      ],
-     "rate": 0.8809,
+     "rate": 0.9092,
      "turn": 8
     },
     {
      "ci95": [
-      1.0848,
-      1.1496
+      1.1146,
+      1.1816
      ],
-     "rate": 1.1172,
+     "rate": 1.1481,
      "turn": 9
     },
     {
      "ci95": [
-      1.3071,
-      1.3785
+      1.3355,
+      1.4095
      ],
-     "rate": 1.3428,
+     "rate": 1.3725,
      "turn": 10
     }
    ],
@@ -2400,74 +2567,74 @@
     },
     {
      "ci95": [
-      0.0028,
-      0.0054
+      0.0,
+      0.0
      ],
-     "rate": 0.0041,
+     "rate": 0.0,
      "turn": 2
     },
     {
      "ci95": [
-      0.0154,
-      0.022
+      0.0034,
+      0.0066
      ],
-     "rate": 0.0187,
+     "rate": 0.005,
      "turn": 3
     },
     {
      "ci95": [
-      0.1067,
-      0.1223
+      0.0586,
+      0.0702
      ],
-     "rate": 0.1145,
+     "rate": 0.0644,
      "turn": 4
     },
     {
      "ci95": [
-      0.2387,
-      0.2659
+      0.2006,
+      0.224
      ],
-     "rate": 0.2523,
+     "rate": 0.2123,
      "turn": 5
     },
     {
      "ci95": [
-      0.4372,
-      0.476
+      0.4089,
+      0.4441
      ],
-     "rate": 0.4566,
+     "rate": 0.4265,
      "turn": 6
     },
     {
      "ci95": [
-      0.6927,
-      0.7427
+      0.6579,
+      0.7045
      ],
-     "rate": 0.7177,
+     "rate": 0.6812,
      "turn": 7
     },
     {
      "ci95": [
-      1.0007,
-      1.0611
+      0.936,
+      0.9922
      ],
-     "rate": 1.0309,
+     "rate": 0.9641,
      "turn": 8
     },
     {
      "ci95": [
-      1.3288,
-      1.3986
+      1.2283,
+      1.2931
      ],
-     "rate": 1.3637,
+     "rate": 1.2607,
      "turn": 9
     },
     {
      "ci95": [
-      1.6604,
-      1.7386
+      1.5332,
+      1.606
      ],
-     "rate": 1.6995,
+     "rate": 1.5696,
      "turn": 10
     }
    ]
@@ -2476,164 +2643,164 @@
    "branch": [
     {
      "ci95": [
-      0.0773,
-      0.0883
+      0.0821,
+      0.0933
      ],
-     "rate": 0.0828,
+     "rate": 0.0877,
      "turn": 1
     },
     {
      "ci95": [
-      1.0192,
-      1.0702
+      1.0374,
+      1.0888
      ],
-     "rate": 1.0447,
+     "rate": 1.0631,
      "turn": 2
     },
     {
      "ci95": [
-      2.4703,
-      2.5505
+      2.442,
+      2.5224
      ],
-     "rate": 2.5104,
+     "rate": 2.4822,
      "turn": 3
     },
     {
      "ci95": [
-      5.1446,
-      5.2504
+      5.1073,
+      5.2139
      ],
-     "rate": 5.1975,
+     "rate": 5.1606,
      "turn": 4
     },
     {
      "ci95": [
-      7.5535,
-      7.7063
+      7.4896,
+      7.6412
      ],
-     "rate": 7.6299,
+     "rate": 7.5654,
      "turn": 5
     },
     {
      "ci95": [
-      10.7191,
-      10.9311
+      10.6164,
+      10.826
      ],
-     "rate": 10.8251,
+     "rate": 10.7212,
      "turn": 6
     },
     {
      "ci95": [
-      14.8543,
-      15.1531
+      14.7246,
+      15.0162
      ],
-     "rate": 15.0037,
+     "rate": 14.8704,
      "turn": 7
     },
     {
      "ci95": [
-      20.3944,
-      20.8296
+      20.2361,
+      20.6589
      ],
-     "rate": 20.612,
+     "rate": 20.4475,
      "turn": 8
     },
     {
      "ci95": [
-      27.7465,
-      28.4023
+      27.2871,
+      27.9191
      ],
-     "rate": 28.0744,
+     "rate": 27.6031,
      "turn": 9
     },
     {
      "ci95": [
-      37.2532,
-      38.2592
+      36.5344,
+      37.4914
      ],
-     "rate": 37.7562,
+     "rate": 37.0129,
      "turn": 10
     }
    ],
    "champion": [
     {
      "ci95": [
-      0.0807,
-      0.0919
+      0.1816,
+      0.2008
      ],
-     "rate": 0.0863,
+     "rate": 0.1912,
      "turn": 1
     },
     {
      "ci95": [
-      1.0424,
-      1.0938
+      1.3001,
+      1.3541
      ],
-     "rate": 1.0681,
+     "rate": 1.3271,
      "turn": 2
     },
     {
      "ci95": [
-      2.3532,
-      2.434
+      2.7657,
+      2.8453
      ],
-     "rate": 2.3936,
+     "rate": 2.8055,
      "turn": 3
     },
     {
      "ci95": [
-      5.0448,
-      5.1514
+      5.2895,
+      5.3891
      ],
-     "rate": 5.0981,
+     "rate": 5.3393,
      "turn": 4
     },
     {
      "ci95": [
-      7.3762,
-      7.5284
+      7.8301,
+      7.9723
      ],
-     "rate": 7.4523,
+     "rate": 7.9012,
      "turn": 5
     },
     {
      "ci95": [
-      10.4807,
-      10.6877
+      11.0808,
+      11.2788
      ],
-     "rate": 10.5842,
+     "rate": 11.1798,
      "turn": 6
     },
     {
      "ci95": [
-      14.3354,
-      14.6178
+      15.0784,
+      15.353
      ],
-     "rate": 14.4766,
+     "rate": 15.2157,
      "turn": 7
     },
     {
      "ci95": [
-      19.2675,
-      19.6687
+      20.318,
+      20.72
      ],
-     "rate": 19.4681,
+     "rate": 20.519,
      "turn": 8
     },
     {
      "ci95": [
-      25.5695,
-      26.1675
+      26.9618,
+      27.5798
      ],
-     "rate": 25.8685,
+     "rate": 27.2708,
      "turn": 9
     },
     {
      "ci95": [
-      33.6609,
-      34.5755
+      36.0794,
+      37.0542
      ],
-     "rate": 34.1182,
+     "rate": 36.5668,
      "turn": 10
     }
    ]
@@ -2650,74 +2817,74 @@
     },
     {
      "ci95": [
-      0.0773,
-      0.0883
+      0.0821,
+      0.0933
      ],
-     "rate": 0.0828,
+     "rate": 0.0877,
      "turn": 2
     },
     {
      "ci95": [
-      1.0302,
-      1.0818
+      1.0462,
+      1.0982
      ],
-     "rate": 1.056,
+     "rate": 1.0722,
      "turn": 3
     },
     {
      "ci95": [
-      2.4912,
-      2.5724
+      2.4581,
+      2.5391
      ],
-     "rate": 2.5318,
+     "rate": 2.4986,
      "turn": 4
     },
     {
      "ci95": [
-      5.2255,
-      5.3345
+      5.1819,
+      5.2909
      ],
-     "rate": 5.28,
+     "rate": 5.2364,
      "turn": 5
     },
     {
      "ci95": [
-      7.7258,
-      7.8842
+      7.656,
+      7.8128
      ],
-     "rate": 7.805,
+     "rate": 7.7344,
      "turn": 6
     },
     {
      "ci95": [
-      11.0391,
-      11.2609
+      10.9089,
+      11.1267
      ],
-     "rate": 11.15,
+     "rate": 11.0178,
      "turn": 7
     },
     {
      "ci95": [
-      15.3853,
-      15.6995
+      15.1851,
+      15.4791
      ],
-     "rate": 15.5424,
+     "rate": 15.3321,
      "turn": 8
     },
     {
      "ci95": [
-      21.2398,
-      21.6944
+      20.5012,
+      20.8686
      ],
-     "rate": 21.4671,
+     "rate": 20.6849,
      "turn": 9
     },
     {
      "ci95": [
-      28.9969,
-      29.6719
+      25.8455,
+      26.2427
      ],
-     "rate": 29.3344,
+     "rate": 26.0441,
      "turn": 10
     }
    ],
@@ -2732,74 +2899,74 @@
     },
     {
      "ci95": [
-      0.0807,
-      0.0919
+      0.1816,
+      0.2008
      ],
-     "rate": 0.0863,
+     "rate": 0.1912,
      "turn": 2
     },
     {
      "ci95": [
-      1.053,
-      1.105
+      1.3088,
+      1.3632
      ],
-     "rate": 1.079,
+     "rate": 1.336,
      "turn": 3
     },
     {
      "ci95": [
-      2.371,
-      2.4526
+      2.7797,
+      2.8595
      ],
-     "rate": 2.4118,
+     "rate": 2.8196,
      "turn": 4
     },
     {
      "ci95": [
-      5.1225,
-      5.2321
+      5.3591,
+      5.4605
      ],
-     "rate": 5.1773,
+     "rate": 5.4098,
      "turn": 5
     },
     {
      "ci95": [
-      7.5452,
-      7.7024
+      7.9944,
+      8.1404
      ],
-     "rate": 7.6238,
+     "rate": 8.0674,
      "turn": 6
     },
     {
      "ci95": [
-      10.7963,
-      11.0125
+      11.3884,
+      11.5946
      ],
-     "rate": 10.9044,
+     "rate": 11.4915,
      "turn": 7
     },
     {
      "ci95": [
-      14.8491,
-      15.1459
+      15.6027,
+      15.8833
      ],
-     "rate": 14.9975,
+     "rate": 15.743,
      "turn": 8
     },
     {
      "ci95": [
-      20.0863,
-      20.5061
+      20.7482,
+      21.1028
      ],
-     "rate": 20.2962,
+     "rate": 20.9255,
      "turn": 9
     },
     {
      "ci95": [
-      26.8085,
-      27.4271
+      25.7762,
+      26.1662
      ],
-     "rate": 27.1178,
+     "rate": 25.9712,
      "turn": 10
     }
    ]
@@ -3006,50 +3173,50 @@
     },
     {
      "ci95": [
-      0.0,
-      0.0004
+      0.0002,
+      0.001
      ],
-     "rate": 0.0,
+     "rate": 0.0004,
      "turn": 5
     },
     {
      "ci95": [
-      0.001,
-      0.0026
+      0.0011,
+      0.0028
      ],
-     "rate": 0.0016,
+     "rate": 0.0018,
      "turn": 6
     },
     {
      "ci95": [
-      0.0048,
-      0.0078
+      0.0039,
+      0.0067
      ],
-     "rate": 0.0061,
+     "rate": 0.0051,
      "turn": 7
     },
     {
      "ci95": [
-      0.0098,
-      0.014
+      0.0087,
+      0.0127
      ],
-     "rate": 0.0117,
+     "rate": 0.0105,
      "turn": 8
     },
     {
      "ci95": [
-      0.0132,
-      0.018
+      0.0111,
+      0.0155
      ],
-     "rate": 0.0154,
+     "rate": 0.0131,
      "turn": 9
     },
     {
      "ci95": [
-      0.0146,
-      0.0196
+      0.0118,
+      0.0164
      ],
-     "rate": 0.0169,
+     "rate": 0.0139,
      "turn": 10
     }
    ],
@@ -3096,42 +3263,42 @@
     },
     {
      "ci95": [
-      0.0009,
-      0.0025
+      0.0,
+      0.0004
      ],
-     "rate": 0.0015,
+     "rate": 0.0,
      "turn": 6
     },
     {
      "ci95": [
-      0.0041,
-      0.0069
+      0.0,
+      0.0004
      ],
-     "rate": 0.0053,
+     "rate": 0.0,
      "turn": 7
     },
     {
      "ci95": [
-      0.0082,
-      0.0121
+      0.0,
+      0.0004
      ],
-     "rate": 0.01,
+     "rate": 0.0,
      "turn": 8
     },
     {
      "ci95": [
-      0.0117,
-      0.0163
+      0.0,
+      0.0004
      ],
-     "rate": 0.0138,
+     "rate": 0.0,
      "turn": 9
     },
     {
      "ci95": [
-      0.0129,
-      0.0177
+      0.0,
+      0.0004
      ],
-     "rate": 0.0151,
+     "rate": 0.0,
      "turn": 10
     }
    ]
@@ -3172,50 +3339,50 @@
     },
     {
      "ci95": [
-      0.0004,
-      0.0016
+      0.0007,
+      0.0021
      ],
-     "rate": 0.0008,
+     "rate": 0.0012,
      "turn": 5
     },
     {
      "ci95": [
-      0.0257,
-      0.0323
+      0.0234,
+      0.0297
      ],
-     "rate": 0.0288,
+     "rate": 0.0264,
      "turn": 6
     },
     {
      "ci95": [
-      0.2095,
-      0.2257
+      0.204,
+      0.22
      ],
-     "rate": 0.2175,
+     "rate": 0.2119,
      "turn": 7
     },
     {
      "ci95": [
-      0.5933,
-      0.6124
+      0.5884,
+      0.6076
      ],
-     "rate": 0.6029,
+     "rate": 0.598,
      "turn": 8
     },
     {
      "ci95": [
-      0.8641,
-      0.8772
+      0.856,
+      0.8695
      ],
-     "rate": 0.8708,
+     "rate": 0.8629,
      "turn": 9
     },
     {
      "ci95": [
-      0.9586,
-      0.966
+      0.9577,
+      0.9652
      ],
-     "rate": 0.9625,
+     "rate": 0.9616,
      "turn": 10
     }
    ],
@@ -3254,50 +3421,50 @@
     },
     {
      "ci95": [
-      0.0006,
-      0.002
+      0.0002,
+      0.0012
      ],
-     "rate": 0.0011,
+     "rate": 0.0005,
      "turn": 5
     },
     {
      "ci95": [
-      0.0231,
-      0.0293
+      0.0186,
+      0.0243
      ],
-     "rate": 0.026,
+     "rate": 0.0213,
      "turn": 6
     },
     {
      "ci95": [
-      0.1972,
-      0.213
+      0.2419,
+      0.2589
      ],
-     "rate": 0.205,
+     "rate": 0.2503,
      "turn": 7
     },
     {
      "ci95": [
-      0.5665,
-      0.5859
+      0.6503,
+      0.6688
      ],
-     "rate": 0.5762,
+     "rate": 0.6596,
      "turn": 8
     },
     {
      "ci95": [
-      0.8485,
-      0.8623
+      0.8962,
+      0.9079
      ],
-     "rate": 0.8555,
+     "rate": 0.9022,
      "turn": 9
     },
     {
      "ci95": [
-      0.9506,
-      0.9587
+      0.9713,
+      0.9775
      ],
-     "rate": 0.9548,
+     "rate": 0.9746,
      "turn": 10
     }
    ]
@@ -3346,42 +3513,42 @@
     },
     {
      "ci95": [
-      0.0238,
-      0.0302
+      0.0214,
+      0.0274
      ],
-     "rate": 0.0268,
+     "rate": 0.0242,
      "turn": 6
     },
     {
      "ci95": [
-      0.2013,
-      0.2173
+      0.1963,
+      0.2121
      ],
-     "rate": 0.2092,
+     "rate": 0.2041,
      "turn": 7
     },
     {
      "ci95": [
-      0.576,
-      0.5953
+      0.5728,
+      0.5921
      ],
-     "rate": 0.5857,
+     "rate": 0.5825,
      "turn": 8
     },
     {
      "ci95": [
-      0.8412,
-      0.8553
+      0.8366,
+      0.8508
      ],
-     "rate": 0.8484,
+     "rate": 0.8438,
      "turn": 9
     },
     {
      "ci95": [
-      0.933,
-      0.9425
+      0.9364,
+      0.9456
      ],
-     "rate": 0.9379,
+     "rate": 0.9412,
      "turn": 10
     }
    ],
@@ -3420,50 +3587,50 @@
     },
     {
      "ci95": [
-      0.0006,
-      0.002
+      0.0002,
+      0.0012
      ],
-     "rate": 0.0011,
+     "rate": 0.0005,
      "turn": 5
     },
     {
      "ci95": [
-      0.0214,
-      0.0274
+      0.0184,
+      0.024
      ],
-     "rate": 0.0242,
+     "rate": 0.021,
      "turn": 6
     },
     {
      "ci95": [
-      0.1902,
-      0.2058
+      0.2403,
+      0.2573
      ],
-     "rate": 0.1979,
+     "rate": 0.2487,
      "turn": 7
     },
     {
      "ci95": [
-      0.5514,
-      0.5708
+      0.6473,
+      0.6659
      ],
-     "rate": 0.5611,
+     "rate": 0.6567,
      "turn": 8
     },
     {
      "ci95": [
-      0.8279,
-      0.8424
+      0.8921,
+      0.904
      ],
-     "rate": 0.8353,
+     "rate": 0.8982,
      "turn": 9
     },
     {
      "ci95": [
-      0.9277,
-      0.9375
+      0.9664,
+      0.9731
      ],
-     "rate": 0.9328,
+     "rate": 0.9699,
      "turn": 10
     }
    ]
@@ -3520,34 +3687,34 @@
     },
     {
      "ci95": [
-      0.0015,
-      0.0033
+      0.0019,
+      0.0039
      ],
-     "rate": 0.0022,
+     "rate": 0.0027,
      "turn": 7
     },
     {
      "ci95": [
-      0.0042,
-      0.0072
+      0.0038,
+      0.0066
      ],
-     "rate": 0.0055,
+     "rate": 0.005,
      "turn": 8
     },
     {
      "ci95": [
-      0.0055,
-      0.0088
+      0.0047,
+      0.0077
      ],
-     "rate": 0.007,
+     "rate": 0.006,
      "turn": 9
     },
     {
      "ci95": [
-      0.0062,
-      0.0096
+      0.0051,
+      0.0083
      ],
-     "rate": 0.0077,
+     "rate": 0.0065,
      "turn": 10
     }
    ],
@@ -3602,34 +3769,34 @@
     },
     {
      "ci95": [
-      0.0011,
-      0.0028
+      0.001,
+      0.0026
      ],
-     "rate": 0.0018,
+     "rate": 0.0016,
      "turn": 7
     },
     {
      "ci95": [
-      0.0039,
-      0.0067
+      0.002,
+      0.0042
      ],
-     "rate": 0.0051,
+     "rate": 0.0029,
      "turn": 8
     },
     {
      "ci95": [
-      0.005,
-      0.0082
+      0.0029,
+      0.0054
      ],
-     "rate": 0.0064,
+     "rate": 0.004,
      "turn": 9
     },
     {
      "ci95": [
-      0.0055,
-      0.0087
+      0.0035,
+      0.0062
      ],
-     "rate": 0.0069,
+     "rate": 0.0047,
      "turn": 10
     }
    ]
@@ -3654,66 +3821,66 @@
     },
     {
      "ci95": [
-      0.0021,
-      0.0055
+      0.0017,
+      0.0049
      ],
-     "rate": 0.0038,
+     "rate": 0.0033,
      "turn": 3
     },
     {
      "ci95": [
-      0.0123,
-      0.0197
+      0.0096,
+      0.016
      ],
-     "rate": 0.016,
+     "rate": 0.0128,
      "turn": 4
     },
     {
      "ci95": [
-      0.055,
-      0.0722
+      0.0557,
+      0.0721
      ],
-     "rate": 0.0636,
+     "rate": 0.0639,
      "turn": 5
     },
     {
      "ci95": [
-      0.1293,
-      0.1571
+      0.1283,
+      0.1545
      ],
-     "rate": 0.1432,
+     "rate": 0.1414,
      "turn": 6
     },
     {
      "ci95": [
-      0.2574,
-      0.2988
+      0.235,
+      0.2742
      ],
-     "rate": 0.2781,
+     "rate": 0.2546,
      "turn": 7
     },
     {
      "ci95": [
-      0.439,
-      0.4986
+      0.3534,
+      0.42
      ],
-     "rate": 0.4688,
+     "rate": 0.3867,
      "turn": 8
     },
     {
      "ci95": [
-      0.712,
-      0.7934
+      0.0464,
+      0.2034
      ],
-     "rate": 0.7527,
+     "rate": 0.1249,
      "turn": 9
     },
     {
      "ci95": [
-      1.0556,
-      1.1556
+      -1.9057,
+      -1.5269
      ],
-     "rate": 1.1056,
+     "rate": -1.7163,
      "turn": 10
     }
    ],
@@ -3736,66 +3903,66 @@
     },
     {
      "ci95": [
-      0.002,
-      0.0052
+      0.0028,
+      0.0056
      ],
-     "rate": 0.0036,
+     "rate": 0.0042,
      "turn": 3
     },
     {
      "ci95": [
-      0.0105,
-      0.0173
+      0.0084,
+      0.0136
      ],
-     "rate": 0.0139,
+     "rate": 0.011,
      "turn": 4
     },
     {
      "ci95": [
-      0.054,
-      0.071
+      0.0525,
+      0.0669
      ],
-     "rate": 0.0625,
+     "rate": 0.0597,
      "turn": 5
     },
     {
      "ci95": [
-      0.1294,
-      0.1568
+      0.1276,
+      0.151
      ],
-     "rate": 0.1431,
+     "rate": 0.1393,
      "turn": 6
     },
     {
      "ci95": [
-      0.2604,
-      0.3012
+      0.2549,
+      0.2931
      ],
-     "rate": 0.2808,
+     "rate": 0.274,
      "turn": 7
     },
     {
      "ci95": [
-      0.4258,
-      0.4828
+      0.4227,
+      0.4863
      ],
-     "rate": 0.4543,
+     "rate": 0.4545,
      "turn": 8
     },
     {
      "ci95": [
-      0.6965,
-      0.7761
+      0.2112,
+      0.3644
      ],
-     "rate": 0.7363,
+     "rate": 0.2878,
      "turn": 9
     },
     {
      "ci95": [
-      1.0634,
-      1.1632
+      -1.6388,
+      -1.2652
      ],
-     "rate": 1.1133,
+     "rate": -1.452,
      "turn": 10
     }
    ]
@@ -3812,74 +3979,74 @@
     },
     {
      "ci95": [
-      0.0057,
-      0.0107
+      0.0047,
+      0.0093
      ],
-     "rate": 0.0082,
+     "rate": 0.007,
      "turn": 2
     },
     {
      "ci95": [
-      0.0657,
-      0.0849
+      0.0624,
+      0.0794
      ],
-     "rate": 0.0753,
+     "rate": 0.0709,
      "turn": 3
     },
     {
      "ci95": [
-      0.6466,
-      0.7012
+      0.6272,
+      0.6784
      ],
-     "rate": 0.6739,
+     "rate": 0.6528,
      "turn": 4
     },
     {
      "ci95": [
-      1.8523,
-      1.9549
+      1.824,
+      1.922
      ],
-     "rate": 1.9036,
+     "rate": 1.873,
      "turn": 5
     },
     {
      "ci95": [
-      3.7977,
-      3.9629
+      3.7766,
+      3.939
      ],
-     "rate": 3.8803,
+     "rate": 3.8578,
      "turn": 6
     },
     {
      "ci95": [
-      6.6321,
-      6.8831
+      6.5626,
+      6.8098
      ],
-     "rate": 6.7576,
+     "rate": 6.6862,
      "turn": 7
     },
     {
      "ci95": [
-      10.419,
-      10.7792
+      10.3604,
+      10.7206
      ],
-     "rate": 10.5991,
+     "rate": 10.5405,
      "turn": 8
     },
     {
      "ci95": [
-      15.3509,
-      15.8499
+      15.2302,
+      15.7302
      ],
-     "rate": 15.6004,
+     "rate": 15.4802,
      "turn": 9
     },
     {
      "ci95": [
-      21.4714,
-      22.1374
+      21.2271,
+      21.8937
      ],
-     "rate": 21.8044,
+     "rate": 21.5604,
      "turn": 10
     }
    ],
@@ -3894,74 +4061,74 @@
     },
     {
      "ci95": [
-      0.0057,
-      0.0107
+      0.0,
+      0.0
      ],
-     "rate": 0.0082,
+     "rate": 0.0,
      "turn": 2
     },
     {
      "ci95": [
-      0.0559,
-      0.0739
+      0.0344,
+      0.0452
      ],
-     "rate": 0.0649,
+     "rate": 0.0398,
      "turn": 3
     },
     {
      "ci95": [
-      0.6204,
-      0.6728
+      0.527,
+      0.5702
      ],
-     "rate": 0.6466,
+     "rate": 0.5486,
      "turn": 4
     },
     {
      "ci95": [
-      1.7925,
-      1.8919
+      1.7693,
+      1.8603
      ],
-     "rate": 1.8422,
+     "rate": 1.8148,
      "turn": 5
     },
     {
      "ci95": [
-      3.6967,
-      3.8571
+      3.8073,
+      3.9621
      ],
-     "rate": 3.7769,
+     "rate": 3.8847,
      "turn": 6
     },
     {
      "ci95": [
-      6.437,
-      6.678
+      6.7237,
+      6.9629
      ],
-     "rate": 6.5575,
+     "rate": 6.8433,
      "turn": 7
     },
     {
      "ci95": [
-      10.041,
-      10.3852
+      10.6701,
+      11.0167
      ],
-     "rate": 10.2131,
+     "rate": 10.8434,
      "turn": 8
     },
     {
      "ci95": [
-      14.6979,
-      15.1767
+      15.8188,
+      16.299
      ],
-     "rate": 14.9373,
+     "rate": 16.0589,
      "turn": 9
     },
     {
      "ci95": [
-      20.5193,
-      21.1619
+      22.4073,
+      23.0513
      ],
-     "rate": 20.8406,
+     "rate": 22.7293,
      "turn": 10
     }
    ]
@@ -3986,66 +4153,66 @@
     },
     {
      "ci95": [
-      0.0018,
-      0.0038
+      0.0013,
+      0.0031
      ],
-     "rate": 0.0026,
+     "rate": 0.002,
      "turn": 3
     },
     {
      "ci95": [
-      0.0222,
-      0.0284
+      0.0197,
+      0.0255
      ],
-     "rate": 0.0251,
+     "rate": 0.0224,
      "turn": 4
     },
     {
      "ci95": [
-      0.1137,
-      0.1264
+      0.1101,
+      0.1226
      ],
-     "rate": 0.1199,
+     "rate": 0.1162,
      "turn": 5
     },
     {
      "ci95": [
-      0.2863,
-      0.3042
+      0.2842,
+      0.302
      ],
-     "rate": 0.2952,
+     "rate": 0.293,
      "turn": 6
     },
     {
      "ci95": [
-      0.534,
-      0.5535
+      0.5297,
+      0.5493
      ],
-     "rate": 0.5438,
+     "rate": 0.5395,
      "turn": 7
     },
     {
      "ci95": [
-      0.7331,
-      0.7503
+      0.736,
+      0.7531
      ],
-     "rate": 0.7418,
+     "rate": 0.7446,
      "turn": 8
     },
     {
      "ci95": [
-      0.8529,
-      0.8665
+      0.8586,
+      0.8719
      ],
-     "rate": 0.8598,
+     "rate": 0.8654,
      "turn": 9
     },
     {
      "ci95": [
-      0.9214,
-      0.9316
+      0.9226,
+      0.9327
      ],
-     "rate": 0.9267,
+     "rate": 0.9278,
      "turn": 10
     }
    ],
@@ -4068,66 +4235,66 @@
     },
     {
      "ci95": [
-      0.0017,
-      0.0037
+      0.0003,
+      0.0014
      ],
-     "rate": 0.0025,
+     "rate": 0.0007,
      "turn": 3
     },
     {
      "ci95": [
-      0.0194,
-      0.0252
+      0.0138,
+      0.0188
      ],
-     "rate": 0.0221,
+     "rate": 0.0161,
      "turn": 4
     },
     {
      "ci95": [
-      0.104,
-      0.1163
+      0.1049,
+      0.1172
      ],
-     "rate": 0.11,
+     "rate": 0.1109,
      "turn": 5
     },
     {
      "ci95": [
-      0.2726,
-      0.2902
+      0.308,
+      0.3262
      ],
-     "rate": 0.2813,
+     "rate": 0.317,
      "turn": 6
     },
     {
      "ci95": [
-      0.526,
-      0.5456
+      0.5562,
+      0.5756
      ],
-     "rate": 0.5358,
+     "rate": 0.5659,
      "turn": 7
     },
     {
      "ci95": [
-      0.7325,
-      0.7497
+      0.7558,
+      0.7724
      ],
-     "rate": 0.7412,
+     "rate": 0.7642,
      "turn": 8
     },
     {
      "ci95": [
-      0.854,
-      0.8675
+      0.8678,
+      0.8808
      ],
-     "rate": 0.8609,
+     "rate": 0.8744,
      "turn": 9
     },
     {
      "ci95": [
-      0.9218,
-      0.932
+      0.9267,
+      0.9366
      ],
-     "rate": 0.9271,
+     "rate": 0.9318,
      "turn": 10
     }
    ]
@@ -4160,10 +4327,10 @@
     },
     {
      "ci95": [
-      0.0014,
-      0.0032
+      0.0012,
+      0.003
      ],
-     "rate": 0.0021,
+     "rate": 0.0019,
      "turn": 4
     },
     {
@@ -4176,42 +4343,42 @@
     },
     {
      "ci95": [
-      0.0783,
-      0.0892
+      0.0747,
+      0.0854
      ],
-     "rate": 0.0836,
+     "rate": 0.0799,
      "turn": 6
     },
     {
      "ci95": [
-      0.2088,
-      0.225
+      0.2,
+      0.2159
      ],
-     "rate": 0.2168,
+     "rate": 0.2078,
      "turn": 7
     },
     {
      "ci95": [
-      0.3727,
-      0.3918
+      0.3689,
+      0.388
      ],
-     "rate": 0.3822,
+     "rate": 0.3784,
      "turn": 8
     },
     {
      "ci95": [
-      0.5412,
-      0.5607
+      0.5368,
+      0.5563
      ],
-     "rate": 0.551,
+     "rate": 0.5466,
      "turn": 9
     },
     {
      "ci95": [
-      0.6727,
-      0.691
+      0.6685,
+      0.6868
      ],
-     "rate": 0.6819,
+     "rate": 0.6777,
      "turn": 10
     }
    ],
@@ -4242,58 +4409,58 @@
     },
     {
      "ci95": [
-      0.0011,
-      0.0027
+      0.0002,
+      0.001
      ],
-     "rate": 0.0017,
+     "rate": 0.0004,
      "turn": 4
     },
     {
      "ci95": [
-      0.0149,
-      0.02
+      0.0102,
+      0.0145
      ],
-     "rate": 0.0173,
+     "rate": 0.0122,
      "turn": 5
     },
     {
      "ci95": [
-      0.064,
-      0.0739
+      0.0641,
+      0.074
      ],
-     "rate": 0.0688,
+     "rate": 0.0689,
      "turn": 6
     },
     {
      "ci95": [
-      0.1783,
-      0.1935
+      0.1784,
+      0.1936
      ],
-     "rate": 0.1858,
+     "rate": 0.1859,
      "turn": 7
     },
     {
      "ci95": [
-      0.3265,
-      0.345
+      0.3418,
+      0.3605
      ],
-     "rate": 0.3357,
+     "rate": 0.3511,
      "turn": 8
     },
     {
      "ci95": [
-      0.4734,
-      0.493
+      0.5141,
+      0.5337
      ],
-     "rate": 0.4832,
+     "rate": 0.5239,
      "turn": 9
     },
     {
      "ci95": [
-      0.5989,
-      0.618
+      0.6465,
+      0.6651
      ],
-     "rate": 0.6085,
+     "rate": 0.6559,
      "turn": 10
     }
    ]
@@ -4303,81 +4470,81 @@
     {
      "ci95": [
       0.0,
-      0.0006
+      0.0004
      ],
-     "rate": 0.0001,
+     "rate": 0.0,
      "turn": 1
     },
     {
      "ci95": [
-      0.0082,
-      0.0121
+      0.0091,
+      0.0132
      ],
-     "rate": 0.01,
+     "rate": 0.011,
      "turn": 2
     },
     {
      "ci95": [
-      0.022,
-      0.0281
+      0.0215,
+      0.0275
      ],
-     "rate": 0.0249,
+     "rate": 0.0243,
      "turn": 3
     },
     {
      "ci95": [
-      0.0366,
-      0.0443
+      0.0348,
+      0.0423
      ],
-     "rate": 0.0403,
+     "rate": 0.0384,
      "turn": 4
     },
     {
      "ci95": [
-      0.0891,
-      0.1006
+      0.0875,
+      0.0988
      ],
-     "rate": 0.0947,
+     "rate": 0.093,
      "turn": 5
     },
     {
      "ci95": [
-      0.1839,
-      0.1993
+      0.1842,
+      0.1996
      ],
-     "rate": 0.1915,
+     "rate": 0.1918,
      "turn": 6
     },
     {
      "ci95": [
-      0.3466,
-      0.3653
+      0.3475,
+      0.3662
      ],
-     "rate": 0.3559,
+     "rate": 0.3568,
      "turn": 7
     },
     {
      "ci95": [
-      0.525,
-      0.5446
+      0.5298,
+      0.5494
      ],
-     "rate": 0.5348,
+     "rate": 0.5396,
      "turn": 8
     },
     {
      "ci95": [
-      0.6835,
-      0.7016
+      0.6771,
+      0.6953
      ],
-     "rate": 0.6926,
+     "rate": 0.6863,
      "turn": 9
     },
     {
      "ci95": [
-      0.7876,
-      0.8034
+      0.787,
+      0.8028
      ],
-     "rate": 0.7956,
+     "rate": 0.795,
      "turn": 10
     }
    ],
@@ -4385,81 +4552,81 @@
     {
      "ci95": [
       0.0,
-      0.0006
+      0.0004
      ],
-     "rate": 0.0001,
+     "rate": 0.0,
      "turn": 1
     },
     {
      "ci95": [
-      0.0086,
-      0.0126
+      0.0081,
+      0.012
      ],
-     "rate": 0.0104,
+     "rate": 0.0099,
      "turn": 2
     },
     {
      "ci95": [
-      0.0217,
-      0.0278
+      0.0191,
+      0.0249
      ],
-     "rate": 0.0246,
+     "rate": 0.0218,
      "turn": 3
     },
     {
      "ci95": [
-      0.0357,
-      0.0433
+      0.0306,
+      0.0377
      ],
-     "rate": 0.0393,
+     "rate": 0.034,
      "turn": 4
     },
     {
      "ci95": [
-      0.0812,
-      0.0923
+      0.0709,
+      0.0813
      ],
-     "rate": 0.0866,
+     "rate": 0.0759,
      "turn": 5
     },
     {
      "ci95": [
-      0.1621,
-      0.1768
+      0.1517,
+      0.166
      ],
-     "rate": 0.1693,
+     "rate": 0.1587,
      "turn": 6
     },
     {
      "ci95": [
-      0.3022,
-      0.3203
+      0.2963,
+      0.3144
      ],
-     "rate": 0.3112,
+     "rate": 0.3053,
      "turn": 7
     },
     {
      "ci95": [
-      0.4752,
-      0.4948
+      0.4661,
+      0.4857
      ],
-     "rate": 0.485,
+     "rate": 0.4759,
      "turn": 8
     },
     {
      "ci95": [
-      0.6184,
-      0.6373
+      0.6132,
+      0.6322
      ],
-     "rate": 0.6279,
+     "rate": 0.6227,
      "turn": 9
     },
     {
      "ci95": [
-      0.7321,
-      0.7493
+      0.7256,
+      0.7429
      ],
-     "rate": 0.7408,
+     "rate": 0.7343,
      "turn": 10
     }
    ]
@@ -4476,74 +4643,74 @@
     },
     {
      "ci95": [
-      0.0431,
-      0.0529
+      0.0384,
+      0.0476
      ],
-     "rate": 0.048,
+     "rate": 0.043,
      "turn": 2
     },
     {
      "ci95": [
-      0.1475,
-      0.1685
+      0.1467,
+      0.1677
      ],
-     "rate": 0.158,
+     "rate": 0.1572,
      "turn": 3
     },
     {
      "ci95": [
-      0.2736,
-      0.3038
+      0.2758,
+      0.3068
      ],
-     "rate": 0.2887,
+     "rate": 0.2913,
      "turn": 4
     },
     {
      "ci95": [
-      0.6744,
-      0.7288
+      0.6588,
+      0.7122
      ],
-     "rate": 0.7016,
+     "rate": 0.6855,
      "turn": 5
     },
     {
      "ci95": [
-      1.4008,
-      1.4912
+      1.3706,
+      1.4586
      ],
-     "rate": 1.446,
+     "rate": 1.4146,
      "turn": 6
     },
     {
      "ci95": [
-      2.5423,
-      2.6849
+      2.5112,
+      2.6508
      ],
-     "rate": 2.6136,
+     "rate": 2.581,
      "turn": 7
     },
     {
      "ci95": [
-      4.1746,
-      4.385
+      4.1337,
+      4.3453
      ],
-     "rate": 4.2798,
+     "rate": 4.2395,
      "turn": 8
     },
     {
      "ci95": [
-      6.3615,
-      6.6619
+      6.3003,
+      6.6013
      ],
-     "rate": 6.5117,
+     "rate": 6.4508,
      "turn": 9
     },
     {
      "ci95": [
-      9.2311,
-      9.6445
+      9.1196,
+      9.5298
      ],
-     "rate": 9.4378,
+     "rate": 9.3247,
      "turn": 10
     }
    ],
@@ -4558,74 +4725,74 @@
     },
     {
      "ci95": [
-      0.0441,
-      0.0539
+      0.0457,
+      0.0563
      ],
-     "rate": 0.049,
+     "rate": 0.051,
      "turn": 2
     },
     {
      "ci95": [
-      0.1481,
-      0.1691
+      0.1597,
+      0.1823
      ],
-     "rate": 0.1586,
+     "rate": 0.171,
      "turn": 3
     },
     {
      "ci95": [
-      0.2557,
-      0.2851
+      0.2837,
+      0.3157
      ],
-     "rate": 0.2704,
+     "rate": 0.2997,
      "turn": 4
     },
     {
      "ci95": [
-      0.6129,
-      0.6657
+      0.6667,
+      0.7205
      ],
-     "rate": 0.6393,
+     "rate": 0.6936,
      "turn": 5
     },
     {
      "ci95": [
-      1.2527,
-      1.3397
+      1.4137,
+      1.5029
      ],
-     "rate": 1.2962,
+     "rate": 1.4583,
      "turn": 6
     },
     {
      "ci95": [
-      2.2568,
-      2.3936
+      2.7126,
+      2.859
      ],
-     "rate": 2.3252,
+     "rate": 2.7858,
      "turn": 7
     },
     {
      "ci95": [
-      3.7088,
-      3.9102
+      4.7023,
+      4.9271
      ],
-     "rate": 3.8095,
+     "rate": 4.8147,
      "turn": 8
     },
     {
      "ci95": [
-      5.6422,
-      5.9296
+      7.7422,
+      8.0796
      ],
-     "rate": 5.7859,
+     "rate": 7.9109,
      "turn": 9
     },
     {
      "ci95": [
-      8.1995,
-      8.5941
+      11.9961,
+      12.4747
      ],
-     "rate": 8.3968,
+     "rate": 12.2354,
      "turn": 10
     }
    ]
@@ -4634,164 +4801,164 @@
    "branch": [
     {
      "ci95": [
-      0.0871,
-      0.1
+      0.0836,
+      0.0962
      ],
-     "rate": 0.0934,
+     "rate": 0.0897,
      "turn": 1
     },
     {
      "ci95": [
-      0.1376,
-      0.1532
+      0.1453,
+      0.1612
      ],
-     "rate": 0.1452,
+     "rate": 0.1531,
      "turn": 2
     },
     {
      "ci95": [
-      0.1171,
-      0.1315
+      0.1214,
+      0.1361
      ],
-     "rate": 0.1241,
+     "rate": 0.1286,
      "turn": 3
     },
     {
      "ci95": [
-      0.1717,
-      0.1882
+      0.1688,
+      0.1852
      ],
-     "rate": 0.1798,
+     "rate": 0.1769,
      "turn": 4
     },
     {
      "ci95": [
-      0.3279,
-      0.348
+      0.3289,
+      0.3489
      ],
-     "rate": 0.3379,
+     "rate": 0.3388,
      "turn": 5
     },
     {
      "ci95": [
-      0.4085,
-      0.4293
+      0.4026,
+      0.4234
      ],
-     "rate": 0.4188,
+     "rate": 0.4129,
      "turn": 6
     },
     {
      "ci95": [
-      0.4951,
-      0.5161
+      0.4999,
+      0.5209
      ],
-     "rate": 0.5056,
+     "rate": 0.5104,
      "turn": 7
     },
     {
      "ci95": [
-      0.575,
-      0.5957
+      0.5736,
+      0.5943
      ],
-     "rate": 0.5854,
+     "rate": 0.584,
      "turn": 8
     },
     {
      "ci95": [
-      0.6481,
-      0.6679
+      0.6493,
+      0.6691
      ],
-     "rate": 0.6581,
+     "rate": 0.6592,
      "turn": 9
     },
     {
      "ci95": [
-      0.7153,
-      0.7339
+      0.7083,
+      0.727
      ],
-     "rate": 0.7247,
+     "rate": 0.7177,
      "turn": 10
     }
    ],
    "champion": [
     {
      "ci95": [
-      0.0875,
-      0.1002
+      0.077,
+      0.0892
      ],
-     "rate": 0.0936,
+     "rate": 0.0829,
      "turn": 1
     },
     {
      "ci95": [
-      0.1367,
-      0.1521
+      0.1182,
+      0.1328
      ],
-     "rate": 0.1442,
+     "rate": 0.1253,
      "turn": 2
     },
     {
      "ci95": [
-      0.107,
-      0.1208
+      0.1072,
+      0.1211
      ],
-     "rate": 0.1137,
+     "rate": 0.114,
      "turn": 3
     },
     {
      "ci95": [
-      0.1561,
-      0.1719
+      0.164,
+      0.1801
      ],
-     "rate": 0.1638,
+     "rate": 0.1719,
      "turn": 4
     },
     {
      "ci95": [
-      0.316,
-      0.3358
+      0.3169,
+      0.3368
      ],
-     "rate": 0.3258,
+     "rate": 0.3268,
      "turn": 5
     },
     {
      "ci95": [
-      0.3917,
-      0.4123
+      0.4099,
+      0.4309
      ],
-     "rate": 0.402,
+     "rate": 0.4203,
      "turn": 6
     },
     {
      "ci95": [
-      0.4851,
-      0.5061
+      0.5151,
+      0.5363
      ],
-     "rate": 0.4956,
+     "rate": 0.5257,
      "turn": 7
     },
     {
      "ci95": [
-      0.5672,
-      0.5879
+      0.5891,
+      0.6098
      ],
-     "rate": 0.5776,
+     "rate": 0.5995,
      "turn": 8
     },
     {
      "ci95": [
-      0.6303,
-      0.6504
+      0.6633,
+      0.683
      ],
-     "rate": 0.6404,
+     "rate": 0.6732,
      "turn": 9
     },
     {
      "ci95": [
-      0.704,
-      0.7229
+      0.706,
+      0.7247
      ],
-     "rate": 0.7136,
+     "rate": 0.7154,
      "turn": 10
     }
    ]
@@ -4808,74 +4975,74 @@
     },
     {
      "ci95": [
-      0.0215,
-      0.0295
+      0.0185,
+      0.0259
      ],
-     "rate": 0.0255,
+     "rate": 0.0222,
      "turn": 2
     },
     {
      "ci95": [
-      0.1055,
-      0.1247
+      0.1044,
+      0.1238
      ],
-     "rate": 0.1151,
+     "rate": 0.1141,
      "turn": 3
     },
     {
      "ci95": [
-      0.2082,
-      0.2366
+      0.2114,
+      0.2408
      ],
-     "rate": 0.2224,
+     "rate": 0.2261,
      "turn": 4
     },
     {
      "ci95": [
-      0.5516,
-      0.6038
+      0.5409,
+      0.5919
      ],
-     "rate": 0.5777,
+     "rate": 0.5664,
      "turn": 5
     },
     {
      "ci95": [
-      1.1997,
-      1.2877
+      1.1787,
+      1.2639
      ],
-     "rate": 1.2437,
+     "rate": 1.2213,
      "turn": 6
     },
     {
      "ci95": [
-      2.2315,
-      2.3709
+      2.2105,
+      2.3469
      ],
-     "rate": 2.3012,
+     "rate": 2.2787,
      "turn": 7
     },
     {
      "ci95": [
-      3.7213,
-      3.9275
+      3.6987,
+      3.9067
      ],
-     "rate": 3.8244,
+     "rate": 3.8027,
      "turn": 8
     },
     {
      "ci95": [
-      5.7473,
-      6.0421
+      5.7073,
+      6.0033
      ],
-     "rate": 5.8947,
+     "rate": 5.8553,
      "turn": 9
     },
     {
      "ci95": [
-      8.4312,
-      8.8372
+      8.3585,
+      8.7621
      ],
-     "rate": 8.6342,
+     "rate": 8.5603,
      "turn": 10
     }
    ],
@@ -4890,74 +5057,74 @@
     },
     {
      "ci95": [
-      0.0215,
-      0.0295
+      0.0287,
+      0.0381
      ],
-     "rate": 0.0255,
+     "rate": 0.0334,
      "turn": 2
     },
     {
      "ci95": [
-      0.1052,
-      0.1244
+      0.1209,
+      0.1421
      ],
-     "rate": 0.1148,
+     "rate": 0.1315,
      "turn": 3
     },
     {
      "ci95": [
-      0.193,
-      0.2206
+      0.2259,
+      0.2565
      ],
-     "rate": 0.2068,
+     "rate": 0.2412,
      "turn": 4
     },
     {
      "ci95": [
-      0.4941,
-      0.5449
+      0.5609,
+      0.6129
      ],
-     "rate": 0.5195,
+     "rate": 0.5869,
      "turn": 5
     },
     {
      "ci95": [
-      1.0576,
-      1.1422
+      1.2375,
+      1.3245
      ],
-     "rate": 1.0999,
+     "rate": 1.281,
      "turn": 6
     },
     {
      "ci95": [
-      1.9592,
-      2.093
+      2.4338,
+      2.5776
      ],
-     "rate": 2.0261,
+     "rate": 2.5057,
      "turn": 7
     },
     {
      "ci95": [
-      3.2766,
-      3.4742
+      4.295,
+      4.5166
      ],
-     "rate": 3.3754,
+     "rate": 4.4058,
      "turn": 8
     },
     {
      "ci95": [
-      5.0587,
-      5.3409
+      7.1785,
+      7.5111
      ],
-     "rate": 5.1998,
+     "rate": 7.3448,
      "turn": 9
     },
     {
      "ci95": [
-      7.4399,
-      7.8273
+      11.249,
+      11.7206
      ],
-     "rate": 7.6336,
+     "rate": 11.4848,
      "turn": 10
     }
    ]
@@ -5245,7 +5412,7 @@
    "damage @T10": {
     "scale": "one turn's damage, so 40.0 would be lethal in a single swing from an opponent at full life \u2014 not a total across the game",
     "unit": "mean",
-    "what": "Damage dealt to the single goldfish opponent ON turn 10, averaged over every game \u2014 the clock at its tenth turn, not a running total. THE SWING AND WHAT FIRES AROUND IT: combat damage, attack triggers, arrival and burn. IT EXCLUDES the payoffs on a discard or a draw and the drain; `output.total_damage_by_turn` in the diagnostic is the figure with them (not a row: it tracks this one game for game, one measurement twice). The cumulative series does not exist for this pillar; `mean_cumulative_event_damage_by_turn` is the only running total the model keeps, and it covers event damage alone.",
+    "what": "Damage dealt to the single goldfish opponent ON turn 10, averaged over every game \u2014 the clock at its tenth turn, not a running total. THE SWING AND WHAT FIRES AROUND IT: combat damage, attack triggers, arrival and burn. IT EXCLUDES the payoffs on a discard or a draw and the drain; `output.total_damage_by_turn` in the diagnostic is the figure with them (not a row: it tracks this one game for game, one measurement twice). The cumulative series does not exist for this pillar; `mean_cumulative_event_damage_by_turn` is the only running total the model keeps, and it covers event damage alone. CAPPED AT LETHAL (2026-12-15): a game's turn counts at most 40, one opponent's life; damage past a kill is not a figure about the deck.",
     "why": "The headline output figure and the one a doubler moves. It has no ceiling, so unlike the kill rate it keeps separating two lists after both of them already win."
    },
    "dead wheels in hand @T5": {
@@ -5431,15 +5598,15 @@
  "gates": [
   {
    "better_is": "higher",
-   "branch": 2.9969,
-   "champion": 2.9774,
+   "branch": 3.0171,
+   "champion": 2.9609,
    "ci95_diff": [
-    0.0079,
-    0.0311
+    0.033,
+    0.0794
    ],
-   "delta": 0.0195,
+   "delta": 0.0562,
    "excludes_zero": true,
-   "mde": 0.0165,
+   "mde": 0.0332,
    "measure": "Meren returns by T8",
    "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
    "role": "gate",
@@ -5450,19 +5617,19 @@
    "verdict": "better",
    "what": "Creature cards Meren's end step put onto the battlefield by the end of turn 8, mean per game.",
    "why_we_care": "Meren's end step is the engine: one creature card back each turn, onto the battlefield once the experience covers it, its ETB fired again (the pilot, 2026-12-14).",
-   "z": 3.303
+   "z": 4.742
   },
   {
    "better_is": "higher",
-   "branch": 8.839,
-   "champion": 8.2805,
+   "branch": 8.8257,
+   "champion": 8.8149,
    "ci95_diff": [
-    0.4979,
-    0.6191
+    -0.0761,
+    0.0977
    ],
-   "delta": 0.5585,
-   "excludes_zero": true,
-   "mde": 0.0866,
+   "delta": 0.0108,
+   "excludes_zero": false,
+   "mde": 0.1243,
    "measure": "mana value Meren returned by T8",
    "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
    "role": "gate",
@@ -5470,22 +5637,22 @@
    "series": "meren.mv_returned_by_turn",
    "turn": 8,
    "unit": "count",
-   "verdict": "better",
+   "verdict": "noise",
    "what": "The total mana value of the creatures Meren's end step put onto the battlefield by the end of turn 8, mean per game.",
    "why_we_care": "Meren's end step is the engine: one creature card back each turn, onto the battlefield once the experience covers it, its ETB fired again (the pilot, 2026-12-14).",
-   "z": 18.063
+   "z": 0.244
   },
   {
    "better_is": "higher",
-   "branch": 0.7794,
-   "champion": 0.7335,
+   "branch": 0.7755,
+   "champion": 1.0548,
    "ci95_diff": [
-    0.0272,
-    0.0646
+    -0.3145,
+    -0.2441
    ],
-   "delta": 0.0459,
+   "delta": -0.2793,
    "excludes_zero": true,
-   "mde": 0.0267,
+   "mde": 0.0503,
    "measure": "damage from Meren's returns by T10",
    "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
    "role": "gate",
@@ -5493,22 +5660,22 @@
    "series": "meren.damage_by_turn",
    "turn": 10,
    "unit": "count",
-   "verdict": "better",
+   "verdict": "worse",
    "what": "Damage and drain dealt by the entries of the creatures Meren returned to the battlefield, by the end of turn 10, before any multiplier; mean per game.",
    "why_we_care": "Meren's end step is the engine: one creature card back each turn, onto the battlefield once the experience covers it, its ETB fired again (the pilot, 2026-12-14).",
-   "z": 4.808
+   "z": -15.567
   },
   {
    "better_is": "higher",
-   "branch": 1.3428,
-   "champion": 1.6995,
+   "branch": 1.3725,
+   "champion": 1.5696,
    "ci95_diff": [
-    -0.3797,
-    -0.3337
+    -0.2312,
+    -0.163
    ],
-   "delta": -0.3567,
+   "delta": -0.1971,
    "excludes_zero": true,
-   "mde": 0.0329,
+   "mde": 0.0488,
    "measure": "tokens and cards from Meren's returns by T10",
    "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
    "role": "gate",
@@ -5519,19 +5686,19 @@
    "verdict": "worse",
    "what": "Tokens made and cards drawn by the entries of the creatures Meren returned to the battlefield, by the end of turn 10; mean per game.",
    "why_we_care": "Meren's end step is the engine: one creature card back each turn, onto the battlefield once the experience covers it, its ETB fired again (the pilot, 2026-12-14).",
-   "z": -30.364
+   "z": -11.314
   },
   {
    "better_is": "higher",
-   "branch": 0.8084,
-   "champion": 0.7924,
+   "branch": 0.8063,
+   "champion": 0.8061,
    "ci95_diff": [
-    0.0135,
-    0.0185
+    -0.0013,
+    0.0017
    ],
-   "delta": 0.016,
-   "excludes_zero": true,
-   "mde": 0.0035,
+   "delta": 0.0002,
+   "excludes_zero": false,
+   "mde": 0.0022,
    "measure": "commander out by T4",
    "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
    "role": "gate",
@@ -5539,22 +5706,22 @@
    "series": "gate.commander_out_by_turn",
    "turn": 4,
    "unit": "rate",
-   "verdict": "better",
+   "verdict": "noise",
    "what": "The share of games in which the (first) commander had been cast by the end of turn 4.",
    "why_we_care": "The pilot (2026-12-12): \"T10 is a long time... there is a gate that we need to clear by T4 or T5 for most decks, and it is the gate that sets up the T8 -- T10 WIN\".",
-   "z": 12.751
+   "z": 0.254
   },
   {
    "better_is": "higher",
-   "branch": 0.885,
-   "champion": 0.8723,
+   "branch": 0.8832,
+   "champion": 0.8833,
    "ci95_diff": [
-    0.0104,
-    0.015
+    -0.0018,
+    0.0016
    ],
-   "delta": 0.0127,
-   "excludes_zero": true,
-   "mde": 0.0033,
+   "delta": -0.0001,
+   "excludes_zero": false,
+   "mde": 0.0025,
    "measure": "commander out by T5",
    "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
    "role": "gate",
@@ -5562,22 +5729,22 @@
    "series": "gate.commander_out_by_turn",
    "turn": 5,
    "unit": "rate",
-   "verdict": "better",
+   "verdict": "noise",
    "what": "The share of games in which the (first) commander had been cast by the end of turn 5.",
    "why_we_care": "The pilot (2026-12-12): \"T10 is a long time... there is a gate that we need to clear by T4 or T5 for most decks, and it is the gate that sets up the T8 -- T10 WIN\".",
-   "z": 10.914
+   "z": -0.114
   },
   {
    "better_is": "higher",
-   "branch": 0.6867,
-   "champion": 0.6629,
+   "branch": 0.6852,
+   "champion": 0.7286,
    "ci95_diff": [
-    0.0201,
-    0.0275
+    -0.0495,
+    -0.0373
    ],
-   "delta": 0.0238,
+   "delta": -0.0434,
    "excludes_zero": true,
-   "mde": 0.0053,
+   "mde": 0.0087,
    "measure": "4+ power on board by T4",
    "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
    "role": "gate",
@@ -5585,22 +5752,22 @@
    "series": "gate.board_four_by_turn",
    "turn": 4,
    "unit": "rate",
-   "verdict": "better",
+   "verdict": "worse",
    "what": "The share of games with four or more power of creatures on the battlefield at the end of turn 4. No blockers and no removal: the board is never contested, so this is the deck's own development and nothing more.",
    "why_we_care": "The pilot (2026-12-12): \"T10 is a long time... there is a gate that we need to clear by T4 or T5 for most decks, and it is the gate that sets up the T8 -- T10 WIN\".",
-   "z": 12.607
+   "z": -13.926
   },
   {
    "better_is": "higher",
-   "branch": 0.8802,
-   "champion": 0.8609,
+   "branch": 0.8771,
+   "champion": 0.9038,
    "ci95_diff": [
-    0.0161,
-    0.0225
+    -0.0313,
+    -0.0221
    ],
-   "delta": 0.0193,
+   "delta": -0.0267,
    "excludes_zero": true,
-   "mde": 0.0045,
+   "mde": 0.0066,
    "measure": "4+ power on board by T5",
    "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
    "role": "gate",
@@ -5608,22 +5775,22 @@
    "series": "gate.board_four_by_turn",
    "turn": 5,
    "unit": "rate",
-   "verdict": "better",
+   "verdict": "worse",
    "what": "The share of games with four or more power of creatures on the battlefield at the end of turn 5. No blockers and no removal: the board is never contested, so this is the deck's own development and nothing more.",
    "why_we_care": "The pilot (2026-12-12): \"T10 is a long time... there is a gate that we need to clear by T4 or T5 for most decks, and it is the gate that sets up the T8 -- T10 WIN\".",
-   "z": 11.894
+   "z": -11.304
   },
   {
    "better_is": "higher",
-   "branch": 0.2,
-   "champion": 0.1509,
+   "branch": 0.1952,
+   "champion": 0.1956,
    "ci95_diff": [
-    0.0449,
-    0.0533
+    -0.0011,
+    0.0003
    ],
-   "delta": 0.0491,
-   "excludes_zero": true,
-   "mde": 0.0061,
+   "delta": -0.0004,
+   "excludes_zero": false,
+   "mde": 0.001,
    "measure": "a mana ahead on T4",
    "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
    "role": "gate",
@@ -5631,22 +5798,22 @@
    "series": "gate.mana_ahead_by_turn",
    "turn": 4,
    "unit": "rate",
-   "verdict": "better",
+   "verdict": "noise",
    "what": "The share of games with at least 5 mana available on turn 4: every land drop made and one accelerant beyond them, or two.",
    "why_we_care": "The pilot (2026-12-12): \"T10 is a long time... there is a gate that we need to clear by T4 or T5 for most decks, and it is the gate that sets up the T8 -- T10 WIN\".",
-   "z": 22.722
+   "z": -1.155
   },
   {
    "better_is": "higher",
-   "branch": 0.1699,
-   "champion": 0.1299,
+   "branch": 0.16,
+   "champion": 0.1603,
    "ci95_diff": [
-    0.0361,
-    0.0439
+    -0.0014,
+    0.0008
    ],
-   "delta": 0.04,
-   "excludes_zero": true,
-   "mde": 0.0055,
+   "delta": -0.0003,
+   "excludes_zero": false,
+   "mde": 0.0016,
    "measure": "a mana ahead on T5",
    "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
    "role": "gate",
@@ -5654,22 +5821,22 @@
    "series": "gate.mana_ahead_by_turn",
    "turn": 5,
    "unit": "rate",
-   "verdict": "better",
+   "verdict": "noise",
    "what": "The share of games with at least 6 mana available on turn 5: every land drop made and one accelerant beyond them, or two.",
    "why_we_care": "The pilot (2026-12-12): \"T10 is a long time... there is a gate that we need to clear by T4 or T5 for most decks, and it is the gate that sets up the T8 -- T10 WIN\".",
-   "z": 20.306
+   "z": -0.539
   },
   {
    "better_is": "higher",
-   "branch": 0.6029,
-   "champion": 0.5762,
+   "branch": 0.598,
+   "champion": 0.6596,
    "ci95_diff": [
-    0.0214,
-    0.032
+    -0.0696,
+    -0.0536
    ],
-   "delta": 0.0267,
+   "delta": -0.0616,
    "excludes_zero": true,
-   "mde": 0.0075,
+   "mde": 0.0115,
    "measure": "killed by T8",
    "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
    "role": "gate",
@@ -5677,10 +5844,10 @@
    "series": "output.kill_by_turn",
    "turn": 8,
    "unit": "rate",
-   "verdict": "better",
+   "verdict": "worse",
    "what": "The share of games in which one seat at 40 life was dead by the end of turn 8, by any route the model reads.",
    "why_we_care": "The win the gate sets up, read early enough to move.",
-   "z": 9.91
+   "z": -15.037
   },
   {
    "better_is": "higher",
@@ -5707,15 +5874,15 @@
   },
   {
    "better_is": "higher",
-   "branch": 0.931,
-   "champion": 0.9215,
+   "branch": 0.9318,
+   "champion": 0.9324,
    "ci95_diff": [
-    0.0075,
-    0.0115
+    -0.0021,
+    0.0009
    ],
-   "delta": 0.0095,
-   "excludes_zero": true,
-   "mde": 0.0029,
+   "delta": -0.0006,
+   "excludes_zero": false,
+   "mde": 0.0022,
    "measure": "commander out by T6",
    "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
    "role": "gate",
@@ -5723,22 +5890,22 @@
    "series": "gate.commander_out_by_turn",
    "turn": 6,
    "unit": "rate",
-   "verdict": "better",
+   "verdict": "noise",
    "what": "The share of games in which the (first) commander had been cast by the end of turn 6. For a commander that costs too much to be out by five.",
    "why_we_care": "The pilot (2026-12-12): \"T10 is a long time... there is a gate that we need to clear by T4 or T5 for most decks, and it is the gate that sets up the T8 -- T10 WIN\".",
-   "z": 9.223
+   "z": -0.775
   },
   {
    "better_is": "higher",
-   "branch": 0.9563,
-   "champion": 0.9506,
+   "branch": 0.9613,
+   "champion": 0.9608,
    "ci95_diff": [
-    0.0041,
-    0.0073
+    -0.001,
+    0.002
    ],
-   "delta": 0.0057,
-   "excludes_zero": true,
-   "mde": 0.0022,
+   "delta": 0.0005,
+   "excludes_zero": false,
+   "mde": 0.0021,
    "measure": "commander out by T7",
    "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
    "role": "gate",
@@ -5746,22 +5913,22 @@
    "series": "gate.commander_out_by_turn",
    "turn": 7,
    "unit": "rate",
-   "verdict": "better",
+   "verdict": "noise",
    "what": "The share of games in which the (first) commander had been cast by the end of turn 7. For a commander that costs too much to be out by five.",
    "why_we_care": "The pilot (2026-12-12): \"T10 is a long time... there is a gate that we need to clear by T4 or T5 for most decks, and it is the gate that sets up the T8 -- T10 WIN\".",
-   "z": 7.2
+   "z": 0.674
   },
   {
    "better_is": "higher",
-   "branch": 0.2175,
-   "champion": 0.205,
+   "branch": 0.2119,
+   "champion": 0.2503,
    "ci95_diff": [
-    0.0084,
-    0.0166
+    -0.0456,
+    -0.0312
    ],
-   "delta": 0.0125,
+   "delta": -0.0384,
    "excludes_zero": true,
-   "mde": 0.0059,
+   "mde": 0.0103,
    "measure": "killed by T7",
    "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
    "role": "gate",
@@ -5769,22 +5936,22 @@
    "series": "output.kill_by_turn",
    "turn": 7,
    "unit": "rate",
-   "verdict": "better",
+   "verdict": "worse",
    "what": "The share of games in which one seat at 40 life was dead by the end of turn 7, by any route the model reads. For a deck whose T8 figure is near its ceiling and can no longer move.",
    "why_we_care": "The win the gate sets up, read early enough to move.",
-   "z": 5.949
+   "z": -10.415
   },
   {
    "better_is": "higher",
-   "branch": 0.4688,
-   "champion": 0.4543,
+   "branch": 0.3867,
+   "champion": 0.4545,
    "ci95_diff": [
-    -0.0052,
-    0.0342
+    -0.0971,
+    -0.0385
    ],
-   "delta": 0.0145,
-   "excludes_zero": false,
-   "mde": 0.0282,
+   "delta": -0.0678,
+   "excludes_zero": true,
+   "mde": 0.0419,
    "measure": "damage outside combat by T8",
    "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
    "role": "gate",
@@ -5792,43 +5959,43 @@
    "series": "output.noncombat_damage_by_turn",
    "turn": 8,
    "unit": "mean",
-   "verdict": "noise",
+   "verdict": "worse",
    "what": "Mean damage dealt by the end of turn 8 by anything but the attack: entering, triggered and activated sources. All the damage less what combat dealt. A mean over a skewed sample: many games deal none.",
    "why_we_care": "The pilot on Ur-Dragon (2026-12-12): \"Dragons are fireballing basically\".",
-   "z": 1.44
+   "z": -4.536
   },
   {
    "better_is": "higher",
-   "branch": 0.6189,
-   "champion": 0.5988,
+   "branch": 0.6161,
+   "champion": 0.6746,
    "ci95_diff": [
-    0.0159,
-    0.0243
+    -0.0655,
+    -0.0515
    ],
-   "delta": 0.0201,
+   "delta": -0.0585,
    "excludes_zero": true,
-   "mde": 0.0061,
+   "mde": 0.01,
    "measure": "the deck's own gate",
    "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
    "role": "gate",
    "scale": "against the games themselves",
    "unit": "rate",
-   "verdict": "better",
+   "verdict": "worse",
    "what": "The share of games in which every condition the deck declares as its gate (`gate` in goldfish_targets.json) held. The conditions are setup the pilot builds toward by turn four or five; the report that prints the row lists them.",
    "why_we_care": "The pilot (2026-12-12): \"T10 is a long time... there is a gate that we need to clear by T4 or T5 for most decks, and it is the gate that sets up the T8 -- T10 WIN\".",
-   "z": 9.301
+   "z": -16.449
   },
   {
    "better_is": "higher",
-   "branch": 4.2798,
-   "champion": 3.8095,
+   "branch": 4.2395,
+   "champion": 4.8147,
    "ci95_diff": [
-    0.4291,
-    0.5115
+    -0.6515,
+    -0.4989
    ],
-   "delta": 0.4703,
+   "delta": -0.5752,
    "excludes_zero": true,
-   "mde": 0.0589,
+   "mde": 0.109,
    "measure": "cards gained by T8",
    "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
    "role": "gate",
@@ -5836,22 +6003,22 @@
    "series": "steam.cards_gained_by_turn",
    "turn": 8,
    "unit": "mean",
-   "verdict": "better",
+   "verdict": "worse",
    "what": "Mean cards our own library gave us by the end of turn 8 beyond the draw step: every extra draw, and every card a discover, a cascade, an Etali exile or the commander's reveal cast free, put in hand or put onto the battlefield.",
    "why_we_care": "The 2026-12-13 reads: 'extra cards by T8' counts only draws, so a deck that gains its cards by discover and reveal (Gishath) reads as running dry.",
-   "z": 22.387
+   "z": -14.785
   },
   {
    "better_is": "higher",
-   "branch": 0.2092,
-   "champion": 0.1979,
+   "branch": 0.2041,
+   "champion": 0.2487,
    "ci95_diff": [
-    0.0072,
-    0.0154
+    -0.0518,
+    -0.0374
    ],
-   "delta": 0.0113,
+   "delta": -0.0446,
    "excludes_zero": true,
-   "mde": 0.0058,
+   "mde": 0.0103,
    "measure": "killed by T7: in combat",
    "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
    "role": "gate",
@@ -5859,22 +6026,22 @@
    "series": "output.kill_combat_by_turn",
    "turn": 7,
    "unit": "rate",
-   "verdict": "better",
+   "verdict": "worse",
    "what": "The share of games in which one seat at 40 life was dead by the end of turn 7, where the attack dealt at least as much as everything else by the kill turn; no blocker ever stood in front of it. The three routes add up to the kill by T7.",
    "why_we_care": "The pilot (2026-12-13): review the goldfish's measurement. Against an opponent who never blocks, a combat kill reads generously; the split says how much of the clock rests on that.",
-   "z": 5.438
+   "z": -12.183
   },
   {
    "better_is": "higher",
-   "branch": 0.0022,
-   "champion": 0.0018,
+   "branch": 0.0027,
+   "champion": 0.0016,
    "ci95_diff": [
-    -0.0001,
-    0.0009
+    0.0003,
+    0.0019
    ],
-   "delta": 0.0004,
-   "excludes_zero": false,
-   "mde": 0.0007,
+   "delta": 0.0011,
+   "excludes_zero": true,
+   "mde": 0.0011,
    "measure": "killed by T7: outside combat",
    "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
    "role": "gate",
@@ -5885,19 +6052,19 @@
    "verdict": "noise",
    "what": "The share of games in which one seat at 40 life was dead by the end of turn 7, where drains, pings, burn and triggers dealt more than the attack by the kill turn. The three routes add up to the kill by T7.",
    "why_we_care": "The pilot (2026-12-13): review the goldfish's measurement. Against an opponent who never blocks, a combat kill reads generously; the split says how much of the clock rests on that.",
-   "z": 1.633
+   "z": 2.841
   },
   {
    "better_is": "higher",
-   "branch": 0.0061,
-   "champion": 0.0053,
+   "branch": 0.0051,
+   "champion": 0.0,
    "ci95_diff": [
-    0.0,
-    0.0016
+    0.0037,
+    0.0065
    ],
-   "delta": 0.0008,
-   "excludes_zero": false,
-   "mde": 0.0011,
+   "delta": 0.0051,
+   "excludes_zero": true,
+   "mde": 0.002,
    "measure": "killed by T7: a combo or own clock",
    "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
    "role": "gate",
@@ -5905,22 +6072,22 @@
    "series": "output.kill_alt_by_turn",
    "turn": 7,
    "unit": "rate",
-   "verdict": "noise",
+   "verdict": "better",
    "what": "The share of games in which one seat at 40 life was dead by the end of turn 7, by a clock of its own rather than life: a combo line, Approach of the Second Sun, Call the Spirit Dragons, poison or another alternate win the model reads. The three routes add up to the kill by T7.",
    "why_we_care": "The pilot (2026-12-13): review the goldfish's measurement. Against an opponent who never blocks, a combat kill reads generously; the split says how much of the clock rests on that.",
-   "z": 2.0
+   "z": 7.159
   },
   {
    "better_is": "higher",
-   "branch": 0.5857,
-   "champion": 0.5611,
+   "branch": 0.5825,
+   "champion": 0.6567,
    "ci95_diff": [
-    0.0192,
-    0.03
+    -0.0823,
+    -0.0661
    ],
-   "delta": 0.0246,
+   "delta": -0.0742,
    "excludes_zero": true,
-   "mde": 0.0077,
+   "mde": 0.0116,
    "measure": "killed by T8: in combat",
    "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
    "role": "gate",
@@ -5928,22 +6095,22 @@
    "series": "output.kill_combat_by_turn",
    "turn": 8,
    "unit": "rate",
-   "verdict": "better",
+   "verdict": "worse",
    "what": "The share of games in which one seat at 40 life was dead by the end of turn 8, where the attack dealt at least as much as everything else by the kill turn; no blocker ever stood in front of it. The three routes add up to the kill by T8.",
    "why_we_care": "The pilot (2026-12-13): review the goldfish's measurement. Against an opponent who never blocks, a combat kill reads generously; the split says how much of the clock rests on that.",
-   "z": 8.995
+   "z": -17.99
   },
   {
    "better_is": "higher",
-   "branch": 0.0055,
-   "champion": 0.0051,
+   "branch": 0.005,
+   "champion": 0.0029,
    "ci95_diff": [
-    -0.0003,
-    0.0011
+    0.0009,
+    0.0033
    ],
-   "delta": 0.0004,
-   "excludes_zero": false,
-   "mde": 0.001,
+   "delta": 0.0021,
+   "excludes_zero": true,
+   "mde": 0.0017,
    "measure": "killed by T8: outside combat",
    "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
    "role": "gate",
@@ -5951,22 +6118,22 @@
    "series": "output.kill_noncombat_by_turn",
    "turn": 8,
    "unit": "rate",
-   "verdict": "noise",
+   "verdict": "better",
    "what": "The share of games in which one seat at 40 life was dead by the end of turn 8, where drains, pings, burn and triggers dealt more than the attack by the kill turn. The three routes add up to the kill by T8.",
    "why_we_care": "The pilot (2026-12-13): review the goldfish's measurement. Against an opponent who never blocks, a combat kill reads generously; the split says how much of the clock rests on that.",
-   "z": 1.069
+   "z": 3.552
   },
   {
    "better_is": "higher",
-   "branch": 0.0117,
-   "champion": 0.01,
+   "branch": 0.0105,
+   "champion": 0.0,
    "ci95_diff": [
-    0.0006,
-    0.0028
+    0.0085,
+    0.0125
    ],
-   "delta": 0.0017,
+   "delta": 0.0105,
    "excludes_zero": true,
-   "mde": 0.0016,
+   "mde": 0.0029,
    "measure": "killed by T8: a combo or own clock",
    "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
    "role": "gate",
@@ -5977,19 +6144,19 @@
    "verdict": "better",
    "what": "The share of games in which one seat at 40 life was dead by the end of turn 8, by a clock of its own rather than life: a combo line, Approach of the Second Sun, Call the Spirit Dragons, poison or another alternate win the model reads. The three routes add up to the kill by T8.",
    "why_we_care": "The pilot (2026-12-13): review the goldfish's measurement. Against an opponent who never blocks, a combat kill reads generously; the split says how much of the clock rests on that.",
-   "z": 2.96
+   "z": 10.301
   },
   {
    "better_is": "higher",
-   "branch": 0.9379,
-   "champion": 0.9328,
+   "branch": 0.9412,
+   "champion": 0.9699,
    "ci95_diff": [
-    0.0021,
-    0.0081
+    -0.0327,
+    -0.0247
    ],
-   "delta": 0.0051,
+   "delta": -0.0287,
    "excludes_zero": true,
-   "mde": 0.0042,
+   "mde": 0.0057,
    "measure": "killed by T10: in combat",
    "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
    "role": "gate",
@@ -5997,22 +6164,22 @@
    "series": "output.kill_combat_by_turn",
    "turn": 10,
    "unit": "rate",
-   "verdict": "better",
+   "verdict": "worse",
    "what": "The share of games in which one seat at 40 life was dead by the end of turn 10, where the attack dealt at least as much as everything else by the kill turn; no blocker ever stood in front of it. The three routes add up to the kill by T10.",
    "why_we_care": "The pilot (2026-12-13): review the goldfish's measurement. Against an opponent who never blocks, a combat kill reads generously; the split says how much of the clock rests on that.",
-   "z": 3.372
+   "z": -14.058
   },
   {
    "better_is": "higher",
-   "branch": 0.0077,
-   "champion": 0.0069,
+   "branch": 0.0065,
+   "champion": 0.0047,
    "ci95_diff": [
-    -0.0001,
-    0.0017
+    0.0006,
+    0.003
    ],
-   "delta": 0.0008,
-   "excludes_zero": false,
-   "mde": 0.0013,
+   "delta": 0.0018,
+   "excludes_zero": true,
+   "mde": 0.0018,
    "measure": "killed by T10: outside combat",
    "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
    "role": "gate",
@@ -6023,19 +6190,19 @@
    "verdict": "noise",
    "what": "The share of games in which one seat at 40 life was dead by the end of turn 10, where drains, pings, burn and triggers dealt more than the attack by the kill turn. The three routes add up to the kill by T10.",
    "why_we_care": "The pilot (2026-12-13): review the goldfish's measurement. Against an opponent who never blocks, a combat kill reads generously; the split says how much of the clock rests on that.",
-   "z": 1.706
+   "z": 2.847
   },
   {
    "better_is": "higher",
-   "branch": 0.0169,
-   "champion": 0.0151,
+   "branch": 0.0139,
+   "champion": 0.0,
    "ci95_diff": [
-    0.0004,
-    0.0032
+    0.0116,
+    0.0162
    ],
-   "delta": 0.0018,
+   "delta": 0.0139,
    "excludes_zero": true,
-   "mde": 0.0021,
+   "mde": 0.0033,
    "measure": "killed by T10: a combo or own clock",
    "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
    "role": "gate",
@@ -6043,16 +6210,16 @@
    "series": "output.kill_alt_by_turn",
    "turn": 10,
    "unit": "rate",
-   "verdict": "noise",
+   "verdict": "better",
    "what": "The share of games in which one seat at 40 life was dead by the end of turn 10, by a clock of its own rather than life: a combo line, Approach of the Second Sun, Call the Spirit Dragons, poison or another alternate win the model reads. The three routes add up to the kill by T10.",
    "why_we_care": "The pilot (2026-12-13): review the goldfish's measurement. Against an opponent who never blocks, a combat kill reads generously; the split says how much of the clock rests on that.",
-   "z": 2.45
+   "z": 11.872
   }
  ],
  "harness": {
   "cast_proofs": null,
   "iterations": 10000,
-  "model_version": "5dff3a58565b",
+  "model_version": "c65cf7ad2a37",
   "seed": 20260826
  },
  "limits": [
@@ -6098,13 +6265,13 @@
    },
    {
     "colour": "B",
-    "delta": 1,
+    "delta": 0,
     "gap": [
-     -1,
+     0,
      0
     ],
     "have": [
-     35,
+     36,
      36
     ],
     "target": [
@@ -6130,13 +6297,13 @@
    },
    {
     "colour": "G",
-    "delta": 1,
+    "delta": 0,
     "gap": [
-     2,
+     3,
      3
     ],
     "have": [
-     24,
+     25,
      25
     ],
     "target": [
@@ -6166,11 +6333,11 @@
   "note": "Deterministic, not sampled \u2014 Karsten's tables against the pip distribution each list actually has. No interval, because there is no sampling error to carry.",
   "on_curve": {
    "B": [
-    0.895,
+    0.906,
     0.906
    ],
    "G": [
-    0.927,
+    0.936,
     0.936
    ],
    "R": [
@@ -6192,63 +6359,41 @@
  "recommendation": {
   "because": "No guard was named, so nothing here grades the branch \u2014 only what changed: read the rows as a whole profile.",
   "fell": [
-   "a combo line whole by T8"
+   "board power @T6",
+   "killed by T10",
+   "extra cards by T8",
+   "hand can act by T3",
+   "experience @T7",
+   "experience 5+ by T6",
+   "life lost outside combat @T10"
   ],
   "no_call": [
    "hoard @T10",
    "hoard @T6",
+   "damage @T10",
    "stall, 2 in a row",
    "missed drop by T5",
    "mulliganed",
    "interaction affordable @T6",
-   "hand can act by T3"
+   "tokens converted by T8",
+   "cards in hand @T8"
   ],
   "notes": [],
   "reward": [
    {
-    "measure": "damage @T10",
-    "reads_as": "27.12 -> 29.33, a change of +2.22 (+8%)",
-    "why_we_care": "The headline output figure and the one a doubler moves. It has no ceiling, so unlike the kill rate it keeps separating two lists after both of them already win."
-   },
-   {
-    "measure": "board power @T6",
-    "reads_as": "10.58 -> 10.83, a change of +0.24 (+2%)",
-    "why_we_care": "The deck's turn-6 threat, before any of it has connected. It is what a table sees and decides to answer, and it moves earlier than damage does."
-   },
-   {
     "measure": "killed by T6",
-    "reads_as": "3 games in 100 -> 3 in 100, a swing of 0 games per 100",
+    "reads_as": "2 games in 100 -> 3 in 100, a swing of 1 games per 100",
     "why_we_care": "THE CLOCK, at the turn a real pod is still setting up. This is the figure a faster list is bought for."
    },
    {
-    "measure": "killed by T10",
-    "reads_as": "95 games in 100 -> 96 in 100, a swing of 1 games per 100",
-    "why_we_care": "Whether the deck closes at all. It saturates near 1.0, so on a list that already wins it stops discriminating and damage @T10 is the honest axis instead."
-   },
-   {
-    "measure": "extra cards by T8",
-    "reads_as": "3.38 -> 3.82, a change of +0.45 (+13%)",
-    "why_we_care": "A board with nothing in hand has no way to rebuild, and until 2026-08-28 the model could not see it: it drew one card a turn whatever the list said. Read it against the count of draw cards, not alone \u2014 a deck listing twelve draw sources whose modelled figure is one has almost no UNCONDITIONAL card advantage, and that is a fact about the deck rather than a limit of the parser."
-   },
-   {
-    "measure": "experience @T7",
-    "reads_as": "6.56 -> 6.76, a change of +0.20 (+3%)",
-    "why_we_care": "Her end step returns the biggest creature card in the graveyard to the BATTLEFIELD only if its mana value is within her experience, otherwise to hand. This is the clock on the free returns."
-   },
-   {
     "measure": "a 6+ drop out by T6",
-    "reads_as": "17 games in 100 -> 19 in 100, a swing of 2 games per 100",
+    "reads_as": "16 games in 100 -> 19 in 100, a swing of 3 games per 100",
     "why_we_care": "The deck's payoff is its big bodies early. The pilot named it (2026-11-07): when the fatties arrive, against the turn they could be cast."
    },
    {
     "measure": "turns saved on big bodies",
-    "reads_as": "0.76 -> 0.86, a change of +0.11 (+14%)",
+    "reads_as": "0.82 -> 0.89, a change of +0.07 (+8%)",
     "why_we_care": "The cheat dividend: what the graveyard engine buys over hard-casting. A hard-cast body saves nothing; a turn-3 Animate Dead on a turn-8 Archon saves five."
-   },
-   {
-    "measure": "experience 5+ by T6",
-    "reads_as": "28 games in 100 -> 30 in 100, a swing of 1 games per 100",
-    "why_we_care": "The pilot's goal (2026-11-23): a 5-6 drop back to the battlefield through experience by turn six. Five is the cheapest fatty she returns free."
    },
    {
     "measure": "a 5+ drop via Meren by T6",
@@ -6256,51 +6401,89 @@
     "why_we_care": "The goal itself, by its own route: the fatty returned free by experience, not the one Reanimate or a hard cast puts out."
    },
    {
-    "measure": "tokens converted by T8",
-    "reads_as": "2.10 -> 2.29, a change of +0.19 (+9%)",
-    "why_we_care": "The pilot's thesis (2026-11-24): the tokens are the fodder for the engine. A token that dies to nothing, or never dies, was not converted into value."
-   },
-   {
-    "measure": "life lost outside combat @T10",
-    "reads_as": "12.52 -> 13.18, a change of +0.66 (+5%)",
-    "why_we_care": "Action at a distance (the pilot, 2026-11-11): damage that is not combat damage. The goldfish's attacks meet no blockers, so this is the half of the clock a table cannot simply block."
-   },
-   {
     "measure": "killed outside combat by T10",
-    "reads_as": "2 games in 100 -> 2 in 100, a swing of 0 games per 100",
+    "reads_as": "0 games in 100 -> 2 in 100, a swing of 2 games per 100",
     "why_we_care": "Which clock wins, not only how fast. A list that kills sooner by attacking an empty board is not the deck the pilot is building."
    },
    {
-    "measure": "life gained by T8",
-    "reads_as": "2.00 -> 2.17, a change of +0.17 (+8%)",
-    "why_we_care": "Half of the pilot's four words (2026-11-11): life gain, life drain. Gained life is what the gain-to-loss converters turn into the table's life loss."
+    "measure": "a combo line whole by T8",
+    "reads_as": "0 games in 100 -> 2 in 100, a swing of 2 games per 100",
+    "why_we_care": "A sacrifice loop (a recursive body, an outlet that makes mana, a piece that makes Treasure on a death) can be whole with no finisher out: how often it comes together at all, apart from how often it ends the game."
    },
    {
-    "measure": "cards in hand @T8",
-    "reads_as": "5.20 -> 5.46, a change of +0.26 (+5%)",
-    "why_we_care": "The captain's log: by turn eight or ten the hand was empty, game after game. Extra cards drawn says how much came in; this says what is left to play."
+    "measure": "life gained by T8",
+    "reads_as": "1.34 -> 2.17, a change of +0.83 (+62%)",
+    "why_we_care": "Half of the pilot's four words (2026-11-11): life gain, life drain. Gained life is what the gain-to-loss converters turn into the table's life loss."
    }
   ],
   "risk": [
    {
-    "detail": "2 games in 100 -> 2 in 100, a swing of 1 games per 100",
+    "detail": "11.18 -> 10.72, a change of -0.46 (-4%)",
     "kind": "paid",
-    "what": "a combo line whole by T8",
-    "why_it_matters": "A sacrifice loop (a recursive body, an outlet that makes mana, a piece that makes Treasure on a death) can be whole with no finisher out: how often it comes together at all, apart from how often it ends the game."
+    "what": "board power @T6",
+    "why_it_matters": "The deck's turn-6 threat, before any of it has connected. It is what a table sees and decides to answer, and it moves earlier than damage does."
    },
    {
-    "detail": "the largest is interaction affordable @T6 at +0.017 against an MDE of 0.021. This run rules out a difference bigger than that and says nothing about a smaller one.",
+    "detail": "97 games in 100 -> 96 in 100, a swing of 1 games per 100",
+    "kind": "paid",
+    "what": "killed by T10",
+    "why_it_matters": "Whether the deck closes at all. It saturates near 1.0, so on a list that already wins it stops discriminating and damage @T10 is the honest axis instead."
+   },
+   {
+    "detail": "4.41 -> 3.80, a change of -0.60 (-14%)",
+    "kind": "paid",
+    "what": "extra cards by T8",
+    "why_it_matters": "A board with nothing in hand has no way to rebuild, and until 2026-08-28 the model could not see it: it drew one card a turn whatever the list said. Read it against the count of draw cards, not alone \u2014 a deck listing twelve draw sources whose modelled figure is one has almost no UNCONDITIONAL card advantage, and that is a fact about the deck rather than a limit of the parser."
+   },
+   {
+    "detail": "99 games in 100 -> 98 in 100, a swing of 1 games per 100",
+    "kind": "paid",
+    "what": "hand can act by T3",
+    "why_it_matters": "A stricter threshold than the 2-5 lands rule the model actually mulligans by, and it is REPORTED rather than enforced, so it cannot restate a figure on any deck. It separates \"this hand had lands\" from \"this hand could do something\" \u2014 the distinction behind a two-land keep that never got going."
+   },
+   {
+    "detail": "6.84 -> 6.69, a change of -0.16 (-2%)",
+    "kind": "paid",
+    "what": "experience @T7",
+    "why_it_matters": "Her end step returns the biggest creature card in the graveyard to the BATTLEFIELD only if its mana value is within her experience, otherwise to hand. This is the clock on the free returns."
+   },
+   {
+    "detail": "32 games in 100 -> 29 in 100, a swing of 2 games per 100",
+    "kind": "paid",
+    "what": "experience 5+ by T6",
+    "why_it_matters": "The pilot's goal (2026-11-23): a 5-6 drop back to the battlefield through experience by turn six. Five is the cheapest fatty she returns free."
+   },
+   {
+    "detail": "11.58 -> 10.36, a change of -1.22 (-11%)",
+    "kind": "paid",
+    "what": "life lost outside combat @T10",
+    "why_it_matters": "Action at a distance (the pilot, 2026-11-11): damage that is not combat damage. The goldfish's attacks meet no blockers, so this is the half of the clock a table cannot simply block."
+   },
+   {
+    "detail": "the largest is missed drop by T5 at -0.003 against an MDE of 0.004. This run rules out a difference bigger than that and says nothing about a smaller one.",
     "kind": "unresolved",
-    "what": "7 row(s) returned no call",
+    "what": "9 row(s) returned no call",
     "why_it_matters": "an unresolved row is an open question, not a settled zero"
    },
    {
     "cards": [
-     "Blasting Station"
+     "Sylvan Library"
+    ],
+    "detail": "this card's draw is not one of the shapes the model reads \u2014 see `meta.draw_not_modelled` for what it does instead",
+    "kind": "unmeasured",
+    "what": "1 card(s) carrying a draw effect",
+    "why_it_matters": "it is the EFFECT that no figure above can price, not the whole card \u2014 a body or a trigger on the same card is still measured"
+   },
+   {
+    "cards": [
+     "Cavalier of Night",
+     "Fleshbag Marauder",
+     "Massacre Wurm",
+     "Merciless Executioner"
     ],
     "detail": "the goldfish has no opponents, so a removal spell has nothing to remove and reads as a dead card",
     "kind": "unmeasured",
-    "what": "1 card(s) carrying a removal effect",
+    "what": "4 card(s) carrying a removal effect",
     "why_it_matters": "it is the EFFECT that no figure above can price, not the whole card \u2014 a body or a trigger on the same card is still measured"
    },
    {
@@ -6311,21 +6494,13 @@
    }
   ],
   "rose": [
-   "damage @T10",
-   "board power @T6",
    "killed by T6",
-   "killed by T10",
-   "extra cards by T8",
-   "experience @T7",
    "a 6+ drop out by T6",
    "turns saved on big bodies",
-   "experience 5+ by T6",
    "a 5+ drop via Meren by T6",
-   "tokens converted by T8",
-   "life lost outside combat @T10",
    "killed outside combat by T10",
-   "life gained by T8",
-   "cards in hand @T8"
+   "a combo line whole by T8",
+   "life gained by T8"
   ],
   "state": "profile only"
  },
@@ -6337,7 +6512,7 @@
       0.0,
       0.0006
      ],
-     "n": 6189,
+     "n": 6161,
      "rate": 0.0
     },
     "missed": {
@@ -6345,7 +6520,7 @@
       0.0,
       0.001
      ],
-     "n": 3811,
+     "n": 3839,
      "rate": 0.0
     }
    },
@@ -6355,15 +6530,15 @@
       0.0,
       0.0006
      ],
-     "n": 5988,
+     "n": 6746,
      "rate": 0.0
     },
     "missed": {
      "ci95": [
       0.0,
-      0.001
+      0.0012
      ],
-     "n": 4012,
+     "n": 3254,
      "rate": 0.0
     }
    }
@@ -6372,37 +6547,37 @@
    "branch": {
     "cleared": {
      "ci95": [
-      0.9956,
-      0.9983
+      0.9974,
+      0.9993
      ],
-     "n": 6189,
-     "rate": 0.9973
+     "n": 6161,
+     "rate": 0.9987
     },
     "missed": {
      "ci95": [
-      0.8964,
-      0.9149
+      0.8922,
+      0.9111
      ],
-     "n": 3811,
-     "rate": 0.9061
+     "n": 3839,
+     "rate": 0.9021
     }
    },
    "champion": {
     "cleared": {
      "ci95": [
-      0.9953,
-      0.9981
+      0.9969,
+      0.999
      ],
-     "n": 5988,
-     "rate": 0.997
+     "n": 6746,
+     "rate": 0.9982
     },
     "missed": {
      "ci95": [
-      0.8818,
-      0.9011
+      0.9161,
+      0.9342
      ],
-     "n": 4012,
-     "rate": 0.8918
+     "n": 3254,
+     "rate": 0.9256
     }
    }
   },
@@ -6410,37 +6585,37 @@
    "branch": {
     "cleared": {
      "ci95": [
-      0.3223,
-      0.3458
+      0.3134,
+      0.3367
      ],
-     "n": 6189,
-     "rate": 0.334
+     "n": 6161,
+     "rate": 0.3249
     },
     "missed": {
      "ci95": [
-      0.0235,
-      0.0341
+      0.0255,
+      0.0364
      ],
-     "n": 3811,
-     "rate": 0.0283
+     "n": 3839,
+     "rate": 0.0305
     }
    },
    "champion": {
     "cleared": {
      "ci95": [
-      0.3127,
-      0.3365
+      0.3369,
+      0.3597
      ],
-     "n": 5988,
-     "rate": 0.3245
+     "n": 6746,
+     "rate": 0.3482
     },
     "missed": {
      "ci95": [
-      0.0221,
-      0.0321
+      0.0405,
+      0.0552
      ],
-     "n": 4012,
-     "rate": 0.0267
+     "n": 3254,
+     "rate": 0.0473
     }
    }
   },
@@ -6448,37 +6623,37 @@
    "branch": {
     "cleared": {
      "ci95": [
-      0.8114,
-      0.8305
+      0.8056,
+      0.8249
      ],
-     "n": 6189,
-     "rate": 0.8211
+     "n": 6161,
+     "rate": 0.8155
     },
     "missed": {
      "ci95": [
-      0.235,
-      0.2625
+      0.2356,
+      0.2629
      ],
-     "n": 3811,
-     "rate": 0.2485
+     "n": 3839,
+     "rate": 0.249
     }
    },
    "champion": {
     "cleared": {
      "ci95": [
-      0.7971,
-      0.8171
+      0.8285,
+      0.8461
      ],
-     "n": 5988,
-     "rate": 0.8073
+     "n": 6746,
+     "rate": 0.8375
     },
     "missed": {
      "ci95": [
-      0.2185,
-      0.2446
+      0.2754,
+      0.3066
      ],
-     "n": 4012,
-     "rate": 0.2313
+     "n": 3254,
+     "rate": 0.2907
     }
    }
   }
@@ -6548,84 +6723,84 @@
   },
   {
    "better_is": "higher",
-   "branch": 29.3344,
-   "champion": 27.1178,
+   "branch": 26.0441,
+   "champion": 25.9712,
    "ci95_diff": [
-    2.0534,
-    2.3798
+    -0.0668,
+    0.2126
    ],
-   "delta": 2.2166,
-   "excludes_zero": true,
+   "delta": 0.0729,
+   "excludes_zero": false,
    "holm": {
     "family": 23,
-    "rank": 1,
-    "significant": true,
-    "threshold": 3.065
+    "rank": 17,
+    "significant": false,
+    "threshold": 2.69
    },
-   "mde": 0.2333,
+   "mde": 0.1996,
    "measure": "damage @T10",
    "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
-   "reads_as": "27.12 -> 29.33, a change of +2.22 (+8%)",
+   "reads_as": "no call \u2014 the gap of 0.073 is smaller than the 0.200 this run can resolve",
    "role": "exploratory",
    "scale": "one turn's damage, so 40.0 would be lethal in a single swing from an opponent at full life \u2014 not a total across the game",
    "series": "output.damage_by_turn",
    "turn": 10,
    "unit": "mean",
-   "verdict": "better",
-   "what": "Damage dealt to the single goldfish opponent ON turn 10, averaged over every game \u2014 the clock at its tenth turn, not a running total. THE SWING AND WHAT FIRES AROUND IT: combat damage, attack triggers, arrival and burn. IT EXCLUDES the payoffs on a discard or a draw and the drain; `output.total_damage_by_turn` in the diagnostic is the figure with them (not a row: it tracks this one game for game, one measurement twice). The cumulative series does not exist for this pillar; `mean_cumulative_event_damage_by_turn` is the only running total the model keeps, and it covers event damage alone.",
+   "verdict": "noise",
+   "what": "Damage dealt to the single goldfish opponent ON turn 10, averaged over every game \u2014 the clock at its tenth turn, not a running total. THE SWING AND WHAT FIRES AROUND IT: combat damage, attack triggers, arrival and burn. IT EXCLUDES the payoffs on a discard or a draw and the drain; `output.total_damage_by_turn` in the diagnostic is the figure with them (not a row: it tracks this one game for game, one measurement twice). The cumulative series does not exist for this pillar; `mean_cumulative_event_damage_by_turn` is the only running total the model keeps, and it covers event damage alone. CAPPED AT LETHAL (2026-12-15): a game's turn counts at most 40, one opponent's life; damage past a kill is not a figure about the deck.",
    "why_we_care": "The headline output figure and the one a doubler moves. It has no ceiling, so unlike the kill rate it keeps separating two lists after both of them already win.",
-   "z": 26.623
+   "z": 1.023
   },
   {
    "better_is": "higher",
-   "branch": 10.8251,
-   "champion": 10.5842,
+   "branch": 10.7212,
+   "champion": 11.1798,
    "ci95_diff": [
-    0.1923,
-    0.2895
+    -0.5322,
+    -0.385
    ],
-   "delta": 0.2409,
+   "delta": -0.4586,
    "excludes_zero": true,
    "holm": {
     "family": 23,
-    "rank": 9,
+    "rank": 5,
     "significant": true,
-    "threshold": 2.935
+    "threshold": 3.008
    },
-   "mde": 0.0695,
+   "mde": 0.1051,
    "measure": "board power @T6",
    "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
-   "reads_as": "10.58 -> 10.83, a change of +0.24 (+2%)",
+   "reads_as": "11.18 -> 10.72, a change of -0.46 (-4%)",
    "role": "exploratory",
    "scale": null,
    "series": "output.board_power_by_turn",
    "turn": 6,
    "unit": "mean",
-   "verdict": "better",
+   "verdict": "worse",
    "what": "Total power on the battlefield at the end of turn 6: printed power, anthems, lords, power that reads the hand or the graveyard, and +1/+1 counters (since 2026-11-04; they had been left out). One-turn pumps and prowess have worn off.",
    "why_we_care": "The deck's turn-6 threat, before any of it has connected. It is what a table sees and decides to answer, and it moves earlier than damage does.",
-   "z": 9.712
+   "z": -12.219
   },
   {
    "better_is": "higher",
-   "branch": 0.0288,
-   "champion": 0.026,
+   "branch": 0.0264,
+   "champion": 0.0213,
    "ci95_diff": [
-    0.0013,
-    0.0043
+    0.0021,
+    0.0081
    ],
-   "delta": 0.0028,
+   "delta": 0.0051,
    "excludes_zero": true,
    "holm": {
     "family": 23,
-    "rank": 15,
+    "rank": 14,
     "significant": true,
-    "threshold": 2.773
+    "threshold": 2.807
    },
-   "mde": 0.0022,
+   "mde": 0.0042,
    "measure": "killed by T6",
    "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
-   "reads_as": "3 games in 100 -> 3 in 100, a swing of 0 games per 100",
+   "reads_as": "2 games in 100 -> 3 in 100, a swing of 1 games per 100",
    "role": "exploratory",
    "scale": "a CLOCK against one unblocking opponent, never a win rate",
    "series": "output.kill_by_turn",
@@ -6634,98 +6809,98 @@
    "verdict": "better",
    "what": "The share of games in which cumulative damage reaches 40 by the end of turn 6.",
    "why_we_care": "THE CLOCK, at the turn a real pod is still setting up. This is the figure a faster list is bought for.",
-   "z": 3.617
+   "z": 3.372
   },
   {
    "better_is": "higher",
-   "branch": 0.9625,
-   "champion": 0.9548,
+   "branch": 0.9616,
+   "champion": 0.9746,
    "ci95_diff": [
-    0.0052,
-    0.0102
+    -0.0161,
+    -0.0099
    ],
-   "delta": 0.0077,
+   "delta": -0.013,
    "excludes_zero": true,
    "holm": {
     "family": 23,
-    "rank": 13,
+    "rank": 8,
     "significant": true,
-    "threshold": 2.838
+    "threshold": 2.955
    },
-   "mde": 0.0036,
+   "mde": 0.0044,
    "measure": "killed by T10",
    "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
-   "reads_as": "95 games in 100 -> 96 in 100, a swing of 1 games per 100",
+   "reads_as": "97 games in 100 -> 96 in 100, a swing of 1 games per 100",
    "role": "exploratory",
    "scale": "a CLOCK against one unblocking opponent, never a win rate",
    "series": "output.kill_by_turn",
    "turn": 10,
    "unit": "rate",
-   "verdict": "better",
+   "verdict": "worse",
    "what": "The same, by the end of turn 10 \u2014 the harness's last turn.",
    "why_we_care": "Whether the deck closes at all. It saturates near 1.0, so on a list that already wins it stops discriminating and damage @T10 is the honest axis instead.",
-   "z": 6.005
+   "z": -8.249
   },
   {
    "better_is": "lower",
-   "branch": 0.0811,
-   "champion": 0.0819,
+   "branch": 0.0884,
+   "champion": 0.0905,
    "ci95_diff": [
-    -0.0039,
-    0.0023
+    -0.007,
+    0.0028
    ],
-   "delta": -0.0008,
+   "delta": -0.0021,
    "excludes_zero": false,
    "holm": {
     "family": 23,
-    "rank": 20,
+    "rank": 19,
     "significant": false,
-    "threshold": 2.498
+    "threshold": 2.576
    },
-   "mde": 0.0045,
+   "mde": 0.007,
    "measure": "stall, 2 in a row",
    "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
-   "reads_as": "no call \u2014 the gap of 0.001 is smaller than the 0.004 this run can resolve",
+   "reads_as": "no call \u2014 the gap of 0.002 is smaller than the 0.007 this run can resolve",
    "role": "exploratory",
    "scale": null,
    "unit": "rate",
    "verdict": "noise",
    "what": "The share of games with two consecutive turns, from turn 2 on, where nothing in hand could be cast with the mana available.",
    "why_we_care": "Two dead turns in a row is how a deck loses without ever being interacted with. Curve and colour problems both surface here.",
-   "z": -0.5
+   "z": -0.845
   },
   {
    "better_is": "lower",
-   "branch": 0.4002,
-   "champion": 0.4018,
+   "branch": 0.3909,
+   "champion": 0.3939,
    "ci95_diff": [
-    -0.0031,
-    -0.0001
+    -0.0054,
+    -0.0006
    ],
-   "delta": -0.0016,
+   "delta": -0.003,
    "excludes_zero": true,
    "holm": {
     "family": 23,
-    "rank": 18,
+    "rank": 15,
     "significant": false,
-    "threshold": 2.638
+    "threshold": 2.773
    },
-   "mde": 0.0022,
+   "mde": 0.0035,
    "measure": "missed drop by T5",
    "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
-   "reads_as": "no call \u2014 the gap of 0.002 is smaller than the 0.002 this run can resolve",
+   "reads_as": "no call \u2014 the gap of 0.003 is smaller than the 0.004 this run can resolve",
    "role": "exploratory",
    "scale": null,
    "unit": "rate",
    "verdict": "noise",
    "what": "The share of games that miss at least one land drop across turns 1 to 5.",
    "why_we_care": "The single best predictor of a slow start, and the row most sensitive to a land count change.",
-   "z": -2.032
+   "z": -2.418
   },
   {
    "better_is": "lower",
-   "branch": 0.1903,
-   "champion": 0.1903,
+   "branch": 0.1968,
+   "champion": 0.1968,
    "ci95_diff": [
     0.0,
     0.0
@@ -6752,13 +6927,13 @@
   },
   {
    "better_is": "higher",
-   "branch": 3.8244,
-   "champion": 3.3754,
+   "branch": 3.8027,
+   "champion": 4.4058,
    "ci95_diff": [
-    0.4085,
-    0.4895
+    -0.6783,
+    -0.5279
    ],
-   "delta": 0.449,
+   "delta": -0.6031,
    "excludes_zero": true,
    "holm": {
     "family": 23,
@@ -6766,40 +6941,40 @@
     "significant": true,
     "threshold": 3.052
    },
-   "mde": 0.0579,
+   "mde": 0.1075,
    "measure": "extra cards by T8",
    "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
-   "reads_as": "3.38 -> 3.82, a change of +0.45 (+13%)",
+   "reads_as": "4.41 -> 3.80, a change of -0.60 (-14%)",
    "role": "exploratory",
    "scale": "against the 8 cards every deck draws for free by then",
    "series": "steam.extra_cards_by_turn",
    "turn": 8,
    "unit": "mean",
-   "verdict": "better",
+   "verdict": "worse",
    "what": "Cards drawn BEYOND the one-a-turn draw step, cumulative to the end of turn 8, averaged over every game. Counts only draw the model can price \u2014 a card's own ETB draw, an instant or sorcery that draws, an upkeep trigger, a trigger that draws when other creatures or tokens enter, and (since 2026-10-19) a trigger that draws when a creature dies, on the deaths the sacrifice and death channels produce and no others, activated draws at the end of the main phase while spare mana pays and X-cost draw spells with what is left (2026-11-04: this said those were not counted, and they have been). A draw whose cost has no reader ('you may pay 2 life. If you do') is NOT counted, and the card is named in the goldfish artifact.",
    "why_we_care": "A board with nothing in hand has no way to rebuild, and until 2026-08-28 the model could not see it: it drew one card a turn whatever the list said. Read it against the count of draw cards, not alone \u2014 a deck listing twelve draw sources whose modelled figure is one has almost no UNCONDITIONAL card advantage, and that is a fact about the deck rather than a limit of the parser.",
-   "z": 21.731
+   "z": -15.724
   },
   {
    "better_is": "higher",
-   "branch": 0.4188,
-   "champion": 0.402,
+   "branch": 0.4129,
+   "champion": 0.4203,
    "ci95_diff": [
-    0.0022,
-    0.0315
+    -0.0222,
+    0.0074
    ],
-   "delta": 0.0168,
-   "excludes_zero": true,
+   "delta": -0.0074,
+   "excludes_zero": false,
    "holm": {
     "family": 23,
-    "rank": 17,
+    "rank": 18,
     "significant": false,
-    "threshold": 2.69
+    "threshold": 2.638
    },
-   "mde": 0.021,
+   "mde": 0.0212,
    "measure": "interaction affordable @T6",
    "method": "Newcombe score interval on the difference of proportions",
-   "reads_as": "no call \u2014 the gap of 0.017 is smaller than the 0.021 this run can resolve",
+   "reads_as": "no call \u2014 the gap of 0.007 is smaller than the 0.021 this run can resolve",
    "role": "exploratory",
    "scale": "conditional on holding one \u2014 the denominator is games where an answer was in hand, not all games",
    "series": "steam.castable_given_in_hand_by_turn",
@@ -6808,86 +6983,86 @@
    "verdict": "noise",
    "what": "Of the games where an answer was in hand on turn 6, the share where the turn also ended with enough unspent mana to cast it, or where it is free for controlling a commander and one is out. The suite is removal + sweepers + protection, the same set `deck-audit` counts.",
    "why_we_care": "Whether the deck can spend its mana developing and still hold up the answer in its hand. It is CONDITIONAL on purpose: the raw castable rate falls when you simply cut interaction, which answers a different question. Measured at the END OF THE MAIN PHASE, before combat is paid for. And it is a FLOOR \u2014 the model casts everything it can afford every turn, so a pilot choosing to hold up scores higher.",
-   "z": 2.249
+   "z": -0.982
   },
   {
    "better_is": "higher",
-   "branch": 0.986,
-   "champion": 0.9855,
+   "branch": 0.9827,
+   "champion": 0.9894,
    "ci95_diff": [
-    -0.0003,
-    0.0013
+    -0.0087,
+    -0.0047
    ],
-   "delta": 0.0005,
-   "excludes_zero": false,
-   "holm": {
-    "family": 23,
-    "rank": 19,
-    "significant": false,
-    "threshold": 2.576
-   },
-   "mde": 0.0011,
-   "measure": "hand can act by T3",
-   "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
-   "reads_as": "no call \u2014 the gap of 0.001 is smaller than the 0.001 this run can resolve",
-   "role": "exploratory",
-   "scale": "against the keep rate itself \u2014 this is a property of the seven cards kept, assuming no draws",
-   "unit": "rate",
-   "verdict": "noise",
-   "what": "The share of kept opening hands containing a nonland card the hand's own lands can pay for by turn three, counting at most three land drops and no draws.",
-   "why_we_care": "A stricter threshold than the 2-5 lands rule the model actually mulligans by, and it is REPORTED rather than enforced, so it cannot restate a figure on any deck. It separates \"this hand had lands\" from \"this hand could do something\" \u2014 the distinction behind a two-land keep that never got going.",
-   "z": 1.291
-  },
-  {
-   "better_is": "higher",
-   "branch": 6.7576,
-   "champion": 6.5575,
-   "ci95_diff": [
-    0.1548,
-    0.2454
-   ],
-   "delta": 0.2001,
+   "delta": -0.0067,
    "excludes_zero": true,
    "holm": {
     "family": 23,
-    "rank": 11,
+    "rank": 9,
     "significant": true,
-    "threshold": 2.891
+    "threshold": 2.935
    },
-   "mde": 0.0648,
+   "mde": 0.0029,
+   "measure": "hand can act by T3",
+   "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
+   "reads_as": "99 games in 100 -> 98 in 100, a swing of 1 games per 100",
+   "role": "exploratory",
+   "scale": "against the keep rate itself \u2014 this is a property of the seven cards kept, assuming no draws",
+   "unit": "rate",
+   "verdict": "worse",
+   "what": "The share of kept opening hands containing a nonland card the hand's own lands can pay for by turn three, counting at most three land drops and no draws.",
+   "why_we_care": "A stricter threshold than the 2-5 lands rule the model actually mulligans by, and it is REPORTED rather than enforced, so it cannot restate a figure on any deck. It separates \"this hand had lands\" from \"this hand could do something\" \u2014 the distinction behind a two-land keep that never got going.",
+   "z": -6.49
+  },
+  {
+   "better_is": "higher",
+   "branch": 6.6862,
+   "champion": 6.8433,
+   "ci95_diff": [
+    -0.2343,
+    -0.0799
+   ],
+   "delta": -0.1571,
+   "excludes_zero": true,
+   "holm": {
+    "family": 23,
+    "rank": 13,
+    "significant": true,
+    "threshold": 2.838
+   },
+   "mde": 0.1103,
    "measure": "experience @T7",
    "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
-   "reads_as": "6.56 -> 6.76, a change of +0.20 (+3%)",
+   "reads_as": "6.84 -> 6.69, a change of -0.16 (-2%)",
    "role": "exploratory",
    "scale": "against the mana values she returns: a 6-drop needs six",
    "series": "recursion.experience_by_turn",
    "turn": 7,
    "unit": "mean",
-   "verdict": "better",
+   "verdict": "worse",
    "what": "Meren of Clan Nel Toth's experience counters at the end of turn 7, averaged over every game: one for every other creature of ours that died while she was out.",
    "why_we_care": "Her end step returns the biggest creature card in the graveyard to the BATTLEFIELD only if its mana value is within her experience, otherwise to hand. This is the clock on the free returns.",
-   "z": 8.652
+   "z": -3.989
   },
   {
    "better_is": "higher",
-   "branch": 0.1915,
-   "champion": 0.1693,
+   "branch": 0.1918,
+   "champion": 0.1587,
    "ci95_diff": [
-    0.0187,
-    0.0257
+    0.0276,
+    0.0386
    ],
-   "delta": 0.0222,
+   "delta": 0.0331,
    "excludes_zero": true,
    "holm": {
     "family": 23,
-    "rank": 4,
+    "rank": 7,
     "significant": true,
-    "threshold": 3.023
+    "threshold": 2.974
    },
-   "mde": 0.005,
+   "mde": 0.0079,
    "measure": "a 6+ drop out by T6",
    "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
-   "reads_as": "17 games in 100 -> 19 in 100, a swing of 2 games per 100",
+   "reads_as": "16 games in 100 -> 19 in 100, a swing of 3 games per 100",
    "role": "exploratory",
    "scale": "against the games themselves",
    "series": "recursion.first_fatty_by_turn",
@@ -6896,45 +7071,75 @@
    "verdict": "better",
    "what": "The share of games with a creature of mana value 6 or more on the battlefield by the end of turn 6, by any route: cast, reanimated, returned by Meren or tutored onto it.",
    "why_we_care": "The deck's payoff is its big bodies early. The pilot named it (2026-11-07): when the fatties arrive, against the turn they could be cast.",
-   "z": 12.467
+   "z": 11.805
   },
   {
    "better_is": "higher",
-   "branch": 0.8618,
-   "champion": 0.7557,
+   "branch": 0.8916,
+   "champion": 0.8237,
    "ci95_diff": [
-    0.0886,
-    0.1236
+    0.0472,
+    0.0886
    ],
-   "delta": 0.1061,
+   "delta": 0.0679,
    "excludes_zero": true,
    "holm": {
     "family": 23,
-    "rank": 5,
+    "rank": 10,
     "significant": true,
-    "threshold": 3.008
+    "threshold": 2.914
    },
-   "mde": 0.025,
+   "mde": 0.0296,
    "measure": "turns saved on big bodies",
    "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
-   "reads_as": "0.76 -> 0.86, a change of +0.11 (+14%)",
+   "reads_as": "0.82 -> 0.89, a change of +0.07 (+8%)",
    "role": "exploratory",
    "scale": "turns, summed over the 5+ drops that entered in a game",
    "unit": "mean",
    "verdict": "better",
    "what": "For every creature of mana value 5+ that entered by turn 10, the turns between its arrival and the first turn that game's own mana could have cast it (11 if it never could), floored at zero; summed per game, averaged.",
    "why_we_care": "The cheat dividend: what the graveyard engine buys over hard-casting. A hard-cast body saves nothing; a turn-3 Animate Dead on a turn-8 Archon saves five.",
-   "z": 11.879
+   "z": 6.43
   },
   {
    "better_is": "higher",
-   "branch": 0.2952,
-   "champion": 0.2813,
+   "branch": 0.293,
+   "champion": 0.317,
    "ci95_diff": [
-    0.0098,
-    0.018
+    -0.0317,
+    -0.0163
    ],
-   "delta": 0.0139,
+   "delta": -0.024,
+   "excludes_zero": true,
+   "holm": {
+    "family": 23,
+    "rank": 11,
+    "significant": true,
+    "threshold": 2.891
+   },
+   "mde": 0.0111,
+   "measure": "experience 5+ by T6",
+   "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
+   "reads_as": "32 games in 100 -> 29 in 100, a swing of 2 games per 100",
+   "role": "exploratory",
+   "scale": "against the games themselves",
+   "series": "recursion.experience_goal_by_turn",
+   "turn": 6,
+   "unit": "rate",
+   "verdict": "worse",
+   "what": "The share of games in which Meren's experience is 5 or more by the end of turn 6. Experience is the player's: our creatures dying while she is out, Toph's landfall, proliferate, each through Winding Constrictor.",
+   "why_we_care": "The pilot's goal (2026-11-23): a 5-6 drop back to the battlefield through experience by turn six. Five is the cheapest fatty she returns free.",
+   "z": -6.072
+  },
+  {
+   "better_is": "higher",
+   "branch": 0.0799,
+   "champion": 0.0689,
+   "ci95_diff": [
+    0.006,
+    0.016
+   ],
+   "delta": 0.011,
    "excludes_zero": true,
    "holm": {
     "family": 23,
@@ -6942,37 +7147,7 @@
     "significant": true,
     "threshold": 2.865
    },
-   "mde": 0.0059,
-   "measure": "experience 5+ by T6",
-   "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
-   "reads_as": "28 games in 100 -> 30 in 100, a swing of 1 games per 100",
-   "role": "exploratory",
-   "scale": "against the games themselves",
-   "series": "recursion.experience_goal_by_turn",
-   "turn": 6,
-   "unit": "rate",
-   "verdict": "better",
-   "what": "The share of games in which Meren's experience is 5 or more by the end of turn 6. Experience is the player's: our creatures dying while she is out, Toph's landfall, proliferate, each through Winding Constrictor.",
-   "why_we_care": "The pilot's goal (2026-11-23): a 5-6 drop back to the battlefield through experience by turn six. Five is the cheapest fatty she returns free.",
-   "z": 6.648
-  },
-  {
-   "better_is": "higher",
-   "branch": 0.0836,
-   "champion": 0.0688,
-   "ci95_diff": [
-    0.0118,
-    0.0178
-   ],
-   "delta": 0.0148,
-   "excludes_zero": true,
-   "holm": {
-    "family": 23,
-    "rank": 8,
-    "significant": true,
-    "threshold": 2.955
-   },
-   "mde": 0.0043,
+   "mde": 0.0072,
    "measure": "a 5+ drop via Meren by T6",
    "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
    "reads_as": "7 games in 100 -> 8 in 100, a swing of 1 games per 100",
@@ -6984,47 +7159,77 @@
    "verdict": "better",
    "what": "The share of games in which Meren's end step put a creature of mana value 5 or more onto the battlefield by the end of turn 6. Casts, reanimation spells and tutors do not count here; 'a 6+ drop out by T6' counts them.",
    "why_we_care": "The goal itself, by its own route: the fatty returned free by experience, not the one Reanimate or a hard cast puts out.",
-   "z": 9.72
+   "z": 4.299
   },
   {
    "better_is": "higher",
-   "branch": 2.2881,
-   "champion": 2.1012,
+   "branch": 2.2081,
+   "champion": 2.2299,
    "ci95_diff": [
-    0.1514,
-    0.2224
+    -0.0756,
+    0.032
    ],
-   "delta": 0.1869,
-   "excludes_zero": true,
+   "delta": -0.0218,
+   "excludes_zero": false,
    "holm": {
     "family": 23,
-    "rank": 7,
-    "significant": true,
-    "threshold": 2.974
+    "rank": 20,
+    "significant": false,
+    "threshold": 2.498
    },
-   "mde": 0.0507,
+   "mde": 0.0769,
    "measure": "tokens converted by T8",
    "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
-   "reads_as": "2.10 -> 2.29, a change of +0.19 (+9%)",
+   "reads_as": "no call \u2014 the gap of 0.022 is smaller than the 0.077 this run can resolve",
    "role": "exploratory",
    "scale": "tokens per game",
    "series": "fodder.tokens_converted_by_turn",
    "turn": 8,
    "unit": "mean",
-   "verdict": "better",
+   "verdict": "noise",
    "what": "Creature tokens that died by the end of turn 8 into value: while a death payoff was out to pay on them (a drain, a draw, a Treasure), whatever killed them, or eaten by an outlet that grows by what it eats. Cumulative per game.",
    "why_we_care": "The pilot's thesis (2026-11-24): the tokens are the fodder for the engine. A token that dies to nothing, or never dies, was not converted into value.",
-   "z": 10.331
+   "z": -0.794
   },
   {
    "better_is": "higher",
-   "branch": 13.1797,
-   "champion": 12.5227,
+   "branch": 10.3625,
+   "champion": 11.583,
    "ci95_diff": [
-    0.5352,
-    0.7788
+    -1.3765,
+    -1.0645
    ],
-   "delta": 0.657,
+   "delta": -1.2205,
+   "excludes_zero": true,
+   "holm": {
+    "family": 23,
+    "rank": 3,
+    "significant": true,
+    "threshold": 3.038
+   },
+   "mde": 0.223,
+   "measure": "life lost outside combat @T10",
+   "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
+   "reads_as": "11.58 -> 10.36, a change of -1.22 (-11%)",
+   "role": "exploratory",
+   "scale": "life, one opponent at 40",
+   "series": "clock.noncombat_life_by_turn",
+   "turn": 10,
+   "unit": "mean",
+   "verdict": "worse",
+   "what": "Life the tracked opponent lost by the end of turn 10 that was not the attack itself: drains, death and arrival triggers, pings. Cumulative per game.",
+   "why_we_care": "Action at a distance (the pilot, 2026-11-11): damage that is not combat damage. The goldfish's attacks meet no blockers, so this is the half of the clock a table cannot simply block.",
+   "z": -15.335
+  },
+  {
+   "better_is": "higher",
+   "branch": 0.0204,
+   "champion": 0.0047,
+   "ci95_diff": [
+    0.0131,
+    0.0183
+   ],
+   "delta": 0.0157,
    "excludes_zero": true,
    "holm": {
     "family": 23,
@@ -7032,40 +7237,10 @@
     "significant": true,
     "threshold": 2.991
    },
-   "mde": 0.174,
-   "measure": "life lost outside combat @T10",
-   "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
-   "reads_as": "12.52 -> 13.18, a change of +0.66 (+5%)",
-   "role": "exploratory",
-   "scale": "life, one opponent at 40",
-   "series": "clock.noncombat_life_by_turn",
-   "turn": 10,
-   "unit": "mean",
-   "verdict": "better",
-   "what": "Life the tracked opponent lost by the end of turn 10 that was not the attack itself: drains, death and arrival triggers, pings. Cumulative per game.",
-   "why_we_care": "Action at a distance (the pilot, 2026-11-11): damage that is not combat damage. The goldfish's attacks meet no blockers, so this is the half of the clock a table cannot simply block.",
-   "z": 10.577
-  },
-  {
-   "better_is": "higher",
-   "branch": 0.0246,
-   "champion": 0.022,
-   "ci95_diff": [
-    0.0009,
-    0.0043
-   ],
-   "delta": 0.0026,
-   "excludes_zero": true,
-   "holm": {
-    "family": 23,
-    "rank": 16,
-    "significant": true,
-    "threshold": 2.734
-   },
-   "mde": 0.0024,
+   "mde": 0.0037,
    "measure": "killed outside combat by T10",
    "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
-   "reads_as": "2 games in 100 -> 2 in 100, a swing of 0 games per 100",
+   "reads_as": "0 games in 100 -> 2 in 100, a swing of 2 games per 100",
    "role": "exploratory",
    "scale": "against the games themselves",
    "series": "clock.noncombat_kill_by_turn",
@@ -7074,58 +7249,58 @@
    "verdict": "better",
    "what": "The share of games won by the end of turn 10 where the drains and triggers out-dealt the attacks by the kill turn, or a combo line ended it.",
    "why_we_care": "Which clock wins, not only how fast. A list that kills sooner by attacking an empty board is not the deck the pilot is building.",
-   "z": 2.984
+   "z": 11.883
   },
   {
    "better_is": "higher",
-   "branch": 0.0174,
-   "champion": 0.0231,
+   "branch": 0.0162,
+   "champion": 0.0,
    "ci95_diff": [
-    -0.0079,
-    -0.0035
+    0.0137,
+    0.0187
    ],
-   "delta": -0.0057,
+   "delta": 0.0162,
    "excludes_zero": true,
    "holm": {
     "family": 23,
-    "rank": 14,
+    "rank": 4,
     "significant": true,
-    "threshold": 2.807
+    "threshold": 3.023
    },
-   "mde": 0.0031,
+   "mde": 0.0035,
    "measure": "a combo line whole by T8",
    "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
-   "reads_as": "2 games in 100 -> 2 in 100, a swing of 1 games per 100",
+   "reads_as": "0 games in 100 -> 2 in 100, a swing of 2 games per 100",
    "role": "exploratory",
    "scale": "against the games themselves",
    "series": "clock.combo_assembled_by_turn",
    "turn": 8,
    "unit": "rate",
-   "verdict": "worse",
+   "verdict": "better",
    "what": "The share of games in which every piece of a known combo line (Commander Spellbook, `model_combos`) was on the battlefield by the end of turn 8, whether or not its finisher was out.",
    "why_we_care": "A sacrifice loop (a recursive body, an outlet that makes mana, a piece that makes Treasure on a death) can be whole with no finisher out: how often it comes together at all, apart from how often it ends the game.",
-   "z": -5.189
+   "z": 12.832
   },
   {
    "better_is": "higher",
-   "branch": 2.1715,
-   "champion": 2.0014,
+   "branch": 2.1729,
+   "champion": 1.3412,
    "ci95_diff": [
-    0.1319,
-    0.2083
+    0.7561,
+    0.9073
    ],
-   "delta": 0.1701,
+   "delta": 0.8317,
    "excludes_zero": true,
    "holm": {
     "family": 23,
-    "rank": 10,
+    "rank": 1,
     "significant": true,
-    "threshold": 2.914
+    "threshold": 3.065
    },
-   "mde": 0.0546,
+   "mde": 0.108,
    "measure": "life gained by T8",
    "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
-   "reads_as": "2.00 -> 2.17, a change of +0.17 (+8%)",
+   "reads_as": "1.34 -> 2.17, a change of +0.83 (+62%)",
    "role": "exploratory",
    "scale": "life, cumulative",
    "series": "clock.life_gained_by_turn",
@@ -7134,37 +7309,37 @@
    "verdict": "better",
    "what": "Life we gained by the end of turn 8, every gain event counted: lifelink on the damage dealt, death and arrival triggers, attack triggers.",
    "why_we_care": "Half of the pilot's four words (2026-11-11): life gain, life drain. Gained life is what the gain-to-loss converters turn into the table's life loss.",
-   "z": 8.733
+   "z": 21.577
   },
   {
    "better_is": "higher",
-   "branch": 5.4551,
-   "champion": 5.1955,
+   "branch": 5.4213,
+   "champion": 5.4699,
    "ci95_diff": [
-    0.226,
-    0.2932
+    -0.1066,
+    0.0094
    ],
-   "delta": 0.2596,
-   "excludes_zero": true,
+   "delta": -0.0486,
+   "excludes_zero": false,
    "holm": {
     "family": 23,
-    "rank": 3,
-    "significant": true,
-    "threshold": 3.038
+    "rank": 16,
+    "significant": false,
+    "threshold": 2.734
    },
-   "mde": 0.048,
+   "mde": 0.0829,
    "measure": "cards in hand @T8",
    "method": "paired t interval on 10,000 game-by-game differences (same seed per game)",
-   "reads_as": "5.20 -> 5.46, a change of +0.26 (+5%)",
+   "reads_as": "no call \u2014 the gap of 0.049 is smaller than the 0.083 this run can resolve",
    "role": "exploratory",
    "scale": "cards, end of turn",
    "series": "clock.hand_size_by_turn",
    "turn": 8,
    "unit": "mean",
-   "verdict": "better",
+   "verdict": "noise",
    "what": "Cards in hand at the end of turn 8, after the model cast everything it could afford -- a floor on what a pilot holding cards back would have.",
    "why_we_care": "The captain's log: by turn eight or ten the hand was empty, game after game. Extra cards drawn says how much came in; this says what is left to play.",
-   "z": 15.163
+   "z": -1.641
   }
  ]
 }
