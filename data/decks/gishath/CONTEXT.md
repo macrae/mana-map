@@ -104,14 +104,14 @@ Goldfish, 10,000 seeded games, measured on v1.4.0 (V8), 2026-12-15. Each group b
 - MEDIAN turn the goldfish kills on, not the mean: **turn 7**
 - mean turn the commander is first cast: **turn 6.095**
 - Ramp or fixing drawn: **94%**
-- Cost reducer or cheat-into-play drawn: **57%**
+- Cost reducer or cheat-into-play drawn: **58%**
 - Dinosaur payoff drawn (per-dino trigger engine): **73%**
 - The Gishath connection kit (haste or evasion for the 7/6): **73%**
 - Protection held for the board: **57%**
 - share of opening sevens the model would keep: **79%**
 - Engine online by turn 5: **93%** (95% CI 92%–93%) — exceptional
 - A win route assembled by turn 6: **79%** (95% CI 78%–80%)
-- A win route assembled by turn 8: **92%** (95% CI 91%–92%)
+- A win route assembled by turn 8: **92%** (95% CI 92%–93%)
 - Colour on curve (lands + rocks): W 88%, R 72%, G 90%
 - Forge (an optional probe, not a gate): last run 2026-09-11, 15/40 won (42% (95% CI 27%–58%)) on V4 — on an older list
 <!-- /ctx:gen numbers -->

@@ -5378,6 +5378,15 @@ def land_ramp(card):
 #: creature entering counts for all four. Ancient Greenwarden (lands), Naban (Wizards) and Strict
 #: Proctor (a tax) are not this. The ENTERING creature's own entry triggers are not doubled here,
 #: nor an arrival draw: a floor.
+#: ROAMING THRONE (2026-12-16, R&D Q056): "If a triggered ability of another creature you
+#: control of the chosen type triggers, it triggers an additional time." Not Panharmonicon:
+#: it doubles ANY trigger of a creature of the deck's chosen type -- Gishath's combat reveal,
+#: a Dinosaur's entry discover, an entry payoff, an arrival draw -- and nothing else's.
+#: "Do this only once each turn" (Pantlaza) and a once-a-turn arrival draw stay once: the
+#: second trigger resolves and does nothing. A floor, and stated.
+_TYPE_TRIGGER_DOUBLER_RE = re.compile(
+    r"If a triggered ability of another creature you control of the chosen type triggers, "
+    r"it triggers an additional time", re.I)
 _ETB_TRIGGER_DOUBLER_RE = re.compile(
     r"If (?:an artifact or creature|a permanent|a creature) entering causes a triggered ability of "
     r"a permanent you control to trigger, that ability triggers an additional time", re.I)
@@ -5667,6 +5676,7 @@ def engine_profile(card):
            "token_entry_ladder": False,
            # Intangible Virtue's +N to creature tokens; Divine Visitation's replacement token.
            "token_anthem": 0, "token_replace": None, "etb_trigger_doubler": 0,
+           "type_trigger_doubler": 0,
            "sneak_attack": False, "etb_discover_cap": 0, "etb_exile_cast_each": False,
            "rebuy_on_dragon": False,
            "etb_tutor_dragons": 0,
@@ -5732,6 +5742,8 @@ def engine_profile(card):
     out["token_entry_ladder"] = bool(_TOKEN_ENTRY_LADDER_RE.search(text))
     if _ETB_TRIGGER_DOUBLER_RE.search(text):
         out["etb_trigger_doubler"] = 1
+    if _TYPE_TRIGGER_DOUBLER_RE.search(text):
+        out["type_trigger_doubler"] = 1
     out["sneak_attack"] = bool(_SNEAK_ATTACK_RE.search(text))
     out["etb_exile_cast_each"] = bool(_ETB_EXILE_CAST_EACH_RE.search(text))
     _edc = _ETB_DISCOVER_ANY_RE.search(text)

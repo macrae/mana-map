@@ -378,6 +378,7 @@ def channels_for(profile):
     if (profile.get("engine") or {}).get("token_anthem") \
             or (profile.get("engine") or {}).get("token_replace") \
             or (profile.get("engine") or {}).get("etb_trigger_doubler") \
+            or (profile.get("engine") or {}).get("type_trigger_doubler") \
             or (profile.get("engine") or {}).get("sneak_attack") \
             or (profile.get("engine") or {}).get("etb_discover_cap") \
             or (profile.get("engine") or {}).get("etb_tutor_dragons"):
@@ -434,6 +435,7 @@ def never_cast(profile, flags):
             or (profile.get("engine") or {}).get("token_anthem") \
             or (profile.get("engine") or {}).get("token_replace") \
             or (profile.get("engine") or {}).get("etb_trigger_doubler") \
+            or (profile.get("engine") or {}).get("type_trigger_doubler") \
             or (profile.get("engine") or {}).get("sneak_attack") \
             or (profile.get("engine") or {}).get("etb_discover_cap") \
             or profile.get("cascade") \

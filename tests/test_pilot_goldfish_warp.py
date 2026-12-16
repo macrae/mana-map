@@ -161,3 +161,43 @@ def test_heliods_window_warps_and_recasts_starwinder(heliod_doc, monkeypatch):
     monkeypatch.setattr(goldfish_turn, "WINDOW_WARP", False)
     off = extra()
     assert on > off
+
+
+# ── ROAMING THRONE (2026-12-16, R&D Q056) ────────────────────────────────────
+
+def test_roaming_throne_is_read_as_a_typed_trigger_doubler_not_panharmonicon():
+    throne = {"name": "Roaming Throne", "type_line": "Artifact Creature — Golem", "cmc": 3,
+              "mana_cost": "{3}", "oracle_text": "Ward {2}\nAs this creature enters, choose a creature type. "
+              "This creature is the chosen type in addition to its other types. If a triggered ability of "
+              "another creature you control of the chosen type triggers, it triggers an additional time."}
+    eng = engine_profile(throne)
+    assert eng["type_trigger_doubler"] == 1 and eng["etb_trigger_doubler"] == 0
+
+
+@pytest.fixture(scope="module")
+def gishath_doc():
+    from manamap.pilot.common import load_deck_cards
+    doc = load_deck_cards("gishath")
+    if not any(c["name"] == "Roaming Throne" for c in doc["cards"]):
+        pytest.skip("Gishath no longer runs Roaming Throne")
+    return doc
+
+
+@pytest.mark.regression
+@requires_deck
+@requires_dump
+def test_roaming_throne_doubles_gishaths_reveal(gishath_doc, monkeypatch):
+    """Gishath's combat reveal is a Dinosaur's trigger, so a Throne naming Dinosaur reveals
+    again from the new top. Struck (the regex never matching, the model before 2026-12-16),
+    the same seeds put fewer Dinosaurs onto the battlefield."""
+    import re
+    from manamap.pilot import goldfish_profiles
+
+    def bodies():
+        r = goldfish.run("gishath", doc=copy.deepcopy(gishath_doc), iterations=1500, seed=3,
+                         quiet=True, _band=False)["metrics"]["commander_reveal"]
+        return r["mean_bodies"]
+    on = bodies()
+    monkeypatch.setattr(goldfish_profiles, "_TYPE_TRIGGER_DOUBLER_RE", re.compile(r"(?!x)x"))
+    off = bodies()
+    assert on > off

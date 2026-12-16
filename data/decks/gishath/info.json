@@ -22,13 +22,11 @@
       "tutors",
       "prose"
     ],
-    "older_model": [
-      "goldfish",
-      "mana",
-      "benchmark"
-    ],
+    "older_model": [],
     "invalid": [
-      "CHANGELOG.md"
+      "CHANGELOG.md",
+      "CONTEXT.md",
+      "rating.json"
     ],
     "verified": true,
     "missing": [
@@ -4961,14 +4959,14 @@
       "turn": "8",
       "better_is": "higher",
       "unit": "rate",
-      "rate": 0.6729,
+      "rate": 0.6728,
       "ci95": [
-        0.6636,
-        0.682
+        0.6635,
+        0.6819
       ],
       "n": 10000
     },
-    "stale_model": true,
+    "stale_model": false,
     "stale_list": false
   },
   "diagnostic": {
@@ -5012,10 +5010,10 @@
           "n": 10000
         },
         "4": {
-          "rate": 0.8948,
+          "rate": 0.8949,
           "ci95": [
-            0.8886,
-            0.9007
+            0.8887,
+            0.9008
           ],
           "n": 10000
         },
@@ -5028,42 +5026,42 @@
           "n": 10000
         },
         "6": {
-          "rate": 0.9539,
+          "rate": 0.9541,
           "ci95": [
-            0.9496,
-            0.9578
+            0.9498,
+            0.958
           ],
           "n": 10000
         },
         "7": {
-          "rate": 0.9742,
+          "rate": 0.9746,
           "ci95": [
-            0.9709,
-            0.9771
+            0.9713,
+            0.9775
           ],
           "n": 10000
         },
         "8": {
-          "rate": 0.9858,
+          "rate": 0.9863,
           "ci95": [
-            0.9833,
-            0.9879
+            0.9838,
+            0.9884
           ],
           "n": 10000
         },
         "9": {
-          "rate": 0.9931,
+          "rate": 0.9933,
           "ci95": [
-            0.9913,
-            0.9945
+            0.9915,
+            0.9947
           ],
           "n": 10000
         },
         "10": {
-          "rate": 0.9975,
+          "rate": 0.9977,
           "ci95": [
-            0.9963,
-            0.9983
+            0.9966,
+            0.9985
           ],
           "n": 10000
         }
@@ -5094,58 +5092,58 @@
           "n": 10000
         },
         "4": {
-          "rate": 0.6138,
+          "rate": 0.6141,
           "ci95": [
-            0.6042,
-            0.6233
+            0.6045,
+            0.6236
           ],
           "n": 10000
         },
         "5": {
-          "rate": 0.7043,
+          "rate": 0.7051,
           "ci95": [
-            0.6953,
-            0.7132
+            0.6961,
+            0.714
           ],
           "n": 10000
         },
         "6": {
-          "rate": 0.7881,
+          "rate": 0.79,
           "ci95": [
-            0.78,
-            0.796
+            0.7819,
+            0.7979
           ],
           "n": 10000
         },
         "7": {
-          "rate": 0.8627,
+          "rate": 0.8673,
           "ci95": [
-            0.8558,
-            0.8693
+            0.8605,
+            0.8738
           ],
           "n": 10000
         },
         "8": {
-          "rate": 0.9155,
+          "rate": 0.9206,
           "ci95": [
-            0.9099,
-            0.9208
+            0.9151,
+            0.9257
           ],
           "n": 10000
         },
         "9": {
-          "rate": 0.9538,
+          "rate": 0.9569,
           "ci95": [
-            0.9495,
-            0.9577
+            0.9527,
+            0.9607
           ],
           "n": 10000
         },
         "10": {
-          "rate": 0.9752,
+          "rate": 0.9777,
           "ci95": [
-            0.972,
-            0.9781
+            0.9746,
+            0.9804
           ],
           "n": 10000
         }
@@ -5198,30 +5196,14 @@
           "n": 10000
         },
         "5": {
-          "rate": 0.0427,
+          "rate": 0.0425,
           "ci95": [
-            0.0389,
-            0.0468
+            0.0387,
+            0.0466
           ],
           "n": 10000
         },
         "6": {
-          "rate": 0.0383,
-          "ci95": [
-            0.0347,
-            0.0422
-          ],
-          "n": 10000
-        },
-        "7": {
-          "rate": 0.0447,
-          "ci95": [
-            0.0408,
-            0.0489
-          ],
-          "n": 10000
-        },
-        "8": {
           "rate": 0.0375,
           "ci95": [
             0.034,
@@ -5229,96 +5211,112 @@
           ],
           "n": 10000
         },
-        "9": {
-          "rate": 0.0273,
+        "7": {
+          "rate": 0.0429,
           "ci95": [
-            0.0243,
-            0.0307
+            0.0391,
+            0.0471
+          ],
+          "n": 10000
+        },
+        "8": {
+          "rate": 0.035,
+          "ci95": [
+            0.0316,
+            0.0388
+          ],
+          "n": 10000
+        },
+        "9": {
+          "rate": 0.0247,
+          "ci95": [
+            0.0218,
+            0.0279
           ],
           "n": 10000
         },
         "10": {
-          "rate": 0.0202,
+          "rate": 0.0177,
           "ci95": [
-            0.0176,
-            0.0231
+            0.0153,
+            0.0205
           ],
           "n": 10000
         }
       },
       "two_in_a_row": {
-        "rate": 0.1422,
+        "rate": 0.1401,
         "ci95": [
-          0.1355,
-          0.1492
+          0.1334,
+          0.147
         ],
         "n": 10000
       },
       "fleet": "worse than any tracked deck",
       "from_turn": 2,
       "cause": {
-        "stall_turns": 6701,
-        "hand_empty": 957,
-        "mana_short": 5744
+        "stall_turns": 6597,
+        "hand_empty": 880,
+        "mana_short": 5717
       },
       "late": {
         "from_turn": 7,
-        "stall_turns": 1297,
-        "hand_empty": 786,
-        "mana_short": 511,
+        "stall_turns": 1203,
+        "hand_empty": 716,
+        "mana_short": 487,
         "stall_rate": {
-          "rate": 0.0324,
+          "rate": 0.0301,
           "ci95": [
-            0.0307,
-            0.0342
+            0.0284,
+            0.0318
           ],
           "n": 40000
         },
         "vs_floor": {
           "from_turn": 6,
-          "floor_rate": 0.0383,
-          "diff": -0.0059,
+          "floor_rate": 0.0375,
+          "diff": -0.0074,
           "ci95": [
-            -0.0102,
-            -0.0019
+            -0.0117,
+            -0.0035
           ],
           "excludes_zero": true
         },
         "hand_size": {
           "7": {
-            "rate": 5.5193,
+            "rate": 5.7019,
             "ci95": [
-              5.4361,
-              5.6025
+              5.6134,
+              5.7904
             ],
-            "sd": 4.2428,
+            "sd": 4.5165,
             "n": 10000
           },
           "8": {
-            "rate": 7.0359,
+            "rate": 7.4704,
             "ci95": [
-              6.9121,
-              7.1597
+              7.3353,
+              7.6055
             ],
-            "sd": 6.314,
+            "sd": 6.8912,
             "n": 10000
           },
           "9": {
-            "rate": 9.2269,
+            "rate": 9.9596,
             "ci95": [
-              9.0547,
-              9.3991
+              9.776,
+              10.1432
             ],
-            "sd": 8.7855,
+            "sd": 9.366,
             "n": 10000
           },
           "10": {
-            "rate": 12.0821,
+            "rate": 13.0918,
             "ci95": [
-              11.8685,
-              12.2957
+              12.8684,
+              13.3152
             ],
-            "sd": 10.8981,
+            "sd": 11.3956,
             "n": 10000
           }
         },
@@ -5328,14 +5326,14 @@
     },
     "mana": {
       "missed_land_drop_by_five": {
-        "rate": 0.4702,
+        "rate": 0.47,
         "ci95": [
-          0.4604,
-          0.48
+          0.4602,
+          0.4798
         ],
         "n": 10000
       },
-      "missed_land_drop_rate": 0.244,
+      "missed_land_drop_rate": 0.2414,
       "mulliganed": {
         "rate": 0.2142,
         "ci95": [
@@ -5350,15 +5348,15 @@
         "3": 3.867,
         "4": 5.421,
         "5": 6.86,
-        "6": 8.316,
-        "7": 9.994,
-        "8": 12.089,
-        "9": 14.834,
-        "10": 18.596
+        "6": 8.318,
+        "7": 10.003,
+        "8": 12.154,
+        "9": 15.033,
+        "10": 19.013
       },
       "fleet": "above the fleet median",
       "correlated": "missed-drop-by-five, the all-turn drop rate and the mulligan rate move together across the fleet (r = +0.96 to +0.99): they are one measurement seen three ways, all driven by land count. Read them as one signal.",
-      "mana_stdev_turn_five": 2.472
+      "mana_stdev_turn_five": 2.4721
     },
     "decklist_sha256": "972a02d61994bf5b0f9e0592a145f7c97f8a646ab36c7b6e25da470df18a9fe1"
   },
@@ -5430,21 +5428,24 @@
     "release": "v1.4.0"
   },
   "record": {
-    "games": 3,
+    "games": 4,
     "win": 1,
-    "loss": 2,
+    "loss": 3,
     "draw": 0,
-    "last_played": "2026-10-29",
+    "last_played": "2026-12-15",
     "first_played": "2026-08-28",
     "undebriefed": [
-      "003"
+      "003",
+      "004"
     ],
     "causes": {
       "001": "won",
       "002": "politics",
-      "003": "politics"
+      "003": "politics",
+      "004": "combo"
     },
     "cause_counts": {
+      "combo": 1,
       "politics": 2,
       "won": 1
     },
@@ -5455,79 +5456,14 @@
     "marked": {}
   },
   "refresher": {
-    "last_game": "003",
-    "last_played": "2026-10-29",
+    "last_game": "004",
+    "last_played": "2026-12-15",
     "result": "loss",
-    "same_list": false,
-    "in": [
-      "Atzocan Seer",
-      "Aura Shards",
-      "Berserkers' Onslaught",
-      "Chimil, the Inner Sun",
-      "Delighted Halfling",
-      "Devil Dinosaur",
-      "Dinosaur Egg",
-      "Drover of the Mighty",
-      "Etali, Primal Conqueror // Etali, Primal Sickness",
-      "Faeburrow Elder",
-      "Ghalta the Unstoppable",
-      "Intrepid Paleontologist",
-      "Ixalli's Lorekeeper",
-      "Natural Order",
-      "Noxious Newt",
-      "Palani's Hatcher",
-      "Roaming Throne",
-      "The Great Henge",
-      "Three Visits",
-      "Tranquil Frillback",
-      "Tribute to the World Tree",
-      "Utopia Sprawl",
-      "Ancient Ziggurat",
-      "Brushland",
-      "Cavern of Souls",
-      "Copperline Gorge",
-      "Hidden Nursery",
-      "Karplusan Forest",
-      "Mana Confluence",
-      "Prismatic Vista",
-      "Rockfall Vale",
-      "Spire Garden",
-      "Thornspire Verge"
-    ],
-    "out": [
-      "Arcane Signet",
-      "Belbe's Portal",
-      "Descendants' Path",
-      "Hunter's Insight",
-      "Hunting Velociraptor",
-      "Molten Echoes",
-      "Monster Manual",
-      "Pugnacious Hammerskull",
-      "Purphoros, God of the Forge",
-      "Quartzwood Crasher",
-      "Runic Armasaur",
-      "Savage Order",
-      "Savage Stomp",
-      "Sunfrill Imitator",
-      "Temple Altisaur",
-      "Trapjaw Tyrant",
-      "Triumphant Chomp",
-      "Up the Beanstalk",
-      "Wakening Sun's Avatar",
-      "Wayward Swordtooth",
-      "World War Hulk",
-      "Worldly Tutor",
-      "Wrathful Raptors",
-      "Bloodstained Mire",
-      "Forbidden Orchard",
-      "4x Forest",
-      "Krosan Verge",
-      "Mountain",
-      "Myriad Landscape",
-      "Rogue's Passage"
-    ],
-    "in_copies": 33,
-    "out_copies": 33,
+    "same_list": true,
+    "in": [],
+    "out": [],
+    "in_copies": 0,
+    "out_copies": 0,
     "new_lines": []
   },
   "model": {
@@ -5569,7 +5505,7 @@
           "source": "goldfish_metrics.json"
         },
         "target:Cost reducer or cheat-into-play drawn": {
-          "value": 57,
+          "value": 58,
           "tier": "data",
           "weight": "body",
           "definition": "share of games assembling 'Cost reducer or cheat-into-play drawn' by turn six",
@@ -5670,15 +5606,15 @@
         "mana_by_turn": {
           "value": {
             "1": 0.999,
-            "10": 18.775,
+            "10": 19.237,
             "2": 2.291,
             "3": 3.868,
             "4": 5.41,
             "5": 6.867,
-            "6": 8.362,
-            "7": 10.071,
-            "8": 12.162,
-            "9": 14.974
+            "6": 8.366,
+            "7": 10.093,
+            "8": 12.24,
+            "9": 15.178
           },
           "tier": "data",
           "weight": "detail",
@@ -5689,15 +5625,15 @@
         "land_drops_by_turn": {
           "value": {
             "1": 0.999,
-            "10": 0.762,
+            "10": 0.772,
             "2": 0.996,
             "3": 0.896,
             "4": 0.753,
             "5": 0.638,
-            "6": 0.582,
-            "7": 0.594,
-            "8": 0.637,
-            "9": 0.71
+            "6": 0.583,
+            "7": 0.595,
+            "8": 0.646,
+            "9": 0.718
           },
           "tier": "data",
           "weight": "detail",
@@ -5708,15 +5644,15 @@
         "bodies_by_turn": {
           "value": {
             "1": 0.0,
-            "10": 16.259,
+            "10": 17.299,
             "2": 0.137,
             "3": 0.436,
             "4": 0.929,
-            "5": 1.757,
-            "6": 3.287,
-            "7": 5.551,
-            "8": 8.475,
-            "9": 12.06
+            "5": 1.76,
+            "6": 3.326,
+            "7": 5.702,
+            "8": 8.818,
+            "9": 12.744
           },
           "tier": "data",
           "weight": "detail",
@@ -5742,13 +5678,13 @@
         },
         "kill_distribution": {
           "value": {
-            "10": 365,
+            "10": 362,
             "4": 24,
             "5": 399,
-            "6": 1918,
-            "7": 3517,
-            "8": 2541,
-            "9": 998
+            "6": 1933,
+            "7": 3526,
+            "8": 2525,
+            "9": 993
           },
           "tier": "data",
           "weight": "detail",
@@ -5773,7 +5709,7 @@
       },
       {
         "label": "Cost reducer or cheat-into-play drawn",
-        "by_turn_6_pct": 57
+        "by_turn_6_pct": 58
       },
       {
         "label": "Dinosaur payoff drawn (per-dino trigger engine)",
@@ -5789,20 +5725,20 @@
       }
     ],
     "combat": {
-      "mean_kill_turn": 7.291,
+      "mean_kill_turn": 7.286,
       "median_kill_turn": 7,
-      "kill_by_turn_6_pct": 23,
+      "kill_by_turn_6_pct": 24,
       "kill_by_turn_8_pct": 84,
       "max_turn": 10,
       "no_kill_by_max_turn_pct": 2,
       "kill_turn_histogram": {
-        "10": 365,
+        "10": 362,
         "4": 24,
         "5": 399,
-        "6": 1918,
-        "7": 3517,
-        "8": 2541,
-        "9": 998
+        "6": 1933,
+        "7": 3526,
+        "8": 2525,
+        "9": 993
       }
     }
   },
@@ -6128,10 +6064,9 @@
     ]
   },
   "next": [
-    "1 artifact(s) fail their own gate (CHANGELOG.md) — `deck-status gishath` names them; fix before anything else reads them",
+    "3 artifact(s) fail their own gate (CHANGELOG.md, CONTEXT.md, rating.json) — `deck-status gishath` names them; fix before anything else reads them",
     "stale: frame, engine, tutors, prose — regenerate against the current list (`/publish-deck` sequences it)",
-    "measured under an older simulator: goldfish, mana, benchmark — the figures were right when taken; `manamap pilot regen --slug gishath` re-reads them when you want, never on its own",
-    "1 logged game(s) not yet debriefed (003) — `/debrief gishath`",
+    "2 logged game(s) not yet debriefed (003, 004) — `/debrief gishath`",
     "diagnosis.json describes an older list — `/diagnose-deck gishath`",
     "open questions routed: diagnose ×3, goldfish ×3, parser ×1, research-strategy ×2, resolve-stack ×10"
   ],

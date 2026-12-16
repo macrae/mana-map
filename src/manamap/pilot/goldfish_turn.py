@@ -312,6 +312,19 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
     # INTANGIBLE VIRTUE / DIVINE VISITATION (2026-11-27): +N to creature tokens; the replacement.
     token_anthem = [0]
     etb_doublers = [0]            # Panharmonicon and kin: each entry trigger fires 1 + this
+    # ROAMING THRONE (2026-12-16, R&D Q056): a trigger of a creature of the chosen type fires
+    # 1 + this. The engines it reaches are marked by identity before the game starts: the
+    # combat and draw profiles of every creature card of that type (never a Throne itself,
+    # "another creature").
+    type_doublers = [0]
+    typed_engines = {id(_c[_k]) for _c in library
+                     if chosen_type and "Creature" in (_c.get("type_line") or "")
+                     and chosen_type in (_c.get("subtypes") or ())
+                     and not _c["engine"]["type_trigger_doubler"]
+                     for _k in ("combat", "draw") if _c.get(_k) is not None}
+
+    def _type_reps(eng):
+        return 1 + (type_doublers[0] if id(eng) in typed_engines else 0)
     sneak_attacks = [0]           # Sneak Attacks on the battlefield (2026-11-28)
     dragon_rebuys = []            # Breaching Dragonstorm: back to hand when a Dragon enters
     token_replace = [None]
@@ -607,6 +620,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
         if card["engine"]["token_entry_ladder"]:
             token_ladders[0] += 1
         etb_doublers[0] += card["engine"]["etb_trigger_doubler"]
+        type_doublers[0] += card["engine"]["type_trigger_doubler"]
         if card["engine"]["sneak_attack"]:
             sneak_attacks[0] += 1
         if card["engine"]["rebuy_on_dragon"]:
@@ -1421,7 +1435,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
 
     def _led_snap():
         return ([len(LED_LISTS[_n]) for _n in LED_NAMES],
-                (counter_plus, extra_land_drops[0], token_ladders[0], etb_doublers[0], sneak_attacks[0], token_anthem[0], player_plus, landfall_experience, landfall_proliferate, activation_discount, end_step_wheels, lifelink_power, extra_combat_free, death_trigger_mult, team_anthem, treasure_bonus, discover_doublers, dino_discover_engines, treasure_cascade_grants, rock_production, land_mana_bonus, strike_sources, own_deaths["sac_counters"]),
+                (counter_plus, extra_land_drops[0], token_ladders[0], etb_doublers[0], sneak_attacks[0], token_anthem[0], player_plus, landfall_experience, landfall_proliferate, activation_discount, end_step_wheels, lifelink_power, extra_combat_free, death_trigger_mult, team_anthem, treasure_bonus, discover_doublers, dino_discover_engines, treasure_cascade_grants, rock_production, land_mana_bonus, strike_sources, own_deaths["sac_counters"], type_doublers[0]),
                 (counter_times, player_times, draw_multiplier, mult_any, mult_creature, mult_combat, mult_noncombat, team_power_mult, token_multiplier, life_loss_mult, treasure_multiplier),
                 [latch_src[_k] for _k in LATCH_INTS],
                 [id(_x) for _x in sources])
@@ -2008,7 +2022,8 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                 dino_discover_engines += 1
             ed = eng["etb_discover"]
             if ed and (cast or not ed["cast_only"]):
-                _discover(ed["n"])
+                for _rep in range(_type_reps(card["combat"])):    # Roaming Throne
+                    _discover(ed["n"])
             if dino_discover_engines and not pantlaza_used \
                     and "Dinosaur" in (card.get("type_line") or ""):
                 _x = card["combat"]["toughness"] or 0
@@ -2384,6 +2399,8 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                         if i in arrival_draw_used:
                             continue
                         arrival_draw_used.add(i)
+                    else:
+                        n *= _type_reps(eng)        # Roaming Throne: a typed creature's draw
                     draw_n(n)
             # THE DRAGONSTORM'S REBUY (2026-11-28): a nontoken Dragon entering returns it to hand.
             if dragon_rebuys and not is_token and "Dragon" in (type_line or ""):
@@ -2395,7 +2412,8 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                 return
             spawned = []
             # PANHARMONICON (2026-11-28): every entry trigger below fires once more per doubler.
-            for eng in [e for e in etb_engines for _rep in range(1 + etb_doublers[0])]:
+            for eng in [e for e in etb_engines
+                        for _rep in range(1 + etb_doublers[0] + _type_reps(e) - 1)]:
                 # "another NONTOKEN Dragon you control enters" — a token copy
                 # does not re-trigger the thing that made it. This is the brake
                 # the rules already had, and without it the board compounds
@@ -7184,19 +7202,24 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                         and rng.random() < commander_reveal["connects_per_attack"]):
                     _n_reveal = ((commander_combat["power"] + team_anthem)
                                  * (2 if commander_combat["double_strike"] else 1))
-                    _top, _rest = deck[:_n_reveal], []
-                    del deck[:_n_reveal]
-                    for _c in _top:
-                        _tl = _c.get("type_line") or ""
-                        if commander_reveal["type"] in _tl and "Creature" in _tl:
-                            _free_creature_enters(_c)
-                            reveal_bodies += 1
-                            gained_free += 1
-                        else:
-                            _rest.append(_c)
-                    rng.shuffle(_rest)
-                    deck.extend(_rest)
-                    reveal_fired += 1
+                    # ROAMING THRONE (2026-12-16): the reveal is the commander's trigger, so a
+                    # Throne naming its type reveals that many again from the new top.
+                    _reps = 1 + (type_doublers[0] if chosen_type
+                                 and chosen_type in commander_subtypes else 0)
+                    for _rep in range(_reps):
+                        _top, _rest = deck[:_n_reveal], []
+                        del deck[:_n_reveal]
+                        for _c in _top:
+                            _tl = _c.get("type_line") or ""
+                            if commander_reveal["type"] in _tl and "Creature" in _tl:
+                                _free_creature_enters(_c)
+                                reveal_bodies += 1
+                                gained_free += 1
+                            else:
+                                _rest.append(_c)
+                        rng.shuffle(_rest)
+                        deck.extend(_rest)
+                        reveal_fired += 1
             # THE REPLACEMENT EFFECT APPLIES LAST, to everything this deck
             # dealt — combat swings and the attack triggers alike, because
             # Twinflame Tyrant says "a source you control" and an attack
@@ -8876,6 +8899,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                 land_mana_bonus -= _wp_la[20]
                 strike_sources -= _wp_la[21]
                 own_deaths["sac_counters"] -= _wp_la[22]
+                type_doublers[0] -= _wp_la[23]
                 counter_times //= _wp_lm[0]
                 player_times //= _wp_lm[1]
                 draw_multiplier //= _wp_lm[2]
