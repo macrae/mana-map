@@ -189,8 +189,8 @@ Goldfish, 10,000 seeded games, measured on v1.1.0 (V35), 2026-12-15. Each group 
 - A SACRIFICE TAX drawn — Grave Pact, which turns our deaths into the table's: **15%**
 - share of opening sevens the model would keep: **81%**
 - Engine online by turn 5: **48%** (95% CI 47%–48%) — healthy
-- A win route assembled by turn 6: **66%** (95% CI 66%–67%)
-- A win route assembled by turn 8: **81%** (95% CI 81%–82%)
+- A win route assembled by turn 6: **67%** (95% CI 66%–68%)
+- A win route assembled by turn 8: **82%** (95% CI 81%–82%)
 - Colour on curve (lands + rocks): B 91%, G 94%
 <!-- /ctx:gen numbers -->
 

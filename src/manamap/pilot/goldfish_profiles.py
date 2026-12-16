@@ -2290,6 +2290,13 @@ def approach_profile(card):
     return bool(_APPROACH_WIN_RE.search(text) and _APPROACH_SEVENTH_RE.search(text))
 
 
+#: "Sacrifice this creature: Search your library for a basic land card, put that card onto the
+#: battlefield" -- what follows the self-sacrifice's colon, when it fetches lands to the battlefield.
+_SELF_SAC_LAND_RE = re.compile(
+    r"\s*Search your library for (up to (?:one|two|three)|an?|one|two) basic land cards?[^.]*?"
+    r"put (?:it|them|that card|those cards) onto the battlefield", re.I)
+
+
 def own_death_profile(card):
     """The deaths this card causes among its controller's own creatures (see above), and two
     neighbours read with them: a spell no mana may pay for, and a counter on every sacrifice."""
@@ -2319,6 +2326,11 @@ def own_death_profile(card):
             "sac_team_counter": bool(_SAC_TEAM_COUNTER_RE.search(text)),
             "team_pump_x": team_pump_x(card),
             "self_sac": bool(sac), "self_sac_cost": sac_cost,
+            # THE LAND IT FETCHES (2026-12-16, R&D Q064): Sakura-Tribe Elder's basic, Burnished
+            # Hart's two, onto the battlefield; a landfall each.
+            "self_sac_lands": (_LAND_RAMP_N[_l.group(1).lower()]
+                               if sac and (_l := _SELF_SAC_LAND_RE.match(text[sac.end():]))
+                               else 0),
             "self_edict": bool(is_creature and _SELF_EDICT_RE.search(text)),
             "dies_on_entry": bool(is_creature and (
                 _DIES_ON_ENTRY_RE.search(text)
@@ -5349,6 +5361,13 @@ _LAND_RAMP_RE = re.compile(
     r"((?:basic land|land|Forest|Plains|Island|Swamp|Mountain)[\w ,'/-]{0,80}?)cards?"
     r"(?: with [^,.]{0,40})?(?:,| and)[^.]{0,80}?put (?:it|them|that card|those cards|one of them|both|one) "
     r"onto the battlefield( tapped)?", re.I)
+#: Corpus sweep 2026-12-16: four more spells read, Harrow, Entish Restoration (its "power 4 or
+#: greater" third land is not read, a floor), Cycle of Renewal, Roiling Regrowth. Springbloom
+#: Druid (an entry trigger) and Myriad Landscape (a land's activation) are not read; a land for a
+#: land (Crop Rotation, Renewal) gains nothing and is left unread.
+_LAND_RAMP_SAC_RE = re.compile(
+    r"\A\s*(?:As an additional cost to cast this spell, sacrifice a land|Sacrifice a land)\.\s*",
+    re.I)
 _LAND_RAMP_N = {"a": 1, "an": 1, "one": 1, "two": 2, "up to one": 1, "up to two": 2, "up to three": 3}
 
 
@@ -5358,6 +5377,12 @@ def land_ramp(card):
     if not re.search(r"\b(Instant|Sorcery)\b", card.get("type_line") or ""):
         return None
     text = _REMINDER_RE.sub(" ", card.get("oracle_text") or "")
+    # A LAND SACRIFICED FIRST (2026-12-16, R&D Q063/Q064): Harrow's additional cost, or Entish
+    # Restoration's opening "Sacrifice a land." Read the search after it; the land it costs
+    # leaves the battlefield (`sac_land`).
+    sac = _LAND_RAMP_SAC_RE.match(text)
+    if sac:
+        text = text[sac.end():]
     m = _LAND_RAMP_RE.search(text)
     if not m:
         return None
@@ -5368,7 +5393,9 @@ def land_ramp(card):
     what = m.group(2)
     types = tuple(t for t in ("Plains", "Island", "Swamp", "Mountain", "Forest") if t in what)
     kind = "basic" if "basic land" in what.lower() else (types or "land")
-    return {"bf": bf, "hand": hand, "kind": kind}
+    if sac and bf <= 1:
+        return None     # one land for one (Crop Rotation, Renewal) is not ramp: not cast as ramp
+    return {"bf": bf, "hand": hand, "kind": kind, "sac_land": 1 if sac else 0}
 
 
 #: AN ENTRY TRIGGER FIRES AGAIN (2026-11-28, ur-dragon's Panharmonicon). A creature entering

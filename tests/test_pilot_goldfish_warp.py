@@ -201,3 +201,97 @@ def test_roaming_throne_doubles_gishaths_reveal(gishath_doc, monkeypatch):
     monkeypatch.setattr(goldfish_profiles, "_TYPE_TRIGGER_DOUBLER_RE", re.compile(r"(?!x)x"))
     off = bodies()
     assert on > off
+
+
+# ── LANDFALL FROM A LAND NOT PLAYED, AND THE EARTHBEND LOOP (2026-12-16, R&D Q064) ──────────
+
+def _card(name, type_line, text):
+    return {"name": name, "type_line": type_line, "oracle_text": text, "mana_cost": "{2}{G}"}
+
+
+def test_a_land_sacrificed_first_still_reads_as_ramp_and_a_land_for_a_land_does_not():
+    from manamap.pilot.goldfish_profiles import land_ramp
+    harrow = _card("Harrow", "Instant", "As an additional cost to cast this spell, sacrifice a "
+                   "land.\nSearch your library for up to two basic land cards, put them onto the "
+                   "battlefield, then shuffle.")
+    cycle = _card("Cycle of Renewal", "Instant — Lesson", "Sacrifice a land. Search your library "
+                  "for up to two basic land cards, put them onto the battlefield tapped, then shuffle.")
+    crop = _card("Crop Rotation", "Instant", "As an additional cost to cast this spell, sacrifice a "
+                 "land.\nSearch your library for a land card, put that card onto the battlefield, "
+                 "then shuffle.")
+    assert land_ramp(harrow) == {"bf": 2, "hand": 0, "kind": "basic", "sac_land": 1}
+    assert land_ramp(cycle)["sac_land"] == 1 and land_ramp(cycle)["bf"] == 2
+    assert land_ramp(crop) is None
+
+
+def test_a_self_sacrifice_that_fetches_a_basic_names_how_many():
+    from manamap.pilot.goldfish_profiles import own_death_profile
+    elder = _card("Sakura-Tribe Elder", "Creature — Snake Shaman", "Sacrifice this creature: "
+                  "Search your library for a basic land card, put that card onto the battlefield "
+                  "tapped, then shuffle.")
+    frog = _card("Spore Frog", "Creature — Frog", "Sacrifice this creature: Prevent all combat "
+                 "damage that would be dealt this turn.")
+    assert own_death_profile(elder)["self_sac_lands"] == 1
+    assert own_death_profile(frog)["self_sac_lands"] == 0
+
+
+@pytest.fixture(scope="module")
+def meren_doc():
+    from manamap.pilot.common import load_deck_cards
+    doc = load_deck_cards("meren-recursion")
+    names = {c["name"] for c in doc["cards"]}
+    if not {"Toph, Earthbending Master", "Sakura-Tribe Elder"} <= names:
+        pytest.skip("Meren no longer runs Toph and Sakura-Tribe Elder")
+    return doc
+
+
+def _meren_experience(doc):
+    m = goldfish.run("meren-recursion", doc=copy.deepcopy(doc), iterations=1500, seed=3,
+                     quiet=True, _band=False)["metrics"]
+    return m["commander_recursion"]
+
+
+@pytest.mark.regression
+@requires_deck
+@requires_dump
+def test_elders_land_is_a_landfall_for_toph(meren_doc, monkeypatch):
+    """Sakura-Tribe Elder's basic enters, and Toph counts it. Struck (the land not read, the
+    model before 2026-12-16), the same seeds reach less experience by T10."""
+    import re
+    from manamap.pilot import goldfish_profiles, goldfish_turn
+    monkeypatch.setattr(goldfish_turn, "EARTHBEND_SAC", "never")
+    on = _meren_experience(meren_doc)["mean_experience_by_turn"]["10"]
+    monkeypatch.setattr(goldfish_profiles, "_SELF_SAC_LAND_RE", re.compile(r"(?!x)x"))
+    off = _meren_experience(meren_doc)["mean_experience_by_turn"]["10"]
+    assert on > off
+
+
+@pytest.mark.regression
+@requires_deck
+@requires_dump
+def test_a_land_that_was_not_played_is_still_a_landfall(meren_doc, monkeypatch):
+    """The earthbent land returning (and Elder's basic) enters, and Toph counts it. Struck
+    (`EFFECT_LANDFALL` off), the loop's land still returns but pays nothing."""
+    from manamap.pilot import goldfish_turn
+    monkeypatch.setattr(goldfish_turn, "EARTHBEND_SAC", "always")
+    on = _meren_experience(meren_doc)["mean_experience_by_turn"]["10"]
+    monkeypatch.setattr(goldfish_turn, "EFFECT_LANDFALL", False)
+    off = _meren_experience(meren_doc)["mean_experience_by_turn"]["10"]
+    assert on > off
+
+
+@pytest.mark.regression
+@requires_deck
+@requires_dump
+def test_the_earthbend_loop_is_bounded_by_never_and_always(meren_doc, monkeypatch):
+    """An earthbent land sacrificed returns: a death and a landfall. Never is the floor, always
+    the ceiling, a free outlet in between; never reports no loop at all."""
+    from manamap.pilot import goldfish_turn
+    got = {}
+    for mode in ("never", "outlet", "always"):
+        monkeypatch.setattr(goldfish_turn, "EARTHBEND_SAC", mode)
+        got[mode] = _meren_experience(meren_doc)
+    xp = {k: v["mean_experience_by_turn"]["10"] for k, v in got.items()}
+    assert xp["never"] <= xp["outlet"] <= xp["always"] and xp["never"] < xp["always"]
+    assert "earthbend_loops" not in got["never"]
+    assert got["always"]["earthbend_loops"]["games"] >= got["outlet"]["earthbend_loops"]["games"] > 0

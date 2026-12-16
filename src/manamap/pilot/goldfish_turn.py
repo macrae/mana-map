@@ -143,6 +143,20 @@ STRESS_RUNNABLE = frozenset({"graveyard_exile", "commander_removal", "wipe",
 #: and recast one from exile for its mana cost less the discount. Warped at an opponent's end
 #: step, it is exiled at OUR next end step (CR 513.2), so it swings first. On; the tests strike it.
 WINDOW_WARP = True
+#: THE EARTHBEND LOOP, A STATED POLICY WITH BOUNDS (2026-12-16, R&D Q064; the pilot: "attacking
+#: with a land, or sacrificing it after it's a creature, it re-enters and triggers another
+#: landfall"). An earthbent land that dies returns to the battlefield tapped (Toph's reminder
+#: text), so a sacrifice is a creature death (Meren's counter) AND a landfall (Toph's). After
+#: combat, the turn the attack earthbent it:
+#:   "never"   it is never sacrificed (the floor; the model before 2026-12-16)
+#:   "outlet"  it is sacrificed every turn a free sacrifice outlet is in play (the default)
+#:   "always"  it is sacrificed every turn, as if an outlet were always there (the ceiling)
+#: Its counters go with it; the next attack earthbends a land again for the experience then.
+#: Dying in combat is not modelled (nothing blocks).
+EARTHBEND_SAC = "outlet"
+#: LANDFALL FROM A LAND NOT PLAYED (2026-12-16, R&D Q064): a ramp spell's land, Elder's, an
+#: earthbent land returning. On; the tests strike it (the model before 2026-12-16).
+EFFECT_LANDFALL = True
 
 
 def simulate_once(rng, library, commander_cmc, targets, max_turn,
@@ -195,6 +209,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
     magecraft_engines = []     # Storm-Kiln Artist: fires on cast OR COPY
     cast_damage_engines = []       # Sarkhan's Unsealing: damage on a big creature cast
     reveal_fired = 0               # the declared combat-damage reveal (Gishath)
+    earthbend_loops = 0            # earthbent lands sacrificed and returned (`EARTHBEND_SAC`)
     reveal_bodies = 0
     land_mana_bonus = 0            # extra mana per land tapped (Mirari's Wake)
     # CREATURE-ONLY RAINBOW LANDS IN PLAY (2026-12-15): wildcards for a creature spell's pips.
@@ -601,6 +616,17 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
         nonlocal experience
         if experience > 0:
             experience += apply_counter_mod(1, player_plus, player_times)
+
+    def _effect_landfall(n=1):
+        """LANDFALL FROM A LAND THAT WAS NOT PLAYED (2026-12-16, R&D Q064): a ramp spell's land,
+        Sakura-Tribe Elder's, an earthbent land returning. Each is a landfall event for the
+        player's counters, as a played land is. Landfall treasure engines are not paid off it."""
+        if EFFECT_LANDFALL and commander_recursion and (landfall_experience
+                                                         or landfall_proliferate):
+            for _ in range(n):
+                _gain_experience(landfall_experience)
+                for _ in range(landfall_proliferate):
+                    _proliferate()
 
     def _register_statics(card):
         """ONE DOOR FOR A STATIC REPLACEMENT ARRIVING: counter replacements
@@ -4806,12 +4832,20 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                 if spend(reduced_cost(card, reductions, chosen_type, pip_reductions),
                          reduced_pips(card, pip_reductions, chosen_type), creature_wilds=_creature_wilds(card)):
                     _lr = card["land_ramp"]
+                    # A LAND SACRIFICED AS THE COST (Harrow): the narrowest-coloured source in
+                    # play goes, a stated policy. It was tapped for the spell first.
+                    if _lr.get("sac_land") and lands_in_play:
+                        lands_in_play -= 1
+                        _narrow = [i for i, s_ in enumerate(sources) if s_]
+                        if _narrow:
+                            del sources[min(_narrow, key=lambda i: len(sources[i]))]
                     for _k in range(_lr["bf"]):
                         _got = _ramp_fetch(_lr["kind"])
                         if _got is None:
                             break
                         lands_in_play += 1
                         sources.append(_got["colors"])
+                        _effect_landfall()
                     for _k in range(_lr["hand"]):
                         _got = _ramp_fetch(_lr["kind"])
                         if _got is None:
@@ -7621,7 +7655,26 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                                   and (e[12]["card"].get("own_death") or {}).get("self_sac")
                                   and _is_fodder(e[12]["card"])), reverse=True):
                     if spend(battlefield[_i][12]["card"]["own_death"]["self_sac_cost"]):    # an ability: no creature-only mana
+                        _sl = battlefield[_i][12]["card"]["own_death"].get("self_sac_lands") or 0
                         _kill(_i)
+                        # ITS LAND (2026-12-16): Elder's basic onto the battlefield, a landfall.
+                        for _k in range(_sl):
+                            _got = _ramp_fetch("basic")
+                            if _got is None:
+                                break
+                            lands_in_play += 1
+                            sources.append(_got["colors"])
+                            _effect_landfall()
+            # THE EARTHBEND LOOP (`EARTHBEND_SAC`): the earthbent land is sacrificed after combat,
+            # the turn it became a creature, and returns tapped -- a death, then a landfall.
+            if commander_recursion and EARTHBEND_SAC != "never" and (
+                    EARTHBEND_SAC == "always" or free_sac_outlet):
+                _ei = next((i for i, e in enumerate(battlefield)
+                            if len(e) > 12 and e[12] and e[12].get("earthbent")), None)
+                if _ei is not None:
+                    _kill(_ei)
+                    earthbend_loops += 1
+                    _effect_landfall()
             # A CLAMP kills an X/1 for its equip cost and draws on the death, as long as there is
             # mana and a spare body small enough. Out of Meren's block since 2026-11-11: any deck
             # with the sacrifice channel on clamps its tokens (Edgar). The draw is a death
@@ -8979,6 +9032,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
         "cascades": cascades,
         "cards_gained_by_turn": cards_gained_by_turn,
         "reveal_fired": reveal_fired,
+        "earthbend_loops": earthbend_loops,
         "reveal_bodies": reveal_bodies,
         "tutor_enabled_turns": tutor_enabled_turns,
         "tutor_eligible_turns": tutor_eligible_turns,

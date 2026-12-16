@@ -291,6 +291,7 @@ from manamap.pilot.goldfish_profiles import (  # noqa: F401
 from manamap.pilot.goldfish_library import (  # noqa: F401
     X_DRAW_MIN, _target_met, build_library, classify, keep_rule_passes, keepable,
 )
+from manamap.pilot import goldfish_turn
 from manamap.pilot.goldfish_turn import simulate_once  # noqa: F401
 
 
@@ -1114,7 +1115,14 @@ def aggregate(results, targets, max_turn, model_treasures=False,
             # beside Meren's own returns. Absent unless the list runs such a card.
             **({"mean_regrown_by_prepared": _round(
                 sum(r.get("prepared_regrown", 0) for r in results) / n)}
-               if any(r.get("prepared_regrown") for r in results) else {})}}
+               if any(r.get("prepared_regrown") for r in results) else {}),
+            # THE EARTHBEND LOOP (2026-12-16): earthbent lands sacrificed and returned, under
+            # the stated `EARTHBEND_SAC` policy. Absent when it never fired.
+            **({"earthbend_loops": {
+                "mean": _round(sum(r.get("earthbend_loops", 0) for r in results) / n),
+                "games": sum(1 for r in results if r.get("earthbend_loops")),
+                "policy": goldfish_turn.EARTHBEND_SAC}}
+               if any(r.get("earthbend_loops") for r in results) else {})}}
            if results and "experience_by_turn" in results[0] else {}),
         **({"mean_sacrifices_by_turn": {
             str(t): _round(sum(r["sacrifices_by_turn"][t - 1] for r in results) / n)
