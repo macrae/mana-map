@@ -23,6 +23,10 @@ import sys
 from manamap import config
 
 
+#: Passes over the composed files before restamp gives up on a fixed point.
+MAX_PASSES = 3
+
+
 def targets(artifact="info.json"):
     """Every `(slug, branch)` where `artifact` is tracked and a fresh run must match.
 
@@ -63,6 +67,30 @@ def _rewrite(path, write):
     return before, after
 
 
+def settle(jobs, check=False):
+    """Run `(path, write)` jobs TO A FIXED POINT; returns `(changed, restore)`.
+
+    2026-12-16: a stamp can read one written after it in the same pass (an info.json judges
+    rating.json's gate against figures the other composed files move), so one pass left two
+    files behind and the preflight failed again right after a restamp. Passes repeat until
+    one changes nothing, at most MAX_PASSES. `restore` is each changed path's ORIGINAL bytes."""
+    changed, first = [], {}
+    for _pass in range(MAX_PASSES):
+        moved = False
+        for path, write in jobs:
+            sink = io.StringIO()
+            with contextlib.redirect_stdout(sink):
+                before, after = _rewrite(path, write)
+            if before != after:
+                moved = True
+                if path not in first:
+                    first[path] = before
+                    changed.append(path)
+        if not moved:
+            break
+    return changed, ([(p, first[p]) for p in changed] if check else [])
+
+
 def run(check=False, quiet=False, slug=None):
     """Restamp everything; returns the paths that were (or, checking, would be) rewritten.
 
@@ -95,15 +123,7 @@ def run(check=False, quiet=False, slug=None):
         jobs.append((fleet_analytics.ARTIFACT, lambda: fleet_analytics.write()))
     jobs.append((config.DECKS_DIR / "index.json",
                  lambda: deck_manifest.write_manifest(deck_manifest.gather_entries())))
-    changed, restore = [], []
-    for path, write in jobs:
-        sink = io.StringIO()
-        with contextlib.redirect_stdout(sink):
-            before, after = _rewrite(path, write)
-        if before != after:
-            changed.append(path)
-            if check:
-                restore.append((path, before))
+    changed, restore = settle(jobs, check)
     # Restore only at the end: later stamps read earlier ones, and a check must see
     # the whole fresh chain before putting the tree back.
     for path, before in reversed(restore):
