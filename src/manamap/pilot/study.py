@@ -522,7 +522,11 @@ def install(slug, study_id):
     # calls, so closing a study left it behind and `make full`'s preflight failed on gishath.
     # Re-rendered only where the deck has one; absent stays absent.
     from manamap.pilot import history
-    if (deck_dir(slug) / history.ARTIFACT).is_file():
+    try:
+        _log = deck_dir(slug) / history.ARTIFACT
+    except FileNotFoundError:          # a study with no deck folder has no change log
+        _log = None
+    if _log is not None and _log.is_file():
         history.write(slug)
     return out, notes
 
