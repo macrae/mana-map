@@ -1826,6 +1826,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
         spells_cast_this_turn = 0   # STORM reads this: copies = the count BEFORE it
         ritual_sources = []         # this turn's ritual mana, removed at end of turn
         turn_pump = 0        # applies to EVERY attacker this turn
+        turn_trample = False  # every attacker tramples this turn (a cast or entry granted it)
         turn_double_strike = False   # a spell granted it; ONE turn
         turn_power_mult = 1          # a spell doubled power; ONE turn
         spell_each_opponent = 0      # Chandra's Ignition, resolved at the swing
@@ -3017,10 +3018,12 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             source for `hand.remove` and fails if the call is not this helper —
             that is the only thing that keeps it correct as the file grows.
             """
-            nonlocal spells_cast_this_turn, spells_cast_total, hand_limit_off
+            nonlocal spells_cast_this_turn, spells_cast_total, hand_limit_off, turn_trample
             nonlocal noncreature_casts_this_turn, yard_spells, discard_to_top, krang_turn
             nonlocal treasure_cascade_grants, treasure_mark, treasure_cascade_used
             hand.remove(card)
+            if model_combat and (card.get("combat") or {}).get("grants_team_trample"):
+                turn_trample = True
             if card.get("no_max_hand"):
                 hand_limit_off = True
                 latch_src["hand_limit"] += 1
@@ -3189,9 +3192,11 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                 blockers_banked += 1
                 stress_removed_blocker_by.append(card["name"])
             od = card.get("own_death") or {}
-            # CRATERHOOF (under Meren's declaration): entering pumps every creature for the turn.
+            # CRATERHOOF: entering pumps every creature for the turn (2026-11-07 under Meren's
+            # declaration; under `model_combat` on any deck since 2026-12-17, Glarb's Q093).
             # Through Meren's end step it lands after combat, and the pump buys nothing.
-            if enters and commander_recursion and (od.get("team_pump_x") or {}).get("when") == "enters":
+            if enters and (commander_recursion or model_combat) \
+                    and (od.get("team_pump_x") or {}).get("when") == "enters":
                 turn_pump += _pump_x(od["team_pump_x"]["x"])
             if model_sacrifice and card["sac_outlet"] == "costed":
                 own_deaths["costed_outlet"] = True
@@ -3635,9 +3640,11 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                          # before the swing, because the copies have
                          # haste and attack the turn they arrive.
                          or c["combat"]["spell_token_copy"]
-                         # OVERWHELMING STAMPEDE (2026-11-07, Meren's declaration)
-                         or (commander_recursion and ((c.get("own_death") or {}).get(
-                             "team_pump_x") or {}).get("when") == "spell"))
+                         # OVERWHELMING STAMPEDE (2026-11-07, Meren's declaration; any
+                         # deck under `model_combat` since 2026-12-17)
+                         or ((commander_recursion or model_combat)
+                             and ((c.get("own_death") or {}).get(
+                                 "team_pump_x") or {}).get("when") == "spell"))
                     # AN UNTAPPER IS HELD, NOT CAST ON CURVE. Cast in
                     # the precombat main it untaps creatures that are
                     # already untapped and does nothing — which is the
@@ -3673,7 +3680,10 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                 team += max([_cmd_pw] + [e[0] + team_anthem for e in battlefield])
             single = card["combat"]["spell_pump_single"]
             _tpx = (card.get("own_death") or {}).get("team_pump_x")
-            if commander_recursion and _tpx and _tpx["when"] == "spell":
+            # ONE READ OF ONE PUMP (2026-12-17): Overwhelming Stampede is read twice, as
+            # `spell_pump_team_greatest` above and as an X team pump here; it pays once.
+            if (commander_recursion or model_combat) and _tpx and _tpx["when"] == "spell" \
+                    and not card["combat"]["spell_pump_team_greatest"]:
                 turn_pump += _pump_x(_tpx["x"])
             # THE TREASURES THE SPELL MAKES, credited on exactly the same
             # multiplication as the pump. Reckless Ransacking is {1}{R} for
@@ -7264,6 +7274,15 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                         _i = max(_able, key=lambda i: battlefield[i][0])
                         _e = battlefield[_i]
                         battlefield[_i] = (_e[0] + _n,) + _e[1:6] + (_e[6] + _n,) + _e[7:]
+            # PATHBREAKER IBEX (2026-12-17): when it attacks, every creature gets +X (X the
+            # greatest power among them) and trample for the turn.
+            for _i in _able:
+                _ic = ((battlefield[_i][12] or {}).get("card") if len(battlefield[_i]) > 12
+                       else None) or {}
+                _tpa = (_ic.get("own_death") or {}).get("team_pump_x")
+                if _tpa and _tpa["when"] == "attacks":
+                    turn_pump += _pump_x(_tpa["x"])
+                    turn_trample = True
             _lbs = _lord_bonuses()
             attackers = [(((battlefield[i][0] + team_anthem + _lbs[i] + turn_pump
                             + _eq_pow.get(_cmdr_of(i), 0)) * _power_mult)
@@ -7296,14 +7315,20 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                 elif attackers[_bk][0] > 0:
                     _blk_i = _able[_bk]
                     # ITS OWN TRAMPLE carries the damage over the chump's toughness through;
-                    # trample another card grants is not read, so that attacker is stopped.
+                    # trample another card grants is read below (a team grant, 2026-12-17).
                     _inf = battlefield[_blk_i][12] if len(battlefield[_blk_i]) > 12 else None
                     _cid = _inf.get("commander") if _inf else None
                     _bcp = next((_c for _c in (commander_combat, (partner or {}).get("combat"))
                                  if _c is not None and id(_c) == _cid), None) if _cid else None
                     _bcard = (_inf or {}).get("card") if _inf else None
+                    # A TEAM GRANT CARRIES IT TOO (2026-12-17): trample from this turn's cast or
+                    # entry (Overrun, Craterhoof, Ibex's attack) or a static "creatures you
+                    # control have trample" (Garruk's Uprising).
                     _blk_tr = bool((_bcp or {}).get("trample")
-                                   or ((_bcard or {}).get("combat") or {}).get("trample"))
+                                   or ((_bcard or {}).get("combat") or {}).get("trample")
+                                   or turn_trample
+                                   or any((c.get("combat") or {}).get("team_trample")
+                                          for c in permanents_in_play))
                     _thru = max(0, attackers[_bk][0] - BLOCKER_TOUGHNESS) if _blk_tr else 0
                     stress_blocks += 1
                     stress_blocked_damage += attackers[_bk][0] - _thru

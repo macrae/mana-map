@@ -3915,6 +3915,36 @@ _TRAMPLE_DAMAGE_TOKEN_RE = re.compile(
 #: Corpus sweep 2026-12-15: six cards grant it unconditionally (Archetype of Aggression, Garruk's
 #: Uprising, Legion of Clay, Ajani's Anguish, Gruul War Plow, Primal Rage).
 _TEAM_TRAMPLE_RE = re.compile(r"(?:^|\. )Creatures you control have trample\b", re.M)
+#: TRAMPLE GRANTED FOR A TURN (2026-12-17, Glarb's Q093): "creatures you control [get +X/+X and]
+#: gain [vigilance and] trample" (Overrun, Craterhoof, Overwhelming Stampede, Triumph of the
+#: Hordes, End-Raze Forerunners). On a cast or an entry: an attack trigger's grant (Pathbreaker
+#: Ibex) is read where it attacks, and "target creature" grants are not this.
+_TEAM_TRAMPLE_GRANT_RE = re.compile(
+    r"creatures you control (?:get [+-][^.]{0,30}? and )?gain (?:\w+ and )?trample\b", re.I)
+
+
+def grants_team_trample(text, type_line=""):
+    """Does a cast or an entry grant every creature we control trample this turn? Only an
+    instant or sorcery's own effect (not a modal "choose" spell, whose mode is not read) or a
+    "When ... enters" entry: an activated ability, a loyalty ability or another trigger is not a
+    cast, and an attack trigger (Pathbreaker Ibex) is read where it attacks instead."""
+    text = (text or "").split(" // ")[0]      # the front face: what casting the card does
+    tl = (type_line or "").split("//")[0]
+    spell = "Instant" in tl or "Sorcery" in tl
+    if spell and re.search(r"\bchoose\b", text, re.I):
+        return False
+    for m in _TEAM_TRAMPLE_GRANT_RE.finditer(text):
+        start = max(text.rfind(". ", 0, m.start()), text.rfind("\n", 0, m.start())) + 1
+        lead = text[start:m.start()].lower()
+        # a condition (Centaur Chieftain's threshold) or a saga chapter (a back face's) is not
+        # the cast's own effect
+        if "as long as" in lead or re.search(r"\b(?:i|ii|iii|iv|v)\s*—", lead):
+            continue
+        if spell and not re.search(r"\bwhen|\bwhenever|\bat the beginning|:", lead):
+            return True
+        if not spell and re.search(r"\bwhen [^.:]*\benters\b", lead) and "attacks" not in lead:
+            return True
+    return False
 _TEAM_COMBAT_DRAW_RE = re.compile(
     r"whenever a creature you control deals combat damage to a player, (?:you may )?"
     r"draw that many cards", re.I)
@@ -6164,6 +6194,8 @@ def combat_profile(card):
         "trample_damage_token": bool(_TRAMPLE_DAMAGE_TOKEN_RE.search(text)),
         # "Creatures you control have trample" (Garruk's Uprising): every attacker tramples.
         "team_trample": bool(_TEAM_TRAMPLE_RE.search(text)),
+        # Trample for every creature this turn, from a cast or an entry (2026-12-17).
+        "grants_team_trample": grants_team_trample(text, card.get("type_line") or ""),
         # POISON, see the regexes above. `infect` turns this creature's damage
         # into counters; `toxic` adds N counters per connect; the ping is a
         # per-attacker trigger on some OTHER permanent, credited to the attacker.

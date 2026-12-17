@@ -366,7 +366,7 @@ def channels_for(profile):
     _flashback = (profile.get("engine") or {}).get("flashback")
     if (yard.get("reanimate") or yard.get("to_yard") or yard.get("discard_tutor")
             or own.get("no_mana") or (own.get("cast_from_yard") and not _flashback)
-            or own.get("sac_team_counter") or own.get("team_pump_x")
+            or own.get("sac_team_counter")
             # the self-feeding bodies (2026-11-23, study 010): dies as it enters, exploit,
             # tokens that sacrifice themselves -- applied under Meren's declaration only
             or own.get("dies_on_entry") or own.get("self_sac_tokens")
@@ -375,6 +375,10 @@ def channels_for(profile):
             or rec.get("return_landfall")
             or _experience_read(profile)):
         found.add("recursion")
+    # AN X TEAM PUMP (Craterhoof, Overwhelming Stampede, Pathbreaker Ibex) is read under
+    # `model_combat` on any deck since 2026-12-17 (Glarb's Q093); it was Meren's alone.
+    if own.get("team_pump_x"):
+        found.add("combat")
     if profile.get("approach"):
         found.add("approach")
     if (profile.get("engine") or {}).get("spirit_dragons_win"):
