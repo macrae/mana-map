@@ -20,11 +20,7 @@
       "tutors",
       "prose"
     ],
-    "older_model": [
-      "goldfish",
-      "mana",
-      "benchmark"
-    ],
+    "older_model": [],
     "invalid": [],
     "verified": true,
     "missing": [
@@ -4521,7 +4517,7 @@
       ],
       "n": 10000
     },
-    "stale_model": true,
+    "stale_model": false,
     "stale_list": false
   },
   "diagnostic": {
@@ -5614,7 +5610,6 @@
   },
   "next": [
     "stale: engine, tutors, prose — regenerate against the current list (`/publish-deck` sequences it)",
-    "measured under an older simulator: goldfish, mana, benchmark — the figures were right when taken; `manamap pilot regen --slug meren-recursion` re-reads them when you want, never on its own",
     "2 logged game(s) not yet debriefed (001, 002) — `/debrief meren-recursion`",
     "diagnosis.json describes an older list — `/diagnose-deck meren-recursion`",
     "open questions routed: goldfish ×5, parser ×5, research-strategy ×1, resolve-stack ×5"
