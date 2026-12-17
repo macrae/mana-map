@@ -768,7 +768,16 @@ def capture_questions(slug, before_text, after_text, note=None):
     from manamap.pilot import queue
 
     src = f"context:{slug}" + (f" ({note.strip()[:60]})" if note and note.strip() else "")
-    return [queue.capture(slug, q, src) for q in new_questions(before_text, after_text)]
+    lines = queue.read()
+    known = set(queue.items(lines)) | set(queue.ideas(lines))
+    return [queue.capture(slug, q, src) for q in new_questions(before_text, after_text)
+            if not (set(_QID.findall(q)) & known)]
+
+
+#: A bullet that names a queue item is ALREADY in the queue (2026-12-17: a Keeper reworded
+#: Q078's question and tagged it "(Q078)", and the install filed it again as Q079). Only
+#: an id the queue holds counts; a stray "Q999" is still a new question.
+_QID = re.compile(r"\bQ\d{3,}\b")
 
 
 def install(slug, draft_path, note, who="Keeper"):

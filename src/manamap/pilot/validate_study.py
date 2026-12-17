@@ -200,7 +200,12 @@ def validate(doc, slug=None, strict=False):
             base = _base_names(slug, doc.get("branch"))
         except FileNotFoundError:
             base = set()
-        if base and swap["out"].lower() not in base:
+        # A BREWING deck is edited in place (2026-12-17): once an approved branch-less
+        # swap is made, its OUT has left the list and its IN is in it. That is the call
+        # carried out, not a card the list never had.
+        applied = (decision == "approve" and not doc.get("branch")
+                   and (swap.get("in") or "").lower() in base)
+        if base and swap["out"].lower() not in base and not applied:
             errors.append(f"swap.out {swap['out']!r} is in neither the deck, the branch nor its staged cuts")
 
     if strict:

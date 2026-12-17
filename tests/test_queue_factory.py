@@ -232,6 +232,16 @@ def test_a_keeper_pass_captures_only_the_questions_it_added(qfile):
     assert deck_context.question_bullets(CTX)[1] == "Is the land count right? It was 35 at the last check."
 
 
+def test_a_reworded_question_tagged_with_its_queue_id_is_not_captured_again(qfile):
+    q.capture("gishath", "Arcane Denial: does it stay?", "context:gishath")
+    after = CTX + ("- Arcane Denial is the one card sensitive to early blue. Does it stay? (Q001)\n"
+                   "- Does a counter that names Q999 belong here?\n")
+    got = deck_context.capture_questions("gishath", CTX, after)
+    assert [e["text"] for e in got] == ["Does a counter that names Q999 belong here?"], (
+        "a bullet naming an item the queue holds is that item; an unknown id is still new")
+    assert [e["id"] for e in q.read() if e["kind"] == "idea"] == ["Q001", "Q002"]
+
+
 # ── the board ─────────────────────────────────────────────────────────────────
 
 def test_the_rnd_panel_reads_the_factory_from_the_file(qfile):

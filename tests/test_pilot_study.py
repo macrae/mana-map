@@ -282,6 +282,17 @@ def test_the_swap_must_name_a_card_the_list_or_the_branch_actually_had(deck):
     assert any("Black Lotus" in e and "neither the deck" in e for e in errs), errs
 
 
+def test_an_approved_swap_already_made_in_place_is_the_call_carried_out(deck):
+    doc = _decided(deck, ["pilot"])
+    doc["branch"], doc["swap"] = None, {"out": "Lightning Bolt", "in": "Haze of Rage"}
+    assert vs.validate(doc, "x")[0] == [], "a brewing deck's approved swap, made: OUT gone, IN in"
+    doc["swap"]["in"] = "Black Lotus"
+    assert any("neither the deck" in e for e in vs.validate(doc, "x")[0]), "neither card in the list"
+    doc["swap"]["in"] = "Haze of Rage"
+    st.set_call(doc, "decline", ["pilot"], "no")
+    assert any("neither the deck" in e for e in vs.validate(doc, "x")[0]), "a declined swap was never made"
+
+
 def test_validate_study_main_signals_failure_through_the_exit_code(deck, capsys):
     doc = _decided(deck, ["pilot"])
     doc["call"]["decided_by"] = []
