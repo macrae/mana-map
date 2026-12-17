@@ -1,0 +1,1678 @@
+{
+  "bracket": {
+    "computed_floor": 3,
+    "drivers": [
+      {
+        "detail": "3 Game Changer(s): Field of the Dead, Rhystic Study, The One Ring",
+        "forces": 3,
+        "signal": "game_changers"
+      }
+    ],
+    "target": 3,
+    "target_name": "Clash",
+    "within_target": true
+  },
+  "color_identity": [
+    "B",
+    "G",
+    "U"
+  ],
+  "commander": "Glarb, Calamity's Augur",
+  "generated_by": "manamap pilot build-deck (deterministic; no agent involvement)",
+  "land_counts": {
+    "Command Tower": 1,
+    "Forest": 5,
+    "Island": 1,
+    "Swamp": 4,
+    "Polluted Delta": 1,
+    "Misty Rainforest": 1,
+    "Verdant Catacombs": 1,
+    "Flooded Strand": 1,
+    "Wooded Foothills": 1,
+    "Windswept Heath": 1,
+    "Bloodstained Mire": 1,
+    "Scalding Tarn": 1,
+    "Marsh Flats": 1,
+    "Prismatic Vista": 1,
+    "Fabled Passage": 1,
+    "Watery Grave": 1,
+    "Breeding Pool": 1,
+    "Overgrown Tomb": 1,
+    "Undercity Sewers": 1,
+    "Underground Mortuary": 1,
+    "Hedge Maze": 1,
+    "Hinterland Harbor": 1,
+    "Drowned Catacomb": 1,
+    "Woodland Cemetery": 1,
+    "Field of the Dead": 1,
+    "Bojuka Bog": 1,
+    "Boseiju, Who Endures": 1,
+    "Otawara, Soaring City": 1,
+    "Llanowar Wastes": 1,
+    "Undergrowth Stadium": 1
+  },
+  "lands": [
+    "Bloodstained Mire",
+    "Bojuka Bog",
+    "Boseiju, Who Endures",
+    "Breeding Pool",
+    "Command Tower",
+    "Drowned Catacomb",
+    "Fabled Passage",
+    "Field of the Dead",
+    "Flooded Strand",
+    "Forest",
+    "Hedge Maze",
+    "Hinterland Harbor",
+    "Island",
+    "Llanowar Wastes",
+    "Marsh Flats",
+    "Misty Rainforest",
+    "Otawara, Soaring City",
+    "Overgrown Tomb",
+    "Polluted Delta",
+    "Prismatic Vista",
+    "Scalding Tarn",
+    "Swamp",
+    "Undercity Sewers",
+    "Underground Mortuary",
+    "Undergrowth Stadium",
+    "Verdant Catacombs",
+    "Watery Grave",
+    "Windswept Heath",
+    "Wooded Foothills",
+    "Woodland Cemetery"
+  ],
+  "manabase": {
+    "slots": 37,
+    "spell_slots": 62,
+    "lands_selected": 37,
+    "requirements": {
+      "U": {
+        "effective_pips": 1,
+        "max_pips": 1,
+        "cards": 9,
+        "earliest_turn": 2,
+        "total_pips": 9.0
+      },
+      "B": {
+        "effective_pips": 2,
+        "max_pips": 2,
+        "cards": 16,
+        "earliest_turn": 1,
+        "total_pips": 22.0
+      },
+      "G": {
+        "effective_pips": 2,
+        "max_pips": 2,
+        "cards": 37,
+        "earliest_turn": 1,
+        "total_pips": 47.0
+      }
+    },
+    "source_targets": {
+      "U": 22,
+      "B": 36,
+      "G": 36
+    },
+    "sources": {
+      "U": 20,
+      "B": 25,
+      "G": 26
+    },
+    "shortfalls": {
+      "U": 2,
+      "B": 11,
+      "G": 10
+    },
+    "on_curve_probability": {
+      "U": 0.881,
+      "B": 0.718,
+      "G": 0.742
+    },
+    "enters_tapped": 12,
+    "method": "hypergeometric, P(pips by earliest castable turn) >= 90% over 99 cards; recomputed over the architect's chosen lands (2026-12-16)"
+  },
+  "must_include_illegal": [],
+  "notes": [
+    "Brackets are a conversation, not a calculator \u2014 this is the lowest bracket the deck's contents are consistent with, not a verdict.",
+    "Read on WotC's 2026-12-14 ladder (Exhibition, Battlecruiser, Clash, High-Power, Unlimited).",
+    "Tutor density (0) is reported, never scored: WotC removed the tutor restriction on 2025-10-21 and now relies on Game Changers membership, which is already counted above.",
+    "Mass land denial is checked against a curated list and is incomplete by construction."
+  ],
+  "pool": null,
+  "printings": {},
+  "role_budget": {
+    "lands": 37,
+    "ramp": 10,
+    "draw": 8,
+    "removal": 9,
+    "sweeper": 2,
+    "protection": 3,
+    "recursion": 15,
+    "tutor": 0,
+    "wincon": 4,
+    "flex": 11
+  },
+  "role_budget_deviation": {},
+  "role_budget_grounding": "measured \u2014 lands-matter role histogram over 99 cards (EDHREC), shaped to the provisional budget's total",
+  "role_budget_target": {
+    "draw": 4,
+    "flex": 28,
+    "lands": 36,
+    "protection": 1,
+    "ramp": 12,
+    "recursion": 6,
+    "removal": 5,
+    "sweeper": 2,
+    "tutor": 4,
+    "wincon": 1
+  },
+  "slots": [
+    {
+      "alternates": [
+        {
+          "delta": 0.0013,
+          "name": "Skullclamp"
+        },
+        {
+          "delta": 0.0019,
+          "name": "Matoya, Archon Elder"
+        },
+        {
+          "delta": 0.0035,
+          "name": "Zimone, Quandrix Prodigy"
+        }
+      ],
+      "components": {
+        "castability": 1.0,
+        "combo": 0.0,
+        "curve": 1.0,
+        "edhrec": 0.6292,
+        "similarity": 0.7144,
+        "synergy": 0.0
+      },
+      "name": "Rhystic Study",
+      "role": "draw",
+      "score": 0.5373
+    },
+    {
+      "alternates": [
+        {
+          "delta": 0.0004,
+          "name": "Arbor Elf"
+        },
+        {
+          "delta": 0.0023,
+          "name": "Strionic Resonator"
+        },
+        {
+          "delta": 0.0049,
+          "name": "Idol of Oblivion"
+        }
+      ],
+      "components": {
+        "castability": 1.0,
+        "combo": 0.0,
+        "curve": 1.0,
+        "edhrec": 0.3044,
+        "similarity": 0.9522,
+        "synergy": 0.0
+      },
+      "name": "Scroll Rack",
+      "role": "flex",
+      "score": 0.5761
+    },
+    {
+      "alternates": [],
+      "components": {
+        "castability": 1.0,
+        "combo": 0.3333,
+        "curve": 1.0,
+        "edhrec": 0.4755,
+        "similarity": 0.8997,
+        "synergy": 0.0
+      },
+      "name": "Sensei's Divining Top",
+      "role": "flex",
+      "score": 0.6174
+    },
+    {
+      "alternates": [
+        {
+          "delta": 0.0023,
+          "name": "Lightning Greaves"
+        },
+        {
+          "delta": 0.009,
+          "name": "Heroic Intervention"
+        },
+        {
+          "delta": 0.0165,
+          "name": "Imp's Mischief"
+        }
+      ],
+      "components": {
+        "castability": 1.0,
+        "combo": 0.0,
+        "curve": 1.0,
+        "edhrec": 0.753,
+        "similarity": 0.695,
+        "synergy": 0.0
+      },
+      "name": "Swiftfoot Boots",
+      "role": "protection",
+      "score": 0.5438
+    },
+    {
+      "alternates": [
+        {
+          "delta": 0.0116,
+          "name": "Arcane Signet"
+        },
+        {
+          "delta": 0.018,
+          "name": "Cryptolith Rite"
+        },
+        {
+          "delta": 0.0249,
+          "name": "Mind Stone"
+        }
+      ],
+      "components": {
+        "castability": 1.0,
+        "combo": 0.0,
+        "curve": 1.0,
+        "edhrec": 0.9332,
+        "similarity": 0.8475,
+        "synergy": 0.0
+      },
+      "name": "Sol Ring",
+      "role": "ramp",
+      "score": 0.6076
+    },
+    {
+      "alternates": [
+        {
+          "delta": 0.0019,
+          "name": "Shigeki, Jukai Visionary"
+        },
+        {
+          "delta": 0.0062,
+          "name": "Displace"
+        },
+        {
+          "delta": 0.0063,
+          "name": "Revive the Shire"
+        }
+      ],
+      "components": {
+        "castability": 1.0,
+        "combo": 0.0,
+        "curve": 1.0,
+        "edhrec": 0.6141,
+        "similarity": 0.6518,
+        "synergy": 0.0
+      },
+      "name": "Reanimate",
+      "role": "recursion",
+      "score": 0.517
+    },
+    {
+      "alternates": [
+        {
+          "delta": 0.0017,
+          "name": "Fierce Guardianship"
+        },
+        {
+          "delta": 0.0024,
+          "name": "Walking Ballista"
+        },
+        {
+          "delta": 0.0029,
+          "name": "Three Bowls of Porridge"
+        }
+      ],
+      "components": {
+        "castability": 1.0,
+        "combo": 0.0,
+        "curve": 1.0,
+        "edhrec": 0.5366,
+        "similarity": 0.731,
+        "synergy": 0.0
+      },
+      "name": "Assassin's Trophy",
+      "role": "removal",
+      "score": 0.5329
+    },
+    {
+      "alternates": [
+        {
+          "delta": 0.0037,
+          "name": "Brittle Effigy"
+        },
+        {
+          "delta": 0.0051,
+          "name": "Assassin's Trophy"
+        },
+        {
+          "delta": 0.0068,
+          "name": "Fierce Guardianship"
+        }
+      ],
+      "components": {
+        "castability": 1.0,
+        "combo": 0.0,
+        "curve": 1.0,
+        "edhrec": 0.6862,
+        "similarity": 0.6981,
+        "synergy": 0.0
+      },
+      "name": "Beast Within",
+      "role": "removal",
+      "score": 0.5381
+    },
+    {
+      "alternates": [
+        {
+          "delta": 0.0009,
+          "name": "Oblivion Stone"
+        },
+        {
+          "delta": 0.009,
+          "name": "The Moment"
+        },
+        {
+          "delta": 0.0092,
+          "name": "Yggdrasil, Rebirth Engine"
+        }
+      ],
+      "components": {
+        "castability": 1.0,
+        "combo": 0.0,
+        "curve": 1.0,
+        "edhrec": 0.5951,
+        "similarity": 0.6747,
+        "synergy": 0.0
+      },
+      "name": "Toxic Deluge",
+      "role": "sweeper",
+      "score": 0.5219
+    },
+    {
+      "name": "Muldrotha, the Gravetide",
+      "role": "recursion",
+      "reason": "deck-architect swap (2026-12-16)"
+    },
+    {
+      "name": "Avenger of Zendikar",
+      "role": "wincon",
+      "reason": "deck-architect swap (2026-12-16)"
+    },
+    {
+      "name": "Rampaging Baloths",
+      "role": "wincon",
+      "reason": "deck-architect swap (2026-12-16)"
+    },
+    {
+      "name": "Ob Nixilis, the Fallen",
+      "role": "wincon",
+      "reason": "deck-architect swap (2026-12-16)"
+    },
+    {
+      "name": "Multani, Yavimaya's Avatar",
+      "role": "wincon",
+      "reason": "deck-architect swap (2026-12-16)"
+    },
+    {
+      "name": "Lotus Cobra",
+      "role": "ramp",
+      "reason": "deck-architect swap (2026-12-16)"
+    },
+    {
+      "name": "Exploration",
+      "role": "flex",
+      "reason": "deck-architect swap (2026-12-16)"
+    },
+    {
+      "name": "Azusa, Lost but Seeking",
+      "role": "flex",
+      "reason": "deck-architect swap (2026-12-16)"
+    },
+    {
+      "name": "Dryad of the Ilysian Grove",
+      "role": "flex",
+      "reason": "deck-architect swap (2026-12-16)"
+    },
+    {
+      "name": "Three Visits",
+      "role": "ramp",
+      "reason": "deck-architect swap (2026-12-16)"
+    },
+    {
+      "name": "Nature's Lore",
+      "role": "ramp",
+      "reason": "deck-architect swap (2026-12-16)"
+    },
+    {
+      "name": "Farseek",
+      "role": "ramp",
+      "reason": "deck-architect swap (2026-12-16)"
+    },
+    {
+      "name": "Birds of Paradise",
+      "role": "ramp",
+      "reason": "deck-architect swap (2026-12-16)"
+    },
+    {
+      "name": "Sakura-Tribe Elder",
+      "role": "ramp",
+      "reason": "deck-architect swap (2026-12-16)"
+    },
+    {
+      "name": "Wayfarer's Bauble",
+      "role": "ramp",
+      "reason": "deck-architect swap (2026-12-16)"
+    },
+    {
+      "name": "Skyshroud Claim",
+      "role": "ramp",
+      "reason": "deck-architect swap (2026-12-16)"
+    },
+    {
+      "name": "Solemn Simulacrum",
+      "role": "ramp",
+      "reason": "deck-architect swap (2026-12-16)"
+    },
+    {
+      "name": "Oracle of Mul Daya",
+      "role": "flex",
+      "reason": "deck-architect swap (2026-12-16)"
+    },
+    {
+      "name": "Aesi, Tyrant of Gyre Strait",
+      "role": "draw",
+      "reason": "deck-architect swap (2026-12-16)"
+    },
+    {
+      "name": "Tatyova, Benthic Druid",
+      "role": "draw",
+      "reason": "deck-architect swap (2026-12-16)"
+    },
+    {
+      "name": "Tireless Tracker",
+      "role": "flex",
+      "reason": "deck-architect swap (2026-12-16)"
+    },
+    {
+      "name": "The Gitrog Monster",
+      "role": "draw",
+      "reason": "deck-architect swap (2026-12-16)"
+    },
+    {
+      "name": "Uro, Titan of Nature's Wrath",
+      "role": "draw",
+      "reason": "deck-architect swap (2026-12-16)"
+    },
+    {
+      "name": "Retreat to Coralhelm",
+      "role": "flex",
+      "reason": "deck-architect swap (2026-12-16)"
+    },
+    {
+      "name": "Doom Whisperer",
+      "role": "flex",
+      "reason": "deck-architect swap (2026-12-16)"
+    },
+    {
+      "name": "Icetill Explorer",
+      "role": "recursion",
+      "reason": "deck-architect swap (2026-12-16)"
+    },
+    {
+      "name": "Crucible of Worlds",
+      "role": "recursion",
+      "reason": "deck-architect swap (2026-12-16)"
+    },
+    {
+      "name": "Ramunap Excavator",
+      "role": "recursion",
+      "reason": "deck-architect swap (2026-12-16)"
+    },
+    {
+      "name": "Conduit of Worlds",
+      "role": "recursion",
+      "reason": "deck-architect swap (2026-12-16)"
+    },
+    {
+      "name": "Six",
+      "role": "recursion",
+      "reason": "deck-architect swap (2026-12-16)"
+    },
+    {
+      "name": "Life from the Loam",
+      "role": "recursion",
+      "reason": "deck-architect swap (2026-12-16)"
+    },
+    {
+      "name": "Ancient Greenwarden",
+      "role": "recursion",
+      "reason": "deck-architect swap (2026-12-16)"
+    },
+    {
+      "name": "Lumra, Bellow of the Woods",
+      "role": "recursion",
+      "reason": "deck-architect swap (2026-12-16)"
+    },
+    {
+      "name": "Titania, Protector of Argoth",
+      "role": "recursion",
+      "reason": "deck-architect swap (2026-12-16)"
+    },
+    {
+      "name": "Aftermath Analyst",
+      "role": "recursion",
+      "reason": "deck-architect swap (2026-12-16)"
+    },
+    {
+      "name": "Teval, the Balanced Scale",
+      "role": "flex",
+      "reason": "deck-architect swap (2026-12-16)"
+    },
+    {
+      "name": "Eternal Witness",
+      "role": "recursion",
+      "reason": "deck-architect swap (2026-12-16)"
+    },
+    {
+      "name": "Dread Return",
+      "role": "recursion",
+      "reason": "deck-architect swap (2026-12-16)"
+    },
+    {
+      "name": "The One Ring",
+      "role": "draw",
+      "reason": "deck-architect swap (2026-12-16)"
+    },
+    {
+      "name": "Mulldrifter",
+      "role": "draw",
+      "reason": "deck-architect swap (2026-12-16)"
+    },
+    {
+      "name": "Harmonize",
+      "role": "draw",
+      "reason": "deck-architect swap (2026-12-16)"
+    },
+    {
+      "name": "Plaguecrafter",
+      "role": "removal",
+      "reason": "deck-architect swap (2026-12-16)"
+    },
+    {
+      "name": "Reclamation Sage",
+      "role": "removal",
+      "reason": "deck-architect swap (2026-12-16)"
+    },
+    {
+      "name": "Haywire Mite",
+      "role": "removal",
+      "reason": "deck-architect swap (2026-12-16)"
+    },
+    {
+      "name": "Spore Frog",
+      "role": "flex",
+      "reason": "deck-architect swap (2026-12-16)"
+    },
+    {
+      "name": "Deadly Rollick",
+      "role": "removal",
+      "reason": "deck-architect swap (2026-12-16)"
+    },
+    {
+      "name": "Snuff Out",
+      "role": "removal",
+      "reason": "deck-architect swap (2026-12-16)"
+    },
+    {
+      "name": "Damnation",
+      "role": "sweeper",
+      "reason": "deck-architect swap (2026-12-16)"
+    },
+    {
+      "name": "Infernal Grasp",
+      "role": "removal",
+      "reason": "deck-architect swap (2026-12-16)"
+    },
+    {
+      "name": "Heroic Intervention",
+      "role": "protection",
+      "reason": "deck-architect swap (2026-12-16)"
+    },
+    {
+      "name": "Fell the Profane // Fell Mire",
+      "role": "removal",
+      "reason": "deck-architect swap (2026-12-16): modal removal // land"
+    },
+    {
+      "name": "Whip of Erebos",
+      "role": "recursion",
+      "reason": "deck-architect swap (2026-12-16)"
+    },
+    {
+      "name": "Arcane Denial",
+      "role": "protection",
+      "reason": "deck-architect swap (2026-12-16)"
+    }
+  ],
+  "slug": "glarb",
+  "archetype": "Sultai lands-matter value engine in four layers: extra land drops off Glarb's revealed top, landfall payoffs, a graveyard that Glarb's surveil and fetchlands fill with lands (and some top-end creatures), and Muldrotha-style engines that replay lands and recast cheap self-sacrificing permanents from that yard.",
+  "gameplan": "Ramp with land searches and extra land drops on turns 2-5 while Glarb surveils every turn to leave a land or an MV4+ spell on top. Then grind: Crucible, Ramunap, Icetill, Greenwarden and Muldrotha replay binned lands and fetches for repeated landfall, and Muldrotha and Six recast Sakura-Tribe Elder, Plaguecrafter, Haywire Mite and Spore Frog from the yard. It wins one big turn off accrued lands: a Lumra or Aftermath Analyst mass return with Rampaging Baloths, Ob Nixilis or Field of the Dead out, an Avenger of Zendikar board, or a Multani counting lands on the battlefield and in the yard. It has inevitability in a long game, so it does not race. It develops, spends its 9 removal on whatever threatens to end the game first, and keeps its two wipes as resets for when it is behind.",
+  "role_budget_citations": [
+    {
+      "rule": "strategy:deckbuilding.mana-base",
+      "quote": "lands = 31 + colours in the commander's identity + the commander's mana value, counting 0-mana rocks as lands"
+    },
+    {
+      "rule": "strategy:deckbuilding.ratios",
+      "quote": "The Command Zone template (Wong and Lee Kwai) is the format's default: 36\u201338 lands, 10\u201312 ramp, 10 card draw, 10\u201312 targeted removal, 3\u20134 board wipes, the rest strategy"
+    },
+    {
+      "rule": "strategy:deckbuilding.ratios",
+      "quote": "they are counts of *functions*, not cards, so a card doing two jobs fills two slots (Hinds counts self-mill as draw, reanimation as interaction) and a graveyard deck legitimately runs 5 draw"
+    },
+    {
+      "rule": "strategy:deckbuilding.ratios",
+      "quote": "Take the categories, derive the counts from the deck's actual failure modes."
+    },
+    {
+      "rule": "strategy:deckbuilding.interaction-suite",
+      "quote": "Walser's baseline is \"at least 8-10 removal spells\" inside a \"15- to 20-card interactive suite\""
+    },
+    {
+      "rule": "strategy:deckbuilding.interaction-suite",
+      "quote": "wipes \"one or two max\""
+    },
+    {
+      "rule": "strategy:deckbuilding.interaction-suite",
+      "quote": "Commander Deck Maker: 2-4 protection generic"
+    },
+    {
+      "rule": "strategy:deckbuilding.threat-density",
+      "quote": "3-5 finishers, \"at least 3 finishers in your deck\""
+    },
+    {
+      "rule": "strategy:deckbuilding.threat-density",
+      "quote": "Nicol asks 7-8 enablers and 10-12 enhancers against ~25 standalone cards, and the enabler slots fail first"
+    },
+    {
+      "rule": "strategy:deckbuilding.redundancy-vs-tutors",
+      "quote": "So stack the classes you want every game (ramp, draw, removal, enablers), tutor only the irreplaceable"
+    },
+    {
+      "rule": "strategy:deckbuilding.power-level",
+      "quote": "Bracket 3 allows up to three"
+    },
+    {
+      "rule": "strategy:deckbuilding.curve",
+      "quote": "ramp decks buy a payoff tier and must count the ramp itself as curve"
+    },
+    {
+      "rule": "strategy:deckbuilding.mana-base.color-sources",
+      "quote": "the cheap pips are the expensive ones \u2014 the requirement falls fast as the spell gets later"
+    },
+    {
+      "rule": "strategy:deckbuilding.mana-base",
+      "quote": "around eight taplands is comfortable in a slow deck"
+    }
+  ],
+  "swaps": [
+    {
+      "out": "Hermit Druid",
+      "in": "Muldrotha, the Gravetide",
+      "role": "recursion",
+      "why": "Hermit Druid + Laboratory Maniac is the excluded two-card win. Muldrotha (MV6, so Glarb can cast it off the top) is the core of the pilot's Muldrotha axis: during each of your turns it plays a land and casts one permanent of each type (creature, artifact, enchantment) from the graveyard."
+    },
+    {
+      "out": "Laboratory Maniac",
+      "in": "Avenger of Zendikar",
+      "role": "wincon",
+      "why": "Drops the other excluded half; Avenger (MV7, castable off the top) makes a Plant per land and grows them on every landfall, the deck's main board-based kill once extra drops and fetches are online.",
+      "citations": [
+        {
+          "rule": "strategy:deckbuilding.threat-density",
+          "quote": "3-5 finishers, \"at least 3 finishers in your deck\""
+        }
+      ]
+    },
+    {
+      "out": "Panoptic Mirror",
+      "in": "Rampaging Baloths",
+      "role": "wincon",
+      "why": "Cuts a piece of the baseline's Mirror+Resonator+Flicker+Monolith line, which has nothing to do with lands; Baloths (MV6, castable off the top) turns every land drop, fetch and Crucible replay into a 4/4 trampler.",
+      "citations": [
+        {
+          "rule": "strategy:deckbuilding.threat-density",
+          "quote": "3-5 finishers, \"at least 3 finishers in your deck\""
+        }
+      ]
+    },
+    {
+      "out": "Strionic Resonator",
+      "in": "Ob Nixilis, the Fallen",
+      "role": "wincon",
+      "why": "Resonator only served the artifact loop; Ob Nixilis drains 3 per landfall, so a fetchland is 6 life and Ancient Greenwarden doubles it: reach that does not need to attack through blockers.",
+      "citations": [
+        {
+          "rule": "strategy:deckbuilding.threat-density",
+          "quote": "3-5 finishers, \"at least 3 finishers in your deck\""
+        }
+      ]
+    },
+    {
+      "out": "Ghostly Flicker",
+      "in": "Multani, Yavimaya's Avatar",
+      "role": "wincon",
+      "why": "Flicker was a piece of the artifact loop. Multani gets +1/+1 for each land you control and each land card in your graveyard, where surveil and fetches put them. It returns itself from the graveyard to hand by returning two lands you control to your HAND; you replay those lands with your normal and extra land drops.",
+      "citations": [
+        {
+          "rule": "strategy:deckbuilding.threat-density",
+          "quote": "3-5 finishers, \"at least 3 finishers in your deck\""
+        }
+      ]
+    },
+    {
+      "out": "Basalt Monolith",
+      "in": "Lotus Cobra",
+      "role": "ramp",
+      "why": "Monolith was the infinite-mana piece in two baseline lines; Cobra turns each land drop into a mana, so extra drops off the top become extra spells the same turn. Springheart Nantuko (its two-card partner) stays out.",
+      "citations": [
+        {
+          "rule": "strategy:deckbuilding.curve",
+          "quote": "ramp decks buy a payoff tier and must count the ramp itself as curve"
+        }
+      ]
+    },
+    {
+      "out": "Staff of Domination",
+      "in": "Exploration",
+      "role": "flex",
+      "why": "Staff was a combo piece (Viridian Joiner was already cut for it); Exploration is a turn-1 extra land drop that makes every land Glarb shows on top playable the turn it appears."
+    },
+    {
+      "out": "Clock of Omens",
+      "in": "Azusa, Lost but Seeking",
+      "role": "flex",
+      "why": "Clock was the fourth piece of the Staff/Monolith/Chalice line; Azusa gives two extra land drops, the strongest single enabler for playing lands off the top and out of the yard.",
+      "citations": [
+        {
+          "rule": "strategy:deckbuilding.threat-density",
+          "quote": "Nicol asks 7-8 enablers and 10-12 enhancers against ~25 standalone cards, and the enabler slots fail first"
+        }
+      ]
+    },
+    {
+      "out": "Everflowing Chalice",
+      "in": "Dryad of the Ilysian Grove",
+      "role": "flex",
+      "why": "Chalice was the last piece of the Staff/Monolith/Chalice line. Dryad adds a land drop and makes every land you control every basic type, so every land on the battlefield taps for U, B and G. It changes nothing in the library: searches and fetches still find only printed types."
+    },
+    {
+      "out": "Arcane Signet",
+      "in": "Three Visits",
+      "role": "ramp",
+      "why": "A rock never triggers landfall; Three Visits puts a Forest-typed land (Breeding Pool or Overgrown Tomb untapped for 2 life, or a basic Forest) onto the battlefield: a landfall trigger and a thinner deck.",
+      "citations": [
+        {
+          "rule": "strategy:deckbuilding.curve",
+          "quote": "ramp decks buy a payoff tier and must count the ramp itself as curve"
+        }
+      ]
+    },
+    {
+      "out": "Chromatic Lantern",
+      "in": "Nature's Lore",
+      "role": "ramp",
+      "why": "Fixing is handled by typed duals and fetches; Nature's Lore is two-mana land ramp that triggers Cobra, Tatyova, Baloths and Ob Nixilis.",
+      "citations": [
+        {
+          "rule": "strategy:deckbuilding.curve",
+          "quote": "ramp decks buy a payoff tier and must count the ramp itself as curve"
+        }
+      ]
+    },
+    {
+      "out": "Commander's Sphere",
+      "in": "Farseek",
+      "role": "ramp",
+      "why": "Farseek finds Watery Grave, Undercity Sewers or Overgrown Tomb by type, fixing and triggering landfall where the Sphere only fixes.",
+      "citations": [
+        {
+          "rule": "strategy:deckbuilding.curve",
+          "quote": "ramp decks buy a payoff tier and must count the ramp itself as curve"
+        }
+      ]
+    },
+    {
+      "out": "Cryptolith Rite",
+      "in": "Birds of Paradise",
+      "role": "ramp",
+      "why": "Rite needs a creature-dense board; Birds is a turn-1 accelerant toward a turn-2 Glarb."
+    },
+    {
+      "out": "Fellwar Stone",
+      "in": "Sakura-Tribe Elder",
+      "role": "ramp",
+      "why": "Elder ramps, chump-blocks and dies into the yard, where Muldrotha or Six recasts it every turn as repeatable land ramp and landfall: a cheap permanent that is not filler here because the yard is a hand."
+    },
+    {
+      "out": "Lotus Petal",
+      "in": "Wayfarer's Bauble",
+      "role": "ramp",
+      "why": "Petal is one-shot; Bauble fetches a basic (landfall) and is an artifact Muldrotha can recast from the yard each turn alongside a creature and an enchantment."
+    },
+    {
+      "out": "Mind Stone",
+      "in": "Skyshroud Claim",
+      "role": "ramp",
+      "why": "Skyshroud Claim is MV4, so Glarb can cast it off the top. It puts two Forest-typed lands onto the battlefield: two landfall triggers. Breeding Pool and Overgrown Tomb enter untapped if you pay 2 life each, Hedge Maze always enters tapped, and basic Forests enter untapped.",
+      "citations": [
+        {
+          "rule": "strategy:deckbuilding.curve",
+          "quote": "ramp decks buy a payoff tier and must count the ramp itself as curve"
+        }
+      ]
+    },
+    {
+      "out": "Talisman of Dominance",
+      "in": "Solemn Simulacrum",
+      "role": "ramp",
+      "why": "Solemn is MV4 (castable off the top), ramps a basic on entry, draws on death, and is an artifact creature Muldrotha recasts from the yard."
+    },
+    {
+      "out": "Thought Vessel",
+      "in": "Oracle of Mul Daya",
+      "role": "flex",
+      "why": "Oracle (MV4, top-castable) adds a land drop and plays lands off the top: redundancy for Glarb's own land clause if Glarb is removed.",
+      "citations": [
+        {
+          "rule": "strategy:deckbuilding.archetype-selection",
+          "quote": "built around your commander is not reliant on it"
+        }
+      ]
+    },
+    {
+      "out": "Thran Dynamo",
+      "in": "Aesi, Tyrant of Gyre Strait",
+      "role": "draw",
+      "why": "Dynamo is colourless mana with no plan; Aesi (MV6, top-castable) is an extra land drop that draws a card on every landfall."
+    },
+    {
+      "out": "Gilded Lotus",
+      "in": "Tatyova, Benthic Druid",
+      "role": "draw",
+      "why": "Lotus is a 5-mana rock; Tatyova is a 5-drop that draws on every land and is castable off the top."
+    },
+    {
+      "out": "Dakra Mystic",
+      "in": "Tireless Tracker",
+      "role": "flex",
+      "why": "Dakra Mystic is a symmetric top-card effect; Tracker makes a Clue on every landfall and grows, card advantage that scales with extra drops."
+    },
+    {
+      "out": "Dour Port-Mage",
+      "in": "The Gitrog Monster",
+      "role": "draw",
+      "why": "Gitrog draws whenever one or more land cards go to your graveyard from anywhere: Glarb's Surveil 2 binning a land, a cracked fetch, Six's retrace discard and Gitrog's own upkeep land sacrifice. It also adds a land drop."
+    },
+    {
+      "out": "Ponder",
+      "in": "Uro, Titan of Nature's Wrath",
+      "role": "draw",
+      "why": "Ponder is a 1-MV cantrip Glarb cannot cast off the top and Top/Rack/surveil already set the top; Uro draws, puts a land from hand onto the battlefield, and escapes from the yard surveil filled.",
+      "citations": [
+        {
+          "rule": "strategy:deckbuilding.cutting",
+          "quote": "cut duplicated function before any uncovered class"
+        }
+      ]
+    },
+    {
+      "out": "Elven Chorus",
+      "in": "Retreat to Coralhelm",
+      "role": "flex",
+      "why": "Elven Chorus is a creature-from-top card for an elf deck; Retreat untaps Glarb on each landfall, so every extra land is another Surveil 2."
+    },
+    {
+      "out": "Mystic Forge",
+      "in": "Doom Whisperer",
+      "role": "flex",
+      "why": "Mystic Forge only casts artifacts/colourless off the top; Doom Whisperer (MV5, top-castable) is a 6/6 flying trampler whose pay-2-life Surveil 2 sets the top and fills the yard on demand."
+    },
+    {
+      "out": "Loot, Exuberant Explorer",
+      "in": "Icetill Explorer",
+      "role": "recursion",
+      "why": "Both add a land drop; Icetill also plays lands from the graveyard and mills on every landfall, serving lands, yard and top (MV4) at once where Loot's six-mana activation serves none.",
+      "citations": [
+        {
+          "rule": "strategy:deckbuilding.cutting",
+          "quote": "cut duplicated function before any uncovered class"
+        }
+      ]
+    },
+    {
+      "out": "Aeon Engine",
+      "in": "Crucible of Worlds",
+      "role": "recursion",
+      "why": "Crucible replays every land surveil and fetches bin; Aeon Engine does nothing for this deck."
+    },
+    {
+      "out": "Arcum Dagsson",
+      "in": "Ramunap Excavator",
+      "role": "recursion",
+      "why": "Ramunap is a second Crucible on a creature body that Muldrotha can recast, so land recursion survives one artifact removal.",
+      "citations": [
+        {
+          "rule": "strategy:critical-mass",
+          "quote": "the linear deck needs redundancy that shrugs off three answers"
+        }
+      ]
+    },
+    {
+      "out": "Chaos Wand",
+      "in": "Conduit of Worlds",
+      "role": "recursion",
+      "why": "Conduit (MV4, so Glarb can cast it off the top) lets you play lands from the graveyard with no restriction, and once a turn at sorcery speed casts a nonland permanent from the graveyard. The cost: that recast is allowed only if you haven't cast a spell this turn, and then you can't cast any more spells that turn. A recast turn is a turn with no MV4+ spell off Glarb's top, so use it on turns the top card is a land or not worth casting.",
+      "citations": [
+        {
+          "rule": "strategy:critical-mass",
+          "quote": "the linear deck needs redundancy that shrugs off three answers"
+        }
+      ]
+    },
+    {
+      "out": "Chimil, the Inner Sun",
+      "in": "Six",
+      "role": "recursion",
+      "why": "Six gives nonland permanents in the yard retrace on your turn, paid by discarding a land that Crucible/Ramunap/Icetill then replay; its attack mills 3 and returns a land."
+    },
+    {
+      "out": "Dragon Arch",
+      "in": "Life from the Loam",
+      "role": "recursion",
+      "why": "Loam returns three lands and dredges itself back off a draw, fuelling fetch replays, Gitrog draws and Six's retrace discards."
+    },
+    {
+      "out": "Elvish Piper",
+      "in": "Ancient Greenwarden",
+      "role": "recursion",
+      "why": "Greenwarden (MV6, top-castable) plays lands from the yard and doubles every landfall trigger (Baloths, Ob Nixilis, Tatyova, Field of the Dead)."
+    },
+    {
+      "out": "Heroes' Podium",
+      "in": "Lumra, Bellow of the Woods",
+      "role": "recursion",
+      "why": "Lumra (MV6, top-castable) mills four and returns every land in the yard to the battlefield: a mass landfall turn that converts everything surveil binned."
+    },
+    {
+      "out": "Keening Stone",
+      "in": "Titania, Protector of Argoth",
+      "role": "recursion",
+      "why": "Titania returns a land on entry and makes a 5/3 every time a land goes to the yard from the battlefield, so each fetch is a body and Crucible replays it."
+    },
+    {
+      "out": "Lithoform Engine",
+      "in": "Aftermath Analyst",
+      "role": "recursion",
+      "why": "Analyst mills three on entry and sacrifices to return all lands from the yard; it is a cheap creature Muldrotha or Six recasts to do it again."
+    },
+    {
+      "out": "Mindslaver",
+      "in": "Whip of Erebos",
+      "role": "recursion",
+      "why": "Whip is MV4, so Glarb can cast it off the top. It is repeatable sorcery-speed reanimation of what surveil bins: Avenger's Plants stay, Lumra's land return resolves, Titania returns a land, Solemn ramps, Plaguecrafter edicts. Its lifelink pays back damage from fetches, shocks and Llanowar Wastes. Two costs: it is the fourth MV4 card that needs BB (with Damnation, Dread Return and Fell the Profane), and a whipped creature is exiled for good. Whip back a Sakura-Tribe Elder, Spore Frog or any other Muldrotha fodder and Muldrotha, Six and Conduit can never recast it, so whip the top end, not the fodder.",
+      "citations": [
+        {
+          "rule": "strategy:deckbuilding.threat-density",
+          "quote": "Nicol asks 7-8 enablers and 10-12 enhancers against ~25 standalone cards, and the enabler slots fail first"
+        }
+      ]
+    },
+    {
+      "out": "Planetarium of Wan Shi Tong",
+      "in": "Teval, the Balanced Scale",
+      "role": "flex",
+      "why": "Teval mills on attack, returns a land, and makes a 2/2 whenever cards leave the yard, which every Muldrotha, Six, Conduit, Crucible or Loam use does. MV4, castable off the top."
+    },
+    {
+      "out": "Quicksilver Amulet",
+      "in": "Eternal Witness",
+      "role": "recursion",
+      "why": "Witness regrows any card and is a cheap creature Muldrotha/Six can recast for another regrowth."
+    },
+    {
+      "out": "The Eternity Elevator",
+      "in": "Dread Return",
+      "role": "recursion",
+      "why": "Dread Return (MV4, top-castable) reanimates what surveil binned (Lumra, Avenger) and flashes back by sacrificing three tokens from Avenger, Field or Titania."
+    },
+    {
+      "out": "Thousand-Year Elixir",
+      "in": "The One Ring",
+      "role": "draw",
+      "why": "Game Changer slot 2 of 3: MV4 so Glarb casts it off the top, a turn of protection on cast and an accelerating draw engine.",
+      "citations": [
+        {
+          "rule": "strategy:deckbuilding.power-level",
+          "quote": "Bracket 3 allows up to three"
+        }
+      ]
+    },
+    {
+      "out": "Tree of Redemption",
+      "in": "Mulldrifter",
+      "role": "draw",
+      "why": "Mulldrifter (MV5, top-castable) draws two; evoked it goes to the yard and Muldrotha can cast it again."
+    },
+    {
+      "out": "Twinning Staff",
+      "in": "Harmonize",
+      "role": "draw",
+      "why": "Harmonize is MV4 so it is castable off the top: three cards for a deck that wants big spells and lands to keep flowing.",
+      "citations": [
+        {
+          "rule": "strategy:deckbuilding.ratios",
+          "quote": "they are counts of *functions*, not cards, so a card doing two jobs fills two slots (Hinds counts self-mill as draw, reanimation as interaction) and a graveyard deck legitimately runs 5 draw"
+        }
+      ]
+    },
+    {
+      "out": "Codex Shredder",
+      "in": "Plaguecrafter",
+      "role": "removal",
+      "why": "Plaguecrafter is an edict on a 3-drop Muldrotha/Six can recast from the yard every turn, repeatable creature removal from permanents."
+    },
+    {
+      "out": "Colfenor's Urn",
+      "in": "Reclamation Sage",
+      "role": "removal",
+      "why": "Sage destroys an artifact or enchantment on entry and is a creature Muldrotha recasts for another.",
+      "citations": [
+        {
+          "rule": "strategy:deckbuilding.interaction-suite",
+          "quote": "cover the classes \u2014 creature, artifact, enchantment, graveyard, land \u2014 before doubling any"
+        }
+      ]
+    },
+    {
+      "out": "Shigeki, Jukai Visionary",
+      "in": "Haywire Mite",
+      "role": "removal",
+      "why": "Mite (pilot-added) exiles a noncreature artifact or enchantment for {G} and is a 1-MV artifact creature Muldrotha, Six or Conduit recasts every turn, a repeatable answer that costs no card.",
+      "citations": [
+        {
+          "rule": "strategy:deckbuilding.interaction-suite",
+          "quote": "cover the classes \u2014 creature, artifact, enchantment, graveyard, land \u2014 before doubling any"
+        }
+      ]
+    },
+    {
+      "out": "The Underworld Cookbook",
+      "in": "Spore Frog",
+      "role": "flex",
+      "why": "Spore Frog (added by the pilot) prevents all combat damage for one turn. Recast from the yard by Muldrotha, Six or Conduit, it can do that every round. Six's retrace works only during your turn, so it is one fog per round. It protects the life total, not the engines, so it is filed as a fog under flex."
+    },
+    {
+      "out": "Aetherflux Reservoir",
+      "in": "Deadly Rollick",
+      "role": "removal",
+      "why": "Reservoir is not removal and has listed infinite partners; Deadly Rollick exiles a creature for free while Glarb is on the battlefield and is MV4, castable off the top.",
+      "citations": [
+        {
+          "rule": "strategy:deckbuilding.interaction-suite",
+          "quote": "Walser's baseline is \"at least 8-10 removal spells\" inside a \"15- to 20-card interactive suite\""
+        }
+      ]
+    },
+    {
+      "out": "Brittle Effigy",
+      "in": "Fell the Profane // Fell Mire",
+      "role": "removal",
+      "why": "Fell the Profane is MV4 removal Glarb can cast off the top, or a land Glarb can play off the top: never a dead card for this commander.",
+      "citations": [
+        {
+          "rule": "strategy:deckbuilding.interaction-suite",
+          "quote": "Walser's baseline is \"at least 8-10 removal spells\" inside a \"15- to 20-card interactive suite\""
+        }
+      ]
+    },
+    {
+      "out": "Reality Shift",
+      "in": "Snuff Out",
+      "role": "removal",
+      "why": "Snuff Out is MV4 (castable off the top) and free with a Swamp; Reality Shift gives the opponent a 2/2.",
+      "citations": [
+        {
+          "rule": "strategy:deckbuilding.interaction-suite",
+          "quote": "Walser's baseline is \"at least 8-10 removal spells\" inside a \"15- to 20-card interactive suite\""
+        }
+      ]
+    },
+    {
+      "out": "Oblivion Stone",
+      "in": "Damnation",
+      "role": "sweeper",
+      "why": "Damnation is MV4 (castable off the top); O-Stone also kills our own Crucible, Conduit and Retreat.",
+      "citations": [
+        {
+          "rule": "strategy:deckbuilding.interaction-suite",
+          "quote": "wipes \"one or two max\""
+        }
+      ]
+    },
+    {
+      "out": "Buried Alive",
+      "in": "Infernal Grasp",
+      "role": "removal",
+      "why": "Buried Alive digs creatures but the deck fills the yard by surveil, mill and fetches; Infernal Grasp is instant creature removal at two mana.",
+      "citations": [
+        {
+          "rule": "strategy:deckbuilding.interaction-suite",
+          "quote": "Walser's baseline is \"at least 8-10 removal spells\" inside a \"15- to 20-card interactive suite\""
+        },
+        {
+          "rule": "strategy:deckbuilding.redundancy-vs-tutors",
+          "quote": "So stack the classes you want every game (ramp, draw, removal, enablers), tutor only the irreplaceable"
+        }
+      ]
+    },
+    {
+      "out": "Demonic Tutor",
+      "in": "Heroic Intervention",
+      "role": "protection",
+      "why": "Game Changer budget goes to The One Ring and Field of the Dead; Heroic Intervention protects the board of lands-matter engines from a wipe.",
+      "citations": [
+        {
+          "rule": "strategy:deckbuilding.power-level",
+          "quote": "Bracket 3 allows up to three"
+        },
+        {
+          "rule": "strategy:deckbuilding.interaction-suite",
+          "quote": "Commander Deck Maker: 2-4 protection generic"
+        }
+      ]
+    },
+    {
+      "out": "Vampiric Tutor",
+      "in": "Arcane Denial",
+      "role": "protection",
+      "why": "The third Game Changer slot goes to Field of the Dead. Arcane Denial is a two-mana counter for the wipe or removal aimed at the engine, and its single blue pip lets blue sit at 20 sources so the lands can lean black and green. The cost: the countered spell's caster may draw up to two cards at the next upkeep (you draw one), so it is card disadvantage against that opponent. Save it for the spell that would end your game.",
+      "citations": [
+        {
+          "rule": "strategy:deckbuilding.power-level",
+          "quote": "Bracket 3 allows up to three"
+        },
+        {
+          "rule": "strategy:deckbuilding.interaction-suite",
+          "quote": "Commander Deck Maker: 2-4 protection generic"
+        },
+        {
+          "rule": "strategy:deckbuilding.mana-base.color-sources",
+          "quote": "the cheap pips are the expensive ones \u2014 the requirement falls fast as the spell gets later"
+        }
+      ]
+    },
+    {
+      "out": "Abstergo Entertainment",
+      "in": "Polluted Delta",
+      "role": "lands",
+      "why": "Fetchlands shuffle away a bad top card, trigger landfall twice and are the ammunition Crucible, Ramunap and Titania replay."
+    },
+    {
+      "out": "City of Brass",
+      "in": "Misty Rainforest",
+      "role": "lands",
+      "why": "Fetch (Forest/Island) finds Breeding Pool, Hedge Maze or Watery Grave; shuffle + two landfall triggers."
+    },
+    {
+      "out": "Conduit Pylons",
+      "in": "Verdant Catacombs",
+      "role": "lands",
+      "why": "Fetch (Swamp/Forest); recurring fetches are the deck's landfall engine."
+    },
+    {
+      "out": "Crystal Grotto",
+      "in": "Flooded Strand",
+      "role": "lands",
+      "why": "Fetch (Island half finds Watery Grave, Breeding Pool, Undercity Sewers, Hedge Maze)."
+    },
+    {
+      "out": "Exotic Orchard",
+      "in": "Wooded Foothills",
+      "role": "lands",
+      "why": "Fetch (Forest half finds Breeding Pool, Overgrown Tomb, Hedge Maze, Underground Mortuary)."
+    },
+    {
+      "out": "Forbidden Orchard",
+      "in": "Windswept Heath",
+      "role": "lands",
+      "why": "Forbidden Orchard gives opponents chump blockers on every tap; Heath is another Forest-type fetch."
+    },
+    {
+      "out": "Gond Gate",
+      "in": "Bloodstained Mire",
+      "role": "lands",
+      "why": "Fetch (Swamp half finds Watery Grave, Overgrown Tomb, surveil lands)."
+    },
+    {
+      "out": "Hidden Grotto",
+      "in": "Scalding Tarn",
+      "role": "lands",
+      "why": "Fetch (Island half)."
+    },
+    {
+      "out": "Holdout Settlement",
+      "in": "Marsh Flats",
+      "role": "lands",
+      "why": "Fetch (Swamp half)."
+    },
+    {
+      "out": "Lazotep Quarry",
+      "in": "Prismatic Vista",
+      "role": "lands",
+      "why": "Untapped basic fetch, shuffle and two landfall triggers."
+    },
+    {
+      "out": "Mana Confluence",
+      "in": "Fabled Passage",
+      "role": "lands",
+      "why": "Painless basic fetch; Confluence's life loss stacks with fetches, shocks and Llanowar Wastes."
+    },
+    {
+      "out": "Mirrex",
+      "in": "Watery Grave",
+      "role": "lands",
+      "why": "Typed U/B dual that every Island or Swamp fetch can find; it enters untapped for 2 life."
+    },
+    {
+      "out": "Opal Palace",
+      "in": "Breeding Pool",
+      "role": "lands",
+      "why": "Typed G/U dual for Three Visits, Nature's Lore, Skyshroud Claim and every fetch."
+    },
+    {
+      "out": "Planar Nexus",
+      "in": "Overgrown Tomb",
+      "role": "lands",
+      "why": "Typed B/G dual for the Forest searches and fetches."
+    },
+    {
+      "out": "Rumble Arena",
+      "in": "Undercity Sewers",
+      "role": "lands",
+      "why": "Fetchable Island Swamp that surveils on entry: top setup and graveyard fuel on a land."
+    },
+    {
+      "out": "Spire of Industry",
+      "in": "Underground Mortuary",
+      "role": "lands",
+      "why": "Fetchable Swamp Forest with surveil 1."
+    },
+    {
+      "out": "Survivors' Encampment",
+      "in": "Hedge Maze",
+      "role": "lands",
+      "why": "Fetchable Forest Island with surveil 1."
+    },
+    {
+      "out": "Talon Gates of Madara",
+      "in": "Hinterland Harbor",
+      "role": "lands",
+      "why": "G/U dual that enters untapped if you control a Forest or an Island (5 Forests, 1 Island and the typed duals qualify)."
+    },
+    {
+      "out": "Tarnished Citadel",
+      "in": "Drowned Catacomb",
+      "role": "lands",
+      "why": "U/B dual."
+    },
+    {
+      "out": "The Grey Havens",
+      "in": "Woodland Cemetery",
+      "role": "lands",
+      "why": "B/G dual."
+    },
+    {
+      "out": "The Mycosynth Gardens",
+      "in": "Field of the Dead",
+      "role": "lands",
+      "why": "Game Changer 3 of 3: a landfall wincon that makes a 2/2 per land once seven differently named lands are out (this base has 25 distinct nonbasics); Crucible and Loam keep it coming back."
+    },
+    {
+      "out": "Wishclaw Talisman",
+      "in": "Swamp",
+      "role": "lands",
+      "why": "Wishclaw hands an opponent a tutor. The slot becomes land 37 (Burgess formula), and the 4th Swamp adds a black source for the four MV4 BB cards (Damnation, Dread Return, Fell the Profane, Whip), turns on Snuff Out's free cast, and is a target for Elder, Bauble and Solemn.",
+      "citations": [
+        {
+          "rule": "strategy:deckbuilding.mana-base",
+          "quote": "lands = 31 + colours in the commander's identity + the commander's mana value, counting 0-mana rocks as lands"
+        },
+        {
+          "rule": "strategy:deckbuilding.mana-base.color-sources",
+          "quote": "the cheap pips are the expensive ones \u2014 the requirement falls fast as the spell gets later"
+        }
+      ]
+    },
+    {
+      "out": "Swamp",
+      "in": "Otawara, Soaring City",
+      "role": "lands",
+      "why": "Channel bounce on a land. Net of the swap above, the deck holds 4 Swamps, as the baseline did."
+    },
+    {
+      "out": "Island",
+      "in": "Bojuka Bog",
+      "role": "lands",
+      "why": "Graveyard hate that Crucible, Ramunap and Icetill replay every turn."
+    },
+    {
+      "out": "Island",
+      "in": "Boseiju, Who Endures",
+      "role": "lands",
+      "why": "Channel removal for an artifact, enchantment or nonbasic land, on a land."
+    },
+    {
+      "out": "Island",
+      "in": "Llanowar Wastes",
+      "role": "lands",
+      "why": "Untapped B/G source. Blue is the lightest colour (11 cards); green (38 cards) and black (16) need the sources.",
+      "citations": [
+        {
+          "rule": "strategy:deckbuilding.mana-base.color-sources",
+          "quote": "the cheap pips are the expensive ones \u2014 the requirement falls fast as the spell gets later"
+        }
+      ]
+    },
+    {
+      "out": "Island",
+      "in": "Undergrowth Stadium",
+      "role": "lands",
+      "why": "B/G land that enters untapped with two or more opponents, so always untapped at a Commander table."
+    }
+  ],
+  "engines": [
+    {
+      "pieces": [
+        "Glarb, Calamity's Augur",
+        "Exploration",
+        "Azusa, Lost but Seeking",
+        "Dryad of the Ilysian Grove",
+        "Oracle of Mul Daya"
+      ],
+      "how": "Extra land drops spent on lands revealed on Glarb's top. Each land played from the top shows the next card, so with Azusa out a turn can chain up to three lands from the library without spending a card. Dryad also makes every land you control tap for U, B and G.",
+      "status": "needs a stack scenario"
+    },
+    {
+      "pieces": [
+        "Glarb, Calamity's Augur",
+        "Retreat to Coralhelm"
+      ],
+      "how": "Each landfall untaps Glarb, and Glarb's Surveil 2 is a tap ability usable at any time: surveil to find a land on top, play it from the top, untap, surveil again.",
+      "status": "needs a stack scenario"
+    },
+    {
+      "pieces": [
+        "Glarb, Calamity's Augur",
+        "The Gitrog Monster",
+        "Crucible of Worlds"
+      ],
+      "how": "Glarb's surveil bins a land and Gitrog draws; Crucible replays it from the yard. Gitrog's upkeep land sacrifice also draws, and that land can be replayed too, at the cost of a land drop.",
+      "status": "needs a stack scenario"
+    },
+    {
+      "pieces": [
+        "Crucible of Worlds",
+        "Ramunap Excavator",
+        "Icetill Explorer",
+        "Polluted Delta",
+        "Titania, Protector of Argoth",
+        "Ancient Greenwarden"
+      ],
+      "how": "Replay a fetchland from the yard each turn. Each replay is two landfall triggers (doubled by Greenwarden), and Titania makes a 5/3 each time the fetch is sacrificed.",
+      "status": "needs a stack scenario"
+    },
+    {
+      "pieces": [
+        "Muldrotha, the Gravetide",
+        "Sakura-Tribe Elder",
+        "Wayfarer's Bauble",
+        "Plaguecrafter",
+        "Haywire Mite"
+      ],
+      "how": "Each of your turns Muldrotha casts one permanent of each type from the yard: a creature (Elder for ramp, or Plaguecrafter for an edict) and an artifact (Bauble for a land, or Mite to exile an artifact or enchantment), plus one land.",
+      "status": "needs a stack scenario"
+    },
+    {
+      "pieces": [
+        "Conduit of Worlds",
+        "Glarb, Calamity's Augur"
+      ],
+      "how": "TENSION, not synergy. Conduit's land clause is unrestricted. Its permanent clause works only if you haven't cast a spell this turn, and then forbids any more spells that turn, so a Conduit recast turn is a turn with no MV4+ spell off Glarb's top. Use the recast on turns the top card is a land or something you don't want to cast; otherwise use Conduit only for lands.",
+      "status": "needs a stack scenario"
+    },
+    {
+      "pieces": [
+        "Six",
+        "Crucible of Worlds",
+        "Spore Frog"
+      ],
+      "how": "During your turn, Six's retrace casts Spore Frog (or any nonland permanent) from the yard by discarding a land, and Crucible can replay that land. It is a refund only if you have a spare land drop. Because retrace works only on your turn, the Frog is set up once per round and fogs one combat, not one per opponent.",
+      "status": "needs a stack scenario"
+    },
+    {
+      "pieces": [
+        "Conduit of Worlds",
+        "Muldrotha, the Gravetide",
+        "Six",
+        "Teval, the Balanced Scale"
+      ],
+      "how": "Every card cast or played from the yard leaves the graveyard, so Teval makes a 2/2 Zombie Druid each time.",
+      "status": "needs a stack scenario"
+    },
+    {
+      "pieces": [
+        "Field of the Dead",
+        "Life from the Loam",
+        "Crucible of Worlds"
+      ],
+      "how": "Field needs seven or more lands with different names on the battlefield. The list holds 27 distinct nonbasic names plus three basic types. The 11 fetches sacrifice themselves, so the count on the battlefield is lower, but it is still well over seven by midgame. Then every land drop makes a 2/2, and Loam and Crucible keep land drops coming from the yard.",
+      "status": "needs a stack scenario"
+    },
+    {
+      "pieces": [
+        "Lumra, Bellow of the Woods",
+        "Aftermath Analyst",
+        "Rampaging Baloths",
+        "Ob Nixilis, the Fallen"
+      ],
+      "how": "A mass return of every binned land is one landfall trigger per land: a 4/4 each from Baloths, 3 life loss each from Ob Nixilis. This is the one-big-turn kill.",
+      "status": "needs a stack scenario"
+    },
+    {
+      "pieces": [
+        "Glarb, Calamity's Augur",
+        "Doom Whisperer",
+        "Reanimate",
+        "Dread Return",
+        "Whip of Erebos"
+      ],
+      "how": "Surveil (Glarb's and Doom Whisperer's) bins a top-end creature: Avenger, Lumra or Baloths. Reanimate or Dread Return puts it onto the battlefield permanently; Whip of Erebos brings it back for one hasty turn and its ETB effect (Avenger's Plants and Lumra's land return stay). A whipped creature is exiled at end step, or when it would leave the battlefield, so never whip Muldrotha fodder.",
+      "status": "needs a stack scenario"
+    },
+    {
+      "pieces": [
+        "Multani, Yavimaya's Avatar",
+        "Glarb, Calamity's Augur"
+      ],
+      "how": "Multani is +1/+1 for each land you control and each land card in your graveyard, which surveil and fetches keep filling. To return Multani from the yard you bounce two lands to your HAND (not the graveyard), and they come back with normal land drops: the extra-drop cards, not Crucible, refund that cost.",
+      "status": "needs a stack scenario"
+    }
+  ],
+  "keep": [
+    "Every other card in the current list is kept. The two passes since the baseline have already argued for each one.",
+    "Otawara stays over a third B/G land: channel bounce is one of the two removal effects on a land. The colour target is already met without cutting it.",
+    "Multani stays as a finisher. Its self-return goes through hand, and the deck's 7 extra-land-drop cards cover that.",
+    "Conduit of Worlds stays for its unrestricted land clause and for yard recasts on turns with no top-card spell. Its spell lock is named in engines and gaps.",
+    "Spore Frog and Haywire Mite, the pilot's additions, stay. The Frog is refiled as a fog under flex, not protection.",
+    "Mana: iteration 2 turned three Islands and Mystic Sanctuary into Llanowar Wastes, Undergrowth Stadium, a 5th Forest and a 4th Swamp. In the netted cumulative swap set the four baseline Islands that left go to Llanowar Wastes, Undergrowth Stadium, Bojuka Bog and Boseiju, and the slot that became land 37 is Wishclaw Talisman -> Swamp. Every fetch stays."
+  ],
+  "gaps": [
+    "Muldrotha-axis pool shortfalls (the pilot's list): Meren of Clan Nel Toth (in BG identity) and Springbloom Druid, Seal of Primordium and Caustic Caterpillar are NOT in candidate_pool.json, so they could not be named. Springbloom Druid is the best missing piece (a recastable land sacrifice that is also a fetch replay). Lurrus of the Dream-Den (W/B), Karador (WBG), Serra Paragon (W) and Kaya's Ghostform (W/B) are outside Glarb's identity. Spore Frog and Haywire Mite were added by the pilot and are in.",
+    "No strategy section gives a target density of MV4+ spells for a cast-from-top commander, so the 27 MV4+ / 37 lands (64 of 99 playable off the top) is stated as a count only. A research request for strategy:deckbuilding (play-from-top commanders: Glarb, Bolas's Citadel decks, Future Sight shells).",
+    "No strategy section covers lands-matter construction specifically (extra-drop count, fetch density, land-recursion count). The recursion 15 rests on the generic enabler/enhancer counts. Research request.",
+    "Bracket: GC count is 3 (The One Ring, Rhystic Study, Field of the Dead). A combo_details sweep found no line fully contained in the list. No Springheart Nantuko, Hermit Druid or Laboratory Maniac; no Hullbreaker Horror (Sol Ring pair); no Aetherflux Reservoir; no mass land denial. Near-misses one card short include Gitrog + Dakmor Salvage and Six + Life from the Loam + Lion's Eye Diamond; never add those third pieces. Run bracket-check on the merged list.",
+    "Lines to resolve with resolve-stack: (1) Deadly Rollick's free cast needs Glarb on the battlefield ('if you control a commander'); confirm with Glarb in the command zone it is not free. (2) Retreat to Coralhelm untapping Glarb for repeated Surveil 2. (3) Six retrace + Crucible refunding the discarded land. (4) Muldrotha recasting Mulldrifter for its evoke cost from the yard. (5) Gitrog's upkeep land sacrifice with Crucible replay. (6) Ancient Greenwarden doubling Field of the Dead and Ob Nixilis triggers.",
+    "Cut from the brief's examples on purpose: Courser of Kruphix (its land-from-top clause duplicates Glarb's; only the 1-life landfall is new), Wayward Swordtooth, Druid Class, World Shaper, Splendid Reclamation, Will of the Sultai, Living Death. All are near-misses and good sideboard swaps.",
+    "Reality Shift, Brittle Effigy, Demonic Tutor and Vampiric Tutor are baseline cards with small score deltas; they were cut for the GC budget and for MV4+ density, not because they are weak.",
+    "Reanimation depth is a real shortfall. Only Reanimate, Dread Return and Whip of Erebos return a creature to the battlefield, and Whip's return lasts one turn. Muldrotha casts one creature per turn from the yard; Eternal Witness returns one to hand. Next in the pool: Necromancy (MV3, instant-speed, can take from any yard). Living Death was left out on purpose because it kills the deck's own creature engines. Neither is added in this pass so as not to cut removal or engine slots, so the archetype's 'top-end creatures' clause is thin, and a pilot who wants reanimation as a first-class axis should swap Necromancy in for Infernal Grasp (removal stays at 8, inside 8-10).",
+    "Conduit of Worlds fights Glarb: its permanent recast requires that no spell was cast this turn and blocks any further spells that turn, so a Conduit recast costs that turn's cast off the top. Add the decision rule to the handbook. resolve-stack should confirm that playing a land off the top (not a spell) leaves the recast open.",
+    "Mana after this pass: sources B 25 / G 26 / U 20 (land_colors with fetches resolved), against manabase targets the critic gives as B 36 / G 36 / U 22. The source tables cannot be met in three colours with 37 lands; the skew is closed, the absolute target is not. The model does not count Birds, Lotus Cobra, Dryad or the typed-dual searches. Blue is at 20, below its 22 target: Rhystic Study (turn 3) and Arcane Denial are the early blue spells. Watch for blue misses in play.",
+    "Hedron Crab is cut: it mills on lands played off the top too, which fights the top-of-library axis. Self-mill under Glarb should come from surveil, where you choose what goes to the yard, not blind mill.",
+    "Field of the Dead's Game Changer status is confirmed on the published list (the critic's check against config.GAME_CHANGER_CATEGORIES), so no GC slot frees up.",
+    "Costs to watch in play: (1) Whip of Erebos is the fourth MV4 BB card (Damnation, Dread Return, Fell the Profane, Whip), at black 25 sources (BB by turn 4 at 0.777). (2) A whipped creature is exiled for good, so whipping Muldrotha fodder (Elder, Frog, Plaguecrafter) shrinks the recursion axis. (3) Arcane Denial lets the countered spell's caster draw up to two cards."
+  ],
+  "critic": {
+    "verdict": "pass",
+    "iteration": 3,
+    "findings": [
+      {
+        "claim": "mechanical gate: validate-build glarb",
+        "rule": null,
+        "status": "supported",
+        "note": "OK, 100 cards, bracket 3, floor 3."
+      },
+      {
+        "claim": "bracket: floor 3; Game Changers Field of the Dead, Rhystic Study, The One Ring; 0 combos",
+        "rule": "strategy:deckbuilding.power-level",
+        "status": "supported",
+        "note": "Re-ran bracket-check --json --target 3 on the merged list: floor 3, GCs [Field of the Dead, Rhystic Study, The One Ring], combo_count 0, two_card_infinites []. Field of the Dead is on config.GAME_CHANGER_CATEGORIES['Resource Advantage'] (published list as of 2026-12-14), so the gap entry that closes this is accurate."
+      },
+      {
+        "claim": "build_plan.json 'bracket' and 'notes' blocks (iteration-1 finding)",
+        "rule": null,
+        "status": "supported",
+        "note": "CLOSED (iteration 3). The bracket drivers now read '3 Game Changer(s): Field of the Dead, Rhystic Study, The One Ring' with no combo driver, and the notes say 'Tutor density (0)'. The Panoptic Mirror note is gone. This matches bracket-check --target 3."
+      },
+      {
+        "claim": "engine 'Field of the Dead + Life from the Loam + Crucible': 'this base has 26 distinct nonbasic names'",
+        "card": "Field of the Dead",
+        "rule": null,
+        "status": "supported",
+        "note": "CLOSED. The engine now says 27 distinct nonbasic names and notes that the self-sacrificing fetches lower the count on the battlefield."
+      },
+      {
+        "claim": "manabase iteration 2: sources B 25 / G 26 / U 20; on-curve B 0.718, G 0.742, U 0.881; 37 lands",
+        "rule": "strategy:deckbuilding.mana-base.color-sources",
+        "status": "supported",
+        "note": "Iteration-1 finding CLOSED. deck-facts confirms land_sources B 25, G 26, U 20; land_copies 37; 1 Island, 5 Forest, 4 Swamp. Checked against Karsten's 99-card table in the cited section (which assumes 40 lands, so read it as slightly generous). Black: 2BB at MV4 (Damnation, Dread Return, Fell the Profane, Whip) wants 26, black has 25, one short; 3BB at MV5 (Ob Nixilis, Doom Whisperer) wants 23 and is met. Green: 1GG (Eternal Witness) wants 29 and green has 26, still short; 2GG (Conduit, Harmonize, Icetill) wants 26, met; 3GG/4GG/5GG are met. Blue: 1U (Arcane Denial) wants 21 and blue has 20, one short; 2U (Rhystic, Retreat) wants 19, met. The residual shortfall against the 36/36 manabase targets is named honestly in gaps as a method ceiling, and the colour skew is closed. Note that the 36 targets are still inflated for black (sized at turn 3 off Reanimate while every BB card is MV4 or more). The gap says this."
+      },
+      {
+        "claim": "blue at 20 sources, below the 22 target",
+        "rule": "strategy:deckbuilding.mana-base.color-sources",
+        "status": "supported",
+        "note": "Measured, not assumed. A 40,000-hand draw over the real 99, with land_colors resolving fetches against the deck, gives P(at least one blue source in 9 cards) = 0.878, against 0.927 for the iteration-1 base. The important number is casting Glarb on turn 3 from lands alone (a U, B and G land assignable): 0.642 now and 0.640 before. Moving blue sources to black and green cost the commander nothing. The model does not count Birds, Lotus Cobra, Dryad or the typed-dual searches, so all of these are floors. Only one blue spell is cheaper than its source count supports (Arcane Denial, 1U wants 21 and has 20). The gap tells the pilot to watch for blue misses. That is an honest name, not a defect."
+      },
+      {
+        "claim": "swap 'Counterspell -> Arcane Denial'",
+        "card": "Arcane Denial",
+        "rule": "strategy:deckbuilding.interaction-suite",
+        "status": "supported",
+        "note": "In the pool and in identity. Oracle: counters any spell for 1U. It removes the deck's only UU pip, which is what the colour-sources citation is about (the cheap pips are the expensive ones), and it still counts as an answer to an answer. The swap's why leaves out the cost: the countered spell's controller may draw up to two cards, and you draw one. That is a real price at a Bracket 3 table, but it is a known trade and not a false claim. Protection is now 3 (Boots, Heroic Intervention, Arcane Denial), inside 2-4. Iteration 3: the why now states the card-disadvantage cost. The cumulative chain records the slot as Vampiric Tutor -> Arcane Denial."
+      },
+      {
+        "claim": "swap 'Hedron Crab -> Whip of Erebos'",
+        "card": "Whip of Erebos",
+        "rule": "strategy:deckbuilding.threat-density",
+        "status": "supported",
+        "note": "In the pool and in identity. Checked against oracle. Whip is MV4 (2BB, a legendary enchantment artifact), so Glarb can cast it off the top. The activation costs 2BB and tap, at sorcery speed. The creature returns with haste, is exiled at the next end step, and is exiled if it would leave the battlefield. The why gets all of this right: ETB value stays (Avenger's Plants, Lumra's land return, Titania's land, Solemn's land, Plaguecrafter's edict), and a whipped card is exiled, so Muldrotha cannot recast it. That last point is correctly flagged. Two costs the plan should carry. First, Whip adds a fourth MV4 BB card, and black is already one source short of Karsten's 26 for 2BB. Second, whipping Sakura-Tribe Elder or Spore Frog exiles them for good, so never whip the recursion fodder. The Nicol enabler quote is generic and does not establish anything specific about Whip. The swap stands on its oracle reasoning, not the citation. Cutting Hedron Crab closes the iteration-1 self-mill finding, and the gap now explains why blind mill fights Glarb's top setup. Iteration 3: the why now states both costs (the fourth MV4 BB card; never whip the fodder). The cumulative chain records the slot as Mindslaver -> Whip of Erebos."
+      },
+      {
+        "claim": "lands: 3 Islands -> Llanowar Wastes, Undergrowth Stadium, Forest; Mystic Sanctuary -> Swamp",
+        "rule": "strategy:deckbuilding.mana-base",
+        "status": "supported",
+        "note": "Oracle checked. Llanowar Wastes taps for B or G untapped (1 damage), and Whip's lifelink pays it back. Undergrowth Stadium 'enters tapped unless you have two or more opponents', so it is untapped in Commander. enters_tapped_unconditionally still counts 5 lands (Sewers, Mortuary, Hedge Maze, Field, Bog), inside the 'around eight taplands' line. The 4th Swamp also widens Snuff Out's free cast. With only 1 basic Island and Mystic Sanctuary gone, the cut Sanctuary engine line is correctly removed."
+      },
+      {
+        "claim": "role_budget: lands 37, ramp 10, draw 8, removal 9, sweeper 2, protection 3, recursion 15, tutor 0, wincon 4, flex 11",
+        "rule": "strategy:deckbuilding.ratios",
+        "status": "supported",
+        "note": "Enumerated against the decklist. Recursion is 14 plus Whip. Flex is 11 with Spore Frog refiled in and Hedron Crab out. Protection is 3 with Arcane Denial for Counterspell and Spore Frog moved out. The budget sums to 99. Every citation was re-read against its full section in iteration 1, and the new ones (color-sources; mana-base's 'around eight taplands') say what they are used for."
+      },
+      {
+        "claim": "top-of-library: 27 MV4+ + 37 lands = 64 of 99",
+        "rule": null,
+        "status": "supported",
+        "note": "Iteration-1 miscount CLOSED. The deck-facts curve gives 14 at MV4, 6 at MV5, 6 at MV6 and 1 at MV7, so 27. The library is 99."
+      },
+      {
+        "claim": "iteration-1 rules errors: Multani bounce, Dryad library types, Mystic Sanctuary bounce",
+        "rule": null,
+        "status": "supported",
+        "note": "CLOSED. The Multani engine now says bounced lands go to HAND and come back with land drops. The Dryad line now says lands you CONTROL tap for U, B and G. Sanctuary is cut, so its engine line is gone."
+      },
+      {
+        "claim": "swap 'Mind Stone -> Skyshroud Claim' why: 'two untapped Forest-typed lands (Breeding Pool, Overgrown Tomb, Hedge Maze)'",
+        "card": "Skyshroud Claim",
+        "rule": null,
+        "status": "supported",
+        "note": "CLOSED. The why now says shocks are untapped for 2 life, Hedge Maze always enters tapped and basic Forests enter untapped. That matches the oracle text."
+      },
+      {
+        "claim": "swap 'Wishclaw Talisman -> Mystic Sanctuary' why (still in build_plan.json swaps)",
+        "card": "Mystic Sanctuary",
+        "rule": null,
+        "status": "supported",
+        "note": "CLOSED. The swap set is now one cumulative chain (80 swaps, baseline to current). It reads 'Wishclaw Talisman -> Swamp' with the correct land-37 and black-source reasoning, and no swap argues for Sanctuary any more. Checked: no outgoing card is still in decklist.txt, and every incoming card is in it. The only name mismatch is 'Fell the Profane // Fell Mire' against the decklist's front-face name, which is formatting, not a missing card."
+      },
+      {
+        "claim": "Conduit of Worlds spell lock",
+        "card": "Conduit of Worlds",
+        "rule": null,
+        "status": "supported",
+        "note": "CLOSED. Named as a TENSION in engines, keep and gaps, with a decision rule and a resolve-stack question (a land played off the top is not a cast, so the recast stays open; that reading is correct)."
+      },
+      {
+        "claim": "'plays control' gameplan claim",
+        "rule": "strategy:deckbuilding.archetype-selection",
+        "status": "supported",
+        "note": "CLOSED. The gameplan now says it does not race, spends its 9 removal on the most urgent threat, and keeps 2 wipes as resets. That is consistent with the counts."
+      },
+      {
+        "claim": "misapplied citations: recursion.enablers self-mill quote, Spore Frog as protection, Muldrotha as 'a second Glarb'",
+        "rule": null,
+        "status": "supported",
+        "note": "CLOSED. The self-mill quote is removed with Hedron Crab, Spore Frog is filed as flex/fog, and the Muldrotha citation is dropped. Muldrotha now stands on the pilot's axis."
+      },
+      {
+        "claim": "reanimation depth",
+        "rule": null,
+        "status": "supported",
+        "note": "Honestly named rather than fixed, and that is acceptable. The archetype now says 'some top-end creatures'. Whip deepens reanimation by one. The gap names the next add (Necromancy for Infernal Grasp, which keeps removal at 8, inside Walser's 8-10) and why Living Death stays out. That decision belongs to the pilot."
+      },
+      {
+        "claim": "Deadly Rollick needs a commander on the battlefield; all engines 'needs a stack scenario'",
+        "rule": null,
+        "status": "supported",
+        "note": "Unchanged and correct. All 12 engines carry 'needs a stack scenario'; none produces 'Infinite commander'."
+      },
+      {
+        "claim": "filler audit, iteration 2",
+        "rule": null,
+        "status": "supported",
+        "note": "There is no slot whose only case is curve or castability. Hedron Crab, the weakest slot in iteration 1, is gone. Otawara staying over a third B/G land is argued, because channel bounce is one of the deck's two removal effects on a land."
+      }
+    ]
+  }
+}

@@ -1,0 +1,82 @@
+{
+ "_note": "Authored 2026-12-16 from the /build-deck plan's engines (build_plan.json `engines`), not from a game: the deck has never been played. Each group is a functional set for Glarb's four axes; a win line is named as the finisher package the gameplan says it wins with. Draws only: no model channel is declared yet, so the goldfish reads whether the pieces ARRIVE, not what they do. Revised 2026-12-16 after the pilot's lands + top-deck call: the Muldrotha-style group is gone with its cards; a play-from-the-top group stands in its place.",
+ "targets": [
+  {
+   "label": "EXTRA LAND DROPS \u2014 a way to play more than one land a turn off Glarb's top",
+   "need": [
+    {
+     "any_of": [
+      "Exploration",
+      "Azusa, Lost but Seeking",
+      "Dryad of the Ilysian Grove",
+      "Oracle of Mul Daya"
+     ]
+    }
+   ]
+  },
+  {
+   "label": "LAND RECURSION \u2014 lands replayed from the graveyard surveil fills",
+   "need": [
+    {
+     "any_of": [
+      "Crucible of Worlds",
+      "Ramunap Excavator",
+      "Icetill Explorer",
+      "Life from the Loam",
+      "Ancient Greenwarden"
+     ]
+    }
+   ]
+  },
+  {
+   "label": "PLAY FROM THE TOP \u2014 lands (and more) played off the library, Glarb's own job doubled",
+   "need": [
+    {
+     "any_of": [
+      "Courser of Kruphix",
+      "Augur of Autumn",
+      "Case of the Locked Hothouse"
+     ]
+    }
+   ]
+  },
+  {
+   "label": "LANDFALL PAYOFF \u2014 the board the lands turn into",
+   "need": [
+    {
+     "any_of": [
+      "Field of the Dead",
+      "Ob Nixilis, the Fallen",
+      "Rampaging Baloths",
+      "Retreat to Coralhelm",
+      "The Gitrog Monster",
+      "Titania, Protector of Argoth",
+      "Zendikar's Roil"
+     ]
+    }
+   ]
+  },
+  {
+   "label": "THE BIG TURN \u2014 a mass land return with a landfall payoff out (the gameplan's win)",
+   "need": [
+    {
+     "any_of": [
+      "Lumra, Bellow of the Woods",
+      "Aftermath Analyst",
+      "Splendid Reclamation",
+      "World Shaper"
+     ]
+    },
+    {
+     "any_of": [
+      "Field of the Dead",
+      "Ob Nixilis, the Fallen",
+      "Rampaging Baloths",
+      "Titania, Protector of Argoth",
+      "Zendikar's Roil"
+     ]
+    }
+   ]
+  }
+ ]
+}
