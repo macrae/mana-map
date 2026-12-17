@@ -140,6 +140,7 @@ The pilot's deck read after 004, in his words: he has "over-optimized Heliod aro
 ## Studies
 
 <!-- ctx:gen studies -->
+- **015 approve** (pilot) — Back to Clash: Displacer Kitten out (a Game Changer since WotC's 2026-12-14 ladder), Alandra, Sky Dreamer in? · on `kitten-out` · 2026-12-17 · goldfish saw 2/2 named cards · “cut kitten, keep heliod at clash (2026-12-14) ... it needs to be a bracket 3 jfc; Kitten-out patch (Recommended) (2026-1”
 - **014 no-change** (pilot, deck-doctor, card-scout) — open another study on this branch to get Heliod's gating criteria back up. the hypothesis is we can maintain the engine we are bringing in w · on `clash-v1` · 2026-12-16 · “Starwinder gets warped in after declare blockers when a good amount of damage is getting through... or... I hold it and ”
 - **013 approve** (pilot, rules-question, strategist, deck-doctor) — starwinder from sharknado's branch: EXPENSIVE in sharknado but not expensive in Heliod, and very aligned with the hypothesis of the latest H · on `clash-v1` · 2026-12-16 · goldfish saw 1/1 named cards · “Starwinder for Clever Impersonator, stage it!!!”
 - **012 open** (—) — Heliod shouldn't only do the Approach thing — what other engines fit: symmetric 'all players draw' cards that feed Smothering Tithe and the  · open · goldfish saw 3/4 named cards
@@ -147,8 +148,7 @@ The pilot's deck read after 004, in his words: he has "over-optimized Heliod aro
 - **010 approve** (pilot) — if we kept Loran then she becomes reuabel artifact/enchantment removal with displacer kitten :) · on `b3-v1` · 2026-11-27 · goldfish saw 1/2 named cards · “Loran back in, kitten for An Offer, next card coming”
 - **009 approve** (pilot, deck-doctor) — the infinite card draw to find approach of the second sun is legit kind of dope! but I just don't want to move this to a hard bracket 4... I · on `b3-v1` · 2026-11-27 · goldfish saw 1/1 named cards · “stage kitten for loran, next card coming”
 - **008 approve** (pilot, deck-doctor) — i have no idea which deck would benefit most from this, Shabraz or Heliod... but Clever Impoersonator enters as a copy of ANY PERMANENT on t · on `b3-v1` · 2026-11-27 · goldfish saw 1/1 named cards · “stage it for mirrormade in heliod, next card coming.”
-- **007 no-change** (pilot, deck-doctor) — torrential gearhulk in heliod!?!? · on `b3-v1` · 2026-11-27 · goldfish saw 1/1 named cards · “hold both, next card coming.”
-- … 6 earlier: `manamap pilot study heliod list`
+- … 7 earlier: `manamap pilot study heliod list`
 <!-- /ctx:gen studies -->
 
 ## Change history

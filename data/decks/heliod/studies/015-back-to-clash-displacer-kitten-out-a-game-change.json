@@ -1,0 +1,347 @@
+{
+  "id": "015",
+  "slug": "heliod",
+  "branch": "kitten-out",
+  "question": "Back to Clash: Displacer Kitten out (a Game Changer since WotC's 2026-12-14 ladder), Alandra, Sky Dreamer in?",
+  "opened": "2026-12-17",
+  "decided_at": "2026-12-17",
+  "cards": [
+    "Displacer Kitten",
+    "Alandra, Sky Dreamer"
+  ],
+  "swap": {
+    "out": "Displacer Kitten",
+    "in": "Alandra, Sky Dreamer"
+  },
+  "contributions": [],
+  "call": {
+    "decision": "approve",
+    "decided_by": [
+      "pilot"
+    ],
+    "pilot_words": "cut kitten, keep heliod at clash (2026-12-14) ... it needs to be a bracket 3 jfc; Kitten-out patch (Recommended) (2026-12-17)",
+    "reading": "The bracket decides it: Displacer Kitten is a Game Changer on WotC's 2026-12-14 ladder, so the sleeved list holds four and Clash allows three (S-8ce5577c-13). Alandra, Sky Dreamer is the card clash-v1's judge rated better for the slot (S-8ce5577c-17). The cost: Loran of the Third Path loses her repeat with Kitten (S-8ce5577c-09) and the Teferi + Kitten loop of stack 010 goes (S-8ce5577c-05).",
+    "at": "2026-12-17"
+  },
+  "slug_name": "back-to-clash-displacer-kitten-out-a-game-change",
+  "facts": [
+    {
+      "id": "S-8ce5577c-01",
+      "kind": "record",
+      "text": "4 game(s): 2W 2L; how they ended: won 2, combo 1, removal 1; not yet debriefed: 003, 004",
+      "tier": "data",
+      "source": "log.jsonl + log_causes.json",
+      "as_of": "2026-12-02",
+      "n": 4,
+      "figure": {
+        "win": 2,
+        "loss": 2
+      }
+    },
+    {
+      "id": "S-8ce5577c-02",
+      "kind": "deckcheck",
+      "text": "DeckCheck bracket 3 score 39/96 as of 2026-12-01",
+      "tier": "data",
+      "source": "deckcheck.json",
+      "as_of": "2026-12-01",
+      "figure": 39
+    },
+    {
+      "id": "S-8ce5577c-03",
+      "kind": "recon",
+      "text": "recon as of 2026-11-21: Heliod, the Radiant Dawn lists (6,607 on EDHREC; 590 self-tagged bracket 3) are wheel decks first: Windfall 78.8%, Day's Undoing 62.5%, Echo of Eons 33.6% and Jace's Archivist 35.8% at bracket 3, backed by cheap symmetric draw (Cut a Deal 59.7%, Howling Mine 5",
+      "tier": "coach",
+      "source": "deck_recon.json",
+      "as_of": "2026-11-21"
+    },
+    {
+      "id": "S-8ce5577c-04",
+      "kind": "oracle",
+      "text": "Creature — Cat Beast · {3}{U} — Avoidance — Whenever you cast a noncreature spell, exile up to one target nonland permanent you control, then return that card to the battlefield under its owner's control.",
+      "tier": "data",
+      "source": "cards.json",
+      "card": "Displacer Kitten",
+      "game_changer": true
+    },
+    {
+      "id": "S-8ce5577c-05",
+      "kind": "stack",
+      "text": "stack 010 — Teferi, Time Raveler + Displacer Kitten + Sol Ring: does the loop close, and what does each pass net? (checker: pass)",
+      "tier": "verified",
+      "source": "stacks/010",
+      "card": "Displacer Kitten",
+      "stack": "010"
+    },
+    {
+      "id": "S-8ce5577c-06",
+      "kind": "engine_stage",
+      "text": "engine stage output: Output",
+      "tier": "data",
+      "source": "engine.json",
+      "card": "Displacer Kitten",
+      "stage": "output",
+      "as_of": "af955bed48de"
+    },
+    {
+      "id": "S-8ce5577c-07",
+      "kind": "engine_events",
+      "text": "consumes CAST; produces ETB, LTB, REMOVAL (read by forge)",
+      "tier": "data",
+      "source": "engine.json",
+      "card": "Displacer Kitten",
+      "consumes": [
+        "CAST"
+      ],
+      "produces": [
+        "ETB",
+        "LTB",
+        "REMOVAL"
+      ],
+      "reader": "forge",
+      "as_of": "af955bed48de"
+    },
+    {
+      "id": "S-8ce5577c-08",
+      "kind": "engine_fed_by",
+      "text": "fed by on CAST: Approach of the Second Sun, Arcane Denial, Arcane Signet, Archmage's Charm, Austere Command, Azorius Signet, Blue Sun's Zenith, Clever Concealment … (51)",
+      "tier": "data",
+      "source": "engine.json",
+      "card": "Displacer Kitten",
+      "event": "CAST",
+      "cards": [
+        "Approach of the Second Sun",
+        "Arcane Denial",
+        "Arcane Signet",
+        "Archmage's Charm",
+        "Austere Command",
+        "Azorius Signet",
+        "Blue Sun's Zenith",
+        "Clever Concealment",
+        "Counterspell",
+        "Dawn's Truce",
+        "Dictate of Kruphix",
+        "Dig Through Time",
+        "Dovin's Veto",
+        "Fascination",
+        "Fellwar Stone",
+        "Folio of Fancies",
+        "Font of Mythos",
+        "Force of Negation",
+        "Forced Fruition",
+        "Ghostly Prison",
+        "Gleaming Splendor",
+        "Greater Auramancy",
+        "Howling Mine",
+        "Karametra's Blessing",
+        "Leyline of Anticipation",
+        "Long-Term Plans",
+        "Mathemagics",
+        "Mystical Tutor",
+        "Pact of Negation",
+        "Path to Exile",
+        "Personal Tutor",
+        "Propaganda",
+        "Prosperity",
+        "Remand",
+        "Rhystic Study",
+        "Scroll Rack",
+        "Sensei's Divining Top",
+        "Silence",
+        "Smothering Tithe",
+        "Sol Ring",
+        "Solve the Equation",
+        "Soul-Guide Lantern",
+        "Stroke of Genius",
+        "Supreme Verdict",
+        "Swords to Plowshares",
+        "Talisman of Progress",
+        "Teferi's Ageless Insight",
+        "Teferi, Time Raveler",
+        "Vision Skeins",
+        "Windfall",
+        "Winds of Abandon"
+      ]
+    },
+    {
+      "id": "S-8ce5577c-09",
+      "kind": "context",
+      "text": "CONTEXT plays: Loran of the Third Path answers an artifact or enchantment, and with Displacer Kitten she can do it again.",
+      "tier": "coach",
+      "source": "CONTEXT.md#plays",
+      "card": "Displacer Kitten"
+    },
+    {
+      "id": "S-8ce5577c-10",
+      "kind": "context",
+      "text": "CONTEXT pilot: Study 010 put Loran of the Third Path back with Displacer Kitten.",
+      "tier": "coach",
+      "source": "CONTEXT.md#pilot",
+      "card": "Displacer Kitten"
+    },
+    {
+      "id": "S-8ce5577c-11",
+      "kind": "context",
+      "text": "CONTEXT cards: Displacer Kitten, Walking Ballista",
+      "tier": "coach",
+      "source": "CONTEXT.md#cards",
+      "card": "Displacer Kitten"
+    },
+    {
+      "id": "S-8ce5577c-12",
+      "kind": "recon",
+      "text": "recon (2026-11-21): Two-card infinites: none in the branch, by two independent checks, and three popular consensus cards would create one. The bench's Spellbook snapshot (114,443 variants, 2026-10-10) finds zero two-card infinites in the branch and two three-c",
+      "tier": "coach",
+      "source": "deck_recon.json",
+      "card": "Displacer Kitten",
+      "as_of": "2026-11-21",
+      "confidence": "widely agreed"
+    },
+    {
+      "id": "S-8ce5577c-13",
+      "kind": "staged",
+      "text": "staged 2026-12-17: Displacer Kitten → Alandra, Sky Dreamer — cut kitten, keep heliod at clash (2026-12-14); Kitten-out patch (2026-12-17); Alandra judged better for Kitten's slot on clash-v1",
+      "tier": "coach",
+      "source": "branches/kitten-out/branch.json",
+      "card": "Displacer Kitten",
+      "as_of": "2026-12-17"
+    },
+    {
+      "id": "S-8ce5577c-14",
+      "kind": "price",
+      "text": "$36.45 NM ((CLB) 63) as of 2026-12-01",
+      "tier": "data",
+      "source": "prices.json",
+      "card": "Displacer Kitten",
+      "as_of": "2026-12-01",
+      "figure": 36.45
+    },
+    {
+      "id": "S-8ce5577c-15",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: Ghostly Prison (0.91), Silence (0.90), Propaganda (0.89)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "Displacer Kitten",
+      "neighbours": [
+        {
+          "name": "Ghostly Prison",
+          "score": 0.9072
+        },
+        {
+          "name": "Silence",
+          "score": 0.9045
+        },
+        {
+          "name": "Propaganda",
+          "score": 0.8932
+        }
+      ]
+    },
+    {
+      "id": "S-8ce5577c-16",
+      "kind": "coverage",
+      "text": "goldfish: partial; unread: Whenever you cast a noncreature spell, exile up to one target nonland permanent ",
+      "tier": "data",
+      "source": "model_coverage.card_state",
+      "card": "Displacer Kitten",
+      "state": "partial",
+      "channels": [
+        "bodies",
+        "combat"
+      ]
+    },
+    {
+      "id": "S-8ce5577c-17",
+      "kind": "oracle",
+      "text": "Legendary Creature — Merfolk Wizard · {2}{U}{U} — Whenever you draw your second card each turn, create a 2/2 blue Drake creature token with flying. | Whenever you draw your fifth card each turn, Alandra and Drakes you control each get +X/+X until end of turn, where X is the number of cards in your hand.",
+      "tier": "data",
+      "source": "cards.json",
+      "card": "Alandra, Sky Dreamer"
+    },
+    {
+      "id": "S-8ce5577c-18",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: Dig Through Time (0.83), Approach of the Second Sun (0.82), Bard, King of Dale (0.81)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "Alandra, Sky Dreamer",
+      "neighbours": [
+        {
+          "name": "Dig Through Time",
+          "score": 0.8342
+        },
+        {
+          "name": "Approach of the Second Sun",
+          "score": 0.8212
+        },
+        {
+          "name": "Bard, King of Dale",
+          "score": 0.8113
+        }
+      ]
+    },
+    {
+      "id": "S-8ce5577c-19",
+      "kind": "coverage",
+      "text": "goldfish: seen",
+      "tier": "data",
+      "source": "model_coverage.card_state",
+      "card": "Alandra, Sky Dreamer",
+      "state": "seen",
+      "channels": [
+        "bodies",
+        "combat",
+        "discard"
+      ]
+    },
+    {
+      "id": "S-8ce5577c-20",
+      "kind": "lane",
+      "text": "lane judgment (small, 1 in / 1 out): one card for one card: the judge's rules of thumb decide it, no simulation (a single swap is below what the goldfish reads reliably)",
+      "tier": "data",
+      "source": "lane.assess",
+      "lane": "judgment",
+      "size": "small",
+      "figure": {
+        "the deck's own gate": null,
+        "route set up: Approach ready": 3876,
+        "route set up: board": 672,
+        "route set up: discount pop-off": 4761,
+        "route set up: drain": 1573
+      }
+    }
+  ],
+  "goldfish_coverage": {
+    "named": 2,
+    "seen": [
+      "Alandra, Sky Dreamer"
+    ],
+    "partial": [
+      "Displacer Kitten"
+    ],
+    "dark": [],
+    "invisible": [],
+    "unknown": [],
+    "share": 1.0
+  },
+  "absent": [
+    {
+      "source": "net_change.json",
+      "why": "the instrument has not read this branch"
+    }
+  ],
+  "decklist_sha256": "c05659f9284136cd5cf0e95390b232457b9cd3662ba0c43ea74c409f1b67effb",
+  "base_decklist_sha256": "af955bed48de85e0ef83e88b102edba4eb6ee759eca13a1cf47c9b9cac13c37a",
+  "_meta": {
+    "v": 1,
+    "built_at": "2026-12-17T07:17:57-08:00",
+    "facts": 20
+  },
+  "lane": {
+    "lane": "judgment",
+    "size": "small",
+    "reason": "one card for one card: the judge's rules of thumb decide it, no simulation (a single swap is below what the goldfish reads reliably)",
+    "blind": []
+  }
+}
