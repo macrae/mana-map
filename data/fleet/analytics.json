@@ -554,15 +554,15 @@
    },
    "glarb": {
     "1": 0.0,
-    "10": 0.851,
+    "10": 0.833,
     "2": 0.0,
     "3": 0.0,
     "4": 0.0,
     "5": 0.0,
     "6": 0.003,
-    "7": 0.064,
-    "8": 0.317,
-    "9": 0.649
+    "7": 0.058,
+    "8": 0.286,
+    "9": 0.603
    },
    "goblin-storm": {
     "1": 0.0,
@@ -688,15 +688,15 @@
    },
    "glarb": {
     "1": 1.0,
-    "10": 0.427,
+    "10": 0.422,
     "2": 0.999,
-    "3": 0.925,
-    "4": 0.81,
-    "5": 0.677,
-    "6": 0.579,
-    "7": 0.494,
-    "8": 0.452,
-    "9": 0.434
+    "3": 0.918,
+    "4": 0.79,
+    "5": 0.658,
+    "6": 0.554,
+    "7": 0.475,
+    "8": 0.438,
+    "9": 0.427
    },
    "goblin-storm": {
     "1": 0.999,
@@ -822,15 +822,15 @@
    },
    "glarb": {
     "1": 1.0,
-    "10": 8.259,
-    "2": 2.201,
-    "3": 3.38,
-    "4": 4.271,
-    "5": 5.244,
-    "6": 6.003,
-    "7": 6.622,
-    "8": 7.179,
-    "9": 7.719
+    "10": 8.267,
+    "2": 2.236,
+    "3": 3.431,
+    "4": 4.325,
+    "5": 5.3,
+    "6": 6.043,
+    "7": 6.647,
+    "8": 7.193,
+    "9": 7.729
    },
    "goblin-storm": {
     "1": 0.999,
@@ -2007,14 +2007,14 @@
     "kill_by_turn_10": {
      "basis": "Wilson 95% from k = rate·n at n = 10000",
      "ci95": [
-      0.8439,
-      0.8578
+      0.8256,
+      0.8402
      ],
      "decklist_sha256": "d1cce508497859302cee78a96a9152a08feaf33448c8541935e725c126c29880",
      "n": 10000,
      "source": "benchmark.json#metrics.speed.kill_by_turn_10",
      "stale": false,
-     "value": 0.851
+     "value": 0.833
     },
     "kill_by_turn_6": {
      "basis": "Wilson 95% from k = rate·n at n = 10000",
@@ -2031,14 +2031,14 @@
     "kill_by_turn_8": {
      "basis": "Wilson 95% from k = rate·n at n = 10000",
      "ci95": [
-      0.308,
-      0.3262
+      0.2772,
+      0.2949
      ],
      "decklist_sha256": "d1cce508497859302cee78a96a9152a08feaf33448c8541935e725c126c29880",
      "n": 10000,
      "source": "benchmark.json#metrics.speed.kill_by_turn_8",
      "stale": false,
-     "value": 0.317
+     "value": 0.286
     },
     "mana_at_turn_five": {
      "basis": "a mean; no interval is stored",
@@ -2046,14 +2046,14 @@
      "n": 10000,
      "source": "benchmark.json#metrics.mana_screw.mana_at_turn_five",
      "stale": false,
-     "value": 5.244
+     "value": 5.3
     },
     "mana_stdev_turn_five": {
      "decklist_sha256": "d1cce508497859302cee78a96a9152a08feaf33448c8541935e725c126c29880",
      "n": 10000,
      "source": "benchmark.json#metrics.consistency.mana_stdev_turn_five",
      "stale": false,
-     "value": 1.2739
+     "value": 1.312
     },
     "median_kill_turn": {
      "decklist_sha256": "d1cce508497859302cee78a96a9152a08feaf33448c8541935e725c126c29880",
@@ -2065,14 +2065,14 @@
     "missed_land_drop_rate": {
      "basis": "a per-turn rate over turns 2-6; Wilson from k = rate·n at n = 10000 is an approximation",
      "ci95": [
-      0.1942,
-      0.21
+      0.2082,
+      0.2244
      ],
      "decklist_sha256": "d1cce508497859302cee78a96a9152a08feaf33448c8541935e725c126c29880",
      "n": 10000,
      "source": "benchmark.json#metrics.mana_screw.missed_land_drop_rate",
      "stale": false,
-     "value": 0.202
+     "value": 0.2162
     },
     "mulligan_rate": {
      "basis": "Wilson 95% from k = rate·n at n = 10000",
@@ -2089,14 +2089,14 @@
     "never_kills_rate": {
      "basis": "Wilson 95% from k = rate·n at n = 10000",
      "ci95": [
-      0.1422,
-      0.1561
+      0.1608,
+      0.1755
      ],
      "decklist_sha256": "d1cce508497859302cee78a96a9152a08feaf33448c8541935e725c126c29880",
      "n": 10000,
      "source": "benchmark.json#metrics.speed.never_kills_rate",
      "stale": false,
-     "value": 0.149
+     "value": 0.168
     }
    },
    "bracket": {
@@ -2123,7 +2123,7 @@
     "commander_cast_by_turn_6_rate": 0.969,
     "comparable": false,
     "declared_flags": {},
-    "model_version": "d24d4a0dd03b",
+    "model_version": "5be2b4d5b499",
     "why_not": "measured under the deck's own opt-in channels; see benchmark for the uniform figures"
    },
    "placements": {},
@@ -2143,7 +2143,7 @@
     "win": 0
    },
    "slug": "glarb",
-   "stage": null,
+   "stage": "dev",
    "survey": {
     "absent_because": "no --feel scores logged (`deck-notes add … --feel power=4`)",
     "source": "log.jsonl#feel"
@@ -6134,7 +6134,7 @@
    "elves": null,
    "emiel-blink": "ac1f8a6f777f",
    "gishath": "d24d4a0dd03b",
-   "glarb": "d24d4a0dd03b",
+   "glarb": "5be2b4d5b499",
    "goblin-storm": "d24d4a0dd03b",
    "hapatra": "9ea49ecb247d",
    "heliod": "5dff3a58565b",

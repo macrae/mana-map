@@ -1146,6 +1146,34 @@ def test_an_extra_land_drop_casts_the_commander_sooner():
 
 
 @pytest.mark.regression
+@requires_tracked('gishath', corpus=True)
+def test_an_extra_land_drop_with_no_body_is_cast():
+    """Exploration, Case of the Locked Hothouse, Prismatic Undercurrents (2026-12-17, Glarb): the
+    extra land drop was read on arrival, and only a creature (Swordtooth, Azusa) was ever cast --
+    an enchantment carrying it sat in hand all game. Six Explorations in the dinos host put more
+    mana on the table by turn eight than six blank one-drop enchantments; put the bug back -- no
+    casting predicate -- and the arms match (neither is cast)."""
+    import copy
+    from manamap.pilot import card_pool
+    from kit import hosts
+    ex = card_pool.corpus_oracle()["Exploration"]
+    base = hosts.host("dinos")[0]
+    cut = [c["name"] for c in base["cards"] if not c.get("is_commander")
+           and "Land" not in (c.get("type_line") or "")
+           and "Creature" not in (c.get("type_line") or "")][:6]
+    assert len(cut) == 6
+
+    def mana_by_8(text):
+        d = copy.deepcopy(base)
+        for i, c in enumerate(c for c in d["cards"] if c["name"] in cut):
+            c.update({"name": f"Exploration {i}", "oracle_text": text, "type_line": "Enchantment",
+                      "mana_cost": "{G}", "cmc": 1.0, "colors": ["G"], "power": None, "toughness": None})
+        return hosts.run("dinos", d, iterations=2000)["metrics"]["mean_available_mana_by_turn"]["8"]
+    on, blank = mana_by_8(ex), mana_by_8("")
+    assert on > blank + 0.2, (on, blank)
+
+
+@pytest.mark.regression
 @requires_tracked('sharknado', branch='jaws-v1', corpus=True)
 def test_ominous_seas_makes_a_kraken_per_eight_cards_drawn():
     """Ominous Seas (2026-11-27): a foreshadow counter per card drawn; remove eight for an 8/8 Kraken.

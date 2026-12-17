@@ -428,6 +428,7 @@ def never_cast(profile, flags):
             or profile.get("land_ramp") \
             or profile.get("discover_n") \
             or (profile.get("engine") or {}).get("end_step_discover") \
+            or (profile.get("engine") or {}).get("extra_land_drops") \
             or (profile.get("engine") or {}).get("cast_power_discover") \
             or (profile.get("engine") or {}).get("upkeep_reveal_cast") \
             or (profile.get("engine") or {}).get("etb_discover") \

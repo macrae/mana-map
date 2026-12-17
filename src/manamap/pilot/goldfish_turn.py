@@ -5436,6 +5436,11 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                 # CALL THE SPIRIT DRAGONS IS A KILL ON THE TABLE (2026-11-27): cast it.
                 if c["engine"]["spirit_dragons_win"]:
                     return True
+                # AN EXTRA LAND DROP WITH NO BODY (2026-12-17, Glarb): Exploration, Case of the
+                # Locked Hothouse, Prismatic Undercurrents. Read on arrival since 2026-11-27, and
+                # only a creature (Swordtooth, Azusa) was ever cast. Mirrored in `never_cast`.
+                if c["engine"]["extra_land_drops"]:
+                    return True
                 # CHIMIL'S END-STEP DISCOVER (2026-11-27) is the card: cast it.
                 if c["engine"]["end_step_discover"]:
                     return True
