@@ -1,0 +1,228 @@
+# Glarb, Calamity's Augur — Deck Context
+
+<!-- ctx:written-for version=v0.1.0 sha=a34195ed1131 at=2026-12-16 -->
+
+<!-- ctx:gen summary -->
+- **Commander:** [Glarb, Calamity's Augur](https://manamap.seanmacrae.com/viz/index.html?cards=Glarb%2C+Calamity%27s+Augur)
+- **Version:** v0.1.0 (V1) · **status:** on the bench (dev)
+- **Colours:** UBG · **lands:** 37 · **bracket floor:** 3 (Clash)
+- **Combos:** not computed (`manamap pilot deck-combos glarb --write`)
+- **Links:** [deck page](https://manamap.seanmacrae.com/viz/deck.html?deck=glarb) · [on the map](https://manamap.seanmacrae.com/viz/index.html?deck=glarb)
+<!-- /ctx:gen summary -->
+
+## Summary
+
+[Glarb, Calamity's Augur](https://manamap.seanmacrae.com/viz/index.html?cards=Glarb%2C+Calamity%27s+Augur) is the Sultai lands deck I wanted: look at the top of the library, play lands and cast spells off it, and turn every land drop into something. It sits at bracket three. The big turn is a mass land return ([Splendid Reclamation](https://manamap.seanmacrae.com/viz/index.html?cards=Splendid+Reclamation), [World Shaper](https://manamap.seanmacrae.com/viz/index.html?cards=World+Shaper)) landing with a landfall payoff already out, so the lands come back and the board explodes.
+
+The surveil graveyard is a lands graveyard. Surveil, mill and fetches fill it, and the recursion pieces replay lands from it. It started closer to Meren, with creature recursion. I turned away from that on purpose, and the history below says what left.
+
+## How it plays
+
+Early, the deck ramps and finds the commander. [Glarb, Calamity's Augur](https://manamap.seanmacrae.com/viz/index.html?cards=Glarb%2C+Calamity%27s+Augur) gives deathtouch and lets me play lands and cast spells off the top. The Numbers section shows how often he lands early.
+
+Then the top of the library becomes a second hand. [Courser of Kruphix](https://manamap.seanmacrae.com/viz/index.html?cards=Courser+of+Kruphix) and [Augur of Autumn](https://manamap.seanmacrae.com/viz/index.html?cards=Augur+of+Autumn) do Glarb's land job when he is gone. [Sensei's Divining Top](https://manamap.seanmacrae.com/viz/index.html?cards=Sensei%27s+Divining+Top) and [Scroll Rack](https://manamap.seanmacrae.com/viz/index.html?cards=Scroll+Rack) set up what I am about to play, and the surveil lands and [Doom Whisperer](https://manamap.seanmacrae.com/viz/index.html?cards=Doom+Whisperer) fill the yard with lands on purpose.
+
+Extra land drops ([Azusa, Lost but Seeking](https://manamap.seanmacrae.com/viz/index.html?cards=Azusa%2C+Lost+but+Seeking), [Exploration](https://manamap.seanmacrae.com/viz/index.html?cards=Exploration), [Oracle of Mul Daya](https://manamap.seanmacrae.com/viz/index.html?cards=Oracle+of+Mul+Daya), [Dryad of the Ilysian Grove](https://manamap.seanmacrae.com/viz/index.html?cards=Dryad+of+the+Ilysian+Grove)) pair with landfall payoffs. [Tatyova, Benthic Druid](https://manamap.seanmacrae.com/viz/index.html?cards=Tatyova%2C+Benthic+Druid) draws, [Rampaging Baloths](https://manamap.seanmacrae.com/viz/index.html?cards=Rampaging+Baloths) and [Zendikar's Roil](https://manamap.seanmacrae.com/viz/index.html?cards=Zendikar%27s+Roil) make bodies, [Ob Nixilis, the Fallen](https://manamap.seanmacrae.com/viz/index.html?cards=Ob+Nixilis%2C+the+Fallen) drains, [Avenger of Zendikar](https://manamap.seanmacrae.com/viz/index.html?cards=Avenger+of+Zendikar) swarms.
+
+The yard is a land engine. [Crucible of Worlds](https://manamap.seanmacrae.com/viz/index.html?cards=Crucible+of+Worlds), [Ramunap Excavator](https://manamap.seanmacrae.com/viz/index.html?cards=Ramunap+Excavator), [Ancient Greenwarden](https://manamap.seanmacrae.com/viz/index.html?cards=Ancient+Greenwarden) and [Icetill Explorer](https://manamap.seanmacrae.com/viz/index.html?cards=Icetill+Explorer) replay lands from it. [Life from the Loam](https://manamap.seanmacrae.com/viz/index.html?cards=Life+from+the+Loam) returns them to hand. The big turn is [Splendid Reclamation](https://manamap.seanmacrae.com/viz/index.html?cards=Splendid+Reclamation) or [World Shaper](https://manamap.seanmacrae.com/viz/index.html?cards=World+Shaper) with a payoff out. [Field of the Dead](https://manamap.seanmacrae.com/viz/index.html?cards=Field+of+the+Dead) is the slower alternate finish.
+
+Removal and wipes keep it alive while that builds. The deck has never been played, so none of this is tested at a table yet.
+
+## Cards by role
+
+### the commander
+- [Glarb, Calamity's Augur](https://manamap.seanmacrae.com/viz/index.html?cards=Glarb%2C+Calamity%27s+Augur): deathtouch, plays lands and spells off the top, and surveils when targeted.
+
+### play off the top of the library
+- [Courser of Kruphix](https://manamap.seanmacrae.com/viz/index.html?cards=Courser+of+Kruphix)
+- [Augur of Autumn](https://manamap.seanmacrae.com/viz/index.html?cards=Augur+of+Autumn)
+- [Oracle of Mul Daya](https://manamap.seanmacrae.com/viz/index.html?cards=Oracle+of+Mul+Daya): reveals the top and adds a land drop.
+
+### set up the top and dig
+- [Sensei's Divining Top](https://manamap.seanmacrae.com/viz/index.html?cards=Sensei%27s+Divining+Top)
+- [Scroll Rack](https://manamap.seanmacrae.com/viz/index.html?cards=Scroll+Rack)
+- [Doom Whisperer](https://manamap.seanmacrae.com/viz/index.html?cards=Doom+Whisperer): surveils on demand, and is a big flier.
+- [Aftermath Analyst](https://manamap.seanmacrae.com/viz/index.html?cards=Aftermath+Analyst): mills lands into the yard.
+- [Teval, the Balanced Scale](https://manamap.seanmacrae.com/viz/index.html?cards=Teval%2C+the+Balanced+Scale): mills, then returns a land from the yard.
+- [The One Ring](https://manamap.seanmacrae.com/viz/index.html?cards=The+One+Ring): protection, then card draw.
+
+### play more lands each turn
+- [Azusa, Lost but Seeking](https://manamap.seanmacrae.com/viz/index.html?cards=Azusa%2C+Lost+but+Seeking)
+- [Exploration](https://manamap.seanmacrae.com/viz/index.html?cards=Exploration)
+- [Case of the Locked Hothouse](https://manamap.seanmacrae.com/viz/index.html?cards=Case+of+the+Locked+Hothouse)
+- [Dryad of the Ilysian Grove](https://manamap.seanmacrae.com/viz/index.html?cards=Dryad+of+the+Ilysian+Grove): also fixes every colour.
+- [Aesi, Tyrant of Gyre Strait](https://manamap.seanmacrae.com/viz/index.html?cards=Aesi%2C+Tyrant+of+Gyre+Strait)
+- [Urban Evolution](https://manamap.seanmacrae.com/viz/index.html?cards=Urban+Evolution)
+- [Icetill Explorer](https://manamap.seanmacrae.com/viz/index.html?cards=Icetill+Explorer)
+
+### replay lands from the graveyard
+- [Crucible of Worlds](https://manamap.seanmacrae.com/viz/index.html?cards=Crucible+of+Worlds)
+- [Ramunap Excavator](https://manamap.seanmacrae.com/viz/index.html?cards=Ramunap+Excavator)
+- [Ancient Greenwarden](https://manamap.seanmacrae.com/viz/index.html?cards=Ancient+Greenwarden)
+- [Conduit of Worlds](https://manamap.seanmacrae.com/viz/index.html?cards=Conduit+of+Worlds): also casts a permanent from the yard, but only if no other spell was cast that turn, which fights casting off Glarb's top.
+- [Titania, Protector of Argoth](https://manamap.seanmacrae.com/viz/index.html?cards=Titania%2C+Protector+of+Argoth)
+- [Life from the Loam](https://manamap.seanmacrae.com/viz/index.html?cards=Life+from+the+Loam)
+- [Eternal Witness](https://manamap.seanmacrae.com/viz/index.html?cards=Eternal+Witness)
+- [Lumra, Bellow of the Woods](https://manamap.seanmacrae.com/viz/index.html?cards=Lumra%2C+Bellow+of+the+Woods): brings lands back from the yard when it arrives.
+
+### the big land turn
+- [Splendid Reclamation](https://manamap.seanmacrae.com/viz/index.html?cards=Splendid+Reclamation)
+- [World Shaper](https://manamap.seanmacrae.com/viz/index.html?cards=World+Shaper)
+- [Field of the Dead](https://manamap.seanmacrae.com/viz/index.html?cards=Field+of+the+Dead)
+- [The Gitrog Monster](https://manamap.seanmacrae.com/viz/index.html?cards=The+Gitrog+Monster): eats a land each upkeep to draw, and lets lands from the yard in.
+
+### landfall payoffs: draw, drain and swarm
+- [Tatyova, Benthic Druid](https://manamap.seanmacrae.com/viz/index.html?cards=Tatyova%2C+Benthic+Druid)
+- [Tireless Tracker](https://manamap.seanmacrae.com/viz/index.html?cards=Tireless+Tracker)
+- [Rampaging Baloths](https://manamap.seanmacrae.com/viz/index.html?cards=Rampaging+Baloths)
+- [Zendikar's Roil](https://manamap.seanmacrae.com/viz/index.html?cards=Zendikar%27s+Roil)
+- [Ob Nixilis, the Fallen](https://manamap.seanmacrae.com/viz/index.html?cards=Ob+Nixilis%2C+the+Fallen)
+- [Avenger of Zendikar](https://manamap.seanmacrae.com/viz/index.html?cards=Avenger+of+Zendikar)
+- [Lumra, Bellow of the Woods](https://manamap.seanmacrae.com/viz/index.html?cards=Lumra%2C+Bellow+of+the+Woods)
+- [Multani, Yavimaya's Avatar](https://manamap.seanmacrae.com/viz/index.html?cards=Multani%2C+Yavimaya%27s+Avatar)
+- [Lotus Cobra](https://manamap.seanmacrae.com/viz/index.html?cards=Lotus+Cobra): landfall mana.
+- [Retreat to Coralhelm](https://manamap.seanmacrae.com/viz/index.html?cards=Retreat+to+Coralhelm): scry or untap on landfall, a candidate to untap Glarb for more surveil.
+- [Spark Double](https://manamap.seanmacrae.com/viz/index.html?cards=Spark+Double): copies a payoff or Glarb.
+- [Uro, Titan of Nature's Wrath](https://manamap.seanmacrae.com/viz/index.html?cards=Uro%2C+Titan+of+Nature%27s+Wrath)
+
+### ramp and fixing
+- [Sol Ring](https://manamap.seanmacrae.com/viz/index.html?cards=Sol+Ring)
+- [Birds of Paradise](https://manamap.seanmacrae.com/viz/index.html?cards=Birds+of+Paradise)
+- [Sakura-Tribe Elder](https://manamap.seanmacrae.com/viz/index.html?cards=Sakura-Tribe+Elder)
+- [Solemn Simulacrum](https://manamap.seanmacrae.com/viz/index.html?cards=Solemn+Simulacrum)
+- [Wayfarer's Bauble](https://manamap.seanmacrae.com/viz/index.html?cards=Wayfarer%27s+Bauble)
+- [Farseek](https://manamap.seanmacrae.com/viz/index.html?cards=Farseek)
+- [Nature's Lore](https://manamap.seanmacrae.com/viz/index.html?cards=Nature%27s+Lore)
+- [Three Visits](https://manamap.seanmacrae.com/viz/index.html?cards=Three+Visits)
+- [Skyshroud Claim](https://manamap.seanmacrae.com/viz/index.html?cards=Skyshroud+Claim)
+
+### draw and table pressure
+- [Rhystic Study](https://manamap.seanmacrae.com/viz/index.html?cards=Rhystic+Study)
+- [Harmonize](https://manamap.seanmacrae.com/viz/index.html?cards=Harmonize)
+- [Mulldrifter](https://manamap.seanmacrae.com/viz/index.html?cards=Mulldrifter)
+
+### remove threats
+- [Assassin's Trophy](https://manamap.seanmacrae.com/viz/index.html?cards=Assassin%27s+Trophy)
+- [Beast Within](https://manamap.seanmacrae.com/viz/index.html?cards=Beast+Within)
+- [Infernal Grasp](https://manamap.seanmacrae.com/viz/index.html?cards=Infernal+Grasp)
+- [Snuff Out](https://manamap.seanmacrae.com/viz/index.html?cards=Snuff+Out)
+- [Deadly Rollick](https://manamap.seanmacrae.com/viz/index.html?cards=Deadly+Rollick)
+- [Fell the Profane](https://manamap.seanmacrae.com/viz/index.html?cards=Fell+the+Profane)
+- [Reclamation Sage](https://manamap.seanmacrae.com/viz/index.html?cards=Reclamation+Sage): artifacts and enchantments.
+
+### wipe and protect
+- [Damnation](https://manamap.seanmacrae.com/viz/index.html?cards=Damnation)
+- [Toxic Deluge](https://manamap.seanmacrae.com/viz/index.html?cards=Toxic+Deluge)
+- [Heroic Intervention](https://manamap.seanmacrae.com/viz/index.html?cards=Heroic+Intervention)
+- [Swiftfoot Boots](https://manamap.seanmacrae.com/viz/index.html?cards=Swiftfoot+Boots)
+- [Arcane Denial](https://manamap.seanmacrae.com/viz/index.html?cards=Arcane+Denial): the one counterspell.
+
+### lands
+Fetches thin the deck and feed the yard. Surveil lands ([Hedge Maze](https://manamap.seanmacrae.com/viz/index.html?cards=Hedge+Maze), [Undercity Sewers](https://manamap.seanmacrae.com/viz/index.html?cards=Undercity+Sewers), [Underground Mortuary](https://manamap.seanmacrae.com/viz/index.html?cards=Underground+Mortuary)) fill it. [Bojuka Bog](https://manamap.seanmacrae.com/viz/index.html?cards=Bojuka+Bog) exiles a yard, but it is also a land to replay. [Boseiju, Who Endures](https://manamap.seanmacrae.com/viz/index.html?cards=Boseiju%2C+Who+Endures) and [Otawara, Soaring City](https://manamap.seanmacrae.com/viz/index.html?cards=Otawara%2C+Soaring+City) double as removal and bounce.
+- [Bloodstained Mire](https://manamap.seanmacrae.com/viz/index.html?cards=Bloodstained+Mire)
+- [Bojuka Bog](https://manamap.seanmacrae.com/viz/index.html?cards=Bojuka+Bog)
+- [Boseiju, Who Endures](https://manamap.seanmacrae.com/viz/index.html?cards=Boseiju%2C+Who+Endures)
+- [Breeding Pool](https://manamap.seanmacrae.com/viz/index.html?cards=Breeding+Pool)
+- [Command Tower](https://manamap.seanmacrae.com/viz/index.html?cards=Command+Tower)
+- [Drowned Catacomb](https://manamap.seanmacrae.com/viz/index.html?cards=Drowned+Catacomb)
+- [Fabled Passage](https://manamap.seanmacrae.com/viz/index.html?cards=Fabled+Passage)
+- [Field of the Dead](https://manamap.seanmacrae.com/viz/index.html?cards=Field+of+the+Dead)
+- [Flooded Strand](https://manamap.seanmacrae.com/viz/index.html?cards=Flooded+Strand)
+- [Forest](https://manamap.seanmacrae.com/viz/index.html?cards=Forest)
+- [Hedge Maze](https://manamap.seanmacrae.com/viz/index.html?cards=Hedge+Maze)
+- [Hinterland Harbor](https://manamap.seanmacrae.com/viz/index.html?cards=Hinterland+Harbor)
+- [Island](https://manamap.seanmacrae.com/viz/index.html?cards=Island)
+- [Llanowar Wastes](https://manamap.seanmacrae.com/viz/index.html?cards=Llanowar+Wastes)
+- [Marsh Flats](https://manamap.seanmacrae.com/viz/index.html?cards=Marsh+Flats)
+- [Misty Rainforest](https://manamap.seanmacrae.com/viz/index.html?cards=Misty+Rainforest)
+- [Otawara, Soaring City](https://manamap.seanmacrae.com/viz/index.html?cards=Otawara%2C+Soaring+City)
+- [Overgrown Tomb](https://manamap.seanmacrae.com/viz/index.html?cards=Overgrown+Tomb)
+- [Polluted Delta](https://manamap.seanmacrae.com/viz/index.html?cards=Polluted+Delta)
+- [Prismatic Vista](https://manamap.seanmacrae.com/viz/index.html?cards=Prismatic+Vista)
+- [Scalding Tarn](https://manamap.seanmacrae.com/viz/index.html?cards=Scalding+Tarn)
+- [Swamp](https://manamap.seanmacrae.com/viz/index.html?cards=Swamp)
+- [Undercity Sewers](https://manamap.seanmacrae.com/viz/index.html?cards=Undercity+Sewers)
+- [Underground Mortuary](https://manamap.seanmacrae.com/viz/index.html?cards=Underground+Mortuary)
+- [Undergrowth Stadium](https://manamap.seanmacrae.com/viz/index.html?cards=Undergrowth+Stadium)
+- [Verdant Catacombs](https://manamap.seanmacrae.com/viz/index.html?cards=Verdant+Catacombs)
+- [Watery Grave](https://manamap.seanmacrae.com/viz/index.html?cards=Watery+Grave)
+- [Windswept Heath](https://manamap.seanmacrae.com/viz/index.html?cards=Windswept+Heath)
+- [Wooded Foothills](https://manamap.seanmacrae.com/viz/index.html?cards=Wooded+Foothills)
+- [Woodland Cemetery](https://manamap.seanmacrae.com/viz/index.html?cards=Woodland+Cemetery)
+- [Fell the Profane](https://manamap.seanmacrae.com/viz/index.html?cards=Fell+the+Profane): the back face is a land.
+
+## Numbers
+
+<!-- ctx:gen numbers -->
+- **The goldfish — one instrument.** It reads 48 of 93 distinct cards (35 DARK, 10 invisible); no blockers, no removal, no opponents. Its figures below are inputs to a study, never the call.
+Goldfish, 10,000 seeded games, measured on v0.1.0 (V1), 2026-12-16. Each group below is the share of games that have DRAWN it by turn six. No blockers and no removal: read board quality with care.
+
+- share of seeded games where the commander was CAST by turn six: **97%**
+- mean turn the commander is first cast: **turn 3.347**
+- EXTRA LAND DROPS — a way to play more than one land a turn off Glarb's top: **43%**
+- LAND RECURSION — lands replayed from the graveyard surveil fills: **50%**
+- PLAY FROM THE TOP — lands (and more) played off the library, Glarb's own job doubled: **33%**
+- LANDFALL PAYOFF — the board the lands turn into: **62%**
+- THE BIG TURN — a mass land return with a landfall payoff out (the gameplan's win): **20%**
+- share of opening sevens the model would keep: **82%**
+- Colour on curve (lands + rocks): U 91%, B 78%, G 78%
+<!-- /ctx:gen numbers -->
+
+The goldfish has no opponents and does not model Glarb's own top-of-library casting. Much of the engine is dark to it. Read these as a floor for the land engine, not a verdict.
+
+## Pilot notes
+
+<!-- ctx:gen record -->
+- No games logged yet (`manamap pilot deck-notes glarb add …`).
+<!-- /ctx:gen record -->
+
+Why Glarb: I have no Sultai deck, and I overwhelmingly own cards in those colours. It sounded fun: look at the top, play lands, cast spells off it.
+
+The brief grew in steps. First lands matter at bracket three. Then "keep Glarb's surveil graveyard angle too". Then "Muldrotha-style recursion too", and I added Spore Frog and Haywire Mite by hand.
+
+On seeing the build I said "it's very similar to meren hmmmmm". So I chose lands plus top-deck as Glarb's identity, apart from Meren. The surveil graveyard now feeds lands, not creatures.
+
+Not yet played. The build plan's engines are candidates until a stack scenario proves them.
+
+## Studies
+
+<!-- ctx:gen studies -->
+- No studies yet — a question to Jarvis opens one (`manamap pilot study glarb new "<question>" [--branch B]`).
+<!-- /ctx:gen studies -->
+
+## Change history
+
+<!-- ctx:gen history -->
+- **v0.1.0 · V1** (2026-12-16) — first list, 100 cards
+<!-- /ctx:gen history -->
+
+The list was built by /build-deck (critic pass on its third iteration). It first carried a Muldrotha-style creature and permanent recursion package. Then I moved it away from Meren on my own call, with these swaps in v0.1.0.
+
+Out: Muldrotha, Six, Plaguecrafter, Spore Frog, Haywire Mite, Whip of Erebos, Dread Return and Reanimate. These pulled the deck toward creature recursion.
+
+In: [Courser of Kruphix](https://manamap.seanmacrae.com/viz/index.html?cards=Courser+of+Kruphix), [Augur of Autumn](https://manamap.seanmacrae.com/viz/index.html?cards=Augur+of+Autumn), [Case of the Locked Hothouse](https://manamap.seanmacrae.com/viz/index.html?cards=Case+of+the+Locked+Hothouse), [Splendid Reclamation](https://manamap.seanmacrae.com/viz/index.html?cards=Splendid+Reclamation), [World Shaper](https://manamap.seanmacrae.com/viz/index.html?cards=World+Shaper), [Urban Evolution](https://manamap.seanmacrae.com/viz/index.html?cards=Urban+Evolution), [Zendikar's Roil](https://manamap.seanmacrae.com/viz/index.html?cards=Zendikar%27s+Roil) and [Spark Double](https://manamap.seanmacrae.com/viz/index.html?cards=Spark+Double). These push lands and the top of the library.
+
+## Open questions
+
+<!-- ctx:gen queue -->
+- **Q068** inbox — Black and green are each one source under the cited guideline for their double-pip spells. Would a mana pass fix that without hurting the land engine?
+- **Q069** inbox — Blue is one source short for [Arcane Denial](https://manamap.seanmacrae.com/viz/index.html?cards=Arcane+Denial). Does it stay, or does a land change fix blue?
+- **Q070** inbox — Removal went thin after the swaps. Is it enough at a real table?
+- **Q071** inbox — [Conduit of Worlds](https://manamap.seanmacrae.com/viz/index.html?cards=Conduit+of+Worlds) needs no other spell cast that turn, which fights casting off Glarb's top. Does it earn its slot?
+- **Q072** inbox — The build plan's engines are candidates. Needs stack scenarios, for example [Retreat to Coralhelm](https://manamap.seanmacrae.com/viz/index.html?cards=Retreat+to+Coralhelm) untapping Glarb for repeated surveil.
+- **Q073** inbox — The goldfish leaves much of the deck dark and does not model Glarb's top-of-library casting. Does the model need teaching before a land or engine swap is judged on it?
+- **Q074** inbox — The deck has never been played. First games should show whether the big land turn arrives, and whether the surveil yard fills fast enough.
+<!-- /ctx:gen queue -->
+
+- Black and green are each one source under the cited guideline for their double-pip spells. Would a mana pass fix that without hurting the land engine?
+- Blue is one source short for [Arcane Denial](https://manamap.seanmacrae.com/viz/index.html?cards=Arcane+Denial). Does it stay, or does a land change fix blue?
+- Removal went thin after the swaps. Is it enough at a real table?
+- [Conduit of Worlds](https://manamap.seanmacrae.com/viz/index.html?cards=Conduit+of+Worlds) needs no other spell cast that turn, which fights casting off Glarb's top. Does it earn its slot?
+- The build plan's engines are candidates. Needs stack scenarios, for example [Retreat to Coralhelm](https://manamap.seanmacrae.com/viz/index.html?cards=Retreat+to+Coralhelm) untapping Glarb for repeated surveil.
+- The goldfish leaves much of the deck dark and does not model Glarb's top-of-library casting. Does the model need teaching before a land or engine swap is judged on it?
+- The deck has never been played. First games should show whether the big land turn arrives, and whether the surveil yard fills fast enough.
+
+## Context changelog
+
+- 2026-12-16 · scaffolded by `manamap pilot context`
+- 2026-12-16 · Keeper · seed: v0.1.0, lands + top-deck, apart from Meren
