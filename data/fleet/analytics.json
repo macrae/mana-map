@@ -554,15 +554,15 @@
    },
    "glarb": {
     "1": 0.0,
-    "10": 0.833,
+    "10": 0.935,
     "2": 0.0,
     "3": 0.0,
     "4": 0.0,
-    "5": 0.0,
-    "6": 0.003,
-    "7": 0.058,
-    "8": 0.286,
-    "9": 0.603
+    "5": 0.001,
+    "6": 0.01,
+    "7": 0.098,
+    "8": 0.396,
+    "9": 0.778
    },
    "goblin-storm": {
     "1": 0.0,
@@ -688,15 +688,15 @@
    },
    "glarb": {
     "1": 1.0,
-    "10": 0.422,
+    "10": 0.946,
     "2": 0.999,
-    "3": 0.918,
-    "4": 0.79,
-    "5": 0.658,
-    "6": 0.554,
-    "7": 0.475,
-    "8": 0.438,
-    "9": 0.427
+    "3": 0.933,
+    "4": 0.9,
+    "5": 0.886,
+    "6": 0.89,
+    "7": 0.893,
+    "8": 0.906,
+    "9": 0.928
    },
    "goblin-storm": {
     "1": 0.999,
@@ -822,15 +822,15 @@
    },
    "glarb": {
     "1": 1.0,
-    "10": 8.267,
+    "10": 19.333,
     "2": 2.236,
-    "3": 3.431,
-    "4": 4.325,
-    "5": 5.3,
-    "6": 6.043,
-    "7": 6.647,
-    "8": 7.193,
-    "9": 7.729
+    "3": 3.444,
+    "4": 4.481,
+    "5": 5.828,
+    "6": 7.299,
+    "7": 9.135,
+    "8": 11.561,
+    "9": 14.871
    },
    "goblin-storm": {
     "1": 0.999,
@@ -2007,38 +2007,38 @@
     "kill_by_turn_10": {
      "basis": "Wilson 95% from k = rate·n at n = 10000",
      "ci95": [
-      0.8256,
-      0.8402
+      0.93,
+      0.9397
      ],
      "decklist_sha256": "d1cce508497859302cee78a96a9152a08feaf33448c8541935e725c126c29880",
      "n": 10000,
      "source": "benchmark.json#metrics.speed.kill_by_turn_10",
      "stale": false,
-     "value": 0.833
+     "value": 0.935
     },
     "kill_by_turn_6": {
      "basis": "Wilson 95% from k = rate·n at n = 10000",
      "ci95": [
-      0.0021,
-      0.0043
+      0.0082,
+      0.0121
      ],
      "decklist_sha256": "d1cce508497859302cee78a96a9152a08feaf33448c8541935e725c126c29880",
      "n": 10000,
      "source": "benchmark.json#metrics.speed.kill_by_turn_6",
      "stale": false,
-     "value": 0.003
+     "value": 0.01
     },
     "kill_by_turn_8": {
      "basis": "Wilson 95% from k = rate·n at n = 10000",
      "ci95": [
-      0.2772,
-      0.2949
+      0.3865,
+      0.4056
      ],
      "decklist_sha256": "d1cce508497859302cee78a96a9152a08feaf33448c8541935e725c126c29880",
      "n": 10000,
      "source": "benchmark.json#metrics.speed.kill_by_turn_8",
      "stale": false,
-     "value": 0.286
+     "value": 0.396
     },
     "mana_at_turn_five": {
      "basis": "a mean; no interval is stored",
@@ -2046,14 +2046,14 @@
      "n": 10000,
      "source": "benchmark.json#metrics.mana_screw.mana_at_turn_five",
      "stale": false,
-     "value": 5.3
+     "value": 5.828
     },
     "mana_stdev_turn_five": {
      "decklist_sha256": "d1cce508497859302cee78a96a9152a08feaf33448c8541935e725c126c29880",
      "n": 10000,
      "source": "benchmark.json#metrics.consistency.mana_stdev_turn_five",
      "stale": false,
-     "value": 1.312
+     "value": 1.4676
     },
     "median_kill_turn": {
      "decklist_sha256": "d1cce508497859302cee78a96a9152a08feaf33448c8541935e725c126c29880",
@@ -2065,14 +2065,14 @@
     "missed_land_drop_rate": {
      "basis": "a per-turn rate over turns 2-6; Wilson from k = rate·n at n = 10000 is an approximation",
      "ci95": [
-      0.2082,
-      0.2244
+      0.0733,
+      0.0838
      ],
      "decklist_sha256": "d1cce508497859302cee78a96a9152a08feaf33448c8541935e725c126c29880",
      "n": 10000,
      "source": "benchmark.json#metrics.mana_screw.missed_land_drop_rate",
      "stale": false,
-     "value": 0.2162
+     "value": 0.0784
     },
     "mulligan_rate": {
      "basis": "Wilson 95% from k = rate·n at n = 10000",
@@ -2089,14 +2089,14 @@
     "never_kills_rate": {
      "basis": "Wilson 95% from k = rate·n at n = 10000",
      "ci95": [
-      0.1608,
-      0.1755
+      0.0603,
+      0.07
      ],
      "decklist_sha256": "d1cce508497859302cee78a96a9152a08feaf33448c8541935e725c126c29880",
      "n": 10000,
      "source": "benchmark.json#metrics.speed.never_kills_rate",
      "stale": false,
-     "value": 0.168
+     "value": 0.065
     }
    },
    "bracket": {
@@ -2109,8 +2109,40 @@
    },
    "decklist_sha256": "d1cce508497859302cee78a96a9152a08feaf33448c8541935e725c126c29880",
    "diagnostic": {
-    "absent_because": "no diagnostic.json — bootstrapped on sleeved decks by `regen`",
-    "source": "diagnostic.json"
+    "harness_version": 2,
+    "missed_land_drop_by_five": {
+     "ci95": [
+      0.2003,
+      0.2162
+     ],
+     "decklist_sha256": "d1cce508497859302cee78a96a9152a08feaf33448c8541935e725c126c29880",
+     "n": 10000,
+     "source": "diagnostic.json#mana.missed_land_drop_by_five",
+     "stale": false,
+     "value": 0.2081
+    },
+    "mulliganed": {
+     "ci95": [
+      0.1782,
+      0.1934
+     ],
+     "decklist_sha256": "d1cce508497859302cee78a96a9152a08feaf33448c8541935e725c126c29880",
+     "n": 10000,
+     "source": "diagnostic.json#mana.mulliganed",
+     "stale": false,
+     "value": 0.1857
+    },
+    "stall_two_in_a_row": {
+     "ci95": [
+      0.065,
+      0.075
+     ],
+     "decklist_sha256": "d1cce508497859302cee78a96a9152a08feaf33448c8541935e725c126c29880",
+     "n": 10000,
+     "source": "diagnostic.json#stall.two_in_a_row",
+     "stale": false,
+     "value": 0.0698
+    }
    },
    "dti": {
     "absent_because": "no deckcheck.json — scan on DeckCheck, then `deckcheck <slug> --write`",
@@ -2120,10 +2152,14 @@
    "lifecycle": null,
    "member": false,
    "own_goldfish": {
-    "commander_cast_by_turn_6_rate": 0.969,
+    "commander_cast_by_turn_6_rate": 0.975,
     "comparable": false,
-    "declared_flags": {},
-    "model_version": "5be2b4d5b499",
+    "declared_flags": {
+     "model_combat": true,
+     "model_draw": true,
+     "model_lands": true
+    },
+    "model_version": "ff224b0b4a82",
     "why_not": "measured under the deck's own opt-in channels; see benchmark for the uniform figures"
    },
    "placements": {},
@@ -6134,7 +6170,7 @@
    "elves": null,
    "emiel-blink": "ac1f8a6f777f",
    "gishath": "d24d4a0dd03b",
-   "glarb": "5be2b4d5b499",
+   "glarb": "ff224b0b4a82",
    "goblin-storm": "d24d4a0dd03b",
    "hapatra": "9ea49ecb247d",
    "heliod": "5be2b4d5b499",
