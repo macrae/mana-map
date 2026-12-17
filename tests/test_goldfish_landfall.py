@@ -69,3 +69,53 @@ def test_a_gate_on_lands_by_turn_is_answered():
     assert all(r["gate_declared"] == 0 for r in rows)     # one land a turn never reaches five by T4
     mark_declared_gate(rows, {"all": [{"series": "lands_by_turn", "turn": 4, "min": 3}]}, [])
     assert {r["gate_declared"] for r in rows} == {0, 1}
+
+
+# ── PLAY FROM THE TOP (2026-12-17, slice 2) ──
+
+COURSER = "Play with the top card of your library revealed. You may play lands from the top of your library."
+GLARB = ("Deathtouch\nYou may look at the top card of your library any time.\nYou may play lands and cast "
+         "spells with mana value 4 or greater from the top of your library.\n{T}: Surveil 2.")
+CASE = ("You may play an additional land on each of your turns.\nTo solve — You control seven or more "
+        "lands. (If unsolved, solve at the beginning of your end step.)\nSolved — You may look at the top "
+        "card of your library any time, and you may play lands and cast creature and enchantment spells "
+        "from the top of your library.")
+RANGERS = ("First strike\nYou may look at the top card of your library any time.\nAs long as an opponent "
+           "controls more lands than you, you may play lands from the top of your library.")
+
+
+def test_what_may_be_played_off_the_top_is_read_from_the_card():
+    from manamap.pilot.goldfish_profiles import top_play_profile
+    assert top_play_profile(COURSER) == {"cast": None, "solve_lands": None}
+    assert top_play_profile(GLARB) == {"cast": {"min_mv": 4}, "solve_lands": None}
+    assert top_play_profile(CASE) == {"cast": {"types": ["Creature", "Enchantment"]}, "solve_lands": 7}
+    assert top_play_profile(RANGERS) is None          # a condition the model does not track
+    assert top_play_profile("Draw a card.") is None
+
+
+def test_a_land_off_the_top_puts_more_lands_down():
+    forest = card("Forest", "Basic Land — Forest", quantity=33)
+    blank = games(deck([forest], [card("Centaur", "Creature — Centaur", cmc=1, quantity=12)]))
+    top = games(deck([forest], [card("Centaur", "Creature — Centaur", cmc=1, quantity=12, oracle=COURSER)]))
+    mean = lambda gs: sum(g["lands_by_turn"][7] for g in gs) / len(gs)
+    assert all(g["lands_from_top"] == 0 for g in blank)
+    assert sum(g["lands_from_top"] > 0 for g in top) > len(top) // 2
+    assert mean(top) > mean(blank) + 0.3, (mean(top), mean(blank))
+
+
+def test_the_commander_casts_a_four_drop_off_the_top():
+    from manamap.pilot.goldfish_profiles import top_play_profile
+    doc = deck([card("Forest", "Basic Land — Forest", quantity=38)],
+               [card("Wurm", "Creature — Wurm", cmc=4, quantity=30)])
+    library, commanders = build_library(doc)
+
+    def run(tp):
+        rng = random.Random(5)
+        return [simulate_once(rng, library, 3, [], 8, commander_top_play=tp) for _ in range(200)]
+    off, on = run(None), run(top_play_profile(GLARB))
+    assert all(g["casts_from_top"] == 0 and g["lands_from_top"] == 0 for g in off)
+    assert sum(g["casts_from_top"] > 0 for g in on) > len(on) // 2
+    assert sum(g["lands_from_top"] > 0 for g in on) > len(on) // 2
+    # Cards the library gave are counted as cards gained.
+    gained = lambda gs: sum(g["cards_gained_by_turn"][-1] for g in gs)
+    assert gained(on) > gained(off)

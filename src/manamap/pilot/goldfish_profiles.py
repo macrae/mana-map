@@ -5681,6 +5681,50 @@ _FREE_WITH_COMMANDER_RE = re.compile(
     r"if you control a commander, you may cast this spell without paying its mana cost", re.I)
 
 
+#: PLAY FROM THE TOP (2026-12-17, Glarb): "You may play lands from the top of your library"
+#: (Courser of Kruphix, Oracle of Mul Daya, Augur of Autumn), with what may also be CAST from
+#: there: Glarb's "spells with mana value 4 or greater", a solved Case's "creature and
+#: enchantment spells". Augur's coven half is a condition the model does not track: lands only.
+_TOP_PLAY_RE = re.compile(r"you may play lands(?: and cast (?P<what>[^.]*?))? from the top of your library",
+                          re.IGNORECASE)
+_TOP_MV_RE = re.compile(r"spells with mana value (\d+) or greater", re.IGNORECASE)
+_SOLVE_LANDS_RE = re.compile(r"to solve\s*[\u2014-]\s*you control (\w+) or more lands", re.IGNORECASE)
+
+
+def top_play_profile(text):
+    """`{"cast", "solve_lands"}` for a card that lets lands be played off the top, else None.
+    `cast` is None (lands only), `{"min_mv": N}` or `{"types": [...]}`; `solve_lands` is the
+    land count a Case is solved at (its play-from-the-top half is the solved one), else None."""
+    m = _TOP_PLAY_RE.search(text or "")
+    if not m:
+        return None
+    # A CONDITION THE MODEL DOES NOT TRACK refuses the read (None, a floor): "As long as …"
+    # (Verge Rangers, The Reality Chip), "Until end of turn" (The Belligerent's attack), a Case
+    # solved by something other than a land count (Lost Witness), and a ban on the hand
+    # (Experimental Frenzy).
+    sentence = text[text.rfind(".", 0, m.start()) + 1:m.start()].lower()
+    if "as long as" in sentence or "until end of turn" in sentence \
+            or re.search(r"can't play lands or cast spells from your hand", text, re.IGNORECASE):
+        return None
+    if re.search(r"to solve", text[:m.start()], re.IGNORECASE) and not _SOLVE_LANDS_RE.search(text[:m.start()]):
+        return None
+    cast = None
+    what = m.group("what") or ""
+    mv = _TOP_MV_RE.search(what)
+    if mv:
+        cast = {"min_mv": int(mv.group(1))}
+    elif what:
+        types = [t for t in ("Creature", "Enchantment", "Artifact", "Instant", "Sorcery", "Planeswalker")
+                 if t.lower() in what.lower()]
+        cast = {"types": types} if types else None
+    solve = _SOLVE_LANDS_RE.search(text[:m.start()])
+    n = None
+    if solve:
+        w = solve.group(1).lower()
+        n = _NUMBER_WORDS.get(w) or (int(w) if w.isdigit() else None)
+    return {"cast": cast, "solve_lands": n}
+
+
 def engine_profile(card):
     """What this card does on a cast, an equip, an upkeep or an activation. See above."""
     text = _REMINDER_RE.sub(" ", card.get("oracle_text", "") or "")
@@ -5716,7 +5760,10 @@ def engine_profile(card):
            "cast_power_discover": None, "upkeep_reveal_cast": False,
            # Prepared (2026-12-09): the Raise Dead copy's cost, when the creature enters prepared
            # and its spell returns a creature card from the graveyard to hand; else None.
-           "prepared_regrow": None}
+           "prepared_regrow": None,
+           # Glarb, Courser, Oracle, Augur, a solved Case: lands (and some spells) off the top.
+           "top_play": None}
+    out["top_play"] = top_play_profile(text)
     _wp = _WARP_RE.search(text)
     if _wp and "Creature" in tl:
         out["warp"] = {"cost": _activation_mana(_wp.group(1)), "pips": cast_pips(_wp.group(1))}

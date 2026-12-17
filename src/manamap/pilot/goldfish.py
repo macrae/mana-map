@@ -1728,6 +1728,8 @@ def run(slug, iterations=None, seed=None, max_turn=None,
     commander_grants_lifelink_to = (
         drain_profile(commanders[0])["grants_lifelink_to"] if commanders else None)
     commander_event = event_payoffs(commanders[0]) if commanders else None
+    # GLARB (2026-12-17): lands, and spells of mana value 4 or greater, off the top while he is out.
+    commander_top_play = engine_profile(commanders[0])["top_play"] if commanders else None
     commander_damage = ({"bonus": damage_bonus(commanders[0]),
                          "source": damage_source(commanders[0])} if commanders else None)
     # THE SECOND COMMANDER OF A PARTNER PAIR, as its own bundle. Everything
@@ -1982,6 +1984,7 @@ def run(slug, iterations=None, seed=None, max_turn=None,
             rng = random.Random(f"{seed}:{i}")
             results.append(
                 simulate_once(rng, library, commander_cmc, targets, max_turn,
+                              commander_top_play=commander_top_play,
                               commander_combat=commander_combat,
                               commander_grants_lifelink_to=commander_grants_lifelink_to,
                               commander_animate=commander_animate,

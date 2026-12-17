@@ -180,7 +180,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                   tutor_first=(),
                   commander_recursion=None, combo_lines=None, model_approach=False,
                   track_dragon_colours=False, castable_watch=None,
-                  commander_flash_discount=None, stress=()):
+                  commander_flash_discount=None, stress=(), commander_top_play=None):
     """One goldfish iteration. Returns a per-iteration result dict.
 
     `stress` is the scripted hits this game takes (`goldfish_targets.json`'s `stress`,
@@ -601,6 +601,36 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                 rec["now"] = now
 
     permanents_in_play = []       # every classified permanent, for a copy to choose from
+    # PLAY FROM THE TOP (2026-12-17, Glarb): a Case is solved at an end step with its lands out.
+    solved_top = set()
+    lands_from_top = [0]
+    casts_from_top = [0]
+
+    def _top_sources():
+        """Every live "play lands [and cast ...] from the top of your library" here: the
+        commander's while it is on the battlefield, each permanent's (a Case once solved)."""
+        srcs = [commander_top_play] if commander_top_play and commander_turn is not None else []
+        for _p in permanents_in_play:
+            _tp = _p["engine"].get("top_play")
+            if _tp and (not _tp["solve_lands"] or id(_p) in solved_top):
+                srcs.append(_tp)
+        return srcs
+
+    def _top_castable(card):
+        """May the top card be CAST from there (Glarb: mana value 4 or greater; a solved Case:
+        a creature or an enchantment)?"""
+        if card["is_land"]:
+            return False
+        for _tp in _top_sources():
+            _c = _tp["cast"]
+            if not _c:
+                continue
+            if _c.get("min_mv") is not None and card["cmc"] >= _c["min_mv"]:
+                return True
+            if _c.get("types") and any(t in (card.get("type_line") or "").split("//")[0]
+                                       for t in _c["types"]):
+                return True
+        return False
     cast_engines = []             # Typhoon, Shu Yun, Jeskai Ascendancy, Artist's Talent
     draw_pumps = []               # Knowledge Is Power: +X/+X, X = cards drawn this turn
     equip_haste_costs = []        # Lightning Greaves: haste for the creature that needs it
@@ -1759,11 +1789,18 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
         # ONE LAND A TURN, PLUS ONE PER EXTRA LAND DROP (Wayward Swordtooth, 2026-11-27).
         _played_a_land = False
         for _drop in range(1 + extra_land_drops[0]):
-            land_index = next((i for i, c in enumerate(hand) if c["is_land"]), None)
-            if land_index is None:
-                break
+            # A LAND OFF THE TOP FIRST (2026-12-17, Glarb, Courser, Oracle, Augur): it is a card
+            # the library gave, and the lands in hand wait for the next drop.
+            if deck and deck[0]["is_land"] and _top_sources():
+                played = deck.pop(0)
+                lands_from_top[0] += 1
+                gained_free += 1
+            else:
+                land_index = next((i for i, c in enumerate(hand) if c["is_land"]), None)
+                if land_index is None:
+                    break
+                played = hand.pop(land_index)
             _played_a_land = True
-            played = hand.pop(land_index)
             lands_in_play += 1
             landfalls_total[0] += 2 if played["experience"]["fetch_landfall"] else 1
             if played.get("creature_wild"):
@@ -6149,11 +6186,46 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                 bodies_cum += 1
                 _to_yard([_sn])
 
+        # A SPELL OFF THE TOP (2026-12-17, Glarb: mana value 4 or greater): the top card joins the
+        # main phase as if in hand; uncast, it goes back on top. Cast, the next top is offered, as
+        # many times as the main phase pays for (each offer is a card the library gave).
+        # Copies of a card are ONE object here, so "is it still in hand?" is a count of that
+        # object before and after the main phase, never an identity test.
+        def _offer_top():
+            if deck and _top_castable(deck[0]):
+                _o = deck.pop(0)
+                hand.insert(0, _o)      # first among equals: the pilot casts the top card first
+                return (_o, sum(1 for c in hand if c is _o))
+            return None
+
+        def _settle_top(offer):
+            nonlocal gained_free
+            if offer is None:
+                return False
+            _o, _n = offer
+            if sum(1 for c in hand if c is _o) >= _n:
+                hand.pop(next(i for i, c in enumerate(hand) if c is _o))
+                deck.insert(0, _o)
+                return False
+            casts_from_top[0] += 1
+            gained_free += 1
+            return True
+
+        _top_offer = _offer_top()
         if _digging() and (model_draw and model_discard):
             _fire_wheels()
         _deploy()
         _fire_wheels()
         _deploy()
+        for _ in range(4):
+            if not _settle_top(_top_offer):
+                break
+            _top_offer = _offer_top()
+            if _top_offer is None:
+                break
+            _deploy()
+        else:
+            _settle_top(_top_offer)
 
 
         # ── X SPELLS: the mana sink, cast LAST with whatever is left ─────
@@ -6710,6 +6782,10 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
         landfall_peak_by_turn.append(max(_lf_this, landfall_peak_by_turn[-1] if landfall_peak_by_turn else 0))
         landfalls_by_turn.append(landfalls_total[0])
         lands_by_turn.append(lands_in_play)
+        for _p in permanents_in_play:      # A CASE IS SOLVED at our end step, its lands out
+            _tp = _p["engine"].get("top_play")
+            if _tp and _tp["solve_lands"] and lands_in_play >= _tp["solve_lands"]:
+                solved_top.add(id(_p))
         held = [c for c in hand if c["name"] in interaction_names]
         interaction_in_hand_by_turn.append(bool(held))
         # "IF YOU CONTROL A COMMANDER, YOU MAY CAST THIS SPELL WITHOUT PAYING" (2026-11-04):
@@ -9082,6 +9158,8 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
         "artifact_sacs_by_turn": artifact_sacs_by_turn,
         "bodies_by_turn": bodies_by_turn,
         "lands_by_turn": lands_by_turn,
+        "lands_from_top": lands_from_top[0],
+        "casts_from_top": casts_from_top[0],
         "landfalls_by_turn": landfalls_by_turn,
         "landfall_peak_by_turn": landfall_peak_by_turn,
         "drawn_extra_by_turn": drawn_extra_by_turn,
