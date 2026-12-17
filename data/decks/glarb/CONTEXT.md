@@ -1,10 +1,10 @@
 # Glarb, Calamity's Augur — Deck Context
 
-<!-- ctx:written-for version=v0.1.0 sha=a34195ed1131 at=2026-12-16 -->
+<!-- ctx:written-for version=v0.1.1 sha=d1cce5084978 at=2026-12-16 -->
 
 <!-- ctx:gen summary -->
 - **Commander:** [Glarb, Calamity's Augur](https://manamap.seanmacrae.com/viz/index.html?cards=Glarb%2C+Calamity%27s+Augur)
-- **Version:** VNone + uncommitted edits · **status:** on the bench (dev)
+- **Version:** v0.1.1 (V2) · **status:** on the bench (dev)
 - **Colours:** UBG · **lands:** 37 · **bracket floor:** 3 (Clash)
 - **Combos:** not computed (`manamap pilot deck-combos glarb --write`)
 - **Links:** [deck page](https://manamap.seanmacrae.com/viz/deck.html?deck=glarb) · [on the map](https://manamap.seanmacrae.com/viz/index.html?deck=glarb)
@@ -22,7 +22,7 @@ Early, the deck ramps and finds the commander. [Glarb, Calamity's Augur](https:/
 
 Then the top of the library becomes a second hand. [Courser of Kruphix](https://manamap.seanmacrae.com/viz/index.html?cards=Courser+of+Kruphix) and [Augur of Autumn](https://manamap.seanmacrae.com/viz/index.html?cards=Augur+of+Autumn) do Glarb's land job when he is gone. [Sensei's Divining Top](https://manamap.seanmacrae.com/viz/index.html?cards=Sensei%27s+Divining+Top) and [Scroll Rack](https://manamap.seanmacrae.com/viz/index.html?cards=Scroll+Rack) set up what I am about to play, and the surveil lands and [Doom Whisperer](https://manamap.seanmacrae.com/viz/index.html?cards=Doom+Whisperer) fill the yard with lands on purpose.
 
-Extra land drops ([Azusa, Lost but Seeking](https://manamap.seanmacrae.com/viz/index.html?cards=Azusa%2C+Lost+but+Seeking), [Exploration](https://manamap.seanmacrae.com/viz/index.html?cards=Exploration), [Oracle of Mul Daya](https://manamap.seanmacrae.com/viz/index.html?cards=Oracle+of+Mul+Daya), [Dryad of the Ilysian Grove](https://manamap.seanmacrae.com/viz/index.html?cards=Dryad+of+the+Ilysian+Grove)) pair with landfall payoffs. [Tatyova, Benthic Druid](https://manamap.seanmacrae.com/viz/index.html?cards=Tatyova%2C+Benthic+Druid) draws, [Rampaging Baloths](https://manamap.seanmacrae.com/viz/index.html?cards=Rampaging+Baloths) and [Zendikar's Roil](https://manamap.seanmacrae.com/viz/index.html?cards=Zendikar%27s+Roil) make bodies, [Ob Nixilis, the Fallen](https://manamap.seanmacrae.com/viz/index.html?cards=Ob+Nixilis%2C+the+Fallen) drains, [Avenger of Zendikar](https://manamap.seanmacrae.com/viz/index.html?cards=Avenger+of+Zendikar) swarms.
+Extra land drops ([Azusa, Lost but Seeking](https://manamap.seanmacrae.com/viz/index.html?cards=Azusa%2C+Lost+but+Seeking), [Exploration](https://manamap.seanmacrae.com/viz/index.html?cards=Exploration), [Oracle of Mul Daya](https://manamap.seanmacrae.com/viz/index.html?cards=Oracle+of+Mul+Daya), [Dryad of the Ilysian Grove](https://manamap.seanmacrae.com/viz/index.html?cards=Dryad+of+the+Ilysian+Grove), [Prismatic Undercurrents](https://manamap.seanmacrae.com/viz/index.html?cards=Prismatic+Undercurrents)) pair with landfall payoffs. [Tatyova, Benthic Druid](https://manamap.seanmacrae.com/viz/index.html?cards=Tatyova%2C+Benthic+Druid) draws, [Rampaging Baloths](https://manamap.seanmacrae.com/viz/index.html?cards=Rampaging+Baloths) and [Zendikar's Roil](https://manamap.seanmacrae.com/viz/index.html?cards=Zendikar%27s+Roil) make bodies, [Ob Nixilis, the Fallen](https://manamap.seanmacrae.com/viz/index.html?cards=Ob+Nixilis%2C+the+Fallen) drains, [Avenger of Zendikar](https://manamap.seanmacrae.com/viz/index.html?cards=Avenger+of+Zendikar) swarms.
 
 The yard is a land engine. [Crucible of Worlds](https://manamap.seanmacrae.com/viz/index.html?cards=Crucible+of+Worlds), [Ramunap Excavator](https://manamap.seanmacrae.com/viz/index.html?cards=Ramunap+Excavator), [Ancient Greenwarden](https://manamap.seanmacrae.com/viz/index.html?cards=Ancient+Greenwarden) and [Icetill Explorer](https://manamap.seanmacrae.com/viz/index.html?cards=Icetill+Explorer) replay lands from it. [Life from the Loam](https://manamap.seanmacrae.com/viz/index.html?cards=Life+from+the+Loam) returns them to hand. The big turn is [Splendid Reclamation](https://manamap.seanmacrae.com/viz/index.html?cards=Splendid+Reclamation) or [World Shaper](https://manamap.seanmacrae.com/viz/index.html?cards=World+Shaper) with a payoff out. [Field of the Dead](https://manamap.seanmacrae.com/viz/index.html?cards=Field+of+the+Dead) is the slower alternate finish.
 
@@ -54,12 +54,12 @@ Removal and wipes keep it alive while that builds. The deck has never been playe
 - [Aesi, Tyrant of Gyre Strait](https://manamap.seanmacrae.com/viz/index.html?cards=Aesi%2C+Tyrant+of+Gyre+Strait)
 - [Urban Evolution](https://manamap.seanmacrae.com/viz/index.html?cards=Urban+Evolution)
 - [Icetill Explorer](https://manamap.seanmacrae.com/viz/index.html?cards=Icetill+Explorer)
+- [Prismatic Undercurrents](https://manamap.seanmacrae.com/viz/index.html?cards=Prismatic+Undercurrents): a four-mana enchantment you can cast off the top. It fetches basics to hand, one per colour among your permanents, and lets you play an extra land every turn. It also fixes.
 
 ### replay lands from the graveyard
 - [Crucible of Worlds](https://manamap.seanmacrae.com/viz/index.html?cards=Crucible+of+Worlds)
 - [Ramunap Excavator](https://manamap.seanmacrae.com/viz/index.html?cards=Ramunap+Excavator)
 - [Ancient Greenwarden](https://manamap.seanmacrae.com/viz/index.html?cards=Ancient+Greenwarden)
-- [Conduit of Worlds](https://manamap.seanmacrae.com/viz/index.html?cards=Conduit+of+Worlds): also casts a permanent from the yard, but only if no other spell was cast that turn, which fights casting off Glarb's top.
 - [Titania, Protector of Argoth](https://manamap.seanmacrae.com/viz/index.html?cards=Titania%2C+Protector+of+Argoth)
 - [Life from the Loam](https://manamap.seanmacrae.com/viz/index.html?cards=Life+from+the+Loam)
 - [Eternal Witness](https://manamap.seanmacrae.com/viz/index.html?cards=Eternal+Witness)
@@ -155,7 +155,7 @@ Fetches thin the deck and feed the yard. Surveil lands ([Hedge Maze](https://man
 
 <!-- ctx:gen numbers -->
 - **The goldfish — one instrument.** It reads 49 of 93 distinct cards (35 DARK, 9 invisible); no blockers, no removal, no opponents. Its figures below are inputs to a study, never the call.
-Goldfish, 10,000 seeded games, measured on the working list (uncommitted). Each group below is the share of games that have DRAWN it by turn six. No blockers and no removal: read board quality with care.
+Goldfish, 10,000 seeded games, measured on v0.1.1 (V2), 2026-12-16. Each group below is the share of games that have DRAWN it by turn six. No blockers and no removal: read board quality with care.
 
 - share of seeded games where the commander was CAST by turn six: **97%**
 - mean turn the commander is first cast: **turn 3.348**
@@ -193,6 +193,7 @@ Not yet played. The build plan's engines are candidates until a stack scenario p
 ## Change history
 
 <!-- ctx:gen history -->
+- **v0.1.1 · V2** (2026-12-16) — in: Prismatic Undercurrents; out: Conduit of Worlds
 - **v0.1.0 · V1** (2026-12-16) — first list, 100 cards
 <!-- /ctx:gen history -->
 
@@ -202,19 +203,19 @@ Out: Muldrotha, Six, Plaguecrafter, Spore Frog, Haywire Mite, Whip of Erebos, Dr
 
 In: [Courser of Kruphix](https://manamap.seanmacrae.com/viz/index.html?cards=Courser+of+Kruphix), [Augur of Autumn](https://manamap.seanmacrae.com/viz/index.html?cards=Augur+of+Autumn), [Case of the Locked Hothouse](https://manamap.seanmacrae.com/viz/index.html?cards=Case+of+the+Locked+Hothouse), [Splendid Reclamation](https://manamap.seanmacrae.com/viz/index.html?cards=Splendid+Reclamation), [World Shaper](https://manamap.seanmacrae.com/viz/index.html?cards=World+Shaper), [Urban Evolution](https://manamap.seanmacrae.com/viz/index.html?cards=Urban+Evolution), [Zendikar's Roil](https://manamap.seanmacrae.com/viz/index.html?cards=Zendikar%27s+Roil) and [Spark Double](https://manamap.seanmacrae.com/viz/index.html?cards=Spark+Double). These push lands and the top of the library.
 
+v0.1.1: out Conduit of Worlds, in [Prismatic Undercurrents](https://manamap.seanmacrae.com/viz/index.html?cards=Prismatic+Undercurrents), on my word after study 001. Conduit's land-from-the-yard static was a third copy of Crucible and Ramunap, and its tap ability needed a turn with no spell cast, which fights casting off Glarb's top. Prismatic Undercurrents is castable off the top and adds the extra land drop the deck wants. I also looked at the mana and at removal and changed nothing. The best fixing swaps trade a couple of points of black and green for blue. Study 001's count of the spot removal, sweepers, lands and the counter called it enough until games say otherwise.
+
 ## Open questions
 
 <!-- ctx:gen queue -->
 - **Q078** inbox — Arcane Denial is the one blue-pip-sensitive card with blue at 20 sources: does it stay, or does a counter that needs no early U (or none) fit Glarb better?
+- **Q079** inbox — [Arcane Denial](https://manamap.seanmacrae.com/viz/index.html?cards=Arcane+Denial) is the one card here that is sensitive to early blue. Does it stay, or does a counter that needs no early blue fit better? (Q078)
 - **Q075** decided — On the lands-only on-curve reading (mana-analysis now: B 72%, G 74%, U 88%), the 37-land list can lift black and green on-curve by swapping the fixing-only tapped lands for untapped on-colour duals, with the count held at 37 (never below 35) and the engine/utility lands (Bojuka Bog, Boseiju, Otawara, Field of the Dead, Hedge Maze, Undercity Sewers, Undergrowth Stadium) left in place. The 36-source target is dropped as unreachable at 37 lands. → _refuted: No swap: the best fixing-only swaps (Hinterland Harbor to Bayou, Watery Grave to Nurturing Peatland, 37 lands held) lift lands-only on-curve B 72 to 74 and G 74 to 76 but cost blue 88 to 85; a same-colour swap (Overgrown Tomb or Woodland Cemetery to Bayou) moves nothing. The two counts differ because mana-fit adds Birds, Lotus Cobra and Fell the Profane as sources (B28/G28), not fetch counting; the verdict reads mana-analysis' lands-only figure. The tapped utility lands (Bog, Hedge Maze, Undercity Sewers, Undergrowth Stadium, Underground Mortuary, Field of the Dead) stay._
 - **Q076** decided — The six spot removal spells (Assassin's Trophy, Beast Within, Deadly Rollick, Fell the Profane, Infernal Grasp, Snuff Out) plus two sweepers (Damnation, Toxic Deluge), eight in all, are within ordinary Sultai lands counts, so no add is warranted before games are played. → _supported: No add: six spot plus two wipes meets the companion's floor (Walser 'at least 8-10 removal spells', Hinds' observed 7-15, wipes 'one or two max'; strategy:deckbuilding.interaction-suite), and breadth is covered: creature, artifact, enchantment and land (Trophy, Beast Within, Reclamation Sage, Boseiju), graveyard (Bojuka Bog), a counter (Arcane Denial), about 10-11 answers in all. deck-facts' 7 is the six plus Reclamation Sage (inferred; Boseiju is a land). If games show the deck behind, the one add is a cheap instant (Go for the Throat or Putrefy) over Scroll Rack, not a third wipe; not a clear upgrade now._
 - **Q077** decided — Conduit of Worlds's static (play lands from the graveyard) duplicates Crucible of Worlds and Ramunap Excavator, so it earns its slot only through its tap ability, which recasts a nonland permanent from the graveyard once a turn at sorcery speed and locks out further spells that turn. → _supported: Conduit's static is the third copy of Crucible/Ramunap's, so it must earn its slot on the tap ability, and here that ability fights the deck: it needs a turn with no spell cast, while Glarb's turns cast MV4+ spells off the top; its likely targets are cheap ramp (Sakura-Tribe Elder, Wayfarer's Bauble) and engine creatures, the Muldrotha-style recast the pilot cut from Glarb on 2026-12-16 to keep it apart from Meren. Prismatic Undercurrents (MV4, castable off the top) is the better card for the slot: basics to hand on entry and an extra land drop every turn, the axis that arrives by turn 6 in only 43% of goldfish games._
 <!-- /ctx:gen queue -->
 
-- Black and green are each one source under the cited guideline for their double-pip spells. Would a mana pass fix that without hurting the land engine?
-- Blue is one source short for [Arcane Denial](https://manamap.seanmacrae.com/viz/index.html?cards=Arcane+Denial). Does it stay, or does a land change fix blue?
-- Removal went thin after the swaps. Is it enough at a real table?
-- [Conduit of Worlds](https://manamap.seanmacrae.com/viz/index.html?cards=Conduit+of+Worlds) needs no other spell cast that turn, which fights casting off Glarb's top. Does it earn its slot?
+- [Arcane Denial](https://manamap.seanmacrae.com/viz/index.html?cards=Arcane+Denial) is the one card here that is sensitive to early blue. Does it stay, or does a counter that needs no early blue fit better? (Q078)
 - The build plan's engines are candidates. Needs stack scenarios, for example [Retreat to Coralhelm](https://manamap.seanmacrae.com/viz/index.html?cards=Retreat+to+Coralhelm) untapping Glarb for repeated surveil.
 - The goldfish leaves much of the deck dark and does not model Glarb's top-of-library casting. Does the model need teaching before a land or engine swap is judged on it?
 - The deck has never been played. First games should show whether the big land turn arrives, and whether the surveil yard fills fast enough.
@@ -222,4 +223,4 @@ In: [Courser of Kruphix](https://manamap.seanmacrae.com/viz/index.html?cards=Cou
 ## Context changelog
 
 - 2026-12-16 · scaffolded by `manamap pilot context`
-- 2026-12-16 · Keeper · seed: v0.1.0, lands + top-deck, apart from Meren
+- 2026-12-16 · Keeper · deck change v0.1.1: Conduit of Worlds -> Prismatic Undercurrents
