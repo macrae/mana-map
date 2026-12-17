@@ -530,3 +530,29 @@ def test_the_report_stamps_the_list_it_read(tmp_path, monkeypatch):
     report = json.loads((base / "bracket_report.json").read_text())
     assert report["decklist_sha256"] == "c" * 64
     assert report["floor"] == 1 and report["slug"] == "scratch"
+
+
+def test_regen_reads_a_deck_over_its_target_and_goes_on_measuring(tmp_path, monkeypatch):
+    """Sleeved Heliod read floor 4 against target 3 (2026-12-17, on the pilot's word until
+    clash-v1): the bracket stage exited 1 and every nightly re-read stopped there. Under
+    regen's stage arguments the report says it is over, and the stage does not fail; the
+    command line still gates."""
+    import argparse
+    import json
+    from manamap.pilot import bracket, regen
+    d = tmp_path / "x"
+    d.mkdir()
+    (d / "bracket_report.json").write_text(json.dumps({"target": 3}))
+    monkeypatch.setattr(bracket, "deck_dir", lambda slug, branch=None: d)
+    monkeypatch.setattr(bracket, "load_deck_cards", lambda slug, branch=None: {
+        "cards": [{"name": "A", "is_commander": True}], "decklist_sha256": "s"})
+    monkeypatch.setattr(bracket, "load_reference", lambda: ({}, {}, {}))
+    monkeypatch.setattr(bracket, "assess", lambda *a, **k: {"floor": 4, "drivers": []})
+    monkeypatch.setattr(bracket, "offending_cards", lambda report, target: [])
+    monkeypatch.setattr(bracket, "format_report", lambda *a, **k: "")
+    stage = next(s for s in regen.STAGES if s[0] == "bracket")
+    _, _, err, _ = regen._one((stage[2], stage[3], "x", None))
+    assert err is None, err
+    assert json.loads((d / "bracket_report.json").read_text())["within_target"] is False
+    with pytest.raises(SystemExit):
+        bracket.main(argparse.Namespace(slug="x", branch=None, target=None))

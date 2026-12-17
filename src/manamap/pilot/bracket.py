@@ -434,7 +434,9 @@ def main(args):
         print(format_report(args.slug, report, target))
         print(f"  Wrote {out}")
 
-    if target is not None and report["floor"] > target:
+    # `gate=False` is regen's: the report still says `within_target: false`, and the
+    # re-read goes on measuring the list (2026-12-17).
+    if target is not None and report["floor"] > target and getattr(args, "gate", True) is not False:
         sys.exit(1)
 
 

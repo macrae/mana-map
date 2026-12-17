@@ -80,7 +80,11 @@ STAGES = (
     # floor stamps the list it read since 2026-10-17, so it is stale-checkable
     # and must be rebuilt like everything else `deck-info` composes. Its
     # `target` survives a rebuild: `bracket.main` re-reads it from the file.
-    ("bracket", "bracket_report.json", "manamap.pilot.bracket", {}, False, True),
+    # A REPORT HERE, NEVER A GATE (2026-12-17): over its target the stage exited 1 and the
+    # whole re-read stopped, so sleeved Heliod (floor 4, target 3, on the pilot's word until
+    # clash-v1) went unmeasured night after night. `within_target` says it; `bracket-check`
+    # at the command line still gates.
+    ("bracket", "bracket_report.json", "manamap.pilot.bracket", {"gate": False}, False, True),
     ("goldfish", "goldfish_metrics.json", "manamap.pilot.goldfish", {}, False, True),
     ("mana-analysis", "mana_analysis.json", "manamap.pilot.mana_analysis", {}, False, False),
     ("deck-combos", "combos.json", "manamap.pilot.deck_combos", {"write": True}, False, False),
