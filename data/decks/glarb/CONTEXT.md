@@ -4,7 +4,7 @@
 
 <!-- ctx:gen summary -->
 - **Commander:** [Glarb, Calamity's Augur](https://manamap.seanmacrae.com/viz/index.html?cards=Glarb%2C+Calamity%27s+Augur)
-- **Version:** v0.1.0 (V1) · **status:** on the bench (dev)
+- **Version:** VNone + uncommitted edits · **status:** on the bench (dev)
 - **Colours:** UBG · **lands:** 37 · **bracket floor:** 3 (Clash)
 - **Combos:** not computed (`manamap pilot deck-combos glarb --write`)
 - **Links:** [deck page](https://manamap.seanmacrae.com/viz/deck.html?deck=glarb) · [on the map](https://manamap.seanmacrae.com/viz/index.html?deck=glarb)
@@ -154,15 +154,15 @@ Fetches thin the deck and feed the yard. Surveil lands ([Hedge Maze](https://man
 ## Numbers
 
 <!-- ctx:gen numbers -->
-- **The goldfish — one instrument.** It reads 48 of 93 distinct cards (35 DARK, 10 invisible); no blockers, no removal, no opponents. Its figures below are inputs to a study, never the call.
-Goldfish, 10,000 seeded games, measured on v0.1.0 (V1), 2026-12-16. Each group below is the share of games that have DRAWN it by turn six. No blockers and no removal: read board quality with care.
+- **The goldfish — one instrument.** It reads 49 of 93 distinct cards (35 DARK, 9 invisible); no blockers, no removal, no opponents. Its figures below are inputs to a study, never the call.
+Goldfish, 10,000 seeded games, measured on the working list (uncommitted). Each group below is the share of games that have DRAWN it by turn six. No blockers and no removal: read board quality with care.
 
 - share of seeded games where the commander was CAST by turn six: **97%**
-- mean turn the commander is first cast: **turn 3.347**
-- EXTRA LAND DROPS — a way to play more than one land a turn off Glarb's top: **43%**
+- mean turn the commander is first cast: **turn 3.348**
+- EXTRA LAND DROPS — a way to play more than one land a turn off Glarb's top: **42%**
 - LAND RECURSION — lands replayed from the graveyard surveil fills: **50%**
-- PLAY FROM THE TOP — lands (and more) played off the library, Glarb's own job doubled: **33%**
-- LANDFALL PAYOFF — the board the lands turn into: **62%**
+- PLAY FROM THE TOP — lands (and more) played off the library, Glarb's own job doubled: **34%**
+- LANDFALL PAYOFF — the board the lands turn into: **63%**
 - THE BIG TURN — a mass land return with a landfall payoff out (the gameplan's win): **20%**
 - share of opening sevens the model would keep: **82%**
 - Colour on curve (lands + rocks): U 91%, B 78%, G 78%
@@ -187,7 +187,7 @@ Not yet played. The build plan's engines are candidates until a stack scenario p
 ## Studies
 
 <!-- ctx:gen studies -->
-- No studies yet — a question to Jarvis opens one (`manamap pilot study glarb new "<question>" [--branch B]`).
+- **001 approve** (pilot, queue) — Q077: Conduit of Worlds's static (play lands from the graveyard) duplicates Crucible of Worlds and Ramunap Excavator, so it earns its slot o · 2026-12-16 · goldfish saw 1/2 named cards · “swap Conduit of Worlds for Prismatic Undercurrents”
 <!-- /ctx:gen studies -->
 
 ## Change history
@@ -206,9 +206,9 @@ In: [Courser of Kruphix](https://manamap.seanmacrae.com/viz/index.html?cards=Cou
 
 <!-- ctx:gen queue -->
 - **Q078** inbox — Arcane Denial is the one blue-pip-sensitive card with blue at 20 sources: does it stay, or does a counter that needs no early U (or none) fit Glarb better?
-- **Q075** tested — On the lands-only on-curve reading (mana-analysis now: B 72%, G 74%, U 88%), the 37-land list can lift black and green on-curve by swapping the fixing-only tapped lands for untapped on-colour duals, with the count held at 37 (never below 35) and the engine/utility lands (Bojuka Bog, Boseiju, Otawara, Field of the Dead, Hedge Maze, Undercity Sewers, Undergrowth Stadium) left in place. The 36-source target is dropped as unreachable at 37 lands. → _refuted: No swap: the best fixing-only swaps (Hinterland Harbor to Bayou, Watery Grave to Nurturing Peatland, 37 lands held) lift lands-only on-curve B 72 to 74 and G 74 to 76 but cost blue 88 to 85; a same-colour swap (Overgrown Tomb or Woodland Cemetery to Bayou) moves nothing. The two counts differ because mana-fit adds Birds, Lotus Cobra and Fell the Profane as sources (B28/G28), not fetch counting; the verdict reads mana-analysis' lands-only figure. The tapped utility lands (Bog, Hedge Maze, Undercity Sewers, Undergrowth Stadium, Underground Mortuary, Field of the Dead) stay._
-- **Q076** tested — The six spot removal spells (Assassin's Trophy, Beast Within, Deadly Rollick, Fell the Profane, Infernal Grasp, Snuff Out) plus two sweepers (Damnation, Toxic Deluge), eight in all, are within ordinary Sultai lands counts, so no add is warranted before games are played. → _supported: No add: six spot plus two wipes meets the companion's floor (Walser 'at least 8-10 removal spells', Hinds' observed 7-15, wipes 'one or two max'; strategy:deckbuilding.interaction-suite), and breadth is covered: creature, artifact, enchantment and land (Trophy, Beast Within, Reclamation Sage, Boseiju), graveyard (Bojuka Bog), a counter (Arcane Denial), about 10-11 answers in all. deck-facts' 7 is the six plus Reclamation Sage (inferred; Boseiju is a land). If games show the deck behind, the one add is a cheap instant (Go for the Throat or Putrefy) over Scroll Rack, not a third wipe; not a clear upgrade now._
-- **Q077** tested — Conduit of Worlds's static (play lands from the graveyard) duplicates Crucible of Worlds and Ramunap Excavator, so it earns its slot only through its tap ability, which recasts a nonland permanent from the graveyard once a turn at sorcery speed and locks out further spells that turn. → _supported: Conduit's static is the third copy of Crucible/Ramunap's, so it must earn its slot on the tap ability, and here that ability fights the deck: it needs a turn with no spell cast, while Glarb's turns cast MV4+ spells off the top; its likely targets are cheap ramp (Sakura-Tribe Elder, Wayfarer's Bauble) and engine creatures, the Muldrotha-style recast the pilot cut from Glarb on 2026-12-16 to keep it apart from Meren. Prismatic Undercurrents (MV4, castable off the top) is the better card for the slot: basics to hand on entry and an extra land drop every turn, the axis that arrives by turn 6 in only 43% of goldfish games._
+- **Q075** decided — On the lands-only on-curve reading (mana-analysis now: B 72%, G 74%, U 88%), the 37-land list can lift black and green on-curve by swapping the fixing-only tapped lands for untapped on-colour duals, with the count held at 37 (never below 35) and the engine/utility lands (Bojuka Bog, Boseiju, Otawara, Field of the Dead, Hedge Maze, Undercity Sewers, Undergrowth Stadium) left in place. The 36-source target is dropped as unreachable at 37 lands. → _refuted: No swap: the best fixing-only swaps (Hinterland Harbor to Bayou, Watery Grave to Nurturing Peatland, 37 lands held) lift lands-only on-curve B 72 to 74 and G 74 to 76 but cost blue 88 to 85; a same-colour swap (Overgrown Tomb or Woodland Cemetery to Bayou) moves nothing. The two counts differ because mana-fit adds Birds, Lotus Cobra and Fell the Profane as sources (B28/G28), not fetch counting; the verdict reads mana-analysis' lands-only figure. The tapped utility lands (Bog, Hedge Maze, Undercity Sewers, Undergrowth Stadium, Underground Mortuary, Field of the Dead) stay._
+- **Q076** decided — The six spot removal spells (Assassin's Trophy, Beast Within, Deadly Rollick, Fell the Profane, Infernal Grasp, Snuff Out) plus two sweepers (Damnation, Toxic Deluge), eight in all, are within ordinary Sultai lands counts, so no add is warranted before games are played. → _supported: No add: six spot plus two wipes meets the companion's floor (Walser 'at least 8-10 removal spells', Hinds' observed 7-15, wipes 'one or two max'; strategy:deckbuilding.interaction-suite), and breadth is covered: creature, artifact, enchantment and land (Trophy, Beast Within, Reclamation Sage, Boseiju), graveyard (Bojuka Bog), a counter (Arcane Denial), about 10-11 answers in all. deck-facts' 7 is the six plus Reclamation Sage (inferred; Boseiju is a land). If games show the deck behind, the one add is a cheap instant (Go for the Throat or Putrefy) over Scroll Rack, not a third wipe; not a clear upgrade now._
+- **Q077** decided — Conduit of Worlds's static (play lands from the graveyard) duplicates Crucible of Worlds and Ramunap Excavator, so it earns its slot only through its tap ability, which recasts a nonland permanent from the graveyard once a turn at sorcery speed and locks out further spells that turn. → _supported: Conduit's static is the third copy of Crucible/Ramunap's, so it must earn its slot on the tap ability, and here that ability fights the deck: it needs a turn with no spell cast, while Glarb's turns cast MV4+ spells off the top; its likely targets are cheap ramp (Sakura-Tribe Elder, Wayfarer's Bauble) and engine creatures, the Muldrotha-style recast the pilot cut from Glarb on 2026-12-16 to keep it apart from Meren. Prismatic Undercurrents (MV4, castable off the top) is the better card for the slot: basics to hand on entry and an extra land drop every turn, the axis that arrives by turn 6 in only 43% of goldfish games._
 <!-- /ctx:gen queue -->
 
 - Black and green are each one source under the cited guideline for their double-pip spells. Would a mana pass fix that without hurting the land engine?

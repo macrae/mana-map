@@ -1,0 +1,219 @@
+{
+  "id": "001",
+  "slug": "glarb",
+  "branch": null,
+  "question": "Q077: Conduit of Worlds's static (play lands from the graveyard) duplicates Crucible of Worlds and Ramunap Excavator, so it earns its slot only through its tap ability, which recasts a nonland permanent from the graveyard once a turn at sorcery speed and locks out further spells that turn.",
+  "opened": "2026-12-16",
+  "decided_at": "2026-12-16",
+  "cards": [
+    "Conduit of Worlds",
+    "Prismatic Undercurrents"
+  ],
+  "swap": {
+    "out": "Conduit of Worlds",
+    "in": "Prismatic Undercurrents"
+  },
+  "contributions": [],
+  "call": {
+    "decision": "approve",
+    "decided_by": [
+      "pilot",
+      "queue"
+    ],
+    "pilot_words": "swap Conduit of Worlds for Prismatic Undercurrents",
+    "reading": "Q077's argument: Conduit's static duplicates Crucible and Ramunap; its tap needs a turn with no spell cast, which fights casting off Glarb's top, and recasts the Muldrotha-style permanents cut from Glarb. Prismatic Undercurrents (MV4) gives an extra land drop every turn.",
+    "at": "2026-12-16"
+  },
+  "queue": "Q077",
+  "slug_name": "q077-conduit-of-worlds-s-static-play-lands-from",
+  "lane": {
+    "lane": "judgment",
+    "size": "small",
+    "reason": "one card for one card: the judge's rules of thumb decide it, no simulation (a single swap is below what the goldfish reads reliably)",
+    "blind": []
+  },
+  "facts": [
+    {
+      "id": "S-3e44ccb8-01",
+      "kind": "record",
+      "text": "no games logged",
+      "tier": "data",
+      "source": "log.jsonl"
+    },
+    {
+      "id": "S-3e44ccb8-02",
+      "kind": "rnd",
+      "text": "R&D Q077 (argument, supported): Conduit's static is the third copy of Crucible/Ramunap's, so it must earn its slot on the tap ability, and here that ability fights the deck: it needs a turn with no spell cast, while Glarb's turns cast MV4+ spells off the top; its likely targets are cheap ramp (Sakura-Tribe Elder, Wayfarer's Bauble) and engine creatures, the Muldrotha-style recast the pilot cut from Glarb on 2026-12-16 to keep it apart from Meren. Prismatic Undercurrents (MV4, castable off the top) is the better card for the slot: basics to hand on entry and an extra land drop every turn, the axis that arrives by turn 6 in only 43% of goldfish games.",
+      "tier": "coach",
+      "source": "data/queue.jsonl",
+      "as_of": "2026-12-16"
+    },
+    {
+      "id": "S-3e44ccb8-03",
+      "kind": "oracle",
+      "text": "Artifact · {2}{G}{G} — You may play lands from your graveyard. {T}: Choose target nonland permanent card in your graveyard. If you haven't cast a spell this turn, you may cast that card. If you do, you can't cast additional spells this turn. Activate only as a sorcery.",
+      "tier": "data",
+      "source": "cards.csv",
+      "card": "Conduit of Worlds"
+    },
+    {
+      "id": "S-3e44ccb8-04",
+      "kind": "context",
+      "text": "CONTEXT cards: - Conduit of Worlds: also casts a permanent from the yard, but only if no other spell was cast that turn, which fights casting off Glarb's top.",
+      "tier": "coach",
+      "source": "CONTEXT.md#cards",
+      "card": "Conduit of Worlds"
+    },
+    {
+      "id": "S-3e44ccb8-05",
+      "kind": "queue",
+      "text": "Q077 TESTED: Conduit of Worlds's static (play lands from the graveyard) duplicates Crucible of Worlds and Ramunap Excavator, so it earns its slot only through its tap abilit → supported: Conduit's static is the third copy of Crucible/Ramunap's, so it must earn its slot on the tap ability, and here that ability fights the deck: it needs a turn wi",
+      "tier": "coach",
+      "source": "queue.jsonl",
+      "card": "Conduit of Worlds",
+      "as_of": "2026-12-16",
+      "queue_id": "Q077"
+    },
+    {
+      "id": "S-3e44ccb8-06",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: Scroll Rack (0.91), Glarb, Calamity's Augur (0.91), Sensei's Divining Top (0.87)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "Conduit of Worlds",
+      "neighbours": [
+        {
+          "name": "Scroll Rack",
+          "score": 0.9109
+        },
+        {
+          "name": "Glarb, Calamity's Augur",
+          "score": 0.9055
+        },
+        {
+          "name": "Sensei's Divining Top",
+          "score": 0.868
+        }
+      ]
+    },
+    {
+      "id": "S-3e44ccb8-07",
+      "kind": "coverage",
+      "text": "goldfish: invisible — no channel reads it; unread: {T}: Choose target nonland permanent card in your graveyard",
+      "tier": "data",
+      "source": "model_coverage.card_state",
+      "card": "Conduit of Worlds",
+      "state": "invisible",
+      "channels": []
+    },
+    {
+      "id": "S-3e44ccb8-08",
+      "kind": "oracle",
+      "text": "Enchantment · {3}{G} — Vivid — When this enchantment enters, search your library for up to X basic land cards, where X is the number of colors among permanents you control. Reveal those cards, put them into your hand, then shuffle. | You may play an additional land on each of your turns.",
+      "tier": "data",
+      "source": "cards.json",
+      "card": "Prismatic Undercurrents"
+    },
+    {
+      "id": "S-3e44ccb8-09",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: Solemn Simulacrum (0.96), Skyshroud Claim (0.95), Sakura-Tribe Elder (0.95)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "Prismatic Undercurrents",
+      "neighbours": [
+        {
+          "name": "Solemn Simulacrum",
+          "score": 0.9576
+        },
+        {
+          "name": "Skyshroud Claim",
+          "score": 0.9473
+        },
+        {
+          "name": "Sakura-Tribe Elder",
+          "score": 0.947
+        }
+      ]
+    },
+    {
+      "id": "S-3e44ccb8-10",
+      "kind": "coverage",
+      "text": "goldfish: seen",
+      "tier": "data",
+      "source": "model_coverage.card_state",
+      "card": "Prismatic Undercurrents",
+      "state": "seen",
+      "channels": [
+        "mana"
+      ]
+    },
+    {
+      "id": "S-3e44ccb8-11",
+      "kind": "lane",
+      "text": "lane judgment (small, 1 in / 1 out): one card for one card: the judge's rules of thumb decide it, no simulation (a single swap is below what the goldfish reads reliably)",
+      "tier": "data",
+      "source": "lane.assess",
+      "lane": "judgment",
+      "size": "small",
+      "figure": {
+        "killed by T10": null,
+        "damage @T10": null,
+        "extra cards by T8": null
+      }
+    }
+  ],
+  "goldfish_coverage": {
+    "named": 2,
+    "seen": [
+      "Prismatic Undercurrents"
+    ],
+    "partial": [],
+    "dark": [],
+    "invisible": [
+      "Conduit of Worlds"
+    ],
+    "unknown": [],
+    "share": 0.5
+  },
+  "absent": [
+    {
+      "card": "Conduit of Worlds",
+      "source": "log.jsonl",
+      "why": "no games logged"
+    },
+    {
+      "card": "Conduit of Worlds",
+      "source": "engine.json",
+      "why": "no engine model"
+    },
+    {
+      "card": "Conduit of Worlds",
+      "source": "deck_recon.json",
+      "why": "no dated recon"
+    },
+    {
+      "card": "Prismatic Undercurrents",
+      "source": "log.jsonl",
+      "why": "no games logged"
+    },
+    {
+      "card": "Prismatic Undercurrents",
+      "source": "engine.json",
+      "why": "no engine model"
+    },
+    {
+      "card": "Prismatic Undercurrents",
+      "source": "deck_recon.json",
+      "why": "no dated recon"
+    }
+  ],
+  "decklist_sha256": "d1cce508497859302cee78a96a9152a08feaf33448c8541935e725c126c29880",
+  "base_decklist_sha256": null,
+  "_meta": {
+    "v": 1,
+    "built_at": "2026-12-16T23:21:14-08:00",
+    "facts": 11
+  },
+  "decided_on_decklist_sha256": "a34195ed11315627c992f1913ee455db830cfd0217c092e0dcb5b0306913ebfe"
+}
