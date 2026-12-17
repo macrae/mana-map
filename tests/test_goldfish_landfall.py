@@ -289,3 +289,47 @@ def test_a_landfall_maker_makes_no_token_on_arrival():
     gs = lands_games(doc, model_lands=True)
     assert sum(g["landfall_paid"]["tokens"] for g in gs) > len(gs)
     assert all(g["bodies_by_turn"][-1] == g["landfall_paid"]["tokens"] for g in gs)
+
+
+# ── THE BIG TURN: LANDS BACK FROM THE GRAVEYARD (2026-12-17, slice 5, `model_lands`) ──
+
+RECLAMATION = "Return all land cards from your graveyard to the battlefield tapped."
+LUMRA = ("Reach, vigilance\nLumra's power and toughness are each equal to the number of lands you control.\n"
+         "When Lumra enters, mill four cards. Then return all land cards from your graveyard to the battlefield tapped.")
+ANALYST = ("When this creature enters, mill three cards.\n{3}{G}, Sacrifice this creature: Return all land cards "
+           "from your graveyard to the battlefield tapped.")
+
+
+def test_how_lands_come_back_is_read_from_the_card():
+    from manamap.pilot.goldfish_profiles import land_return_profile
+    assert land_return_profile(RECLAMATION, "Sorcery") == {"when": "cast", "all": True, "mill_first": 0, "sac_cost": None}
+    assert land_return_profile(LUMRA, "Legendary Creature — Elemental Bear")["mill_first"] == 4
+    a = land_return_profile(ANALYST, "Creature — Elf Detective")
+    assert a["when"] == "sac" and a["sac_cost"]["generic"] == 3 and a["sac_cost"]["pips"] == ["G"]
+    assert land_return_profile("Whenever this creature attacks, return target land card from your graveyard to "
+                               "the battlefield.", "Creature") is None
+
+
+def big_turn_deck(oracle, type_line, cmc):
+    return deck([card("Misty Rainforest", "Land", oracle=MISTY, quantity=36)],
+                [card("Crucible", "Artifact", cmc=1, oracle=CRUCIBLE, quantity=4),
+                 card("Return", type_line, cmc=cmc, quantity=8, oracle=oracle)])
+
+
+def test_a_mass_return_makes_the_big_turn():
+    peak = lambda gs: sum(g["landfall_peak_by_turn"][-1] for g in gs) / len(gs)
+    blank = lands_games(big_turn_deck("", "Sorcery", 4), model_lands=True)
+    for oracle, tl, cmc in ((RECLAMATION, "Sorcery", 4), (LUMRA, "Legendary Creature — Elemental Bear", 6),
+                            (ANALYST, "Creature — Elf Detective", 2)):
+        gs = lands_games(big_turn_deck(oracle, tl, cmc), model_lands=True)
+        assert sum(g["lands_returned"] for g in gs) > len(gs) // 2, oracle[:30]
+        assert peak(gs) > peak(blank) + 0.5, (oracle[:30], peak(gs), peak(blank))
+    assert all(g["lands_returned"] == 0 for g in lands_games(big_turn_deck(RECLAMATION, "Sorcery", 4)))
+
+
+def test_a_returned_fetch_cracks_again():
+    """Every land in this deck is a fetch, so every land that enters -- played, replayed or returned
+    -- is two landfalls: it, then what it finds. A returned fetch counted once breaks the ratio."""
+    gs = lands_games(big_turn_deck(RECLAMATION, "Sorcery", 4), model_lands=True)
+    assert sum(g["lands_returned"] for g in gs) > len(gs) // 2
+    assert all(g["landfalls_by_turn"][-1] == 2 * g["lands_by_turn"][-1] for g in gs)

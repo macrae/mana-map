@@ -193,7 +193,8 @@ def channels_for(profile):
         found.add("bodies")
     _ly = (profile.get("engine") or {}).get("land_yard") or {}
     if _ly.get("play") or _ly.get("regrowth") or _ly.get("tap_surveil") \
-            or (profile.get("engine") or {}).get("landfall"):
+            or (profile.get("engine") or {}).get("landfall") \
+            or (profile.get("engine") or {}).get("land_return"):
         found.add("lands")
     if profile["tutor"]:
         found.add("tutor")
@@ -439,7 +440,8 @@ def never_cast(profile, flags):
             or (flags.get("model_lands") and (((profile.get("engine") or {}).get("land_yard") or {})
                                               .get("play") or ((profile.get("engine") or {})
                                                               .get("land_yard") or {}).get("regrowth")
-                                              or (profile.get("engine") or {}).get("landfall"))) \
+                                              or (profile.get("engine") or {}).get("landfall")
+                                              or (profile.get("engine") or {}).get("land_return"))) \
             or (profile.get("engine") or {}).get("cast_power_discover") \
             or (profile.get("engine") or {}).get("upkeep_reveal_cast") \
             or (profile.get("engine") or {}).get("etb_discover") \

@@ -171,6 +171,11 @@ DAMAGE_CAP_AT_LETHAL = True
 #: the copies of a card stay one object). Without the declaration the old reading stands.
 _LANDS_FIXED = {}
 
+#: THE BIG TURN'S TRIGGER, A STATED POLICY (AUTHORED, 2026-12-17): a mass land return (Splendid
+#: Reclamation cast, Aftermath Analyst sacrificed) is fired once the graveyard holds this many land
+#: cards, after the main phase's casts so every landfall payoff that could be out is out.
+MASS_RETURN_MIN = 3
+
 
 def _lands_fixed(card):
     hit = _LANDS_FIXED.get(id(card))
@@ -660,6 +665,50 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
         return model_lands and any((_p["engine"].get("land_yard") or {}).get("play")
                                    for _p in permanents_in_play)
 
+    returned_lands = [0]
+
+    def _mill_lands(n):
+        """A MILL ON A LANDS DECK (`model_lands`, off Meren's declaration): the top n go; the land
+        cards among them are the ones anything here reads."""
+        _top = deck[:n]
+        del deck[:len(_top)]
+        _l = [c for c in _top if c["is_land"]]
+        if _l:
+            yard_lands.extend(_l)
+            lands_to_yard[0] += len(_l)
+            lf_q["land_to_yard"] += 1
+
+    def _return_lands(all_):
+        """LANDS BACK FROM THE GRAVEYARD, TAPPED (`model_lands`): every land card, or one (a fetch
+        first). Each is a landfall; a fetch among them cracks again at once -- a second landfall
+        and back to the graveyard, for Titania and the next return."""
+        nonlocal lands_in_play
+        if not yard_lands:
+            return 0
+        if all_:
+            back = list(yard_lands)
+            yard_lands.clear()
+        else:
+            back = [yard_lands.pop(next((i for i, c in enumerate(yard_lands)
+                                         if c["experience"]["fetch_landfall"]), 0))]
+        cracked = 0
+        for _c in back:
+            lands_in_play += 1
+            sources.append(_c["colors"])
+            _lands_played.append(_c)
+            if _c["experience"]["fetch_landfall"]:
+                cracked += 1
+                yard_lands.append(_c)
+                lands_to_yard[0] += 1
+        landfalls_total[0] += len(back) + cracked
+        lf_q["landfall"] += len(back) + cracked
+        lf_q["yard_leave"] += 1
+        if cracked:
+            lf_q["crack"] += cracked
+            lf_q["land_to_yard"] += 1
+        returned_lands[0] += len(back)
+        return len(back)
+
     def _land_surveil(n):
         """A SURVEIL ON A LANDS DECK IS A STATED POLICY (AUTHORED, 2026-12-17): the top is kept for
         what can be played off it. A land goes to the graveyard when it can be played from there
@@ -751,6 +800,18 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
         # A TOKEN FOR EACH LAND YOU CONTROL (Avenger of Zendikar, `model_lands`), paid with the rest.
         if model_lands and (card["engine"].get("landfall") or {}).get("etb_per_land"):
             pending_plants.append((lands_in_play, card["engine"]["landfall"]["etb_per_land"]))
+        # AN ENTRY THAT MILLS, THEN RETURNS LANDS (Lumra, Titania, Aftermath Analyst's mill;
+        # `model_lands`, off Meren's declaration, which mills by its own policy).
+        if model_lands and not commander_recursion:
+            _lr = card["engine"].get("land_return")
+            if _lr and _lr["when"] == "etb":
+                if _lr["mill_first"]:
+                    _mill_lands(_lr["mill_first"])
+                _return_lands(_lr["all"])
+            else:
+                for _m in card.get("mill") or ():
+                    if _m["when"] == "etb" and not _m["surveil"]:
+                        _mill_lands(_m["n"])
         if card["engine"]["token_entry_ladder"]:
             token_ladders[0] += 1
         etb_doublers[0] += card["engine"]["etb_trigger_doubler"]
@@ -6401,7 +6462,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             for _lc in [c for c in hand if (c["engine"].get("land_yard") or {}).get("regrowth")]:
                 if not yard_lands or not spend(int(_lc["cmc"]), _lc.get("pips")):
                     continue
-                hand.pop(next(i for i, c in enumerate(hand) if c is _lc))
+                _note_cast(_lc)      # out of hand, a spell cast, into the graveyard
                 yard_lands.sort(key=lambda c: not c["experience"]["fetch_landfall"])
                 _back = yard_lands[:_lc["engine"]["land_yard"]["regrowth"]]
                 del yard_lands[:len(_back)]
@@ -6409,7 +6470,6 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                 gained_free += len(_back)
                 if _back:
                     lf_q["yard_leave"] += 1
-                _to_yard([_lc], discarded=False)
         _top_offer = _offer_top()
         if _digging() and (model_draw and model_discard):
             _fire_wheels()
@@ -6425,6 +6485,29 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             _deploy()
         else:
             _settle_top(_top_offer)
+        # THE BIG TURN (`model_lands`, `MASS_RETURN_MIN`): a mass return cast or sacrificed for once
+        # the graveyard holds enough lands, after the casts above.
+        if model_lands and len(yard_lands) >= MASS_RETURN_MIN:
+            for _rc in [c for c in hand if (c["engine"].get("land_return") or {}).get("when") == "cast"]:
+                if len(yard_lands) < MASS_RETURN_MIN or not spend(int(_rc["cmc"]), _rc.get("pips")):
+                    continue
+                _note_cast(_rc)      # out of hand, a spell cast, into the graveyard
+                _return_lands(_rc["engine"]["land_return"]["all"])
+            for _rc in [c for c in permanents_in_play
+                        if (c["engine"].get("land_return") or {}).get("when") == "sac"]:
+                _cost = _rc["engine"]["land_return"]["sac_cost"]
+                if not _cost or len(yard_lands) < MASS_RETURN_MIN or (model_combat and not _on_board(_rc)) \
+                        or not spend(_cost["generic"] + len(_cost["pips"]),
+                                     [frozenset(_p) for _p in _cost["pips"]]):
+                    continue
+                permanents_in_play.pop(next(i for i, c in enumerate(permanents_in_play) if c is _rc))
+                _row = next((i for i, _e in enumerate(battlefield) if len(_e) > 12 and _e[12]
+                             and _e[12].get("card") is _rc), None)
+                if _row is not None:
+                    battlefield.pop(_row)
+                    creature_types.pop(_row)
+                    creature_flying.pop(_row)
+                _return_lands(_rc["engine"]["land_return"]["all"])
         _settle_landfalls()
 
 
@@ -9363,6 +9446,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
         "lands_from_top": lands_from_top[0],
         "lands_from_yard": lands_from_yard[0],
         "landfall_paid": dict(lf_paid),
+        "lands_returned": returned_lands[0],
         "lands_to_yard": lands_to_yard[0],
         "casts_from_top": casts_from_top[0],
         "landfalls_by_turn": landfalls_by_turn,

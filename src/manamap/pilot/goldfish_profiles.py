@@ -5788,6 +5788,46 @@ def landfall_profile(text):
     return out if (trigs or out["doubler"] or out["etb_per_land"]) else None
 
 
+#: LANDS BACK FROM THE GRAVEYARD TO THE BATTLEFIELD (2026-12-17, Glarb's big turn, `model_lands`):
+#: "return all land cards" (Splendid Reclamation, Lumra, Aftermath Analyst, World Shaper) or one
+#: "target land card" (Titania, Quarry Beetle). Read on a cast, an entry (with the mill that comes
+#: first: Lumra's four) or a sacrifice ability (Analyst). A death (World Shaper) is NOT read: nothing
+#: here kills it, so a read it never pays would call the card seen. An attack, an upkeep, a saga
+#: chapter or a discard is not read either.
+_RET_RE = re.compile(r"return (?P<all>all land cards|(?:up to one )?target land card) from your graveyard to the "
+                     r"battlefield", re.I)
+_RET_MILL_RE = re.compile(r"\bmill (\w+) cards?", re.I)
+
+
+def land_return_profile(text, type_line=""):
+    """`{"when", "all", "mill_first", "sac_cost"}` or None."""
+    text = text or ""
+    m = _RET_RE.search(text)
+    if not m:
+        return None
+    window = text[max(0, m.start() - 90):m.start()]
+    low = window.lower()
+    is_all = m.group("all").lower().startswith("all")
+    mill = _RET_MILL_RE.search(window)
+    mill_first = 0
+    if mill:
+        w = mill.group(1).lower()
+        mill_first = _NUMBER_WORDS.get(w) or (int(w) if w.isdigit() else 0)
+    sentence = text[text.rfind(".", 0, m.start()) + 1:m.start()]
+    if re.search(r"\bwhen [^.]*\bdies\b", low):
+        return None
+    if re.search(r"sacrifice this creature:\s*$", sentence, re.I):
+        cost = sentence[:sentence.lower().rfind("sacrifice")]
+        return {"when": "sac", "all": is_all, "mill_first": 0,
+                "sac_cost": _activation_cost(cost.strip().rstrip(","))}
+    if re.search(r"\bwhen [^.,]{1,40} enters\b", low) and not re.search(r"\bwhenever\b|\battacks\b", low[-60:]):
+        return {"when": "etb", "all": is_all, "mill_first": mill_first, "sac_cost": None}
+    tl = (type_line or "").split("//")[0]
+    if ("Instant" in tl or "Sorcery" in tl) and not re.search(r"\bwhen|\bwhenever|\bat the beginning", sentence, re.I):
+        return {"when": "cast", "all": is_all, "mill_first": 0, "sac_cost": None}
+    return None
+
+
 def top_play_profile(text):
     """`{"cast", "solve_lands"}` for a card that lets lands be played off the top, else None.
     `cast` is None (lands only), `{"min_mv": N}` or `{"types": [...]}`; `solve_lands` is the
@@ -5859,10 +5899,11 @@ def engine_profile(card):
            # and its spell returns a creature card from the graveyard to hand; else None.
            "prepared_regrow": None,
            # Glarb, Courser, Oracle, Augur, a solved Case: lands (and some spells) off the top.
-           "top_play": None, "land_yard": None, "landfall": None}
+           "top_play": None, "land_yard": None, "landfall": None, "land_return": None}
     out["top_play"] = top_play_profile(text)
     out["land_yard"] = land_yard_profile(text)
     out["landfall"] = landfall_profile(text)
+    out["land_return"] = land_return_profile(text, tl)
     if not is_spell:        # the regrowth step casts a spell; a creature's or a walker's is not read
         out["land_yard"]["regrowth"] = 0
     _wp = _WARP_RE.search(text)
