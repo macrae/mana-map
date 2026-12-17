@@ -2,9 +2,22 @@
   "meta": {
     "card_advantage": {
       "cards_that_draw": 14,
-      "modelled": 0,
-      "why": "one card per turn, always — see model_assumptions. The understatement is proportional to this count, so two decks with different counts are not directly comparable on any speed figure."
+      "draw_not_modelled": [
+        "Aesi, Tyrant of Gyre Strait",
+        "Life from the Loam",
+        "Rhystic Study",
+        "Sensei's Divining Top",
+        "Solemn Simulacrum",
+        "The Gitrog Monster",
+        "The One Ring",
+        "Tireless Tracker"
+      ],
+      "modelled": 6,
+      "why": "ETB, spell, upkeep, arrival and death-triggered draw are modelled (death draw only on the deaths the sacrifice and death channels produce); activated, X-based and attack-triggered draw are not, and the cards are named in `draw_not_modelled`. Read the two numbers together: a deck whose count is twelve and whose modelled figure is one has almost no UNCONDITIONAL card advantage, which is a finding about the deck."
     },
+    "combat_effects_not_modelled": [
+      "World Shaper"
+    ],
     "commander": "Glarb, Calamity's Augur",
     "commander_cmc": 3,
     "deck": "glarb",
@@ -63,17 +76,91 @@
       "THE SPELL COUNT IS TRACKED, so STORM is modelled, as are MAGECRAFT (which fires on a cast OR a copy) and per-cast damage (which fires on a cast only — that difference is a rules fact, not a simplification). Before this there was no spells-cast-this-turn variable at all and storm was unreadable.",
       "REPLACEMENTS (2026-10-11): a counter replacement (Lae'zel +1, Doubling Season x2) applies per counter EVENT, and a damage replacement that adds (Torbran +2) per damage INSTANCE, each added before any multiplier: each ping, each storm copy, each attacker per strike. An attacker's colours ride on its battlefield entry (cast creatures, commanders, and draw/discard-made tokens such as The Locust God's blue-red Insects); a token from any other maker is colourless here, an understatement.",
       "OPPONENTS' CASTS (2026-10-11): each opponent casts 1.264 spells a turn, MEASURED from 137,717 Forge turns (sim/pod_behaviour); Rhystic Study's tax is paid at the authored TITHE_PAY_RATE. Mind's Eye pays from mana left untapped at the end of our turn, a floor.",
-      "SPELLS AT A PLAYER (2026-10-11): damage a spell deals to a player counts against the one opponent (\"any target\" included). A spell whose only read effect is that damage is cast at the end of the main phase with what is left; a choose-ONE card whose other mode is read keeps that mode. Only an \"each player\" wheel refills the opponent; \"discard your hand\" and \"target player\" (us) do not. A discard additional cost is paid."
+      "SPELLS AT A PLAYER (2026-10-11): damage a spell deals to a player counts against the one opponent (\"any target\" included). A spell whose only read effect is that damage is cast at the end of the main phase with what is left; a choose-ONE card whose other mode is read keeps that mode. Only an \"each player\" wheel refills the opponent; \"discard your hand\" and \"target player\" (us) do not. A discard additional cost is paid.",
+      "COMBAT: one opponent at 40 life who does nothing — no blockers, no removal, no interaction. This is a goldfish in the literal sense, so `kill_turn` is the turn an UNOPPOSED board would finish ONE seat, not a win rate.",
+      "Attacks with every creature that is not summoning-sick; haste is read from the ORACLE TEXT (this line said 'type line' and was simply wrong). There is nothing to block, so nothing is ever held back — in a real four-player game you would keep blockers, which makes this an optimistic clock and a pessimistic board.",
+      "A COMMANDER'S COMBAT-DAMAGE REVEAL IS DECLARED PER DECK (`model_commander_combat_reveal`, 2026-09-11, Gishath): when the commander is on the battlefield and the deck attacks, with the declared connect rate it reveals its damage's worth of cards, every creature of the named type among them enters through the one door (ETB payoffs, engines, reductions all register; nothing that needs a CAST fires), the rest go to the bottom. The rate is Forge's, named in the record; this model has no blockers.",
+      "AN ENTRY TRIGGER THAT NAMES A TYPE FIRES ON THAT TYPE (2026-09-11): Dragon Tempest no longer fires on a mana dork; Molten Echoes copies the chosen type. Tokens carry no type line here and pass the gate. A CAST fires what listens for a cast, at every door the commander included: draw on a spell of mana value N or more (Up the Beanstalk), draw for a paid mana on a creature cast (Lifecrafter's Bestiary, paid when the pool has it), damage on casting a creature of power N or more (Sarkhan's Unsealing, counted as noncombat damage to the one opponent). A spell that has a creature deal its power to each opponent (Chandra's Ignition) deals the biggest body's power once; the wipe half has nothing to hit. A tutor that puts a creature ONTO THE BATTLEFIELD (Savage Order) sacrifices the smallest 4-power nontoken body and fetches the highest-power creature of the named type the library holds -- a policy, stated. Evasion for the commander (Majestic Heliopterus) is Forge's to read: this model has no blockers and the connect rate is declared.",
+      "A LAND-MANA BONUS (Mirari's Wake and three others) adds one mana per land from the turn after it lands; DRAW EQUAL TO THE GREATEST POWER resolves against the board at cast and is held while the board is empty; DRAW A CARD FOR EACH <type> ON ENTRY counts the board it joins; an attack token AS BIG AS THE BEST OTHER ATTACKER (Ghalta and Mavren) takes the second-largest swing. NOT modelled and named: Etali, Primal Storm (casting other players' cards is outside this model) and draw equal to combat damage dealt by one creature (Hunter's Insight).",
+      "TEAM HASTE IS MODELLED (2026-09-11). A permanent that says 'creatures you control have haste' lets every creature attack the turn it lands, from the turn the grant itself lands; a typed grant (Karrthus: Dragons) reads the creature's type line; Dragon Tempest's grant reads keyword flying; riot is read as always choosing haste. TOKENS carry no type line and no flying here, so a typed or flying grant does not reach them. NOT read: a grant from the graveyard (Anger), an activated one (Crashing Drawbridge), one conditional on the board ('as long as'), and the lands whose mana carries haste (Hall of the Bandit Lord, Arena of Glory) -- this model taps no particular land. Before this a granted creature waited a turn and its haste enabler was read as nothing.",
+      "Attack triggers, combat-damage triggers and additional combat phases are modelled, which is what makes Treasure sources gated on combat produce here when they produce nothing without this flag. Effects the parser cannot read are named in meta.combat_effects_not_modelled.",
+      "DAMAGE MULTIPLICATION is modelled and stacks MULTIPLICATIVELY as the rules do: doubling the power, swinging twice and doubling the damage dealt is eight times, not four. Three wordings are read — a replacement effect on damage you deal (Twinflame Tyrant), a granted double strike (Atarka) and a power doubling (Thrakkus). A grant worded 'each Dragon you control' is treated as applying to the WHOLE team: exact in a deck whose attackers are Dragons, generous in one where they are not. A creature's own double strike multiplies only itself. Board power is unaffected — a double-striker is not a bigger creature.",
+      "Bodies count CREATURES only under this flag. Without it a Treasure token scores as a creature, which inflates `mean_bodies_by_turn` for any deck that makes non-creature tokens.",
+      "LIFE LOSS ON ARRIVAL COUNTS AS DAMAGE. 'Each opponent loses 1 life' (Corpse Knight) and 'deals 1 damage to each opponent' (Impact Tremors) are the same event, the same cadence and the same number against one opponent at 40 life, and only the second was priced until 2026-08-28. They are NOT the same in the rules — lifelink, damage prevention and 'whenever an opponent loses life' all separate them — and this model has none of those. Nine corpus cards read through this channel, plus Mirkwood Bats through a token-creation channel of its own.",
+      "DEATH-TRIGGERED DRAIN FIRES ONLY ON THE DEATHS THIS MODEL PRODUCES. Blood Artist, Cruel Celebrant, Zulaport Cutthroat, Bastion of Remembrance, Vraan and Vein Ripper key on a creature DYING, and a death happens here in three places and nowhere else: a free sacrifice outlet converting tokens (`model_sacrifice`), a one-turn copy leaving at the end step, and the per-turn rate read off a Forge run (`model_deaths`). No blockers and no removal, so a deck with neither channel on has no deaths and the contribution is ABSENT, not zero; a deck whose kill runs through them is understated by however much that line is worth. `simulate` against a real pod is where that number lives."
     ],
-    "model_version": "5be2b4d5b499",
+    "model_version": "1497aab5e2b5",
     "seed": 42,
-    "targets_sha256": "6918cfe0328071b0e20d969a04f52e7d5992dac311959036c048a6717f988e6b"
+    "targets_sha256": "6b68ea3ad35588c72c5de437da5d230243a4f74eb7f1ffba6e5ff3628eefb6be"
   },
   "metrics": {
     "clock": {
       "basis": "shares of ALL games, summing to the kill rate by turn 10. A life kill is 'combat' when the attacks dealt at least as much as everything else by the kill turn, else 'noncombat'; combo, approach, trisk and poison are their own clocks. Combat here is into an empty board.",
-      "kill_source_by_turn_10": {},
+      "kill_source_by_turn_10": {
+        "combat": 0.933,
+        "noncombat": 0.003
+      },
       "mean_noncombat_life_by_turn": {
+        "1": 0.0,
+        "10": 0.427,
+        "2": 0.0,
+        "3": 0.0,
+        "4": 0.002,
+        "5": 0.03,
+        "6": 0.152,
+        "7": 0.41,
+        "8": 0.73,
+        "9": 0.722
+      }
+    },
+    "combat": {
+      "kill_by_poison_rate": 0.0,
+      "kill_by_turn_rate": {
+        "1": 0.0,
+        "10": 0.935,
+        "2": 0.0,
+        "3": 0.0,
+        "4": 0.0,
+        "5": 0.001,
+        "6": 0.01,
+        "7": 0.098,
+        "8": 0.396,
+        "9": 0.778
+      },
+      "kill_turn_histogram": {
+        "10": 1577,
+        "5": 6,
+        "6": 90,
+        "7": 887,
+        "8": 2975,
+        "9": 3819
+      },
+      "mean_board_power_by_turn": {
+        "1": 0.0,
+        "10": 171.116,
+        "2": 0.355,
+        "3": 2.004,
+        "4": 3.195,
+        "5": 5.301,
+        "6": 9.363,
+        "7": 17.596,
+        "8": 35.312,
+        "9": 75.71
+      },
+      "mean_damage_by_turn": {
+        "1": 0.0,
+        "10": 33.037,
+        "2": 0.0,
+        "3": 0.368,
+        "4": 2.062,
+        "5": 3.327,
+        "6": 5.619,
+        "7": 10.035,
+        "8": 17.316,
+        "9": 25.97
+      },
+      "mean_kill_turn": 8.629,
+      "mean_poison_by_turn": {
         "1": 0.0,
         "10": 0.0,
         "2": 0.0,
@@ -84,85 +171,99 @@
         "7": 0.0,
         "8": 0.0,
         "9": 0.0
-      }
+      },
+      "median_kill_turn": 9,
+      "no_kill_by_max_turn_rate": 0.065
     },
     "commander": {
-      "cast_by_turn_6_rate": 0.969,
+      "cast_by_turn_6_rate": 0.975,
       "cast_turn_histogram": {
-        "10": 31,
-        "2": 492,
-        "3": 7215,
-        "4": 1413,
-        "5": 385,
-        "6": 185,
-        "7": 82,
-        "8": 77,
-        "9": 46,
-        "not_by_max_turn": 74
+        "10": 19,
+        "2": 780,
+        "3": 7040,
+        "4": 1391,
+        "5": 376,
+        "6": 167,
+        "7": 75,
+        "8": 67,
+        "9": 35,
+        "not_by_max_turn": 50
       },
-      "mean_cast_turn": 3.348,
+      "mean_cast_turn": 3.286,
       "median_cast_turn": 3
     },
     "interaction_castable_by_turn": {
       "1": 0.0,
-      "10": 0.742,
-      "2": 0.226,
-      "3": 0.167,
-      "4": 0.271,
-      "5": 0.371,
-      "6": 0.457,
-      "7": 0.543,
-      "8": 0.622,
-      "9": 0.693
+      "10": 0.777,
+      "2": 0.13,
+      "3": 0.135,
+      "4": 0.208,
+      "5": 0.293,
+      "6": 0.39,
+      "7": 0.477,
+      "8": 0.574,
+      "9": 0.674
     },
     "interaction_in_hand_by_turn": {
       "1": 0.662,
-      "10": 0.884,
-      "2": 0.698,
-      "3": 0.729,
-      "4": 0.75,
-      "5": 0.773,
-      "6": 0.799,
-      "7": 0.823,
-      "8": 0.845,
-      "9": 0.866
+      "10": 0.957,
+      "2": 0.664,
+      "3": 0.691,
+      "4": 0.707,
+      "5": 0.748,
+      "6": 0.785,
+      "7": 0.837,
+      "8": 0.884,
+      "9": 0.927
     },
     "iterations": 10000,
     "land_drop_hit_rate_by_turn": {
       "1": 1.0,
-      "10": 0.386,
+      "10": 0.946,
       "2": 0.999,
-      "3": 0.925,
-      "4": 0.809,
-      "5": 0.671,
-      "6": 0.558,
-      "7": 0.461,
-      "8": 0.412,
-      "9": 0.393
+      "3": 0.933,
+      "4": 0.9,
+      "5": 0.886,
+      "6": 0.89,
+      "7": 0.893,
+      "8": 0.906,
+      "9": 0.928
     },
     "mean_available_mana_by_turn": {
       "1": 1.0,
-      "10": 7.983,
-      "2": 2.201,
-      "3": 3.381,
-      "4": 4.271,
-      "5": 5.237,
-      "6": 5.969,
-      "7": 6.537,
-      "8": 7.038,
-      "9": 7.511
+      "10": 19.333,
+      "2": 2.236,
+      "3": 3.444,
+      "4": 4.481,
+      "5": 5.828,
+      "6": 7.299,
+      "7": 9.135,
+      "8": 11.561,
+      "9": 14.871
     },
     "mean_bodies_by_turn": {
       "1": 0.0,
-      "10": 5.5,
-      "2": 0.187,
-      "3": 0.344,
-      "4": 1.054,
-      "5": 1.986,
-      "6": 2.875,
-      "7": 3.658,
-      "8": 4.353,
-      "9": 4.954
+      "10": 36.747,
+      "2": 0.138,
+      "3": 0.26,
+      "4": 0.657,
+      "5": 1.429,
+      "6": 2.921,
+      "7": 5.696,
+      "8": 10.712,
+      "9": 19.883
+    },
+    "mean_extra_cards_drawn_by_turn": {
+      "1": 0.0,
+      "10": 14.294,
+      "2": 0.057,
+      "3": 0.102,
+      "4": 0.488,
+      "5": 1.09,
+      "6": 1.72,
+      "7": 2.82,
+      "8": 4.981,
+      "9": 8.726
     },
     "opening_hand": {
       "first_seven_land_histogram": {
@@ -189,49 +290,49 @@
     },
     "targets": [
       {
-        "assembled_rate": 0.53,
-        "assembled_rate_assisted": 0.53,
-        "by_turn_6_rate": 0.424,
-        "by_turn_6_rate_assisted": 0.424,
+        "assembled_rate": 0.692,
+        "assembled_rate_assisted": 0.692,
+        "by_turn_6_rate": 0.441,
+        "by_turn_6_rate_assisted": 0.441,
         "label": "EXTRA LAND DROPS — a way to play more than one land a turn off Glarb's top",
-        "mean_turn": 3.324,
-        "mean_turn_assisted": 3.324
+        "mean_turn": 4.541,
+        "mean_turn_assisted": 4.541
       },
       {
-        "assembled_rate": 0.615,
-        "assembled_rate_assisted": 0.615,
-        "by_turn_6_rate": 0.501,
-        "by_turn_6_rate_assisted": 0.501,
+        "assembled_rate": 0.767,
+        "assembled_rate_assisted": 0.767,
+        "by_turn_6_rate": 0.537,
+        "by_turn_6_rate_assisted": 0.537,
         "label": "LAND RECURSION — lands replayed from the graveyard surveil fills",
-        "mean_turn": 3.207,
-        "mean_turn_assisted": 3.207
+        "mean_turn": 4.128,
+        "mean_turn_assisted": 4.128
       },
       {
-        "assembled_rate": 0.431,
-        "assembled_rate_assisted": 0.431,
-        "by_turn_6_rate": 0.339,
-        "by_turn_6_rate_assisted": 0.339,
+        "assembled_rate": 0.621,
+        "assembled_rate_assisted": 0.621,
+        "by_turn_6_rate": 0.355,
+        "by_turn_6_rate_assisted": 0.355,
         "label": "PLAY FROM THE TOP — lands (and more) played off the library, Glarb's own job doubled",
-        "mean_turn": 3.407,
-        "mean_turn_assisted": 3.407
+        "mean_turn": 5.031,
+        "mean_turn_assisted": 5.031
       },
       {
-        "assembled_rate": 0.737,
-        "assembled_rate_assisted": 0.737,
-        "by_turn_6_rate": 0.626,
-        "by_turn_6_rate_assisted": 0.626,
+        "assembled_rate": 0.92,
+        "assembled_rate_assisted": 0.92,
+        "by_turn_6_rate": 0.723,
+        "by_turn_6_rate_assisted": 0.723,
         "label": "LANDFALL PAYOFF — the board the lands turn into",
-        "mean_turn": 2.856,
-        "mean_turn_assisted": 2.856
+        "mean_turn": 3.58,
+        "mean_turn_assisted": 3.58
       },
       {
-        "assembled_rate": 0.306,
-        "assembled_rate_assisted": 0.306,
-        "by_turn_6_rate": 0.197,
-        "by_turn_6_rate_assisted": 0.197,
+        "assembled_rate": 0.695,
+        "assembled_rate_assisted": 0.695,
+        "by_turn_6_rate": 0.287,
+        "by_turn_6_rate_assisted": 0.287,
         "label": "THE BIG TURN — a mass land return with a landfall payoff out (the gameplan's win)",
-        "mean_turn": 4.916,
-        "mean_turn_assisted": 4.916
+        "mean_turn": 6.559,
+        "mean_turn_assisted": 6.559
       }
     ]
   }

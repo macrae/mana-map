@@ -154,16 +154,17 @@ Fetches thin the deck and feed the yard. Surveil lands ([Hedge Maze](https://man
 ## Numbers
 
 <!-- ctx:gen numbers -->
-- **The goldfish — one instrument.** It reads 49 of 93 distinct cards (35 DARK, 9 invisible); no blockers, no removal, no opponents. Its figures below are inputs to a study, never the call.
+- **The goldfish — one instrument.** It reads 82 of 93 distinct cards (6 DARK, 5 invisible); no blockers, no removal, no opponents. Its figures below are inputs to a study, never the call.
 Goldfish, 10,000 seeded games, measured on v0.1.1 (V2), 2026-12-16. Each group below is the share of games that have DRAWN it by turn six. No blockers and no removal: read board quality with care.
 
-- share of seeded games where the commander was CAST by turn six: **97%**
-- mean turn the commander is first cast: **turn 3.348**
-- EXTRA LAND DROPS — a way to play more than one land a turn off Glarb's top: **42%**
-- LAND RECURSION — lands replayed from the graveyard surveil fills: **50%**
-- PLAY FROM THE TOP — lands (and more) played off the library, Glarb's own job doubled: **34%**
-- LANDFALL PAYOFF — the board the lands turn into: **63%**
-- THE BIG TURN — a mass land return with a landfall payoff out (the gameplan's win): **20%**
+- share of seeded games where the commander was CAST by turn six: **98%**
+- MEDIAN turn the goldfish kills on, not the mean: **turn 9**
+- mean turn the commander is first cast: **turn 3.286**
+- EXTRA LAND DROPS — a way to play more than one land a turn off Glarb's top: **44%**
+- LAND RECURSION — lands replayed from the graveyard surveil fills: **54%**
+- PLAY FROM THE TOP — lands (and more) played off the library, Glarb's own job doubled: **36%**
+- LANDFALL PAYOFF — the board the lands turn into: **72%**
+- THE BIG TURN — a mass land return with a landfall payoff out (the gameplan's win): **29%**
 - share of opening sevens the model would keep: **82%**
 - Colour on curve (lands + rocks): U 91%, B 78%, G 78%
 <!-- /ctx:gen numbers -->
