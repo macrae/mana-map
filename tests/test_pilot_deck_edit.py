@@ -572,7 +572,8 @@ def test_save_version_commits_only_the_decks_paths(repo, decks):
     deck_edit.edit("cmdr", [swap("Sol Ring", "Necromancy")])
     deck_edit.edit("cmdr", [swap("Viscera Seer", "Arcane Signet")])
     r = deck_edit.save_version("cmdr", "two value swaps")
-    committed = _git(repo, "show", "--name-only", "--format=", "HEAD").split()
+    # Commit 1 is the list; a brew's first save starts its version list in commit 2.
+    committed = _git(repo, "show", "--name-only", "--format=", r["commit"]).split()
     assert committed and all(p.startswith("data/decks/cmdr/") for p in committed), committed
     assert "data/decks/cmdr/decklist.txt" in committed
     assert not any("edits.jsonl" in p or ".lock" in p or p.endswith(".bak")
@@ -580,11 +581,12 @@ def test_save_version_commits_only_the_decks_paths(repo, decks):
     staged = _git(repo, "diff", "--cached", "--name-only").split()
     assert staged == ["unrelated.txt"], "the pilot's staged file stays staged"
     assert "README" in _git(repo, "diff", "--name-only")
-    msg = _git(repo, "log", "-1", "--format=%B")
+    msg = _git(repo, "log", "-1", "--format=%B", r["commit"])
     assert msg.startswith("Meren of Clan Nel Toth: two value swaps")
     assert "+in Arcane Signet, Necromancy" in msg and "−out Sol Ring, Viscera Seer" in msg
     assert "Co-Authored-By" not in msg
-    assert r["commit"] == _git(repo, "rev-parse", "HEAD").strip()
+    assert r["commit"] == _git(repo, "rev-parse", "HEAD~1").strip()
+    assert r["versions_paths"] == ["data/decks/cmdr/versions.json"]
     assert r["version"] == 2
     assert deck_edit.read_journal(decks / "cmdr")[-1]["kind"] == "save"
     # Undo may go past a save.

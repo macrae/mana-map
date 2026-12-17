@@ -62,7 +62,7 @@ def _git(root, *args):
 
 
 @pytest.fixture
-def repo(tmp_path, monkeypatch):
+def repo(tmp_path, monkeypatch, request):
     root = tmp_path / "repo"
     decks = root / "data" / "decks"
     decks.mkdir(parents=True)
@@ -70,6 +70,10 @@ def repo(tmp_path, monkeypatch):
     shutil.copytree(config.DECKS_DIR / SLUG, decks / SLUG,
                     ignore=shutil.ignore_patterns("edits.jsonl*", ".*.lock", "*.bak",
                                                   "*.prev", ".agent-out"))
+    if getattr(request, "param", None) == "brew":
+        # A brew as Glarb was (2026-12-17): never saved, so no page and no version list.
+        for f in ("info.json", "versions.json"):
+            (decks / SLUG / f).unlink(missing_ok=True)
     shutil.copy2(config.DECKS_DIR / "index.json", decks / "index.json")
     shutil.copy2(REAL_ROOT / ".gitignore", root / ".gitignore")
     (root / "docs").mkdir()
@@ -142,3 +146,15 @@ def test_save_version_is_the_list_then_its_version_list(repo):
 
     # The pilot's unrelated edit is still modified and still uncommitted.
     assert _git(repo, "status", "--porcelain", "--", "docs/notes.md").startswith(" M")
+
+
+@pytest.mark.parametrize("repo", ["brew"], indirect=True)
+def test_a_brews_first_save_writes_its_page_and_starts_its_version_list(repo):
+    """A brewing deck with no `info.json` and no `versions.json` (Glarb, 2026-12-17: two saves
+    and `make full` refused the push for both). The save writes the page into the list's
+    commit and starts the version list in the second; nothing is left behind."""
+    deck_edit.edit(SLUG, [{"op": "swap", "out": OUT, "in": IN}])
+    r = deck_edit.save_version(SLUG, "first save of a brew")
+    assert f"data/decks/{SLUG}/info.json" in r["paths"], r["paths"]
+    assert r["versions_paths"] == [f"data/decks/{SLUG}/versions.json"], r
+    assert _git(repo, "status", "--porcelain", "--", f"data/decks/{SLUG}") == ""

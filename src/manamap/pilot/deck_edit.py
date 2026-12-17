@@ -1267,8 +1267,9 @@ def _commit_version_list(slug, version, consistency):
     import importlib
     import io
     directory = deck_dir(slug)
-    if not (directory / "versions.json").exists():
-        return None, []
+    # A BREW STARTS ITS VERSION LIST AT ITS FIRST SAVE (2026-12-17): "a deck without it is
+    # not asked to start" left a brewing deck with no versions.json, and `make full`
+    # refused the push (Glarb, v0.1.0 and v0.1.1 both saved without one).
     steps = [("deck-version list", "manamap.pilot.deck_versions",
               {"slug": slug, "action": "list", "write": True})]
     for name, dotted, kwargs in steps:
@@ -1286,6 +1287,22 @@ def _commit_version_list(slug, version, consistency):
     _git("add", "-A", "--", *paths)
     _git("commit", "--only", "-q", "-m", message, "--", *paths)
     return _git("rev-parse", "HEAD").stdout.strip(), paths
+
+
+def _write_page(slug, consistency):
+    """A BREW WRITES ITS PAGE (2026-12-17, the pilot's call). `regen` refreshes an
+    artifact that exists and BOOTSTRAPS only on a sleeved deck, so a brewing deck had
+    no `info.json` until somebody wrote one by hand: its page would not open and
+    `make full` refused the push. A save is the moment a brew becomes a version, so the
+    save writes it (into commit 1, with the list). A failure is reported, never raised."""
+    if (deck_dir(slug) / "info.json").exists():
+        return
+    from manamap.pilot import regen
+    _, _, err, _ = regen._one(("manamap.pilot.deck_info", {"write": True}, slug, None))
+    if err:
+        consistency.setdefault("failures", []).append(f"deck-info (the brew's page): {err}")
+    else:
+        consistency.setdefault("ran", []).append("deck-info")
 
 
 def save_version(slug, note, *, echo=None):
@@ -1333,6 +1350,7 @@ def save_version(slug, note, *, echo=None):
         reconciled = _reconcile_deckcheck(slug, price_failures)
         consistency = _consistency(slug, echo)
         consistency.setdefault("failures", []).extend(price_failures)
+        _write_page(slug, consistency)
         list_path = directory / "decklist.txt"
         now = list_path.read_text(encoding="utf-8")
         since = _text_diff(before_text, now)
