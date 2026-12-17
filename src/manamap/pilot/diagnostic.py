@@ -1096,6 +1096,32 @@ def routes(rows, spec, targets):
     return out
 
 
+def signs(rows, spec, targets):
+    """THE DECK'S SIGNS (2026-12-17, Glarb: "add both profile rows"). A sign is a leading read
+    the pilot names, `{name, why, all: [condition, …]}` in the gate's own grammar, read on
+    EVERY game (not only the gate-cleared ones, as a route is): the share of games in which
+    every condition held. Each becomes a row, `sign: <name>`, a KPI or a guardrail may name.
+    The per-game marks are written onto the game (`sign_marks`) so two lists pair. None when
+    the deck declares none, or any game cannot answer one."""
+    spec = [x for x in spec or [] if isinstance(x, dict) and x.get("name") and x.get("all")]
+    if not spec or not rows:
+        return None
+    labels = [t.get("label") for t in targets or []]
+    out = {}
+    for sg in spec:
+        marks = []
+        for r in rows:
+            parts = [_condition(c, r, labels) for c in sg["all"]]
+            if any(p is None for p in parts):
+                return None
+            marks.append(int(all(parts)))
+        for r, m in zip(rows, marks):
+            r.setdefault("sign_marks", {})[sg["name"]] = m
+        out[sg["name"]] = {**_rate(sum(marks), len(rows)),
+                           "conditions": [condition_label(c) for c in sg["all"]]}
+    return out
+
+
 def gate(rows, spec=None):
     """THE GATE (2026-12-12). The pilot: "T10 is a long time... there is a gate that we need
     to clear by T4 or T5 for most decks, and it is the gate that sets up the T8 -- T10 WIN".
@@ -1322,8 +1348,12 @@ PER_GAME = {
 
 
 def per_game(rows):
-    """{"block|key|turn": [value or None per game]} for every PER_GAME row."""
-    return {f"{b}|{k}|{t}": [fn(r) for r in rows] for (b, k, t), fn in PER_GAME.items()}
+    """{"block|key|turn": [value or None per game]} for every PER_GAME row, and each declared
+    sign's per-game mark (`signs|<name>|None`)."""
+    out = {f"{b}|{k}|{t}": [fn(r) for r in rows] for (b, k, t), fn in PER_GAME.items()}
+    for name in {n for r in rows for n in (r.get("sign_marks") or {})}:
+        out[f"signs|{name}|None"] = [(r.get("sign_marks") or {}).get(name) for r in rows]
+    return out
 
 
 def align(base_cards, cards):
@@ -1478,6 +1508,7 @@ def run_on(doc, slug, branch=None, iterations=None, seed=None, quiet=False,
     # and its deck are judged by one condition (never the branch's own copy).
     _deck_targets = load_json(deck_file(slug, "goldfish_targets.json")) or {}
     gate_spec, route_spec = _deck_targets.get("gate"), _deck_targets.get("routes")
+    sign_spec = _deck_targets.get("signs")
     mark_declared_gate(rows, gate_spec, targets)
     names = {c["name"] for c in doc.get("cards", [])}
     missing = declaration_fits(targets, names, in_flight=_open_branch_adds(slug, branch))
@@ -1510,6 +1541,8 @@ def run_on(doc, slug, branch=None, iterations=None, seed=None, quiet=False,
         **({"gate": _g} if (_g := gate(rows, gate_spec)) else {}),
         # THE ROUTES ONCE THE GATE IS CLEARED (2026-12-14), from the DECK's declaration.
         **({"routes": _rt} if (_rt := routes(rows, route_spec, targets)) else {}),
+        # THE DECK'S SIGNS (2026-12-17): leading reads over every game, from the declaration.
+        **({"signs": _sg} if (_sg := signs(rows, sign_spec, targets)) else {}),
         # ABSENT unless the deck declares `model_dragon_colours` (2026-11-28).
         **({"dragons": _d} if (_d := dragons(rows)) else {}),
         # ABSENT unless the deck declares `castable_watch` (2026-11-28).

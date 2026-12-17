@@ -201,7 +201,8 @@ def run(slug, branch=None, iterations=None, seed=None, only=None, thesis=None, g
                 target=st.get("target"), share=landed["unfaithful_share"]))
             continue
         table = {r["measure"]: r for r in net_change.compare_readings(base, hit)
-                 + net_change.gate_rows(base, hit) + net_change.route_rows(base, hit)}
+                 + net_change.gate_rows(base, hit) + net_change.route_rows(base, hit)
+                 + net_change.sign_rows(base, hit)}
         test.update(runnable=True, landed=hit.get("stress"), rows=[
             {"tier": tier, "row": row,
              **({k: table[row][k] for k in ("champion", "branch", "delta", "mde",

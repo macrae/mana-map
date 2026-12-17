@@ -225,6 +225,11 @@ and the share set up for at least one. Rows `route set up: <name>` and `route wi
 up: <name>` resolve by their prefix, sit beside the family in net-change on the interval of
 two independent proportions (each list clears the gate in different games, so nothing
 pairs), and may be KPIs: a deck with routes may declare five (the gate and one per route).
+`signs` (2026-12-17, Glarb) lists up to three LEADING READS the pilot names, each `{name,
+why, all: [condition, …]}` in the same grammar, read by `diagnostic.signs` over EVERY game (not
+only the gate-cleared ones): the share of games in which every condition held. Row `sign:
+<name>` pairs game by game (both lists read every game on the same seeds) and may be a KPI or
+a guardrail; a guardrail may name any row the bench reads, a gate's, a route's or a sign's.
 On 6,000 games standing separated the win better than made on every deck it was tried on
 (Goblin Storm, Meren, Edgar); the declared gates are the pilot's and were left as written.
 

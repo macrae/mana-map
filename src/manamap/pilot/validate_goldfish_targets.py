@@ -407,6 +407,7 @@ KPI_MAX = 4
 #: execute against any of these other routes").
 KPI_MAX_WITH_ROUTES = 5
 ROUTE_MAX = 4
+SIGN_MAX = 3
 ROUTE_LAST_TURN = 10
 
 #: THE DECK'S PROFILE (2026-12-12, the pilot: "primary and secondary KPI + guardrails
@@ -503,6 +504,8 @@ def _validate_kpis(doc, reading=None):
                 continue           # a reading taken before the gate rows existed cannot say
             if blk == "routes" and "routes" not in reading:
                 continue           # routes declared since the reading was taken: regen will say
+            if blk == "signs" and "signs" not in reading:
+                continue           # signs declared since the reading was taken: regen will say
             if blk == "meren" and "meren" not in reading:
                 continue           # Meren's end-step block arrived 2026-12-14: regen will say
             if key == "declared" and not doc.get("gate"):
@@ -529,8 +532,10 @@ def _validate_guardrails(doc, reading=None):
     if not isinstance(rails, list) or not rails:
         return ["guardrails must be a non-empty list — leave the key out rather than "
                 "declare an empty one"]
-    from manamap.pilot.net_change import ROWS, _cell
-    rows = {r[0]: r for r in ROWS}
+    # Any row the bench reads, the gate's, a route's and a sign's included (2026-12-17: every
+    # reader takes guardrails from the family table AND the gate rows).
+    from manamap.pilot.net_change import _cell, all_rows
+    rows = all_rows()
     kpi_rows = {k.get("row") for k in doc.get("kpis") or [] if isinstance(k, dict)}
     errors = []
     if len(rails) > GUARDRAIL_MAX:
@@ -554,6 +559,8 @@ def _validate_guardrails(doc, reading=None):
         seen.add(row)
         if reading is not None:
             _, blk, key, turn, _ = rows[row]
+            if blk == "signs" and "signs" not in reading:
+                continue           # signs declared since the reading was taken: regen will say
             if not _cell(reading, blk, key, turn):
                 errors.append(f"{tag}: row {row!r} is not in this deck's goldfish reading — "
                               f"a guardrail that reads as absent guards nothing")
@@ -695,6 +702,42 @@ def _validate_routes(doc):
     return errors
 
 
+def _validate_signs(doc):
+    """THE DECK'S SIGNS (2026-12-17): leading reads over every game, each `{name, why, all:
+    [condition, …]}` in the gate's grammar; each is a row (`sign: <name>`) a KPI or a
+    guardrail may name. At most SIGN_MAX: a sign is a read the pilot asked for, not a list."""
+    sgs = doc.get("signs")
+    if sgs is None:
+        return []
+    if not isinstance(sgs, list) or not sgs:
+        return ["signs must be a non-empty list — leave the key out rather than declare none"]
+    errors = []
+    if len(sgs) > SIGN_MAX:
+        errors.append(f"signs: {len(sgs)} declared — at most {SIGN_MAX}")
+    labels = {t.get("label") for t in doc.get("targets") or [] if isinstance(t, dict)}
+    names = set()
+    for i, sg in enumerate(sgs):
+        tag = f"signs[{i}]"
+        if not isinstance(sg, dict):
+            errors.append(f"{tag}: must be an object with name, why and all")
+            continue
+        name = str(sg.get("name") or "").strip()
+        if not name:
+            errors.append(f"{tag}: name is empty")
+        elif name in names:
+            errors.append(f"{tag}: name {name!r} is taken")
+        names.add(name)
+        if not str(sg.get("why") or "").strip():
+            errors.append(f"{tag} ({name}): why is empty")
+        conds = sg.get("all")
+        if not isinstance(conds, list) or not conds:
+            errors.append(f"{tag} ({name}): all must be a non-empty list of conditions")
+            continue
+        for j, c in enumerate(conds):
+            errors += _route_condition_errors(c, f"{tag}.all[{j}]", labels)
+    return errors
+
+
 def _validate_stress(doc):
     """The stress tests a deck declares: scripted hits it must take well. Each is
     `{"kind", "why"}` plus a `turn` (a wipe, commander removal, graveyard exile) or a
@@ -773,6 +816,7 @@ def validate(doc, slug, base, branch=None, notes=None):
     errors += _validate_stress(doc)
     errors += _validate_gate(doc)
     errors += _validate_routes(doc)
+    errors += _validate_signs(doc)
 
     try:
         deck_doc = load_deck_cards(slug, branch)

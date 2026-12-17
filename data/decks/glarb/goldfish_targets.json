@@ -121,6 +121,35 @@
    ]
   }
  ],
+ "signs": [
+  {
+   "name": "on curve",
+   "why": "The floor under the gate (Q089, the pilot's word 2026-12-17): Glarb out by T4 and a land every turn to T4. 86% of games; it splits the T8 kill by about thirty points, the fifth land by up to fourteen more. A miss here is a stumble, a miss of the gate alone is not being ahead.",
+   "all": [
+    {
+     "commander_by": 4
+    },
+    {
+     "series": "lands_by_turn",
+     "turn": 4,
+     "min": 4
+    }
+   ],
+   "source": "queue Q089, the pilot 2026-12-17"
+  },
+  {
+   "name": "army by T5",
+   "why": "The landfall army's leading read (Q090, the pilot's word 2026-12-17): six or more power on the battlefield on T5 splits the T8 kill nearly as well as twelve on T7, two turns sooner. Unblocked, so a ceiling; read it under the blocker stress too.",
+   "all": [
+    {
+     "series": "board_power_by_turn",
+     "turn": 5,
+     "min": 6
+    }
+   ],
+   "source": "queue Q090, the pilot 2026-12-17"
+  }
+ ],
  "kpis": [
   {
    "name": "the gate: Glarb out, a land ahead",
@@ -149,6 +178,13 @@
    "row": "cards gained by T8",
    "why": "The fuel, tracked but not raced: lands and 4+ drops off the top (Glarb, Courser, Oracle, Augur), Tatyova, Aesi, Tireless Tracker, Gitrog.",
    "source": "the pilot 2026-12-17"
+  },
+  {
+   "name": "the army's leading sign",
+   "tier": "secondary",
+   "row": "sign: army by T5",
+   "why": "The landfall army's leading read (Q090, the pilot's word 2026-12-17): six or more power on the battlefield on T5 splits the T8 kill nearly as well as twelve on T7, two turns sooner. Unblocked, so a ceiling; read it under the blocker stress too.",
+   "source": "queue Q090, the pilot 2026-12-17"
   }
  ],
  "guardrails": [
@@ -168,9 +204,9 @@
    "source": "the pilot 2026-12-17"
   },
   {
-   "row": "mulliganed",
-   "why": "Thirty-seven lands should keep nearly every seven.",
-   "source": "the pilot 2026-12-17"
+   "row": "sign: on curve",
+   "why": "Glarb out by T4 and a land every turn: a change must not make the deck stumble more. Replaces 'mulliganed', which the fleet's independence check reads as the same signal as 'missed drop by T5' (r 0.96-0.99).",
+   "source": "queue Q089, the pilot 2026-12-17"
   }
  ],
  "stress": [

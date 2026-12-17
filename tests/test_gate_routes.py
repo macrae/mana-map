@@ -95,3 +95,32 @@ def test_a_route_cell_too_small_for_any_difference_reads_noise_not_a_crash():
     small = got["route wins once set up: board"]
     assert small["mde"] is None and small["verdict"] == "noise"
     assert got["route set up: board"]["verdict"] == "worse"
+
+
+# ── A DECK'S SIGNS (2026-12-17, Glarb: a leading read over every game, a row a KPI or a
+#    guardrail may name) ──
+
+SIGNS = [{"name": "army by T5", "why": "w", "all": [{"series": "board_power_by_turn", "turn": 5, "min": 6}]}]
+
+
+def test_a_sign_is_read_on_every_game_and_pairs_two_lists():
+    """PROVED RED three ways: `signs` returning None (no block), `per_game` dropping the marks
+    (the row reads unpaired), and `_Rows` not resolving the prefix (the row is unknown)."""
+    a_games = [_game(power=p) for p in (0, 2, 6, 9, 4, 7, 1, 8) * 10]
+    b_games = [_game(power=p + 3) for p in (0, 2, 6, 9, 4, 7, 1, 8) * 10]
+    sa, sb = diagnostic.signs(a_games, SIGNS, []), diagnostic.signs(b_games, SIGNS, [])
+    assert sa["army by T5"]["rate"] == 0.5 and sb["army by T5"]["rate"] == 0.625
+    a = {"signs": sa, "_games": diagnostic.per_game(a_games)}
+    b = {"signs": sb, "_games": diagnostic.per_game(b_games)}
+    row = {r["measure"]: r for r in net_change.sign_rows(a, b)}["sign: army by T5"]
+    assert row["verdict"] == "better" and row["method"].startswith("paired")
+    assert net_change.all_rows()["sign: army by T5"] == ("sign: army by T5", "signs", "army by T5", None, +1)
+    # a game that cannot answer makes the sign absent, never a zero
+    assert diagnostic.signs([{"commander_turn": 3}], SIGNS, []) is None
+
+
+def test_a_guardrail_may_name_a_sign_the_profile_declares():
+    from manamap.pilot.validate_goldfish_targets import _validate_guardrails, _validate_signs
+    doc = {"signs": SIGNS, "guardrails": [{"row": "sign: army by T5", "why": "w"}]}
+    assert _validate_signs(doc) == [] and _validate_guardrails(doc) == []
+    assert any("why is empty" in e for e in _validate_signs({"signs": [dict(SIGNS[0], why="")]}))

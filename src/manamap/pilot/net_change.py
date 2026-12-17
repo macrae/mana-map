@@ -2076,6 +2076,8 @@ def sets_up(a, b):
 #: label is resolved from its prefix: "route set up: <name>" reads `routes.<name>.setup`,
 #: "route wins once set up: <name>" reads `routes.<name>.converts`.
 ROUTE_PREFIXES = {"route set up: ": "setup", "route wins once set up: ": "converts"}
+#: A DECK'S SIGN (2026-12-17): "sign: <name>" reads `signs.<name>`, over every game.
+SIGN_PREFIX = "sign: "
 
 
 def route_label(name, part):
@@ -2088,6 +2090,8 @@ class _Rows(dict):
     @staticmethod
     def _route(k):
         if isinstance(k, str):
+            if k.startswith(SIGN_PREFIX) and len(k) > len(SIGN_PREFIX):
+                return (k, "signs", k[len(SIGN_PREFIX):], None, +1)
             for p, part in ROUTE_PREFIXES.items():
                 if k.startswith(p) and len(k) > len(p):
                     return (k, "routes", k[len(p):], part, +1)
@@ -2120,6 +2124,37 @@ def _unpaired_mde(ca, cb):
     from manamap.pilot import diagnostic
     got = [diagnostic.mde(ca), diagnostic.mde(cb)]
     return None if None in got else max(got)
+
+
+def sign_rows(a, b):
+    """THE DECK'S SIGNS on both lists (2026-12-17): per sign both declare, the share of games
+    it held in, on the paired interval when both readings kept their games (every game is
+    read, so game i of each list is the same shuffle), else on two independent proportions.
+    Beside the family, never in it, like the gate."""
+    sa, sb = a.get("signs") or {}, b.get("signs") or {}
+    out = []
+    for name in [k for k in sa if k in sb and _cell(a, "signs", k) and _cell(b, "signs", k)]:
+        ca, cb = sa[name], sb[name]
+        delta = round(cb["rate"] - ca["rate"], 4)
+        pr = _paired(a, b, "signs", name, None)
+        if pr:
+            diff, z, mde = pr
+        else:
+            mde = _unpaired_mde(ca, cb)
+            diff, z = _row_difference(ca, cb)
+        clears = mde is not None and abs(delta) > mde and bool(diff and diff.get("excludes_zero"))
+        out.append({"measure": SIGN_PREFIX + name, "champion": ca["rate"], "branch": cb["rate"],
+                    "delta": delta, "mde": round(mde, 4) if mde is not None else None,
+                    "ci95_diff": diff.get("ci95") if diff else None,
+                    "excludes_zero": diff.get("excludes_zero") if diff else None,
+                    "method": diff.get("method") if diff else None,
+                    "z": round(z, 3) if z is not None else None, "role": "sign",
+                    "what": "The share of games in which every condition of this sign held: "
+                            + "; ".join(ca.get("conditions") or []),
+                    "why_we_care": "A leading read the pilot named in the deck's profile.",
+                    "unit": "rate", "scale": "over every game", "better_is": "higher",
+                    "verdict": ("better" if delta > 0 else "worse") if clears else "noise"})
+    return out
 
 
 def route_rows(a, b):
@@ -2284,7 +2319,7 @@ def build(slug, branch, iterations=None, seed=None):
             {"name": n, "what": w, "why": y} for n, w, y in DERIVED]},
         "table": table,
         # THE GATE ROWS (2026-12-12), beside the family and never in it.
-        "gates": gate_rows(a, b) + route_rows(a, b),
+        "gates": gate_rows(a, b) + route_rows(a, b) + sign_rows(a, b),
         # THE CHARTS' DATA (2026-12-14): each row's series by turn on both lists, and the
         # gate's split, so the branch page draws what the two readings held.
         "curves": curves(a, b),
