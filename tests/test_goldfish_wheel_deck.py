@@ -441,7 +441,7 @@ def test_iron_man_aims_his_draw_counters_at_the_commander():
 
 @pytest.mark.regression
 @requires_tracked('sharknado', branch='jaws-v1', corpus=True)
-def test_living_laser_copies_itself_per_card_discarded_this_turn():
+def test_living_laser_copies_itself_per_card_discarded_this_turn(uncapped_damage):
     """Living Laser: on attack, a hasty copy per card discarded THIS turn, tapped and attacking.
     Six of them in sharknado's branch read damage by turn ten 251 against 190 for a plain hasty
     4/4 (2026-11-25). Put the bug back -- count the turn's discards from the entry already
@@ -470,7 +470,7 @@ def test_living_laser_copies_itself_per_card_discarded_this_turn():
 
 @pytest.mark.regression
 @requires_tracked('sharknado', branch='jaws-v1', corpus=True)
-def test_thor_pings_for_each_noncreature_spells_mana_value():
+def test_thor_pings_for_each_noncreature_spells_mana_value(uncapped_damage):
     """Thor, God of Thunder: whenever you cast a noncreature spell, damage equal to its mana value,
     and on entry a spell back from the graveyard. Six Thors on sharknado's branch out-damage six
     Thors with the ping struck by turn ten (2026-11-25; 219 against 189 for a plain 5/5 flier).
@@ -652,7 +652,7 @@ def test_search_for_glory_reads_its_whole_list_and_the_seriema_is_a_tutor():
 
 @pytest.mark.regression
 @requires_tracked('sharknado', branch='jaws-v1', corpus=True)
-def test_a_tutor_first_rule_changes_what_the_tutor_takes(monkeypatch):
+def test_a_tutor_first_rule_changes_what_the_tutor_takes(monkeypatch, uncapped_damage):
     """`pilot_policy` verb `tutor_first` (2026-11-26, sharknado's "jaws-first"): six Search for
     Glory on jaws-v1 play differently when the policy names Jaws than under the built-in pick
     (the biggest card next turn can pay). Put the bug back -- skip the rule in `_tutor_fetch` --
@@ -808,7 +808,7 @@ def test_clever_impersonator_enters_as_a_copy_of_a_permanent():
 
 @pytest.mark.regression
 @requires_tracked('sharknado', branch='jaws-v1', corpus=True)
-def test_a_lone_doubling_lands_on_the_commanders_swing():
+def test_a_lone_doubling_lands_on_the_commanders_swing(uncapped_damage):
     """Dragonclaw Strike: "Double the power and toughness of target creature you control until end
     of turn." Uncopied, a doubling counted for nothing (only a commander copy ability credited it),
     and "power and toughness" was not read at all (2026-11-27). Six doublings on jaws-v1, held for
@@ -1045,22 +1045,26 @@ def test_ocelot_pride_copies_the_turns_tokens_with_the_citys_blessing():
 @requires_tracked('gishath', corpus=True)
 def test_chimil_discovers_five_at_every_end_step():
     """Chimil, the Inner Sun (2026-11-27): "At the beginning of your end step, discover 5." It read
-    as a blank six-mana artifact the deck never cast. One Chimil in gishath out-damages a blank
-    six-mana artifact by turn ten; put the bug back -- no end-step discover -- and the arms match
-    (neither is cast)."""
+    as a blank six-mana artifact the deck never cast. One Chimil in the dinos host discovers: the
+    spells it casts free or puts in hand rise over a blank six-mana artifact's; put the bug back --
+    no end-step discover -- and the arms match (neither is cast). Counted, not read off damage:
+    since Quartzwood Crasher was read (2026-12-15) the host's damage is the Crasher's, and six
+    mana for Chimil is a turn the Crasher did not get."""
     import copy
     from manamap.pilot import card_pool
     from kit import hosts
     ch = card_pool.corpus_oracle()["Chimil, the Inner Sun"]
     base = hosts.host("dinos")[0]
 
-    def damage_by_10(text):
+    def discovered(text):
         d = copy.deepcopy(base)
         c = next(c for c in d["cards"] if c["name"] == "Worldly Tutor")
         c.update({"name": "Chimil", "oracle_text": text, "type_line": "Legendary Artifact",
                   "mana_cost": "{6}", "cmc": 6.0, "colors": [], "power": None, "toughness": None})
-        return hosts.run("dinos", d, iterations=3000)["metrics"]["combat"]["mean_damage_by_turn"]["10"]
-    assert damage_by_10(ch) > damage_by_10("") + 1
+        fc = hosts.run("dinos", d, iterations=3000)["metrics"].get("free_cast") or {}
+        return (fc.get("mean_free_casts") or 0) + (fc.get("mean_discover_to_hand") or 0)
+    on, blank = discovered(ch), discovered("")
+    assert on > blank + 0.5, (on, blank)
 
 
 @pytest.mark.regression
@@ -1095,7 +1099,7 @@ def test_an_inline_bullet_starts_a_ritual_mode():
 
 @pytest.mark.regression
 @requires_tracked('gishath', branch='chimil-v1')
-def test_overwhelming_stampede_pumps_the_team_by_the_greatest_power():
+def test_overwhelming_stampede_pumps_the_team_by_the_greatest_power(uncapped_damage):
     """Overwhelming Stampede (2026-11-27): "creatures you control gain trample and get +X/+X, where
     X is the greatest power among creatures you control." Gishath's finisher read as a blank
     five-mana sorcery. As printed it out-damages a blanked copy on gishath's chimil-v1; put the bug
@@ -1415,7 +1419,7 @@ def test_the_land_ramp_reader_counts_what_each_shape_fetches():
 
 @pytest.mark.regression
 @requires_tracked('ur-dragon', corpus=True)
-def test_panharmonicon_fires_each_entry_trigger_again():
+def test_panharmonicon_fires_each_entry_trigger_again(uncapped_damage):
     """2026-11-28 (ur-dragon): Panharmonicon read as nothing. Six copies on ur-dragon (Scourge of
     Valkas, Terror of the Peaks, Miirym) deal more damage by turn ten than six blank artifacts at
     the same cost (71.7 vs 58.3); put the bug back -- no doubler -- and they match."""
@@ -1444,7 +1448,7 @@ def test_panharmonicon_fires_each_entry_trigger_again():
 
 @pytest.mark.regression
 @requires_tracked('ur-dragon', corpus=True)
-def test_sneak_attack_puts_a_creature_it_cannot_cast_in_with_haste():
+def test_sneak_attack_puts_a_creature_it_cannot_cast_in_with_haste(uncapped_damage):
     """2026-11-28 (ur-dragon): Sneak Attack read as nothing. With six 10/10s no one can cast (mana
     value 12) in ur-dragon, Sneak Attack as printed deals more damage by turn ten than the same slot
     blank; put the bug back -- no Sneak Attack reader -- and they match. Stated policy: only a
@@ -1478,7 +1482,7 @@ def test_sneak_attack_puts_a_creature_it_cannot_cast_in_with_haste():
 
 @pytest.mark.regression
 @requires_tracked('ur-dragon', corpus=True)
-def test_breaching_dragonstorm_casts_a_free_spell_on_entry():
+def test_breaching_dragonstorm_casts_a_free_spell_on_entry(uncapped_damage):
     """2026-11-28 (ur-dragon): Breaching Dragonstorm read as nothing. Six copies deal more damage by
     turn ten than six blank enchantments (64.1 vs 61.4); put the bug back and they match."""
     from manamap.pilot import card_pool
@@ -1505,7 +1509,7 @@ def test_breaching_dragonstorm_casts_a_free_spell_on_entry():
 
 @pytest.mark.regression
 @requires_tracked('ur-dragon', branch='spirit-v1', corpus=True)
-def test_tiamat_fetches_dragons_to_hand_when_cast():
+def test_tiamat_fetches_dragons_to_hand_when_cast(uncapped_damage):
     """2026-11-28 (ur-dragon): Tiamat's "search your library for up to five Dragon cards ... put them
     into your hand" read as a body only. Six Tiamat-shaped 7-drops on spirit-v1 deal more damage by
     turn ten with the fetch than without (133.3 vs 51.6 at 3000 games); put the bug back and they match."""

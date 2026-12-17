@@ -105,7 +105,7 @@ def test_torbran_turns_brallins_ping_into_three():
 @pytest.mark.regression
 @requires_data
 @requires_deck
-def test_torbran_boosts_red_attackers_too():
+def test_torbran_boosts_red_attackers_too(uncapped_damage):
     """Combat damage from a red source is +2 per attacker per strike (the
     battlefield entry carries its colours since 2026-10-11). The combat block's
     own damage series excludes the discard pings, so it can only rise through

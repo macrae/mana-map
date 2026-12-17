@@ -189,6 +189,15 @@ def _unit_tier_runs_offline(request, monkeypatch):
     monkeypatch.setattr(config, "NET_BACKOFF_S", 0.0)
 
 
+@pytest.fixture
+def uncapped_damage(monkeypatch):
+    """The goldfish's raw damage, not the report's lethal cap (`DAMAGE_CAP_AT_LETHAL`). A test
+    proving a card ADDS damage needs it: by turn ten both arms sit at 40 and the payoff cannot
+    show (2026-12-16, thirteen model tests saturated the day the cap landed)."""
+    from manamap.pilot import goldfish_turn
+    monkeypatch.setattr(goldfish_turn, "DAMAGE_CAP_AT_LETHAL", False)
+
+
 @pytest.fixture(scope="session")
 def data_dir():
     """The resolved data directory (honors MANAMAP_DATA_DIR)."""

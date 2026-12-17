@@ -1939,7 +1939,7 @@ plausibly Call the Spirit Dragons' colour matching (2026-12-12). The other seven
 read byte-identical on a re-read the same day. A fix is a simulator change: it goes in the
 next model release.
 
-## 33. Twenty-one `make full` failures that predate 2026-12-16 (pushed past on the pilot's word)
+## 33. Twenty-one `make full` failures that predate 2026-12-16 (pushed past on the pilot's word; six open)
 
 `make full` on 2026-12-16 failed 21 tests. Each also fails at the previous push (23e4696b),
 run serially against the same data folder, so none came from that day's changes. The push
@@ -1952,13 +1952,11 @@ went ahead on the pilot's word ("push now, list the 21 as known"). Open:
   (`/engine-reading`, the tutor guide; agent passes, on the pilot's word).
 - **`test_no_agent_artifact_names_a_card_the_deck_does_not_run`**: an agent file still names a
   card one of those merges took out.
-- **Fifteen goldfish behaviour tests on fixture decks**, the same reads at both commits:
-  `test_goldfish_wheel_deck.py` (a lone doubling, a tutor-first rule, Breaching Dragonstorm,
-  Chimil, Living Laser, Overwhelming Stampede, Panharmonicon, Sneak Attack, Thor, Tiamat),
-  `test_goldfish_damage_bonus.py::test_torbran_boosts_red_attackers_too`,
-  `test_goldfish_own_deaths.py::test_an_assembled_infinite_with_a_finisher_is_a_kill`
-  (`KeyError: 'kill_by_combo_rate'`), `test_goldfish_self_feeding.py` (Hangarback Walker with
-  Tergrid), `test_pilot_goldfish_combat.py::test_the_payoffs_move_the_damage_they_are_played_for`,
-  `test_pilot_goldfish_static_lord.py::test_blinding_the_lords_gives_back_the_phantom_gain`.
-  Most read the payoff as worth less than the test's margin (Panharmonicon 34.64 against a
-  34.69 baseline); one missing key. Cause not yet found.
+- ~~**Fifteen goldfish behaviour tests.**~~ FIXED 2026-12-16. Two causes, neither a model
+  bug. Thirteen proved a card adds damage by turn ten, and the lethal cap of 2026-12-15
+  (`4f975737`) holds both arms at 40 there; twelve now read the raw figure
+  (`DAMAGE_CAP_AT_LETHAL` off, the `uncapped_damage` fixture), and Chimil, whose host damage
+  has been Quartzwood Crasher's since `58c1e2af` (bisected), counts what it discovers
+  instead. Two ran on meren-recursion's live list, and its v1.1.0 merge cut Blasting Station
+  (no assembled infinite left) and Hangarback Walker; both run on a frozen pre-merge host now
+  (`tests/fixtures/hosts/meren/`).

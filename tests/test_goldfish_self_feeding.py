@@ -9,17 +9,10 @@ card's own text by `own_death_profile`, applied under Meren's declaration:
   self_sac_tokens  Eldrazi Spawn and Scion sacrifice themselves, so they need no altar
 """
 
-import json
-
 import pytest
 
-from manamap.pilot import goldfish, goldfish_library, model_coverage
-from manamap.pilot.common import deck_file
+from manamap.pilot import goldfish_library, model_coverage
 from manamap.pilot.goldfish_profiles import own_death_profile
-
-from conftest import requires_deck, with_card
-
-SLUG = "meren-recursion"
 
 
 def _card(name, text, type_line, toughness=None, mana_cost=""):
@@ -89,27 +82,30 @@ def test_each_shape_counts_as_read_by_meren_s_channel_and_no_other():
 
 
 def _xp(doc, monkeypatch=None, blank=None, n=1500):
+    from kit import hosts
     if blank is not None:
         real = goldfish_library.own_death_profile
         monkeypatch.setattr(goldfish_library, "own_death_profile",
                             lambda card: {**real(card), **blank})
-    t = json.loads(deck_file(SLUG, "goldfish_targets.json").read_text())
-    m = goldfish.run(SLUG, iterations=n, seed=7, quiet=True, _band=False, _targets_doc=t,
-                     doc=doc)["metrics"]
+    m = hosts.run("meren", doc, iterations=n)["metrics"]
     return m["commander_recursion"]["mean_experience_by_turn"]["8"]
 
 
 @pytest.mark.regression
-@requires_deck
 @pytest.mark.parametrize("add,cut,blank", [
-    ("Hangarback Walker", "Tergrid, God of Fright // Tergrid's Lantern", {"dies_on_entry": False}),
-    ("Fell Stinger", "Gray Merchant of Asphodel", {"exploit": None}),
+    ("Hangarback Walker", None, {"dies_on_entry": False}),
+    ("Fell Stinger", None, {"exploit": None}),
     ("Eyeless Watcher", "Nyx Weaver", {"self_sac_tokens": False}),
 ])
 def test_each_self_feeding_shape_pays_experience(monkeypatch, add, cut, blank):
     """PROVED BY REMOVING EACH SHAPE: with the card in the list, her experience by turn eight
-    falls when the model stops reading what the card does to itself."""
-    doc = with_card(SLUG, add, cut)
+    falls when the model stops reading what the card does to itself. On the frozen Meren host
+    (2026-12-16: the v1.1.0 merge cut Hangarback and Tergrid, and the test went red on a
+    list change, not a model change)."""
+    from kit import hosts
+    doc = hosts.host("meren")[0]
+    if cut:
+        doc = hosts.swap(doc, cut, add)
     on = _xp(doc)
     off = _xp(doc, monkeypatch, blank)
     assert on > off, (add, on, off)

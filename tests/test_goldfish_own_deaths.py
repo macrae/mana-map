@@ -475,15 +475,16 @@ def test_earthbend_adds_damage(monkeypatch):
 # ── an assembled infinite ends the game (`model_combos`, 2026-11-09) ─────────────────────
 
 @pytest.mark.regression
-@requires_deck
 def test_an_assembled_infinite_with_a_finisher_is_a_kill(monkeypatch):
     """The lines are Spellbook's; a line whose pieces are on the battlefield and which can
     finish ends the game. PROVED BY GIVING EVERY LINE A FINISHER: the combo kill rate rises,
-    and with the flag off it is absent."""
+    and with the flag off it is absent. On the frozen Meren host, five assembled infinites
+    (2026-12-16: the v1.1.0 merge cut Blasting Station and left the live list none)."""
     from manamap.pilot import goldfish_turn
-    t = json.loads(deck_file(SLUG, "goldfish_targets.json").read_text())
+    from kit import hosts
+    doc, t = hosts.host("meren")
     t["model_combos"] = True
-    base = goldfish.run(SLUG, iterations=1500, seed=7, quiet=True, _band=False,
+    base = goldfish.run("meren", doc=doc, iterations=1500, seed=7, quiet=True, _band=False,
                         _targets_doc=t)["metrics"]["combat"].get("kill_by_combo_rate") or 0
     real = goldfish_turn.simulate_once
 
@@ -493,10 +494,11 @@ def test_an_assembled_infinite_with_a_finisher_is_a_kill(monkeypatch):
                                 for ln in k["combo_lines"]]
         return real(*a, **k)
     monkeypatch.setattr(goldfish, "simulate_once", finishing)
-    forced = goldfish.run(SLUG, iterations=1500, seed=7, quiet=True, _band=False,
+    forced = goldfish.run("meren", doc=doc, iterations=1500, seed=7, quiet=True, _band=False,
                           _targets_doc=t)["metrics"]["combat"]["kill_by_combo_rate"]
     assert forced > base
     monkeypatch.undo()
     t["model_combos"] = False
-    off = goldfish.run(SLUG, iterations=300, seed=7, quiet=True, _band=False, _targets_doc=t)
+    off = goldfish.run("meren", doc=doc, iterations=300, seed=7, quiet=True, _band=False,
+                       _targets_doc=t)
     assert "kill_by_combo_rate" not in off["metrics"]["combat"]

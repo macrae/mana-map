@@ -60,7 +60,7 @@ def test_a_type_matches_its_plural_and_a_phrase_matches_whole():
 @pytest.mark.regression
 @requires_data
 @requires_deck
-def test_blinding_the_lords_gives_back_the_phantom_gain(monkeypatch):
+def test_blinding_the_lords_gives_back_the_phantom_gain(monkeypatch, uncapped_damage):
     """DRIVEN THROUGH `try`, PROVED BY RE-INTRODUCING THE BUG. With lords read,
     ADDING Legion Lieutenant must earn clearly more damage by turn ten than with
     the reader blinded, which credits the lord as a vanilla 2/2 (the bug).

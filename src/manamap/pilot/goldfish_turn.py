@@ -157,6 +157,11 @@ EARTHBEND_SAC = "outlet"
 #: LANDFALL FROM A LAND NOT PLAYED (2026-12-16, R&D Q064): a ramp spell's land, Elder's, an
 #: earthbent land returning. On; the tests strike it (the model before 2026-12-16).
 EFFECT_LANDFALL = True
+#: A TURN'S DAMAGE IS REPORTED UP TO LETHAL (2026-12-15, the pilot's call): one opponent's 40
+#: life and no further. The turn loop computes the raw figure; only the report caps it. On;
+#: a test that proves a card adds damage turns it off, because by turn ten both of its arms
+#: sit at the cap and a payoff cannot show (2026-12-16: 13 model tests saturated).
+DAMAGE_CAP_AT_LETHAL = True
 
 
 def simulate_once(rng, library, commander_cmc, targets, max_turn,
@@ -9011,6 +9016,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                     returners.append(_wp_c)
                 _body_died(_wp_e)
 
+    _dmg_cap = GOLDFISH_OPPONENT_LIFE if DAMAGE_CAP_AT_LETHAL else float("inf")
     return {
         **({"stress_exiled": stress_exiled, "stress_removed_turn": stress_removed_turn,
             "stress_recast_turn": stress_recast_turn, "stress_wipe_cards": stress_wipe_cards,
@@ -9119,8 +9125,8 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
         # swing with nothing to block it, and the sleeved list read 1,140 damage ON turn 10
         # against a 40-life seat; damage past a kill is not a figure about the deck. The
         # kill itself is `opponent_life`'s, untouched.
-        "damage_by_turn": [min(d, GOLDFISH_OPPONENT_LIFE) for d in damage_by_turn],
-        "total_damage_by_turn": [min(d, GOLDFISH_OPPONENT_LIFE) for d in total_damage_by_turn],
+        "damage_by_turn": [min(d, _dmg_cap) for d in damage_by_turn],
+        "total_damage_by_turn": [min(d, _dmg_cap) for d in total_damage_by_turn],
         "board_power_by_turn": board_power_by_turn,
         "standing_by_turn": standing_by_turn,
         "kill_turn": kill_turn,

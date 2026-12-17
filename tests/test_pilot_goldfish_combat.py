@@ -456,7 +456,7 @@ def test_the_etb_sweep_is_scoped():
 
 @pytest.mark.regression
 @requires_deck
-def test_the_payoffs_move_the_damage_they_are_played_for():
+def test_the_payoffs_move_the_damage_they_are_played_for(uncapped_damage):
     """Driven through the simulator. Removing the three declared payoffs must
     cost real damage — if it does not, the channel is not wired to the loop."""
     import copy

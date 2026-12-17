@@ -27,3 +27,21 @@ def run(name: str, doc, targets=None, **kw):
         targets = host(name)[1]
     kw.setdefault("seed", 7)
     return goldfish.run(name, doc=doc, _targets_doc=targets, quiet=True, _band=False, **kw)
+
+
+def swap(doc, out: str, in_: str):
+    """`doc` with `in_` (shaped from the Scryfall dump, as `fetch-deck` shapes it) in `out`'s
+    slot, so every other game keeps its seed. Skips when the dump is absent (CI's push job)."""
+    import pytest
+    from manamap import config
+    from manamap.pilot import try_swap
+    from manamap.ingest.common import dump_exists
+    if not dump_exists(config.RAW_JSON_PATH):
+        pytest.skip(f"putting {in_} in a host needs the Scryfall dump")
+    rec = try_swap.corpus_card(in_)
+    assert rec is not None, in_
+    cards = doc["cards"]
+    i = next(i for i, c in enumerate(cards) if c["name"] == out)
+    cards[i] = dict(rec, quantity=1)
+    return doc
+
