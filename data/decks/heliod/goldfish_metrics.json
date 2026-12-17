@@ -99,7 +99,7 @@
       "TREASURE OFF THEIR DRAWS RESTS ON AN AUTHORED RATE. Smothering Tithe makes a Treasure per opponent draw unless that opponent pays {2}; how often a table pays is not measurable here, so TITHE_PAY_RATE (0.5, config.py) decides each draw. Every Tithe figure is conditional on it, and `try` says so when a list relies on it.",
       "DISCARD: A WHEEL THAT DRAWS 'CARDS EQUAL TO THE GREATEST NUMBER A PLAYER DISCARDED' IS A FLOOR HERE, AND THE FLOOR IS LOW. This model has no opponents holding cards, so Jace's Archivist and Windfall draw what OUR hand held -- and the gate only lets them fire when our hand is thin, which is exactly the board on which a real table pays them seven. The figure is not corrected, because the correction would be an authored opponent hand size driving a headline; read it as a lower bound and settle the question in Forge."
     ],
-    "model_version": "5dff3a58565b",
+    "model_version": "5be2b4d5b499",
     "seed": 42,
     "targets_sha256": "7751272b23e813cb5442601d86fdec90de5feb7ac720fad468b13e8362f6bff8",
     "treasure_sources_not_modelled": []
@@ -149,22 +149,22 @@
       },
       "kill_source_by_turn_10": {
         "approach": 0.46,
-        "combat": 0.097,
+        "combat": 0.098,
         "combo": 0.009,
-        "noncombat": 0.052,
+        "noncombat": 0.051,
         "trisk": 0.008
       },
       "mean_noncombat_life_by_turn": {
         "1": 0.0,
-        "10": 11.211,
+        "10": 8.911,
         "2": 0.001,
         "3": 0.03,
         "4": 0.119,
-        "5": 0.291,
-        "6": 0.719,
-        "7": 1.838,
-        "8": 3.792,
-        "9": 6.515
+        "5": 0.29,
+        "6": 0.718,
+        "7": 1.829,
+        "8": 3.663,
+        "9": 5.993
       }
     },
     "combat": {
@@ -209,15 +209,15 @@
       },
       "mean_damage_by_turn": {
         "1": 0.0,
-        "10": 7.173,
+        "10": 6.524,
         "2": 0.003,
         "3": 0.116,
         "4": 0.375,
-        "5": 0.572,
-        "6": 0.981,
-        "7": 1.979,
-        "8": 3.409,
-        "9": 5.174
+        "5": 0.567,
+        "6": 0.97,
+        "7": 1.952,
+        "8": 3.26,
+        "9": 4.805
       },
       "mean_kill_turn": 8.669,
       "mean_poison_by_turn": {
@@ -348,15 +348,15 @@
       },
       "mean_total_damage_by_turn": {
         "1": 0.0,
-        "10": 10.63,
+        "10": 8.367,
         "2": 0.004,
         "3": 0.145,
         "4": 0.443,
-        "5": 0.672,
-        "6": 1.196,
-        "7": 2.456,
-        "8": 4.3,
-        "9": 6.733
+        "5": 0.667,
+        "6": 1.183,
+        "7": 2.422,
+        "8": 4.039,
+        "9": 6.01
       },
       "mean_wheels_cast_by_turn": {
         "1": 0.0,
@@ -470,7 +470,7 @@
       },
       "life_kill_source_by_turn_10": {
         "combat": 0.108,
-        "drain": 0.008,
+        "drain": 0.009,
         "window": 0.033
       },
       "mean_base_discount_by_turn": {
