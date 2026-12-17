@@ -5691,6 +5691,37 @@ _TOP_MV_RE = re.compile(r"spells with mana value (\d+) or greater", re.IGNORECAS
 _SOLVE_LANDS_RE = re.compile(r"to solve\s*[\u2014-]\s*you control (\w+) or more lands", re.IGNORECASE)
 
 
+#: THE LANDS IN THE GRAVEYARD (2026-12-17, Glarb, `model_lands`): "You may play lands from your
+#: graveyard" (Crucible of Worlds, Ramunap Excavator, Icetill Explorer, Ancient Greenwarden);
+#: Life from the Loam's "Return up to three target land cards from your graveyard to your hand";
+#: a bare "{T}: Surveil N" (Glarb). A condition the model does not track refuses the read.
+_YARD_LANDS_RE = re.compile(r"you may play lands from your graveyard", re.IGNORECASE)
+_LAND_REGROWTH_RE = re.compile(r"return up to (\w+) target land cards? from your graveyard to your hand",
+                               re.IGNORECASE)
+_TAP_SURVEIL_RE = re.compile(r"(?:^|\n|[.)]\s+)\{T\}: Surveil (\d+)\.", re.IGNORECASE)
+
+
+def _conditioned(text, start):
+    """Whether the sentence a permission sits in carries a condition the model does not track."""
+    sentence = text[text.rfind(".", 0, start) + 1:start].lower()
+    return "as long as" in sentence or "until end of turn" in sentence or "during" in sentence
+
+
+def land_yard_profile(text):
+    """`{"play", "regrowth", "tap_surveil"}`: lands may be played from the graveyard; how many
+    land cards a spell returns to hand; the N of a bare "{T}: Surveil N"."""
+    text = text or ""
+    m = _YARD_LANDS_RE.search(text)
+    play = bool(m) and not _conditioned(text, m.start())
+    r = _LAND_REGROWTH_RE.search(text)
+    regrowth = 0
+    if r:
+        w = r.group(1).lower()
+        regrowth = _NUMBER_WORDS.get(w) or (int(w) if w.isdigit() else 0)
+    t = _TAP_SURVEIL_RE.search(text)
+    return {"play": play, "regrowth": regrowth, "tap_surveil": int(t.group(1)) if t else 0}
+
+
 def top_play_profile(text):
     """`{"cast", "solve_lands"}` for a card that lets lands be played off the top, else None.
     `cast` is None (lands only), `{"min_mv": N}` or `{"types": [...]}`; `solve_lands` is the
@@ -5762,8 +5793,11 @@ def engine_profile(card):
            # and its spell returns a creature card from the graveyard to hand; else None.
            "prepared_regrow": None,
            # Glarb, Courser, Oracle, Augur, a solved Case: lands (and some spells) off the top.
-           "top_play": None}
+           "top_play": None, "land_yard": None}
     out["top_play"] = top_play_profile(text)
+    out["land_yard"] = land_yard_profile(text)
+    if not is_spell:        # the regrowth step casts a spell; a creature's or a walker's is not read
+        out["land_yard"]["regrowth"] = 0
     _wp = _WARP_RE.search(text)
     if _wp and "Creature" in tl:
         out["warp"] = {"cost": _activation_mana(_wp.group(1)), "pips": cast_pips(_wp.group(1))}

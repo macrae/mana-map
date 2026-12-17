@@ -119,3 +119,73 @@ def test_the_commander_casts_a_four_drop_off_the_top():
     # Cards the library gave are counted as cards gained.
     gained = lambda gs: sum(g["cards_gained_by_turn"][-1] for g in gs)
     assert gained(on) > gained(off)
+
+
+# ── THE LANDS IN THE GRAVEYARD (2026-12-17, slice 3, `model_lands`) ──
+
+CRUCIBLE = "You may play lands from your graveyard."
+LOAM = ("Return up to three target land cards from your graveyard to your hand.\nDredge 3")
+
+
+def lands_games(doc, n=200, max_turn=8, **kw):
+    library, commanders = build_library(doc)
+    rng = random.Random(11)
+    return [simulate_once(rng, library, int(commanders[0]["cmc"]), [], max_turn, **kw) for _ in range(n)]
+
+
+def fetch_deck(extra):
+    return deck([card("Misty Rainforest", "Land", oracle=MISTY, quantity=36)], extra)
+
+
+def test_what_the_graveyard_gives_back_is_read_from_the_card():
+    from manamap.pilot.goldfish_profiles import engine_profile, land_yard_profile
+    assert land_yard_profile(CRUCIBLE) == {"play": True, "regrowth": 0, "tap_surveil": 0}
+    assert land_yard_profile(GLARB)["tap_surveil"] == 2
+    assert land_yard_profile("During your turn, you may play lands from your graveyard.")["play"] is False
+    assert land_yard_profile("{2}, {T}: Surveil 1.")["tap_surveil"] == 0      # not a bare tap
+    assert engine_profile({"oracle_text": LOAM, "type_line": "Sorcery"})["land_yard"]["regrowth"] == 3
+    walker = engine_profile({"oracle_text": LOAM, "type_line": "Legendary Planeswalker — Wrenn"})
+    assert walker["land_yard"]["regrowth"] == 0        # the regrowth step casts spells only
+
+
+def test_a_fetch_comes_back_from_the_graveyard_only_on_the_declaration():
+    doc = fetch_deck([card("Crucible", "Artifact", cmc=1, oracle=CRUCIBLE, quantity=10)])
+    off, on = lands_games(doc), lands_games(doc, model_lands=True)
+    assert all(g["lands_from_yard"] == 0 and g["lands_to_yard"] == 0 for g in off)
+    assert sum(g["lands_from_yard"] > 0 for g in on) > len(on) // 2
+    landfalls = lambda gs: sum(g["landfalls_by_turn"][-1] for g in gs) / len(gs)
+    assert landfalls(on) > landfalls(off) + 0.5, (landfalls(on), landfalls(off))
+
+
+def test_graveyard_exile_takes_the_lands_back_out():
+    doc = fetch_deck([card("Crucible", "Artifact", cmc=1, oracle=CRUCIBLE, quantity=10)])
+    calm = lands_games(doc, model_lands=True)
+    hit = lands_games(doc, model_lands=True, stress=({"kind": "graveyard_exile", "turn": 4},))
+    total = lambda gs: sum(g["lands_from_yard"] for g in gs)
+    assert total(hit) < total(calm), (total(hit), total(calm))
+
+
+def test_the_commanders_surveil_bins_a_land_it_can_replay():
+    doc = deck([card("Forest", "Basic Land — Forest", quantity=36)],
+               [card("Crucible", "Artifact", cmc=1, oracle=CRUCIBLE, quantity=10)])
+    plain = lands_games(doc, model_lands=True)
+    surveil = lands_games(doc, model_lands=True, commander_tap_surveil=2)
+    assert all(g["lands_to_yard"] == 0 for g in plain)      # basics never reach the yard alone
+    assert sum(g["lands_from_yard"] > 0 for g in surveil) > len(surveil) // 2
+
+
+def test_life_from_the_loam_returns_lands_to_hand():
+    blank = fetch_deck([card("Loam", "Sorcery", cmc=2, oracle="", quantity=12)])
+    loam = fetch_deck([card("Loam", "Sorcery", cmc=2, oracle=LOAM, quantity=12)])
+    gained = lambda gs: sum(g["cards_gained_by_turn"][-1] for g in gs)
+    b, l = lands_games(blank, model_lands=True), lands_games(loam, model_lands=True)
+    assert gained(l) > gained(b), (gained(l), gained(b))
+
+
+def test_an_extra_land_drop_enchantment_is_cast_on_a_deck_with_no_channels():
+    """The engine-permanent loop ran only under six channels, so on a deck with none of them
+    Exploration sat in hand all game even though the casting predicate named it."""
+    forest = card("Forest", "Basic Land — Forest", quantity=45)
+    explore = games(deck([forest], [card("Exploration", "Enchantment", cmc=1, quantity=10,
+                                         oracle="You may play an additional land on each of your turns.")]))
+    assert sum(g["landfall_peak_by_turn"][-1] >= 2 for g in explore) > len(explore) // 2

@@ -180,7 +180,8 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                   tutor_first=(),
                   commander_recursion=None, combo_lines=None, model_approach=False,
                   track_dragon_colours=False, castable_watch=None,
-                  commander_flash_discount=None, stress=(), commander_top_play=None):
+                  commander_flash_discount=None, stress=(), commander_top_play=None,
+                  model_lands=False, commander_tap_surveil=0):
     """One goldfish iteration. Returns a per-iteration result dict.
 
     `stress` is the scripted hits this game takes (`goldfish_targets.json`'s `stress`,
@@ -615,6 +616,33 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             if _tp and (not _tp["solve_lands"] or id(_p) in solved_top):
                 srcs.append(_tp)
         return srcs
+
+    # THE LANDS IN THE GRAVEYARD (2026-12-17, `model_lands`): what a fetch, a surveil or a mill
+    # put there, for Crucible, Ramunap, Icetill and Greenwarden to play again and Life from the
+    # Loam to return. Read only under the declaration; every other deck's yard holds no lands.
+    yard_lands = []
+    lands_from_yard = [0]
+    lands_to_yard = [0]
+
+    def _yard_sources():
+        return model_lands and any((_p["engine"].get("land_yard") or {}).get("play")
+                                   for _p in permanents_in_play)
+
+    def _land_surveil(n):
+        """A SURVEIL ON A LANDS DECK IS A STATED POLICY (AUTHORED, 2026-12-17): the top is kept for
+        what can be played off it. A land goes to the graveyard when it can be played from there
+        (the same land drop, and a fetch comes back to be cracked again); with a top source out, a
+        card that cannot be played off the top goes, because it would block the lands behind it.
+        Everything else stays, in order."""
+        _top = deck[:n]
+        _tops = _top_sources()
+        _yard_ok = _yard_sources()
+        for _c in _top:
+            if (_c["is_land"] and _yard_ok) or (not _c["is_land"] and _tops and not _top_castable(_c)):
+                deck.remove(_c)
+                if _c["is_land"]:
+                    yard_lands.append(_c)
+                    lands_to_yard[0] += 1
 
     def _top_castable(card):
         """May the top card be CAST from there (Glarb: mana value 4 or greater; a solved Case:
@@ -1588,7 +1616,8 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
         # flashback. Nothing on the battlefield moves.
         for _st in stress:
             if _st.get("kind") == "graveyard_exile" and _st.get("turn") == turn:
-                stress_exiled += len(yard_creatures) + yard_spells
+                stress_exiled += len(yard_creatures) + yard_spells + len(yard_lands)
+                yard_lands.clear()
                 yard_creatures.clear()
                 yard_spell_cards.clear()
                 flashback_yard.clear()
@@ -1777,6 +1806,10 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                         kill_turn, kill_by = turn, "spirit_dragons"
             call_out_by_turn.append(_call_out)
             call_counters_by_turn.append(call_counters)
+        # THE COMMANDER'S SURVEIL (`model_lands`, Glarb's "{T}: Surveil 2"): tapped at the end of
+        # the last opponent's turn, so it settles before our draw, from the turn after he landed.
+        if model_lands and commander_tap_surveil and commander_turn is not None and commander_turn < turn:
+            _land_surveil(commander_tap_surveil)
         if deck:
             drawn = deck.pop(0)
             hand.append(drawn)
@@ -1795,6 +1828,12 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                 played = deck.pop(0)
                 lands_from_top[0] += 1
                 gained_free += 1
+            elif yard_lands and _yard_sources():
+                # FROM THE GRAVEYARD NEXT, a fetch first: it is two landfalls and goes back there.
+                _yi = next((i for i, c in enumerate(yard_lands) if c["experience"]["fetch_landfall"]), 0)
+                played = yard_lands.pop(_yi)
+                lands_from_yard[0] += 1
+                gained_free += 1
             else:
                 land_index = next((i for i, c in enumerate(hand) if c["is_land"]), None)
                 if land_index is None:
@@ -1803,6 +1842,17 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             _played_a_land = True
             lands_in_play += 1
             landfalls_total[0] += 2 if played["experience"]["fetch_landfall"] else 1
+            if model_lands:
+                # A CRACKED FETCH IS IN THE GRAVEYARD (what it found stays, counted as this land).
+                if played["experience"]["fetch_landfall"]:
+                    yard_lands.append(played)
+                    lands_to_yard[0] += 1
+                # A LAND'S OWN SURVEIL (Hedge Maze, Undercity Sewers), on the lands policy; under
+                # Meren's declaration the recursion policy settles it instead.
+                if not commander_recursion:
+                    for _m in played.get("mill") or ():
+                        if _m["when"] == "etb" and _m["surveil"]:
+                            _land_surveil(_m["n"])
             if played.get("creature_wild"):
                 creature_wild_lands[played["creature_wild"]] += 1
             if played.get("legendary_wild"):
@@ -2136,6 +2186,9 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             nonlocal yard_spells, tapped_treasures
             for c in cards:
                 tl = c.get("type_line") or ""
+                if model_lands and c["is_land"]:
+                    yard_lands.append(c)
+                    lands_to_yard[0] += 1
                 if commander_recursion and "Creature" in tl:
                     yard_creatures.append(c)
                 if "Instant" in tl or "Sorcery" in tl:
@@ -5487,6 +5540,10 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                 # only a creature (Swordtooth, Azusa) was ever cast. Mirrored in `never_cast`.
                 if c["engine"]["extra_land_drops"]:
                     return True
+                # LANDS PLAYED FROM THE GRAVEYARD (2026-12-17, `model_lands`): Crucible of Worlds has
+                # no body. Mirrored in `never_cast`.
+                if model_lands and (c["engine"].get("land_yard") or {}).get("play"):
+                    return True
                 # CHIMIL'S END-STEP DISCOVER (2026-11-27) is the card: cast it.
                 if c["engine"]["end_step_discover"]:
                     return True
@@ -5633,8 +5690,11 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             # four) Rhystic Study and Mind's Eye were read, called castable by
             # `model_coverage`, and never cast. Fleet check: those two were the only
             # cards it held back.
-            if model_drain or model_sacrifice or model_deaths or attack_tutor \
-                    or model_discard or model_combat:
+            # IT DRIFTED AGAIN (2026-12-17, Glarb): Exploration, Case of the Locked Hothouse and
+            # Crucible of Worlds answer True with none of those six channels on, so on a deck with
+            # none (glarb, hapatra, radagast, sisay, yawgmoth-swarm) they sat in hand all game. The
+            # predicate alone decides now; it already carries every channel condition it needs.
+            if any(_engine_permanent(c) for c in hand):
                 for card in sorted((c for c in hand if _engine_permanent(c)),
                                    key=lambda c: reduced_cost(c, reductions, chosen_type)):
                     _led_iter(card, 15)
@@ -6211,6 +6271,20 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             gained_free += 1
             return True
 
+        # LIFE FROM THE LOAM (`model_lands`): cast when the graveyard holds a land, for up to its N
+        # land cards back to hand (fetches first), each a card gained; the spell goes to the yard.
+        # Its dredge is not modelled (a floor). The lands it returns wait for next turn's drops.
+        if model_lands and yard_lands:
+            for _lc in [c for c in hand if (c["engine"].get("land_yard") or {}).get("regrowth")]:
+                if not yard_lands or not spend(int(_lc["cmc"]), _lc.get("pips")):
+                    continue
+                hand.pop(next(i for i, c in enumerate(hand) if c is _lc))
+                yard_lands.sort(key=lambda c: not c["experience"]["fetch_landfall"])
+                _back = yard_lands[:_lc["engine"]["land_yard"]["regrowth"]]
+                del yard_lands[:len(_back)]
+                hand.extend(_back)
+                gained_free += len(_back)
+                _to_yard([_lc], discarded=False)
         _top_offer = _offer_top()
         if _digging() and (model_draw and model_discard):
             _fire_wheels()
@@ -9159,6 +9233,8 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
         "bodies_by_turn": bodies_by_turn,
         "lands_by_turn": lands_by_turn,
         "lands_from_top": lands_from_top[0],
+        "lands_from_yard": lands_from_yard[0],
+        "lands_to_yard": lands_to_yard[0],
         "casts_from_top": casts_from_top[0],
         "landfalls_by_turn": landfalls_by_turn,
         "landfall_peak_by_turn": landfall_peak_by_turn,

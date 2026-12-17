@@ -2225,6 +2225,12 @@ ENGINE_EVENTS = {
     "HAND_SIZE": {"triggers": [], "effects": [],
                   "statics": [("Continuous", {"SetMaxHandSize": "Unlimited"})],
                   "replacements": [], "channel": "hand_limit"},
+    # A LAND PLAYED FROM ANOTHER ZONE (2026-12-17, Glarb): the top of the library (Courser,
+    # Oracle, Glarb) or the graveyard (Crucible, Ramunap, Muldrotha's land). The goldfish's
+    # `lands` channel (`model_lands`) is the graveyard half; the top is always read.
+    "PLAY_LAND": {"triggers": [], "effects": [],
+                  "statics": [("Continuous", {"Affected": "Land.", "MayPlay": "True"})],
+                  "replacements": [], "channel": "lands"},
     "PUMP": {"triggers": [], "effects": ["Pump", "PumpAll", "Animate", "AnimateAll"],
              "statics": ["Continuous"], "replacements": [], "channel": "combat"},
     "COPY": {"triggers": ["SpellCopy"], "effects": ["CopyPermanent", "CopySpellAbility", "Clone"],

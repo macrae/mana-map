@@ -88,6 +88,9 @@ CHANNELS = {
     # the card's text is moot rather than unread -- flagging it turned Reliquary Tower and Thought
     # Vessel DARK on three decks where nothing was missing (the fleet sweep, 2026-11-25).
     "hand_limit": None,
+    # THE LANDS IN THE GRAVEYARD (2026-12-17, Glarb): lands played from the graveyard, a land
+    # spell's regrowth, a tap-to-surveil, under the deck's `model_lands` declaration.
+    "lands": "model_lands",
 }
 
 #: `model_colors` defaults to TRUE where the other four default to False, so it
@@ -188,6 +191,9 @@ def channels_for(profile):
         found.add("mana")
     if profile["creature_bodies"] or profile["bodies"]:
         found.add("bodies")
+    _ly = (profile.get("engine") or {}).get("land_yard") or {}
+    if _ly.get("play") or _ly.get("regrowth") or _ly.get("tap_surveil"):
+        found.add("lands")
     if profile["tutor"]:
         found.add("tutor")
     # ONLY A TRIGGER THE TURN LOOP ACTS ON. `treasure_trigger` is a string, and
@@ -429,6 +435,9 @@ def never_cast(profile, flags):
             or profile.get("discover_n") \
             or (profile.get("engine") or {}).get("end_step_discover") \
             or (profile.get("engine") or {}).get("extra_land_drops") \
+            or (flags.get("model_lands") and (((profile.get("engine") or {}).get("land_yard") or {})
+                                              .get("play") or ((profile.get("engine") or {})
+                                                              .get("land_yard") or {}).get("regrowth"))) \
             or (profile.get("engine") or {}).get("cast_power_discover") \
             or (profile.get("engine") or {}).get("upkeep_reveal_cast") \
             or (profile.get("engine") or {}).get("etb_discover") \
