@@ -40,27 +40,10 @@
       "name": "kitten-out",
       "opened": "2026-12-17",
       "why": "Back to Clash: Displacer Kitten became a Game Changer on WotC's 2026-12-14 ladder (4 GCs, Clash allows 3). Pilot: cut kitten, keep heliod at clash (2026-12-14); Kitten-out patch (2026-12-17)",
-      "state": "PROPOSED",
-      "state_why": "accepted as v2.0.1 — `deck-branch heliod merge kitten-out --write` on the pilot's word",
+      "state": "OPEN",
+      "state_why": "no proposal — this is an experiment, not a decision",
       "base_moved": null,
-      "proposal": {
-        "at": "2026-12-17",
-        "as_version": "v2.0.1",
-        "why": "",
-        "base_version": 13,
-        "decklist_sha256": "c05659f9284136cd5cf0e95390b232457b9cd3662ba0c43ea74c409f1b67effb",
-        "accepted_on": {
-          "study": "015",
-          "question": "Back to Clash: Displacer Kitten out (a Game Changer since WotC's 2026-12-14 ladder), Alandra, Sky Dreamer in?",
-          "decision": "approve",
-          "decided_by": [
-            "pilot"
-          ],
-          "pilot_words": "cut kitten, keep heliod at clash (2026-12-14) ... it needs to be a bracket 3 jfc; Kitten-out patch (Recommended) (2026-12-17)",
-          "decklist_sha256": "c05659f9284136cd5cf0e95390b232457b9cd3662ba0c43ea74c409f1b67effb",
-          "instrument": null
-        }
-      },
+      "proposal": null,
       "base_version": 13,
       "size": 100,
       "add": 1,
@@ -5666,7 +5649,7 @@
   },
   "experiments": null,
   "decisions": {
-    "count": 11,
+    "count": 12,
     "awaiting_outcome": [
       {
         "id": "001",
@@ -5698,24 +5681,6 @@
       }
     ],
     "latest": [
-      {
-        "id": "006",
-        "at": "2026-10-19T16:40:01-07:00",
-        "kind": "reject",
-        "branch": "splendor-v1",
-        "as_version": null,
-        "predicted": {
-          "endpoint": "extra_cards_8",
-          "grade": "met",
-          "forge_delta": -0.0276,
-          "forge_ci95": [
-            -0.2322,
-            0.1854
-          ],
-          "pod": "standard-v3"
-        },
-        "realised": null
-      },
       {
         "id": "007",
         "at": "2026-10-19T16:40:06-07:00",
@@ -5775,13 +5740,22 @@
           "pod": null
         },
         "realised": null
+      },
+      {
+        "id": "012",
+        "at": "2026-12-17T07:20:01-08:00",
+        "kind": "withdraw",
+        "branch": "kitten-out",
+        "as_version": "v2.0.1",
+        "predicted": null,
+        "realised": null
       }
     ]
   },
   "next": [
     "measured under an older simulator: goldfish, mana, benchmark — the figures were right when taken; `manamap pilot regen --slug heliod` re-reads them when you want, never on its own",
     "2 logged game(s) not yet debriefed (003, 004) — `/debrief heliod`",
-    "`kitten-out` is PROPOSED as v2.0.1 — when the list is in the sleeves, `manamap pilot deck-branch heliod merge kitten-out --write`",
+    "branch `kitten-out` is open (latest study 015) — keep staging, or `manamap pilot deck-branch heliod propose kitten-out --study <NNN>` on the pilot's word, or `withdraw`",
     "branch `clash-v1` is open (latest study 014) — keep staging, or `manamap pilot deck-branch heliod propose clash-v1 --study <NNN>` on the pilot's word, or `withdraw`",
     "study 012 is open: Heliod shouldn't only do the Approach thing — what other engines fit:  — `manamap pilot study heliod call 012 …`, then `install`",
     "open questions routed: diagnose ×2, goldfish ×3, parser ×2, research-strategy ×2, resolve-stack ×8",
