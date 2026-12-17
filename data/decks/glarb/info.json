@@ -23,9 +23,7 @@
     "of": 19,
     "stale": [],
     "older_model": [],
-    "invalid": [
-      "CONTEXT.md"
-    ],
+    "invalid": [],
     "verified": true,
     "missing": [
       "combos",
@@ -149,7 +147,12 @@
       "turn": null,
       "better_is": "higher",
       "unit": "rate",
-      "absent": "the deck has no goldfish reading"
+      "rate": 0.3215,
+      "ci95": [
+        0.3124,
+        0.3307
+      ],
+      "n": 10000
     },
     "outcome": {
       "name": "set up: landfall army",
@@ -157,12 +160,227 @@
       "turn": "setup",
       "better_is": "higher",
       "unit": "rate",
-      "absent": "the deck has no goldfish reading"
+      "rate": 0.7356,
+      "ci95": [
+        0.7201,
+        0.7506
+      ],
+      "n": 3215
     },
     "stale_model": false,
     "stale_list": false
   },
-  "diagnostic": null,
+  "diagnostic": {
+    "harness": {
+      "version": 2,
+      "iterations": 10000,
+      "seed": 20260826,
+      "max_turn": 10
+    },
+    "engine": {
+      "available": false,
+      "why": "no target in goldfish_targets.json is marked `required: true`, so there is nothing to call the engine. Mark the components this deck cannot do without — the alternatives get `route`.",
+      "declared_targets": 5
+    },
+    "stall": {
+      "by_turn": {
+        "1": {
+          "rate": 0.7349,
+          "ci95": [
+            0.7262,
+            0.7435
+          ],
+          "n": 10000
+        },
+        "2": {
+          "rate": 0.2925,
+          "ci95": [
+            0.2837,
+            0.3015
+          ],
+          "n": 10000
+        },
+        "3": {
+          "rate": 0.0561,
+          "ci95": [
+            0.0518,
+            0.0608
+          ],
+          "n": 10000
+        },
+        "4": {
+          "rate": 0.0183,
+          "ci95": [
+            0.0159,
+            0.0211
+          ],
+          "n": 10000
+        },
+        "5": {
+          "rate": 0.0115,
+          "ci95": [
+            0.0096,
+            0.0138
+          ],
+          "n": 10000
+        },
+        "6": {
+          "rate": 0.0111,
+          "ci95": [
+            0.0092,
+            0.0133
+          ],
+          "n": 10000
+        },
+        "7": {
+          "rate": 0.0128,
+          "ci95": [
+            0.0108,
+            0.0152
+          ],
+          "n": 10000
+        },
+        "8": {
+          "rate": 0.0135,
+          "ci95": [
+            0.0114,
+            0.016
+          ],
+          "n": 10000
+        },
+        "9": {
+          "rate": 0.013,
+          "ci95": [
+            0.011,
+            0.0154
+          ],
+          "n": 10000
+        },
+        "10": {
+          "rate": 0.011,
+          "ci95": [
+            0.0091,
+            0.0132
+          ],
+          "n": 10000
+        }
+      },
+      "two_in_a_row": {
+        "rate": 0.0698,
+        "ci95": [
+          0.065,
+          0.075
+        ],
+        "n": 10000
+      },
+      "fleet": "above the fleet median",
+      "from_turn": 2,
+      "cause": {
+        "stall_turns": 4398,
+        "hand_empty": 239,
+        "mana_short": 4159
+      },
+      "late": {
+        "from_turn": 7,
+        "stall_turns": 503,
+        "hand_empty": 178,
+        "mana_short": 325,
+        "stall_rate": {
+          "rate": 0.0126,
+          "ci95": [
+            0.0115,
+            0.0137
+          ],
+          "n": 40000
+        },
+        "vs_floor": {
+          "from_turn": 6,
+          "floor_rate": 0.0111,
+          "diff": 0.0015,
+          "ci95": [
+            -0.001,
+            0.0037
+          ],
+          "excludes_zero": false
+        },
+        "hand_size": {
+          "7": {
+            "rate": 6.2625,
+            "ci95": [
+              6.203,
+              6.322
+            ],
+            "sd": 3.0351,
+            "n": 10000
+          },
+          "8": {
+            "rate": 7.1117,
+            "ci95": [
+              7.0224,
+              7.201
+            ],
+            "sd": 4.5578,
+            "n": 10000
+          },
+          "9": {
+            "rate": 8.9748,
+            "ci95": [
+              8.8386,
+              9.111
+            ],
+            "sd": 6.9508,
+            "n": 10000
+          },
+          "10": {
+            "rate": 11.9955,
+            "ci95": [
+              11.8095,
+              12.1815
+            ],
+            "sd": 9.4907,
+            "n": 10000
+          }
+        },
+        "basis": "`stall_rate`'s denominator is turn-OPPORTUNITIES (games x turns in the window), not games, so it is not comparable to `by_turn`, whose denominator is games. `vs_floor` compares it to the single turn with the fewest stalls before the window — the turn is reported, not assumed. `hand_size` is the hand at the END of the turn, after the model has cast everything it could afford, so it is a FLOOR on what a pilot holding cards back would have."
+      },
+      "basis": "a turn on which no card in hand was castable with the mana that turn produced — not a turn on which nothing was cast"
+    },
+    "mana": {
+      "missed_land_drop_by_five": {
+        "rate": 0.2081,
+        "ci95": [
+          0.2003,
+          0.2162
+        ],
+        "n": 10000
+      },
+      "missed_land_drop_rate": 0.0746,
+      "mulliganed": {
+        "rate": 0.1857,
+        "ci95": [
+          0.1782,
+          0.1934
+        ],
+        "n": 10000
+      },
+      "mean_mana_by_turn": {
+        "1": 0.999,
+        "2": 2.222,
+        "3": 3.418,
+        "4": 4.441,
+        "5": 5.787,
+        "6": 7.249,
+        "7": 9.066,
+        "8": 11.474,
+        "9": 14.718,
+        "10": 19.041
+      },
+      "fleet": "better than any tracked deck",
+      "correlated": "missed-drop-by-five, the all-turn drop rate and the mulligan rate move together across the fleet (r = +0.96 to +0.99): they are one measurement seen three ways, all driven by land count. Read them as one signal.",
+      "mana_stdev_turn_five": 1.4876
+    },
+    "decklist_sha256": "d1cce508497859302cee78a96a9152a08feaf33448c8541935e725c126c29880"
+  },
   "bracket": {
     "floor": 3,
     "floor_name": "Clash",
@@ -466,7 +684,11 @@
       }
     }
   },
-  "engine_health": null,
+  "engine_health": {
+    "word": null,
+    "why": "no target in goldfish_targets.json is marked `required: true`, so there is nothing to call the engine. Mark the components this deck cannot do without — the alternatives get `route`.",
+    "basis": "diagnostic.json"
+  },
   "engine": null,
   "diagnosis": null,
   "audit": {
@@ -491,7 +713,6 @@
   "experiments": null,
   "decisions": null,
   "next": [
-    "1 artifact(s) fail their own gate (CONTEXT.md) — `deck-status glarb` names them; fix before anything else reads them",
     "not marked as built in paper — if it is sleeved, `deck-version glarb paper --note \"…\"` locks the list you hold (then drift is computed on every swap); if it is not, it is a build plan and the play suggestions below do not apply yet",
     "nothing in the captain's log — play it, then `deck-notes glarb add \"…\" --result win|loss --opponents N`"
   ],

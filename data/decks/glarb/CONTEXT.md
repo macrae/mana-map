@@ -1,6 +1,6 @@
 # Glarb, Calamity's Augur — Deck Context
 
-<!-- ctx:written-for version=v0.1.1 sha=d1cce5084978 at=2026-12-16 -->
+<!-- ctx:written-for version=v0.1.1 sha=d1cce5084978 at=2026-12-17 -->
 
 <!-- ctx:gen summary -->
 - **Commander:** [Glarb, Calamity's Augur](https://manamap.seanmacrae.com/viz/index.html?cards=Glarb%2C+Calamity%27s+Augur)
@@ -12,13 +12,15 @@
 
 ## Summary
 
-[Glarb, Calamity's Augur](https://manamap.seanmacrae.com/viz/index.html?cards=Glarb%2C+Calamity%27s+Augur) is the Sultai lands deck I wanted: look at the top of the library, play lands and cast spells off it, and turn every land drop into something. It sits at bracket three. The big turn is a mass land return ([Splendid Reclamation](https://manamap.seanmacrae.com/viz/index.html?cards=Splendid+Reclamation), [World Shaper](https://manamap.seanmacrae.com/viz/index.html?cards=World+Shaper)) landing with a landfall payoff already out, so the lands come back and the board explodes.
+[Glarb, Calamity's Augur](https://manamap.seanmacrae.com/viz/index.html?cards=Glarb%2C+Calamity%27s+Augur) is the Sultai lands deck I wanted: look at the top of the library, play lands and cast spells off it, and turn every land drop into something. It sits at bracket three. Every value in this deck is a landfall cashed in: board (tokens, [Avenger of Zendikar](https://manamap.seanmacrae.com/viz/index.html?cards=Avenger+of+Zendikar)'s Plants), cards ([Tatyova, Benthic Druid](https://manamap.seanmacrae.com/viz/index.html?cards=Tatyova%2C+Benthic+Druid), [Aesi, Tyrant of Gyre Strait](https://manamap.seanmacrae.com/viz/index.html?cards=Aesi%2C+Tyrant+of+Gyre+Strait)), [Ob Nixilis, the Fallen](https://manamap.seanmacrae.com/viz/index.html?cards=Ob+Nixilis%2C+the+Fallen)'s targeted drain, removal replayed from the yard ([Boseiju, Who Endures](https://manamap.seanmacrae.com/viz/index.html?cards=Boseiju%2C+Who+Endures), [Otawara, Soaring City](https://manamap.seanmacrae.com/viz/index.html?cards=Otawara%2C+Soaring+City), [Bojuka Bog](https://manamap.seanmacrae.com/viz/index.html?cards=Bojuka+Bog)) and resilience, because lands survive a wipe.
+
+I locked the profile on 2026-12-17. The gate is the leading sign on turns three and four: Glarb out by turn three and five lands on the battlefield on turn four. Two routes win from there. The landfall army is board power by turn seven, and it is the clock. The big turn is a turn of many landfalls by turn eight, a mass return ([Splendid Reclamation](https://manamap.seanmacrae.com/viz/index.html?cards=Splendid+Reclamation), [Lumra, Bellow of the Woods](https://manamap.seanmacrae.com/viz/index.html?cards=Lumra%2C+Bellow+of+the+Woods), [Titania, Protector of Argoth](https://manamap.seanmacrae.com/viz/index.html?cards=Titania%2C+Protector+of+Argoth), [Aftermath Analyst](https://manamap.seanmacrae.com/viz/index.html?cards=Aftermath+Analyst)'s sacrifice) with payoffs already out. Card flow is fuel for both, not a route. Ob's drain counts toward the kill but is not a route, because I did not choose it.
 
 The surveil graveyard is a lands graveyard. Surveil, mill and fetches fill it, and the recursion pieces replay lands from it. It started closer to Meren, with creature recursion. I turned away from that on purpose, and the history below says what left.
 
 ## How it plays
 
-Early, the deck ramps and finds the commander. [Glarb, Calamity's Augur](https://manamap.seanmacrae.com/viz/index.html?cards=Glarb%2C+Calamity%27s+Augur) gives deathtouch and lets me play lands and cast spells off the top. The Numbers section shows how often he lands early.
+Early, the deck ramps and finds the commander. [Glarb, Calamity's Augur](https://manamap.seanmacrae.com/viz/index.html?cards=Glarb%2C+Calamity%27s+Augur) gives deathtouch and lets me play lands and cast spells off the top. The gate wants him out by turn three, and the Numbers section shows how often that happens.
 
 Then the top of the library becomes a second hand. [Courser of Kruphix](https://manamap.seanmacrae.com/viz/index.html?cards=Courser+of+Kruphix) and [Augur of Autumn](https://manamap.seanmacrae.com/viz/index.html?cards=Augur+of+Autumn) do Glarb's land job when he is gone. [Sensei's Divining Top](https://manamap.seanmacrae.com/viz/index.html?cards=Sensei%27s+Divining+Top) and [Scroll Rack](https://manamap.seanmacrae.com/viz/index.html?cards=Scroll+Rack) set up what I am about to play, and the surveil lands and [Doom Whisperer](https://manamap.seanmacrae.com/viz/index.html?cards=Doom+Whisperer) fill the yard with lands on purpose.
 
@@ -26,7 +28,13 @@ Extra land drops ([Azusa, Lost but Seeking](https://manamap.seanmacrae.com/viz/i
 
 The yard is a land engine. [Crucible of Worlds](https://manamap.seanmacrae.com/viz/index.html?cards=Crucible+of+Worlds), [Ramunap Excavator](https://manamap.seanmacrae.com/viz/index.html?cards=Ramunap+Excavator), [Ancient Greenwarden](https://manamap.seanmacrae.com/viz/index.html?cards=Ancient+Greenwarden) and [Icetill Explorer](https://manamap.seanmacrae.com/viz/index.html?cards=Icetill+Explorer) replay lands from it. [Life from the Loam](https://manamap.seanmacrae.com/viz/index.html?cards=Life+from+the+Loam) returns them to hand. The big turn is [Splendid Reclamation](https://manamap.seanmacrae.com/viz/index.html?cards=Splendid+Reclamation) or [World Shaper](https://manamap.seanmacrae.com/viz/index.html?cards=World+Shaper) with a payoff out. [Field of the Dead](https://manamap.seanmacrae.com/viz/index.html?cards=Field+of+the+Dead) is the slower alternate finish.
 
-Removal and wipes keep it alive while that builds. The deck has never been played, so none of this is tested at a table yet.
+What decides the early game is the five lands on turn four. Most misses are the five lands, not Glarb, so more extra land drops, not more payoffs, is the road to v1.0. Games that clear the gate kill about a turn sooner in the goldfish.
+
+The clock is the army in combat. Drain outside combat is minor once combat is counted. The grave feeds the big turn, and the army kills.
+
+The real exposure is a wipe before turn six. The army and the kill nearly vanish, and [Heroic Intervention](https://manamap.seanmacrae.com/viz/index.html?cards=Heroic+Intervention) saves it only rarely. The lands survive and the payoffs do not, so the rebuild is the question. Glarb removed on turn four hurts the gate and the land drops. One chump blocker a turn slows the clock. Graveyard exile hurts the big turn but barely the kill.
+
+The deck has never been played, so none of this is tested at a table yet.
 
 ## Cards by role
 
@@ -169,7 +177,13 @@ Goldfish, 10,000 seeded games, measured on v0.1.1 (V2), 2026-12-16. Each group b
 - Colour on curve (lands + rocks): U 91%, B 78%, G 78%
 <!-- /ctx:gen numbers -->
 
-The goldfish has no opponents and does not model Glarb's own top-of-library casting. Much of the engine is dark to it. Read these as a floor for the land engine, not a verdict.
+The goldfish has no blockers, no removal and no opponents, so a board-power read is not evidence of board quality. Read these figures as inputs, not a verdict.
+
+What it sees now: it plays lands and four-plus drops off the top ([Glarb, Calamity's Augur](https://manamap.seanmacrae.com/viz/index.html?cards=Glarb%2C+Calamity%27s+Augur), [Courser of Kruphix](https://manamap.seanmacrae.com/viz/index.html?cards=Courser+of+Kruphix), [Oracle of Mul Daya](https://manamap.seanmacrae.com/viz/index.html?cards=Oracle+of+Mul+Daya), [Augur of Autumn](https://manamap.seanmacrae.com/viz/index.html?cards=Augur+of+Autumn), a solved [Case of the Locked Hothouse](https://manamap.seanmacrae.com/viz/index.html?cards=Case+of+the+Locked+Hothouse)). It replays lands from the graveyard ([Crucible of Worlds](https://manamap.seanmacrae.com/viz/index.html?cards=Crucible+of+Worlds), [Ramunap Excavator](https://manamap.seanmacrae.com/viz/index.html?cards=Ramunap+Excavator), [Ancient Greenwarden](https://manamap.seanmacrae.com/viz/index.html?cards=Ancient+Greenwarden), fetches cracked back, [Life from the Loam](https://manamap.seanmacrae.com/viz/index.html?cards=Life+from+the+Loam)). Glarb's surveil and the surveil lands bin lands. The landfall payoffs run: tokens, cards, Ob's drain, [Lotus Cobra](https://manamap.seanmacrae.com/viz/index.html?cards=Lotus+Cobra)'s mana, Avenger's Plants growing, [Field of the Dead](https://manamap.seanmacrae.com/viz/index.html?cards=Field+of+the+Dead)'s names and Greenwarden's doubling. Mass returns run too.
+
+What it still does not read: [World Shaper](https://manamap.seanmacrae.com/viz/index.html?cards=World+Shaper)'s death return, because nothing kills it in the goldfish. Also [Tireless Tracker](https://manamap.seanmacrae.com/viz/index.html?cards=Tireless+Tracker)'s clues, Scute-style copies, Loam's dredge, attack mills, and politics (Ob's choice of target, deathtouch, [Retreat to Coralhelm](https://manamap.seanmacrae.com/viz/index.html?cards=Retreat+to+Coralhelm)).
+
+Still dark by channel: [Scroll Rack](https://manamap.seanmacrae.com/viz/index.html?cards=Scroll+Rack) and [Sensei's Divining Top](https://manamap.seanmacrae.com/viz/index.html?cards=Sensei%27s+Divining+Top) (the flash window), Aftermath Analyst and [Sakura-Tribe Elder](https://manamap.seanmacrae.com/viz/index.html?cards=Sakura-Tribe+Elder) (sacrifice), [Rhystic Study](https://manamap.seanmacrae.com/viz/index.html?cards=Rhystic+Study) (discard) and [Uro, Titan of Nature's Wrath](https://manamap.seanmacrae.com/viz/index.html?cards=Uro%2C+Titan+of+Nature%27s+Wrath) (recursion).
 
 ## Pilot notes
 
@@ -210,17 +224,21 @@ v0.1.1: out Conduit of Worlds, in [Prismatic Undercurrents](https://manamap.sean
 
 <!-- ctx:gen queue -->
 - **Q078** inbox — Arcane Denial is the one blue-pip-sensitive card with blue at 20 sources: does it stay, or does a counter that needs no early U (or none) fit Glarb better?
+- **Q080** inbox — Is wipe protection, or a rebuild after a wipe, the deck's real gap before v1.0? The lands survive a wipe and the payoffs do not.
+- **Q081** inbox — Does the deck need more extra land drops to clear the gate more often? Most misses are the five lands on turn four, not Glarb.
 - **Q075** decided — On the lands-only on-curve reading (mana-analysis now: B 72%, G 74%, U 88%), the 37-land list can lift black and green on-curve by swapping the fixing-only tapped lands for untapped on-colour duals, with the count held at 37 (never below 35) and the engine/utility lands (Bojuka Bog, Boseiju, Otawara, Field of the Dead, Hedge Maze, Undercity Sewers, Undergrowth Stadium) left in place. The 36-source target is dropped as unreachable at 37 lands. → _refuted: No swap: the best fixing-only swaps (Hinterland Harbor to Bayou, Watery Grave to Nurturing Peatland, 37 lands held) lift lands-only on-curve B 72 to 74 and G 74 to 76 but cost blue 88 to 85; a same-colour swap (Overgrown Tomb or Woodland Cemetery to Bayou) moves nothing. The two counts differ because mana-fit adds Birds, Lotus Cobra and Fell the Profane as sources (B28/G28), not fetch counting; the verdict reads mana-analysis' lands-only figure. The tapped utility lands (Bog, Hedge Maze, Undercity Sewers, Undergrowth Stadium, Underground Mortuary, Field of the Dead) stay._
 - **Q076** decided — The six spot removal spells (Assassin's Trophy, Beast Within, Deadly Rollick, Fell the Profane, Infernal Grasp, Snuff Out) plus two sweepers (Damnation, Toxic Deluge), eight in all, are within ordinary Sultai lands counts, so no add is warranted before games are played. → _supported: No add: six spot plus two wipes meets the companion's floor (Walser 'at least 8-10 removal spells', Hinds' observed 7-15, wipes 'one or two max'; strategy:deckbuilding.interaction-suite), and breadth is covered: creature, artifact, enchantment and land (Trophy, Beast Within, Reclamation Sage, Boseiju), graveyard (Bojuka Bog), a counter (Arcane Denial), about 10-11 answers in all. deck-facts' 7 is the six plus Reclamation Sage (inferred; Boseiju is a land). If games show the deck behind, the one add is a cheap instant (Go for the Throat or Putrefy) over Scroll Rack, not a third wipe; not a clear upgrade now._
 - **Q077** decided — Conduit of Worlds's static (play lands from the graveyard) duplicates Crucible of Worlds and Ramunap Excavator, so it earns its slot only through its tap ability, which recasts a nonland permanent from the graveyard once a turn at sorcery speed and locks out further spells that turn. → _supported: Conduit's static is the third copy of Crucible/Ramunap's, so it must earn its slot on the tap ability, and here that ability fights the deck: it needs a turn with no spell cast, while Glarb's turns cast MV4+ spells off the top; its likely targets are cheap ramp (Sakura-Tribe Elder, Wayfarer's Bauble) and engine creatures, the Muldrotha-style recast the pilot cut from Glarb on 2026-12-16 to keep it apart from Meren. Prismatic Undercurrents (MV4, castable off the top) is the better card for the slot: basics to hand on entry and an extra land drop every turn, the axis that arrives by turn 6 in only 43% of goldfish games._
 <!-- /ctx:gen queue -->
 
 - [Arcane Denial](https://manamap.seanmacrae.com/viz/index.html?cards=Arcane+Denial) is the one card here that is sensitive to early blue. Does it stay, or does a counter that needs no early blue fit better? (Q078)
+- Is wipe protection, or a rebuild after a wipe, the deck's real gap before v1.0? The lands survive a wipe and the payoffs do not.
+- Does the deck need more extra land drops to clear the gate more often? Most misses are the five lands on turn four, not Glarb.
 - The build plan's engines are candidates. Needs stack scenarios, for example [Retreat to Coralhelm](https://manamap.seanmacrae.com/viz/index.html?cards=Retreat+to+Coralhelm) untapping Glarb for repeated surveil.
-- The goldfish leaves much of the deck dark and does not model Glarb's top-of-library casting. Does the model need teaching before a land or engine swap is judged on it?
 - The deck has never been played. First games should show whether the big land turn arrives, and whether the surveil yard fills fast enough.
 
 ## Context changelog
 
 - 2026-12-16 · scaffolded by `manamap pilot context`
 - 2026-12-16 · Keeper · deck change v0.1.1: Conduit of Worlds -> Prismatic Undercurrents
+- 2026-12-17 · Keeper · goldfish taught lands; profile thresholds locked on the pilot's word
