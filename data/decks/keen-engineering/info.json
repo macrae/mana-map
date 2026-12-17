@@ -15,11 +15,7 @@
     "complete": 17,
     "of": 19,
     "stale": [],
-    "older_model": [
-      "goldfish",
-      "mana",
-      "benchmark"
-    ],
+    "older_model": [],
     "invalid": [],
     "verified": true,
     "missing": [
@@ -101,7 +97,7 @@
       ],
       "n": 10000
     },
-    "stale_model": true,
+    "stale_model": false,
     "stale_list": false
   },
   "diagnostic": {
@@ -899,7 +895,6 @@
   "experiments": null,
   "decisions": null,
   "next": [
-    "measured under an older simulator: goldfish, mana, benchmark — the figures were right when taken; `manamap pilot regen --slug keen-engineering` re-reads them when you want, never on its own",
     "1 logged game(s) not yet debriefed (001) — `/debrief keen-engineering`",
     "engine.json's reading was written for another list — `/engine-reading keen-engineering` rewrites it over the computed graph",
     "open questions routed: goldfish ×1, research-strategy ×1, resolve-stack ×5"
