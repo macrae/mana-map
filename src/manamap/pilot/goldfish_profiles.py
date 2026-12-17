@@ -5722,6 +5722,72 @@ def land_yard_profile(text):
     return {"play": play, "regrowth": regrowth, "tap_surveil": int(t.group(1)) if t else 0}
 
 
+#: THE LANDFALL PAYOFFS (2026-12-17, Glarb, `model_lands`): what one event is worth, read from the
+#: card. Four triggers: a land entering (landfall; Field of the Dead's "this land or another
+#: land"), a land going to the graveyard from the battlefield (Titania: a cracked fetch), cards
+#: leaving the graveyard (Teval: a land replayed from there), land cards reaching the graveyard
+#: (The Gitrog Monster). Greenwarden doubles the first; Avenger's entry counts the lands.
+_LF_TRIGGERS = (
+    ("landfall", re.compile(r"whenever (?:a land|one or more lands|this land or another land) (?:you control )?"
+                            r"enters?(?: the battlefield)?(?: under your control)?,(?P<body>[^.]*)\.", re.I)),
+    ("crack", re.compile(r"whenever a land you control is put into a graveyard from the battlefield,"
+                         r"(?P<body>[^.]*)\.", re.I)),
+    ("yard_leave", re.compile(r"whenever one or more cards leave your graveyard,(?P<body>[^.]*)\.", re.I)),
+    ("land_to_yard", re.compile(r"whenever one or more land cards are put into your graveyard from anywhere,"
+                                r"(?P<body>[^.]*)\.", re.I)),
+)
+_LF_TOKEN_RE = re.compile(r"create (?P<n>a|an|one|two|three|\d+) (?P<p>\d+)/(?P<t>\d+) (?P<desc>[^.]*?) creature tokens?",
+                          re.I)
+_LF_DRAW_RE = re.compile(r"\bdraw (a|one|two|\d+) cards?", re.I)
+_LF_DRAIN_RE = re.compile(r"(?:target player|each opponent|target opponent) loses? (\w+) life", re.I)
+_LF_MANA_RE = re.compile(r"\badd (one|two|three|\d+) mana\b", re.I)
+_LF_MILL_RE = re.compile(r"\bmill (a|one|two|three|\d+) cards?", re.I)
+_LF_PUMP_RE = re.compile(r"put a \+1/\+1 counter on each (\w+) creature you control", re.I)
+_LF_NAMES_RE = re.compile(r"if you control (\w+) or more lands with different names", re.I)
+_LF_SELF_COUNTERS_RE = re.compile(r"^\s*if you do, put (\w+) \+1/\+1 counters? on ", re.I)
+_LF_DOUBLER_RE = re.compile(r"if a land entering causes a triggered ability of a permanent you control to "
+                            r"trigger, that ability triggers an additional time", re.I)
+_LF_ETB_PER_LAND_RE = re.compile(r"when (?:this creature|[^,.]{1,40}) enters, create a (\d+)/(\d+) [^.]*?(\w+) "
+                                 r"creature token for each land you control", re.I)
+
+
+def _lf_n(word):
+    w = (word or "").lower()
+    return {"a": 1, "an": 1}.get(w) or _NUMBER_WORDS.get(w) or (int(w) if w.isdigit() else 0)
+
+
+def landfall_profile(text):
+    """The card's land-event payoffs, or None: `{"triggers": [{on, token, draw, drain, mana, mill,
+    pump, names, self_counters}], "doubler", "etb_per_land"}`. A trigger whose effect reads none
+    of these is kept with nothing in it, so coverage can still name the card as a payoff."""
+    text = text or ""
+    trigs = []
+    for on, rx in _LF_TRIGGERS:
+        for m in rx.finditer(text):
+            b = m.group("body")
+            tk = _LF_TOKEN_RE.search(b)
+            nm = _LF_NAMES_RE.search(b)
+            sc = _LF_SELF_COUNTERS_RE.search(text[m.end():m.end() + 80])
+            trigs.append({
+                "on": on,
+                "token": ({"n": _lf_n(tk.group("n")), "power": int(tk.group("p")),
+                           "toughness": int(tk.group("t")), "type": tk.group("desc").split()[-1]}
+                          if tk else None),
+                "draw": _lf_n(_LF_DRAW_RE.search(b).group(1)) if _LF_DRAW_RE.search(b) else 0,
+                "drain": _lf_n(_LF_DRAIN_RE.search(b).group(1)) if _LF_DRAIN_RE.search(b) else 0,
+                "mana": _lf_n(_LF_MANA_RE.search(b).group(1)) if _LF_MANA_RE.search(b) else 0,
+                "mill": _lf_n(_LF_MILL_RE.search(b).group(1)) if _LF_MILL_RE.search(b) else 0,
+                "pump": _LF_PUMP_RE.search(b).group(1) if _LF_PUMP_RE.search(b) else None,
+                "names": _lf_n(nm.group(1)) if nm else None,
+                "self_counters": _lf_n(sc.group(1)) if sc else 0,
+            })
+    ep = _LF_ETB_PER_LAND_RE.search(text)
+    out = {"triggers": trigs, "doubler": bool(_LF_DOUBLER_RE.search(text)),
+           "etb_per_land": ({"power": int(ep.group(1)), "toughness": int(ep.group(2)), "type": ep.group(3)}
+                            if ep else None)}
+    return out if (trigs or out["doubler"] or out["etb_per_land"]) else None
+
+
 def top_play_profile(text):
     """`{"cast", "solve_lands"}` for a card that lets lands be played off the top, else None.
     `cast` is None (lands only), `{"min_mv": N}` or `{"types": [...]}`; `solve_lands` is the
@@ -5793,9 +5859,10 @@ def engine_profile(card):
            # and its spell returns a creature card from the graveyard to hand; else None.
            "prepared_regrow": None,
            # Glarb, Courser, Oracle, Augur, a solved Case: lands (and some spells) off the top.
-           "top_play": None, "land_yard": None}
+           "top_play": None, "land_yard": None, "landfall": None}
     out["top_play"] = top_play_profile(text)
     out["land_yard"] = land_yard_profile(text)
+    out["landfall"] = landfall_profile(text)
     if not is_spell:        # the regrowth step casts a spell; a creature's or a walker's is not read
         out["land_yard"]["regrowth"] = 0
     _wp = _WARP_RE.search(text)

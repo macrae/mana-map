@@ -164,6 +164,29 @@ EFFECT_LANDFALL = True
 DAMAGE_CAP_AT_LETHAL = True
 
 
+#: A LANDFALL TOKEN IS NOT A TOKEN ON CAST (2026-12-17, `model_lands`). The token reader took
+#: Rampaging Baloths, Zendikar's Roil, Titania, Teval, Field of the Dead and Avenger's Plants as
+#: ONE token when the card arrives. Under `model_lands` the payoff makes them per event instead,
+#: so the arrival token is struck from a copy of the card (cached, one copy per card object, so
+#: the copies of a card stay one object). Without the declaration the old reading stands.
+_LANDS_FIXED = {}
+
+
+def _lands_fixed(card):
+    hit = _LANDS_FIXED.get(id(card))
+    if hit is not None and hit[0] is card:
+        return hit[1]
+    lf = card["engine"].get("landfall")
+    fixed = card
+    if lf and (lf["etb_per_land"] or any(t["token"] for t in lf["triggers"])):
+        own = 1 if "Creature" in (card.get("type_line") or "") else 0
+        fixed = dict(card, bodies=own, creature_bodies=own)
+        if card.get("combat"):
+            fixed["combat"] = dict(card["combat"], token_bodies=0, token_power=0)
+    _LANDS_FIXED[id(card)] = (card, fixed)
+    return fixed
+
+
 def simulate_once(rng, library, commander_cmc, targets, max_turn,
                   model_treasures=False, model_combat=False, model_draw=False,
                   model_sacrifice=False, model_drain=False, model_deaths=None,
@@ -193,6 +216,8 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
     `partner` is the second commander of a Partner pair as
     `{cmc, pips, combat, event, grants_lifelink_to}`; it is cast on its own
     curve after the first and arrives through the same door."""
+    if model_lands:
+        library = [_lands_fixed(c) for c in library]
     deck = library[:]
     rng.shuffle(deck)
 
@@ -623,6 +648,13 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
     yard_lands = []
     lands_from_yard = [0]
     lands_to_yard = [0]
+    # LAND EVENTS WAITING FOR THEIR PAYOFFS (`model_lands`): counted where they happen, paid at the
+    # top of the main phase and again after it (`_settle_landfalls`), so a token made off the land
+    # drop is on the battlefield for the turn and a card drawn off it can be cast.
+    lf_q = {"landfall": 0, "crack": 0, "yard_leave": 0, "land_to_yard": 0}
+    pending_plants = []              # (lands then, the token) for an entry like Avenger's
+    landfall_drain = [0]             # this turn's life loss off land events, into the "life" bucket
+    lf_paid = {"tokens": 0, "draws": 0, "drain": 0, "mana": 0}
 
     def _yard_sources():
         return model_lands and any((_p["engine"].get("land_yard") or {}).get("play")
@@ -637,12 +669,16 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
         _top = deck[:n]
         _tops = _top_sources()
         _yard_ok = _yard_sources()
+        _binned = 0
         for _c in _top:
             if (_c["is_land"] and _yard_ok) or (not _c["is_land"] and _tops and not _top_castable(_c)):
                 deck.remove(_c)
                 if _c["is_land"]:
                     yard_lands.append(_c)
                     lands_to_yard[0] += 1
+                    _binned += 1
+        if _binned:
+            lf_q["land_to_yard"] += 1
 
     def _top_castable(card):
         """May the top card be CAST from there (Glarb: mana value 4 or greater; a solved Case:
@@ -689,6 +725,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
         Sakura-Tribe Elder's, an earthbent land returning. Each is a landfall event for the
         player's counters, as a played land is. Landfall treasure engines are not paid off it."""
         landfalls_total[0] += n
+        lf_q["landfall"] += n
         if EFFECT_LANDFALL and commander_recursion and (landfall_experience
                                                          or landfall_proliferate):
             for _ in range(n):
@@ -711,6 +748,9 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             upkeep_reveal_casters.append(turn)
         # AN EXTRA LAND DROP (2026-11-27, Wayward Swordtooth): on every one of our turns from now.
         extra_land_drops[0] += card["engine"]["extra_land_drops"]
+        # A TOKEN FOR EACH LAND YOU CONTROL (Avenger of Zendikar, `model_lands`), paid with the rest.
+        if model_lands and (card["engine"].get("landfall") or {}).get("etb_per_land"):
+            pending_plants.append((lands_in_play, card["engine"]["landfall"]["etb_per_land"]))
         if card["engine"]["token_entry_ladder"]:
             token_ladders[0] += 1
         etb_doublers[0] += card["engine"]["etb_trigger_doubler"]
@@ -1833,6 +1873,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                 _yi = next((i for i, c in enumerate(yard_lands) if c["experience"]["fetch_landfall"]), 0)
                 played = yard_lands.pop(_yi)
                 lands_from_yard[0] += 1
+                lf_q["yard_leave"] += 1
                 gained_free += 1
             else:
                 land_index = next((i for i, c in enumerate(hand) if c["is_land"]), None)
@@ -1842,11 +1883,14 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             _played_a_land = True
             lands_in_play += 1
             landfalls_total[0] += 2 if played["experience"]["fetch_landfall"] else 1
+            lf_q["landfall"] += 2 if played["experience"]["fetch_landfall"] else 1
             if model_lands:
                 # A CRACKED FETCH IS IN THE GRAVEYARD (what it found stays, counted as this land).
                 if played["experience"]["fetch_landfall"]:
                     yard_lands.append(played)
                     lands_to_yard[0] += 1
+                    lf_q["crack"] += 1
+                    lf_q["land_to_yard"] += 1
                 # A LAND'S OWN SURVEIL (Hedge Maze, Undercity Sewers), on the lands policy; under
                 # Meren's declaration the recursion policy settles it instead.
                 if not commander_recursion:
@@ -2189,6 +2233,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                 if model_lands and c["is_land"]:
                     yard_lands.append(c)
                     lands_to_yard[0] += 1
+                    lf_q["land_to_yard"] += 1
                 if commander_recursion and "Creature" in tl:
                     yard_creatures.append(c)
                 if "Instant" in tl or "Sorcery" in tl:
@@ -5544,6 +5589,10 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                 # no body. Mirrored in `never_cast`.
                 if model_lands and (c["engine"].get("land_yard") or {}).get("play"):
                     return True
+                # A LANDFALL PAYOFF WITH NO BODY (Zendikar's Roil, `model_lands`): its arrival token
+                # is struck under the declaration, so nothing else would cast it.
+                if model_lands and c["engine"].get("landfall"):
+                    return True
                 # CHIMIL'S END-STEP DISCOVER (2026-11-27) is the card: cast it.
                 if c["engine"]["end_step_discover"]:
                     return True
@@ -6271,6 +6320,80 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             gained_free += 1
             return True
 
+        def _settle_landfalls():
+            """PAY THE LAND EVENTS (`model_lands`, 2026-12-17): each payoff on the battlefield, per
+            event of its kind -- a token, a card, life lost by the one measured opponent, mana this
+            turn, a mill, +1/+1 counters on a type or on itself. Ancient Greenwarden makes each
+            landfall trigger twice. Field of the Dead waits for seven land names (a cracked fetch
+            counts as one new name each, up to three: what it finds is not tracked)."""
+            nonlocal bodies_cum, pool
+            if not model_lands:
+                for _k in lf_q:
+                    lf_q[_k] = 0
+                return
+            for _cnt, _spec in pending_plants:
+                for _ in range(_cnt * token_multiplier):
+                    creature_entered(_spec["power"], turn, False, 1, is_token=True,
+                                     toughness=_spec["toughness"], type_line="Creature — " + _spec["type"],
+                                     info={"name": _spec["type"] + " token", "scales": None, "prowess": 0,
+                                           "vigilance": False, "lf_token": _spec["type"]})
+                    bodies_cum += 1
+                    lf_paid["tokens"] += 1
+            pending_plants.clear()
+            if not any(lf_q.values()):
+                return
+            # Without `model_combat` no creature has a row on the battlefield, so a payoff that
+            # arrived stays, as an extra land drop's static does; with it, a dead one stops paying.
+            _srcs = [c for c in permanents_in_play if c["engine"].get("landfall")
+                     and (_on_board(c) or not model_combat)]
+            _srcs += [c for c in _lands_played if c["engine"].get("landfall")
+                      and not c["experience"]["fetch_landfall"]]
+            _mult = 1 + sum(1 for c in _srcs if c["engine"]["landfall"]["doubler"])
+            _names = (len({c["name"] for c in _lands_played if not c["experience"]["fetch_landfall"]})
+                      + min(3, sum(1 for c in _lands_played if c["experience"]["fetch_landfall"])))
+            for _c in _srcs:
+                for _tr in _c["engine"]["landfall"]["triggers"]:
+                    _k = lf_q[_tr["on"]] * (_mult if _tr["on"] == "landfall" else 1)
+                    if not _k or (_tr["names"] and _names < _tr["names"]):
+                        continue
+                    if _tr["token"]:
+                        _tk = _tr["token"]
+                        for _ in range(_k * _tk["n"] * token_multiplier):
+                            creature_entered(_tk["power"], turn, False, 1, is_token=True,
+                                             toughness=_tk["toughness"], type_line="Creature — " + _tk["type"],
+                                             info={"name": _tk["type"] + " token", "scales": None,
+                                                   "prowess": 0, "vigilance": False,
+                                                   "lf_token": _tk["type"]})
+                            bodies_cum += 1
+                            lf_paid["tokens"] += 1
+                    if _tr["draw"]:
+                        draw_n(_k * _tr["draw"])
+                        lf_paid["draws"] += _k * _tr["draw"]
+                    if _tr["drain"]:
+                        landfall_drain[0] += _k * _tr["drain"]
+                        lf_paid["drain"] += _k * _tr["drain"]
+                    if _tr["mana"]:
+                        pool += _k * _tr["mana"]
+                        _add = [frozenset("WUBRG")] * (_k * _tr["mana"])
+                        sources.extend(_add)
+                        ritual_sources.extend(_add)
+                        lf_paid["mana"] += _k * _tr["mana"]
+                    if _tr["mill"]:
+                        _mill = deck[:_k * _tr["mill"]]
+                        del deck[:len(_mill)]
+                        _to_yard(_mill, discarded=False)
+                    for _i, _e in enumerate(battlefield):
+                        _inf = _e[12] if len(_e) > 12 else None
+                        if not _inf:
+                            continue
+                        if _tr["pump"] and _inf.get("lf_token") == _tr["pump"]:
+                            battlefield[_i] = (_e[0] + _k,) + tuple(_e[1:])
+                        elif _tr["self_counters"] and _inf.get("card") is _c:
+                            battlefield[_i] = (_e[0] + _k * _tr["self_counters"],) + tuple(_e[1:])
+            for _k in lf_q:
+                lf_q[_k] = 0
+
+        _settle_landfalls()
         # LIFE FROM THE LOAM (`model_lands`): cast when the graveyard holds a land, for up to its N
         # land cards back to hand (fetches first), each a card gained; the spell goes to the yard.
         # Its dredge is not modelled (a floor). The lands it returns wait for next turn's drops.
@@ -6284,6 +6407,8 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                 del yard_lands[:len(_back)]
                 hand.extend(_back)
                 gained_free += len(_back)
+                if _back:
+                    lf_q["yard_leave"] += 1
                 _to_yard([_lc], discarded=False)
         _top_offer = _offer_top()
         if _digging() and (model_draw and model_discard):
@@ -6300,6 +6425,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             _deploy()
         else:
             _settle_top(_top_offer)
+        _settle_landfalls()
 
 
         # ── X SPELLS: the mana sink, cast LAST with whatever is left ─────
@@ -6564,7 +6690,9 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
 
         # Spent once a cycle on each of the seats' turns, Teferi's own wording: a loot a turn on
         # every player's turn, from the turn he lands. Nothing here attacks him: a ceiling.
-        _evt_extra = {"creature": 0, "other": 0, "life": 0}
+        _settle_landfalls()
+        _evt_extra = {"creature": 0, "other": 0, "life": landfall_drain[0]}
+        landfall_drain[0] = 0
         if model_draw and model_discard:
             for _ in loyalty_looters:
                 for _seat in range(1 + GOLDFISH_OPPONENTS):
@@ -9234,6 +9362,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
         "lands_by_turn": lands_by_turn,
         "lands_from_top": lands_from_top[0],
         "lands_from_yard": lands_from_yard[0],
+        "landfall_paid": dict(lf_paid),
         "lands_to_yard": lands_to_yard[0],
         "casts_from_top": casts_from_top[0],
         "landfalls_by_turn": landfalls_by_turn,

@@ -189,3 +189,103 @@ def test_an_extra_land_drop_enchantment_is_cast_on_a_deck_with_no_channels():
     explore = games(deck([forest], [card("Exploration", "Enchantment", cmc=1, quantity=10,
                                          oracle="You may play an additional land on each of your turns.")]))
     assert sum(g["landfall_peak_by_turn"][-1] >= 2 for g in explore) > len(explore) // 2
+
+
+# ── THE LANDFALL PAYOFFS (2026-12-17, slice 4, `model_lands`) ──
+
+BALOTHS = "Trample\nLandfall — Whenever a land you control enters, create a 4/4 green Beast creature token."
+OB = ("Landfall — Whenever a land you control enters, you may have target player lose 3 life. If you do, "
+      "put three +1/+1 counters on Ob Nixilis.")
+GREENWARDEN = ("Reach\nYou may play lands from your graveyard.\nIf a land entering causes a triggered ability "
+               "of a permanent you control to trigger, that ability triggers an additional time.")
+FIELD = ("This land enters tapped.\n{T}: Add {C}.\nWhenever this land or another land you control enters, if you "
+         "control seven or more lands with different names, create a 2/2 black Zombie creature token.")
+AVENGER = ("When this creature enters, create a 0/1 green Plant creature token for each land you control.\n"
+           "Landfall — Whenever a land you control enters, you may put a +1/+1 counter on each Plant "
+           "creature you control.")
+
+
+def test_what_a_land_event_is_worth_is_read_from_the_card():
+    from manamap.pilot.goldfish_profiles import landfall_profile
+    b = landfall_profile(BALOTHS)["triggers"][0]
+    assert b["on"] == "landfall" and b["token"] == {"n": 1, "power": 4, "toughness": 4, "type": "Beast"}
+    o = landfall_profile(OB)["triggers"][0]
+    assert (o["drain"], o["self_counters"]) == (3, 3)
+    assert landfall_profile(GREENWARDEN)["doubler"] is True
+    assert landfall_profile(FIELD)["triggers"][0]["names"] == 7
+    a = landfall_profile(AVENGER)
+    assert a["etb_per_land"]["type"] == "Plant" and a["triggers"][0]["pump"] == "Plant"
+    assert landfall_profile("Whenever a land enters under an opponent's control, draw a card.") is None
+
+
+def payoff_deck(oracle, type_line="Creature — Beast", cmc=2, n=40, lands=None):
+    return deck(lands or [card("Forest", "Basic Land — Forest", quantity=40)],
+                [card("Payoff", type_line, cmc=cmc, quantity=n, oracle=oracle)])
+
+
+def test_a_landfall_token_is_made_per_land_not_once_on_arrival():
+    doc = payoff_deck(BALOTHS)
+    off, on = lands_games(doc), lands_games(doc, model_lands=True)
+    bodies = lambda gs, t: sum(g["bodies_by_turn"][t - 1] for g in gs) / len(gs)
+    assert bodies(on, 8) > bodies(off, 8) + 2, (bodies(on, 8), bodies(off, 8))
+    assert all(g["landfall_paid"]["tokens"] == 0 for g in off)
+    # The arrival token is struck: in a game whose Baloths never saw a land, the bodies are the
+    # Baloths themselves, one each (the old reading made two).
+    quiet = [g for g in on if g["landfall_paid"]["tokens"] == 0]
+    loud = [g for g in off if g["bodies_by_turn"][-1]]
+    assert quiet and loud
+    assert max(g["bodies_by_turn"][-1] for g in quiet) < max(g["bodies_by_turn"][-1] for g in loud)
+
+
+def test_ob_nixilis_drains_per_land_only_on_the_declaration():
+    doc = payoff_deck(OB, "Legendary Creature — Demon", cmc=3)
+    off, on = lands_games(doc), lands_games(doc, model_lands=True)
+    dmg = lambda gs: sum(sum(g["event_damage_by_turn"]) for g in gs) / len(gs)
+    assert dmg(off) == 0
+    assert dmg(on) > 6, dmg(on)
+
+
+def test_ancient_greenwarden_doubles_the_landfall_triggers():
+    roil = payoff_deck("Landfall — Whenever a land you control enters, create a 2/2 green Elemental creature token.",
+                       "Enchantment", cmc=1, n=10)
+    both = deck([card("Forest", "Basic Land — Forest", quantity=40)],
+                [card("Payoff", "Enchantment", cmc=1, quantity=10,
+                      oracle="Landfall — Whenever a land you control enters, create a 2/2 green Elemental creature token."),
+                 card("Warden", "Creature — Elemental", cmc=1, quantity=10, oracle=GREENWARDEN)])
+    alone = deck([card("Forest", "Basic Land — Forest", quantity=40)],
+                 [card("Payoff", "Enchantment", cmc=1, quantity=10,
+                       oracle="Landfall — Whenever a land you control enters, create a 2/2 green Elemental creature token."),
+                  card("Warden", "Creature — Elemental", cmc=1, quantity=10, oracle="Reach")])
+    tok = lambda gs: sum(g["landfall_paid"]["tokens"] for g in gs)
+    d, a = tok(lands_games(both, model_lands=True)), tok(lands_games(alone, model_lands=True))
+    assert d > 1.4 * a, (d, a)
+    assert tok(lands_games(roil, model_lands=True)) > 0
+
+
+def test_field_of_the_dead_waits_for_seven_land_names():
+    field = card("Field", "Land", oracle=FIELD, quantity=1)
+    same = deck([card("Forest", "Basic Land — Forest", quantity=39), field])
+    named = deck([card(f"Land {i}", "Land", oracle="{T}: Add {G}.", quantity=1) for i in range(39)] + [field])
+    tok = lambda gs: sum(g["landfall_paid"]["tokens"] for g in gs)
+    assert tok(lands_games(same, model_lands=True)) == 0
+    assert tok(lands_games(named, model_lands=True)) > 0
+
+
+def test_avengers_plants_count_the_lands_and_grow_on_each_one():
+    doc = payoff_deck(AVENGER, "Creature — Elemental", cmc=3)
+    on = lands_games(doc, model_lands=True, model_combat=True)
+    blank = lands_games(payoff_deck("", "Creature — Elemental", cmc=3), model_lands=True, model_combat=True)
+    power = lambda gs: sum(g["board_power_by_turn"][7] for g in gs) / len(gs)
+    assert sum(g["landfall_paid"]["tokens"] for g in on) > 3 * len(on)
+    assert power(on) > power(blank) + 3, (power(on), power(blank))
+
+
+def test_a_landfall_maker_makes_no_token_on_arrival():
+    """Zendikar's Roil was read as one 2/2 the moment it was cast. Under the declaration, a deck of
+    lands and Roils has exactly as many bodies as landfall tokens: none come from the cast."""
+    roil = "Landfall — Whenever a land you control enters, create a 2/2 green Elemental creature token."
+    doc = deck([card("Forest", "Basic Land — Forest", quantity=40)],
+               [card("Roil", "Enchantment", cmc=1, quantity=59, oracle=roil)])
+    gs = lands_games(doc, model_lands=True)
+    assert sum(g["landfall_paid"]["tokens"] for g in gs) > len(gs)
+    assert all(g["bodies_by_turn"][-1] == g["landfall_paid"]["tokens"] for g in gs)
