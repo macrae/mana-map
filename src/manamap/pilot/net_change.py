@@ -1824,11 +1824,11 @@ def compare_readings(a, b):
         if pr:
             diff, z, mde = pr
         else:
-            mde = max(diagnostic.mde(ca), diagnostic.mde(cb))
+            mde = _unpaired_mde(ca, cb)
             diff, z = _row_difference(ca, cb)
         row = {
             "measure": label, "champion": ca["rate"], "branch": cb["rate"],
-            "delta": delta, "mde": round(mde, 4),
+            "delta": delta, "mde": round(mde, 4) if mde is not None else None,
             # THE INTERVAL ON THE DIFFERENCE, per row — Welch from the cells'
             # {rate, sd, n} on a mean, Newcombe on a rate. The MDE said what the
             # run could see; this says what it saw.
@@ -1852,7 +1852,7 @@ def compare_readings(a, b):
         # A verdict needs both: a difference the run could resolve (the MDE)
         # AND one that survives being one of the family's looks (Holm). `noise` keeps
         # its meaning — "unresolved", never "no change".
-        clears = abs(row["delta"]) > mde and row["holm"]["significant"]
+        clears = mde is not None and abs(row["delta"]) > mde and row["holm"]["significant"]
         row["verdict"] = ("better" if good else "worse") if clears else "noise"
         row["reads_as"] = reads_as(row)
     return table
@@ -2019,12 +2019,12 @@ def gate_rows(a, b):
         if pr:
             diff, z, mde = pr
         else:
-            mde = max(diagnostic.mde(ca), diagnostic.mde(cb))
+            mde = _unpaired_mde(ca, cb)
             diff, z = _row_difference(ca, cb)
         spec = GATE_METRICS[label]
-        clears = abs(delta) > mde and bool(diff and diff.get("excludes_zero"))
+        clears = mde is not None and abs(delta) > mde and bool(diff and diff.get("excludes_zero"))
         row = {"measure": label, "champion": ca["rate"], "branch": cb["rate"], "delta": delta,
-               "mde": round(mde, 4), "ci95_diff": diff.get("ci95") if diff else None,
+               "mde": round(mde, 4) if mde is not None else None, "ci95_diff": diff.get("ci95") if diff else None,
                "excludes_zero": diff.get("excludes_zero") if diff else None,
                "method": diff.get("method") if diff else None,
                "z": round(z, 3) if z is not None else None, "role": "gate",
@@ -2112,6 +2112,16 @@ def all_rows():
     return _Rows({r[0]: r for r in ROWS + GATE_ROWS})
 
 
+def _unpaired_mde(ca, cb):
+    """The smallest difference two independent cells could see: the larger of the two. None
+    when either cell is too small for ANY difference to reach power (a route's "converts"
+    under a hit that leaves a handful of games past the gate): such a row reads noise, never
+    a verdict, and never a crash (2026-12-17, the wipe sweep on glarb)."""
+    from manamap.pilot import diagnostic
+    got = [diagnostic.mde(ca), diagnostic.mde(cb)]
+    return None if None in got else max(got)
+
+
 def route_rows(a, b):
     """THE ROUTES ONCE THE GATE IS CLEARED, on both lists (2026-12-14): per route both lists
     declare, the share set up and the route's win once set up, each on the interval of
@@ -2131,11 +2141,12 @@ def route_rows(a, b):
             if not (ca and cb):
                 continue
             delta = round(cb["rate"] - ca["rate"], 4)
-            mde = max(diagnostic.mde(ca), diagnostic.mde(cb))
+            mde = _unpaired_mde(ca, cb)
             diff, z = _row_difference(ca, cb)
-            clears = abs(delta) > mde and bool(diff and diff.get("excludes_zero"))
+            clears = mde is not None and abs(delta) > mde and bool(diff and diff.get("excludes_zero"))
             out.append({"measure": route_label(name, part), "champion": ca["rate"],
-                        "branch": cb["rate"], "delta": delta, "mde": round(mde, 4),
+                        "branch": cb["rate"], "delta": delta,
+                        "mde": round(mde, 4) if mde is not None else None,
                         "ci95_diff": diff.get("ci95") if diff else None,
                         "excludes_zero": diff.get("excludes_zero") if diff else None,
                         "method": diff.get("method") if diff else None,

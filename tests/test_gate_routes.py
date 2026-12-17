@@ -82,3 +82,16 @@ def test_routes_need_a_gate_and_say_what_they_hold():
                                                         "all": [{"any": [{"window_reach": 6}]}]}]})
     assert any("declare a `gate`" in e for e in errs) and any("taken" in e for e in errs)
     assert any("win" in e for e in errs) and any("two or more" in e for e in errs)
+
+
+def test_a_route_cell_too_small_for_any_difference_reads_noise_not_a_crash():
+    """A wipe at T5 leaves a handful of games past the gate, so a route's "converts" cell can be
+    two games: no difference is detectable and its MDE is None. `stress --sweep` crashed on it
+    (2026-12-17). PROVED RED by restoring `max(diagnostic.mde(ca), diagnostic.mde(cb))`."""
+    cell = lambda r, n: {"rate": r, "ci95": [max(0, r - .3), min(1, r + .3)], "n": n}
+    a = {"routes": {"board": {"setup": cell(.40, 3000), "converts": cell(.9, 900), "conditions": ["x"], "win": "life"}}}
+    b = {"routes": {"board": {"setup": cell(.05, 3000), "converts": cell(1.0, 2), "conditions": ["x"], "win": "life"}}}
+    got = {r["measure"]: r for r in net_change.route_rows(a, b)}
+    small = got["route wins once set up: board"]
+    assert small["mde"] is None and small["verdict"] == "noise"
+    assert got["route set up: board"]["verdict"] == "worse"
