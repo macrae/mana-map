@@ -169,7 +169,7 @@ The land count is in the summary block above, four of them plain Swamps. Mostly 
 - **DeckCheck (external, dated):** 38/96 → bracket 3, as of 2026-12-15
 - **Recon (other people's lists, dated):** 10 finding(s) as of 2026-11-23
 - **Proven lines:** 1 of 1 stack scenario(s) checker-passed (✓)
-- **The goldfish — one instrument.** It reads 92 of 97 distinct cards (1 DARK, 4 invisible); no blockers, no removal, no opponents. Its figures below are inputs to a study, never the call.
+- **The goldfish — one instrument.** It reads 91 of 97 distinct cards (2 DARK, 4 invisible); no blockers, no removal, no opponents. Its figures below are inputs to a study, never the call.
 Goldfish, 10,000 seeded games, measured on v1.1.0 (V35), 2026-12-15. Each group below is the share of games that have DRAWN it by turn six. No blockers and no removal: read board quality with care.
 
 - share of seeded games where the commander was CAST by turn six: **93%**
