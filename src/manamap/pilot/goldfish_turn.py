@@ -307,6 +307,10 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
     cards_to_hand = len(hand)
 
     lands_in_play = 0
+    # LANDFALL EVENTS, COUNTED (2026-12-17, Glarb's profile): every land entering under our
+    # control, played or put there by an effect; a fetch is two (itself, then what it finds).
+    # A count, never a payoff: what a landfall is WORTH is each payoff's own business.
+    landfalls_total = [0]
     rock_production = 0
     # A ROCK GATED ON A CREATURE TYPE (2026-11-28, Mox Jasper): [type, mana, colours, on]. It
     # joins `rock_production` at the start of the first turn we control that type, and stays
@@ -626,6 +630,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
         """LANDFALL FROM A LAND THAT WAS NOT PLAYED (2026-12-16, R&D Q064): a ramp spell's land,
         Sakura-Tribe Elder's, an earthbent land returning. Each is a landfall event for the
         player's counters, as a played land is. Landfall treasure engines are not paid off it."""
+        landfalls_total[0] += n
         if EFFECT_LANDFALL and commander_recursion and (landfall_experience
                                                          or landfall_proliferate):
             for _ in range(n):
@@ -1103,6 +1108,9 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
     mana_by_turn = []
     bodies_cum = 0
     bodies_by_turn = []
+    lands_by_turn = []          # lands on the battlefield at the end of each turn
+    landfalls_by_turn = []      # landfall events so far, cumulative
+    landfall_peak_by_turn = []  # the most landfalls in any ONE turn so far (the big turn)
     # Combat state. `battlefield` holds one entry per creature that can attack:
     # (power, turn_it_arrived, has_haste, own_damage_multiplier) — the fourth is
     # 2 for a double-striker and 1 otherwise, and is SEPARATE from the board-wide
@@ -1757,6 +1765,7 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
             _played_a_land = True
             played = hand.pop(land_index)
             lands_in_play += 1
+            landfalls_total[0] += 2 if played["experience"]["fetch_landfall"] else 1
             if played.get("creature_wild"):
                 creature_wild_lands[played["creature_wild"]] += 1
             if played.get("legendary_wild"):
@@ -6697,6 +6706,10 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
 
         bodies_cum += bodies_cum_bump[0]
         bodies_by_turn.append(bodies_cum)
+        _lf_this = landfalls_total[0] - (landfalls_by_turn[-1] if landfalls_by_turn else 0)
+        landfall_peak_by_turn.append(max(_lf_this, landfall_peak_by_turn[-1] if landfall_peak_by_turn else 0))
+        landfalls_by_turn.append(landfalls_total[0])
+        lands_by_turn.append(lands_in_play)
         held = [c for c in hand if c["name"] in interaction_names]
         interaction_in_hand_by_turn.append(bool(held))
         # "IF YOU CONTROL A COMMANDER, YOU MAY CAST THIS SPELL WITHOUT PAYING" (2026-11-04):
@@ -9068,6 +9081,9 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
         "blood_by_turn": blood_by_turn,
         "artifact_sacs_by_turn": artifact_sacs_by_turn,
         "bodies_by_turn": bodies_by_turn,
+        "lands_by_turn": lands_by_turn,
+        "landfalls_by_turn": landfalls_by_turn,
+        "landfall_peak_by_turn": landfall_peak_by_turn,
         "drawn_extra_by_turn": drawn_extra_by_turn,
         "discarded_by_turn": discarded_by_turn,
         "event_damage_by_turn": event_damage_by_turn,

@@ -78,5 +78,119 @@
     }
    ]
   }
+ ],
+ "_profile_note": "Locked by the pilot 2026-12-17: every value in this deck is a LANDFALL cashed in (board, cards, Ob's targeted drain, removal replayed from the yard, resilience after a wipe), and the gate is the T3/T4 sign the landfalls will compound. Thresholds are PROVISIONAL until the goldfish is taught lands off the top and from the yard and the landfall payoffs (slices 2-5); then the gate's lift is measured and they are locked with him.",
+ "gate": {
+  "name": "Glarb out by T3 and five lands on T4",
+  "why": "The pilot (2026-12-17): the leading indicator, by T3/T4 for a three-drop commander, that the deck is set up to deliver. A land ahead on T4 with Glarb out means every later turn plays two or more lands, so the landfalls compound from T5.",
+  "all": [
+   {
+    "commander_by": 3
+   },
+   {
+    "series": "lands_by_turn",
+    "turn": 4,
+    "min": 5
+   }
+  ],
+  "source": "the pilot 2026-12-17"
+ },
+ "routes": [
+  {
+   "name": "landfall army",
+   "win": "life",
+   "why": "Landfall turned into bodies (Baloths, Roil, Avenger, Field of the Dead, Titania, Teval, Lumra, Multani): twelve or more power on the battlefield on T7. The win is combat. Provisional threshold.",
+   "all": [
+    {
+     "series": "board_power_by_turn",
+     "turn": 7,
+     "min": 12
+    }
+   ]
+  },
+  {
+   "name": "the big turn",
+   "win": "any",
+   "why": "Six or more landfalls in one turn by T8: a mass land return (Splendid Reclamation, Lumra, World Shaper, Aftermath Analyst), the fetch + Crucible loop, or stacked extra drops. It feeds the army and the drain. Provisional threshold.",
+   "all": [
+    {
+     "series": "landfall_peak_by_turn",
+     "turn": 8,
+     "min": 6
+    }
+   ]
+  }
+ ],
+ "kpis": [
+  {
+   "name": "the gate: Glarb out, a land ahead",
+   "tier": "primary",
+   "row": "the deck's own gate",
+   "why": "The pilot (2026-12-17): the leading indicator, by T3/T4 for a three-drop commander, that the deck is set up to deliver. A land ahead on T4 with Glarb out means every later turn plays two or more lands, so the landfalls compound from T5.",
+   "source": "the pilot 2026-12-17"
+  },
+  {
+   "name": "set up: landfall army",
+   "tier": "secondary",
+   "row": "route set up: landfall army",
+   "why": "Landfall turned into bodies (Baloths, Roil, Avenger, Field of the Dead, Titania, Teval, Lumra, Multani): twelve or more power on the battlefield on T7. The win is combat. Provisional threshold.",
+   "source": "the pilot 2026-12-17"
+  },
+  {
+   "name": "set up: the big turn",
+   "tier": "secondary",
+   "row": "route set up: the big turn",
+   "why": "Six or more landfalls in one turn by T8: a mass land return (Splendid Reclamation, Lumra, World Shaper, Aftermath Analyst), the fetch + Crucible loop, or stacked extra drops. It feeds the army and the drain. Provisional threshold.",
+   "source": "the pilot 2026-12-17"
+  },
+  {
+   "name": "card flow",
+   "tier": "secondary",
+   "row": "cards gained by T8",
+   "why": "The fuel, tracked but not raced: lands and 4+ drops off the top (Glarb, Courser, Oracle, Augur), Tatyova, Aesi, Tireless Tracker, Gitrog.",
+   "source": "the pilot 2026-12-17"
+  }
+ ],
+ "guardrails": [
+  {
+   "row": "missed drop by T5",
+   "why": "A lands deck that misses a drop has failed at its one job.",
+   "source": "the pilot 2026-12-17"
+  },
+  {
+   "row": "hand can act by T3",
+   "why": "Glarb on T3 needs a hand that casts him.",
+   "source": "the pilot 2026-12-17"
+  },
+  {
+   "row": "interaction affordable @T6",
+   "why": "Removal must stay castable while the landfall board builds.",
+   "source": "the pilot 2026-12-17"
+  },
+  {
+   "row": "mulliganed",
+   "why": "Thirty-seven lands should keep nearly every seven.",
+   "source": "the pilot 2026-12-17"
+  }
+ ],
+ "stress": [
+  {
+   "kind": "graveyard_exile",
+   "turn": 5,
+   "why": "Graveyard hate cuts the fetch + Crucible loop and the mass return: the deck's real exposure.",
+   "source": "the pilot 2026-12-17"
+  },
+  {
+   "kind": "wipe",
+   "turn": 6,
+   "why": "Lands survive a wipe; how fast do the landfall payoffs rebuild?",
+   "source": "the pilot 2026-12-17"
+  },
+  {
+   "kind": "commander_removal",
+   "turn": 4,
+   "why": "Glarb is the top-of-library engine and the gate's first half.",
+   "source": "the pilot 2026-12-17"
+  }
  ]
 }
