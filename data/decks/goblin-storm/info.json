@@ -15,11 +15,7 @@
     "complete": 18,
     "of": 19,
     "stale": [],
-    "older_model": [
-      "goldfish",
-      "mana",
-      "benchmark"
-    ],
+    "older_model": [],
     "invalid": [],
     "verified": true,
     "missing": [
@@ -2979,14 +2975,14 @@
       "turn": "8",
       "better_is": "higher",
       "unit": "rate",
-      "rate": 0.4824,
+      "rate": 0.4825,
       "ci95": [
-        0.4726,
-        0.4922
+        0.4727,
+        0.4923
       ],
       "n": 10000
     },
-    "stale_model": true,
+    "stale_model": false,
     "stale_list": false
   },
   "diagnostic": {
@@ -3537,13 +3533,13 @@
         },
         "kill_distribution": {
           "value": {
-            "10": 1372,
+            "10": 1371,
             "4": 4,
             "5": 66,
             "6": 483,
-            "7": 1802,
+            "7": 1803,
             "8": 2555,
-            "9": 2150
+            "9": 2152
           },
           "tier": "data",
           "weight": "detail",
@@ -3583,13 +3579,13 @@
       "max_turn": 10,
       "no_kill_by_max_turn_pct": 16,
       "kill_turn_histogram": {
-        "10": 1372,
+        "10": 1371,
         "4": 4,
         "5": 66,
         "6": 483,
-        "7": 1802,
+        "7": 1803,
         "8": 2555,
-        "9": 2150
+        "9": 2152
       }
     }
   },
@@ -3886,7 +3882,6 @@
     ]
   },
   "next": [
-    "measured under an older simulator: goldfish, mana, benchmark — the figures were right when taken; `manamap pilot regen --slug goblin-storm` re-reads them when you want, never on its own",
     "DTI (2026-10-28) describes an older list — scan on DeckCheck, then `manamap pilot deckcheck goblin-storm --write`",
     "diagnosis.json describes an older list — `/diagnose-deck goblin-storm`",
     "engine.json's reading was written for another list — `/engine-reading goblin-storm` rewrites it over the computed graph",
