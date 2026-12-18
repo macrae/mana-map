@@ -223,6 +223,11 @@ def _profile_row(reading, tier, row, name=None, why=None):
         meta = {"unit": "rate", "what": "Among the games that cleared the gate: " + (
             "the share set up by this route's conditions" if turn == "setup"
             else "the route's win by T10 once it was set up")}
+    elif blk == "signs":
+        # A SIGN (2026-12-17) is a share over every game, and no registry entry says so:
+        # left unitless it printed as 0.4 where the stress rows read the same baseline 35%.
+        meta = {"unit": "rate", "what": "Over every game: the share in which all of the "
+                                        "sign's conditions held"}
     item.update(unit=meta.get("unit"), what=meta.get("what"), turn=turn,
                 better_is="higher" if want > 0 else "lower")
     cell = _cell(reading, blk, key, turn) if reading else None

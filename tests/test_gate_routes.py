@@ -124,3 +124,15 @@ def test_a_guardrail_may_name_a_sign_the_profile_declares():
     doc = {"signs": SIGNS, "guardrails": [{"row": "sign: army by T5", "why": "w"}]}
     assert _validate_signs(doc) == [] and _validate_guardrails(doc) == []
     assert any("why is empty" in e for e in _validate_signs({"signs": [dict(SIGNS[0], why="")]}))
+
+
+def test_a_sign_reads_as_a_share_on_the_goldfish_page_and_in_its_findings():
+    """A sign is a rate over every game. No registry entry says so, and left unitless the
+    page and the goldfish read printed Glarb's 35% as "0.4" (2026-12-18). PROVED RED by
+    dropping the `signs` branch in `experiments._profile_row`."""
+    from manamap.pilot import experiments, gf_read
+    reading = {"slug": "x", "signs": {"army by T5": {"rate": 0.35, "ci95": [0.34, 0.36], "n": 10000}}}
+    row = experiments._profile_row(reading, "secondary", "sign: army by T5")
+    assert row["unit"] == "rate" and row["rate"] == 0.35
+    text = gf_read._row_finding("kpi", row)["text"]
+    assert "35%" in text and "34% to 36%" in text and "0.4" not in text
