@@ -5399,6 +5399,36 @@ _LAND_RAMP_SAC_RE = re.compile(
     r"\A\s*(?:As an additional cost to cast this spell, sacrifice a land|Sacrifice a land)\.\s*",
     re.I)
 _LAND_RAMP_N = {"a": 1, "an": 1, "one": 1, "two": 2, "up to one": 1, "up to two": 2, "up to three": 3}
+#: A LAND FROM HAND (2026-12-18, Glarb, R&D Q104: Growth Spiral read as a cantrip and nothing
+#: else). The spell's own, unconditional sentence: "You may put a land card from your hand onto
+#: the battlefield" or "You may play an additional land this turn" -- both are one more land
+#: this turn from the hand. Corpus sweep that day, instants and sorceries: Growth Spiral, Eureka
+#: Moment, Embrace the Paradox and Lessons from Life (tapped, read the same: a floor), Explore,
+#: Urban Evolution, Scale the Heights ("up to one target"), Escape to the Wilds (its exile-play
+#: half unread), Summer Bloom ("up to three"). NOT read: a spell that needs a target the goldfish
+#: cannot give (Broken Bond, Swell of Growth, Enter the Unknown), a mode (Atarka's Command), a
+#: kicker (Joint Exploration), an adventure half (Plant Beans, Till and Tend, Tail the Suspect).
+#: The 40-odd permanents that say it (Uro, Arboreal Grazer, Burgeoning, Walking Atlas ...) are a
+#: trigger or an activation, not this channel.
+_HAND_LAND_RE = re.compile(
+    r"(?:\A|[.]\s+)You may (?:put an? (?:basic )?land card from your hand onto the battlefield"
+    r"(?: tapped)?|play (an|two|three|up to two|up to three) additional lands? this turn)\.", re.I)
+_HAND_LAND_N = {"an": 1, "two": 2, "three": 3, "up to two": 2, "up to three": 3}
+
+
+def _hand_land(card, text):
+    """How many lands the spell puts from hand onto the battlefield, else 0."""
+    tl = card.get("type_line") or ""
+    if "Creature" in tl or "//" in tl:
+        return 0                                   # an adventure half is not the card cast
+    if re.search(r"\bchoose (?:one|two)\b|\bkicked\b|\bif this spell was\b", text, re.I):
+        return 0
+    if re.search(r"\btarget\b", re.sub(r"\bup to one target\b", "", text, flags=re.I), re.I):
+        return 0                                   # no target to give it: never castable here
+    m = _HAND_LAND_RE.search(text)
+    if not m:
+        return 0
+    return _HAND_LAND_N[m.group(1).lower()] if m.group(1) else 1
 
 
 def land_ramp(card):
@@ -5415,7 +5445,9 @@ def land_ramp(card):
         text = text[sac.end():]
     m = _LAND_RAMP_RE.search(text)
     if not m:
-        return None
+        n_hand = 0 if sac else _hand_land(card, text)
+        return ({"bf": 0, "hand": 0, "kind": None, "sac_land": 0, "from_hand": n_hand}
+                if n_hand else None)
     n = _LAND_RAMP_N[m.group(1).lower()]
     bf, hand = n, 0
     if re.search(r"put one onto the battlefield[^.]{0,20}? and the other into your hand", text, re.I):

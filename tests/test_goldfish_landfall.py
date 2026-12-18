@@ -333,3 +333,54 @@ def test_a_returned_fetch_cracks_again():
     gs = lands_games(big_turn_deck(RECLAMATION, "Sorcery", 4), model_lands=True)
     assert sum(g["lands_returned"] for g in gs) > len(gs) // 2
     assert all(g["landfalls_by_turn"][-1] == 2 * g["lands_by_turn"][-1] for g in gs)
+
+
+SPIRAL = "Draw a card. You may put a land card from your hand onto the battlefield."
+CANTRIP = "Draw a card."
+
+
+def test_a_land_from_hand_spell_puts_a_second_land_down_this_turn():
+    """Growth Spiral read as a cantrip and nothing else (2026-12-18, Glarb, R&D Q104): its land
+    from hand is one more land this turn. PROVED RED by returning None for the new shape in
+    `land_ramp` (the two lists read the same) and by dropping the put in `goldfish_turn`."""
+    forest = card("Forest", "Basic Land — Forest", quantity=40)
+    spiral = games(deck([forest], [card("Growth Spiral", "Instant", cmc=2, oracle=SPIRAL, quantity=12)]))
+    cantrip = games(deck([forest], [card("Opt", "Instant", cmc=2, oracle=CANTRIP, quantity=12)]))
+    on_t4 = lambda gs: sum(g["lands_by_turn"][3] for g in gs) / len(gs)
+    assert on_t4(spiral) > on_t4(cantrip) + 0.3, (on_t4(spiral), on_t4(cantrip))
+    assert max(g["landfall_peak_by_turn"][-1] for g in cantrip) == 1
+    assert sum(g["landfall_peak_by_turn"][-1] >= 2 for g in spiral) > len(spiral) // 3
+
+
+def test_which_spells_put_a_land_from_hand_is_read_from_the_card():
+    from manamap.pilot.goldfish_profiles import land_ramp
+    spell = lambda text, tl="Sorcery": land_ramp({"type_line": tl, "oracle_text": text})
+    assert spell(SPIRAL, "Instant")["from_hand"] == 1
+    assert spell("You may play an additional land this turn. Draw a card.")["from_hand"] == 1
+    assert spell("You may play up to three additional lands this turn.")["from_hand"] == 3
+    # a target the goldfish cannot give, a mode, an adventure: not read
+    assert spell("Destroy target artifact or enchantment. You may put a land card from your hand "
+                 "onto the battlefield.") is None
+    assert spell("Choose two — • Draw a card. • You may put a land card from your hand onto the "
+                 "battlefield.") is None
+    assert spell("Reach // You may play an additional land this turn.",
+                 "Creature — Plant Beast // Sorcery — Adventure") is None
+
+
+def test_a_land_from_hand_spell_still_draws_its_cards():
+    """Cast at the ramp step it skipped the draw-spell site, and Urban Evolution drew nothing
+    (2026-12-18, caught on Glarb's baseline). PROVED RED by dropping `_resolve_draw` there."""
+    from manamap.pilot.goldfish import build_library, simulate_once
+    forest = card("Forest", "Basic Land — Forest", quantity=40)
+
+    def run(oracle):
+        lib, _ = build_library(deck([forest], [card("Evolution", "Sorcery", cmc=5, oracle=oracle,
+                                                    quantity=12)]))
+        rng = random.Random(3)
+        return [simulate_once(rng, lib, 3, [], 8, model_draw=True) for _ in range(300)]
+
+    gained = lambda gs: sum(g["cards_gained_by_turn"][-1] for g in gs) / len(gs)
+    both = run("Draw three cards. You may play an additional land this turn.")
+    draw_only = run("Draw three cards.")
+    assert gained(both) > gained(draw_only) - 0.3, (gained(both), gained(draw_only))
+    assert sum(g["lands_by_turn"][5] for g in both) > sum(g["lands_by_turn"][5] for g in draw_only)

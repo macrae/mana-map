@@ -5047,7 +5047,14 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                 _led_iter(card, 4)
                 if card not in hand:
                     continue
-                if not any(c["is_land"] for c in deck):
+                _from_hand = card["land_ramp"].get("from_hand", 0)
+                if _from_hand:
+                    # A LAND FROM HAND (2026-12-18, Growth Spiral, Explore): cast for its land
+                    # only when one is already in hand; with none it waits for the draw step's
+                    # cast sites, a cantrip, as before.
+                    if not any(c["is_land"] for c in hand if c is not card):
+                        continue
+                elif not any(c["is_land"] for c in deck):
                     break
                 if spend(reduced_cost(card, reductions, chosen_type, pip_reductions),
                          reduced_pips(card, pip_reductions, chosen_type), creature_wilds=_creature_wilds(card)):
@@ -5078,6 +5085,18 @@ def simulate_once(rng, library, commander_cmc, targets, max_turn,
                             break
                         hand.append(_got)
                     _note_cast(card)
+                    # ITS DRAW FIRST, in the card's own order, as the draw-spell site resolves
+                    # it: cast here it skipped that site, and Urban Evolution drew nothing.
+                    if _from_hand and model_draw and card["draw"]["spell_draw"]:
+                        _resolve_draw(card)
+                    for _k in range(_from_hand):
+                        _li = next((i for i, c in enumerate(hand) if c["is_land"]), None)
+                        if _li is None:
+                            break
+                        _got = hand.pop(_li)
+                        lands_in_play += 1
+                        sources.append(_got["colors"])
+                        _effect_landfall()
             _led_iter_end(4)
             # Cast rocks cheapest-first; they produce starting next turn.
             for card in sorted((c for c in hand if c["produces"] > 0 or c["land_mana_bonus"]),
