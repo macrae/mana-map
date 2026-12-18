@@ -14,12 +14,10 @@
   "size": 100,
   "lands": 36,
   "status": {
-    "complete": 14,
+    "complete": 16,
     "of": 19,
     "stale": [
       "frame",
-      "engine",
-      "tutors",
       "prose"
     ],
     "older_model": [],
@@ -4866,9 +4864,9 @@
       "version": 6
     },
     "tutors": {
-      "written_for": "e8891c143f64",
-      "current": false,
-      "version": 7
+      "written_for": "972a02d61994",
+      "current": true,
+      "version": 8
     },
     "read": {
       "written_for": "b394917f7b1b",
@@ -5770,12 +5768,12 @@
   },
   "engine": {
     "v": 2,
-    "thesis": "Eight mana buys one hasty, trampling swing: every point Gishath lands flips a card, every Dinosaur flipped arrives for free, and each arrival is now a card off The Great Henge and a dead artifact or enchantment off Aura Shards, while Chimil keeps discovering on the turns he cannot connect.",
+    "thesis": "Ramp to eight, swing once: every point Gishath lands flips a card, every Dinosaur flipped arrives free, and every arrival is a card (Tribute, the Henge) and a dead artifact or enchantment (Aura Shards), while Chimil and the upkeep engines keep paying on the turns he cannot connect.",
     "critic": "pass",
     "reading_stale": false,
-    "lines": 22,
+    "lines": 8,
     "verified_lines": 0,
-    "components": 7,
+    "components": 6,
     "spof": [
       "Intrepid Paleontologist",
       "Curious Altisaur"
@@ -5812,37 +5810,42 @@
   "open_questions": [
     {
       "from": "engine",
-      "question": "Resolve a connect on THIS 99: Gishath deals 7 with The Great Henge, Aura Shards, Garruk's Uprising and Pantlaza out, and the reveal holds only cards in the list (for example Regisaur Alpha, Vaultborn Tyrant, Crested Herdcaller, Earthshaker Dreadmaw). How many Henge draws, Shards triggers and Uprising draws, in what order, and does the Herdcaller and Alpha token draw nothing off the Henge?",
+      "question": "Resolve a connect on THIS 99: Gishath deals 7 with The Great Henge, Tribute to the World Tree, Aura Shards and Garruk's Uprising out, and the reveal holds only cards in the list (for example Regisaur Alpha, Vaultborn Tyrant, Earthshaker Dreadmaw, Dinosaur Egg). How many Tribute, Henge, Shards and Uprising triggers, in what order, and does Alpha's token draw off Tribute but not the Henge?",
       "settled_by": "resolve-stack"
     },
     {
       "from": "engine",
-      "question": "With Roaming Throne named Dinosaur, does Gishath's combat-damage trigger trigger an additional time (two reveals off one hit), and how does Pantlaza's once-each-turn clause meet the extra trigger?",
+      "question": "With Roaming Throne naming Dinosaur, does Gishath's combat-damage trigger trigger an additional time (two reveals off one hit), and how does Pantlaza's once-each-turn clause meet the extra trigger?",
       "settled_by": "resolve-stack"
     },
     {
       "from": "engine",
-      "question": "Berserkers' Onslaught (or Akroma's Will, or Boros Charm) on an attacking Gishath: two combat damage steps and two reveals? Do Dinosaurs dropped in the first-strike step (Devil Dinosaur, Regal Imperiosaur) raise the second hit, and do they attack?",
+      "question": "Berserkers' Onslaught (or Akroma's Will, or Boros Charm) on an attacking Gishath: two combat damage steps and two reveals? Do Dinosaurs dropped in the first-strike step raise the second hit?",
       "settled_by": "resolve-stack"
     },
     {
       "from": "engine",
-      "question": "Chimil's end-step discover 5 into a Dinosaur: it is cast, not put. Confirm the entry pays Henge, Shards and Uprising at the end step, that Pantlaza's once-a-turn is spent if it already fired in combat, and what 'can't be countered' covers for a spell cast off discover.",
+      "question": "engine-facts reports 4 verified pairings across 2 passing stacks (001: Gishath with Garruk's Uprising and Pantlaza; 004: Gishath with Blasphemous Act), while both boards hold departed cards and 004 is the Temple Altisaur and Wrathful Raptors wipe. Should a stack whose board names a card outside the list still stamp a pairing?",
+      "settled_by": "diagnose"
+    },
+    {
+      "from": "engine",
+      "question": "A 2-power creature enters with The Great Henge and Tribute to the World Tree both out: if the Henge's counter resolves first, does Tribute (power checked on resolution) draw instead of adding two counters?",
       "settled_by": "resolve-stack"
     },
     {
       "from": "engine",
-      "question": "Teach the registry: (a) DISCOVER as a producer of CAST and of an entry or a card in hand; (b) The Great Henge's trigger as ETB of a nontoken creature you control, not TOKEN(you); (c) Gishath's reveal as a put onto the battlefield (ETB), with Gishath a COMBAT_DAMAGE consumer; (d) Quartzwood Crasher's filter as COMBAT_DAMAGE by a trampler, not DAMAGE; (e) static:Panharmonicon, effect:BecomeMonarch, effect:SetState; (f) a Forge-script reading for Ghalta the Unstoppable.",
+      "question": "Teach the registry: (a) DISCOVER as a producer of CAST and of an entry or a card in hand; (b) The Great Henge's trigger as ETB of a nontoken creature you control, not TOKEN(you); (c) Gishath's reveal as a put onto the battlefield (ETB); (d) a Branch effect as either-or by condition (Tribute); (e) Delighted Halfling's spend restriction; (f) static:Panharmonicon, effect:BecomeMonarch, effect:SetState, effect:ChangeZone; (g) a Forge-script reading for Ghalta the Unstoppable.",
       "settled_by": "parser"
     },
     {
       "from": "engine",
-      "question": "Does the goldfish read The Great Henge's draw per arriving creature, Chimil's end-step discover, and Ghalta the Unstoppable's team trample? goldfish_targets already lists the Henge in the payoff group; Chimil and Ghalta are in no group. Its _route_note still describes the one-sided wipe (stack 004, Blasphemous Act plus Temple Altisaur), a line this list no longer has.",
+      "question": "Does the goldfish read Tribute to the World Tree's draw per arriving creature of power 3 or more, The Great Henge's draw per nontoken arrival, Chimil's end-step discover, and Ghalta the Unstoppable's team trample? The v1.4.0 merge put Tribute in the payoff group; check that Chimil and Ghalta are declared anywhere. proposed_goldfish_edits[0] is the one concrete change: split the Gishath connection kit by job.",
       "settled_by": "goldfish"
     },
     {
       "from": "engine",
-      "question": "engine-facts reports 4 verified pairings across 2 passing stacks (001 and 004, stamped on Gishath with Garruk's Uprising and Pantlaza, and with Blasphemous Act), while both boards hold departed cards and 004 is the Altisaur and Raptors wipe. Should a stack whose board names a card outside the list still stamp a pairing?",
+      "question": "The reading's v1_stages, unmatched_v1_lines and v1_map_disagreements keys are the FROZEN v1 migration record, written for an older list (they name Arcane Signet, Hunting Velociraptor, Sunfrill Imitator, Pugnacious Hammerskull, Worldly Tutor, Quartzwood Crasher, Wrathful Raptors, Thrashing Brontodon, Temple Altisaur and Rydia's Return, none in the 99, and say 'the 99 holds 28 Dinosaurs' where cards.json gives 24). They are kept on purpose because old debriefs name v1 stages and validate-debrief reads them from here; this reading does not rely on them, and they are NOT current evidence. Should validate_rating stop accepting a quote from reading.v1_stages as engine evidence (it accepts one today, validate_rating.py:127), and should the page or engine-facts label the v1 keys as history for another list?",
       "settled_by": "diagnose"
     },
     {
@@ -6060,10 +6063,10 @@
     ]
   },
   "next": [
-    "stale: frame, engine, tutors, prose — regenerate against the current list (`/publish-deck` sequences it)",
+    "stale: frame, prose — regenerate against the current list (`/publish-deck` sequences it)",
     "2 logged game(s) not yet debriefed (003, 004) — `/debrief gishath`",
     "diagnosis.json describes an older list — `/diagnose-deck gishath`",
-    "open questions routed: diagnose ×3, goldfish ×3, parser ×1, research-strategy ×2, resolve-stack ×10"
+    "open questions routed: diagnose ×4, goldfish ×3, parser ×1, research-strategy ×2, resolve-stack ×10"
   ],
   "_note": "Written by `deck-info --write`. The version block is deliberately absent: it is a git walk, and a committed copy is one commit behind forever. The deck page reads versions.json instead."
 }

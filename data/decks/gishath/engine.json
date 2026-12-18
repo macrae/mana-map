@@ -1,13 +1,13 @@
 {
  "slug": "gishath",
  "branch": null,
- "decklist_sha256": "e8891c143f64e3133aeefd6e2e46320f4823a0201a27aab4431dba5611387a74",
+ "decklist_sha256": "972a02d61994bf5b0f9e0592a145f7c97f8a646ab36c7b6e25da470df18a9fe1",
  "_meta": {
   "v": 2,
-  "decklist_sha256": "e8891c143f64e3133aeefd6e2e46320f4823a0201a27aab4431dba5611387a74",
+  "decklist_sha256": "972a02d61994bf5b0f9e0592a145f7c97f8a646ab36c7b6e25da470df18a9fe1",
   "forge_digest": "8918393bf430edff",
   "ability_graph_version": "1",
-  "model_version": "334734143ae5",
+  "model_version": "ff3263df4ebc",
   "readers": {
    "forge": 95,
    "goldfish": 1
@@ -1830,93 +1830,6 @@
     "keywords": []
    },
    {
-    "id": "Crested Herdcaller",
-    "zone": "library",
-    "copies": 1,
-    "types": [
-     "Creature"
-    ],
-    "subtypes": [
-     "Dinosaur"
-    ],
-    "colors": [
-     "G"
-    ],
-    "pt": "3/3",
-    "mana_cost": "3 G G",
-    "abilities": [
-     {
-      "kind": "trigger",
-      "consumes": {
-       "event": "ETB",
-       "filters": [
-        {
-         "any": "Card",
-         "self": true
-        }
-       ],
-       "actor": null,
-       "destination": "Battlefield"
-      },
-      "produces": [
-       {
-        "event": "ETB",
-        "actor": "you",
-        "token": "g_3_3_dinosaur_trample"
-       },
-       {
-        "event": "TOKEN",
-        "actor": "you",
-        "token": "g_3_3_dinosaur_trample"
-       }
-      ],
-      "optional": false,
-      "zone": "battlefield",
-      "text": "When CARDNAME enters, create a 3/3 green Dinosaur creature token with trample."
-     },
-     {
-      "kind": "implicit",
-      "consumes": null,
-      "costs": [],
-      "produces": [
-       {
-        "event": "CAST",
-        "actor": "you",
-        "self": true
-       },
-       {
-        "event": "ETB",
-        "actor": "you",
-        "self": true
-       },
-       {
-        "event": "ATTACK",
-        "actor": "you",
-        "self": true
-       },
-       {
-        "event": "COMBAT_DAMAGE",
-        "actor": "opponent",
-        "self": true
-       }
-      ],
-      "optional": false,
-      "zone": "battlefield",
-      "text": ""
-     }
-    ],
-    "coverage": {
-     "reader": "forge",
-     "partial": false,
-     "unmapped": [],
-     "loose": [],
-     "ai_remove_deck": null
-    },
-    "keywords": [
-     "Trample"
-    ]
-   },
-   {
     "id": "Curious Altisaur",
     "zone": "library",
     "copies": 1,
@@ -1999,6 +1912,111 @@
      "Vigilance",
      "Reach"
     ]
+   },
+   {
+    "id": "Delighted Halfling",
+    "zone": "library",
+    "copies": 1,
+    "types": [
+     "Creature"
+    ],
+    "subtypes": [
+     "Halfling",
+     "Citizen"
+    ],
+    "colors": [
+     "G"
+    ],
+    "pt": "1/2",
+    "mana_cost": "G",
+    "abilities": [
+     {
+      "kind": "activated",
+      "consumes": null,
+      "costs": [
+       {
+        "event": "TAP",
+        "stock": null,
+        "filters": [
+         {
+          "self": true
+         }
+        ]
+       }
+      ],
+      "produces": [
+       {
+        "event": "MANA",
+        "actor": "you"
+       }
+      ],
+      "optional": false,
+      "zone": "battlefield",
+      "text": "Add {C}."
+     },
+     {
+      "kind": "activated",
+      "consumes": null,
+      "costs": [
+       {
+        "event": "TAP",
+        "stock": null,
+        "filters": [
+         {
+          "self": true
+         }
+        ]
+       }
+      ],
+      "produces": [
+       {
+        "event": "MANA",
+        "actor": "you"
+       }
+      ],
+      "optional": false,
+      "zone": "battlefield",
+      "text": "Add one mana of any color. Spend this mana only to cast a legendary spell, and that spell can't be countered."
+     },
+     {
+      "kind": "implicit",
+      "consumes": null,
+      "costs": [],
+      "produces": [
+       {
+        "event": "CAST",
+        "actor": "you",
+        "self": true
+       },
+       {
+        "event": "ETB",
+        "actor": "you",
+        "self": true
+       },
+       {
+        "event": "ATTACK",
+        "actor": "you",
+        "self": true
+       },
+       {
+        "event": "COMBAT_DAMAGE",
+        "actor": "opponent",
+        "self": true
+       }
+      ],
+      "optional": false,
+      "zone": "battlefield",
+      "text": ""
+     }
+    ],
+    "coverage": {
+     "reader": "forge",
+     "partial": false,
+     "unmapped": [],
+     "loose": [],
+     "ai_remove_deck": null
+    },
+    "keywords": []
    },
    {
     "id": "Devil Dinosaur",
@@ -4451,173 +4469,6 @@
     "keywords": []
    },
    {
-    "id": "Kogla and Yidaro",
-    "zone": "library",
-    "copies": 1,
-    "types": [
-     "Creature"
-    ],
-    "subtypes": [
-     "Ape",
-     "Dinosaur",
-     "Turtle"
-    ],
-    "colors": [
-     "R",
-     "G"
-    ],
-    "pt": "7/7",
-    "mana_cost": "2 R R G G",
-    "abilities": [
-     {
-      "kind": "trigger",
-      "consumes": {
-       "event": "ETB",
-       "filters": [
-        {
-         "any": "Card",
-         "self": true
-        }
-       ],
-       "actor": null,
-       "origin": "Any",
-       "destination": "Battlefield"
-      },
-      "produces": [
-       {
-        "event": "PUMP",
-        "actor": "self",
-        "keywords": [
-         "Trample",
-         "Haste"
-        ]
-       },
-       {
-        "event": "DAMAGE",
-        "actor": "target",
-        "targets": [
-         {
-          "types": [
-           "Creature"
-          ],
-          "controller": "opponent"
-         }
-        ]
-       }
-      ],
-      "optional": false,
-      "zone": "battlefield",
-      "text": "When CARDNAME enters, ABILITY"
-     },
-     {
-      "kind": "activated",
-      "consumes": null,
-      "costs": [
-       {
-        "event": "DISCARD",
-        "stock": "HAND",
-        "amount": "1",
-        "filters": [
-         {
-          "self": true
-         }
-        ]
-       },
-       {
-        "event": "MANA",
-        "stock": "MANA",
-        "amount": "2 R G"
-       }
-      ],
-      "produces": [
-       {
-        "event": "DIES",
-        "actor": "target",
-        "targets": [
-         {
-          "types": [
-           "Artifact"
-          ]
-         },
-         {
-          "types": [
-           "Enchantment"
-          ]
-         }
-        ]
-       },
-       {
-        "event": "REMOVAL",
-        "actor": "target",
-        "targets": [
-         {
-          "types": [
-           "Artifact"
-          ]
-         },
-         {
-          "types": [
-           "Enchantment"
-          ]
-         }
-        ]
-       },
-       {
-        "event": "RECURSION",
-        "actor": "target"
-       },
-       {
-        "event": "DRAW",
-        "actor": "you"
-       }
-      ],
-      "optional": false,
-      "zone": "battlefield",
-      "text": "Destroy up to one target artifact or enchantment. Shuffle CARDNAME into your library from your graveyard, then draw a card."
-     },
-     {
-      "kind": "implicit",
-      "consumes": null,
-      "costs": [],
-      "produces": [
-       {
-        "event": "CAST",
-        "actor": "you",
-        "self": true
-       },
-       {
-        "event": "ETB",
-        "actor": "you",
-        "self": true
-       },
-       {
-        "event": "ATTACK",
-        "actor": "you",
-        "self": true
-       },
-       {
-        "event": "COMBAT_DAMAGE",
-        "actor": "opponent",
-        "self": true
-       }
-      ],
-      "optional": false,
-      "zone": "battlefield",
-      "text": ""
-     }
-    ],
-    "coverage": {
-     "reader": "forge",
-     "partial": true,
-     "unmapped": [],
-     "loose": [
-      "Charm"
-     ],
-     "ai_remove_deck": null
-    },
-    "keywords": []
-   },
-   {
     "id": "Mana Confluence",
     "zone": "library",
     "copies": 1,
@@ -4934,6 +4785,88 @@
      "ai_remove_deck": null
     },
     "keywords": []
+   },
+   {
+    "id": "Noxious Newt",
+    "zone": "library",
+    "copies": 1,
+    "types": [
+     "Creature"
+    ],
+    "subtypes": [
+     "Salamander"
+    ],
+    "colors": [
+     "G"
+    ],
+    "pt": "1/2",
+    "mana_cost": "1 G",
+    "abilities": [
+     {
+      "kind": "activated",
+      "consumes": null,
+      "costs": [
+       {
+        "event": "TAP",
+        "stock": null,
+        "filters": [
+         {
+          "self": true
+         }
+        ]
+       }
+      ],
+      "produces": [
+       {
+        "event": "MANA",
+        "actor": "you"
+       }
+      ],
+      "optional": false,
+      "zone": "battlefield",
+      "text": "Add {G}."
+     },
+     {
+      "kind": "implicit",
+      "consumes": null,
+      "costs": [],
+      "produces": [
+       {
+        "event": "CAST",
+        "actor": "you",
+        "self": true
+       },
+       {
+        "event": "ETB",
+        "actor": "you",
+        "self": true
+       },
+       {
+        "event": "ATTACK",
+        "actor": "you",
+        "self": true
+       },
+       {
+        "event": "COMBAT_DAMAGE",
+        "actor": "opponent",
+        "self": true
+       }
+      ],
+      "optional": false,
+      "zone": "battlefield",
+      "text": ""
+     }
+    ],
+    "coverage": {
+     "reader": "forge",
+     "partial": false,
+     "unmapped": [],
+     "loose": [],
+     "ai_remove_deck": null
+    },
+    "keywords": [
+     "Deathtouch"
+    ]
    },
    {
     "id": "Otepec Huntmaster",
@@ -5621,99 +5554,6 @@
     "keywords": []
    },
    {
-    "id": "Quartzwood Crasher",
-    "zone": "library",
-    "copies": 1,
-    "types": [
-     "Creature"
-    ],
-    "subtypes": [
-     "Dinosaur",
-     "Beast"
-    ],
-    "colors": [
-     "R",
-     "G"
-    ],
-    "pt": "6/6",
-    "mana_cost": "2 R R G",
-    "abilities": [
-     {
-      "kind": "trigger",
-      "consumes": {
-       "event": "DAMAGE",
-       "filters": [
-        {
-         "types": [
-          "Creature"
-         ],
-         "controller": "you",
-         "unparsed": [
-          "withTrample"
-         ]
-        }
-       ],
-       "actor": "player"
-      },
-      "produces": [
-       {
-        "event": "ETB",
-        "actor": "you",
-        "token": "g_x_x_dinosaur_beast_trample"
-       },
-       {
-        "event": "TOKEN",
-        "actor": "you",
-        "token": "g_x_x_dinosaur_beast_trample"
-       }
-      ],
-      "optional": false,
-      "zone": "battlefield",
-      "text": "Whenever one or more creatures you control with trample deal combat damage to a player, create an X/X green Dinosaur Beast creature token with trample, where X is the amount of damage those creatures "
-     },
-     {
-      "kind": "implicit",
-      "consumes": null,
-      "costs": [],
-      "produces": [
-       {
-        "event": "CAST",
-        "actor": "you",
-        "self": true
-       },
-       {
-        "event": "ETB",
-        "actor": "you",
-        "self": true
-       },
-       {
-        "event": "ATTACK",
-        "actor": "you",
-        "self": true
-       },
-       {
-        "event": "COMBAT_DAMAGE",
-        "actor": "opponent",
-        "self": true
-       }
-      ],
-      "optional": false,
-      "zone": "battlefield",
-      "text": ""
-     }
-    ],
-    "coverage": {
-     "reader": "forge",
-     "partial": false,
-     "unmapped": [],
-     "loose": [],
-     "ai_remove_deck": null
-    },
-    "keywords": [
-     "Trample"
-    ]
-   },
-   {
     "id": "Regal Behemoth",
     "zone": "library",
     "copies": 1,
@@ -6269,80 +6109,6 @@
      "partial": false,
      "unmapped": [],
      "loose": [],
-     "ai_remove_deck": null
-    },
-    "keywords": []
-   },
-   {
-    "id": "Rydia's Return",
-    "zone": "library",
-    "copies": 1,
-    "types": [
-     "Sorcery"
-    ],
-    "subtypes": [],
-    "colors": [
-     "G"
-    ],
-    "pt": null,
-    "mana_cost": "3 G G",
-    "abilities": [
-     {
-      "kind": "spell",
-      "consumes": null,
-      "costs": [],
-      "produces": [
-       {
-        "event": "PUMP",
-        "actor": "you",
-        "targets": [
-         {
-          "types": [
-           "Creature"
-          ],
-          "controller": "you"
-         }
-        ]
-       },
-       {
-        "event": "RECURSION",
-        "actor": "target",
-        "targets": [
-         {
-          "any": "Permanent",
-          "controller": "you"
-         }
-        ]
-       }
-      ],
-      "optional": false,
-      "zone": "hand",
-      "text": "",
-      "charm": true
-     },
-     {
-      "kind": "implicit",
-      "consumes": null,
-      "costs": [],
-      "produces": [
-       {
-        "event": "CAST",
-        "actor": "you",
-        "self": true
-       }
-      ],
-      "optional": false,
-      "zone": "battlefield",
-      "text": ""
-     }
-    ],
-    "coverage": {
-     "reader": "forge",
-     "partial": true,
-     "unmapped": [],
-     "loose": [
-      "Charm"
-     ],
      "ai_remove_deck": null
     },
     "keywords": []
@@ -7359,6 +7125,85 @@
     "keywords": []
    },
    {
+    "id": "Tribute to the World Tree",
+    "zone": "library",
+    "copies": 1,
+    "types": [
+     "Enchantment"
+    ],
+    "subtypes": [],
+    "colors": [
+     "G"
+    ],
+    "pt": null,
+    "mana_cost": "G G G",
+    "abilities": [
+     {
+      "kind": "trigger",
+      "consumes": {
+       "event": "ETB",
+       "filters": [
+        {
+         "types": [
+          "Creature"
+         ],
+         "controller": "you"
+        }
+       ],
+       "actor": "you",
+       "origin": "Any",
+       "destination": "Battlefield"
+      },
+      "produces": [
+       {
+        "event": "DRAW",
+        "actor": "you",
+        "amount": 1
+       },
+       {
+        "event": "COUNTER_ADD",
+        "actor": "target",
+        "amount": 2,
+        "counter": "P1P1"
+       }
+      ],
+      "optional": false,
+      "zone": "battlefield",
+      "text": "Whenever a creature you control enters, draw a card if its power is 3 or greater. Otherwise, put two +1/+1 counters on it."
+     },
+     {
+      "kind": "implicit",
+      "consumes": null,
+      "costs": [],
+      "produces": [
+       {
+        "event": "CAST",
+        "actor": "you",
+        "self": true
+       },
+       {
+        "event": "ETB",
+        "actor": "you",
+        "self": true
+       }
+      ],
+      "optional": false,
+      "zone": "battlefield",
+      "text": ""
+     }
+    ],
+    "coverage": {
+     "reader": "forge",
+     "partial": true,
+     "unmapped": [],
+     "loose": [
+      "Branch"
+     ],
+     "ai_remove_deck": null
+    },
+    "keywords": []
+   },
+   {
     "id": "Trumpeting Carnosaur",
     "zone": "library",
     "copies": 1,
@@ -7627,6 +7472,79 @@
     },
     "keywords": [
      "ETBReplacement:Other:ChooseCT"
+    ]
+   },
+   {
+    "id": "Utopia Sprawl",
+    "zone": "library",
+    "copies": 1,
+    "types": [
+     "Enchantment"
+    ],
+    "subtypes": [
+     "Aura"
+    ],
+    "colors": [
+     "G"
+    ],
+    "pt": null,
+    "mana_cost": "G",
+    "abilities": [
+     {
+      "kind": "trigger",
+      "consumes": {
+       "event": "MANA",
+       "filters": [
+        {
+         "any": "Card",
+         "unparsed": [
+          "AttachedBy"
+         ]
+        }
+       ],
+       "actor": null
+      },
+      "produces": [
+       {
+        "event": "MANA",
+        "actor": "player"
+       }
+      ],
+      "optional": false,
+      "zone": "battlefield",
+      "text": "Whenever enchanted Forest is tapped for mana, its controller adds an additional one mana of the chosen color."
+     },
+     {
+      "kind": "implicit",
+      "consumes": null,
+      "costs": [],
+      "produces": [
+       {
+        "event": "CAST",
+        "actor": "you",
+        "self": true
+       },
+       {
+        "event": "ETB",
+        "actor": "you",
+        "self": true
+       }
+      ],
+      "optional": false,
+      "zone": "battlefield",
+      "text": ""
+     }
+    ],
+    "coverage": {
+     "reader": "forge",
+     "partial": false,
+     "unmapped": [],
+     "loose": [],
+     "ai_remove_deck": "All"
+    },
+    "keywords": [
+     "Enchant:Forest",
+     "ETBReplacement:Other:ChooseColor"
     ]
    },
    {
@@ -8340,60 +8258,6 @@
     "keywords": []
    },
    {
-    "id": "token:g_3_3_dinosaur_trample",
-    "zone": "token",
-    "copies": 0,
-    "is_token": true,
-    "types": [
-     "Creature"
-    ],
-    "subtypes": [
-     "Dinosaur"
-    ],
-    "colors": [
-     "G"
-    ],
-    "pt": "3/3",
-    "mana_cost": null,
-    "abilities": [
-     {
-      "kind": "implicit",
-      "consumes": null,
-      "costs": [],
-      "produces": [
-       {
-        "event": "ETB",
-        "actor": "you",
-        "self": true
-       },
-       {
-        "event": "ATTACK",
-        "actor": "you",
-        "self": true
-       },
-       {
-        "event": "COMBAT_DAMAGE",
-        "actor": "opponent",
-        "self": true
-       }
-      ],
-      "optional": false,
-      "zone": "battlefield",
-      "text": ""
-     }
-    ],
-    "coverage": {
-     "reader": "forge",
-     "partial": false,
-     "unmapped": [],
-     "loose": [],
-     "ai_remove_deck": null
-    },
-    "keywords": [
-     "Trample"
-    ]
-   },
-   {
     "id": "token:g_x_x_dinosaur_trample",
     "zone": "token",
     "copies": 0,
@@ -8620,7 +8484,7 @@
     "keywords": []
    },
    {
-    "id": "token:g_x_x_dinosaur_beast_trample",
+    "id": "token:g_3_3_dinosaur_trample",
     "zone": "token",
     "copies": 0,
     "is_token": true,
@@ -8628,13 +8492,12 @@
      "Creature"
     ],
     "subtypes": [
-     "Dinosaur",
-     "Beast"
+     "Dinosaur"
     ],
     "colors": [
      "G"
     ],
-    "pt": "*/*",
+    "pt": "3/3",
     "mana_cost": null,
     "abilities": [
      {
@@ -8760,19 +8623,17 @@
    },
    {
     "kind": "feeds",
-    "from": "Crested Herdcaller",
+    "from": "Curious Altisaur",
     "to": "Aura Shards",
     "event": "ETB",
     "proven": true,
-    "via": [
-     "token:g_3_3_dinosaur_trample"
-    ],
-    "implicit": false,
-    "class": false
+    "via": [],
+    "implicit": true,
+    "class": true
    },
    {
     "kind": "feeds",
-    "from": "Curious Altisaur",
+    "from": "Delighted Halfling",
     "to": "Aura Shards",
     "event": "ETB",
     "proven": true,
@@ -8965,16 +8826,6 @@
    },
    {
     "kind": "feeds",
-    "from": "Kogla and Yidaro",
-    "to": "Aura Shards",
-    "event": "ETB",
-    "proven": true,
-    "via": [],
-    "implicit": true,
-    "class": true
-   },
-   {
-    "kind": "feeds",
     "from": "Natural Order",
     "to": "Aura Shards",
     "event": "ETB",
@@ -8992,6 +8843,16 @@
     "via": [],
     "implicit": false,
     "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Noxious Newt",
+    "to": "Aura Shards",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": true,
+    "class": true
    },
    {
     "kind": "feeds",
@@ -9043,18 +8904,6 @@
     "event": "ETB",
     "proven": false,
     "via": [],
-    "implicit": false,
-    "class": false
-   },
-   {
-    "kind": "feeds",
-    "from": "Quartzwood Crasher",
-    "to": "Aura Shards",
-    "event": "ETB",
-    "proven": true,
-    "via": [
-     "token:g_x_x_dinosaur_beast_trample"
-    ],
     "implicit": false,
     "class": false
    },
@@ -9212,16 +9061,6 @@
    },
    {
     "kind": "feeds",
-    "from": "token:g_3_3_dinosaur_trample",
-    "to": "Aura Shards",
-    "event": "ETB",
-    "proven": true,
-    "via": [],
-    "implicit": true,
-    "class": true
-   },
-   {
-    "kind": "feeds",
     "from": "token:g_x_x_dinosaur_trample",
     "to": "Aura Shards",
     "event": "ETB",
@@ -9262,7 +9101,7 @@
    },
    {
     "kind": "feeds",
-    "from": "token:g_x_x_dinosaur_beast_trample",
+    "from": "token:g_3_3_dinosaur_trample",
     "to": "Aura Shards",
     "event": "ETB",
     "proven": true,
@@ -9323,16 +9162,6 @@
    {
     "kind": "feeds",
     "from": "Carnage Tyrant",
-    "to": "Curious Altisaur",
-    "event": "COMBAT_DAMAGE",
-    "proven": true,
-    "via": [],
-    "implicit": true,
-    "class": false
-   },
-   {
-    "kind": "feeds",
-    "from": "Crested Herdcaller",
     "to": "Curious Altisaur",
     "event": "COMBAT_DAMAGE",
     "proven": true,
@@ -9452,16 +9281,6 @@
    },
    {
     "kind": "feeds",
-    "from": "Kogla and Yidaro",
-    "to": "Curious Altisaur",
-    "event": "COMBAT_DAMAGE",
-    "proven": true,
-    "via": [],
-    "implicit": true,
-    "class": false
-   },
-   {
-    "kind": "feeds",
     "from": "Palani's Hatcher",
     "to": "Curious Altisaur",
     "event": "COMBAT_DAMAGE",
@@ -9473,16 +9292,6 @@
    {
     "kind": "feeds",
     "from": "Pantlaza, Sun-Favored",
-    "to": "Curious Altisaur",
-    "event": "COMBAT_DAMAGE",
-    "proven": true,
-    "via": [],
-    "implicit": true,
-    "class": false
-   },
-   {
-    "kind": "feeds",
-    "from": "Quartzwood Crasher",
     "to": "Curious Altisaur",
     "event": "COMBAT_DAMAGE",
     "proven": true,
@@ -9572,16 +9381,6 @@
    },
    {
     "kind": "feeds",
-    "from": "token:g_3_3_dinosaur_trample",
-    "to": "Curious Altisaur",
-    "event": "COMBAT_DAMAGE",
-    "proven": true,
-    "via": [],
-    "implicit": true,
-    "class": false
-   },
-   {
-    "kind": "feeds",
     "from": "token:g_x_x_dinosaur_trample",
     "to": "Curious Altisaur",
     "event": "COMBAT_DAMAGE",
@@ -9612,7 +9411,7 @@
    },
    {
     "kind": "feeds",
-    "from": "token:g_x_x_dinosaur_beast_trample",
+    "from": "token:g_3_3_dinosaur_trample",
     "to": "Curious Altisaur",
     "event": "COMBAT_DAMAGE",
     "proven": true,
@@ -9764,16 +9563,6 @@
    },
    {
     "kind": "feeds",
-    "from": "Kogla and Yidaro",
-    "to": "Garruk's Uprising",
-    "event": "ETB",
-    "proven": true,
-    "via": [],
-    "implicit": true,
-    "class": false
-   },
-   {
-    "kind": "feeds",
     "from": "Natural Order",
     "to": "Garruk's Uprising",
     "event": "ETB",
@@ -9829,18 +9618,6 @@
     "event": "ETB",
     "proven": false,
     "via": [],
-    "implicit": false,
-    "class": false
-   },
-   {
-    "kind": "feeds",
-    "from": "Quartzwood Crasher",
-    "to": "Garruk's Uprising",
-    "event": "ETB",
-    "proven": true,
-    "via": [
-     "token:g_x_x_dinosaur_beast_trample"
-    ],
     "implicit": false,
     "class": false
    },
@@ -9976,16 +9753,6 @@
    },
    {
     "kind": "feeds",
-    "from": "token:g_x_x_dinosaur_beast_trample",
-    "to": "Garruk's Uprising",
-    "event": "ETB",
-    "proven": false,
-    "via": [],
-    "implicit": true,
-    "class": false
-   },
-   {
-    "kind": "feeds",
     "from": "Gishath, Sun's Avatar",
     "to": "Ghalta and Mavren",
     "event": "ATTACK",
@@ -10046,7 +9813,7 @@
    },
    {
     "kind": "feeds",
-    "from": "Crested Herdcaller",
+    "from": "Curious Altisaur",
     "to": "Ghalta and Mavren",
     "event": "ATTACK",
     "proven": true,
@@ -10056,7 +9823,7 @@
    },
    {
     "kind": "feeds",
-    "from": "Curious Altisaur",
+    "from": "Delighted Halfling",
     "to": "Ghalta and Mavren",
     "event": "ATTACK",
     "proven": true,
@@ -10216,7 +9983,7 @@
    },
    {
     "kind": "feeds",
-    "from": "Kogla and Yidaro",
+    "from": "Noxious Newt",
     "to": "Ghalta and Mavren",
     "event": "ATTACK",
     "proven": true,
@@ -10247,16 +10014,6 @@
    {
     "kind": "feeds",
     "from": "Pantlaza, Sun-Favored",
-    "to": "Ghalta and Mavren",
-    "event": "ATTACK",
-    "proven": true,
-    "via": [],
-    "implicit": true,
-    "class": true
-   },
-   {
-    "kind": "feeds",
-    "from": "Quartzwood Crasher",
     "to": "Ghalta and Mavren",
     "event": "ATTACK",
     "proven": true,
@@ -10366,16 +10123,6 @@
    },
    {
     "kind": "feeds",
-    "from": "token:g_3_3_dinosaur_trample",
-    "to": "Ghalta and Mavren",
-    "event": "ATTACK",
-    "proven": true,
-    "via": [],
-    "implicit": true,
-    "class": true
-   },
-   {
-    "kind": "feeds",
     "from": "token:g_x_x_dinosaur_trample",
     "to": "Ghalta and Mavren",
     "event": "ATTACK",
@@ -10416,7 +10163,7 @@
    },
    {
     "kind": "feeds",
-    "from": "token:g_x_x_dinosaur_beast_trample",
+    "from": "token:g_3_3_dinosaur_trample",
     "to": "Ghalta and Mavren",
     "event": "ATTACK",
     "proven": true,
@@ -10576,7 +10323,7 @@
    },
    {
     "kind": "feeds",
-    "from": "Crested Herdcaller",
+    "from": "Curious Altisaur",
     "to": "Intrepid Paleontologist",
     "event": "CAST",
     "proven": false,
@@ -10586,7 +10333,7 @@
    },
    {
     "kind": "feeds",
-    "from": "Curious Altisaur",
+    "from": "Delighted Halfling",
     "to": "Intrepid Paleontologist",
     "event": "CAST",
     "proven": false,
@@ -10806,16 +10553,6 @@
    },
    {
     "kind": "feeds",
-    "from": "Kogla and Yidaro",
-    "to": "Intrepid Paleontologist",
-    "event": "CAST",
-    "proven": false,
-    "via": [],
-    "implicit": true,
-    "class": true
-   },
-   {
-    "kind": "feeds",
     "from": "Mirari's Wake",
     "to": "Intrepid Paleontologist",
     "event": "CAST",
@@ -10837,6 +10574,16 @@
    {
     "kind": "feeds",
     "from": "Nature's Lore",
+    "to": "Intrepid Paleontologist",
+    "event": "CAST",
+    "proven": false,
+    "via": [],
+    "implicit": true,
+    "class": true
+   },
+   {
+    "kind": "feeds",
+    "from": "Noxious Newt",
     "to": "Intrepid Paleontologist",
     "event": "CAST",
     "proven": false,
@@ -10896,16 +10643,6 @@
    },
    {
     "kind": "feeds",
-    "from": "Quartzwood Crasher",
-    "to": "Intrepid Paleontologist",
-    "event": "CAST",
-    "proven": false,
-    "via": [],
-    "implicit": true,
-    "class": true
-   },
-   {
-    "kind": "feeds",
     "from": "Regal Behemoth",
     "to": "Intrepid Paleontologist",
     "event": "CAST",
@@ -10947,16 +10684,6 @@
    {
     "kind": "feeds",
     "from": "Roaming Throne",
-    "to": "Intrepid Paleontologist",
-    "event": "CAST",
-    "proven": false,
-    "via": [],
-    "implicit": true,
-    "class": true
-   },
-   {
-    "kind": "feeds",
-    "from": "Rydia's Return",
     "to": "Intrepid Paleontologist",
     "event": "CAST",
     "proven": false,
@@ -11036,6 +10763,16 @@
    },
    {
     "kind": "feeds",
+    "from": "Tribute to the World Tree",
+    "to": "Intrepid Paleontologist",
+    "event": "CAST",
+    "proven": false,
+    "via": [],
+    "implicit": true,
+    "class": true
+   },
+   {
+    "kind": "feeds",
     "from": "Trumpeting Carnosaur",
     "to": "Intrepid Paleontologist",
     "event": "CAST",
@@ -11047,6 +10784,16 @@
    {
     "kind": "feeds",
     "from": "Urza's Incubator",
+    "to": "Intrepid Paleontologist",
+    "event": "CAST",
+    "proven": false,
+    "via": [],
+    "implicit": true,
+    "class": true
+   },
+   {
+    "kind": "feeds",
+    "from": "Utopia Sprawl",
     "to": "Intrepid Paleontologist",
     "event": "CAST",
     "proven": false,
@@ -11080,16 +10827,6 @@
     "to": "Intrepid Paleontologist",
     "event": "CAST",
     "proven": false,
-    "via": [],
-    "implicit": false,
-    "class": false
-   },
-   {
-    "kind": "supplies",
-    "from": "HAND",
-    "to": "Kogla and Yidaro",
-    "event": "HAND",
-    "proven": true,
     "via": [],
     "implicit": false,
     "class": false
@@ -11177,6 +10914,16 @@
    {
     "kind": "feeds",
     "from": "Copperline Gorge",
+    "to": "Mirari's Wake",
+    "event": "MANA",
+    "proven": false,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Delighted Halfling",
     "to": "Mirari's Wake",
     "event": "MANA",
     "proven": false,
@@ -11277,6 +11024,16 @@
    {
     "kind": "feeds",
     "from": "Mana Confluence",
+    "to": "Mirari's Wake",
+    "event": "MANA",
+    "proven": false,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Noxious Newt",
     "to": "Mirari's Wake",
     "event": "MANA",
     "proven": false,
@@ -11406,6 +11163,16 @@
    },
    {
     "kind": "feeds",
+    "from": "Utopia Sprawl",
+    "to": "Mirari's Wake",
+    "event": "MANA",
+    "proven": false,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "feeds",
     "from": "token:c_a_treasure_sac",
     "to": "Mirari's Wake",
     "event": "MANA",
@@ -11474,18 +11241,6 @@
     "proven": true,
     "via": [],
     "implicit": true,
-    "class": false
-   },
-   {
-    "kind": "feeds",
-    "from": "Crested Herdcaller",
-    "to": "Pantlaza, Sun-Favored",
-    "event": "ETB",
-    "proven": true,
-    "via": [
-     "token:g_3_3_dinosaur_trample"
-    ],
-    "implicit": false,
     "class": false
    },
    {
@@ -11632,16 +11387,6 @@
    },
    {
     "kind": "feeds",
-    "from": "Kogla and Yidaro",
-    "to": "Pantlaza, Sun-Favored",
-    "event": "ETB",
-    "proven": true,
-    "via": [],
-    "implicit": true,
-    "class": false
-   },
-   {
-    "kind": "feeds",
     "from": "Natural Order",
     "to": "Pantlaza, Sun-Favored",
     "event": "ETB",
@@ -11690,18 +11435,6 @@
     "event": "ETB",
     "proven": false,
     "via": [],
-    "implicit": false,
-    "class": false
-   },
-   {
-    "kind": "feeds",
-    "from": "Quartzwood Crasher",
-    "to": "Pantlaza, Sun-Favored",
-    "event": "ETB",
-    "proven": true,
-    "via": [
-     "token:g_x_x_dinosaur_beast_trample"
-    ],
     "implicit": false,
     "class": false
    },
@@ -11839,16 +11572,6 @@
    },
    {
     "kind": "feeds",
-    "from": "token:g_3_3_dinosaur_trample",
-    "to": "Pantlaza, Sun-Favored",
-    "event": "ETB",
-    "proven": true,
-    "via": [],
-    "implicit": true,
-    "class": false
-   },
-   {
-    "kind": "feeds",
     "from": "token:g_x_x_dinosaur_trample",
     "to": "Pantlaza, Sun-Favored",
     "event": "ETB",
@@ -11879,7 +11602,7 @@
    },
    {
     "kind": "feeds",
-    "from": "token:g_x_x_dinosaur_beast_trample",
+    "from": "token:g_3_3_dinosaur_trample",
     "to": "Pantlaza, Sun-Favored",
     "event": "ETB",
     "proven": true,
@@ -11893,96 +11616,6 @@
     "to": "Prismatic Vista",
     "event": "LIFE",
     "proven": true,
-    "via": [],
-    "implicit": false,
-    "class": false
-   },
-   {
-    "kind": "feeds",
-    "from": "Blasphemous Act",
-    "to": "Quartzwood Crasher",
-    "event": "DAMAGE",
-    "proven": false,
-    "via": [],
-    "implicit": false,
-    "class": false
-   },
-   {
-    "kind": "feeds",
-    "from": "Boros Charm",
-    "to": "Quartzwood Crasher",
-    "event": "DAMAGE",
-    "proven": false,
-    "via": [],
-    "implicit": false,
-    "class": false
-   },
-   {
-    "kind": "feeds",
-    "from": "Brushland",
-    "to": "Quartzwood Crasher",
-    "event": "DAMAGE",
-    "proven": false,
-    "via": [],
-    "implicit": false,
-    "class": false
-   },
-   {
-    "kind": "feeds",
-    "from": "City of Brass",
-    "to": "Quartzwood Crasher",
-    "event": "DAMAGE",
-    "proven": false,
-    "via": [],
-    "implicit": false,
-    "class": false
-   },
-   {
-    "kind": "feeds",
-    "from": "Itzquinth, Firstborn of Gishath",
-    "to": "Quartzwood Crasher",
-    "event": "DAMAGE",
-    "proven": false,
-    "via": [],
-    "implicit": false,
-    "class": false
-   },
-   {
-    "kind": "feeds",
-    "from": "Karplusan Forest",
-    "to": "Quartzwood Crasher",
-    "event": "DAMAGE",
-    "proven": false,
-    "via": [],
-    "implicit": false,
-    "class": false
-   },
-   {
-    "kind": "feeds",
-    "from": "Kogla and Yidaro",
-    "to": "Quartzwood Crasher",
-    "event": "DAMAGE",
-    "proven": false,
-    "via": [],
-    "implicit": false,
-    "class": false
-   },
-   {
-    "kind": "feeds",
-    "from": "Trumpeting Carnosaur",
-    "to": "Quartzwood Crasher",
-    "event": "DAMAGE",
-    "proven": false,
-    "via": [],
-    "implicit": false,
-    "class": false
-   },
-   {
-    "kind": "feeds",
-    "from": "Zacama, Primal Calamity",
-    "to": "Quartzwood Crasher",
-    "event": "DAMAGE",
-    "proven": false,
     "via": [],
     "implicit": false,
     "class": false
@@ -12060,6 +11693,16 @@
    {
     "kind": "feeds",
     "from": "Copperline Gorge",
+    "to": "Regal Behemoth",
+    "event": "MANA",
+    "proven": false,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Delighted Halfling",
     "to": "Regal Behemoth",
     "event": "MANA",
     "proven": false,
@@ -12179,6 +11822,16 @@
    },
    {
     "kind": "feeds",
+    "from": "Noxious Newt",
+    "to": "Regal Behemoth",
+    "event": "MANA",
+    "proven": false,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "feeds",
     "from": "Path of Ancestry",
     "to": "Regal Behemoth",
     "event": "MANA",
@@ -12289,6 +11942,16 @@
    },
    {
     "kind": "feeds",
+    "from": "Utopia Sprawl",
+    "to": "Regal Behemoth",
+    "event": "MANA",
+    "proven": false,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "feeds",
     "from": "token:c_a_treasure_sac",
     "to": "Regal Behemoth",
     "event": "MANA",
@@ -12371,19 +12034,17 @@
    },
    {
     "kind": "feeds",
-    "from": "Crested Herdcaller",
+    "from": "Curious Altisaur",
     "to": "Selvala, Heart of the Wilds",
     "event": "ETB",
     "proven": true,
-    "via": [
-     "token:g_3_3_dinosaur_trample"
-    ],
-    "implicit": false,
-    "class": false
+    "via": [],
+    "implicit": true,
+    "class": true
    },
    {
     "kind": "feeds",
-    "from": "Curious Altisaur",
+    "from": "Delighted Halfling",
     "to": "Selvala, Heart of the Wilds",
     "event": "ETB",
     "proven": true,
@@ -12576,16 +12237,6 @@
    },
    {
     "kind": "feeds",
-    "from": "Kogla and Yidaro",
-    "to": "Selvala, Heart of the Wilds",
-    "event": "ETB",
-    "proven": true,
-    "via": [],
-    "implicit": true,
-    "class": true
-   },
-   {
-    "kind": "feeds",
     "from": "Natural Order",
     "to": "Selvala, Heart of the Wilds",
     "event": "ETB",
@@ -12603,6 +12254,16 @@
     "via": [],
     "implicit": false,
     "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Noxious Newt",
+    "to": "Selvala, Heart of the Wilds",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": true,
+    "class": true
    },
    {
     "kind": "feeds",
@@ -12654,18 +12315,6 @@
     "event": "ETB",
     "proven": false,
     "via": [],
-    "implicit": false,
-    "class": false
-   },
-   {
-    "kind": "feeds",
-    "from": "Quartzwood Crasher",
-    "to": "Selvala, Heart of the Wilds",
-    "event": "ETB",
-    "proven": true,
-    "via": [
-     "token:g_x_x_dinosaur_beast_trample"
-    ],
     "implicit": false,
     "class": false
    },
@@ -12813,16 +12462,6 @@
    },
    {
     "kind": "feeds",
-    "from": "token:g_3_3_dinosaur_trample",
-    "to": "Selvala, Heart of the Wilds",
-    "event": "ETB",
-    "proven": true,
-    "via": [],
-    "implicit": true,
-    "class": true
-   },
-   {
-    "kind": "feeds",
     "from": "token:g_x_x_dinosaur_trample",
     "to": "Selvala, Heart of the Wilds",
     "event": "ETB",
@@ -12863,8 +12502,568 @@
    },
    {
     "kind": "feeds",
-    "from": "token:g_x_x_dinosaur_beast_trample",
+    "from": "token:g_3_3_dinosaur_trample",
     "to": "Selvala, Heart of the Wilds",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": true,
+    "class": true
+   },
+   {
+    "kind": "feeds",
+    "from": "Gishath, Sun's Avatar",
+    "to": "Tribute to the World Tree",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": true,
+    "class": true
+   },
+   {
+    "kind": "feeds",
+    "from": "Arid Mesa",
+    "to": "Tribute to the World Tree",
+    "event": "ETB",
+    "proven": false,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Atzocan Seer",
+    "to": "Tribute to the World Tree",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": true,
+    "class": true
+   },
+   {
+    "kind": "feeds",
+    "from": "Bloom Tender",
+    "to": "Tribute to the World Tree",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": true,
+    "class": true
+   },
+   {
+    "kind": "feeds",
+    "from": "Bonehoard Dracosaur",
+    "to": "Tribute to the World Tree",
+    "event": "ETB",
+    "proven": true,
+    "via": [
+     "token:r_3_1_dinosaur"
+    ],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Bronzebeak Foragers",
+    "to": "Tribute to the World Tree",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": true,
+    "class": true
+   },
+   {
+    "kind": "feeds",
+    "from": "Carnage Tyrant",
+    "to": "Tribute to the World Tree",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": true,
+    "class": true
+   },
+   {
+    "kind": "feeds",
+    "from": "Curious Altisaur",
+    "to": "Tribute to the World Tree",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": true,
+    "class": true
+   },
+   {
+    "kind": "feeds",
+    "from": "Delighted Halfling",
+    "to": "Tribute to the World Tree",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": true,
+    "class": true
+   },
+   {
+    "kind": "feeds",
+    "from": "Devil Dinosaur",
+    "to": "Tribute to the World Tree",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": true,
+    "class": true
+   },
+   {
+    "kind": "feeds",
+    "from": "Dinosaur Egg",
+    "to": "Tribute to the World Tree",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": true,
+    "class": true
+   },
+   {
+    "kind": "feeds",
+    "from": "Drover of the Mighty",
+    "to": "Tribute to the World Tree",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": true,
+    "class": true
+   },
+   {
+    "kind": "feeds",
+    "from": "Earthshaker Dreadmaw",
+    "to": "Tribute to the World Tree",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": true,
+    "class": true
+   },
+   {
+    "kind": "feeds",
+    "from": "Eerie Interlude",
+    "to": "Tribute to the World Tree",
+    "event": "ETB",
+    "proven": false,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Etali, Primal Conqueror // Etali, Primal Sickness",
+    "to": "Tribute to the World Tree",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": true,
+    "class": true
+   },
+   {
+    "kind": "feeds",
+    "from": "Etali, Primal Storm",
+    "to": "Tribute to the World Tree",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": true,
+    "class": true
+   },
+   {
+    "kind": "feeds",
+    "from": "Faeburrow Elder",
+    "to": "Tribute to the World Tree",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": true,
+    "class": true
+   },
+   {
+    "kind": "feeds",
+    "from": "Ghalta and Mavren",
+    "to": "Tribute to the World Tree",
+    "event": "ETB",
+    "proven": true,
+    "via": [
+     "token:g_x_x_dinosaur_trample",
+     "token:w_1_1_vampire_lifelink"
+    ],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Ghalta the Unstoppable",
+    "to": "Tribute to the World Tree",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Ghalta, Primal Hunger",
+    "to": "Tribute to the World Tree",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": true,
+    "class": true
+   },
+   {
+    "kind": "feeds",
+    "from": "Huatli, Poet of Unity // Roar of the Fifth People",
+    "to": "Tribute to the World Tree",
+    "event": "ETB",
+    "proven": false,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Hulking Raptor",
+    "to": "Tribute to the World Tree",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": true,
+    "class": true
+   },
+   {
+    "kind": "feeds",
+    "from": "Intrepid Paleontologist",
+    "to": "Tribute to the World Tree",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": true,
+    "class": true
+   },
+   {
+    "kind": "feeds",
+    "from": "Itzquinth, Firstborn of Gishath",
+    "to": "Tribute to the World Tree",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": true,
+    "class": true
+   },
+   {
+    "kind": "feeds",
+    "from": "Ixalli's Lorekeeper",
+    "to": "Tribute to the World Tree",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": true,
+    "class": true
+   },
+   {
+    "kind": "feeds",
+    "from": "Kinjalli's Sunwing",
+    "to": "Tribute to the World Tree",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": true,
+    "class": true
+   },
+   {
+    "kind": "feeds",
+    "from": "Knight of the Stampede",
+    "to": "Tribute to the World Tree",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": true,
+    "class": true
+   },
+   {
+    "kind": "feeds",
+    "from": "Natural Order",
+    "to": "Tribute to the World Tree",
+    "event": "ETB",
+    "proven": false,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Nature's Lore",
+    "to": "Tribute to the World Tree",
+    "event": "ETB",
+    "proven": false,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Noxious Newt",
+    "to": "Tribute to the World Tree",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": true,
+    "class": true
+   },
+   {
+    "kind": "feeds",
+    "from": "Otepec Huntmaster",
+    "to": "Tribute to the World Tree",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": true,
+    "class": true
+   },
+   {
+    "kind": "feeds",
+    "from": "Palani's Hatcher",
+    "to": "Tribute to the World Tree",
+    "event": "ETB",
+    "proven": true,
+    "via": [
+     "token:g_0_1_dinosaur_egg",
+     "token:g_3_3_dinosaur"
+    ],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Pantlaza, Sun-Favored",
+    "to": "Tribute to the World Tree",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": true,
+    "class": true
+   },
+   {
+    "kind": "feeds",
+    "from": "Path to Exile",
+    "to": "Tribute to the World Tree",
+    "event": "ETB",
+    "proven": false,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Prismatic Vista",
+    "to": "Tribute to the World Tree",
+    "event": "ETB",
+    "proven": false,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Regal Behemoth",
+    "to": "Tribute to the World Tree",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": true,
+    "class": true
+   },
+   {
+    "kind": "feeds",
+    "from": "Regal Imperiosaur",
+    "to": "Tribute to the World Tree",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": true,
+    "class": true
+   },
+   {
+    "kind": "feeds",
+    "from": "Regisaur Alpha",
+    "to": "Tribute to the World Tree",
+    "event": "ETB",
+    "proven": true,
+    "via": [
+     "token:g_3_3_dinosaur_trample"
+    ],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Roaming Throne",
+    "to": "Tribute to the World Tree",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": true,
+    "class": true
+   },
+   {
+    "kind": "feeds",
+    "from": "Selvala, Heart of the Wilds",
+    "to": "Tribute to the World Tree",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": true,
+    "class": true
+   },
+   {
+    "kind": "feeds",
+    "from": "Skyshroud Claim",
+    "to": "Tribute to the World Tree",
+    "event": "ETB",
+    "proven": false,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Three Visits",
+    "to": "Tribute to the World Tree",
+    "event": "ETB",
+    "proven": false,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Tranquil Frillback",
+    "to": "Tribute to the World Tree",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": true,
+    "class": true
+   },
+   {
+    "kind": "feeds",
+    "from": "Trumpeting Carnosaur",
+    "to": "Tribute to the World Tree",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": true,
+    "class": true
+   },
+   {
+    "kind": "feeds",
+    "from": "Vaultborn Tyrant",
+    "to": "Tribute to the World Tree",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Verdant Catacombs",
+    "to": "Tribute to the World Tree",
+    "event": "ETB",
+    "proven": false,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Windswept Heath",
+    "to": "Tribute to the World Tree",
+    "event": "ETB",
+    "proven": false,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Wooded Foothills",
+    "to": "Tribute to the World Tree",
+    "event": "ETB",
+    "proven": false,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Zacama, Primal Calamity",
+    "to": "Tribute to the World Tree",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": true,
+    "class": true
+   },
+   {
+    "kind": "feeds",
+    "from": "token:r_3_1_dinosaur",
+    "to": "Tribute to the World Tree",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": true,
+    "class": true
+   },
+   {
+    "kind": "feeds",
+    "from": "token:g_x_x_dinosaur_trample",
+    "to": "Tribute to the World Tree",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": true,
+    "class": true
+   },
+   {
+    "kind": "feeds",
+    "from": "token:w_1_1_vampire_lifelink",
+    "to": "Tribute to the World Tree",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": true,
+    "class": true
+   },
+   {
+    "kind": "feeds",
+    "from": "token:g_0_1_dinosaur_egg",
+    "to": "Tribute to the World Tree",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": true,
+    "class": true
+   },
+   {
+    "kind": "feeds",
+    "from": "token:g_3_3_dinosaur",
+    "to": "Tribute to the World Tree",
+    "event": "ETB",
+    "proven": true,
+    "via": [],
+    "implicit": true,
+    "class": true
+   },
+   {
+    "kind": "feeds",
+    "from": "token:g_3_3_dinosaur_trample",
+    "to": "Tribute to the World Tree",
     "event": "ETB",
     "proven": true,
     "via": [],
@@ -12877,6 +13076,346 @@
     "to": "Trumpeting Carnosaur",
     "event": "HAND",
     "proven": true,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Ancient Ziggurat",
+    "to": "Utopia Sprawl",
+    "event": "MANA",
+    "proven": false,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Atzocan Seer",
+    "to": "Utopia Sprawl",
+    "event": "MANA",
+    "proven": false,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Bloom Tender",
+    "to": "Utopia Sprawl",
+    "event": "MANA",
+    "proven": false,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Brushland",
+    "to": "Utopia Sprawl",
+    "event": "MANA",
+    "proven": false,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Cavern of Souls",
+    "to": "Utopia Sprawl",
+    "event": "MANA",
+    "proven": false,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "City of Brass",
+    "to": "Utopia Sprawl",
+    "event": "MANA",
+    "proven": false,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Command Tower",
+    "to": "Utopia Sprawl",
+    "event": "MANA",
+    "proven": false,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Copperline Gorge",
+    "to": "Utopia Sprawl",
+    "event": "MANA",
+    "proven": false,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Delighted Halfling",
+    "to": "Utopia Sprawl",
+    "event": "MANA",
+    "proven": false,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Drover of the Mighty",
+    "to": "Utopia Sprawl",
+    "event": "MANA",
+    "proven": false,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Exotic Orchard",
+    "to": "Utopia Sprawl",
+    "event": "MANA",
+    "proven": false,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Faeburrow Elder",
+    "to": "Utopia Sprawl",
+    "event": "MANA",
+    "proven": false,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Hidden Nursery",
+    "to": "Utopia Sprawl",
+    "event": "MANA",
+    "proven": false,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Hulking Raptor",
+    "to": "Utopia Sprawl",
+    "event": "MANA",
+    "proven": false,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Intrepid Paleontologist",
+    "to": "Utopia Sprawl",
+    "event": "MANA",
+    "proven": false,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Ixalli's Lorekeeper",
+    "to": "Utopia Sprawl",
+    "event": "MANA",
+    "proven": false,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Karplusan Forest",
+    "to": "Utopia Sprawl",
+    "event": "MANA",
+    "proven": false,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Kessig Wolf Run",
+    "to": "Utopia Sprawl",
+    "event": "MANA",
+    "proven": false,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Mana Confluence",
+    "to": "Utopia Sprawl",
+    "event": "MANA",
+    "proven": false,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Mirari's Wake",
+    "to": "Utopia Sprawl",
+    "event": "MANA",
+    "proven": false,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Noxious Newt",
+    "to": "Utopia Sprawl",
+    "event": "MANA",
+    "proven": false,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Path of Ancestry",
+    "to": "Utopia Sprawl",
+    "event": "MANA",
+    "proven": false,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Regal Behemoth",
+    "to": "Utopia Sprawl",
+    "event": "MANA",
+    "proven": false,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Rockfall Vale",
+    "to": "Utopia Sprawl",
+    "event": "MANA",
+    "proven": false,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Rootbound Crag",
+    "to": "Utopia Sprawl",
+    "event": "MANA",
+    "proven": false,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Secluded Courtyard",
+    "to": "Utopia Sprawl",
+    "event": "MANA",
+    "proven": false,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Selvala, Heart of the Wilds",
+    "to": "Utopia Sprawl",
+    "event": "MANA",
+    "proven": false,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Sol Ring",
+    "to": "Utopia Sprawl",
+    "event": "MANA",
+    "proven": false,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Spire Garden",
+    "to": "Utopia Sprawl",
+    "event": "MANA",
+    "proven": false,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Sunpetal Grove",
+    "to": "Utopia Sprawl",
+    "event": "MANA",
+    "proven": false,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "The Great Henge",
+    "to": "Utopia Sprawl",
+    "event": "MANA",
+    "proven": false,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Thornspire Verge",
+    "to": "Utopia Sprawl",
+    "event": "MANA",
+    "proven": false,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "Unclaimed Territory",
+    "to": "Utopia Sprawl",
+    "event": "MANA",
+    "proven": false,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "feeds",
+    "from": "token:c_a_treasure_sac",
+    "to": "Utopia Sprawl",
+    "event": "MANA",
+    "proven": false,
     "via": [],
     "implicit": false,
     "class": false
@@ -13025,16 +13564,6 @@
    },
    {
     "kind": "feeds",
-    "from": "Kogla and Yidaro",
-    "to": "Vaultborn Tyrant",
-    "event": "ETB",
-    "proven": true,
-    "via": [],
-    "implicit": true,
-    "class": false
-   },
-   {
-    "kind": "feeds",
     "from": "Natural Order",
     "to": "Vaultborn Tyrant",
     "event": "ETB",
@@ -13090,18 +13619,6 @@
     "event": "ETB",
     "proven": false,
     "via": [],
-    "implicit": false,
-    "class": false
-   },
-   {
-    "kind": "feeds",
-    "from": "Quartzwood Crasher",
-    "to": "Vaultborn Tyrant",
-    "event": "ETB",
-    "proven": true,
-    "via": [
-     "token:g_x_x_dinosaur_beast_trample"
-    ],
     "implicit": false,
     "class": false
    },
@@ -13226,16 +13743,6 @@
     "class": false
    },
    {
-    "kind": "feeds",
-    "from": "token:g_x_x_dinosaur_beast_trample",
-    "to": "Vaultborn Tyrant",
-    "event": "ETB",
-    "proven": false,
-    "via": [],
-    "implicit": true,
-    "class": false
-   },
-   {
     "kind": "supplies",
     "from": "LIFE",
     "to": "Verdant Catacombs",
@@ -13287,16 +13794,6 @@
    },
    {
     "kind": "makes",
-    "from": "Crested Herdcaller",
-    "to": "token:g_3_3_dinosaur_trample",
-    "event": "TOKEN",
-    "proven": true,
-    "via": [],
-    "implicit": false,
-    "class": false
-   },
-   {
-    "kind": "makes",
     "from": "Ghalta and Mavren",
     "to": "token:g_x_x_dinosaur_trample",
     "event": "TOKEN",
@@ -13329,16 +13826,6 @@
     "kind": "makes",
     "from": "Palani's Hatcher",
     "to": "token:g_3_3_dinosaur",
-    "event": "TOKEN",
-    "proven": true,
-    "via": [],
-    "implicit": false,
-    "class": false
-   },
-   {
-    "kind": "makes",
-    "from": "Quartzwood Crasher",
-    "to": "token:g_x_x_dinosaur_beast_trample",
     "event": "TOKEN",
     "proven": true,
     "via": [],
@@ -13617,36 +14104,6 @@
    },
    {
     "kind": "fills",
-    "from": "Crested Herdcaller",
-    "to": "BODIES",
-    "event": "ETB",
-    "proven": true,
-    "via": [],
-    "implicit": false,
-    "class": false
-   },
-   {
-    "kind": "fills",
-    "from": "Crested Herdcaller",
-    "to": "BODIES",
-    "event": "TOKEN",
-    "proven": true,
-    "via": [],
-    "implicit": false,
-    "class": false
-   },
-   {
-    "kind": "ends",
-    "from": "Crested Herdcaller",
-    "to": "TERMINAL",
-    "event": "COMBAT_DAMAGE",
-    "proven": true,
-    "via": [],
-    "implicit": true,
-    "class": false
-   },
-   {
-    "kind": "fills",
     "from": "Curious Altisaur",
     "to": "HAND",
     "event": "DRAW",
@@ -13658,6 +14115,26 @@
    {
     "kind": "ends",
     "from": "Curious Altisaur",
+    "to": "TERMINAL",
+    "event": "COMBAT_DAMAGE",
+    "proven": true,
+    "via": [],
+    "implicit": true,
+    "class": false
+   },
+   {
+    "kind": "fills",
+    "from": "Delighted Halfling",
+    "to": "MANA",
+    "event": "MANA",
+    "proven": true,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "ends",
+    "from": "Delighted Halfling",
     "to": "TERMINAL",
     "event": "COMBAT_DAMAGE",
     "proven": true,
@@ -14036,36 +14513,6 @@
     "class": false
    },
    {
-    "kind": "ends",
-    "from": "Kogla and Yidaro",
-    "to": "TERMINAL",
-    "event": "DAMAGE",
-    "proven": true,
-    "via": [],
-    "implicit": false,
-    "class": false
-   },
-   {
-    "kind": "fills",
-    "from": "Kogla and Yidaro",
-    "to": "HAND",
-    "event": "DRAW",
-    "proven": true,
-    "via": [],
-    "implicit": false,
-    "class": false
-   },
-   {
-    "kind": "ends",
-    "from": "Kogla and Yidaro",
-    "to": "TERMINAL",
-    "event": "COMBAT_DAMAGE",
-    "proven": true,
-    "via": [],
-    "implicit": true,
-    "class": false
-   },
-   {
     "kind": "fills",
     "from": "Mana Confluence",
     "to": "MANA",
@@ -14123,6 +14570,26 @@
     "proven": true,
     "via": [],
     "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "fills",
+    "from": "Noxious Newt",
+    "to": "MANA",
+    "event": "MANA",
+    "proven": true,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "ends",
+    "from": "Noxious Newt",
+    "to": "TERMINAL",
+    "event": "COMBAT_DAMAGE",
+    "proven": true,
+    "via": [],
+    "implicit": true,
     "class": false
    },
    {
@@ -14233,36 +14700,6 @@
     "proven": true,
     "via": [],
     "implicit": false,
-    "class": false
-   },
-   {
-    "kind": "fills",
-    "from": "Quartzwood Crasher",
-    "to": "BODIES",
-    "event": "ETB",
-    "proven": true,
-    "via": [],
-    "implicit": false,
-    "class": false
-   },
-   {
-    "kind": "fills",
-    "from": "Quartzwood Crasher",
-    "to": "BODIES",
-    "event": "TOKEN",
-    "proven": true,
-    "via": [],
-    "implicit": false,
-    "class": false
-   },
-   {
-    "kind": "ends",
-    "from": "Quartzwood Crasher",
-    "to": "TERMINAL",
-    "event": "COMBAT_DAMAGE",
-    "proven": true,
-    "via": [],
-    "implicit": true,
     "class": false
    },
    {
@@ -14536,6 +14973,16 @@
     "class": false
    },
    {
+    "kind": "fills",
+    "from": "Tribute to the World Tree",
+    "to": "HAND",
+    "event": "DRAW",
+    "proven": true,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
     "kind": "ends",
     "from": "Trumpeting Carnosaur",
     "to": "TERMINAL",
@@ -14558,6 +15005,16 @@
    {
     "kind": "fills",
     "from": "Unclaimed Territory",
+    "to": "MANA",
+    "event": "MANA",
+    "proven": true,
+    "via": [],
+    "implicit": false,
+    "class": false
+   },
+   {
+    "kind": "fills",
+    "from": "Utopia Sprawl",
     "to": "MANA",
     "event": "MANA",
     "proven": true,
@@ -14707,16 +15164,6 @@
    },
    {
     "kind": "ends",
-    "from": "token:g_3_3_dinosaur_trample",
-    "to": "TERMINAL",
-    "event": "COMBAT_DAMAGE",
-    "proven": true,
-    "via": [],
-    "implicit": true,
-    "class": false
-   },
-   {
-    "kind": "ends",
     "from": "token:g_x_x_dinosaur_trample",
     "to": "TERMINAL",
     "event": "COMBAT_DAMAGE",
@@ -14767,7 +15214,7 @@
    },
    {
     "kind": "ends",
-    "from": "token:g_x_x_dinosaur_beast_trample",
+    "from": "token:g_3_3_dinosaur_trample",
     "to": "TERMINAL",
     "event": "COMBAT_DAMAGE",
     "proven": true,
@@ -14789,26 +15236,6 @@
     "kind": "supplies",
     "from": "GRAVEYARD",
     "to": "Intrepid Paleontologist",
-    "event": "GRAVEYARD",
-    "proven": true,
-    "via": [],
-    "implicit": false,
-    "class": false
-   },
-   {
-    "kind": "supplies",
-    "from": "GRAVEYARD",
-    "to": "Kogla and Yidaro",
-    "event": "GRAVEYARD",
-    "proven": true,
-    "via": [],
-    "implicit": false,
-    "class": false
-   },
-   {
-    "kind": "supplies",
-    "from": "GRAVEYARD",
-    "to": "Rydia's Return",
     "event": "GRAVEYARD",
     "proven": true,
     "via": [],
@@ -15168,7 +15595,7 @@
    "deck_fed_consumers": [
     "Ghalta and Mavren"
    ],
-   "class_producers": 44,
+   "class_producers": 42,
    "unproven_producers": [],
    "from_opponent": true,
    "from_turn": false,
@@ -15245,7 +15672,6 @@
     "Bonehoard Dracosaur",
     "Bronzebeak Foragers",
     "Carnage Tyrant",
-    "Crested Herdcaller",
     "Devil Dinosaur",
     "Dinosaur Egg",
     "Earthshaker Dreadmaw",
@@ -15258,10 +15684,8 @@
     "Hulking Raptor",
     "Itzquinth, Firstborn of Gishath",
     "Kinjalli's Sunwing",
-    "Kogla and Yidaro",
     "Palani's Hatcher",
     "Pantlaza, Sun-Favored",
-    "Quartzwood Crasher",
     "Regal Behemoth",
     "Regal Imperiosaur",
     "Regisaur Alpha",
@@ -15293,15 +15717,15 @@
     "Roaming Throne"
    ],
    "redundancy": {
-    "producers": 27,
+    "producers": 24,
     "consumers": 1
    },
    "activation": {
     "producers": {
-     "size": 26,
+     "size": 23,
      "odds": {
-      "opening_seven": 0.891,
-      "by_turn_three": 0.944
+      "opening_seven": 0.853,
+      "by_turn_three": 0.918
      }
     },
     "consumers": {
@@ -15313,58 +15737,12 @@
    "channel": "combat"
   },
   {
-   "id": "ev:DAMAGE",
-   "event": "DAMAGE",
-   "producers": [],
-   "consumers": [
-    "Quartzwood Crasher"
-   ],
-   "deck_fed_consumers": [
-    "Quartzwood Crasher"
-   ],
-   "class_producers": 0,
-   "unproven_producers": [
-    "Blasphemous Act",
-    "Boros Charm",
-    "Brushland",
-    "City of Brass",
-    "Itzquinth, Firstborn of Gishath",
-    "Karplusan Forest",
-    "Kogla and Yidaro",
-    "Trumpeting Carnosaur",
-    "Zacama, Primal Calamity"
-   ],
-   "from_opponent": false,
-   "from_turn": false,
-   "modifiers": [],
-   "redundancy": {
-    "producers": 0,
-    "consumers": 1
-   },
-   "activation": {
-    "producers": {
-     "size": 0,
-     "odds": {
-      "opening_seven": 0.0,
-      "by_turn_three": 0.0
-     }
-    },
-    "consumers": {
-     "opening_seven": 0.071,
-     "by_turn_three": 0.091
-    }
-   },
-   "thin": true,
-   "channel": "combat"
-  },
-  {
    "id": "ev:ETB",
    "event": "ETB",
    "producers": [
     "Bonehoard Dracosaur",
     "Bronzebeak Foragers",
     "Carnage Tyrant",
-    "Crested Herdcaller",
     "Curious Altisaur",
     "Devil Dinosaur",
     "Dinosaur Egg",
@@ -15378,10 +15756,8 @@
     "Hulking Raptor",
     "Itzquinth, Firstborn of Gishath",
     "Kinjalli's Sunwing",
-    "Kogla and Yidaro",
     "Palani's Hatcher",
     "Pantlaza, Sun-Favored",
-    "Quartzwood Crasher",
     "Regal Behemoth",
     "Regal Imperiosaur",
     "Regisaur Alpha",
@@ -15396,6 +15772,7 @@
     "Garruk's Uprising",
     "Pantlaza, Sun-Favored",
     "Selvala, Heart of the Wilds",
+    "Tribute to the World Tree",
     "Vaultborn Tyrant"
    ],
    "deck_fed_consumers": [
@@ -15403,6 +15780,7 @@
     "Garruk's Uprising",
     "Pantlaza, Sun-Favored",
     "Selvala, Heart of the Wilds",
+    "Tribute to the World Tree",
     "Vaultborn Tyrant"
    ],
    "class_producers": 37,
@@ -15424,20 +15802,20 @@
    "from_turn": false,
    "modifiers": [],
    "redundancy": {
-    "producers": 29,
-    "consumers": 5
+    "producers": 26,
+    "consumers": 6
    },
    "activation": {
     "producers": {
-     "size": 28,
+     "size": 25,
      "odds": {
-      "opening_seven": 0.911,
-      "by_turn_three": 0.957
+      "opening_seven": 0.879,
+      "by_turn_three": 0.936
      }
     },
     "consumers": {
-     "opening_seven": 0.312,
-     "by_turn_three": 0.386
+     "opening_seven": 0.364,
+     "by_turn_three": 0.444
     }
    },
    "thin": false,
@@ -15449,11 +15827,13 @@
    "producers": [],
    "consumers": [
     "Mirari's Wake",
-    "Regal Behemoth"
+    "Regal Behemoth",
+    "Utopia Sprawl"
    ],
    "deck_fed_consumers": [
     "Mirari's Wake",
-    "Regal Behemoth"
+    "Regal Behemoth",
+    "Utopia Sprawl"
    ],
    "class_producers": 0,
    "unproven_producers": [
@@ -15465,6 +15845,7 @@
     "City of Brass",
     "Command Tower",
     "Copperline Gorge",
+    "Delighted Halfling",
     "Drover of the Mighty",
     "Exotic Orchard",
     "Faeburrow Elder",
@@ -15476,6 +15857,7 @@
     "Kessig Wolf Run",
     "Mana Confluence",
     "Mirari's Wake",
+    "Noxious Newt",
     "Path of Ancestry",
     "Regal Behemoth",
     "Rockfall Vale",
@@ -15487,14 +15869,15 @@
     "Sunpetal Grove",
     "The Great Henge",
     "Thornspire Verge",
-    "Unclaimed Territory"
+    "Unclaimed Territory",
+    "Utopia Sprawl"
    ],
    "from_opponent": false,
    "from_turn": false,
    "modifiers": [],
    "redundancy": {
     "producers": 0,
-    "consumers": 2
+    "consumers": 3
    },
    "activation": {
     "producers": {
@@ -15505,8 +15888,8 @@
      }
     },
     "consumers": {
-     "opening_seven": 0.137,
-     "by_turn_three": 0.174
+     "opening_seven": 0.199,
+     "by_turn_three": 0.251
     }
    },
    "thin": true,
@@ -15556,6 +15939,7 @@
    "cards": [
     "Ancient Ziggurat",
     "Arid Mesa",
+    "Blasphemous Act",
     "Brushland",
     "Canopy Vista",
     "Cavern of Souls",
@@ -15587,7 +15971,7 @@
     "Windswept Heath",
     "Wooded Foothills"
    ],
-   "what_it_does": "32 card(s), by rule: a land that also feeds ['MANA'] (16); a land (8); a land that also feeds ['ETB', 'HAND'] (5)",
+   "what_it_does": "33 card(s), by rule: a land that also feeds ['MANA'] (19); a land (8); a land that also feeds ['ETB', 'HAND'] (5)",
    "also": {
     "Arid Mesa": [
      "ignition",
@@ -15665,7 +16049,6 @@
    "what_it_does": "1 card(s), by rule: a terminal with a variable or lethal amount",
    "also": {
     "Itzquinth, Firstborn of Gishath": [
-     "ignition",
      "output"
     ]
    },
@@ -15677,10 +16060,7 @@
    "cards": [
     "Gishath, Sun's Avatar",
     "Atzocan Seer",
-    "Blasphemous Act",
-    "Boros Charm",
     "Congregation at Dawn",
-    "Crested Herdcaller",
     "Earthshaker Dreadmaw",
     "Eerie Interlude",
     "Enlightened Tutor",
@@ -15688,7 +16068,6 @@
     "Etali, Primal Storm",
     "Ghalta the Unstoppable",
     "Huatli, Poet of Unity // Roar of the Fifth People",
-    "Kogla and Yidaro",
     "Natural Order",
     "Nature's Lore",
     "Path to Exile",
@@ -15696,11 +16075,9 @@
     "Rishkar's Expertise",
     "Skyshroud Claim",
     "The Great Henge",
-    "Three Visits",
-    "Trumpeting Carnosaur",
-    "Zacama, Primal Calamity"
+    "Three Visits"
    ],
-   "what_it_does": "24 card(s), by rule: nothing in the deck starts it; it produces ['ETB', 'HAND'] (6); nothing in the deck starts it; it produces ['DAMAGE'] (4); nothing in the deck starts it; it produces ['HAND'] (3)",
+   "what_it_does": "18 card(s), by rule: nothing in the deck starts it; it produces ['ETB', 'HAND'] (6); nothing in the deck starts it; it produces ['HAND'] (3); nothing in the deck starts it; it produces ['CAST', 'HAND'] (3)",
    "also": {
     "Gishath, Sun's Avatar": [
      "fuel",
@@ -15711,14 +16088,8 @@
      "fuel",
      "output"
     ],
-    "Boros Charm": [
-     "output"
-    ],
     "Congregation at Dawn": [
      "fuel"
-    ],
-    "Crested Herdcaller": [
-     "output"
     ],
     "Earthshaker Dreadmaw": [
      "fuel",
@@ -15742,11 +16113,6 @@
      "output"
     ],
     "Huatli, Poet of Unity // Roar of the Fifth People": [
-     "fuel",
-     "output"
-    ],
-    "Kogla and Yidaro": [
-     "conversion",
      "fuel",
      "output"
     ],
@@ -15774,14 +16140,6 @@
     ],
     "Three Visits": [
      "fuel"
-    ],
-    "Trumpeting Carnosaur": [
-     "conversion",
-     "fuel",
-     "output"
-    ],
-    "Zacama, Primal Calamity": [
-     "output"
     ]
    },
    "single_point_of_failure": null
@@ -15801,13 +16159,14 @@
     "Knight of the Stampede",
     "Mirari's Wake",
     "Palani's Hatcher",
-    "Quartzwood Crasher",
     "Regal Behemoth",
     "Selvala, Heart of the Wilds",
+    "Tribute to the World Tree",
     "Urza's Incubator",
+    "Utopia Sprawl",
     "Vaultborn Tyrant"
    ],
-   "what_it_does": "16 card(s), by rule: scales ['COST_REDUCTION'] (3); consumes ['TURN_PHASE'], produces ['ETB', 'HAND']; scales ['COUNTERSPELL']",
+   "what_it_does": "17 card(s), by rule: scales ['COST_REDUCTION'] (3); consumes ['ETB'], produces ['HAND'] (2); consumes ['MANA'], produces ['MANA'] (2)",
    "also": {
     "Bonehoard Dracosaur": [
      "fuel",
@@ -15838,9 +16197,6 @@
     "Palani's Hatcher": [
      "output"
     ],
-    "Quartzwood Crasher": [
-     "output"
-    ],
     "Regal Behemoth": [
      "output"
     ],
@@ -15859,11 +16215,14 @@
    "cards": [
     "Chimil, the Inner Sun",
     "Dinosaur Egg",
-    "Rydia's Return"
+    "Trumpeting Carnosaur"
    ],
-   "what_it_does": "3 card(s), by rule: ['DISCOVER'] off the turn; ['DISCOVER'] off a cast; ['RECURSION'] off a cast",
+   "what_it_does": "3 card(s), by rule: ['DISCOVER'] off a cast (2); ['DISCOVER'] off the turn",
    "also": {
     "Dinosaur Egg": [
+     "output"
+    ],
+    "Trumpeting Carnosaur": [
      "output"
     ]
    },
@@ -15876,19 +16235,23 @@
     "Aura Shards",
     "Berserkers' Onslaught",
     "Bloom Tender",
+    "Boros Charm",
     "Bronzebeak Foragers",
+    "Delighted Halfling",
     "Drover of the Mighty",
     "Faeburrow Elder",
     "Ixalli's Lorekeeper",
     "Kinjalli's Sunwing",
+    "Noxious Newt",
     "Otepec Huntmaster",
     "Pantlaza, Sun-Favored",
     "Regal Imperiosaur",
     "Roaming Throne",
     "Swords to Plowshares",
-    "Tranquil Frillback"
+    "Tranquil Frillback",
+    "Zacama, Primal Calamity"
    ],
-   "what_it_does": "14 card(s), by rule: a body that attacks (7); scales ['COMBAT_DAMAGE'] (3); reaches the terminal by ['REMOVAL'] (2)",
+   "what_it_does": "18 card(s), by rule: a body that attacks (9); scales ['COMBAT_DAMAGE'] (3); reaches the terminal by ['REMOVAL'] (2)",
    "also": {},
    "single_point_of_failure": null
   }
@@ -15951,9 +16314,9 @@
    "why": "scales ['COMBAT_DAMAGE']"
   },
   "Blasphemous Act": {
-   "stage": "ignition",
+   "stage": "mana",
    "also": [],
-   "why": "nothing in the deck starts it; it produces ['DAMAGE']"
+   "why": "produces only ['DAMAGE']"
   },
   "Bloom Tender": {
    "stage": "output",
@@ -15969,11 +16332,9 @@
    "why": "consumes ['TURN_PHASE'], produces ['ETB', 'HAND']"
   },
   "Boros Charm": {
-   "stage": "ignition",
-   "also": [
-    "output"
-   ],
-   "why": "nothing in the deck starts it; it produces ['DAMAGE']"
+   "stage": "output",
+   "also": [],
+   "why": "reaches the terminal by ['DAMAGE']"
   },
   "Bronzebeak Foragers": {
    "stage": "output",
@@ -15985,7 +16346,7 @@
    "also": [
     "ignition"
    ],
-   "why": "a land that also feeds ['DAMAGE', 'MANA']"
+   "why": "a land that also feeds ['MANA']"
   },
   "Canopy Vista": {
    "stage": "mana",
@@ -16020,7 +16381,7 @@
     "ignition",
     "fuel"
    ],
-   "why": "a land that also feeds ['DAMAGE', 'MANA']"
+   "why": "a land that also feeds ['MANA']"
   },
   "Command Tower": {
    "stage": "mana",
@@ -16039,19 +16400,17 @@
    "also": [],
    "why": "a land that also feeds ['MANA']"
   },
-  "Crested Herdcaller": {
-   "stage": "ignition",
-   "also": [
-    "output"
-   ],
-   "why": "nothing in the deck starts it; it produces ['ETB']"
-  },
   "Curious Altisaur": {
    "stage": "conversion",
    "also": [
     "output"
    ],
    "why": "consumes ['COMBAT_DAMAGE'], produces ['HAND']"
+  },
+  "Delighted Halfling": {
+   "stage": "output",
+   "also": [],
+   "why": "a body that attacks"
   },
   "Devil Dinosaur": {
    "stage": "protection",
@@ -16195,7 +16554,6 @@
   "Itzquinth, Firstborn of Gishath": {
    "stage": "wincon",
    "also": [
-    "ignition",
     "output"
    ],
    "why": "a terminal with a variable or lethal amount"
@@ -16215,7 +16573,7 @@
    "also": [
     "ignition"
    ],
-   "why": "a land that also feeds ['DAMAGE', 'MANA']"
+   "why": "a land that also feeds ['MANA']"
   },
   "Kessig Wolf Run": {
    "stage": "mana",
@@ -16236,15 +16594,6 @@
     "output"
    ],
    "why": "scales ['COST_REDUCTION']"
-  },
-  "Kogla and Yidaro": {
-   "stage": "ignition",
-   "also": [
-    "conversion",
-    "fuel",
-    "output"
-   ],
-   "why": "nothing in the deck starts it; it produces ['DAMAGE', 'HAND']"
   },
   "Mana Confluence": {
    "stage": "mana",
@@ -16277,6 +16626,11 @@
     "fuel"
    ],
    "why": "nothing in the deck starts it; it produces ['ETB', 'HAND']"
+  },
+  "Noxious Newt": {
+   "stage": "output",
+   "also": [],
+   "why": "a body that attacks"
   },
   "Otepec Huntmaster": {
    "stage": "output",
@@ -16327,13 +16681,6 @@
    ],
    "why": "a land that also feeds ['ETB', 'HAND']"
   },
-  "Quartzwood Crasher": {
-   "stage": "conversion",
-   "also": [
-    "output"
-   ],
-   "why": "consumes ['DAMAGE'], produces ['ETB']"
-  },
   "Regal Behemoth": {
    "stage": "conversion",
    "also": [
@@ -16374,11 +16721,6 @@
    "stage": "mana",
    "also": [],
    "why": "a land that also feeds ['MANA']"
-  },
-  "Rydia's Return": {
-   "stage": "fuel",
-   "also": [],
-   "why": "['RECURSION'] off a cast"
   },
   "Secluded Courtyard": {
    "stage": "mana",
@@ -16453,14 +16795,17 @@
    "also": [],
    "why": "reaches the terminal by ['COMBAT_DAMAGE']"
   },
+  "Tribute to the World Tree": {
+   "stage": "conversion",
+   "also": [],
+   "why": "consumes ['ETB'], produces ['HAND']"
+  },
   "Trumpeting Carnosaur": {
-   "stage": "ignition",
+   "stage": "fuel",
    "also": [
-    "conversion",
-    "fuel",
     "output"
    ],
-   "why": "nothing in the deck starts it; it produces ['DAMAGE']"
+   "why": "['DISCOVER'] off a cast"
   },
   "Unclaimed Territory": {
    "stage": "mana",
@@ -16471,6 +16816,11 @@
    "stage": "conversion",
    "also": [],
    "why": "scales ['COST_REDUCTION']"
+  },
+  "Utopia Sprawl": {
+   "stage": "conversion",
+   "also": [],
+   "why": "consumes ['MANA'], produces ['MANA']"
   },
   "Vaultborn Tyrant": {
    "stage": "conversion",
@@ -16507,11 +16857,9 @@
    "why": "a land that also feeds ['ETB', 'HAND']"
   },
   "Zacama, Primal Calamity": {
-   "stage": "ignition",
-   "also": [
-    "output"
-   ],
-   "why": "nothing in the deck starts it; it produces ['DAMAGE']"
+   "stage": "output",
+   "also": [],
+   "why": "reaches the terminal by ['COMBAT_DAMAGE', 'DAMAGE']"
   }
  },
  "lines": [
@@ -16522,9 +16870,8 @@
    ],
    "terminal": "DAMAGE",
    "from": "ignition",
-   "to": "ignition",
+   "to": "fuel",
    "via": [
-    "Kogla and Yidaro",
     "Trumpeting Carnosaur"
    ],
    "carries": "HAND › DAMAGE",
@@ -16537,7 +16884,6 @@
       "Etali, Primal Conqueror // Etali, Primal Sickness",
       "Etali, Primal Storm",
       "Huatli, Poet of Unity // Roar of the Fifth People",
-      "Kogla and Yidaro",
       "Natural Order",
       "Nature's Lore",
       "Path to Exile",
@@ -16549,7 +16895,7 @@
      ],
      "tokens": [],
      "stocks": [],
-     "n": 15,
+     "n": 14,
      "by_turn_three": 1.0
     },
     {
@@ -16563,16 +16909,15 @@
     },
     {
      "cards": [
-      "Kogla and Yidaro",
       "Trumpeting Carnosaur"
      ],
      "tokens": [],
      "stocks": [],
-     "n": 2,
-     "by_turn_three": 0.174
+     "n": 1,
+     "by_turn_three": 0.091
     }
    ],
-   "starts": 15,
+   "starts": 14,
    "cards": [
     "Congregation at Dawn",
     "Earthshaker Dreadmaw",
@@ -16581,7 +16926,6 @@
     "Etali, Primal Storm",
     "Gishath, Sun's Avatar",
     "Huatli, Poet of Unity // Roar of the Fifth People",
-    "Kogla and Yidaro",
     "Natural Order",
     "Nature's Lore",
     "Path to Exile",
@@ -16593,13 +16937,12 @@
    ],
    "bottleneck": {
     "position": 2,
-    "n": 2,
+    "n": 1,
     "cards": [
-     "Kogla and Yidaro",
      "Trumpeting Carnosaur"
     ]
    },
-   "availability_by_turn_three": 0.1744,
+   "availability_by_turn_three": 0.0909,
    "verified_by": [],
    "stamp": "◆",
    "id": "L01"
@@ -16613,20 +16956,18 @@
    "from": "ignition",
    "to": "ignition",
    "via": [
-    "Crested Herdcaller",
     "Regisaur Alpha"
    ],
    "carries": "TOKEN › COMBAT_DAMAGE",
    "hops": [
     {
      "cards": [
-      "Crested Herdcaller",
       "Regisaur Alpha"
      ],
      "tokens": [],
      "stocks": [],
-     "n": 2,
-     "by_turn_three": 0.174
+     "n": 1,
+     "by_turn_three": 0.091
     },
     {
      "cards": [],
@@ -16638,108 +16979,21 @@
      "by_turn_three": 1.0
     }
    ],
-   "starts": 2,
+   "starts": 1,
    "cards": [
-    "Crested Herdcaller",
     "Regisaur Alpha"
    ],
    "bottleneck": {
     "position": 0,
-    "n": 2,
-    "cards": [
-     "Crested Herdcaller",
-     "Regisaur Alpha"
-    ]
-   },
-   "availability_by_turn_three": 0.1744,
-   "verified_by": [],
-   "stamp": "◆",
-   "id": "L02"
-  },
-  {
-   "events": [
-    "HAND",
-    "COMBAT_DAMAGE"
-   ],
-   "terminal": "COMBAT_DAMAGE",
-   "from": "ignition",
-   "to": "ignition",
-   "via": [
-    "Kogla and Yidaro"
-   ],
-   "carries": "HAND › COMBAT_DAMAGE",
-   "hops": [
-    {
-     "cards": [
-      "Congregation at Dawn",
-      "Earthshaker Dreadmaw",
-      "Enlightened Tutor",
-      "Etali, Primal Conqueror // Etali, Primal Sickness",
-      "Etali, Primal Storm",
-      "Huatli, Poet of Unity // Roar of the Fifth People",
-      "Kogla and Yidaro",
-      "Natural Order",
-      "Nature's Lore",
-      "Path to Exile",
-      "Rishkar's Expertise",
-      "Skyshroud Claim",
-      "The Great Henge",
-      "Three Visits",
-      "Gishath, Sun's Avatar"
-     ],
-     "tokens": [],
-     "stocks": [],
-     "n": 15,
-     "by_turn_three": 1.0
-    },
-    {
-     "cards": [],
-     "tokens": [],
-     "stocks": [
-      "HAND"
-     ],
-     "n": 0,
-     "by_turn_three": 1.0
-    },
-    {
-     "cards": [
-      "Kogla and Yidaro"
-     ],
-     "tokens": [],
-     "stocks": [],
-     "n": 1,
-     "by_turn_three": 0.091
-    }
-   ],
-   "starts": 15,
-   "cards": [
-    "Congregation at Dawn",
-    "Earthshaker Dreadmaw",
-    "Enlightened Tutor",
-    "Etali, Primal Conqueror // Etali, Primal Sickness",
-    "Etali, Primal Storm",
-    "Gishath, Sun's Avatar",
-    "Huatli, Poet of Unity // Roar of the Fifth People",
-    "Kogla and Yidaro",
-    "Natural Order",
-    "Nature's Lore",
-    "Path to Exile",
-    "Rishkar's Expertise",
-    "Skyshroud Claim",
-    "The Great Henge",
-    "Three Visits"
-   ],
-   "bottleneck": {
-    "position": 2,
     "n": 1,
     "cards": [
-     "Kogla and Yidaro"
+     "Regisaur Alpha"
     ]
    },
    "availability_by_turn_three": 0.0909,
    "verified_by": [],
    "stamp": "◆",
-   "id": "L03"
+   "id": "L02"
   },
   {
    "events": [
@@ -16758,20 +17012,16 @@
     {
      "cards": [
       "Atzocan Seer",
-      "Crested Herdcaller",
       "Earthshaker Dreadmaw",
       "Etali, Primal Conqueror // Etali, Primal Sickness",
       "Etali, Primal Storm",
       "Ghalta the Unstoppable",
-      "Kogla and Yidaro",
       "Regisaur Alpha",
-      "Trumpeting Carnosaur",
-      "Zacama, Primal Calamity",
       "Gishath, Sun's Avatar"
      ],
      "tokens": [],
      "stocks": [],
-     "n": 11,
+     "n": 7,
      "by_turn_three": 1.0
     },
     {
@@ -16794,20 +17044,16 @@
      "by_turn_three": 1.0
     }
    ],
-   "starts": 11,
+   "starts": 7,
    "cards": [
     "Atzocan Seer",
-    "Crested Herdcaller",
     "Earthshaker Dreadmaw",
     "Etali, Primal Conqueror // Etali, Primal Sickness",
     "Etali, Primal Storm",
     "Ghalta and Mavren",
     "Ghalta the Unstoppable",
     "Gishath, Sun's Avatar",
-    "Kogla and Yidaro",
-    "Regisaur Alpha",
-    "Trumpeting Carnosaur",
-    "Zacama, Primal Calamity"
+    "Regisaur Alpha"
    ],
    "bottleneck": {
     "position": 1,
@@ -16819,7 +17065,7 @@
    "availability_by_turn_three": 0.0909,
    "verified_by": [],
    "stamp": "◆",
-   "id": "L04"
+   "id": "L03"
   },
   {
    "events": [
@@ -16829,52 +17075,45 @@
    ],
    "terminal": "DAMAGE",
    "from": "ignition",
-   "to": "ignition",
+   "to": "fuel",
    "via": [
-    "Garruk's Uprising",
-    "Kogla and Yidaro",
-    "Selvala, Heart of the Wilds",
-    "Trumpeting Carnosaur",
-    "Vaultborn Tyrant"
+    "Trumpeting Carnosaur"
    ],
    "carries": "ETB › HAND › DAMAGE",
    "hops": [
     {
      "cards": [
       "Atzocan Seer",
-      "Crested Herdcaller",
       "Earthshaker Dreadmaw",
       "Eerie Interlude",
       "Etali, Primal Conqueror // Etali, Primal Sickness",
       "Etali, Primal Storm",
       "Ghalta the Unstoppable",
       "Huatli, Poet of Unity // Roar of the Fifth People",
-      "Kogla and Yidaro",
       "Natural Order",
       "Nature's Lore",
       "Path to Exile",
       "Regisaur Alpha",
       "Skyshroud Claim",
       "Three Visits",
-      "Trumpeting Carnosaur",
-      "Zacama, Primal Calamity",
       "Gishath, Sun's Avatar"
      ],
      "tokens": [],
      "stocks": [],
-     "n": 18,
+     "n": 14,
      "by_turn_three": 1.0
     },
     {
      "cards": [
       "Garruk's Uprising",
       "Selvala, Heart of the Wilds",
+      "Tribute to the World Tree",
       "Vaultborn Tyrant"
      ],
      "tokens": [],
      "stocks": [],
-     "n": 3,
-     "by_turn_three": 0.251
+     "n": 4,
+     "by_turn_three": 0.321
     },
     {
      "cards": [],
@@ -16887,19 +17126,17 @@
     },
     {
      "cards": [
-      "Kogla and Yidaro",
       "Trumpeting Carnosaur"
      ],
      "tokens": [],
      "stocks": [],
-     "n": 2,
-     "by_turn_three": 0.174
+     "n": 1,
+     "by_turn_three": 0.091
     }
    ],
-   "starts": 18,
+   "starts": 14,
    "cards": [
     "Atzocan Seer",
-    "Crested Herdcaller",
     "Earthshaker Dreadmaw",
     "Eerie Interlude",
     "Etali, Primal Conqueror // Etali, Primal Sickness",
@@ -16908,7 +17145,6 @@
     "Ghalta the Unstoppable",
     "Gishath, Sun's Avatar",
     "Huatli, Poet of Unity // Roar of the Fifth People",
-    "Kogla and Yidaro",
     "Natural Order",
     "Nature's Lore",
     "Path to Exile",
@@ -16916,203 +17152,21 @@
     "Selvala, Heart of the Wilds",
     "Skyshroud Claim",
     "Three Visits",
+    "Tribute to the World Tree",
     "Trumpeting Carnosaur",
-    "Vaultborn Tyrant",
-    "Zacama, Primal Calamity"
+    "Vaultborn Tyrant"
    ],
    "bottleneck": {
     "position": 3,
-    "n": 2,
+    "n": 1,
     "cards": [
-     "Kogla and Yidaro",
      "Trumpeting Carnosaur"
     ]
    },
-   "availability_by_turn_three": 0.0438,
+   "availability_by_turn_three": 0.0292,
    "verified_by": [],
    "stamp": "◆",
-   "id": "L05"
-  },
-  {
-   "events": [
-    "DAMAGE",
-    "TOKEN",
-    "COMBAT_DAMAGE"
-   ],
-   "terminal": "COMBAT_DAMAGE",
-   "from": "ignition",
-   "to": "conversion",
-   "via": [
-    "Blasphemous Act",
-    "Boros Charm",
-    "Kogla and Yidaro",
-    "Quartzwood Crasher",
-    "Trumpeting Carnosaur",
-    "Zacama, Primal Calamity"
-   ],
-   "carries": "DAMAGE › TOKEN › COMBAT_DAMAGE",
-   "hops": [
-    {
-     "cards": [
-      "Blasphemous Act",
-      "Boros Charm",
-      "Kogla and Yidaro",
-      "Trumpeting Carnosaur",
-      "Zacama, Primal Calamity"
-     ],
-     "tokens": [],
-     "stocks": [],
-     "n": 5,
-     "by_turn_three": 0.386
-    },
-    {
-     "cards": [
-      "Quartzwood Crasher"
-     ],
-     "tokens": [],
-     "stocks": [],
-     "n": 1,
-     "by_turn_three": 0.091
-    },
-    {
-     "cards": [],
-     "tokens": [
-      "token:g_x_x_dinosaur_beast_trample"
-     ],
-     "stocks": [],
-     "n": 0,
-     "by_turn_three": 1.0
-    }
-   ],
-   "starts": 5,
-   "cards": [
-    "Blasphemous Act",
-    "Boros Charm",
-    "Kogla and Yidaro",
-    "Quartzwood Crasher",
-    "Trumpeting Carnosaur",
-    "Zacama, Primal Calamity"
-   ],
-   "bottleneck": {
-    "position": 1,
-    "n": 1,
-    "cards": [
-     "Quartzwood Crasher"
-    ]
-   },
-   "availability_by_turn_three": 0.035,
-   "verified_by": [],
-   "stamp": "◆",
-   "id": "L06"
-  },
-  {
-   "events": [
-    "ETB",
-    "HAND",
-    "COMBAT_DAMAGE"
-   ],
-   "terminal": "COMBAT_DAMAGE",
-   "from": "ignition",
-   "to": "ignition",
-   "via": [
-    "Garruk's Uprising",
-    "Kogla and Yidaro",
-    "Selvala, Heart of the Wilds",
-    "Vaultborn Tyrant"
-   ],
-   "carries": "ETB › HAND › COMBAT_DAMAGE",
-   "hops": [
-    {
-     "cards": [
-      "Atzocan Seer",
-      "Crested Herdcaller",
-      "Earthshaker Dreadmaw",
-      "Eerie Interlude",
-      "Etali, Primal Conqueror // Etali, Primal Sickness",
-      "Etali, Primal Storm",
-      "Ghalta the Unstoppable",
-      "Huatli, Poet of Unity // Roar of the Fifth People",
-      "Kogla and Yidaro",
-      "Natural Order",
-      "Nature's Lore",
-      "Path to Exile",
-      "Regisaur Alpha",
-      "Skyshroud Claim",
-      "Three Visits",
-      "Trumpeting Carnosaur",
-      "Zacama, Primal Calamity",
-      "Gishath, Sun's Avatar"
-     ],
-     "tokens": [],
-     "stocks": [],
-     "n": 18,
-     "by_turn_three": 1.0
-    },
-    {
-     "cards": [
-      "Garruk's Uprising",
-      "Selvala, Heart of the Wilds",
-      "Vaultborn Tyrant"
-     ],
-     "tokens": [],
-     "stocks": [],
-     "n": 3,
-     "by_turn_three": 0.251
-    },
-    {
-     "cards": [],
-     "tokens": [],
-     "stocks": [
-      "HAND"
-     ],
-     "n": 0,
-     "by_turn_three": 1.0
-    },
-    {
-     "cards": [
-      "Kogla and Yidaro"
-     ],
-     "tokens": [],
-     "stocks": [],
-     "n": 1,
-     "by_turn_three": 0.091
-    }
-   ],
-   "starts": 18,
-   "cards": [
-    "Atzocan Seer",
-    "Crested Herdcaller",
-    "Earthshaker Dreadmaw",
-    "Eerie Interlude",
-    "Etali, Primal Conqueror // Etali, Primal Sickness",
-    "Etali, Primal Storm",
-    "Garruk's Uprising",
-    "Ghalta the Unstoppable",
-    "Gishath, Sun's Avatar",
-    "Huatli, Poet of Unity // Roar of the Fifth People",
-    "Kogla and Yidaro",
-    "Natural Order",
-    "Nature's Lore",
-    "Path to Exile",
-    "Regisaur Alpha",
-    "Selvala, Heart of the Wilds",
-    "Skyshroud Claim",
-    "Three Visits",
-    "Trumpeting Carnosaur",
-    "Vaultborn Tyrant",
-    "Zacama, Primal Calamity"
-   ],
-   "bottleneck": {
-    "position": 3,
-    "n": 1,
-    "cards": [
-     "Kogla and Yidaro"
-    ]
-   },
-   "availability_by_turn_three": 0.0228,
-   "verified_by": [],
-   "stamp": "◆",
-   "id": "L07"
+   "id": "L04"
   },
   {
    "events": [
@@ -17122,30 +17176,25 @@
    ],
    "terminal": "DAMAGE",
    "from": "ignition",
-   "to": "ignition",
+   "to": "fuel",
    "via": [
     "Curious Altisaur",
-    "Kogla and Yidaro",
     "Trumpeting Carnosaur"
    ],
    "carries": "COMBAT_DAMAGE › HAND › DAMAGE",
    "hops": [
     {
      "cards": [
-      "Crested Herdcaller",
       "Earthshaker Dreadmaw",
       "Etali, Primal Conqueror // Etali, Primal Sickness",
       "Etali, Primal Storm",
       "Ghalta the Unstoppable",
-      "Kogla and Yidaro",
       "Regisaur Alpha",
-      "Trumpeting Carnosaur",
-      "Zacama, Primal Calamity",
       "Gishath, Sun's Avatar"
      ],
      "tokens": [],
      "stocks": [],
-     "n": 10,
+     "n": 6,
      "by_turn_three": 1.0
     },
     {
@@ -17168,225 +17217,24 @@
     },
     {
      "cards": [
-      "Kogla and Yidaro",
       "Trumpeting Carnosaur"
      ],
      "tokens": [],
      "stocks": [],
-     "n": 2,
-     "by_turn_three": 0.174
+     "n": 1,
+     "by_turn_three": 0.091
     }
    ],
-   "starts": 10,
+   "starts": 6,
    "cards": [
-    "Crested Herdcaller",
     "Curious Altisaur",
     "Earthshaker Dreadmaw",
     "Etali, Primal Conqueror // Etali, Primal Sickness",
     "Etali, Primal Storm",
     "Ghalta the Unstoppable",
     "Gishath, Sun's Avatar",
-    "Kogla and Yidaro",
     "Regisaur Alpha",
-    "Trumpeting Carnosaur",
-    "Zacama, Primal Calamity"
-   ],
-   "bottleneck": {
-    "position": 1,
-    "n": 1,
-    "cards": [
-     "Curious Altisaur"
-    ]
-   },
-   "availability_by_turn_three": 0.0159,
-   "verified_by": [],
-   "stamp": "◆",
-   "id": "L08"
-  },
-  {
-   "events": [
-    "HAND",
-    "DAMAGE",
-    "TOKEN",
-    "COMBAT_DAMAGE"
-   ],
-   "terminal": "COMBAT_DAMAGE",
-   "from": "ignition",
-   "to": "conversion",
-   "via": [
-    "Kogla and Yidaro",
-    "Quartzwood Crasher",
     "Trumpeting Carnosaur"
-   ],
-   "carries": "HAND › DAMAGE › TOKEN › COMBAT_DAMAGE",
-   "hops": [
-    {
-     "cards": [
-      "Congregation at Dawn",
-      "Earthshaker Dreadmaw",
-      "Enlightened Tutor",
-      "Etali, Primal Conqueror // Etali, Primal Sickness",
-      "Etali, Primal Storm",
-      "Huatli, Poet of Unity // Roar of the Fifth People",
-      "Kogla and Yidaro",
-      "Natural Order",
-      "Nature's Lore",
-      "Path to Exile",
-      "Rishkar's Expertise",
-      "Skyshroud Claim",
-      "The Great Henge",
-      "Three Visits",
-      "Gishath, Sun's Avatar"
-     ],
-     "tokens": [],
-     "stocks": [],
-     "n": 15,
-     "by_turn_three": 1.0
-    },
-    {
-     "cards": [],
-     "tokens": [],
-     "stocks": [
-      "HAND"
-     ],
-     "n": 0,
-     "by_turn_three": 1.0
-    },
-    {
-     "cards": [
-      "Kogla and Yidaro",
-      "Trumpeting Carnosaur"
-     ],
-     "tokens": [],
-     "stocks": [],
-     "n": 2,
-     "by_turn_three": 0.174
-    },
-    {
-     "cards": [
-      "Quartzwood Crasher"
-     ],
-     "tokens": [],
-     "stocks": [],
-     "n": 1,
-     "by_turn_three": 0.091
-    },
-    {
-     "cards": [],
-     "tokens": [
-      "token:g_x_x_dinosaur_beast_trample"
-     ],
-     "stocks": [],
-     "n": 0,
-     "by_turn_three": 1.0
-    }
-   ],
-   "starts": 15,
-   "cards": [
-    "Congregation at Dawn",
-    "Earthshaker Dreadmaw",
-    "Enlightened Tutor",
-    "Etali, Primal Conqueror // Etali, Primal Sickness",
-    "Etali, Primal Storm",
-    "Gishath, Sun's Avatar",
-    "Huatli, Poet of Unity // Roar of the Fifth People",
-    "Kogla and Yidaro",
-    "Natural Order",
-    "Nature's Lore",
-    "Path to Exile",
-    "Quartzwood Crasher",
-    "Rishkar's Expertise",
-    "Skyshroud Claim",
-    "The Great Henge",
-    "Three Visits",
-    "Trumpeting Carnosaur"
-   ],
-   "bottleneck": {
-    "position": 3,
-    "n": 1,
-    "cards": [
-     "Quartzwood Crasher"
-    ]
-   },
-   "availability_by_turn_three": 0.0159,
-   "verified_by": [],
-   "stamp": "◆",
-   "id": "L09"
-  },
-  {
-   "events": [
-    "COMBAT_DAMAGE",
-    "HAND",
-    "COMBAT_DAMAGE"
-   ],
-   "terminal": "COMBAT_DAMAGE",
-   "from": "ignition",
-   "to": "ignition",
-   "via": [
-    "Curious Altisaur",
-    "Kogla and Yidaro"
-   ],
-   "carries": "COMBAT_DAMAGE › HAND › COMBAT_DAMAGE",
-   "hops": [
-    {
-     "cards": [
-      "Crested Herdcaller",
-      "Earthshaker Dreadmaw",
-      "Etali, Primal Conqueror // Etali, Primal Sickness",
-      "Etali, Primal Storm",
-      "Ghalta the Unstoppable",
-      "Kogla and Yidaro",
-      "Regisaur Alpha",
-      "Trumpeting Carnosaur",
-      "Zacama, Primal Calamity",
-      "Gishath, Sun's Avatar"
-     ],
-     "tokens": [],
-     "stocks": [],
-     "n": 10,
-     "by_turn_three": 1.0
-    },
-    {
-     "cards": [
-      "Curious Altisaur"
-     ],
-     "tokens": [],
-     "stocks": [],
-     "n": 1,
-     "by_turn_three": 0.091
-    },
-    {
-     "cards": [],
-     "tokens": [],
-     "stocks": [
-      "HAND"
-     ],
-     "n": 0,
-     "by_turn_three": 1.0
-    },
-    {
-     "cards": [
-      "Kogla and Yidaro"
-     ],
-     "tokens": [],
-     "stocks": [],
-     "n": 1,
-     "by_turn_three": 0.091
-    }
-   ],
-   "starts": 10,
-   "cards": [
-    "Crested Herdcaller",
-    "Curious Altisaur",
-    "Earthshaker Dreadmaw",
-    "Etali, Primal Conqueror // Etali, Primal Sickness",
-    "Etali, Primal Storm",
-    "Ghalta the Unstoppable",
-    "Gishath, Sun's Avatar",
-    "Kogla and Yidaro",
-    "Regisaur Alpha",
-    "Trumpeting Carnosaur",
-    "Zacama, Primal Calamity"
    ],
    "bottleneck": {
     "position": 1,
@@ -17398,7 +17246,7 @@
    "availability_by_turn_three": 0.0083,
    "verified_by": [],
    "stamp": "◆",
-   "id": "L10"
+   "id": "L05"
   },
   {
    "events": [
@@ -17409,34 +17257,26 @@
    ],
    "terminal": "DAMAGE",
    "from": "ignition",
-   "to": "ignition",
+   "to": "fuel",
    "via": [
-    "Garruk's Uprising",
     "Ghalta and Mavren",
-    "Kogla and Yidaro",
-    "Selvala, Heart of the Wilds",
-    "Trumpeting Carnosaur",
-    "Vaultborn Tyrant"
+    "Trumpeting Carnosaur"
    ],
    "carries": "ATTACK › ETB › HAND › DAMAGE",
    "hops": [
     {
      "cards": [
       "Atzocan Seer",
-      "Crested Herdcaller",
       "Earthshaker Dreadmaw",
       "Etali, Primal Conqueror // Etali, Primal Sickness",
       "Etali, Primal Storm",
       "Ghalta the Unstoppable",
-      "Kogla and Yidaro",
       "Regisaur Alpha",
-      "Trumpeting Carnosaur",
-      "Zacama, Primal Calamity",
       "Gishath, Sun's Avatar"
      ],
      "tokens": [],
      "stocks": [],
-     "n": 11,
+     "n": 7,
      "by_turn_three": 1.0
     },
     {
@@ -17452,12 +17292,13 @@
      "cards": [
       "Garruk's Uprising",
       "Selvala, Heart of the Wilds",
+      "Tribute to the World Tree",
       "Vaultborn Tyrant"
      ],
      "tokens": [],
      "stocks": [],
-     "n": 3,
-     "by_turn_three": 0.251
+     "n": 4,
+     "by_turn_three": 0.321
     },
     {
      "cards": [],
@@ -17470,19 +17311,17 @@
     },
     {
      "cards": [
-      "Kogla and Yidaro",
       "Trumpeting Carnosaur"
      ],
      "tokens": [],
      "stocks": [],
-     "n": 2,
-     "by_turn_three": 0.174
+     "n": 1,
+     "by_turn_three": 0.091
     }
    ],
-   "starts": 11,
+   "starts": 7,
    "cards": [
     "Atzocan Seer",
-    "Crested Herdcaller",
     "Earthshaker Dreadmaw",
     "Etali, Primal Conqueror // Etali, Primal Sickness",
     "Etali, Primal Storm",
@@ -17490,12 +17329,11 @@
     "Ghalta and Mavren",
     "Ghalta the Unstoppable",
     "Gishath, Sun's Avatar",
-    "Kogla and Yidaro",
     "Regisaur Alpha",
     "Selvala, Heart of the Wilds",
+    "Tribute to the World Tree",
     "Trumpeting Carnosaur",
-    "Vaultborn Tyrant",
-    "Zacama, Primal Calamity"
+    "Vaultborn Tyrant"
    ],
    "bottleneck": {
     "position": 1,
@@ -17504,143 +17342,10 @@
      "Ghalta and Mavren"
     ]
    },
-   "availability_by_turn_three": 0.004,
+   "availability_by_turn_three": 0.0027,
    "verified_by": [],
    "stamp": "◆",
-   "id": "L11"
-  },
-  {
-   "events": [
-    "ETB",
-    "HAND",
-    "DAMAGE",
-    "TOKEN",
-    "COMBAT_DAMAGE"
-   ],
-   "terminal": "COMBAT_DAMAGE",
-   "from": "ignition",
-   "to": "conversion",
-   "via": [
-    "Garruk's Uprising",
-    "Kogla and Yidaro",
-    "Quartzwood Crasher",
-    "Selvala, Heart of the Wilds",
-    "Trumpeting Carnosaur",
-    "Vaultborn Tyrant"
-   ],
-   "carries": "ETB › HAND › DAMAGE › TOKEN › COMBAT_DAMAGE",
-   "hops": [
-    {
-     "cards": [
-      "Atzocan Seer",
-      "Crested Herdcaller",
-      "Earthshaker Dreadmaw",
-      "Eerie Interlude",
-      "Etali, Primal Conqueror // Etali, Primal Sickness",
-      "Etali, Primal Storm",
-      "Ghalta the Unstoppable",
-      "Huatli, Poet of Unity // Roar of the Fifth People",
-      "Kogla and Yidaro",
-      "Natural Order",
-      "Nature's Lore",
-      "Path to Exile",
-      "Regisaur Alpha",
-      "Skyshroud Claim",
-      "Three Visits",
-      "Trumpeting Carnosaur",
-      "Zacama, Primal Calamity",
-      "Gishath, Sun's Avatar"
-     ],
-     "tokens": [],
-     "stocks": [],
-     "n": 18,
-     "by_turn_three": 1.0
-    },
-    {
-     "cards": [
-      "Garruk's Uprising",
-      "Selvala, Heart of the Wilds",
-      "Vaultborn Tyrant"
-     ],
-     "tokens": [],
-     "stocks": [],
-     "n": 3,
-     "by_turn_three": 0.251
-    },
-    {
-     "cards": [],
-     "tokens": [],
-     "stocks": [
-      "HAND"
-     ],
-     "n": 0,
-     "by_turn_three": 1.0
-    },
-    {
-     "cards": [
-      "Kogla and Yidaro",
-      "Trumpeting Carnosaur"
-     ],
-     "tokens": [],
-     "stocks": [],
-     "n": 2,
-     "by_turn_three": 0.174
-    },
-    {
-     "cards": [
-      "Quartzwood Crasher"
-     ],
-     "tokens": [],
-     "stocks": [],
-     "n": 1,
-     "by_turn_three": 0.091
-    },
-    {
-     "cards": [],
-     "tokens": [
-      "token:g_x_x_dinosaur_beast_trample"
-     ],
-     "stocks": [],
-     "n": 0,
-     "by_turn_three": 1.0
-    }
-   ],
-   "starts": 18,
-   "cards": [
-    "Atzocan Seer",
-    "Crested Herdcaller",
-    "Earthshaker Dreadmaw",
-    "Eerie Interlude",
-    "Etali, Primal Conqueror // Etali, Primal Sickness",
-    "Etali, Primal Storm",
-    "Garruk's Uprising",
-    "Ghalta the Unstoppable",
-    "Gishath, Sun's Avatar",
-    "Huatli, Poet of Unity // Roar of the Fifth People",
-    "Kogla and Yidaro",
-    "Natural Order",
-    "Nature's Lore",
-    "Path to Exile",
-    "Quartzwood Crasher",
-    "Regisaur Alpha",
-    "Selvala, Heart of the Wilds",
-    "Skyshroud Claim",
-    "Three Visits",
-    "Trumpeting Carnosaur",
-    "Vaultborn Tyrant",
-    "Zacama, Primal Calamity"
-   ],
-   "bottleneck": {
-    "position": 4,
-    "n": 1,
-    "cards": [
-     "Quartzwood Crasher"
-    ]
-   },
-   "availability_by_turn_three": 0.004,
-   "verified_by": [],
-   "stamp": "◆",
-   "id": "L12"
+   "id": "L06"
   },
   {
    "events": [
@@ -17651,11 +17356,11 @@
    ],
    "terminal": "DAMAGE",
    "from": "ignition",
-   "to": "ignition",
+   "to": "fuel",
    "via": [
     "Garruk's Uprising",
-    "Kogla and Yidaro",
     "Selvala, Heart of the Wilds",
+    "Tribute to the World Tree",
     "Trumpeting Carnosaur",
     "Vaultborn Tyrant"
    ],
@@ -17669,136 +17374,22 @@
       "Etali, Primal Storm",
       "Ghalta the Unstoppable",
       "Huatli, Poet of Unity // Roar of the Fifth People",
-      "Kogla and Yidaro",
       "Natural Order",
       "Nature's Lore",
       "Path to Exile",
       "Regisaur Alpha",
       "Skyshroud Claim",
       "Three Visits",
-      "Trumpeting Carnosaur",
-      "Zacama, Primal Calamity",
       "Gishath, Sun's Avatar"
      ],
      "tokens": [],
      "stocks": [],
-     "n": 16,
+     "n": 13,
      "by_turn_three": 1.0
     },
     {
      "cards": [
       "Vaultborn Tyrant"
-     ],
-     "tokens": [],
-     "stocks": [],
-     "n": 1,
-     "by_turn_three": 0.091
-    },
-    {
-     "cards": [
-      "Garruk's Uprising",
-      "Selvala, Heart of the Wilds"
-     ],
-     "tokens": [],
-     "stocks": [],
-     "n": 2,
-     "by_turn_three": 0.174
-    },
-    {
-     "cards": [],
-     "tokens": [],
-     "stocks": [
-      "HAND"
-     ],
-     "n": 0,
-     "by_turn_three": 1.0
-    },
-    {
-     "cards": [
-      "Kogla and Yidaro",
-      "Trumpeting Carnosaur"
-     ],
-     "tokens": [],
-     "stocks": [],
-     "n": 2,
-     "by_turn_three": 0.174
-    }
-   ],
-   "starts": 16,
-   "cards": [
-    "Earthshaker Dreadmaw",
-    "Eerie Interlude",
-    "Etali, Primal Conqueror // Etali, Primal Sickness",
-    "Etali, Primal Storm",
-    "Garruk's Uprising",
-    "Ghalta the Unstoppable",
-    "Gishath, Sun's Avatar",
-    "Huatli, Poet of Unity // Roar of the Fifth People",
-    "Kogla and Yidaro",
-    "Natural Order",
-    "Nature's Lore",
-    "Path to Exile",
-    "Regisaur Alpha",
-    "Selvala, Heart of the Wilds",
-    "Skyshroud Claim",
-    "Three Visits",
-    "Trumpeting Carnosaur",
-    "Vaultborn Tyrant",
-    "Zacama, Primal Calamity"
-   ],
-   "bottleneck": {
-    "position": 1,
-    "n": 1,
-    "cards": [
-     "Vaultborn Tyrant"
-    ]
-   },
-   "availability_by_turn_three": 0.0028,
-   "verified_by": [],
-   "stamp": "◆",
-   "id": "L13"
-  },
-  {
-   "events": [
-    "ATTACK",
-    "ETB",
-    "HAND",
-    "COMBAT_DAMAGE"
-   ],
-   "terminal": "COMBAT_DAMAGE",
-   "from": "ignition",
-   "to": "ignition",
-   "via": [
-    "Garruk's Uprising",
-    "Ghalta and Mavren",
-    "Kogla and Yidaro",
-    "Selvala, Heart of the Wilds",
-    "Vaultborn Tyrant"
-   ],
-   "carries": "ATTACK › ETB › HAND › COMBAT_DAMAGE",
-   "hops": [
-    {
-     "cards": [
-      "Atzocan Seer",
-      "Crested Herdcaller",
-      "Earthshaker Dreadmaw",
-      "Etali, Primal Conqueror // Etali, Primal Sickness",
-      "Etali, Primal Storm",
-      "Ghalta the Unstoppable",
-      "Kogla and Yidaro",
-      "Regisaur Alpha",
-      "Trumpeting Carnosaur",
-      "Zacama, Primal Calamity",
-      "Gishath, Sun's Avatar"
-     ],
-     "tokens": [],
-     "stocks": [],
-     "n": 11,
-     "by_turn_three": 1.0
-    },
-    {
-     "cards": [
-      "Ghalta and Mavren"
      ],
      "tokens": [],
      "stocks": [],
@@ -17809,7 +17400,7 @@
      "cards": [
       "Garruk's Uprising",
       "Selvala, Heart of the Wilds",
-      "Vaultborn Tyrant"
+      "Tribute to the World Tree"
      ],
      "tokens": [],
      "stocks": [],
@@ -17827,7 +17418,7 @@
     },
     {
      "cards": [
-      "Kogla and Yidaro"
+      "Trumpeting Carnosaur"
      ],
      "tokens": [],
      "stocks": [],
@@ -17835,452 +17426,38 @@
      "by_turn_three": 0.091
     }
    ],
-   "starts": 11,
+   "starts": 13,
    "cards": [
-    "Atzocan Seer",
-    "Crested Herdcaller",
     "Earthshaker Dreadmaw",
+    "Eerie Interlude",
     "Etali, Primal Conqueror // Etali, Primal Sickness",
     "Etali, Primal Storm",
     "Garruk's Uprising",
-    "Ghalta and Mavren",
     "Ghalta the Unstoppable",
     "Gishath, Sun's Avatar",
-    "Kogla and Yidaro",
+    "Huatli, Poet of Unity // Roar of the Fifth People",
+    "Natural Order",
+    "Nature's Lore",
+    "Path to Exile",
     "Regisaur Alpha",
     "Selvala, Heart of the Wilds",
+    "Skyshroud Claim",
+    "Three Visits",
+    "Tribute to the World Tree",
     "Trumpeting Carnosaur",
-    "Vaultborn Tyrant",
-    "Zacama, Primal Calamity"
+    "Vaultborn Tyrant"
    ],
    "bottleneck": {
     "position": 1,
     "n": 1,
     "cards": [
-     "Ghalta and Mavren"
+     "Vaultborn Tyrant"
     ]
    },
    "availability_by_turn_three": 0.0021,
    "verified_by": [],
    "stamp": "◆",
-   "id": "L14"
-  },
-  {
-   "events": [
-    "DAMAGE",
-    "ETB",
-    "HAND",
-    "DAMAGE"
-   ],
-   "terminal": "DAMAGE",
-   "from": "ignition",
-   "to": "ignition",
-   "via": [
-    "Garruk's Uprising",
-    "Kogla and Yidaro",
-    "Quartzwood Crasher",
-    "Selvala, Heart of the Wilds",
-    "Trumpeting Carnosaur",
-    "Vaultborn Tyrant"
-   ],
-   "carries": "DAMAGE › ETB › HAND › DAMAGE",
-   "hops": [
-    {
-     "cards": [
-      "Blasphemous Act",
-      "Boros Charm",
-      "Kogla and Yidaro",
-      "Trumpeting Carnosaur",
-      "Zacama, Primal Calamity"
-     ],
-     "tokens": [],
-     "stocks": [],
-     "n": 5,
-     "by_turn_three": 0.386
-    },
-    {
-     "cards": [
-      "Quartzwood Crasher"
-     ],
-     "tokens": [],
-     "stocks": [],
-     "n": 1,
-     "by_turn_three": 0.091
-    },
-    {
-     "cards": [
-      "Garruk's Uprising",
-      "Selvala, Heart of the Wilds",
-      "Vaultborn Tyrant"
-     ],
-     "tokens": [],
-     "stocks": [],
-     "n": 3,
-     "by_turn_three": 0.251
-    },
-    {
-     "cards": [],
-     "tokens": [],
-     "stocks": [
-      "HAND"
-     ],
-     "n": 0,
-     "by_turn_three": 1.0
-    },
-    {
-     "cards": [
-      "Kogla and Yidaro",
-      "Trumpeting Carnosaur"
-     ],
-     "tokens": [],
-     "stocks": [],
-     "n": 2,
-     "by_turn_three": 0.174
-    }
-   ],
-   "starts": 5,
-   "cards": [
-    "Blasphemous Act",
-    "Boros Charm",
-    "Garruk's Uprising",
-    "Kogla and Yidaro",
-    "Quartzwood Crasher",
-    "Selvala, Heart of the Wilds",
-    "Trumpeting Carnosaur",
-    "Vaultborn Tyrant",
-    "Zacama, Primal Calamity"
-   ],
-   "bottleneck": {
-    "position": 1,
-    "n": 1,
-    "cards": [
-     "Quartzwood Crasher"
-    ]
-   },
-   "availability_by_turn_three": 0.0015,
-   "verified_by": [],
-   "stamp": "◆",
-   "id": "L15"
-  },
-  {
-   "events": [
-    "ETB",
-    "ETB",
-    "HAND",
-    "COMBAT_DAMAGE"
-   ],
-   "terminal": "COMBAT_DAMAGE",
-   "from": "ignition",
-   "to": "ignition",
-   "via": [
-    "Garruk's Uprising",
-    "Kogla and Yidaro",
-    "Selvala, Heart of the Wilds",
-    "Vaultborn Tyrant"
-   ],
-   "carries": "ETB › ETB › HAND › COMBAT_DAMAGE",
-   "hops": [
-    {
-     "cards": [
-      "Earthshaker Dreadmaw",
-      "Eerie Interlude",
-      "Etali, Primal Conqueror // Etali, Primal Sickness",
-      "Etali, Primal Storm",
-      "Ghalta the Unstoppable",
-      "Huatli, Poet of Unity // Roar of the Fifth People",
-      "Kogla and Yidaro",
-      "Natural Order",
-      "Nature's Lore",
-      "Path to Exile",
-      "Regisaur Alpha",
-      "Skyshroud Claim",
-      "Three Visits",
-      "Trumpeting Carnosaur",
-      "Zacama, Primal Calamity",
-      "Gishath, Sun's Avatar"
-     ],
-     "tokens": [],
-     "stocks": [],
-     "n": 16,
-     "by_turn_three": 1.0
-    },
-    {
-     "cards": [
-      "Vaultborn Tyrant"
-     ],
-     "tokens": [],
-     "stocks": [],
-     "n": 1,
-     "by_turn_three": 0.091
-    },
-    {
-     "cards": [
-      "Garruk's Uprising",
-      "Selvala, Heart of the Wilds"
-     ],
-     "tokens": [],
-     "stocks": [],
-     "n": 2,
-     "by_turn_three": 0.174
-    },
-    {
-     "cards": [],
-     "tokens": [],
-     "stocks": [
-      "HAND"
-     ],
-     "n": 0,
-     "by_turn_three": 1.0
-    },
-    {
-     "cards": [
-      "Kogla and Yidaro"
-     ],
-     "tokens": [],
-     "stocks": [],
-     "n": 1,
-     "by_turn_three": 0.091
-    }
-   ],
-   "starts": 16,
-   "cards": [
-    "Earthshaker Dreadmaw",
-    "Eerie Interlude",
-    "Etali, Primal Conqueror // Etali, Primal Sickness",
-    "Etali, Primal Storm",
-    "Garruk's Uprising",
-    "Ghalta the Unstoppable",
-    "Gishath, Sun's Avatar",
-    "Huatli, Poet of Unity // Roar of the Fifth People",
-    "Kogla and Yidaro",
-    "Natural Order",
-    "Nature's Lore",
-    "Path to Exile",
-    "Regisaur Alpha",
-    "Selvala, Heart of the Wilds",
-    "Skyshroud Claim",
-    "Three Visits",
-    "Trumpeting Carnosaur",
-    "Vaultborn Tyrant",
-    "Zacama, Primal Calamity"
-   ],
-   "bottleneck": {
-    "position": 1,
-    "n": 1,
-    "cards": [
-     "Vaultborn Tyrant"
-    ]
-   },
-   "availability_by_turn_three": 0.0014,
-   "verified_by": [],
-   "stamp": "◆",
-   "id": "L16"
-  },
-  {
-   "events": [
-    "COMBAT_DAMAGE",
-    "HAND",
-    "DAMAGE",
-    "TOKEN",
-    "COMBAT_DAMAGE"
-   ],
-   "terminal": "COMBAT_DAMAGE",
-   "from": "ignition",
-   "to": "conversion",
-   "via": [
-    "Curious Altisaur",
-    "Kogla and Yidaro",
-    "Quartzwood Crasher",
-    "Trumpeting Carnosaur"
-   ],
-   "carries": "COMBAT_DAMAGE › HAND › DAMAGE › TOKEN › COMBAT_DAMAGE",
-   "hops": [
-    {
-     "cards": [
-      "Crested Herdcaller",
-      "Earthshaker Dreadmaw",
-      "Etali, Primal Conqueror // Etali, Primal Sickness",
-      "Etali, Primal Storm",
-      "Ghalta the Unstoppable",
-      "Kogla and Yidaro",
-      "Regisaur Alpha",
-      "Trumpeting Carnosaur",
-      "Zacama, Primal Calamity",
-      "Gishath, Sun's Avatar"
-     ],
-     "tokens": [],
-     "stocks": [],
-     "n": 10,
-     "by_turn_three": 1.0
-    },
-    {
-     "cards": [
-      "Curious Altisaur"
-     ],
-     "tokens": [],
-     "stocks": [],
-     "n": 1,
-     "by_turn_three": 0.091
-    },
-    {
-     "cards": [],
-     "tokens": [],
-     "stocks": [
-      "HAND"
-     ],
-     "n": 0,
-     "by_turn_three": 1.0
-    },
-    {
-     "cards": [
-      "Kogla and Yidaro",
-      "Trumpeting Carnosaur"
-     ],
-     "tokens": [],
-     "stocks": [],
-     "n": 2,
-     "by_turn_three": 0.174
-    },
-    {
-     "cards": [
-      "Quartzwood Crasher"
-     ],
-     "tokens": [],
-     "stocks": [],
-     "n": 1,
-     "by_turn_three": 0.091
-    },
-    {
-     "cards": [],
-     "tokens": [
-      "token:g_x_x_dinosaur_beast_trample"
-     ],
-     "stocks": [],
-     "n": 0,
-     "by_turn_three": 1.0
-    }
-   ],
-   "starts": 10,
-   "cards": [
-    "Crested Herdcaller",
-    "Curious Altisaur",
-    "Earthshaker Dreadmaw",
-    "Etali, Primal Conqueror // Etali, Primal Sickness",
-    "Etali, Primal Storm",
-    "Ghalta the Unstoppable",
-    "Gishath, Sun's Avatar",
-    "Kogla and Yidaro",
-    "Quartzwood Crasher",
-    "Regisaur Alpha",
-    "Trumpeting Carnosaur",
-    "Zacama, Primal Calamity"
-   ],
-   "bottleneck": {
-    "position": 1,
-    "n": 1,
-    "cards": [
-     "Curious Altisaur"
-    ]
-   },
-   "availability_by_turn_three": 0.0014,
-   "verified_by": [],
-   "stamp": "◆",
-   "id": "L17"
-  },
-  {
-   "events": [
-    "DAMAGE",
-    "ETB",
-    "HAND",
-    "COMBAT_DAMAGE"
-   ],
-   "terminal": "COMBAT_DAMAGE",
-   "from": "ignition",
-   "to": "ignition",
-   "via": [
-    "Garruk's Uprising",
-    "Kogla and Yidaro",
-    "Quartzwood Crasher",
-    "Selvala, Heart of the Wilds",
-    "Vaultborn Tyrant"
-   ],
-   "carries": "DAMAGE › ETB › HAND › COMBAT_DAMAGE",
-   "hops": [
-    {
-     "cards": [
-      "Blasphemous Act",
-      "Boros Charm",
-      "Kogla and Yidaro",
-      "Trumpeting Carnosaur",
-      "Zacama, Primal Calamity"
-     ],
-     "tokens": [],
-     "stocks": [],
-     "n": 5,
-     "by_turn_three": 0.386
-    },
-    {
-     "cards": [
-      "Quartzwood Crasher"
-     ],
-     "tokens": [],
-     "stocks": [],
-     "n": 1,
-     "by_turn_three": 0.091
-    },
-    {
-     "cards": [
-      "Garruk's Uprising",
-      "Selvala, Heart of the Wilds",
-      "Vaultborn Tyrant"
-     ],
-     "tokens": [],
-     "stocks": [],
-     "n": 3,
-     "by_turn_three": 0.251
-    },
-    {
-     "cards": [],
-     "tokens": [],
-     "stocks": [
-      "HAND"
-     ],
-     "n": 0,
-     "by_turn_three": 1.0
-    },
-    {
-     "cards": [
-      "Kogla and Yidaro"
-     ],
-     "tokens": [],
-     "stocks": [],
-     "n": 1,
-     "by_turn_three": 0.091
-    }
-   ],
-   "starts": 5,
-   "cards": [
-    "Blasphemous Act",
-    "Boros Charm",
-    "Garruk's Uprising",
-    "Kogla and Yidaro",
-    "Quartzwood Crasher",
-    "Selvala, Heart of the Wilds",
-    "Trumpeting Carnosaur",
-    "Vaultborn Tyrant",
-    "Zacama, Primal Calamity"
-   ],
-   "bottleneck": {
-    "position": 1,
-    "n": 1,
-    "cards": [
-     "Quartzwood Crasher"
-    ]
-   },
-   "availability_by_turn_three": 0.0008,
-   "verified_by": [],
-   "stamp": "◆",
-   "id": "L18"
+   "id": "L07"
   },
   {
    "events": [
@@ -18292,12 +17469,12 @@
    ],
    "terminal": "DAMAGE",
    "from": "ignition",
-   "to": "ignition",
+   "to": "fuel",
    "via": [
     "Garruk's Uprising",
     "Ghalta and Mavren",
-    "Kogla and Yidaro",
     "Selvala, Heart of the Wilds",
+    "Tribute to the World Tree",
     "Trumpeting Carnosaur",
     "Vaultborn Tyrant"
    ],
@@ -18306,20 +17483,16 @@
     {
      "cards": [
       "Atzocan Seer",
-      "Crested Herdcaller",
       "Earthshaker Dreadmaw",
       "Etali, Primal Conqueror // Etali, Primal Sickness",
       "Etali, Primal Storm",
       "Ghalta the Unstoppable",
-      "Kogla and Yidaro",
       "Regisaur Alpha",
-      "Trumpeting Carnosaur",
-      "Zacama, Primal Calamity",
       "Gishath, Sun's Avatar"
      ],
      "tokens": [],
      "stocks": [],
-     "n": 11,
+     "n": 7,
      "by_turn_three": 1.0
     },
     {
@@ -18343,12 +17516,13 @@
     {
      "cards": [
       "Garruk's Uprising",
-      "Selvala, Heart of the Wilds"
+      "Selvala, Heart of the Wilds",
+      "Tribute to the World Tree"
      ],
      "tokens": [],
      "stocks": [],
-     "n": 2,
-     "by_turn_three": 0.174
+     "n": 3,
+     "by_turn_three": 0.251
     },
     {
      "cards": [],
@@ -18361,19 +17535,17 @@
     },
     {
      "cards": [
-      "Kogla and Yidaro",
       "Trumpeting Carnosaur"
      ],
      "tokens": [],
      "stocks": [],
-     "n": 2,
-     "by_turn_three": 0.174
+     "n": 1,
+     "by_turn_three": 0.091
     }
    ],
-   "starts": 11,
+   "starts": 7,
    "cards": [
     "Atzocan Seer",
-    "Crested Herdcaller",
     "Earthshaker Dreadmaw",
     "Etali, Primal Conqueror // Etali, Primal Sickness",
     "Etali, Primal Storm",
@@ -18381,12 +17553,11 @@
     "Ghalta and Mavren",
     "Ghalta the Unstoppable",
     "Gishath, Sun's Avatar",
-    "Kogla and Yidaro",
     "Regisaur Alpha",
     "Selvala, Heart of the Wilds",
+    "Tribute to the World Tree",
     "Trumpeting Carnosaur",
-    "Vaultborn Tyrant",
-    "Zacama, Primal Calamity"
+    "Vaultborn Tyrant"
    ],
    "bottleneck": {
     "position": 1,
@@ -18395,336 +17566,10 @@
      "Ghalta and Mavren"
     ]
    },
-   "availability_by_turn_three": 0.0003,
+   "availability_by_turn_three": 0.0002,
    "verified_by": [],
    "stamp": "◆",
-   "id": "L19"
-  },
-  {
-   "events": [
-    "ATTACK",
-    "ETB",
-    "ETB",
-    "HAND",
-    "COMBAT_DAMAGE"
-   ],
-   "terminal": "COMBAT_DAMAGE",
-   "from": "ignition",
-   "to": "ignition",
-   "via": [
-    "Garruk's Uprising",
-    "Ghalta and Mavren",
-    "Kogla and Yidaro",
-    "Selvala, Heart of the Wilds",
-    "Vaultborn Tyrant"
-   ],
-   "carries": "ATTACK › ETB › ETB › HAND › COMBAT_DAMAGE",
-   "hops": [
-    {
-     "cards": [
-      "Atzocan Seer",
-      "Crested Herdcaller",
-      "Earthshaker Dreadmaw",
-      "Etali, Primal Conqueror // Etali, Primal Sickness",
-      "Etali, Primal Storm",
-      "Ghalta the Unstoppable",
-      "Kogla and Yidaro",
-      "Regisaur Alpha",
-      "Trumpeting Carnosaur",
-      "Zacama, Primal Calamity",
-      "Gishath, Sun's Avatar"
-     ],
-     "tokens": [],
-     "stocks": [],
-     "n": 11,
-     "by_turn_three": 1.0
-    },
-    {
-     "cards": [
-      "Ghalta and Mavren"
-     ],
-     "tokens": [],
-     "stocks": [],
-     "n": 1,
-     "by_turn_three": 0.091
-    },
-    {
-     "cards": [
-      "Vaultborn Tyrant"
-     ],
-     "tokens": [],
-     "stocks": [],
-     "n": 1,
-     "by_turn_three": 0.091
-    },
-    {
-     "cards": [
-      "Garruk's Uprising",
-      "Selvala, Heart of the Wilds"
-     ],
-     "tokens": [],
-     "stocks": [],
-     "n": 2,
-     "by_turn_three": 0.174
-    },
-    {
-     "cards": [],
-     "tokens": [],
-     "stocks": [
-      "HAND"
-     ],
-     "n": 0,
-     "by_turn_three": 1.0
-    },
-    {
-     "cards": [
-      "Kogla and Yidaro"
-     ],
-     "tokens": [],
-     "stocks": [],
-     "n": 1,
-     "by_turn_three": 0.091
-    }
-   ],
-   "starts": 11,
-   "cards": [
-    "Atzocan Seer",
-    "Crested Herdcaller",
-    "Earthshaker Dreadmaw",
-    "Etali, Primal Conqueror // Etali, Primal Sickness",
-    "Etali, Primal Storm",
-    "Garruk's Uprising",
-    "Ghalta and Mavren",
-    "Ghalta the Unstoppable",
-    "Gishath, Sun's Avatar",
-    "Kogla and Yidaro",
-    "Regisaur Alpha",
-    "Selvala, Heart of the Wilds",
-    "Trumpeting Carnosaur",
-    "Vaultborn Tyrant",
-    "Zacama, Primal Calamity"
-   ],
-   "bottleneck": {
-    "position": 1,
-    "n": 1,
-    "cards": [
-     "Ghalta and Mavren"
-    ]
-   },
-   "availability_by_turn_three": 0.0001,
-   "verified_by": [],
-   "stamp": "◆",
-   "id": "L20"
-  },
-  {
-   "events": [
-    "DAMAGE",
-    "ETB",
-    "ETB",
-    "HAND",
-    "COMBAT_DAMAGE"
-   ],
-   "terminal": "COMBAT_DAMAGE",
-   "from": "ignition",
-   "to": "ignition",
-   "via": [
-    "Garruk's Uprising",
-    "Kogla and Yidaro",
-    "Quartzwood Crasher",
-    "Selvala, Heart of the Wilds",
-    "Vaultborn Tyrant"
-   ],
-   "carries": "DAMAGE › ETB › ETB › HAND › COMBAT_DAMAGE",
-   "hops": [
-    {
-     "cards": [
-      "Blasphemous Act",
-      "Boros Charm",
-      "Kogla and Yidaro",
-      "Trumpeting Carnosaur",
-      "Zacama, Primal Calamity"
-     ],
-     "tokens": [],
-     "stocks": [],
-     "n": 5,
-     "by_turn_three": 0.386
-    },
-    {
-     "cards": [
-      "Quartzwood Crasher"
-     ],
-     "tokens": [],
-     "stocks": [],
-     "n": 1,
-     "by_turn_three": 0.091
-    },
-    {
-     "cards": [
-      "Vaultborn Tyrant"
-     ],
-     "tokens": [],
-     "stocks": [],
-     "n": 1,
-     "by_turn_three": 0.091
-    },
-    {
-     "cards": [
-      "Garruk's Uprising",
-      "Selvala, Heart of the Wilds"
-     ],
-     "tokens": [],
-     "stocks": [],
-     "n": 2,
-     "by_turn_three": 0.174
-    },
-    {
-     "cards": [],
-     "tokens": [],
-     "stocks": [
-      "HAND"
-     ],
-     "n": 0,
-     "by_turn_three": 1.0
-    },
-    {
-     "cards": [
-      "Kogla and Yidaro"
-     ],
-     "tokens": [],
-     "stocks": [],
-     "n": 1,
-     "by_turn_three": 0.091
-    }
-   ],
-   "starts": 5,
-   "cards": [
-    "Blasphemous Act",
-    "Boros Charm",
-    "Garruk's Uprising",
-    "Kogla and Yidaro",
-    "Quartzwood Crasher",
-    "Selvala, Heart of the Wilds",
-    "Trumpeting Carnosaur",
-    "Vaultborn Tyrant",
-    "Zacama, Primal Calamity"
-   ],
-   "bottleneck": {
-    "position": 1,
-    "n": 1,
-    "cards": [
-     "Quartzwood Crasher"
-    ]
-   },
-   "availability_by_turn_three": 0.0001,
-   "verified_by": [],
-   "stamp": "◆",
-   "id": "L21"
-  },
-  {
-   "events": [
-    "DAMAGE",
-    "ETB",
-    "ETB",
-    "HAND",
-    "DAMAGE"
-   ],
-   "terminal": "DAMAGE",
-   "from": "ignition",
-   "to": "ignition",
-   "via": [
-    "Garruk's Uprising",
-    "Kogla and Yidaro",
-    "Quartzwood Crasher",
-    "Selvala, Heart of the Wilds",
-    "Trumpeting Carnosaur",
-    "Vaultborn Tyrant"
-   ],
-   "carries": "DAMAGE › ETB › ETB › HAND › DAMAGE",
-   "hops": [
-    {
-     "cards": [
-      "Blasphemous Act",
-      "Boros Charm",
-      "Kogla and Yidaro",
-      "Trumpeting Carnosaur",
-      "Zacama, Primal Calamity"
-     ],
-     "tokens": [],
-     "stocks": [],
-     "n": 5,
-     "by_turn_three": 0.386
-    },
-    {
-     "cards": [
-      "Quartzwood Crasher"
-     ],
-     "tokens": [],
-     "stocks": [],
-     "n": 1,
-     "by_turn_three": 0.091
-    },
-    {
-     "cards": [
-      "Vaultborn Tyrant"
-     ],
-     "tokens": [],
-     "stocks": [],
-     "n": 1,
-     "by_turn_three": 0.091
-    },
-    {
-     "cards": [
-      "Garruk's Uprising",
-      "Selvala, Heart of the Wilds"
-     ],
-     "tokens": [],
-     "stocks": [],
-     "n": 2,
-     "by_turn_three": 0.174
-    },
-    {
-     "cards": [],
-     "tokens": [],
-     "stocks": [
-      "HAND"
-     ],
-     "n": 0,
-     "by_turn_three": 1.0
-    },
-    {
-     "cards": [
-      "Kogla and Yidaro",
-      "Trumpeting Carnosaur"
-     ],
-     "tokens": [],
-     "stocks": [],
-     "n": 2,
-     "by_turn_three": 0.174
-    }
-   ],
-   "starts": 5,
-   "cards": [
-    "Blasphemous Act",
-    "Boros Charm",
-    "Garruk's Uprising",
-    "Kogla and Yidaro",
-    "Quartzwood Crasher",
-    "Selvala, Heart of the Wilds",
-    "Trumpeting Carnosaur",
-    "Vaultborn Tyrant",
-    "Zacama, Primal Calamity"
-   ],
-   "bottleneck": {
-    "position": 1,
-    "n": 1,
-    "cards": [
-     "Quartzwood Crasher"
-    ]
-   },
-   "availability_by_turn_three": 0.0001,
-   "verified_by": [],
-   "stamp": "◆",
-   "id": "L22"
+   "id": "L08"
   }
  ],
  "spof": [
@@ -18738,9 +17583,7 @@
    "kind": "single_consumer",
    "event": "COMBAT_DAMAGE",
    "severs": [
-    "L08",
-    "L10",
-    "L17"
+    "L05"
    ]
   }
  ],
@@ -18759,11 +17602,10 @@
    "Ghalta and Mavren",
    "Intrepid Paleontologist",
    "Itzquinth, Firstborn of Gishath",
-   "Kogla and Yidaro",
    "Regal Behemoth",
    "Roaming Throne",
-   "Rydia's Return",
-   "Tranquil Frillback"
+   "Tranquil Frillback",
+   "Tribute to the World Tree"
   ],
   "unmapped_forge_names": [
    "effect:BecomeMonarch",
@@ -18777,7 +17619,8 @@
    "Enlightened Tutor",
    "Path of Ancestry",
    "Tranquil Frillback",
-   "Urza's Incubator"
+   "Urza's Incubator",
+   "Utopia Sprawl"
   ]
  },
  "stamps": {
@@ -18800,52 +17643,47 @@
   }
  },
  "reading": {
-  "written_for": "e8891c143f64e3133aeefd6e2e46320f4823a0201a27aab4431dba5611387a74",
+  "written_for": "972a02d61994bf5b0f9e0592a145f7c97f8a646ab36c7b6e25da470df18a9fe1",
   "stale": false,
   "names_departed": [],
-  "thesis": "Eight mana buys one hasty, trampling swing: every point Gishath lands flips a card, every Dinosaur flipped arrives for free, and each arrival is now a card off The Great Henge and a dead artifact or enchantment off Aura Shards, while Chimil keeps discovering on the turns he cannot connect.",
+  "thesis": "Ramp to eight, swing once: every point Gishath lands flips a card, every Dinosaur flipped arrives free, and every arrival is a card (Tribute, the Henge) and a dead artifact or enchantment (Aura Shards), while Chimil and the upkeep engines keep paying on the turns he cannot connect.",
   "lines": [
    {
     "line": "ev:COMBAT_DAMAGE",
     "name": "THE CONNECT",
-    "note": "The deck's spine, and the record has no line for it. The component lists 27 producers and ONE consumer, Curious Altisaur, a producer in the opening seven at 0.89. The consumer that matters is Gishath himself: his script is read as COMBAT_DAMAGE(player) into DRAW and TUTOR, a fill of HAND, so the put onto the battlefield never becomes an ETB edge and no computed line runs connect, reveal, batch of arrivals. Hold this event in mind and read the 22 lines as what happens around it. No stack on this list resolves a connect (open_questions[0])."
+    "note": "This is the deck, and the record still has no line for it. The component lists 24 producers (a producer in the opening seven at 0.853, by turn three 0.918) and ONE consumer, Curious Altisaur. Gishath's own trigger is read off his own damage, so it makes no edge, and its reveal is read as DRAW and TUTOR into HAND, not a put onto the battlefield. So no computed line runs connect, reveal, batch of arrivals. Hold this event in mind and read the eight lines below as what happens around it. No stack on this list resolves a connect (open_questions[0], whose line is this event)."
    },
    {
     "line": "ev:ETB",
     "name": "THE ARRIVAL TAX",
-    "note": "What v1.3.0 built. 29 producers feed 5 computed consumers: Aura Shards, Garruk's Uprising, Pantlaza, Selvala, Vaultborn Tyrant; a consumer is in the opening seven at 0.312, a producer at 0.91. The Great Henge is a sixth by its oracle text (a nontoken creature you control enters: a counter and a card) but its trigger is filed as TOKEN(you), so the record does not count it here. A reveal is several entries at once, and by card text the consumers do not pay alike: Aura Shards triggers for each creature that enters, the Henge for each nontoken one; Garruk's Uprising and Vaultborn Tyrant only for power 4 or greater; Selvala only for a creature whose power is greater than every other creature's, which a Gishath already on the table usually denies; Pantlaza once a turn. Shards and the Henge are the two that scale with the size of the reveal, and both are v1.3.0 adds. How many triggers one connect makes is oracle reading until open_questions[0] resolves it. The consumer side is the thin side: the bodies are everywhere, the payoffs are six cards."
+    "note": "What v1.3.0 and v1.4.0 built. 26 producers feed 6 computed consumers: Aura Shards, Garruk's Uprising, Pantlaza, Selvala, Tribute to the World Tree and Vaultborn Tyrant. A producer is in the opening seven at 0.879; a consumer at 0.364, by turn three 0.444. The v1.4.0 add, Tribute, is the payoff that pays most alike across a reveal: by its text it draws for every creature you control that enters with power 3 or more, token or not. The Great Henge is a seventh by its text (a nontoken creature you control enters: a counter and a card), but its trigger is still filed as TOKEN(you), so the record leaves it out. Counted over the 24 Dinosaur creatures in the 99 a reveal can put onto the battlefield: Garruk's Uprising and Vaultborn Tyrant draw on the 18 with power 4 or more, Tribute on 20 (power 3 or more adds Bronzebeak Foragers and Tranquil Frillback), and Aura Shards and the Henge on every one. So five of the seven scale with the size of the reveal, the power-4 pair nearly as well as Tribute; Vaultborn is the card the Deck Context credits with game 004's card flow. The two that do not: Selvala pays only for a creature with the greatest power, which Gishath on the table usually denies, and Pantlaza once a turn. The bodies are everywhere; the payoffs are the thin side. Four of the seven cost three (Aura Shards, Garruk's Uprising, Tribute to the World Tree and Selvala), and three of those four are enchantments that survive a creature wipe."
    },
    {
-    "line": "L02",
-    "name": "TWO BODIES FOR ONE CARD",
-    "note": "TOKEN to COMBAT_DAMAGE, two starts: Crested Herdcaller and Regisaur Alpha, each a Dinosaur that enters with a 3/3 trampling Dinosaur token. The thin hop is the two cards themselves (P3 0.17). At a table each one is two entries for Aura Shards, but only the nontoken half draws off the Henge, and Herdcaller and both tokens are under the power-4 line of Uprising and Vaultborn. Alpha's haste (Palani's Hatcher carries the same static) is for Dinosaurs CAST before combat: a reveal resolves after attackers are declared, so what it drops swings next turn with or without haste."
-   },
-   {
-    "line": "L04",
+    "line": "L03",
     "name": "THE ATTACK THAT MAKES ITS OWN DINOSAUR",
-    "note": "ATTACK to TOKEN to COMBAT_DAMAGE through one card, Ghalta and Mavren (the thin hop, P3 0.09). The line's first hop is 11 cards the record places as ignition, not a count of attackers: ev:ATTACK has 0 deck producers and 44 class producers, and the card's text is 'whenever you attack', so any attack starts it. One mode makes a tapped and attacking X/X trampler, X the greatest power among the other attackers. With Gishath swinging that is a second large trampler in the same combat and one more creature entering for Aura Shards. Computed only; no stack."
+    "note": "ATTACK to TOKEN to COMBAT_DAMAGE through one card, Ghalta and Mavren (the thin hop, by turn three 0.091). The first hop is 7 cards the record places as starters; the real start is any attack, since ev:ATTACK has 0 deck producers and 42 class producers and the card says 'whenever you attack'. One mode makes a tapped and attacking X/X trampler, X the greatest power among the other attackers. Beside a swinging Gishath that is a second large trampler in the same combat, and one more arrival for Shards and Tribute. L06 and L08 are this line carried into the arrival payoffs. Computed only; no stack."
    },
    {
     "line": "ev:TURN_PHASE",
     "name": "THE ENGINE THAT NEEDS NO HIT",
-    "note": "Four consumers fed by the turn itself, one of them by turn three at 0.321: Chimil (your end step, discover 5), Bonehoard Dracosaur (your upkeep, the top two exiled to play that turn), Hulking Raptor ({G}{G} at the beginning of your first main phase) and Palani's Hatcher (at your combat, if you control an Egg, sacrifice one for a 3/3; it enters with two Eggs, so two conversions unless more Eggs arrive). This is what keeps the deck moving when Gishath is answered or blocked. The record stops at the word DISCOVER: Chimil's edges are the turn feeding it and one unproven CAST edge into Intrepid Paleontologist; it has no proven outbound edge and is in no line (see unseen)."
+    "note": "Four consumers fed by the turn itself, one of them by turn three at 0.321: Chimil (your end step, discover 5), Bonehoard Dracosaur (your upkeep, the top two exiled to play that turn), Hulking Raptor ({G}{G} at your first main phase) and Palani's Hatcher (at combat, sacrifice an Egg for a 3/3). This keeps the deck moving when Gishath is answered or blocked. The record stops at the word DISCOVER: Chimil has no outbound edge and is in no line (see unseen)."
    },
    {
     "line": "L01",
-    "name": "THE DISCARD ANSWERS (NOT A KILL)",
-    "note": "The record's top-ranked shape, HAND to DAMAGE, and it is removal: its terminal is Kogla and Yidaro's fight and Trumpeting Carnosaur's discard-for-3, both aimed at a creature. Fifteen cards 'start' it only because they put a card in hand. Do not read its rank as the deck's plan. The DAMAGE component is marked THIN with zero proven producers, and every line through Quartzwood Crasher on that event (L06, L09, L12, L15, L17, L18, L21, L22) rests on an unproven edge: Crasher triggers on trampling combat damage to a player, not on a Blasphemous Act or a fight."
+    "name": "THE DISCARD ANSWER (NOT A KILL)",
+    "note": "The record's top-ranked shape, HAND to DAMAGE, ends at Trumpeting Carnosaur's discard ability (3 damage to a creature or planeswalker). That is removal. Fourteen cards 'start' it only because they put a card in hand, and L04, L05 and L07 end in the same place. With Kogla and Yidaro and Quartzwood Crasher gone, every DAMAGE-terminal line now runs through this one card (bottleneck n 1, by turn three 0.091). Do not read its rank as the deck's plan. Itzquinth, the rule's only wincon, is a two-mana haste Dinosaur with a removal bite (override below)."
    }
   ],
   "stage_overrides": [
    {
     "card": "The Great Henge",
     "stage": "conversion",
-    "why": "filed as ignition because its trigger was read as TOKEN(you); by oracle it draws and adds a counter for each nontoken creature entering, the payoff the branch was built around"
+    "why": "filed as ignition because 'nothing in the deck starts it; it produces HAND and MANA'; nothing starts it because its trigger is read as TOKEN(you), where the text is 'a nontoken creature you control enters': a counter and a card for each, an arrival payoff"
    },
    {
     "card": "Ghalta the Unstoppable",
     "stage": "wincon",
-    "why": "the engineer's reading of the card text, not a measurement: the record sees a goldfish-read body and its static is unread. 'Other creatures you control have trample' makes it one of two team-trample sources with Garruk's Uprising, the closing piece and not a starter"
+    "why": "the engineer's reading of the card text, not a measurement: the record sees a body read by the goldfish ('nothing in the deck starts it; it produces COMBAT_DAMAGE and ETB'), and its static is unread. 'Other creatures you control have trample' makes it one of the two STATIC team-trample sources with Garruk's Uprising (Overwhelming Stampede is a third, for one turn): a closing piece, not a starter"
    },
    {
     "card": "Overwhelming Stampede",
@@ -18855,17 +17693,32 @@
    {
     "card": "Itzquinth, Firstborn of Gishath",
     "stage": "output",
-    "why": "placed as wincon for a variable DAMAGE amount, but that damage is a Dinosaur's power dealt to a creature: a two-mana haste Dinosaur with a removal bite"
+    "why": "placed as wincon for a variable DAMAGE amount, but that damage is a Dinosaur's power dealt to a creature, after paying {2}: a two-mana haste Dinosaur with a removal bite"
    },
    {
     "card": "Kessig Wolf Run",
     "stage": "ignition",
-    "why": "the engineer's reading of the card text: a land by rule, but +X/+0 and trample on Gishath raises the combat damage his reveal counts, when he is unblocked or tramples over. No stack resolves a connect (open_questions[0])"
+    "why": "the engineer's reading of the card text: a land by rule, but +X/+0 and trample on Gishath raise the combat damage his reveal counts. No stack resolves a connect (open_questions[0])"
    },
    {
     "card": "Sol Ring",
     "stage": "mana",
     "why": "unplaced (no rule matched: produces MANA); it is mana"
+   },
+   {
+    "card": "Utopia Sprawl",
+    "stage": "mana",
+    "why": "filed as conversion because it consumes a MANA event; it is one-mana ramp on a Forest, a v1.4.0 speed add"
+   },
+   {
+    "card": "Noxious Newt",
+    "stage": "mana",
+    "why": "filed under output as a body that attacks; a two-mana mana creature (a deathtouch blocker second), a v1.4.0 speed add"
+   },
+   {
+    "card": "Delighted Halfling",
+    "stage": "mana",
+    "why": "filed under output as a body that attacks; a one-mana mana creature whose coloured mana casts Gishath, a v1.4.0 speed add"
    },
    {
     "card": "Bloom Tender",
@@ -18875,12 +17728,12 @@
    {
     "card": "Faeburrow Elder",
     "stage": "mana",
-    "why": "filed under output for its static; it taps for one mana per colour among permanents, part of the climb"
+    "why": "filed under output as 'a body that attacks'; it taps for one mana per colour among permanents you control, part of the climb to eight"
    },
    {
     "card": "Drover of the Mighty",
     "stage": "mana",
-    "why": "filed under output for its static; a two-mana mana creature"
+    "why": "filed under output as 'a body that attacks'; a two-mana mana creature, part of the climb"
    },
    {
     "card": "Ixalli's Lorekeeper",
@@ -18890,7 +17743,7 @@
    {
     "card": "Otepec Huntmaster",
     "stage": "conversion",
-    "why": "filed under output; its static is the same COST_REDUCTION the record places in conversion for Knight of the Stampede and Urza's Incubator, and it has no MANA ability, so it belongs with them"
+    "why": "filed under output; its static is the same COST_REDUCTION the record places in conversion for Knight of the Stampede and Urza's Incubator"
    },
    {
     "card": "Atzocan Seer",
@@ -18900,17 +17753,17 @@
    {
     "card": "Nature's Lore",
     "stage": "mana",
-    "why": "filed as ignition because the land it fetches is an ETB; it is ramp"
+    "why": "filed as ignition because 'nothing in the deck starts it; it produces ETB and HAND' (the land it fetches is the ETB); it is ramp"
    },
    {
     "card": "Three Visits",
     "stage": "mana",
-    "why": "filed as ignition because the land it fetches is an ETB; it is ramp"
+    "why": "filed as ignition because 'nothing in the deck starts it; it produces ETB and HAND' (the land it fetches is the ETB); it is ramp"
    },
    {
     "card": "Skyshroud Claim",
     "stage": "mana",
-    "why": "filed as ignition because the lands it fetches are ETBs; it is ramp"
+    "why": "filed as ignition because 'nothing in the deck starts it; it produces ETB and HAND' (the lands it fetches is the ETB); it is ramp"
    },
    {
     "card": "Congregation at Dawn",
@@ -18920,45 +17773,45 @@
    {
     "card": "Blasphemous Act",
     "stage": "output",
-    "why": "filed as ignition for DAMAGE; with Temple Altisaur and Wrathful Raptors gone it starts nothing, it is a board wipe that also hits this deck's board"
+    "why": "filed as mana because it produces only DAMAGE; it is a board wipe, one-sided only when this deck's own board is empty"
    },
    {
     "card": "Path to Exile",
     "stage": "output",
-    "why": "filed as ignition because the opponent's basic is an ETB; it is spot removal, like Swords to Plowshares beside it in output"
+    "why": "filed as ignition because 'nothing in the deck starts it; it produces ETB and HAND' (the record reads the basic it fetches as yours, ETB→you); by its text the land goes to the exiled creature's controller, and the card is spot removal, like Swords to Plowshares beside it in output"
    },
    {
     "card": "Boros Charm",
     "stage": "protection",
-    "why": "the engineer's reading of the card text: filed as ignition for its 4 damage, but two of its three modes are permanents you control gain indestructible and target creature gains double strike; no log is cited for which mode the pilot holds it for"
+    "why": "the engineer's reading of the card text: filed under output for its 4 damage, but two of its three modes are indestructible for your permanents and double strike for one creature; no log is cited for which mode the pilot holds it for"
    },
    {
     "card": "Eerie Interlude",
     "stage": "protection",
-    "why": "filed as ignition because the return is an ETB; it is the blink that saves the board from a wipe, and the creatures re-enter for the arrival tax"
+    "why": "filed as ignition because the return is an ETB; it is the blink that saves the board from a wipe, and the creatures enter again for Shards and Tribute"
    }
   ],
   "path": [
    {
-    "step": "Climb to eight mana: a mana creature or a land spell in the first three turns, every turn",
+    "step": "Climb toward eight mana: a one- or two-mana creature, a land spell or Utopia Sprawl in the first two turns",
     "cards": [
      "Sol Ring",
-     "Bloom Tender",
-     "Nature's Lore"
+     "Utopia Sprawl",
+     "Delighted Halfling"
     ],
     "backups": [
+     "Noxious Newt",
+     "Nature's Lore",
+     "Bloom Tender",
      "Three Visits",
-     "Faeburrow Elder",
-     "Drover of the Mighty",
      "Ixalli's Lorekeeper",
-     "Intrepid Paleontologist",
-     "Atzocan Seer",
-     "Skyshroud Claim",
-     "Selvala, Heart of the Wilds"
+     "Drover of the Mighty",
+     "Faeburrow Elder",
+     "Skyshroud Claim"
     ]
    },
    {
-    "step": "Make the Dinosaurs cheaper or the lands bigger, so Gishath and his recast through tax come a turn early",
+    "step": "Make the Dinosaurs cheaper or the mana bigger, so Gishath, and his recast through tax, come a turn early",
     "cards": [
      "Knight of the Stampede",
      "Otepec Huntmaster",
@@ -18967,33 +17820,35 @@
     "backups": [
      "Mirari's Wake",
      "Hulking Raptor",
-     "Regal Behemoth"
+     "Regal Behemoth",
+     "Selvala, Heart of the Wilds"
     ]
    },
    {
-    "step": "Put a cheap arrival payoff on the table before Gishath: the three-mana enchantments fit under the climb",
+    "step": "Put a cheap arrival payoff on the table before Gishath: the three-mana enchantments fit under the climb and survive a wipe",
     "cards": [
+     "Tribute to the World Tree",
      "Aura Shards",
      "Garruk's Uprising"
     ],
     "backups": [
      "Roaming Throne",
-     "Pantlaza, Sun-Favored"
+     "Pantlaza, Sun-Favored",
+     "Enlightened Tutor"
     ]
    },
    {
-    "step": "Cast Gishath, then The Great Henge for what his power leaves of its cost (it costs less by the greatest power you control), then swing: haste and trample are his own, and each point of damage is one more card revealed",
+    "step": "Cast Gishath, then The Great Henge for what his power leaves of its cost, and swing: haste and trample are his own, each point of damage is one more card revealed",
     "cards": [
+     "Gishath, Sun's Avatar",
      "The Great Henge",
-     "Kessig Wolf Run",
-     "Berserkers' Onslaught"
+     "Kessig Wolf Run"
     ],
     "backups": [
      "Congregation at Dawn",
+     "Berserkers' Onslaught",
      "Regal Imperiosaur",
-     "Devil Dinosaur",
-     "Akroma's Will",
-     "Boros Charm"
+     "Devil Dinosaur"
     ]
    },
    {
@@ -19005,8 +17860,7 @@
     ],
     "backups": [
      "Boros Charm",
-     "Eerie Interlude",
-     "Devil Dinosaur"
+     "Eerie Interlude"
     ]
    },
    {
@@ -19028,34 +17882,44 @@
     ]
    },
    {
-    "step": "Close: give the whole board trample and swing everything",
+    "step": "Close: give the whole board trample and swing everything at everyone",
     "cards": [
      "Ghalta the Unstoppable",
      "Overwhelming Stampede",
-     "Garruk's Uprising"
+     "Ghalta and Mavren"
     ],
     "backups": [
-     "Ghalta and Mavren",
+     "Garruk's Uprising",
      "Berserkers' Onslaught",
-     "Quartzwood Crasher",
-     "Kessig Wolf Run",
      "Zacama, Primal Calamity"
     ]
    }
   ],
-  "keep": "Keep three or four lands that make green plus one piece of early ramp (a mana creature, Sol Ring or a land spell); a hand of big Dinosaurs with no ramp is a mulligan, because the commander is the engine and he costs eight.",
+  "keep": "Keep three or four lands that make green plus one piece of early ramp (a one- or two-mana creature, Utopia Sprawl with a Forest, Sol Ring or a land spell); big Dinosaurs with no ramp is a mulligan, because the commander is the engine and he costs eight.",
   "unseen": [
    {
-    "card": "Chimil, the Inner Sun",
-    "what": "DISCOVER is a name the parser reads and nothing consumes: five cards produce it (Chimil, Pantlaza, Trumpeting Carnosaur, Dinosaur Egg, Hidden Nursery) and it fills no stock and reaches no line, so the branch's headline add shows as two edges. In play it is a free spell of mana value 5 or less each end step, and its static makes spells uncounterable. It widens the thesis (an engine with no hit needed); the record cannot show it."
+    "card": "Gishath, Sun's Avatar",
+    "what": "the reveal is read as DRAW and TUTOR into HAND; the Dinosaurs go to the battlefield, not the hand, and his trigger is not a COMBAT_DAMAGE consumer edge. The thesis rests on an edge the graph does not hold."
    },
    {
     "card": "The Great Henge",
-    "what": "its trigger is filed as TOKEN(you) where the oracle says a NONTOKEN creature you control enters; it is absent from the ETB component's consumers and placed as ignition. This is the card that turns a reveal into a hand, so the record understates the conversion stage by its best member."
+    "what": "its trigger is filed as TOKEN(you) where the text says a NONTOKEN creature you control enters; it is absent from the ETB component's consumers and placed as ignition. The record understates the conversion stage by one of its best members."
    },
    {
-    "card": "Gishath, Sun's Avatar",
-    "what": "the reveal is read as DRAW and TUTOR into HAND; the Dinosaurs go to the battlefield, not the hand, and he is not listed among the COMBAT_DAMAGE consumers. The thesis rests on an edge the graph does not hold."
+    "card": "Tribute to the World Tree",
+    "what": "partial (loose:Branch): the record reads both branches, a draw and two counters, on every entry; by its text it is one or the other, by the creature's power. The ETB edge is right; the amounts are not. Against Henge's counter landing first, a 2-power creature may draw instead (open_questions[4])."
+   },
+   {
+    "card": "Chimil, the Inner Sun",
+    "what": "DISCOVER is a name the parser reads and nothing consumes: five cards produce it (Chimil, Pantlaza, Trumpeting Carnosaur, Dinosaur Egg, Hidden Nursery) and it reaches no line. In play it is a free spell of mana value 5 or less each end step, and its static makes your spells uncounterable. It widens the thesis (an engine with no hit needed); the record cannot show it."
+   },
+   {
+    "card": "Delighted Halfling",
+    "what": "read as two plain MANA abilities; by its text the coloured one only casts a legendary spell. In this list that is Gishath and eleven other legendary creatures, so it accelerates the commander, not the mana-value-one ramp beside it; its {C} mode is unrestricted."
+   },
+   {
+    "card": "Utopia Sprawl",
+    "what": "read correctly as a MANA trigger, but it is one of six AI:RemoveDeck cards (with Command Tower, Enlightened Tutor, Path of Ancestry, Tranquil Frillback and Urza's Incubator): a Forge seat never plays it. It needs a Forest: four basics and five Forest-typed duals (Canopy Vista, Cinder Glade, Jetmir's Garden, Stomping Ground, Temple Garden). This matters to a pod run and not to this reading."
    },
    {
     "card": "Ghalta the Unstoppable",
@@ -19063,35 +17927,19 @@
    },
    {
     "card": "Roaming Throne",
-    "what": "static:Panharmonicon is unmapped, so the record sees a pump static. Named Dinosaur it would make another Dinosaur's trigger trigger again; whether that includes Gishath's reveal is open_questions[1], and it would change which card is the best payoff."
-   },
-   {
-    "card": "Quartzwood Crasher",
-    "what": "its trigger is read as DAMAGE(player) and fed by unproven edges from Blasphemous Act, Boros Charm, Kogla and Yidaro, Trumpeting Carnosaur and Zacama. The oracle wants combat damage from creatures with trample; its real feed is the connect. Eight computed lines pass through this misreading."
-   },
-   {
-    "card": "Kogla and Yidaro",
-    "what": "partial (a modal ETB, loose:Charm): the fight is read as DAMAGE, the haste-and-trample mode as a self pump. The discard mode (destroy an artifact or enchantment, shuffle back, draw) is read. It sits on the thin hop of four lines, L01, L03, L05 and L07, as removal, not as a clock."
+    "what": "static:Panharmonicon is unmapped, so the record sees a pump static. With Dinosaur named it makes another Dinosaur's triggers trigger again; whether that includes Gishath's reveal is open_questions[1], and it would change which card is the best payoff."
    },
    {
     "card": "Etali, Primal Conqueror // Etali, Primal Sickness",
-    "what": "partial: effect:SetState (the transform) is unmapped and its free casts are an unproven CAST edge. Through a reveal it is a put, and the enters trigger still fires; cast or put, it is one more free spell a turn it arrives."
+    "what": "partial: effect:SetState (the transform) is unmapped and its free casts are an unproven CAST edge. Through a reveal it is a put, and the enters trigger still fires."
    },
    {
     "card": "Regal Behemoth",
-    "what": "effect:BecomeMonarch is unmapped, so its ETB produces nothing in the record; the monarch draw and the extra mana per land while monarch are both conditional on keeping the crown."
-   },
-   {
-    "card": "Akroma's Will",
-    "what": "partial with Boros Charm, Rydia's Return and Ghalta and Mavren (modal, loose:Charm): the modes are flattened into PUMP. Which mode is chosen is the whole card; none of it changes the thesis."
-   },
-   {
-    "card": "Tranquil Frillback",
-    "what": "partial (effect:ChangeZoneAll and two loose names) and one of five AI:RemoveDeck cards with Command Tower, Enlightened Tutor, Path of Ancestry and Urza's Incubator: a Forge seat never plays them, which matters to a pod run and not to this reading."
+    "what": "effect:BecomeMonarch is unmapped, so its ETB produces nothing; the monarch draw and the extra mana per land are both conditional on keeping the crown."
    },
    {
     "card": "Intrepid Paleontologist",
-    "what": "partial (loose:Effect): the permission to cast Dinosaurs from the cards it has exiled is unread, so its CAST trigger produces nothing. The record names it a cut_vertex single point of failure that severs no line; by text it is a mana creature first, graveyard hate second, and a slow way to recast a dead Dinosaur third. It does not change the thesis."
+    "what": "partial (loose:Effect): the permission to cast Dinosaurs from the cards it has exiled is unread, so its CAST trigger produces nothing. The record calls it a cut_vertex single point of failure that severs no line; by text it is a mana creature first, graveyard hate second. It does not change the thesis."
    },
    {
     "card": "Bonehoard Dracosaur",
@@ -19099,56 +17947,69 @@
    },
    {
     "card": "Bronzebeak Foragers",
-    "what": "partial, the one card carrying the unmapped effect:ChangeZone: the exile of one nonland permanent per opponent 'until this creature leaves the battlefield' is read as a plain LTB and REMOVAL at one target. It is the deck's widest single answer when a reveal drops it; removal, not a line."
+    "what": "partial, the one card carrying the unmapped effect:ChangeZone: the exile of one nonland permanent per opponent 'until this creature leaves the battlefield' is read as a plain LTB and REMOVAL at one target. It is removal, not a line."
+   },
+   {
+    "card": "Akroma's Will",
+    "what": "partial with Boros Charm and Ghalta and Mavren (modal, loose:Charm): the modes are flattened. Which mode is chosen is the whole card; none of it changes the thesis."
    },
    {
     "card": "Eerie Interlude",
-    "what": "partial (loose:DelayedTrigger): the return at the beginning of the next end step is the unread part, so the record's ETB edge from it is unproven. The protection override leans on exactly that return, by oracle text only; when the creatures come back they enter again for Aura Shards and the Henge."
+    "what": "partial (loose:DelayedTrigger): the return at the next end step is unread, so the record's ETB edge from it is unproven; the protection override leans on that return by text only."
    },
    {
     "card": "Itzquinth, Firstborn of Gishath",
-    "what": "partial (loose:ImmediateTrigger): the reflexive 'you may pay {2}; when you do' is unread, so the damage looks free and the rule filed the card as the wincon. The damage is a Dinosaur's power at another creature, and it costs two more mana; the output override rests on that text."
+    "what": "partial (loose:ImmediateTrigger): the reflexive 'you may pay {2}; when you do' is unread, so the damage looks free and the rule filed the card as the wincon."
+   },
+   {
+    "card": "Tranquil Frillback",
+    "what": "partial (effect:ChangeZoneAll, loose:Charm, loose:ImmediateTrigger), and an AI:RemoveDeck card: its graveyard-exile mode is unread. Removal and life, not a line."
    }
   ],
   "open_questions": [
    {
-    "question": "Resolve a connect on THIS 99: Gishath deals 7 with The Great Henge, Aura Shards, Garruk's Uprising and Pantlaza out, and the reveal holds only cards in the list (for example Regisaur Alpha, Vaultborn Tyrant, Crested Herdcaller, Earthshaker Dreadmaw). How many Henge draws, Shards triggers and Uprising draws, in what order, and does the Herdcaller and Alpha token draw nothing off the Henge?",
-    "settled_by": "resolve-stack",
-    "line": "ev:ETB",
-    "why_it_matters": "0 of 22 computed lines is stack-stamped. All five passing stacks name a card this list does not run: 001 Ripjaw Raptor, Ravenous Sailback, Cultivate; 002 Marauding Raptor, Polyraptor, Forerunner of the Empire; 003 Polyraptor, Forerunner; 004 Temple Altisaur, Wrathful Raptors, Ripjaw Raptor; 005 Temple Altisaur, Ripjaw Raptor, Polyraptor, Forerunner, Ranging Raptors, Trapjaw Tyrant. The deck's core flow is a scenario, not a fact."
-   },
-   {
-    "question": "With Roaming Throne named Dinosaur, does Gishath's combat-damage trigger trigger an additional time (two reveals off one hit), and how does Pantlaza's once-each-turn clause meet the extra trigger?",
+    "question": "Resolve a connect on THIS 99: Gishath deals 7 with The Great Henge, Tribute to the World Tree, Aura Shards and Garruk's Uprising out, and the reveal holds only cards in the list (for example Regisaur Alpha, Vaultborn Tyrant, Earthshaker Dreadmaw, Dinosaur Egg). How many Tribute, Henge, Shards and Uprising triggers, in what order, and does Alpha's token draw off Tribute but not the Henge?",
     "settled_by": "resolve-stack",
     "line": "ev:COMBAT_DAMAGE",
-    "why_it_matters": "If yes, Throne multiplies the ignition, not one payoff among six."
+    "why_it_matters": "0 of 8 computed lines is stack-stamped. The two stacks engine-facts counts (001 and 004) both hold cards this list no longer runs. The deck's core flow is a scenario, not a fact."
    },
    {
-    "question": "Berserkers' Onslaught (or Akroma's Will, or Boros Charm) on an attacking Gishath: two combat damage steps and two reveals? Do Dinosaurs dropped in the first-strike step (Devil Dinosaur, Regal Imperiosaur) raise the second hit, and do they attack?",
+    "question": "With Roaming Throne naming Dinosaur, does Gishath's combat-damage trigger trigger an additional time (two reveals off one hit), and how does Pantlaza's once-each-turn clause meet the extra trigger?",
+    "settled_by": "resolve-stack",
+    "line": "ev:COMBAT_DAMAGE",
+    "why_it_matters": "If yes, Throne multiplies the ignition, not one payoff among seven. The Deck Context cites a doubled reveal of 14 in game 004; no stack holds it."
+   },
+   {
+    "question": "Berserkers' Onslaught (or Akroma's Will, or Boros Charm) on an attacking Gishath: two combat damage steps and two reveals? Do Dinosaurs dropped in the first-strike step raise the second hit?",
     "settled_by": "resolve-stack",
     "line": "ev:COMBAT_DAMAGE",
     "why_it_matters": "Decides whether double strike belongs in the ignition or only in the alpha."
    },
    {
-    "question": "Chimil's end-step discover 5 into a Dinosaur: it is cast, not put. Confirm the entry pays Henge, Shards and Uprising at the end step, that Pantlaza's once-a-turn is spent if it already fired in combat, and what 'can't be countered' covers for a spell cast off discover.",
-    "settled_by": "resolve-stack",
-    "line": "ev:TURN_PHASE",
-    "why_it_matters": "It is the branch's second engine and the record stops at the word DISCOVER."
-   },
-   {
-    "question": "Teach the registry: (a) DISCOVER as a producer of CAST and of an entry or a card in hand; (b) The Great Henge's trigger as ETB of a nontoken creature you control, not TOKEN(you); (c) Gishath's reveal as a put onto the battlefield (ETB), with Gishath a COMBAT_DAMAGE consumer; (d) Quartzwood Crasher's filter as COMBAT_DAMAGE by a trampler, not DAMAGE; (e) static:Panharmonicon, effect:BecomeMonarch, effect:SetState; (f) a Forge-script reading for Ghalta the Unstoppable.",
-    "settled_by": "parser",
-    "why_it_matters": "(a) to (c) are the three edges the thesis stands on; (d) removes eight lines that rest on unproven edges and would put L01's removal shape below the real ones."
-   },
-   {
-    "question": "Does the goldfish read The Great Henge's draw per arriving creature, Chimil's end-step discover, and Ghalta the Unstoppable's team trample? goldfish_targets already lists the Henge in the payoff group; Chimil and Ghalta are in no group. Its _route_note still describes the one-sided wipe (stack 004, Blasphemous Act plus Temple Altisaur), a line this list no longer has.",
-    "settled_by": "goldfish",
-    "why_it_matters": "A card the model cannot read looks exactly like a card that does not help, and three of the branch's adds are of that kind. The note is a human's to repair."
-   },
-   {
-    "question": "engine-facts reports 4 verified pairings across 2 passing stacks (001 and 004, stamped on Gishath with Garruk's Uprising and Pantlaza, and with Blasphemous Act), while both boards hold departed cards and 004 is the Altisaur and Raptors wipe. Should a stack whose board names a card outside the list still stamp a pairing?",
+    "question": "engine-facts reports 4 verified pairings across 2 passing stacks (001: Gishath with Garruk's Uprising and Pantlaza; 004: Gishath with Blasphemous Act), while both boards hold departed cards and 004 is the Temple Altisaur and Wrathful Raptors wipe. Should a stack whose board names a card outside the list still stamp a pairing?",
     "settled_by": "diagnose",
-    "why_it_matters": "The two commands disagree in tone: the record stamps no line, engine-facts counts verified pairings. The disagreement is the finding."
+    "why_it_matters": "The record stamps no line; engine-facts counts verified pairings. The disagreement is the finding."
+   },
+   {
+    "question": "A 2-power creature enters with The Great Henge and Tribute to the World Tree both out: if the Henge's counter resolves first, does Tribute (power checked on resolution) draw instead of adding two counters?",
+    "settled_by": "resolve-stack",
+    "line": "ev:ETB",
+    "why_it_matters": "Decides whether the mana creatures are cards too once the Henge lands, and how the pilot should order the triggers."
+   },
+   {
+    "question": "Teach the registry: (a) DISCOVER as a producer of CAST and of an entry or a card in hand; (b) The Great Henge's trigger as ETB of a nontoken creature you control, not TOKEN(you); (c) Gishath's reveal as a put onto the battlefield (ETB); (d) a Branch effect as either-or by condition (Tribute); (e) Delighted Halfling's spend restriction; (f) static:Panharmonicon, effect:BecomeMonarch, effect:SetState, effect:ChangeZone; (g) a Forge-script reading for Ghalta the Unstoppable.",
+    "settled_by": "parser",
+    "why_it_matters": "(a) to (c) are the three edges the thesis stands on; with them the top-ranked lines would be connect and arrival, not the Carnosaur's discard."
+   },
+   {
+    "question": "Does the goldfish read Tribute to the World Tree's draw per arriving creature of power 3 or more, The Great Henge's draw per nontoken arrival, Chimil's end-step discover, and Ghalta the Unstoppable's team trample? The v1.4.0 merge put Tribute in the payoff group; check that Chimil and Ghalta are declared anywhere. proposed_goldfish_edits[0] is the one concrete change: split the Gishath connection kit by job.",
+    "settled_by": "goldfish",
+    "why_it_matters": "A card the model cannot read looks exactly like a card that does not help."
+   },
+   {
+    "question": "The reading's v1_stages, unmatched_v1_lines and v1_map_disagreements keys are the FROZEN v1 migration record, written for an older list (they name Arcane Signet, Hunting Velociraptor, Sunfrill Imitator, Pugnacious Hammerskull, Worldly Tutor, Quartzwood Crasher, Wrathful Raptors, Thrashing Brontodon, Temple Altisaur and Rydia's Return, none in the 99, and say 'the 99 holds 28 Dinosaurs' where cards.json gives 24). They are kept on purpose because old debriefs name v1 stages and validate-debrief reads them from here; this reading does not rely on them, and they are NOT current evidence. Should validate_rating stop accepting a quote from reading.v1_stages as engine evidence (it accepts one today, validate_rating.py:127), and should the page or engine-facts label the v1 keys as history for another list?",
+    "settled_by": "diagnose",
+    "why_it_matters": "The critic's round-1 finding 1: a rater could quote a v1.2.0 figure against this list and pass. The fix is a gate on the reader, not deleting the record, and names_departed stays the list of cards THIS reading names that have left (none)."
    }
   ],
   "decided_by": [
@@ -19156,107 +18017,41 @@
   ],
   "critic": {
    "verdict": "pass",
-   "iterations": 2,
+   "iterations": 3,
    "findings": [
     {
      "status": "supported",
-     "where": "reading.thesis",
-     "claim": "the connect, the free arrivals, Henge and Shards per arrival, Chimil on the off turns",
-     "evidence": "Unchanged and still an oracle reading the record cannot show; lines[0] and unseen (Gishath, Henge, Chimil) say so in terms. components[ev:COMBAT_DAMAGE].consumers == ['Curious Altisaur']; Henge trigger TOKEN(you); DISCOVER on no edge."
+     "where": "reading.lines[1] (ev:ETB), the round-2 miscount",
+     "claim": "'Four of the seven cost three (Aura Shards, Garruk's Uprising, Tribute to the World Tree and Selvala), and three of those four are enchantments that survive a creature wipe.'",
+     "evidence": "cards.json gives Aura Shards {1}{G}{W}, Garruk's Uprising {2}{G}, Tribute to the World Tree {G}{G}{G} and Selvala {1}{G}{G}, each cmc 3.0. The other three are Pantlaza {2}{R}{G}{W} at 5, Vaultborn Tyrant at 7 and The Great Henge at 9. Shards, Uprising and Tribute are typed Enchantment and Selvala is a creature, so the sentence is exact. 'The seven' are the six components[ev:ETB].consumers plus the Henge, the same set the note counts earlier."
     },
     {
      "status": "supported",
-     "where": "reading.lines[1] (ev:ETB) — round-1 over-claim RESOLVED",
-     "claim": "'by card text the consumers do not pay alike ... Shards and the Henge are the two that scale with the size of the reveal, and both are v1.3.0 adds ... oracle reading until open_questions[0]'",
-     "evidence": "Each condition matches cards.json (Uprising and Vaultborn 'power 4 or greater', Selvala 'greater than each other creature's power', Pantlaza 'only once each turn', Henge 'nontoken'). Aura Shards and The Great Henge are both '+' lines in commit 234764d5's decklist diff. Counts 29 / 5 / 0.312 / 0.911 match components[ev:ETB]. Labelled as unresolved by a stack."
+     "where": "everything outside reading.lines[1]",
+     "claim": "nothing else moved",
+     "evidence": "The thesis, lines[0] and [2] to [4], the 23 stage_overrides, the 7-step path, keep, the 17 unseen entries, the 8 open_questions (cross-references re-checked in round 2), names_departed [] and written_for 972a02d61994 with stale false all match the round-2 text I reviewed. validate-engine passes. One note: reading.proposed_goldfish_edits (one entry) was not in the round-1 reading. I cannot tell from here whether it came in round 2 or 3, so I checked it on its merits. Its seven kit members match goldfish_targets.json's 'The Gishath connection kit' any_of exactly. 'Knight of the Stampede, which the cost-reducer group already holds' is true, and Otepec Huntmaster is in that group too, which the edit leaves unsaid. Otepec's tap does give a Dinosaur haste. The edit is a proposal settled_by goldfish and asserts no measurement. It also gives the frozen v1_map_disagreements' 'proposed_goldfish_edits[0]' a real target again."
     },
     {
      "status": "supported",
-     "where": "reading.lines[2] (L02) — round-1 contradiction RESOLVED",
-     "claim": "'Alpha's haste (Palani's Hatcher carries the same static) is for Dinosaurs CAST before combat ... what it drops swings next turn'; Herdcaller and both tokens under the power-4 line",
-     "evidence": "Crested Herdcaller power 3, both tokens 3/3 (token:g_3_3_dinosaur_trample); starts 2, availability_by_turn_three 0.1744."
-    },
-    {
-     "status": "supported",
-     "where": "reading.lines[3] (L04) — round-1 mis-citation RESOLVED",
-     "claim": "'11 cards the record places as ignition, not a count of attackers: ev:ATTACK has 0 deck producers and 44 class producers ... any attack starts it'",
-     "evidence": "L04 hop 0 n 11; components[ev:ATTACK] producers [] and class_producers 44; oracle 'Whenever you attack'. Ends 'Computed only; no stack'."
-    },
-    {
-     "status": "supported",
-     "where": "reading.lines[4] (ev:TURN_PHASE) — round-1 contradiction RESOLVED",
-     "claim": "first main phase; two Eggs, two conversions; Chimil has the turn feeding it and one unproven CAST edge, no proven outbound edge, in no line",
-     "evidence": "cards.json oracle for Hulking Raptor, Palani's Hatcher, Bonehoard Dracosaur; graph.edges holds exactly TURN -> Chimil (proven) and Chimil -> Intrepid Paleontologist CAST (proven false); no line's cards hold Chimil; consumers.by_turn_three 0.321."
-    },
-    {
-     "status": "supported",
-     "where": "reading.lines[0], lines[5]",
-     "claim": "unchanged from round 1",
-     "evidence": "27 producers / 1 consumer / 0.891; L01 starts 15; DAMAGE thin, 0 proven producers; the eight Crasher lines are exactly L06, L09, L12, L15, L17, L18, L21, L22."
-    },
-    {
-     "status": "supported",
-     "where": "reading.stage_overrides (Otepec Huntmaster -> conversion) — round-1 finding RESOLVED by regrounding",
-     "claim": "'the same COST_REDUCTION the record places in conversion for Knight of the Stampede and Urza's Incubator, and it has no MANA ability'",
-     "evidence": "--abilities: Otepec 'static scales COST_REDUCTION', 'TAP -> PUMP'; Knight and Incubator are stage conversion in the record. The override now cites the record against the rule 'a body that attacks'."
-    },
-    {
-     "status": "supported",
-     "where": "reading.stage_overrides (Ghalta the Unstoppable, Kessig Wolf Run, Boros Charm) — round-1 finding RESOLVED",
-     "claim": "each now opens 'the engineer's reading of the card text', with its limit stated",
-     "evidence": "Ghalta: 'one of two team-trample sources with Garruk's Uprising', static unread. Wolf Run: 'when he is unblocked or tramples over. No stack resolves a connect'. Boros Charm: two of three modes quoted correctly, 'no log is cited'. Taste labelled as taste is allowed."
-    },
-    {
-     "status": "supported",
-     "where": "reading.stage_overrides (the other sixteen)",
-     "claim": "unchanged",
-     "evidence": "As round 1: each beats placed[card].why with an ability or an oracle line the record holds."
-    },
-    {
-     "status": "supported",
-     "where": "reading.unseen — round-1 gap RESOLVED",
-     "claim": "all 14 coverage.partial cards and all 5 unmapped_forge_names are accounted for",
-     "evidence": "Re-run mechanically: no partial card and no unmapped name is absent from unseen. The five new entries match --abilities (Bonehoard 'DRAW, TUTOR, ETB, TOKEN, TREASURE' on every trigger; Paleontologist 'CAST -> —', spof severs []; Foragers the only card with 'unmapped: effect:ChangeZone'; Eerie Interlude in ev:ETB unproven_producers; Itzquinth loose:ImmediateTrigger). Kogla count is now four lines, matching bottleneck.cards of L01, L03, L05, L07."
-    },
-    {
-     "status": "over-claimed",
-     "where": "reading.unseen (Bronzebeak Foragers)",
-     "claim": "'It is the deck's widest single answer when a reveal drops it'",
-     "evidence": "An unenumerated superlative. Blasphemous Act in the same 99 deals 13 to each creature, which is wider on any measure but permanent type; Foragers is up to one nonland permanent per opponent. Re-scope to 'the widest answer a reveal can deliver' or 'one permanent per opponent, any nonland type'. Minor: it is in no line note, no figure and no override, and does not move the verdict."
-    },
-    {
-     "status": "supported",
-     "where": "reading.path — round-1 findings RESOLVED",
-     "claim": "Henge now follows Gishath (step 4, 'for what his power leaves of its cost'); step 3 is the two three-mana enchantments; Altisaur, Chimil and Cavern are out of the wrong steps; Etali, Primal Storm and Garruk's Uprising are top picks",
-     "evidence": "Henge {7}{G}{G} less greatest power, Gishath 7/6, so {G}{G} after him; Aura Shards {1}{G}{W}, Uprising {2}{G}; Primal Storm 'trigger ATTACK'; Uprising 'Creatures you control have trample'. Every path card is in the 99; validate-engine passes. Note for the pilot, not a finding: step 4 as written is ten mana in one turn (8 + 2) before any Wolf Run X."
-    },
-    {
-     "status": "supported",
-     "where": "reading.keep",
-     "claim": "three or four green lands plus one early ramp piece",
-     "evidence": "Checkable on seven cards; follows from path[0]; Gishath is {5}{R}{G}{W}."
-    },
-    {
-     "status": "supported",
-     "where": "reading.open_questions[0], [5], [6]",
-     "claim": "unchanged",
-     "evidence": "0 of 22 verified_by; every stack scenario names a card outside the 99; stamps.stacks and engine-facts '4 across 2' as quoted; _route_note still cites stack 004."
-    },
-    {
-     "status": "supported",
-     "where": "reading.names_departed / v1_* blocks — round-1 finding SET ASIDE on the coordinator's instruction",
-     "claim": "the carried v1_stages, v1_map_disagreements and unmatched_v1_lines are the migration record, left untouched",
-     "evidence": "Not counted against the engineer. The mechanical gap stands for whoever owns the gate: migrate_reading computes names_departed from stage_overrides and v1_via only, so eight departed cards listed as v1_stages members never reach it."
+     "where": "carried from round 2",
+     "claim": "round-1 findings 1 to 5 are resolved or fairly rebutted",
+     "evidence": "Round 2 covered these. Finding 1 was rebutted with open_questions[7]: the v1 keys are frozen history and the rater gate goes to diagnose. Finding 2 was fixed by reordering open_questions. Findings 3 to 5 were re-scoped to enumerated counts and exact placed[].why quotes."
     }
    ],
    "blind_spots": [
-    "No stack on this 99 resolves a connect, a Henge/Shards batch, a Chimil discover, double strike on Gishath or a Roaming Throne second trigger; the reading now labels each as oracle reading and routes it to open_questions 0-3. The pass is for an honest reading over a record that shows none of it, not for the flow.",
-    "The record cannot show the thesis (three missing edges, open_questions[4] a-c); the critic could only check that the reading says so.",
-    "Path 'best' is judged on oracle text and trigger kinds; no instrument ranks these cards and the goldfish cannot read Chimil, the Henge's per-arrival draw or Ghalta's team trample.",
-    "Modal cards are flattened to PUMP in the record; which mode a pilot picks is not checkable from it.",
-    "The v1_* blocks inside `reading` describe v1.2.0 and name eight departed cards as members; whether any page renders them was not checked."
+    "validate_rating.py:127 still accepts a quote from reading.v1_stages as engine evidence, so a v1.2.0 figure such as 'the 99 holds 28 Dinosaurs' can pass a rating on this list. open_questions[7] routes this to diagnose. MECHANICALLY CHECKABLE: refuse a rating quote drawn from v1_* when reading.written_for is the current sha.",
+    "Land-search spells (Nature's Lore, Three Visits, Skyshroud Claim, Path to Exile, Huatli) start L04 and L07 as ETB producers, but every ETB consumer in the list fires only on a creature. This is a parser gap that inflates those lines' starts.",
+    "No stack on this 99 resolves a connect, so the payoff ranking in lines[1] is text over oracle wording until open_questions[0] is resolved."
    ]
   },
+  "proposed_goldfish_edits": [
+   {
+    "target": "The Gishath connection kit (haste or evasion for the 7/6)",
+    "edit": "split the kit's seven members by job: haste for OTHER Dinosaurs (Palani's Hatcher, Regisaur Alpha), cost reduction (Knight of the Stampede, which the cost-reducer group already holds, and Otepec Huntmaster, whose tap also gives one Dinosaur haste), and a bigger or wider hit for Gishath (Berserkers' Onslaught, Kessig Wolf Run, Overwhelming Stampede). Gishath already has haste and trample, so the label's 'haste for the 7/6' describes none of them",
+    "settled_by": "goldfish",
+    "why": "engine-facts places the kit's 7 cards in 4 map cities because it mixes three jobs; a human applies it, goldfish_targets.json is not this agent's to edit"
+   }
+  ],
   "unmatched_v1_lines": [
    {
     "from": "conversion",
