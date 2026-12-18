@@ -328,7 +328,8 @@ and when held up (all the deck's mana, the turn's mana a pilot would hold back n
 Unanswered is the floor and held up the ceiling. An answer is an instant or flash spell
 (`goldfish_profiles.answer_profile`, corpus sweep 2026-12-13: 319 board answers, 64 one-target
 answers): creatures or permanents made indestructible, phased out, or the spell countered answer
-both; hexproof, indestructible, shroud or protection on one target, or the spell redirected,
+both, and since 2026-12-17 (Meren's Q102) so does "regenerate each creature you control" (Golgari
+Charm, Wail of the Nim, Wrap in Vigor; a floor's worth of the same: a destroy wipe); hexproof, indestructible, shroud or protection on one target, or the spell redirected,
 answer a removal. The answer is spent and the hit is not dealt again. Battlefield answers
 (Selfless Spirit, Swiftfoot Boots, Lightning Greaves) are not read.
 

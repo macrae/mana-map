@@ -486,11 +486,11 @@ def test_a_blocker_that_never_comes_changes_no_game():
 SHIELD = "Permanents you control gain hexproof and indestructible until end of turn."
 
 
-def _shielded_games(hits):
+def _shielded_games(hits, shield=SHIELD):
     """The 3/3 commander, and an instant that protects the board in hand from the start."""
     doc = {"cards": [dict(_c("Boss", "", 2, "Legendary Creature — Shark"),
                           power="3", toughness="3", is_commander=True),
-                     _c("Shield", SHIELD, 2, "Instant", quantity=40),
+                     _c("Shield", shield, 2, "Instant", quantity=40),
                      _c("Wastes", "({T}: Add {C}.)", 0, "Basic Land", quantity=59)]}
     flags = {"model_combat": True, "model_draw": True, "model_discard": True, "targets": []}
     return goldfish.run("x", iterations=40, seed=3, quiet=True, _band=False, doc=doc,
@@ -515,6 +515,16 @@ def test_an_answer_in_hand_stops_the_hit_and_is_spent(kind):
         assert sum(a["total_damage_by_turn"]) > sum(b["total_damage_by_turn"])
         assert a["total_damage_by_turn"] == c["total_damage_by_turn"]
     assert checked >= 20
+
+
+def test_a_team_regeneration_answers_the_wipe():
+    """Golgari Charm's third mode (2026-12-17, Meren's Q102: it was never cast against the
+    wipe). PROVED RED by dropping the regeneration branch from `_ANSWER_BOARD_RE`: no game
+    is answered."""
+    charm = ("Choose one —\n• All creatures get -1/-1 until end of turn.\n• Destroy target "
+             "enchantment.\n• Regenerate each creature you control.")
+    answered = _shielded_games([{"kind": "wipe", "turn": 4, "answered": "left"}], shield=charm)
+    assert sum(g["stress_answered_by"] == "Shield" for g in answered) >= 20
 
 
 def test_an_answered_hit_on_a_list_with_no_answer_says_why():

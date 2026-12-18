@@ -7308,7 +7308,11 @@ def devotion_of(pips_lists, colours):
 _ANSWER_BOARD_RE = re.compile(
     r"(?<!target )\b(?:creatures|permanents|nonland permanents) you control (?:gain|have)\b[^.]*?\bindestructible\b"
     r"|\b(?:all|any number of (?:other )?target) (?:nonland |other )?(?:permanents|creatures) you control phase out\b"
-    r"|\bcounter target (?:spell|noncreature spell|instant or sorcery spell|sorcery spell)\b", re.I)
+    r"|\bcounter target (?:spell|noncreature spell|instant or sorcery spell|sorcery spell)\b"
+    # A TEAM REGENERATION beats a destroy wipe as indestructible does (2026-12-17, Meren's
+    # Q102: Golgari Charm was never cast against the wipe). Corpus: Golgari Charm, Wail of the
+    # Nim, Wrap in Vigor; Loxodon Hierarch is a creature without flash, so not an answer here.
+    r"|\bregenerate (?:each|all) creatures? you control\b", re.I)
 #: ONE PERMANENT: hexproof, indestructible, shroud or protection on one target or the team,
 #: a phase-out of one target, or the removal redirected.
 _ANSWER_TARGET_RE = re.compile(
