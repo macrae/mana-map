@@ -196,11 +196,13 @@ def test_only_a_sleeved_deck_is_built_automatically():
     on every live deck (see
     `test_the_sweep_refreshes_every_live_deck_that_already_has_the_artifact`).
 
-    What this test still guards is the CREATION half, and it is guarded here by
-    construction: no bench deck holds a `diagnostic.json`, and `bootstrappable`
-    requires `is_pinned`, so neither route can put one there. If a pilot asks for
-    one by hand the deck joins the refresh set, which is correct — the pilot
-    decided the list deserved a tracked figure, and this tool does not.
+    What this test still guards is the CREATION half: a bench deck WITHOUT a
+    `diagnostic.json` is never planned one, because `bootstrappable` requires
+    `is_pinned`. If a pilot asks for one by hand the deck joins the refresh set,
+    which is correct — the pilot decided the list deserved a tracked figure, and
+    this tool does not. Glarb's (2026-12-17, written on the pilot's word when its
+    profile was locked) is that case, so a bench deck that already holds one is
+    out of this test and in the sweep test's.
     """
     from manamap.config import DECKS_DIR
     from manamap.pilot import regen
@@ -210,7 +212,7 @@ def test_only_a_sleeved_deck_is_built_automatically():
     for deck in sorted(DECKS_DIR.iterdir()):
         if not deck.is_dir() or regen.is_retired(deck.name):
             continue
-        if regen.is_pinned(deck.name):
+        if regen.is_pinned(deck.name) or (deck / "diagnostic.json").exists():
             continue
         bench += 1
         assert deck.name not in planned, (

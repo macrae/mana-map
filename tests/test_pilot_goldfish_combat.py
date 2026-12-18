@@ -206,8 +206,10 @@ def test_the_opted_in_set_is_named_not_counted():
         if any(v for k, v in declared.items() if k.startswith("model_")):
             opted.append(slug)
     # keen-engineering 2026-10-19: the Foundations precon's first declaration,
-    # measured from scratch (no earlier baseline to move).
-    assert sorted(opted) == ["edgar-vampires", "gishath", "goblin-storm", "heliod",
+    # measured from scratch (no earlier baseline to move). glarb 2026-12-17: model_lands
+    # (the channel built for it), model_combat and model_draw, declared with its locked
+    # profile and re-read on them (a brewing deck; its first figures were on these).
+    assert sorted(opted) == ["edgar-vampires", "gishath", "glarb", "goblin-storm", "heliod",
                              "keen-engineering", "meren-recursion", "sharknado",
                              "ur-dragon"], (
         f"the opted-in set changed to {sorted(opted)}. Add a deck here only with "
