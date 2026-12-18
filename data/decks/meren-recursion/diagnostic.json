@@ -8,7 +8,7 @@
   "max_turn": 10
  },
  "decklist_sha256": "05039039e243b9fe608d68076c2b46568d894c0927d312449c9ccf6a43cf602d",
- "model_version": "d24d4a0dd03b",
+ "model_version": "ff3263df4ebc",
  "stall": {
   "by_turn": {
    "1": {
@@ -3256,6 +3256,19 @@
    }
   },
   "basis": "the share of games that had cleared the condition by the END of that turn of ours; no opponent, no blocker, no removal"
+ },
+ "signs": {
+  "experience 2+ by T5": {
+   "rate": 0.4237,
+   "ci95": [
+    0.414,
+    0.4334
+   ],
+   "n": 10000,
+   "conditions": [
+    "experience 2+ on T5"
+   ]
+  }
  },
  "output": {
   "hoard_by_turn": {
