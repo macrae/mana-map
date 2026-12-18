@@ -1,0 +1,131 @@
+{
+  "id": "002",
+  "slug": "glarb",
+  "branch": null,
+  "question": "Rampant Growth into Glarb: one more two-mana ramp spell for the fifth land on turn four — and which card comes out for it?",
+  "opened": "2026-12-18",
+  "decided_at": null,
+  "cards": [
+    "Rampant Growth"
+  ],
+  "swap": {
+    "out": null,
+    "in": "Rampant Growth"
+  },
+  "contributions": [],
+  "call": {
+    "decision": "open",
+    "decided_by": [],
+    "pilot_words": "",
+    "reading": ""
+  },
+  "slug_name": "rampant-growth-into-glarb-one-more-two-mana-ramp",
+  "lane": {
+    "lane": "judgment",
+    "size": "small",
+    "reason": "one card for one card: the judge's rules of thumb decide it, no simulation (a single swap is below what the goldfish reads reliably)",
+    "blind": []
+  },
+  "facts": [
+    {
+      "id": "S-c1f5fe0c-01",
+      "kind": "record",
+      "text": "no games logged",
+      "tier": "data",
+      "source": "log.jsonl"
+    },
+    {
+      "id": "S-c1f5fe0c-02",
+      "kind": "oracle",
+      "text": "Sorcery · {1}{G} — Search your library for a basic land card, put that card onto the battlefield tapped, then shuffle.",
+      "tier": "data",
+      "source": "cards.csv",
+      "card": "Rampant Growth"
+    },
+    {
+      "id": "S-c1f5fe0c-03",
+      "kind": "neighbours",
+      "text": "nearest in-deck by function: Farseek (0.98), Nature's Lore (0.98), Three Visits (0.97)",
+      "tier": "data",
+      "source": "similar-cards (embeddings_ability.npy, within the deck)",
+      "card": "Rampant Growth",
+      "neighbours": [
+        {
+          "name": "Farseek",
+          "score": 0.9778
+        },
+        {
+          "name": "Nature's Lore",
+          "score": 0.9769
+        },
+        {
+          "name": "Three Visits",
+          "score": 0.975
+        }
+      ]
+    },
+    {
+      "id": "S-c1f5fe0c-04",
+      "kind": "coverage",
+      "text": "goldfish: seen",
+      "tier": "data",
+      "source": "model_coverage.card_state",
+      "card": "Rampant Growth",
+      "state": "seen",
+      "channels": [
+        "mana"
+      ]
+    },
+    {
+      "id": "S-c1f5fe0c-05",
+      "kind": "lane",
+      "text": "lane judgment (small, 1 in / 0 out): one card for one card: the judge's rules of thumb decide it, no simulation (a single swap is below what the goldfish reads reliably)",
+      "tier": "data",
+      "source": "lane.assess",
+      "lane": "judgment",
+      "size": "small",
+      "figure": {
+        "the deck's own gate": 2088,
+        "route set up: landfall army": null,
+        "route set up: the big turn": 3543,
+        "cards gained by T8": 3141,
+        "sign: army by T5": 2385
+      }
+    }
+  ],
+  "goldfish_coverage": {
+    "named": 1,
+    "seen": [
+      "Rampant Growth"
+    ],
+    "partial": [],
+    "dark": [],
+    "invisible": [],
+    "unknown": [],
+    "share": 1.0
+  },
+  "absent": [
+    {
+      "card": "Rampant Growth",
+      "source": "log.jsonl",
+      "why": "no games logged"
+    },
+    {
+      "card": "Rampant Growth",
+      "source": "engine.json",
+      "why": "no engine model"
+    },
+    {
+      "card": "Rampant Growth",
+      "source": "deck_recon.json",
+      "why": "no dated recon"
+    }
+  ],
+  "decklist_sha256": "d1cce508497859302cee78a96a9152a08feaf33448c8541935e725c126c29880",
+  "base_decklist_sha256": null,
+  "_meta": {
+    "v": 1,
+    "built_at": "2026-12-18T13:12:05-08:00",
+    "facts": 5
+  }
+}

@@ -202,6 +202,7 @@ Not yet played. The build plan's engines are candidates until a stack scenario p
 ## Studies
 
 <!-- ctx:gen studies -->
+- **002 open** (—) — Rampant Growth into Glarb: one more two-mana ramp spell for the fifth land on turn four — and which card comes out for it? · open · goldfish saw 1/1 named cards
 - **001 approve** (pilot, queue) — Q077: Conduit of Worlds's static (play lands from the graveyard) duplicates Crucible of Worlds and Ramunap Excavator, so it earns its slot o · 2026-12-16 · goldfish saw 1/2 named cards · “swap Conduit of Worlds for Prismatic Undercurrents”
 <!-- /ctx:gen studies -->
 
