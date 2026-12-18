@@ -122,15 +122,29 @@ def _check_citation(c, where, slug, errors, strategy_sections, skeleton_names):
         # v2 (2026-11-22): the computed stages carry the cards and a computed
         # `what_it_does`; the engineer's words — the thesis and the v1 stage prose
         # a rater quoted — live under `reading`. A quote may come from either.
-        reading = (eng.get("reading") or {}) if (eng.get("_meta") or {}).get("v") == 2 else eng
+        v2 = (eng.get("_meta") or {}).get("v") == 2
+        reading = (eng.get("reading") or {}) if v2 else eng
         rows = {s.get("stage"): s for s in eng.get("stages") or []}
-        v1_rows = {s.get("stage"): s for s in reading.get("v1_stages") or []}
+        # THE V1 RECORD IS HISTORY, NOT EVIDENCE (2026-12-18). `reading.v1_stages` is
+        # the frozen placement of the list the v1 model was written for, kept for the
+        # debriefs that name it; gishath's named ten departed cards and "28 Dinosaurs"
+        # (24 now) while the reading over it read current. Nor is a reading written
+        # for an older list: a rating describes THIS list.
+        v1_rows = {s.get("stage") for s in reading.get("v1_stages") or []} if v2 else set()
+        if v2 and reading.get("stale"):
+            errors.append(f"{where}: cites engine.json's reading, which was written for an older "
+                          f"list — re-run /engine-reading first")
+            return
         hay = ""
         if stage == "thesis":
             hay = reading.get("thesis") or ""
-        elif stage in rows or stage in v1_rows:
-            hay = json.dumps(rows.get(stage) or {}, ensure_ascii=False) + " " + \
-                json.dumps(v1_rows.get(stage) or {}, ensure_ascii=False)
+        elif stage in rows:
+            hay = json.dumps(rows[stage], ensure_ascii=False)
+        elif stage in v1_rows:
+            errors.append(f"{where}: cites engine stage {stage!r} from the frozen v1 record "
+                          f"(reading.v1_stages), which describes an older list — cite the thesis "
+                          f"or a computed stage")
+            return
         else:
             errors.append(f"{where}: cites engine stage {stage!r}, which engine.json lacks")
             return

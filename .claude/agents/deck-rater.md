@@ -98,8 +98,9 @@ figures from the skeleton only.
   (a gap a component already carries is a double count). Say which way and why.
 - **At least two citations of at least two kinds.** `log:<id>` quotes the entry's own
   text; `strategy:<id>` is verbatim from that section (the validator checks it word
-  for word); `stack:<NNN>` must have passed its checker; `engine:<stage>` names a stage
-  in `engine.json` (or `engine:thesis`); `context:<section>` is one of summary, plays,
+  for word); `stack:<NNN>` must have passed its checker; `engine:<stage>` names a computed stage
+  in `engine.json` (or `engine:thesis`), from a reading written for THIS list — never the
+  frozen v1 record under `reading.v1_stages`, which describes an older list; `context:<section>` is one of summary, plays,
   cards, numbers, pilot, history, questions; `skeleton:<component>` names a component
   that is present, never a withheld one.
 - **Every number in the argument appears in something you cite or in the skeleton.** A

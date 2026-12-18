@@ -1277,7 +1277,8 @@ seed, K, κ and level; weights are the scorecard's, `weight_validity` is 1.0 or
 whole number in [0, 100] and `against` names this list and spec; at least two citations of
 two kinds, each resolvable — `log:<id>` in the log with its quote in the text, `strategy:<id>`
 verbatim through the stack validator's contract, `stack:<NNN>` passed its checker,
-`engine:<stage>` and `context:<section>` exist and carry the quote, `skeleton:<component>`
+`engine:<stage>` and `context:<section>` exist and carry the quote (an engine quote comes
+from a current reading or a computed stage, never the frozen `reading.v1_stages`), `skeleton:<component>`
 present; every number in the argument appears in cited material or the skeleton; a
 divergent deck's argument names every outlier instrument; `grade_display` follows the
 display rule; the argument within 250 words; the verifier's statuses from the closed set,

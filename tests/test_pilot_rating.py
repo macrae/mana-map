@@ -435,3 +435,25 @@ def test_the_group_simulation_is_the_same_from_every_members_seat(fleet):
     assert b["rank"]["scores"]["alpha"] == a["score"]
     assert b["rank"]["group"] == a["rank"]["group"]
     assert b["concordance"]["group"] == a["concordance"]["group"]
+
+
+def test_an_engine_citation_must_describe_this_list_not_the_frozen_v1_record(fleet):
+    """The v1 placement under `reading.v1_stages` is history kept for old debriefs;
+    a rating describes the CURRENT list, so a quote from it is refused, and so is
+    any quote from a reading written for an older list (2026-12-18, gishath)."""
+    d = config.DECKS_DIR / "alpha"
+    eng = {"_meta": {"v": 2}, "stages": [{"stage": "fuel", "what_it_does": "bodies die into cards"}],
+           "reading": {"stale": False, "thesis": "cheap bodies die into more bodies",
+                       "v1_stages": [{"stage": "wincon", "what_it_does": "the 99 holds 28 Dinosaurs"}]}}
+
+    def errs(ref, quote):
+        (d / "engine.json").write_text(json.dumps(eng))
+        out = []
+        vr._check_citation({"kind": "engine", "ref": ref, "quote": quote}, "c", "alpha", out, {}, set())
+        return out
+
+    assert errs("engine:thesis", "die into more bodies") == []
+    assert errs("engine:fuel", "bodies die into cards") == []
+    assert any("frozen v1 record" in e for e in errs("engine:wincon", "28 Dinosaurs"))
+    eng["reading"]["stale"] = True
+    assert any("older list" in e for e in errs("engine:thesis", "die into more bodies"))
