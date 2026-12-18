@@ -12,7 +12,51 @@
     "out": null,
     "in": "Rampant Growth"
   },
-  "contributions": [],
+  "contributions": [
+    {
+      "agent": "strategist",
+      "model": "sonnet",
+      "text": "**Answer: Rampant Growth is a clear upgrade for the gate, and a cheap draw or top-end slot should come out for it. Mulldrifter is the lead cut, but only a real `try` with Mulldrifter out can confirm that. This isn't settled yet.**\n\n- **Fit with the plan.** The pilot locked the gate as Glarb by T3 and five lands on T4. The deck's own read says most misses are the fifth land, not Glarb (Deck Context). Rampant Growth's +5.4 on that gate is the largest single move in the data. It fits the plan because ramp is counted as curve in a ramp deck (strategy:deckbuilding.curve). The nearest in-deck neighbours are Farseek, Nature's Lore and Three Visits at 0.97 to 0.98 (S-c1f5fe0c-03), so it adds a duplicate effect, not a new job.\n- **Ramp count.** Templates run about 10 to 12 ramp spells, or 9 in Hinds' version, and say to derive counts from the deck's failure modes, not copy them (strategy:deckbuilding.ratios). This deck has about 9 ramp pieces plus 37 lands. The failure mode is the fifth land, so a tenth or eleventh ramp piece is within range.\n- **Why not a 38th land.** The goldfish gives the 38th land only +0.5 (no call) on the gate, with missed drops -1.7 and mulligans -1.6. It also breaks the \"cut should be a nonland\" rule's spirit, because it takes a nonland slot anyway. A two-mana ramp spell is the better use of that slot.\n- **Which card to cut.** Mulldrifter does card flow, which the pilot calls fuel and not a route. It is a five-mana evoke body that does nothing on T4, and the rest of the draw already includes Rhystic Study, Harmonize, Tatyova, Tracker and The One Ring. The goldfish's cards-gained-by-T8 reads -0.14, which is small. Mulldrifter was only the stand-in for the instrument, so the real cut needs its own try.\n- **Cards that stay.** Wayfarer's Bauble is invisible to the goldfish (dossier), so it is a floor and never a cut. Heroic Intervention stays by the pilot's rule. Skyshroud Claim fetches two lands toward the fifth land, so it isn't a cut either.\n- **Caveats.** The deck has never been played. The goldfish has no opponents or removal, so T4 mana tempo is real but board quality isn't tested. The lane judgment calls this a small one-for-one swap with no simulation to decide it (S-c1f5fe0c-05).\n- **Lightest test.** Run `try --out Mulldrifter --in \"Rampant Growth\"`, then the same with Skyshroud Claim or the lowest-role top-end card as the cut. The test is whether kill-by-T8 holds while the gate gains.\n\nopen: Does Rampant Growth's +5.4 survive a swap against a real cut, and not the Mulldrifter stand-in? Is a tenth ramp spell the best use of the slot, or is fixing a Sultai colour source a better one?",
+      "cites": {
+        "facts": [
+          "S-c1f5fe0c-03",
+          "S-c1f5fe0c-05"
+        ],
+        "strategy": [
+          "strategy:deckbuilding.curve",
+          "strategy:deckbuilding.ratios"
+        ],
+        "rules": []
+      },
+      "added_at": "2026-12-18T13:14:07-08:00",
+      "commands": [
+        "study glarb show 002 --facts",
+        "context glarb --slice summary plays pilot cards",
+        "query-strategy (ramp count; ramp redundancy)",
+        "card-dossier glarb Wayfarer's Bauble",
+        "card-dossier glarb Mulldrifter"
+      ],
+      "from": "/private/tmp/claude-501/s/151446973483/scratchpad/strat002.md"
+    },
+    {
+      "agent": "deck-doctor",
+      "text": "{\n  \"reading\": \"Asked: is one more two-mana ramp spell worth a slot for the fifth land on T4, and what leaves for it? Yes, it is warranted, and the cut is Mulldrifter. The locked gate is Glarb by T3 plus five lands on T4, and the fifth land is the wall. Rampant Growth for Mulldrifter moves that gate from 0.329 to 0.383 (+0.054, Better) over 10,000 paired games, with both cards seen, at a cost of -0.120 cards gained by T8. A 38th land read +0.5 points on the gate (no call), so this is a spell-slot problem, not a land-count problem. Land count stays at 37. Everything here is one instrument on a deck with no logged games; the call rests on the gate being the pilot's locked KPI and on Mulldrifter duplicating a job the deck does elsewhere.\",\n  \"log_entries_read\": [],\n  \"axes_engaged\": [\n    {\"axis\": \"ramp\", \"verdict\": \"adequate\", \"measured\": {\"value\": 11},\n     \"reading\": \"Eleven sits inside the 10-12 template, and the add takes it to twelve, the top of the band. It stays a functional count chosen for this deck's failure mode, the fifth land on T4. Wayfarer's Bauble is in the 11 but the goldfish cannot see it, so the goldfish gate under-counts the real deck's ramp by one piece.\",\n     \"citations\": [{\"rule\": \"strategy:deckbuilding.ratios\", \"quote\": \"Take the categories, derive the counts from the\\ndeck's actual failure modes.\"}]},\n    {\"axis\": \"mana-base\", \"verdict\": \"adequate\", \"measured\": {\"value\": 37},\n     \"reading\": \"Thirty-seven lands, inside 36-38 and above the pilot's floor of 35. The swap cuts a nonland, so the count does not move, and the 38th-land try read no call on the gate.\",\n     \"citations\": [{\"rule\": \"strategy:deckbuilding.ratios\", \"quote\": \"36–38 lands, 10–12 ramp, 10 card draw,\\n10–12 targeted removal, 3–4 board wipes\"}]},\n    {\"axis\": \"card-advantage\", \"verdict\": \"weakness\", \"measured\": {\"value\": 9},\n     \"reading\": \"This axis pays for the swap. Nine counted draw cards drop to eight. The audit flags five more cards with draw in their oracle text that the taxonomy left out (Life from the Loam, Sensei's Divining Top, Solemn Simulacrum, The One Ring, Tireless Tracker). The pilot calls card flow fuel, not a route.\",\n     \"citations\": [{\"rule\": \"strategy:deckbuilding.ratios\", \"quote\": \"a graveyard\\ndeck legitimately runs 5 draw\"}]}\n  ],\n  \"cut_candidates\": [\n    {\"card\": \"Mulldrifter\",\n     \"why\": \"It is a five-mana flyer, or a three-mana evoke for two cards, and it does nothing toward five lands on T4. It is a draw:burst duplicate of Harmonize, while Tatyova, Aesi and Rhystic Study cover repeated draw. Six seen cuts were screened against Rampant Growth at 10,000 games. Mulldrifter and Harmonize both pay only in card flow, and Mulldrifter pays about a quarter of what Harmonize does (-0.120 vs -0.507 cards gained by T8). Gate 0.329 -> 0.383 (+0.054, Better). Kill by T8 0.401 -> 0.418 (+0.018, Better). Board power @T6 +0.22 [+0.14, +0.30]. Landfall-army route set up 0.750 -> 0.745 (no call).\",\n     \"cost_of_cutting\": \"Two cards and a 2/2 flying body. Cards gained by T8 drop from 10.247 to 10.127 (-0.120, Worse), and extra cards by T8 move -0.15 [-0.19, -0.10]. The card-advantage axis drops from 9 to 8 counted copies, under the 10 floor. The deck also loses one blue spell and a flexible three-mana evoke.\",\n     \"orphans_stack\": [],\n     \"difficulty\": \"contested\"}\n  ],\n  \"add_candidates\": [\n    {\"card\": \"Rampant Growth\", \"closes\": \"ramp\", \"source\": \"prompt\",\n     \"why\": \"It is a two-mana basic onto the battlefield, the same job as Farseek, Nature's Lore and Three Visits (function cosine 0.97-0.98, S-c1f5fe0c-03). That job is what the locked T4 gate is short of. It fetches any basic, so it can find a Swamp, and colour-sources reads black short by 8. Do not count it as a new route. It buys one land a turn early, and the gate gain is that and nothing more.\",\n     \"natural_cut\": \"Mulldrifter\"}\n  ],\n  \"open_questions\": [\n    {\"question\": \"Spark Double is labelled 'seen', but the goldfish has no reader for 'enter as a copy of a creature you control'. It is priced as a bare body, so a try that cuts it (gate +0.056, kill by T8 +0.031, cards gained +0.357 against Rampant Growth) is measuring an unread card. Should the clone be modelled, or the card relabelled PARTIAL?\",\n     \"settled_by\": \"goldfish\",\n     \"why_it_matters\": \"On the rows, Spark Double looks like the best cut. It is not one, because copying Avenger of Zendikar, Tatyova, Aesi or Lotus Cobra is the card's whole job. Under 'fix the blind spot' it should not sit as a ranked cut until the model reads it.\"},\n    {\"question\": \"Doom Whisperer out reads no call on board power @T6 (-0.01) and kill by T8 (-0.000), though it is a 6/6 flying trampler. Does the goldfish cast it on curve, and does it use the surveil?\",\n     \"settled_by\": \"goldfish\",\n     \"why_it_matters\": \"If the model under-uses it, its null is a floor. It should stay off the cut list until that is checked, and here it does.\"}\n  ],\n  \"gaps\": [\n    \"No games logged, so the log offers no recurring takeaway to confirm the fifth-land wall at a table. The case rests on the goldfish gate and the pilot's locked profile.\",\n    \"The rows are paired goldfish tries at 10,000 games, run this session. Most rows were read as point deltas with a Better/Worse call, and only the board-power and extra-cards rows printed an interval in the extract. The study should cite the full try output.\",\n    \"Screened and not chosen. Harmonize out reads gate +0.053 but cards gained -0.507, four times Mulldrifter's cost. Teval out moves the gate +0.050 but costs kill by T8 -0.022 and landfall-army set-up -0.048. Multani out reads gate +0.049 and kill by T8 +0.012, but Multani is one of the few big landfall-army bodies. Spark Double and Doom Whisperer are held back by the open questions.\",\n    \"Never cuts here: Wayfarer's Bauble, The One Ring, Damnation, Toxic Deluge and Heroic Intervention are invisible to the goldfish. Aftermath Analyst, Sakura-Tribe Elder, Scroll Rack, Sensei's Divining Top, Rhystic Study and Uro are DARK. Heroic Intervention and Swiftfoot Boots are protection, and protection is for the A team.\",\n    \"No bracket-check was run for the add. Rampant Growth is not a Game Changer, so the Clash floor of 3 should hold, but the validator recomputes it.\"\n  ]\n}",
+      "cites": {
+        "facts": [
+          "S-c1f5fe0c-03"
+        ],
+        "strategy": [
+          "strategy:deckbuilding.ratios"
+        ],
+        "rules": []
+      },
+      "added_at": "2026-12-18T13:20:32-08:00",
+      "commands": [
+        "try glarb (several cuts)"
+      ],
+      "from": "data/decks/glarb/.agent-out/deck-doctor-prescribe-002.json"
+    }
+  ],
   "call": {
     "decision": "open",
     "decided_by": [],

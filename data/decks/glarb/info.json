@@ -113,6 +113,25 @@
   "branches": [],
   "studies": [
     {
+      "id": "002",
+      "question": "Rampant Growth into Glarb: one more two-mana ramp spell for the fifth land on turn four — and which card comes out for it?",
+      "branch": null,
+      "file": "002-rampant-growth-into-glarb-one-more-two-mana-ramp.json",
+      "decision": "open",
+      "decided_by": [],
+      "pilot_words": "",
+      "decided_at": null,
+      "opened": "2026-12-18",
+      "swap": {
+        "out": null,
+        "in": "Rampant Growth"
+      },
+      "goldfish_saw": [
+        1,
+        1
+      ]
+    },
+    {
       "id": "001",
       "question": "Q077: Conduit of Worlds's static (play lands from the graveyard) duplicates Crucible of Worlds and Ramunap Excavator, so it earns its slot only through its tap ability, which recasts a nonland permanent from the graveyard once a turn at sorcery speed and locks out further spells that turn.",
       "branch": null,
@@ -719,7 +738,8 @@
   "next": [
     "measured under an older simulator: goldfish, mana, benchmark — the figures were right when taken; `manamap pilot regen --slug glarb` re-reads them when you want, never on its own",
     "not marked as built in paper — if it is sleeved, `deck-version glarb paper --note \"…\"` locks the list you hold (then drift is computed on every swap); if it is not, it is a build plan and the play suggestions below do not apply yet",
-    "nothing in the captain's log — play it, then `deck-notes glarb add \"…\" --result win|loss --opponents N`"
+    "nothing in the captain's log — play it, then `deck-notes glarb add \"…\" --result win|loss --opponents N`",
+    "study 002 is open: Rampant Growth into Glarb: one more two-mana ramp spell for the fifth  — `manamap pilot study glarb call 002 …`, then `install`"
   ],
   "_note": "Written by `deck-info --write`. The version block is deliberately absent: it is a git walk, and a committed copy is one commit behind forever. The deck page reads versions.json instead."
 }
