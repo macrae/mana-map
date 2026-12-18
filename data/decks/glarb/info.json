@@ -22,7 +22,11 @@
     "complete": 9,
     "of": 19,
     "stale": [],
-    "older_model": [],
+    "older_model": [
+      "goldfish",
+      "mana",
+      "benchmark"
+    ],
     "invalid": [],
     "verified": true,
     "missing": [
@@ -167,7 +171,7 @@
       ],
       "n": 3215
     },
-    "stale_model": false,
+    "stale_model": true,
     "stale_list": false
   },
   "diagnostic": {
@@ -713,6 +717,7 @@
   "experiments": null,
   "decisions": null,
   "next": [
+    "measured under an older simulator: goldfish, mana, benchmark — the figures were right when taken; `manamap pilot regen --slug glarb` re-reads them when you want, never on its own",
     "not marked as built in paper — if it is sleeved, `deck-version glarb paper --note \"…\"` locks the list you hold (then drift is computed on every swap); if it is not, it is a build plan and the play suggestions below do not apply yet",
     "nothing in the captain's log — play it, then `deck-notes glarb add \"…\" --result win|loss --opponents N`"
   ],
