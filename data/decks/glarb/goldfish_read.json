@@ -1,0 +1,1309 @@
+{
+  "slug": "glarb",
+  "stamp": {
+    "decklist_sha256": "d1cce508497859302cee78a96a9152a08feaf33448c8541935e725c126c29880",
+    "model_version": "ff3263df4ebc",
+    "iterations": 10000
+  },
+  "findings": [
+    {
+      "id": "G-1272464f-01",
+      "kind": "kpi",
+      "row": "the deck's own gate",
+      "name": "the gate: Glarb out, a land ahead",
+      "tier": "primary",
+      "unit": "rate",
+      "better_is": "higher",
+      "rate": 0.3215,
+      "ci95": [
+        0.3124,
+        0.3307
+      ],
+      "n": 10000,
+      "text": "the deck's own gate: 32% (95% interval 31% to 33%, 10000 games; higher is better)"
+    },
+    {
+      "id": "G-1272464f-02",
+      "kind": "gate_part",
+      "row": "the deck's own gate",
+      "condition": "commander out by T3",
+      "rate": 0.784,
+      "ci95": [
+        0.7758,
+        0.792
+      ],
+      "n": 10000,
+      "text": "gate condition 'commander out by T3' alone: 78%"
+    },
+    {
+      "id": "G-1272464f-03",
+      "kind": "gate_part",
+      "row": "the deck's own gate",
+      "condition": "lands 5+ on T4",
+      "rate": 0.348,
+      "ci95": [
+        0.3387,
+        0.3574
+      ],
+      "n": 10000,
+      "text": "gate condition 'lands 5+ on T4' alone: 35%"
+    },
+    {
+      "id": "G-1272464f-04",
+      "kind": "kpi",
+      "row": "route set up: landfall army",
+      "name": "set up: landfall army",
+      "tier": "secondary",
+      "unit": "rate",
+      "better_is": "higher",
+      "rate": 0.7356,
+      "ci95": [
+        0.7201,
+        0.7506
+      ],
+      "n": 3215,
+      "text": "route set up: landfall army: 74% (95% interval 72% to 75%, 3215 games; higher is better)"
+    },
+    {
+      "id": "G-1272464f-05",
+      "kind": "kpi",
+      "row": "route set up: the big turn",
+      "name": "set up: the big turn",
+      "tier": "secondary",
+      "unit": "rate",
+      "better_is": "higher",
+      "rate": 0.4516,
+      "ci95": [
+        0.4345,
+        0.4689
+      ],
+      "n": 3215,
+      "text": "route set up: the big turn: 45% (95% interval 43% to 47%, 3215 games; higher is better)"
+    },
+    {
+      "id": "G-1272464f-06",
+      "kind": "kpi",
+      "row": "cards gained by T8",
+      "name": "card flow",
+      "tier": "secondary",
+      "unit": "mean",
+      "better_is": "higher",
+      "rate": 10.1483,
+      "ci95": [
+        9.993,
+        10.3036
+      ],
+      "n": 10000,
+      "text": "cards gained by T8: 10.1 (95% interval 10.0 to 10.3, 10000 games; higher is better)"
+    },
+    {
+      "id": "G-1272464f-07",
+      "kind": "curve",
+      "row": "cards gained by T8",
+      "by_turn": {
+        "1": 0.0,
+        "2": 0.1009,
+        "3": 0.2091,
+        "4": 1.0944,
+        "5": 2.3668,
+        "6": 3.9552,
+        "7": 6.3139,
+        "8": 10.1483,
+        "9": 16.0746,
+        "10": 24.5784
+      },
+      "text": "cards gained by T8, the same series at every turn: T1 0.0, T2 0.1, T3 0.2, T4 1.1, T5 2.4, T6 4.0, T7 6.3, T8 10.1, T9 16.1, T10 24.6"
+    },
+    {
+      "id": "G-1272464f-08",
+      "kind": "kpi",
+      "row": "sign: army by T5",
+      "name": "the army's leading sign",
+      "tier": "secondary",
+      "unit": "rate",
+      "better_is": "higher",
+      "rate": 0.3532,
+      "ci95": [
+        0.3439,
+        0.3626
+      ],
+      "n": 10000,
+      "text": "sign: army by T5: 35% (95% interval 34% to 36%, 10000 games; higher is better)"
+    },
+    {
+      "id": "G-1272464f-09",
+      "kind": "guardrail",
+      "row": "missed drop by T5",
+      "name": "missed drop by T5",
+      "tier": "guardrail",
+      "unit": "rate",
+      "better_is": "lower",
+      "rate": 0.2081,
+      "ci95": [
+        0.2003,
+        0.2162
+      ],
+      "n": 10000,
+      "text": "missed drop by T5: 21% (95% interval 20% to 22%, 10000 games; lower is better)"
+    },
+    {
+      "id": "G-1272464f-10",
+      "kind": "guardrail",
+      "row": "hand can act by T3",
+      "name": "hand can act by T3",
+      "tier": "guardrail",
+      "unit": "rate",
+      "better_is": "higher",
+      "rate": 0.8871,
+      "ci95": [
+        0.8807,
+        0.8932
+      ],
+      "n": 10000,
+      "text": "hand can act by T3: 89% (95% interval 88% to 89%, 10000 games; higher is better)"
+    },
+    {
+      "id": "G-1272464f-11",
+      "kind": "guardrail",
+      "row": "interaction affordable @T6",
+      "name": "interaction affordable @T6",
+      "tier": "guardrail",
+      "unit": "rate",
+      "better_is": "higher",
+      "rate": 0.4971,
+      "ci95": [
+        0.486,
+        0.5081
+      ],
+      "n": 7862,
+      "text": "interaction affordable @T6: 50% (95% interval 49% to 51%, 7862 games; higher is better)"
+    },
+    {
+      "id": "G-1272464f-12",
+      "kind": "guardrail",
+      "row": "sign: on curve",
+      "name": "sign: on curve",
+      "tier": "guardrail",
+      "unit": "rate",
+      "better_is": "higher",
+      "rate": 0.8628,
+      "ci95": [
+        0.8559,
+        0.8694
+      ],
+      "n": 10000,
+      "text": "sign: on curve: 86% (95% interval 86% to 87%, 10000 games; higher is better)"
+    },
+    {
+      "id": "G-1272464f-13",
+      "kind": "route",
+      "row": "killed by T8: in combat",
+      "name": "killed by T8: in combat",
+      "tier": "route",
+      "unit": "rate",
+      "better_is": "higher",
+      "rate": 0.3935,
+      "ci95": [
+        0.384,
+        0.4031
+      ],
+      "n": 10000,
+      "text": "killed by T8: in combat: 39% (95% interval 38% to 40%, 10000 games; higher is better)"
+    },
+    {
+      "id": "G-1272464f-14",
+      "kind": "route",
+      "row": "killed by T8: outside combat",
+      "name": "killed by T8: outside combat",
+      "tier": "route",
+      "unit": "rate",
+      "better_is": "higher",
+      "rate": 0.0018,
+      "ci95": [
+        0.0011,
+        0.0028
+      ],
+      "n": 10000,
+      "text": "killed by T8: outside combat: 0% (95% interval 0% to 0%, 10000 games; higher is better)"
+    },
+    {
+      "id": "G-1272464f-15",
+      "kind": "route",
+      "row": "killed by T8: a combo or own clock",
+      "name": "killed by T8: a combo or own clock",
+      "tier": "route",
+      "unit": "rate",
+      "better_is": "higher",
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.0004
+      ],
+      "n": 10000,
+      "text": "killed by T8: a combo or own clock: 0% (95% interval 0% to 0%, 10000 games; higher is better)"
+    },
+    {
+      "id": "G-1272464f-16",
+      "kind": "stress_did",
+      "label": "graveyard exile before turn 5",
+      "did": {
+        "empty_share": 0.1384,
+        "max": 8,
+        "mean": 1.81,
+        "median": 2,
+        "min": 0,
+        "what": "cards exiled from our graveyard"
+      },
+      "stale": false,
+      "text": "stress 'graveyard exile before turn 5', what it did: took nothing, the commander aside, in 14% of games; cards exiled from our graveyard: median 2, mean 1.81, most 8"
+    },
+    {
+      "id": "G-1272464f-17",
+      "kind": "stress",
+      "label": "graveyard exile before turn 5",
+      "row": "the deck's own gate",
+      "unit": "rate",
+      "clean": 0.3215,
+      "changed": 0.3215,
+      "delta": 0.0,
+      "ci95_diff": [
+        0.0,
+        0.0
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "text": "stress 'graveyard exile before turn 5' on the deck's own gate: 32% to 32%, paired, reads noise"
+    },
+    {
+      "id": "G-1272464f-18",
+      "kind": "stress",
+      "label": "graveyard exile before turn 5",
+      "row": "route set up: landfall army",
+      "unit": "rate",
+      "clean": 0.7356,
+      "changed": 0.7232,
+      "delta": -0.0124,
+      "ci95_diff": [
+        -0.0341,
+        0.0093
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "text": "stress 'graveyard exile before turn 5' on route set up: landfall army: 74% to 72%, paired, reads noise"
+    },
+    {
+      "id": "G-1272464f-19",
+      "kind": "stress",
+      "label": "graveyard exile before turn 5",
+      "row": "route set up: the big turn",
+      "unit": "rate",
+      "clean": 0.4516,
+      "changed": 0.3527,
+      "delta": -0.0989,
+      "ci95_diff": [
+        -0.1227,
+        -0.075
+      ],
+      "verdict": "worse",
+      "iterations": 10000,
+      "stale": false,
+      "text": "stress 'graveyard exile before turn 5' on route set up: the big turn: 45% to 35%, paired, reads worse"
+    },
+    {
+      "id": "G-1272464f-20",
+      "kind": "stress",
+      "label": "graveyard exile before turn 5",
+      "row": "cards gained by T8",
+      "unit": "mean",
+      "clean": 10.1483,
+      "changed": 9.4616,
+      "delta": -0.6867,
+      "ci95_diff": [
+        -0.7468,
+        -0.6266
+      ],
+      "verdict": "worse",
+      "iterations": 10000,
+      "stale": false,
+      "text": "stress 'graveyard exile before turn 5' on cards gained by T8: 10.1 to 9.5, paired, reads worse"
+    },
+    {
+      "id": "G-1272464f-21",
+      "kind": "stress",
+      "label": "graveyard exile before turn 5",
+      "row": "sign: army by T5",
+      "unit": "rate",
+      "clean": 0.3532,
+      "changed": 0.3527,
+      "delta": -0.0005,
+      "ci95_diff": [
+        -0.0017,
+        0.0007
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "text": "stress 'graveyard exile before turn 5' on sign: army by T5: 35% to 35%, paired, reads noise"
+    },
+    {
+      "id": "G-1272464f-22",
+      "kind": "stress",
+      "label": "graveyard exile before turn 5",
+      "row": "missed drop by T5",
+      "unit": "rate",
+      "clean": 0.2081,
+      "changed": 0.2147,
+      "delta": 0.0066,
+      "ci95_diff": [
+        0.005,
+        0.0082
+      ],
+      "verdict": "worse",
+      "iterations": 10000,
+      "stale": false,
+      "text": "stress 'graveyard exile before turn 5' on missed drop by T5: 21% to 21%, paired, reads worse"
+    },
+    {
+      "id": "G-1272464f-23",
+      "kind": "stress",
+      "label": "graveyard exile before turn 5",
+      "row": "hand can act by T3",
+      "unit": "rate",
+      "clean": 0.8871,
+      "changed": 0.8871,
+      "delta": 0.0,
+      "ci95_diff": [
+        0.0,
+        0.0
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "text": "stress 'graveyard exile before turn 5' on hand can act by T3: 89% to 89%, paired, reads noise"
+    },
+    {
+      "id": "G-1272464f-24",
+      "kind": "stress",
+      "label": "graveyard exile before turn 5",
+      "row": "interaction affordable @T6",
+      "unit": "rate",
+      "clean": 0.4971,
+      "changed": 0.5029,
+      "delta": 0.0058,
+      "ci95_diff": [
+        -0.0098,
+        0.0214
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "text": "stress 'graveyard exile before turn 5' on interaction affordable @T6: 50% to 50%, paired, reads noise"
+    },
+    {
+      "id": "G-1272464f-25",
+      "kind": "stress",
+      "label": "graveyard exile before turn 5",
+      "row": "sign: on curve",
+      "unit": "rate",
+      "clean": 0.8628,
+      "changed": 0.8628,
+      "delta": 0.0,
+      "ci95_diff": [
+        0.0,
+        0.0
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "text": "stress 'graveyard exile before turn 5' on sign: on curve: 86% to 86%, paired, reads noise"
+    },
+    {
+      "id": "G-1272464f-26",
+      "kind": "stress",
+      "label": "graveyard exile before turn 5",
+      "row": "killed by T8: in combat",
+      "unit": "rate",
+      "clean": 0.3935,
+      "changed": 0.3782,
+      "delta": -0.0153,
+      "ci95_diff": [
+        -0.0184,
+        -0.0122
+      ],
+      "verdict": "worse",
+      "iterations": 10000,
+      "stale": false,
+      "text": "stress 'graveyard exile before turn 5' on killed by T8: in combat: 39% to 38%, paired, reads worse"
+    },
+    {
+      "id": "G-1272464f-27",
+      "kind": "stress",
+      "label": "graveyard exile before turn 5",
+      "row": "killed by T8: outside combat",
+      "unit": "rate",
+      "clean": 0.0018,
+      "changed": 0.0005,
+      "delta": -0.0013,
+      "ci95_diff": [
+        -0.0021,
+        -0.0005
+      ],
+      "verdict": "worse",
+      "iterations": 10000,
+      "stale": false,
+      "text": "stress 'graveyard exile before turn 5' on killed by T8: outside combat: 0% to 0%, paired, reads worse"
+    },
+    {
+      "id": "G-1272464f-28",
+      "kind": "stress",
+      "label": "graveyard exile before turn 5",
+      "row": "killed by T8: a combo or own clock",
+      "unit": "rate",
+      "clean": 0.0,
+      "changed": 0.0,
+      "delta": 0.0,
+      "ci95_diff": [
+        0.0,
+        0.0
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "text": "stress 'graveyard exile before turn 5' on killed by T8: a combo or own clock: 0% to 0%, paired, reads noise"
+    },
+    {
+      "id": "G-1272464f-29",
+      "kind": "stress_did",
+      "label": "wipe before turn 6",
+      "did": {
+        "cards_mean": 1.3,
+        "commander_share": 0.9512,
+        "empty_share": 0.2375,
+        "max": 36,
+        "mean": 1.46,
+        "median": 1,
+        "min": 0,
+        "tokens_mean": 0.17,
+        "what": "creatures destroyed"
+      },
+      "stale": false,
+      "text": "stress 'wipe before turn 6', what it did: took nothing, the commander aside, in 24% of games; took the commander in 95% of games; creatures destroyed, not counting the commander: median 1, mean 1.46, most 36"
+    },
+    {
+      "id": "G-1272464f-30",
+      "kind": "stress",
+      "label": "wipe before turn 6",
+      "row": "the deck's own gate",
+      "unit": "rate",
+      "clean": 0.3215,
+      "changed": 0.3215,
+      "delta": 0.0,
+      "ci95_diff": [
+        0.0,
+        0.0
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "text": "stress 'wipe before turn 6' on the deck's own gate: 32% to 32%, paired, reads noise"
+    },
+    {
+      "id": "G-1272464f-31",
+      "kind": "stress",
+      "label": "wipe before turn 6",
+      "row": "route set up: landfall army",
+      "unit": "rate",
+      "clean": 0.7356,
+      "changed": 0.2112,
+      "delta": -0.5244,
+      "ci95_diff": [
+        -0.5447,
+        -0.5032
+      ],
+      "verdict": "worse",
+      "iterations": 10000,
+      "stale": false,
+      "text": "stress 'wipe before turn 6' on route set up: landfall army: 74% to 21%, paired, reads worse"
+    },
+    {
+      "id": "G-1272464f-32",
+      "kind": "stress",
+      "label": "wipe before turn 6",
+      "row": "route set up: the big turn",
+      "unit": "rate",
+      "clean": 0.4516,
+      "changed": 0.2224,
+      "delta": -0.2292,
+      "ci95_diff": [
+        -0.2515,
+        -0.2067
+      ],
+      "verdict": "worse",
+      "iterations": 10000,
+      "stale": false,
+      "text": "stress 'wipe before turn 6' on route set up: the big turn: 45% to 22%, paired, reads worse"
+    },
+    {
+      "id": "G-1272464f-33",
+      "kind": "stress",
+      "label": "wipe before turn 6",
+      "row": "cards gained by T8",
+      "unit": "mean",
+      "clean": 10.1483,
+      "changed": 5.8723,
+      "delta": -4.276,
+      "ci95_diff": [
+        -4.4017,
+        -4.1503
+      ],
+      "verdict": "worse",
+      "iterations": 10000,
+      "stale": false,
+      "text": "stress 'wipe before turn 6' on cards gained by T8: 10.1 to 5.9, paired, reads worse"
+    },
+    {
+      "id": "G-1272464f-34",
+      "kind": "stress",
+      "label": "wipe before turn 6",
+      "row": "sign: army by T5",
+      "unit": "rate",
+      "clean": 0.3532,
+      "changed": 0.3532,
+      "delta": 0.0,
+      "ci95_diff": [
+        0.0,
+        0.0
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "text": "stress 'wipe before turn 6' on sign: army by T5: 35% to 35%, paired, reads noise"
+    },
+    {
+      "id": "G-1272464f-35",
+      "kind": "stress",
+      "label": "wipe before turn 6",
+      "row": "missed drop by T5",
+      "unit": "rate",
+      "clean": 0.2081,
+      "changed": 0.2081,
+      "delta": 0.0,
+      "ci95_diff": [
+        0.0,
+        0.0
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "text": "stress 'wipe before turn 6' on missed drop by T5: 21% to 21%, paired, reads noise"
+    },
+    {
+      "id": "G-1272464f-36",
+      "kind": "stress",
+      "label": "wipe before turn 6",
+      "row": "hand can act by T3",
+      "unit": "rate",
+      "clean": 0.8871,
+      "changed": 0.8871,
+      "delta": 0.0,
+      "ci95_diff": [
+        0.0,
+        0.0
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "text": "stress 'wipe before turn 6' on hand can act by T3: 89% to 89%, paired, reads noise"
+    },
+    {
+      "id": "G-1272464f-37",
+      "kind": "stress",
+      "label": "wipe before turn 6",
+      "row": "interaction affordable @T6",
+      "unit": "rate",
+      "clean": 0.4971,
+      "changed": 0.3512,
+      "delta": -0.1459,
+      "ci95_diff": [
+        -0.1611,
+        -0.1305
+      ],
+      "verdict": "worse",
+      "iterations": 10000,
+      "stale": false,
+      "text": "stress 'wipe before turn 6' on interaction affordable @T6: 50% to 35%, paired, reads worse"
+    },
+    {
+      "id": "G-1272464f-38",
+      "kind": "stress",
+      "label": "wipe before turn 6",
+      "row": "sign: on curve",
+      "unit": "rate",
+      "clean": 0.8628,
+      "changed": 0.8628,
+      "delta": 0.0,
+      "ci95_diff": [
+        0.0,
+        0.0
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "text": "stress 'wipe before turn 6' on sign: on curve: 86% to 86%, paired, reads noise"
+    },
+    {
+      "id": "G-1272464f-39",
+      "kind": "stress",
+      "label": "wipe before turn 6",
+      "row": "killed by T8: in combat",
+      "unit": "rate",
+      "clean": 0.3935,
+      "changed": 0.0316,
+      "delta": -0.3619,
+      "ci95_diff": [
+        -0.3714,
+        -0.3524
+      ],
+      "verdict": "worse",
+      "iterations": 10000,
+      "stale": false,
+      "text": "stress 'wipe before turn 6' on killed by T8: in combat: 39% to 3%, paired, reads worse"
+    },
+    {
+      "id": "G-1272464f-40",
+      "kind": "stress",
+      "label": "wipe before turn 6",
+      "row": "killed by T8: outside combat",
+      "unit": "rate",
+      "clean": 0.0018,
+      "changed": 0.001,
+      "delta": -0.0008,
+      "ci95_diff": [
+        -0.0018,
+        0.0002
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "text": "stress 'wipe before turn 6' on killed by T8: outside combat: 0% to 0%, paired, reads noise"
+    },
+    {
+      "id": "G-1272464f-41",
+      "kind": "stress",
+      "label": "wipe before turn 6",
+      "row": "killed by T8: a combo or own clock",
+      "unit": "rate",
+      "clean": 0.0,
+      "changed": 0.0,
+      "delta": 0.0,
+      "ci95_diff": [
+        0.0,
+        0.0
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "text": "stress 'wipe before turn 6' on killed by T8: a combo or own clock: 0% to 0%, paired, reads noise"
+    },
+    {
+      "id": "G-1272464f-42",
+      "kind": "stress_did",
+      "label": "commander removal from turn 4",
+      "did": {
+        "landed_share": 0.9937,
+        "recast_share": 0.993,
+        "turn": {
+          "max": 10,
+          "mean": 4.38,
+          "median": 4,
+          "min": 4
+        },
+        "turns_to_recast": {
+          "max": 6,
+          "mean": 0.8,
+          "median": 1,
+          "min": 0
+        },
+        "what": "the commander removed"
+      },
+      "stale": false,
+      "text": "stress 'commander removal from turn 4', what it did: landed in 99% of games; the commander was recast in 99% of the games it was removed; on turn 4 at the median"
+    },
+    {
+      "id": "G-1272464f-43",
+      "kind": "stress",
+      "label": "commander removal from turn 4",
+      "row": "the deck's own gate",
+      "unit": "rate",
+      "clean": 0.3215,
+      "changed": 0.2801,
+      "delta": -0.0414,
+      "ci95_diff": [
+        -0.0461,
+        -0.0367
+      ],
+      "verdict": "worse",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.9937,
+      "text": "stress 'commander removal from turn 4' on the deck's own gate: 32% to 28%, paired, reads worse; it landed in 99% of games"
+    },
+    {
+      "id": "G-1272464f-44",
+      "kind": "stress",
+      "label": "commander removal from turn 4",
+      "row": "route set up: landfall army",
+      "unit": "rate",
+      "clean": 0.7356,
+      "changed": 0.4973,
+      "delta": -0.2383,
+      "ci95_diff": [
+        -0.2621,
+        -0.2141
+      ],
+      "verdict": "worse",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.9937,
+      "text": "stress 'commander removal from turn 4' on route set up: landfall army: 74% to 50%, paired, reads worse; it landed in 99% of games"
+    },
+    {
+      "id": "G-1272464f-45",
+      "kind": "stress",
+      "label": "commander removal from turn 4",
+      "row": "route set up: the big turn",
+      "unit": "rate",
+      "clean": 0.4516,
+      "changed": 0.3252,
+      "delta": -0.1264,
+      "ci95_diff": [
+        -0.1507,
+        -0.1018
+      ],
+      "verdict": "worse",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.9937,
+      "text": "stress 'commander removal from turn 4' on route set up: the big turn: 45% to 33%, paired, reads worse; it landed in 99% of games"
+    },
+    {
+      "id": "G-1272464f-46",
+      "kind": "stress",
+      "label": "commander removal from turn 4",
+      "row": "cards gained by T8",
+      "unit": "mean",
+      "clean": 10.1483,
+      "changed": 6.6108,
+      "delta": -3.5375,
+      "ci95_diff": [
+        -3.6428,
+        -3.4322
+      ],
+      "verdict": "worse",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.9937,
+      "text": "stress 'commander removal from turn 4' on cards gained by T8: 10.1 to 6.6, paired, reads worse; it landed in 99% of games"
+    },
+    {
+      "id": "G-1272464f-47",
+      "kind": "stress",
+      "label": "commander removal from turn 4",
+      "row": "sign: army by T5",
+      "unit": "rate",
+      "clean": 0.3532,
+      "changed": 0.1305,
+      "delta": -0.2227,
+      "ci95_diff": [
+        -0.2312,
+        -0.2142
+      ],
+      "verdict": "worse",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.9937,
+      "text": "stress 'commander removal from turn 4' on sign: army by T5: 35% to 13%, paired, reads worse; it landed in 99% of games"
+    },
+    {
+      "id": "G-1272464f-48",
+      "kind": "stress",
+      "label": "commander removal from turn 4",
+      "row": "missed drop by T5",
+      "unit": "rate",
+      "clean": 0.2081,
+      "changed": 0.329,
+      "delta": 0.1209,
+      "ci95_diff": [
+        0.1143,
+        0.1275
+      ],
+      "verdict": "worse",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.9937,
+      "text": "stress 'commander removal from turn 4' on missed drop by T5: 21% to 33%, paired, reads worse; it landed in 99% of games"
+    },
+    {
+      "id": "G-1272464f-49",
+      "kind": "stress",
+      "label": "commander removal from turn 4",
+      "row": "hand can act by T3",
+      "unit": "rate",
+      "clean": 0.8871,
+      "changed": 0.8871,
+      "delta": 0.0,
+      "ci95_diff": [
+        0.0,
+        0.0
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.9937,
+      "text": "stress 'commander removal from turn 4' on hand can act by T3: 89% to 89%, paired, reads noise; it landed in 99% of games"
+    },
+    {
+      "id": "G-1272464f-50",
+      "kind": "stress",
+      "label": "commander removal from turn 4",
+      "row": "interaction affordable @T6",
+      "unit": "rate",
+      "clean": 0.4971,
+      "changed": 0.3955,
+      "delta": -0.1016,
+      "ci95_diff": [
+        -0.1171,
+        -0.086
+      ],
+      "verdict": "worse",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.9937,
+      "text": "stress 'commander removal from turn 4' on interaction affordable @T6: 50% to 40%, paired, reads worse; it landed in 99% of games"
+    },
+    {
+      "id": "G-1272464f-51",
+      "kind": "stress",
+      "label": "commander removal from turn 4",
+      "row": "sign: on curve",
+      "unit": "rate",
+      "clean": 0.8628,
+      "changed": 0.8186,
+      "delta": -0.0442,
+      "ci95_diff": [
+        -0.0483,
+        -0.0401
+      ],
+      "verdict": "worse",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.9937,
+      "text": "stress 'commander removal from turn 4' on sign: on curve: 86% to 82%, paired, reads worse; it landed in 99% of games"
+    },
+    {
+      "id": "G-1272464f-52",
+      "kind": "stress",
+      "label": "commander removal from turn 4",
+      "row": "killed by T8: in combat",
+      "unit": "rate",
+      "clean": 0.3935,
+      "changed": 0.1389,
+      "delta": -0.2546,
+      "ci95_diff": [
+        -0.2633,
+        -0.2459
+      ],
+      "verdict": "worse",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.9937,
+      "text": "stress 'commander removal from turn 4' on killed by T8: in combat: 39% to 14%, paired, reads worse; it landed in 99% of games"
+    },
+    {
+      "id": "G-1272464f-53",
+      "kind": "stress",
+      "label": "commander removal from turn 4",
+      "row": "killed by T8: outside combat",
+      "unit": "rate",
+      "clean": 0.0018,
+      "changed": 0.0014,
+      "delta": -0.0004,
+      "ci95_diff": [
+        -0.0013,
+        0.0005
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.9937,
+      "text": "stress 'commander removal from turn 4' on killed by T8: outside combat: 0% to 0%, paired, reads noise; it landed in 99% of games"
+    },
+    {
+      "id": "G-1272464f-54",
+      "kind": "stress",
+      "label": "commander removal from turn 4",
+      "row": "killed by T8: a combo or own clock",
+      "unit": "rate",
+      "clean": 0.0,
+      "changed": 0.0,
+      "delta": 0.0,
+      "ci95_diff": [
+        0.0,
+        0.0
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.9937,
+      "text": "stress 'commander removal from turn 4' on killed by T8: a combo or own clock: 0% to 0%, paired, reads noise; it landed in 99% of games"
+    },
+    {
+      "id": "G-1272464f-55",
+      "kind": "stress_did",
+      "label": "blockers from turn 5",
+      "did": {
+        "blocks": {
+          "max": 6,
+          "mean": 4.68,
+          "median": 5,
+          "min": 0
+        },
+        "cleared_by": {
+          "Assassin's Trophy": 2057,
+          "Beast Within": 1553,
+          "Deadly Rollick": 4193,
+          "Fell the Profane // Fell Mire": 441,
+          "Infernal Grasp": 2133,
+          "Snuff Out": 2004
+        },
+        "cleared_mean": 1.24,
+        "damage_absorbed_mean": 32.0,
+        "landed_share": 0.998,
+        "what": "our biggest attacker chump-blocked, once a turn"
+      },
+      "stale": false,
+      "text": "stress 'blockers from turn 5', what it did: landed in 100% of games"
+    },
+    {
+      "id": "G-1272464f-56",
+      "kind": "stress",
+      "label": "blockers from turn 5",
+      "row": "the deck's own gate",
+      "unit": "rate",
+      "clean": 0.3215,
+      "changed": 0.3215,
+      "delta": 0.0,
+      "ci95_diff": [
+        0.0,
+        0.0
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.998,
+      "text": "stress 'blockers from turn 5' on the deck's own gate: 32% to 32%, paired, reads noise; it landed in 100% of games"
+    },
+    {
+      "id": "G-1272464f-57",
+      "kind": "stress",
+      "label": "blockers from turn 5",
+      "row": "route set up: landfall army",
+      "unit": "rate",
+      "clean": 0.7356,
+      "changed": 0.7353,
+      "delta": -0.0003,
+      "ci95_diff": [
+        -0.0219,
+        0.0212
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.998,
+      "text": "stress 'blockers from turn 5' on route set up: landfall army: 74% to 74%, paired, reads noise; it landed in 100% of games"
+    },
+    {
+      "id": "G-1272464f-58",
+      "kind": "stress",
+      "label": "blockers from turn 5",
+      "row": "route set up: the big turn",
+      "unit": "rate",
+      "clean": 0.4516,
+      "changed": 0.4516,
+      "delta": 0.0,
+      "ci95_diff": [
+        -0.0243,
+        0.0243
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.998,
+      "text": "stress 'blockers from turn 5' on route set up: the big turn: 45% to 45%, paired, reads noise; it landed in 100% of games"
+    },
+    {
+      "id": "G-1272464f-59",
+      "kind": "stress",
+      "label": "blockers from turn 5",
+      "row": "cards gained by T8",
+      "unit": "mean",
+      "clean": 10.1483,
+      "changed": 10.1474,
+      "delta": -0.0009,
+      "ci95_diff": [
+        -0.0032,
+        0.0014
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.998,
+      "text": "stress 'blockers from turn 5' on cards gained by T8: 10.1 to 10.1, paired, reads noise; it landed in 100% of games"
+    },
+    {
+      "id": "G-1272464f-60",
+      "kind": "stress",
+      "label": "blockers from turn 5",
+      "row": "sign: army by T5",
+      "unit": "rate",
+      "clean": 0.3532,
+      "changed": 0.3532,
+      "delta": 0.0,
+      "ci95_diff": [
+        0.0,
+        0.0
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.998,
+      "text": "stress 'blockers from turn 5' on sign: army by T5: 35% to 35%, paired, reads noise; it landed in 100% of games"
+    },
+    {
+      "id": "G-1272464f-61",
+      "kind": "stress",
+      "label": "blockers from turn 5",
+      "row": "missed drop by T5",
+      "unit": "rate",
+      "clean": 0.2081,
+      "changed": 0.2081,
+      "delta": 0.0,
+      "ci95_diff": [
+        0.0,
+        0.0
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.998,
+      "text": "stress 'blockers from turn 5' on missed drop by T5: 21% to 21%, paired, reads noise; it landed in 100% of games"
+    },
+    {
+      "id": "G-1272464f-62",
+      "kind": "stress",
+      "label": "blockers from turn 5",
+      "row": "hand can act by T3",
+      "unit": "rate",
+      "clean": 0.8871,
+      "changed": 0.8871,
+      "delta": 0.0,
+      "ci95_diff": [
+        0.0,
+        0.0
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.998,
+      "text": "stress 'blockers from turn 5' on hand can act by T3: 89% to 89%, paired, reads noise; it landed in 100% of games"
+    },
+    {
+      "id": "G-1272464f-63",
+      "kind": "stress",
+      "label": "blockers from turn 5",
+      "row": "interaction affordable @T6",
+      "unit": "rate",
+      "clean": 0.4971,
+      "changed": 0.3598,
+      "delta": -0.1373,
+      "ci95_diff": [
+        -0.1528,
+        -0.1215
+      ],
+      "verdict": "worse",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.998,
+      "text": "stress 'blockers from turn 5' on interaction affordable @T6: 50% to 36%, paired, reads worse; it landed in 100% of games"
+    },
+    {
+      "id": "G-1272464f-64",
+      "kind": "stress",
+      "label": "blockers from turn 5",
+      "row": "sign: on curve",
+      "unit": "rate",
+      "clean": 0.8628,
+      "changed": 0.8628,
+      "delta": 0.0,
+      "ci95_diff": [
+        0.0,
+        0.0
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.998,
+      "text": "stress 'blockers from turn 5' on sign: on curve: 86% to 86%, paired, reads noise; it landed in 100% of games"
+    },
+    {
+      "id": "G-1272464f-65",
+      "kind": "stress",
+      "label": "blockers from turn 5",
+      "row": "killed by T8: in combat",
+      "unit": "rate",
+      "clean": 0.3935,
+      "changed": 0.2281,
+      "delta": -0.1654,
+      "ci95_diff": [
+        -0.1727,
+        -0.1581
+      ],
+      "verdict": "worse",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.998,
+      "text": "stress 'blockers from turn 5' on killed by T8: in combat: 39% to 23%, paired, reads worse; it landed in 100% of games"
+    },
+    {
+      "id": "G-1272464f-66",
+      "kind": "stress",
+      "label": "blockers from turn 5",
+      "row": "killed by T8: outside combat",
+      "unit": "rate",
+      "clean": 0.0018,
+      "changed": 0.0142,
+      "delta": 0.0124,
+      "ci95_diff": [
+        0.0102,
+        0.0146
+      ],
+      "verdict": "better",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.998,
+      "text": "stress 'blockers from turn 5' on killed by T8: outside combat: 0% to 1%, paired, reads better; it landed in 100% of games"
+    },
+    {
+      "id": "G-1272464f-67",
+      "kind": "stress",
+      "label": "blockers from turn 5",
+      "row": "killed by T8: a combo or own clock",
+      "unit": "rate",
+      "clean": 0.0,
+      "changed": 0.0,
+      "delta": 0.0,
+      "ci95_diff": [
+        0.0,
+        0.0
+      ],
+      "verdict": "noise",
+      "iterations": 10000,
+      "stale": false,
+      "landed_share": 0.998,
+      "text": "stress 'blockers from turn 5' on killed by T8: a combo or own clock: 0% to 0%, paired, reads noise; it landed in 100% of games"
+    }
+  ],
+  "findings_sha256": "79ebe2f8cc66247c28accb966d4e7b30f3177daf7b688769f16c10b654dd12f6",
+  "prose": {
+    "headline": "Glarb arrives on time but the fifth land doesn't, and losing Glarb is most of what a wipe or removal costs the kill.",
+    "headline_cites": [
+      "G-1272464f-02",
+      "G-1272464f-03",
+      "G-1272464f-39",
+      "G-1272464f-52"
+    ],
+    "sections": [
+      {
+        "title": "Glarb on time, the land late",
+        "body": "The plan is Glarb out by turn three and a land ahead on turn four, so every later turn plays two lands. Glarb keeps his half, out by turn three in 78% of games. The fifth land is the wall, at 35% alone: natural drops reach four, the fifth needs ramp or an extra drop, and turn three's mana goes to Glarb, so it must come on turn two or four. Most misses are on curve, just not ahead. Sakura-Tribe Elder's land goes unread, so this is a floor.",
+        "cites": [
+          "G-1272464f-01",
+          "G-1272464f-02",
+          "G-1272464f-03",
+          "G-1272464f-12"
+        ]
+      },
+      {
+        "title": "What a good start looks like",
+        "body": "Clear the gate and the army usually follows: three games in four have twelve power down by turn seven. The big turn is shakier, under half, and Aftermath Analyst's mass return goes unread, so that one is a floor. Both rows count only the games that cleared the gate and none reads the rest, so they describe a good start without proving it caused the win. Card flow, counted over every game, is fuel that arrives late: about one card gained by turn four, ten by turn eight.",
+        "cites": [
+          "G-1272464f-04",
+          "G-1272464f-05",
+          "G-1272464f-06",
+          "G-1272464f-07"
+        ]
+      },
+      {
+        "title": "Wipe and removal both cost Glarb",
+        "body": "The wipe before turn six finds little board: besides Glarb it kills a median of one creature, and nothing else in a quarter of games. It takes Glarb in nearly every game, and the combat kill by turn eight falls from 39% to 3%. Removing Glarb alone on turn four takes it to 14%, and missed land drops go from one game in five to one in three: without him the lands come mostly from hand. The lands were meant as resilience; by turn eight the kill hasn't returned.",
+        "cites": [
+          "G-1272464f-29",
+          "G-1272464f-39",
+          "G-1272464f-42",
+          "G-1272464f-48",
+          "G-1272464f-52"
+        ]
+      },
+      {
+        "title": "The yard hit is light",
+        "body": "The profile calls graveyard hate the deck's real exposure, and the page reads it as the mildest hit: the big turn falls from 45% to 35% while the army and the kill barely move. But the test is gentle. It exiles a median of two cards before turn five, and nothing at all in 14% of games, while the yard is still thin. So an early exile is cheap; that says nothing yet about a Bojuka Bog pointed at a full yard with Crucible out.",
+        "cites": [
+          "G-1272464f-16",
+          "G-1272464f-18",
+          "G-1272464f-19",
+          "G-1272464f-26"
+        ]
+      }
+    ],
+    "open_questions": [
+      {
+        "question": "Sakura-Tribe Elder's land and Aftermath Analyst's mass return sit in the switched-off sacrifice channel; read, would the fifth land and the big turn move?",
+        "settled_by": "model",
+        "cites": [
+          "G-1272464f-03",
+          "G-1272464f-05"
+        ]
+      },
+      {
+        "question": "Would a graveyard exile at turn seven, with the yard full and Crucible or Ramunap out, cost the big turn far more than the early hit does?",
+        "settled_by": "stress",
+        "cites": [
+          "G-1272464f-16",
+          "G-1272464f-19"
+        ]
+      },
+      {
+        "question": "Against one chump a turn the combat kill by turn eight falls to 23% and the removal goes on the chump; does a real table block harder than that?",
+        "settled_by": "games",
+        "cites": [
+          "G-1272464f-65",
+          "G-1272464f-63"
+        ]
+      }
+    ]
+  },
+  "written_for": {
+    "decklist_sha256": "d1cce508497859302cee78a96a9152a08feaf33448c8541935e725c126c29880",
+    "model_version": "ff3263df4ebc",
+    "iterations": 10000,
+    "findings_sha256": "79ebe2f8cc66247c28accb966d4e7b30f3177daf7b688769f16c10b654dd12f6"
+  },
+  "review": {
+    "verdict": "pass",
+    "prose_sha256": "61915c33a11c37ea818e8b8ff6eae237ce185ee533b41de26d2378176ae70ccd",
+    "objections": [],
+    "rounds": null
+  }
+}
