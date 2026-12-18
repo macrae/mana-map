@@ -22,11 +22,7 @@
       "frame",
       "prose"
     ],
-    "older_model": [
-      "goldfish",
-      "mana",
-      "benchmark"
-    ],
+    "older_model": [],
     "invalid": [],
     "verified": true,
     "missing": [
@@ -6423,7 +6419,7 @@
       ],
       "n": 10000
     },
-    "stale_model": true,
+    "stale_model": false,
     "stale_list": false
   },
   "diagnostic": {
@@ -7717,7 +7713,6 @@
   },
   "next": [
     "stale: frame, prose — regenerate against the current list (`/publish-deck` sequences it)",
-    "measured under an older simulator: goldfish, mana, benchmark — the figures were right when taken; `manamap pilot regen --slug ur-dragon` re-reads them when you want, never on its own",
     "DeckCheck copy is V6, sleeved is V7 — `manamap pilot deck-export ur-dragon --format moxfield`, paste it on DeckCheck, then `manamap pilot deck-link ur-dragon deckcheck <url>`",
     "DTI (2026-10-18) describes an older list — scan on DeckCheck, then `manamap pilot deckcheck ur-dragon --write`",
     "diagnosis.json describes an older list — `/diagnose-deck ur-dragon`",
