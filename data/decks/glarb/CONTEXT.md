@@ -1,6 +1,6 @@
 # Glarb, Calamity's Augur — Deck Context
 
-<!-- ctx:written-for version=v0.1.1 sha=d1cce5084978 at=2026-12-17 -->
+<!-- ctx:written-for version=v0.1.1 sha=d1cce5084978 at=2026-12-18 -->
 
 <!-- ctx:gen summary -->
 - **Commander:** [Glarb, Calamity's Augur](https://manamap.seanmacrae.com/viz/index.html?cards=Glarb%2C+Calamity%27s+Augur)
@@ -12,7 +12,7 @@
 
 ## Summary
 
-[Glarb, Calamity's Augur](https://manamap.seanmacrae.com/viz/index.html?cards=Glarb%2C+Calamity%27s+Augur) is the Sultai lands deck I wanted: look at the top of the library, play lands and cast spells off it, and turn every land drop into something. It sits at bracket three. Every value in this deck is a landfall cashed in: board (tokens, [Avenger of Zendikar](https://manamap.seanmacrae.com/viz/index.html?cards=Avenger+of+Zendikar)'s Plants), cards ([Tatyova, Benthic Druid](https://manamap.seanmacrae.com/viz/index.html?cards=Tatyova%2C+Benthic+Druid), [Aesi, Tyrant of Gyre Strait](https://manamap.seanmacrae.com/viz/index.html?cards=Aesi%2C+Tyrant+of+Gyre+Strait)), [Ob Nixilis, the Fallen](https://manamap.seanmacrae.com/viz/index.html?cards=Ob+Nixilis%2C+the+Fallen)'s targeted drain, removal replayed from the yard ([Boseiju, Who Endures](https://manamap.seanmacrae.com/viz/index.html?cards=Boseiju%2C+Who+Endures), [Otawara, Soaring City](https://manamap.seanmacrae.com/viz/index.html?cards=Otawara%2C+Soaring+City), [Bojuka Bog](https://manamap.seanmacrae.com/viz/index.html?cards=Bojuka+Bog)) and resilience, because lands survive a wipe.
+[Glarb, Calamity's Augur](https://manamap.seanmacrae.com/viz/index.html?cards=Glarb%2C+Calamity%27s+Augur) is the Sultai lands deck I wanted: look at the top of the library, play lands and cast spells off it, and turn every land drop into something. It sits at bracket three. Every value in this deck is a landfall cashed in: board (tokens, [Avenger of Zendikar](https://manamap.seanmacrae.com/viz/index.html?cards=Avenger+of+Zendikar)'s Plants), cards ([Tatyova, Benthic Druid](https://manamap.seanmacrae.com/viz/index.html?cards=Tatyova%2C+Benthic+Druid), [Aesi, Tyrant of Gyre Strait](https://manamap.seanmacrae.com/viz/index.html?cards=Aesi%2C+Tyrant+of+Gyre+Strait)), [Ob Nixilis, the Fallen](https://manamap.seanmacrae.com/viz/index.html?cards=Ob+Nixilis%2C+the+Fallen)'s targeted drain, removal that comes back off the yard in one case ([Bojuka Bog](https://manamap.seanmacrae.com/viz/index.html?cards=Bojuka+Bog) replays its graveyard exile every time it is played again; [Boseiju, Who Endures](https://manamap.seanmacrae.com/viz/index.html?cards=Boseiju%2C+Who+Endures) and [Otawara, Soaring City](https://manamap.seanmacrae.com/viz/index.html?cards=Otawara%2C+Soaring+City) can only be played again as lands, and are channelled again only after [Life from the Loam](https://manamap.seanmacrae.com/viz/index.html?cards=Life+from+the+Loam) returns them to hand) and resilience, because lands survive a wipe.
 
 I locked the profile on 2026-12-17. The gate is the leading sign on turns three and four: Glarb out by turn three and five lands on the battlefield on turn four. Two routes win from there. The landfall army is board power by turn seven, and it is the clock. The big turn is a turn of many landfalls by turn eight, a mass return ([Splendid Reclamation](https://manamap.seanmacrae.com/viz/index.html?cards=Splendid+Reclamation), [Lumra, Bellow of the Woods](https://manamap.seanmacrae.com/viz/index.html?cards=Lumra%2C+Bellow+of+the+Woods), [Titania, Protector of Argoth](https://manamap.seanmacrae.com/viz/index.html?cards=Titania%2C+Protector+of+Argoth), [Aftermath Analyst](https://manamap.seanmacrae.com/viz/index.html?cards=Aftermath+Analyst)'s sacrifice) with payoffs already out. Card flow is fuel for both, not a route. Ob's drain counts toward the kill but is not a route, because I did not choose it.
 
@@ -245,3 +245,4 @@ v0.1.1: out Conduit of Worlds, in [Prismatic Undercurrents](https://manamap.sean
 - 2026-12-16 · scaffolded by `manamap pilot context`
 - 2026-12-16 · Keeper · deck change v0.1.1: Conduit of Worlds -> Prismatic Undercurrents
 - 2026-12-17 · Keeper · goldfish taught lands; profile thresholds locked on the pilot's word
+- 2026-12-18 · Keeper · Summary: Boseiju and Otawara channel needs hand (CR 701.9a); only Bojuka Bog replays removal from the yard
