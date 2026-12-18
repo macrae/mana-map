@@ -1416,12 +1416,16 @@ details.rost-fold > summary {
 #panel-context .ctx-body li { margin: 2px 0; }
 #panel-context .ctx-body li[hidden], #panel-context .ctx-body p[hidden] { display: none; }
 #panel-context .ctx-body code { font-size: 0.9em; }
-#panel-context a.cardref {
+/* Every panel the Deck Context is cut into (what it is, the numbers, the pilot
+   notes, the questions …) renders through `.ctx-body`, not only #panel-context:
+   scoped to the one panel, the summary's links had no anchor and their art opened
+   off the top of the page. */
+.ctx-body a.cardref {
   position: relative; color: inherit; cursor: help;
   text-decoration: underline dotted rgba(255,255,255,0.28);
   text-underline-offset: 3px; outline: none;
 }
-#panel-context a.cardref:hover, #panel-context a.cardref:focus { text-decoration-color: #c4a747; }
+.ctx-body a.cardref:hover, .ctx-body a.cardref:focus { text-decoration-color: #c4a747; }
 #panel-context a.cardref.ctx-dim { opacity: 0.35; }
 #panel-context .ctx-filter { display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
   margin: 6px 0 14px; }
