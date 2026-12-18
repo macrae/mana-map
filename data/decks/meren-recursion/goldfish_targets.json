@@ -285,7 +285,7 @@
   ],
   "gate": {
     "name": "Meren with fodder",
-    "why": "Meren out by turn five with three bodies made (not necessarily still standing): 58% of games, killing by T8 73% of the time against 22% (53 points with land drops and mulligans held equal). Experience and the graveyard did not separate as well by turn five.",
+    "why": "Meren out by turn five with three bodies made (not necessarily still standing). Re-read 2026-12-17 (Q101, 4,000 games, seed 20260826): 68% of games, killing by T8 84% of the time against 27% for games with Meren cast by T5 and fewer bodies. THE BODIES CARRY IT: within the on-curve floor (Meren by T4, four lands) three bodies are still worth ~56 points, Meren's timing alone ~10. Unopposed, a ceiling.",
     "all": [
       {
         "commander_by": 5
@@ -296,7 +296,7 @@
         "min": 3
       }
     ],
-    "source": "gate search 2026-12-12, 6,000 games"
+    "source": "gate search 2026-12-12, 6,000 games; figures re-read 2026-12-17 (queue Q101)"
   },
   "kpis_history": [
     {
@@ -320,5 +320,19 @@
       "why": "the pilot: make MV returned a KPI; it replaced experience @T7 at the four-KPI cap"
     }
   ],
-  "_left_v1_merge_note": "REPAIRED 2026-12-15 after left-v1 merged as v1.1.0, by oracle text. Cut names removed: Blasting Station (free outlet), Scute Swarm and Pawn of Ulamog (repeatable fodder), Massacre Wurm, Noxious Gearhulk and Cavalier of Night (removal). Removal: Fleshbag Marauder and Merciless Executioner (each player sacrifices). Tutor: Protean Hulk (its death finds creatures). Ramp: Birds of Paradise. In no group: Carrier Thrall, Doomed Dissenter, Infestation Sage, Young Wolf (one death's body, not repeatable), Morbid Opportunist and Tom, Bert, and William (draw; the sacrifice costs {1}, so not a free outlet)."
+  "_left_v1_merge_note": "REPAIRED 2026-12-15 after left-v1 merged as v1.1.0, by oracle text. Cut names removed: Blasting Station (free outlet), Scute Swarm and Pawn of Ulamog (repeatable fodder), Massacre Wurm, Noxious Gearhulk and Cavalier of Night (removal). Removal: Fleshbag Marauder and Merciless Executioner (each player sacrifices). Tutor: Protean Hulk (its death finds creatures). Ramp: Birds of Paradise. In no group: Carrier Thrall, Doomed Dissenter, Infestation Sage, Young Wolf (one death's body, not repeatable), Morbid Opportunist and Tom, Bert, and William (draw; the sacrifice costs {1}, so not a free outlet).",
+  "signs": [
+    {
+      "name": "experience 2+ by T5",
+      "why": "The end-step engine's leading read (Q101, the pilot's word 2026-12-17): two experience counters by T5 split the T8 kill by about fifteen points within Meren-by-T5 games, as well as mana value returned by T8, two turns sooner. Unopposed, a ceiling.",
+      "all": [
+        {
+          "series": "experience_by_turn",
+          "turn": 5,
+          "min": 2
+        }
+      ],
+      "source": "queue Q101, the pilot 2026-12-17"
+    }
+  ]
 }
